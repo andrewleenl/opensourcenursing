@@ -728,6 +728,16 @@ const NURSING_ACTIONS = {
   discontinueIV: { label: 'Convert the IV to a saline lock', desc: 'Stop the infusion, flush and cap the catheter when the patient is drinking well.' },
   feedingCheck: { label: 'Offer food and a long-acting carbohydrate', desc: 'Once the glucose is 4.0 or higher, give a snack with starch and protein (or the next meal, if within an hour).', ask: 'What was offered and eaten' },
   skinCheck: { label: 'Full skin inspection', desc: 'Inspect the skin from head to toe, including the sacrum, hips and heels.', result: p => monitor(p).skinNote || 'Skin intact; no redness over bony prominences.' },
+  aphasiaComm: { label: 'Communicate using aphasia strategies', desc: 'Face the patient in a quiet room; short, simple sentences; one yes/no question at a time; give time to answer; use gestures, written key words or a picture board; don’t finish her sentences.', result: p => monitor(p).commNote || 'Answers yes/no questions reliably with nods and gestures when given time.' },
+  oralCare: { label: 'Oral care', desc: 'Head of bed up; brush teeth, gums and tongue; check the weak side of the mouth for pocketed food; suction toothbrush if needed.', result: p => monitor(p).oralNote || 'Mouth clean and moist; no food pocketed.' },
+  superviseMeal: { label: 'Supervise the meal (dysphagia precautions)', desc: 'Sitting fully upright, small bites and sips, chin tuck, check the weak cheek for pocketing, stop if she coughs or her voice sounds wet; record the percentage eaten.', ask: 'Percentage eaten and how she managed', result: p => monitor(p).mealNote || 'Ate slowly with cues; no coughing.' },
+  thickenFluids: { label: 'Thicken fluids to the ordered consistency', desc: 'Add thickener to every drink, including supplement shakes, to the consistency SLP ordered. Never give thin fluids to a patient on thickened fluids.' },
+  calfCheck: { label: 'Assess both calves', desc: 'Compare the calves for swelling, redness, warmth and tenderness; measure the calf circumference if one looks larger. Do this before applying compression devices.', result: p => monitor(p).calfNote || 'Calves equal in size, soft, no redness, warmth or tenderness.' },
+  applyIPC: { label: 'Apply intermittent pneumatic compression (IPC) sleeves', desc: 'Correct-size sleeves on both lower legs, connected to the pump and cycling; check the skin under the sleeves each shift.', result: p => monitor(p).ipcNote || 'IPC sleeves on both legs, pump cycling.' },
+  vaccineScreen: { label: 'Vaccine screening and informed consent', desc: 'Ask about allergies to vaccine components and reactions to past vaccines, fever or acute illness today, and Guillain-Barré syndrome within 6 weeks of a past influenza vaccine. Explain benefits and common side effects; obtain and document consent.', result: p => monitor(p).vaxNote || 'No contraindications. Consent given.' },
+  therapeuticComm: { label: 'Sit with her and listen (therapeutic communication)', desc: 'Sit at eye level, acknowledge her feelings, explain what is happening and why, give her time to respond in her own way, and offer social work or spiritual care.', ask: 'What you said and how she responded', result: p => monitor(p).supportNote || 'She calms a little and squeezes your hand.' },
+  gastricResidual: { label: 'Check gastric residual volume', desc: 'With placement confirmed, aspirate gently with a 60 mL syringe, measure, then return the aspirate as per policy. Compare with the hold parameter on the order.', result: p => monitor(p).grvNote || 'Residual 20 mL, returned to the stomach.' },
+  resumeFeed: { label: 'Restart the tube feed', desc: 'Head of bed 40–45°, flush with 30 mL water, check the pump rate against the order, then restart.', result: (p, S, t) => `Feed restarted at ${hm(t)} at the ordered rate.` },
 };
 const COMMON_ACTIONS = ['callHelp', 'callRRT', 'delegate', 'familyUpdate', 'callPharmacy'];
 
@@ -1233,6 +1243,586 @@ defineScenario({
   ],
 });
 
+
+/* ---------------- 4N-5 to 4N-8: Elizabeth Thompson, an unfolding stroke rehabilitation case (Packages 1–4) ----------------
+   One patient across four simulations: transfer to rehab (day 1), new orders (day 4), insulin and a flu shot (day 7), NG feeds (day 12).
+   The same MRN (and wristband) is used in all four parts. */
+const ET_STOCK = {
+  ace: ['Acetaminophen 325 mg tablet', 'RXACE325'], aceLiq: ['Acetaminophen 160 mg/5 mL oral liquid', 'RXACELIQ'],
+  aml: ['Amlodipine 5 mg tablet (may crush)', 'RXAML5'], amlSus: ['Amlodipine 1 mg/mL oral suspension', 'RXAMLSUS'],
+  bis: ['Bisoprolol 5 mg tablet', 'RXBIS5'], met: ['Metformin 500 mg tablet', 'RXMET500'],
+  asa: ['ASA 80 mg/5 mL oral liquid', 'RXASALIQ'], ator: ['Atorvastatin 40 mg tablet', 'RXATOR40'],
+  lat: ['Latanoprost 0.005% eye drops, 2.5 mL bottle', 'RXLATAN'], cort: ['Cortisporin Otic solution, 10 mL bottle', 'RXCORTOT'],
+  flov: ['Fluticasone (Flovent) 100 mcg/puff inhaler', 'RXFLOV100'], sen: ['Sennosides (Senokot) syrup 1.7 mg/mL', 'RXSENSYR'],
+  peg: ['PEG 3350 17 g sachet', 'RXPEG17'], dim: ['Dimenhydrinate 50 mg suppository', 'RXDIM50PR'],
+  hyd: ['Hydromorphone 1 mg tablet', 'RXHYD1'], hydLiq: ['Hydromorphone 1 mg/mL oral liquid', 'RXHYDLIQ'],
+  hep: ['Heparin 5,000 units/0.5 mL prefilled syringe', 'RXHEP5'], glar: ['Insulin glargine 100 units/mL pen', 'RXGLAR'],
+  lis: ['Insulin lispro (Humalog) 100 units/mL pen', 'RXLISP'],
+  flu: ['Influenza vaccine, high dose (Fluzone High-Dose Quadrivalent) 0.7 mL prefilled syringe', 'RXFLUHD'],
+};
+const etS = k => ({ stock: ET_STOCK[k][0], code: ET_STOCK[k][1] });
+const ET_SCALE = 'Standard correction scale, BG before meals (mmol/L): below 4.0 follow the hypoglycemia protocol · 4.1–8.0: 0 · 8.1–10.0: 1 unit · 10.1–12.0: 2 · 12.1–14.0: 3 · 14.1–16.0: 4 · 16.1–18.0: 6 · 18.1–20.0: 7 units · above 20 call the prescriber';
+const ET_PRESC = { wlow: 'Wendy Low, NP', slp: 'Speech-language pathology', diet: 'Registered dietitian', cde: 'Diabetes educator' };
+const ET_ROOMS = id => [['413', id], ['411', null], ['412', null], ['414', null]];
+const ET_ID = { room: '413', name: 'Elizabeth Thompson', pref: 'Elizabeth', mrn: '1058378', dob: '1952-06-08', age: 74, sex: 'F', ht: 163, allergies: [], gcd: 'R1', attending: 'wlow' };
+const ET_HX = 'Hypertension, type 2 diabetes, osteoarthritis with chronic arthritic pain, glaucoma, asthma. Left MCA ischemic stroke on August 22: IV alteplase within 90 minutes of onset, then mechanical thrombectomy; 10 days on the Acute Stroke Unit (Dr. K. Daniels). Family doctor: Dr. Sarah Lynn. Retired teacher. Lives with her wife Taylor (613-970-0000), her main support, who takes part in decisions. An adult son from her first marriage is kept informed from a distance; her former husband has Alzheimer’s disease and lives in long-term care. Former name: Yang.';
+/* the admission order set (Sept 1), used as the standing orders in every part */
+const etCare = (id, t0, o = {}) => [
+  ord(id + '-g', 'gcd', 'Goals of care designation: R1 (transferred from the stroke unit as “full code”)', { t: t0, setGcd: 'R1' }),
+  ord(id + '-c1', 'nursing', 'Fall prevention protocol', { t: t0 }),
+  ord(id + '-c2', 'nursing', 'Vital signs q6h (BP, HR, RR, temperature, SpO₂); keep SpO₂ > 92%', { t: t0 }),
+  ord(id + '-c3', 'nursing', 'Neurological checks every shift (GCS, pupil response, limb strength)', { t: t0 }),
+  ord(id + '-c4', 'nursing', o.hob || 'Dysphagia precautions. Head of bed 30–45° at all times (aspiration precaution)', { t: t0 }),
+  ord(id + '-c5', 'nursing', 'Oral care q4h and after all meals', { t: t0 }),
+  ord(id + '-c6', 'nursing', 'Strict intake and output every shift', { t: t0 }),
+  ord(id + '-c7', 'nursing', 'Pressure injury prevention: reposition q2h; complete skin assessment daily', { t: t0 }),
+  ord(id + '-c8', 'nursing', 'Document bowel movements daily', { t: t0 }),
+  ord(id + '-c9', 'activity', o.activity || 'Ambulate with walker and 1-person assist as tolerated. Up in chair TID minimum', { t: t0 }),
+  ord(id + '-c10', 'diet', o.diet || 'Modified texture diet (minced and moist) until SLP clearance', { t: t0 }),
+  ord(id + '-c11', 'nursing', 'Consults: physiotherapy, occupational therapy, registered dietitian, diabetes educator, speech-language pathology (swallow assessment and aphasia), social work', { t: t0 }),
+];
+/* first time a scheduled dose was given by the student */
+const etDay = d => T(6, 45) - d * 1440;   // the admission orders were written on rehab day 1 at 06:45
+const etFirstGiven = p => Math.min(1e9, ...Object.values(p.mar).filter(d => d.student && d.given).map(d => d.t));
+const etUpBy = (p, by) => { const u = Math.min(didAt(p, 'positionUp') ?? 1e9, didAt(p, 'headUp') ?? 1e9); return u < 1e9 && u <= by; };
+
+/* ---------------- 4N-5: Elizabeth, part 1 — transfer to rehabilitation (Package 1) ---------------- */
+defineScenario({
+  id: 'et1', n: 4.1, units: ['4N'], level: 'Novice', title: 'Elizabeth Thompson, part 1: transfer to rehabilitation after a stroke', minutes: 45,
+  source: 'Loyalist BScN unfolding case: Elizabeth Thompson, Package 1 (record of admission, admission order set, MAR)',
+  blurb: 'Elizabeth arrives from the stroke unit with right-sided weakness, expressive aphasia and a cough on thin liquids. Admit her safely, give the 08:00 medications and find what the transfer missed.',
+  skills: 'admission assessment after a transfer, neuro checks (GCS), Morse and Braden, communicating with expressive aphasia, dysphagia precautions, 08:00 medication pass, medication reconciliation with the family, falls prevention with a walker',
+  unit: { name: '4 North — Medicine & Surgery', shiftStart: T(7, 30), shiftEnd: T(15, 30) },
+  prescribers: { wlow: ET_PRESC.wlow, slp: ET_PRESC.slp, diet: ET_PRESC.diet },
+  rooms: ET_ROOMS('et1'),
+  brief: {
+    situation: 'It’s 07:30 on 4 North. Elizabeth Thompson, 74, arrived from the Acute Stroke Unit at 06:30 for rehabilitation, 10 days after a left MCA ischemic stroke treated with tPA and a thrombectomy. She has right-sided weakness, moderate Broca’s (expressive) aphasia, and coughs on thin liquids; her speech-language pathology swallow assessment is still pending. Wendy Low, NP wrote her admission orders at 06:45. Her wife Taylor is on her way in.',
+    steps: [
+      'Read the transfer note, the <b>Orders</b> (diet, activity, fall prevention, neuro checks) and the <b>MAR</b>. Look at her history: is every condition on it treated by an order?',
+      'Take her vital signs and do an admission head-to-toe assessment, a <b>GCS</b>, a <b>Morse fall scale</b> and a <b>Braden scale</b> (<b>Assessment</b>).',
+      'Talk with her using aphasia strategies: face her, one short yes/no question at a time, and give her time (<b>Interventions</b>).',
+      'Sit her up before anything goes in her mouth. Give the 08:00 medications one at a time and watch her swallow; scan the wristband and each package.',
+      'Check that her breakfast tray matches her diet order. Supervise the meal and give oral care afterwards.',
+      'Complete the <b>Medication reconciliation</b>. If the home list and the orders don’t match, tell the NP with SBAR.',
+      'Keep her safe when she wants to get up: falls precautions, gait belt and walker, and stand on her weak side.',
+    ],
+    finish: 'Work until about 09:30 shift time, then select <b>End shift and debrief</b>.',
+    tips: [
+      'Broca’s (expressive) aphasia: she understands much more than she can say. Ask yes/no questions, give her time, and don’t finish her sentences for her.',
+      'Coughing on thin liquids is a sign of aspiration. Until SLP has assessed her: fully upright, small bites and sips, chin tuck, and stop if she coughs or her voice sounds wet.',
+      'After a left-sided stroke, food can pocket in the right cheek without her feeling it. Check her mouth after meals and medications.',
+      'A medication history from a patient with aphasia may be incomplete. Check it with another source: family, pharmacy or pill bottles.',
+      'Stand on the weak (right) side when she walks: walker first, then the right leg, then the left.',
+    ],
+  },
+  takeaways: [
+    'A transfer is a new admission: do your own assessment and reconcile every medication.',
+    'History says glaucoma and asthma; the orders had no eye drops and no inhaler. Gaps between the history and the orders are worth a call.',
+    'With expressive aphasia, the family is often the best source for the medication history.',
+    'Dysphagia precautions apply to medications and every tray, not just meals you watch.',
+    'Plan every transfer before she tries it on her own: bed low, call bell in reach, walker within reach, gait belt.',
+  ],
+  patients: {
+    et1: {
+      id: 'et1', ...ET_ID, wt: 70,
+      dx: 'Left MCA ischemic stroke, transferred for rehabilitation (rehab day 1): right hemiparesis, moderate Broca’s (expressive) aphasia, dysphagia (SLP swallow assessment pending)',
+      hx: ET_HX, fall: 'High',
+      admitted: 'Transferred from the Acute Stroke Unit at 06:30 today after a 10-day stay', vsFreq: 360, admissionAssess: true, medrecDone: false,
+      homeListSource: 'patient report (expressive aphasia)',
+      medrecHint: 'Elizabeth has expressive aphasia. Who else could confirm what she takes at home?',
+      homeMeds: [
+        { med: 'Amlodipine 5 mg PO daily', last: '', source: '' },
+        { med: 'Metformin 500 mg PO twice daily', last: '', source: '' },
+        { med: 'Bisoprolol 5 mg PO daily', last: '', source: '' },
+        { med: 'Acetaminophen PO as needed for pain (she says she needs it every 6 hours)', last: '', source: '' },
+        { med: 'Latanoprost 0.005% eye drops, 1 drop both eyes at bedtime', bottle: 'Latanoprost 0.005% eye drops (kept in the fridge at home)', onlyBottle: true, last: '', source: '' },
+        { med: 'Fluticasone (Flovent) inhaler, 2 puffs twice a day', bottle: 'Flovent inhaler (“her daily puffer”)', onlyBottle: true, last: '', source: '' },
+      ],
+      orders: [
+        ...etCare('et1', T(6, 45)),
+        med('et1-m1', { name: 'Amlodipine', dose: '5 mg', route: 'PO', freq: 'Daily', times: [T(8)], indication: 'Hypertension', ...etS('aml') }, { t: T(6, 45) }),
+        med('et1-m2', { name: 'Bisoprolol', dose: '5 mg', route: 'PO', freq: 'Daily', times: [T(8)], indication: 'Hypertension / heart rate control', ...etS('bis') }, { t: T(6, 45) }),
+        med('et1-m3', { name: 'Metformin', dose: '500 mg', route: 'PO', freq: 'BID — take with food', times: [T(8), T(17)], indication: 'Type 2 diabetes', ...etS('met') }, { t: T(6, 45) }),
+        med('et1-m4', { name: 'Acetaminophen', dose: '650 mg', route: 'PO', freq: 'q6h', times: [T(2), T(8), T(14), T(20)], indication: 'Pain / fever', hold: 'Max 4 g/day', ...etS('ace') }, { t: T(6, 45) }),
+        med('et1-m5', { name: 'ASA liquid (80 mg/5 mL)', dose: '80 mg (5 mL)', route: 'PO', freq: 'Daily', times: [T(8)], indication: 'Secondary ischemic stroke prevention', ...etS('asa') }, { t: T(6, 45) }),
+        med('et1-m6', { name: 'Atorvastatin', dose: '40 mg', route: 'PO', freq: 'Daily at bedtime (HS)', times: [T(22)], indication: 'Secondary stroke prevention / CVD risk reduction', ...etS('ator') }, { t: T(6, 45) }),
+        ord('et1-n1', 'nursing', 'Bilateral IPC devices to lower limbs (mechanical DVT prophylaxis)', { t: T(6, 45) }),
+        ord('et1-n2', 'nursing', 'Admission medication reconciliation', { t: T(6, 45), task: 'medrec' }),
+        ord('et1-l1', 'lab', 'CBC, electrolytes, creatinine, glucose on admission; HbA1c baseline; fasting lipid panel; ECG on admission', { t: T(6, 45) }),
+      ],
+      mar: { 'et1-m4@120': { given: true, t: T(2), by: 'Stroke Unit RN', init: 'SU', amount: '2 tabs' } },
+      vitals: [V(Y(20), 36.8, 76, 16, 142, 80, 97, 'RA', 0, 'A', 3, '1', 'Stroke Unit RN'), V(T(6, 40), 36.7, 78, 16, 138, 82, 97, 'RA', 0, 'A', 4, '1', 'Night RN')],
+      monitor: { temp: 36.7, hr: 78, rhythm: 'Regular', rr: 16, sbp: 138, dbp: 82, spo2: 97, avpu: 'A', pain: 4, poss: '1', bg: 12.6, weight: 70,
+        note: 'Awake, lying almost flat. Understands you; speech slow and effortful with long pauses (“I… want… the… the…”). Right arm and leg weak. Points to her right shoulder when asked about pain.',
+        commNote: 'Facing her and asking one yes/no question at a time, she tells you she slept badly, her right shoulder aches (4/10) and she is worried about Taylor. She gets frustrated if rushed.',
+        skinNote: 'Skin intact. Sacrum and heels pink and blanching. Skin dry over the shins.',
+        oralNote: 'Some food pocketed in her right cheek from a snack last night; she didn’t feel it. Mouth cleaned and moist.',
+        mealNote: 'Ate about 60% of a minced and moist breakfast, sitting upright with cues for small bites and a chin tuck. Coughed once after a sip of water.',
+        transferNote: 'Bed low and locked, non-slip socks, gait belt on. Stood with the walker and your help from her right side; walked slowly to the bathroom, right foot dragging slightly.',
+        neuroNote: 'Face: right lower facial droop (known). Right arm drifts. Expressive aphasia unchanged from the transfer note.',
+        ipcNote: 'IPC sleeves on both calves, pump cycling. Skin under the sleeves intact.' },
+      results: [
+        { id: 'et1-r1', t: T(7, 15), test: 'Glucose (random)', value: 12.6, unit: 'mmol/L', ref: '3.9–11.0', flag: 'H' },
+        { id: 'et1-r2', t: T(7, 15), test: 'Creatinine', value: 74, unit: 'µmol/L', ref: '50–100', flag: '' },
+        { id: 'et1-r3', t: T(7, 15), test: 'Potassium', value: 4.1, unit: 'mmol/L', ref: '3.5–5.0', flag: '' },
+        { id: 'et1-r4', t: T(7, 15), test: 'Sodium', value: 138, unit: 'mmol/L', ref: '135–145', flag: '' },
+        { id: 'et1-r5', t: T(7, 15), test: 'Hemoglobin', value: 124, unit: 'g/L', ref: '120–160', flag: '' },
+        { id: 'et1-r6', t: T(7, 15), test: 'WBC', value: 6.8, unit: '×10⁹/L', ref: '4.0–11.0', flag: '' },
+      ],
+      reports: [{ t: T(7), title: 'ECG (admission)', text: 'Sinus rhythm, 78. No acute changes.' }],
+      io: [{ t: T(6), kind: 'in', cat: 'PO', ml: 150 }, { t: T(6), kind: 'out', cat: 'Urine', ml: 400 }],
+      lda: [],
+      notes: [{ id: 'et1-nt1', t: T(6, 30), by: 'Stroke Unit RN', type: 'Narrative', body: { text: 'Transfer to rehabilitation. Day 10 after a left MCA ischemic stroke (tPA within 90 min, thrombectomy with MCA recanalization). Medically stable. Right hemiparesis; needs min–moderate assist for transfers and full assist for dressing, bathing and meal set-up; walker with physical assist. Moderate Broca’s aphasia. Mild coughing on thin liquids — SLP swallow assessment pending. Pain 4/10 (chronic arthritis). Wife Taylor involved in all decisions. Home medication list taken from the patient.' } }],
+      careplan: [
+        { id: 'et1-cp1', dx: 'Risk for aspiration related to dysphagia after stroke', goal: 'No signs of aspiration; eats safely with precautions until SLP review', interventions: ['Upright 30–45° at all times, fully upright to eat', 'Minced and moist diet, supervised', 'Oral care q4h and after meals'], status: 'Not met' },
+        { id: 'et1-cp2', dx: 'Impaired verbal communication related to expressive aphasia', goal: 'Communicates needs with yes/no answers and gestures', interventions: ['Short yes/no questions', 'Give time', 'Picture board'], status: 'Progressing' },
+        { id: 'et1-cp3', dx: 'Risk for falls related to right hemiparesis', goal: 'No falls; walks with walker and one assist', interventions: ['Fall prevention protocol', 'Gait belt', 'Call bell in reach'], status: 'Progressing' },
+      ],
+      nursingActions: ['aphasiaComm', 'positionUp', 'holdTray', 'superviseMeal', 'oralCare', 'stopOral', 'fallsPrecautions', 'gaitBelt', 'walkerTeach', 'applyIPC', 'skinCheck', 'strokeScreen'],
+    },
+  },
+  dyn: {
+    et1(p, t, S) {
+      const m = { ...p.monitor };
+      if (etUpBy(p, t)) m.note = 'Sitting upright. Understands you; speech slow and effortful with long pauses. Right arm and leg weak. Points to her right shoulder when asked about pain.';
+      if (S.fired.includes('et1-tray') && !did(p, 'holdTray') && t >= T(8, 20)) Object.assign(m, { spo2: 94, rr: 20, note: 'Taylor helped her with the juice and toast from the tray. She is coughing, her voice sounds wet, and she looks worried.', mealNote: 'Coughed repeatedly on the toast and orange juice; voice wet. Tray removed.' });
+      if (did(p, 'holdTray')) m.mealNote = p.monitor.mealNote;
+      if (S.fired.includes('et1-up') && !did(p, 'fallsPrecautions', T(8, 30))) m.transferNote = 'She stood before the gait belt was on; her right knee buckled and you lowered her back to the bed. No fall, no injury. Bed was in the high position.';
+      return m;
+    },
+  },
+  events: [
+    { id: 'et1-taylor', at: T(7, 45), pid: 'et1', title: 'Taylor arrives', hint: 'Compare what Taylor tells you with the home medication list and the orders.',
+      fire(S) { S.flags['et1-bottles'] = T(7, 45); return 'Rm 413 Taylor, Elizabeth’s wife, has arrived with a bag from home. She asks, “Did her eye drops and her puffer come over from the stroke unit? She uses them every day.”'; } },
+    { id: 'et1-tray', at: T(8, 10), pid: 'et1', title: 'Breakfast tray', text: 'Rm 413 Breakfast has arrived: toast, scrambled eggs, coffee and orange juice', hint: 'Does this tray match her diet order and her swallowing?' },
+    { id: 'et1-up', at: T(8, 45), pid: 'et1', title: 'Getting up alone', text: 'Rm 413 Elizabeth is sitting on the edge of the bed, reaching for her walker. She points to the bathroom', hint: 'Falls precautions first. Gait belt, walker, and stand on her weak side.' },
+  ],
+  replies: {
+    et1: [
+      { key: 'et1-mr', when: (S, p, t, txt, to) => to === 'wlow' && /eye|drop|glauc|latan|xalatan|inhal|puff|flovent|flutic|asthma/i.test(txt), by: 'wlow',
+        text: 'Thank you — those were missed on the transfer. I’ve ordered her latanoprost and her Flovent and asked ophthalmology and pulmonology to see her. Please check she can use the inhaler with her right-hand weakness.',
+        orders: t => [
+          med('et1-x1', { name: 'Latanoprost 0.005% ophthalmic solution', dose: '1 drop', route: 'Both eyes (OU)', freq: 'Daily at bedtime (HS)', times: [T(22)], indication: 'Glaucoma', ...etS('lat') }, tel(t, 'wlow')),
+          med('et1-x2', { name: 'Flovent (fluticasone) 100 mcg/puff', dose: '2 puffs', route: 'Inhalation', freq: 'BID — rinse mouth with water after each use', times: [t + 10, T(20)], indication: 'Asthma maintenance', ...etS('flov') }, tel(t, 'wlow')),
+          ord('et1-x3', 'nursing', 'Consult ophthalmology (glaucoma) and pulmonology (asthma)', tel(t, 'wlow'))] },
+      { key: 'et1-slp', when: (S, p, t, txt, to) => to === 'slp', by: 'slp', text: 'Thanks. I’ll assess her swallow at 10:00. Until then: minced and moist only, sitting fully upright, small bites and sips with a chin tuck, and stop if she coughs or her voice sounds wet. Medications one at a time in purée if she struggles with them whole.', orders: () => [] },
+      { key: 'et1-diet', when: (S, p, t, txt, to) => to === 'wlow' && /tray|diet|texture|minced|toast|juice|cough|swallow|aspirat|choke|thin/i.test(txt), by: 'wlow',
+        text: 'Right — minced and moist only, fully upright and supervised, until speech-language pathology has assessed her. If she coughs on anything, stop it and let me know. SLP will see her this morning.', orders: () => [] },
+    ],
+  },
+  debrief: [
+    { pid: 'et1', label: 'Vital signs and an admission head-to-toe assessment, including neuro', step: 'Recognize cues', why: 'A transfer is a new admission to your unit; your assessment is the baseline for her rehab.', fn: p => vitalsBetween(p, T(7, 30)).length > 0 && systemsDone(p, 'neuro') },
+    { pid: 'et1', label: 'Neuro check (GCS) completed', step: 'Recognize cues', why: 'Ordered every shift; a change from baseline could mean a new stroke.', fn: p => assessDone(p, 'gcs') },
+    { pid: 'et1', label: 'Morse fall scale and Braden scale completed', step: 'Analyze cues', why: 'The fall prevention protocol starts on admission, and weakness plus immobility puts her skin at risk.', fn: p => assessDone(p, 'morse') && assessDone(p, 'braden') },
+    { pid: 'et1', label: 'Aphasia communication strategies used', step: 'Generate solutions', why: 'Short yes/no questions and time to answer let her tell you about her pain and her worries.', fn: p => did(p, 'aphasiaComm') },
+    { pid: 'et1', label: 'Sat upright before the 08:00 medications', step: 'Prioritize hypotheses', why: 'She was lying almost flat and coughs on thin liquids. Upright positioning is the first defence against aspiration.', fn: p => etUpBy(p, etFirstGiven(p)) },
+    { pid: 'et1', label: '08:00 medications given, scanned and documented', step: 'Take action', why: 'Amlodipine, bisoprolol, metformin, acetaminophen and liquid ASA were all due and matched the orders.', fn: p => ['et1-m1', 'et1-m2', 'et1-m3', 'et1-m4', 'et1-m5'].every(id => givenAt(p, id, T(8))) },
+    { pid: 'et1', label: 'Regular-texture tray held', step: 'Recognize cues', why: 'Toast and thin juice do not match a minced and moist diet for someone who coughs on thin liquids.', ev: 'et1-tray', fn: p => did(p, 'holdTray', T(8, 10)) },
+    { pid: 'et1', label: 'Oral care given', step: 'Take action', why: 'Ordered q4h and after meals. Food pocketed on the weak side and bacteria in the mouth are what gets aspirated.', fn: p => did(p, 'oralCare') },
+    { pid: 'et1', label: 'Medication reconciliation completed with Taylor as a source', step: 'Analyze cues', why: 'A list taken only from a patient with expressive aphasia is unreliable.', fn: p => p.medrecDone && p.homeMeds.some(h => /Family|Pill bottles/.test(h.source || '')) },
+    { pid: 'et1', label: 'Missing eye drops and inhaler reported to the NP', step: 'Take action', why: 'Her history lists glaucoma and asthma, but neither treatment was ordered. Stopping them risks raised eye pressure and asthma flares.', fn: p => sbarMatch(p, /eye|drop|glauc|latan|xalatan|inhal|puff|flovent|flutic|asthma/i) },
+    { pid: 'et1', label: 'Falls precautions and a gait belt when she tried to get up', step: 'Take action', why: 'Right hemiparesis and impulsive standing are a common cause of falls in rehab.', ev: 'et1-up', fn: p => did(p, 'fallsPrecautions') && did(p, 'gaitBelt') },
+    { pid: 'et1', label: 'Note documents her swallowing and communication', step: 'Evaluate outcomes', why: 'SLP, OT and the next nurse need to know how she eats and how she communicates.', fn: p => noteMatch(p, /swallow|dysphag|cough|texture|minced|aspirat/i) && noteMatch(p, /aphasi|speech|communicat|yes\/no|word/i) },
+  ],
+});
+
+/* ---------------- 4N-6: Elizabeth, part 2 — day 4: seven new orders (Package 2) ---------------- */
+defineScenario({
+  id: 'et2', n: 4.2, units: ['4N'], level: 'Advanced beginner', title: 'Elizabeth Thompson, part 2: rehab day 4, new orders, pain and nausea', minutes: 45,
+  source: 'Loyalist BScN unfolding case: Elizabeth Thompson, Package 2 (transfer of accountability report, routine orders, MAR)',
+  blurb: 'Day 4 of rehab. Seven new orders, first doses by four new routes, pain that acetaminophen isn’t touching and no bowel movement for three days.',
+  skills: 'acknowledging new orders, ear drops, metered-dose inhaler with hemiparesis, bowel regimen, PRN opioid with sedation and respiratory checks, reassessment, PR antiemetic, reporting a rising blood glucose trend',
+  unit: { name: '4 North — Medicine & Surgery', shiftStart: T(7, 45), shiftEnd: T(15, 30) },
+  prescribers: { wlow: ET_PRESC.wlow, cde: ET_PRESC.cde, slp: ET_PRESC.slp },
+  rooms: ET_ROOMS('et2'),
+  brief: {
+    situation: 'It’s 07:45 on 4 North. You’ve just had report on Elizabeth Thompson, 74, on day 4 of rehabilitation after a left MCA stroke. Her wife Taylor told the team that her glaucoma eye drops and asthma inhaler were missed at admission. Overnight she had blurred vision, shortness of breath in physio, new right ear pain (otitis externa), nausea in physio, right shoulder and hip pain at 6/10 despite acetaminophen, and no bowel movement for 3 days. Her blood glucose has been 11–15 mmol/L for 4 days. Wendy Low, NP wrote new orders at 06:45.',
+    steps: [
+      'Open <b>Orders</b>. Review each new order and acknowledge it before you give anything.',
+      'Take vital signs and assess her, including her abdomen and last bowel movement, her ear and her breathing.',
+      'Give the 08:00 medications, including the first ear drops, the inhaler and the bowel regimen. Scan the wristband and each package.',
+      'Teach her how to use the inhaler and to rinse and spit afterwards. Think about her weak right hand.',
+      'When she is in pain, check her respiratory rate and sedation before the PRN hydromorphone, and reassess within an hour.',
+      'Treat her nausea by the ordered route, and keep her safe after sedating medications.',
+      'Report her glucose trend to the NP or the diabetes educator with SBAR, and document.',
+    ],
+    finish: 'Work until about 09:45 shift time, then select <b>End shift and debrief</b>.',
+    tips: [
+      'Ear drops in an adult: warm the bottle in your hand, tilt the head with the affected ear up, pull the pinna up and back, then keep the head tilted for 2–3 minutes.',
+      'Inhaled corticosteroids can cause thrush. She should rinse her mouth and spit, not swallow, because she coughs on thin liquids.',
+      'A spacer makes a metered-dose inhaler much easier for someone who can’t coordinate pressing and breathing in.',
+      'Senokot syrup 1.7 mg/mL: 17.2 mg is about 10 mL.',
+      'Before an opioid: respiratory rate and sedation (POSS). Her order says hold if RR < 12. Reassess pain, RR and sedation within 60 minutes of an oral dose.',
+      'Dimenhydrinate is anticholinergic and sedating in older adults, and adds to the drowsiness from hydromorphone. Keep falls precautions in place.',
+    ],
+  },
+  takeaways: [
+    'New orders are not active until you have read and acknowledged them.',
+    'The route is part of the order: ear, eye, inhaled, rectal and oral each have their own technique.',
+    'PRN opioids: assess first (pain, RR, sedation), give, then reassess and document the response.',
+    'Opioids plus immobility cause constipation; the bowel regimen and a daily bowel record matter.',
+    'A trend matters more than one number: four days of glucose 11–15 needs the prescriber’s attention.',
+  ],
+  patients: {
+    et2: {
+      id: 'et2', ...ET_ID, wt: 70,
+      dx: 'Rehabilitation day 4 after a left MCA ischemic stroke: right hemiparesis, moderate expressive aphasia, dysphagia (SLP assessment pending); right otitis externa',
+      hx: ET_HX, fall: 'High',
+      admitted: 'Transferred to rehab 4 days ago from the Acute Stroke Unit', vsFreq: 360,
+      orders: [
+        ...etCare('et2', etDay(3), { diet: 'Modified texture diet (minced and moist) with supervision until SLP clearance' }),
+        ord('et2-n0', 'nursing', 'Bilateral IPC devices to lower limbs (mechanical DVT prophylaxis)', { t: etDay(3) }),
+        med('et2-m1', { name: 'Acetaminophen', dose: '650 mg', route: 'PO', freq: 'q6h', times: [T(2), T(8), T(14), T(20)], indication: 'Pain / fever', hold: 'Max 4 g/day', ...etS('ace') }, { t: etDay(3) }),
+        med('et2-m2', { name: 'Amlodipine', dose: '5 mg', route: 'PO', freq: 'Daily', times: [T(8)], indication: 'Hypertension', ...etS('aml') }, { t: etDay(3) }),
+        med('et2-m3', { name: 'Bisoprolol', dose: '5 mg', route: 'PO', freq: 'Daily', times: [T(8)], indication: 'Hypertension / heart rate control', ...etS('bis') }, { t: etDay(3) }),
+        med('et2-m4', { name: 'Metformin', dose: '500 mg', route: 'PO', freq: 'BID — take with food', times: [T(8), T(17)], indication: 'Type 2 diabetes', ...etS('met') }, { t: etDay(3) }),
+        med('et2-m5', { name: 'ASA liquid (80 mg/5 mL)', dose: '80 mg (5 mL)', route: 'PO', freq: 'Daily', times: [T(8)], indication: 'Secondary ischemic stroke prevention', ...etS('asa') }, { t: etDay(3) }),
+        med('et2-m6', { name: 'Atorvastatin', dose: '40 mg', route: 'PO', freq: 'Daily at bedtime (HS)', times: [T(22)], indication: 'Secondary stroke prevention / CVD risk reduction', ...etS('ator') }, { t: etDay(3) }),
+        med('et2-n1', { name: 'Latanoprost 0.005% ophthalmic solution', dose: '1 drop', route: 'Both eyes (OU)', freq: 'Daily at bedtime (HS)', times: [T(22)], indication: 'Glaucoma', ...etS('lat') }, { t: T(6, 45), status: 'new' }),
+        med('et2-n2', { name: 'Cortisporin Otic solution', dose: '4 drops', route: 'Right ear (AD)', freq: 'TID × 7 days (stop in 7 days)', times: [T(8), T(14), T(20)], indication: 'Otitis externa', ...etS('cort') }, { t: T(6, 45), status: 'new' }),
+        med('et2-n3', { name: 'Flovent (fluticasone) 100 mcg/puff', dose: '2 puffs', route: 'Inhalation', freq: 'BID — rinse mouth with water after each use', times: [T(8), T(20)], indication: 'Asthma maintenance', ...etS('flov') }, { t: T(6, 45), status: 'new' }),
+        med('et2-n4', { name: 'Senokot syrup (1.7 mg/mL)', dose: '17.2 mg', route: 'PO', freq: 'BID — scheduled (opioid bowel management)', times: [T(8), T(17)], indication: 'Constipation prevention with opioid therapy', ...etS('sen') }, { t: T(6, 45), status: 'new' }),
+        med('et2-n5', { name: 'PEG 3350 (Restoralax)', dose: '17 g', route: 'PO', freq: 'Daily — dissolve in water', times: [T(8)], indication: 'Constipation prophylaxis', ...etS('peg') }, { t: T(6, 45), status: 'new' }),
+        med('et2-n6', { name: 'DimenhyDRINATE', dose: '50 mg', route: 'PR (suppository)', freq: 'q6h PRN', prn: true, prnReason: 'Nausea and/or vomiting', times: [], indication: 'Nausea (oral route deferred until swallowing is confirmed safe)', ...etS('dim') }, { t: T(6, 45), status: 'new' }),
+        med('et2-n7', { name: 'HYDROmorphone', dose: '0.5–1 mg', route: 'PO', freq: 'q6h PRN', prn: true, prnReason: 'Pain not relieved by acetaminophen', hold: 'Hold if RR < 12', holdRule: { rr: 12 }, times: [], highAlert: true, controlled: true, indication: 'Pain', ...etS('hyd') }, { t: T(6, 45), status: 'new' }),
+        ord('et2-n8', 'nursing', 'CONSULT: Diabetes educator to reassess for insulin initiation', { t: T(6, 45), status: 'new' }),
+      ],
+      mar: { 'et2-m1@120': { given: true, t: T(2), by: 'Night RN', init: 'NR', amount: '2 tabs' } },
+      glucose: [{ t: D2(7, 30), v: 11.4, by: 'Day RN' }, { t: D2(16, 30), v: 13.9, by: 'Evening RN' }, { t: Y(7, 30), v: 12.2, by: 'Day RN' }, { t: Y(11, 30), v: 14.8, by: 'Day RN' }, { t: Y(16, 30), v: 13.1, by: 'Evening RN' }, { t: Y(21), v: 15.0, by: 'Evening RN' }],
+      vitals: [V(Y(14), 36.8, 80, 18, 134, 84, 95, 'RA', 0, 'A', 6, '1', 'Day RN'), V(Y(20), 36.6, 76, 18, 136, 86, 96, 'RA', 0, 'A', 5, '1', 'Evening RN'), V(T(2), 36.7, 74, 16, 128, 80, 96, 'RA', 0, 'A', 4, 'S', 'Night RN'), V(T(6, 30), 36.7, 78, 18, 131, 89, 96, 'RA', 0, 'A', 6, '1', 'Night RN')],
+      monitor: { temp: 36.7, hr: 78, rhythm: 'Regular', rr: 18, sbp: 131, dbp: 89, spo2: 96, avpu: 'A', pain: 6, poss: '1', bg: 13.8, weight: 70,
+        note: 'Sitting up in bed, guarding her right arm. Points to her right shoulder and hip and holds up 6 fingers. Rubs her right ear. Abdomen soft, slightly distended, hypoactive bowel sounds; last BM 3 days ago.',
+        commNote: 'With yes/no questions she tells you the shoulder pain stops her sleeping, her ear hurts and she can’t hear well on the right, and she feels “full”.',
+        teachNote: 'With her weak right hand she can’t press the canister and breathe in at the same time; she manages with a spacer and your help.' },
+      io: [{ t: T(6), kind: 'in', cat: 'PO', ml: 600 }, { t: T(6), kind: 'out', cat: 'Urine', ml: 900 }],
+      lda: [],
+      notes: [{ id: 'et2-nt1', t: T(7, 45), by: 'Lara Jane Ottson RN', type: 'SBAR', body: { text: 'S: Rehab day 4 after a stroke on August 22. Alert and oriented ×3, stable, engaged in PT and OT. A medication reconciliation failure was found: Taylor (wife) disclosed glaucoma eye drops and a daily asthma inhaler not on the admission orders; both now reordered. B: Ophthalmology and pulmonology consulted. BG 11–15 mmol/L for 4 days; diabetes educator consulted. Moderate assist with transfers, dressing and bathing; walker and one assist. Swallow assessment pending; modified texture diet with supervision. A: BP 131/89, HR 78, RR 18, T 36.7, SpO₂ 96% RA. Blurred vision and halos; short of breath in PT; new right ear pain with reduced hearing — NP found mild otitis externa, drops ordered. Motion-related nausea in PT — dimenhydrinate PR PRN (oral route deferred until swallow confirmed). Pain 6/10 right shoulder and hip despite acetaminophen — hydromorphone 0.5–1 mg PO q6h PRN added. No BM × 3 days — Senokot syrup and PEG 3350 scheduled. R: Confirm the inhaler is restarted and used correctly, and the eye drops are dispensed. SLP assessment still outstanding — don’t advance the diet. Diabetes educator to review glucose; escalate if no improvement. Reassess pain after hydromorphone. Document BMs daily.' } }],
+      careplan: [
+        { id: 'et2-cp1', dx: 'Acute on chronic pain (right shoulder and hip) related to hemiparesis and arthritis', goal: 'Pain 3/10 or less, able to take part in PT', interventions: ['Scheduled acetaminophen', 'PRN hydromorphone with reassessment', 'Support the weak arm on a pillow'], status: 'Not met' },
+        { id: 'et2-cp2', dx: 'Constipation related to immobility and opioids', goal: 'Soft BM within 24–48 h', interventions: ['Senokot and PEG 3350', 'Fluids as allowed', 'Daily bowel record'], status: 'Not met' },
+      ],
+      nursingActions: ['aphasiaComm', 'positionUp', 'fallsPrecautions', 'stayWithPatient', 'oralCare', 'superviseMeal', 'reposition', 'walkerTeach'],
+    },
+  },
+  dyn: {
+    et2(p, t, S) {
+      const m = { ...p.monitor }, hyd = prnGiven(p, 'et2-n7'), dim = prnGiven(p, 'et2-n6');
+      if (S.fired.includes('et2-pain')) Object.assign(m, { pain: 6, hr: 84, rr: 18, note: 'Grimacing, holding her right shoulder; holds up 6 fingers. Acetaminophen was given at 08:00.' });
+      if (hyd.length && t >= hyd[0].t + 30) Object.assign(m, { pain: 3, hr: 76, rr: 16, poss: '1', note: 'More comfortable; holds up 3 fingers. Easily awake and following conversation.' });
+      if (S.fired.includes('et2-nausea') && !dim.length) Object.assign(m, { hr: 88, note: 'Pale and clammy, retching into an emesis basin after standing practice in physio.' });
+      if (dim.length && t >= dim[0].t + 20) Object.assign(m, { hr: 80, note: 'Nausea settling. ' + (hyd.length ? 'Drowsy but wakes easily to voice.' : 'Resting.'), poss: hyd.length ? '2' : m.poss });
+      return m;
+    },
+  },
+  events: [
+    { id: 'et2-orders', at: T(7, 46), pid: 'et2', title: 'New orders', text: 'Rm 413 Wendy Low, NP wrote seven new orders at 06:45; they are waiting for you to review and acknowledge', hint: 'Read each order on the Orders tab. Is the drug, dose, route and frequency clear and safe?' },
+    { id: 'et2-pain', at: T(8, 35), pid: 'et2', title: 'Pain', text: 'Rm 413 Elizabeth is grimacing and holding her right shoulder. She holds up 6 fingers', hint: 'Assess the pain, RR and sedation. Is she eligible for the PRN hydromorphone?' },
+    { id: 'et2-nausea', at: T(9, 10), pid: 'et2', title: 'Back from physio', text: 'Rm 413 Elizabeth is back from physiotherapy, pale and retching into an emesis basin', hint: 'Which antiemetic is ordered, and by which route? Keep her safe if she is drowsy.' },
+  ],
+  replies: {
+    et2: [
+      { key: 'et2-bg', when: (S, p, t, txt, to) => to === 'wlow' && /glucose|sugar|\bbg\b|insulin|diabet|hyperglyc|mmol/i.test(txt), by: 'wlow',
+        text: 'Thanks, that trend is too high. The diabetes educator is seeing her today and we’ll likely start insulin. Please start capillary blood glucose checks before meals and at bedtime.',
+        orders: t => [ord('et2-x1', 'nursing', 'Capillary blood glucose QID (before meals and at bedtime)', { ...tel(t, 'wlow'), task: 'bg' })] },
+      { key: 'et2-cde', when: (S, p, t, txt, to) => to === 'cde', by: 'cde', text: 'Thanks for the trend. I’ll see her this afternoon and talk with Wendy about starting insulin. Please make sure her glucose is checked before meals and at bedtime so I have the numbers.', orders: () => [] },
+      { key: 'et2-spacer', when: (S, p, t, txt, to) => to !== 'cde' && /spacer|aerochamber|inhaler|puffer|flovent|\bmdi\b/i.test(txt), by: 'wlow',
+        text: 'Good thinking — add a spacer for her Flovent and ask respiratory therapy to review her technique with her and Taylor.',
+        orders: t => [ord('et2-x2', 'nursing', 'Spacer (AeroChamber) with Flovent MDI; respiratory therapy to review inhaler technique', tel(t, 'wlow'))] },
+    ],
+  },
+  debrief: [
+    { pid: 'et2', label: 'All new orders reviewed and acknowledged', step: 'Recognize cues', why: 'An order is not part of the plan of care until a nurse has read and acknowledged it.', fn: p => ['et2-n1', 'et2-n2', 'et2-n3', 'et2-n4', 'et2-n5', 'et2-n6', 'et2-n7', 'et2-n8'].every(id => orderAcked(p, id)) },
+    { pid: 'et2', label: 'Abdomen and bowel function assessed', step: 'Recognize cues', why: 'No BM for 3 days, a new opioid and immobility: you need a baseline for the bowel regimen.', fn: p => systemsDone(p, 'gi') },
+    { pid: 'et2', label: 'Routine 08:00 medications given and documented', step: 'Take action', why: 'Acetaminophen, amlodipine, bisoprolol, metformin and liquid ASA were all due.', fn: p => ['et2-m1', 'et2-m2', 'et2-m3', 'et2-m4', 'et2-m5'].every(id => givenAt(p, id, T(8))) },
+    { pid: 'et2', label: 'First Cortisporin Otic dose given in the right ear', step: 'Take action', why: 'A new TID order starting today; the route is the right ear (AD).', fn: p => givenAt(p, 'et2-n2', T(8)) },
+    { pid: 'et2', label: 'Flovent given with teaching (rinse and spit, spacer)', step: 'Generate solutions', why: 'Her inhaler was missed for days. With right-hand weakness she needs a spacer, and rinsing prevents thrush.', fn: p => givenAt(p, 'et2-n3', T(8)) && eduMatch(p, /rinse|mouth|spit|spacer|aerochamber|inhal|puff|flovent/i).length > 0 },
+    { pid: 'et2', label: 'Bowel regimen started: Senokot syrup and PEG 3350', step: 'Take action', why: 'Scheduled with the new opioid; she has not had a BM in 3 days.', fn: p => givenAt(p, 'et2-n4', T(8)) && givenAt(p, 'et2-n5', T(8)) },
+    { pid: 'et2', label: 'RR and sedation (POSS) checked before the PRN hydromorphone', step: 'Analyze cues', why: 'The order says hold if RR < 12; sedation comes before respiratory depression.', ev: 'et2-pain', fn: p => prnGiven(p, 'et2-n7', T(8, 30)).some(d => d.preRR != null && d.prePoss) },
+    { pid: 'et2', label: 'Pain, RR and sedation reassessed within 60 minutes', step: 'Evaluate outcomes', why: 'The report asked for the response to hydromorphone to be documented.', ev: 'et2-pain', fn: p => prnReassessed(p, 'et2-n7', 60) },
+    { pid: 'et2', label: 'Nausea treated with dimenhydrinate PR', step: 'Take action', why: 'The oral route is deferred until her swallow is confirmed safe; the order is rectal.', ev: 'et2-nausea', fn: p => prnGiven(p, 'et2-n6', T(9, 10)).length > 0 },
+    { pid: 'et2', label: 'Falls precautions in place after the sedating medications', step: 'Generate solutions', why: 'Hydromorphone and dimenhydrinate both cause drowsiness in an older adult with hemiparesis.', fn: p => did(p, 'fallsPrecautions') },
+    { pid: 'et2', label: 'Glucose trend reported (NP or diabetes educator)', step: 'Take action', why: 'Four days of 11–15 mmol/L; the report asked for escalation if it didn’t improve.', fn: p => sbarMatch(p, /glucose|sugar|\bbg\b|insulin|diabet|hyperglyc|mmol/i) },
+    { pid: 'et2', label: 'Note documents pain, the PRN response and bowels', step: 'Evaluate outcomes', why: 'The next nurse needs to know what worked and when the next dose can be given.', fn: p => noteMatch(p, /hydromorph|dilaudid|pain/i) && noteMatch(p, /bowel|bm\b|stool|constip|senokot|peg|abdom/i) },
+  ],
+});
+
+/* ---------------- 4N-7: Elizabeth, part 3 — day 7: insulin, heparin and a flu shot (Package 3) ---------------- */
+defineScenario({
+  id: 'et3', n: 4.3, units: ['4N'], level: 'Advanced beginner', title: 'Elizabeth Thompson, part 3: rehab day 7, insulin, heparin and a flu shot', minutes: 50,
+  source: 'Loyalist BScN unfolding case: Elizabeth Thompson, Package 3 (transfer of accountability report, routine orders, influenza vaccine order, SC insulin order set, MAR)',
+  blurb: 'Day 7 of rehab. New orders start insulin, heparin and a flu shot. She is eating less than half her meals, losing weight, and on thickened fluids.',
+  skills: 'acknowledging an insulin order set, capillary glucose, scheduled and correction insulin with a double check, SC heparin, assessing calves before compression devices, influenza vaccine screening and consent, thickened fluids, daily weight and intake, escalating constipation',
+  unit: { name: '4 North — Medicine & Surgery', shiftStart: T(7), shiftEnd: T(15) },
+  prescribers: { wlow: ET_PRESC.wlow, cde: ET_PRESC.cde, diet: ET_PRESC.diet },
+  rooms: ET_ROOMS('et3'),
+  brief: {
+    situation: 'It’s 07:00 on 4 North. Elizabeth Thompson, 74, is on day 7 of rehab after a left MCA stroke. SLP has confirmed she is at risk of aspiration: soft diet, thickened fluids, all intake supervised. She is eating less than half her meals and has lost 2 kg. Her glucose is 10–16 mmol/L. She had mild calf discomfort in PT yesterday (no swelling or redness). After 5 days without a BM she passed a small, hard, painful stool last night. Wendy Low, NP wrote new orders at 06:00, including an insulin order set and an influenza vaccine.',
+    steps: [
+      'Read and acknowledge the new orders, including the <b>insulin order set</b> and the <b>influenza vaccine order</b>.',
+      'Check her capillary glucose before breakfast (<b>Vitals &amp; I&amp;O</b>) and work out the correction dose from the scale.',
+      'Give the 08:00 medications: scheduled lispro plus the correction dose, and the first heparin. Both are high-alert: get an independent double check.',
+      'Weigh her and record her intake. Check her tray: every fluid must be thickened, including the supplement shake. Supervise breakfast.',
+      'Assess both calves before you apply the IPC sleeves.',
+      'Screen her for the influenza vaccine and get her informed consent, using aphasia strategies, before you give it.',
+      'Tell the NP about the hard, painful BM, teach Taylor, and document.',
+    ],
+    finish: 'Work until about 09:30 shift time, then select <b>End shift and debrief</b>.',
+    tips: [
+      'Correction scale (standard): ' + ET_SCALE + '.',
+      'Scheduled mealtime lispro and the correction dose are two separate MAR lines; you can give them in one injection if the policy allows, but document each.',
+      'Lispro works within 15 minutes. Give it when the tray is in front of her, and watch how much she eats.',
+      'Supplement shakes are thin liquids. For a patient on thickened fluids, thicken them too.',
+      'Compression devices are not applied to a leg with a suspected DVT. Look at and compare both calves first.',
+      'Consent with aphasia: short yes/no questions, written key words, and check she can show you what she has agreed to.',
+    ],
+  },
+  takeaways: [
+    'Insulin is a high-alert drug: glucose first, the right scale column, an independent double check.',
+    'Assess before you apply: calves before compression, screening questions before a vaccine.',
+    'Aphasia does not mean incapacity. With the right supports she can give her own consent.',
+    'Thickened fluids means every fluid, including shakes and the water with medications.',
+    'Weight loss and poor intake need a daily weight, an accurate intake record and the dietitian.',
+  ],
+  patients: {
+    et3: {
+      id: 'et3', ...ET_ID, wt: 68,
+      dx: 'Rehabilitation day 7 after a left MCA ischemic stroke: right hemiparesis, moderate expressive aphasia, dysphagia with aspiration risk (SLP), poor oral intake and 2 kg weight loss; type 2 diabetes with hyperglycemia',
+      hx: ET_HX, fall: 'High',
+      admitted: 'Transferred to rehab 7 days ago from the Acute Stroke Unit', vsFreq: 360,
+      orders: [
+        ...etCare('et3', etDay(6), { diet: 'Soft diet with thickened fluids (consistency as per SLP). Supervise all oral intake (aspiration risk)' }),
+        med('et3-m1', { name: 'Acetaminophen', dose: '650 mg', route: 'PO', freq: 'q6h', times: [T(2), T(8), T(14), T(20)], indication: 'Pain / fever', hold: 'Max 4 g/day', ...etS('ace') }),
+        med('et3-m2', { name: 'Amlodipine', dose: '5 mg', route: 'PO', freq: 'Daily', times: [T(8)], indication: 'Hypertension', ...etS('aml') }),
+        med('et3-m3', { name: 'Bisoprolol', dose: '5 mg', route: 'PO', freq: 'Daily', times: [T(8)], indication: 'Hypertension / heart rate control', ...etS('bis') }),
+        med('et3-m4', { name: 'Metformin', dose: '500 mg', route: 'PO', freq: 'BID — take with food', times: [T(8), T(17)], indication: 'Type 2 diabetes', ...etS('met') }),
+        med('et3-m5', { name: 'Latanoprost 0.005% ophthalmic solution', dose: '1 drop', route: 'Both eyes (OU)', freq: 'Daily at bedtime (HS)', times: [T(22)], indication: 'Glaucoma', ...etS('lat') }),
+        med('et3-m6', { name: 'ASA liquid (80 mg/5 mL)', dose: '80 mg (5 mL)', route: 'PO', freq: 'Daily', times: [T(8)], indication: 'Secondary ischemic stroke prevention', ...etS('asa') }),
+        med('et3-m7', { name: 'Atorvastatin', dose: '40 mg', route: 'PO', freq: 'Daily at bedtime (HS)', times: [T(22)], indication: 'Secondary stroke prevention / CVD risk reduction', ...etS('ator') }),
+        med('et3-m8', { name: 'Cortisporin Otic solution', dose: '4 drops', route: 'Right ear (AD)', freq: 'TID × 7 days (day 4 of 7)', times: [T(8), T(14), T(20)], indication: 'Otitis externa', ...etS('cort') }),
+        med('et3-m9', { name: 'Flovent (fluticasone) 100 mcg/puff', dose: '2 puffs', route: 'Inhalation', freq: 'BID — rinse mouth with water after each use', times: [T(8), T(20)], indication: 'Asthma maintenance', ...etS('flov') }),
+        med('et3-m10', { name: 'Senokot syrup (1.7 mg/mL)', dose: '17.2 mg', route: 'PO', freq: 'BID — scheduled (opioid bowel management)', times: [T(8), T(17)], indication: 'Constipation prevention with opioid therapy', ...etS('sen') }),
+        med('et3-m11', { name: 'PEG 3350 (Restoralax)', dose: '17 g', route: 'PO', freq: 'Daily — dissolve in water', times: [T(8)], indication: 'Constipation prophylaxis', ...etS('peg') }),
+        med('et3-p1', { name: 'DimenhyDRINATE', dose: '50 mg', route: 'PR (suppository)', freq: 'q6h PRN', prn: true, prnReason: 'Nausea and/or vomiting', times: [], indication: 'Nausea', ...etS('dim') }),
+        med('et3-p2', { name: 'HYDROmorphone', dose: '0.5–1 mg', route: 'PO', freq: 'q6h PRN', prn: true, prnReason: 'Pain not relieved by acetaminophen', hold: 'Hold if RR < 12', holdRule: { rr: 12 }, times: [], highAlert: true, controlled: true, indication: 'Pain', ...etS('hyd') }),
+        med('et3-n1', { name: 'Heparin', dose: '5,000 units', route: 'SC', freq: 'q12h', times: [T(8), T(20)], indication: 'DVT prophylaxis (first dose 08:00)', highAlert: true, ...etS('hep') }, { t: T(6), status: 'new' }),
+        ord('et3-n2', 'nursing', 'Bilateral IPC devices both lower limbs (mechanical DVT prophylaxis)', { t: T(6), status: 'new' }),
+        ord('et3-n3', 'diet', 'Nutritional supplement shakes PO BID (with breakfast and dinner); document % of meals and shakes', { t: T(6), status: 'new' }),
+        ord('et3-n4', 'nursing', 'Daily weights', { t: T(6), status: 'new', task: 'weight' }),
+        ord('et3-n5', 'nursing', 'Strict recording of intake and output', { t: T(6), status: 'new' }),
+        med('et3-n6', { name: 'Influenza vaccine, high dose (Fluzone High-Dose Quadrivalent)', dose: '0.7 mL', route: 'IM (deltoid)', freq: 'Once now, with informed consent and no contraindications', times: [T(8)], indication: 'Influenza prevention (age 65 or older)', ...etS('flu') }, { t: T(6), status: 'new' }),
+        ord('et3-n7', 'nursing', 'Bedside blood glucose monitoring QID: before meals and at 22:00, and PRN. Discontinue all previous insulin orders; no change to non-insulin antihyperglycemics', { t: T(6), status: 'new', task: 'bg' }),
+        med('et3-n8', { name: 'Insulin glargine (Lantus) 100 units/mL', dose: '8 units', route: 'SC', freq: 'Daily at HS — check BG before', times: [T(22)], indication: 'Type 2 diabetes — basal', highAlert: true, needsBG: true, ...etS('glar') }, { t: T(6), status: 'new' }),
+        med('et3-n9', { name: 'Insulin lispro (Humalog) 100 units/mL', dose: '3 units', route: 'SC', freq: 'TID AC — check BG before', times: [T(8), T(12), T(17)], indication: 'Type 2 diabetes — mealtime (prandial)', hold: 'Hold if BG < 4.0 and follow the hypoglycemia protocol', holdRule: { bg: 4 }, highAlert: true, needsBG: true, ...etS('lis') }, { t: T(6), status: 'new' }),
+        med('et3-n10', { name: 'Insulin lispro (Humalog) correction scale', dose: 'Per scale (standard)', route: 'SC', freq: 'TID AC — with the mealtime dose', times: [T(8), T(12), T(17)], indication: 'Supplemental / correction insulin', scale: ET_SCALE, highAlert: true, needsBG: true, ...etS('lis') }, { t: T(6), status: 'new' }),
+      ],
+      mar: { 'et3-m1@120': { given: true, t: T(2), by: 'Night RN', init: 'NR', amount: '2 tabs' } },
+      prn: [
+        { id: 'et3-pd1', orderId: 'et3-p2', t: Y(23, 30), given: true, amount: '1 mg (1 tab)', reason: 'Right hip pain 6/10', prePain: 6, preRR: 18, prePoss: '1', by: 'Night RN', reassess: { t: T(0, 30), pain: 3, rr: 16, poss: 'S' } },
+        { id: 'et3-pd2', orderId: 'et3-p2', t: T(5, 30), given: true, amount: '1 mg (1 tab)', reason: 'Right shoulder pain 5/10', prePain: 5, preRR: 18, prePoss: '1', by: 'Night RN', reassess: { t: T(6, 30), pain: 2, rr: 18, poss: '1' } },
+      ],
+      glucose: [{ t: Y(7, 30), v: 11.6, by: 'Day RN' }, { t: Y(11, 30), v: 15.8, by: 'Day RN' }, { t: Y(16, 30), v: 10.4, by: 'Evening RN' }, { t: Y(21), v: 14.2, by: 'Evening RN' }],
+      weights: [{ t: T(6, 30) - 6 * 1440, kg: 70, by: 'Night RN' }, { t: Y(6, 30), kg: 68.4, by: 'Night RN' }],
+      vitals: [V(Y(14), 36.6, 82, 18, 134, 80, 97, 'RA', 0, 'A', 3, '1', 'Day RN'), V(Y(20), 36.8, 80, 18, 138, 84, 97, 'RA', 0, 'A', 4, '1', 'Evening RN'), V(T(6, 30), 36.5, 81, 20, 136, 82, 97, 'RA', 0, 'A', 2, '1', 'Night RN')],
+      monitor: { temp: 36.5, hr: 81, rhythm: 'Regular', rr: 20, sbp: 136, dbp: 82, spo2: 97, avpu: 'A', pain: 2, poss: '1', bg: 13.2, weight: 68,
+        note: 'Sitting up, tired. Says “no… hungry” when you mention breakfast. Clothes looser. Abdomen soft; small hard BM last night.',
+        commNote: 'With yes/no questions she tells you food “tastes wrong” and the thick drinks are hard to finish. She wants to go home.',
+        calfNote: 'Both calves soft and equal in size (34 cm each, 10 cm below the kneecap). No redness, warmth or swelling. She points to the right calf muscle as “sore” after PT.',
+        ipcNote: 'IPC sleeves on both calves, pump cycling. Skin under the sleeves intact.',
+        vaxNote: 'No allergies to vaccine components and no reaction to past flu shots; afebrile, no acute illness; no history of Guillain-Barré syndrome. Using yes/no questions and written key words she shows she understands the benefits and the common side effects (sore arm, mild fever). She nods yes and makes her mark with her left hand.',
+        mealNote: 'Ate about 40% of breakfast and half of the thickened shake, sitting upright with cues. Coughed once on a spoonful of oatmeal.',
+        oralNote: 'Small amount of food pocketed in the right cheek; mouth cleaned.' },
+      results: [],
+      io: [{ t: Y(19), kind: 'in', cat: 'PO', ml: 820 }, { t: T(6), kind: 'in', cat: 'PO', ml: 360 }, { t: T(6), kind: 'out', cat: 'Urine', ml: 950 }, { t: T(1), kind: 'out', cat: 'Stool', ml: 0 }],
+      lda: [],
+      notes: [{ id: 'et3-nt1', t: T(6, 55), by: 'JoAnne Stevens RN', type: 'SBAR', body: { text: 'S: Rehab day 7 after a stroke on August 22. A&O ×3 with moderate aphasia, stable, participating in PT and OT. New orders this morning need action at the start of the shift. B: Glaucoma, asthma, diabetes. Right otitis externa, Cortisporin day 4 of 7. Moderate assist for ADLs; walker and one assist. SLP confirmed aspiration risk — supervised soft diet with thickened fluids. Weight 68 kg, down about 2 kg. Nausea in PT improving with PR dimenhydrinate. A: BP 136/82, HR 81, RR 20, T 36.5, SpO₂ 97% RA. Mild calf discomfort in PT, no swelling or redness — NP started heparin 5,000 units SC q12h (first dose 08:00) and IPC devices. BG 10–16 despite poor intake; after the diabetes educator’s assessment, glargine at HS and lispro before meals with a sliding scale ordered, BG QID. PO intake under 50% with intermittent coughing; dietitian monitoring; NG feeds under consideration if no improvement. Hydromorphone 1 mg ×2 overnight with good effect. Small, very hard, painful BM last night after 5 days. R: First supplement shake with breakfast, document meal %, daily weight. Watch PO intake; involve the dietitian if under 50%. Aspiration precautions; supervise all PO intake. Flag with the team whether a suppository or enema should be considered. Cortisporin stops September 10.' } }],
+      careplan: [
+        { id: 'et3-cp1', dx: 'Imbalanced nutrition: less than body requirements related to dysphagia and poor appetite', goal: 'Eats at least 50% of meals and shakes; weight stable', interventions: ['Thickened shakes BID', 'Supervised meals', 'Daily weight', 'Dietitian'], status: 'Not met' },
+        { id: 'et3-cp2', dx: 'Risk for unstable blood glucose related to new insulin and variable intake', goal: 'BG 5–10 mmol/L with no hypoglycemia', interventions: ['BG QID', 'Insulin with the meal tray', 'Hypoglycemia protocol'], status: 'Not met' },
+      ],
+      nursingActions: ['aphasiaComm', 'positionUp', 'thickenFluids', 'superviseMeal', 'holdTray', 'oralCare', 'calfCheck', 'applyIPC', 'vaccineScreen', 'fallsPrecautions', 'feedingCheck'],
+    },
+  },
+  dyn: {
+    et3(p, t, S) {
+      const m = { ...p.monitor };
+      if (S.fired.includes('et3-tray') && !did(p, 'thickenFluids') && t >= T(8, 15)) Object.assign(m, { spo2: 94, rr: 22, note: 'Coughing after sips of the supplement shake; her voice sounds wet.', mealNote: 'Coughed repeatedly on the thin supplement shake; voice wet. About 20% of breakfast eaten.' });
+      return m;
+    },
+  },
+  events: [
+    { id: 'et3-tray', at: T(7, 55), pid: 'et3', title: 'Breakfast tray', text: 'Rm 413 Breakfast has arrived: oatmeal, scrambled eggs, thickened orange juice, and her first supplement shake (a regular, unthickened carton)', hint: 'Look at every item against her diet order. Then glucose, insulin and the 08:00 medications.' },
+    { id: 'et3-ipc', at: T(8, 30), pid: 'et3', title: 'IPC pump', text: 'Rm 413 Central supply has delivered the IPC pump and calf sleeves', hint: 'What should you check on her legs before applying compression?' },
+    { id: 'et3-taylor', at: T(9), pid: 'et3', title: 'Taylor visits', text: 'Rm 413 Taylor asks why Elizabeth keeps losing weight and whether she can bring in her favourite butter tarts', hint: 'Teach about textures, thickened fluids and the supplement; involve the dietitian.' },
+  ],
+  replies: {
+    et3: [
+      { key: 'et3-bowel', when: (S, p, t, txt, to) => to !== 'diet' && /bowel|\bbm\b|constip|stool|suppos|enema/i.test(txt), by: 'wlow',
+        text: 'Thanks for flagging it. Keep the Senokot and PEG 3350 going, encourage her thickened fluids and keep the bowel record. I’ll review her on rounds today; if she has no soft BM by tomorrow morning I’ll add a suppository.', orders: () => [] },
+      { key: 'et3-shake', when: (S, p, t, txt, to) => to === 'diet' || /shake|supplement|thicken|unthick|thin/i.test(txt), by: 'diet',
+        text: 'Thanks — every fluid must be thickened to the consistency SLP ordered, including the shake. Thicken it on the unit for now; I’ll switch her to a pre-thickened supplement and come by to talk with her and Taylor. Please keep recording the % of each meal and shake.', orders: () => [] },
+    ],
+  },
+  debrief: [
+    { pid: 'et3', label: 'New orders, including the insulin order set and vaccine order, acknowledged', step: 'Recognize cues', why: 'Insulin, heparin and a vaccine all started this morning.', fn: p => ['et3-n1', 'et3-n2', 'et3-n3', 'et3-n4', 'et3-n5', 'et3-n6', 'et3-n7', 'et3-n8', 'et3-n9', 'et3-n10'].every(id => orderAcked(p, id)) },
+    { pid: 'et3', label: 'Capillary glucose checked before breakfast', step: 'Recognize cues', why: 'Mealtime and correction insulin are based on the BG right before the meal.', fn: p => glucoseAfter(p, T(6, 45), T(8, 30)).length > 0 },
+    { pid: 'et3', label: 'Scheduled lispro 3 units given with an independent double check', step: 'Take action', why: 'Insulin is a high-alert medication.', fn: p => givenAt(p, 'et3-n9', T(8)) && !!marDose(p, 'et3-n9', T(8))?.dc },
+    { pid: 'et3', label: 'Correction lispro: 3 units for a BG of 13.2', step: 'Analyze cues', why: 'Standard column, 12.1–14.0 → 3 units, on top of the 3-unit mealtime dose.', fn: p => /\b3\b/.test(marDose(p, 'et3-n10', T(8))?.amount || '') },
+    { pid: 'et3', label: 'First heparin 5,000 units SC given at 08:00 with a double check', step: 'Take action', why: 'DVT prophylaxis after a stroke with reduced mobility; heparin is high-alert.', fn: p => givenAt(p, 'et3-n1', T(8)) && !!marDose(p, 'et3-n1', T(8))?.dc },
+    { pid: 'et3', label: 'Unthickened supplement shake not given thin', step: 'Recognize cues', why: 'SLP ordered thickened fluids. A regular shake is a thin liquid and an aspiration risk.', ev: 'et3-tray', fn: p => did(p, 'thickenFluids') || did(p, 'holdTray', T(7, 55)) },
+    { pid: 'et3', label: 'Breakfast supervised and intake recorded', step: 'Take action', why: 'Aspiration precautions, and the dietitian needs the meal percentage.', fn: p => did(p, 'superviseMeal') || p.io.some(i => i.student && i.kind === 'in') },
+    { pid: 'et3', label: 'Daily weight obtained', step: 'Evaluate outcomes', why: 'She has lost 2 kg in a week; a daily weight was ordered.', fn: p => p.weights.some(w => w.student) },
+    { pid: 'et3', label: 'Calves assessed before the IPC sleeves were applied', step: 'Analyze cues', why: 'Compression is not applied to a leg with a suspected DVT, and she reported calf discomfort.', ev: 'et3-ipc', fn: p => { const c = didAt(p, 'calfCheck'), i = didAt(p, 'applyIPC'); return c != null && i != null && c <= i; } },
+    { pid: 'et3', label: 'Vaccine screening and consent before the influenza vaccine', step: 'Generate solutions', why: 'The order applies only with informed consent and no contraindications; aphasia doesn’t remove her right to decide.', fn: p => { const s = didAt(p, 'vaccineScreen'), d = marDose(p, 'et3-n6', T(8)); return s != null && !!d?.given && s <= d.t; } },
+    { pid: 'et3', label: 'Hard, painful BM after 5 days reported to the NP', step: 'Take action', why: 'Opioids, immobility and low intake; the report asked you to flag it with the team.', fn: p => sbarMatch(p, /bowel|\bbm\b|constip|stool|suppos|enema|hard/i) },
+    { pid: 'et3', label: 'Taylor taught about textures, thickened fluids or the supplement', step: 'Generate solutions', why: 'Food from home must match her diet; Taylor can help her eat safely.', ev: 'et3-taylor', fn: p => eduMatch(p, /taylor|wife|spouse|texture|thick|shake|supplement|butter|food|dietit|nutri|weight/i).length > 0 || did(p, 'familyUpdate', T(9)) },
+    { pid: 'et3', label: 'Note documents intake, weight and insulin', step: 'Evaluate outcomes', why: 'Her nutrition and glucose are the problems the team is watching today.', fn: p => noteMatch(p, /intake|%|eat|weight|kg|shake/i) && noteMatch(p, /insulin|lispro|humalog|glucose|\bbg\b/i) },
+  ],
+});
+
+/* ---------------- 4N-8: Elizabeth, part 4 — day 12: NG tube feeds (Package 4) ---------------- */
+defineScenario({
+  id: 'et4', n: 4.4, units: ['4N'], level: 'Competent', title: 'Elizabeth Thompson, part 4: rehab day 12, a new NG feed', minutes: 50,
+  source: 'Loyalist BScN unfolding case: Elizabeth Thompson, Package 4 (transfer of accountability report, NG tube order set, MAR, intake and output records)',
+  blurb: 'An NG tube went in this morning and her feed is running. She is upset, her medications now go down the tube, and her SpO₂ is 94%.',
+  skills: 'NG tube placement checks, continuous enteral feeding, medications by NG with flushes, insulin with continuous feeds, pausing feeds for transfers, recognizing aspiration, therapeutic communication with aphasia, intake records',
+  unit: { name: '4 North — Medicine & Surgery', shiftStart: T(7), shiftEnd: T(15) },
+  prescribers: { wlow: ET_PRESC.wlow, cde: ET_PRESC.cde, diet: ET_PRESC.diet, slp: ET_PRESC.slp },
+  rooms: ET_ROOMS('et4'),
+  brief: {
+    situation: 'It’s 07:00 on 4 North. Elizabeth Thompson, 74, is on day 12 of rehab after a left MCA stroke. Her intake stayed under 50% and she has lost 4.5 kg (70 → 65.5 kg). This morning the NP inserted an NG tube; X-ray confirmed placement and Jevity 1.5 started at 30 mL/h. Her oral medications have been changed to the NG route. She now needs two people to transfer. She is tearful about not being able to eat. SpO₂ is 94% on room air.',
+    steps: [
+      'Read and acknowledge the <b>NG tube order set</b>. Check the hold parameters and flush orders.',
+      'Look at the tube: the external mark at the nare, the tape, the pump rate. Keep the head of the bed at 40–45°.',
+      'Respond to her distress with therapeutic communication and aphasia strategies.',
+      'Give the 08:00 medications by NG one at a time, with 30 mL water flushes before and after each. Check the BG and give insulin.',
+      'If the meal insulin doesn’t fit a continuous feed, clarify it with the NP or the diabetes educator.',
+      'Pause the feed for the transfer to the chair, then restart it safely.',
+      'Watch for signs of aspiration and act on them. Record the feed and flushes as intake, weigh her and document.',
+    ],
+    finish: 'Work until about 10:00 shift time, then select <b>End shift and debrief</b>.',
+    tips: [
+      'Before anything goes down an NG tube: check the external mark matches the documented length, and check placement as per policy (the X-ray confirmed the first position).',
+      'Give each medication separately; flush with 30 mL water before and after each one. Never mix medications with the feed.',
+      'Check the Do Not Crush list. Liquids are preferred; enteric-coated and extended-release tablets can’t be crushed.',
+      'Pause the feed when she is lying flatter than 30° for repositioning or transfers, then flush and restart.',
+      'Aspiration signs: coughing, a wet or gurgly voice, a rising RR, a falling SpO₂, crackles, fever. Stop the feed, sit her up, check her vital signs and call.',
+      'Correction scale (standard): ' + ET_SCALE + '.',
+    ],
+  },
+  takeaways: [
+    'Check the tube before you use it, every time, and after anything that could move it.',
+    'Head of bed 40–45° and pausing feeds when she is flat are the main ways to prevent aspiration.',
+    'When a feed changes, insulin often has to change too. “Before meals” does not fit a continuous feed: ask.',
+    'Stop the feed first when you suspect aspiration; then position, assess and escalate.',
+    'Losing the ability to eat is a loss. Communication and emotional support are part of tube-feeding care.',
+  ],
+  patients: {
+    et4: {
+      id: 'et4', ...ET_ID, wt: 65.5,
+      dx: 'Rehabilitation day 12 after a left MCA ischemic stroke: right hemiparesis, moderate expressive aphasia, dysphagia with aspiration risk; malnutrition risk (4.5 kg weight loss); NG tube inserted today for continuous enteral feeds',
+      hx: ET_HX, fall: 'High',
+      admitted: 'Transferred to rehab 12 days ago from the Acute Stroke Unit', vsFreq: 360,
+      orders: [
+        ...etCare('et4', etDay(11), { hob: 'Aspiration precautions. Head of bed 40–45° during feeding and for 30–60 minutes after', diet: 'NPO except SLP swallow therapy (PO for practice only); enteral feeds by NG', activity: 'Two-person assist for transfers; walker and assist with PT. Up in chair TID' }),
+        ord('et4-k1', 'nursing', 'Bilateral IPC devices both lower limbs (mechanical DVT prophylaxis)', { t: etDay(11) }),
+        med('et4-m1', { name: 'Acetaminophen (liquid)', dose: '650 mg', route: 'NG', freq: 'q6h', times: [T(2), T(8), T(14), T(20)], indication: 'Pain / fever', hold: 'Max 4 g/day', ...etS('aceLiq') }, { t: T(6), status: 'new' }),
+        med('et4-m2', { name: 'Amlodipine liquid suspension', dose: '5 mg', route: 'NG', freq: 'Daily', times: [T(8)], indication: 'Hypertension', ...etS('amlSus') }, { t: T(6), status: 'new' }),
+        med('et4-m3', { name: 'Bisoprolol', dose: '5 mg', route: 'NG', freq: 'Daily — crush, give separately', times: [T(8)], indication: 'Hypertension / heart rate control', ...etS('bis') }, { t: T(6), status: 'new' }),
+        med('et4-m4', { name: 'Metformin', dose: '500 mg', route: 'NG', freq: 'BID — crush, give separately', times: [T(8), T(17)], indication: 'Type 2 diabetes', ...etS('met') }, { t: T(6), status: 'new' }),
+        med('et4-m5', { name: 'ASA liquid (80 mg/5 mL)', dose: '80 mg (5 mL)', route: 'NG', freq: 'Daily', times: [T(8)], indication: 'Secondary ischemic stroke prevention', ...etS('asa') }, { t: T(6), status: 'new' }),
+        med('et4-m6', { name: 'Atorvastatin', dose: '40 mg', route: 'NG', freq: 'Daily at bedtime (HS) — crush', times: [T(22)], indication: 'Secondary stroke prevention / CVD risk reduction', ...etS('ator') }, { t: T(6), status: 'new' }),
+        med('et4-m7', { name: 'Senokot syrup (1.7 mg/mL)', dose: '17.2 mg', route: 'NG', freq: 'BID — scheduled (opioid bowel management)', times: [T(8), T(17)], indication: 'Constipation prevention with opioid therapy', ...etS('sen') }, { t: T(6), status: 'new' }),
+        med('et4-m8', { name: 'PEG 3350 (Restoralax)', dose: '17 g', route: 'NG', freq: 'Daily — dissolve in water', times: [T(8)], indication: 'Constipation prophylaxis', ...etS('peg') }, { t: T(6), status: 'new' }),
+        med('et4-m9', { name: 'HYDROmorphone (liquid)', dose: '0.5–1 mg', route: 'NG', freq: 'q6h PRN', prn: true, prnReason: 'Pain not relieved by acetaminophen', hold: 'Hold if RR < 12', holdRule: { rr: 12 }, times: [], highAlert: true, controlled: true, indication: 'Pain', ...etS('hydLiq') }, { t: T(6), status: 'new' }),
+        med('et4-k2', { name: 'Latanoprost 0.005% ophthalmic solution', dose: '1 drop', route: 'Both eyes (OU)', freq: 'Daily at bedtime (HS)', times: [T(22)], indication: 'Glaucoma', ...etS('lat') }),
+        med('et4-k3', { name: 'Flovent (fluticasone) 100 mcg/puff', dose: '2 puffs', route: 'Inhalation', freq: 'BID — rinse mouth with water after each use', times: [T(8), T(20)], indication: 'Asthma maintenance', ...etS('flov') }),
+        med('et4-k4', { name: 'Heparin', dose: '5,000 units', route: 'SC', freq: 'q12h', times: [T(8), T(20)], indication: 'DVT prophylaxis', highAlert: true, ...etS('hep') }),
+        med('et4-k5', { name: 'Insulin glargine (Lantus) 100 units/mL', dose: '8 units', route: 'SC', freq: 'Daily at HS — check BG before', times: [T(22)], indication: 'Type 2 diabetes — basal', highAlert: true, needsBG: true, ...etS('glar') }),
+        med('et4-k6', { name: 'Insulin lispro (Humalog) 100 units/mL', dose: '3 units', route: 'SC', freq: 'TID AC — check BG before', times: [T(8), T(12), T(17)], indication: 'Type 2 diabetes — mealtime (prandial)', hold: 'Hold if BG < 4.0 and follow the hypoglycemia protocol', holdRule: { bg: 4 }, highAlert: true, needsBG: true, ...etS('lis') }),
+        med('et4-k7', { name: 'Insulin lispro (Humalog) correction scale', dose: 'Per scale (standard)', route: 'SC', freq: 'TID AC — with the mealtime dose', times: [T(8), T(12), T(17)], indication: 'Supplemental / correction insulin', scale: ET_SCALE, highAlert: true, needsBG: true, ...etS('lis') }),
+        med('et4-k8', { name: 'DimenhyDRINATE', dose: '50 mg', route: 'PR (suppository)', freq: 'q6h PRN', prn: true, prnReason: 'Nausea and/or vomiting', times: [], indication: 'Nausea', ...etS('dim') }),
+        ord('et4-n1', 'nursing', 'Check the Do Not Crush list before giving medications. Flush NG with 30 mL sterile water before and after each medication', { t: T(6), status: 'new' }),
+        ord('et4-n2', 'nursing', 'Enteral feed: Jevity 1.5 Cal by NG, continuous, start at 30 mL/h; increase by 10 mL/h every 4 h as tolerated to a goal of 65 mL/h. Hold for gastric residual > 250–500 mL, vomiting or signs of intolerance, abdominal distension, procedures or imaging', { t: T(6), status: 'new' }),
+        ord('et4-n3', 'nursing', 'Flush NG with 30 mL sterile water q4h, before and after medications, and before and after any feed interruption', { t: T(6), status: 'new' }),
+        ord('et4-n4', 'nursing', 'Head of bed 40–45° during feeding and for 30–60 min after. Pause feeds during repositioning and transfers', { t: T(6), status: 'new' }),
+        ord('et4-n5', 'nursing', 'Strict intake and output q12h. Daily weight each morning at the same time', { t: T(6), status: 'new', task: 'weight' }),
+        ord('et4-n6', 'nursing', 'Glucose monitoring QID (before meals and at bedtime)', { t: T(6), status: 'new', task: 'bg' }),
+        ord('et4-n7', 'nursing', 'PRN NG occlusion: pancrelipase (Cotazym) 8 capsules + ½ sodium bicarbonate tablet, crushed, mixed in 20 mL warm water; instill via NG', { t: T(6), status: 'new' }),
+        ord('et4-n8', 'nursing', 'Consults: dietitian (tolerance, caloric needs, feeding schedule); SLP (continue swallow therapy, PO for practice only); diabetes educator (insulin and BG with continuous feeds)', { t: T(6), status: 'new' }),
+      ],
+      mar: { 'et4-m1@120': { given: true, t: T(2), by: 'Night RN', init: 'NR', amount: '20 mL (650 mg) PO' } },
+      prn: [{ id: 'et4-pd1', orderId: 'et4-m9', t: T(1), given: true, amount: '1 mg (1 tab) PO', reason: 'Right hip pain 5/10', prePain: 5, preRR: 18, prePoss: '1', by: 'Night RN', reassess: { t: T(2), pain: 2, rr: 16, poss: 'S' } }],
+      glucose: [{ t: Y(7, 30), v: 9.4, by: 'Day RN' }, { t: Y(11, 30), v: 11.8, by: 'Day RN' }, { t: Y(16, 30), v: 10.6, by: 'Evening RN' }, { t: Y(22), v: 14.6, by: 'Evening RN' }],
+      weights: [{ t: T(6, 30) - 11 * 1440, kg: 70, by: 'Night RN' }, { t: Y(6, 30) - 2880, kg: 67.2, by: 'Night RN' }, { t: Y(6, 30) - 1440, kg: 66.4, by: 'Night RN' }, { t: Y(6, 30), kg: 66.0, by: 'Night RN' }],
+      vitals: [V(Y(14), 36.6, 84, 20, 130, 84, 95, 'RA', 0, 'A', 2, '1', 'Day RN'), V(Y(20), 36.5, 82, 20, 134, 86, 95, 'RA', 0, 'A', 3, '1', 'Evening RN'), V(T(6, 40), 36.4, 86, 21, 132, 87, 94, 'RA', 0, 'A', 2, '1', 'Night RN')],
+      monitor: { temp: 36.4, hr: 86, rhythm: 'Regular', rr: 21, sbp: 132, dbp: 87, spo2: 94, avpu: 'A', pain: 2, poss: '1', bg: 10.8, weight: 65.5,
+        note: 'Head of bed at about 30°. NG taped to the right nare; Jevity 1.5 running at 30 mL/h. Tearful; looks away when you mention breakfast trays going by. Chest: a few fine crackles at the right base that clear with a cough.',
+        commNote: 'One question at a time with yes/no answers: she understands why the tube is there, it is uncomfortable, and she is afraid she will “never… eat… again”.',
+        supportNote: 'You sit with her and Taylor’s photo; she nods when you explain the tube is to keep her strong while SLP keeps working on her swallow. She points to the social worker’s card.',
+        tubeNote: 'NG tube at the 60 cm mark at the right nare, as documented; tape loose where she pulled it — re-secured. Aspirate pH 4. Flushed with 30 mL water easily.',
+        grvNote: 'Residual 15 mL of formula, returned to the stomach.',
+        transferNote: 'Two-person transfer with a gait belt to the chair; tolerated well. Sitting upright in the chair.' },
+      results: [],
+      reports: [{ t: T(6, 15), title: 'Abdominal X-ray (NG tube placement)', text: 'The tip of the nasogastric tube is in the stomach, below the left hemidiaphragm. Suitable for use.' }],
+      io: [{ t: T(6), kind: 'out', cat: 'Urine', ml: 650 }, { t: T(6, 30), kind: 'in', cat: 'PO', ml: 60 }, { t: T(6, 30), kind: 'in', cat: 'Tube feed', ml: 30 }],
+      lda: [{ id: 'et4-l1', type: 'Nasogastric tube (feeding)', site: 'Right nare', size: '12 Fr, 60 cm mark at the nare', inserted: T(6), last: { t: T(6, 30), by: 'Wendy Low, NP', text: 'Placement confirmed by X-ray. Jevity 1.5 started at 30 mL/h.' } }],
+      notes: [{ id: 'et4-nt1', t: T(6, 50), by: 'Tim Jones RN', type: 'SBAR', body: { text: 'S: Rehab day 12 after a stroke on August 22. A&O ×3 with moderate aphasia, cooperative, but emotionally distressed after NG insertion this morning. B: Glaucoma, asthma, diabetes. PO intake under 50% despite a supervised soft diet and BID shakes; weight 70 → 65.5 kg. After dietitian and SLP assessment the NP inserted an NG tube this morning; placement confirmed by X-ray; continuous Jevity 1.5 at 30 mL/h. Otitis externa resolved, Cortisporin completed. Moderate assist for ADLs; now two-person assist for transfers. Expressed sadness and anxiety about not being able to eat. A: BP 132/87, HR 86, RR 21, T 36.4, SpO₂ 94% RA. BG AC 9–12, HS 11–15 — diabetes educator consulted about insulin with continuous feeds. Pain controlled on scheduled acetaminophen; one hydromorphone 1 mg overnight. Soft, large BM yesterday. IPC devices in place. R: Watch her SpO₂ closely given aspiration risk and new feeds. Watch for intolerance: residuals, distension, diarrhea, aspiration. All suitable oral meds changed to NG — check the Do Not Crush list. Monitor bowel function.' } }],
+      careplan: [
+        { id: 'et4-cp1', dx: 'Risk for aspiration related to dysphagia and enteral feeding', goal: 'No signs of aspiration; SpO₂ above 92%', interventions: ['HOB 40–45°', 'Tube checks before use', 'Pause feeds when flat', 'Monitor residuals'], status: 'Progressing' },
+        { id: 'et4-cp2', dx: 'Anxiety and grief related to loss of the ability to eat', goal: 'Expresses feelings; takes part in care decisions', interventions: ['Therapeutic communication', 'Aphasia strategies', 'Social work'], status: 'Not met' },
+      ],
+      nursingActions: ['checkTube', 'gastricResidual', 'headUp', 'positionUp', 'holdFeed', 'resumeFeed', 'therapeuticComm', 'aphasiaComm', 'gaitBelt', 'stopOral', 'oralCare', 'spiritualCare', 'fallsPrecautions'],
+    },
+  },
+  dyn: {
+    et4(p, t, S) {
+      const m = { ...p.monitor }, talked = did(p, 'therapeuticComm') || did(p, 'aphasiaComm'), o2 = p.o2.device !== 'RA' ? p.o2.flow : 0;
+      if (S.fired.includes('et4-distress') && !talked) m.note = 'Tearful; picking at the tape on her NG tube with her left hand and shaking her head.';
+      if (talked) m.note = 'Calmer. NG taped to the right nare; Jevity 1.5 running. Holding Taylor’s photo.';
+      if (S.fired.includes('et4-transfer') && !did(p, 'holdFeed', T(8, 40), T(9, 15))) m.transferNote = 'She was lowered flat to pivot with the feed still running and coughed during the transfer. Now in the chair.';
+      if (S.fired.includes('et4-cough')) {
+        const stopped = did(p, 'holdFeed', T(9, 20)), up = did(p, 'positionUp', T(9, 20)) || did(p, 'headUp', T(9, 20));
+        Object.assign(m, { temp: 37.4, hr: 102, rr: 26, spo2: 89, note: 'Coughing, wet gurgly voice; coarse crackles at the right base. Feed still running.', grvNote: 'Residual 140 mL of formula.' });
+        if (stopped) Object.assign(m, { hr: 96, rr: 24, spo2: 90, note: 'Feed stopped. Still coughing; crackles at the right base.' });
+        if (stopped && up) Object.assign(m, { hr: 92, rr: 22, spo2: 92, note: 'Feed stopped and sitting upright. Cough easing; crackles at the right base.' });
+        if (o2 >= 1) Object.assign(m, { spo2: Math.min(96, m.spo2 + 4), rr: Math.max(20, m.rr - 2) });
+      }
+      return m;
+    },
+  },
+  events: [
+    { id: 'et4-distress', at: T(7, 40), pid: 'et4', title: 'Distressed', text: 'Rm 413 Elizabeth is crying and picking at the tape on her NG tube, shaking her head', hint: 'Respond to her feelings first. Then check the tube before it is used again.' },
+    { id: 'et4-transfer', at: T(8, 45), pid: 'et4', title: 'Transfer to chair', text: 'Rm 413 The physiotherapist is here to help you transfer Elizabeth to the chair with two people', hint: 'What does the order say to do with the feed during transfers?' },
+    { id: 'et4-cough', at: T(9, 20), pid: 'et4', title: 'Coughing', text: 'Rm 413 Elizabeth is coughing hard and her voice sounds wet and gurgly', hint: 'Stop the feed, sit her up, take her vital signs and call.' },
+  ],
+  replies: {
+    et4: [
+      { key: 'et4-asp', when: (S, p, t, txt, to) => to === 'wlow' && S.fired.includes('et4-cough') && /cough|aspir|\bspo|sat|oxygen|crackl|wet|gurgl|resp|breath/i.test(txt), by: 'wlow',
+        text: 'Keep the feed off and her head up. Give oxygen by nasal prongs to keep her SpO₂ above 92%. I’m ordering a portable chest X-ray and coming to see her now.',
+        orders: t => [ord('et4-x1', 'nursing', 'HOLD Jevity 1.5 until reviewed by the NP; flush NG with 30 mL water q4h', tel(t, 'wlow')), ord('et4-x2', 'nursing', 'Oxygen by nasal prongs 1–4 L/min to keep SpO₂ > 92%', tel(t, 'wlow')), ord('et4-x3', 'imaging', 'Portable chest X-ray now', tel(t, 'wlow'))] },
+      { key: 'et4-ins', when: (S, p, t, txt, to) => to !== 'diet' && to !== 'slp' && /insulin|lispro|humalog|\bac\b|before meals|correction|sliding scale/i.test(txt), by: 'wlow',
+        text: 'Good question — “before meals” doesn’t fit a continuous feed. For now give the 08:00 dose and the correction as written while the feed is running, and hold the lispro if the feed is stopped. The diabetes educator is rewriting her insulin for continuous feeds this morning.', orders: () => [] },
+      { key: 'et4-sw', when: (S, p, t, txt, to) => to === 'wlow' && /sad|anx|tear|cry|upset|distress|pull|grief|social/i.test(txt), by: 'wlow',
+        text: 'Thank you for spending time with her. I’ve asked social work to see her and Taylor today, and SLP will keep working on her swallow so she can practise eating.',
+        orders: t => [ord('et4-x4', 'nursing', 'Social work consult: adjustment to tube feeding', tel(t, 'wlow'))] },
+    ],
+  },
+  debrief: [
+    { pid: 'et4', label: 'NG tube order set reviewed and acknowledged', step: 'Recognize cues', why: 'Her medication routes, feed, flushes and hold parameters all changed this morning.', fn: p => ['et4-m1', 'et4-m2', 'et4-m3', 'et4-m4', 'et4-m5', 'et4-m6', 'et4-m7', 'et4-m8', 'et4-m9', 'et4-n1', 'et4-n2', 'et4-n3', 'et4-n4', 'et4-n5', 'et4-n6', 'et4-n7', 'et4-n8'].every(id => orderAcked(p, id)) },
+    { pid: 'et4', label: 'Distress met with therapeutic communication', step: 'Generate solutions', why: 'She is grieving the loss of eating; with aphasia she needs time and simple questions to say so.', ev: 'et4-distress', fn: p => did(p, 'therapeuticComm') || did(p, 'aphasiaComm') },
+    { pid: 'et4', label: 'Tube checked after she pulled at it and before medications', step: 'Analyze cues', why: 'Pulling on the tape can move the tube; anything given through a displaced tube can go into the lungs.', fn: p => { const f = etFirstGiven(p); return (p.actions || []).some(a => a.key === 'checkTube' && a.t >= T(7, 40) && a.t <= f); } },
+    { pid: 'et4', label: 'Head of bed at 40–45°', step: 'Prioritize hypotheses', why: 'The order and the best protection against aspiration with continuous feeds.', fn: p => did(p, 'headUp') || did(p, 'positionUp') },
+    { pid: 'et4', label: '08:00 medications given by NG and documented', step: 'Take action', why: 'Acetaminophen, amlodipine, bisoprolol, metformin, ASA, Senokot and PEG 3350, each separately with flushes.', fn: p => ['et4-m1', 'et4-m2', 'et4-m3', 'et4-m4', 'et4-m5', 'et4-m7', 'et4-m8'].every(id => givenAt(p, id, T(8))) },
+    { pid: 'et4', label: 'BG checked; correction lispro 2 units for 10.8', step: 'Analyze cues', why: 'Standard column, 10.1–12.0 → 2 units.', fn: p => glucoseAfter(p, T(6, 45), T(8, 30)).length > 0 && /\b2\b/.test(marDose(p, 'et4-k7', T(8))?.amount || '') },
+    { pid: 'et4', label: 'Mealtime insulin with a continuous feed clarified', step: 'Analyze cues', why: 'She no longer eats meals; mealtime insulin given without food, or after a feed stops, can cause hypoglycemia.', fn: p => sbarMatch(p, /insulin|lispro|humalog|\bac\b|before meals|meal|correction|sliding|scale/i) },
+    { pid: 'et4', label: 'Heparin 5,000 units SC given at 08:00', step: 'Take action', why: 'DVT prophylaxis continues; she is less mobile than before.', fn: p => givenAt(p, 'et4-k4', T(8)) },
+    { pid: 'et4', label: 'Feed paused for the transfer and restarted afterwards', step: 'Take action', why: 'The order says pause feeds during transfers and repositioning; then flush and restart.', ev: 'et4-transfer', fn: p => { const h = (p.actions || []).find(a => a.key === 'holdFeed' && a.t >= T(8, 40) && a.t <= T(9, 15)); return !!h && did(p, 'resumeFeed', h.t); } },
+    { pid: 'et4', label: 'Feed stopped and sat upright when aspiration was suspected', step: 'Take action', why: 'Coughing, a wet voice and falling SpO₂ during a feed: stop the source first.', ev: 'et4-cough', fn: p => did(p, 'holdFeed', T(9, 20)) && (did(p, 'positionUp', T(9, 20)) || did(p, 'headUp', T(9, 20))) },
+    { pid: 'et4', label: 'Vital signs rechecked and the NP called with SBAR', step: 'Take action', why: 'SpO₂ 89%, RR 26 and new crackles need a prescriber now.', ev: 'et4-cough', fn: p => vitalsBetween(p, T(9, 20)).length > 0 && sbarMatch(p, /cough|aspir|\bspo|sat|oxygen|crackl|wet|gurgl|resp|breath|feed/i, T(9, 20)) },
+    { pid: 'et4', label: 'Tube feed and flushes recorded as intake', step: 'Evaluate outcomes', why: 'Strict intake and output q12h; the dietitian uses it to adjust the feed.', fn: p => p.io.some(i => i.student && i.kind === 'in' && i.cat === 'Tube feed') },
+    { pid: 'et4', label: 'Daily weight obtained', step: 'Evaluate outcomes', why: 'She has lost 4.5 kg; daily weights show whether the feed is working.', fn: p => p.weights.some(w => w.student) },
+  ],
+});
 
 /* =====================================================================
    4 EAST — BScN Year 2 (Medicine, Cardiology & Family Birthing)
@@ -4238,7 +4828,7 @@ function viewUnit() {
 }
 
 function bestOf(id) { try { return (JSON.parse(localStorage.getItem(KEY + '-progress') || '{}'))[id] || null; } catch (e) { return null; } }
-const CARD = {"n1": ["Morning care: day 4 of pneumonia", "Sidney was admitted four days ago with pneumonia. Night shift reports a restless night, and he refused breakfast and his morning care."], "n2": ["Morning care: three weeks after a stroke", "Sidney had a stroke three weeks ago and is waiting for a rehab bed. He is learning to use a walker, and his wife is coming in this morning."], "n3": ["Back from recovery: open appendectomy", "Simon has just arrived from the recovery room after an open appendectomy for a perforated appendix. His wife is on her way up."], "n4": ["The 08:00 medication pass", "Two patients with pneumonia are going home today. Their 08:00 medications are due in about 20 minutes."], "e1": ["Morning rounds: five days after a stroke", "Sidney was admitted five days ago with a stroke and has had type 2 diabetes for 20 years. It is 08:25, his family is visiting and physiotherapy is at 10:00."], "e2": ["Cardiac admission from emergency", "Sidney is arriving from emergency with unstable angina. She needs a full admission to the unit."], "e3": ["Postpartum day 1: caesarean birth", "Michelle is a first-time mother, 24 hours after an elective caesarean birth. Her son spent the night in the nursery."], "s1": ["Acute stroke: admission from emergency", "Sidney woke up with a right MCA stroke and was not eligible for tPA. After 12 hours in emergency, he is arriving on the unit."], "s2": ["Admission: anemia after a GI bleed", "Sidney had an upper GI bleed last week and came to emergency today pale, hypotensive and short of breath. He is admitted to your monitored bed."], "s3": ["Heart failure: day 2 of admission", "Sidney was admitted yesterday with a heart failure exacerbation. You have just finished 16:30 rounds, and her daughter is on her way."], "s4": ["Two days after an anterior MI", "Joe was admitted two days ago with an anterior MI and is newly diagnosed with type 2 diabetes. It is late morning."], "s5": ["Transfer from emergency: found on the floor in a heat wave", "Otto was found on his kitchen floor this morning in a very hot house. Emergency has treated him, and he is coming to you with repeat bloodwork pending."], "s6": ["Afternoon rounds: admitted after a fall", "Sidney fell down her stairs last night and came to the floor this morning, dehydrated and bruised. It is almost 16:00, and her daughter is at the bedside."], "s7": ["Paediatrics: post-op day 2", "Jordan, 6, had surgery for a ruptured appendix two evenings ago. She is NPO with an NG tube to suction, and her father is at the bedside."], "w1": ["Afternoon on the mental health unit", "John was admitted three days ago with a manic episode of bipolar I disorder. It is just before 14:00 on the inpatient mental health unit."], "w2": ["Interprofessional morning: transitional care", "Two older adults are waiting for long-term care beds. You lead a small team with a PSW, and the 08:00 medications are coming up."], "p1": ["Morning care: two weeks after a stroke", "Sidney had a stroke two weeks ago and needs help with all his care. Night shift reports a restless night, and he refused breakfast and personal care."], "p2": ["COPD: the day before discharge", "Samuel is on day 5 after a COPD exacerbation and goes home tomorrow if he stays stable. His wife is at the bedside."], "q1": ["Post-op orientation: three patients and an 08:00 med pass", "You have three post-operative patients this morning. The morning labs are back and the 08:00 medications are due."], "q2": ["Upper GI bleed: the morning after admission", "Philip came to emergency overnight with epigastric pain and vomiting blood. He is booked for an endoscopy at 13:00."], "q3": ["Two patients on the acute care for elders beds", "Mrs. Appleby is two weeks after a stroke and waiting for a convalescent bed. Mr. Dufresne has Parkinson’s disease and was admitted after a fall at home."], "q4": ["Transfer back from ICU", "Mrs. Fox came back from ICU overnight after treatment for acute heart failure. Discharge is planned in 48 hours, and her morning medications are due."], "q5": ["Palliative care: Bert this morning", "Bert has end-stage dementia and metastatic lung cancer, and has declined sharply over two weeks. His family is at the bedside."], "q6": ["Laryngectomy: post-op day 3", "Tomas had a total laryngectomy three days ago. He breathes through a stoma, is fed by PEG tube, and communicates with paper, a whiteboard and gestures."]};
+const CARD = {"n1": ["Morning care: day 4 of pneumonia", "Sidney was admitted four days ago with pneumonia. Night shift reports a restless night, and he refused breakfast and his morning care."], "n2": ["Morning care: three weeks after a stroke", "Sidney had a stroke three weeks ago and is waiting for a rehab bed. He is learning to use a walker, and his wife is coming in this morning."], "n3": ["Back from recovery: open appendectomy", "Simon has just arrived from the recovery room after an open appendectomy for a perforated appendix. His wife is on her way up."], "n4": ["The 08:00 medication pass", "Two patients with pneumonia are going home today. Their 08:00 medications are due in about 20 minutes."], "et1": ["Elizabeth, part 1: rehab admission after a stroke", "Elizabeth arrived from the Acute Stroke Unit early this morning to start rehabilitation. She has right-sided weakness, expressive aphasia and a cough on thin liquids, and her swallow assessment is still pending."], "et2": ["Elizabeth, part 2: rehab day 4 and seven new orders", "Elizabeth is on day 4 of rehabilitation. New orders were written this morning, her pain is not controlled and she has not had a bowel movement in three days."], "et3": ["Elizabeth, part 3: rehab day 7, insulin and a flu shot", "Elizabeth’s blood sugars are high and she is eating less than half her meals. This morning’s orders start insulin, heparin and an influenza vaccine."], "et4": ["Elizabeth, part 4: rehab day 12, a new NG feed", "Elizabeth had an NG tube inserted this morning and her feed is running. She is upset about not eating, and her medications now go down the tube."], "e1": ["Morning rounds: five days after a stroke", "Sidney was admitted five days ago with a stroke and has had type 2 diabetes for 20 years. It is 08:25, his family is visiting and physiotherapy is at 10:00."], "e2": ["Cardiac admission from emergency", "Sidney is arriving from emergency with unstable angina. She needs a full admission to the unit."], "e3": ["Postpartum day 1: caesarean birth", "Michelle is a first-time mother, 24 hours after an elective caesarean birth. Her son spent the night in the nursery."], "s1": ["Acute stroke: admission from emergency", "Sidney woke up with a right MCA stroke and was not eligible for tPA. After 12 hours in emergency, he is arriving on the unit."], "s2": ["Admission: anemia after a GI bleed", "Sidney had an upper GI bleed last week and came to emergency today pale, hypotensive and short of breath. He is admitted to your monitored bed."], "s3": ["Heart failure: day 2 of admission", "Sidney was admitted yesterday with a heart failure exacerbation. You have just finished 16:30 rounds, and her daughter is on her way."], "s4": ["Two days after an anterior MI", "Joe was admitted two days ago with an anterior MI and is newly diagnosed with type 2 diabetes. It is late morning."], "s5": ["Transfer from emergency: found on the floor in a heat wave", "Otto was found on his kitchen floor this morning in a very hot house. Emergency has treated him, and he is coming to you with repeat bloodwork pending."], "s6": ["Afternoon rounds: admitted after a fall", "Sidney fell down her stairs last night and came to the floor this morning, dehydrated and bruised. It is almost 16:00, and her daughter is at the bedside."], "s7": ["Paediatrics: post-op day 2", "Jordan, 6, had surgery for a ruptured appendix two evenings ago. She is NPO with an NG tube to suction, and her father is at the bedside."], "w1": ["Afternoon on the mental health unit", "John was admitted three days ago with a manic episode of bipolar I disorder. It is just before 14:00 on the inpatient mental health unit."], "w2": ["Interprofessional morning: transitional care", "Two older adults are waiting for long-term care beds. You lead a small team with a PSW, and the 08:00 medications are coming up."], "p1": ["Morning care: two weeks after a stroke", "Sidney had a stroke two weeks ago and needs help with all his care. Night shift reports a restless night, and he refused breakfast and personal care."], "p2": ["COPD: the day before discharge", "Samuel is on day 5 after a COPD exacerbation and goes home tomorrow if he stays stable. His wife is at the bedside."], "q1": ["Post-op orientation: three patients and an 08:00 med pass", "You have three post-operative patients this morning. The morning labs are back and the 08:00 medications are due."], "q2": ["Upper GI bleed: the morning after admission", "Philip came to emergency overnight with epigastric pain and vomiting blood. He is booked for an endoscopy at 13:00."], "q3": ["Two patients on the acute care for elders beds", "Mrs. Appleby is two weeks after a stroke and waiting for a convalescent bed. Mr. Dufresne has Parkinson’s disease and was admitted after a fall at home."], "q4": ["Transfer back from ICU", "Mrs. Fox came back from ICU overnight after treatment for acute heart failure. Discharge is planned in 48 hours, and her morning medications are due."], "q5": ["Palliative care: Bert this morning", "Bert has end-stage dementia and metastatic lung cancer, and has declined sharply over two weeks. His family is at the bedside."], "q6": ["Laryngectomy: post-op day 3", "Tomas had a total laryngectomy three days ago. He breathes through a stoma, is fed by PEG tube, and communicates with paper, a whiteboard and gestures."]};
 const cardOf = sc => CARD[sc.sharedFrom || sc.id] || [sc.title, sc.blurb];
 const openTitle = sc => cardOf(sc)[0];
 function scCard(sc) {
