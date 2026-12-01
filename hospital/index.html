@@ -7,44 +7,44 @@
 <style>
 html, body, #canvas { margin: 0; padding: 0; border: 0; }
 body {
-	background: #353C47; color: #F2F2F1; overflow: hidden; touch-action: none;
+	background: #1E3A5F; color: #F3F5F8; overflow: hidden; touch-action: none;
 	font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
 }
 #canvas { display: block; }
 #canvas:focus { outline: none; }
 #boot {
 	position: absolute; inset: 0; display: flex; flex-direction: column;
-	align-items: center; justify-content: center; gap: 1.25rem; background: #353C47;
+	align-items: center; justify-content: center; gap: 1.25rem; background: #1E3A5F;
 	text-align: center; padding: 1rem; box-sizing: border-box;
 }
 #mark {
-	width: 72px; height: 72px; border: 3px solid #F2F2F1; border-radius: 10px;
+	width: 72px; height: 72px; border: 3px solid #F3F5F8; border-radius: 10px;
 	display: flex; align-items: center; justify-content: center;
 	font-size: 46px; font-weight: 700; color: #FDFDFC;
 }
 #name { font-size: 1.5rem; font-weight: 600; }
-#bar { width: min(420px, 80vw); height: 10px; background: #26292E; border-radius: 5px; overflow: hidden; }
-#fill { width: 2%; height: 100%; background: #C2623B; transition: width 0.2s; }
-#msg { font-size: 1rem; color: #D8D9D6; min-height: 1.4em; max-width: 34rem; line-height: 1.4; }
+#bar { width: min(420px, 80vw); height: 10px; background: #1F2933; border-radius: 5px; overflow: hidden; }
+#fill { width: 2%; height: 100%; background: #B3261E; transition: width 0.2s; }
+#msg { font-size: 1rem; color: #D5DCE4; min-height: 1.4em; max-width: 34rem; line-height: 1.4; }
 #msg.err { color: #FDFDFC; background: #B5364A; padding: 0.75rem 1rem; border-radius: 6px; }
-#footer { position: absolute; bottom: 1rem; left: 1rem; right: 1rem; font-size: 0.85rem; color: #D8D9D6; }
+#footer { position: absolute; bottom: 1rem; left: 1rem; right: 1rem; font-size: 0.85rem; color: #D5DCE4; }
 #narrow {
-	display: none; position: absolute; inset: 0; z-index: 5; background: #353C47;
+	display: none; position: absolute; inset: 0; z-index: 5; background: #1E3A5F;
 	flex-direction: column; align-items: center; justify-content: center; gap: 1rem;
 	padding: 1.5rem; box-sizing: border-box; text-align: center; line-height: 1.4;
 }
 #narrow button {
-	font: inherit; font-weight: 600; color: #FDFDFC; background: #C2623B; border: 0;
+	font: inherit; font-weight: 600; color: #FDFDFC; background: #B3261E; border: 0;
 	border-radius: 6px; padding: 0.75rem 1.25rem; min-height: 44px; cursor: pointer;
 }
-#narrow button:hover { background: #9C4A28; }
+#narrow button:hover { background: #A1221B; }
 .links { display: flex; gap: 0.75rem; flex-wrap: wrap; justify-content: center; }
 .links a {
-	font-weight: 600; color: #FDFDFC; background: transparent; border: 2px solid #D8D9D6;
+	font-weight: 600; color: #FDFDFC; background: transparent; border: 2px solid #D5DCE4;
 	border-radius: 6px; padding: 0.6rem 1rem; min-height: 44px; box-sizing: border-box;
 	display: inline-flex; align-items: center; text-decoration: none;
 }
-.links a:hover { background: #9C4A28; border-color: #9C4A28; }
+.links a:hover { background: #A1221B; border-color: #A1221B; }
 </style>
 <link id="-gd-engine-icon" rel="icon" type="image/png" href="index.icon.png" />
 <link rel="apple-touch-icon" href="index.apple-touch-icon.png"/>
