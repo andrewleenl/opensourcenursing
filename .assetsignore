@@ -10,6 +10,7 @@ node_modules
 .dev.vars*
 *.py
 chapter_backup_*
+*.md
 .git
 .github
 .wrangler
