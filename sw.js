@@ -36,12 +36,7 @@ self.addEventListener('fetch', event => {
     return;
   }
 
-  // The game in /psssp/ is about 45 MB; let the browser handle it without filling the offline cache
-  if (url.pathname.startsWith('/psssp/')) {
-    return;
-  }
-
-  // The hospital game in /hospital/ is about 40 MB, for the same reason
+  // The hospital game in /hospital/ is about 40 MB; let the browser handle it without filling the offline cache
   if (url.pathname.startsWith('/hospital/')) {
     return;
   }
