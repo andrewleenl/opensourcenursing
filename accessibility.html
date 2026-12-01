@@ -639,6 +639,7 @@ table.booktabs caption{text-align:left;font-weight:700;color:var(--primary);padd
 <h2>What is in place</h2>
 <ul>
   <li>Text is set in Atkinson Hyperlegible, a typeface designed by the Braille Institute for readers with low vision.</li>
+  <li>Text colours on the pages checked (see "How this site was tested" below) meet the WCAG minimum contrast ratio of 4.5:1 against their backgrounds, in both the light and dark themes.</li>
   <li>All of the chapter figures (more than 780 images) have text descriptions (alt text).</li>
   <li>Every page tells screen readers which language it is in and has a main heading, so the page is announced correctly.</li>
   <li>Buttons and links are large (at least 44 pixels tall on touch screens) and clearly outlined.</li>
@@ -649,7 +650,6 @@ table.booktabs caption{text-align:left;font-weight:700;color:var(--primary);padd
 
 <h2>Known limitations</h2>
 <ul>
-  <li><strong>Colour contrast.</strong> Some small labels in the chapters and the EHR simulator use a terracotta or grey colour that is slightly lighter than the WCAG minimum contrast ratio of 4.5:1 (measured between 3.5:1 and 4.3:1).</li>
   <li><strong>Button names for voice control.</strong> On some chapter pages and in the EHR simulator, a few buttons (for example, the light and dark theme switch) have a spoken name that does not include the words shown on the button. Voice control users may need to use the spoken name or a numbered overlay to select them.</li>
   <li><strong>Page size.</strong> Chapter pages are large (2 to 5 MB) because figures are built into each page. They can be slow to load on mobile data.</li>
   <li><strong>Lecture slides.</strong> The PowerPoint (.pptx) files have not yet been fully checked for reading order and alt text.</li>
@@ -657,14 +657,14 @@ table.booktabs caption{text-align:left;font-weight:700;color:var(--primary);padd
 </ul>
 
 <h2>How this site was tested</h2>
-<p>In November 2026, the homepage, all 36 chapters and the EHR simulator were checked with the axe-core automated accessibility checker against WCAG 2.1 Level A and AA. The limitations above come from those results. Automated tools cannot catch every barrier, so feedback from people who use assistive technology is especially welcome.</p>
+<p>In November 2026, the homepage, all 36 chapters and the EHR simulator were checked with the axe-core automated accessibility checker against WCAG 2.1 Level A and AA. The limitations above come from those results. In December 2026, after the site changed to its current blue and red colours, the homepage, the opening page of all 36 chapters, the errata page, this statement and the EHR simulator (English and French) were checked again for colour contrast with axe-core 4.14, in both the light and dark themes. No contrast failures were found, so colour contrast has been removed from the known limitations. Automated tools cannot catch every barrier, so feedback from people who use assistive technology is especially welcome.</p>
 
 <div class="card">
   <h2 style="margin-top:0;border:0;padding:0">Feedback and alternative formats</h2>
   <p>If something on this site is hard to use, or you need content in another format, please get in touch. Say which page or chapter you were using, what happened, and the format that works best for you, and we will work with you to provide it.</p>
   <p><a class="btn go" href="mailto:andrew@opensourcenursing.ca?subject=Accessibility%20feedback">Email accessibility feedback</a></p>
 </div>
-<p class="meta">This statement was prepared on November 19, 2026, and will be updated as the known limitations are fixed.</p>
+<p class="meta">This statement was prepared on November 19, 2026, updated on December 1, 2026, and will be updated as the known limitations are fixed.</p>
 
 </main>
 <footer class="site-footer">
