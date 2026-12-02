@@ -589,6 +589,68 @@ input::placeholder{font-family:var(--f-ui);letter-spacing:0}
 @media (max-width:1199px){.banner .gcdtxt,.banner .kv.att{display:none}}
 @media (max-width:819px){.bannerin{gap:3px 12px}.banner .kv{gap:4px}.banner .kv .k{font-size:10.5px;letter-spacing:.02em}.banner .kv .v{font-size:15px}.pname{font-size:18px}.pname .sub{font-size:12.5px}}
 @media (max-width:999px){.appbar .who{display:none}.appbar .wrap{gap:8px 12px}.bannerin{gap:4px 14px}.banner .kv .k{font-size:11px}}
+
+/* ================= December 2026 review ================= */
+/* chart sections strip (iPad portrait, iPhone): a fade at either end shows there is more to scroll to */
+@media (max-width:860px){
+  .sidenav::before,.sidenav::after{content:"";position:sticky;flex:0 0 28px;align-self:stretch;pointer-events:none;opacity:0;transition:opacity .15s;z-index:1}
+  .sidenav::before{left:-6px;margin-right:-32px;background:linear-gradient(to right,var(--surface) 35%,transparent)}
+  .sidenav::after{right:-6px;margin-left:-32px;background:linear-gradient(to left,var(--surface) 35%,transparent)}
+  .sidenav.more-l::before,.sidenav.more-r::after{opacity:1}
+}
+/* top bar during a shift: one line at every width. Below an upright iPad the hospital name gives way (it is on the page), then the labels.
+   “New updates — refresh” gets a row of its own on anything narrower than an iPad on its side, instead of pushing the buttons around. */
+.who{max-width:24ch;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.appbar:has(#refreshBtn:not([hidden])) .who{display:none}
+@media (max-width:819px){
+  .appbar:not(.lobbybar) .brandtxt{display:none}
+  .appbar:not(.lobbybar) .logo.lc-word{border-right:0;padding-right:0}
+  .appbar:not(.lobbybar) .barbtn{flex:none;white-space:nowrap}
+}
+@media (max-width:1023px){.appbar:not(.lobbybar) #refreshBtn{order:9;flex:1 0 100%}}
+@media (max-width:600px){
+  .appbar:not(.lobbybar) .wrap{gap:6px 8px;padding-left:max(12px,env(safe-area-inset-left,0px));padding-right:max(12px,env(safe-area-inset-right,0px))}
+  .appbar:not(.lobbybar) .logo.lc-word{height:20px}
+  .appbar:not(.lobbybar) .clock .lbl{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap}
+  .appbar:not(.lobbybar) .paused{display:none}
+  .appbar:not(.lobbybar) .clock.is-paused .t{color:var(--amber)}
+  .appbar:not(.lobbybar) .barbtn{padding-left:10px;padding-right:10px}
+}
+@media (max-width:374px){.appbar:not(.lobbybar) .brand{display:none}}
+/* nothing wider than a phone screen */
+.task{grid-template-columns:auto minmax(0,1fr) auto}
+.oline > div{min-width:0}
+@media (max-width:600px){.oline .nowrap{white-space:normal}}
+.task .linkbtn{min-width:0;overflow-wrap:anywhere}
+details table.simple td:last-child{overflow-wrap:anywhere}
+@media (max-width:480px){details table.simple td{padding:6px 5px}}
+/* touch: full-height text boxes, no zoom when the handoff box is tapped, a taller target for the mode switch */
+@media (pointer:coarse){
+  input.input:not([type=checkbox]):not([type=radio]){min-height:44px}
+  textarea.mono-ish{font-size:16px}
+  .ms-track::before{content:"";position:absolute;inset:-5px 0}
+}
+/* allergies: red is kept for a patient who has one */
+.allergy.nka{background:var(--sunk);border-color:var(--line)}
+.allergy.nka .k{color:var(--muted)}
+.allergy.nka .v{color:var(--ink)}
+/* unit list: fits an iPad held upright; one block per patient on a phone */
+table.census{min-width:740px}
+@media (min-width:1000px){table.census .nm{white-space:nowrap}}
+@media (max-width:780px){
+  table.census{min-width:0;display:block}
+  table.census thead{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0,0,0,0)}
+  table.census tbody{display:block}
+  table.census tr{display:flex;flex-wrap:wrap;align-items:center;gap:6px 10px;padding:12px 14px;border-bottom:1px solid var(--line)}
+  table.census tbody tr:last-child{border-bottom:0}
+  table.census td{display:block;padding:0;border:0}
+  table.census td:empty{display:none}
+  table.census td:nth-child(2){flex:1 1 0;min-width:0}
+  table.census tr:not(.emptybed) td:nth-child(3){flex:0 0 100%}
+  table.census tr.emptybed{padding-block:9px}
+  table.census td:nth-child(6):not(:empty)::before{content:"NEWS2";font-size:11px;font-weight:600;letter-spacing:.06em;color:var(--muted);margin-right:6px}
+}
+.modal:focus{outline:none}
 </style>
 
 <header class="appbar"><div class="wrap">
@@ -790,9 +852,12 @@ function shareScenario(id, unitKey, roomMap = {}, tweak) {
   const remap = s => typeof s !== 'string' ? s : Object.entries(roomMap).reduce((a, [o, n]) => a.split('Rm ' + o).join('Rm ' + n).split('room ' + o).join('room ' + n), s.split(fromCode).join(toCode));
   const patients = JSON.parse(JSON.stringify(base.patients));
   for (const p of Object.values(patients)) if (roomMap[p.room]) p.room = roomMap[p.room];
+  /* empty beds: the other rooms in the same block of four on the receiving unit (521 -> 522, 523, 524), not the home unit's numbers */
+  const taken = new Set(Object.values(roomMap)), first = Object.values(roomMap)[0] || '', pm = first.match(/^(\d)P\d$/);
+  const spare = (pm ? base.rooms.map(([r]) => r.replace(/^\d(?=P)/, pm[1])) : +first ? [0, 1, 2, 3].map(i => String(Math.floor((+first - 1) / 4) * 4 + 1 + i)) : []).filter(r => !taken.has(r));
   const copy = { ...base, id: id + '-' + unitKey.toLowerCase(), units: [unitKey], sharedFrom: id, patients,
     unit: { ...base.unit, name: `${toCode} — ${UNITS[unitKey].service}` },
-    rooms: base.rooms.map(([r, pid]) => [roomMap[r] || r, pid]),
+    rooms: base.rooms.map(([r, pid]) => [roomMap[r] || (pid ? r : spare.shift() || r), pid]),
     brief: { ...base.brief, situation: remap(base.brief.situation), steps: base.brief.steps.map(remap), tips: base.brief.tips.map(remap) },
     events: base.events.map(e => ({ ...e, text: remap(e.text), hint: remap(e.hint), fire: e.fire ? (S => remap(e.fire(S))) : undefined })) };
   if (tweak) tweak(copy);
@@ -4158,7 +4223,7 @@ function qrSVG(text, px = 132) {
 }
 
 function newShift(student, scenarioId, mode, role) {
-  useScenario(scenarioId);
+  useScenario(scenarioId); clearDrafts();
   const settings = { alerts: mode !== 'test', autoReply: true };
   const assigned = ROOMS.map(r => r[1]).filter(Boolean);
   S = { v: 2, scenario: scenarioId, mode, role, settings, student, assigned, shiftId: makeShiftId(), clock: { base: UNIT.shiftStart, anchor: Date.now(), running: true }, pts: {}, log: [], fired: [], flags: {}, notices: [], pendingReplies: [], pendingResults: [], used: {}, started: Date.now(), ended: null };
@@ -4297,7 +4362,7 @@ function showRefresh() { const b = $('#refreshBtn'); if (b) b.hidden = false; }
 /* ---------------- rendering ---------------- */
 function render() {
   renderPending = false; ui.dirty = false; $('#refreshBtn').hidden = true;
-  $('#clockBox').hidden = !S; $('.appbar').classList.toggle('lobbybar', !S); $('#who').textContent = S ? S.student : ''; $$('.inshift').forEach(el => { el.hidden = !S || !!S.ended; });
+  $('#clockBox').hidden = !S; $('#clockBox').classList.toggle('is-paused', !!S && !S.clock.running); $('.appbar').classList.toggle('lobbybar', !S); $('#who').textContent = S ? S.student : ''; $$('.inshift').forEach(el => { el.hidden = !S || !!S.ended; });
   if ($('#pauseBtn')) $('#pauseBtn').textContent = S && !S.clock.running ? 'Resume' : 'Pause';
   if (S) $('#clock').textContent = hmClock(now());
   $('#clockState').hidden = !S || S.clock.running;
@@ -4305,6 +4370,7 @@ function render() {
   const app = $('#app');
   let v = ui.view; if (!S && !['start', 'unit', 'brief', 'labels', 'verify', 'gcdinfo'].includes(v)) v = 'start'; if (S && ['start', 'unit', 'brief'].includes(v)) v = 'census';
   app.innerHTML = ({ start: viewStart, unit: viewUnit, brief: viewBrief, labels: viewLabels, verify: viewVerify, gcdinfo: viewGcdInfo, census: viewCensus, chart: viewChart, report: viewReport, debrief: viewDebrief })[v]();
+  ui.panelKey = v === 'chart' ? draftKey() : null;
   if (v === 'chart') afterChart();
 }
 function renderNotices() {
@@ -4359,15 +4425,45 @@ function viewChart() {
     <div class="kv"><span class="k">NEWS2</span><span class="v">${nw.score != null ? `<span class="news ${newsClass(nw.risk)}">${nw.score}</span> ${nw.risk}` : '—'}</span></div>
     ${p.isolation ? `<div class="iso kv"><span class="k">Isolation</span><span class="v">${esc(p.isolation.type)}</span></div>` : ''}
     <div class="kv"><span class="k">Fall risk</span><span class="v ${p.fall === 'High' ? 'tx-amber' : ''}">${p.fall}</span></div>
-    <div class="allergy kv"><span class="k">Allergies</span><span class="v">${p.allergies.length ? p.allergies.map(a => `${esc(a.agent)} <span class="rx">(${esc(a.reaction)})</span>`).join('; ') : 'No known allergies'}</span></div>
+    <div class="allergy kv${p.allergies.length ? '' : ' nka'}"><span class="k">Allergies</span><span class="v">${p.allergies.length ? p.allergies.map(a => `${esc(a.agent)} <span class="rx">(${esc(a.reaction)})</span>`).join('; ') : 'No known allergies'}</span></div>
   </div></section>
   <div class="chartgrid wrap">
     <nav class="sidenav" aria-label="Chart sections">${chartTabs(p).map(([k, l]) => `<button type="button" data-act="tab" data-tab="${k}" aria-current="${ui.tab === k ? 'page' : 'false'}">${l}${badge(k)}</button>`).join('')}</nav>
     <section class="chartmain" id="panel">${({ summary: tSummary, orders: tOrders, mar: tMAR, flow: tFlow, assess: tAssess, lda: tLDA, notes: tNotes, care: tCare, results: tResults, comm: tComm, handoff: tHandoff, medrec: tMedrec, actions: tActions, discharge: tDischarge })[ui.tab](p)}</section>
   </div>`;
 }
+/* ---- unsaved charting ----
+   Every screen is redrawn from the saved record, so anything typed but not yet saved used to vanish when the student
+   opened another section, a notice or a pop-up, or pressed Pause or Skip ahead. What was typed is now held (in memory
+   only, for this visit) and put back when that section is shown again. Saving a form clears that form and nothing else. */
+const DRAFTS = {};
+const draftKey = () => S && ui.view === 'chart' && ui.pid ? `${ui.pid}|${ui.tab}${ui.tab === 'notes' ? '|' + ui.noteType : ''}` : null;
+const isTick = el => el.type === 'checkbox' || el.type === 'radio';
+const fieldChanged = el => isTick(el) ? el.checked !== el.defaultChecked : el.tagName === 'SELECT' ? el.selectedIndex !== Math.max(0, [...el.options].findIndex(o => o.defaultSelected)) : el.value !== el.defaultValue;
+/* skip: the card whose own button was pressed (its fields are being saved, so they are not kept) */
+function stashDraft(skip) {
+  const k = ui.panelKey, panel = $('#panel'); if (!k || !panel) return;
+  const d = {}; let n = 0;
+  $$('input, select, textarea', panel).forEach(el => { if (!el.id || el.id === 'scanIn' || (skip && skip.contains(el)) || !fieldChanged(el)) return; d[el.id] = isTick(el) ? el.checked : el.value; n++; });
+  if (n) DRAFTS[k] = d; else delete DRAFTS[k];
+}
+function restoreDraft() {
+  const k = ui.panelKey, d = k && DRAFTS[k]; if (!d) return; delete DRAFTS[k];
+  let any = false;
+  for (const [id, v] of Object.entries(d)) { const el = document.getElementById(id); if (!el || !$('#panel').contains(el)) continue; if (typeof v === 'boolean') el.checked = v; else el.value = v; any = true; }
+  if (any) ui.dirty = true;
+}
+const clearDrafts = () => { for (const k in DRAFTS) delete DRAFTS[k]; };
+/* actions that only move around or pause: everything typed on the section is kept */
+const KEEPS = new Set(['tab', 'census', 'openChart', 'goTab', 'openNotice', 'dismissNotice', 'refresh', 'skipAhead', 'pauseToggle', 'noteType', 'openReport', 'openLabels', 'closeModal', 'toggleStrip', 'showBrief', 'gcdInfo', 'endAsk', 'resetAsk']);
+/* the row of chart sections on an iPad held upright or a phone: show whether there is more to either side */
+function navEdges() { const nav = $('.sidenav'); if (!nav) return; nav.classList.toggle('more-l', nav.scrollLeft > 4); nav.classList.toggle('more-r', nav.scrollLeft < nav.scrollWidth - nav.clientWidth - 4); }
 function afterChart() {
   const p = P();
+  restoreDraft();
+  const nav = $('.sidenav'), cur = nav && nav.querySelector('[aria-current="page"]');
+  if (cur && nav.scrollWidth > nav.clientWidth + 1) { const a = cur.getBoundingClientRect(), b = nav.getBoundingClientRect(); nav.scrollLeft += a.left - b.left - (b.width - a.width) / 2; }   // keep the open section in view
+  if (nav) { nav.addEventListener('scroll', navEdges, { passive: true }); navEdges(); }
   if (ui.tab === 'comm') { let ch = false; p.messages.forEach(m => { if (m.from !== 'student' && !m.read) { m.read = true; ch = true; } }); if (ch) { L(p.id, 'view', 'Read prescriber message'); save(); } }
   $('#panel')?.addEventListener('input', () => { ui.dirty = true; }, { once: false });
   $$('[data-live]').forEach(el => el.addEventListener('input', () => liveCalc(el.dataset.live)));
@@ -5097,12 +5193,12 @@ function loadSettings() { try { const r = localStorage.getItem(SKEY); return r ?
 /* ---------------- modal ---------------- */
 function modal(title, body, foot, wide) {
   ui.modal = true;
-  $('#modalRoot').innerHTML = `<div class="scrim"><div class="modal ${wide ? 'wide' : ''}" role="dialog" aria-modal="true" aria-labelledby="mTitle">
+  $('#modalRoot').innerHTML = `<div class="scrim"><div class="modal ${wide ? 'wide' : ''}" role="dialog" aria-modal="true" aria-labelledby="mTitle" tabindex="-1">
     <header><h2 id="mTitle">${title}</h2><button class="x" type="button" data-act="closeModal" aria-label="Close">×</button></header>
     <div class="mbody">${body}</div><footer>${foot}</footer></div></div>`;
-  setTimeout(() => $('#modalRoot .mbody input, #modalRoot .mbody select, #modalRoot .mbody textarea')?.focus(), 30);
+  setTimeout(() => ($('#modalRoot .mbody input, #modalRoot .mbody select, #modalRoot .mbody textarea') || $('#modalRoot .modal'))?.focus(), 30);
 }
-function closeModal() { ui.modal = false; ui.md = null; $('#modalRoot').innerHTML = ''; if (renderPending) render(); }
+function closeModal() { stashDraft(); ui.modal = false; ui.md = null; $('#modalRoot').innerHTML = ''; if (renderPending) render(); }
 function info(title, text, cls = '') { modal(title, `<div class="alertbox ${cls}">${text}</div>`, `<button class="btn" type="button" data-act="closeModal">OK</button>`); }
 function after(msg) { closeModal(); render(); if (msg) toast(msg); }
 function toast(msg) { const el = $('#toast'); el.textContent = msg; el.hidden = false; clearTimeout(toast.t); toast.t = setTimeout(() => { el.hidden = true; }, 2600); }
@@ -5444,7 +5540,7 @@ const ACT = {
     if (val('resetWord').toLowerCase() !== 'clear') return;
     saveSettings(); try { localStorage.removeItem(KEY); } catch (e) { }
     if (S) { ui.name = S.student; ui.mode = S.mode; ui.role = S.role; }
-    closeModal(); S = null; ui.view = 'start'; ui.verify = null; render(); window.scrollTo({ top: 0 }); toast('Shift erased');
+    closeModal(); S = null; clearDrafts(); ui.view = 'start'; ui.verify = null; render(); window.scrollTo({ top: 0 }); toast('Shift erased');
   },
   verifyGo() { const raw = val('verIn'); ui.verify = { raw, f: raw ? parseVerification(raw) : null }; render(); },
   verifyClear() { ui.verify = null; render(); },
@@ -5529,8 +5625,9 @@ function doScan(raw, onscreen) {
 /* ---------------- events & init ---------------- */
 document.addEventListener('click', e => {
   const el = e.target.closest('[data-act]'); if (!el || el.tagName === 'FORM') return;
-  const fn = ACT[el.dataset.act]; if (fn) { e.preventDefault(); fn(el, e); }
+  const fn = ACT[el.dataset.act]; if (fn) { e.preventDefault(); stashDraft(ui.modal || KEEPS.has(el.dataset.act) ? null : el.closest('#panel .card')); fn(el, e); }
 });
+window.addEventListener('resize', navEdges);
 document.addEventListener('input', e => {
   if (e.target.id === 'labelFilter') { const q = e.target.value.trim().toLowerCase(); $$('#labelGrid .medlabel').forEach(el => { el.hidden = !!q && !el.dataset.name.includes(q); }); }
 });
