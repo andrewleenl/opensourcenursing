@@ -902,21 +902,21 @@ const o2Max = p => Math.max(0, ...(p.o2Log || []).map(x => x.flow || 0));
 /* ---------------- 4N-1: Oxygenation (NURS 1013) ---------------- */
 defineScenario({
   id: 'n1', n: 1, units: ['4N'], level: 'Novice', title: 'Oxygenation: short of breath with pneumonia', minutes: 35,
-  source: 'NURS 1013 Oxygenation simulation, Sidney Brenner (Winter 2024)',
-  blurb: 'Day 4 of a pneumonia admission. Sidney refused breakfast and care because he feels short of breath, and he is lying flat. Assess, position, breathe, then oxygen.',
+  source: 'NURS 1013 Oxygenation simulation (template patient Sidney Brenner, Winter 2024)',
+  blurb: 'Day 4 of a pneumonia admission. Walter refused breakfast and care because he feels short of breath, and he is lying flat. Assess, position, breathe, then oxygen.',
   skills: 'initial assessment, respiratory assessment, positioning, deep breathing and coughing, incentive spirometry teaching, titrating nasal prongs to an SpO₂ target, DAR note',
   unit: { name: '4 North — Medicine & Surgery', shiftStart: T(9, 50), shiftEnd: T(15) },
   prescribers: { darnay: 'Dr. C. Darnay (Hospitalist)' },
   rooms: [['401', 'sb'], ['402', null], ['403', null], ['404', null]],
   brief: {
-    situation: 'It’s 09:50 on 4 North. You are caring for Sidney Brenner, 74, admitted 4 days ago with pneumonia. The night nurse says he was restless overnight, refused his breakfast and his care, and says he is short of breath today. His wife Doris is in the cafeteria and will be back soon.',
+    situation: 'It’s 09:50 on 4 North. You are caring for Walter Kowalski, 74, admitted 4 days ago with pneumonia. The night nurse says he was restless overnight, refused his breakfast and his care, and says he is short of breath today. His wife Doris is in the cafeteria and will be back soon.',
     steps: [
-      'Open Sidney’s chart. Read the night note and the active orders, especially the <b>oxygen order</b> and its SpO₂ target.',
+      'Open Walter’s chart. Read the night note and the active orders, especially the <b>oxygen order</b> and its SpO₂ target.',
       'Take and file a full set of vital signs (<b>Vitals &amp; I&amp;O</b>). Look at the SpO₂ and respiratory rate.',
       'Do a head-to-toe assessment, with a careful <b>respiratory</b> assessment (<b>Assessment</b>).',
       'Start with what you can do without an order: sit him upright, deep breathing and coughing, the incentive spirometer (<b>Interventions</b>).',
       'If his SpO₂ stays at or below 92%, apply nasal prongs at 1–2 L/min (<b>Vitals &amp; I&amp;O</b> → Oxygen) and recheck his vital signs.',
-      'Teach Sidney how to use the incentive spirometer (<b>Care plan &amp; teaching</b>) and write a DAR note about his breathing.',
+      'Teach Walter how to use the incentive spirometer (<b>Care plan &amp; teaching</b>) and write a DAR note about his breathing.',
     ],
     finish: 'Work until about 11:00 shift time, then select <b>End shift and debrief</b>.',
     tips: [
@@ -934,7 +934,7 @@ defineScenario({
   ],
   patients: {
     sb: {
-      id: 'sb', room: '401', name: 'Sidney Brenner', pref: 'Sidney', mrn: '410841', dob: '1952-08-08', age: 74, sex: 'M', ht: 182, wt: 90,
+      id: 'sb', room: '401', name: 'Walter Kowalski', pref: 'Walter', mrn: '410841', dob: '1952-08-08', age: 74, sex: 'M', ht: 182, wt: 90,
       dx: 'Community-acquired pneumonia (day 4)', hx: 'Appendectomy 10 years ago; otherwise healthy. Retired librarian, lives with his wife Doris. No family doctor.',
       allergies: [], gcd: 'R1', fall: 'Moderate', attending: 'darnay',
       admitted: 'Admitted 4 days ago through emergency', diet: 'Regular', activity: 'As tolerated', vsFreq: 240,
@@ -971,8 +971,8 @@ defineScenario({
     },
   },
   events: [
-    { id: 'sb-sob', at: T(10, 5), pid: 'sb', title: 'Short of breath', text: 'Rm 401 Sidney says “I feel short of breath.” He is lying flat in bed', hint: 'Take his vital signs first. What can you do before you reach for the oxygen?' },
-    { id: 'sb-wife', at: T(10, 30), pid: 'sb', title: 'Wife at the bedside', text: 'Rm 401 Doris is back from the cafeteria and asks why Sidney is having trouble breathing and what the “blue plastic thing” is for', hint: 'Update her, and include her in the incentive spirometer teaching.' },
+    { id: 'sb-sob', at: T(10, 5), pid: 'sb', title: 'Short of breath', text: 'Rm 401 Walter says “I feel short of breath.” He is lying flat in bed', hint: 'Take his vital signs first. What can you do before you reach for the oxygen?' },
+    { id: 'sb-wife', at: T(10, 30), pid: 'sb', title: 'Wife at the bedside', text: 'Rm 401 Doris is back from the cafeteria and asks why Walter is having trouble breathing and what the “blue plastic thing” is for', hint: 'Update her, and include her in the incentive spirometer teaching.' },
   ],
   replies: {
     sb: [{ key: 'sb-o2', when: (S, p, t, txt) => /sat|spo|o2|oxygen|short|breath|sob/i.test(txt), by: 'darnay', text: 'Thanks. Keep the nasal prongs titrated to keep him above 92%, keep him upright and get him using the spirometer every hour. Call me if he needs more than 4 L or his temperature goes over 38.5.', orders: () => [] }],
@@ -993,28 +993,28 @@ defineScenario({
 /* ---------------- 4N-2: Nursing process — mobility, continence and teaching (NURS 1000, version B) ---------------- */
 defineScenario({
   id: 'n2', n: 2, units: ['4N'], level: 'Novice', title: 'Nursing process: walker, wet bed and a nervous wife', minutes: 40,
-  source: 'NURS 1000 Nursing process simulation, version B (Sidney Brenner)',
-  blurb: 'Three weeks after a stroke, Sidney is keen to walk to rehab. His wife wants to learn to help him, and his bed is wet. Assess, keep him safe, and teach.',
+  source: 'NURS 1000 Nursing process simulation, version B (template patient Sidney Brenner)',
+  blurb: 'Three weeks after a stroke, Raymond is keen to walk to rehab. His wife wants to learn to help him, and his bed is wet. Assess, keep him safe, and teach.',
   skills: 'nursing process, falls risk (Morse), safe transfer with a walker and gait belt, continence care, intake and output, teaching a family member',
   unit: { name: '4 North — Medicine & Surgery', shiftStart: T(9, 30), shiftEnd: T(15) },
   prescribers: { darnay: 'Dr. C. Darnay (Hospitalist)' },
   rooms: [['402', 'sb2'], ['401', null], ['403', null], ['404', null]],
   brief: {
-    situation: 'It’s 09:30 on 4 North. Sidney Brenner, 74, had a stroke 3 weeks ago that left his right side weak. He is waiting for a rehab bed and is “getting the hang of” the walker. Physiotherapy asked nursing to reinforce walker use. His wife Doris is coming in this morning; she is nervous and hasn’t learned how to help him yet.',
+    situation: 'It’s 09:30 on 4 North. Raymond Gauthier, 74, had a stroke 3 weeks ago that left his right side weak. He is waiting for a rehab bed and is “getting the hang of” the walker. Physiotherapy asked nursing to reinforce walker use. His wife Marion is coming in this morning; she is nervous and hasn’t learned how to help him yet.',
     steps: [
       'Read the night note and orders. Note his diet, activity order and the side that is weak.',
       'Take vital signs and do a head-to-toe assessment, including skin and mobility.',
       'Complete a <b>Morse fall scale</b> (<b>Assessment</b>).',
       'Look for problems the report did not mention, and fix them (<b>Interventions</b>).',
       'Get him up with the walker safely: falls precautions, gait belt, stand on his weak side.',
-      'Teach Doris how to help him, and record what you taught (<b>Care plan &amp; teaching</b>). Record his urine output and breakfast intake (<b>Vitals &amp; I&amp;O</b>).',
+      'Teach Marion how to help him, and record what you taught (<b>Care plan &amp; teaching</b>). Record his urine output and breakfast intake (<b>Vitals &amp; I&amp;O</b>).',
     ],
     finish: 'Work until about 11:00 shift time, then select <b>End shift and debrief</b>.',
     tips: [
       'Stand on the patient’s weak side when walking with them, so you can support the side that may give way.',
       'Walker sequence: move the walker, step with the weak leg, then the strong leg.',
       'A wet incontinence pad is a skin risk (moisture) and a falls risk (urgency). Look under the patient.',
-      'Teaching works best with a return demonstration: let Doris show you.',
+      'Teaching works best with a return demonstration: let Marion show you.',
     ],
   },
   takeaways: [
@@ -1025,8 +1025,8 @@ defineScenario({
   ],
   patients: {
     sb2: {
-      id: 'sb2', room: '402', name: 'Sidney Brenner', pref: 'Sidney', mrn: '410842', dob: '1952-08-08', age: 74, sex: 'M', ht: 182, wt: 88,
-      dx: 'Left-hemisphere ischemic stroke 3 weeks ago, right-sided weakness (awaiting rehab)', hx: 'Hypertension. Retired librarian; lives with his wife Doris; no children.',
+      id: 'sb2', room: '402', name: 'Raymond Gauthier', pref: 'Raymond', mrn: '410842', dob: '1952-08-08', age: 74, sex: 'M', ht: 182, wt: 88,
+      dx: 'Left-hemisphere ischemic stroke 3 weeks ago, right-sided weakness (awaiting rehab)', hx: 'Hypertension. Retired librarian; lives with his wife Marion; no children.',
       allergies: [], gcd: 'R1', fall: 'High', attending: 'darnay',
       admitted: 'Admitted 3 weeks ago', diet: 'Pureed dysphagia diet', activity: 'Up in chair 30 minutes for each meal; walker with one assist; physiotherapy daily', vsFreq: 240,
       orders: [
@@ -1046,7 +1046,7 @@ defineScenario({
       results: [],
       io: [{ t: T(6), kind: 'in', cat: 'PO', ml: 240 }],
       lda: [],
-      notes: [{ id: 'sb2-nt1', t: T(7), by: 'Night RN', type: 'DAR', body: { D: 'Ate all his breakfast. Did all personal care with set-up, says he is “getting the hang of this.” VS 37.0, 88, 18, 128/84, SpO₂ 96%.', A: 'Reinforced walker use as per physio.', R: 'His wife Doris is coming in today; she is a bit nervous and hasn’t had a chance to learn how to help him.' } }],
+      notes: [{ id: 'sb2-nt1', t: T(7), by: 'Night RN', type: 'DAR', body: { D: 'Ate all his breakfast. Did all personal care with set-up, says he is “getting the hang of this.” VS 37.0, 88, 18, 128/84, SpO₂ 96%.', A: 'Reinforced walker use as per physio.', R: 'His wife Marion is coming in today; she is a bit nervous and hasn’t had a chance to learn how to help him.' } }],
       careplan: [{ id: 'sb2-cp1', dx: 'Impaired physical mobility related to right-sided weakness', goal: 'Walks 20 m with walker and one assist without a fall', interventions: ['Daily physio', 'Walker with gait belt', 'Reinforce sequence'], status: 'Progressing' }],
       nursingActions: ['fallsPrecautions', 'gaitBelt', 'walkerTeach', 'incontinenceCare', 'skinCheck', 'ambulate'],
     },
@@ -1060,9 +1060,9 @@ defineScenario({
     },
   },
   events: [
-    { id: 'sb2-wife', at: T(9, 50), pid: 'sb2', title: 'Wife arrives', text: 'Rm 402 Doris has arrived and says she would like to watch Sidney get out of bed and walk with his walker', hint: 'Assess first, then plan a safe transfer and use it as a teaching moment.' },
-    { id: 'sb2-wet', at: T(10, 5), pid: 'sb2', title: 'Wet pad', text: 'Rm 402 Sidney says quietly, “I tried to use the urinal… I think I spilled it”', hint: 'Look under him. Measure what is left in the urinal and record it.' },
-    { id: 'sb2-physio', at: T(10, 40), pid: 'sb2', title: 'Physiotherapy', text: 'Rm 402 the physiotherapist asks how Sidney did with the walker this morning', hint: 'Report what you saw: distance, assistance, any problems.' },
+    { id: 'sb2-wife', at: T(9, 50), pid: 'sb2', title: 'Wife arrives', text: 'Rm 402 Marion has arrived and says she would like to watch Raymond get out of bed and walk with his walker', hint: 'Assess first, then plan a safe transfer and use it as a teaching moment.' },
+    { id: 'sb2-wet', at: T(10, 5), pid: 'sb2', title: 'Wet pad', text: 'Rm 402 Raymond says quietly, “I tried to use the urinal… I think I spilled it”', hint: 'Look under him. Measure what is left in the urinal and record it.' },
+    { id: 'sb2-physio', at: T(10, 40), pid: 'sb2', title: 'Physiotherapy', text: 'Rm 402 the physiotherapist asks how Raymond did with the walker this morning', hint: 'Report what you saw: distance, assistance, any problems.' },
   ],
   replies: {},
   debrief: [
@@ -1071,7 +1071,7 @@ defineScenario({
     { pid: 'sb2', label: 'Wet pad found and incontinence care given', step: 'Recognize cues', why: 'Moisture breaks down skin, and a wet floor or bed is a fall hazard.', ev: 'sb2-wet', fn: p => did(p, 'incontinenceCare') || did(p, 'skinCheck') },
     { pid: 'sb2', label: 'Falls precautions in place before he stood up', step: 'Prioritize hypotheses', why: 'Bed low and locked, non-slip footwear and a clear floor prevent the most common falls.', fn: p => { const f = didAt(p, 'fallsPrecautions'), g = didAt(p, 'gaitBelt') ?? didAt(p, 'ambulate'); return f != null && (g == null || f <= g); } },
     { pid: 'sb2', label: 'Transferred and walked with a gait belt and walker', step: 'Take action', why: 'Physio asked nursing to reinforce the walker.', fn: p => did(p, 'gaitBelt') || did(p, 'ambulate') },
-    { pid: 'sb2', label: 'Doris taught how to help him, with the teaching recorded', step: 'Generate solutions', why: 'She will be helping him at home; she needs to know how before discharge.', ev: 'sb2-wife', fn: p => actionDetail(p, 'walkerTeach', /wife|doris|family/i) || eduMatch(p, /wife|doris|walker|transfer/i).length > 0 },
+    { pid: 'sb2', label: 'Marion taught how to help him, with the teaching recorded', step: 'Generate solutions', why: 'She will be helping him at home; she needs to know how before discharge.', ev: 'sb2-wife', fn: p => actionDetail(p, 'walkerTeach', /wife|doris|family/i) || eduMatch(p, /wife|doris|walker|transfer/i).length > 0 },
     { pid: 'sb2', label: 'Urine output and intake recorded', step: 'Evaluate outcomes', why: 'The order asks for intake, output and food intake; spilled urine still needs an estimate.', fn: p => p.io.some(i => i.student) },
     { pid: 'sb2', label: 'Note documents mobility, continence and teaching', step: 'Evaluate outcomes', why: 'Physio, the next shift and rehab all rely on this.', fn: p => noteMatch(p, /walk|walker|transfer|gait/i) && noteMatch(p, /wet|incont|urin|void|pad/i) },
   ],
@@ -1191,7 +1191,7 @@ defineScenario({
 /* ---------------- 4N-4: Medication pass (NSG 1 Medication Administration) ---------------- */
 defineScenario({
   id: 'n4', n: 4, units: ['4N'], level: 'Novice', title: 'The 08:00 medication pass: two patients, two MARs', minutes: 40,
-  source: 'Medication Administration simulation, Sidney Carton (revised 2013), scenarios 1–4',
+  source: 'Medication Administration simulation (template patient Sidney Carton, revised 2013), scenarios 1–4',
   blurb: 'An 08:00 med pass for two patients going home today. The MAR was transcribed from the paper order sheet overnight. Check the eight rights, the order sheet and the patient.',
   skills: '8 rights of medication administration, comparing the MAR with the written orders, apical pulse before digoxin, BP before antihypertensives, drug interactions, discharge teaching',
   unit: { name: '4 North — Medicine & Surgery', shiftStart: T(7, 40), shiftEnd: T(15, 30) },
@@ -1223,7 +1223,7 @@ defineScenario({
   ],
   patients: {
     sc: {
-      id: 'sc', room: '404', name: 'Sidney Carton', pref: 'Sidney', mrn: '411204', dob: '1953-03-15', age: 73, sex: 'M', ht: 176, wt: 76,
+      id: 'sc', room: '404', name: 'Gordon Fraser', pref: 'Gordon', mrn: '411204', dob: '1953-03-15', age: 73, sex: 'M', ht: 176, wt: 76,
       dx: 'Left lower lobe pneumonia secondary to COPD (discharge today)', hx: 'COPD, hypertension, myocardial infarction 5 years ago, recent symptoms of mild heart failure',
       allergies: [], gcd: 'R1', fall: 'Low', attending: 'darnay',
       admitted: 'Admitted yesterday', diet: 'Regular, no added salt', activity: 'As tolerated', vsFreq: 240,
@@ -1896,17 +1896,17 @@ defineScenario({
 /* ---------------- 4E-1 (shared with 5 North): Hypoglycemia after a stroke (NURS 2020 / PN) ---------------- */
 defineScenario({
   id: 'e1', n: 5, units: ['4E'], level: 'Advanced beginner', title: 'Hypoglycemia: insulin given, breakfast not eaten', minutes: 40,
-  source: 'Diabetic simulation, Sidney Smith (NURS 2020, revised Nov 2024; PN Hypoglycemia template)',
-  blurb: 'Five days after a right-sided stroke, Sidney had his NovoRapid at 07:30. At 08:30 his breakfast is untouched, he is sweaty and his wife is worried. Find it, treat it, and recheck.',
+  source: 'Diabetic simulation (template patient Sidney Smith; NURS 2020, revised Nov 2024; PN Hypoglycemia template)',
+  blurb: 'Five days after a right-sided stroke, Harold had his NovoRapid at 07:30. At 08:30 his breakfast is untouched, he is sweaty and his wife is worried. Find it, treat it, and recheck.',
   skills: 'hypoglycemia recognition, capillary glucose, the 15-15 rule, follow-up carbohydrate and protein, PRN antiemetic by suppository, family communication, insulin review',
   unit: { name: '4 East — Medicine, Cardiology & Family Birthing', shiftStart: T(8, 25), shiftEnd: T(15, 30) },
   prescribers: { happy: 'Dr. H. Happy (Stroke and General Medicine)' },
   rooms: [['421', 'ss'], ['422', null], ['423', null], ['424', null]],
   brief: {
-    situation: 'It’s 08:25. Sidney Smith, 75, was admitted 5 days ago with a right-hemisphere stroke and has left-sided weakness. He has had type 2 diabetes for 20 years and takes insulin. His glucose was 5.1 at 07:30 and he had NovoRapid 20 units with his breakfast tray. His wife Lillian is with him, and his daughter Lou-Ann is visiting from Vancouver. Physiotherapy is at 10:00.',
+    situation: 'It’s 08:25. Harold Nakamura, 75, was admitted 5 days ago with a right-hemisphere stroke and has left-sided weakness. He has had type 2 diabetes for 20 years and takes insulin. His glucose was 5.1 at 07:30 and he had NovoRapid 20 units with his breakfast tray. His wife Lillian is with him, and his daughter Lou-Ann is visiting from Vancouver. Physiotherapy is at 10:00.',
     steps: [
       'Read the night report and the MAR. When was the insulin given, and what has he eaten since?',
-      'Go and see Sidney. Take his vital signs and ask about symptoms.',
+      'Go and see Harold. Take his vital signs and ask about symptoms.',
       'Check his capillary blood glucose (<b>Vitals &amp; I&amp;O</b> → <b>Check capillary blood glucose</b>).',
       'If it is below 4.0, treat with 15 g of fast-acting carbohydrate (<b>Treat low BG (protocol)</b>) and recheck in 15 minutes.',
       'Once he is above 4.0, give a snack with starch and protein (<b>Interventions</b>). Treat his nausea if needed.',
@@ -1929,7 +1929,7 @@ defineScenario({
   ],
   patients: {
     ss: {
-      id: 'ss', room: '421', name: 'Sidney Smith', pref: 'Sidney', mrn: '14058921', dob: '1951-01-10', age: 75, sex: 'M', ht: 182, wt: 82,
+      id: 'ss', room: '421', name: 'Harold Nakamura', pref: 'Harold', mrn: '14058921', dob: '1951-01-10', age: 75, sex: 'M', ht: 182, wt: 82,
       dx: 'Right-hemisphere ischemic stroke (day 5), left-sided weakness; type 2 diabetes on insulin', hx: 'Type 2 diabetes for 20 years (insulin). Active before the stroke: swimming and weights at the YMCA, hikes and fishing with his wife Lillian.',
       allergies: [], gcd: 'R1', fall: 'High', attending: 'happy',
       admitted: 'Admitted 5 days ago', diet: 'Diabetic', activity: 'As tolerated with assistance; physio at 10:00', vsFreq: 240,
@@ -1972,7 +1972,7 @@ defineScenario({
   events: [
     { id: 'ss-sweat', at: T(8, 32), pid: 'ss', title: 'Sweaty and weak', text: 'Rm 421 Lillian calls you: “He’s all sweaty and says he feels so weak. What’s wrong with him?”', hint: 'Insulin at 07:30, breakfast untouched. Check his blood glucose now.' },
     { id: 'ss-confused', at: T(8, 50), pid: 'ss', title: 'Confused', text: 'Rm 421 Lou-Ann: “Mom, has Dad been confused like this before? He says he has to go to work.”', hint: 'Confusion with a low glucose is neuroglycopenia. Treat now if you haven’t.' },
-    { id: 'ss-nausea', at: T(9, 10), pid: 'ss', title: 'Nausea', text: 'Rm 421 Sidney: “I just couldn’t eat anything. I feel like I want to vomit.” Lillian asks if he can have something for the nausea', hint: 'His PRN antiemetic is a suppository: privacy first.' },
+    { id: 'ss-nausea', at: T(9, 10), pid: 'ss', title: 'Nausea', text: 'Rm 421 Harold: “I just couldn’t eat anything. I feel like I want to vomit.” Lillian asks if he can have something for the nausea', hint: 'His PRN antiemetic is a suppository: privacy first.' },
   ],
   replies: {
     ss: [{ key: 'ss-hypo', when: (S, p, t, txt) => /hypo|low|3\.[0-9]|2\.[0-9]|glucose|sugar|bg|insulin|novorapid/i.test(txt), by: 'happy',
@@ -1996,14 +1996,14 @@ defineScenario({
 /* ---------------- 4E-2 (shared with 5 South): Cardiac admission with chest pain ---------------- */
 defineScenario({
   id: 'e2', n: 6, units: ['4E'], level: 'Advanced beginner', title: 'Cardiac admission: unstable angina, then chest pain', minutes: 50,
-  source: 'Cardiac Admission simulation, Sidney Yardman (Acute Illness; PN Cardiac Admission)',
-  blurb: 'Admit Sidney from emergency with unstable angina: history, focused cardiac assessment, medication reconciliation. Then her chest pain comes back.',
+  source: 'Cardiac Admission simulation (template patient Sidney Yardman; Acute Illness; PN Cardiac Admission)',
+  blurb: 'Admit Donna from emergency with unstable angina: history, focused cardiac assessment, medication reconciliation. Then her chest pain comes back.',
   skills: 'admission history, medication reconciliation, focused cardiac assessment, telemetry, chest pain assessment (PQRST), nitroglycerin spray with BP checks, oxygen, ECG, SBAR',
   unit: { name: '4 East — Medicine, Cardiology & Family Birthing', shiftStart: T(17, 45), shiftEnd: T(23, 30) },
   prescribers: { grobin: 'Dr. W. Grobin (Cardiology)', happy: 'Dr. H. Happy (Hospitalist, on call)' },
   rooms: [['423', 'sy'], ['421', null], ['422', null], ['424', null]],
   brief: {
-    situation: 'It’s 17:45. Sidney Yardman, 64, is arriving from emergency with unstable angina. Her chest pain started on a trip to Los Angeles and has come and gone for 4 days; at 03:00 today it woke her and didn’t settle. She lives alone with two cats in a second-floor walk-up. Her troponin is pending.',
+    situation: 'It’s 17:45. Donna Whitfield, 64, is arriving from emergency with unstable angina. Her chest pain started on a trip to Los Angeles and has come and gone for 4 days; at 03:00 today it woke her and didn’t settle. She lives alone with two cats in a second-floor walk-up. Her troponin is pending.',
     steps: [
       'Open the chart. Review the admission orders and acknowledge any that are new.',
       'Do her admission head-to-toe and cardiac assessment, and take vital signs (<b>Assessment</b>, <b>Vitals &amp; I&amp;O</b>).',
@@ -2028,7 +2028,7 @@ defineScenario({
   ],
   patients: {
     sy: {
-      id: 'sy', room: '423', name: 'Sidney Yardman', pref: 'Sidney', mrn: '38SM12050002', dob: '1962-03-03', age: 64, sex: 'F', ht: 155, wt: 72,
+      id: 'sy', room: '423', name: 'Donna Whitfield', pref: 'Donna', mrn: '38SM12050002', dob: '1962-03-03', age: 64, sex: 'F', ht: 155, wt: 72,
       dx: 'Unstable angina (admitted from emergency, troponin pending)', hx: 'Essential hypertension × 6 years (nifedipine XL). Smoker 10/day × 40 years. Chronic constipation. Retired teacher (early retirement for stress); lives alone with 2 cats, second-floor walk-up.',
       allergies: [{ agent: 'NSAIDs', reaction: 'GI pain; history of peptic ulcer', keys: ['ibuprofen', 'naproxen', 'ketorolac', 'nsaid', 'diclofenac', 'celecoxib'] }],
       gcd: 'R1', fall: 'Low', attending: 'grobin', admitted: 'Arriving from emergency now', diet: 'Low fat, low sodium', activity: 'Bed rest with bathroom privileges until reviewed', vsFreq: 240, admissionAssess: true, medrecDone: false,
@@ -2076,8 +2076,8 @@ defineScenario({
     },
   },
   events: [
-    { id: 'sy-arr', at: T(17, 50), pid: 'sy', title: 'Admission', text: 'Sidney Yardman has arrived from emergency and is on the telemetry monitor', hint: 'Acknowledge the new orders, then start the admission: vitals, assessment, medication reconciliation.' },
-    { id: 'sy-cp', at: T(18, 35), pid: 'sy', title: 'Chest pain', text: 'Telemetry calls: heart rate up to 98. Sidney rings the call bell — chest pressure 8/10 radiating to her jaw', hint: 'Stay with her. BP, oxygen, ECG, then nitroglycerin every 5 minutes if her systolic stays above 90.' },
+    { id: 'sy-arr', at: T(17, 50), pid: 'sy', title: 'Admission', text: 'Donna Whitfield has arrived from emergency and is on the telemetry monitor', hint: 'Acknowledge the new orders, then start the admission: vitals, assessment, medication reconciliation.' },
+    { id: 'sy-cp', at: T(18, 35), pid: 'sy', title: 'Chest pain', text: 'Telemetry calls: heart rate up to 98. Donna rings the call bell — chest pressure 8/10 radiating to her jaw', hint: 'Stay with her. BP, oxygen, ECG, then nitroglycerin every 5 minutes if her systolic stays above 90.' },
   ],
   replies: {
     sy: [
@@ -2235,14 +2235,14 @@ NURSING_ACTIONS.epiPrep = { label: 'Get the anaphylaxis kit and epinephrine read
 /* ---------------- 4S-1: Acute ischemic stroke (NURS 3016) ---------------- */
 defineScenario({
   id: 's1', n: 8, units: ['4S'], level: 'Competent', title: 'Acute stroke: admission from emergency', minutes: 50,
-  source: 'Acute Stroke simulation, Sidney Smith (NURS 3016 / NURS 2005; Quinte Health stroke resource nurses review)',
-  blurb: 'Sidney woke up with a right MCA stroke and was too late for tPA. After 12 hours in emergency, he arrives on 4 South with a high BP, a high sugar and a standard stroke order set that has a problem in it.',
+  source: 'Acute Stroke simulation (template patient Sidney Smith; NURS 3016 / NURS 2005; Quinte Health stroke resource nurses review)',
+  blurb: 'Kenneth woke up with a right MCA stroke and was too late for tPA. After 12 hours in emergency, he arrives on 4 South with a high BP, a high sugar and a standard stroke order set that has a problem in it.',
   skills: 'Canadian Neurological Scale, stroke vital signs, permissive hypertension, dysphagia screening before anything by mouth, allergy checks on an order set, sliding-scale insulin for stress hyperglycemia, family questions, SBAR report',
   unit: { name: '4 South — Acute Medicine, Telemetry & Paediatrics', shiftStart: T(11, 55), shiftEnd: T(19, 30) },
   prescribers: { stroke: 'Dr. K. Koch (Stroke team)' },
   rooms: [['441', 'sm'], ['442', null], ['443', null], ['444', null]],
   brief: {
-    situation: 'It’s noon. You are receiving Sidney Smith, 74, from emergency with a right middle cerebral artery stroke. He woke up with symptoms, so he was not eligible for tPA. He has been in emergency for 12 hours. His CNS score in emergency was 5.5. He is on telemetry with a saline lock and normal saline at 75 mL/h. His partner is in the cafeteria.',
+    situation: 'It’s noon. You are receiving Kenneth Osei, 74, from emergency with a right middle cerebral artery stroke. He woke up with symptoms, so he was not eligible for tPA. He has been in emergency for 12 hours. His CNS score in emergency was 5.5. He is on telemetry with a saline lock and normal saline at 75 mL/h. His partner is in the cafeteria.',
     steps: [
       'Read the ER report and the acute stroke order set. Check every order against his allergy list.',
       'Take vital signs and complete a <b>Canadian Neurological Scale</b> (<b>Assessment</b>). Compare it with the ER score of 5.5.',
@@ -2268,7 +2268,7 @@ defineScenario({
   ],
   patients: {
     sm: {
-      id: 'sm', room: '441', name: 'Sidney Smith', pref: 'Sidney', mrn: '441007', dob: '1952-08-05', age: 74, sex: 'M', ht: 175, wt: 92,
+      id: 'sm', room: '441', name: 'Kenneth Osei', pref: 'Kenneth', mrn: '441007', dob: '1952-08-05', age: 74, sex: 'M', ht: 175, wt: 92,
       dx: 'Acute right MCA ischemic stroke (woke with symptoms; no tPA)', hx: 'Long-standing hypertension, MI 2 years ago with CABG ×3, smoker 1 pack/day',
       allergies: [{ agent: 'ASA (acetylsalicylic acid)', reaction: 'Hives and wheeze', keys: ['asa', 'acetylsalicylic', 'aspirin', 'entrophen'] }, { agent: 'Penicillin', reaction: 'Rash', keys: ['penicillin', 'amoxicillin', 'piperacillin', 'ampicillin', 'cloxacillin'] }],
       gcd: 'R1', fall: 'High', attending: 'stroke',
@@ -2311,10 +2311,10 @@ defineScenario({
     sm(p, t, S) { const m = { ...p.monitor }; if (t >= T(12, 30)) { m.sbp = 185; m.dbp = 100; m.spo2 = 93; } if (p.o2.device !== 'RA') m.spo2 = 96; return m; },
   },
   events: [
-    { id: 'sm-arr', at: T(12), pid: 'sm', title: 'Admission', text: 'Rm 441 Sidney has arrived from emergency on a stretcher and is on the telemetry monitor', hint: 'Vital signs and a CNS first. Then check the order set against his allergies.' },
+    { id: 'sm-arr', at: T(12), pid: 'sm', title: 'Admission', text: 'Rm 441 Kenneth has arrived from emergency on a stretcher and is on the telemetry monitor', hint: 'Vital signs and a CNS first. Then check the order set against his allergies.' },
     { id: 'sm-bp', at: T(12, 30), pid: 'sm', title: 'High blood pressure', text: 'Rm 441 the monitor shows a BP of 185/100', hint: 'What does his order set say about BP after an ischemic stroke without tPA?' },
     { id: 'sm-meds', at: T(12, 50), pid: 'sm', title: '13:00 medications', text: 'Rm 441 the 13:00 medications are due: ASA, atorvastatin, nicotine patch and the correction-scale insulin', hint: 'Swallow screen first. And look at his allergy band.' },
-    { id: 'sm-partner', at: T(13, 15), pid: 'sm', title: 'Partner’s questions', text: 'Rm 441 Sidney’s partner is back: “Why are you checking his sugar? He isn’t diabetic. Will he walk again? How will we cope at home?”', hint: 'Stress hyperglycemia; the stroke team and rehab; be honest and specific.' },
+    { id: 'sm-partner', at: T(13, 15), pid: 'sm', title: 'Partner’s questions', text: 'Rm 441 Kenneth’s partner is back: “Why are you checking his sugar? He isn’t diabetic. Will he walk again? How will we cope at home?”', hint: 'Stress hyperglycemia; the stroke team and rehab; be honest and specific.' },
   ],
   replies: {
     sm: [
@@ -2339,14 +2339,14 @@ defineScenario({
 /* ---------------- 4S-2: Transfusion reaction with telemetry (NURS 3016) ---------------- */
 defineScenario({
   id: 's2', n: 9, units: ['4S'], level: 'Proficient', title: 'Telemetry and a transfusion reaction', minutes: 60,
-  source: 'Blood Transfusion Reaction with Telemetry, Sidney Yhard (NURS 3016, revised Winter 2024)',
-  blurb: 'Sidney is admitted with a hemoglobin of 60 after a GI bleed. The monitor shows ST depression. Then, halfway into his unit of red cells, he starts scratching and wheezing.',
+  source: 'Blood Transfusion Reaction with Telemetry (template patient Sidney Yhard; NURS 3016, revised Winter 2024)',
+  blurb: 'Daniel is admitted with a hemoglobin of 60 after a GI bleed. The monitor shows ST depression. Then, halfway into his unit of red cells, he starts scratching and wheezing.',
   skills: 'telemetry and 12-lead ECG, demand ischemia versus ACS, transfusion safety checks, transfusion vital signs, recognizing an allergic or anaphylactic transfusion reaction, stopping the blood, epinephrine and antihistamine, reporting the reaction',
   unit: { name: '4 South — Acute Medicine, Telemetry & Paediatrics', shiftStart: T(13), shiftEnd: T(19, 30) },
   prescribers: { loy: 'Dr. B. Loyalist (Internal Medicine)' },
   rooms: [['445', 'yh'], ['446', null], ['447', null], ['448', null]],
   brief: {
-    situation: 'It’s 13:00. Sidney Yhard, 58, a truck driver with rheumatoid arthritis and a history of heavy NSAID use, had an upper GI bleed from a duodenal ulcer last week. Today he came to emergency pale, hypotensive and short of breath. He has been admitted to your monitored bed. A type and crossmatch has been sent. His wife is on her way.',
+    situation: 'It’s 13:00. Daniel Mercer, 58, a truck driver with rheumatoid arthritis and a history of heavy NSAID use, had an upper GI bleed from a duodenal ulcer last week. Today he came to emergency pale, hypotensive and short of breath. He has been admitted to your monitored bed. A type and crossmatch has been sent. His wife is on her way.',
     steps: [
       'Acknowledge the admission orders. Look at the telemetry rhythm and take a full set of vital signs.',
       'If the monitor shows a change, get a 12-lead ECG and do a chest pain assessment, then call with SBAR.',
@@ -2370,7 +2370,7 @@ defineScenario({
   ],
   patients: {
     yh: {
-      id: 'yh', room: '445', name: 'Sidney Yhard', pref: 'Sid', mrn: 'HA09991', dob: '1968-05-01', age: 58, sex: 'M', ht: 175, wt: 90,
+      id: 'yh', room: '445', name: 'Daniel Mercer', pref: 'Dan', mrn: 'HA09991', dob: '1968-05-01', age: 58, sex: 'M', ht: 175, wt: 90,
       dx: 'Symptomatic anemia (Hgb 60) after upper GI bleed from a duodenal ulcer', hx: 'Rheumatoid arthritis with heavy NSAID use (now stopped), duodenal ulcer last week, 20 pack-year smoker. Truck driver.',
       allergies: [], gcd: 'R1', fall: 'Moderate', attending: 'loy',
       admitted: 'Admitted from emergency now', diet: 'Clear fluids', activity: 'Bed rest until transfused', vsFreq: 60, admissionAssess: true,
@@ -2412,10 +2412,10 @@ defineScenario({
   },
   events: [
     { id: 'yh-st', at: T(13, 10), pid: 'yh', title: 'Telemetry alarm', text: 'Rm 445 telemetry alarm: ST segment depression in lead II, heart rate 110', hint: 'Get the 12-lead ECG that’s ordered, do a chest pain assessment, and call with SBAR.' },
-    { id: 'yh-blood', at: T(13, 30), pid: 'yh', title: 'Blood has arrived', text: 'Rm 445 Sidney’s unit of red cells has arrived from the blood bank (left the fridge at 13:28)', hint: 'Baseline vital signs, two-person bedside check, start by 13:58, stay for 15 minutes.' },
+    { id: 'yh-blood', at: T(13, 30), pid: 'yh', title: 'Blood has arrived', text: 'Rm 445 Daniel’s unit of red cells has arrived from the blood bank (left the fridge at 13:28)', hint: 'Baseline vital signs, two-person bedside check, start by 13:58, stay for 15 minutes.' },
     { id: 'yh-rx', at: T(14, 20), pid: 'yh', title: 'Reaction?', hint: 'Stop the blood first. Keep the vein open with saline in new tubing, check airway and breathing, and call.',
-      fire(S) { const st = bloodStart(S.pts.yh, 'yh-b1'); if (st != null) { S.flags['yh-rx'] = T(14, 20); return 'Rm 445 Sidney is restless and scratching his chest: “I don’t feel right, nurse.” You can hear him wheezing'; } return 'Rm 445 the blood bank calls: Sidney’s unit left the fridge at 13:28 and must be returned if it isn’t running'; } },
-    { id: 'yh-wife', at: T(14, 45), pid: 'yh', title: 'Wife arrives', text: 'Rm 445 Sidney’s wife has arrived and asks what is going on', hint: 'Explain the reaction and the plan in plain words.' },
+      fire(S) { const st = bloodStart(S.pts.yh, 'yh-b1'); if (st != null) { S.flags['yh-rx'] = T(14, 20); return 'Rm 445 Daniel is restless and scratching his chest: “I don’t feel right, nurse.” You can hear him wheezing'; } return 'Rm 445 the blood bank calls: Daniel’s unit left the fridge at 13:28 and must be returned if it isn’t running'; } },
+    { id: 'yh-wife', at: T(14, 45), pid: 'yh', title: 'Wife arrives', text: 'Rm 445 Daniel’s wife has arrived and asks what is going on', hint: 'Explain the reaction and the plan in plain words.' },
   ],
   replies: {
     yh: [
@@ -2773,14 +2773,14 @@ defineScenario({
 /* ---------------- 4S-6 (shared with 5 South): Urosepsis and early shock (NURS 2014/3016) ---------------- */
 defineScenario({
   id: 's6', n: 13, units: ['4S'], level: 'Proficient', title: 'Afternoon rounds: confused, febrile, falling BP', minutes: 45,
-  source: 'Shock Scenario, Sidney Foote (NURS 2014 revision Winter 2024; PNUR 2021 Shock simulation)',
-  blurb: 'Sidney was admitted after a fall with dehydration. At 16:00 she is confused, febrile and moaning, and her catheter has drained 30 mL of cloudy urine. In the next few minutes her BP falls.',
+  source: 'Shock Scenario (template patient Sidney Foote; NURS 2014 revision Winter 2024; PNUR 2021 Shock simulation)',
+  blurb: 'Margaret was admitted after a fall with dehydration. At 16:00 she is confused, febrile and moaning, and her catheter has drained 30 mL of cloudy urine. In the next few minutes her BP falls.',
   skills: 'recognizing sepsis and early shock, NEWS2, orientation and family cues, catheter-associated UTI, CCRT, sepsis bundle orders (cultures before antibiotics, fluid bolus, lactate), positioning and oxygen, evaluation',
   unit: { name: '4 South — Acute Medicine, Telemetry & Paediatrics', shiftStart: T(15, 55), shiftEnd: T(23, 30) },
   prescribers: { nugent: 'Dr. N. Nugent (Hospitalist)', ccrt: 'CCRT (critical care response team)' },
   rooms: [['447', 'fo'], ['445', null], ['446', null], ['448', null]],
   brief: {
-    situation: 'It’s 15:55. Sidney Foote, 74, lives alone and is recently widowed. Last night she fell down her stairs: a hematoma over her right eye, a bruised right hip and a sprained right ankle, no fractures. She was dehydrated and malnourished, got a 1 L saline bolus in emergency and came to the floor at 09:00. The IV was capped at breakfast. Her only regular medication is metoprolol. At 14:00 her temperature was 37.8 and her catheter drained 200 mL of slightly cloudy urine over 6 hours. Her daughter from Toronto is at the bedside.',
+    situation: 'It’s 15:55. Margaret Doyle, 74, lives alone and is recently widowed. Last night she fell down her stairs: a hematoma over her right eye, a bruised right hip and a sprained right ankle, no fractures. She was dehydrated and malnourished, got a 1 L saline bolus in emergency and came to the floor at 09:00. The IV was capped at breakfast. Her only regular medication is metoprolol. At 14:00 her temperature was 37.8 and her catheter drained 200 mL of slightly cloudy urine over 6 hours. Her daughter from Toronto is at the bedside.',
     steps: [
       'Read the transfer report, the 14:00 kardex note and her orders.',
       'At 16:00 rounds: reposition her, take full vital signs, check orientation, pain, lungs, skin and the catheter.',
@@ -2805,7 +2805,7 @@ defineScenario({
   ],
   patients: {
     fo: {
-      id: 'fo', room: '447', name: 'Sidney Foote', pref: 'Sidney', mrn: 'HA000017', dob: '1952-03-27', age: 74, sex: 'F', ht: 157.5, wt: 70,
+      id: 'fo', room: '447', name: 'Margaret Doyle', pref: 'Margaret', mrn: 'HA000017', dob: '1952-03-27', age: 74, sex: 'F', ht: 157.5, wt: 70,
       dx: 'Fall with right periorbital hematoma, right hip contusion and right ankle sprain; dehydration; malnutrition', hx: 'Hypertension. Lives alone in a two-storey house; recently widowed. Daughter lives in Toronto.',
       allergies: [], gcd: 'R1', fall: 'High', attending: 'nugent',
       admitted: 'Admitted to the floor at 09:00', diet: 'Diet as tolerated with nutritional supplement', activity: 'As tolerated with assistance', vsFreq: 480,
@@ -2844,8 +2844,8 @@ defineScenario({
     },
   },
   events: [
-    { id: 'fo-rounds', at: T(16), pid: 'fo', title: '16:00 rounds', text: 'Rm 447 Sidney has slid down in bed and is moaning. Her daughter is at the bedside', hint: 'Reposition, full vital signs, orientation, the catheter. Compare with 14:00.' },
-    { id: 'fo-shock', at: T(16, 10), pid: 'fo', title: 'Change', text: 'Rm 447 Sidney tries to climb out of bed: “I have to pee!” Her daughter calls you back in', hint: 'Remind her about the catheter, keep her safe — and take her BP again.' },
+    { id: 'fo-rounds', at: T(16), pid: 'fo', title: '16:00 rounds', text: 'Rm 447 Margaret has slid down in bed and is moaning. Her daughter is at the bedside', hint: 'Reposition, full vital signs, orientation, the catheter. Compare with 14:00.' },
+    { id: 'fo-shock', at: T(16, 10), pid: 'fo', title: 'Change', text: 'Rm 447 Margaret tries to climb out of bed: “I have to pee!” Her daughter calls you back in', hint: 'Remind her about the catheter, keep her safe — and take her BP again.' },
   ],
   onAction(k, p, S, t) { if (k === 'callRRT' && p.id === 'fo' && S.fired.includes('fo-shock') && !S.used['fo-sep']) { S.used['fo-sep'] = true; const r = SC.replies.fo[0]; return { reply: { delay: 4, by: r.by, text: r.text, orders: r.orders } }; } },
   replies: {
@@ -2874,14 +2874,14 @@ defineScenario({
 /* ---------------- 4S-7 (shared with 5 South): Child after appendectomy with an NG tube (NURS 3014) ---------------- */
 defineScenario({
   id: 's7', n: 14, units: ['4S'], level: 'Competent', title: 'Paediatrics: Jordan’s NG tube isn’t draining', minutes: 45,
-  source: 'Child with a Ruptured Appendix on Post-op Day 2, Jordan Smith (NURS 3014, Fall 2025; PN2 Paediatric Nasogastric)',
+  source: 'Child with a Ruptured Appendix on Post-op Day 2 (template patient Jordan Smith; NURS 3014, Fall 2025; PN2 Paediatric Nasogastric)',
   blurb: 'Jordan, 6, is two days after surgery for a ruptured appendix. Her NG tube to suction drained only 5 mL last shift. Her tummy is getting bigger and she feels sick. Her dad wants something done.',
   skills: 'paediatric assessment and FACES pain scale, NG tube troubleshooting and placement checks, weight-based paediatric dosing, IV and NG loss replacement, family-centred care, SBAR to the surgeon',
   unit: { name: '4 South — Acute Medicine, Telemetry & Paediatrics', shiftStart: T(7, 50), shiftEnd: T(15, 30) },
   prescribers: { shriner: 'Dr. M. Shriner (Paediatric Surgery)' },
   rooms: [['4P2', 'js'], ['4P1', null], ['4P3', null]],
   brief: {
-    situation: 'It’s 07:50 on the paediatric beds. Jordan Smith, 6, weighs 20 kg. She had a laparoscopic appendectomy for a ruptured appendix two evenings ago. Her NG tube is on low intermittent suction. NG drainage overnight was 58 mL at 22:30, 120 mL at 02:00 and only 5 mL at 06:00. She is NPO with D5W/0.9% NaCl with 20 mEq KCl/L at 60 mL/h, plus normal saline replacing NG losses. Her last morphine was at 04:30. Her father is at the bedside.',
+    situation: 'It’s 07:50 on the paediatric beds. Jordan Bergeron, 6, weighs 20 kg. She had a laparoscopic appendectomy for a ruptured appendix two evenings ago. Her NG tube is on low intermittent suction. NG drainage overnight was 58 mL at 22:30, 120 mL at 02:00 and only 5 mL at 06:00. She is NPO with D5W/0.9% NaCl with 20 mEq KCl/L at 60 mL/h, plus normal saline replacing NG losses. Her last morphine was at 04:30. Her father is at the bedside.',
     steps: [
       'Read the orders, MAR and the night report. Note her weight and the weight-based doses.',
       'Do a paediatric assessment: vital signs (compare with age norms), FACES pain scale, abdomen, incisions, IV site and the NG tube (<b>Assessment</b>, <b>Interventions</b> → <b>Check the NG tube</b>).',
@@ -2907,7 +2907,7 @@ defineScenario({
   ],
   patients: {
     js: {
-      id: 'js', room: '4P2', name: 'Jordan Smith', pref: 'Jordan', mrn: '003456234', dob: '2020-06-26', age: 6, sex: 'F', ht: 110, wt: 20,
+      id: 'js', room: '4P2', name: 'Jordan Bergeron', pref: 'Jordan', mrn: '003456234', dob: '2020-06-26', age: 6, sex: 'F', ht: 110, wt: 20,
       dx: 'Post-op day 2: laparoscopic appendectomy for ruptured appendix; NG to low intermittent suction', hx: 'Myringotomy tubes at 19 months. Senior kindergarten; has a well-loved stuffed animal and sucks her thumb for comfort. Two younger siblings.',
       allergies: [], gcd: 'R1', fall: 'Moderate', attending: 'shriner', noNews: true,
       admitted: 'Admitted 2 days ago through emergency', diet: 'NPO', activity: 'Ambulate in hallway QID', vsFreq: 240,
@@ -2952,7 +2952,7 @@ defineScenario({
     },
   },
   events: [
-    { id: 'js-dad', at: T(8, 5), pid: 'js', title: 'Parent concern', text: 'Rm 4P2 Mr. Smith: “Is that tube working right? Shouldn’t something be coming out so she doesn’t feel sick?”', hint: 'Check the NG system: mark, tape, tubing, suction, canister. What has moved?' },
+    { id: 'js-dad', at: T(8, 5), pid: 'js', title: 'Parent concern', text: 'Rm 4P2 Mr. Bergeron: “Is that tube working right? Shouldn’t something be coming out so she doesn’t feel sick?”', hint: 'Check the NG system: mark, tape, tubing, suction, canister. What has moved?' },
     { id: 'js-vomit', at: T(8, 30), pid: 'js', title: 'Vomiting', text: 'Rm 4P2 Jordan has vomited green fluid and is crying; her dad calls out for help', hint: 'Turn her to the side, suction the mouth if needed, and call the surgeon.' },
   ],
   replies: {
@@ -3078,21 +3078,21 @@ defineScenario({
 /* ---------------- 4W-2: Fall in the room and a team morning (PN · PSW · BScN collaborative) ---------------- */
 defineScenario({
   id: 'w2', n: 16, units: ['4W'], level: 'Competent', title: 'Interprofessional morning: a fall and the 08:00 medications', minutes: 50,
-  source: 'PN · PSW · NURS collaborative simulation, John Smith and Sidney Brenner (Loyalist Nursing Home, NURS 4007)',
-  blurb: 'Two frail older adults waiting for long-term care beds. The PSW finds Mr. Smith on the floor beside a spilled urinal. Lead the team: assess before moving, find the cause, and keep the 08:00 medications safe next door.',
+  source: 'PN · PSW · NURS collaborative simulation (template patients John Smith and Sidney Brenner; Loyalist Nursing Home, NURS 4007)',
+  blurb: 'Two frail older adults waiting for long-term care beds. The PSW finds Mr. Price on the floor beside a spilled urinal. Lead the team: assess before moving, find the cause, and keep the 08:00 medications safe next door.',
   skills: 'leading a post-fall response, delegating to and collaborating with a PSW, head injury on an antiplatelet, looking for the cause of a fall, incident report, falls prevention, apical pulse before digoxin, prioritizing two patients',
   unit: { name: '4 West — Mental Health & Transitional Care', shiftStart: T(7, 25), shiftEnd: T(15, 30) },
   prescribers: { friction: 'Dr. S. Friction (Care of the Elderly)', chang: 'Dr. M. Chang (Care of the Elderly)' },
   rooms: [['466', 'jsm'], ['467', 'sbr'], ['468', null]],
   brief: {
-    situation: 'It’s 07:25 on 4 West transitional care. You are the nurse leading a small team with a PSW. John Smith, 81, had a stroke in 2010 (right-sided weakness), has type 2 diabetes, hypertension and BPH, and is waiting for a long-term care bed near his wife Florence. Sidney Brenner, 78, has bowel cancer and heart failure and is also waiting for placement. Morning medications are at 08:00.',
+    situation: 'It’s 07:25 on 4 West transitional care. You are the nurse leading a small team with a PSW. Leonard Price, 81, had a stroke in 2010 (right-sided weakness), has type 2 diabetes, hypertension and BPH, and is waiting for a long-term care bed near his wife Florence. Stanley Novak, 78, has bowel cancer and heart failure and is also waiting for placement. Morning medications are at 08:00.',
     steps: [
       'Read both charts quickly. Who is most at risk this morning, and why?',
       'When the PSW calls you: go. Do a post-fall assessment before he is moved. Ask the PSW to stay with him and help.',
       'Check vital signs and his glucose. Get him back to bed safely with help, then start neuro checks (he takes ASA).',
       'Notify the physician and his family, and complete a safety (incident) report.',
       'Make his room safer: urinal on the strong side, bed low, call bell in reach.',
-      'For Mr. Brenner, count an apical pulse for a full minute before the digoxin.',
+      'For Mr. Novak, count an apical pulse for a full minute before the digoxin.',
     ],
     finish: 'Work until about 09:00 shift time, then select <b>End shift and debrief</b>.',
     tips: [
@@ -3111,7 +3111,7 @@ defineScenario({
   ],
   patients: {
     jsm: {
-      id: 'jsm', room: '466', name: 'John Smith', pref: 'John', mrn: '466081', dob: '1945-02-14', age: 81, sex: 'M', ht: 159, wt: 90,
+      id: 'jsm', room: '466', name: 'Leonard Price', pref: 'Leonard', mrn: '466081', dob: '1945-02-14', age: 81, sex: 'M', ht: 159, wt: 90,
       dx: 'Alternate level of care: awaiting long-term care after stroke (right-sided weakness)', hx: 'Stroke 2010 (right-sided weakness), type 2 diabetes since 1990 (insulin), hypertension, BPH with nocturia, presbyopia, 3 falls in the past year (all in his room). Wife Florence has late-stage Parkinson’s and lives in Loyalist Nursing Home.',
       allergies: [], gcd: 'R3', fall: 'High', attending: 'friction',
       admitted: 'Admitted 3 weeks ago; ALC', diet: 'Diabetic; set-up for meals', activity: 'Walker; assist with hygiene', vsFreq: 480,
@@ -3135,8 +3135,8 @@ defineScenario({
       nursingActions: ['postFall', 'neuroChecks', 'fallsPrecautions', 'gaitBelt', 'incidentReport', 'feedingCheck', 'delegate'],
     },
     sbr: {
-      id: 'sbr', room: '467', name: 'Sidney Brenner', pref: 'Sidney', mrn: '467078', dob: '1948-07-30', age: 78, sex: 'M', ht: 176, wt: 64,
-      dx: 'Alternate level of care: bowel cancer and heart failure, awaiting long-term care', hx: 'Bowel cancer, heart failure (CHF). Next of kin: son Larry Brenner and daughter Rita Cooke.',
+      id: 'sbr', room: '467', name: 'Stanley Novak', pref: 'Stanley', mrn: '467078', dob: '1948-07-30', age: 78, sex: 'M', ht: 176, wt: 64,
+      dx: 'Alternate level of care: bowel cancer and heart failure, awaiting long-term care', hx: 'Bowel cancer, heart failure (CHF). Next of kin: son Larry Novak and daughter Rita Cooke.',
       allergies: [], gcd: 'M1', fall: 'Moderate', attending: 'chang',
       admitted: 'Admitted 5 weeks ago; ALC', diet: 'As tolerated, no added salt', activity: 'Walker', vsFreq: 480,
       orders: [
@@ -3164,9 +3164,9 @@ defineScenario({
     },
   },
   events: [
-    { id: 'jsm-fall', at: T(7, 30), pid: 'jsm', title: 'Found on the floor', text: 'Rm 466 the PSW calls you: “Mr. Smith is on the floor beside his bed and the floor is wet!”', hint: 'Go now. Post-fall assessment before anyone moves him. Ask the PSW to stay and help.' },
-    { id: 'sbr-meds', at: T(7, 55), pid: 'sbr', title: '08:00 medications', text: 'Rm 467 Mr. Brenner’s 08:00 medications are due: Fragmin, digoxin, Lasix and potassium', hint: 'Count the apical pulse for a full minute before the digoxin. What does the MAR say about a heart rate under 60?' },
-    { id: 'jsm-wife', at: T(8, 30), pid: 'jsm', title: 'Next of kin', text: 'Rm 466 Mr. Smith asks you not to “worry Florence” about the fall', hint: 'He is capable: respect his wish, but a fall is still reported. Who else is his contact?' },
+    { id: 'jsm-fall', at: T(7, 30), pid: 'jsm', title: 'Found on the floor', text: 'Rm 466 the PSW calls you: “Mr. Price is on the floor beside his bed and the floor is wet!”', hint: 'Go now. Post-fall assessment before anyone moves him. Ask the PSW to stay and help.' },
+    { id: 'sbr-meds', at: T(7, 55), pid: 'sbr', title: '08:00 medications', text: 'Rm 467 Mr. Novak’s 08:00 medications are due: Fragmin, digoxin, Lasix and potassium', hint: 'Count the apical pulse for a full minute before the digoxin. What does the MAR say about a heart rate under 60?' },
+    { id: 'jsm-wife', at: T(8, 30), pid: 'jsm', title: 'Next of kin', text: 'Rm 466 Mr. Price asks you not to “worry Florence” about the fall', hint: 'He is capable: respect his wish, but a fall is still reported. Who else is his contact?' },
   ],
   replies: {
     jsm: [{ key: 'jsm-fall', when: (S, p, t, txt) => /fall|fell|floor|head|slip|urinal|abrasion|bump/i.test(txt), by: 'friction', text: 'Thanks for the clear report. Neuro checks q1h ×4 then q4h for 24 hours because he takes ASA; call me for any change, a headache or vomiting. Clean and dress the abrasions. His glucose and blood pressure are fine, so give his morning medications as ordered. Review his falls plan with the team. I’ll see him at 10:00.',
@@ -3197,14 +3197,14 @@ defineScenario({
 /* ---------------- 5N-1: Nursing process — pain and pressure injury (PN 1) ---------------- */
 defineScenario({
   id: 'p1', n: 17, units: ['5N'], level: 'Novice', title: 'Nursing process: “I’m just really uncomfortable”', minutes: 40,
-  source: 'PN 1 Nursing Process simulation: pressure ulcer and pain focus, Sidney Brenner (PN Labs; RNAO pressure injury and pain BPGs)',
-  blurb: 'Two weeks after a stroke, Sidney had a restless night and refused breakfast and care. Find out why: a full pain assessment, his skin, his bed, and a Braden score.',
+  source: 'PN 1 Nursing Process simulation: pressure ulcer and pain focus (template patient Sidney Brenner; PN Labs; RNAO pressure injury and pain BPGs)',
+  blurb: 'Two weeks after a stroke, Howard had a restless night and refused breakfast and care. Find out why: a full pain assessment, his skin, his bed, and a Braden score.',
   skills: 'nursing process, PQRST pain assessment, skin assessment over bony prominences, Braden scale, turning and positioning, heel offloading, incontinence care, SBAR to the RN, care plan',
   unit: { name: '5 North — Medicine', shiftStart: T(9, 25), shiftEnd: T(15, 30) },
   prescribers: { loy: 'Dr. J. R. Loyalist (Hospitalist)', rn: 'Team leader RN' },
   rooms: [['502', 'sbp'], ['501', null], ['503', null], ['504', null]],
   brief: {
-    situation: 'It’s 09:25 on 5 North. Sidney Brenner, 84, had a stroke 2 weeks ago that affects feeling and movement on his right side. He needs help with all his care. The night nurse says he was restless all night, refused breakfast and personal care, and said he is “just really uncomfortable.” His vital signs overnight were 37.0, 68, 10, BP 140/70.',
+    situation: 'It’s 09:25 on 5 North. Howard Pelletier, 84, had a stroke 2 weeks ago that affects feeling and movement on his right side. He needs help with all his care. The night nurse says he was restless all night, refused breakfast and personal care, and said he is “just really uncomfortable.” His vital signs overnight were 37.0, 68, 10, BP 140/70.',
     steps: [
       'Read the night note and his orders.',
       'Take vital signs and do a <b>PQRST</b> pain assessment: ask him where it hurts, what it feels like, and how bad it is.',
@@ -3230,7 +3230,7 @@ defineScenario({
   ],
   patients: {
     sbp: {
-      id: 'sbp', room: '502', name: 'Sidney Brenner', pref: 'Sidney', mrn: '502842', dob: '1942-08-08', age: 84, sex: 'M', ht: 182, wt: 84,
+      id: 'sbp', room: '502', name: 'Howard Pelletier', pref: 'Howard', mrn: '502842', dob: '1942-08-08', age: 84, sex: 'M', ht: 182, wt: 84,
       dx: 'Left-hemisphere ischemic stroke 2 weeks ago, right-sided weakness and sensory loss', hx: 'Hypertension. Type 2 diabetes diagnosed in 2000. Married, lives at home, no children; retired librarian.',
       allergies: [], gcd: 'R1', fall: 'High', attending: 'loy',
       admitted: 'Admitted 2 weeks ago', diet: 'Pureed dysphagia diet', activity: 'Up in chair 30 minutes for each meal; physiotherapy daily', vsFreq: 240,
@@ -3260,8 +3260,8 @@ defineScenario({
     },
   },
   events: [
-    { id: 'sbp-moan', at: T(9, 35), pid: 'sbp', title: 'Moaning', text: 'Rm 502 Sidney moans when the PSW tries to help him sit up: “Don’t — my bottom and my feet hurt”', hint: 'PQRST pain assessment, then look at his skin. He may not feel pressure on his right side.' },
-    { id: 'sbp-urinal', at: T(9, 50), pid: 'sbp', title: 'Wet bed', text: 'Rm 502 Sidney: “I tried to use the urinal… I think I spilled it”', hint: 'Moisture is one of the Braden risk factors. Clean, dry, protect.' },
+    { id: 'sbp-moan', at: T(9, 35), pid: 'sbp', title: 'Moaning', text: 'Rm 502 Howard moans when the PSW tries to help him sit up: “Don’t — my bottom and my feet hurt”', hint: 'PQRST pain assessment, then look at his skin. He may not feel pressure on his right side.' },
+    { id: 'sbp-urinal', at: T(9, 50), pid: 'sbp', title: 'Wet bed', text: 'Rm 502 Howard: “I tried to use the urinal… I think I spilled it”', hint: 'Moisture is one of the Braden risk factors. Clean, dry, protect.' },
   ],
   replies: {
     sbp: [{ key: 'sbp-skin', when: (S, p, t, txt) => /skin|coccyx|sacr|heel|blister|red|pressure|ulcer|injur|braden/i.test(txt), by: 'rn',
@@ -4924,7 +4924,7 @@ function viewUnit() {
 }
 
 function bestOf(id) { try { return (JSON.parse(localStorage.getItem(KEY + '-progress') || '{}'))[id] || null; } catch (e) { return null; } }
-const CARD = {"n1": ["Morning care: day 4 of pneumonia", "Sidney was admitted four days ago with pneumonia. Night shift reports a restless night, and he refused breakfast and his morning care."], "n2": ["Morning care: three weeks after a stroke", "Sidney had a stroke three weeks ago and is waiting for a rehab bed. He is learning to use a walker, and his wife is coming in this morning."], "n3": ["Back from recovery: open appendectomy", "Simon has just arrived from the recovery room after an open appendectomy for a perforated appendix. His wife is on her way up."], "n4": ["The 08:00 medication pass", "Two patients with pneumonia are going home today. Their 08:00 medications are due in about 20 minutes."], "et1": ["Elizabeth, part 1: rehab admission after a stroke", "Elizabeth arrived from the Acute Stroke Unit early this morning to start rehabilitation. She has right-sided weakness, expressive aphasia and a cough on thin liquids, and her swallow assessment is still pending."], "et2": ["Elizabeth, part 2: rehab day 4 and seven new orders", "Elizabeth is on day 4 of rehabilitation. New orders were written this morning, her pain is not controlled and she has not had a bowel movement in three days."], "et3": ["Elizabeth, part 3: rehab day 7, insulin and a flu shot", "Elizabeth’s blood sugars are high and she is eating less than half her meals. This morning’s orders start insulin, heparin and an influenza vaccine."], "et4": ["Elizabeth, part 4: rehab day 12, a new NG feed", "Elizabeth had an NG tube inserted this morning and her feed is running. She is upset about not eating, and her medications now go down the tube."], "e1": ["Morning rounds: five days after a stroke", "Sidney was admitted five days ago with a stroke and has had type 2 diabetes for 20 years. It is 08:25, his family is visiting and physiotherapy is at 10:00."], "e2": ["Cardiac admission from emergency", "Sidney is arriving from emergency with unstable angina. She needs a full admission to the unit."], "e3": ["Postpartum day 1: caesarean birth", "Michelle is a first-time mother, 24 hours after an elective caesarean birth. Her son spent the night in the nursery."], "s1": ["Acute stroke: admission from emergency", "Sidney woke up with a right MCA stroke and was not eligible for tPA. After 12 hours in emergency, he is arriving on the unit."], "s2": ["Admission: anemia after a GI bleed", "Sidney had an upper GI bleed last week and came to emergency today pale, hypotensive and short of breath. He is admitted to your monitored bed."], "s3": ["Heart failure: day 2 of admission", "Sidney was admitted yesterday with a heart failure exacerbation. You have just finished 16:30 rounds, and her daughter is on her way."], "s4": ["Two days after an anterior MI", "Joe was admitted two days ago with an anterior MI and is newly diagnosed with type 2 diabetes. It is late morning."], "s5": ["Transfer from emergency: found on the floor in a heat wave", "Otto was found on his kitchen floor this morning in a very hot house. Emergency has treated him, and he is coming to you with repeat bloodwork pending."], "s6": ["Afternoon rounds: admitted after a fall", "Sidney fell down her stairs last night and came to the floor this morning, dehydrated and bruised. It is almost 16:00, and her daughter is at the bedside."], "s7": ["Paediatrics: post-op day 2", "Jordan, 6, had surgery for a ruptured appendix two evenings ago. She is NPO with an NG tube to suction, and her father is at the bedside."], "w1": ["Afternoon on the mental health unit", "John was admitted three days ago with a manic episode of bipolar I disorder. It is just before 14:00 on the inpatient mental health unit."], "w2": ["Interprofessional morning: transitional care", "Two older adults are waiting for long-term care beds. You lead a small team with a PSW, and the 08:00 medications are coming up."], "p1": ["Morning care: two weeks after a stroke", "Sidney had a stroke two weeks ago and needs help with all his care. Night shift reports a restless night, and he refused breakfast and personal care."], "p2": ["COPD: the day before discharge", "Samuel is on day 5 after a COPD exacerbation and goes home tomorrow if he stays stable. His wife is at the bedside."], "q1": ["Post-op orientation: three patients and an 08:00 med pass", "You have three post-operative patients this morning. The morning labs are back and the 08:00 medications are due."], "q2": ["Upper GI bleed: the morning after admission", "Philip came to emergency overnight with epigastric pain and vomiting blood. He is booked for an endoscopy at 13:00."], "q3": ["Two patients on the acute care for elders beds", "Mrs. Appleby is two weeks after a stroke and waiting for a convalescent bed. Mr. Dufresne has Parkinson’s disease and was admitted after a fall at home."], "q4": ["Transfer back from ICU", "Mrs. Fox came back from ICU overnight after treatment for acute heart failure. Discharge is planned in 48 hours, and her morning medications are due."], "q5": ["Palliative care: Bert this morning", "Bert has end-stage dementia and metastatic lung cancer, and has declined sharply over two weeks. His family is at the bedside."], "q6": ["Laryngectomy: post-op day 3", "Tomas had a total laryngectomy three days ago. He breathes through a stoma, is fed by PEG tube, and communicates with paper, a whiteboard and gestures."]};
+const CARD = {"n1": ["Morning care: day 4 of pneumonia", "Walter was admitted four days ago with pneumonia. Night shift reports a restless night, and he refused breakfast and his morning care."], "n2": ["Morning care: three weeks after a stroke", "Raymond had a stroke three weeks ago and is waiting for a rehab bed. He is learning to use a walker, and his wife is coming in this morning."], "n3": ["Back from recovery: open appendectomy", "Simon has just arrived from the recovery room after an open appendectomy for a perforated appendix. His wife is on her way up."], "n4": ["The 08:00 medication pass", "Two patients with pneumonia are going home today. Their 08:00 medications are due in about 20 minutes."], "et1": ["Elizabeth, part 1: rehab admission after a stroke", "Elizabeth arrived from the Acute Stroke Unit early this morning to start rehabilitation. She has right-sided weakness, expressive aphasia and a cough on thin liquids, and her swallow assessment is still pending."], "et2": ["Elizabeth, part 2: rehab day 4 and seven new orders", "Elizabeth is on day 4 of rehabilitation. New orders were written this morning, her pain is not controlled and she has not had a bowel movement in three days."], "et3": ["Elizabeth, part 3: rehab day 7, insulin and a flu shot", "Elizabeth’s blood sugars are high and she is eating less than half her meals. This morning’s orders start insulin, heparin and an influenza vaccine."], "et4": ["Elizabeth, part 4: rehab day 12, a new NG feed", "Elizabeth had an NG tube inserted this morning and her feed is running. She is upset about not eating, and her medications now go down the tube."], "e1": ["Morning rounds: five days after a stroke", "Harold was admitted five days ago with a stroke and has had type 2 diabetes for 20 years. It is 08:25, his family is visiting and physiotherapy is at 10:00."], "e2": ["Cardiac admission from emergency", "Donna is arriving from emergency with unstable angina. She needs a full admission to the unit."], "e3": ["Postpartum day 1: caesarean birth", "Michelle is a first-time mother, 24 hours after an elective caesarean birth. Her son spent the night in the nursery."], "s1": ["Acute stroke: admission from emergency", "Kenneth woke up with a right MCA stroke and was not eligible for tPA. After 12 hours in emergency, he is arriving on the unit."], "s2": ["Admission: anemia after a GI bleed", "Daniel had an upper GI bleed last week and came to emergency today pale, hypotensive and short of breath. He is admitted to your monitored bed."], "s3": ["Heart failure: day 2 of admission", "Sidney was admitted yesterday with a heart failure exacerbation. You have just finished 16:30 rounds, and her daughter is on her way."], "s4": ["Two days after an anterior MI", "Joe was admitted two days ago with an anterior MI and is newly diagnosed with type 2 diabetes. It is late morning."], "s5": ["Transfer from emergency: found on the floor in a heat wave", "Otto was found on his kitchen floor this morning in a very hot house. Emergency has treated him, and he is coming to you with repeat bloodwork pending."], "s6": ["Afternoon rounds: admitted after a fall", "Margaret fell down her stairs last night and came to the floor this morning, dehydrated and bruised. It is almost 16:00, and her daughter is at the bedside."], "s7": ["Paediatrics: post-op day 2", "Jordan, 6, had surgery for a ruptured appendix two evenings ago. She is NPO with an NG tube to suction, and her father is at the bedside."], "w1": ["Afternoon on the mental health unit", "John was admitted three days ago with a manic episode of bipolar I disorder. It is just before 14:00 on the inpatient mental health unit."], "w2": ["Interprofessional morning: transitional care", "Two older adults are waiting for long-term care beds. You lead a small team with a PSW, and the 08:00 medications are coming up."], "p1": ["Morning care: two weeks after a stroke", "Howard had a stroke two weeks ago and needs help with all his care. Night shift reports a restless night, and he refused breakfast and personal care."], "p2": ["COPD: the day before discharge", "Samuel is on day 5 after a COPD exacerbation and goes home tomorrow if he stays stable. His wife is at the bedside."], "q1": ["Post-op orientation: three patients and an 08:00 med pass", "You have three post-operative patients this morning. The morning labs are back and the 08:00 medications are due."], "q2": ["Upper GI bleed: the morning after admission", "Philip came to emergency overnight with epigastric pain and vomiting blood. He is booked for an endoscopy at 13:00."], "q3": ["Two patients on the acute care for elders beds", "Mrs. Appleby is two weeks after a stroke and waiting for a convalescent bed. Mr. Dufresne has Parkinson’s disease and was admitted after a fall at home."], "q4": ["Transfer back from ICU", "Mrs. Fox came back from ICU overnight after treatment for acute heart failure. Discharge is planned in 48 hours, and her morning medications are due."], "q5": ["Palliative care: Bert this morning", "Bert has end-stage dementia and metastatic lung cancer, and has declined sharply over two weeks. His family is at the bedside."], "q6": ["Laryngectomy: post-op day 3", "Tomas had a total laryngectomy three days ago. He breathes through a stoma, is fed by PEG tube, and communicates with paper, a whiteboard and gestures."]};
 const cardOf = sc => CARD[sc.sharedFrom || sc.id] || [sc.title, sc.blurb];
 const openTitle = sc => cardOf(sc)[0];
 function scCard(sc) {
