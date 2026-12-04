@@ -12,7 +12,7 @@
 <link rel="icon" type="image/svg+xml" href="icon.svg">
 <link rel="apple-touch-icon" href="icon-192.png">
 <title>OpenSourceNursing.ca — Canadian Open Nursing Textbooks, Lecture PowerPoints &amp; Clinical Tools</title>
-<meta name="description" content="Free Canadian open nursing textbooks, 36 lecture PowerPoints and a browser-based EHR simulator for nursing students and instructors. Licensed CC BY-NC-SA 4.0.">
+<meta name="description" content="Free Canadian open nursing textbooks, 36 lecture PowerPoints, a browser-based EHR simulator and a hospital game for nursing students and instructors. Licensed CC BY-NC-SA 4.0.">
 <meta name="author" content="Andrew Lee, BEd, BN, MN, RN, CCN(C)">
 <link rel="canonical" href="https://opensourcenursing.ca/">
 <!-- Share previews (Canvas, Teams, email, social media) -->
@@ -21,14 +21,14 @@
 <meta property="og:locale" content="en_CA">
 <meta property="og:url" content="https://opensourcenursing.ca/">
 <meta property="og:title" content="OpenSourceNursing.ca — Canadian Open Nursing Textbooks &amp; Clinical Tools">
-<meta property="og:description" content="Free Canadian open nursing textbooks, 36 lecture PowerPoints and a browser-based EHR simulator for nursing students and instructors.">
+<meta property="og:description" content="Free Canadian open nursing textbooks, 36 lecture PowerPoints, a browser-based EHR simulator and a hospital game for nursing students and instructors.">
 <meta property="og:image" content="https://opensourcenursing.ca/og-image.png">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
 <meta property="og:image:alt" content="OpenSourceNursing.ca: free Canadian nursing textbooks, lecture slides and clinical tools">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:title" content="OpenSourceNursing.ca — Canadian Open Nursing Textbooks &amp; Clinical Tools">
-<meta name="twitter:description" content="Free Canadian open nursing textbooks, 36 lecture PowerPoints and a browser-based EHR simulator for nursing students and instructors.">
+<meta name="twitter:description" content="Free Canadian open nursing textbooks, 36 lecture PowerPoints, a browser-based EHR simulator and a hospital game for nursing students and instructors.">
 <meta name="twitter:image" content="https://opensourcenursing.ca/og-image.png">
 <style>
 /* ==========================================================================
@@ -617,6 +617,29 @@ a,button,summary,[role=button]{font-family:"OSN Chevron",var(--osn-font,"Atkinso
 .topic-chip{display:inline-flex;align-items:center;min-height:44px;padding:8px 16px;border-radius:6px;border:1.5px solid currentColor;background:transparent;color:inherit;font-size:15px;font-weight:700;cursor:pointer;transition:background .15s}
 .topic-chip:hover{background:rgba(127,127,127,.18)}
 .unit-rows{list-style:none;margin:0;padding:0}
+/* Three highlights: textbook, simulator, game */
+.published{grid-template-columns:repeat(3,minmax(0,1fr));gap:20px}
+.published .resource{padding:24px}
+.published .resource h3{font-size:21px}
+.published .facts{grid-template-columns:repeat(2,minmax(0,1fr))}
+.facts.three{grid-template-columns:repeat(3,minmax(0,1fr))!important}
+.published .resource-actions .btn:not(.sm){width:100%}
+.hero-actions .btn{white-space:nowrap}
+.trio{background:var(--primary-soft);border-radius:8px;padding:14px 16px}
+.trio-label{display:block;margin-bottom:8px;font-size:13px;font-weight:700;color:var(--primary)}
+.trio ol{list-style:none;margin:0;padding:0;display:grid;gap:8px}
+.trio li{display:flex;align-items:center;gap:10px;font-size:14.5px;font-weight:600;color:var(--ink)}
+.trio-n{flex:none;display:grid;place-items:center;width:26px;height:26px;border-radius:50%;background:var(--primary);color:#fff;font-size:13px;font-weight:700}
+.hl-row{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px}
+.hl{display:flex;flex-direction:column;gap:10px;padding:24px 22px 22px;background:var(--surface);color:var(--ink);border:1px solid var(--line);border-top:6px solid var(--primary);border-radius:var(--radius)}
+.hl.hl-sim{border-top-color:var(--accent)}
+.hl.hl-game{border-top-color:var(--live)}
+.hl-kicker{font-size:13px;font-weight:700;color:var(--accent-ink)}
+.hl h3{margin:0;font-size:21px;line-height:1.25;color:var(--primary)}
+.hl p{margin:0;font-size:15px;flex:1}
+.hl-actions{display:flex;flex-wrap:wrap;gap:8px;margin-top:6px}
+@media (max-width:960px){.published,.hl-row{grid-template-columns:1fr}.published .facts{grid-template-columns:repeat(4,minmax(0,1fr))}}
+@media (max-width:640px){.published .facts{grid-template-columns:repeat(2,minmax(0,1fr))}}
 @media (max-width:960px){.unit-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
 @media (max-width:640px){.unit-grid{grid-template-columns:1fr}}
 
@@ -624,10 +647,12 @@ a,button,summary,[role=button]{font-family:"OSN Chevron",var(--osn-font,"Atkinso
 .hero h1{max-width:26ch}
 .hero-lead{max-width:68ch;margin-bottom:0}
 .paths-head{position:relative;margin:-84px 0 14px;color:#fff;font-size:15px;font-weight:700;letter-spacing:.06em;text-transform:uppercase}
-.paths{position:relative;z-index:1;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px;margin:0 0 56px}
-.path{background:var(--surface);border-radius:12px;padding:26px 24px 24px;display:flex;flex-direction:column;gap:12px;box-shadow:0 16px 36px rgba(6,16,30,.2);border-top:6px solid var(--primary)}
-.path.p2{border-top-color:var(--accent)}
-.path.p3{border-top-color:#2E6F40}
+.hl-wrap{position:relative;z-index:1;margin:0 0 56px}
+.hl-wrap .hl{border:0;border-top:6px solid var(--primary);box-shadow:0 16px 36px rgba(6,16,30,.2)}
+.hl-wrap .hl.hl-sim{border-top-color:var(--accent)}
+.hl-wrap .hl.hl-game{border-top-color:var(--live)}
+.paths{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px;margin:0}
+.path{background:var(--surface);border:1px solid var(--line);border-radius:12px;padding:24px 22px 22px;display:flex;flex-direction:column;gap:12px}
 .path-who{font-size:13px;font-weight:700;color:var(--accent-ink)}
 .path h3{margin:0;font-size:22px;line-height:1.25;color:var(--primary)}
 .path p{margin:0;font-size:15px;flex:1}
@@ -661,6 +686,7 @@ a,button,summary,[role=button]{font-family:"OSN Chevron",var(--osn-font,"Atkinso
     <nav class="main-nav" aria-label="Main">
       <button type="button" class="nav-tab" data-view="medsurg">Textbook</button>
       <a class="nav-tab" href="ehrsim.html">EHR simulator</a>
+      <a class="nav-tab" href="hospital/">Hospital game</a>
     </nav>
   </div>
 </header>
@@ -673,8 +699,11 @@ a,button,summary,[role=button]{font-family:"OSN Chevron",var(--osn-font,"Atkinso
   <h2>Open Clinical EHR Simulator</h2>
   <ul>
     <li><a href="ehrsim.html">Launch the EHR Simulator</a></li>
-    <li><a href="hospital/">Play the Hospital Game</a></li>
     <li><a href="ehrsim-fr.html" hreflang="fr-CA" lang="fr-CA">Lancer la version française</a></li>
+  </ul>
+  <h2>The Hospital Game</h2>
+  <ul>
+    <li><a href="hospital/">Play the hospital game</a></li>
   </ul>
   <h2>Medical-Surgical Nursing: A Canadian Open Text</h2>
   <ul>
@@ -926,10 +955,11 @@ a,button,summary,[role=button]{font-family:"OSN Chevron",var(--osn-font,"Atkinso
     return '<section class="hero" aria-labelledby="heroTitle">' +
       '<div>' +
         '<h1 id="heroTitle">Free Canadian nursing textbooks, lecture slides and clinical tools</h1>' +
-        '<p class="hero-lead">Open resources for practical and registered nursing students and the faculty who teach them. Read every chapter online, download the lecture slides, practise in a simulated hospital chart, and adapt any of it for your own course.</p>' +
+        '<p class="hero-lead">Open resources for practical and registered nursing students and the faculty who teach them. Read every chapter online, practise in a simulated hospital chart, play the hospital game, and adapt any of it for your own course.</p>' +
         '<div class="hero-actions">' +
           '<button type="button" class="btn light go" data-action="go-view" data-target="medsurg">Read the textbook</button>' +
           '<a class="btn ghost go" href="ehrsim.html">Open the EHR simulator</a>' +
+          '<a class="btn ghost go" href="hospital/">Play the hospital game</a>' +
         '</div>' +
         '<p class="hero-byline">Written and maintained by <strong>Andrew Lee, BEd, BN, MN, RN, CCN(C)</strong>, a Canadian nurse educator. Everything here is licensed CC BY-NC-SA 4.0.</p>' +
       '</div>' +
@@ -938,62 +968,15 @@ a,button,summary,[role=button]{font-family:"OSN Chevron",var(--osn-font,"Atkinso
   }
 
   function renderPublishedHtml() {
-    var t = bookTotals();
     return '<section class="home-section" aria-labelledby="publishedTitle">' +
       '<div class="section-head">' +
-        '<h2 id="publishedTitle">Ready to use now</h2>' +
-        '<p>Both are free, need no account, and run in any current browser.</p>' +
+        '<h2 id="publishedTitle">Read it, practise it, play it</h2>' +
+        '<p>Three free resources that work together. All three run in any current browser.</p>' +
       '</div>' +
       '<div class="published">' +
-
-        '<article class="resource">' +
-          '<span class="status">Published, 1st edition</span>' +
-          '<h3>Medical-Surgical Nursing: A Canadian Open Text</h3>' +
-          '<p class="desc">A full adult medical-surgical text written for Canadian practice (maternal-newborn, pediatric and mental health nursing are outside its scope), with SI units throughout, CNO RPN and RN scope comparisons, clinical illustrations and REx-PN and NCLEX-RN style review questions. Every chapter has a matching PowerPoint lecture deck, and Appendix A gathers the adult SI reference lab values in one table.</p>' +
-          '<dl class="facts">' +
-            '<div><dt>Chapters</dt><dd>' + t.chapters + '</dd></div>' +
-            '<div><dt>Lecture decks</dt><dd>' + t.chapters + '</dd></div>' +
-            '<div><dt>Review questions</dt><dd>' + fmt(t.questions) + '</dd></div>' +
-            '<div><dt>Units</dt><dd>' + UNITS.length + '</dd></div>' +
-          '</dl>' +
-          '<form class="find" id="homeFindForm" role="search">' +
-            '<label for="homeFind">Find a topic in the textbook</label>' +
-            '<div class="find-row"><input type="search" id="homeFind" placeholder="e.g. sepsis, stroke, ECG" autocomplete="off">' +
-            '<button type="submit" class="btn outline">Search</button></div>' +
-          '</form>' +
-          '<div class="resource-actions">' +
-            '<button type="button" class="btn go" data-action="go-view" data-target="medsurg">Browse chapters and slides</button>' +
-            '<a class="btn outline" href="Medical-Surgical_Nursing_A_Canadian_Open_Text.pdf" download>Download the full textbook (PDF, 22 MB)</a>' +
-          '</div>' +
-        '</article>' +
-
-        '<article class="resource">' +
-          '<span class="status">Live</span>' +
-          '<h3>Open Clinical EHR Simulator</h3>' +
-          '<p class="desc">A simulated Canadian hospital chart and eMAR for skills labs, OSCE stations and case studies. Students scan wristbands and medications, read SI lab flowsheets, complete high-alert double checks and escalate deterioration with SBAR.</p>' +
-          '<figure class="chart">' +
-            '<div class="chart-frame">' +
-              '<div class="chart-bar">' +
-                '<span class="chart-h" aria-hidden="true">H</span>' +
-                '<strong>Tremblay, Marc</strong><span>68 M</span>' +
-                '<span class="mrn">MRN 40921</span>' +
-              '</div>' +
-              '<div class="chart-body">' +
-                '<div><strong>Dx:</strong> Acute decompensated HFrEF, atrial fibrillation</div>' +
-                '<div class="chart-allergy">Allergy: Penicillin (anaphylaxis)</div>' +
-                '<div class="chart-labs"><span class="low">K⁺ 3.2 mmol/L L</span> &nbsp; Cr 148 µmol/L &nbsp; INR 2.4</div>' +
-              '</div>' +
-            '</div>' +
-            '<figcaption>A sample patient banner from the simulator.</figcaption>' +
-          '</figure>' +
-          '<div class="resource-actions">' +
-            '<a class="btn go" href="ehrsim.html">Launch the simulator</a>' +
-            '<a class="btn outline go" href="hospital/">Play the hospital game</a>' +
-            '<a class="btn outline sm go" href="ehrsim-fr.html" hreflang="fr-CA" lang="fr-CA">Version française</a>' +
-            '<button type="button" class="btn outline sm go" data-action="preview-proj" data-proj="ehr">What’s in the simulator</button>' +
-          '</div>' +
-        '</article>' +
-
+        '<article class="resource res-book">' + bookCardInner('h3', true) + '</article>' +
+        '<article class="resource res-sim">' + simCardInner('h3') + '</article>' +
+        '<article class="resource res-game">' + gameCardInner('h3') + '</article>' +
       '</div>' +
     '</section>';
   }
@@ -1189,7 +1172,6 @@ a,button,summary,[role=button]{font-family:"OSN Chevron",var(--osn-font,"Atkinso
   function simActionsHtml() {
     return '<div class="resource-actions">' +
       '<a class="btn go" href="ehrsim.html">Launch the simulator</a>' +
-      '<a class="btn outline go" href="hospital/">Play the hospital game</a>' +
       '<a class="btn outline sm go" href="ehrsim-fr.html" hreflang="fr-CA" lang="fr-CA">Version française</a>' +
       '<button type="button" class="btn outline sm go" data-action="preview-proj" data-proj="ehr">What’s in the simulator</button>' +
     '</div>';
@@ -1212,7 +1194,60 @@ a,button,summary,[role=button]{font-family:"OSN Chevron",var(--osn-font,"Atkinso
       simActionsHtml();
   }
 
-  var PULL = 'Knowledge that heals belongs to everyone it might help. A barrier between a nursing student and that knowledge is a barrier to safe patient care.';
+  var GAME_DESC = 'A 2D top-down hospital game built from the EHR simulator, made to feel like a real game rather than a worksheet. It plays right in your browser, so there is nothing to download or install.';
+
+  function gameFactsHtml() {
+    return '<dl class="facts three">' +
+      '<div><dt>Top-down view</dt><dd>2D</dd></div>' +
+      '<div><dt>In your browser</dt><dd>Web</dd></div>' +
+      '<div><dt>To play</dt><dd>Free</dd></div>' +
+    '</dl>';
+  }
+
+  function gameActionsHtml() {
+    return '<div class="resource-actions">' +
+      '<a class="btn go" href="hospital/">Play the hospital game</a>' +
+    '</div>';
+  }
+
+  function gameCardInner(h) {
+    return '<span class="status">Playable now</span>' +
+      '<' + h + '>The Hospital Game</' + h + '>' +
+      '<p class="desc">' + GAME_DESC + '</p>' +
+      gameFactsHtml() +
+      trioHtml() +
+      gameActionsHtml();
+  }
+
+  function trioHtml() {
+    return '<div class="trio"><span class="trio-label">Try all three</span><ol>' +
+      '<li><span class="trio-n">1</span>Read a chapter in the textbook</li>' +
+      '<li><span class="trio-n">2</span>Practise charting in the EHR simulator</li>' +
+      '<li><span class="trio-n">3</span>Play the hospital game</li>' +
+    '</ol></div>';
+  }
+
+  /* The three highlights as short cards: textbook, simulator, game */
+  function highlightCardsHtml() {
+    var t = bookTotals();
+    return '<div class="hl-row">' +
+      '<article class="hl hl-book"><span class="hl-kicker">Open textbook</span>' +
+        '<h3>Medical-Surgical Nursing: A Canadian Open Text</h3>' +
+        '<p>' + t.chapters + ' chapters written for Canadian practice, each with a PowerPoint lecture deck and REx-PN and NCLEX-RN style review questions.</p>' +
+        '<div class="hl-actions"><button type="button" class="btn go" data-action="go-view" data-target="medsurg">Read the textbook</button></div></article>' +
+      '<article class="hl hl-sim"><span class="hl-kicker">Clinical simulation</span>' +
+        '<h3>Open Clinical EHR Simulator</h3>' +
+        '<p>A simulated Canadian hospital chart and eMAR for skills labs, OSCE stations and case studies, in English and French.</p>' +
+        '<div class="hl-actions"><a class="btn go" href="ehrsim.html">Launch the simulator</a>' +
+        '<a class="btn outline sm go" href="ehrsim-fr.html" hreflang="fr-CA" lang="fr-CA">Version française</a></div></article>' +
+      '<article class="hl hl-game"><span class="hl-kicker">Browser game</span>' +
+        '<h3>The Hospital Game</h3>' +
+        '<p>A 2D top-down hospital game built from the EHR simulator. It plays right in your browser, with nothing to install.</p>' +
+        '<div class="hl-actions"><a class="btn go" href="hospital/">Play the hospital game</a></div></article>' +
+    '</div>';
+  }
+
+  var PULL ='Knowledge that heals belongs to everyone it might help. A barrier between a nursing student and that knowledge is a barrier to safe patient care.';
   var LICENCE = 'That is why every resource on OpenSourceNursing.ca is free to read, print and adapt under a <a href="https://creativecommons.org/licenses/by-nc-sa/4.0/" target="_blank" rel="noopener">CC BY-NC-SA 4.0 licence</a>. The site is built to meet AODA and WCAG 2.1 AA accessibility standards.';
   var FACULTY_MAIL = 'mailto:andrew@opensourcenursing.ca?subject=Faculty%20Resources%20Request';
 
@@ -1233,7 +1268,10 @@ a,button,summary,[role=button]{font-family:"OSN Chevron",var(--osn-font,"Atkinso
         '<h1 id="heroTitle">Free Canadian nursing textbooks, lecture slides and clinical tools</h1>' +
         '<p class="hero-lead">Open resources for practical and registered nursing students and the faculty who teach them, written and maintained by Andrew Lee, BEd, BN, MN, RN, CCN(C). Licensed CC BY-NC-SA 4.0.</p>' +
       '</div></section>' +
-      '<h2 class="paths-head">Where would you like to start?</h2>' +
+      '<h2 class="paths-head">Read it, practise it, play it</h2>' +
+      '<div class="hl-wrap">' + highlightCardsHtml() + '</div>' +
+      '<section class="home-section" aria-labelledby="pathsTitle">' +
+      '<div class="section-head"><h2 id="pathsTitle">Not sure where to start?</h2><p>Pick the path that fits you.</p></div>' +
       '<div class="paths">' +
         '<article class="path p1"><span class="path-who">For nursing students</span><h3>Learn it, then practise it</h3>' +
           '<p>Read any of the 36 chapters online, then practise charting, medication safety and SBAR escalation in a simulated hospital chart.</p>' +
@@ -1250,7 +1288,7 @@ a,button,summary,[role=button]{font-family:"OSN Chevron",var(--osn-font,"Atkinso
           '<div class="stack"><button type="button" class="btn go" data-action="go-view" data-target="medsurg">Browse chapters by unit</button>' +
           '<button type="button" class="btn outline go" data-action="go-view" data-target="labs">Review the SI lab values</button>' +
           '<a class="btn outline go" href="ehrsim-fr.html" hreflang="fr-CA" lang="fr-CA">Simulateur en français</a></div></article>' +
-      '</div>' +
+      '</div></section>' +
       '<section class="home-section" aria-labelledby="findTitle">' +
         '<div class="section-head"><h2 id="findTitle">Looking for something specific?</h2></div>' +
         '<div class="find-band">' + findFormHtml() + '<div><span class="chips-label">Popular topics</span>' + topicChipsHtml() + '</div></div>' +
