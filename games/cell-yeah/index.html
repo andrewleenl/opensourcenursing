@@ -185,6 +185,25 @@ body {
 	#rosie, #rosie .eyes, #status-bar.indeterminate #status-fill { animation: none; }
 	#status-fill { transition: none; }
 }
+#status-links {
+	margin-top: 1.25rem;
+}
+#status-links a {
+	display: inline-flex;
+	align-items: center;
+	min-height: 44px;
+	box-sizing: border-box;
+	padding: 0.6rem 1rem;
+	border: 2px solid #D5DCE4;
+	border-radius: 6px;
+	color: #FDFDFC;
+	font-weight: 600;
+	text-decoration: none;
+}
+#status-links a:hover, #status-links a:focus-visible {
+	background: var(--maple);
+	border-color: var(--maple);
+}
 		</style>
 		<link id="-gd-engine-icon" rel="icon" type="image/png" href="index.icon.png" />
 <link rel="apple-touch-icon" href="index.apple-touch-icon.png"/>
@@ -224,6 +243,7 @@ body {
 			<div id="status-bar" class="indeterminate"><div id="status-fill"></div></div>
 			<p id="status-text">Getting ready</p>
 			<div id="status-notice"></div>
+			<p id="status-links"><a href="../../">OpenSourceNursing.ca home</a></p>
 		</div>
 
 		<script>
