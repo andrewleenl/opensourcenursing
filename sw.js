@@ -1,4 +1,6 @@
 const CACHE_NAME = 'osn-pwa-v1';
+// Big game builds are never kept offline (each is about 10 MB or more)
+const SKIP_PREFIXES = ['/hospital/', '/games/'];
 const CORE_ASSETS = [
   './',
   './index.html',
@@ -20,6 +22,11 @@ self.addEventListener('activate', event => {
   event.waitUntil(
     caches.keys().then(keys =>
       Promise.all(keys.filter(k => k !== CACHE_NAME).map(k => caches.delete(k)))
+    ).then(() => caches.open(CACHE_NAME)).then(cache =>
+      // Remove game files that an earlier version of this worker stored
+      cache.keys().then(reqs => Promise.all(reqs
+        .filter(r => SKIP_PREFIXES.some(p => new URL(r.url).pathname.startsWith(p)))
+        .map(r => cache.delete(r))))
     )
   );
   self.clients.claim();
@@ -36,8 +43,8 @@ self.addEventListener('fetch', event => {
     return;
   }
 
-  // The hospital game in /hospital/ is about 40 MB; let the browser handle it without filling the offline cache
-  if (url.pathname.startsWith('/hospital/')) {
+  // Games in /hospital/ and /games/ are large; let the browser handle them without filling the offline cache
+  if (SKIP_PREFIXES.some(p => url.pathname.startsWith(p))) {
     return;
   }
 
