@@ -705,6 +705,10 @@ a,button,summary,[role=button]{font-family:"OSN Chevron",var(--osn-font,"Atkinso
   <ul>
     <li><a href="hospital/">Play the hospital game</a></li>
   </ul>
+  <h2>Cell Yeah! A&amp;P Flash Cards</h2>
+  <ul>
+    <li><a href="games/cell-yeah/">Play Cell Yeah!, anatomy and physiology flash cards</a></li>
+  </ul>
   <h2>Medical-Surgical Nursing: A Canadian Open Text</h2>
   <ul>
       <li><a href="Medical-Surgical_Nursing_A_Canadian_Open_Text.pdf">Download the full textbook (PDF, 22 MB)</a></li>
@@ -1207,6 +1211,7 @@ a,button,summary,[role=button]{font-family:"OSN Chevron",var(--osn-font,"Atkinso
   function gameActionsHtml() {
     return '<div class="resource-actions">' +
       '<a class="btn go" href="hospital/">Play the hospital game</a>' +
+      '<a class="btn outline go" href="games/cell-yeah/">Cell Yeah! A&amp;P flash cards</a>' +
     '</div>';
   }
 
@@ -1240,10 +1245,11 @@ a,button,summary,[role=button]{font-family:"OSN Chevron",var(--osn-font,"Atkinso
         '<p>A simulated Canadian hospital chart and eMAR for skills labs, OSCE stations and case studies, in English and French.</p>' +
         '<div class="hl-actions"><a class="btn go" href="ehrsim.html">Launch the simulator</a>' +
         '<a class="btn outline sm go" href="ehrsim-fr.html" hreflang="fr-CA" lang="fr-CA">Version française</a></div></article>' +
-      '<article class="hl hl-game"><span class="hl-kicker">Browser game</span>' +
+      '<article class="hl hl-game"><span class="hl-kicker">Browser games</span>' +
         '<h3>The Hospital Game</h3>' +
-        '<p>A 2D top-down hospital game built from the EHR simulator. It plays right in your browser, with nothing to install.</p>' +
-        '<div class="hl-actions"><a class="btn go" href="hospital/">Play the hospital game</a></div></article>' +
+        '<p>A 2D top-down hospital game built from the EHR simulator. It plays right in your browser, with nothing to install. Also new: <strong>Cell Yeah!</strong>, anatomy and physiology flash cards.</p>' +
+        '<div class="hl-actions"><a class="btn go" href="hospital/">Play the hospital game</a>' +
+        '<a class="btn outline sm go" href="games/cell-yeah/">Cell Yeah! A&amp;P flash cards</a></div></article>' +
     '</div>';
   }
 
