@@ -1270,36 +1270,9 @@ a,button,summary,[role=button]{font-family:"OSN Chevron",var(--osn-font,"Atkinso
       '</div></section>' +
       '<h2 class="paths-head">Read it, practise it, play it</h2>' +
       '<div class="hl-wrap">' + highlightCardsHtml() + '</div>' +
-      '<section class="home-section" aria-labelledby="pathsTitle">' +
-      '<div class="section-head"><h2 id="pathsTitle">Not sure where to start?</h2><p>Pick the path that fits you.</p></div>' +
-      '<div class="paths">' +
-        '<article class="path p1"><span class="path-who">For nursing students</span><h3>Learn it, then practise it</h3>' +
-          '<p>Read any of the 36 chapters online, then practise charting, medication safety and SBAR escalation in a simulated hospital chart.</p>' +
-          '<div class="stack"><button type="button" class="btn go" data-action="go-view" data-target="medsurg">Read the textbook</button>' +
-          '<a class="btn outline go" href="ehrsim.html">Launch the EHR simulator</a>' +
-          '<a class="btn outline go" href="hospital/">Play the hospital game</a></div></article>' +
-        '<article class="path p2"><span class="path-who">For instructors</span><h3>Teach with it</h3>' +
-          '<p>A PowerPoint lecture deck for every chapter, the whole textbook as a PDF, and the simulator’s instructor reference on request.</p>' +
-          '<div class="stack"><button type="button" class="btn go" data-action="go-view" data-target="medsurg">Download lecture slides</button>' +
-          '<a class="btn outline" href="Medical-Surgical_Nursing_A_Canadian_Open_Text.pdf" download>Full textbook (PDF, 22 MB)</a>' +
-          '<a class="btn outline go" href="' + FACULTY_MAIL + '">Request faculty resources</a></div></article>' +
-        '<article class="path p3"><span class="path-who">For exam preparation</span><h3>Review for REx-PN or NCLEX-RN</h3>' +
-          '<p>Every chapter has REx-PN and NCLEX-RN style review questions, and Appendix A puts the adult SI lab values in one table.</p>' +
-          '<div class="stack"><button type="button" class="btn go" data-action="go-view" data-target="medsurg">Browse chapters by unit</button>' +
-          '<button type="button" class="btn outline go" data-action="go-view" data-target="labs">Review the SI lab values</button>' +
-          '<a class="btn outline go" href="ehrsim-fr.html" hreflang="fr-CA" lang="fr-CA">Simulateur en français</a></div></article>' +
-      '</div></section>' +
-      '<section class="home-section" aria-labelledby="findTitle">' +
-        '<div class="section-head"><h2 id="findTitle">Looking for something specific?</h2></div>' +
-        '<div class="find-band">' + findFormHtml() + '<div><span class="chips-label">Popular topics</span>' + topicChipsHtml() + '</div></div>' +
-      '</section>' +
-      '<section class="home-section" aria-labelledby="contentsTitle2">' +
-        '<div class="section-head"><h2 id="contentsTitle2">Inside the textbook</h2><p>Choose a unit to see its chapters and lecture slides.</p></div>' +
-        '<ol class="unit-rows contents-flat">' + unitRowsHtml() + '</ol>' +
-      '</section>' +
-      renderPlannedHtml() +
       '<section class="home-section" aria-labelledby="whyTitle"><h2 id="whyTitle" class="visually-hidden">Why everything here is free</h2>' +
-        '<div class="why-strip"><p class="pull">' + PULL + '</p><p class="licence">' + LICENCE + '</p></div></section>';
+        '<div class="why-strip"><p class="pull">' + PULL + '</p><p class="licence">' + LICENCE + '</p></div></section>' +
+      renderPlannedHtml();
   }
 
   function renderMedSurgView() {
