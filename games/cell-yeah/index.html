@@ -185,6 +185,14 @@ body {
 	#rosie, #rosie .eyes, #status-bar.indeterminate #status-fill { animation: none; }
 	#status-fill { transition: none; }
 }
+#spoken {
+	position: absolute;
+	width: 1px;
+	height: 1px;
+	overflow: hidden;
+	clip-path: inset(50%);
+	white-space: nowrap;
+}
 #status-links {
 	margin-top: 1.25rem;
 }
@@ -210,9 +218,11 @@ body {
 
 	</head>
 	<body>
-		<canvas id="canvas">
+		<canvas id="canvas" role="application" aria-label="Cell Yeah! flash card game. Tab and the arrow keys move, Enter chooses, Escape goes back.">
 			Your browser does not support the canvas tag.
 		</canvas>
+		<!-- The game writes here what a screen reader should say (Ui.say in the game). -->
+		<div id="spoken" aria-live="polite"></div>
 
 		<noscript>
 			<p style="padding:1.5rem">Cell Yeah! needs JavaScript turned on.</p>
@@ -263,7 +273,10 @@ body {
 // Bridge for the browser or Android Back button. The game sets CellYeah.onBack
 // with JavaScriptBridge.create_callback and pushes a history entry for each screen
 // it opens past the home screen (see the design notes).
-window.CellYeah = { onBack: null };
+window.CellYeah = {
+	onBack: null,
+	say: function (text) { document.getElementById('spoken').textContent = text; },
+};
 window.addEventListener('popstate', function () {
 	if (typeof window.CellYeah.onBack === 'function') {
 		window.CellYeah.onBack();
@@ -273,7 +286,7 @@ window.addEventListener('popstate', function () {
 		<script src="cf-wasm-shim.js"></script>
 		<script src="index.js"></script>
 		<script>
-const GODOT_CONFIG = {"args":[],"canvasResizePolicy":2,"emscriptenPoolSize":8,"ensureCrossOriginIsolationHeaders":true,"executable":"index","experimentalVK":false,"fileSizes":{"index.pck":422444,"index.wasm":39514754},"focusCanvas":true,"gdextensionLibs":[],"godotPoolSize":4};
+const GODOT_CONFIG = {"args":[],"canvasResizePolicy":2,"emscriptenPoolSize":8,"ensureCrossOriginIsolationHeaders":true,"executable":"index","experimentalVK":false,"fileSizes":{"index.pck":444060,"index.wasm":39514754},"focusCanvas":true,"gdextensionLibs":[],"godotPoolSize":4};
 const GODOT_THREADS_ENABLED = false;
 const engine = new Engine(GODOT_CONFIG);
 
