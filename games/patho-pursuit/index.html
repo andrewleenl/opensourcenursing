@@ -203,15 +203,44 @@ body {
 	#rosie, #status-bar.indeterminate #status-fill { animation: none; }
 	#status-fill { transition: none; }
 }
+#spoken {
+	position: absolute;
+	width: 1px;
+	height: 1px;
+	overflow: hidden;
+	clip-path: inset(50%);
+	white-space: nowrap;
+}
+#status-links {
+	margin-top: 1.25rem;
+}
+#status-links a {
+	display: inline-flex;
+	align-items: center;
+	min-height: 44px;
+	box-sizing: border-box;
+	padding: 0.6rem 1rem;
+	border: 2px solid #D5DCE4;
+	border-radius: 6px;
+	color: #FDFDFC;
+	font-weight: 600;
+	text-decoration: none;
+}
+#status-links a:hover, #status-links a:focus-visible {
+	background: var(--maple);
+	border-color: var(--maple);
+}
 		</style>
 		<link id="-gd-engine-icon" rel="icon" type="image/png" href="index.icon.png" />
 <link rel="apple-touch-icon" href="index.apple-touch-icon.png"/>
 
 	</head>
 	<body>
-		<canvas id="canvas">
+		<canvas id="canvas" role="application" aria-label="Patho Pursuit flash card game. Tab and the arrow keys move, Enter chooses, Escape goes back.">
 			Your browser does not support the canvas tag.
 		</canvas>
+		<!-- The game writes here what a screen reader should say (Ui.say in the game). -->
+		<div id="spoken" aria-live="polite"></div>
 
 		<noscript>
 			<p style="padding:1.5rem">Patho Pursuit needs JavaScript turned on.</p>
@@ -224,6 +253,7 @@ body {
 			<div id="status-bar" class="indeterminate"><div id="status-fill"></div></div>
 			<p id="status-text">Getting ready</p>
 			<div id="status-notice"></div>
+			<p id="status-links"><a href="../../">OpenSourceNursing.ca home</a></p>
 		</div>
 
 		<script>
@@ -243,7 +273,10 @@ body {
 // Bridge for the browser or Android Back button. The game sets GameShell.onBack
 // with JavaScriptBridge.create_callback and pushes a history entry for each screen
 // it opens past the home screen (see the design notes).
-window.GameShell = { onBack: null };
+window.GameShell = {
+	onBack: null,
+	say: function (text) { document.getElementById('spoken').textContent = text; },
+};
 window.addEventListener('popstate', function () {
 	if (typeof window.GameShell.onBack === 'function') {
 		window.GameShell.onBack();
@@ -253,7 +286,7 @@ window.addEventListener('popstate', function () {
 		<script src="cf-wasm-shim.js"></script>
 		<script src="index.js"></script>
 		<script>
-const GODOT_CONFIG = {"args":[],"canvasResizePolicy":2,"emscriptenPoolSize":8,"ensureCrossOriginIsolationHeaders":true,"executable":"index","experimentalVK":false,"fileSizes":{"index.pck":787260,"index.wasm":39514754},"focusCanvas":true,"gdextensionLibs":[],"godotPoolSize":4};
+const GODOT_CONFIG = {"args":[],"canvasResizePolicy":2,"emscriptenPoolSize":8,"ensureCrossOriginIsolationHeaders":true,"executable":"index","experimentalVK":false,"fileSizes":{"index.pck":809868,"index.wasm":39514754},"focusCanvas":true,"gdextensionLibs":[],"godotPoolSize":4};
 const GODOT_THREADS_ENABLED = false;
 const engine = new Engine(GODOT_CONFIG);
 
