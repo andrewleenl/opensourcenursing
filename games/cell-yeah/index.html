@@ -12,7 +12,7 @@
 :root {
 	--lake: #1E3A5F;
 	--maple: #B3261E;
-	--paper: #F3F5F8;
+	--paper: #F6F8FB;
 }
 
 html, body {
@@ -68,20 +68,11 @@ body {
 }
 
 #rosie {
-	position: relative;
 	width: 7.5rem;
 	height: 7.5rem;
-	animation: hop 1.2s ease-in-out infinite;
+	overflow: visible;
 	filter: drop-shadow(0 0.5rem 0.9rem rgba(0, 0, 0, 0.28));
-}
-
-#rosie svg { display: block; width: 100%; height: 100%; overflow: visible; }
-
-#rosie .eyes { transform-origin: 0 -4.8px; animation: blink 4.2s infinite; }
-
-@keyframes blink {
-	0%, 92%, 100% { transform: scaleY(1); }
-	95% { transform: scaleY(0.12); }
+	animation: hop 1.2s ease-in-out infinite;
 }
 
 @keyframes hop {
@@ -182,35 +173,8 @@ body {
 }
 
 @media (prefers-reduced-motion: reduce) {
-	#rosie, #rosie .eyes, #status-bar.indeterminate #status-fill { animation: none; }
+	#rosie, #status-bar.indeterminate #status-fill { animation: none; }
 	#status-fill { transition: none; }
-}
-#spoken {
-	position: absolute;
-	width: 1px;
-	height: 1px;
-	overflow: hidden;
-	clip-path: inset(50%);
-	white-space: nowrap;
-}
-#status-links {
-	margin-top: 1.25rem;
-}
-#status-links a {
-	display: inline-flex;
-	align-items: center;
-	min-height: 44px;
-	box-sizing: border-box;
-	padding: 0.6rem 1rem;
-	border: 2px solid #D5DCE4;
-	border-radius: 6px;
-	color: #FDFDFC;
-	font-weight: 600;
-	text-decoration: none;
-}
-#status-links a:hover, #status-links a:focus-visible {
-	background: var(--maple);
-	border-color: var(--maple);
 }
 		</style>
 		<link id="-gd-engine-icon" rel="icon" type="image/png" href="index.icon.png" />
@@ -218,42 +182,52 @@ body {
 
 	</head>
 	<body>
-		<canvas id="canvas" role="application" aria-label="Cell Yeah! flash card game. Tab and the arrow keys move, Enter chooses, Escape goes back.">
+		<canvas id="canvas">
 			Your browser does not support the canvas tag.
 		</canvas>
-		<!-- The game writes here what a screen reader should say (Ui.say in the game). -->
-		<div id="spoken" aria-live="polite"></div>
 
 		<noscript>
 			<p style="padding:1.5rem">Cell Yeah! needs JavaScript turned on.</p>
 		</noscript>
 
 		<div id="status" role="status" aria-live="polite">
-			<div id="rosie" aria-hidden="true"><svg viewBox="-60 -60 120 120">
-				<g fill="#7A1712"><ellipse cx="-14.4" cy="39.2" rx="12.8" ry="8.4"/><ellipse cx="14.4" cy="39.2" rx="12.8" ry="8.4"/></g>
-				<g fill="#9D211A"><ellipse cx="-14.4" cy="39.2" rx="10" ry="5.6"/><ellipse cx="14.4" cy="39.2" rx="10" ry="5.6"/></g>
-				<g stroke="#7A1712" stroke-width="16" stroke-linecap="round"><line x1="-30" y1="0" x2="-39.2" y2="11.2"/><line x1="30" y1="0" x2="39.2" y2="11.2"/></g>
-				<g stroke="#9D211A" stroke-width="10.4" stroke-linecap="round"><line x1="-30" y1="0" x2="-39.2" y2="11.2"/><line x1="30" y1="0" x2="39.2" y2="11.2"/></g>
-				<circle r="42.8" fill="#7A1712"/>
-				<circle r="40" fill="#C43329"/>
-				<circle cy="2.4" r="29.6" fill="#B3261E"/>
-				<path d="M -34.37 -5.44 A 34.8 34.8 0 0 1 10.75 -33.1" fill="none" stroke="rgba(255,255,255,0.22)" stroke-width="4.8" stroke-linecap="round"/>
-				<ellipse cy="9.6" rx="22.4" ry="14.4" fill="#A8261D"/>
-				<ellipse cx="-17.6" cy="-20.8" rx="6.4" ry="3.6" fill="rgba(255,255,255,0.45)"/>
-				<g fill="rgba(242,139,130,0.75)"><ellipse cx="-23.2" cy="8.8" rx="5.2" ry="3.2"/><ellipse cx="23.2" cy="8.8" rx="5.2" ry="3.2"/></g>
-				<g class="eyes">
-					<ellipse cx="-13.2" cy="-4.8" rx="7.2" ry="9.2" fill="#fff"/><ellipse cx="13.2" cy="-4.8" rx="7.2" ry="9.2" fill="#fff"/>
-					<circle cx="-13.2" cy="-2.8" r="4.6" fill="#1B1B1B"/><circle cx="13.2" cy="-2.8" r="4.6" fill="#1B1B1B"/>
-					<circle cx="-11.6" cy="-4.8" r="1.6" fill="#fff"/><circle cx="14.8" cy="-4.8" r="1.6" fill="#fff"/>
+			<svg id="rosie" aria-hidden="true" viewBox="-54 -50 108 100">
+				<defs>
+					<radialGradient id="rb" cx="0.35" cy="0.3" r="0.85"><stop offset="0" stop-color="#FF7C70"/><stop offset="0.35" stop-color="#E2463A"/><stop offset="0.75" stop-color="#BF2B22"/><stop offset="1" stop-color="#8E1A13"/></radialGradient>
+					<radialGradient id="rd" cx="0.61" cy="0.69" r="0.75"><stop offset="0" stop-color="#E9594D"/><stop offset="0.65" stop-color="#CF3A2F"/><stop offset="1" stop-color="#A3231B"/></radialGradient>
+					<radialGradient id="ri" cx="0.5" cy="0.75" r="0.6"><stop offset="0" stop-color="#5F7FA5"/><stop offset="0.6" stop-color="#23466F"/><stop offset="1" stop-color="#18314E"/></radialGradient>
+					<radialGradient id="rc"><stop offset="0" stop-color="#FF9EAD" stop-opacity="0.7"/><stop offset="1" stop-color="#FF9EAD" stop-opacity="0"/></radialGradient>
+				</defs>
+				<g stroke-linecap="round" fill="none">
+					<path d="M-38 5L-45.8 17.8M38 5L45.8 17.8" stroke="#5A0E0A" stroke-width="8.5"/>
+					<path d="M-38 5L-45.8 17.8M38 5L45.8 17.8" stroke="#A11E17" stroke-width="5.5"/>
 				</g>
-				<path d="M 7.13 14.83 A 8 8 0 0 1 -7.13 14.83" fill="none" stroke="#fff" stroke-width="2.8" stroke-linecap="round"/>
-			</svg></div>
+				<circle cx="-45.8" cy="17.8" r="5" fill="#5A0E0A"/><circle cx="45.8" cy="17.8" r="5" fill="#5A0E0A"/>
+				<circle cx="-45.8" cy="17.8" r="3.6" fill="#C8352B"/><circle cx="45.8" cy="17.8" r="3.6" fill="#C8352B"/>
+				<ellipse cx="-13" cy="38" rx="8.8" ry="5.2" fill="#5A0E0A"/><ellipse cx="13" cy="38" rx="8.8" ry="5.2" fill="#5A0E0A"/>
+				<ellipse cx="-13" cy="37.4" rx="7" ry="3.8" fill="#A11E17"/><ellipse cx="13" cy="37.4" rx="7" ry="3.8" fill="#A11E17"/>
+				<ellipse rx="44.2" ry="38.2" fill="url(#rb)" stroke="#5A0E0A" stroke-width="2.4"/>
+				<ellipse cy="3.5" rx="26.5" ry="21.5" fill="url(#rd)" stroke="#A3231B" stroke-width="1"/>
+				<path d="M-39 -5.2A39.5 33.5 0 0 1 -6.2 -33.1" stroke="#fff" stroke-opacity="0.5" stroke-width="3.5" stroke-linecap="round" fill="none"/>
+				<circle cx="-30" cy="-12" r="2.2" fill="#fff" fill-opacity="0.75"/>
+				<ellipse cx="-20.5" cy="7.5" rx="6.5" ry="4" fill="url(#rc)"/><ellipse cx="20.5" cy="7.5" rx="6.5" ry="4" fill="url(#rc)"/>
+				<g id="rosie-eyes">
+					<ellipse cx="-11.5" cy="-4.5" rx="8.1" ry="9.7" fill="#5A0E0A"/><ellipse cx="11.5" cy="-4.5" rx="8.1" ry="9.7" fill="#5A0E0A"/>
+					<ellipse cx="-11.5" cy="-4.5" rx="6.8" ry="8.4" fill="#fff"/><ellipse cx="11.5" cy="-4.5" rx="6.8" ry="8.4" fill="#fff"/>
+					<ellipse cx="-10.9" cy="-3.3" rx="5" ry="6.2" fill="url(#ri)"/><ellipse cx="10.9" cy="-3.3" rx="5" ry="6.2" fill="url(#ri)"/>
+					<ellipse cx="-10.9" cy="-2.9" rx="2.6" ry="3.2" fill="#0C1726"/><ellipse cx="10.9" cy="-2.9" rx="2.6" ry="3.2" fill="#0C1726"/>
+					<circle cx="-12.7" cy="-5.7" r="2" fill="#fff"/><circle cx="9.1" cy="-5.7" r="2" fill="#fff"/>
+					<circle cx="-9.3" cy="-1.3" r="0.9" fill="#fff"/><circle cx="12.5" cy="-1.3" r="0.9" fill="#fff"/>
+				</g>
+				<path d="M-16.8 -15.4Q-12 -19.6 -7.2 -15.4M7.2 -15.4Q12 -19.6 16.8 -15.4" stroke="#5A0E0A" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
+				<path d="M-6.4 8.5A6.4 5.8 0 0 0 6.4 8.5Z" fill="#4A0B08"/>
+				<ellipse cy="12.2" rx="3.2" ry="1.7" fill="#FF8A93"/>
+			</svg>
 			<h1 id="status-title">Cell <span>Yeah!</span></h1>
 			<p id="status-subtitle">A&amp;P flash cards for nursing students</p>
 			<div id="status-bar" class="indeterminate"><div id="status-fill"></div></div>
 			<p id="status-text">Getting ready</p>
 			<div id="status-notice"></div>
-			<p id="status-links"><a href="../../">OpenSourceNursing.ca home</a></p>
 		</div>
 
 		<script>
@@ -273,10 +247,7 @@ body {
 // Bridge for the browser or Android Back button. The game sets CellYeah.onBack
 // with JavaScriptBridge.create_callback and pushes a history entry for each screen
 // it opens past the home screen (see the design notes).
-window.CellYeah = {
-	onBack: null,
-	say: function (text) { document.getElementById('spoken').textContent = text; },
-};
+window.CellYeah = { onBack: null };
 window.addEventListener('popstate', function () {
 	if (typeof window.CellYeah.onBack === 'function') {
 		window.CellYeah.onBack();
@@ -286,7 +257,7 @@ window.addEventListener('popstate', function () {
 		<script src="cf-wasm-shim.js"></script>
 		<script src="index.js"></script>
 		<script>
-const GODOT_CONFIG = {"args":[],"canvasResizePolicy":2,"emscriptenPoolSize":8,"ensureCrossOriginIsolationHeaders":true,"executable":"index","experimentalVK":false,"fileSizes":{"index.pck":450596,"index.wasm":39514754},"focusCanvas":true,"gdextensionLibs":[],"godotPoolSize":4};
+const GODOT_CONFIG = {"args":[],"canvasResizePolicy":2,"emscriptenPoolSize":8,"ensureCrossOriginIsolationHeaders":true,"executable":"index","experimentalVK":false,"fileSizes":{"index.pck":643828,"index.wasm":39514754},"focusCanvas":true,"gdextensionLibs":[],"godotPoolSize":4};
 const GODOT_THREADS_ENABLED = false;
 const engine = new Engine(GODOT_CONFIG);
 
