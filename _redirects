@@ -1,0 +1,3 @@
+# The old hospital game was replaced by Critical Cues (December 2026); keep old links working.
+/hospital /games/critical-cues/ 301
+/hospital/* /games/critical-cues/ 301

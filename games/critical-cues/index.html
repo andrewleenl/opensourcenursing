@@ -1,0 +1,69 @@
+<!DOCTYPE html>
+<html lang="en-CA">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#1E3A5F">
+<title>Critical Cues: a clinical judgment game · OpenSourceNursing.ca</title>
+<meta name="description" content="Critical Cues: a free pixel-art game for nursing students. Walk a hospital unit, notice what matters and act on it in 31 clinical judgment shifts. It plays in your browser, with nothing to install.">
+<link rel="canonical" href="https://opensourcenursing.ca/games/critical-cues/">
+<link rel="icon" type="image/svg+xml" href="/icon.svg">
+<link rel="apple-touch-icon" href="/icon-192.png">
+<!-- The game itself is hosted on itch.io and embedded below. Links start with / to match the rest of the site. -->
+<style>
+:root { --primary: #1E3A5F; --bg: #F3F5F8; --ink: #1B2430; --muted: #4A5566; --line: #D5DCE4; }
+* { box-sizing: border-box; }
+body {
+	margin: 0; min-height: 100vh; display: flex; flex-direction: column;
+	background: var(--bg); color: var(--ink); line-height: 1.5;
+	font-family: "Atkinson Hyperlegible Next", system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+}
+header { background: var(--primary); color: #fff; padding: 14px 20px; }
+header a { color: #fff; font-weight: 700; text-decoration: none; font-size: 18px; }
+header a:hover, header a:focus-visible { text-decoration: underline; }
+main { flex: 1; width: 100%; max-width: 1000px; margin: 0 auto; padding: 32px 20px 48px; }
+h1 { margin: 0 0 8px; font-size: 30px; line-height: 1.2; color: var(--primary); }
+.lead { margin: 0 0 24px; font-size: 17px; max-width: 46rem; }
+a { color: var(--primary); }
+a:focus-visible { outline: 3px solid #E8A33D; outline-offset: 2px; }
+
+.game-embed { max-width: 960px; aspect-ratio: 960 / 560; margin: 0 auto; background: #12202a; }
+.game-embed iframe { width: 100%; height: 100%; border: 0; display: block; }
+.game-embed-link { text-align: center; font-weight: 700; margin: 14px 0 32px; }
+
+.about { max-width: 46rem; font-size: 16px; }
+.about h2 { font-size: 20px; color: var(--primary); margin: 0 0 8px; }
+.about ul { padding-left: 1.2rem; margin: 0 0 16px; }
+.about li { margin-bottom: 6px; }
+.note { color: var(--muted); font-size: 15px; border-top: 1px solid var(--line); padding-top: 16px; }
+</style>
+</head>
+<body>
+<header><a href="/">OpenSourceNursing.ca</a></header>
+<main>
+	<h1>Critical Cues</h1>
+	<p class="lead">Walk a hospital unit, notice what matters and act on it. A free pixel-art clinical judgment game for nursing students, built from the scenarios in the <a href="/ehrsim.html">EHR simulator</a>. It plays right here in your browser, with nothing to install.</p>
+
+	<div class="game-embed">
+	  <iframe src="https://itch.io/embed-upload/21294380?color=12202a"
+	          title="Critical Cues"
+	          allow="fullscreen; autoplay"
+	          allowfullscreen
+	          loading="lazy">
+	    <a href="https://twelvegaugemage.itch.io/critical-cues">Play Critical Cues on itch.io</a>
+	  </iframe>
+	</div>
+	<p class="game-embed-link"><a href="https://twelvegaugemage.itch.io/critical-cues">Open Critical Cues on itch.io &gt;</a></p>
+
+	<section class="about" aria-labelledby="aboutTitle">
+		<h2 id="aboutTitle">How it works</h2>
+		<ul>
+			<li><strong>31 shifts across 7 units:</strong> Medicine, Surgery, Cardiology and Telemetry, Family Birthing, Paediatrics, Mental Health and Intensive Care.</li>
+			<li><strong>Play as an RN or an RPN.</strong> Some decisions change with your scope of practice.</li>
+			<li><strong>Clinical judgment, step by step.</strong> Every decision is tagged with a step of the clinical judgment model, and the debrief shows how you did on each.</li>
+		</ul>
+		<p class="note">Best played on a computer or a tablet held sideways. If the game does not load here, <a href="https://twelvegaugemage.itch.io/critical-cues">open it on itch.io</a>. All patients and staff are fictional; this is not clinical guidance.</p>
+	</section>
+</main>
+</body>
+</html>

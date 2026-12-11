@@ -12,7 +12,7 @@
 <link rel="icon" type="image/svg+xml" href="icon.svg">
 <link rel="apple-touch-icon" href="icon-192.png">
 <title>OpenSourceNursing.ca — Canadian Open Nursing Textbooks, Lecture PowerPoints &amp; Clinical Tools</title>
-<meta name="description" content="Free Canadian open nursing textbooks, 36 lecture PowerPoints, a browser-based EHR simulator and a hospital game for nursing students and instructors. Licensed CC BY-NC-SA 4.0.">
+<meta name="description" content="Free Canadian open nursing textbooks, 36 lecture PowerPoints, a browser-based EHR simulator and Critical Cues, a clinical judgment game for nursing students and instructors. Licensed CC BY-NC-SA 4.0.">
 <meta name="author" content="Andrew Lee, BEd, BN, MN, RN, CCN(C)">
 <link rel="canonical" href="https://opensourcenursing.ca/">
 <!-- Share previews (Canvas, Teams, email, social media) -->
@@ -21,14 +21,14 @@
 <meta property="og:locale" content="en_CA">
 <meta property="og:url" content="https://opensourcenursing.ca/">
 <meta property="og:title" content="OpenSourceNursing.ca — Canadian Open Nursing Textbooks &amp; Clinical Tools">
-<meta property="og:description" content="Free Canadian open nursing textbooks, 36 lecture PowerPoints, a browser-based EHR simulator and a hospital game for nursing students and instructors.">
+<meta property="og:description" content="Free Canadian open nursing textbooks, 36 lecture PowerPoints, a browser-based EHR simulator and Critical Cues, a clinical judgment game for nursing students and instructors.">
 <meta property="og:image" content="https://opensourcenursing.ca/og-image.png">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
 <meta property="og:image:alt" content="OpenSourceNursing.ca: free Canadian nursing textbooks, lecture slides and clinical tools">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:title" content="OpenSourceNursing.ca — Canadian Open Nursing Textbooks &amp; Clinical Tools">
-<meta name="twitter:description" content="Free Canadian open nursing textbooks, 36 lecture PowerPoints, a browser-based EHR simulator and a hospital game for nursing students and instructors.">
+<meta name="twitter:description" content="Free Canadian open nursing textbooks, 36 lecture PowerPoints, a browser-based EHR simulator and Critical Cues, a clinical judgment game for nursing students and instructors.">
 <meta name="twitter:image" content="https://opensourcenursing.ca/og-image.png">
 <style>
 /* ==========================================================================
@@ -686,7 +686,7 @@ a,button,summary,[role=button]{font-family:"OSN Chevron",var(--osn-font,"Atkinso
     <nav class="main-nav" aria-label="Main">
       <button type="button" class="nav-tab" data-view="medsurg">Textbook</button>
       <a class="nav-tab" href="ehrsim.html">EHR simulator</a>
-      <a class="nav-tab" href="hospital/">Hospital game</a>
+      <a class="nav-tab" href="games/critical-cues/">Critical Cues game</a>
     </nav>
   </div>
 </header>
@@ -701,9 +701,9 @@ a,button,summary,[role=button]{font-family:"OSN Chevron",var(--osn-font,"Atkinso
     <li><a href="ehrsim.html">Launch the EHR Simulator</a></li>
     <li><a href="ehrsim-fr.html" hreflang="fr-CA" lang="fr-CA">Lancer la version française</a></li>
   </ul>
-  <h2>The Hospital Game</h2>
+  <h2>Critical Cues: Clinical Judgment Game</h2>
   <ul>
-    <li><a href="hospital/">Play the hospital game</a></li>
+    <li><a href="games/critical-cues/">Play Critical Cues, a clinical judgment game</a></li>
   </ul>
   <h2>Cell Yeah! A&amp;P Flash Cards</h2>
   <ul>
@@ -963,11 +963,11 @@ a,button,summary,[role=button]{font-family:"OSN Chevron",var(--osn-font,"Atkinso
     return '<section class="hero" aria-labelledby="heroTitle">' +
       '<div>' +
         '<h1 id="heroTitle">Free Canadian nursing textbooks, lecture slides and clinical tools</h1>' +
-        '<p class="hero-lead">Open resources for practical and registered nursing students and the faculty who teach them. Read every chapter online, practise in a simulated hospital chart, play the hospital game, and adapt any of it for your own course.</p>' +
+        '<p class="hero-lead">Open resources for practical and registered nursing students and the faculty who teach them. Read every chapter online, practise in a simulated hospital chart, play Critical Cues, and adapt any of it for your own course.</p>' +
         '<div class="hero-actions">' +
           '<button type="button" class="btn light go" data-action="go-view" data-target="medsurg">Read the textbook</button>' +
           '<a class="btn ghost go" href="ehrsim.html">Open the EHR simulator</a>' +
-          '<a class="btn ghost go" href="hospital/">Play the hospital game</a>' +
+          '<a class="btn ghost go" href="games/critical-cues/">Play Critical Cues</a>' +
         '</div>' +
         '<p class="hero-byline">Written and maintained by <strong>Andrew Lee, BEd, BN, MN, RN, CCN(C)</strong>, a Canadian nurse educator. Everything here is licensed CC BY-NC-SA 4.0.</p>' +
       '</div>' +
@@ -1202,11 +1202,11 @@ a,button,summary,[role=button]{font-family:"OSN Chevron",var(--osn-font,"Atkinso
       simActionsHtml();
   }
 
-  var GAME_DESC = 'A 2D top-down hospital game built from the EHR simulator, made to feel like a real game rather than a worksheet. It plays right in your browser, so there is nothing to download or install.';
+  var GAME_DESC = 'A pixel-art clinical judgment game built from the EHR simulator: walk a hospital unit, notice what matters and act on it, then get a debrief on each step of the clinical judgment model. It plays right in your browser, so there is nothing to download or install.';
 
   function gameFactsHtml() {
     return '<dl class="facts three">' +
-      '<div><dt>Top-down view</dt><dd>2D</dd></div>' +
+      '<div><dt>Clinical shifts</dt><dd>31</dd></div>' +
       '<div><dt>In your browser</dt><dd>Web</dd></div>' +
       '<div><dt>To play</dt><dd>Free</dd></div>' +
     '</dl>';
@@ -1214,7 +1214,7 @@ a,button,summary,[role=button]{font-family:"OSN Chevron",var(--osn-font,"Atkinso
 
   function gameActionsHtml() {
     return '<div class="resource-actions">' +
-      '<a class="btn go" href="hospital/">Play the hospital game</a>' +
+      '<a class="btn go" href="games/critical-cues/">Play Critical Cues</a>' +
       '<a class="btn outline go" href="games/cell-yeah/">Cell Yeah! A&amp;P flash cards</a>' +
       '<a class="btn outline go" href="games/patho-pursuit/">Patho Pursuit: med-surg key terms</a>' +
     '</div>';
@@ -1222,7 +1222,7 @@ a,button,summary,[role=button]{font-family:"OSN Chevron",var(--osn-font,"Atkinso
 
   function gameCardInner(h) {
     return '<span class="status">Playable now</span>' +
-      '<' + h + '>The Hospital Game</' + h + '>' +
+      '<' + h + '>Critical Cues</' + h + '>' +
       '<p class="desc">' + GAME_DESC + '</p>' +
       gameFactsHtml() +
       trioHtml() +
@@ -1233,7 +1233,7 @@ a,button,summary,[role=button]{font-family:"OSN Chevron",var(--osn-font,"Atkinso
     return '<div class="trio"><span class="trio-label">Try all three</span><ol>' +
       '<li><span class="trio-n">1</span>Read a chapter in the textbook</li>' +
       '<li><span class="trio-n">2</span>Practise charting in the EHR simulator</li>' +
-      '<li><span class="trio-n">3</span>Play the hospital game</li>' +
+      '<li><span class="trio-n">3</span>Play Critical Cues</li>' +
     '</ol></div>';
   }
 
@@ -1251,9 +1251,9 @@ a,button,summary,[role=button]{font-family:"OSN Chevron",var(--osn-font,"Atkinso
         '<div class="hl-actions"><a class="btn go" href="ehrsim.html">Launch the simulator</a>' +
         '<a class="btn outline sm go" href="ehrsim-fr.html" hreflang="fr-CA" lang="fr-CA">Version française</a></div></article>' +
       '<article class="hl hl-game"><span class="hl-kicker">Browser games</span>' +
-        '<h3>The Hospital Game</h3>' +
-        '<p>A 2D top-down hospital game built from the EHR simulator. It plays right in your browser, with nothing to install. Also new: flash cards for <strong>Cell Yeah!</strong> (anatomy and physiology) and <strong>Patho Pursuit</strong> (med-surg key terms).</p>' +
-        '<div class="hl-actions"><a class="btn go" href="hospital/">Play the hospital game</a>' +
+        '<h3>Critical Cues</h3>' +
+        '<p>A pixel-art clinical judgment game built from the EHR simulator: 31 shifts across 7 hospital units. It plays right in your browser, with nothing to install. Also new: flash cards for <strong>Cell Yeah!</strong> (anatomy and physiology) and <strong>Patho Pursuit</strong> (med-surg key terms).</p>' +
+        '<div class="hl-actions"><a class="btn go" href="games/critical-cues/">Play Critical Cues</a>' +
         '<a class="btn outline sm go" href="games/cell-yeah/">Cell Yeah! A&amp;P flash cards</a>' +
         '<a class="btn outline sm go" href="games/patho-pursuit/">Patho Pursuit: med-surg key terms</a></div></article>' +
     '</div>';
