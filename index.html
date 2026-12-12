@@ -630,7 +630,7 @@ a,button,summary,[role=button]{font-family:"OSN Chevron",var(--osn-font,"Atkinso
 .trio ol{list-style:none;margin:0;padding:0;display:grid;gap:8px}
 .trio li{display:flex;align-items:center;gap:10px;font-size:14.5px;font-weight:600;color:var(--ink)}
 .trio-n{flex:none;display:grid;place-items:center;width:26px;height:26px;border-radius:50%;background:var(--primary);color:#fff;font-size:13px;font-weight:700}
-.hl-row{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px}
+.hl-row{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:18px}
 .hl{display:flex;flex-direction:column;gap:10px;padding:24px 22px 22px;background:var(--surface);color:var(--ink);border:1px solid var(--line);border-top:6px solid var(--primary);border-radius:var(--radius)}
 .hl.hl-sim{border-top-color:var(--accent)}
 .hl.hl-game{border-top-color:var(--live)}
@@ -651,6 +651,7 @@ a,button,summary,[role=button]{font-family:"OSN Chevron",var(--osn-font,"Atkinso
 .hl-wrap .hl{border:0;border-top:6px solid var(--primary);box-shadow:0 16px 36px rgba(6,16,30,.2)}
 .hl-wrap .hl.hl-sim{border-top-color:var(--accent)}
 .hl-wrap .hl.hl-game{border-top-color:var(--live)}
+.hl.hl-math,.hl-wrap .hl.hl-math{border-top-color:#B26A00}
 .paths{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px;margin:0}
 .path{background:var(--surface);border:1px solid var(--line);border-radius:12px;padding:24px 22px 22px;display:flex;flex-direction:column;gap:12px}
 .path-who{font-size:13px;font-weight:700;color:var(--accent-ink)}
@@ -684,7 +685,8 @@ a,button,summary,[role=button]{font-family:"OSN Chevron",var(--osn-font,"Atkinso
       </div>
     </button>
     <nav class="main-nav" aria-label="Main">
-      <button type="button" class="nav-tab" data-view="medsurg">Textbook</button>
+      <button type="button" class="nav-tab" data-view="medsurg">Med-surg textbook</button>
+      <a class="nav-tab" href="Survival_Math/">Survival Math</a>
       <a class="nav-tab" href="ehrsim.html">EHR simulator</a>
       <a class="nav-tab" href="games/critical-cues/">Critical Cues game</a>
     </nav>
@@ -879,23 +881,6 @@ a,button,summary,[role=button]{font-family:"OSN Chevron",var(--osn-font,"Atkinso
         '<div style="font-size:11px;font-weight:700;text-transform:uppercase;color:var(--accent);margin-bottom:6px">Sample Clinical Pearl • Contiguous 12-Lead STEMI Localization</div>' +
         '<div style="font-size:13px"><strong>Inferior Wall STEMI (Leads II, III, aVF — Right Coronary Artery):</strong> Always obtain right-sided precordial leads (<strong>V4R</strong>) to screen for right ventricular infarction before administering sublingual nitroglycerin, as preload reduction can precipitate profound hypotension.</div>' +
         '</div>'
-    },
-    math: {
-      kicker: "FUTURE PROJECT 05 • OPEN WORKBOOK & PRACTICE ENGINE",
-      title: "Clinical Math & Dosage Calculations for Nurses",
-      status: "Planned Open Textbook & Drill Bank",
-      summary: "A practical, anxiety-reducing clinical calculations textbook and interactive drill bank built exclusively around Canadian SI units, Health Canada drug labels, and ISMP Canada error-prevention standards.",
-      highlights: [
-        "Side-by-side Dimensional Analysis and Ratio-Proportion worked solutions for every calculation type",
-        "ISMP Canada 'Do Not Use' Abbreviations, Trailing Zero / Leading Zero rules (0.5 mg, never .5 mg or 5.0 mg), and Rounding Standards",
-        "Oral Tablets/Liquids, Parenteral Injections, and Powdered Vial Reconstitution using authentic Canadian DIN labels",
-        "Pediatric & Adult Weight-Based Safe Dose Verification (mg/kg/day and mg/kg/dose)",
-        "IV Flow Rates (mL/hr, gtt/min gravity drop factors), Heparin Protocols, and Critical Care Titration (mcg/kg/min, units/hr)"
-      ],
-      demoHtml: '<div style="background:var(--surface-alt);border:1px solid var(--line);padding:14px;margin-top:12px;border-radius:4px">' +
-        '<div style="font-size:11px;font-weight:700;text-transform:uppercase;color:var(--accent);margin-bottom:6px">Sample Worked Calculation • IV Heparin Infusion (Units/hr to mL/hr)</div>' +
-        '<div style="font-size:13px"><strong>Order:</strong> Infuse Heparin at <strong>1,200 units/hr</strong>. Pharmacy supplies premixed bag of <strong>25,000 units in 250 mL 0.45% NaCl</strong> (100 units/mL).<br><strong>Calculation:</strong> (1,200 units/hr) &divide; (100 units/mL) = <strong>12 mL/hr</strong> via smart infusion pump with independent RN double-check.</div>' +
-        '</div>'
     }
   };
 
@@ -1013,8 +998,7 @@ a,button,summary,[role=button]{font-family:"OSN Chevron",var(--osn-font,"Atkinso
   function renderPlannedHtml() {
     var items = [
       ['skills', 'Clinical Nursing Skills: A Canadian Open Text', 'Procedures with step-by-step rationales, CNO controlled acts, and printable OSCE checklists for sterile technique, IV therapy, wound care and more.'],
-      ['cardiac', 'Cardiac & ECG Nursing: A Canadian Open Text', 'Six-step rhythm analysis, 12-lead STEMI localization, CCS guidelines, pacing and hemodynamic monitoring.'],
-      ['math', 'Clinical Math & Dosage Calculations for Nurses', 'Dosage calculations in Canadian SI units with real DIN labels, ISMP safety rules, weight-based dosing and IV pump titration drills.']
+      ['cardiac', 'Cardiac & ECG Nursing: A Canadian Open Text', 'Six-step rhythm analysis, 12-lead STEMI localization, CCS guidelines, pacing and hemodynamic monitoring.']
     ];
     var rows = items.map(function (it) {
       return '<li class="planned-item">' +
@@ -1028,7 +1012,7 @@ a,button,summary,[role=button]{font-family:"OSN Chevron",var(--osn-font,"Atkinso
     return '<section class="home-section" aria-labelledby="plannedTitle">' +
       '<div class="section-head">' +
         '<h2 id="plannedTitle">In development</h2>' +
-        '<p>Three more open texts are planned. Preview the outline and a sample page of each.</p>' +
+        '<p>Two more open texts are planned. Preview the outline and a sample page of each.</p>' +
       '</div>' +
       '<ul class="planned-list">' + rows + '</ul>' +
     '</section>';
@@ -1258,15 +1242,20 @@ a,button,summary,[role=button]{font-family:"OSN Chevron",var(--osn-font,"Atkinso
     '</ol></div>';
   }
 
-  /* The three highlights as short cards: textbook, simulator, game */
+  /* The four projects as short cards: med-surg textbook, Survival Math, simulator, games */
   function highlightCardsHtml() {
     var t = bookTotals();
     return '<div class="hl-row">' +
       '<article class="hl hl-book"><span class="hl-kicker">Open textbook</span>' +
         '<h3>Medical-Surgical Nursing: A Canadian Open Text</h3>' +
-        '<p>' + t.chapters + ' chapters written for Canadian practice, each with a PowerPoint lecture deck and REx-PN and NCLEX-RN style review questions. Also new: <strong>Survival Math</strong>, medication math with a calculator, one formula at a time.</p>' +
+        '<p>' + t.chapters + ' chapters written for Canadian practice, each with a PowerPoint lecture deck and REx-PN and NCLEX-RN style review questions.</p>' +
         '<div class="hl-actions"><button type="button" class="btn go" data-action="go-view" data-target="medsurg">Read the textbook</button>' +
-        '<a class="btn outline sm go" href="Survival_Math/">Survival Math: medication math</a></div></article>' +
+        '<a class="btn outline sm" href="Medical-Surgical_Nursing_A_Canadian_Open_Text.pdf" download>Download the PDF (22 MB)</a></div></article>' +
+      '<article class="hl hl-math"><span class="hl-kicker">Open textbook</span>' +
+        '<h3>Survival Math: A Canadian Open Text</h3>' +
+        '<p>Medication math with a calculator, one formula at a time. 15 chapters take you from units and labels to IV rates, insulin and heparin, with practice tools, a formula sheet and a glossary.</p>' +
+        '<div class="hl-actions"><a class="btn go" href="Survival_Math/">Read Survival Math</a>' +
+        '<a class="btn outline sm" href="Survival_Math/Survival_Math.pdf" download>Download the PDF (1 MB)</a></div></article>' +
       '<article class="hl hl-sim"><span class="hl-kicker">Clinical simulation</span>' +
         '<h3>Open Clinical EHR Simulator</h3>' +
         '<p>A simulated Canadian hospital chart and eMAR for skills labs, OSCE stations and case studies, in English and French.</p>' +
