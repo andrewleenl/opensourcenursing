@@ -10,6 +10,7 @@ node_modules
 .dev.vars*
 *.py
 chapter_backup_*
+single_file
 *.md
 .git
 .github

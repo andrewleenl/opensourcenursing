@@ -36,6 +36,16 @@ ul { list-style: none; margin: 28px 0 0; padding: 0; display: grid; gap: 10px; }
 a:focus-visible { outline: 3px solid #E8A33D; outline-offset: 2px; }
 .fr { margin-top: 36px; padding-top: 20px; border-top: 1px solid var(--line); font-size: 16px; color: var(--muted); }
 .fr a { color: var(--primary); }
+/* Dark mode: follows the reader's device setting, with the same colours as the rest of the site */
+@media (prefers-color-scheme: dark) {
+	:root { --primary: #C9D8EA; --bg: #0F1722; --ink: #E6EBF1; --muted: #A9B5C4; --line: #34404F; color-scheme: dark; }
+	header { background: #16202C; border-bottom: 3px solid #B3261E; }
+	header a { color: #E6EBF1; }
+	.btn { background: transparent; }
+	.btn.main { background: var(--primary); color: #0F1722; }
+	.btn:hover, .btn:focus-visible { background: #1F2B3A; border-color: var(--primary); color: var(--primary); }
+	a:focus-visible { outline-color: #F2AE5C; }
+}
 </style>
 </head>
 <body>
