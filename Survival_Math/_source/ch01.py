@@ -1,0 +1,260 @@
+"""Chapter 1: Start Here: Find, Plug, Check."""
+from lib import *
+
+N = 1
+# this book's rounding rules: kind -> (decimal places, unit, rule sentence)
+RULES = {
+    "liquid1": (1, "mL", "A liquid dose of 1 mL or more keeps one decimal place."),
+    "liquid0": (2, "mL", "A liquid dose under 1 mL keeps two decimal places."),
+    "pump": (0, "mL/h", "An IV pump rate is a whole number."),
+    "drops": (0, "drops/min", "A gravity drip rate is a whole number."),
+    "kg": (1, "kg", "A weight in kg keeps one decimal place."),
+}
+
+
+def round_q(s, kind):
+    """Returns (answer, unit, worked solution) for rounding the calculator reading s."""
+    dp, unit, rule = RULES[kind]
+    dec = s.split(".")[1]
+    assert len(dec) > dp, (s, kind)
+    assert (kind != "liquid0") == (float(s) >= 1 or kind in ("pump", "drops", "kg")), s
+    nxt = int(dec[dp])
+    ans = rnd(s, dp)
+    up = nxt >= 5
+    rat = (f"<p><b>Rule:</b> {rule}</p><p><b>Next digit:</b> {nxt}. That is "
+           f"{'5 or more, so round up' if up else '4 or less, so leave the digit before it alone'}.</p>"
+           f"<p><b>{s} rounds to {fmt(ans)} {unit}.</b></p>")
+    return ans, unit, rat
+
+
+def build(shell):
+    bank = Bank()
+    RQ = [
+        ("2.43", "liquid1", "You are drawing up a liquid dose. Your calculator shows <strong>2.43</strong> mL."),
+        ("0.347", "liquid0", "You are drawing up an injection. Your calculator shows <strong>0.347</strong> mL."),
+        ("83.33", "pump", "You are setting an IV pump. Your calculator shows <strong>83.33</strong> mL/h."),
+        ("31.25", "drops", "You are counting a gravity drip. Your calculator shows <strong>31.25</strong> drops/min."),
+        ("20.83", "drops", "You are counting a gravity drip. Your calculator shows <strong>20.83</strong> drops/min."),
+        ("84.09", "kg", "You are recording a weight. Your calculator shows <strong>84.09</strong> kg."),
+        ("1.25", "liquid1", "You are drawing up a liquid dose. Your calculator shows <strong>1.25</strong> mL."),
+        ("0.666", "liquid0", "You are drawing up an injection. Your calculator shows <strong>0.666</strong> mL."),
+    ]
+    expect = [2.4, 0.35, 83, 31, 21, 84.1, 1.3, 0.67]
+    for (s, kind, stem), e in zip(RQ, expect):
+        ans, unit, rat = round_q(s, kind)
+        assert abs(ans - e) < 1e-9, (s, ans, e)
+        bank.num(stem + " What do you round it to?", ans, unit, rat)
+    bank.mc("Which dose is written safely?", [".25 mg", "0.25 mg", "0.250 mg", "00.25 mg"], "b",
+            f"<strong>B is correct.</strong> It has a zero in front of the decimal point and no zero at the end. <strong>A is incorrect:</strong> with no leading zero, the decimal point can be missed and the dose read as 25 mg. <strong>C is incorrect:</strong> a trailing zero can be misread as a bigger number. <strong>D is incorrect:</strong> one leading zero is enough; extra zeros only make the number harder to read.")
+    assert fmt(75 / 80) == "0.9375"
+    bank.mc("Your calculation has two steps. After the first step your calculator shows 0.9375. What should you do?",
+            ["Round it to 0.9 now, then carry on and do the second step.",
+             "Round it to 0.94 now, then carry on and do the second step.",
+             "Leave it as 0.9375, do the second step, then round the answer.",
+             "Clear the screen and type 1 for the second step, as it is close."], "c",
+            "<strong>C is correct.</strong> Round once, at the end. Rounding in the middle changes the final answer. <strong>A and B are incorrect:</strong> both round too early. <strong>D is incorrect:</strong> 1 is not the number your calculator gave you.")
+    bank.mc("An order reads <strong>insulin 10U subcut</strong>. Why is this unsafe?",
+            ["The U can be read as a zero, so the dose is read as 100.",
+             "Insulin doses must be written in mL, never in units.",
+             "The dose needs a decimal point and a zero, as in 10.0.",
+             "The number and the letter U need a comma between them."], "a",
+            f"<strong>A is correct.</strong> A handwritten U can look like a zero, which turns 10 into 100. Write the word “units” ({ISMP_CITE}). <strong>B is incorrect:</strong> insulin is ordered in units. <strong>C is incorrect:</strong> a trailing zero makes a dose less safe, not more. <strong>D is incorrect:</strong> a comma does not fix the problem.")
+    bank.mc("You find the numbers and plug them in. The answer looks much too big. What do you do first?",
+            ["Give it. The calculator is never wrong about the math.",
+             "Round it down to a normal amount and give that instead.",
+             "Ask a classmate for their answer and use that one.",
+             "Stop. Clear the calculator. Find and plug the numbers again."], "d",
+            "<strong>D is correct.</strong> An answer that looks wrong is a warning. Stop and start again from the order and the label. If it still looks wrong, ask. <strong>A is incorrect:</strong> the calculator only knows what you typed. <strong>B is incorrect:</strong> changing an answer to make it look normal is guessing. <strong>C is incorrect:</strong> you have not found your own mistake, and your classmate may have made one too.")
+
+    outcomes = f"""<h2>What You Will Be Able To Do</h2>
+<p>When you finish this chapter and its practice questions, you will be able to:</p>
+<ol class="steps">
+<li>Use the same three steps for every calculation: <strong>Find, Plug, Check</strong>.</li>
+<li>Use your calculator the same safe way every time.</li>
+<li>Round an answer the right way for what you are measuring.</li>
+<li>Write a dose so that nobody can misread it.</li>
+</ol>
+<p>This chapter has no formula. Read it once, carefully. Every other chapter depends on it.</p>"""
+
+    s11 = f"""<h2>1.1 What Survival Math Means</h2>
+<p>This book has two goals.</p>
+<ol class="steps">
+<li><strong>You survive.</strong> Medication math is in your labs, on your tests and on your licensing exam. This book gets you through.</li>
+<li><strong>Your patients survive.</strong> A wrong dose can hurt someone. This book teaches you to catch a wrong answer before it reaches a patient.</li>
+</ol>
+<h3>What this book assumes</h3>
+<ul>
+<li>You always have a calculator. You will never be asked to do math in your head.</li>
+<li>You can press keys in the order they are written.</li>
+<li>That is all.</li>
+</ul>
+<p class="sm-say">You do not need to be good at math. You need to be careful.</p>
+<h3>How every chapter works</h3>
+<ul>
+<li>One formula.</li>
+<li>Worked examples that show which calculator keys to press.</li>
+<li>Survival checks that catch a wrong answer.</li>
+<li>A practice tool, a one-screen survival card and practice questions with full solutions.</li>
+</ul>
+<p>Three kinds of box point out what matters most: <strong>clinical safety</strong> (where a mistake can reach a patient), <strong>clinical judgment</strong> (when the math is right but you still need to think) and <strong>scope in practice</strong> (where your school’s or agency’s rules decide).</p>
+{box("scope-in-practice", "For PN and RN students", "<p>Everything in this book is for all students. Registered nursing students also have an online appendix, <em>Titrated Infusions by Weight</em>, at opensourcenursing.ca.</p>")}"""
+
+    assert fmt(400 / 200 * 1) == "2"
+    first = ex("ex1", 1, "A first look", "You will learn this formula in Chapter 4. For now, just watch the three steps.", [
+        ("Find", "<p>The order wants 400 mg.</p><p>The label says 200 mg in 1 tablet.</p>"),
+        ("Plug", keys(["400", "÷", "200", "×", "1"], "2")),
+        ("Check", "<p>Both numbers are in mg.</p><p>400 is twice as much as 200, so 2 tablets makes sense.</p>"),
+        ("Give", give("Give 2 tablets.")),
+    ], cards=pair("ibuprofen 400 mg PO every 6 hours as needed", "ibuprofen 200 mg tablets"))
+    s12 = f"""<h2>1.2 Find, Plug, Check</h2>
+<p>Every calculation in this book uses the same three steps. Learn them here. Use them forever.</p>
+<ol class="steps">
+<li><strong>Find.</strong> Find the numbers you need. They are on the order and on the label. Write them down with their units.</li>
+<li><strong>Plug.</strong> Type the numbers into the chapter’s formula on your calculator.</li>
+<li><strong>Check.</strong> Ask if the answer makes sense. Ask if it is safe. Do this before you give anything.</li>
+</ol>
+{first}
+{box("clinical-safety", "Check is not optional", "<p>Find and Plug get you a number. Check is what keeps the patient safe. Never skip it, even when you are busy.</p>")}"""
+
+    assert fmt(75 / 80 * 2) == "1.875"
+    s13 = f"""<h2>1.3 Calculator Habits</h2>
+<p>Your calculator does the math. Your job is to type the right numbers. These five habits stop typing mistakes.</p>
+{checks([
+    ("Clear first.", ["Press C or AC before every calculation. Old numbers hide in calculators."]),
+    ("Type left to right.", ["Every formula in this book is typed in the order it is written. No brackets. No memory keys."]),
+    ("Press = once, at the end.", ["Type the whole formula, then press =."]),
+    ("Read the screen.", ["After you type each number, look at it. Is the decimal point where it should be?"]),
+    ("Do it twice.", ["Clear, then type it all again. Same answer both times? Carry on. Different answers? Start over."]),
+])}
+<h3>What left to right looks like</h3>
+<p>A formula in this book looks like this:</p>
+<p class="formula">75 ÷ 80 × 2</p>
+<p>You press the keys in the same order:</p>
+{keys(["75", "÷", "80", "×", "2"], "1.875")}
+{fig("fig_ch01_keys", "Figure 1.1", "Type left to right. The numbered tags show the order of the keys.",
+     "Pixel drawing of a calculator. Its screen shows 1.875. Yellow tags number the keys in the order they are pressed: 7, 5, divide, 8, 0, times, 2, then equals. Beside it: the formula says 75 divided by 80 times 2. Press the keys in the same order, 1 to 8. Press equals once, at the end. Then read the screen: 1.875.")}
+{box("scope-in-practice", "Which calculator?", "<p>Use a basic calculator that your school or agency allows. Your phone may not be allowed in a test or on the unit. Practise with the calculator you will really use.</p>")}"""
+
+    assert rnd(75 / 80 * 2, 1) == 1.9 and rnd(75 / 80, 1) == 0.9 and fmt(0.9 * 2) == "1.8"
+    assert rnd("39.6", 0) == 40
+    assert rnd("0.342", 2) == 0.34 and rnd("83.33", 0) == 83 and rnd("31.25", 0) == 31 and rnd("84.09", 1) == 84.1
+    s14 = f"""<h2>1.4 Rounding</h2>
+<p>Calculators give long answers. You cannot draw up 1.875 mL. Rounding turns the answer into an amount you can measure.</p>
+<h3>How to round</h3>
+<ol class="steps">
+<li>Decide how many decimal places to keep. Use Table 1.1.</li>
+<li>Look at the next digit.</li>
+<li>If it is 5 or more, round up. If it is 4 or less, leave the digit before it alone.</li>
+</ol>
+{ex("ex2", 2, "Round up", "A liquid dose of 1 mL or more keeps one decimal place.", [
+    ("Find", "<p>Your calculator shows 1.875 mL.</p><p>Keep one decimal place: 1.8</p><p>The next digit is 7.</p>"),
+    ("Check", "<p>7 is 5 or more, so round up.</p>"),
+    ("Answer", give("1.875 mL rounds to 1.9 mL.")),
+])}
+{ex("ex3", 3, "Leave it", "A liquid dose under 1 mL keeps two decimal places.", [
+    ("Find", "<p>Your calculator shows 0.342 mL.</p><p>Keep two decimal places: 0.34</p><p>The next digit is 2.</p>"),
+    ("Check", "<p>2 is 4 or less, so leave the 4 alone.</p>"),
+    ("Answer", give("0.342 mL rounds to 0.34 mL.")),
+])}
+<h3>How many decimal places?</h3>
+{table("Table 1.1 The rounding rules used in this book", ["What you are measuring", "Keep", "Example", "Why"], [
+    ["Tablets and capsules", "Do not round", "Whole tablets, or halves of scored tablets", "You cannot give 1.3 tablets."],
+    ["Liquid or injection, 1 mL or more", "One decimal place", "1.875 mL becomes 1.9 mL", "A 3 mL syringe is marked in tenths."],
+    ["Liquid or injection, under 1 mL", "Two decimal places", "0.342 mL becomes 0.34 mL", "A 1 mL syringe is marked in hundredths."],
+    ["IV pump rate", "Whole number", "83.33 mL/h becomes 83 mL/h", "A pump is set in whole mL/h."],
+    ["Gravity drip rate", "Whole number", "31.25 becomes 31 drops/min", "You cannot count part of a drop."],
+    ["Weight in kg", "One decimal place", "84.09 kg becomes 84.1 kg", "A tenth of a kilogram is close enough for the doses in this book."],
+    ["Minutes of infusion time", "Whole number", "39.6 becomes 40 minutes", "A clock does not show part of a minute."],
+])}
+{box("scope-in-practice", "Your school’s rules win", "<p>Schools, agencies and pumps do not all round the same way. If your instructor or your agency gives you a different rule, use theirs.</p>")}
+<h3>Round once, at the end</h3>
+<p>Never round in the middle of a calculation. Here is the same calculation done two ways.</p>
+{ex("ex4", 4, "Why early rounding is dangerous", "The formula is 75 ÷ 80 × 2. The answer is a liquid dose in mL.", [
+    ("Right", keys(["75", "÷", "80", "×", "2"], "1.875") + "<p>Round at the end: <strong>1.9 mL</strong></p>"),
+    ("Wrong", keys(["75", "÷", "80"], "0.9375") + "<p>Rounded too early to 0.9, then:</p>" + keys(["0.9", "×", "2"], "1.8") + "<p>This gives 1.8 mL. The dose has changed.</p>"),
+])}"""
+
+    s15 = f"""<h2>1.5 Writing Numbers Safely</h2>
+<p>A dose is only safe if everyone reads it the same way. The rules in Table 1.2 come from the ISMP Canada Do Not Use list ({ISMP_CITE}).</p>
+{table("Table 1.2 Safe and unsafe ways to write a dose", ["Write this", "Never this", "What can go wrong"], [
+    ["0.5 mg", ".5 mg", "The decimal point is missed. It is read as 5 mg. That is ten times too much."],
+    ["5 mg", "5.0 mg", "The decimal point is missed. It is read as 50 mg. That is ten times too much."],
+    ["mcg", "µg", "It is read as mg. That is one thousand times too much."],
+    ["units", "U or IU", "U is read as a zero or a 4. IU is read as IV or as 10."],
+    ["mL", "cc", "It is read as U (units)."],
+    ["daily", "QD or OD", "QD is read as QID (four times a day). OD is read as “right eye”."],
+])}
+<p>Two rules are worth saying out loud:</p>
+<p class="sm-say">Always a zero in front. Never a zero at the end.</p>
+{box("clinical-safety", "If you cannot read it, do not guess", "<p>If an order uses one of these short forms, or you cannot read a number, stop. Ask the prescriber what was meant. Then follow your agency’s policy for unclear orders.</p>")}"""
+
+    tool = """<h2>1.6 Round It</h2>
+<p>Type a number from your calculator. Pick what you are measuring. The tool shows the rule and the rounded answer.</p>
+<p class="note">This is a practice tool for learning. Do not use it for patient care.</p>
+<form class="plug" id="roundit" novalidate aria-label="Round It practice tool">
+<div class="row one"><label for="rN">Number on your calculator</label>
+<input id="rN" type="text" inputmode="decimal" autocomplete="off"></div>
+<div class="row one"><label for="rK">What are you measuring?</label>
+<select id="rK"><option value="liquid">Liquid or injection (mL)</option><option value="pump">IV pump rate (mL/h)</option><option value="drops">Gravity drip rate (drops/min)</option><option value="kg">Weight (kg)</option><option value="tabs">Tablets or capsules</option></select></div>
+<div class="qactions"><button class="btn" type="submit">Round it</button><button class="btn alt" type="button" id="rClear">Clear</button></div>
+<div class="out" aria-live="polite"></div>
+</form>
+<h3>Numbers to try</h3>
+<ul>
+<li>1.875 as a liquid dose.</li>
+<li>0.342 as a liquid dose. Why does it keep two decimal places?</li>
+<li>31.25 as a gravity drip rate.</li>
+<li>84.09 as a weight.</li>
+<li>1.3 as tablets. What does the tool say?</li>
+</ul>"""
+
+    summary = f"""<h2>Survival Card</h2>
+<p>The whole chapter on one screen. Take a screenshot.</p>
+<div class="sm-card2">
+<h3>The three steps</h3>
+<ol><li><strong>Find</strong> the numbers on the order and the label.</li><li><strong>Plug</strong> them into the formula on your calculator.</li><li><strong>Check</strong> before you give anything.</li></ol>
+<h3>Five calculator habits</h3>
+<ol><li>Clear first.</li><li>Type left to right.</li><li>Press = once, at the end.</li><li>Read the screen.</li><li>Do it twice.</li></ol>
+<h3>Rounding</h3>
+<ul><li>Round once, at the end. 5 or more rounds up.</li><li>Tablets and capsules: do not round.</li><li>Liquids of 1 mL or more: one decimal place.</li><li>Liquids under 1 mL: two decimal places.</li><li>IV pump rate: whole number.</li><li>Gravity drip rate: whole number.</li><li>Weight in kg: one decimal place.</li><li>Minutes of infusion time: whole number.</li></ul>
+<h3>Writing numbers</h3>
+<ul><li>Always a zero in front: 0.5, never .5.</li><li>Never a zero at the end: 5, never 5.0.</li><li>Write mcg, units, mL and daily in full.</li></ul>
+</div>
+{next_row(N)}"""
+
+    practice = """<p>Use the rounding rules in Table 1.1. Type the rounded number, then select <strong>Check answer</strong>. Every question shows the full solution.</p>
+<p>Questions 9 to 12 are about safe habits.</p>"""
+
+    references = f"""<h2>References</h2>
+<div class="refs">{ISMP_REF}</div>
+<h3>A note on rounding</h3>
+<p>The rounding rules in Table 1.1 are the rules this book uses so that every answer key is consistent. They are common teaching rules, not a national standard. Your school, your agency and your equipment may use different ones.</p>"""
+
+    terms = [
+        {"t": "formula", "d": "A fixed way to set out a calculation. You put your numbers in and the answer comes out."},
+        {"t": "order", "d": "The prescriber’s instruction for a medication: the drug, the dose, the route and how often."},
+        {"t": "label", "d": "The printed information on a medication package. It names the drug and gives its strength."},
+        {"t": "rounding", "d": "Shortening a long number to an amount you can measure."},
+        {"t": "decimal place", "d": "A digit after the decimal point. The number 1.875 has three decimal places."},
+        {"t": "tenths", "d": "The first decimal place. 1.9 is a number rounded to tenths."},
+        {"t": "hundredths", "d": "The second decimal place. 0.34 is a number rounded to hundredths."},
+        {"t": "leading zero", "d": "A zero written in front of a decimal point, as in 0.5. Always use one."},
+        {"t": "trailing zero", "d": "A zero written at the end of a number after the decimal point, as in 5.0. Never use one."},
+        {"t": "microgram (mcg)", "d": "A unit of weight one thousand times smaller than a milligram. Always write mcg."},
+        {"t": "Do Not Use list", "d": "ISMP Canada’s list of abbreviations, symbols and ways of writing doses that have led to medication errors."},
+    ]
+    pages = [
+        ("s1-1", "1.1 What Survival Math Means", "text", s11),
+        ("s1-2", "1.2 Find, Plug, Check", "text", s12),
+        ("s1-3", "1.3 Calculator Habits", "text", s13),
+        ("s1-4", "1.4 Rounding", "text", s14),
+        ("s1-5", "1.5 Writing Numbers Safely", "text", s15),
+        ("round-it", "1.6 Round It", "text", tool),
+        ("summary", "Survival Card", "text", summary),
+        ("practice", "Practice Questions", "questions", practice),
+    ]
+    doc = shell.chapter(N, "Chapter 1 of Survival Math: A Canadian Open Text. The three steps used in every chapter (Find, Plug, Check), calculator habits, rounding rules and safe ways to write a dose.",
+                        ["This chapter sets up everything else. It gives you three steps, five calculator habits, the rounding rules and the safe way to write a dose.",
+                         "There is no formula yet. Read it once, carefully."],
+                        pages, bank, terms, tool={"id": "round-it", "label": "Round It"}, search_hint="e.g. round, zero")
+    return FILES[N], doc, bank

@@ -15,3 +15,7 @@ chapter_backup_*
 .github
 .wrangler
 .DS_Store
+# Survival Math: build source and cover drafts stay off the website
+Survival_Math/_source
+Survival_Math/README.txt
+Survival_Math/Survival_Math_Cover.*

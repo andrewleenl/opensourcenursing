@@ -1,0 +1,515 @@
+"""Shared pieces for building Survival Math chapters: number formatting, the page shell
+(reusing the live site's own style blocks), worked-example and question builders."""
+import base64, json, re, html, struct
+from decimal import Decimal, ROUND_HALF_UP
+from pathlib import Path
+
+HERE = Path(__file__).parent
+BOOK = "Survival Math: A Canadian Open Text"
+AUTHOR = "Andrew Lee, BEd, BN, MN, RN, CCN(C)"
+TOC_FILE = "index.html"   # the contents page: the folder's address opens it
+SITE = "../"              # where the rest of OpenSourceNursing.ca is, seen from the book's folder
+PDF_FILE = "Survival_Math.pdf"
+SITE_URL = "https://opensourcenursing.ca/Survival_Math/"
+FILES = {
+    1: "SM01_Start_Here_Find_Plug_Check.html",
+    2: "SM02_Units_and_Conversions.html",
+    3: "SM03_Reading_the_Order_and_the_Label.html",
+    4: "SM04_The_One_Formula_Tablets_and_Capsules.html",
+    5: "SM05_Oral_Liquids.html",
+    6: "SM06_Injections.html",
+    7: "SM07_Reconstitution.html",
+    8: "SM08_Weight_Based_Doses.html",
+    9: "SM09_Pediatric_Safe_Dose_Ranges.html",
+    10: "SM10_IV_Pump_Rates_and_Infusion_Time.html",
+    11: "SM11_Gravity_Drip_Rates.html",
+    12: "SM12_Insulin.html",
+    13: "SM13_Heparin_and_Other_Infusions.html",
+    14: "SM14_Intake_and_Output.html",
+    15: "SM15_The_Survival_Test.html",
+}
+SHEET_FILE = "Survival_Math_Formula_Sheet.html"
+GLOSS_FILE = "Survival_Math_Glossary.html"
+APPX_FILE = "SMA_Titrated_Infusions_by_Weight.html"
+APPX_TITLE = "Titrated Infusions by Weight"
+TITLES = {
+    1: "Start Here: Find, Plug, Check",
+    2: "Units and Conversions",
+    3: "Reading the Order and the Label",
+    4: "The One Formula: Tablets and Capsules",
+    5: "Oral Liquids",
+    6: "Injections",
+    7: "Reconstitution",
+    8: "Weight-Based Doses",
+    9: "Pediatric Safe-Dose Ranges",
+    10: "IV Pump Rates and Infusion Time",
+    11: "Gravity Drip Rates",
+    12: "Insulin",
+    13: "Heparin and Other Infusions",
+    14: "Intake and Output",
+    15: "The Survival Test",
+}
+# ----------------------------------------------------------------- pixel art (drawn in Aseprite by art/make_art.lua)
+ART = HERE / "art"
+HERO_ALT = ("Pixel art. A smiling calculator waves beside a camp fire and a first-aid tent at night. "
+            "The stars above spell D ÷ H × Q.")
+
+
+def art_uri(name):
+    """A drawing as a data URI, so every web page stays one self-contained file."""
+    return "data:image/png;base64," + base64.b64encode((ART / f"{name}.png").read_bytes()).decode()
+
+
+def fig(name, label, caption, alt):
+    """A teaching figure (drawn by art/make_figures.lua), with a numbered caption and a full text description."""
+    data = (ART / f"{name}.png").read_bytes()
+    w, h = struct.unpack(">II", data[16:24])
+    return (f'<figure class="sm-fig"><img src="data:image/png;base64,{base64.b64encode(data).decode()}" '
+            f'alt="{html.escape(alt)}" width="{w}" height="{h}">'
+            f'<figcaption><strong>{label}</strong> {caption} '
+            f'<button type="button" class="sm-figzoom" aria-pressed="false">Enlarge figure</button></figcaption></figure>')
+
+
+def badge_name(n):
+    return "badgeA" if n == "A" else f"badge{n:02d}"
+
+
+ISMP_REF = ("<p>Institute for Safe Medication Practices Canada. (n.d.). <em>Do not use: List of dangerous abbreviations, "
+            "symbols, and dose designations</em>. https://www.ismp-canada.org/dangerousabbreviations.htm</p>")
+ISMP_CITE = '<a href="#about">ISMP Canada, n.d.</a>'
+
+# One notice for the whole book, in place of a notes page in every chapter
+NOTES = [
+    "Every drug name, strength, dose, bag and label is an example for practising the math. Always read the label in your hand. "
+    'You can look up any product sold in Canada in Health Canada’s <a href="https://www.canada.ca/en/health-canada/services/drugs-health-products/drug-products/drug-product-database.html">Drug Product Database</a>.',
+    "The rounding rules are this book’s teaching rules, used so that every answer key is consistent. They are not a national standard. Your school’s, your agency’s and your equipment’s rules win.",
+    "The red flags, such as the volume limits for subcut and IM injections, are common teaching limits. References and agencies differ, and limits are lower for children and small muscles.",
+    "The pediatric safe-dose ranges and maximum doses are examples for the math. They are not a drug reference and must not be used to check a real order.",
+    "The mixing instructions for powdered medications are simplified examples. They differ between manufacturers and routes. Never mix a medication from memory or from this book.",
+    "The insulin correction scale is an example, not a protocol. Heparin and other infusion doses and bag strengths are examples, not protocols, and bag strengths differ between agencies.",
+    "This book uses 2.2 lb for 1 kg and 30 mL for 1 ounce, the rounded values common in nursing education. Container sizes and urine output limits are examples. Follow your agency’s policy.",
+]
+NOTES_HTML = "<ul>" + "".join(f"<li>{x}</li>" for x in NOTES) + "</ul>"
+REFS_HTML = ('<div class="refs"><p>Health Canada. (n.d.). <em>Drug Product Database</em>. Government of Canada. '
+             'https://www.canada.ca/en/health-canada/services/drugs-health-products/drug-products/drug-product-database.html</p>' + ISMP_REF + "</div>")
+
+
+# ----------------------------------------------------------------- numbers
+def fmt(x):
+    """Leading zero, no trailing zero, no floating-point crumbs."""
+    r = round(float(x), 6)
+    s = f"{r:.6f}".rstrip("0").rstrip(".")
+    return s if s else "0"
+
+
+def rnd(x, dp):
+    """Round half up (the rule taught in Chapter 1), free of binary floating-point surprises."""
+    q = Decimal(1).scaleb(-dp)
+    return float(Decimal(str(round(float(x), 9))).quantize(q, rounding=ROUND_HALF_UP))
+
+
+# ----------------------------------------------------------------- small HTML builders
+def keys(parts, res):
+    k = "".join(f'<kbd{" class=\"op\"" if p in "÷×−+" else ""}>{p}</kbd>' for p in parts)
+    label = "Calculator keys: " + " ".join(parts) + " equals " + res
+    return (f'<div class="keys" role="img" aria-label="{html.escape(label)}">{k}'
+            f'<kbd class="op">=</kbd><span class="res">{res}</span></div>')
+
+
+def card(who, what):
+    return f'<div class="sm-card"><span class="who">{who}</span><span class="what">{what}</span></div>'
+
+
+def pair(order, label):
+    return f'<div class="sm-pair">{card("The order says", order)}{card("The label says", label)}</div>'
+
+
+def step(name, body):
+    return f'<div class="sm-step"><b>{name}</b><div>{body}</div></div>'
+
+
+def ex(cid, num, title, why, steps, cards=""):
+    """A worked example: title, one-line reason, optional order/label cards, then named steps."""
+    h = (f'<section class="sm-ex" aria-labelledby="{cid}"><h3 id="{cid}">Example {num}: {title}</h3>'
+         f'<p class="why">{why}</p>{cards}')
+    return h + "".join(step(n, b) for n, b in steps) + "</section>"
+
+
+def give(text):
+    return f'<p><span class="sm-give">{text}</span></p>'
+
+
+def stop(text):
+    return f'<p><span class="sm-stop">{text}</span></p>'
+
+
+def checks(items):
+    """Numbered survival checks: [(question, [paragraphs])]."""
+    return '<ol class="sm-checks">' + "".join(
+        f"<li><strong>{q}</strong>" + "".join(f"<p>{p}</p>" for p in ps) + "</li>" for q, ps in items) + "</ol>"
+
+
+def table(caption, heads, rows, row_head=False):
+    h = f'<div class="tbl"><table>\n<caption>{caption}</caption>\n<thead><tr>' + "".join(
+        f'<th scope="col">{x}</th>' for x in heads) + "</tr></thead>\n<tbody>\n"
+    for r in rows:
+        cells = "".join((f'<th scope="row">{c}</th>' if (row_head and i == 0) else f"<td>{c}</td>") for i, c in enumerate(r))
+        h += f"<tr>{cells}</tr>\n"
+    return h + "</tbody></table></div>"
+
+
+def box(kind, title, body):
+    return f'<div class="box box-{kind}"><h3>{title}</h3>{body}</div>'
+
+
+def ch_link(n, text=None):
+    return f'<a href="{FILES[n]}">{text or "Chapter " + str(n)}</a>' if n in FILES else (text or f"Chapter {n}")
+
+
+def next_row(n):
+    """Button row to the next chapter (or back to the contents page)."""
+    if n + 1 in FILES:
+        return (f'<p class="osn-x-row"><a class="osn-x-btn primary" href="{FILES[n + 1]}">Next: Chapter {n + 1}: '
+                f'{html.escape(TITLES[n + 1])} →</a><a class="osn-x-btn" href="{TOC_FILE}">All chapters</a></p>')
+    return (f'<p class="osn-x-row"><a class="osn-x-btn primary" href="{SHEET_FILE}">Formula sheet →</a>'
+            f'<a class="osn-x-btn" href="{GLOSS_FILE}">Glossary</a><a class="osn-x-btn" href="{TOC_FILE}">All chapters</a></p>')
+
+
+# ----------------------------------------------------------------- questions
+class Bank:
+    def __init__(self):
+        self.q = []
+
+    def _n(self):
+        return len(self.q) + 1
+
+    def num(self, stem, ans, unit, rat, tag="Core"):
+        n = self._n()
+        self.q.append({"id": f"q{n}", "n": n, "tag": tag, "type": "num", "stem": stem, "ans": ans, "unit": unit, "rat": rat})
+
+    def mc(self, stem, opts, ans, rat, tag="Core"):
+        n = self._n()
+        assert ans in "abcd"[:len(opts)]
+        self.q.append({"id": f"q{n}", "n": n, "tag": tag, "multi": False, "stem": stem, "opts": opts, "ans": [ans], "rat": rat})
+
+    def summary(self):
+        return [fmt(q["ans"]) if q.get("type") == "num" else q["ans"][0] for q in self.q]
+
+
+# ----------------------------------------------------------------- page shell
+FOOTER = """<footer class="osn-footer" role="contentinfo">
+  <p>OpenSourceNursing.ca — Authored &amp; Maintained by Andrew Lee, BEd, BN, MN, RN, CCN(C) • Open Source Nursing. All textbooks, lecture presentations, and clinical tools are licensed under <a href="https://creativecommons.org/licenses/by-nc-sa/4.0/" target="_blank" rel="noopener">Creative Commons CC BY-NC-SA 4.0</a>.</p>
+  <p>Contact: <a href="mailto:andrew@opensourcenursing.ca">andrew@opensourcenursing.ca</a> • <a href="../errata">Errata &amp; Corrections</a> • <a href="../accessibility">Accessibility Statement</a></p>
+</footer>"""
+
+
+class Shell:
+    def __init__(self, ref_path):
+        ref = Path(ref_path).read_text(encoding="utf-8")
+        self.site_styles = "\n".join(m.group(0) for m in re.finditer(r"<style[^>]*>.*?</style>", ref, re.S))
+        assert self.site_styles.count("<style") == 4, "expected the four site style blocks"
+        self.extra = ('<style id="survival-math-style">\n'
+                      + (HERE / "extra.css").read_text(encoding="utf-8").replace("RIDGE_URI", art_uri("ridge")) + "</style>")
+        self.engine = (HERE / "engine.js").read_text(encoding="utf-8")
+        self.glossary = {}
+
+    def head(self, title, desc, more="", file=""):
+        """file: the page's file name, for its address on the site (the contents page is the folder itself)."""
+        url = SITE_URL + ("" if file in ("", TOC_FILE) else file[:-5])
+        t, d = html.escape(title), html.escape(desc)
+        return f"""<!doctype html>
+<html lang="en-CA">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#1E3A5F">
+<link rel="manifest" href="{SITE}manifest.json">
+<link rel="icon" type="image/svg+xml" href="{SITE}icon.svg">
+<link rel="apple-touch-icon" href="{SITE}icon-192.png">
+<title>{html.escape(title)}</title>
+<meta name="description" content="{html.escape(desc)}">
+<meta name="author" content="{AUTHOR}">
+<link rel="canonical" href="{url}">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="OpenSourceNursing.ca">
+<meta property="og:locale" content="en_CA">
+<meta property="og:url" content="{url}">
+<meta property="og:title" content="{t}">
+<meta property="og:description" content="{d}">
+<meta property="og:image" content="https://opensourcenursing.ca/og-image.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="OpenSourceNursing.ca: free Canadian nursing textbooks, lecture slides and clinical tools">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="{t}">
+<meta name="twitter:description" content="{d}">
+<meta name="twitter:image" content="https://opensourcenursing.ca/og-image.png">
+{self.site_styles}
+{self.extra}{more}
+</head>"""
+
+    @staticmethod
+    def header(menu):
+        return f"""<a class="skip" href="#main">Skip to content</a>
+<header class="osn-header" role="banner">
+  <a class="crest" href="{SITE}index.html#home" aria-label="OpenSourceNursing.ca home">ON</a>
+  <div class="brand">
+    <a class="site" href="{SITE}index.html#home">OpenSourceNursing.ca</a>
+    <span class="tag">Canadian Open Educational Resources for Nursing Education • CC BY-NC-SA 4.0</span>
+  </div>
+  <div class="booktitle" id="hdrBook">{'' if menu else html.escape(BOOK)}</div>
+  {'<button class="menu-btn" id="menuBtn" aria-expanded="false" aria-controls="side">Menu</button>' if menu else ''}
+</header>"""
+
+    def chapter(self, n, desc, intro, pages, bank, terms, tool=None, search_hint="e.g. round, mcg", extra_data=None, how=None, flat=False):
+        """pages: list of (id, title, kind, html). The home, terms, practice and about pages are added here."""
+        appx = n == "A"
+        title = APPX_TITLE if appx else TITLES[n]
+        self.glossary[n] = terms
+        meta = {"book": BOOK, "chapter": str(n), "title": title, "author": AUTHOR, "org": "Open Source Nursing",
+                "licence": "CC BY-NC-SA 4.0", "version": "First Edition, December 2026",
+                "store": "survival-math-appA-v2" if appx else f"survival-math-ch{n:02d}-v2",
+                "label": "Online Appendix A" if appx else f"Chapter {n}",
+                "intro": intro, "note": "", "tool": tool, "how": how, "sheet": SHEET_FILE, "flat": flat,
+                "notes": NOTES_HTML, "refs": REFS_HTML,
+                "next": (None if appx else ({"href": FILES[n + 1], "label": f"Next: Chapter {n + 1}: {TITLES[n + 1]}"} if n + 1 in FILES else None)),
+                "toc": TOC_FILE}
+        P = [{"id": "home", "title": "Start here", "kind": "home", "html": ""}]
+        for pg in pages:
+            pid, ptitle, kind, body = pg[:4]
+            p = {"id": pid, "title": ptitle, "kind": kind, "html": body}
+            if kind == "questions":
+                p["qids"] = list(pg[4]) if len(pg) > 4 else [q["id"] for q in bank.q]
+            P.append(p)
+        used = [i for p in P for i in p.get("qids", [])]
+        assert sorted(used) == sorted(q["id"] for q in bank.q), "every question must sit on exactly one page"
+        P.append({"id": "about", "title": "About This Book", "kind": "about", "html": ""})
+        ids = [p["id"] for p in P]
+        assert len(ids) == len(set(ids)), ids
+        # every in-page link must point at a real page
+        for p in P:
+            for h in re.findall(r'href="#([^"]+)"', p["html"]):
+                assert h in ids, (n, p["id"], h)
+        for q in bank.q:
+            for h in re.findall(r'href="#([^"]+)"', q["rat"] + q["stem"]):
+                assert h in ids, (n, q["id"], h)
+        badge = art_uri(badge_name(n))
+        meta["art"] = badge
+        data = {"meta": meta, "pages": P, "questions": bank.q, "terms": []}
+        if extra_data:
+            data.update(extra_data)
+        return self.head(f"{meta['label']}: {title} · {BOOK}", desc,
+                         f'\n<style>:root{{--sm-badge:url("{badge}")}}</style>', file=APPX_FILE if appx else FILES[n]) + f"""
+<body>
+{self.header(True)}
+<div class="wrap">
+  <nav class="side" id="side" aria-label="Chapter navigation">
+    <div class="portal-nav-row">
+      <a href="{TOC_FILE}">← All Chapters</a>
+      <a href="{SITE}index.html#home">Platform Home</a>
+    </div>
+    <p class="bk" id="sideBook"></p>
+    <p class="ch" id="sideCh"></p>
+    <div class="meter" aria-live="polite">
+      <div class="bar" aria-hidden="true"><div class="fill" id="meterFill"></div></div>
+      <p id="meterText"></p>
+    </div>
+    <div class="search" role="search">
+      <label for="q">Search this chapter</label>
+      <input id="q" type="search" autocomplete="off" placeholder="{html.escape(search_hint)}">
+      <ul class="results" id="results" aria-live="polite"></ul>
+    </div>
+    <div class="toc" id="toc"></div>
+    <button class="theme-btn" id="themeBtn" type="button" aria-label="Change colour theme">Theme: Auto</button>
+  </nav>
+  <main id="main" tabindex="-1">
+    <article class="page" id="page"></article>
+    <nav class="pager" id="pager" aria-label="Previous and next page"></nav>
+  </main>
+</div>
+{FOOTER}
+<script id="data" type="application/json">{json.dumps(data, ensure_ascii=False).replace("</", "<\\/")}</script>
+<script>{self.engine}</script>
+</body>
+</html>
+"""
+
+
+# ----------------------------------------------------------------- D ÷ H × Q for liquids (Chapters 5 to 7)
+FORMULA = ('<div class="sm-formula" role="group" aria-label="The formula"><span class="lbl">The one formula</span>'
+           '<span class="f">Dose ordered ÷ Dose on hand × Quantity = Amount to give</span>'
+           '<span class="short">D ÷ H × Q = amount to give</span></div>')
+CONV = {("g", "mg"): ("×", 1000), ("mg", "mcg"): ("×", 1000), ("mcg", "mg"): ("÷", 1000), ("mg", "g"): ("÷", 1000)}
+DPD_NOTE = ('You can look up any product sold in Canada in Health Canada’s <a href="https://www.canada.ca/en/health-canada/services/'
+            'drugs-health-products/drug-products/drug-product-database.html" target="_blank" rel="noopener">Drug Product Database</a>.')
+
+
+def dhq(D, Du, H, Hu, Q):
+    """Solve D ÷ H × Q in mL the book's way: fix the order's unit to match the label, round once at the end
+    (1 mL or more: one decimal place; under 1 mL: two)."""
+    conv = None
+    d2 = D
+    if Du != Hu:
+        op, fac = CONV[(Du, Hu)]
+        d2 = D * fac if op == "×" else D / fac
+        d2 = round(d2, 9)
+        conv = (op, fac, d2)
+    raw = d2 / H * Q
+    dp = 2 if raw < 1 - 1e-12 else 1
+    ans = rnd(raw, dp)
+    s = f"{raw:.6f}"
+    exact = abs(raw - ans) < 1e-9
+    shown = fmt(raw) if abs(raw - round(raw, 4)) < 1e-9 else f"{raw:.4f}…"
+    nxt = int(s.split(".")[1][dp])
+    return {"conv": conv, "d2": d2, "raw": raw, "dp": dp, "ans": ans, "exact": exact, "shown": shown, "next": nxt}
+
+
+def round_line(r):
+    if r["exact"]:
+        return ""
+    rule = "The dose is 1 mL or more, so keep one decimal place." if r["dp"] == 1 else "The dose is under 1 mL, so keep two decimal places."
+    how = "5 or more, so round up" if r["next"] >= 5 else "4 or less, so leave the digit before it alone"
+    return f"{rule} The next digit is {r['next']}. That is {how}."
+
+
+def liquid_example(num, title, why, order, label, D, Du, H, Hu, Q, expect, check, give_text, after=None, find_extra=""):
+    r = dhq(D, Du, H, Hu, Q)
+    assert abs(r["ans"] - expect) < 1e-9, (title, r)
+    find = f"<p>D = {fmt(D)} {Du}</p><p>H = {fmt(H)} {Hu}</p><p>Q = {fmt(Q)} mL</p>{find_extra}"
+    steps = []
+    if r["conv"]:
+        find += stop(f"Stop. D is in {Du}. H is in {Hu}. They must match.")
+    steps.append(("Find", find))
+    if r["conv"]:
+        op, fac, d2 = r["conv"]
+        steps.append(("Fix", f"<p>Change the order to match the label. To go from {Du} to {Hu}, {'multiply' if op == '×' else 'divide'} by {fac}.</p>"
+                      + keys([fmt(D), op, str(fac)], fmt(d2)) + f"<p>Now D = {fmt(d2)} {Hu}.</p>"))
+    steps.append(("Plug", keys([fmt(r["d2"]), "÷", fmt(H), "×", fmt(Q)], r["shown"])))
+    if not r["exact"]:
+        steps.append(("Round", f"<p>{round_line(r)}</p><p>{r['shown']} rounds to {fmt(r['ans'])} mL.</p>"))
+    steps += [("Check", check), ("Give", give(give_text))]
+    if after:
+        steps.append(after)
+    return ex(f"ex{num}", num, title, why, steps, cards=pair(order, label))
+
+
+def liquid_q(bank, order, label, D, Du, H, Hu, Q, expect, check, ask="How many mL will you give?"):
+    r = dhq(D, Du, H, Hu, Q)
+    assert abs(r["ans"] - expect) < 1e-9, (order, r)
+    rat = f"<p><b>Find:</b> D = {fmt(D)} {Du}, H = {fmt(H)} {Hu}, Q = {fmt(Q)} mL.</p>"
+    if r["conv"]:
+        op, fac, d2 = r["conv"]
+        rat += f"<p><b>Fix:</b> the units do not match. {fmt(D)} {Du} {op} {fac} = {fmt(d2)} {Hu}.</p>"
+    rat += f"<p><b>Plug:</b> {fmt(r['d2'])} ÷ {fmt(H)} × {fmt(Q)} = {r['shown']}</p>"
+    if not r["exact"]:
+        rat += f"<p><b>Round:</b> {round_line(r)}</p>"
+    rat += f"<p><b>Check:</b> {check}</p><p><b>Give {fmt(r['ans'])} mL.</b></p>"
+    bank.num(f"Order: <strong>{order}</strong>. Label: <strong>{label}</strong>. {ask}", r["ans"], "mL", rat)
+    return r
+
+
+def plugml(kind, checks_ref, routes=None):
+    """The liquid version of the Plug It In tool. kind: oral, inj or recon."""
+    units = "".join(f"<option>{u}</option>" for u in ["mg", "mcg", "g", "units", "mmol"])
+    route = ""
+    if routes:
+        route = ('<div class="row one"><label for="mR">Route</label><select id="mR">' +
+                 "".join(f'<option value="{v}">{t}</option>' for v, t in routes) + "</select></div>")
+    return f"""<form class="plug" id="plugml" data-kind="{kind}" data-checks="{checks_ref}" novalidate aria-label="Plug It In practice tool">
+<div class="row"><label for="mD">Dose ordered (D)<small>From the order</small></label>
+<input id="mD" type="text" inputmode="decimal" autocomplete="off"><select id="mDu" aria-label="Unit of the dose ordered">{units}</select></div>
+<div class="row"><label for="mH">Dose on hand (H)<small>From the strength on the label</small></label>
+<input id="mH" type="text" inputmode="decimal" autocomplete="off"><select id="mHu" aria-label="Unit of the dose on hand">{units}</select></div>
+<div class="row"><label for="mQ">Quantity (Q)<small>The mL that H comes in</small></label>
+<input id="mQ" type="text" inputmode="decimal" autocomplete="off"><span class="u">mL</span></div>
+{route}
+<div class="qactions"><button class="btn" type="submit">Plug it in</button><button class="btn alt" type="button" id="mClear">Clear</button></div>
+<div class="out" aria-live="polite"></div>
+</form>"""
+
+
+# ----------------------------------------------------------------- weight (Chapters 8 and 9)
+def lb_to_kg(lb):
+    """Pounds to kilograms the book's way: divide by 2.2, record to one decimal place."""
+    return rnd(lb / 2.2, 1)
+
+
+def shown4(x):
+    """A calculator reading: exact if short, otherwise four decimal places and an ellipsis."""
+    return fmt(x) if abs(x - round(x, 4)) < 1e-9 else f"{x:.4f}…"
+
+
+# ----------------------------------------------------------------- IV (Chapters 10 to 12)
+def sform(label, lines, short=None):
+    """A formula box with one or more lines."""
+    return ('<div class="sm-formula" role="group" aria-label="' + html.escape(label) + '"><span class="lbl">' + label + "</span>"
+            + "".join(f'<span class="f">{x}</span>' for x in lines) + (f'<span class="short">{short}</span>' if short else "") + "</div>")
+
+
+def next_digit(x, dp):
+    return int(f"{x:.6f}".split(".")[1][dp])
+
+
+def clock_add(start, hours, minutes):
+    """Add a duration to a 24-hour clock time written HHMM. Returns (HHMM, days later)."""
+    h, m = int(start[:2]), int(start[2:])
+    total = h * 60 + m + hours * 60 + minutes
+    days, rest = divmod(total, 1440)
+    return f"{rest // 60:02d}{rest % 60:02d}", days
+
+
+def hm(hours):
+    """Decimal hours to (whole hours, minutes rounded to a whole number)."""
+    whole = int(hours + 1e-9)
+    mins = int(rnd((hours - whole) * 60, 0))
+    if mins == 60:
+        whole, mins = whole + 1, 0
+    return whole, mins
+
+
+# ----------------------------------------------------------------- infusions (Chapters 14 to 16)
+def big(n):
+    """A large whole number written the Canadian way, with a space: 25 000."""
+    t = fmt(n)
+    if "." in t or len(t) < 5:
+        return t
+    return f"{int(t):,}".replace(",", " ")
+
+
+def pump_round(raw):
+    """(answer, HTML sentence or '') for rounding a pump rate to a whole number: pumps are set in whole mL/h."""
+    ans = rnd(raw, 0)
+    if abs(raw - ans) < 1e-9:
+        return ans, ""
+    nd = next_digit(raw, 0)
+    return ans, (f"A pump rate is a whole number. The first digit after the decimal point is {nd}. That is "
+                 f"{'5 or more, so round up' if nd >= 5 else '4 or less, so leave the digit before it alone'}.")
+
+
+def infuse_form(mode, ref):
+    """The Infuse It tool. mode: hep (units per hour), dose (any dose per hour or minute), titr (mcg/kg/min)."""
+    u_all = ["mg", "mcg", "g", "units", "mmol"]
+    def opts(lst, sel):
+        return "".join(f"<option{' selected' if u == sel else ''}>{u}</option>" for u in lst)
+    if mode == "titr":
+        top = f"""<div class="row"><label for="nW">Weight<small>From the chart</small></label>
+<input id="nW" type="text" inputmode="decimal" autocomplete="off"><select id="nWu" aria-label="Unit of weight"><option>kg</option><option>lb</option></select></div>
+<div class="row"><label for="nD">Dose ordered<small>From the order</small></label>
+<input id="nD" type="text" inputmode="decimal" autocomplete="off"><span class="u">mcg/kg/min</span></div>
+<div class="row"><label for="nB">Drug in the bag<small>From the bag label</small></label>
+<input id="nB" type="text" inputmode="decimal" autocomplete="off"><select id="nBu" aria-label="Unit of the drug in the bag">{opts(["mg", "mcg", "g"], "mg")}</select></div>"""
+    else:
+        d = "units" if mode == "hep" else "mg"
+        top = f"""<div class="row"><label for="nD">Dose ordered<small>From the order</small></label>
+<input id="nD" type="text" inputmode="decimal" autocomplete="off"><select id="nDu" aria-label="Unit of the dose">{opts(u_all, d)}</select></div>
+<div class="row one"><label for="nPer">The dose is for each</label>
+<select id="nPer"><option value="h">hour</option><option value="min">minute</option></select></div>
+<div class="row"><label for="nB">Drug in the bag<small>From the bag label</small></label>
+<input id="nB" type="text" inputmode="decimal" autocomplete="off"><select id="nBu" aria-label="Unit of the drug in the bag">{opts(u_all, d)}</select></div>"""
+    return f"""<form class="plug" id="infuseit" data-mode="{mode}" data-checks="{ref}" novalidate aria-label="Infuse It practice tool">
+{top}
+<div class="row"><label for="nV">Volume of the bag<small>From the bag label</small></label>
+<input id="nV" type="text" inputmode="decimal" autocomplete="off"><span class="u">mL</span></div>
+<div class="qactions"><button class="btn" type="submit">Infuse it</button><button class="btn alt" type="button" id="nClear">Clear</button></div>
+<div class="out" aria-live="polite"></div>
+</form>"""

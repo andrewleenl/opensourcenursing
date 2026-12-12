@@ -1,0 +1,236 @@
+"""Chapter 2: Units and Conversions."""
+from lib import *
+
+N = 2
+MASS = ["mcg", "mg", "g", "kg"]
+VOL = ["mL", "L"]
+
+
+def ladder(v, a, b):
+    """Convert along a ×1000 ladder one step at a time. Returns (answer, [(cur, op, next, unit)])."""
+    L = MASS if a in MASS else VOL
+    assert a in L and b in L and a != b
+    i, j, cur, steps = L.index(a), L.index(b), float(v), []
+    down = i > j
+    while i != j:
+        nxt = cur * 1000 if down else cur / 1000
+        i += -1 if down else 1
+        steps.append((cur, "×" if down else "÷", nxt, L[i]))
+        cur = nxt
+    return round(cur, 9), steps
+
+
+def conv_rat(v, a, b):
+    ans, steps = ladder(v, a, b)
+    down = steps[0][1] == "×"
+    rat = f"<p><b>Find:</b> {fmt(v)} {a} to {b}. That is a {'big unit to a small unit, so multiply' if down else 'small unit to a big unit, so divide'}.</p>"
+    if len(steps) > 1:
+        rat += f"<p>It is {len(steps)} steps on the ladder, so do it {len(steps)} times.</p>"
+    for cur, op, nxt, u in steps:
+        rat += f"<p><b>Plug:</b> {fmt(cur)} {op} 1000 = {fmt(nxt)} {u}</p>"
+    rat += f"<p><b>Check:</b> {'Smaller unit, bigger number.' if down else 'Bigger unit, smaller number.'}</p><p><b>{fmt(v)} {a} = {fmt(ans)} {b}.</b></p>"
+    return ans, rat
+
+
+def conv_ex(num, title, why, v, a, b, expect, extra_check=""):
+    ans, steps = ladder(v, a, b)
+    assert abs(ans - expect) < 1e-9, (v, a, b, ans)
+    down = steps[0][1] == "×"
+    find = f"<p>You have {fmt(v)} {a}. You need {b}.</p><p>{a} to {b} is a {'big unit to a small unit. Multiply.' if down else 'small unit to a big unit. Divide.'}</p>"
+    if len(steps) > 1:
+        find += f"<p>It is {len(steps)} steps on the ladder. Do one step at a time.</p>"
+    plug = "".join(keys([fmt(c), op, "1000"], f"{fmt(n)} {u}") for c, op, n, u in steps)
+    chk = f"<p>{'Smaller unit, bigger number.' if down else 'Bigger unit, smaller number.'} {fmt(ans)} is {'bigger' if down else 'smaller'} than {fmt(v)}.</p>{extra_check}"
+    return ex(f"ex{num}", num, title, why, [("Find", find), ("Plug", plug), ("Check", chk), ("Answer", give(f"{fmt(v)} {a} = {fmt(ans)} {b}"))])
+
+
+def build(shell):
+    bank = Bank()
+    CQ = [
+        ("The order is for 0.5 g. The label is in mg. Change <strong>0.5 g</strong> to mg.", 0.5, "g", "mg", 500),
+        ("The order is for 250 mg. The label is in g. Change <strong>250 mg</strong> to g.", 250, "mg", "g", 0.25),
+        ("The order is for 0.025 mg. The label is in mcg. Change <strong>0.025 mg</strong> to mcg.", 0.025, "mg", "mcg", 25),
+        ("The order is for 125 mcg. The label is in mg. Change <strong>125 mcg</strong> to mg.", 125, "mcg", "mg", 0.125),
+        ("An IV bag holds 1.5 L. Change <strong>1.5 L</strong> to mL.", 1.5, "L", "mL", 1500),
+        ("A patient drank 750 mL. Change <strong>750 mL</strong> to L.", 750, "mL", "L", 0.75),
+        ("Change <strong>0.002 g</strong> to mcg. Go one step at a time.", 0.002, "g", "mcg", 2000),
+    ]
+    for stem, v, a, b, e in CQ:
+        ans, rat = conv_rat(v, a, b)
+        assert abs(ans - e) < 1e-9, (v, a, b, ans, e)
+        bank.num(stem, ans, b, rat)
+    assert fmt(154 / 2.2) == "70"
+    bank.num("A patient weighs <strong>154 lb</strong>. What is the weight in kg?", 70, "kg",
+             "<p><b>Find:</b> 154 lb to kg. Pounds to kilograms: divide by 2.2.</p><p><b>Plug:</b> 154 ÷ 2.2 = 70</p><p><b>Check:</b> The kg number is smaller than the lb number, and a bit less than half.</p><p><b>154 lb = 70 kg.</b></p>")
+    raw = 185 / 2.2
+    assert f"{raw:.4f}" == "84.0909" and rnd(raw, 1) == 84.1
+    bank.num("A patient weighs <strong>185 lb</strong>. What is the weight in kg? Round to one decimal place.", 84.1, "kg",
+             "<p><b>Find:</b> 185 lb to kg. Pounds to kilograms: divide by 2.2.</p><p><b>Plug:</b> 185 ÷ 2.2 = 84.0909…</p><p><b>Round:</b> keep one decimal place. The next digit is 9, so round up.</p><p><b>Check:</b> The kg number is smaller than the lb number, and a bit less than half.</p><p><b>185 lb = 84.1 kg.</b></p>")
+    assert fmt(2.5 * 60) == "150"
+    bank.num("An infusion runs for <strong>2.5 hours</strong>. How many minutes is that?", 150, "min",
+             "<p><b>Find:</b> 2.5 h to min. Hours to minutes: multiply by 60.</p><p><b>Plug:</b> 2.5 × 60 = 150</p><p><b>Check:</b> Minutes are smaller than hours, so the number gets bigger.</p><p><b>2.5 h = 150 min.</b></p>")
+    assert fmt(5 / 1000) == "0.005" and fmt(5 * 1000) == "5000"
+    bank.mc("A classmate changes <strong>5 mg</strong> to mcg and gets 0.005. What went wrong?",
+            ["They multiplied by 100 when each step on the ladder is 1000.",
+             "They moved two steps down the ladder when it is only one.",
+             "They divided by 1000 when they should have multiplied.",
+             "They forgot to write a zero in front of the decimal point."], "c",
+            "<strong>C is correct.</strong> mg to mcg is a big unit to a small unit, so multiply: 5 × 1000 = 5000 mcg. Dividing gives 0.005. The check catches it: a smaller unit must give a bigger number. <strong>A is incorrect:</strong> that would give 500. <strong>B is incorrect:</strong> that would give 5000000. <strong>D is incorrect:</strong> 0.005 already has its leading zero.")
+    ans, rat = conv_rat(0.4, "mg", "mcg")
+    assert abs(ans - 400) < 1e-9
+    bank.num("The order is for 0.4 mg. The label is in mcg. Change <strong>0.4 mg</strong> to mcg.", ans, "mcg", rat)
+
+    outcomes = """<h2>What You Will Be Able To Do</h2>
+<p>When you finish this chapter and its practice questions, you will be able to:</p>
+<ol class="steps">
+<li>Name the units used for doses, volumes and body weight.</li>
+<li>Change one unit into another with × 1000 or ÷ 1000.</li>
+<li>Change pounds into kilograms.</li>
+<li>Check a conversion before you use it.</li>
+</ol>
+<p>You will use this chapter every time an order and a label are in different units.</p>"""
+
+    s21 = f"""<h2>2.1 The Units You Will Use</h2>
+<p>You only need eight units for almost all medication math.</p>
+{table("Table 2.1 The units used in this book", ["Unit", "Short form", "What it measures", "Where you see it"], [
+    ["kilogram", "kg", "Weight", "Body weight"],
+    ["gram", "g", "Weight", "Larger drug doses"],
+    ["milligram", "mg", "Weight", "Most drug doses"],
+    ["microgram", "mcg", "Weight", "Very small drug doses"],
+    ["litre", "L", "Volume", "IV fluids, intake and output"],
+    ["millilitre", "mL", "Volume", "Liquid medications, syringes, IV rates"],
+    ["unit", "units", "How strongly a drug acts", "Insulin and heparin"],
+    ["millimole", "mmol", "Amount of a substance", "Electrolytes such as potassium"],
+])}
+{box("clinical-safety", "Units and mmol stand alone", "<p>You cannot change units or mmol into mg. Use them exactly as they are written on the order and the label.</p>")}
+{box("canadian-context", "Canadian context", "<p>In Canada, doses, volumes and weights are metric. You will still meet pounds, because many patients know their weight in pounds.</p>")}"""
+
+    s22 = f"""<h2>2.2 The One Rule</h2>
+<p>The weight units sit on a ladder. So do the volume units. Each step on the ladder is 1000.</p>
+<div class="sm-ladder"><span class="units">kg → g → mg → mcg</span><span class="how">Biggest unit on the left. Smallest unit on the right.</span></div>
+<div class="sm-ladder"><span class="units">L → mL</span><span class="how">Bigger unit on the left. Smaller unit on the right.</span></div>
+{fig("fig_ch02_stairs", "Figure 2.1", "The weight units as stairs. Each step down is × 1000. Each step up is ÷ 1000.",
+     "Pixel drawing of four stairs going down from left to right, labelled kg, g, mg and mcg. A small calculator character stands on the top step, kg. A red arrow at each step down is marked times 1000. A key says: down a step, times 1000; up a step, divide by 1000.")}
+<div class="sm-formula" role="group" aria-label="The rule"><span class="lbl">The one rule</span>
+<span class="f">Big unit to small unit: × 1000</span><span class="f">Small unit to big unit: ÷ 1000</span></div>
+<p class="sm-say">Smaller unit, bigger number. Bigger unit, smaller number.</p>
+{conv_ex(1, "Grams to milligrams", "The order is in g. The label is in mg.", 0.5, "g", "mg", 500)}
+{conv_ex(2, "Micrograms to milligrams", "The order is in mcg. The label is in mg.", 125, "mcg", "mg", 0.125, "<p>Write 0.125, never .125.</p>")}
+{conv_ex(3, "Litres to millilitres", "An IV order is in L. The pump works in mL.", 1.5, "L", "mL", 1500)}
+{conv_ex(4, "Two steps", "g to mcg is two steps on the ladder.", 0.001, "g", "mcg", 1000)}
+{conv_ex(5, "Kilograms to grams", "A newborn weighs 3.5 kg. The chart asks for grams.", 3.5, "kg", "g", 3500)}"""
+
+    assert fmt(154 / 2.2) == "70"
+    s23 = f"""<h2>2.3 Pounds and Kilograms</h2>
+<p>Many doses depend on body weight in kg. Patients often tell you their weight in pounds.</p>
+<div class="sm-formula" role="group" aria-label="The rule for pounds and kilograms"><span class="lbl">Pounds and kilograms</span>
+<span class="f">lb ÷ 2.2 = kg</span></div>
+<p>Round kg to one decimal place.</p>
+{ex("ex6", 6, "Pounds to kilograms", "The patient says, “I weigh 154 pounds.”", [
+    ("Find", "<p>You have 154 lb. You need kg.</p>"),
+    ("Plug", keys(["154", "÷", "2.2"], "70")),
+    ("Check", "<p>The kg number is smaller than the lb number, and a bit less than half. 70 is a bit less than half of 154.</p>"),
+    ("Answer", give("154 lb = 70 kg")),
+])}
+{ex("ex7", 7, "A long answer", "The patient weighs 185 lb.", [
+    ("Find", "<p>You have 185 lb. You need kg.</p>"),
+    ("Plug", keys(["185", "÷", "2.2"], "84.0909…")),
+    ("Round", "<p>Keep one decimal place: 84.0</p><p>The next digit is 9. That is 5 or more, so round up.</p>"),
+    ("Check", "<p>84.1 is a bit less than half of 185.</p>"),
+    ("Answer", give("185 lb = 84.1 kg")),
+])}
+{box("clinical-safety", "Weigh in kilograms when you can", "<p>If a weight in pounds is recorded as kilograms, a weight-based dose comes out more than double.</p><p>If the scale reads in kg, record kg. Then there is nothing to convert and nothing to mix up.</p>")}"""
+
+    assert fmt(1.5 * 60) == "90" and fmt(30 / 60) == "0.5" and fmt(45 / 60) == "0.75"
+    s24 = f"""<h2>2.4 Hours and Minutes</h2>
+<p>IV calculations use hours and minutes. One hour is 60 minutes.</p>
+{table("Table 2.2 Changing hours and minutes", ["To change", "Do this", "Example"], [
+    ["hours to minutes", "× 60", "1.5 h = 90 min"],
+    ["minutes to hours", "÷ 60", "30 min = 0.5 h"],
+    ["minutes to hours", "÷ 60", "45 min = 0.75 h"],
+])}"""
+
+    s25 = f"""<h2>2.5 Survival Checks</h2>
+<p>A conversion mistake is usually a big one: one thousand times too much, or one thousand times too little. Ask these five questions every time.</p>
+{checks([
+    ("Which way am I going?", ["To a smaller unit, the number gets bigger. To a bigger unit, the number gets smaller. If your number went the wrong way, you pressed the wrong key."]),
+    ("Did I go one step at a time?", ["Each step on the ladder is 1000. g to mcg is two steps. Do them one after the other."]),
+    ("Is it mg or mcg?", ["Read the unit twice. Mixing up mg and mcg is a one-thousand-times error."]),
+    ("Can these units be changed at all?", ["Units and mmol cannot be changed into mg.", f"mg cannot be changed into mL without a label. That is the job of the formula in {ch_link(4)}."]),
+    ("Is it written safely?", [f"Write 0.25, never .25. Write mcg, never µg ({ISMP_CITE})."]),
+])}
+{box("clinical-safety", "When a conversion looks wrong", "<ol><li>Stop.</li><li>Say the check out loud: “Smaller unit, bigger number.”</li><li>Clear the calculator and do it again.</li><li>Still unsure? Ask before you use the number.</li></ol>")}"""
+
+    opts = "".join(f"<option>{u}</option>" for u in ["g", "mg", "mcg", "kg", "L", "mL", "lb", "h", "min"])
+    opts_to = "".join(f"<option{' selected' if u == 'mg' else ''}>{u}</option>" for u in ["g", "mg", "mcg", "kg", "L", "mL", "lb", "h", "min"])
+    tool = f"""<h2>2.6 Convert It</h2>
+<p>Type a number. Pick the unit you have and the unit you need. The tool shows the keys to press, one step at a time.</p>
+<p class="note">This is a practice tool for learning. Do not use it for patient care.</p>
+<form class="plug" id="convert" novalidate aria-label="Convert It practice tool">
+<div class="row"><label for="cN">The number you have<small>and its unit</small></label>
+<input id="cN" type="text" inputmode="decimal" autocomplete="off"><select id="cFrom" aria-label="Unit you have">{opts}</select></div>
+<div class="row one"><label for="cTo">The unit you need</label>
+<select id="cTo">{opts_to}</select></div>
+<div class="qactions"><button class="btn" type="submit">Convert it</button><button class="btn alt" type="button" id="cClear">Clear</button></div>
+<div class="out" aria-live="polite"></div>
+</form>
+<h3>Numbers to try</h3>
+<ul>
+<li>0.5 g to mg.</li>
+<li>0.001 g to mcg. Count the steps.</li>
+<li>185 lb to kg.</li>
+<li>45 min to h.</li>
+<li>250 mg to mL. What does the tool tell you?</li>
+</ul>"""
+
+    summary = f"""<h2>Survival Card</h2>
+<p>The whole chapter on one screen. Take a screenshot.</p>
+<div class="sm-card2">
+<h3>The ladders</h3>
+<div class="sm-ladder"><span class="units">kg → g → mg → mcg</span></div>
+<div class="sm-ladder"><span class="units">L → mL</span></div>
+<h3>The one rule</h3>
+<ul><li>Big unit to small unit: × 1000.</li><li>Small unit to big unit: ÷ 1000.</li><li>Each step on the ladder is 1000.</li></ul>
+<h3>Other conversions</h3>
+<ul><li>lb ÷ 2.2 = kg. Round to one decimal place.</li><li>Hours × 60 = minutes. Minutes ÷ 60 = hours.</li></ul>
+<h3>The five survival checks</h3>
+<ol><li>Which way am I going? Smaller unit, bigger number.</li><li>Did I go one step at a time?</li><li>Is it mg or mcg?</li><li>Can these units be changed at all? Not units. Not mmol.</li><li>Is it written safely? 0.25, never .25.</li></ol>
+</div>
+{next_row(N)}"""
+
+    practice = """<p>Use your calculator. Type the number, then select <strong>Check answer</strong>. Every question shows the full solution.</p>
+<p>Question 11 is about catching a wrong answer.</p>"""
+
+    references = f"""<h2>References</h2>
+<div class="refs">{ISMP_REF}</div>
+<h3>A note on the numbers</h3>
+<p>This book uses 2.2 lb for 1 kg and 30 mL for 1 fluid ounce. These are the rounded values commonly used in nursing education. Follow your agency’s policy if it gives different values.</p>"""
+
+    terms = [
+        {"t": "metric system", "d": "The system of measurement used in Canadian health care. Its units go up and down in steps of 1000."},
+        {"t": "kilogram (kg)", "d": "The unit used for body weight. 1 kg is 1000 g, or about 2.2 lb."},
+        {"t": "gram (g)", "d": "A unit of weight. 1 g is 1000 mg."},
+        {"t": "milligram (mg)", "d": "The unit used for most drug doses. 1 mg is 1000 mcg."},
+        {"t": "microgram (mcg)", "d": "The unit used for very small drug doses. 1000 mcg is 1 mg."},
+        {"t": "litre (L)", "d": "A unit of volume. 1 L is 1000 mL."},
+        {"t": "millilitre (mL)", "d": "The unit used for liquid medications, syringes and IV rates. 1000 mL is 1 L."},
+        {"t": "unit", "d": "A measure of how strongly a drug acts. Used for insulin and heparin. It cannot be changed into mg."},
+        {"t": "millimole (mmol)", "d": "A measure of the amount of a substance. Used for electrolytes such as potassium. It cannot be changed into mg."},
+        {"t": "conversion", "d": "Changing a number from one unit to another without changing the amount."},
+        {"t": "pound (lb)", "d": "A unit of body weight that many patients use. Divide pounds by 2.2 to get kilograms."},
+    ]
+    pages = [
+        ("s2-1", "2.1 The Units You Will Use", "text", s21),
+        ("s2-2", "2.2 The One Rule", "text", s22),
+        ("s2-3", "2.3 Pounds and Kilograms", "text", s23),
+        ("s2-4", "2.4 Hours and Minutes", "text", s24),
+        ("s2-5", "2.5 Survival Checks", "text", s25),
+        ("convert-it", "2.6 Convert It", "text", tool),
+        ("summary", "Survival Card", "text", summary),
+        ("practice", "Practice Questions", "questions", practice),
+    ]
+    doc = shell.chapter(N, "Chapter 2 of Survival Math: A Canadian Open Text. Metric units for doses, volumes and weight, the × 1000 and ÷ 1000 rule, pounds to kilograms, and checks that catch a conversion error.",
+                        ["An order can be in one unit and a label in another. This chapter shows you how to make them match.",
+                         "There is one rule: big unit to small unit, multiply by 1000. Small unit to big unit, divide by 1000."],
+                        pages, bank, terms, tool={"id": "convert-it", "label": "Convert It"}, search_hint="e.g. mcg, pounds")
+    return FILES[N], doc, bank

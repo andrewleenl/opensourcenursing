@@ -32,7 +32,7 @@
     {
       "name": "Launch EHR Simulator",
       "short_name": "EHR Sim",
-      "description": "Open the 24-scenario Canadian clinical EHR & eMAR simulator",
+      "description": "Open the Canadian clinical EHR & eMAR simulator",
       "url": "./ehrsim.html",
       "icons": [{ "src": "icon-192.png", "sizes": "192x192", "type": "image/png" }]
     },
@@ -41,6 +41,13 @@
       "short_name": "Chapters",
       "description": "Browse Medical-Surgical Nursing chapters and slide decks",
       "url": "./index.html#medsurg",
+      "icons": [{ "src": "icon-192.png", "sizes": "192x192", "type": "image/png" }]
+    },
+    {
+      "name": "Survival Math",
+      "short_name": "Survival Math",
+      "description": "Medication math with a calculator, one formula at a time",
+      "url": "./Survival_Math/",
       "icons": [{ "src": "icon-192.png", "sizes": "192x192", "type": "image/png" }]
     },
     {

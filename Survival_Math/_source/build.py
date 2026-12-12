@@ -1,0 +1,242 @@
+#!/usr/bin/env python3
+"""Build Survival Math: the contents page and every finished chapter.
+
+Usage: python3 build.py <reference_chapter.html> <out_dir>
+The reference chapter is one live chapter from opensourcenursing.ca. Only its
+<style> blocks (site colours, fonts, buttons) are reused, so the new pages match the site.
+"""
+import sys, html
+from pathlib import Path
+from lib import PDF_FILE, art_uri, badge_name, HERO_ALT, Shell, BOOK, AUTHOR, FILES, TITLES, TOC_FILE, SHEET_FILE, GLOSS_FILE, APPX_FILE, APPX_TITLE, FOOTER, fmt, table
+import ch01, ch02, ch03, ch04, ch05, ch06, ch07, ch08, ch09, ch10, ch11, ch12, ch13, ch14, ch15, appA
+
+shell = Shell(sys.argv[1])
+OUT = Path(sys.argv[2])
+OUT.mkdir(parents=True, exist_ok=True)
+
+for mod in (ch01, ch02, ch03, ch04, ch05, ch06, ch07, ch08, ch09, ch10, ch11, ch12, ch13, ch14, ch15, appA):
+    name, doc, bank = mod.build(shell)
+    (OUT / name).write_text(doc, encoding="utf-8")
+    print(f"{name}  {len(doc):,} bytes  questions={len(bank.q)}  answers={bank.summary()}")
+
+# ----------------------------------------------------------------- contents page
+# sanity-check the example numbers behind the outline's formulas
+assert fmt(1200 / 25000 * 500) == "24"
+assert fmt(round(70 * 5 * 60 / (400000 / 250), 1)) == "13.1"
+
+PARTS = [
+    ("Part 1: Before You Calculate", "Three short chapters to read once.", [
+        (1, "No formula. The three steps used in every chapter, calculator habits and rounding rules."),
+        (2, "Big unit to small unit: × 1000<br>Small unit to big unit: ÷ 1000<br>kg = lb ÷ 2.2"),
+        (3, "No formula. Where to find D, H and Q."),
+    ]),
+    ("Part 2: The One Formula", "One formula, four chapters. Only Q changes.", [
+        (4, "D ÷ H × Q<br>Q = 1 tablet or capsule"),
+        (5, "D ÷ H × Q<br>Q = mL"),
+        (6, "D ÷ H × Q<br>then round to the syringe"),
+        (7, "Mix as the label says, then D ÷ H × Q with the final strength"),
+    ]),
+    ("Part 3: Doses by Weight", "", [
+        (8, "kg × dose per kg = dose"),
+        (9, "kg × low dose and kg × high dose<br>Is the order in between?"),
+    ]),
+    ("Part 4: IV Fluids", "", [
+        (10, "mL ÷ hours = mL/h<br>mL ÷ mL/h = hours"),
+        (11, "mL × drop factor ÷ minutes = drops/min"),
+    ]),
+    ("Part 5: High-Alert Medications", "The one formula comes back for infusions.", [
+        (12, "No formula. Units, reading a correction scale and adding doses."),
+        (13, "D ÷ H × Q<br>dose per hour ÷ drug in bag × mL in bag = mL/h"),
+    ]),
+    ("Part 6: Everyday Numbers", "", [
+        (14, "Intake − output = balance"),
+        (15, "Mixed practice test covering every chapter."),
+    ]),
+]
+def level(href, n, title, fx, extra=""):
+    """One chapter as a card: its badge, its number, its title and its formula."""
+    cls = "fx" if not fx.startswith(("No formula", "Mixed", "Mix as")) else "fx plain"
+    label = "Appendix A" if n == "A" else f"Chapter {n}"
+    return (f'<li class="sm-lv"><a class="sm-lva" href="{href}"><img src="{art_uri(badge_name(n))}" alt="" width="64" height="64">'
+            f'<span class="no">{label}{extra}</span><span class="ti">{html.escape(title)}</span><span class="{cls}">{fx}</span></a></li>\n')
+
+
+rows = ""
+for part, sub, chs in PARTS:
+    rows += f'<h2 class="sm-part">{part}{f"<small>{sub}</small>" if sub else ""}</h2>\n<ul class="sm-levels">\n'
+    for n, fx in chs:
+        rows += level(FILES[n], n, TITLES[n], fx)
+    rows += "</ul>\n"
+NCH = sum(len(c) for _, _, c in PARTS)
+assert NCH == len(FILES) == 15
+
+contents = shell.head(f"{BOOK} · OpenSourceNursing.ca",
+                      "Survival Math: A Canadian Open Text. Medication math for practical nursing and registered nursing students: one formula per chapter, calculator keys and safety checks.", file=TOC_FILE) + f"""
+<body>
+{shell.header(False)}
+<main id="main" tabindex="-1" class="sm-wide sm-toc">
+<p class="sm-hero"><img src="{art_uri("hero")}" alt="{html.escape(HERO_ALT)}" width="1152" height="384"></p>
+<div class="osn-open">
+<p class="osn-kicker">OpenSourceNursing.ca · First Edition, December 2026</p>
+<h1 class="osn-h1">Survival Math: A Canadian Open Text</h1>
+<p class="osn-by">{AUTHOR} · Open Source Nursing · CC BY-NC-SA 4.0</p>
+<p class="osn-x-row"><a class="osn-x-btn primary" href="{FILES[1]}">Start with Chapter 1 →</a><a class="osn-x-btn" href="{SHEET_FILE}">Formula sheet</a><a class="osn-x-btn" href="{FILES[15]}">The Survival Test</a><a class="osn-x-btn" href="{PDF_FILE}" download>Download the book (PDF, 1 MB)</a></p>
+<p class="osn-lead">You survive your training. Your patients survive because you did not make a calculation error.</p>
+<p class="osn-lead">This book assumes you always have a calculator. Every chapter teaches one formula, shows which keys to press, and ends with safety checks.</p>
+<h2 class="osn-h2">Every chapter works the same way</h2>
+<ul class="osn-how">
+<li><strong>Find.</strong> Find the numbers on the order and the label.</li>
+<li><strong>Plug.</strong> Type them into one formula on your calculator.</li>
+<li><strong>Check.</strong> Ask the survival questions before you give anything.</li>
+<li>Each chapter has worked examples with the calculator keys, a practice tool, a one-screen survival card, and practice questions with full solutions.</li>
+<li>Every chapter is for all students. Registered nursing students also have an online appendix on titrated infusions by weight.</li>
+</ul>
+</div>
+<h2 style="margin-top:2.2rem">The {NCH} chapters</h2>
+
+{rows}
+<h2 class="sm-part">Online appendix for RN students</h2>
+<ul class="sm-levels">
+{level(APPX_FILE, "A", APPX_TITLE, "kg × dose × 60 ÷ concentration = mL/h", ' <span class="badge rn">RN</span>')}</ul>
+<h2 class="sm-part">Back of the book</h2>
+<p>The formula sheet has every formula in the book on one printable page, with the conversion table, the rounding rules, safe ways to write a dose and the red flags. The glossary has every key term.</p>
+<p class="osn-x-row"><a class="osn-x-btn primary" href="{SHEET_FILE}">Open the formula sheet →</a><a class="osn-x-btn" href="{GLOSS_FILE}">Glossary</a></p>
+</main>
+{FOOTER}
+</body>
+</html>
+"""
+(OUT / TOC_FILE).write_text(contents, encoding="utf-8")
+print(TOC_FILE, f"{len(contents):,} bytes")
+
+
+# ----------------------------------------------------------------- back of the book: the formula sheet
+def L(n, text=None):
+    return f'<a class="xref" href="{FILES[n]}">{text or n}</a>'
+
+FORMULAS = [
+    [L(2), "Changing units", "Big unit to small unit: × 1000<br>Small unit to big unit: ÷ 1000<br>lb ÷ 2.2 = kg<br>hours × 60 = minutes"],
+    [f"{L(4)} to {L(7)}", "Tablets, capsules, oral liquids, injections and mixed powders", "D ÷ H × Q = amount to give<br>D = dose ordered, H = dose on hand, Q = what H comes in"],
+    [L(8), "A dose by weight", "kg × dose per kg = dose<br>For a daily dose: kg × dose per kg ÷ doses in a day = each dose"],
+    [L(9), "A safe range for a child", "kg × low dose per kg = lowest safe dose<br>kg × high dose per kg = highest safe dose<br>Is the order in between?"],
+    [L(10), "An IV pump, and how long a bag will last", "mL ÷ hours = mL/h<br>mL ÷ minutes × 60 = mL/h<br>mL ÷ mL/h = hours<br>part of an hour × 60 = minutes"],
+    [L(11), "A gravity drip", "mL × drop factor ÷ minutes = drops/min<br>mL/h × drop factor ÷ 60 = drops/min"],
+    [L(12), "Insulin", "No formula. Find the row on the scale.<br>mealtime dose + correction dose = total"],
+    [L(13), "Heparin and other infusions ordered by dose", "D ÷ H × Q = mL/h<br>D = dose for one hour, H = drug in the bag, Q = mL in the bag<br>Dose for each minute: D ÷ H × Q × 60 = mL/h<br>Backwards: mL/h ÷ mL in the bag × drug in the bag = dose for one hour"],
+    [L(14), "Intake and output", "intake − output = balance<br>mL/h × hours = mL<br>ounces × 30 = mL<br>urine in mL ÷ hours = mL/h"],
+    [f'<a class="xref" href="{APPX_FILE}">A</a> <span class="badge rn">RN</span>', "A titrated infusion by weight (online appendix)", "mg in the bag × 1000 ÷ mL in the bag = mcg/mL<br>kg × dose × 60 ÷ mcg/mL = mL/h<br>Backwards: mL/h × mcg/mL ÷ 60 ÷ kg = mcg/kg/min"],
+]
+frows = "".join(f'<tr><td>{c}</td><td>{u}</td><td class="fx">{f}</td></tr>\n' for c, u, f in FORMULAS)
+
+sheet = shell.head(f"Formula Sheet · {BOOK}",
+                   "The Survival Math formula sheet: every formula in the book on one page, with the conversion table, rounding rules, safe ways to write a dose and the red flags.", file=SHEET_FILE) + f"""
+<body>
+{shell.header(False)}
+<main id="main" tabindex="-1" class="sm-wide sm-sheet">
+<div class="osn-open">
+<p class="osn-kicker">{html.escape(BOOK)} · Back of the book</p>
+<h1 class="osn-h1">Formula Sheet</h1>
+<p class="osn-by">{AUTHOR} · Open Source Nursing · First Edition, December 2026 · CC BY-NC-SA 4.0</p>
+<p class="osn-x-row"><button class="osn-x-btn primary" type="button" onclick="window.print()">Print this page</button><a class="osn-x-btn" href="{GLOSS_FILE}">Glossary</a><a class="osn-x-btn" href="{TOC_FILE}">All chapters</a></p>
+<p class="osn-lead">Every formula in the book on one page. Every formula is typed left to right, in the order it is written.</p>
+</div>
+
+<h2>The three steps</h2>
+<ol class="steps">
+<li><strong>Find</strong> the numbers on the order and the label. Write them down with their units.</li>
+<li><strong>Plug</strong> them into the formula on your calculator. Round once, at the end.</li>
+<li><strong>Check</strong> that the answer makes sense and is safe, before you give anything.</li>
+</ol>
+
+<h2>The formulas</h2>
+<div class="tbl"><table>
+<caption>Every formula in Survival Math</caption>
+<thead><tr><th scope="col" style="width:7.5rem">Chapter</th><th scope="col" style="width:28%">Use it for</th><th scope="col">Formula</th></tr></thead>
+<tbody>
+{frows}</tbody></table></div>
+
+<h2>Conversions</h2>
+{table("Changing one unit into another", ["To change", "Do this", "Example"], [
+    ["kg to g", "× 1000", "3.5 kg = 3500 g"], ["g to mg", "× 1000", "0.5 g = 500 mg"], ["mg to mcg", "× 1000", "0.1 mg = 100 mcg"],
+    ["mcg to mg", "÷ 1000", "125 mcg = 0.125 mg"], ["mg to g", "÷ 1000", "250 mg = 0.25 g"], ["L to mL", "× 1000", "1.5 L = 1500 mL"], ["mL to L", "÷ 1000", "750 mL = 0.75 L"],
+    ["lb to kg", "÷ 2.2", "154 lb = 70 kg"],
+    ["hours to minutes", "× 60", "1.5 h = 90 min"], ["minutes to hours", "÷ 60", "45 min = 0.75 h"],
+    ["ounces to mL", "× 30", "8 oz = 240 mL"],
+])}
+<p>Units and mmol cannot be changed into mg. Use them exactly as they are written.</p>
+
+<h2>Rounding</h2>
+<p>Round once, at the end. If the next digit is 5 or more, round up. Your school’s and your agency’s rules win over these.</p>
+{table("The rounding rules used in this book", ["What you are measuring", "Keep", "Example"], [
+    ["Tablets and capsules", "Do not round", "Whole tablets, or halves of scored tablets"],
+    ["Liquid or injection, 1 mL or more", "One decimal place", "1.875 mL becomes 1.9 mL"],
+    ["Liquid or injection, under 1 mL", "Two decimal places", "0.342 mL becomes 0.34 mL"],
+    ["IV pump rate", "Whole number", "83.33 mL/h becomes 83 mL/h"],
+    ["Gravity drip rate", "Whole number", "31.25 becomes 31 drops/min"],
+    ["Weight in kg", "One decimal place", "84.09 kg becomes 84.1 kg"],
+    ["Minutes of infusion time", "Whole number", "39.6 becomes 40 minutes"],
+])}
+
+<h2>Writing a dose safely</h2>
+{table("Safe and unsafe ways to write a dose", ["Write this", "Never this", "What can go wrong"], [
+    ["0.5 mg", ".5 mg", "It is read as 5 mg."], ["5 mg", "5.0 mg", "It is read as 50 mg."], ["mcg", "µg", "It is read as mg."],
+    ["units", "U or IU", "U is read as a zero or a 4. IU is read as IV or as 10."], ["mL", "cc", "It is read as U (units)."], ["daily", "QD or OD", "QD is read as QID. OD is read as “right eye”."],
+])}
+<p class="note">From the ISMP Canada Do Not Use list. See the references in {L(1, "Chapter 1")}.</p>
+
+<h2>Red flags used in this book</h2>
+<ul>
+<li>More than 3 tablets or capsules for one dose.</li>
+<li>An answer that is not a whole tablet or half of a scored tablet.</li>
+<li>More than 30 mL of an oral liquid for one dose.</li>
+<li>More than 1 mL for one subcut injection, or more than 3 mL in one IM site.</li>
+<li>A dose that needs more than one vial or ampoule.</li>
+<li>A child’s dose outside the safe range, or over the maximum.</li>
+<li>A blood glucose below 4.0 mmol/L.</li>
+<li>A pump rate that does not check backwards to the ordered dose.</li>
+<li>For an adult, urine output below 30 mL/h.</li>
+</ul>
+<p class="sm-say">A red flag means: Stop. Recheck. Ask.</p>
+<p class="note">These are teaching limits used so that the book is consistent. They are not a drug reference. Follow the order, the label and your agency’s policy.</p>
+</main>
+{FOOTER}
+</body>
+</html>
+"""
+(OUT / SHEET_FILE).write_text(sheet, encoding="utf-8")
+print(SHEET_FILE, f"{len(sheet):,} bytes")
+
+
+# ----------------------------------------------------------------- back of the book: the glossary
+gl = {}
+for n, terms in shell.glossary.items():
+    for t in terms:
+        k = t["t"].lower()
+        if k not in gl:
+            gl[k] = {"t": t["t"], "d": t["d"], "ch": [n]}
+        elif n not in gl[k]["ch"]:
+            gl[k]["ch"].append(n)
+def chref(n):
+    href = APPX_FILE if n == "A" else FILES[n]
+    return f'<a class="xref" href="{href}">{n}</a>'
+gitems = "".join(f'<dt>{html.escape(v["t"])}</dt><dd>{html.escape(v["d"])} <span class="gch">({", ".join(chref(x) for x in v["ch"])})</span></dd>'
+                 for _, v in sorted(gl.items()))
+glossary = shell.head(f"Glossary · {BOOK}", "The Survival Math glossary: every key term in the book, with plain definitions and the chapters that use it.", file=GLOSS_FILE) + f"""
+<body>
+{shell.header(False)}
+<main id="main" tabindex="-1" class="sm-wide sm-gloss">
+<div class="osn-open">
+<p class="osn-kicker">{html.escape(BOOK)} · Back of the book</p>
+<h1 class="osn-h1">Glossary</h1>
+<p class="osn-by">{AUTHOR} · Open Source Nursing · First Edition, December 2026 · CC BY-NC-SA 4.0</p>
+<p class="osn-x-row"><a class="osn-x-btn primary" href="{SHEET_FILE}">Formula sheet</a><a class="osn-x-btn" href="{TOC_FILE}">All chapters</a></p>
+<p class="osn-lead">Every key term in the book. The numbers after each definition are the chapters that use it. A is the online appendix for RN students.</p>
+</div>
+<dl class="gloss">{gitems}</dl>
+</main>
+{FOOTER}
+</body>
+</html>
+"""
+(OUT / GLOSS_FILE).write_text(glossary, encoding="utf-8")
+print(GLOSS_FILE, f"{len(glossary):,} bytes, {len(gl)} terms")
