@@ -525,9 +525,7 @@ a,button,summary,[role=button]{font-family:"OSN Chevron",var(--osn-font,"Atkinso
 /* Three highlights: textbook, simulator, game */
 
 .hl-row{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:18px}
-.hl{display:flex;flex-direction:column;gap:10px;padding:24px 22px 22px;background:var(--surface);color:var(--ink);border:1px solid var(--line);border-top:6px solid var(--primary);border-radius:var(--radius)}
-.hl.hl-sim{border-top-color:var(--accent)}
-.hl.hl-game{border-top-color:var(--live)}
+.hl{display:flex;flex-direction:column;gap:10px;padding:24px 22px 22px;background:var(--surface);color:var(--ink);border:1px solid var(--line);border-top:6px solid var(--accent);border-radius:var(--radius)}
 .hl-kicker{font-size:13px;font-weight:700;color:var(--accent-ink)}
 .hl h3{margin:0;font-size:21px;line-height:1.25;color:var(--primary)}
 .hl p{margin:0;font-size:15px;flex:1}
@@ -539,10 +537,25 @@ a,button,summary,[role=button]{font-family:"OSN Chevron",var(--osn-font,"Atkinso
 .hero-lead{max-width:68ch;margin-bottom:0}
 .paths-head{position:relative;margin:-84px 0 14px;background:var(--hero-bg);color:#fff;font-size:15px;font-weight:700;letter-spacing:.06em;text-transform:uppercase}
 .hl-wrap{position:relative;z-index:1;margin:0 0 56px}
-.hl-wrap .hl{border:0;border-top:6px solid var(--primary);box-shadow:0 16px 36px rgba(6,16,30,.2)}
-.hl-wrap .hl.hl-sim{border-top-color:var(--accent)}
-.hl-wrap .hl.hl-game{border-top-color:var(--live)}
-.hl.hl-math,.hl-wrap .hl.hl-math{border-top-color:#B26A00}
+/* Hero: one way in for students, one for instructors */
+.hero-paths{display:flex;flex-wrap:wrap;gap:10px;margin-top:26px}
+.hero-paths .btn.light{background:#FFFFFF;border-color:#FFFFFF;color:#1E3A5F;box-shadow:none}
+.hero-paths .btn.light:hover{background:#FFFFFF;border-color:#FFFFFF;color:#1E3A5F;filter:brightness(.93)}
+.hero-paths .btn.ghost{background:transparent;border-color:#8FA3BD;color:#FFFFFF;box-shadow:none}
+.hero-paths .btn.ghost:hover{background:rgba(255,255,255,.12);border-color:#FFFFFF;color:#FFFFFF;filter:none}
+#paths,#instructors{scroll-margin-top:96px}
+#paths:focus,#instructors:focus{outline:none}
+/* Edition and update line on the book cards */
+.hl-meta{margin:0;font-size:13.5px;font-weight:600;color:var(--muted)}
+/* Instructor box buttons and the credit line */
+.instructors .btn-row{gap:8px}
+.cite-box{margin-top:22px;padding-top:18px;border-top:1px solid var(--line)}
+.cite-box h3{margin:0 0 4px;font-size:17px;color:var(--primary)}
+.cite-box .cite-help{margin:0 0 10px;font-size:14.5px;color:var(--muted)}
+.cite-box label{display:block;margin:0 0 6px;font-size:14px;font-weight:700;color:var(--primary)}
+.cite-box select{min-height:44px;width:100%;max-width:34rem;padding:8px 10px;font:inherit;font-size:15px;border:1.5px solid var(--line-strong);border-radius:6px;background:var(--surface);color:var(--ink)}
+.cite-text{margin:12px 0;padding:12px 14px;font-size:14.5px;line-height:1.55;background:var(--surface-alt);border-radius:6px;overflow-wrap:anywhere}
+.hl-wrap .hl{border:0;border-top:6px solid var(--accent);box-shadow:0 16px 36px rgba(6,16,30,.2)}
 
 </style>
 <style id="osn-auto-dark">
@@ -559,8 +572,6 @@ a,button,summary,[role=button]{font-family:"OSN Chevron",var(--osn-font,"Atkinso
 .brand-titles .domain{color:var(--hdr-title)}
 .hero .btn.light,.hero .btn.light:hover{color:#1E3A5F}
 .page .kicker,.site-footer a[href*="creativecommons"]{color:var(--accent-ink)!important}
-:root[data-theme="dark"] .hl.hl-math,:root[data-theme="dark"] .hl-wrap .hl.hl-math{border-top-color:#F2AE5C}
-@media (prefers-color-scheme:dark){:root:not([data-theme="light"]) .hl.hl-math,:root:not([data-theme="light"]) .hl-wrap .hl.hl-math{border-top-color:#F2AE5C}}
 :root[data-theme="dark"] .hl-wrap .hl{box-shadow:0 16px 36px rgba(0,0,0,.45)}
 @media (prefers-color-scheme:dark){:root:not([data-theme="light"]) .hl-wrap .hl{box-shadow:0 16px 36px rgba(0,0,0,.45)}}
 :root[data-theme="dark"] .btn,:root[data-theme="dark"] .ch-btn.go{box-shadow:none}
@@ -585,7 +596,8 @@ main:focus{outline:none}
 .topic-chips{display:flex;flex-wrap:wrap;gap:8px;list-style:none;margin:0;padding:0;color:var(--primary)}
 .topic-chip{display:inline-flex;align-items:center;min-height:44px;padding:8px 16px;border-radius:6px;border:1.5px solid currentColor;background:transparent;color:inherit;font-size:15px;font-weight:700;text-decoration:none;transition:background .15s}
 .topic-chip:hover{background:rgba(127,127,127,.18)}
-@media (max-width:960px){.find-band{grid-template-columns:1fr}}
+@media (max-width:960px){.find-band{grid-template-columns:minmax(0,1fr)}}
+.find-band>*,.open-note>*{min-width:0}
 @media (max-width:640px){.find-band{padding:20px 16px}}
 </style>
 <script id="osn-jsonld" type="application/ld+json">
@@ -781,7 +793,7 @@ main:focus{outline:none}
 <footer class="site-footer">
   <div class="site-footer-inner">
     <div>
-      <strong style="color:var(--primary)">OpenSourceNursing.ca</strong> &mdash; Authored &amp; Maintained by <strong>Andrew Lee, BEd, BN, MN, RN, CCN(C)</strong> &bull; Open Source Nursing.<br>
+      <strong style="color:var(--primary)">OpenSourceNursing.ca</strong> &mdash; written and maintained by <strong>Andrew Lee, BEd, BN, MN, RN, CCN(C)</strong>.<br>
       All textbooks, lecture presentations, and clinical tools are licensed under <a href="https://creativecommons.org/licenses/by-nc-sa/4.0/" target="_blank" rel="noopener" style="color:var(--accent-ink)">Creative Commons CC BY-NC-SA 4.0</a>.
       <div class="footer-links"><a class="btn outline sm" href="errata">Errata &amp; Corrections</a><a class="btn outline sm" href="accessibility">Accessibility Statement</a><button type="button" class="btn outline sm" id="themeBtn" data-osn-theme>Theme: Auto</button></div>
     </div>
@@ -930,11 +942,24 @@ main:focus{outline:none}
         '<div>' +
           '<p class="pull">' + PULL + '</p>' +
           '<p class="licence">' + LICENCE + '</p>' +
+          '<div class="cite-box">' +
+            '<h3>How to credit this work</h3>' +
+            '<p class="cite-help">The licence asks you to credit the original. Copy this line into your course, slides or handout. If you changed anything, add “Adapted by” with your name and what you changed.</p>' +
+            '<label for="citeWhich">Resource</label>' +
+            '<select id="citeWhich">' + CREDITS.map(function (c, i) { return '<option value="' + i + '">' + esc(c[1]) + '</option>'; }).join('') + '</select>' +
+            '<p class="cite-text" id="citeText">' + esc(creditLine(0)) + '</p>' +
+            '<button type="button" class="btn outline sm" data-action="copy-cite">Copy the credit line</button>' +
+          '</div>' +
         '</div>' +
-        '<div class="instructors">' +
+        '<div class="instructors" id="instructors" tabindex="-1">' +
           '<h3>For instructors</h3>' +
-          '<p>Use any chapter, slide deck or simulator scenario in your own course, and adapt it under the same licence. Faculty resources, including the simulator’s instructor reference, are available on request.</p>' +
-          '<a class="btn go" href="' + FACULTY_MAIL + '">Email to request access</a>' +
+          '<p>Use any chapter, slide deck or simulator scenario in your own course, and adapt it under the same licence. Every chapter has a PowerPoint lecture deck you can download and edit. Faculty resources, including the simulator’s instructor reference, are available on request.</p>' +
+          '<div class="btn-row">' +
+            '<a class="btn go" data-action="go-view" data-target="medsurg" href="#medsurg">Get the lecture slides</a>' +
+            '<a class="btn outline sm go" href="' + FACULTY_MAIL + '">Email to request access</a>' +
+          '</div>' +
+          '<p style="margin:18px 0 8px">Using these resources in your course? It helps to know where they are used, so tell me in a quick email.</p>' +
+          '<a class="btn outline sm go" href="' + ADOPT_MAIL + '">Tell me you’re using it</a>' +
         '</div>' +
       '</div>' +
     '</section>';
@@ -1029,25 +1054,46 @@ main:focus{outline:none}
       '<article class="hl hl-book">' + shot('medsurg') + '<span class="hl-kicker">Open textbook</span>' +
         '<h3>Medical-Surgical Nursing: A Canadian Open Text</h3>' +
         '<p>' + t.chapters + ' chapters written for Canadian practice, each with a PowerPoint lecture deck and REx-PN and NCLEX-RN style review questions.</p>' +
+        '<p class="hl-meta">' + EDITION.medsurg + '</p>' +
         '<div class="hl-actions"><a class="btn go" data-action="go-view" data-target="medsurg" href="#medsurg">Read the textbook</a>' +
+        '<a class="btn outline sm go" data-action="go-view" data-target="medsurg" href="#medsurg">Lecture slides</a>' +
         '<a class="btn outline sm" href="Medical-Surgical_Nursing_A_Canadian_Open_Text.pdf" download>Download the PDF (22 MB)</a></div></article>' +
       '<article class="hl hl-math">' + shot('math') + '<span class="hl-kicker">Open textbook</span>' +
         '<h3>Survival Math: A Canadian Open Text</h3>' +
         '<p>Medication math with a calculator, one formula at a time. 15 chapters take you from units and labels to IV rates, insulin and heparin, with practice tools, a formula sheet and a glossary.</p>' +
+        '<p class="hl-meta">' + EDITION.math + '</p>' +
         '<div class="hl-actions"><a class="btn go" href="Survival_Math/">Read Survival Math</a>' +
         '<a class="btn outline sm" href="Survival_Math/Survival_Math.pdf" download>Download the PDF (1 MB)</a></div></article>' +
       '<article class="hl hl-sim">' + shot('sim') + '<span class="hl-kicker">Clinical simulation</span>' +
         '<h3>Open Clinical EHR Simulator</h3>' +
-        '<p>A simulated Canadian hospital chart and eMAR for skills labs, OSCE stations and case studies, in English and French.</p>' +
+        '<p>A simulated Canadian hospital chart and eMAR with 31 scenarios across 7 hospital units. Practise in Learn mode with tips, or test yourself with no hints, then review a debrief at the end of each shift. For skills labs, OSCE stations and case studies, in English and French.</p>' +
         '<div class="hl-actions"><a class="btn go" href="ehrsim.html">Launch the simulator</a>' +
         '<a class="btn outline sm go" href="ehrsim-fr.html" hreflang="fr-CA" lang="fr-CA">Version française</a></div></article>' +
       '<article class="hl hl-game">' + shot('game') + '<span class="hl-kicker">Browser games</span>' +
         '<h3>Critical Cues</h3>' +
-        '<p>A pixel-art clinical judgment game built from the EHR simulator: 31 shifts across 7 hospital units. It plays right in your browser, with nothing to install. Also new: flash cards for <strong>Cell Yeah!</strong> (anatomy and physiology) and <strong>Patho Pursuit</strong> (med-surg key terms).</p>' +
+        '<p>A pixel-art clinical judgment game built from the EHR simulator: 31 shifts across 7 hospital units, played right in your browser with nothing to install. Two flash-card games sit alongside it: <strong>Cell Yeah!</strong> for anatomy and physiology, and <strong>Patho Pursuit</strong> for the key terms in every med-surg chapter.</p>' +
         '<div class="hl-actions"><a class="btn go" href="games/critical-cues/">Play Critical Cues</a>' +
-        '<a class="btn outline sm go" href="games/">All three games</a></div></article>' +
+        '<a class="btn outline sm go" href="games/">See all the games</a></div></article>' +
     '</div>';
   }
+  /* Shown under each book's description. Update when a book is revised (see the errata page). */
+  var EDITION = {
+    medsurg: '1st edition, last updated November 2026',
+    math: '1st edition, December 2026'
+  };
+  /* Ready-to-copy credit lines (title, author, source, licence) for instructors who reuse the work */
+  var CC_URL = 'https://creativecommons.org/licenses/by-nc-sa/4.0/';
+  var CREDITS = [
+    ['medsurg', 'Medical-Surgical Nursing: A Canadian Open Text', 'https://opensourcenursing.ca/#medsurg'],
+    ['math', 'Survival Math: A Canadian Open Text', 'https://opensourcenursing.ca/Survival_Math/'],
+    ['sim', 'Open Clinical EHR Simulator', 'https://opensourcenursing.ca/ehrsim.html']
+  ];
+  function creditLine(i) {
+    var c = CREDITS[i] || CREDITS[0];
+    return c[1] + ' by Andrew Lee, OpenSourceNursing.ca (' + c[2] + '), is licensed under CC BY-NC-SA 4.0 (' + CC_URL + ').';
+  }
+  var ADOPT_MAIL = 'mailto:andrew@opensourcenursing.ca?subject=' + encodeURIComponent('I am using OpenSourceNursing.ca in my course') +
+    '&body=' + encodeURIComponent('Institution:\nCourse:\nResource(s) I am using:\nApproximate number of students:\n');
   var PULL ='Knowledge that heals belongs to everyone it might help. A barrier between a nursing student and that knowledge is a barrier to safe patient care.';
   var LICENCE = 'That is why every resource on OpenSourceNursing.ca is free to read, print and adapt under a <a href="https://creativecommons.org/licenses/by-nc-sa/4.0/" target="_blank" rel="noopener">CC BY-NC-SA 4.0 licence</a>. The site is built to meet AODA and WCAG 2.1 AA accessibility standards.';
   var FACULTY_MAIL = 'mailto:andrew@opensourcenursing.ca?subject=Faculty%20Resources%20Request';
@@ -1056,8 +1102,12 @@ main:focus{outline:none}
     return '<section class="hero" aria-labelledby="heroTitle"><div>' +
         '<h1 id="heroTitle" tabindex="-1">Free Canadian nursing textbooks, lecture slides and clinical tools</h1>' +
         '<p class="hero-lead">Open resources for practical and registered nursing students and the faculty who teach them, written and maintained by Andrew Lee, BEd, BN, MN, RN, CCN(C). Licensed CC BY-NC-SA 4.0.</p>' +
+        '<div class="hero-paths">' +
+          '<a class="btn light go" href="#paths" data-action="scroll-to" data-target="paths">Students: start here</a>' +
+          '<a class="btn ghost go" href="#instructors" data-action="scroll-to" data-target="instructors">Instructors: slides and course resources</a>' +
+        '</div>' +
       '</div></section>' +
-      '<h2 class="paths-head">Read it, practise it, play it</h2>' +
+      '<h2 class="paths-head" id="paths" tabindex="-1">Read it, practise it, play it</h2>' +
       '<div class="hl-wrap">' + highlightCardsHtml() + '</div>' +
       '<section class="home-section" aria-labelledby="findTitle"><h2 id="findTitle" class="visually-hidden">Find a topic</h2>' +
         '<div class="find-band">' + findFormHtml() +
@@ -1185,6 +1235,21 @@ main:focus{outline:none}
       window.scrollTo(0, 0);
       render();
       focusHeading();
+    } else if (act === 'scroll-to') {
+      if (!plainClick(e)) return;
+      var target = $(actEl.getAttribute('data-target'));
+      if (target) {
+        e.preventDefault();
+        var calm = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+        target.scrollIntoView({ behavior: calm ? 'auto' : 'smooth', block: 'start' });
+        try { target.focus({ preventScroll: true }); } catch (err) { target.focus(); }
+      }
+    } else if (act === 'copy-cite') {
+      var line = ($('citeText') || {}).textContent || '';
+      var done = function () { showToast('Credit line copied.'); };
+      if (navigator.clipboard && navigator.clipboard.writeText) {
+        navigator.clipboard.writeText(line).then(done, function () { selectCite(); });
+      } else { selectCite(); }
     } else if (act === 'unit-filter') {
       state.unitFilter = actEl.getAttribute('data-unit') || 'ALL';
       render();
@@ -1209,6 +1274,21 @@ main:focus{outline:none}
       if (c && plainClick(e)) {
         showToast('Downloading <strong>' + esc(c.pptx) + '</strong> (' + c.slides + ' slides, ' + esc(c.pptxSize) + ')...');
       }
+    }
+  });
+
+  /* If copying is blocked, select the credit line so it can be copied with the keyboard */
+  function selectCite() {
+    var el = $('citeText');
+    if (!el) return;
+    var r = document.createRange(); r.selectNodeContents(el);
+    var sel = window.getSelection(); sel.removeAllRanges(); sel.addRange(r);
+    showToast('Press Ctrl+C (or Cmd+C) to copy the selected credit line.');
+  }
+  document.addEventListener('change', function (e) {
+    if (e.target && e.target.id === 'citeWhich') {
+      var out = $('citeText');
+      if (out) out.textContent = creditLine(parseInt(e.target.value, 10));
     }
   });
 
