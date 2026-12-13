@@ -38,9 +38,9 @@ TRY_FIX = {
 GLOBAL_FIX = [
     ("a one-screen survival card", "a one-page survival card"),
     ("The whole chapter on one screen. Take a screenshot.", "The whole chapter on one page. Print it and keep it with your calculator."),
-    ("<strong>Type your answer, then check it.</strong> Every question shows the solution and tells you which chapter to review.",
+    ("<strong>Type or choose your answer, then check it.</strong> Every question shows the solution and tells you which chapter to review.",
      "<strong>Write your answer, then check it.</strong> The answer key at the back of the book gives each solution and the chapter to review."),
-    ("Look at your score in the menu. It shows how many you have right in each part.",
+    ("Look at your score in the menu. It shows how many you have right in each part. Your score is saved only in this browser, on this device. It is not sent to anyone. Clearing your browser data erases it.",
      "Mark your answers with the answer key at the back of the book. Count how many you have right in each part."),
     ("Open the solution for each one. It names the chapter to review.", "Read the solution for each one in the answer key. It names the chapter to review."),
 ]
@@ -71,6 +71,8 @@ def fix_links(s, n, pagerefs=True):
             else:
                 new = f"#c{n}-{t}"
                 cls = "pref" if pagerefs else ""
+        elif h.endswith("#about") and h.split("#")[0] in FILE2N:
+            new = "#book-references"
         elif h in FILE2N:
             new, cls = f"#c{FILE2N[h]}", ("pref" if pagerefs else "")
         elif h == SHEET_FILE:
@@ -168,7 +170,7 @@ def chapter_html(c):
             f'<header class="ch-open"><div class="ch-head"><div class="ch-hl"><p class="ch-kicker">Part {num}: {H.escape(pname)} · Chapter {n}</p>'
             f'<h1 class="ch-title" data-run="Chapter {n} · {H.escape(title)}" data-bm="{n}. {H.escape(title)}">{H.escape(title)}</h1></div>'
             f'<div class="ch-hr"><img class="ch-badge" src="{art(n)}" alt=""></div></div>'
-            f'{lead}</header>' + "".join(secs) + "</section>")
+            f'{lead}{fix_links(c["outcomes"], n)}</header>' + "".join(secs) + "</section>")
 
 
 # ------------------------------------------------------------------ front matter
@@ -222,7 +224,7 @@ copyright = f"""<section class="copyright fm">
 <p>Copyright © 2026 Andrew Lee.</p>
 <p>This work is licensed under a Creative Commons Attribution-NonCommercial-ShareAlike 4.0 International licence (CC BY-NC-SA 4.0). You may share and adapt it for non-commercial purposes, as long as you give credit and share your adaptation under the same licence. To view a copy of the licence, visit <a href="https://creativecommons.org/licenses/by-nc-sa/4.0/">creativecommons.org/licenses/by-nc-sa/4.0</a>.</p>
 <h2 class="cp-h">How to cite this book (APA 7)</h2>
-<p class="hang">Lee, A. (2026). <em>Survival Math: A Canadian Open Text</em>. Open Source Nursing. https://opensourcenursing.ca</p>
+<p class="hang">Lee, A. (2026). <em>Survival math: A Canadian open text</em>. Open Source Nursing. https://opensourcenursing.ca/Survival_Math/</p>
 <h2 class="cp-h">Disclaimer</h2>
 <p>This book supports nursing education. The drugs, doses, strengths, bags, scales and limits in the examples are for practising the math. They are not prescribing advice, protocols or a drug reference. Nothing here replaces clinical judgment, agency policy, the product label in your hand, or the orders of the most responsible provider.</p>
 <h2 class="cp-h">About the examples</h2>
@@ -230,7 +232,7 @@ copyright = f"""<section class="copyright fm">
 <h2 class="cp-h">The online version</h2>
 <p>Every chapter is also published at opensourcenursing.ca, with practice tools that show the calculator keys for your own numbers and practice questions that check your answers as you go. Registered nursing students will also find an online appendix there, <em>{APPX_TITLE}</em>.</p>
 <h2 class="cp-h">Accessibility</h2>
-<p>This PDF is set in Atkinson Hyperlegible, a typeface designed for readers with low vision. It has bookmarks for every chapter and section, and every cross-reference is a link. If you find a barrier, please email <a href="mailto:andrew@opensourcenursing.ca">andrew@opensourcenursing.ca</a>.</p>
+<p>This PDF is set in Atkinson Hyperlegible Next and Atkinson Hyperlegible Mono (SIL Open Font License 1.1), typefaces designed for readers with low vision. It has bookmarks for every chapter and section, and every cross-reference is a link. If you find a barrier, please email <a href="mailto:andrew@opensourcenursing.ca">andrew@opensourcenursing.ca</a>.</p>
 <h2 class="cp-h">Contact and errata</h2>
 <p><a href="mailto:andrew@opensourcenursing.ca">andrew@opensourcenursing.ca</a></p>
 </section>"""
@@ -246,11 +248,11 @@ for bid, bt in [("formula-sheet", "Formula Sheet"), ("answers", "Answers to Prac
 toc += "</ul></section>"
 
 # ------------------------------------------------------------------ back matter
-sheet_src = (HERE / "out" / SHEET_FILE).read_text(encoding="utf-8")
+sheet_src = (HERE.parent / SHEET_FILE).read_text(encoding="utf-8")
 sheet_main = sheet_src[sheet_src.index("<main"):sheet_src.index("</main>")]
 sheet_main = sheet_main[sheet_main.index(">") + 1:]
 sheet_main = re.sub(r'<div class="osn-open">.*?</div>\s*', "", sheet_main, count=1, flags=re.S)
-sheet_main = fix_links(sheet_main, 0, pagerefs=False)
+sheet_main = fix_links(sheet_main, 0, pagerefs=False).replace('under References on the <a href="#book-references">About This Book</a> page of every chapter', 'in the <a href="#book-references">References</a> at the back of the book')
 sheet_main = sheet_main.replace('<h2>', '<h2 class="sh-h">')
 formula_sheet = (f'<section class="backm sheet" id="formula-sheet"><h1 class="bm-title" data-run="Formula Sheet" data-bm="Formula Sheet">Formula Sheet</h1>'
                  f'<p class="fm-lead">Every formula in the book. Every formula is typed left to right, in the order it is written.</p>{sheet_main}</section>')
@@ -279,15 +281,16 @@ for c in ALL:
         elif c["n"] not in gl[k]["ch"]:
             gl[k]["ch"].append(c["n"])
 glossary = ('<section class="backm glossary" id="glossary"><h1 class="bm-title" data-run="Glossary" data-bm="Glossary">Glossary</h1>'
-            '<p class="fm-lead">Every key term in the book. The numbers after each definition are the chapters that use it. A is the online appendix for RN students.</p><dl class="gloss">'
+            '<p class="fm-lead">Every key term in the book. The numbers after each definition are the chapters that list it as a key term. A is the online appendix for RN students.</p><dl class="gloss">'
             + "".join(f"<dt>{H.escape(v['t'])}</dt><dd>{H.escape(v['d'])} <span class=\"gch\">({', '.join(str(x) for x in v['ch'])})</span></dd>"
                       for _, v in sorted(gl.items(), key=lambda kv: kv[0]))
             + "</dl></section>")
 
 references = """<section class="backm refs-page" id="book-references"><h1 class="bm-title" data-run="References" data-bm="References">References</h1>
 <div class="refs">
-<p>Health Canada. (n.d.). <em>Drug Product Database</em>. Government of Canada. https://www.canada.ca/en/health-canada/services/drugs-health-products/drug-products/drug-product-database.html</p>
-<p>Institute for Safe Medication Practices Canada. (n.d.). <em>Do not use: List of dangerous abbreviations, symbols, and dose designations</em>. https://www.ismp-canada.org/dangerousabbreviations.htm</p>
+<p>Diabetes Canada Clinical Practice Guidelines Expert Working Group. (2023). Hypoglycemia in adults. <em>Canadian Journal of Diabetes, 47</em>(7), 548–559. https://doi.org/10.1016/j.jcjd.2023.08.003</p>
+<p>Health Canada. (n.d.). <em>Drug Product Database</em>. Government of Canada. Retrieved December 13, 2026, from https://www.canada.ca/en/health-canada/services/drugs-health-products/drug-products/drug-product-database.html</p>
+<p>Institute for Safe Medication Practices Canada. (2025). <em>Do not use: List of dangerous abbreviations, symbols, and dose designations</em> (2025 update). https://ismpcanada.ca/do-not-use-list/</p>
 </div>
 <h2>A note on the examples</h2>
 <p>Every drug name, strength, dose, bag, scale and limit in this book is an example for practising the math. The notes on the copyright page say where agencies differ. Always work from the order and the label in front of you, and follow your agency’s policies.</p>
@@ -393,7 +396,7 @@ ul.toc {{ list-style: none; padding: 0; margin: 10pt 0 0; font-size: 10.2pt }}
 /* chapter openers */
 .chapter {{ page: chapter; break-before: page }}
 .ch-first {{ page: chfirst }}
-.ch-open {{ margin: 0 0 4pt }}
+.ch-open {{ margin: 0 0 4pt }} .ch-open h2 {{ bookmark-level: none }}
 .ch-head {{ display: table; width: 100%; margin: 0 0 14pt; padding-bottom: 10pt; border-bottom: 4pt solid {MAPLE} }}
 .ch-hl {{ display: table-cell; vertical-align: bottom }}
 .ch-hr {{ display: table-cell; width: 96pt; vertical-align: bottom; text-align: right }}
@@ -552,7 +555,7 @@ dl.gloss dd {{ margin: 0 0 3pt; break-before: avoid }}
 doc = f"""<!doctype html><html lang="en-CA"><head><meta charset="utf-8">
 <title>{BOOK}</title>
 <meta name="author" content="{AUTHOR}">
-<meta name="description" content="Medication math for practical nursing and registered nursing students in Canada. One formula per chapter, calculator keys, survival checks, practice questions and full solutions.">
+<meta name="description" content="Medication math for practical nursing and registered nursing students in Canada. One formula in most chapters, calculator keys, survival checks, practice questions and full solutions.">
 <meta name="keywords" content="nursing, dosage calculation, medication math, practical nursing, open textbook, Canada">
 <meta name="generator" content="Survival Math build">
 <style>{CSS}</style></head><body>

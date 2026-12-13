@@ -47,26 +47,33 @@ def build(shell):
              "<p><b>Find:</b> limit = 1500 mL, intake so far = 1100 mL.</p><p><b>Plug:</b> 1500 − 1100 = 400</p><p><b>Check:</b> Remember that IV fluids and fluids taken with medications count toward the limit, if the order says so.</p><p><b>400 mL left.</b></p>")
     assert fmt(240 / 8) == "30"
     bank.num("A patient passes <strong>240 mL of urine in 8 hours</strong>. What is the urine output in mL/h?", 30, "mL/h",
-             "<p><b>Find:</b> urine = 240 mL, time = 8 hours.</p><p><b>Plug:</b> 240 ÷ 8 = 30</p><p><b>Check:</b> For an adult, 30 mL/h is a common lowest acceptable amount. Follow the order and your agency’s policy on what to report.</p><p><b>30 mL/h.</b></p>")
+             "<p><b>Find:</b> urine = 240 mL, time = 8 hours.</p><p><b>Plug:</b> 240 ÷ 8 = 30</p><p><b>Check:</b> For an adult, 30 mL/h is a common lowest acceptable amount. 30 is not below it, so it is not a red flag. Keep watching. Follow the order and your agency’s policy on what to report.</p><p><b>30 mL/h.</b></p>")
     assert 1500 - 2100 == -600
     bank.mc("Over 24 hours a patient’s <strong>intake is 1500 mL</strong> and <strong>output is 2100 mL</strong>. What is the balance, and what does it mean?",
-            ["+600 mL. More went in than came out.",
-             "−600 mL. More came out than went in.",
-             "3600 mL. That is the total of both.",
-             "0 mL. Intake and output cancel out."], "b",
-            "<strong>B is correct.</strong> 1500 − 2100 = −600. Output is bigger than intake, so the balance is negative. A large negative balance is reported, as the order and your agency’s policy say. <strong>A is incorrect:</strong> the sign is the wrong way round. <strong>C is incorrect:</strong> the balance is a subtraction, not an addition. <strong>D is incorrect:</strong> the two numbers are not the same.")
+            ["−600 mL. More came out than went in.",
+             "0 mL. Intake and output cancel out.",
+             "+600 mL. More went in than came out.",
+             "3600 mL. That is the total of both."], "a",
+            "<strong>A is correct.</strong> 1500 − 2100 = −600. Output is bigger than intake, so the balance is negative. A large negative balance is reported, as the order and your agency’s policy say. <strong>B is incorrect:</strong> the two numbers are not the same. <strong>C is incorrect:</strong> the sign is the wrong way round. <strong>D is incorrect:</strong> the balance is a subtraction, not an addition.")
     bank.mc("Which of these is <strong>not</strong> recorded as fluid intake?",
             ["A bowl of soup eaten at lunch.", "An IV antibiotic in a 100 mL bag.", "A sandwich eaten at lunch.", "Water used to flush a feeding tube."], "c",
             "<strong>C is correct.</strong> A sandwich is solid food, not fluid. <strong>A is incorrect:</strong> soup is liquid, so it counts. <strong>B is incorrect:</strong> every IV bag counts, even a small one. <strong>D is incorrect:</strong> flushes go into the patient, so they count.")
+    assert 50 * 18 == 900 and 24 // 6 == 4 and 60 * 4 == 240 and 900 + 240 == 1140
+    bank.num("A tube feed runs at <strong>50 mL/h for 18 hours</strong>, with a <strong>60 mL water flush every 6 hours</strong>. What is the intake from the feed and flushes in 24 hours, in mL?", 1140, "mL",
+             "<p><b>Find:</b> feed = 50 mL/h for 18 hours. Flushes: every 6 hours is 4 in a day (24 ÷ 6 = 4). Each flush is 60 mL.</p><p><b>Plug:</b> 50 × 18 = 900 mL of feed. 60 × 4 = 240 mL of flushes. 900 + 240 = 1140</p><p><b>Check:</b> use the hours the feed really ran (18), not 24. Flushes are easy to miss. Count every one.</p><p><b>1140 mL.</b></p>")
 
     s1 = f"""<h2>14.1 What Counts</h2>
-<p>Intake is every fluid that goes into the patient. Output is every fluid that comes out. Both are measured in <strong>mL</strong>.</p>
-{table("Table 14.1 What to count", ["Intake", "Output"], [
-    ["Drinks: water, juice, milk, tea, coffee", "Urine"],
-    ["Foods that are liquid at room temperature: soup, gelatin dessert, ice cream", "Emesis (vomit)"],
-    ["IV fluids and IV medications", "Liquid stool"],
-    ["Tube feeds and the water used to flush the tube", "Drainage from tubes and drains"],
-])}
+<p>Intake is every fluid that goes into the patient. Output is every fluid that comes out. Both are measured in <strong>mL</strong>. Some foods count as intake too (Table 14.1).</p>
+{table("Table 14.1 What to count", ["What to count", "Intake or output"], [
+    ["Drinks: water, juice, milk, tea, coffee", "Intake"],
+    ["Foods that are liquid at room temperature: soup, gelatin dessert, ice cream", "Intake"],
+    ["IV fluids, IV medications and IV flushes", "Intake"],
+    ["Tube feeds and the water used to flush the tube", "Intake"],
+    ["Urine", "Output"],
+    ["Emesis (vomit)", "Output"],
+    ["Liquid stool", "Output"],
+    ["Drainage from tubes and drains", "Output"],
+], row_head=True)}
 {box("scope-in-practice", "Use your agency’s list", "<p>Every agency has its own list of what a cup, a bowl and a carton hold. Use the list where you work, and measure with a marked container whenever you can.</p>")}"""
 
     assert fmt(100 * 8) == "800"
@@ -78,17 +85,25 @@ def build(shell):
     ("Check", "<p>Everything is in mL. Each drink was counted once.</p>"),
     ("Answer", give("Intake: 550 mL.")),
 ])}
-<p>If the patient drank only part of it, record what they really drank. Half of a 250 mL glass is 250 ÷ 2 = 125 mL. If a container is marked in ounces, ounces × 30 = mL.</p>
+<p>If the patient drank only part of it, record what they really drank. Half of a 250 mL glass is 250 ÷ 2 = 125 mL. Containers in Canada are usually marked in mL. If one is marked only in ounces, use 30 mL for each ounce, or your agency’s list.</p>
 <h3>IV intake</h3>
 <p>IV fluid is intake too. If the pump has run at a steady rate, multiply the rate by the hours.</p>
 {F_IV}
+<p>An IV runs at 100 mL/h for 8 hours:</p>
 {keys(["100", "×", "8"], "800 mL")}
-<p>Most pumps show the volume infused. If yours does, compare it to your answer. If the rate changed, use the pump’s number.</p>"""
+<p>Most pumps show the volume infused. If yours does, compare it to your answer. If the rate changed, use the pump’s number.</p>
+<h3>Tube feeds and water flushes</h3>
+<p>Most tube feeds run on a feeding pump in mL/h. Work it out the same way as IV intake: mL/h × hours. Every water flush is intake too. Count the flushes from the order: every 4 hours is 24 ÷ 4 = 6 in a day.</p>
+<p>A feed runs at 65 mL/h for 20 hours, with a 30 mL water flush every 4 hours.</p>
+{keys(["65", "×", "20"], "1300 mL of feed")}
+{keys(["30", "×", "6"], "180 mL of flushes")}
+{keys(["1300", "+", "180"], "1480 mL of intake")}
+<p>Intake from the feed and flushes: 1480 mL in 24 hours.</p>"""
 
     I, O = [550, 400, 800, 100], [450, 500, 350, 150, 80]
     assert sum(I) == 1850 and sum(O) == 1530 and sum(I) - sum(O) == 320
     s3 = f"""<h2>14.3 The Balance</h2>
-<p>The balance compares what went in with what came out.</p>
+<p>The fluid balance compares what went in with what came out (Figure 14.1).</p>
 {F_BAL}
 <ul>
 <li>A <strong>positive</strong> balance means more went in than came out.</li>
@@ -102,9 +117,9 @@ def build(shell):
     ("Answer", give("Balance: +320 mL.")),
 ])}
 {fig("fig_ch14_balance", "Figure 14.1", "Example 2: everything that went in, everything that came out, and the difference.",
-     "Two measuring cylinders drawn to the same scale. Intake, from the bottom: breakfast 550 mL, drinks 400 mL, IV fluid 800 mL, IV antibiotic 100 mL. Total 1850 mL. Output, from the bottom: urine 450 mL, urine 500 mL, urine 350 mL, emesis 150 mL, drain 80 mL. Total 1530 mL. The intake cylinder is fuller. Intake − output: 1850 − 1530 = +320 mL.")}
-{box("clinical-judgment", "Always intake first", "<p>Type intake, then −, then output. If you type them the other way round, the sign flips and the balance means the opposite.</p>")}
-<p>For a <strong>fluid restriction</strong>, subtract the intake so far from the daily limit to find what is left: 1500 − 1100 = 400 mL.</p>"""
+     "Two measuring cylinders drawn to the same scale. Intake, from the bottom: breakfast drinks 550 mL, other drinks 400 mL, IV fluid 800 mL, IV antibiotic 100 mL. Total 1850 mL. Output, from the bottom: urine 450 mL, urine 500 mL, urine 350 mL, emesis 150 mL, drain 80 mL. Total 1530 mL. The intake cylinder is fuller. Intake − output: 1850 − 1530 = +320 mL.")}
+{box("clinical-judgment", "Always intake first", "<p>Type intake, then −, then output. If you type output first, the sign (+ or −) flips, and the balance means the opposite.</p>")}
+<p>For a <strong>fluid restriction</strong>, start with the daily limit, not the intake. Subtract the intake so far to find what is left. A limit of 1800 mL with 1250 mL taken: 1800 − 1250 = 550 mL.</p>"""
 
     assert fmt(160 / 8) == "20"
     s4 = f"""<h2>14.4 Urine Output Each Hour</h2>
@@ -113,7 +128,7 @@ def build(shell):
 {ex("ex3", 3, "A low urine output", "The patient passed 160 mL of urine in 8 hours.", [
     ("Find", "<p>Urine = 160 mL</p><p>Time = 8 hours</p>"),
     ("Plug", keys(["160", "÷", "8"], "20 mL/h")),
-    ("Check", "<p>For an adult, 30 mL/h is a common lowest acceptable amount. 20 mL/h is below it.</p>"),
+    ("Check", "<p>Many agencies use 30 mL/h as the lowest acceptable adult urine output. That is 0.5 mL for each kg each hour, for a 60 kg adult: 60 × 0.5 = 30. No weight is given here, so use 30 mL/h. 20 mL/h is below it.</p>"),
     ("Answer", "<p>" + '<span class="sm-stop">Urine output: 20 mL/h. Report it.</span></p>'),
 ])}
 {box("clinical-safety", "Know what to report", "<p>The order or your agency’s policy says what urine output to report. For children the limit depends on weight. When in doubt, report it.</p>")}"""
@@ -125,7 +140,7 @@ def build(shell):
     ("Did you count everything, once?", ["IV bags, flushes and tube feeds are easy to miss. Check that nothing was written down twice."]),
     ("Is it the right time period?", ["A shift total and a 24-hour total are different numbers. Know which one you are being asked for."]),
     ("Is the sign right?", ["Intake − output. Positive means more in. Negative means more out."]),
-    ("Does it need reporting?", ["A large positive balance, a large negative balance or a low urine output must be reported, as the order and your agency’s policy say."]),
+    ("Does it need reporting?", ["Report a large positive balance, a large negative balance or a low urine output. Follow the order and your agency’s policy."]),
 ])}"""
 
     tool = """<h2>14.6 Balance It</h2>
@@ -141,7 +156,7 @@ def build(shell):
 </form>
 <h3>Numbers to try</h3>
 <ul>
-<li>Intake: 550 400 800 100. Output: 450 500 350 150 80.</li>
+<li>Intake: 550, 400, 800 and 100. Output: 450, 500, 350, 150 and 80. Type each list with a space between the amounts.</li>
 <li>Intake: 1200. Output: 1900. What does the sign tell you?</li>
 </ul>"""
 
@@ -155,6 +170,9 @@ def build(shell):
 <ul><li>IV intake: mL/h × hours = mL.</li><li>Ounces × 30 = mL.</li><li>Fluid left: limit − intake so far.</li><li>Urine output: mL ÷ hours = mL/h.</li></ul>
 <h3>The five survival checks</h3>
 <ol><li>Is everything in mL?</li><li>Did you count everything, once?</li><li>Is it the right time period?</li><li>Is the sign right?</li><li>Does it need reporting?</li></ol>
+<h3>Red flags</h3>
+<ul><li>For an adult, urine output below 30 mL/h.</li><li>A large positive or negative fluid balance.</li></ul>
+<p class="sm-say">A red flag means: Stop. Recheck. Ask.</p>
 </div>
 {next_row(N)}"""
 
@@ -162,7 +180,7 @@ def build(shell):
 <p>Questions 11 and 12 are about meaning, not math.</p>"""
 
     terms = [
-        {"t": "intake", "d": "Every fluid that goes into the patient: drinks, liquid foods, IV fluids, tube feeds and flushes."},
+        {"t": "intake", "d": "Every fluid that goes into the patient: drinks, liquid foods, IV fluids, IV medications, flushes and tube feeds."},
         {"t": "output", "d": "Every fluid that comes out of the patient: urine, emesis, liquid stool and drainage."},
         {"t": "fluid balance", "d": "Total intake minus total output over a set time."},
         {"t": "positive balance", "d": "More fluid went in than came out."},
@@ -171,6 +189,8 @@ def build(shell):
         {"t": "fluid restriction", "d": "An ordered limit on how much fluid a patient may have in a day."},
         {"t": "urine output", "d": "The amount of urine passed. Often reported as mL for each hour."},
         {"t": "volume infused", "d": "The amount of IV fluid a pump has delivered, shown on the pump screen."},
+        {"t": "tube feed", "d": "Liquid food given through a tube into the stomach or bowel. It counts as intake."},
+        {"t": "flush", "d": "Water, saline or another fluid pushed through a tube or IV line to keep it clear. It counts as intake."},
     ]
     pages = [
         ("s14-1", "14.1 What Counts", "text", s1),
@@ -182,8 +202,17 @@ def build(shell):
         ("summary", "Survival Card", "text", summary),
         ("practice", "Practice Questions", "questions", practice),
     ]
+    outcomes = """<h2>What You Will Be Able To Do</h2>
+<p>When you finish this chapter and its practice questions, you will be able to:</p>
+<ol class="steps">
+<li>Add up intake and output in mL, including IV fluids, tube feeds and flushes.</li>
+<li>Work out the balance and say what its sign means.</li>
+<li>Work out urine output per hour and what is left of a fluid limit.</li>
+<li>Decide what needs reporting.</li>
+</ol>"""
+
     doc = shell.chapter(N, "Chapter 14 of Survival Math: A Canadian Open Text. Intake and output: what to count, adding intake and output in mL, fluid balance and urine output each hour.",
                         ["Intake and output is the math you will do most often. It is adding and subtracting.",
                          "What makes it hard is counting everything, once, in the same unit."],
-                        pages, bank, terms, tool={"id": "balance-it", "label": "Balance It"}, search_hint="e.g. balance, urine")
+                        pages, bank, terms, outcomes=outcomes, tool={"id": "balance-it", "label": "Balance It"}, search_hint="e.g. balance, urine")
     return FILES[N], doc, bank

@@ -1,7 +1,7 @@
 """Shared pieces for building Survival Math chapters: number formatting, the page shell
 (reusing the live site's own style blocks), worked-example and question builders."""
 import base64, json, re, html, struct
-from decimal import Decimal, ROUND_HALF_UP
+from decimal import Decimal, ROUND_HALF_UP, ROUND_DOWN
 from pathlib import Path
 
 HERE = Path(__file__).parent
@@ -65,9 +65,9 @@ def fig(name, label, caption, alt):
     data = (ART / f"{name}.png").read_bytes()
     w, h = struct.unpack(">II", data[16:24])
     return (f'<figure class="sm-fig"><img src="data:image/png;base64,{base64.b64encode(data).decode()}" '
-            f'alt="{html.escape(alt)}" width="{w}" height="{h}">'
+            f'alt="{label}. Described under Show figure text, below." width="{w}" height="{h}">'
             f'<figcaption><strong>{label}</strong> {caption} '
-            f'<button type="button" class="sm-figzoom" aria-pressed="false">Enlarge figure</button></figcaption>'
+            f'<button type="button" class="sm-figzoom">Enlarge figure</button></figcaption>'
             f'<details class="sm-figtext"><summary>Show figure text</summary><p>{html.escape(alt)}</p></details></figure>')
 
 
@@ -75,24 +75,25 @@ def badge_name(n):
     return "badgeA" if n == "A" else f"badge{n:02d}"
 
 
-ISMP_REF = ("<p>Institute for Safe Medication Practices Canada. (n.d.). <em>Do not use: List of dangerous abbreviations, "
-            "symbols, and dose designations</em>. https://www.ismp-canada.org/dangerousabbreviations.htm</p>")
-ISMP_CITE = '<a href="#about">ISMP Canada, n.d.</a>'
+ISMP_REF = ("<p>Institute for Safe Medication Practices Canada. (2025). <em>Do not use: List of dangerous abbreviations, "
+            "symbols, and dose designations</em> (2025 update). https://ismpcanada.ca/do-not-use-list/</p>")
+ISMP_CITE = '<a href="#about">Institute for Safe Medication Practices Canada, 2025</a>'
 
 # One notice for the whole book, in place of a notes page in every chapter
 NOTES = [
     "Every drug name, strength, dose, bag and label is an example for practising the math. Always read the label in your hand. "
-    'You can look up any product sold in Canada in Health Canada’s <a href="https://www.canada.ca/en/health-canada/services/drugs-health-products/drug-products/drug-product-database.html">Drug Product Database</a>.',
+    'You can look up any product sold in Canada in Health Canada’s <a href="https://www.canada.ca/en/health-canada/services/drugs-health-products/drug-products/drug-product-database.html">Drug Product Database</a> (Health Canada, n.d.).',
     "The rounding rules are this book’s teaching rules, used so that every answer key is consistent. They are not a national standard. Your school’s, your agency’s and your equipment’s rules win.",
     "The red flags, such as the volume limits for subcut and IM injections, are common teaching limits. References and agencies differ, and limits are lower for children and small muscles.",
     "The pediatric safe-dose ranges and maximum doses are examples for the math. They are not a drug reference and must not be used to check a real order.",
     "The mixing instructions for powdered medications are simplified examples. They differ between manufacturers and routes. Never mix a medication from memory or from this book.",
     "The insulin correction scale is an example, not a protocol. Heparin and other infusion doses and bag strengths are examples, not protocols, and bag strengths differ between agencies.",
+    "Safe ways to write a dose follow the ISMP Canada Do Not Use list (Institute for Safe Medication Practices Canada, 2025).",
     "This book uses 2.2 lb for 1 kg and 30 mL for 1 ounce, the rounded values common in nursing education. Container sizes and urine output limits are examples. Follow your agency’s policy.",
 ]
 NOTES_HTML = "<ul>" + "".join(f"<li>{x}</li>" for x in NOTES) + "</ul>"
 REFS_HTML = ('<div class="refs"><p>Health Canada. (n.d.). <em>Drug Product Database</em>. Government of Canada. '
-             'https://www.canada.ca/en/health-canada/services/drugs-health-products/drug-products/drug-product-database.html</p>' + ISMP_REF + "</div>")
+             'Retrieved December 13, 2026, from https://www.canada.ca/en/health-canada/services/drugs-health-products/drug-products/drug-product-database.html</p>' + ISMP_REF + "</div>")
 
 
 # ----------------------------------------------------------------- numbers
@@ -110,11 +111,13 @@ def rnd(x, dp):
 
 
 # ----------------------------------------------------------------- small HTML builders
-def keys(parts, res):
+def keys(parts, res, start=None):
     k = "".join(f'<kbd{" class=\"op\"" if p in "÷×−+" else ""}>{p}</kbd>' for p in parts)
-    label = "Calculator keys: " + " ".join(parts) + " equals " + res
+    label = "Calculator keys" + (f", carrying on from {start} on the screen" if start else "") + ": " + " ".join(parts) + " equals " + res
+    if start:
+        k = f'<span class="scr">Screen: {start}</span>' + k
     return (f'<div class="keys" role="img" aria-label="{html.escape(label)}">{k}'
-            f'<kbd class="op">=</kbd><span class="res">{res}</span></div>')
+            f'<span class="eq"><kbd class="op">=</kbd><span class="res">{res}</span></span></div>')
 
 
 def card(who, what):
@@ -151,7 +154,7 @@ def checks(items):
 
 
 def table(caption, heads, rows, row_head=False):
-    h = f'<div class="tbl"><table>\n<caption>{caption}</caption>\n<thead><tr>' + "".join(
+    h = f'<div class="tbl" role="region" tabindex="0" aria-label="{html.escape(re.sub("<[^>]+>", "", caption))}"><table>\n<caption>{caption}</caption>\n<thead><tr>' + "".join(
         f'<th scope="col">{x}</th>' for x in heads) + "</tr></thead>\n<tbody>\n"
     for r in rows:
         cells = "".join((f'<th scope="row">{c}</th>' if (row_head and i == 0) else f"<td>{c}</td>") for i, c in enumerate(r))
@@ -177,6 +180,10 @@ def next_row(n):
 
 
 # ----------------------------------------------------------------- questions
+# Saved answers are kept per chapter. Bump a chapter's number when its questions change order or key.
+STORE_V = {15: 3, 3: 3, 4: 3, 7: 3, 8: 3, 9: 3, 10: 3, 11: 3, 12: 3, 13: 3, 14: 3}
+
+
 class Bank:
     def __init__(self):
         self.q = []
@@ -184,9 +191,13 @@ class Bank:
     def _n(self):
         return len(self.q) + 1
 
-    def num(self, stem, ans, unit, rat, tag="Core"):
+    def num(self, stem, ans, unit, rat, tag="Core", raw=None):
+        """raw: the unrounded answer. A student who types it is told the math is right and only the rounding is left."""
         n = self._n()
-        self.q.append({"id": f"q{n}", "n": n, "tag": tag, "type": "num", "stem": stem, "ans": ans, "unit": unit, "rat": rat})
+        q = {"id": f"q{n}", "n": n, "tag": tag, "type": "num", "stem": stem, "ans": ans, "unit": unit, "rat": rat}
+        if raw is not None and abs(float(raw) - float(ans)) > 1e-9:
+            q["raw"] = round(float(raw), 9)
+        self.q.append(q)
 
     def mc(self, stem, opts, ans, rat, tag="Core"):
         n = self._n()
@@ -262,17 +273,17 @@ class Shell:
   {'<button class="menu-btn" id="menuBtn" aria-expanded="false" aria-controls="side">Menu</button>' if menu else ''}
 </header>"""
 
-    def chapter(self, n, desc, intro, pages, bank, terms, tool=None, search_hint="e.g. round, mcg", extra_data=None, how=None, flat=False):
+    def chapter(self, n, desc, intro, pages, bank, terms, tool=None, search_hint="e.g. round, mcg", extra_data=None, how=None, flat=False, outcomes=None, extra_refs=""):
         """pages: list of (id, title, kind, html). The home, terms, practice and about pages are added here."""
         appx = n == "A"
         title = APPX_TITLE if appx else TITLES[n]
         self.glossary[n] = terms
         meta = {"book": BOOK, "chapter": str(n), "title": title, "author": AUTHOR, "org": "Open Source Nursing",
                 "licence": "CC BY-NC-SA 4.0", "version": "First Edition, December 2026",
-                "store": "survival-math-appA-v2" if appx else f"survival-math-ch{n:02d}-v2",
+                "store": "survival-math-appA-v2" if appx else f"survival-math-ch{n:02d}-v{STORE_V.get(n, 2)}",
                 "label": "Online Appendix A" if appx else f"Chapter {n}",
-                "intro": intro, "note": "", "tool": tool, "how": how, "sheet": SHEET_FILE, "flat": flat,
-                "notes": NOTES_HTML, "refs": REFS_HTML,
+                "intro": intro, "outcomes": (outcomes or "").replace("<h2>", '<h2 class="osn-h2">'), "tool": tool, "how": how, "sheet": SHEET_FILE, "gloss": GLOSS_FILE, "flat": flat,
+                "notes": NOTES_HTML, "refs": REFS_HTML.replace('<div class="refs">', '<div class="refs">' + extra_refs, 1),
                 "next": (None if appx else ({"href": FILES[n + 1], "label": f"Next: Chapter {n + 1}: {TITLES[n + 1]}"} if n + 1 in FILES else None)),
                 "toc": TOC_FILE}
         P = [{"id": "home", "title": "Start here", "kind": "home", "html": ""}]
@@ -311,17 +322,17 @@ class Shell:
     </div>
     <p class="bk" id="sideBook"></p>
     <p class="ch" id="sideCh"></p>
-    <div class="meter" aria-live="polite">
+    <div class="meter">
       <div class="bar" aria-hidden="true"><div class="fill" id="meterFill"></div></div>
       <p id="meterText"></p>
     </div>
     <div class="search" role="search">
       <label for="q">Search this chapter</label>
       <input id="q" type="search" autocomplete="off" placeholder="{html.escape(search_hint)}">
-      <ul class="results" id="results" aria-live="polite"></ul>
+      <p class="note" id="resCount" role="status"></p><ul class="results" id="results"></ul>
     </div>
     <div class="toc" id="toc"></div>
-    <button class="theme-btn" id="themeBtn" type="button" aria-label="Change colour theme">Theme: Auto</button>
+    <button class="theme-btn" id="themeBtn" type="button">Theme: Auto</button>
   </nav>
   <main id="main" tabindex="-1">
     <article class="page" id="page"></article>
@@ -341,12 +352,9 @@ FORMULA = ('<div class="sm-formula" role="group" aria-label="The formula"><span 
            '<span class="f">Dose ordered ÷ Dose on hand × Quantity = Amount to give</span>'
            '<span class="short">D ÷ H × Q = amount to give</span></div>')
 CONV = {("g", "mg"): ("×", 1000), ("mg", "mcg"): ("×", 1000), ("mcg", "mg"): ("÷", 1000), ("mg", "g"): ("÷", 1000)}
-DPD_NOTE = ('You can look up any product sold in Canada in Health Canada’s <a href="https://www.canada.ca/en/health-canada/services/'
-            'drugs-health-products/drug-products/drug-product-database.html" target="_blank" rel="noopener">Drug Product Database</a>.')
-
 
 def dhq(D, Du, H, Hu, Q):
-    """Solve D ÷ H × Q in mL the book's way: fix the order's unit to match the label, round once at the end
+    """Solve D ÷ H × Q in mL the book's way: change D to the label's unit, round once at the end
     (1 mL or more: one decimal place; under 1 mL: two)."""
     conv = None
     d2 = D
@@ -360,7 +368,7 @@ def dhq(D, Du, H, Hu, Q):
     ans = rnd(raw, dp)
     s = f"{raw:.6f}"
     exact = abs(raw - ans) < 1e-9
-    shown = fmt(raw) if abs(raw - round(raw, 4)) < 1e-9 else f"{raw:.4f}…"
+    shown = shown4(raw)
     nxt = int(s.split(".")[1][dp])
     return {"conv": conv, "d2": d2, "raw": raw, "dp": dp, "ans": ans, "exact": exact, "shown": shown, "next": nxt}
 
@@ -369,43 +377,43 @@ def round_line(r):
     if r["exact"]:
         return ""
     rule = "The dose is 1 mL or more, so keep one decimal place." if r["dp"] == 1 else "The dose is under 1 mL, so keep two decimal places."
-    how = "5 or more, so round up" if r["next"] >= 5 else "4 or less, so leave the digit before it alone"
+    how = "5 or more, so round up" if r["next"] >= 5 else "4 or less, so do not change the last digit you keep"
     return f"{rule} The next digit is {r['next']}. That is {how}."
 
 
 def liquid_example(num, title, why, order, label, D, Du, H, Hu, Q, expect, check, give_text, after=None, find_extra=""):
     r = dhq(D, Du, H, Hu, Q)
     assert abs(r["ans"] - expect) < 1e-9, (title, r)
-    find = f"<p>D = {fmt(D)} {Du}</p><p>H = {fmt(H)} {Hu}</p><p>Q = {fmt(Q)} mL</p>{find_extra}"
+    find = f"<p>D = {big(D)} {Du}</p><p>H = {big(H)} {Hu}</p><p>Q = {fmt(Q)} mL</p>{find_extra}"
     steps = []
     if r["conv"]:
         find += stop(f"Stop. D is in {Du}. H is in {Hu}. They must match.")
     steps.append(("Find", find))
     if r["conv"]:
         op, fac, d2 = r["conv"]
-        steps.append(("Fix", f"<p>Change the order to match the label. To go from {Du} to {Hu}, {'multiply' if op == '×' else 'divide'} by {fac}.</p>"
+        steps.append(("Fix", f"<p>Change D to the label’s unit. To go from {Du} to {Hu}, {'multiply' if op == '×' else 'divide'} by {fac}.</p>"
                       + keys([fmt(D), op, str(fac)], fmt(d2)) + f"<p>Now D = {fmt(d2)} {Hu}.</p>"))
     steps.append(("Plug", keys([fmt(r["d2"]), "÷", fmt(H), "×", fmt(Q)], r["shown"])))
     if not r["exact"]:
-        steps.append(("Round", f"<p>{round_line(r)}</p><p>{r['shown']} rounds to {fmt(r['ans'])} mL.</p>"))
+        steps.append(("Round", f"<p>{round_line(r).replace('4 or less, so do not change the last digit you keep', '4 or less: keep ' + fmt(r['ans']))}</p><p>{r['shown']} rounds to {fmt(r['ans'])} mL.</p>"))
     steps += [("Check", check), ("Give", give(give_text))]
     if after:
         steps.append(after)
     return ex(f"ex{num}", num, title, why, steps, cards=pair(order, label))
 
 
-def liquid_q(bank, order, label, D, Du, H, Hu, Q, expect, check, ask="How many mL will you give?"):
+def liquid_q(bank, order, label, D, Du, H, Hu, Q, expect, check, ask="How many mL will you give?", give_text=None):
     r = dhq(D, Du, H, Hu, Q)
     assert abs(r["ans"] - expect) < 1e-9, (order, r)
-    rat = f"<p><b>Find:</b> D = {fmt(D)} {Du}, H = {fmt(H)} {Hu}, Q = {fmt(Q)} mL.</p>"
+    rat = f"<p><b>Find:</b> D = {big(D)} {Du}, H = {big(H)} {Hu}, Q = {fmt(Q)} mL.</p>"
     if r["conv"]:
         op, fac, d2 = r["conv"]
         rat += f"<p><b>Fix:</b> the units do not match. {fmt(D)} {Du} {op} {fac} = {fmt(d2)} {Hu}.</p>"
     rat += f"<p><b>Plug:</b> {fmt(r['d2'])} ÷ {fmt(H)} × {fmt(Q)} = {r['shown']}</p>"
     if not r["exact"]:
         rat += f"<p><b>Round:</b> {round_line(r)}</p>"
-    rat += f"<p><b>Check:</b> {check}</p><p><b>Give {fmt(r['ans'])} mL.</b></p>"
-    bank.num(f"Order: <strong>{order}</strong>. Label: <strong>{label}</strong>. {ask}", r["ans"], "mL", rat)
+    rat += f"<p><b>Check:</b> {check}</p><p><b>{give_text or 'Give ' + fmt(r['ans']) + ' mL.'}</b></p>"
+    bank.num(f"Order: <strong>{order}</strong>. Label: <strong>{label}</strong>. {ask}", r["ans"], "mL", rat, raw=r["raw"])
     return r
 
 
@@ -436,8 +444,12 @@ def lb_to_kg(lb):
 
 
 def shown4(x):
-    """A calculator reading: exact if short, otherwise four decimal places and an ellipsis."""
-    return fmt(x) if abs(x - round(x, 4)) < 1e-9 else f"{x:.4f}…"
+    """A calculator reading: the exact value if it ends within six decimal places; otherwise the first
+    four decimal places as the screen shows them (cut, not rounded) and an ellipsis."""
+    d = Decimal(str(round(float(x), 9)))
+    if d == d.quantize(Decimal("0.000001")):
+        return fmt(x)
+    return str(d.quantize(Decimal("0.0001"), rounding=ROUND_DOWN)) + "…"
 
 
 # ----------------------------------------------------------------- IV (Chapters 10 to 12)
@@ -483,8 +495,8 @@ def pump_round(raw):
     if abs(raw - ans) < 1e-9:
         return ans, ""
     nd = next_digit(raw, 0)
-    return ans, (f"A pump rate is a whole number. The first digit after the decimal point is {nd}. That is "
-                 f"{'5 or more, so round up' if nd >= 5 else '4 or less, so leave the digit before it alone'}.")
+    return ans, (f"A pump rate is a whole number. The next digit is {nd}. That is "
+                 f"{'5 or more, so round up' if nd >= 5 else '4 or less, so do not change the last digit you keep'}.")
 
 
 def infuse_form(mode, ref):

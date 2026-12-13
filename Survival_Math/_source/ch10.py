@@ -23,8 +23,8 @@ def rate(ml, t, unit):
 
 def round_step(raw, ans):
     nd = next_digit(raw, 0)
-    return (f"<p>A pump rate is a whole number. The first digit after the decimal point is {nd}. That is "
-            f"{'5 or more, so round up' if nd >= 5 else '4 or less, so leave the digit before it alone'}.</p><p>{shown4(raw)} rounds to {fmt(ans)} mL/h.</p>")
+    return (f"<p>A pump rate is a whole number. The next digit is {nd}. That is "
+            f"{'5 or more, so round up' if nd >= 5 else '4 or less: keep ' + fmt(ans)}.</p><p>{shown4(raw)} rounds to {fmt(ans)} mL/h.</p>")
 
 
 def rate_ex(num, title, why, order, ml, t, unit, expect, check, litres=None):
@@ -59,8 +59,8 @@ def time_ex(num, title, why, cards, ml, r, expect, check):
              ("Plug", keys([fmt(ml), "÷", fmt(r)], shown4(hrs) + " h"))]
     if abs(hrs - w) > 1e-9:
         part = hrs - w
-        steps.append(("Minutes", f"<p>Write down the whole hours: {w}.</p><p>Take them off. Then change what is left into minutes.</p>"
-                      + keys(["−", str(w)], shown4(part)) + keys(["×", "60"], shown4(part * 60) + " min")
+        steps.append(("Minutes", f"<p>Write down the whole hours: {w}.</p><p>Press − {w} = to subtract them. Then change what is left into minutes.</p>"
+                      + keys(["−", str(w)], shown4(part), start=shown4(hrs)) + keys(["×", "60"], shown4(part * 60) + " min", start=shown4(part))
                       + (f"<p>Round the minutes to a whole number: {m}.</p>" if abs(part * 60 - m) > 1e-6 else "")))
     steps += [("Check", check), ("Answer", give(f"The bag will last {dur_txt(w, m)}."))]
     return ex(f"ex{num}", num, title, why, steps, cards=cards)
@@ -77,9 +77,9 @@ def build(shell):
         rat += f"<p><b>Plug:</b> {fmt(ml)} ÷ {fmt(t)}{' × 60' if unit == 'min' else ''} = {shown4(raw)}</p>"
         if abs(raw - ans) > 1e-9:
             nd = next_digit(raw, 0)
-            rat += f"<p><b>Round:</b> a pump rate is a whole number. The first digit after the decimal point is {nd}, so {'round up' if nd >= 5 else 'leave it'}.</p>"
+            rat += f"<p><b>Round:</b> a pump rate is a whole number. The next digit is {nd}. That is {'5 or more, so round up' if nd >= 5 else '4 or less, so do not change the last digit you keep'}.</p>"
         rat += f"<p><b>Check:</b> {check}</p><p><b>Set the pump to {fmt(ans)} mL/h.</b></p>"
-        bank.num(f"Order: <strong>{order}</strong>. What rate will you set on the pump, in mL/h?", ans, "mL/h", rat)
+        bank.num(f"Order: <strong>{order}</strong>. What rate will you set on the pump, in mL/h?", ans, "mL/h", rat, raw=raw)
 
     def mq(stem, ml, r, expect, check):
         hrs = ml / r
@@ -87,8 +87,8 @@ def build(shell):
         assert m == expect, (stem, hrs, w, m)
         part = hrs - w
         rat = f"<p><b>Find:</b> volume = {fmt(ml)} mL, rate = {fmt(r)} mL/h.</p><p><b>Plug:</b> {fmt(ml)} ÷ {fmt(r)} = {shown4(hrs)} hours</p>"
-        rat += (f"<p><b>Minutes:</b> take off the {w} whole hour{'s' if w != 1 else ''}. {shown4(part)} × 60 = {shown4(part * 60)}" if w
-                else f"<p><b>Minutes:</b> {shown4(part)} × 60 = {shown4(part * 60)}")
+        rat += (f"<p><b>Minutes:</b> do not clear the screen. Press − {w} = to subtract the {w} whole hour{'s' if w != 1 else ''}. Then press × 60 = to change the rest to minutes: {shown4(part * 60)}" if w
+                else f"<p><b>Minutes:</b> with {shown4(hrs)} still on the calculator, press × 60 = {shown4(part * 60)}")
         rat += (f", which rounds to {m}" if abs(part * 60 - m) > 1e-6 else "") + ".</p>"
         rat += f"<p><b>Check:</b> {check}</p><p><b>{dur_txt(w, m).capitalize()}.</b></p>"
         bank.num(stem, m, "minutes", rat)
@@ -101,6 +101,11 @@ def build(shell):
     rq("750 mL normal saline IV over 8 hours", 750, 8, "h", 94, LESS)
     rq("an antibiotic in 100 mL IV over 20 minutes", 100, 20, "min", 300, MORE)
     rq("an antibiotic in 250 mL IV over 45 minutes", 250, 45, "min", 333, MORE)
+    assert 2 * 60 + 30 == 150 and 250 / 150 * 60 == 100 and rnd(250 / 2.3, 0) == 109
+    bank.num("Order: <strong>250 mL normal saline IV over 2 hours 30 minutes</strong>. What rate will you set on the pump, in mL/h?", 100, "mL/h",
+             "<p><b>Fix:</b> change the time to minutes: 2 × 60 + 30 = 150 minutes.</p><p><b>Find:</b> volume = 250 mL, time = 150 minutes.</p>"
+             "<p><b>Plug:</b> the time is in minutes, so finish with × 60: 250 ÷ 150 × 60 = 100</p>"
+             "<p><b>Check:</b> Check it backwards: 100 mL every hour for 2.5 hours is 250 mL. 2 hours 30 minutes is 2.5 hours, not 2.3. Using 2.3 would give 109, which is wrong.</p><p><b>Set the pump to 100 mL/h.</b></p>")
     assert fmt(1000 / 125) == "8"
     bank.num("A <strong>1000 mL</strong> bag is running at <strong>125 mL/h</strong>. How many hours will it last?", 8, "hours",
              "<p><b>Find:</b> volume = 1000 mL, rate = 125 mL/h.</p><p><b>Plug:</b> 1000 ÷ 125 = 8</p><p><b>Check:</b> Check it backwards: 125 × 8 = 1000.</p><p><b>8 hours.</b></p>")
@@ -113,22 +118,22 @@ def build(shell):
             ["They did not multiply by 60 for a time in minutes.",
              "They multiplied the volume by the time in minutes.",
              "They changed the volume from mL into litres first.",
-             "They rounded the answer to a whole number."], "a",
-            "<strong>A is correct.</strong> 100 ÷ 30 = 3.3333…, which rounds to 3. That treats 30 minutes as if it were 30 hours. With minutes, finish the formula: 100 ÷ 30 × 60 = 200 mL/h. At 3 mL/h the dose would take more than 30 hours. <strong>B is incorrect:</strong> that would give 3000. <strong>C is incorrect:</strong> the volume was left in mL. <strong>D is incorrect:</strong> a pump rate should be a whole number. The mistake came before the rounding.")
-    assert clock_add("0930", 6, 40) == ("1610", 0)
-    bank.mc("An infusion starts at <strong>0930</strong>. It will last <strong>6 hours and 40 minutes</strong>. When will it finish?",
-            ["1510", "1570", "1610", "1640"], "c",
-            "<strong>C is correct.</strong> Add the hours: 0930 + 6 hours = 1530. Add the minutes: 30 + 40 = 70 minutes. That is 1 hour and 10 minutes, so the time is 1610. <strong>A is incorrect:</strong> it is an hour short. <strong>B is incorrect:</strong> there is no such time as 1570. Minutes stop at 59. <strong>D is incorrect:</strong> it adds 30 minutes too many.")
+             "They divided by 60 instead of multiplying by 60."], "a",
+            "<strong>A is correct.</strong> 100 ÷ 30 = 3.3333…, which rounds to 3. That treats 30 minutes as if it were 30 hours. With minutes, finish the formula: 100 ÷ 30 × 60 = 200 mL/h. At 3 mL/h the dose would take more than 30 hours. <strong>B is incorrect:</strong> that would give 3000. <strong>C is incorrect:</strong> the volume was left in mL. <strong>D is incorrect:</strong> that gives 100 ÷ 30 ÷ 60 = 0.0555…, not 3.")
+    assert clock_add("2215", 4, 50) == ("0305", 1)
+    bank.mc("An infusion starts at <strong>2215</strong>. It will last <strong>4 hours and 50 minutes</strong>. When will it finish?",
+            ["0205", "0265", "0305", "2705"], "c",
+            "<strong>C is correct.</strong> Add the hours: 22 + 4 = 26, so 2615. Add the minutes: 15 + 50 = 65 minutes. 60 minutes or more: subtract 60 and add 1 hour. That gives 2705. It is past 2359, so subtract 2400: 0305 the next day. <strong>A is incorrect:</strong> the extra hour from the minutes was not added. <strong>B is incorrect:</strong> 65 minutes was not changed to 1 hour and 5 minutes. There is no such time as 0265. Minutes stop at 59. <strong>D is incorrect:</strong> 2400 was not subtracted.")
     bank.mc("Your calculator shows <strong>6.5</strong> hours. A classmate writes “6 hours and 50 minutes”. What is wrong?",
-            ["The part after the decimal point is part of an hour, not minutes.",
-             "The classmate should have rounded 6.5 up to 7 hours.",
+            ["The classmate should have rounded 6.5 up to 7 hours.",
+             "0.5 of an hour is 30 minutes, not 50 minutes.",
              "The answer should be in minutes only: 65 minutes.",
-             "Nothing is wrong. 6.5 hours is 6 hours and 50 minutes."], "a",
-            "<strong>A is correct.</strong> 0.5 means half an hour. Change it into minutes: 0.5 × 60 = 30. So 6.5 hours is 6 hours and 30 minutes. <strong>B is incorrect:</strong> rounding to 7 hours is 30 minutes out. <strong>C is incorrect:</strong> 6.5 hours is 390 minutes. <strong>D is incorrect:</strong> an hour has 60 minutes, not 100.")
+             "Nothing is wrong. 6.5 hours is 6 hours and 50 minutes."], "b",
+            "<strong>B is correct.</strong> 0.5 means half an hour. Change it into minutes: 0.5 × 60 = 30. So 6.5 hours is 6 hours and 30 minutes. <strong>A is incorrect:</strong> rounding to 7 hours is 30 minutes out. <strong>C is incorrect:</strong> 6.5 hours is 390 minutes. <strong>D is incorrect:</strong> an hour has 60 minutes, not 100.")
 
     s1 = f"""<h2>10.1 The Pump Formula</h2>
 <p>An IV pump pushes fluid into a vein at a steady speed. You tell the pump how fast to go. That speed is the <strong>rate</strong>, in millilitres per hour (mL/h).</p>
-<p>Many IV orders give a volume and a time. You work out the rate.</p>
+<p>Many IV orders give a volume and a time (Table 10.1). You work out the rate.</p>
 {oc("1000 mL normal saline IV over 8 hours")}
 {F_H}
 {table("Table 10.1 The two numbers in the pump formula", ["Number", "What it means", "In this order"], [
@@ -136,7 +141,7 @@ def build(shell):
     ["Time in hours", "How long it should take.", "8 hours"],
 ], row_head=True)}
 <p>Some orders already give the rate, such as “normal saline IV at 100 mL/h”. Then there is nothing to calculate. Set the pump to 100 mL/h.</p>
-{box("scope-in-practice", "Scope in practice", "<p>Who can start, change and monitor an IV infusion depends on your role, your agency and the medication. Know what you are authorized to do before you touch the pump.</p>")}"""
+{box("scope-in-practice", "Scope in practice", "<p>Who can start, change and monitor an IV infusion? Your regulator’s standards, your role, your agency and the medication decide. Know what you are authorized to do before you touch the pump.</p>")}"""
 
     ex1 = rate_ex(1, "A bag over 8 hours", "The volume is in mL and the time is in hours.", "1000 mL normal saline IV over 8 hours", 1000, 8, "h", 125,
                   "<p>The time is more than 1 hour, so the rate must be smaller than the volume. It is.</p><p>Check it backwards: 125 mL every hour for 8 hours is 1000 mL.</p>")
@@ -147,8 +152,9 @@ def build(shell):
 <li><strong>Check.</strong> Ask the five survival questions in <a href="#s10-6">10.6</a>.</li>
 </ol>
 {ex1}
+<p>Figure 10.1 shows Example 1 on the pump.</p>
 {fig("fig_ch10_pump", "Figure 10.1", "Example 1 on the pump: 1000 mL over 8 hours is 125 mL/h.",
-     "Pixel drawing of a 1000 mL bag of normal saline on a pole. Its tubing runs through a drip chamber into an IV pump and on to the patient. The pump screen shows a rate of 125 mL/h and a volume of 1000 mL. Beside it: the order is 1000 mL over 8 hours. mL divided by hours equals mL/h. 1000 divided by 8 equals 125.")}"""
+     "Pixel drawing of a 1000 mL bag of normal saline on a pole. Its tubing runs through a drip chamber into an IV pump and on to the patient. The pump screen shows a rate of 125 mL/h and a volume to be infused of 1000 mL. Beside it: the order is 1000 mL over 8 hours. mL divided by hours equals mL/h. 1000 divided by 8 equals 125.")}"""
 
     ex2 = rate_ex(2, "An answer that needs rounding", "The calculator gives a long answer.", "1000 mL normal saline IV over 12 hours", 1000, 12, "h", 83,
                   "<p>The time is more than 1 hour, so the rate must be smaller than the volume. It is.</p>")
@@ -157,7 +163,7 @@ def build(shell):
     s3 = f"""<h2>10.3 Worked Examples</h2>
 <p>Press the keys as you read.</p>
 {ex2}{ex3}
-{box("scope-in-practice", "Whole numbers or tenths?", f"<p>This book rounds pump rates to a whole number, because a standard IV pump is set in whole mL/h: 90 mL/h, not 89.7 mL/h. Some pumps can be set in tenths, and some agencies round that way. If yours does, use that rule. See {ch_link(1)}.</p><p>Rounding moves the rate a little. 83 mL/h for 12 hours gives 996 mL, not 1000 mL. That small difference is expected.</p>")}"""
+{box("scope-in-practice", "Whole numbers or tenths?", f"<p>This book rounds pump rates to a whole number to keep the math simple: 90 mL/h, not 89.7 mL/h. Many pumps can be set in tenths of a mL/h. Some agencies round that way, often for children and high-alert medications. If yours does, use that rule. See {ch_link(1)}.</p><p>Rounding moves the rate a little. 83 mL/h for 12 hours gives 996 mL, not 1000 mL. That small difference is expected.</p>")}"""
 
     ex4 = rate_ex(4, "A small bag over 30 minutes", "The pump still needs mL per hour.", "an antibiotic in 100 mL IV over 30 minutes", 100, 30, "min", 200,
                   "<p>The time is less than 1 hour, so the rate must be bigger than the volume. It is.</p><p>Check it backwards: at 200 mL/h, half an hour gives 100 mL.</p>")
@@ -165,36 +171,39 @@ def build(shell):
 <p>Many IV medications come in a small bag and run for less than an hour. The order gives the time in minutes. The pump still wants mL per hour.</p>
 {F_M}
 <p>Type it left to right, in the order it is written.</p>
+<p>Some orders give hours and minutes, such as 2 hours 30 minutes. That is not 2.3 hours. Change it all into minutes: 2 × 60 + 30 = 150 minutes. Then use this formula.</p>
 {ex4}
 {box("clinical-safety", "Do not forget the × 60", "<p>If you stop at mL ÷ minutes, you get a tiny number. For 100 mL over 30 minutes that is 3.3333…, which rounds to 3. A pump set to 3 mL/h would take more than 30 hours to give a 30-minute dose.</p>")}"""
 
     ex5 = time_ex(5, "A whole number of hours", "The answer comes out even.", two("normal saline IV at 125 mL/h", "1000 mL"), 1000, 125, (8, 0),
                   "<p>Check it backwards: 125 mL every hour for 8 hours is 1000 mL.</p>")
     ex6 = time_ex(6, "Hours and minutes", "The calculator shows a long decimal.", two("normal saline IV at 150 mL/h", "1000 mL"), 1000, 150, (6, 40),
-                  "<p>The minutes came out as less than 60. Good.</p><p>6.6667 hours is not 6 hours and 66 minutes. The part after the decimal point is part of an hour.</p>")
+                  "<p>The minutes came out as less than 60. Good. Some calculators show 39.9999… for the minutes. That is 40.</p><p>6.6666… hours is not 6 hours and 66 minutes. The part after the decimal point is part of an hour.</p>")
     s5 = f"""<h2>10.5 How Long a Bag Will Last</h2>
-<p>This is the pump formula turned around. You know the rate. You want the time: when will this bag be empty, and when should the next one be ready?</p>
+<p>This is the pump formula turned around. You know the rate. You want the infusion time: when will this bag be empty, and when should the next one be ready?</p>
 {F_T}
 <p>Use the volume that is <strong>left</strong> in the bag, not the volume it started with.</p>
 {ex5}
 <h3>Hours and minutes</h3>
-<p>The answer is in hours. If it has a decimal point, the part after the point is <strong>part of an hour</strong>. It is not minutes.</p>
+<p>The answer is in hours. If it has a decimal point, such as 6.5 hours, the part after the point is <strong>part of an hour</strong>. It is not minutes. Time written this way is called decimal hours (Table 10.2).</p>
 {F_P}
 {table("Table 10.2 Parts of an hour you will see often", ["Your calculator shows", "It means", "Because"], [
     ["0.25", "15 minutes", "0.25 × 60 = 15"], ["0.5", "30 minutes", "0.5 × 60 = 30"], ["0.75", "45 minutes", "0.75 × 60 = 45"],
 ])}
 <ol class="steps">
 <li>Write down the whole hours.</li>
-<li>Take the whole hours off: press − and the whole hours, then =.</li>
+<li>Subtract the whole hours: press −, type the whole hours, then press =.</li>
 <li>Change what is left into minutes: press × 60, then =. Round to a whole number.</li>
 </ol>
 {ex6}
 {box("clinical-safety", "6.5 hours is not 6 hours 50 minutes", "<p>An hour has 60 minutes, not 100. Half an hour is 30 minutes. Always change the decimal part with × 60.</p>")}
 <h3>The finish time</h3>
-<p>Hospitals use the 24-hour clock. Add the hours to the start time, then add the minutes. If the minutes reach 60 or more, take 60 off and add 1 more hour.</p>
+<p>Hospitals use the 24-hour clock. Every time has four digits and no a.m. or p.m. The first two digits are the hour, from 00 to 23. The last two are the minutes. Before noon, read it like a usual clock: 0930 is 9:30 in the morning. From 1300 on, take away 1200: 1530 is 3:30 in the afternoon. Noon is 1200. Midnight is 0000.</p>
+<p>To find the finish time, work on paper. A calculator turns 0930 + 6 into 936.</p>
+<ol class="steps"><li>Add the hours to the first two digits of the start time.</li><li>Add the minutes to the last two digits.</li><li>Are the minutes 60 or more? Subtract 60 and add 1 hour.</li><li>Is the time past 2359? Subtract 2400. The bag finishes the next day.</li></ol><p>For example, 2200 plus 4 hours: 22 + 4 = 26, so 2600. Then 2600 − 2400 = 0200 the next day.</p>
 {ex("ex7", 7, "When the minutes go past 60", "Start at 0930. The bag will last 6 hours and 40 minutes.", [
-    ("Hours", "<p>0930 plus 6 hours is 1530.</p>"),
-    ("Minutes", "<p>30 minutes plus 40 minutes is 70 minutes.</p><p>70 is more than 60. Take 60 off and add 1 hour: 1 hour and 10 minutes.</p>"),
+    ("Hours", "<p>The hours are 09. 09 plus 6 is 15. So 0930 plus 6 hours is 1530.</p>"),
+    ("Minutes", "<p>30 minutes plus 40 minutes is 70 minutes.</p><p>70 is more than 60. Take 60 off and add 1 hour. The minutes become 10. The hours go from 15 to 16.</p>"),
     ("Check", "<p>There is no such time as 1570. Minutes stop at 59.</p>"),
     ("Answer", give("It will finish at 1610.")),
 ])}"""
@@ -206,7 +215,7 @@ def build(shell):
     ("Is the time in the right unit?", ["Hours go straight into the pump formula. Minutes need the × 60 at the end."]),
     ("Does it check backwards?", ["Rate × hours should give you the volume.", "For a time, the part of an hour × 60 gives the minutes, and the minutes must be less than 60."]),
     ("Is it rounded for the pump?", ["A whole number in this book. Use your pump’s rule if it is different."]),
-    ("Does the pump screen match the order?", ["Before you press start, read the screen: the rate, and the volume to be infused. Compare both to the order."]),
+    ("Does the pump screen match the order?", ["Before you press start, read the rate and the volume to be infused on the screen. Compare both to the order and to your answer. The pump may show tenths, such as 43.2 mL/h. Rounded to a whole number, it should match.", "Most pumps have a drug library. Choose the drug from the library. Do not bypass it."]),
 ])}
 {box("clinical-safety", "High-alert infusions", f"<p>Some IV medications, such as heparin, insulin and opioids, need an independent double check of the pump before they start. Follow your agency’s policy every time. See {ch_link(13)}.</p>")}"""
 
@@ -252,22 +261,24 @@ def build(shell):
     summary = f"""<h2>Survival Card</h2>
 <p>The whole chapter on one screen. Take a screenshot.</p>
 <div class="sm-card2">
-<h3>The pump formula</h3>
+<h3>The formulas</h3>
 {F_H}
-<h3>When the time is in minutes</h3>
 {F_M}
-<h3>How long a bag will last</h3>
 {F_T}
-<ul><li>Write down the whole hours. Take them off, then × 60 for the minutes.</li><li>0.25 is 15 minutes. 0.5 is 30 minutes. 0.75 is 45 minutes.</li><li>Finish time: add the hours, then the minutes. 60 minutes or more: take 60 off, add 1 hour.</li></ul>
+<ul><li>Part of an hour × 60 = minutes. 0.5 is 30 minutes.</li><li>Finish time: add the hours, then the minutes. 60 minutes or more: subtract 60, add 1 hour. Past 2359: subtract 2400.</li></ul>
 <h3>The five survival checks</h3>
 <ol><li>Is the volume in mL?</li><li>Is the time in the right unit? Minutes need × 60.</li><li>Does it check backwards?</li><li>Is it rounded for the pump?</li><li>Does the pump screen match the order?</li></ol>
+<h3>Red flags</h3>
+<ul><li>A pump rate that does not check backwards to the order.</li></ul>
+<p class="sm-say">A red flag means: Stop. Recheck. Ask.</p>
 </div>
 {next_row(N)}"""
 
     practice = """<p>Use your calculator. Round pump rates and minutes to a whole number. Every question shows the full solution.</p>
-<p>Questions 7 to 9, 11 and 12 are about how long a bag will last. Question 10 is about catching a wrong answer.</p>"""
+<p>Questions 8 to 10 are about how long a bag will last. Question 12 is about the finish time. Questions 11 and 13 are about catching a wrong answer.</p>"""
 
     terms = [
+        {"t": "drug library", "d": "A list of drugs and safe limits stored in an IV pump. Choose the drug from the library. Never go around it."},
         {"t": "infusion", "d": "Fluid or medication given slowly into a vein over a period of time."},
         {"t": "IV pump", "d": "A machine that delivers an infusion at a set rate in mL/h."},
         {"t": "rate", "d": "How fast an infusion runs. On a pump it is in millilitres per hour (mL/h)."},
@@ -278,7 +289,8 @@ def build(shell):
         {"t": "infusion time", "d": "How long an infusion will take to finish at its current rate."},
         {"t": "decimal hours", "d": "Time written with a decimal point, such as 6.5 hours. The part after the point is part of an hour, not minutes."},
         {"t": "24-hour clock", "d": "The way hospitals write time, from 0000 to 2359. 2000 is 8 at night."},
-        {"t": "independent double check", "d": "A second qualified person checks the order, the calculation and the pump separately before the infusion starts."},
+        {"t": "independent double check", "d": "A second qualified person works out or checks the dose on their own, without seeing your answer. The two are compared before the medication is given."},
+        {"t": "check it backwards", "d": "Working back from your answer to the numbers you started with, such as from a pump rate to the volume or the dose. It shows whether your answer matches the order."},
     ]
     pages = [
         ("s10-1", "10.1 The Pump Formula", "text", s1),
@@ -292,8 +304,17 @@ def build(shell):
         ("summary", "Survival Card", "text", summary),
         ("practice", "Practice Questions", "questions", practice),
     ]
+    outcomes = """<h2>What You Will Be Able To Do</h2>
+<p>When you finish this chapter and its practice questions, you will be able to:</p>
+<ol class="steps">
+<li>Work out a pump rate in mL/h from a volume and a time in hours or minutes.</li>
+<li>Work out how long a bag will last, in hours and minutes.</li>
+<li>Work out when it will finish on the 24-hour clock.</li>
+<li><strong>Check</strong> a rate backwards and against the pump screen.</li>
+</ol>"""
+
     doc = shell.chapter(N, "Chapter 10 of Survival Math: A Canadian Open Text. IV pump rates: volume ÷ time = mL/h, short infusions timed in minutes, and how long a bag will last.",
                         ["An IV pump needs one number from you: the rate in mL/h. This chapter gives you the formula for it, including small bags that run for less than an hour.",
                          "It also turns the formula around, to find how long a bag will last and when it will finish."],
-                        pages, bank, terms, tool={"id": "rate-it", "label": "Rate It"}, search_hint="e.g. minutes, finish")
+                        pages, bank, terms, outcomes=outcomes, tool={"id": "rate-it", "label": "Rate It"}, search_hint="e.g. minutes, finish")
     return FILES[N], doc, bank

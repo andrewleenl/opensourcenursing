@@ -3,8 +3,8 @@ import importlib
 from lib import Shell
 
 class Capture(Shell):
-    def chapter(self, n, desc, intro, pages, bank, terms, tool=None, search_hint="", extra_data=None, how=None, flat=False):
-        return {"n": n, "desc": desc, "intro": intro, "pages": pages, "bank": bank, "terms": terms, "tool": tool, "extra": extra_data or {}}
+    def chapter(self, n, desc, intro, pages, bank, terms, tool=None, search_hint="", extra_data=None, how=None, flat=False, outcomes=None, extra_refs=""):
+        return {"n": n, "desc": desc, "intro": intro, "pages": pages, "bank": bank, "terms": terms, "tool": tool, "extra": extra_data or {}, "outcomes": outcomes or "", "extra_refs": extra_refs}
 
 def collect(ref):
     shell = Capture(ref)

@@ -5,7 +5,7 @@ N = 7
 L_CEFTRI_IV = "ceftriaxone 1 g vial · add 9.6 mL sterile water for injection · final strength 100 mg/mL"
 L_CEFTRI_IM = "ceftriaxone 1 g vial · mixed for IM use · final strength 250 mg/mL"
 L_AMP = "ampicillin 1 g vial · add 3.5 mL sterile water for injection · final strength 250 mg/mL"
-L_CEFAZ = "cefazolin 1 g vial · add 2.5 mL sterile water for injection · final strength 330 mg/mL"
+L_CEFAZ = "cefazolin 1 g vial · add 2.5 mL sterile water for injection · final strength 334 mg/mL"
 L_VANCO = "vancomycin 500 mg vial · add 10 mL sterile water for injection · final strength 50 mg/mL"
 L_VANCO1 = "vancomycin 1 g vial · add 20 mL sterile water for injection · final strength 50 mg/mL"
 L_MP = "methylprednisolone 125 mg vial · mixes to 2 mL · final strength 62.5 mg/mL"
@@ -17,43 +17,43 @@ def one(who, what):
 
 def build(shell):
     bank = Bank()
-    DN = "The order is smaller than H, so the answer must be less than Q. It is."
-    UP = "The order is bigger than H, so the answer must be more than Q. It is."
+    DN = "D is smaller than H, so the answer must be less than Q. It is."
+    UP = "D is bigger than H, so the answer must be more than Q. It is."
     FS = "H and Q come from the final strength."
     liquid_q(bank, "ceftriaxone 500 mg IV daily", L_CEFTRI_IV, 500, "mg", 100, "mg", 1, 5,
-             f"{FS} The 9.6 mL is how much you add. It is not Q. {UP} The dose is half the vial, and 5 mL is about half of the mixed volume.")
+             f"{FS} The 9.6 mL is how much you add. It is not Q. {UP} The dose is half the vial. 1 g is 1000 mg, so the mixed vial holds about 1000 ÷ 100 = 10 mL, and 5 mL is half of that.", give_text="Draw up 5 mL. It is then added to an IV bag or given as your agency’s IV drug guide says.")
     liquid_q(bank, "ceftriaxone 1 g IM now", L_CEFTRI_IM, 1, "g", 250, "mg", 1, 4,
-             f"After the fix, the units match. {UP} But 4 mL is more than 3 mL in one IM site. That is a red flag. Stop and recheck. Here the math is right, so the dose may need two sites. Follow your agency’s policy.")
+             f"After the fix, the units match. {UP} But 4 mL is more than 3 mL in one IM site. That is a red flag: Stop. Recheck. Ask. Here the math is right, so the dose may need two sites. Follow your agency’s policy.", give_text="The answer is 4 mL. Before you give it, ask pharmacy or check your agency’s policy about splitting it between two IM sites.", ask="How many mL is the dose?")
     liquid_q(bank, "ampicillin 250 mg IM every 6 hours", L_AMP, 250, "mg", 250, "mg", 1, 1,
-             f"{FS} The order is the same as H, so the answer is Q: 1 mL.")
+             f"{FS} D is the same as H, so the answer is Q: 1 mL.")
     liquid_q(bank, "ampicillin 750 mg IM every 6 hours", L_AMP, 750, "mg", 250, "mg", 1, 3,
              f"{FS} {UP} 3 mL is the most this book allows in one IM site.")
-    liquid_q(bank, "cefazolin 750 mg IV every 8 hours", L_CEFAZ, 750, "mg", 330, "mg", 1, 2.3,
+    liquid_q(bank, "cefazolin 750 mg IM every 8 hours", L_CEFAZ, 750, "mg", 334, "mg", 1, 2.2,
              f"{FS} The 2.5 mL is how much you add. It is not Q. {UP}")
-    liquid_q(bank, "cefazolin 250 mg IV every 8 hours", L_CEFAZ, 250, "mg", 330, "mg", 1, 0.76,
+    liquid_q(bank, "cefazolin 250 mg IM every 8 hours", L_CEFAZ, 250, "mg", 334, "mg", 1, 0.75,
              f"{FS} {DN} Under 1 mL, so use a 1 mL syringe.")
     liquid_q(bank, "vancomycin 400 mg IV every 12 hours", L_VANCO, 400, "mg", 50, "mg", 1, 8,
-             f"{FS} {UP} The dose is less than the whole vial, and 8 mL is less than the 10 mL you mixed. This is the amount you draw up to add to the IV bag.")
+             f"{FS} {UP} The dose is less than the whole vial. The mixed vial holds 500 ÷ 50 = 10 mL, and 8 mL is less than that. This is the amount you draw up to add to the IV bag.", give_text="Draw up 8 mL.", ask="How many mL will you draw up to add to the IV bag?")
     liquid_q(bank, "methylprednisolone 80 mg IV daily", L_MP, 80, "mg", 62.5, "mg", 1, 1.3,
              f"{FS} {UP} The dose is less than the whole vial, and 1.3 mL is less than 2 mL.")
     liquid_q(bank, "amoxicillin 375 mg PO every 8 hours", "amoxicillin powder for oral suspension · when mixed: 250 mg/5 mL", 375, "mg", 250, "mg", 5, 7.5,
              f"The strength after mixing is 250 mg in 5 mL, so Q is 5 mL. {UP} Shake the bottle before you measure.")
     liquid_q(bank, "azithromycin 240 mg PO daily", "azithromycin powder for oral suspension · when mixed: 200 mg/5 mL", 240, "mg", 200, "mg", 5, 6,
              f"The strength after mixing is 200 mg in 5 mL, so Q is 5 mL. {UP} Shake the bottle before you measure.")
-    r_right, r_wrong = dhq(500, "mg", 330, "mg", 1), 500 / 1000 * 2.5
+    r_right, r_wrong = dhq(500, "mg", 334, "mg", 1), 500 / 1000 * 2.5
     assert fmt(r_right["ans"]) == "1.5" and fmt(r_wrong) == "1.25"
-    bank.mc(f"Order: <strong>cefazolin 500 mg IV</strong>. Label: <strong>{L_CEFAZ}</strong>. A classmate uses H = 1000 mg and Q = 2.5 mL. What is wrong with that?",
-            ["The powder adds volume, so the vial does not hold 1000 mg in 2.5 mL.",
-             "The order must be changed from mg into g before it is plugged in.",
-             "Q is always 1 mL for anything that is given by injection.",
+    bank.mc(f"Order: <strong>cefazolin 500 mg IM every 8 hours</strong>. Label: <strong>{L_CEFAZ}</strong>. A classmate uses H = 1000 mg and Q = 2.5 mL. What is wrong with that?",
+            ["The powder adds volume, so 2.5 mL holds less than 1000 mg.",
+             "D must be changed from mg into g before it is plugged in.",
+             "The vial should have been mixed with 3 mL of water instead.",
              "H should be the dose ordered, and D the amount in the vial."], "a",
-            "<strong>A is correct.</strong> When the powder dissolves it takes up space. The 2.5 mL of water becomes about 3 mL of mixed drug. That is why the label prints a final strength. Use it: 500 ÷ 330 × 1 = 1.5 mL. The classmate’s way gives 1.25 mL, which is too little. <strong>B is incorrect:</strong> the order and the final strength are both in mg. <strong>C is incorrect:</strong> Q is whatever the strength says, such as the 2 mL in 80 mg/2 mL. <strong>D is incorrect:</strong> D is the dose ordered.")
-    bank.mc("You mix a vial and use part of it. Your agency allows the rest to be kept. What must you write on the vial?",
-            ["Nothing. The printed label already says what is inside.",
+            "<strong>A is correct.</strong> When the powder dissolves it takes up space. The 2.5 mL of water becomes about 3 mL of mixed drug. That is why the label prints a final strength. Use it: 500 ÷ 334 × 1 = 1.4970…, which rounds to 1.5 mL. The classmate’s way gives 1.25 mL, which is too little. <strong>B is incorrect:</strong> the order and the final strength are both in mg. <strong>C is incorrect:</strong> add exactly the 2.5 mL of water the label says. About 3 mL is the volume after mixing. <strong>D is incorrect:</strong> D is the dose ordered.")
+    bank.mc("You mix a multiple-dose vial and use part of it. The label and your agency allow the rest to be kept. What must you write on the vial?",
+            ["The date and time only. The label already gives the strength.",
              "The patient’s room number and the dose that you gave.",
-             "The date and time you mixed it, the final strength and your initials.",
-             "The amount of sterile water that is left in the vial."], "c",
-            "<strong>C is correct.</strong> The printed label describes the powder, not the mixed drug. The next nurse needs to know when it was mixed, how strong it is and who mixed it. Then check the label for how long a mixed vial lasts and how to store it. <strong>A, B and D are incorrect:</strong> none of them tells the next nurse the strength or the age of what is in the vial.")
+             "The amount of sterile water that is left in the vial.",
+             "The date and time mixed, final strength, discard time and initials."], "d",
+            "<strong>D is correct.</strong> The printed label describes the powder, not the mixed drug. The next nurse needs to know when it was mixed, how strong it is, when to throw it away and who mixed it. Then check the label for how long a mixed vial lasts and how to store it. <strong>A is incorrect:</strong> the printed label gives the strength of the powder, not of the mixed drug. It also does not say who mixed it. <strong>B and C are incorrect:</strong> neither tells the next nurse the strength or the age of what is in the vial.")
 
     outcomes = f"""<h2>What You Will Be Able To Do</h2>
 <p>When you finish this chapter and its practice questions, you will be able to:</p>
@@ -63,7 +63,7 @@ def build(shell):
 <li><strong>Plug</strong> them into the one formula, and round at the end.</li>
 <li><strong>Check</strong> the answer and label what you mixed.</li>
 </ol>
-<p>The math is the same as {ch_link(5)} and {ch_link(6)}. The new skill is reading the label.</p>"""
+<p>The math is the same as {ch_link(5)} and {ch_link(6)}.</p>"""
 
     s71 = f"""<h2>7.1 What Reconstitution Means</h2>
 <p>Some medications do not last long as a liquid. They come as a powder. You add a liquid to the powder just before you use it. That is reconstitution.</p>
@@ -81,56 +81,56 @@ def build(shell):
     lab = ('ceftriaxone 1 g vial<br>For IV use: add 9.6 mL sterile water for injection<br>Final strength: 100 mg/mL'
            '<small>Use the mixed vial within the time on the label</small>')
     s72 = f"""<h2>7.2 Reading the Mixing Instructions</h2>
-<p>A powder label has more numbers on it than any label so far. Only one pair goes into the formula.</p>
+<p>A powder label has more numbers on it than any label so far (Table 7.1). Only one pair goes into the formula (Figure 7.1).</p>
 {one("The label says", lab)}
 {table("Table 7.1 What is on a powder label", ["On the label", "In this label", "What you use it for"], [
     ["Amount in the vial", "1 g", "The total amount of drug in the vial. It is not H."],
     ["Diluent", "sterile water for injection", "Use exactly this liquid."],
     ["Amount of diluent", "9.6 mL", "Add exactly this much. It is not Q."],
     ["Final strength", "100 mg/mL", "This gives you H and Q: H = 100 mg, Q = 1 mL."],
-    ["Time limit", "on the label", "How long the mixed drug can be kept, and how to store it."],
+    ["Time limit", "on the label", "How long the mixed drug stays good, and how to store it."],
 ], row_head=True)}
 {fig("fig_ch07_mix", "Figure 7.1", "Mix first. Only the final strength goes into the formula.",
      "Pixel drawing in three steps. Step 1, powder: a vial labelled 1 g with powder at the bottom. That is the amount in the vial. It is not H. Step 2: a syringe adds 9.6 mL of sterile water to the vial. That is the diluent. It is not Q. Step 3, mixed: the vial is full of liquid and labelled 100 mg/mL. That is the final strength: H = 100 mg and Q = 1 mL.")}
-{box("clinical-safety", "The powder takes up space", "<p>When powder dissolves, the liquid gets bigger. Add 2.5 mL to a 1 g vial of cefazolin and you get about 3 mL.</p><p>So you cannot work out the strength from the vial amount and the diluent. Always use the final strength printed on the label.</p>")}
+{box("clinical-safety", "The powder takes up space", "<p>When powder dissolves, the liquid gets bigger. This is called displacement. Add 2.5 mL to a 1 g vial of cefazolin and you get about 3 mL.</p><p>So you cannot work out the strength from the vial amount and the diluent. Always use the final strength printed on the label.</p><p>Some powders take up almost no space, so the mixed volume is about the same as the diluent. You still use the final strength.</p>")}
 {box("clinical-judgment", "One vial, more than one way to mix", "<p>Some labels give different instructions for different routes. Ceftriaxone is mixed to 100 mg/mL for IV use and to a stronger 250 mg/mL for IM use.</p><p>Mix it for the route that was ordered. Then use the final strength that goes with the way you mixed it.</p>")}"""
 
     ex1 = liquid_example(1, "An IV antibiotic", "The dose is part of a vial.",
                          "ceftriaxone 750 mg IV daily", "ceftriaxone 1 g vial<br>Add 9.6 mL sterile water for injection<br>Final strength: 100 mg/mL",
                          750, "mg", 100, "mg", 1, 7.5,
-                         "<p>H and Q came from the final strength, not from the 9.6 mL.</p><p>The units match: mg and mg.</p><p>750 mg is three quarters of a 1 g vial. 7.5 mL is about three quarters of the mixed volume. That makes sense.</p>",
-                         "Give 7.5 mL.", find_extra="<p>The 1 g and the 9.6 mL are not used in the formula.</p>")
+                         "<p>H and Q came from the final strength, not from the 9.6 mL.</p><p>The units match: mg and mg.</p><p>750 mg is three quarters of a 1 g vial. 1 g is 1000 mg, so the mixed vial holds about 1000 ÷ 100 = 10 mL. 7.5 mL is three quarters of that. That makes sense.</p>",
+                         "Draw up 7.5 mL. It is then added to an IV bag or given as your agency’s IV drug guide says.", find_extra="<p>The 1 g and the 9.6 mL are not used in the formula.</p>")
     s73 = f"""<h2>7.3 Find, Plug, Check</h2>
 <p>There is one new step at the start.</p>
 <ol class="steps">
 <li><strong>Mix.</strong> Add the diluent the label names, in the amount the label gives. Mix until the powder is fully dissolved.</li>
 <li><strong>Find.</strong> Find D on the order. Find H and Q in the final strength.</li>
 <li><strong>Plug.</strong> Type D ÷ H × Q = on your calculator. Round at the end.</li>
-<li><strong>Check.</strong> Ask the five survival questions in <a href="#s7-5">7.5</a>.</li>
+<li><strong>Check.</strong> Ask the five survival questions in <a href="#s7-5">7.5</a>. Do this before you give anything.</li>
 </ol>
 {ex1}"""
 
     ex2 = liquid_example(2, "An IM injection", "The final strength is 250 mg in each mL.",
                          "ampicillin 500 mg IM every 6 hours", "ampicillin 1 g vial<br>Add 3.5 mL sterile water for injection<br>Final strength: 250 mg/mL",
                          500, "mg", 250, "mg", 1, 2,
-                         "<p>H and Q came from the final strength.</p><p>The order is bigger than H, so the answer must be more than 1 mL. It is.</p><p>2 mL is within the limit for one IM site in this book. Use a 3 mL syringe.</p>",
+                         "<p>H and Q came from the final strength.</p><p>D is bigger than H, so the answer must be more than 1 mL. It is.</p><p>2 mL is within the 3 mL limit for one IM site (Chapter 6). Use a 3 mL syringe.</p>",
                          "Give 2 mL.")
     wrong = ("If you use the diluent", keys(["500", "÷", "1000", "×", "2.5"], "1.25") +
              "<p>This uses 1000 mg in 2.5 mL. But the mixed vial holds about 3 mL, not 2.5 mL. The answer, 1.25 mL, is too little drug.</p><p>Use the final strength.</p>")
     ex3 = liquid_example(3, "The diluent is not Q", "This is the mistake to watch for.",
-                         "cefazolin 500 mg IV every 8 hours", "cefazolin 1 g vial<br>Add 2.5 mL sterile water for injection<br>Final strength: 330 mg/mL",
-                         500, "mg", 330, "mg", 1, 1.5,
-                         "<p>H and Q came from the final strength.</p><p>The order is bigger than H, so the answer must be more than 1 mL. It is.</p><p>500 mg is half the vial. 1.5 mL is half of the 3 mL in the mixed vial. That makes sense.</p>",
+                         "cefazolin 500 mg IM every 8 hours", "cefazolin 1 g vial<br>Add 2.5 mL sterile water for injection<br>Final strength: 334 mg/mL",
+                         500, "mg", 334, "mg", 1, 1.5,
+                         "<p>H and Q came from the final strength.</p><p>D is bigger than H, so the answer must be more than 1 mL. It is.</p><p>500 mg is half the vial. 1.5 mL is half of the 3 mL in the mixed vial. That makes sense.</p>",
                          "Give 1.5 mL.", after=wrong)
     ex4 = liquid_example(4, "The units do not match (g and mg)", "The order is in g. The final strength is in mg.",
                          "vancomycin 0.75 g IV every 12 hours", "vancomycin 1 g vial<br>Add 20 mL sterile water for injection<br>Final strength: 50 mg/mL",
                          0.75, "g", 50, "mg", 1, 15,
-                         "<p>The units match now: mg and mg.</p><p>750 mg is three quarters of the vial. 15 mL is three quarters of 20 mL. That makes sense.</p><p>This is the amount you draw up. It is then added to an IV bag as ordered.</p>",
-                         "Draw up 15 mL.")
+                         "<p>The units match now: mg and mg.</p><p>750 mg is three quarters of the vial. The mixed vial holds 1000 ÷ 50 = 20 mL. 15 mL is three quarters of that. That makes sense.</p>",
+                         "Draw up 15 mL. It is then added to an IV bag as ordered.")
     ex5 = liquid_example(5, "An oral powder", "Some oral liquids are mixed from a powder too.",
                          "amoxicillin 400 mg PO every 8 hours", "amoxicillin powder for oral suspension<br>When mixed: 250 mg/5 mL",
                          400, "mg", 250, "mg", 5, 8,
-                         "<p>The strength after mixing is 250 mg in 5 mL, so Q is 5 mL.</p><p>The order is bigger than H, so the answer must be more than 5 mL. It is.</p><p>Shake the bottle before you measure. Use an oral syringe.</p>",
+                         "<p>The strength after mixing is 250 mg in 5 mL, so Q is 5 mL.</p><p>D is bigger than H, so the answer must be more than 5 mL. It is.</p><p>Shake the bottle before you measure. Use an oral syringe.</p>",
                          "Give 8 mL.")
     s74 = f"""<h2>7.4 Worked Examples</h2>
 <p>Mix first. Then the same formula and the same three steps.</p>
@@ -141,13 +141,13 @@ def build(shell):
 {checks([
     ("Right diluent, right amount?", ["Use the liquid the label names, in the amount the label gives. A different amount makes a different strength."]),
     ("Did you use the final strength?", ["H and Q come from the final strength. The amount in the vial is not H. The amount of diluent is not Q."]),
-    ("Do the units match?", [f"mg with mg. If the order is in g and the final strength is in mg, fix the order first. See {ch_link(2)}."]),
-    ("Does the size make sense?", ["Compare the dose to the whole vial. Half the vial should be about half of the mixed volume.",
-                                   f"Then check the route, as in {ch_link(6)}: more than 3 mL in one IM site is a red flag."]),
-    ("Is the vial labelled and in date?", ["If any is kept, write the date, the time, the final strength and your initials on the vial.",
+    ("Do the units match?", [f"mg with mg. If the order is in g and the final strength is in mg, change D to mg first. See {ch_link(2)}."]),
+    ("Does the size make sense?", ["Compare the dose to the whole vial. Half the vial should be about half of the mixed volume. To find the mixed volume, change the amount in the vial to the unit of H first (1 g = 1000 mg). Then divide by H, the amount in 1 mL: 1000 ÷ 100 = 10 mL.",
+                                   f"Check the route too, as in {ch_link(6)}: more than 3 mL in one IM site is a red flag."]),
+    ("Is the vial labelled and in date?", ["Most powder vials, like the ones in this chapter, are single-dose. Use a single-dose vial once. Throw the rest away. Keep what is left only if the label says multiple-dose and your agency allows it.", "Will you keep what is left in a multiple-dose vial? Write the date and time you mixed it, the final strength, the date and time to throw it away, and your initials.",
                                            "Check the label for how long the mixed drug lasts and how to store it. If it is past that time, do not use it."]),
 ])}
-{box("clinical-safety", "When the label is not clear", "<p>If you cannot find the mixing instructions or the final strength, do not guess and do not do your own math. Ask pharmacy, or use the reference your agency provides.</p>")}"""
+{box("clinical-safety", "When the label is not clear", "<p>If you cannot find the mixing instructions or the final strength, do not guess and do not do your own math. Ask pharmacy, or check the product monograph or the reference your agency provides.</p>")}"""
 
     s76 = f"""<h2>7.6 Plug It In</h2>
 <p>Type D from the order. Type H and Q from the <strong>final strength</strong>. The tool shows the keys to press, rounds the answer and runs the first checks.</p>
@@ -156,7 +156,7 @@ def build(shell):
 <h3>Numbers to try</h3>
 <ul>
 <li>Order 750 mg. Final strength 100 mg in 1 mL. Route IV.</li>
-<li>Order 500 mg. Final strength 330 mg in 1 mL. Route IV. Watch the rounding.</li>
+<li>Order 500 mg. Final strength 334 mg in 1 mL. Route IM. Watch the rounding.</li>
 <li>Order 1 g. Final strength 250 mg in 1 mL. Route IM. What two things does the tool tell you?</li>
 <li>Order 400 mg. Final strength 250 mg in 5 mL. Route by mouth.</li>
 </ul>"""
@@ -170,21 +170,20 @@ def build(shell):
 {FORMULA}
 <ul><li>H and Q come from the <strong>final strength</strong>.</li><li>The amount in the vial is not H.</li><li>The amount of diluent is not Q.</li></ul>
 <h3>The five survival checks</h3>
-<ol><li>Right diluent, right amount?</li><li>Did you use the final strength?</li><li>Do the units match?</li><li>Does the size make sense? Compare the dose to the whole vial.</li><li>Is the vial labelled and in date?</li></ol>
-<h3>Label what you keep</h3>
-<p>Date. Time. Final strength. Your initials.</p>
+<ol><li>Right diluent, right amount?</li><li>Did you use the final strength?</li><li>Do the units match?</li><li>Does the size make sense? Compare the dose to the whole vial.</li><li>Is the vial labelled and in date? Single-dose: use it once and throw the rest away. Keeping a multiple-dose vial: date and time mixed, final strength, discard time, your initials.</li></ol>
+<h3>Red flags</h3>
+<ul><li>More than 3 mL in one IM site.</li></ul>
+<p class="sm-say">A red flag means: Stop. Recheck. Ask.</p>
 </div>
 {next_row(N)}"""
 
-    practice = """<p>Each label gives the mixing instructions and the final strength. Use the final strength. Round once, at the end: two decimal places for under 1 mL, one decimal place for 1 mL or more.</p>
+    practice = """<p>Each label gives the mixing instructions and the final strength. Use the final strength. Round once, at the end: two decimal places for under 1 mL, one decimal place for 1 mL or more. Every question shows the full solution.</p>
 <p>Questions 11 and 12 are about the diluent and about labelling.</p>"""
 
-    references = f"""<h2>References</h2>
-<div class="refs">{ISMP_REF}</div>
-<h3>The mixing instructions are examples</h3>
-<p>The diluent amounts and final strengths in this chapter are simplified examples for practice. They differ between manufacturers and between routes. Never mix a medication from memory or from this book. Use the label in your hand, the product monograph or the reference your agency provides. {DPD_NOTE}</p>"""
 
     terms = [
+        {"t": "discard time", "d": "The date and time after which a mixed medication must be thrown away. The label or pharmacy tells you how long it lasts."},
+        {"t": "IV drug guide", "d": "Your agency’s guide that says how to give each IV drug: pushed, diluted or in a bag, and how fast."},
         {"t": "reconstitution", "d": "Adding a liquid to a powdered medication to make it ready to give."},
         {"t": "diluent", "d": "The liquid added to a powder, such as sterile water for injection. The label names which one to use."},
         {"t": "final strength", "d": "The strength of the drug after it is mixed, such as 100 mg/mL. It gives you H and Q."},
@@ -193,8 +192,13 @@ def build(shell):
         {"t": "displacement", "d": "The space the powder takes up when it dissolves. It makes the mixed volume bigger than the diluent you added."},
         {"t": "powder for oral suspension", "d": "An oral medication that comes as a powder and is mixed with water to make a liquid."},
         {"t": "single-dose vial", "d": "A vial meant for one dose. Anything left over is discarded as your agency’s policy says."},
-        {"t": "multiple-dose vial", "d": "A vial that may be used for more than one dose. It must be labelled with the date, time, final strength and initials once mixed."},
+        {"t": "multiple-dose vial", "d": "A vial that may be used for more than one dose. Once mixed, label it with the date and time, the final strength, the discard time and your initials."},
         {"t": "product monograph", "d": "The manufacturer’s official document for a drug. It includes the mixing instructions."},
+        {"t": "red flag", "d": "A sign that an answer may be wrong. It means: Stop. Recheck. Ask."},
+        {"t": "dose ordered (D)", "d": "The amount of drug the prescriber wants the patient to get in one dose. On a simple order, it is the number and unit right after the drug name. If its unit does not match the label, change D to the label’s unit."},
+        {"t": "dose on hand (H)", "d": "The amount of drug named in the strength, such as the 250 mg in 250 mg/5 mL. For an infusion bag, H is the drug in the whole bag (Chapter 13)."},
+        {"t": "quantity (Q)", "d": "What the dose on hand comes in, such as the 5 mL in 250 mg/5 mL, or 1 tablet. For an infusion bag, Q is the mL in the whole bag (Chapter 13)."},
+        {"t": "vial", "d": "A small glass or plastic bottle with a rubber stopper. It may hold one dose or several."},
     ]
     pages = [
         ("s7-1", "7.1 What Reconstitution Means", "text", s71),
@@ -209,5 +213,5 @@ def build(shell):
     doc = shell.chapter(N, "Chapter 7 of Survival Math: A Canadian Open Text. Reconstitution: mixing a powdered medication as the label says, then using the final strength in the one formula.",
                         ["Some medications come as a powder. You mix them first. Then you use the same formula as before.",
                          "The new skill is reading the label: which numbers go in the formula, and which ones do not."],
-                        pages, bank, terms, tool={"id": "plug-it-in", "label": "Plug It In"}, search_hint="e.g. diluent, final strength")
+                        pages, bank, terms, outcomes=outcomes, tool={"id": "plug-it-in", "label": "Plug It In"}, search_hint="e.g. diluent, final strength")
     return FILES[N], doc, bank

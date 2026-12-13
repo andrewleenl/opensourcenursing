@@ -10,7 +10,7 @@ local pc = app.pixelColor
 
 local HEX = {
   k = "12233B", n = "1E3A5F", b = "2B547E", s = "8DB7E3", i = "DCEBFA", w = "FFFFFF",
-  c = "FBF6E6", q = "F0E8CF", g = "C9D3DF", d = "6B7887", r = "B3261E", p = "F2B8B2",
+  c = "FBF6E6", q = "F0E8CF", g = "C9D3DF", d = "536070", r = "B3261E", p = "F2B8B2",
   o = "E0A030", y = "FFD86B", G = "2E6B47", l = "9BE0AF", t = "8C5A32", e = "D9A577",
   a = "F6C9A0", -- syrup
   m = "A9B8C9", -- metal
@@ -483,30 +483,31 @@ local function stamp(st, x, y)
 end
 
 -- ================================================================== Figure 4.1: where D, H and Q come from
-begin(288, 182)
-R(10, 10, 120, 50, "w"); R(10, 10, 120, 11, "n")                       -- the order
-R(40, 70, 60, 12, "n"); for xx = 43, 97, 4 do V(xx, 71, 10, "b") end   -- bottle cap
-R(46, 82, 48, 4, "g")
-RR(16, 86, 108, 66, "i"); R(16, 96, 108, 46, "w"); R(16, 96, 108, 3, "b"); V(19, 144, 6, "w")
-C(238, 166, 8, "w"); C(260, 166, 8, "w")                                -- two tablets
+begin(288, 194)
+R(10, 10, 120, 62, "w"); R(10, 10, 120, 11, "n")                       -- the order
+R(40, 82, 60, 12, "n"); for xx = 43, 97, 4 do V(xx, 83, 10, "b") end   -- bottle cap
+R(46, 94, 48, 4, "g")
+RR(16, 98, 108, 66, "i"); R(16, 108, 108, 46, "w"); R(16, 108, 108, 3, "b"); V(19, 156, 6, "w")
+C(238, 178, 8, "w"); C(260, 178, 8, "w")                                -- two tablets
 outline()
-H(232, 166, 13, "g"); H(254, 166, 13, "g"); P(235, 161, "g"); P(257, 161, "g")
+H(232, 178, 13, "g"); H(254, 178, 13, "g"); P(235, 173, "g"); P(257, 173, "g")
 T(14, 12, "THE ORDER", "w")
 T(14, 26, "acetaminophen", "k")
 R(12, 37, 54, 13, "y"); T(15, 40, "650 mg PO", "k")
 T(14, 51, "every 6 hours", "d")
-T(22, 103, "ACETAMINOPHEN", "n")
-R(20, 114, 78, 13, "y"); T(23, 117, "325 mg tablets", "k")
-T(22, 131, "100 tablets", "d")
+T(14, 61, "as needed for pain", "d")
+T(22, 115, "ACETAMINOPHEN", "n")
+R(20, 126, 78, 13, "y"); T(23, 129, "325 mg tablets", "k")
+T(22, 143, "100 tablets", "d")
 T(142, 12, "From the order:", "d")
 H(66, 43, 76, "r"); H(66, 44, 76, "r")
 tag(142, 37, "D = 650 mg", "r", "w")
-T(142, 86, "From the label:", "d")
-H(98, 120, 40, "r"); H(98, 121, 40, "r"); V(138, 104, 24, "r"); V(139, 104, 24, "r"); H(138, 104, 4, "r"); H(138, 105, 4, "r"); H(138, 126, 4, "r"); H(138, 127, 4, "r")
-tag(142, 98, "H = 325 mg", "r", "w")
-tag(142, 120, "Q = 1 tablet", "r", "w")
-T(10, 162, "D ~ H * Q", "d"); T(74, 162, "650 ~ 325 * 1 = 2", "r")
-tag(142, 142, "Give 2 tablets", "G", "w")
+T(142, 98, "From the label:", "d")
+H(98, 132, 40, "r"); H(98, 133, 40, "r"); V(138, 116, 24, "r"); V(139, 116, 24, "r"); H(138, 116, 4, "r"); H(138, 117, 4, "r"); H(138, 138, 4, "r"); H(138, 139, 4, "r")
+tag(142, 110, "H = 325 mg", "r", "w")
+tag(142, 132, "Q = 1 tablet", "r", "w")
+T(10, 174, "D ~ H * Q", "d"); T(74, 174, "650 ~ 325 * 1 = 2", "r")
+tag(142, 154, "Give 2 tablets", "G", "w")
 paper()
 save("fig_ch04_dhq", 4)
 
@@ -620,10 +621,11 @@ local function cylinder(x, segs)
     end
   end
 end
-local cin = cylinder(14, { { 550, "a", "Breakfast 550" }, { 400, "e", "Drinks 400" }, { 800, "s", "IV fluid 800" }, { 100, "b", "Antibiotic 100", 26 } })
+local cin = cylinder(14, { { 550, "a", "Breakfast" }, { 400, "e", "Drinks 400" }, { 800, "s", "IV fluid 800" }, { 100, "b", "Antibiotic 100", 26 } })
 local cout = cylinder(150, { { 450, "y", "Urine 450" }, { 500, "o", "Urine 500" }, { 350, "y", "Urine 350" }, { 150, "l", "Emesis 150", 63 }, { 80, "p", "Drain 80", 52 } })
 outline()
 cin(); cout()
+T(68, 161, "drinks 550", "k")
 T(14, 5, "INTAKE", "n"); T(150, 5, "OUTPUT", "n")
 tag(14, 185, "1850 mL", "n", "w"); tag(150, 185, "1530 mL", "n", "w")
 T(72, 188, "in", "d"); T(208, 188, "out", "d")
