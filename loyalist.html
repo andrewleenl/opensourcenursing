@@ -552,6 +552,7 @@ select.input:focus-visible{outline:2px solid var(--accent);outline-offset:1px}
 .ms-track[aria-checked="true"]{background:#D9415A}
 .ms-knob{position:absolute;top:4px;left:4px;width:26px;height:26px;border-radius:50%;background:#FFFFFF;box-shadow:0 1px 3px rgba(0,0,0,.3);transition:transform .18s}
 .ms-track[aria-checked="true"] .ms-knob{transform:translateX(26px)}
+.oscardh{font-size:1.05rem;margin:0;padding:14px 16px 0}.oslbl{display:block;font-weight:600;margin:0 0 4px}
 .ms-track:focus-visible{outline:2px solid var(--accent);outline-offset:3px}
 .sr-only{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap;border:0}
 /* floor directory: unit tiles styled like the sim cards */
@@ -4179,6 +4180,9 @@ const ui = { view: S ? 'census' : 'start', briefId: null, pid: null, tab: 'summa
 function load() { try { const r = localStorage.getItem(KEY); return r ? JSON.parse(r) : null; } catch (e) { return null; } }
 function save() { try { localStorage.setItem(KEY, JSON.stringify(S)); } catch (e) { } }
 const settingsDefault = () => ({ alerts: true, autoReply: true });
+// Accessibility setting, turned on by an instructor on the Verify page: on-screen Scan buttons. Off unless turned on.
+const OSKEY = KEY + '-onscreen-scan';
+function onscreenScan() { try { return localStorage.getItem(OSKEY) === '1'; } catch (e) { return false; } }
 
 /* ---------------- report verification ---------------- */
 // Change VERIFY_KEY to make codes unique to your copy of the simulator.
@@ -4528,6 +4532,7 @@ function tMAR(p) {
   return `
   <div class="card"><div class="scanrow">
     <button class="btn scanbig camscan" type="button" data-camscan="scanIn">Scan QR code</button><form class="scanform" data-act="scanSubmit" autocomplete="off"><label for="scanIn" class="sr">Scanner input</label><input class="input mono" id="scanIn" placeholder="or use a handheld scanner here" spellcheck="false" autocapitalize="characters" inputmode="none"><button class="btn sm ghost" type="submit">Enter</button></form>
+    ${onscreenScan() && !scanned ? `<button class="btn sm" type="button" data-act="osScan" data-code="PT${p.mrn}">Scan wristband on screen</button>` : ''}${onscreenScan() ? '<span class="pill acc">On-screen scanning is on</span>' : ''}
     <span class="pill ${scanned ? 'ok' : ''}">${scanned ? '✓ Patient verified' : 'Wristband not scanned'}</span>
   </div><div class="body small muted">Select <b>Scan QR code</b> to read the patient’s wristband with the camera. Then select a due time to document a dose and scan the medication label.</div></div>
   <div class="card"><h3>Scheduled <span class="note">Today · select a time to document</span></h3><div class="scroll"><table class="mar"><tbody>
@@ -4838,7 +4843,7 @@ function reportHTML() {
   }).join('');
   const tl = S.log.filter(l => !['view', 'faculty', 'clock'].includes(l.type)).map(l => [hm(l.t), l.pid ? 'Rm ' + P(l.pid).room : '', esc(l.type), esc(l.text)]);
   return `<div class="rp"><div class="rp-head">${logo ? `<img src="${logo}" alt="">` : ''}<div><h1>Simulation shift report</h1><div class="sub">${esc(SC.title)} · ${HOSPITAL} (fictional) · ${esc(UNIT.name)} · Loyalist College Nursing EHR Simulator</div></div></div>
-    <div class="rp-meta"><div><span>Student</span>${esc(me)}</div><div><span>Date</span>${started.toLocaleDateString([], { year: 'numeric', month: 'long', day: 'numeric' })}</div><div><span>Shift time covered</span>${hm(UNIT.shiftStart)} – ${hm(t)}</div><div><span>Mode</span>${S.mode === 'test' ? 'Test yourself' : 'Learn'} · ${S.role === 'PN' ? 'Practical nurse' : 'RN'}</div></div>
+    <div class="rp-meta"><div><span>Student</span>${esc(me)}</div><div><span>Date</span>${started.toLocaleDateString([], { year: 'numeric', month: 'long', day: 'numeric' })}</div><div><span>Shift time covered</span>${hm(UNIT.shiftStart)} – ${hm(t)}</div><div><span>Mode</span>${S.mode === 'test' ? 'Test yourself' : 'Learn'} · ${S.role === 'PN' ? 'Practical nurse' : 'RN'}</div>${S.onscreen ? `<div><span>Scanning</span>On-screen Scan buttons (accessibility setting)</div>` : ''}</div>
     ${pts}
     ${S.ended ? debriefReportHTML() : ''}
     <section class="rp-pt"><h2>Timeline of actions</h2>${rpTable(['Shift time', 'Room', 'Type', 'Action'], tl)}</section>
@@ -5149,6 +5154,7 @@ function viewDebrief() {
     <div class="row between"><div><p class="eyebrow">Debrief · ${esc(SC.title)}</p>${SC.source ? `<p class="small muted" style="margin:0 0 4px">From: ${esc(SC.source)}</p>` : ''}<h1 class="h1">${met} of ${app.length} expected actions met</h1>
       <div class="muted">${esc(S.student)} · ${S.mode === 'test' ? 'Test yourself' : 'Learn'} mode · ${S.role === 'PN' ? 'practical nurse' : 'RN'} · shift ended at ${hm(S.ended)}</div></div>
       <div class="row-s"><button class="btn ghost" type="button" data-act="census">Back to the unit</button><button class="btn ghost" type="button" data-act="openReport">Shift report with debrief</button><button class="btn" type="button" data-act="resetAsk">Try another scenario</button></div></div>
+    ${S.onscreen ? `<div class="alertbox warn"><b>On-screen Scan buttons were on for this shift.</b> This accessibility setting is turned on by an instructor. Scans made with the buttons are marked “on-screen” in the timeline.</div>` : ''}
     <div class="card"><div class="body stack-s"><div class="meter" role="img" aria-label="${pct}% met"><span style="width:${pct}%"></span></div>
       <div class="cjgrid">${CJ.map(step => { const rs = app.filter(r => r.step === step); const m = rs.filter(r => r.r).length; return `<div class="cjcell"><span class="small">${step}</span><b>${rs.length ? m + ' / ' + rs.length : '—'}</b></div>`; }).join('')}</div>
       <div class="small muted">Each item is tagged with a step of the clinical judgment model used in REx-PN and NCLEX-RN questions. A low score in one step shows where to focus.</div></div></div>
@@ -5178,7 +5184,11 @@ function viewVerify() {
     <div class="row end"><button class="btn ghost" type="button" data-act="verifyClear">Clear</button><button class="btn" type="button" data-act="verifyGo">Verify</button></div>
     ${r ? (f ? `<div class="alertbox ${f.ok ? 'ok' : 'crit'}"><b>${f.ok ? '✓ Code matches.' : '✗ Code does not match.'}</b> ${f.ok ? 'These details are exactly as the simulator produced them. Check that the name matches the student who submitted it, and that no other submission has the same shift ID.' : 'The name, times, entries or code have been changed since the report was generated, or the line was copied incorrectly.'}</div>
       <table class="simple small"><tbody>${rows.map(([k, v]) => `<tr><th>${k}</th><td>${v}</td></tr>`).join('')}</tbody></table>` : '<div class="alertbox warn">That is not a verification line. It should start with ORN1| and have eight parts separated by |.</div>') : ''}
-    <p class="muted small">The same shift ID or fingerprint on two different students’ reports means they came from the same shift.</p></div></div></section>`;
+    <p class="muted small">The same shift ID or fingerprint on two different students’ reports means they came from the same shift.</p></div></div>
+    <div class="card"><h2 class="oscardh">Accessibility setting: on-screen scanning</h2><div class="body stack">
+    <p class="small">Scanning is by QR code, with the camera or a handheld scanner. For a student who cannot use either, you can turn on <b>on-screen Scan buttons</b> on this device. A Scan button then appears beside the wristband on the MAR and beside the wristband and the medication when a dose is documented.</p><p class="small">The setting stays on in this browser until you turn it off. Every shift report and debrief says that it was on, and scans made with the buttons are marked “on-screen” in the timeline.</p>
+    <div class="field"><span class="oslbl" id="osLbl">On-screen Scan buttons on this device</span><div class="modeswitch"><button type="button" class="ms-lbl${onscreenScan() ? '' : ' on'}" data-act="setOnscreen" data-v="off" tabindex="-1">Off</button><button type="button" class="ms-track" id="osSwitch" role="switch" aria-checked="${onscreenScan()}" aria-labelledby="osLbl" data-act="setOnscreen" data-v="${onscreenScan() ? 'off' : 'on'}"><span class="ms-knob"></span></button><button type="button" class="ms-lbl${onscreenScan() ? ' on' : ''}" data-act="setOnscreen" data-v="on" tabindex="-1">On</button></div></div>
+    </div></div></section>`;
 }
 
 /* =====================================================================
@@ -5238,7 +5248,7 @@ function drawDoc(keep = {}) {
       <span class="muted">Stock: ${esc(m.stock)} · ${prn ? 'PRN dose' : 'Due ' + hm(ui.md.time)} · Now ${hm(now())}</span></div>
     <div class="row-s"><span class="pill ${p.scan.band ? 'ok' : ''}">${p.scan.band ? '✓ Wristband scanned' : 'Wristband not scanned'}</span><span class="pill ${scannedMed ? 'ok' : ''}">${scannedMed ? '✓ Medication scanned' : 'Medication not scanned'}</span></div>
     ${p.scan.band && scannedMed ? '' : `<div class="drawer"><div class="row-s"><span class="small muted">Scan the QR code on the ${p.scan.band ? 'medication label' : (scannedMed ? 'wristband' : 'wristband and on the medication label')} with a scanner or the camera.</span></div>
-      <div class="row-s"><button class="btn scanbig camscan" type="button" data-camscan="mdScanIn">Scan QR code</button><form class="scanform" data-act="mdScanSubmit" autocomplete="off"><label for="mdScanIn" class="sr">Scanner input</label><input class="input mono" id="mdScanIn" placeholder="or use a handheld scanner here" spellcheck="false" autocapitalize="characters" inputmode="none"><button class="btn sm ghost" type="submit">Enter</button></form></div></div>`}
+      <div class="row-s"><button class="btn scanbig camscan" type="button" data-camscan="mdScanIn">Scan QR code</button><form class="scanform" data-act="mdScanSubmit" autocomplete="off"><label for="mdScanIn" class="sr">Scanner input</label><input class="input mono" id="mdScanIn" placeholder="or use a handheld scanner here" spellcheck="false" autocapitalize="characters" inputmode="none"><button class="btn sm ghost" type="submit">Enter</button></form></div>${onscreenScan() ? `<div class="row-s">${p.scan.band ? '' : `<button class="btn sm" type="button" data-act="osMdScan" data-code="PT${p.mrn}">Scan wristband on screen</button>`}${scannedMed ? '' : `<button class="btn sm" type="button" data-act="osMdScan" data-code="${esc(m.code)}">Scan label on screen</button>`}<span class="pill acc">On-screen scanning is on</span></div>` : ''}</div>`}
     ${ui.md.scanMsg ? `<div class="alertbox ${ui.md.scanMsg.cls}" role="alert">${ui.md.scanMsg.html}</div>` : ''}
     <div class="seg" role="group" aria-label="Result"><button type="button" data-act="mdGiven" data-v="1" aria-pressed="${g}">Given</button><button type="button" data-act="mdGiven" data-v="0" aria-pressed="${!g}">Not given</button></div>
     <div class="vform">
@@ -5317,6 +5327,9 @@ const ACT = {
   toUnit() { ui.name = $('#stuName') ? (val('stuName') || ui.name) : ui.name; ui.view = ui.unit ? 'unit' : 'start'; render(); window.scrollTo({ top: 0 }); },
   showGcdPage() { ui.view = 'gcdinfo'; render(); window.scrollTo({ top: 0 }); },
   showVerify() { ui.view = 'verify'; render(); window.scrollTo({ top: 0 }); },
+  setOnscreen(el) { const on = el.dataset.v === 'on'; try { localStorage.setItem(OSKEY, on ? '1' : '0'); } catch (e) { } render(); $('#osSwitch')?.focus(); toast(on ? 'On-screen scanning turned on for this device' : 'On-screen scanning turned off'); },
+  osScan(el) { if (!S || !onscreenScan()) return; S.onscreen = true; doScan(el.dataset.code, true); save(); },
+  osMdScan(el) { if (!S || !onscreenScan()) return; S.onscreen = true; mdScan(el.dataset.code, true); save(); },
   startScenario(el) { newShift(ui.name || 'Student', el.dataset.id, ui.mode || 'learn', roleFor(el.dataset.id)); ui.view = 'census'; render(); window.scrollTo({ top: 0 }); },
   showBrief() { modal(esc(openTitle(SC)) + ' — directions', briefHTML(SC, true), `<button class="btn" type="button" data-act="closeModal">Close</button>`, true); },
   toggleStrip() { S.flags.briefHidden = !(S.flags.briefHidden !== false); save(); render(); },
@@ -5581,19 +5594,19 @@ function liveCalc(kind) {
 }
 
 /* ---------------- scanning ---------------- */
-function mdScan(raw) {
+function mdScan(raw, onscreen) {
   const p = P(), o = p.orders.find(x => x.id === ui.md.orderId), code = String(raw).toUpperCase().replace(/\s+/g, ''), k = keepDoc(), on = S.settings.alerts;
   const msg = (cls, html) => { ui.md.scanMsg = { cls, html }; };
   ui.md.scanMsg = null;
   if (code.startsWith('PT')) {
     const owner = Object.values(S.pts).find(x => 'PT' + x.mrn === code);
-    L(p.id, 'scan', owner ? `Scanned wristband ${code}` : 'Unrecognized code ' + raw);
+    L(p.id, 'scan', owner ? `Scanned wristband ${code}${onscreen ? ' (on-screen)' : ''}` : 'Unrecognized code ' + raw);
     if (!owner) msg('warn', `“${esc(raw)}” is not a wristband or medication on this unit.`);
     else if (owner.id !== p.id) { if (on) msg('crit', `<b>Wrong patient.</b> This wristband belongs to ${esc(owner.name)} (Rm ${owner.room}). You are documenting for ${esc(p.name)}.`); }
     else p.scan.band = true;
   } else {
     const any = Object.values(S.pts).flatMap(x => x.orders).find(x => x.med?.code === code) || (SC.extraCodes?.[code] ? { med: SC.extraCodes[code] } : null) || (medRoom()[code] ? { med: medRoom()[code] } : null);
-    L(p.id, 'scan', any ? `Scanned ${any.med.stock}` : 'Unrecognized code ' + raw);
+    L(p.id, 'scan', any ? `Scanned ${any.med.stock}${onscreen ? ' (on-screen)' : ''}` : 'Unrecognized code ' + raw);
     const al = any && allergyHit(p, any.med.name);
     if (!any) msg('warn', `“${esc(raw)}” is not a medication or wristband on this unit.`);
     else if (al && on) msg('crit', `<b>ALLERGY.</b> ${esc(p.name)} is allergic to ${esc(al.agent)} (${esc(al.reaction)}). Do not give ${esc(any.med.name)}.`);

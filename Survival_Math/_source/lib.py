@@ -67,7 +67,8 @@ def fig(name, label, caption, alt):
     return (f'<figure class="sm-fig"><img src="data:image/png;base64,{base64.b64encode(data).decode()}" '
             f'alt="{html.escape(alt)}" width="{w}" height="{h}">'
             f'<figcaption><strong>{label}</strong> {caption} '
-            f'<button type="button" class="sm-figzoom" aria-pressed="false">Enlarge figure</button></figcaption></figure>')
+            f'<button type="button" class="sm-figzoom" aria-pressed="false">Enlarge figure</button></figcaption>'
+            f'<details class="sm-figtext"><summary>Show figure text</summary><p>{html.escape(alt)}</p></details></figure>')
 
 
 def badge_name(n):

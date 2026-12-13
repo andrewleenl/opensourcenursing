@@ -4,3 +4,7 @@
 !.dev.vars.example
 .env*
 !.env.example
+
+# picture cache made by _tools/medsurg_pdf/build_medsurg_pdf.py
+_tools/medsurg_pdf/cache/
+__pycache__/

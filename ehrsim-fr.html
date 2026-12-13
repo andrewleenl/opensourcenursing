@@ -568,6 +568,7 @@ select.input:focus-visible{outline:2px solid var(--accent);outline-offset:1px}
 .ms-track[aria-checked="true"]{background:#B3261E}
 .ms-knob{position:absolute;top:4px;left:4px;width:26px;height:26px;border-radius:50%;background:#FFFFFF;box-shadow:0 1px 3px rgba(0,0,0,.3);transition:transform .18s}
 .ms-track[aria-checked="true"] .ms-knob{transform:translateX(26px)}
+.oscardh{font-size:1.05rem;margin:0;padding:14px 16px 0}.oslbl{display:block;font-weight:600;margin:0 0 4px}
 .ms-track:focus-visible{outline:2px solid var(--accent);outline-offset:3px}
 .sr-only{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap;border:0}
 /* floor directory: unit tiles styled like the sim cards */
@@ -4909,6 +4910,9 @@ const ui = { view: S ? 'census' : 'start', briefId: null, pid: null, tab: 'summa
 function load() { try { const r = localStorage.getItem(KEY); return r ? JSON.parse(r) : null; } catch (e) { return null; } }
 function save() { try { localStorage.setItem(KEY, JSON.stringify(S)); } catch (e) { } }
 const settingsDefault = () => ({ alerts: true, autoReply: true });
+// Accessibility setting, turned on by an instructor on the Verify page: on-screen Scan buttons. Off unless turned on.
+const OSKEY = KEY + '-onscreen-scan';
+function onscreenScan() { try { return localStorage.getItem(OSKEY) === '1'; } catch (e) { return false; } }
 
 /* ---------------- report verification ---------------- */
 // Change VERIFY_KEY to make codes unique to your copy of the simulator.
@@ -5228,6 +5232,7 @@ function tMAR(p) {
   return `
   <div class="card"><div class="scanrow">
     <button class="btn scanbig camscan" type="button" data-camscan="scanIn">Balayer le code QR</button><form class="scanform" data-act="scanSubmit" autocomplete="off"><label for="scanIn" class="sr">Saisie du lecteur</label><input class="input mono" id="scanIn" placeholder="ou utilisez un lecteur portatif ici" spellcheck="false" autocapitalize="characters" inputmode="none"><button class="btn sm ghost" type="submit">Entrer</button></form>
+    ${onscreenScan() && !scanned ? `<button class="btn sm" type="button" data-act="osScan" data-code="PT${p.mrn}">Balayer le bracelet à l’écran</button>` : ''}${onscreenScan() ? '<span class="pill acc">Balayage à l’écran activé</span>' : ''}
     <span class="pill ${scanned ? 'ok' : ''}">${scanned ? '✓ Patient vérifié' : 'Bracelet non balayé'}</span>
   </div><div class="body small muted">Sélectionnez <b>Balayer le code QR</b> pour lire le bracelet d’identité du patient avec la caméra. Sélectionnez ensuite une heure prévue pour documenter une dose et balayez l’étiquette du médicament.</div></div>
   <div class="card"><h3>Doses régulières <span class="note">Aujourd’hui · sélectionnez une heure à documenter</span></h3><div class="scroll"><table class="mar"><tbody>
@@ -5538,7 +5543,7 @@ function reportHTML() {
   }).join('');
   const tl = S.log.filter(l => !['view', 'faculty', 'clock'].includes(l.type)).map(l => [hm(l.t), l.pid ? 'Ch. ' + P(l.pid).room : '', logfr(l.type), esc(l.text)]);
   return `<div class="rp"><div class="rp-head">${logo ? `<img src="${logo}" alt="">` : ''}<div><h1>Rapport de quart de simulation</h1><div class="sub">${esc(SC.title)} · ${HOSPITAL} (fictif) · ${esc(UNIT.name)} · Simulateur de DSE Open Resource Nursing</div></div></div>
-    <div class="rp-meta"><div><span>Étudiant(e)</span>${esc(me)}</div><div><span>Date</span>${started.toLocaleDateString('fr-CA', { year: 'numeric', month: 'long', day: 'numeric' })}</div><div><span>Période du quart couverte</span>${hm(UNIT.shiftStart)} – ${hm(t)}</div><div><span>Mode</span>${S.mode === 'test' ? 'S’évaluer' : 'Apprendre'} · ${S.role === 'PN' ? 'Infirmière auxiliaire' : 'Infirmière autorisée'}</div></div>
+    <div class="rp-meta"><div><span>Étudiant(e)</span>${esc(me)}</div><div><span>Date</span>${started.toLocaleDateString('fr-CA', { year: 'numeric', month: 'long', day: 'numeric' })}</div><div><span>Période du quart couverte</span>${hm(UNIT.shiftStart)} – ${hm(t)}</div><div><span>Mode</span>${S.mode === 'test' ? 'S’évaluer' : 'Apprendre'} · ${S.role === 'PN' ? 'Infirmière auxiliaire' : 'Infirmière autorisée'}</div>${S.onscreen ? `<div><span>Balayage</span>Boutons de balayage à l’écran (paramètre d’accessibilité)</div>` : ''}</div>
     ${pts}
     ${S.ended ? debriefReportHTML() : ''}
     <section class="rp-pt"><h2>Chronologie des actions</h2>${rpTable(['Heure du quart', 'Chambre', 'Type', 'Action'], tl)}</section>
@@ -5854,6 +5859,7 @@ function viewDebrief() {
     <div class="row between"><div><p class="eyebrow">Débreffage · ${esc(SC.title)}</p>${SC.source ? `<p class="small muted" style="margin:0 0 4px">Source : ${esc(SC.source)}</p>` : ''}<h1 class="h1">${met} des ${app.length} actions attendues réalisées</h1>
       <div class="muted">${esc(S.student)} · mode ${S.mode === 'test' ? 'S’évaluer' : 'Apprendre'} · ${S.role === 'PN' ? 'IAA' : 'IA'} · quart terminé à ${hm(S.ended)}</div></div>
       <div class="row-s"><button class="btn ghost" type="button" data-act="census">Retour à l’unité</button><button class="btn ghost" type="button" data-act="openReport">Rapport de quart avec débreffage</button><button class="btn" type="button" data-act="resetAsk">Essayer un autre scénario</button></div></div>
+    ${S.onscreen ? `<div class="alertbox warn"><b>Les boutons de balayage à l’écran étaient activés pendant ce quart.</b> Ce paramètre d’accessibilité est activé par un enseignant. Les balayages faits avec les boutons sont marqués « à l’écran » dans la chronologie.</div>` : ''}
     <div class="card"><div class="body stack-s"><div class="meter" role="img" aria-label="${pct} % réalisées"><span style="width:${pct}%"></span></div>
       <div class="cjgrid">${CJ.map(step => { const rs = app.filter(r => r.step === step); const m = rs.filter(r => r.r).length; return `<div class="cjcell"><span class="small">${step}</span><b>${rs.length ? m + ' / ' + rs.length : '—'}</b></div>`; }).join('')}</div>
       <div class="small muted">Chaque élément est associé à une étape du modèle de jugement clinique utilisé dans les questions du REx-PN et du NCLEX-RN. Un faible résultat à une étape montre où concentrer vos efforts.</div></div></div>
@@ -5900,7 +5906,11 @@ function viewVerify() {
     <div class="row end"><button class="btn ghost" type="button" data-act="verifyClear">Effacer</button><button class="btn" type="button" data-act="verifyGo">Vérifier</button></div>
     ${r ? (f ? `<div class="alertbox ${f.ok ? 'ok' : 'crit'}"><b>${f.ok ? '✓ Le code concorde.' : '✗ Le code ne concorde pas.'}</b> ${f.ok ? 'Ces renseignements sont exactement ceux que le simulateur a produits. Vérifiez que le nom correspond à l’étudiant qui l’a remis, et qu’aucun autre travail remis ne porte le même ID de quart.' : 'Le nom, les heures, les entrées ou le code ont été modifiés depuis que le rapport a été généré, ou la ligne a été mal copiée.'}</div>
       <table class="simple small"><tbody>${rows.map(([k, v]) => `<tr><th>${k}</th><td>${v}</td></tr>`).join('')}</tbody></table>` : '<div class="alertbox warn">Ce n’est pas une ligne de vérification. Elle devrait commencer par ORN1| et comporter huit parties séparées par |.</div>') : ''}
-    <p class="muted small">Le même ID de quart ou la même empreinte sur les rapports de deux étudiants différents signifie qu’ils proviennent du même quart.</p></div></div></section>`;
+    <p class="muted small">Le même ID de quart ou la même empreinte sur les rapports de deux étudiants différents signifie qu’ils proviennent du même quart.</p></div></div>
+    <div class="card"><h2 class="oscardh">Paramètre d’accessibilité : balayage à l’écran</h2><div class="body stack">
+    <p class="small">Le balayage se fait par code QR, avec la caméra ou un lecteur portatif. Pour un étudiant qui ne peut utiliser ni l’un ni l’autre, vous pouvez activer des <b>boutons de balayage à l’écran</b> sur cet appareil. Un bouton Balayer apparaît alors à côté du bracelet dans le RAM, et à côté du bracelet et du médicament quand une dose est documentée.</p><p class="small">Le paramètre reste activé dans ce navigateur jusqu’à ce que vous le désactiviez. Chaque rapport de quart et chaque bilan indiquent qu’il était activé, et les balayages faits avec les boutons sont marqués « à l’écran » dans la chronologie.</p>
+    <div class="field"><span class="oslbl" id="osLbl">Boutons de balayage à l’écran sur cet appareil</span><div class="modeswitch"><button type="button" class="ms-lbl${onscreenScan() ? '' : ' on'}" data-act="setOnscreen" data-v="off" tabindex="-1">Désactivé</button><button type="button" class="ms-track" id="osSwitch" role="switch" aria-checked="${onscreenScan()}" aria-labelledby="osLbl" data-act="setOnscreen" data-v="${onscreenScan() ? 'off' : 'on'}"><span class="ms-knob"></span></button><button type="button" class="ms-lbl${onscreenScan() ? ' on' : ''}" data-act="setOnscreen" data-v="on" tabindex="-1">Activé</button></div></div>
+    </div></div></section>`;
 }
 
 /* =====================================================================
@@ -5960,7 +5970,7 @@ function drawDoc(keep = {}) {
 <span class="muted">Réserve : ${esc(m.stock)} · ${prn ? 'Dose PRN' : 'Prévu ' + hm(ui.md.time)} · Maintenant ${hm(now())}</span></div>
     <div class="row-s"><span class="pill ${p.scan.band ? 'ok' : ''}">${p.scan.band ? '✓ Bracelet balayé' : 'Bracelet non balayé'}</span><span class="pill ${scannedMed ? 'ok' : ''}">${scannedMed ? '✓ Médicament balayé' : 'Médicament non balayé'}</span></div>
     ${p.scan.band && scannedMed ? '' : `<div class="drawer"><div class="row-s"><span class="small muted">Balayez le code QR ${p.scan.band ? 'de l’étiquette du médicament' : (scannedMed ? 'du bracelet' : 'du bracelet et celui de l’étiquette du médicament')} avec un lecteur ou la caméra.</span></div>
-      <div class="row-s"><button class="btn scanbig camscan" type="button" data-camscan="mdScanIn">Balayer le code QR</button><form class="scanform" data-act="mdScanSubmit" autocomplete="off"><label for="mdScanIn" class="sr">Saisie du lecteur</label><input class="input mono" id="mdScanIn" placeholder="ou utilisez un lecteur portatif ici" spellcheck="false" autocapitalize="characters" inputmode="none"><button class="btn sm ghost" type="submit">Entrer</button></form></div></div>`}
+      <div class="row-s"><button class="btn scanbig camscan" type="button" data-camscan="mdScanIn">Balayer le code QR</button><form class="scanform" data-act="mdScanSubmit" autocomplete="off"><label for="mdScanIn" class="sr">Saisie du lecteur</label><input class="input mono" id="mdScanIn" placeholder="ou utilisez un lecteur portatif ici" spellcheck="false" autocapitalize="characters" inputmode="none"><button class="btn sm ghost" type="submit">Entrer</button></form></div>${onscreenScan() ? `<div class="row-s">${p.scan.band ? '' : `<button class="btn sm" type="button" data-act="osMdScan" data-code="PT${p.mrn}">Balayer le bracelet à l’écran</button>`}${scannedMed ? '' : `<button class="btn sm" type="button" data-act="osMdScan" data-code="${esc(m.code)}">Balayer l’étiquette à l’écran</button>`}<span class="pill acc">Balayage à l’écran activé</span></div>` : ''}</div>`}
     ${ui.md.scanMsg ? `<div class="alertbox ${ui.md.scanMsg.cls}" role="alert">${ui.md.scanMsg.html}</div>` : ''}
     <div class="seg" role="group" aria-label="Résultat"><button type="button" data-act="mdGiven" data-v="1" aria-pressed="${g}">Administré</button><button type="button" data-act="mdGiven" data-v="0" aria-pressed="${!g}">Non administré</button></div>
     <div class="vform">
@@ -6040,6 +6050,9 @@ const ACT = {
   toUnit() { ui.name = $('#stuName') ? (val('stuName') || ui.name) : ui.name; ui.view = ui.unit ? 'unit' : 'start'; render(); window.scrollTo({ top: 0 }); },
   showGcdPage() { ui.view = 'gcdinfo'; render(); window.scrollTo({ top: 0 }); },
   showVerify() { ui.view = 'verify'; render(); window.scrollTo({ top: 0 }); },
+  setOnscreen(el) { const on = el.dataset.v === 'on'; try { localStorage.setItem(OSKEY, on ? '1' : '0'); } catch (e) { } render(); $('#osSwitch')?.focus(); toast(on ? 'Balayage à l’écran activé sur cet appareil' : 'Balayage à l’écran désactivé'); },
+  osScan(el) { if (!S || !onscreenScan()) return; S.onscreen = true; doScan(el.dataset.code, true); save(); },
+  osMdScan(el) { if (!S || !onscreenScan()) return; S.onscreen = true; mdScan(el.dataset.code, true); save(); },
   startScenario(el) { newShift(ui.name || 'Étudiant(e)', el.dataset.id, ui.mode || 'learn', roleFor(el.dataset.id)); ui.view = 'census'; render(); window.scrollTo({ top: 0 }); },
   showBrief() { modal(esc(openTitle(SC)) + ' — directives', briefHTML(SC, true), `<button class="btn" type="button" data-act="closeModal">Fermer</button>`, true); },
   toggleStrip() { S.flags.briefHidden = !(S.flags.briefHidden !== false); save(); render(); },
@@ -6304,19 +6317,19 @@ function liveCalc(kind) {
 }
 
 /* ---------------- scanning ---------------- */
-function mdScan(raw) {
+function mdScan(raw, onscreen) {
   const p = P(), o = p.orders.find(x => x.id === ui.md.orderId), code = String(raw).toUpperCase().replace(/\s+/g, ''), k = keepDoc(), on = S.settings.alerts;
   const msg = (cls, html) => { ui.md.scanMsg = { cls, html }; };
   ui.md.scanMsg = null;
   if (code.startsWith('PT')) {
     const owner = Object.values(S.pts).find(x => 'PT' + x.mrn === code);
-    L(p.id, 'scan', owner ? `Bracelet balayé : ${code}` : 'Code non reconnu : ' + raw);
+    L(p.id, 'scan', owner ? `Bracelet balayé : ${code}${onscreen ? ' (à l’écran)' : ''}` : 'Code non reconnu : ' + raw);
     if (!owner) msg('warn', `« ${esc(raw)} » n’est ni un bracelet ni un médicament de cette unité.`);
     else if (owner.id !== p.id) { if (on) msg('crit', `<b>Mauvais patient.</b> Ce bracelet est celui de ${esc(owner.name)} (Ch. ${owner.room}). Vous documentez pour ${esc(p.name)}.`); }
     else p.scan.band = true;
   } else {
     const any = Object.values(S.pts).flatMap(x => x.orders).find(x => x.med?.code === code) || (SC.extraCodes?.[code] ? { med: SC.extraCodes[code] } : null) || (medRoom()[code] ? { med: medRoom()[code] } : null);
-    L(p.id, 'scan', any ? `Balayé : ${any.med.stock}` : 'Code non reconnu : ' + raw);
+    L(p.id, 'scan', any ? `Balayé : ${any.med.stock}${onscreen ? ' (à l’écran)' : ''}` : 'Code non reconnu : ' + raw);
     const al = any && allergyHit(p, any.med.name);
     if (!any) msg('warn', `« ${esc(raw)} » n’est ni un médicament ni un bracelet de cette unité.`);
     else if (al && on) msg('crit', `<b>ALLERGIE.</b> ${esc(p.name)} est allergique à ${esc(al.agent)} (${esc(al.reaction)}). Ne donnez pas ${esc(any.med.name)}.`);

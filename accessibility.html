@@ -689,7 +689,7 @@ main:focus{outline:none}
 <p>Ontario's <em>Accessibility for Ontarians with Disabilities Act</em> (AODA) web requirement, in section 14 of the Integrated Accessibility Standards (O. Reg. 191/11), is based on WCAG 2.0 Level AA. This site aims for WCAG 2.1 Level AA, which includes every WCAG 2.0 requirement and adds more for mobile devices, low vision and cognitive accessibility.</p>
 
 <h2>Conformance status</h2>
-<p>This site is <strong>partially conformant</strong> with WCAG 2.1 Level AA. That means most content meets the standard. The known exceptions are listed below, and this statement will be updated as each one is fixed.</p>
+<p>This site is <strong>partially conformant</strong> with WCAG 2.1 Level AA. That means most content meets the standard. The one known exception, the games, is listed below with the accessible alternative for each.</p>
 
 <h2>What is in place</h2>
 <ul>
@@ -704,21 +704,22 @@ main:focus{outline:none}
   <li>A light or dark theme chosen on any page applies across the whole site. Auto follows the device setting.</li>
   <li>Both textbooks can be searched from the Search page, and each chapter has its own search box.</li>
   <li>Pop-up windows can be closed with the Escape key, and keyboard focus returns to where you were.</li>
+  <li>The downloadable PDF of <em>Medical-Surgical Nursing</em> is a tagged PDF. Headings, lists, tables, links and the descriptions of all 456 figures can be read by screen readers, the language is set, and bookmarks follow the chapters and sections. The <em>Survival Math</em> PDF is tagged too.</li>
+  <li>Every slide in the 36 lecture slide decks has a real slide title, which screen readers and PowerPoint's outline use. The title is read first, pictures have alt text, decorative shapes are marked so screen readers skip them, and the language is set to English (Canada).</li>
+  <li>Each <em>Survival Math</em> teaching figure has a "Show figure text" button that opens its full text description on the page, so the words in the picture can be read at any size. On small screens an "Enlarge figure" button makes the picture itself bigger.</li>
+  <li>The EHR simulator has an accessibility setting for students who cannot scan QR codes with a camera or a handheld scanner. An instructor turns it on, on the device the student uses, from the "Verify a student's report" page. It adds a Scan button beside the wristband and the medication. It is off unless turned on, and the shift report and debrief say when it was used.</li>
   <li>All content is licensed CC BY-NC-SA 4.0, so it can be converted into other accessible formats without asking permission.</li>
 </ul>
 
 <h2>Known limitations</h2>
 <ul>
-  <li><strong>Lecture slides.</strong> The PowerPoint (.pptx) files have not yet been fully checked for reading order and alt text.</li>
-  <li><strong>Textbook PDF.</strong> The downloadable PDF of <em>Medical-Surgical Nursing</em> is not tagged for screen readers. The online chapters are the accessible version. The <em>Survival Math</em> PDF is tagged.</li>
-  <li><strong>Survival Math figures.</strong> The lettering inside the <em>Survival Math</em> teaching figures is part of the image and is small on phones. Each figure has a full text description, and on small screens an "Enlarge figure" button.</li>
-  <li><strong>Games.</strong> Critical Cues, Cell Yeah! and Patho Pursuit have not been checked for accessibility. Each runs inside a game canvas, which screen readers generally cannot read. The Games page that links to them has been checked.</li>
-  <li><strong>EHR simulator.</strong> Some simulator tasks, such as scanning patient and medication QR codes with a device camera, may be difficult for some users. Instructors can contact us about alternatives.</li>
+  <li><strong>Games.</strong> Critical Cues, Cell Yeah! and Patho Pursuit are drawn inside a game canvas, which screen readers cannot read. The Games page lists an accessible alternative with each one: all 840 Cell Yeah! cards on an <a href="games/anatomy-cards">accessible page</a> with search and a quiz-yourself mode, each chapter's Key Terms page for the Patho Pursuit terms, and the <a href="ehrsim">EHR simulator</a>, which Critical Cues was built from.</li>
 </ul>
 
 <h2>How this site was tested</h2>
 <p>In November 2026, the homepage, all 36 chapters and the EHR simulator were checked with the axe-core automated accessibility checker against WCAG 2.1 Level A and AA.</p>
 <p>On December 12, 2026, the whole site was checked again with axe-core 4.14 against WCAG 2.1 Level A and AA: the homepage with its chapter list and lab appendix, the Games, Search and Errata pages, this statement, the page-not-found page, every page of all 36 chapters and of <em>Survival Math</em> (about 830 pages), and the main screens of the EHR simulator in English and French, from the floor directory through a shift and its chart tabs to the debrief. The site pages and chapters were each checked in the light and dark themes, both when the reader picks a theme and when the page follows the device setting; the simulator screens were checked in its light and dark themes. The problems found (button names that did not match their words, three unnamed drop-down menus in the simulator, some text colours, and a chapter where Auto did not follow a dark device) were fixed the same day, and a repeat check found no failures.</p>
+<p>Later on December 12, 2026, the earlier limitations were fixed and checked. The textbook PDF was rebuilt as a tagged PDF and its tags were checked: language, title, bookmarks, alt text on all 456 figures, and every "Answer and rationale" page number. The 1,256 slides were updated by a script and each deck was checked again; sample decks were drawn before and after to confirm that nothing moved. The new accessible cards page, the Games page, the <em>Survival Math</em> figure text, and the simulator's new setting, Scan buttons, report and debrief were checked with axe-core in light and dark, with no failures.</p>
 <p>Automated tools cannot catch every barrier, so feedback from people who use assistive technology is especially welcome.</p>
 
 <div class="card">
@@ -726,7 +727,7 @@ main:focus{outline:none}
   <p>If something on this site is hard to use, or you need content in another format, please get in touch. Say which page or chapter you were using, what happened, and the format that works best for you, and we will work with you to provide it.</p>
   <p><a class="btn go" href="mailto:andrew@opensourcenursing.ca?subject=Accessibility%20feedback">Email accessibility feedback</a></p>
 </div>
-<p class="meta">This statement was prepared on November 19, 2026, updated on December 1 and December 12, 2026, and will be updated as the known limitations are fixed.</p>
+<p class="meta">This statement was prepared on November 19, 2026, and updated on December 1 and December 12, 2026. It will be updated whenever the site changes in a way that affects accessibility.</p>
 
 </main>
 <footer class="site-footer">

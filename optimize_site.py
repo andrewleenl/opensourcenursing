@@ -89,7 +89,7 @@ ASSET_URL_RE = re.compile(r"(?:\.\./)*assets/(?:fonts|img|og|search)/[A-Za-z0-9.
 
 def pages():
     """Every page this script looks after, as paths with forward slashes."""
-    found = sorted(glob.glob("*.html")) + sorted(glob.glob("Survival_Math/*.html")) + glob.glob("games/index.html")
+    found = sorted(glob.glob("*.html")) + sorted(glob.glob("Survival_Math/*.html")) + sorted(glob.glob("games/*.html"))
     out = []
     for f in found:
         f = f.replace("\\", "/")
@@ -713,6 +713,9 @@ def update_sitemap(dry):
     if os.path.exists("games/index.html") and "<loc>%s/games/</loc>" % SITE not in new:
         new = new.replace("  <url><loc>%s/games/critical-cues/</loc>" % SITE,
                           "  <url><loc>%s/games/</loc></url>\n  <url><loc>%s/games/critical-cues/</loc>" % (SITE, SITE), 1)
+    if os.path.exists("games/anatomy-cards.html") and "<loc>%s/games/anatomy-cards</loc>" % SITE not in new:
+        new = new.replace("  <url><loc>%s/games/patho-pursuit/</loc>" % SITE,
+                          "  <url><loc>%s/games/anatomy-cards</loc></url>\n  <url><loc>%s/games/patho-pursuit/</loc>" % (SITE, SITE), 1)
     if git_date("sitemap.xml") is None:
         note = "sitemap: Git not found, so last-updated dates were not added"
     else:
@@ -750,7 +753,12 @@ A11Y_CSS = {
               '@media (prefers-color-scheme:no-preference){:root:not([data-theme="dark"]) .box-clinical-safety > .box-type{color:#A14A08}}'),
 }
 # The small red label above Survival Math titles needs its lighter red in dark mode on every Survival Math page.
-SM_CSS = (':root[data-theme="dark"] main .osn-open p.osn-kicker{color:#F28B82!important}'
+# The "Show figure text" panel under each Survival Math figure (added by sm_figure_text below) is styled here too.
+SM_CSS = ('.sm-figtext{margin:.55rem 0 0;max-width:44rem}'
+          '.sm-figtext summary{display:inline-flex;align-items:center;min-height:44px;cursor:pointer;font-weight:700;font-size:.95rem;color:var(--accent)}'
+          '.sm-figtext p{margin:.3rem 0 0;font-size:1rem;line-height:1.55;color:var(--ink)}'
+          '@media print{.sm-figtext{display:none}}'
+          ':root[data-theme="dark"] main .osn-open p.osn-kicker{color:#F28B82!important}'
           '@media (prefers-color-scheme:dark){:root:not([data-theme="light"]) main .osn-open p.osn-kicker{color:#F28B82!important}}')
 
 
@@ -814,6 +822,18 @@ def chapter_auto_dark(text):
             "@media (prefers-color-scheme:dark){\n" + "\n".join(rules) + "\n}\n</style>\n")
 
 
+SM_FIG = re.compile(r'(<figure class=\\"sm-fig\\"><img [^>]*?alt=\\"(.*?)\\"[^>]*>(?:<figcaption>.*?<\\/figcaption>))(?!<details)', re.S)
+
+
+def sm_figure_text(text):
+    """Survival Math figures carry their labels as lettering in the picture, which is small on a phone.
+    Put a "Show figure text" panel under each one that opens the figure's full text description."""
+    def add(m):
+        return (m.group(1) + '<details class=\\"sm-figtext\\"><summary>Show figure text<\\/summary><p>'
+                + m.group(2) + '<\\/p><\\/details>')
+    return SM_FIG.sub(add, text)
+
+
 def a11y_css(page):
     name = page.rsplit("/", 1)[-1]
     parts = [css for key, css in A11Y_CSS.items() if name.startswith(key)]
@@ -841,6 +861,11 @@ def site_extras(all_pages, dry):
             if auto:
                 text = set_block(text, "osn-chapter-auto-dark", auto, "head-end")
                 done.append("Auto theme follows a dark device")
+        if kind == "sm":
+            new = sm_figure_text(text)
+            if new != text:
+                text = new
+                done.append("figure text panels")
         fixes = a11y_css(page)
         if fixes:
             text = set_block(text, "osn-a11y-fixes", fixes, "head-end")

@@ -405,7 +405,7 @@ figure.sm-fig {{ margin: 12pt auto 12pt; padding: 0; width: 5.3in; break-inside:
 .sm-fig img {{ display: block; width: 100%; border-radius: 5pt; image-rendering: pixelated }}
 .sm-fig figcaption {{ margin-top: 5pt; font-size: 9.2pt; color: {MUTED}; line-height: 1.4 }}
 .sm-fig figcaption strong {{ color: {LAKE} }}
-.sm-figzoom {{ display: none }}
+.sm-figzoom, .sm-figtext {{ display: none }}
 
 /* part pages */
 .part {{ page: part; break-before: page; height: 11in; padding: 1in 0.9in 0; box-sizing: border-box; position: relative; color: #fff; overflow: hidden }}

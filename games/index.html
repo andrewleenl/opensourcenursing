@@ -671,6 +671,16 @@ main:focus{outline:none}
 .game .hl-kicker{font-size:13px;font-weight:700;color:var(--accent-ink)}
 @media (max-width:960px){.game-grid{grid-template-columns:1fr}}
 </style>
+<style id="games-alt">
+.game .alt-way{font-size:15px;line-height:1.55;color:var(--ink);margin:14px 0 0;padding-top:12px;border-top:1px solid var(--line)}
+.game .alt-way a{color:var(--primary);font-weight:700}
+.kt-sec{margin:34px 0 22px;padding:20px 22px;background:var(--surface);border:1px solid var(--line);border-radius:var(--radius)}
+.kt-sec h2{font-size:22px;margin:0 0 8px;color:var(--ink)}
+.kt-sec p{margin:0 0 14px;color:var(--ink);line-height:1.6}
+.kt-list{columns:3 230px;column-gap:28px;margin:0;padding:0;list-style:none}
+.kt-list li{break-inside:avoid;margin:0 0 4px}
+.kt-list a{display:inline-block;padding:6px 0;color:var(--primary);font-weight:600;line-height:1.35;text-decoration:underline;text-underline-offset:2px}
+</style>
 </head>
 <body>
 <a class="skip-link" href="#main">Skip to content</a>
@@ -705,6 +715,7 @@ main:focus{outline:none}
     <p>A pixel-art clinical judgment game built from the EHR simulator. Walk a hospital unit, notice what matters and act on it, then see how you did on each step of the clinical judgment model. Play as an RN or an RPN.</p>
     <p class="facts-line">31 shifts across 7 hospital units</p>
     <div class="hl-actions"><a class="btn go" href="critical-cues/">Play Critical Cues</a></div>
+    <p class="alt-way"><strong>Using a keyboard or a screen reader?</strong> Critical Cues is drawn on a canvas, which assistive technology cannot read. The <a href="../ehrsim">EHR simulator</a> it was built from teaches the same skills: noticing what matters in a chart, acting on it and checking your clinical judgment, with standard buttons and form fields.</p>
   </li>
   <li class="game cy">
     <img class="hl-shot" src="../assets/img/home/cell-yeah-20e36470.webp" width="1200" height="675" alt="The Cell Yeah! home screen: a deck for each body system, such as Body Organization, Chemistry, Cells and Tissues and Integumentary System, with a mixed review of cards that are due." decoding="async">
@@ -713,6 +724,7 @@ main:focus{outline:none}
     <p>Flash cards for anatomy and physiology, with a deck for each body system and a mixed review of the cards that are due.</p>
     <p class="facts-line">840 cards</p>
     <div class="hl-actions"><a class="btn go" href="cell-yeah/">Play Cell Yeah!</a></div>
+    <p class="alt-way"><strong>Using a keyboard or a screen reader?</strong> All 840 cards are also on an <a href="anatomy-cards">accessible page</a>, with search and a quiz-yourself mode.</p>
   </li>
   <li class="game pp">
     <img class="hl-shot" src="../assets/img/home/patho-pursuit-5fcd89d0.webp" width="1200" height="675" alt="The Patho Pursuit home screen: chapter decks from Medical-Surgical Nursing: A Canadian Open Text, with filters for PNUR 2025 and PNUR 2027." decoding="async">
@@ -721,9 +733,15 @@ main:focus{outline:none}
     <p>Flash cards for the key terms in every chapter of <a href="../#medsurg">Medical-Surgical Nursing: A Canadian Open Text</a>, one deck per chapter.</p>
     <p class="facts-line">1,555 terms across 36 chapters</p>
     <div class="hl-actions"><a class="btn go" href="patho-pursuit/">Play Patho Pursuit</a></div>
+    <p class="alt-way"><strong>Using a keyboard or a screen reader?</strong> The same terms are on each chapter's Key Terms page, as a list and as accessible flash cards: see <a href="#key-terms">Key terms by chapter</a> below.</p>
   </li>
 </ul>
-<p class="meta">Your progress in each game is saved in this browser on this device only.</p>
+<section class="kt-sec" id="key-terms" aria-labelledby="kt-h">
+<h2 id="kt-h">Key terms by chapter</h2>
+<p>The accessible alternative to Patho Pursuit. Each chapter's Key Terms page lists every term with its definition and has flash cards that work with a keyboard and a screen reader.</p>
+<ul class="kt-list"><li><a href="../Ch01_MedSurg_Nursing_in_Canada#terms">Chapter 1: Medical-Surgical Nursing in Canada</a></li><li><a href="../Ch02_Equity_Cultural_Safety_Indigenous_Health#terms">Chapter 2: Equity, Cultural Safety and Indigenous Health</a></li><li><a href="../Ch03_Fluids_Electrolytes_Acid_Base#terms">Chapter 3: Fluid, Electrolyte, and Acid–Base Imbalances</a></li><li><a href="../Ch04_Inflammation_Infection_Sepsis#terms">Chapter 4: Inflammation, Infection, and Sepsis</a></li><li><a href="../Ch05_Pain#terms">Chapter 5: Pain Assessment and Management</a></li><li><a href="../Ch06_Deterioration_and_Shock#terms">Chapter 6: Recognizing Deterioration and Shock</a></li><li><a href="../Ch07_Perioperative_Nursing#terms">Chapter 7: Perioperative Nursing</a></li><li><a href="../Ch08_Older_Adults_in_Acute_Care#terms">Chapter 8: Older Adults in Acute Care</a></li><li><a href="../Ch09_Cancer_Care#terms">Chapter 9: Cancer Care</a></li><li><a href="../Ch10_Palliative_and_End-of-Life_Care#terms">Chapter 10: Palliative and End-of-Life Care</a></li><li><a href="../Ch11_Substance_Use_in_Acute_Care#terms">Chapter 11: Substance Use in Acute Care</a></li><li><a href="../Ch12_Respiratory_Assessment_and_Oxygen_Therapy#terms">Chapter 12: Respiratory Assessment and Oxygen Therapy</a></li><li><a href="../Ch13_Lower_Respiratory_Infections_and_Lung_Cancer#terms">Chapter 13: Lower Respiratory Infections and Lung Cancer</a></li><li><a href="../Ch14_Obstructive_Lung_Disease#terms">Chapter 14: Obstructive Lung Disease</a></li><li><a href="../Ch15_Acute_Respiratory_Failure_and_Pulmonary_Embolism#terms">Chapter 15: Acute Respiratory Failure and Pulmonary Embolism</a></li><li><a href="../Ch16_Cardiac_Assessment_and_Dysrhythmias#terms">Chapter 16: Cardiac Assessment and Dysrhythmias</a></li><li><a href="../Ch17_Coronary_Artery_Disease_and_Acute_Coronary_Syndromes#terms">Chapter 17: Coronary Artery Disease and Acute Coronary Syndromes</a></li><li><a href="../Ch18_Heart_Failure_Valvular_and_Inflammatory_Heart_Disease#terms">Chapter 18: Heart Failure, Valvular and Inflammatory Heart Disease</a></li><li><a href="../Ch19_Hypertension#terms">Chapter 19: Hypertension</a></li><li><a href="../Ch20_Hematologic_Disorders_and_Transfusion#terms">Chapter 20: Hematologic Disorders and Transfusion</a></li><li><a href="../Ch21_Immunity_Allergy_and_HIV#terms">Chapter 21: Immunity, Allergy and HIV</a></li><li><a href="../Ch22_Diabetes#terms">Chapter 22: Diabetes Mellitus</a></li><li><a href="../Ch23_Thyroid_Parathyroid_Adrenal_and_Pituitary_Disorders#terms">Chapter 23: Thyroid, Parathyroid, Adrenal and Pituitary Disorders</a></li><li><a href="../Ch24_Upper_Gastrointestinal_Disorders_and_Nutrition#terms">Chapter 24: Upper Gastrointestinal Disorders and Nutrition</a></li><li><a href="../Ch25_Lower_Gastrointestinal_Disorders#terms">Chapter 25: Lower Gastrointestinal Disorders</a></li><li><a href="../Ch26_Liver_Biliary_and_Pancreatic_Disorders#terms">Chapter 26: Liver, Biliary and Pancreatic Disorders</a></li><li><a href="../Ch27_Acute_Kidney_Injury_and_Chronic_Kidney_Disease#terms">Chapter 27: Acute Kidney Injury and Chronic Kidney Disease</a></li><li><a href="../Ch28_Urinary_Tract_and_Prostate_Disorders#terms">Chapter 28: Urinary Tract and Prostate Disorders</a></li><li><a href="../Ch29_Reproductive_and_Breast_Health_in_Adult_Care#terms">Chapter 29: Reproductive and Breast Health in Adult Care</a></li><li><a href="../Ch30_Neurologic_Assessment_and_Increased_Intracranial_Pressure#terms">Chapter 30: Neurologic Assessment and Increased Intracranial Pressure</a></li><li><a href="../Ch31_Stroke#terms">Chapter 31: Stroke</a></li><li><a href="../Ch32_Traumatic_Brain_and_Spinal_Cord_Injury_and_Chronic_Neurologic_Disorders#terms">Chapter 32: Traumatic Brain and Spinal Cord Injury and Chronic Neurologic Disorders</a></li><li><a href="../Ch33_Musculoskeletal_Trauma_and_Orthopedic_Surgery#terms">Chapter 33: Musculoskeletal Trauma and Orthopedic Surgery</a></li><li><a href="../Ch34_Arthritis_and_Connective_Tissue_Disorders#terms">Chapter 34: Arthritis and Connective Tissue Disorders</a></li><li><a href="../Ch35_Skin_Wounds_and_Burns#terms">Chapter 35: Skin, Wounds and Burns</a></li><li><a href="../Ch36_Eye_and_Ear_Disorders#terms">Chapter 36: Eye and Ear Disorders</a></li></ul>
+</section>
+<p class="meta">Your progress in each game is saved in this browser on this device only. The games are drawn on a canvas, so each one has an accessible alternative listed with it.</p>
 </main>
 <footer class="site-footer">
   <div class="site-footer-inner">
