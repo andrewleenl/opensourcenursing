@@ -378,7 +378,7 @@ SM_BOOK = "Survival Math: A Canadian Open Text"
 
 THEME_EARLY = '<script id="osn-theme-early">\n/* Site-wide theme (optimize_site.py): apply the reader\'s saved Light or Dark choice before the page is drawn. */\ntry{var osnT=localStorage.getItem("osn-theme");if(osnT==="light"||osnT==="dark")document.documentElement.setAttribute("data-theme",osnT);}catch(e){}\n</script>\n'
 
-THEME_LATE = '<script id="osn-theme-sync">\n/* Site-wide theme (optimize_site.py). One Light, Dark or Auto choice for the whole site, kept in localStorage "osn-theme".\n   Chapters keep their own Theme button and storage: this script presses that button until the chapter matches the\n   site choice, then remembers any change the reader makes. Pages without their own theme code use the footer button. */\n(function(){\n  var KEY = "osn-theme", root = document.documentElement, ORDER = ["auto", "light", "dark"];\n  function saved(){ try { var t = localStorage.getItem(KEY); return ORDER.indexOf(t) < 0 ? null : t; } catch(e){ return null; } }\n  function save(t){ try { localStorage.setItem(KEY, t); } catch(e){} }\n  function current(){ var a = root.getAttribute("data-theme"); return a === "light" || a === "dark" ? a : "auto"; }\n  function apply(t){ if(t === "auto") root.removeAttribute("data-theme"); else root.setAttribute("data-theme", t); }\n  /* any later change, from any theme button on the page, becomes the site-wide choice */\n  function watch(){ new MutationObserver(function(){ save(current()); }).observe(root, {attributes: true, attributeFilter: ["data-theme"]}); }\n  var want = saved(), chapter = !!document.getElementById("data");\n  var btn = document.getElementById("themeBtn") || document.getElementById("theme-btn") || document.getElementById("theme");\n  if(chapter && (!btn || btn.hasAttribute("data-osn-theme"))){\n    btn = null;\n    var all = document.querySelectorAll("button");\n    for(var k = 0; k < all.length && !btn; k++){ if(/^Theme\\b/.test(all[k].textContent.trim())) btn = all[k]; }\n  }\n  if(chapter && (btn || document.querySelector("[data-th]"))){\n    /* a chapter: wait until its own code has finished setting up, then use its controls,\n       so its button label and its own storage stay right */\n    var sync = function(){\n      if(want && current() !== want){\n        for(var i = 0; btn && i < 3 && current() !== want; i++) btn.click();\n        var direct = document.querySelector(\'[data-th="\' + want + \'"]\');\n        if(direct && current() !== want) direct.click();\n        if(current() !== want) apply(want);\n      }\n      watch();\n    };\n    if(document.readyState === "complete") setTimeout(sync, 0);\n    else window.addEventListener("load", function(){ setTimeout(sync, 0); });\n  } else {\n    if(want) apply(want);\n    if(btn){\n      var label = function(){ var t = current(); btn.textContent = "Theme: " + t.charAt(0).toUpperCase() + t.slice(1); btn.setAttribute("aria-label", "Colour theme: " + t + ". Select to change."); };\n      label();\n      btn.addEventListener("click", function(){ var t = ORDER[(ORDER.indexOf(current()) + 1) % 3]; apply(t); save(t); label(); });\n    }\n    watch();\n  }\n})();\n</script>\n'
+THEME_LATE = '<script id="osn-theme-sync">\n/* Site-wide theme (optimize_site.py). One Light, Dark or Auto choice for the whole site, kept in localStorage "osn-theme".\n   Chapters keep their own Theme button and storage: this script presses that button until the chapter matches the\n   site choice, then remembers any change the reader makes. Pages without their own theme code use the footer button. */\n(function(){\n  var KEY = "osn-theme", root = document.documentElement, ORDER = ["auto", "light", "dark"];\n  function saved(){ try { var t = localStorage.getItem(KEY); return ORDER.indexOf(t) < 0 ? null : t; } catch(e){ return null; } }\n  function save(t){ try { localStorage.setItem(KEY, t); } catch(e){} }\n  function current(){ var a = root.getAttribute("data-theme"); return a === "light" || a === "dark" ? a : "auto"; }\n  function apply(t){ if(t === "auto") root.removeAttribute("data-theme"); else root.setAttribute("data-theme", t); }\n  /* any later change, from any theme button on the page, becomes the site-wide choice */\n  function watch(){ new MutationObserver(function(){ save(current()); }).observe(root, {attributes: true, attributeFilter: ["data-theme"]}); }\n  var want = saved(), chapter = !!document.getElementById("data");\n  var btn = document.getElementById("themeBtn") || document.getElementById("theme-btn") || document.getElementById("theme");\n  if(chapter && (!btn || btn.hasAttribute("data-osn-theme"))){\n    btn = null;\n    var all = document.querySelectorAll("button");\n    for(var k = 0; k < all.length && !btn; k++){ if(/^Theme\\b/.test(all[k].textContent.trim())) btn = all[k]; }\n  }\n  if(chapter && (btn || document.querySelector("[data-th]"))){\n    /* a chapter: wait until its own code has finished setting up, then use its controls,\n       so its button label and its own storage stay right */\n    var sync = function(){\n      if(want && current() !== want){\n        for(var i = 0; btn && i < 3 && current() !== want; i++) btn.click();\n        var direct = document.querySelector(\'[data-th="\' + want + \'"]\');\n        if(direct && current() !== want) direct.click();\n        if(current() !== want) apply(want);\n      }\n      watch();\n    };\n    if(document.readyState === "complete") setTimeout(sync, 0);\n    else window.addEventListener("load", function(){ setTimeout(sync, 0); });\n  } else {\n    if(want) apply(want);\n    if(btn){\n      var label = function(){ var t = current(); btn.textContent = "Theme: " + t.charAt(0).toUpperCase() + t.slice(1); };\n      label();\n      btn.addEventListener("click", function(){ var t = ORDER[(ORDER.indexOf(current()) + 1) % 3]; apply(t); save(t); label(); });\n    }\n    watch();\n  }\n})();\n</script>\n'
 
 ONE_H1 = """<script id="osn-one-h1">
 /* One main heading for screen readers on every page of a chapter (optimize_site.py). When the page on screen has
@@ -731,6 +731,98 @@ def update_sitemap(dry):
     return note
 
 
+
+# ---------------------------------------------------------------- accessibility fixes (from axe-core checks, December 2026)
+NAMES = '<script id="osn-names">\n/* Spoken names that match the words on screen (WCAG 2.5.3 Label in Name), added by optimize_site.py.\n   Voice control users say what they see ("click Theme"), so a button or link whose hidden name\n   (aria-label) leaves out its visible words cannot be reached that way. Such controls are named by their own\n   words instead, including when a chapter changes a name later (a flipped flash card, a new theme, a score). */\n(function(){\n  "use strict";\n  function words(s){ return String(s || "").toLowerCase().replace(/[^0-9a-z\\u00c0-\\u024f]+/g, " ").trim(); }\n  function shows(c){ var cs = getComputedStyle(c); return cs.display !== "none" && cs.visibility !== "hidden"; }\n  /* the words on screen, joined the way checkers join them */\n  function seen(el){\n    var t = "";\n    (function walk(n){\n      for(var c = n.firstChild; c; c = c.nextSibling){\n        if(c.nodeType === 3) t += c.data;\n        else if(c.nodeType === 1 && shows(c)) walk(c);\n      }\n    })(el);\n    return t.replace(/\\s+/g, " ").trim();\n  }\n  function hasText(n){ return /[0-9A-Za-z\\u00c0-\\u024f]/.test(n.textContent || ""); }\n  /* put a space between pieces of text that sit side by side, so "Term" + "abscess" is read as two words */\n  function spaceOut(el){\n    for(var c = el.firstChild; c; c = c.nextSibling){\n      var nx = c.nextSibling;\n      if(c.nodeType === 1) spaceOut(c);\n      if(!nx || (c.nodeType !== 1 && nx.nodeType !== 1)) continue;\n      if(!(c.textContent || "").trim() || !(nx.textContent || "").trim()) continue;\n      if(/\\s$/.test(c.textContent) || /^\\s/.test(nx.textContent)) continue;\n      el.insertBefore(document.createTextNode(" "), nx);\n    }\n  }\n  function fix(el){\n    var label = el.getAttribute("aria-label");\n    if(label === null) return;\n    var v = seen(el);\n    if(!v || words(label).indexOf(words(v)) >= 0) return;\n    var header = el.closest("header, .osn-header");\n    /* a short logo such as "ON" that repeats a link beside it: hide the copy from assistive technology */\n    if(v.length <= 3 && header){\n      var links = header.querySelectorAll("a[href]");\n      for(var i = 0; i < links.length; i++){\n        if(links[i] !== el && links[i].getAttribute("href") === el.getAttribute("href") && seen(links[i]).length > 3){\n          el.removeAttribute("aria-label"); el.setAttribute("aria-hidden", "true"); el.setAttribute("tabindex", "-1");\n          return;\n        }\n      }\n      el.setAttribute("aria-label", v + ": " + label);\n      return;\n    }\n    /* everything else is named by its own words: hidden words that are shown on screen are read out too */\n    el.removeAttribute("aria-label");\n    var hidden = el.querySelectorAll(\'[aria-hidden="true"]\');\n    for(var j = 0; j < hidden.length; j++){ if(hasText(hidden[j]) && shows(hidden[j])) hidden[j].removeAttribute("aria-hidden"); }\n    spaceOut(el);\n  }\n  /* only controls whose name comes from their words: links, buttons and their look-alikes */\n  var CONTROLS = \'a[href][aria-label], button[aria-label], summary[aria-label], [role="button"][aria-label], [role="link"][aria-label], [role="tab"][aria-label], [role="menuitem"][aria-label], [role="option"][aria-label]\';\n  function scan(root){\n    if(root.nodeType !== 1) return;\n    var list = root.querySelectorAll(CONTROLS);\n    for(var i = 0; i < list.length; i++) fix(list[i]);\n  }\n  var queued = false;\n  function soon(){ if(queued) return; queued = true; setTimeout(function(){ queued = false; scan(document.body); }, 0); }\n  new MutationObserver(soon).observe(document.body, {subtree: true, childList: true, characterData: true, attributes: true, attributeFilter: ["aria-label"]});\n  if(document.readyState === "complete") scan(document.body); else window.addEventListener("load", function(){ scan(document.body); });\n  scan(document.body);\n})();\n</script>\n'
+
+# Colour fixes for single chapters. Keyed by the start of the file name, so they still apply after a chapter is rebuilt
+# (where they are harmless if the chapter no longer needs them).
+A11Y_CSS = {
+    # links and "Core" tags used a grey of 4.25:1 (light) and 4.26:1 (dark); these are 5.4:1 and 5.4:1
+    "Ch28_": (':root{--line-strong:#56657A}html[data-theme="dark"]{--line-strong:#929DAC}'
+              '@media (prefers-color-scheme:dark){html:not([data-theme="light"]){--line-strong:#929DAC}}'),
+    # with Dark picked, the outline "Try again" buttons took the filled buttons' dark text (1.1:1); give them their own colour back
+    "Ch08_": ':root[data-theme="dark"] .btn.ghost:not([aria-pressed="true"]){color:var(--ink)}',
+    "Ch21_": ':root[data-theme="dark"] .btn.secondary:not([aria-pressed="true"]){color:var(--accent)}',
+    # the Clinical Safety box label was 4.31:1 on its tinted box; this is 5.2:1 (light theme only)
+    "Ch36_": (':root[data-theme="light"] .box-clinical-safety > .box-type{color:#A14A08}'
+              '@media (prefers-color-scheme:light){:root:not([data-theme="dark"]) .box-clinical-safety > .box-type{color:#A14A08}}'
+              '@media (prefers-color-scheme:no-preference){:root:not([data-theme="dark"]) .box-clinical-safety > .box-type{color:#A14A08}}'),
+}
+# The small red label above Survival Math titles needs its lighter red in dark mode on every Survival Math page.
+SM_CSS = (':root[data-theme="dark"] main .osn-open p.osn-kicker{color:#F28B82!important}'
+          '@media (prefers-color-scheme:dark){:root:not([data-theme="light"]) main .osn-open p.osn-kicker{color:#F28B82!important}}')
+
+
+def css_rules(css):
+    """Top-level CSS rules as (prelude, body) pairs; comments and whitespace are skipped."""
+    out, i, n = [], 0, len(css)
+    while i < n:
+        if css.startswith("/*", i):
+            j = css.find("*/", i)
+            i = n if j < 0 else j + 2
+            continue
+        if css[i].isspace():
+            i += 1
+            continue
+        b = css.find("{", i)
+        if b < 0:
+            break
+        depth, j = 0, b
+        while j < n:
+            if css[j] == "{":
+                depth += 1
+            elif css[j] == "}":
+                depth -= 1
+                if depth == 0:
+                    break
+            j += 1
+        out.append((css[i:b].strip(), css[b + 1:j]))
+        i = j + 1
+    return out
+
+
+def chapter_auto_dark(text):
+    """Some chapters only turn dark when the reader picks Dark. Make their Auto setting follow a dark device too,
+    by repeating their own dark rules for 'device is dark and the reader has not picked Light'."""
+    skip = ("osn-chapter-auto-dark", "osn-a11y-fixes", "osn-local-fonts", "osn-auto-dark")
+    blocks = []
+    for m in re.finditer(r"<style([^>]*)>(.*?)</style>", text, re.S):
+        sid = re.search(r'id="([^"]+)"', m.group(1))
+        css = m.group(2)
+        if (sid and sid.group(1) in skip) or "prefers-color-scheme" in css or 'data-theme="dark"' not in css:
+            continue
+        blocks.append(css)
+    rules = []
+    for pre, body in css_rules("\n".join(blocks)):
+        if pre.startswith("@") or 'data-theme="dark"' not in pre:
+            continue
+        sels = []
+        for sel in pre.split(","):
+            sel = sel.strip()
+            if 'data-theme="dark"' not in sel:
+                continue
+            sel = sel.replace('html[data-theme="dark"]', 'html:not([data-theme="light"])')
+            sel = sel.replace(':root[data-theme="dark"]', ':root:not([data-theme="light"])')
+            sel = re.sub(r'(?<![\w\])])\[data-theme="dark"\]', ':root:not([data-theme="light"])', sel)
+            sels.append(sel)
+        if sels:
+            rules.append(",".join(sels) + "{" + body.strip() + "}")
+    if not rules:
+        return None
+    return ('<style id="osn-chapter-auto-dark">\n/* Auto follows a dark device (optimize_site.py): this chapter\'s own dark colours, repeated */\n'
+            "@media (prefers-color-scheme:dark){\n" + "\n".join(rules) + "\n}\n</style>\n")
+
+
+def a11y_css(page):
+    name = page.rsplit("/", 1)[-1]
+    parts = [css for key, css in A11Y_CSS.items() if name.startswith(key)]
+    if page.startswith("Survival_Math/"):
+        parts.append(SM_CSS)
+    if not parts:
+        return None
+    return '<style id="osn-a11y-fixes">\n/* Colour contrast fixes found by axe-core (optimize_site.py) */\n' + "\n".join(parts) + "\n</style>\n"
+
 # ---------------------------------------------------------------- run all the extras
 def site_extras(all_pages, dry):
     notes, state = [], {}
@@ -743,6 +835,15 @@ def site_extras(all_pages, dry):
         text = set_block(text, "osn-theme-sync", THEME_LATE, "body-end")
         if kind in ("med", "sm") and chapter_data(text):
             text = set_block(text, "osn-one-h1", ONE_H1, "body-end")
+        if kind in ("med", "sm") or page.startswith("Survival_Math/"):
+            text = set_block(text, "osn-names", NAMES, "body-end")
+            auto = chapter_auto_dark(text)
+            if auto:
+                text = set_block(text, "osn-chapter-auto-dark", auto, "head-end")
+                done.append("Auto theme follows a dark device")
+        fixes = a11y_css(page)
+        if fixes:
+            text = set_block(text, "osn-a11y-fixes", fixes, "head-end")
         text, note = share_image(page, text, dry, state)
         if note:
             done.append(note)

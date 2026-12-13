@@ -663,7 +663,7 @@ main:focus{outline:none}
 <a class="skip-link" href="#main">Skip to content</a>
 <header class="site-header">
   <div class="site-header-inner">
-    <a class="brand-block" href="./" aria-label="OpenSourceNursing.ca home">
+    <a class="brand-block" href="./">
       <div class="brand-crest" aria-hidden="true">ON</div>
       <div class="brand-titles">
         <span class="domain">OpenSourceNursing.ca</span>
@@ -694,28 +694,32 @@ main:focus{outline:none}
 <h2>What is in place</h2>
 <ul>
   <li>Text is set in Atkinson Hyperlegible, a typeface designed by the Braille Institute for readers with low vision.</li>
-  <li>Text colours on the pages checked (see "How this site was tested" below) meet the WCAG minimum contrast ratio of 4.5:1 against their backgrounds, in both the light and dark themes.</li>
-  <li>All of the chapter figures (more than 730 images) have text descriptions (alt text). So do the 15 teaching figures in <em>Survival Math</em>.</li>
-  <li>Every page tells screen readers which language it is in and has a main heading, so the page is announced correctly.</li>
+  <li>Text colours meet the WCAG minimum contrast ratio of 4.5:1 against their backgrounds in both the light and dark themes, whether the reader picks a theme or the page follows the device setting (see "How this site was tested" below).</li>
+  <li>All 456 chapter figures have text descriptions (alt text). So do the 15 teaching figures in <em>Survival Math</em>.</li>
+  <li>Every page tells screen readers which language it is in, and every page of every chapter has one main heading, so the page is announced correctly.</li>
+  <li>The spoken name of each button and link includes the words shown on it, so voice control users can say what they see.</li>
+  <li>The homepage, the chapters and the site pages have a "Skip to content" link for keyboard users.</li>
   <li>Buttons and links are large (at least 44 pixels tall on touch screens) and clearly outlined.</li>
   <li>Pages adapt to phones, tablets and computers, and text can be enlarged with the browser's zoom.</li>
+  <li>A light or dark theme chosen on any page applies across the whole site. Auto follows the device setting.</li>
+  <li>Both textbooks can be searched from the Search page, and each chapter has its own search box.</li>
   <li>Pop-up windows can be closed with the Escape key, and keyboard focus returns to where you were.</li>
   <li>All content is licensed CC BY-NC-SA 4.0, so it can be converted into other accessible formats without asking permission.</li>
 </ul>
 
 <h2>Known limitations</h2>
 <ul>
-  <li><strong>Button names for voice control.</strong> On some chapter pages and in the EHR simulator, a few buttons (for example, the light and dark theme switch) have a spoken name that does not include the words shown on the button. Voice control users may need to use the spoken name or a numbered overlay to select them.</li>
-  <li><strong>Page size.</strong> Chapter pages are large (1 to 6 MB) because figures are built into each page. They can be slow to load on mobile data.</li>
   <li><strong>Lecture slides.</strong> The PowerPoint (.pptx) files have not yet been fully checked for reading order and alt text.</li>
   <li><strong>Textbook PDF.</strong> The downloadable PDF of <em>Medical-Surgical Nursing</em> is not tagged for screen readers. The online chapters are the accessible version. The <em>Survival Math</em> PDF is tagged.</li>
-  <li><strong>Survival Math.</strong> The <em>Survival Math</em> pages were added in December 2026 and have not yet been checked with the automated checker. The lettering inside its teaching figures is part of the image and is small on phones: each figure has a full text description, and on small screens an "Enlarge figure" button.</li>
-  <li><strong>Games.</strong> Critical Cues, Cell Yeah! and Patho Pursuit have not been checked for accessibility. Each runs inside a game canvas, which screen readers generally cannot read.</li>
+  <li><strong>Survival Math figures.</strong> The lettering inside the <em>Survival Math</em> teaching figures is part of the image and is small on phones. Each figure has a full text description, and on small screens an "Enlarge figure" button.</li>
+  <li><strong>Games.</strong> Critical Cues, Cell Yeah! and Patho Pursuit have not been checked for accessibility. Each runs inside a game canvas, which screen readers generally cannot read. The Games page that links to them has been checked.</li>
   <li><strong>EHR simulator.</strong> Some simulator tasks, such as scanning patient and medication QR codes with a device camera, may be difficult for some users. Instructors can contact us about alternatives.</li>
 </ul>
 
 <h2>How this site was tested</h2>
-<p>In November 2026, the homepage, all 36 chapters and the EHR simulator were checked with the axe-core automated accessibility checker against WCAG 2.1 Level A and AA. The limitations above come from those results. In December 2026, after the site changed to its current blue and red colours, the homepage, the opening page of all 36 chapters, the errata page, this statement and the EHR simulator (English and French) were checked again for colour contrast with axe-core 4.14, in both the light and dark themes. No contrast failures were found, so colour contrast has been removed from the known limitations. Automated tools cannot catch every barrier, so feedback from people who use assistive technology is especially welcome.</p>
+<p>In November 2026, the homepage, all 36 chapters and the EHR simulator were checked with the axe-core automated accessibility checker against WCAG 2.1 Level A and AA.</p>
+<p>On December 12, 2026, the whole site was checked again with axe-core 4.14 against WCAG 2.1 Level A and AA: the homepage with its chapter list and lab appendix, the Games, Search and Errata pages, this statement, the page-not-found page, every page of all 36 chapters and of <em>Survival Math</em> (about 830 pages), and the main screens of the EHR simulator in English and French, from the floor directory through a shift and its chart tabs to the debrief. The site pages and chapters were each checked in the light and dark themes, both when the reader picks a theme and when the page follows the device setting; the simulator screens were checked in its light and dark themes. The problems found (button names that did not match their words, three unnamed drop-down menus in the simulator, some text colours, and a chapter where Auto did not follow a dark device) were fixed the same day, and a repeat check found no failures.</p>
+<p>Automated tools cannot catch every barrier, so feedback from people who use assistive technology is especially welcome.</p>
 
 <div class="card">
   <h2 style="margin-top:0;border:0;padding:0">Feedback and alternative formats</h2>
@@ -771,7 +775,7 @@ main:focus{outline:none}
   } else {
     if(want) apply(want);
     if(btn){
-      var label = function(){ var t = current(); btn.textContent = "Theme: " + t.charAt(0).toUpperCase() + t.slice(1); btn.setAttribute("aria-label", "Colour theme: " + t + ". Select to change."); };
+      var label = function(){ var t = current(); btn.textContent = "Theme: " + t.charAt(0).toUpperCase() + t.slice(1); };
       label();
       btn.addEventListener("click", function(){ var t = ORDER[(ORDER.indexOf(current()) + 1) % 3]; apply(t); save(t); label(); });
     }

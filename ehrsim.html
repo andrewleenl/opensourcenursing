@@ -627,7 +627,7 @@ a,button,summary,label,select,input,textarea,[role=button]{touch-action:manipula
 </style>
 
 <header class="appbar"><div class="wrap">
-  <button class="brand" type="button" data-act="census" aria-label="Open Resource General Hospital: go to unit census"><span class="logo lgmark" aria-hidden="true"><svg viewBox="0 0 32 32" width="78%" height="78%" aria-hidden="true"><path d="M9 7h4.5v6.75h5V7H23v18h-4.5v-7h-5v7H9z" fill="currentColor"/></svg></span><span class="brandtxt"><b>Open Resource General</b><small>Nursing simulation EHR</small></span></button>
+  <button class="brand" type="button" data-act="census"><span class="logo lgmark" aria-hidden="true"><svg viewBox="0 0 32 32" width="78%" height="78%" aria-hidden="true"><path d="M9 7h4.5v6.75h5V7H23v18h-4.5v-7h-5v7H9z" fill="currentColor"/></svg></span><span class="brandtxt"><b>Open Resource General</b> <small>Nursing simulation EHR</small></span><span class="sr-only"> – go to unit census</span></button>
   <span class="spacer" style="flex:1"></span>
   <span class="clock" id="clockBox" hidden><span class="lbl">Shift time</span><span class="t" id="clock">--:--</span><span class="paused" id="clockState" hidden>Paused</span></span>
   <span class="who" id="who"></span>
@@ -5237,7 +5237,7 @@ function tFlow(p) {
     <div class="row-s" style="margin-top:10px"><button class="btn ghost sm" type="button" data-act="stim">Rouse / stimulate patient</button></div></div></div>
     <div class="card"><h3>Oxygen</h3><div class="body stack-s">
       <div class="small">Current: <b>${p.o2.device === 'RA' ? 'Room air' : esc(p.o2.device) + ' at ' + p.o2.flow + ' L/min'}</b>${p.o2Order ? ` · Order: ${p.o2Order.min}–${p.o2Order.max} L/min, target ${p.o2Order.target}` : ''}</div>
-      <div class="row-s"><select class="input w-auto" id="o2dev"><option value="RA">Room air</option><option value="NP">Nasal prongs</option><option value="Mask">Simple face mask</option><option value="Venturi">Venturi mask</option><option value="NRB">Non-rebreather mask</option><option value="Trach mask">Tracheostomy mask</option></select>
+      <div class="row-s"><select class="input w-auto" id="o2dev" aria-label="Oxygen device"><option value="RA">Room air</option><option value="NP">Nasal prongs</option><option value="Mask">Simple face mask</option><option value="Venturi">Venturi mask</option><option value="NRB">Non-rebreather mask</option><option value="Trach mask">Tracheostomy mask</option></select>
       <input class="input w-80 mono" id="o2flow" type="number" min="0" max="15" step="0.5" value="${p.o2.flow}" aria-label="Flow L/min"><span class="small">L/min</span>
       <button class="btn sm" type="button" data-act="setO2">Apply</button></div></div></div>
   </div>
@@ -5259,8 +5259,8 @@ function tFlow(p) {
   <div class="grid2c">
     <div class="card"><h3>Intake &amp; output</h3><div class="body stack">
       <div class="iotot"><div><span class="k">This shift in</span><b>${sum(io7, 'in')} mL</b></div><div><span class="k">This shift out</span><b>${sum(io7, 'out')} mL</b></div><div><span class="k">24 h balance</span><b>${sum(io24, 'in') - sum(io24, 'out') > 0 ? '+' : ''}${sum(io24, 'in') - sum(io24, 'out')} mL</b></div></div>
-      <div class="row-s"><select class="input w-auto" id="ioKind"><option value="in">Intake</option><option value="out">Output</option></select>
-        <select class="input w-auto" id="ioCat"><option>PO</option><option>IV</option><option>Tube feed</option><option>Urine</option><option>Emesis</option><option>Stool</option><option>Drain</option></select>
+      <div class="row-s"><select class="input w-auto" id="ioKind" aria-label="Intake or output"><option value="in">Intake</option><option value="out">Output</option></select>
+        <select class="input w-auto" id="ioCat" aria-label="Intake or output type"><option>PO</option><option>IV</option><option>Tube feed</option><option>Urine</option><option>Emesis</option><option>Stool</option><option>Drain</option></select>
         <input class="input w-80 mono" id="ioMl" type="number" min="0" placeholder="mL" aria-label="Volume mL"><button class="btn sm" type="button" data-act="addIO">Add</button></div>
       <table class="simple small"><tbody>${[...p.io].sort((a, b) => b.t - a.t).slice(0, 8).map(i => `<tr><td class="mono">${hm(i.t)}</td><td>${i.kind === 'in' ? 'In' : 'Out'} · ${esc(i.cat)}</td><td class="mono">${i.ml} mL</td><td class="muted">${esc(i.by || 'Prior shift')}</td></tr>`).join('')}</tbody></table>
     </div></div>

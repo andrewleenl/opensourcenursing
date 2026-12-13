@@ -627,7 +627,7 @@ a,button,summary,label,select,input,textarea,[role=button]{touch-action:manipula
 </style>
 
 <header class="appbar"><div class="wrap">
-  <button class="brand" type="button" data-act="census" aria-label="Hôpital général Open Resource : aller à la liste de l’unité"><span class="logo lgmark" aria-hidden="true"><svg viewBox="0 0 32 32" width="78%" height="78%" aria-hidden="true"><path d="M9 7h4.5v6.75h5V7H23v18h-4.5v-7h-5v7H9z" fill="currentColor"/></svg></span><span class="brandtxt"><b>Hôpital général Open Resource</b><small>DSE de simulation en soins infirmiers</small></span></button>
+  <button class="brand" type="button" data-act="census"><span class="logo lgmark" aria-hidden="true"><svg viewBox="0 0 32 32" width="78%" height="78%" aria-hidden="true"><path d="M9 7h4.5v6.75h5V7H23v18h-4.5v-7h-5v7H9z" fill="currentColor"/></svg></span><span class="brandtxt"><b>Hôpital général Open Resource</b> <small>DSE de simulation en soins infirmiers</small></span><span class="sr-only"> – aller à la liste de l’unité</span></button>
   <span class="spacer" style="flex:1"></span>
   <span class="clock" id="clockBox" hidden><span class="lbl">Quart</span><span class="t" id="clock">--:--</span><span class="paused" id="clockState" hidden>En pause</span></span>
   <span class="who" id="who"></span>
@@ -5258,7 +5258,7 @@ function tFlow(p) {
     <div class="row-s" style="margin-top:10px"><button class="btn ghost sm" type="button" data-act="stim">Éveiller / stimuler le patient</button></div></div></div>
     <div class="card"><h3>Oxygène</h3><div class="body stack-s">
       <div class="small">Actuel : <b>${p.o2.device === 'RA' ? 'Air ambiant' : o2fr(p.o2.device) + ' à ' + p.o2.flow + ' L/min'}</b>${p.o2Order ? ` · Ordonnance : ${p.o2Order.min}–${p.o2Order.max} L/min, cible ${p.o2Order.target}` : ''}</div>
-      <div class="row-s"><select class="input w-auto" id="o2dev"><option value="RA">Air ambiant</option><option value="NP">Lunettes nasales</option><option value="Mask">Masque facial simple</option><option value="Venturi">Masque Venturi</option><option value="NRB">Masque sans réinspiration</option><option value="Trach mask">Masque de trachéotomie</option></select>
+      <div class="row-s"><select class="input w-auto" id="o2dev" aria-label="Dispositif d’oxygénothérapie"><option value="RA">Air ambiant</option><option value="NP">Lunettes nasales</option><option value="Mask">Masque facial simple</option><option value="Venturi">Masque Venturi</option><option value="NRB">Masque sans réinspiration</option><option value="Trach mask">Masque de trachéotomie</option></select>
       <input class="input w-80 mono" id="o2flow" type="number" min="0" max="15" step="0.5" value="${p.o2.flow}" aria-label="Débit L/min"><span class="small">L/min</span>
       <button class="btn sm" type="button" data-act="setO2">Appliquer</button></div></div></div>
   </div>
@@ -5280,8 +5280,8 @@ function tFlow(p) {
   <div class="grid2c">
     <div class="card"><h3>Ingesta et excreta</h3><div class="body stack">
       <div class="iotot"><div><span class="k">Ingesta de ce quart</span><b>${sum(io7, 'in')} mL</b></div><div><span class="k">Excreta de ce quart</span><b>${sum(io7, 'out')} mL</b></div><div><span class="k">Bilan de 24 h</span><b>${sum(io24, 'in') - sum(io24, 'out') > 0 ? '+' : ''}${sum(io24, 'in') - sum(io24, 'out')} mL</b></div></div>
-      <div class="row-s"><select class="input w-auto" id="ioKind"><option value="in">Ingesta</option><option value="out">Excreta</option></select>
-        <select class="input w-auto" id="ioCat"><option>PO</option><option>IV</option><option>Alimentation par sonde</option><option>Urine</option><option>Vomissements</option><option>Selles</option><option>Drain</option></select>
+      <div class="row-s"><select class="input w-auto" id="ioKind" aria-label="Ingesta ou excreta"><option value="in">Ingesta</option><option value="out">Excreta</option></select>
+        <select class="input w-auto" id="ioCat" aria-label="Type d’ingesta ou d’excreta"><option>PO</option><option>IV</option><option>Alimentation par sonde</option><option>Urine</option><option>Vomissements</option><option>Selles</option><option>Drain</option></select>
         <input class="input w-80 mono" id="ioMl" type="number" min="0" placeholder="mL" aria-label="Volume en mL"><button class="btn sm" type="button" data-act="addIO">Ajouter</button></div>
       <table class="simple small"><tbody>${[...p.io].sort((a, b) => b.t - a.t).slice(0, 8).map(i => `<tr><td class="mono">${hm(i.t)}</td><td>${i.kind === 'in' ? 'Ingesta' : 'Excreta'} · ${esc(i.cat)}</td><td class="mono">${i.ml} mL</td><td class="muted">${esc(i.by || 'Quart précédent')}</td></tr>`).join('')}</tbody></table>
     </div></div>

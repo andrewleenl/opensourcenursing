@@ -676,7 +676,7 @@ main:focus{outline:none}
 <a class="skip-link" href="#main">Skip to content</a>
 <header class="site-header">
   <div class="site-header-inner">
-    <a class="brand-block" href="../" aria-label="OpenSourceNursing.ca home">
+    <a class="brand-block" href="../">
       <div class="brand-crest" aria-hidden="true">ON</div>
       <div class="brand-titles">
         <span class="domain">OpenSourceNursing.ca</span>
@@ -771,7 +771,7 @@ main:focus{outline:none}
   } else {
     if(want) apply(want);
     if(btn){
-      var label = function(){ var t = current(); btn.textContent = "Theme: " + t.charAt(0).toUpperCase() + t.slice(1); btn.setAttribute("aria-label", "Colour theme: " + t + ". Select to change."); };
+      var label = function(){ var t = current(); btn.textContent = "Theme: " + t.charAt(0).toUpperCase() + t.slice(1); };
       label();
       btn.addEventListener("click", function(){ var t = ORDER[(ORDER.indexOf(current()) + 1) % 3]; apply(t); save(t); label(); });
     }
