@@ -2,6 +2,10 @@
 <html lang="en-CA" data-style="clinical">
 <head>
 <meta charset="utf-8">
+<script id="osn-theme-early">
+/* Site-wide theme (optimize_site.py): apply the reader's saved Light or Dark choice before the page is drawn. */
+try{var osnT=localStorage.getItem("osn-theme");if(osnT==="light"||osnT==="dark")document.documentElement.setAttribute("data-theme",osnT);}catch(e){}
+</script>
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <link rel="manifest" href="manifest.json">
 <meta name="theme-color" content="#1E3A5F">
@@ -612,43 +616,70 @@ table.booktabs caption{text-align:left;font-weight:700;color:var(--primary);padd
 .footer-links{display:flex;flex-wrap:wrap;gap:8px;margin-top:8px}
 </style>
 <style id="osn-auto-dark">
-/* ==== Light and dark: this page follows the reader's device setting, the same way the chapters and Survival Math do.
-   The dark colours are the chapters' dark colours, so moving between pages no longer flips the theme. ==== */
+/* ==== Light and dark. The page follows the reader's device setting unless they pick a theme with the Theme button
+   (in the footer here, or in any chapter): that choice is remembered for the whole site. Dark colours match the chapters. ==== */
 :root{color-scheme:light;--btn-bg:#1E3A5F;--btn-ink:#FFFFFF;--crest:#1E3A5F;--hdr-title:#1E3A5F}
-@media (prefers-color-scheme:dark){:root{color-scheme:dark;
---bg:#0F1722;--surface:#16202C;--surface-alt:#1D2836;--ink:#E6EBF1;--muted:#A9B5C4;--line:#34404F;--line-strong:#8A9BB0;
---primary:#C9D8EA;--primary-soft:#1F2B3A;--accent:#F07B72;--accent-ink:#F28B82;--accent-soft:#3A2321;--live:#76C892;
---btn-bg:#C9D8EA;--btn-ink:#0F1722;--crest:#2C4E7A;--hdr-title:#E6EBF1}}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#0F1722;--surface:#16202C;--surface-alt:#1D2836;--ink:#E6EBF1;--muted:#A9B5C4;--line:#34404F;--line-strong:#8A9BB0;--primary:#C9D8EA;--primary-soft:#1F2B3A;--accent:#F07B72;--accent-ink:#F28B82;--accent-soft:#3A2321;--live:#76C892;--btn-bg:#C9D8EA;--btn-ink:#0F1722;--crest:#2C4E7A;--hdr-title:#E6EBF1;color-scheme:dark}}
+:root[data-theme="dark"]{--bg:#0F1722;--surface:#16202C;--surface-alt:#1D2836;--ink:#E6EBF1;--muted:#A9B5C4;--line:#34404F;--line-strong:#8A9BB0;--primary:#C9D8EA;--primary-soft:#1F2B3A;--accent:#F07B72;--accent-ink:#F28B82;--accent-soft:#3A2321;--live:#76C892;--btn-bg:#C9D8EA;--btn-ink:#0F1722;--crest:#2C4E7A;--hdr-title:#E6EBF1;color-scheme:dark}
 /* Filled buttons take their colours from --btn-bg and --btn-ink, so their text stays readable in both modes */
-.btn,.btn:hover,.btn.accent,.ch-btn.go,.ch-btn.go:hover,.nav-tab[aria-current="page"],.unit-pill[aria-pressed="true"],.close-btn:hover,.trio-n{background:var(--btn-bg);border-color:var(--btn-bg);color:var(--btn-ink)}
+.btn,.btn:hover,.btn.accent,.ch-btn.go,.ch-btn.go:hover,.nav-tab[aria-current="page"],.unit-pill[aria-pressed="true"],.close-btn:hover{background:var(--btn-bg);border-color:var(--btn-bg);color:var(--btn-ink)}
 /* Header: same crest, title and maple-red rule as the chapter header in both modes */
 .brand-crest{background:var(--crest);border-bottom-color:#B3261E}
 .site-header{border-bottom-color:#B3261E}
 .brand-titles .domain{color:var(--hdr-title)}
-.chart-bar{background:var(--hero-bg)}
 .hero .btn.light,.hero .btn.light:hover{color:#1E3A5F}
 .page .kicker,.site-footer a[href*="creativecommons"]{color:var(--accent-ink)!important}
-.unit-row,.unit-tile{text-decoration:none}
-@media (prefers-color-scheme:dark){
-.hl.hl-math,.hl-wrap .hl.hl-math{border-top-color:#F2AE5C}
-.hl-wrap .hl{box-shadow:0 16px 36px rgba(0,0,0,.45)}
-.btn,.ch-btn.go{box-shadow:none}
-}
+:root[data-theme="dark"] .hl.hl-math,:root[data-theme="dark"] .hl-wrap .hl.hl-math{border-top-color:#F2AE5C}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]) .hl.hl-math,:root:not([data-theme="light"]) .hl-wrap .hl.hl-math{border-top-color:#F2AE5C}}
+:root[data-theme="dark"] .hl-wrap .hl{box-shadow:0 16px 36px rgba(0,0,0,.45)}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]) .hl-wrap .hl{box-shadow:0 16px 36px rgba(0,0,0,.45)}}
+:root[data-theme="dark"] .btn,:root[data-theme="dark"] .ch-btn.go{box-shadow:none}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]) .btn,:root:not([data-theme="light"]) .ch-btn.go{box-shadow:none}}
+:root[data-theme="dark"] .hl-shot{border-color:#34404F}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]) .hl-shot{border-color:#34404F}}
+</style>
+<style id="osn-shared">
+/* ==== Shared by the homepage and the site pages: skip link, header menu on phones, theme button, screenshots, topic search ==== */
+.skip-link{position:absolute;left:12px;top:-80px;z-index:300;padding:10px 16px;border-radius:6px;background:var(--btn-bg);color:var(--btn-ink);font-weight:700;text-decoration:none}
+.skip-link:focus{top:12px}
+main:focus{outline:none}
+.site-header a.brand-block{text-decoration:none}
+.footer-links{display:flex;flex-wrap:wrap;gap:8px;margin-top:8px}
+@media (max-width:640px){.main-nav{gap:2px}.nav-tab{padding:8px 10px;font-size:14px}}
+.hl-shot{display:block;width:100%;height:auto;aspect-ratio:16/9;object-fit:cover;object-position:top;border:1px solid var(--line);border-radius:6px;background:var(--surface-alt);margin:0 0 4px}
+.find-band{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.2fr);gap:24px 40px;align-items:end;background:var(--primary-soft);border-radius:var(--radius);padding:26px 28px}
+.find label{display:block;font-size:16px;font-weight:700;color:var(--primary);margin-bottom:6px}
+.find-row{display:flex;gap:8px}
+.find-row input{flex:1 1 auto;min-width:0;min-height:44px;padding:10px 12px;font-size:16px;border:1.5px solid var(--line-strong);border-radius:6px;background:var(--surface);color:var(--ink)}
+.chips-label{display:block;font-size:14px;font-weight:700;color:var(--primary);margin-bottom:8px}
+.topic-chips{display:flex;flex-wrap:wrap;gap:8px;list-style:none;margin:0;padding:0;color:var(--primary)}
+.topic-chip{display:inline-flex;align-items:center;min-height:44px;padding:8px 16px;border-radius:6px;border:1.5px solid currentColor;background:transparent;color:inherit;font-size:15px;font-weight:700;text-decoration:none;transition:background .15s}
+.topic-chip:hover{background:rgba(127,127,127,.18)}
+@media (max-width:960px){.find-band{grid-template-columns:1fr}}
+@media (max-width:640px){.find-band{padding:20px 16px}}
 </style>
 </head>
 <body>
+<a class="skip-link" href="#main">Skip to content</a>
 <header class="site-header">
   <div class="site-header-inner">
-    <a class="brand-block" href="./">
+    <a class="brand-block" href="./" aria-label="OpenSourceNursing.ca home">
       <div class="brand-crest" aria-hidden="true">ON</div>
       <div class="brand-titles">
         <span class="domain">OpenSourceNursing.ca</span>
-        <span class="sub">Canadian Open Educational Resources for Nursing Education &bull; CC BY-NC-SA 4.0</span>
+        <span class="sub">Open educational resources for Canadian nursing</span>
       </div>
     </a>
+    <nav class="main-nav" aria-label="Main">
+      <a class="nav-tab" href="./#medsurg">Med-surg textbook</a>
+      <a class="nav-tab" href="Survival_Math/">Survival Math</a>
+      <a class="nav-tab" href="ehrsim.html">EHR simulator</a>
+      <a class="nav-tab" href="games/">Games</a>
+      <a class="nav-tab" href="search">Search</a>
+    </nav>
   </div>
 </header>
-<main class="page" id="main">
+<main class="page" id="main" tabindex="-1">
 <p class="back"><a class="btn outline sm" href="./">&larr; Back to Home</a></p>
 <p class="kicker">Medical-Surgical Nursing &middot; Survival Math</p>
 <h1>Errata &amp; Corrections</h1>
@@ -686,11 +717,55 @@ table.booktabs caption{text-align:left;font-weight:700;color:var(--primary);padd
   <div class="site-footer-inner">
     <div>
       <strong style="color:var(--primary)">OpenSourceNursing.ca</strong> &mdash; Authored &amp; Maintained by <strong>Andrew Lee, BEd, BN, MN, RN, CCN(C)</strong> &bull; Open Source Nursing.<br>
-      All textbooks, lecture presentations, and clinical tools are licensed under <a href="https://creativecommons.org/licenses/by-nc-sa/4.0/" target="_blank" rel="noopener" style="color:#A1221B">Creative Commons CC BY-NC-SA 4.0</a>.
-      <div class="footer-links"><a class="btn outline sm" href="errata">Errata &amp; Corrections</a><a class="btn outline sm" href="accessibility">Accessibility Statement</a></div>
+      All textbooks, lecture presentations, and clinical tools are licensed under <a href="https://creativecommons.org/licenses/by-nc-sa/4.0/" target="_blank" rel="noopener" style="color:var(--accent-ink)">Creative Commons CC BY-NC-SA 4.0</a>.
+      <div class="footer-links"><a class="btn outline sm" href="errata">Errata &amp; Corrections</a><a class="btn outline sm" href="accessibility">Accessibility Statement</a><button type="button" class="btn outline sm" id="themeBtn" data-osn-theme>Theme: Auto</button></div>
     </div>
     <div>Contact: <a href="mailto:andrew@opensourcenursing.ca" style="color:var(--primary);font-weight:700">andrew@opensourcenursing.ca</a></div>
   </div>
 </footer>
+<script id="osn-theme-sync">
+/* Site-wide theme (optimize_site.py). One Light, Dark or Auto choice for the whole site, kept in localStorage "osn-theme".
+   Chapters keep their own Theme button and storage: this script presses that button until the chapter matches the
+   site choice, then remembers any change the reader makes. Pages without their own theme code use the footer button. */
+(function(){
+  var KEY = "osn-theme", root = document.documentElement, ORDER = ["auto", "light", "dark"];
+  function saved(){ try { var t = localStorage.getItem(KEY); return ORDER.indexOf(t) < 0 ? null : t; } catch(e){ return null; } }
+  function save(t){ try { localStorage.setItem(KEY, t); } catch(e){} }
+  function current(){ var a = root.getAttribute("data-theme"); return a === "light" || a === "dark" ? a : "auto"; }
+  function apply(t){ if(t === "auto") root.removeAttribute("data-theme"); else root.setAttribute("data-theme", t); }
+  /* any later change, from any theme button on the page, becomes the site-wide choice */
+  function watch(){ new MutationObserver(function(){ save(current()); }).observe(root, {attributes: true, attributeFilter: ["data-theme"]}); }
+  var want = saved(), chapter = !!document.getElementById("data");
+  var btn = document.getElementById("themeBtn") || document.getElementById("theme-btn") || document.getElementById("theme");
+  if(chapter && (!btn || btn.hasAttribute("data-osn-theme"))){
+    btn = null;
+    var all = document.querySelectorAll("button");
+    for(var k = 0; k < all.length && !btn; k++){ if(/^Theme\b/.test(all[k].textContent.trim())) btn = all[k]; }
+  }
+  if(chapter && (btn || document.querySelector("[data-th]"))){
+    /* a chapter: wait until its own code has finished setting up, then use its controls,
+       so its button label and its own storage stay right */
+    var sync = function(){
+      if(want && current() !== want){
+        for(var i = 0; btn && i < 3 && current() !== want; i++) btn.click();
+        var direct = document.querySelector('[data-th="' + want + '"]');
+        if(direct && current() !== want) direct.click();
+        if(current() !== want) apply(want);
+      }
+      watch();
+    };
+    if(document.readyState === "complete") setTimeout(sync, 0);
+    else window.addEventListener("load", function(){ setTimeout(sync, 0); });
+  } else {
+    if(want) apply(want);
+    if(btn){
+      var label = function(){ var t = current(); btn.textContent = "Theme: " + t.charAt(0).toUpperCase() + t.slice(1); btn.setAttribute("aria-label", "Colour theme: " + t + ". Select to change."); };
+      label();
+      btn.addEventListener("click", function(){ var t = ORDER[(ORDER.indexOf(current()) + 1) % 3]; apply(t); save(t); label(); });
+    }
+    watch();
+  }
+})();
+</script>
 </body>
 </html>

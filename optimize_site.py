@@ -1,28 +1,35 @@
 #!/usr/bin/env python3
-"""Make the pages on OpenSourceNursing.ca smaller and faster to load.
+"""Keep OpenSourceNursing.ca fast, searchable and consistent.
 
-Run it from your site folder (the one with index.html and the Ch01_... files):
+Run it from your site folder (the one with index.html and the Ch01_... files),
+after any chapter is rebuilt, added or renamed, and before you publish:
 
     python optimize_site.py
 
-What it does to each page (chapters, Survival Math, home, errata, accessibility):
+What it does:
 
-  1. Fonts. The Atkinson Hyperlegible fonts were stored inside every page
-     (about 135 KB each time). They are moved to assets/fonts/ once, and every
-     page points at the same files, so a browser downloads them a single time.
-  2. Pictures. Chapter figures were stored inside the chapter file (about
-     2 MB a chapter). Each one is moved to assets/img/<chapter>/ and the
-     chapter points at the file, so a figure is downloaded only when its page
-     is opened. If a picture's tag has no width and height, they are added,
-     so the text does not jump when the picture arrives.
-  3. Google Fonts. A page that fetches the Atkinson fonts from Google is
-     switched to the site's own copies in assets/fonts/, so the site makes no
-     requests to another company and the fonts are the same on every page.
+  1. Fonts. The Atkinson Hyperlegible fonts stored inside a page are moved to
+     assets/fonts/, so a browser downloads them once for the whole site.
+  2. Pictures. Chapter figures stored inside a chapter are moved to
+     assets/img/<chapter>/, so a figure downloads only when its page opens.
+     Nothing is recompressed: each file is the exact bytes from the page.
+  3. Google Fonts. A page that fetches the fonts from Google is switched to
+     the site's own copies.
+  4. Theme. Every page gets the small script that keeps one Light, Dark or
+     Auto choice for the whole site, whichever Theme button the reader uses.
+  5. Headings. Every chapter page gets the small script that gives screen
+     readers exactly one main heading on each page of the chapter.
+  6. Share images. Each chapter gets its own title-card image for links shared
+     in Teams, email or social media (assets/og/). New or renamed chapters need
+     Pillow for this: python -m pip install pillow
+  7. Structured data. Chapters, both books and the homepage get the
+     book and chapter details that search engines read.
+  8. Search. The search index for the Search page is rebuilt from both books
+     (assets/search/).
+  9. Sitemap. The Games page and last-updated dates are added to sitemap.xml
+     (the dates come from Git; without Git this step is skipped).
 
-Nothing is redrawn or recompressed: every font and picture file is the exact
-bytes that were inside the page. It is safe to run again and again. Run it
-after any chapter is rebuilt or replaced; pages that are already done are
-left alone.
+It is safe to run again and again: pages that are already done are left alone.
 
 Other ways to run it:
 
@@ -35,12 +42,17 @@ Other ways to run it:
                                               a chapter somewhere on its own
 
 The EHR simulators (ehrsim.html, ehrsim-fr.html, loyalist.html) and the games
-are never touched: they are built to be single files.
+are never touched. This script, _tools/ and single_file/ are not published.
 
 To undo everything, restore the pages from Git (GitHub Desktop: discard changes).
 """
 import argparse
 import base64
+import datetime
+import html as htmlmod
+import io
+import json
+import subprocess
 import glob
 import hashlib
 import os
@@ -72,12 +84,12 @@ GOOGLE_FAMILY_RE = re.compile(r'family=([A-Za-z+]+)')
 LOCAL_RULE_RE = re.compile(r'@font-face\{[^{}]*?url\((?:\.\./)*assets/fonts/([A-Za-z0-9._-]+)\)[^{}]*\}')
 LOCAL_FONTS_ID = "osn-local-fonts"
 # A link this script wrote earlier: optional ../ then assets/fonts|img/...
-ASSET_URL_RE = re.compile(r"(?:\.\./)*assets/(?:fonts|img)/[A-Za-z0-9._/-]+\.(?:woff2|woff|ttf|otf|png|jpg|gif|webp)")
+ASSET_URL_RE = re.compile(r"(?:\.\./)*assets/(?:fonts|img|og|search)/[A-Za-z0-9._/-]+\.(?:woff2|woff|ttf|otf|png|jpg|gif|webp|json)")
 
 
 def pages():
     """Every page this script looks after, as paths with forward slashes."""
-    found = sorted(glob.glob("*.html")) + sorted(glob.glob("Survival_Math/*.html"))
+    found = sorted(glob.glob("*.html")) + sorted(glob.glob("Survival_Math/*.html")) + glob.glob("games/index.html")
     out = []
     for f in found:
         f = f.replace("\\", "/")
@@ -333,6 +345,8 @@ def embed(page):
     def sub(m):
         url = m.group(0)
         path = url[len(prefix):] if prefix and url.startswith(prefix) else url
+        if path.startswith((ASSETS + "/og/", ASSETS + "/search/")):
+            return url
         if not os.path.exists(path):
             return url
         with open(path, "rb") as fh:
@@ -349,6 +363,408 @@ def embed(page):
     print("  %s: %d files put back inside  (%d KB)" % (out, n[0], len(text) // 1024))
 
 
+# ======================================================================== site-wide extras
+# Everything below runs after the fonts and pictures step. Each step rewrites only its own marked block,
+# so it is safe to run again after any chapter is rebuilt.
+
+SITE = "https://opensourcenursing.ca"
+LICENCE_URL = "https://creativecommons.org/licenses/by-nc-sa/4.0/"
+OG_DIR = ASSETS + "/og"
+SEARCH_DIR = ASSETS + "/search"
+TOOLS_FONTS = "_tools/fonts"
+OG_VERSION = "og1"
+MED_BOOK = "Medical-Surgical Nursing: A Canadian Open Text"
+SM_BOOK = "Survival Math: A Canadian Open Text"
+
+THEME_EARLY = '<script id="osn-theme-early">\n/* Site-wide theme (optimize_site.py): apply the reader\'s saved Light or Dark choice before the page is drawn. */\ntry{var osnT=localStorage.getItem("osn-theme");if(osnT==="light"||osnT==="dark")document.documentElement.setAttribute("data-theme",osnT);}catch(e){}\n</script>\n'
+
+THEME_LATE = '<script id="osn-theme-sync">\n/* Site-wide theme (optimize_site.py). One Light, Dark or Auto choice for the whole site, kept in localStorage "osn-theme".\n   Chapters keep their own Theme button and storage: this script presses that button until the chapter matches the\n   site choice, then remembers any change the reader makes. Pages without their own theme code use the footer button. */\n(function(){\n  var KEY = "osn-theme", root = document.documentElement, ORDER = ["auto", "light", "dark"];\n  function saved(){ try { var t = localStorage.getItem(KEY); return ORDER.indexOf(t) < 0 ? null : t; } catch(e){ return null; } }\n  function save(t){ try { localStorage.setItem(KEY, t); } catch(e){} }\n  function current(){ var a = root.getAttribute("data-theme"); return a === "light" || a === "dark" ? a : "auto"; }\n  function apply(t){ if(t === "auto") root.removeAttribute("data-theme"); else root.setAttribute("data-theme", t); }\n  /* any later change, from any theme button on the page, becomes the site-wide choice */\n  function watch(){ new MutationObserver(function(){ save(current()); }).observe(root, {attributes: true, attributeFilter: ["data-theme"]}); }\n  var want = saved(), chapter = !!document.getElementById("data");\n  var btn = document.getElementById("themeBtn") || document.getElementById("theme-btn") || document.getElementById("theme");\n  if(chapter && (!btn || btn.hasAttribute("data-osn-theme"))){\n    btn = null;\n    var all = document.querySelectorAll("button");\n    for(var k = 0; k < all.length && !btn; k++){ if(/^Theme\\b/.test(all[k].textContent.trim())) btn = all[k]; }\n  }\n  if(chapter && (btn || document.querySelector("[data-th]"))){\n    /* a chapter: wait until its own code has finished setting up, then use its controls,\n       so its button label and its own storage stay right */\n    var sync = function(){\n      if(want && current() !== want){\n        for(var i = 0; btn && i < 3 && current() !== want; i++) btn.click();\n        var direct = document.querySelector(\'[data-th="\' + want + \'"]\');\n        if(direct && current() !== want) direct.click();\n        if(current() !== want) apply(want);\n      }\n      watch();\n    };\n    if(document.readyState === "complete") setTimeout(sync, 0);\n    else window.addEventListener("load", function(){ setTimeout(sync, 0); });\n  } else {\n    if(want) apply(want);\n    if(btn){\n      var label = function(){ var t = current(); btn.textContent = "Theme: " + t.charAt(0).toUpperCase() + t.slice(1); btn.setAttribute("aria-label", "Colour theme: " + t + ". Select to change."); };\n      label();\n      btn.addEventListener("click", function(){ var t = ORDER[(ORDER.indexOf(current()) + 1) % 3]; apply(t); save(t); label(); });\n    }\n    watch();\n  }\n})();\n</script>\n'
+
+ONE_H1 = """<script id="osn-one-h1">
+/* One main heading for screen readers on every page of a chapter (optimize_site.py). When the page on screen has
+   no main heading of its own, a hidden one with the chapter title is used; when it has one, the hidden one is
+   switched off, so a screen reader never hears two. */
+(function(){
+  var main = document.querySelector("main"); if(!main) return;
+  var D; try { D = JSON.parse(document.getElementById("data").textContent); } catch(e){ return; }
+  var M = D.meta || {}, h = null;
+  for(var n = document.body.firstElementChild; n; n = n.nextElementSibling){ if(n.tagName === "H1" && n !== main){ h = n; break; } }
+  if(!h){
+    h = document.createElement("h1");
+    h.textContent = (M.label || ("Chapter " + M.chapter)) + ": " + M.title;
+    h.style.cssText = "position:absolute!important;width:1px!important;height:1px!important;padding:0!important;margin:-1px!important;overflow:hidden!important;clip:rect(0,0,0,0)!important;white-space:nowrap!important;border:0!important";
+    main.parentNode.insertBefore(h, main);
+  }
+  function shown(e){ return !e.closest("[data-osn-hid]") && e.getClientRects().length > 0; }
+  function sync(){
+    /* a chapter title shown as a main heading outside the page area (for example in the chapter menu) is a label */
+    Array.prototype.forEach.call(document.querySelectorAll("h1"), function(e){ if(e !== h && !main.contains(e) && !e.hasAttribute("role")) e.setAttribute("role", "none"); });
+    var own = Array.prototype.some.call(main.querySelectorAll("h1"), shown);
+    if(h.hidden !== own) h.hidden = own;
+  }
+  new MutationObserver(sync).observe(main, {childList: true, subtree: true});
+  window.addEventListener("hashchange", function(){ setTimeout(sync, 0); });
+  sync();
+})();
+</script>
+"""
+
+
+def chapter_data(text):
+    m = re.search(r'<script id="data" type="application/json">(.*?)</script>', text, re.S)
+    if not m:
+        return None
+    try:
+        return json.loads(m.group(1))
+    except ValueError:
+        return None
+
+
+def kind_of(page):
+    name = page.rsplit("/", 1)[-1]
+    if re.match(r"Ch\d\d_", name):
+        return "med"
+    if page.startswith("Survival_Math/SM"):
+        return "sm"
+    return "other"
+
+
+def set_block(text, tag_id, block, where):
+    """Put a <script>/<style> block with this id in the page, replacing an older copy if there is one."""
+    pat = re.compile(r'<(script|style) id="%s"[^>]*>.*?</\1>\r?\n?' % re.escape(tag_id), re.S)
+    m = pat.search(text)
+    if m:
+        return text[:m.start()] + block + text[m.end():]
+    if where == "head-start":
+        i = text.index(">", text.index("<meta charset")) + 1
+        return text[:i] + "\n" + block.rstrip("\n") + text[i:]
+    i = text.index("</head>") if where == "head-end" else text.rindex("</body>")
+    return text[:i] + block + text[i:]
+
+
+INLINE_TAGS = r"(?:a|abbr|b|cite|code|dfn|em|i|kbd|mark|q|s|small|span|strong|sub|sup|u|var|wbr)"
+
+
+def plain(html_text):
+    t = re.sub(r"<(script|style)\b.*?</\1>", " ", html_text or "", flags=re.S | re.I)
+    t = re.sub(r"</?%s\b[^>]*>" % INLINE_TAGS, "", t, flags=re.I)   # K<sup>+</sup> stays K+, not K +
+    t = re.sub(r"<[^>]+>", " ", t)
+    return re.sub(r"\s+", " ", htmlmod.unescape(t)).strip()
+
+
+def meta_content(text, attr, name):
+    m = re.search(r'<meta %s="%s" content="([^"]*)"' % (attr, re.escape(name)), text)
+    return htmlmod.unescape(m.group(1)) if m else ""
+
+
+def canonical(text, page):
+    m = re.search(r'<link rel="canonical" href="([^"]+)"', text)
+    if m:
+        return m.group(1)
+    p = page[:-len("index.html")] if page.endswith("index.html") else page[:-5]
+    return SITE + "/" + p
+
+
+def author_obj(author):
+    name, _, suffix = (author or "Andrew Lee, BEd, BN, MN, RN, CCN(C)").partition(",")
+    o = {"@type": "Person", "name": name.strip()}
+    if suffix.strip():
+        o["honorificSuffix"] = suffix.strip()
+    return o
+
+
+# ---------------------------------------------------------------- structured data (JSON-LD)
+def jsonld_for(page, text):
+    kind = kind_of(page)
+    org = {"@type": "Organization", "name": "Open Source Nursing", "url": SITE + "/"}
+    if kind in ("med", "sm"):
+        D = chapter_data(text)
+        if not D:
+            return None
+        M = D.get("meta", {})
+        label = M.get("label") or ("Chapter %s" % M.get("chapter", ""))
+        book_name = M.get("book") or (MED_BOOK if kind == "med" else SM_BOOK)
+        book_url = SITE + ("/#medsurg" if kind == "med" else "/Survival_Math/")
+        obj = {
+            "@context": "https://schema.org",
+            "@type": ["Chapter", "LearningResource"],
+            "name": "%s: %s" % (label, M.get("title", "")),
+            "url": canonical(text, page),
+            "description": meta_content(text, "name", "description"),
+            "inLanguage": "en-CA",
+            "isAccessibleForFree": True,
+            "license": LICENCE_URL,
+            "learningResourceType": "Textbook chapter",
+            "educationalLevel": "Practical nursing and registered nursing students",
+            "author": author_obj(M.get("author")),
+            "publisher": org,
+            "isPartOf": {"@type": "Book", "name": book_name, "url": book_url, "bookEdition": "First Edition",
+                         "inLanguage": "en-CA", "license": LICENCE_URL},
+        }
+        if str(M.get("chapter", "")).isdigit():
+            obj["position"] = int(M["chapter"])
+        img = meta_content(text, "property", "og:image")
+        if img:
+            obj["image"] = img
+        return obj
+    if page == "index.html":
+        return {"@context": "https://schema.org", "@graph": [
+            {"@type": "WebSite", "name": "OpenSourceNursing.ca", "url": SITE + "/", "inLanguage": "en-CA",
+             "publisher": org,
+             "potentialAction": {"@type": "SearchAction", "target": SITE + "/search?q={search_term_string}",
+                                 "query-input": "required name=search_term_string"}},
+            {"@type": "Book", "name": MED_BOOK, "url": SITE + "/#medsurg", "bookEdition": "First Edition",
+             "inLanguage": "en-CA", "isAccessibleForFree": True, "license": LICENCE_URL,
+             "author": author_obj(None), "publisher": org,
+             "description": "A free adult medical-surgical nursing textbook written for Canadian practice, with a PowerPoint lecture deck and review questions for every chapter."},
+            {"@type": "Book", "name": SM_BOOK, "url": SITE + "/Survival_Math/", "bookEdition": "First Edition",
+             "inLanguage": "en-CA", "isAccessibleForFree": True, "license": LICENCE_URL,
+             "author": author_obj(None), "publisher": org,
+             "description": "Medication math for nursing students, one calculator formula at a time."},
+        ]}
+    if page == "Survival_Math/index.html":
+        return {"@context": "https://schema.org", "@type": ["Book", "LearningResource"], "name": SM_BOOK,
+                "url": SITE + "/Survival_Math/", "bookEdition": "First Edition", "inLanguage": "en-CA",
+                "isAccessibleForFree": True, "license": LICENCE_URL, "author": author_obj(None), "publisher": org,
+                "description": meta_content(text, "name", "description"),
+                "educationalLevel": "Practical nursing and registered nursing students"}
+    return None
+
+
+# ---------------------------------------------------------------- share images for each chapter
+def og_fonts():
+    b = os.path.join(TOOLS_FONTS, "AtkinsonHyperlegibleNext-Bold-latin.ttf")
+    r = os.path.join(TOOLS_FONTS, "AtkinsonHyperlegibleNext-Regular-latin.ttf")
+    return (b, r) if os.path.exists(b) and os.path.exists(r) else None
+
+
+def draw_og(kicker, label, title, footer, fonts):
+    from PIL import Image, ImageDraw, ImageFont
+    W, H = 1200, 630
+    bg, red, white, sub = "#1E3A5F", "#B3261E", "#FFFFFF", "#D3DCE8"
+    bold, reg = fonts
+    im = Image.new("RGB", (W, H), bg)
+    d = ImageDraw.Draw(im)
+    d.rectangle((0, H - 14, W, H), fill=red)
+    x0, y0 = 72, 64
+    d.rounded_rectangle((x0, y0, x0 + 64, y0 + 64), radius=10, fill=white)
+    d.rectangle((x0, y0 + 58, x0 + 64, y0 + 64), fill=red)
+    f = ImageFont.truetype(bold, 30)
+    d.text((x0 + 32 - d.textlength("ON", font=f) / 2, y0 + 13), "ON", font=f, fill=bg)
+    d.text((x0 + 84, y0 + 14), "OpenSourceNursing.ca", font=ImageFont.truetype(bold, 32), fill=white)
+    d.text((72, 196), kicker.upper(), font=ImageFont.truetype(bold, 24), fill="#F28B82")
+    y = 240
+    if label:
+        d.text((72, y), label, font=ImageFont.truetype(bold, 40), fill=sub)
+        y += 58
+    size = 66
+    while True:
+        ft = ImageFont.truetype(bold, size)
+        lines, cur = [], ""
+        for word in title.split():
+            t = (cur + " " + word).strip()
+            if d.textlength(t, font=ft) <= W - 144:
+                cur = t
+            else:
+                lines.append(cur)
+                cur = word
+        lines.append(cur)
+        lh = int(size * 1.16)
+        if (len(lines) <= 3 and y + lh * len(lines) <= H - 140) or size <= 30:
+            break
+        size -= 4
+    for ln in lines:
+        d.text((72, y), ln, font=ft, fill=white)
+        y += lh
+    d.rounded_rectangle((72, y + 14, 168, y + 22), radius=4, fill="#E5534A")
+    d.text((72, H - 84), footer, font=ImageFont.truetype(reg, 26), fill=sub)
+    buf = io.BytesIO()
+    im.save(buf, "PNG")
+    return buf.getvalue()
+
+
+def share_image(page, text, dry, state):
+    """Give a chapter its own share image (title card). Returns a note or None."""
+    kind = kind_of(page)
+    D = chapter_data(text) if kind in ("med", "sm") else None
+    if not D:
+        return text, None
+    M = D.get("meta", {})
+    label = M.get("label") or ("Chapter %s" % M.get("chapter", ""))
+    kicker = M.get("book") or (MED_BOOK if kind == "med" else SM_BOOK)
+    title = M.get("title", "")
+    key = "|".join([OG_VERSION, kicker, label, title])
+    name = "%s-%s.png" % (page_slug(page), hashlib.sha1(key.encode("utf-8")).hexdigest()[:8])
+    path = OG_DIR + "/" + name
+    if not os.path.exists(path):
+        if state.get("no_pil"):
+            return text, None
+        fonts = og_fonts()
+        try:
+            data = draw_og(kicker, label, title, "Free open textbook chapter · CC BY-NC-SA 4.0", fonts) if fonts else None
+        except ImportError:
+            data = None
+        if not data:
+            state["no_pil"] = True
+            return text, None
+        if not dry:
+            os.makedirs(OG_DIR, exist_ok=True)
+            with open(path, "wb") as fh:
+                fh.write(data)
+    url = SITE + "/" + path
+    alt = htmlmod.escape("%s: %s, from %s. OpenSourceNursing.ca" % (label, title, kicker), quote=True)
+    new = text
+    for attr, nm, val in [("property", "og:image", url), ("name", "twitter:image", url), ("property", "og:image:alt", alt)]:
+        new = re.sub(r'(<meta %s="%s" content=")[^"]*(")' % (attr, re.escape(nm)), lambda m: m.group(1) + val + m.group(2), new, count=1)
+    return new, ("share image" if new != text else None)
+
+
+# ---------------------------------------------------------------- search index
+def search_entries():
+    out = []
+    for page in sorted(glob.glob("Ch[0-9][0-9]_*.html")) + sorted(glob.glob("Survival_Math/S*.html")):
+        page = page.replace("\\", "/")
+        if any(p in page for p in SKIP_PARTS):
+            continue
+        with open(page, encoding="utf-8") as fh:
+            text = fh.read()
+        url = page[:-5]
+        kind = kind_of(page)
+        book = "m" if kind == "med" else "s"
+        D = chapter_data(text)
+        if not D:
+            m = re.search(r"<main\b[^>]*>(.*?)</main>", text, re.S)
+            title = re.search(r"<title>(.*?)</title>", text, re.S)
+            if m and title:
+                head = htmlmod.unescape(title.group(1)).split(" · ")[0].strip()
+                out.append({"b": book, "f": url, "c": "Survival Math", "t": "Back of the book", "p": "", "h": head,
+                            "x": plain(m.group(1))})
+            continue
+        M = D.get("meta", {})
+        c = ("Ch. %s" % M.get("chapter")) if kind == "med" else ("Survival Math " + (M.get("label") or "Ch. %s" % M.get("chapter")).replace("Chapter", "Ch."))
+        for p in D.get("pages", []):
+            k = p.get("kind")
+            if k == "text":
+                x = plain(p.get("html"))
+            elif k == "case":
+                x = plain((p.get("case") or "") + " " + (p.get("html") or ""))
+            elif k == "terms":
+                x = " ".join("%s: %s" % (t.get("t", ""), t.get("d", "")) for t in D.get("terms", []))
+            else:
+                continue
+            if len(x) < 20:
+                continue
+            out.append({"b": book, "f": url, "c": c, "t": M.get("title", ""), "p": p.get("id", ""),
+                        "h": plain(p.get("title", "")), "x": x})
+    return out
+
+
+def build_search(dry):
+    if not os.path.exists("search.html"):
+        return None
+    entries = search_entries()
+    data = json.dumps({"v": 1, "pages": entries}, ensure_ascii=False, separators=(",", ":")).encode("utf-8")
+    name = "search-%s.json" % hashlib.sha1(data).hexdigest()[:10]
+    path = SEARCH_DIR + "/" + name
+    with open("search.html", encoding="utf-8", newline="") as fh:
+        text = fh.read()
+    new = re.sub(r'data-index="[^"]*"', 'data-index="%s"' % path, text, count=1)
+    if dry:
+        return "search index: %d pages (%d KB)%s" % (len(entries), len(data) // 1024, "" if new == text else ", would update")
+    if not os.path.exists(path):
+        os.makedirs(SEARCH_DIR, exist_ok=True)
+        with open(path, "wb") as fh:
+            fh.write(data)
+    if new != text:
+        with open("search.html", "w", encoding="utf-8", newline="") as fh:
+            fh.write(new)
+        return "search index rebuilt: %d pages (%d KB before compression)" % (len(entries), len(data) // 1024)
+    return None
+
+
+# ---------------------------------------------------------------- sitemap
+def git_date(path):
+    """The day the file was last committed, today if it has changes not yet committed, or None without Git."""
+    try:
+        dirty = subprocess.run(["git", "status", "--porcelain", "--", path], capture_output=True, text=True, timeout=20)
+        if dirty.returncode != 0:
+            return None
+        if dirty.stdout.strip():
+            return datetime.date.today().isoformat()
+        log = subprocess.run(["git", "log", "-1", "--format=%cs", "--", path], capture_output=True, text=True, timeout=20)
+        return log.stdout.strip() or datetime.date.today().isoformat()
+    except (OSError, subprocess.SubprocessError):
+        return None
+
+
+def loc_file(loc):
+    p = loc.replace(SITE, "").lstrip("/")
+    if p == "" or p.endswith("/"):
+        return p + "index.html"
+    return p if p.endswith(".html") else p + ".html"
+
+
+def update_sitemap(dry):
+    if not os.path.exists("sitemap.xml"):
+        return None
+    with open("sitemap.xml", encoding="utf-8", newline="") as fh:
+        text = fh.read()
+    new = text
+    if os.path.exists("games/index.html") and "<loc>%s/games/</loc>" % SITE not in new:
+        new = new.replace("  <url><loc>%s/games/critical-cues/</loc>" % SITE,
+                          "  <url><loc>%s/games/</loc></url>\n  <url><loc>%s/games/critical-cues/</loc>" % (SITE, SITE), 1)
+    if git_date("sitemap.xml") is None:
+        note = "sitemap: Git not found, so last-updated dates were not added"
+    else:
+        def fix(m):
+            loc = m.group(1)
+            f = loc_file(loc)
+            day = git_date(f) if os.path.exists(f) else None
+            return "<url><loc>%s</loc>%s</url>" % (loc, "<lastmod>%s</lastmod>" % day if day else "")
+        new = re.sub(r"<url><loc>([^<]+)</loc>(?:<lastmod>[^<]*</lastmod>)?</url>", fix, new)
+        note = None
+    if new != text:
+        if not dry:
+            with open("sitemap.xml", "w", encoding="utf-8", newline="") as fh:
+                fh.write(new)
+        return "sitemap updated"
+    return note
+
+
+# ---------------------------------------------------------------- run all the extras
+def site_extras(all_pages, dry):
+    notes, state = [], {}
+    for page in all_pages:
+        with open(page, encoding="utf-8", newline="") as fh:
+            old = fh.read()
+        text, done = old, []
+        kind = kind_of(page)
+        text = set_block(text, "osn-theme-early", THEME_EARLY, "head-start")
+        text = set_block(text, "osn-theme-sync", THEME_LATE, "body-end")
+        if kind in ("med", "sm") and chapter_data(text):
+            text = set_block(text, "osn-one-h1", ONE_H1, "body-end")
+        text, note = share_image(page, text, dry, state)
+        if note:
+            done.append(note)
+        ld = jsonld_for(page, text)
+        if ld:
+            block = '<script id="osn-jsonld" type="application/ld+json">\n%s\n</script>\n' % json.dumps(ld, ensure_ascii=False, indent=1).replace("</", "<\\/")
+            text = set_block(text, "osn-jsonld", block, "head-end")
+        if text != old:
+            if not dry:
+                with open(page, "w", encoding="utf-8", newline="") as fh:
+                    fh.write(text)
+            notes.append("%s: %s" % (page, ", ".join(done + ["site scripts and structured data"])))
+            state["pages"] = state.get("pages", 0) + 1
+    if state.get("no_pil"):
+        notes.append("share images: install Pillow (python -m pip install pillow) to draw images for new or renamed chapters")
+    for step in (build_search, update_sitemap):
+        n = step(dry)
+        if n:
+            notes.append(n)
+    return notes, state.get("pages", 0)
+
+
 def main():
     ap = argparse.ArgumentParser(description="Move fonts and pictures out of the site's pages into shared files.")
     ap.add_argument("--dry-run", action="store_true", help="show what would change, change nothing")
@@ -356,6 +772,10 @@ def main():
     ap.add_argument("--prune", action="store_true", help="delete files in assets/ that no page uses")
     ap.add_argument("--embed", nargs="+", metavar="PAGE", help="write one-file copies of these pages to single_file/")
     args = ap.parse_args()
+    try:
+        sys.stdout.reconfigure(errors="replace")   # Windows consoles that cannot show a character print ? instead of stopping
+    except AttributeError:
+        pass
 
     if not os.path.exists("index.html") or not glob.glob("Ch[0-9][0-9]_*.html"):
         sys.exit("Run this from your site folder (the one with index.html and the Ch01_... files).")
@@ -384,6 +804,11 @@ def main():
         if note:
             changed += 1
             print("  " + note)
+
+    extra_notes, extra_pages = site_extras(all_pages, args.dry_run)
+    for note in extra_notes:
+        print("  " + note)
+    changed = max(changed, extra_pages)
 
     print("\n%s %d of %d pages %s. %d fonts and %d pictures moved into %d files (%.1f MB)." % (
         "Dry run:" if args.dry_run else "Done.", changed, len(all_pages),

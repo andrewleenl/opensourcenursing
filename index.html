@@ -3,6 +3,10 @@
 <html lang="en-CA" data-style="clinical">
 <head>
 <meta charset="utf-8">
+<script id="osn-theme-early">
+/* Site-wide theme (optimize_site.py): apply the reader's saved Light or Dark choice before the page is drawn. */
+try{var osnT=localStorage.getItem("osn-theme");if(osnT==="light"||osnT==="dark")document.documentElement.setAttribute("data-theme",osnT);}catch(e){}
+</script>
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <link rel="manifest" href="manifest.json">
 <meta name="theme-color" content="#1E3A5F">
@@ -228,56 +232,8 @@ body {
   max-width: 54ch;
   margin: 0 0 28px;
 }
-.hero-actions { display: flex; flex-wrap: wrap; gap: 12px; }
-.hero .btn.light { background: #FFFFFF; border-color: #FFFFFF; color: var(--primary); }
-.hero .btn.light:hover { background: #E3EAF3; border-color: #E3EAF3; color: var(--primary); filter: none; }
-.hero .btn.ghost { background: transparent; border-color: #8FA3BD; color: #FFFFFF; box-shadow: none; }
-.hero .btn.ghost:hover { background: rgba(255, 255, 255, 0.12); color: #FFFFFF; filter: none; }
-.hero-byline {
-  margin: 36px 0 0;
-  padding-top: 18px;
-  border-top: 1px solid rgba(255, 255, 255, 0.18);
-  font-size: 14.5px;
-  color: var(--hero-sub);
-  max-width: 54ch;
-}
-.hero-byline strong { color: #FFFFFF; }
 
 /* Table of contents card in the hero */
-.contents {
-  background: var(--surface);
-  color: var(--ink);
-  border-radius: var(--radius);
-  border-top: 5px solid var(--accent);
-  padding: 22px 20px 10px;
-  box-shadow: 0 20px 44px rgba(6, 16, 30, 0.35);
-}
-.contents h2 { font-size: 19px; line-height: 1.25; margin: 0 0 4px; color: var(--primary); }
-.contents > p { margin: 0 0 12px; font-size: 14px; color: var(--muted); }
-.contents ol { list-style: none; margin: 0; padding: 0; }
-.unit-row {
-  display: grid;
-  grid-template-columns: 2.8em minmax(0, 1fr) auto;
-  gap: 10px;
-  align-items: baseline;
-  width: 100%;
-  min-height: 44px;
-  padding: 10px 6px;
-  background: none;
-  border: 0;
-  border-top: 1px solid var(--line);
-  border-radius: 0;
-  color: var(--ink);
-  font-size: 14.5px;
-  font-weight: 600;
-  line-height: 1.35;
-  text-align: left;
-  cursor: pointer;
-  transition: background 0.12s ease;
-}
-.unit-row:hover { background: var(--primary-soft); }
-.unit-num { color: var(--accent-ink); font-weight: 700; }
-.unit-ch { color: var(--muted); font-size: 13px; font-weight: 400; white-space: nowrap; }
 
 /* ---------- Home sections ---------- */
 .home-section { margin: 0 0 60px; }
@@ -291,47 +247,7 @@ body {
 }
 .section-head p { margin: 6px 0 0; color: var(--muted); max-width: 64ch; }
 
-.published { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 24px; }
-.resource {
-  background: var(--surface);
-  border: 1px solid var(--line);
-  border-radius: var(--radius);
-  padding: 28px;
-  display: flex;
-  flex-direction: column;
-  gap: 18px;
-}
-.resource h3 { font-size: 23px; line-height: 1.25; margin: 0; color: var(--primary); }
-.resource .desc { margin: 0; font-size: 15.5px; max-width: 62ch; }
-.resource-actions { margin-top: auto; display: flex; flex-wrap: wrap; gap: 10px; }
-
-.status { display: inline-flex; align-items: center; gap: 8px; font-size: 14px; font-weight: 700; color: var(--live); }
-.status::before { content: ""; width: 9px; height: 9px; border-radius: 50%; background: currentColor; }
-.status.planned { color: var(--muted); }
-
-.facts {
-  display: grid;
-  grid-template-columns: repeat(4, minmax(0, 1fr));
-  margin: 0;
-  border-top: 1px solid var(--line);
-  border-bottom: 1px solid var(--line);
-}
-.facts > div { display: flex; flex-direction: column-reverse; padding: 12px 10px 12px 0; }
-.facts dt { font-size: 13px; color: var(--muted); line-height: 1.3; }
-.facts dd { margin: 0; font-size: 26px; font-weight: 700; color: var(--primary); line-height: 1.2; }
-
 /* Sample chart banner (what a student sees in the simulator) */
-.chart { margin: 0; }
-.chart-frame { border: 1.5px solid var(--line-strong); border-radius: 8px; overflow: hidden; font-size: 13.5px; }
-.chart-bar { display: flex; align-items: center; flex-wrap: wrap; gap: 6px 10px; padding: 9px 12px; background: var(--primary); color: #FFFFFF; }
-.chart-h { width: 24px; height: 24px; border-radius: 4px; background: var(--accent); display: grid; place-items: center; font-weight: 700; font-size: 14px; }
-.chart-bar strong { font-size: 14.5px; }
-.chart-bar .mrn { margin-left: auto; color: var(--hero-sub); font-family: var(--osn-mono); font-size: 13px; }
-.chart-body { display: grid; gap: 6px; padding: 10px 12px; background: var(--surface); }
-.chart-allergy { color: var(--accent-ink); font-weight: 700; }
-.chart-labs { font-family: var(--osn-mono); font-size: 13px; }
-.chart-labs .low { color: var(--accent-ink); font-weight: 700; }
-.chart figcaption { margin-top: 6px; font-size: 13px; color: var(--muted); }
 
 /* In development list */
 .planned-list { list-style: none; margin: 0; padding: 0; border-top: 2px solid var(--primary); }
@@ -368,9 +284,7 @@ body {
   max-width: 34ch;
 }
 .open-note .licence { margin: 0; font-size: 15.5px; max-width: 60ch; }
-.find label { display: block; font-size: 14px; font-weight: 700; color: var(--primary); margin-bottom: 6px; }
-.find-row { display: flex; gap: 8px; }
-.find-row input { flex: 1 1 auto; min-width: 0; min-height: 44px; padding: 10px 12px; font-size: 15px; border: 1.5px solid var(--line-strong); border-radius: 6px; background: var(--bg); color: var(--ink); }
+
 .licence a { color: var(--accent-ink); }
 .instructors { background: var(--primary-soft); border-radius: 8px; padding: 22px; }
 .instructors h3 { margin: 0 0 6px; font-size: 19px; color: var(--primary); }
@@ -529,16 +443,16 @@ table.booktabs tbody tr:hover { background: var(--surface-alt); }
 /* ---------- Smaller screens ---------- */
 @media (max-width: 960px) {
   .hero { grid-template-columns: 1fr; gap: 36px; padding: 40px 0 44px; }
-  .published, .open-note { grid-template-columns: 1fr; }
+  .open-note { grid-template-columns: 1fr; }
 }
 @media (max-width: 640px) {
   .brand-titles .sub { display: none; }
   .site-header-inner { padding: 8px 16px; }
   .container { padding-left: 16px; padding-right: 16px; }
-  .facts { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  
   .planned-item { grid-template-columns: 1fr; }
-  .resource, .open-note { padding: 22px 18px; }
-  .chart-bar .mrn { margin-left: 0; }
+  .open-note { padding: 22px 18px; }
+  
 }
 </style>
 <style id="osn-ehr-style">
@@ -607,32 +521,9 @@ a,button,summary,[role=button]{font-family:"OSN Chevron",var(--osn-font,"Atkinso
 <style id="osn-home-version">
 /* ==== Homepage version 8: Pathways ==== */
 /* ==== Shared components for the homepage versions ==== */
-.unit-grid{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px}
-.unit-grid li.appx-li{grid-column:1/-1}
-.unit-tile{display:flex;flex-direction:column;gap:6px;width:100%;height:100%;min-height:44px;padding:18px 18px 16px;text-align:left;background:var(--surface);color:var(--ink);border:1px solid var(--line);border-top:4px solid var(--primary);border-radius:var(--radius);cursor:pointer;transition:border-color .15s,background .15s}
-.unit-tile:hover{border-color:var(--primary);background:var(--primary-soft)}
-.unit-tile-num{font-size:13px;font-weight:700;color:var(--accent-ink)}
-.unit-tile-title{font-size:17px;font-weight:700;line-height:1.3;color:var(--primary)}
-.unit-tile-ch{font-size:13.5px;color:var(--muted);margin-top:auto}
-.unit-tile.appx{border-top-color:var(--accent);flex-direction:row;flex-wrap:wrap;align-items:baseline;gap:6px 14px}
-.unit-tile.appx .unit-tile-ch{margin-top:0}
-.topic-chips{display:flex;flex-wrap:wrap;gap:8px;list-style:none;margin:0;padding:0}
-.topic-chip{display:inline-flex;align-items:center;min-height:44px;padding:8px 16px;border-radius:6px;border:1.5px solid currentColor;background:transparent;color:inherit;font-size:15px;font-weight:700;cursor:pointer;transition:background .15s}
-.topic-chip:hover{background:rgba(127,127,127,.18)}
-.unit-rows{list-style:none;margin:0;padding:0}
+
 /* Three highlights: textbook, simulator, game */
-.published{grid-template-columns:repeat(3,minmax(0,1fr));gap:20px}
-.published .resource{padding:24px}
-.published .resource h3{font-size:21px}
-.published .facts{grid-template-columns:repeat(2,minmax(0,1fr))}
-.facts.three{grid-template-columns:repeat(3,minmax(0,1fr))!important}
-.published .resource-actions .btn:not(.sm){width:100%}
-.hero-actions .btn{white-space:nowrap}
-.trio{background:var(--primary-soft);border-radius:8px;padding:14px 16px}
-.trio-label{display:block;margin-bottom:8px;font-size:13px;font-weight:700;color:var(--primary)}
-.trio ol{list-style:none;margin:0;padding:0;display:grid;gap:8px}
-.trio li{display:flex;align-items:center;gap:10px;font-size:14.5px;font-weight:600;color:var(--ink)}
-.trio-n{flex:none;display:grid;place-items:center;width:26px;height:26px;border-radius:50%;background:var(--primary);color:#fff;font-size:13px;font-weight:700}
+
 .hl-row{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:18px}
 .hl{display:flex;flex-direction:column;gap:10px;padding:24px 22px 22px;background:var(--surface);color:var(--ink);border:1px solid var(--line);border-top:6px solid var(--primary);border-radius:var(--radius)}
 .hl.hl-sim{border-top-color:var(--accent)}
@@ -641,10 +532,7 @@ a,button,summary,[role=button]{font-family:"OSN Chevron",var(--osn-font,"Atkinso
 .hl h3{margin:0;font-size:21px;line-height:1.25;color:var(--primary)}
 .hl p{margin:0;font-size:15px;flex:1}
 .hl-actions{display:flex;flex-wrap:wrap;gap:8px;margin-top:6px}
-@media (max-width:960px){.published,.hl-row{grid-template-columns:1fr}.published .facts{grid-template-columns:repeat(4,minmax(0,1fr))}}
-@media (max-width:640px){.published .facts{grid-template-columns:repeat(2,minmax(0,1fr))}}
-@media (max-width:960px){.unit-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
-@media (max-width:640px){.unit-grid{grid-template-columns:1fr}}
+@media (max-width:960px){.hl-row {grid-template-columns:1fr}}
 
 .hero{grid-template-columns:1fr;gap:0;padding:46px 0 120px;margin-bottom:0}
 .hero h1{max-width:26ch}
@@ -655,51 +543,117 @@ a,button,summary,[role=button]{font-family:"OSN Chevron",var(--osn-font,"Atkinso
 .hl-wrap .hl.hl-sim{border-top-color:var(--accent)}
 .hl-wrap .hl.hl-game{border-top-color:var(--live)}
 .hl.hl-math,.hl-wrap .hl.hl-math{border-top-color:#B26A00}
-.paths{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px;margin:0}
-.path{background:var(--surface);border:1px solid var(--line);border-radius:12px;padding:24px 22px 22px;display:flex;flex-direction:column;gap:12px}
-.path-who{font-size:13px;font-weight:700;color:var(--accent-ink)}
-.path h3{margin:0;font-size:22px;line-height:1.25;color:var(--primary)}
-.path p{margin:0;font-size:15px;flex:1}
-.path .stack{display:flex;flex-direction:column;gap:8px;margin-top:6px}
-.path .stack .btn{justify-content:space-between;width:100%;text-align:left}
-.find-band{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.2fr);gap:24px 40px;align-items:end;background:var(--primary-soft);border-radius:var(--radius);padding:26px 28px}
-.find-band .find label{font-size:16px}
-.find-band .topic-chips{color:var(--primary)}
-.find-band .chips-label{display:block;font-size:14px;font-weight:700;color:var(--primary);margin-bottom:8px}
-.contents-flat{background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);padding:10px 18px;columns:2;column-gap:32px}
-.contents-flat li{break-inside:avoid}
-.why-strip{display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,1fr);gap:32px;align-items:center;padding:28px 0;border-top:2px solid var(--primary)}
-.why-strip .pull{margin:0;padding-left:18px;border-left:5px solid var(--accent);font-size:clamp(19px,2vw,23px);line-height:1.45;font-weight:600;color:var(--primary)}
-.why-strip .licence{margin:0;font-size:15px}
-@media (max-width:960px){.paths{grid-template-columns:1fr}.find-band,.why-strip{grid-template-columns:1fr}.contents-flat{columns:1}}
-@media (max-width:640px){.find-band{padding:20px 16px}.path{padding:22px 18px}}
+
 </style>
 <style id="osn-auto-dark">
-/* ==== Light and dark: this page follows the reader's device setting, the same way the chapters and Survival Math do.
-   The dark colours are the chapters' dark colours, so moving between pages no longer flips the theme. ==== */
+/* ==== Light and dark. The page follows the reader's device setting unless they pick a theme with the Theme button
+   (in the footer here, or in any chapter): that choice is remembered for the whole site. Dark colours match the chapters. ==== */
 :root{color-scheme:light;--btn-bg:#1E3A5F;--btn-ink:#FFFFFF;--crest:#1E3A5F;--hdr-title:#1E3A5F}
-@media (prefers-color-scheme:dark){:root{color-scheme:dark;
---bg:#0F1722;--surface:#16202C;--surface-alt:#1D2836;--ink:#E6EBF1;--muted:#A9B5C4;--line:#34404F;--line-strong:#8A9BB0;
---primary:#C9D8EA;--primary-soft:#1F2B3A;--accent:#F07B72;--accent-ink:#F28B82;--accent-soft:#3A2321;--live:#76C892;
---btn-bg:#C9D8EA;--btn-ink:#0F1722;--crest:#2C4E7A;--hdr-title:#E6EBF1}}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#0F1722;--surface:#16202C;--surface-alt:#1D2836;--ink:#E6EBF1;--muted:#A9B5C4;--line:#34404F;--line-strong:#8A9BB0;--primary:#C9D8EA;--primary-soft:#1F2B3A;--accent:#F07B72;--accent-ink:#F28B82;--accent-soft:#3A2321;--live:#76C892;--btn-bg:#C9D8EA;--btn-ink:#0F1722;--crest:#2C4E7A;--hdr-title:#E6EBF1;color-scheme:dark}}
+:root[data-theme="dark"]{--bg:#0F1722;--surface:#16202C;--surface-alt:#1D2836;--ink:#E6EBF1;--muted:#A9B5C4;--line:#34404F;--line-strong:#8A9BB0;--primary:#C9D8EA;--primary-soft:#1F2B3A;--accent:#F07B72;--accent-ink:#F28B82;--accent-soft:#3A2321;--live:#76C892;--btn-bg:#C9D8EA;--btn-ink:#0F1722;--crest:#2C4E7A;--hdr-title:#E6EBF1;color-scheme:dark}
 /* Filled buttons take their colours from --btn-bg and --btn-ink, so their text stays readable in both modes */
-.btn,.btn:hover,.btn.accent,.ch-btn.go,.ch-btn.go:hover,.nav-tab[aria-current="page"],.unit-pill[aria-pressed="true"],.close-btn:hover,.trio-n{background:var(--btn-bg);border-color:var(--btn-bg);color:var(--btn-ink)}
+.btn,.btn:hover,.btn.accent,.ch-btn.go,.ch-btn.go:hover,.nav-tab[aria-current="page"],.unit-pill[aria-pressed="true"],.close-btn:hover{background:var(--btn-bg);border-color:var(--btn-bg);color:var(--btn-ink)}
 /* Header: same crest, title and maple-red rule as the chapter header in both modes */
 .brand-crest{background:var(--crest);border-bottom-color:#B3261E}
 .site-header{border-bottom-color:#B3261E}
 .brand-titles .domain{color:var(--hdr-title)}
-.chart-bar{background:var(--hero-bg)}
 .hero .btn.light,.hero .btn.light:hover{color:#1E3A5F}
 .page .kicker,.site-footer a[href*="creativecommons"]{color:var(--accent-ink)!important}
-.unit-row,.unit-tile{text-decoration:none}
-@media (prefers-color-scheme:dark){
-.hl.hl-math,.hl-wrap .hl.hl-math{border-top-color:#F2AE5C}
-.hl-wrap .hl{box-shadow:0 16px 36px rgba(0,0,0,.45)}
-.btn,.ch-btn.go{box-shadow:none}
-}
+:root[data-theme="dark"] .hl.hl-math,:root[data-theme="dark"] .hl-wrap .hl.hl-math{border-top-color:#F2AE5C}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]) .hl.hl-math,:root:not([data-theme="light"]) .hl-wrap .hl.hl-math{border-top-color:#F2AE5C}}
+:root[data-theme="dark"] .hl-wrap .hl{box-shadow:0 16px 36px rgba(0,0,0,.45)}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]) .hl-wrap .hl{box-shadow:0 16px 36px rgba(0,0,0,.45)}}
+:root[data-theme="dark"] .btn,:root[data-theme="dark"] .ch-btn.go{box-shadow:none}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]) .btn,:root:not([data-theme="light"]) .ch-btn.go{box-shadow:none}}
+:root[data-theme="dark"] .hl-shot{border-color:#34404F}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]) .hl-shot{border-color:#34404F}}
 </style>
+<style id="osn-shared">
+/* ==== Shared by the homepage and the site pages: skip link, header menu on phones, theme button, screenshots, topic search ==== */
+.skip-link{position:absolute;left:12px;top:-80px;z-index:300;padding:10px 16px;border-radius:6px;background:var(--btn-bg);color:var(--btn-ink);font-weight:700;text-decoration:none}
+.skip-link:focus{top:12px}
+main:focus{outline:none}
+.site-header a.brand-block{text-decoration:none}
+.footer-links{display:flex;flex-wrap:wrap;gap:8px;margin-top:8px}
+@media (max-width:640px){.main-nav{gap:2px}.nav-tab{padding:8px 10px;font-size:14px}}
+.hl-shot{display:block;width:100%;height:auto;aspect-ratio:16/9;object-fit:cover;object-position:top;border:1px solid var(--line);border-radius:6px;background:var(--surface-alt);margin:0 0 4px}
+.find-band{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.2fr);gap:24px 40px;align-items:end;background:var(--primary-soft);border-radius:var(--radius);padding:26px 28px}
+.find label{display:block;font-size:16px;font-weight:700;color:var(--primary);margin-bottom:6px}
+.find-row{display:flex;gap:8px}
+.find-row input{flex:1 1 auto;min-width:0;min-height:44px;padding:10px 12px;font-size:16px;border:1.5px solid var(--line-strong);border-radius:6px;background:var(--surface);color:var(--ink)}
+.chips-label{display:block;font-size:14px;font-weight:700;color:var(--primary);margin-bottom:8px}
+.topic-chips{display:flex;flex-wrap:wrap;gap:8px;list-style:none;margin:0;padding:0;color:var(--primary)}
+.topic-chip{display:inline-flex;align-items:center;min-height:44px;padding:8px 16px;border-radius:6px;border:1.5px solid currentColor;background:transparent;color:inherit;font-size:15px;font-weight:700;text-decoration:none;transition:background .15s}
+.topic-chip:hover{background:rgba(127,127,127,.18)}
+@media (max-width:960px){.find-band{grid-template-columns:1fr}}
+@media (max-width:640px){.find-band{padding:20px 16px}}
+</style>
+<script id="osn-jsonld" type="application/ld+json">
+{
+ "@context": "https://schema.org",
+ "@graph": [
+  {
+   "@type": "WebSite",
+   "name": "OpenSourceNursing.ca",
+   "url": "https://opensourcenursing.ca/",
+   "inLanguage": "en-CA",
+   "publisher": {
+    "@type": "Organization",
+    "name": "Open Source Nursing",
+    "url": "https://opensourcenursing.ca/"
+   },
+   "potentialAction": {
+    "@type": "SearchAction",
+    "target": "https://opensourcenursing.ca/search?q={search_term_string}",
+    "query-input": "required name=search_term_string"
+   }
+  },
+  {
+   "@type": "Book",
+   "name": "Medical-Surgical Nursing: A Canadian Open Text",
+   "url": "https://opensourcenursing.ca/#medsurg",
+   "bookEdition": "First Edition",
+   "inLanguage": "en-CA",
+   "isAccessibleForFree": true,
+   "license": "https://creativecommons.org/licenses/by-nc-sa/4.0/",
+   "author": {
+    "@type": "Person",
+    "name": "Andrew Lee",
+    "honorificSuffix": "BEd, BN, MN, RN, CCN(C)"
+   },
+   "publisher": {
+    "@type": "Organization",
+    "name": "Open Source Nursing",
+    "url": "https://opensourcenursing.ca/"
+   },
+   "description": "A free adult medical-surgical nursing textbook written for Canadian practice, with a PowerPoint lecture deck and review questions for every chapter."
+  },
+  {
+   "@type": "Book",
+   "name": "Survival Math: A Canadian Open Text",
+   "url": "https://opensourcenursing.ca/Survival_Math/",
+   "bookEdition": "First Edition",
+   "inLanguage": "en-CA",
+   "isAccessibleForFree": true,
+   "license": "https://creativecommons.org/licenses/by-nc-sa/4.0/",
+   "author": {
+    "@type": "Person",
+    "name": "Andrew Lee",
+    "honorificSuffix": "BEd, BN, MN, RN, CCN(C)"
+   },
+   "publisher": {
+    "@type": "Organization",
+    "name": "Open Source Nursing",
+    "url": "https://opensourcenursing.ca/"
+   },
+   "description": "Medication math for nursing students, one calculator formula at a time."
+  }
+ ]
+}
+</script>
 </head>
 <body>
+<a class="skip-link" href="#mainContainer">Skip to content</a>
 
 <!-- SITE HEADER -->
 <header class="site-header">
@@ -715,13 +669,14 @@ a,button,summary,[role=button]{font-family:"OSN Chevron",var(--osn-font,"Atkinso
       <a class="nav-tab" data-view="medsurg" href="#medsurg">Med-surg textbook</a>
       <a class="nav-tab" href="Survival_Math/">Survival Math</a>
       <a class="nav-tab" href="ehrsim.html">EHR simulator</a>
-      <a class="nav-tab" href="games/critical-cues/">Critical Cues game</a>
+      <a class="nav-tab" href="games/">Games</a>
+      <a class="nav-tab" href="search">Search</a>
     </nav>
   </div>
 </header>
 
 <!-- MAIN DYNAMIC VIEW CONTAINER -->
-<main class="container" id="mainContainer">
+<main class="container" id="mainContainer" tabindex="-1">
   <!-- Plain-HTML version for search engines and browsers without JavaScript. The script below replaces it on load. -->
   <h1>Free Canadian Nursing Textbooks, Lecture Slides &amp; Clinical Tools</h1>
   <p>Open educational resources for Canadian nursing education by Andrew Lee, BEd, BN, MN, RN, CCN(C). Everything is free to read and adapt under a CC BY-NC-SA 4.0 licence.</p>
@@ -828,7 +783,7 @@ a,button,summary,[role=button]{font-family:"OSN Chevron",var(--osn-font,"Atkinso
     <div>
       <strong style="color:var(--primary)">OpenSourceNursing.ca</strong> &mdash; Authored &amp; Maintained by <strong>Andrew Lee, BEd, BN, MN, RN, CCN(C)</strong> &bull; Open Source Nursing.<br>
       All textbooks, lecture presentations, and clinical tools are licensed under <a href="https://creativecommons.org/licenses/by-nc-sa/4.0/" target="_blank" rel="noopener" style="color:var(--accent-ink)">Creative Commons CC BY-NC-SA 4.0</a>.
-      <div class="footer-links"><a class="btn outline sm" href="errata">Errata &amp; Corrections</a><a class="btn outline sm" href="accessibility">Accessibility Statement</a></div>
+      <div class="footer-links"><a class="btn outline sm" href="errata">Errata &amp; Corrections</a><a class="btn outline sm" href="accessibility">Accessibility Statement</a><button type="button" class="btn outline sm" id="themeBtn" data-osn-theme>Theme: Auto</button></div>
     </div>
     <div>Contact: <a href="mailto:andrew@opensourcenursing.ca" style="color:var(--primary);font-weight:700">andrew@opensourcenursing.ca</a></div>
   </div>
@@ -853,28 +808,6 @@ a,button,summary,[role=button]{font-family:"OSN Chevron",var(--osn-font,"Atkinso
   ];
 
   var FUTURE_PROJECTS = {
-    ehr: {
-      kicker: "PROJECT 02 • INTERACTIVE CLINICAL SIMULATION PLATFORM",
-      title: "Open Clinical EHR Simulator",
-      status: "Published & Live",
-      summary: "A zero-cost, browser-based Canadian hospital Electronic Health Record (EHR) and electronic Medication Administration Record (eMAR) simulation environment built for nursing skills labs, OSCE stations, and classroom case studies.",
-      highlights: [
-        "Canadian SI Laboratory Flowsheets (mmol/L, µmol/L, g/L, × 10⁹/L) with critical panic-value flagging",
-        "Simulated Barcode Medication Administration (BCMA) with ISMP Canada high-alert independent double-check workflows (insulin, IV heparin, opioids, concentrated electrolytes)",
-        "Automated NEWS2 & Sepsis-3 Bedside Deterioration Scoring with SBAR escalation note templates",
-        "Pre-built Patient Chart Scenarios linked directly to the 36 chapters of Medical-Surgical Nursing: A Canadian Open Text",
-        "Instructor Case Builder: exportable JSON patient charts that run 100% in the browser with no student login or server required (PHIPA-safe)"
-      ],
-      demoHtml: '<div style="background:var(--surface-alt);border:1px solid var(--line);padding:14px;margin-top:12px;border-radius:4px">' +
-        '<div style="font-size:11px;font-weight:700;text-transform:uppercase;color:var(--accent);margin-bottom:6px">Live Component Mockup • Bedside eMAR &amp; Vitals Banner</div>' +
-        '<div style="display:flex;justify-content:space-between;flex-wrap:wrap;gap:8px;font-size:13px;border-bottom:1px solid var(--line);padding-bottom:8px;margin-bottom:8px">' +
-        '<span><strong>Patient:</strong> Tremblay, Marc (68M) &bull; MRN-40921</span>' +
-        '<span><strong>Dx:</strong> Acute Decompensated HFrEF / Atrial Fibrillation</span>' +
-        '<span style="color:var(--accent);font-weight:700">Allergies: Penicillin (Anaphylaxis)</span>' +
-        '</div>' +
-        '<div style="font-size:12.5px"><strong>Latest Labs (SI):</strong> K⁺ 3.2 mmol/L (LOW) &bull; Cr 148 µmol/L &bull; INR 2.4 &bull; BNP 1,420 pg/mL &bull; <strong>Scheduled 09:00 Meds:</strong> Furosemide 40 mg IV Push, Apixaban 5 mg PO</div>' +
-        '</div>'
-    },
     skills: {
       kicker: "FUTURE PROJECT 03 • OPEN TEXTBOOK & OSCE RUBRICS",
       title: "Clinical Nursing Skills: A Canadian Open Text",
@@ -965,63 +898,6 @@ a,button,summary,[role=button]{font-family:"OSN Chevron",var(--osn-font,"Atkinso
     return { chapters: CH_DATA.length, questions: q, labs: SI_LABS.length };
   }
 
-  function fmt(n) {
-    try { return n.toLocaleString('en-CA'); } catch (e) { return String(n); }
-  }
-
-  function renderContentsHtml() {
-    var rows = UNITS.map(function (u) {
-      var chs = u[3];
-      var range = chs[0] + '–' + chs[chs.length - 1];
-      return '<li><button type="button" class="unit-row" data-action="unit-jump" data-unit="' + u[0] + '" aria-label="Unit ' + u[0] + ': ' + esc(u[2]) + ', chapters ' + chs[0] + ' to ' + chs[chs.length - 1] + '">' +
-        '<span class="unit-num">' + u[0] + '</span>' +
-        '<span>' + esc(u[2]) + '</span>' +
-        '<span class="unit-ch">Ch. ' + range + '</span>' +
-      '</button></li>';
-    }).join('');
-    rows += '<li><a class="unit-row" data-action="go-view" data-target="labs" href="#labs">' +
-      '<span class="unit-num">A</span>' +
-      '<span>Appendix A: Adult Canadian SI reference lab values</span>' +
-      '<span class="unit-ch">Appendix</span>' +
-    '</a></li>';
-
-    return '<nav class="contents" aria-labelledby="contentsTitle">' +
-      '<h2 id="contentsTitle">Inside the textbook</h2>' +
-      '<p>Choose a unit to see its chapters and lecture slides.</p>' +
-      '<ol>' + rows + '</ol>' +
-    '</nav>';
-  }
-
-  function renderHeroHtml() {
-    return '<section class="hero" aria-labelledby="heroTitle">' +
-      '<div>' +
-        '<h1 id="heroTitle">Free Canadian nursing textbooks, lecture slides and clinical tools</h1>' +
-        '<p class="hero-lead">Open resources for practical and registered nursing students and the faculty who teach them. Read every chapter online, practise in a simulated hospital chart, play Critical Cues, and adapt any of it for your own course.</p>' +
-        '<div class="hero-actions">' +
-          '<a class="btn light go" data-action="go-view" data-target="medsurg" href="#medsurg">Read the textbook</a>' +
-          '<a class="btn ghost go" href="ehrsim.html">Open the EHR simulator</a>' +
-          '<a class="btn ghost go" href="games/critical-cues/">Play Critical Cues</a>' +
-        '</div>' +
-        '<p class="hero-byline">Written and maintained by <strong>Andrew Lee, BEd, BN, MN, RN, CCN(C)</strong>, a Canadian nurse educator. Everything here is licensed CC BY-NC-SA 4.0.</p>' +
-      '</div>' +
-      renderContentsHtml() +
-    '</section>';
-  }
-
-  function renderPublishedHtml() {
-    return '<section class="home-section" aria-labelledby="publishedTitle">' +
-      '<div class="section-head">' +
-        '<h2 id="publishedTitle">Read it, practise it, play it</h2>' +
-        '<p>Three free resources that work together. All three run in any current browser.</p>' +
-      '</div>' +
-      '<div class="published">' +
-        '<article class="resource res-book">' + bookCardInner('h3', true) + '</article>' +
-        '<article class="resource res-sim">' + simCardInner('h3') + '</article>' +
-        '<article class="resource res-game">' + gameCardInner('h3') + '</article>' +
-      '</div>' +
-    '</section>';
-  }
-
   function renderPlannedHtml() {
     var items = [
       ['skills', 'Clinical Nursing Skills: A Canadian Open Text', 'Procedures with step-by-step rationales, CNO controlled acts, and printable OSCE checklists for sterile technique, IV therapy, wound care and more.'],
@@ -1052,13 +928,13 @@ a,button,summary,[role=button]{font-family:"OSN Chevron",var(--osn-font,"Atkinso
       '</div>' +
       '<div class="open-note">' +
         '<div>' +
-          '<p class="pull">Knowledge that heals belongs to everyone it might help. A barrier between a nursing student and that knowledge is a barrier to safe patient care.</p>' +
-          '<p class="licence">That is why every resource on OpenSourceNursing.ca is free to read, print and adapt under a <a href="https://creativecommons.org/licenses/by-nc-sa/4.0/" target="_blank" rel="noopener">CC BY-NC-SA 4.0 licence</a>. The site is built to meet AODA and WCAG 2.1 AA accessibility standards.</p>' +
+          '<p class="pull">' + PULL + '</p>' +
+          '<p class="licence">' + LICENCE + '</p>' +
         '</div>' +
         '<div class="instructors">' +
           '<h3>For instructors</h3>' +
-          '<p>Faculty resources, including the simulator’s instructor reference, are available on request.</p>' +
-          '<a class="btn go" href="mailto:andrew@opensourcenursing.ca?subject=Faculty%20Resources%20Request">Email to request access</a>' +
+          '<p>Use any chapter, slide deck or simulator scenario in your own course, and adapt it under the same licence. Faculty resources, including the simulator’s instructor reference, are available on request.</p>' +
+          '<a class="btn go" href="' + FACULTY_MAIL + '">Email to request access</a>' +
         '</div>' +
       '</div>' +
     '</section>';
@@ -1119,199 +995,62 @@ a,button,summary,[role=button]{font-family:"OSN Chevron",var(--osn-font,"Atkinso
       '</div>';
   }
 
-
   /* ==== Shared helpers for the homepage versions ==== */
   function unitRange(u) { var c = u[3]; return c[0] + '–' + c[c.length - 1]; }
 
-  function unitRowsHtml() {
-    var rows = UNITS.map(function (u) {
-      var chs = u[3];
-      return '<li><button type="button" class="unit-row" data-action="unit-jump" data-unit="' + u[0] + '" aria-label="Unit ' + u[0] + ': ' + esc(u[2]) + ', chapters ' + chs[0] + ' to ' + chs[chs.length - 1] + '">' +
-        '<span class="unit-num">' + u[0] + '</span>' +
-        '<span>' + esc(u[2]) + '</span>' +
-        '<span class="unit-ch">Ch. ' + unitRange(u) + '</span>' +
-      '</button></li>';
-    }).join('');
-    rows += '<li><a class="unit-row" data-action="go-view" data-target="labs" href="#labs">' +
-      '<span class="unit-num">A</span>' +
-      '<span>Appendix A: Adult Canadian SI reference lab values</span>' +
-      '<span class="unit-ch">Appendix</span>' +
-    '</a></li>';
-    return rows;
-  }
-
-  function unitGridHtml() {
-    var items = UNITS.map(function (u) {
-      return '<li><button type="button" class="unit-tile" data-action="unit-jump" data-unit="' + u[0] + '">' +
-        '<span class="unit-tile-num">Unit ' + u[0] + '</span>' +
-        '<span class="unit-tile-title">' + esc(u[2]) + '</span>' +
-        '<span class="unit-tile-ch">Chapters ' + unitRange(u) + ' &middot; ' + u[3].length + ' chapters and lecture decks</span>' +
-      '</button></li>';
-    }).join('');
-    items += '<li class="appx-li"><a class="unit-tile appx" data-action="go-view" data-target="labs" href="#labs">' +
-      '<span class="unit-tile-num">Appendix A</span>' +
-      '<span class="unit-tile-title">Adult Canadian SI reference lab values</span>' +
-      '<span class="unit-tile-ch">' + SI_LABS.length + ' analytes in one table</span>' +
-    '</a></li>';
-    return '<ul class="unit-grid">' + items + '</ul>';
-  }
-
   function findFormHtml() {
-    return '<form class="find" id="homeFindForm" role="search">' +
-      '<label for="homeFind">Find a topic in the textbook</label>' +
-      '<div class="find-row"><input type="search" id="homeFind" placeholder="e.g. sepsis, stroke, ECG" autocomplete="off">' +
-      '<button type="submit" class="btn outline">Search</button></div>' +
+    return '<form class="find" action="search" method="get" role="search">' +
+      '<label for="homeFind">Search both textbooks</label>' +
+      '<div class="find-row"><input type="search" id="homeFind" name="q" placeholder="e.g. sepsis, potassium, drip rate" autocomplete="off">' +
+      '<button type="submit" class="btn">Search</button></div>' +
     '</form>';
   }
 
-  var TOPICS = ['Sepsis', 'Stroke', 'ECG', 'Diabetes', 'Shock', 'Heart failure', 'COPD', 'Pain', 'Delirium', 'Burns'];
+  var TOPICS = ['Sepsis', 'Stroke', 'ECG', 'Diabetes', 'Shock', 'Heart failure', 'COPD', 'Pain', 'Delirium', 'Burns', 'Insulin', 'Heparin'];
   function topicChipsHtml() {
     return '<ul class="topic-chips">' + TOPICS.map(function (t) {
-      return '<li><button type="button" class="topic-chip" data-action="topic" data-topic="' + esc(t.toLowerCase()) + '">' + esc(t) + '</button></li>';
+      return '<li><a class="topic-chip" href="search?q=' + encodeURIComponent(t.toLowerCase()) + '">' + esc(t) + '</a></li>';
     }).join('') + '</ul>';
   }
 
-  function bookFactsHtml() {
-    var t = bookTotals();
-    return '<dl class="facts">' +
-      '<div><dt>Chapters</dt><dd>' + t.chapters + '</dd></div>' +
-      '<div><dt>Lecture decks</dt><dd>' + t.chapters + '</dd></div>' +
-      '<div><dt>Review questions</dt><dd>' + fmt(t.questions) + '</dd></div>' +
-      '<div><dt>Units</dt><dd>' + UNITS.length + '</dd></div>' +
-    '</dl>';
+  /* The four projects as short cards: med-surg textbook, Survival Math, simulator, games. Each has a real screenshot. */
+  var SHOTS = {
+    medsurg: ['assets/img/home/medsurg-577a5047.webp', 'A chapter page from the textbook: section 16.3, ECG Interpretation Fundamentals, with a labelled ECG waveform figure.'],
+    math: ['assets/img/home/survival-math-77d61bd3.webp', 'The Survival Math title page: pixel-art campsite at night with a tent, a first-aid kit and a calculator character.'],
+    sim: ['assets/img/home/ehr-simulator-c23cfb36.webp', 'The EHR simulator unit board for 5 North Medicine, with a patient assignment and a worklist of medications and assessments due.'],
+    game: ['assets/img/home/critical-cues-48161c73.webp', 'The Critical Cues title screen: a pixel-art hospital unit with buttons to choose Registered Nurse or Registered Practical Nurse and start a shift.']
+  };
+  function shot(k) {
+    return '<img class="hl-shot" src="' + SHOTS[k][0] + '" width="1200" height="675" alt="' + esc(SHOTS[k][1]) + '" decoding="async">';
   }
-
-  var BOOK_DESC = 'A full adult medical-surgical text written for Canadian practice (maternal-newborn, pediatric and mental health nursing are outside its scope), with SI units throughout, CNO RPN and RN scope comparisons, clinical illustrations and REx-PN and NCLEX-RN style review questions. Every chapter has a matching PowerPoint lecture deck, and Appendix A gathers the adult SI reference lab values in one table.';
-  var SIM_DESC = 'A simulated Canadian hospital chart and eMAR for skills labs, OSCE stations and case studies. Students scan wristbands and medications, read SI lab flowsheets, complete high-alert double checks and escalate deterioration with SBAR.';
-
-  function bookActionsHtml() {
-    return '<div class="resource-actions">' +
-      '<a class="btn go" data-action="go-view" data-target="medsurg" href="#medsurg">Browse chapters and slides</a>' +
-      '<a class="btn outline" href="Medical-Surgical_Nursing_A_Canadian_Open_Text.pdf" download>Download the full textbook (PDF, 22 MB)</a>' +
-    '</div>';
-  }
-
-  function simChartHtml() {
-    return '<figure class="chart">' +
-      '<div class="chart-frame">' +
-        '<div class="chart-bar">' +
-          '<span class="chart-h" aria-hidden="true">H</span>' +
-          '<strong>Tremblay, Marc</strong><span>68 M</span>' +
-          '<span class="mrn">MRN 40921</span>' +
-        '</div>' +
-        '<div class="chart-body">' +
-          '<div><strong>Dx:</strong> Acute decompensated HFrEF, atrial fibrillation</div>' +
-          '<div class="chart-allergy">Allergy: Penicillin (anaphylaxis)</div>' +
-          '<div class="chart-labs"><span class="low">K⁺ 3.2 mmol/L L</span> &nbsp; Cr 148 µmol/L &nbsp; INR 2.4</div>' +
-        '</div>' +
-      '</div>' +
-      '<figcaption>A sample patient banner from the simulator.</figcaption>' +
-    '</figure>';
-  }
-
-  function simActionsHtml() {
-    return '<div class="resource-actions">' +
-      '<a class="btn go" href="ehrsim.html">Launch the simulator</a>' +
-      '<a class="btn outline sm go" href="ehrsim-fr.html" hreflang="fr-CA" lang="fr-CA">Version française</a>' +
-      '<button type="button" class="btn outline sm go" data-action="preview-proj" data-proj="ehr">What’s in the simulator</button>' +
-    '</div>';
-  }
-
-  function bookCardInner(h, withFind) {
-    return '<span class="status">Published, 1st edition</span>' +
-      '<' + h + '>Medical-Surgical Nursing: A Canadian Open Text</' + h + '>' +
-      '<p class="desc">' + BOOK_DESC + '</p>' +
-      bookFactsHtml() +
-      (withFind ? findFormHtml() : '') +
-      bookActionsHtml();
-  }
-
-  function simCardInner(h) {
-    return '<span class="status">Live</span>' +
-      '<' + h + '>Open Clinical EHR Simulator</' + h + '>' +
-      '<p class="desc">' + SIM_DESC + '</p>' +
-      simChartHtml() +
-      simActionsHtml();
-  }
-
-  var GAME_DESC = 'A pixel-art clinical judgment game built from the EHR simulator: walk a hospital unit, notice what matters and act on it, then get a debrief on each step of the clinical judgment model. It plays right in your browser, so there is nothing to download or install.';
-
-  function gameFactsHtml() {
-    return '<dl class="facts three">' +
-      '<div><dt>Clinical shifts</dt><dd>31</dd></div>' +
-      '<div><dt>In your browser</dt><dd>Web</dd></div>' +
-      '<div><dt>To play</dt><dd>Free</dd></div>' +
-    '</dl>';
-  }
-
-  function gameActionsHtml() {
-    return '<div class="resource-actions">' +
-      '<a class="btn go" href="games/critical-cues/">Play Critical Cues</a>' +
-      '<a class="btn outline go" href="games/cell-yeah/">Cell Yeah! A&amp;P flash cards</a>' +
-      '<a class="btn outline go" href="games/patho-pursuit/">Patho Pursuit: med-surg key terms</a>' +
-    '</div>';
-  }
-
-  function gameCardInner(h) {
-    return '<span class="status">Playable now</span>' +
-      '<' + h + '>Critical Cues</' + h + '>' +
-      '<p class="desc">' + GAME_DESC + '</p>' +
-      gameFactsHtml() +
-      trioHtml() +
-      gameActionsHtml();
-  }
-
-  function trioHtml() {
-    return '<div class="trio"><span class="trio-label">Try all three</span><ol>' +
-      '<li><span class="trio-n">1</span>Read a chapter in the textbook</li>' +
-      '<li><span class="trio-n">2</span>Practise charting in the EHR simulator</li>' +
-      '<li><span class="trio-n">3</span>Play Critical Cues</li>' +
-    '</ol></div>';
-  }
-
-  /* The four projects as short cards: med-surg textbook, Survival Math, simulator, games */
   function highlightCardsHtml() {
     var t = bookTotals();
     return '<div class="hl-row">' +
-      '<article class="hl hl-book"><span class="hl-kicker">Open textbook</span>' +
+      '<article class="hl hl-book">' + shot('medsurg') + '<span class="hl-kicker">Open textbook</span>' +
         '<h3>Medical-Surgical Nursing: A Canadian Open Text</h3>' +
         '<p>' + t.chapters + ' chapters written for Canadian practice, each with a PowerPoint lecture deck and REx-PN and NCLEX-RN style review questions.</p>' +
         '<div class="hl-actions"><a class="btn go" data-action="go-view" data-target="medsurg" href="#medsurg">Read the textbook</a>' +
         '<a class="btn outline sm" href="Medical-Surgical_Nursing_A_Canadian_Open_Text.pdf" download>Download the PDF (22 MB)</a></div></article>' +
-      '<article class="hl hl-math"><span class="hl-kicker">Open textbook</span>' +
+      '<article class="hl hl-math">' + shot('math') + '<span class="hl-kicker">Open textbook</span>' +
         '<h3>Survival Math: A Canadian Open Text</h3>' +
         '<p>Medication math with a calculator, one formula at a time. 15 chapters take you from units and labels to IV rates, insulin and heparin, with practice tools, a formula sheet and a glossary.</p>' +
         '<div class="hl-actions"><a class="btn go" href="Survival_Math/">Read Survival Math</a>' +
         '<a class="btn outline sm" href="Survival_Math/Survival_Math.pdf" download>Download the PDF (1 MB)</a></div></article>' +
-      '<article class="hl hl-sim"><span class="hl-kicker">Clinical simulation</span>' +
+      '<article class="hl hl-sim">' + shot('sim') + '<span class="hl-kicker">Clinical simulation</span>' +
         '<h3>Open Clinical EHR Simulator</h3>' +
         '<p>A simulated Canadian hospital chart and eMAR for skills labs, OSCE stations and case studies, in English and French.</p>' +
         '<div class="hl-actions"><a class="btn go" href="ehrsim.html">Launch the simulator</a>' +
         '<a class="btn outline sm go" href="ehrsim-fr.html" hreflang="fr-CA" lang="fr-CA">Version française</a></div></article>' +
-      '<article class="hl hl-game"><span class="hl-kicker">Browser games</span>' +
+      '<article class="hl hl-game">' + shot('game') + '<span class="hl-kicker">Browser games</span>' +
         '<h3>Critical Cues</h3>' +
         '<p>A pixel-art clinical judgment game built from the EHR simulator: 31 shifts across 7 hospital units. It plays right in your browser, with nothing to install. Also new: flash cards for <strong>Cell Yeah!</strong> (anatomy and physiology) and <strong>Patho Pursuit</strong> (med-surg key terms).</p>' +
         '<div class="hl-actions"><a class="btn go" href="games/critical-cues/">Play Critical Cues</a>' +
-        '<a class="btn outline sm go" href="games/cell-yeah/">Cell Yeah! A&amp;P flash cards</a>' +
-        '<a class="btn outline sm go" href="games/patho-pursuit/">Patho Pursuit: med-surg key terms</a></div></article>' +
+        '<a class="btn outline sm go" href="games/">All three games</a></div></article>' +
     '</div>';
   }
-
   var PULL ='Knowledge that heals belongs to everyone it might help. A barrier between a nursing student and that knowledge is a barrier to safe patient care.';
   var LICENCE = 'That is why every resource on OpenSourceNursing.ca is free to read, print and adapt under a <a href="https://creativecommons.org/licenses/by-nc-sa/4.0/" target="_blank" rel="noopener">CC BY-NC-SA 4.0 licence</a>. The site is built to meet AODA and WCAG 2.1 AA accessibility standards.';
   var FACULTY_MAIL = 'mailto:andrew@opensourcenursing.ca?subject=Faculty%20Resources%20Request';
-
-  /* Topic buttons open the chapter list already filtered */
-  document.addEventListener('click', function (e) {
-    var tp = e.target.closest('[data-action="topic"]');
-    if (!tp) return;
-    state.search = tp.getAttribute('data-topic') || '';
-    state.unitFilter = 'ALL';
-    state.view = 'medsurg';
-    try { history.pushState(null, '', '#medsurg'); } catch (err) {}
-    window.scrollTo(0, 0);
-    render();
-  });
 
   function renderHomeView() {
     return '<section class="hero" aria-labelledby="heroTitle"><div>' +
@@ -1320,8 +1059,11 @@ a,button,summary,[role=button]{font-family:"OSN Chevron",var(--osn-font,"Atkinso
       '</div></section>' +
       '<h2 class="paths-head">Read it, practise it, play it</h2>' +
       '<div class="hl-wrap">' + highlightCardsHtml() + '</div>' +
-      '<section class="home-section" aria-labelledby="whyTitle"><h2 id="whyTitle" class="visually-hidden">Why everything here is free</h2>' +
-        '<div class="why-strip"><p class="pull">' + PULL + '</p><p class="licence">' + LICENCE + '</p></div></section>' +
+      '<section class="home-section" aria-labelledby="findTitle"><h2 id="findTitle" class="visually-hidden">Find a topic</h2>' +
+        '<div class="find-band">' + findFormHtml() +
+          '<div><span class="chips-label" id="chipsLabel">Popular topics</span>' + topicChipsHtml().replace('<ul class="topic-chips">', '<ul class="topic-chips" aria-labelledby="chipsLabel">') + '</div>' +
+        '</div></section>' +
+      renderOpenNoteHtml() +
       renderPlannedHtml();
   }
 
@@ -1443,13 +1185,6 @@ a,button,summary,[role=button]{font-family:"OSN Chevron",var(--osn-font,"Atkinso
       window.scrollTo(0, 0);
       render();
       focusHeading();
-    } else if (act === 'unit-jump') {
-      state.unitFilter = actEl.getAttribute('data-unit') || 'ALL';
-      state.search = '';
-      state.view = 'medsurg';
-      try { history.pushState(null, '', '#medsurg'); } catch (e) {}
-      window.scrollTo(0, 0);
-      render();
     } else if (act === 'unit-filter') {
       state.unitFilter = actEl.getAttribute('data-unit') || 'ALL';
       render();
@@ -1477,18 +1212,6 @@ a,button,summary,[role=button]{font-family:"OSN Chevron",var(--osn-font,"Atkinso
     }
   });
 
-  /* Topic search on the homepage opens the chapter list already filtered */
-  document.addEventListener('submit', function (e) {
-    if (e.target.id !== 'homeFindForm') return;
-    e.preventDefault();
-    state.search = ($('homeFind').value || '').trim();
-    state.unitFilter = 'ALL';
-    state.view = 'medsurg';
-    try { history.pushState(null, '', '#medsurg'); } catch (err) {}
-    window.scrollTo(0, 0);
-    render();
-  });
-
   $('brandHomeBtn').addEventListener('click', function (e) {
     if (!plainClick(e)) return;
     e.preventDefault();
@@ -1514,6 +1237,50 @@ a,button,summary,[role=button]{font-family:"OSN Chevron",var(--osn-font,"Atkinso
     window.addEventListener('load', function () {
       navigator.serviceWorker.register('./sw.js').catch(function () {});
     });
+  }
+})();
+</script>
+<script id="osn-theme-sync">
+/* Site-wide theme (optimize_site.py). One Light, Dark or Auto choice for the whole site, kept in localStorage "osn-theme".
+   Chapters keep their own Theme button and storage: this script presses that button until the chapter matches the
+   site choice, then remembers any change the reader makes. Pages without their own theme code use the footer button. */
+(function(){
+  var KEY = "osn-theme", root = document.documentElement, ORDER = ["auto", "light", "dark"];
+  function saved(){ try { var t = localStorage.getItem(KEY); return ORDER.indexOf(t) < 0 ? null : t; } catch(e){ return null; } }
+  function save(t){ try { localStorage.setItem(KEY, t); } catch(e){} }
+  function current(){ var a = root.getAttribute("data-theme"); return a === "light" || a === "dark" ? a : "auto"; }
+  function apply(t){ if(t === "auto") root.removeAttribute("data-theme"); else root.setAttribute("data-theme", t); }
+  /* any later change, from any theme button on the page, becomes the site-wide choice */
+  function watch(){ new MutationObserver(function(){ save(current()); }).observe(root, {attributes: true, attributeFilter: ["data-theme"]}); }
+  var want = saved(), chapter = !!document.getElementById("data");
+  var btn = document.getElementById("themeBtn") || document.getElementById("theme-btn") || document.getElementById("theme");
+  if(chapter && (!btn || btn.hasAttribute("data-osn-theme"))){
+    btn = null;
+    var all = document.querySelectorAll("button");
+    for(var k = 0; k < all.length && !btn; k++){ if(/^Theme\b/.test(all[k].textContent.trim())) btn = all[k]; }
+  }
+  if(chapter && (btn || document.querySelector("[data-th]"))){
+    /* a chapter: wait until its own code has finished setting up, then use its controls,
+       so its button label and its own storage stay right */
+    var sync = function(){
+      if(want && current() !== want){
+        for(var i = 0; btn && i < 3 && current() !== want; i++) btn.click();
+        var direct = document.querySelector('[data-th="' + want + '"]');
+        if(direct && current() !== want) direct.click();
+        if(current() !== want) apply(want);
+      }
+      watch();
+    };
+    if(document.readyState === "complete") setTimeout(sync, 0);
+    else window.addEventListener("load", function(){ setTimeout(sync, 0); });
+  } else {
+    if(want) apply(want);
+    if(btn){
+      var label = function(){ var t = current(); btn.textContent = "Theme: " + t.charAt(0).toUpperCase() + t.slice(1); btn.setAttribute("aria-label", "Colour theme: " + t + ". Select to change."); };
+      label();
+      btn.addEventListener("click", function(){ var t = ORDER[(ORDER.indexOf(current()) + 1) % 3]; apply(t); save(t); label(); });
+    }
+    watch();
   }
 })();
 </script>

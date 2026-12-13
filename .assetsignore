@@ -11,6 +11,7 @@ node_modules
 *.py
 chapter_backup_*
 single_file
+_tools
 *.md
 .git
 .github

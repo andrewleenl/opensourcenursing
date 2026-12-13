@@ -2,6 +2,10 @@
 <html lang="en-CA" data-theme="auto">
 <head>
 <meta charset="utf-8">
+<script id="osn-theme-early">
+/* Site-wide theme (optimize_site.py): apply the reader's saved Light or Dark choice before the page is drawn. */
+try{var osnT=localStorage.getItem("osn-theme");if(osnT==="light"||osnT==="dark")document.documentElement.setAttribute("data-theme",osnT);}catch(e){}
+</script>
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Chapter 33: Musculoskeletal Trauma and Orthopedic Surgery · Medical-Surgical Nursing: A Canadian Open Text</title>
 <meta name="description" content="Chapter 33 of Medical-Surgical Nursing: A Canadian Open Text — soft-tissue injuries, fractures and their complications, compartment syndrome, hip fracture, joint replacement and amputation.">
@@ -13,14 +17,14 @@
 <meta property="og:url" content="https://opensourcenursing.ca/Ch33_Musculoskeletal_Trauma_and_Orthopedic_Surgery">
 <meta property="og:title" content="Chapter 33: Musculoskeletal Trauma and Orthopedic Surgery · Medical-Surgical Nursing: A Canadian Open Text">
 <meta property="og:description" content="Chapter 33 of Medical-Surgical Nursing: A Canadian Open Text — soft-tissue injuries, fractures and their complications, compartment syndrome, hip fracture, joint replacement and amputation.">
-<meta property="og:image" content="https://opensourcenursing.ca/og-image.png">
+<meta property="og:image" content="https://opensourcenursing.ca/assets/og/ch33-935aa600.png">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
-<meta property="og:image:alt" content="OpenSourceNursing.ca: free Canadian nursing textbooks, lecture slides and clinical tools">
+<meta property="og:image:alt" content="Chapter 33: Musculoskeletal Trauma and Orthopedic Surgery, from Medical-Surgical Nursing: A Canadian Open Text. OpenSourceNursing.ca">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:title" content="Chapter 33: Musculoskeletal Trauma and Orthopedic Surgery · Medical-Surgical Nursing: A Canadian Open Text">
 <meta name="twitter:description" content="Chapter 33 of Medical-Surgical Nursing: A Canadian Open Text — soft-tissue injuries, fractures and their complications, compartment syndrome, hip fracture, joint replacement and amputation.">
-<meta name="twitter:image" content="https://opensourcenursing.ca/og-image.png">
+<meta name="twitter:image" content="https://opensourcenursing.ca/assets/og/ch33-935aa600.png">
 <meta name="author" content="Andrew Lee, BEd, BN, MN, RN, CCN(C)">
 <meta name="theme-color" content="#1E3A5F">
 <link rel="manifest" href="manifest.json">
@@ -243,6 +247,43 @@ main .osn-open ul.osn-how li::before,main .osn-open ul.osn-toc li::before,main .
 main .osn-open ul.osn-toc a{display:flex!important;align-items:center;min-height:44px;margin:0!important;padding:.4rem .2rem!important;border:0!important;border-bottom:1px solid color-mix(in srgb,currentColor 18%,transparent)!important;border-radius:0!important;background:none!important;box-shadow:none!important;color:var(--osn-hdr-title,#1E3A5F)!important;font-weight:600!important;line-height:1.35!important;text-decoration:none!important}
 main .osn-open ul.osn-toc a:hover{text-decoration:underline!important}
 </style>
+<script id="osn-jsonld" type="application/ld+json">
+{
+ "@context": "https://schema.org",
+ "@type": [
+  "Chapter",
+  "LearningResource"
+ ],
+ "name": "Chapter 33: Musculoskeletal Trauma and Orthopedic Surgery",
+ "url": "https://opensourcenursing.ca/Ch33_Musculoskeletal_Trauma_and_Orthopedic_Surgery",
+ "description": "Chapter 33 of Medical-Surgical Nursing: A Canadian Open Text — soft-tissue injuries, fractures and their complications, compartment syndrome, hip fracture, joint replacement and amputation.",
+ "inLanguage": "en-CA",
+ "isAccessibleForFree": true,
+ "license": "https://creativecommons.org/licenses/by-nc-sa/4.0/",
+ "learningResourceType": "Textbook chapter",
+ "educationalLevel": "Practical nursing and registered nursing students",
+ "author": {
+  "@type": "Person",
+  "name": "Andrew Lee",
+  "honorificSuffix": "BEd, BN, MN, RN, CCN(C)"
+ },
+ "publisher": {
+  "@type": "Organization",
+  "name": "Open Source Nursing",
+  "url": "https://opensourcenursing.ca/"
+ },
+ "isPartOf": {
+  "@type": "Book",
+  "name": "Medical-Surgical Nursing: A Canadian Open Text",
+  "url": "https://opensourcenursing.ca/#medsurg",
+  "bookEdition": "First Edition",
+  "inLanguage": "en-CA",
+  "license": "https://creativecommons.org/licenses/by-nc-sa/4.0/"
+ },
+ "position": 33,
+ "image": "https://opensourcenursing.ca/assets/og/ch33-935aa600.png"
+}
+</script>
 </head>
 <body>
 <a class="skip" href="#main">Skip to content</a>
@@ -482,6 +523,77 @@ window.addEventListener("hashchange",route);route();
     });
     show();
   }
+})();
+</script>
+<script id="osn-theme-sync">
+/* Site-wide theme (optimize_site.py). One Light, Dark or Auto choice for the whole site, kept in localStorage "osn-theme".
+   Chapters keep their own Theme button and storage: this script presses that button until the chapter matches the
+   site choice, then remembers any change the reader makes. Pages without their own theme code use the footer button. */
+(function(){
+  var KEY = "osn-theme", root = document.documentElement, ORDER = ["auto", "light", "dark"];
+  function saved(){ try { var t = localStorage.getItem(KEY); return ORDER.indexOf(t) < 0 ? null : t; } catch(e){ return null; } }
+  function save(t){ try { localStorage.setItem(KEY, t); } catch(e){} }
+  function current(){ var a = root.getAttribute("data-theme"); return a === "light" || a === "dark" ? a : "auto"; }
+  function apply(t){ if(t === "auto") root.removeAttribute("data-theme"); else root.setAttribute("data-theme", t); }
+  /* any later change, from any theme button on the page, becomes the site-wide choice */
+  function watch(){ new MutationObserver(function(){ save(current()); }).observe(root, {attributes: true, attributeFilter: ["data-theme"]}); }
+  var want = saved(), chapter = !!document.getElementById("data");
+  var btn = document.getElementById("themeBtn") || document.getElementById("theme-btn") || document.getElementById("theme");
+  if(chapter && (!btn || btn.hasAttribute("data-osn-theme"))){
+    btn = null;
+    var all = document.querySelectorAll("button");
+    for(var k = 0; k < all.length && !btn; k++){ if(/^Theme\b/.test(all[k].textContent.trim())) btn = all[k]; }
+  }
+  if(chapter && (btn || document.querySelector("[data-th]"))){
+    /* a chapter: wait until its own code has finished setting up, then use its controls,
+       so its button label and its own storage stay right */
+    var sync = function(){
+      if(want && current() !== want){
+        for(var i = 0; btn && i < 3 && current() !== want; i++) btn.click();
+        var direct = document.querySelector('[data-th="' + want + '"]');
+        if(direct && current() !== want) direct.click();
+        if(current() !== want) apply(want);
+      }
+      watch();
+    };
+    if(document.readyState === "complete") setTimeout(sync, 0);
+    else window.addEventListener("load", function(){ setTimeout(sync, 0); });
+  } else {
+    if(want) apply(want);
+    if(btn){
+      var label = function(){ var t = current(); btn.textContent = "Theme: " + t.charAt(0).toUpperCase() + t.slice(1); btn.setAttribute("aria-label", "Colour theme: " + t + ". Select to change."); };
+      label();
+      btn.addEventListener("click", function(){ var t = ORDER[(ORDER.indexOf(current()) + 1) % 3]; apply(t); save(t); label(); });
+    }
+    watch();
+  }
+})();
+</script>
+<script id="osn-one-h1">
+/* One main heading for screen readers on every page of a chapter (optimize_site.py). When the page on screen has
+   no main heading of its own, a hidden one with the chapter title is used; when it has one, the hidden one is
+   switched off, so a screen reader never hears two. */
+(function(){
+  var main = document.querySelector("main"); if(!main) return;
+  var D; try { D = JSON.parse(document.getElementById("data").textContent); } catch(e){ return; }
+  var M = D.meta || {}, h = null;
+  for(var n = document.body.firstElementChild; n; n = n.nextElementSibling){ if(n.tagName === "H1" && n !== main){ h = n; break; } }
+  if(!h){
+    h = document.createElement("h1");
+    h.textContent = (M.label || ("Chapter " + M.chapter)) + ": " + M.title;
+    h.style.cssText = "position:absolute!important;width:1px!important;height:1px!important;padding:0!important;margin:-1px!important;overflow:hidden!important;clip:rect(0,0,0,0)!important;white-space:nowrap!important;border:0!important";
+    main.parentNode.insertBefore(h, main);
+  }
+  function shown(e){ return !e.closest("[data-osn-hid]") && e.getClientRects().length > 0; }
+  function sync(){
+    /* a chapter title shown as a main heading outside the page area (for example in the chapter menu) is a label */
+    Array.prototype.forEach.call(document.querySelectorAll("h1"), function(e){ if(e !== h && !main.contains(e) && !e.hasAttribute("role")) e.setAttribute("role", "none"); });
+    var own = Array.prototype.some.call(main.querySelectorAll("h1"), shown);
+    if(h.hidden !== own) h.hidden = own;
+  }
+  new MutationObserver(sync).observe(main, {childList: true, subtree: true});
+  window.addEventListener("hashchange", function(){ setTimeout(sync, 0); });
+  sync();
 })();
 </script>
 </body>
