@@ -273,19 +273,7 @@ body {
   border-radius: var(--radius);
   padding: 32px;
 }
-.open-note .pull {
-  margin: 0 0 16px;
-  padding-left: 20px;
-  border-left: 5px solid var(--accent);
-  font-size: clamp(20px, 2.1vw, 25px);
-  line-height: 1.4;
-  font-weight: 600;
-  color: var(--primary);
-  max-width: 34ch;
-}
-.open-note .licence { margin: 0; font-size: 15.5px; max-width: 60ch; }
 
-.licence a { color: var(--accent-ink); }
 .instructors { background: var(--primary-soft); border-radius: 8px; padding: 22px; }
 .instructors h3 { margin: 0 0 6px; font-size: 19px; color: var(--primary); }
 .instructors p { margin: 0 0 16px; font-size: 15px; }
@@ -544,7 +532,17 @@ a,button,summary,[role=button]{font-family:"OSN Chevron",var(--osn-font,"Atkinso
 .hl-meta{margin:0;font-size:13.5px;font-weight:600;color:var(--muted)}
 /* Instructor box buttons and the credit line */
 .instructors .btn-row{gap:8px}
-.cite-box{margin-top:22px;padding-top:18px;border-top:1px solid var(--line)}
+/* Why everything here is free: a full-width band under the cards */
+.why{position:relative;isolation:isolate;margin:0 0 56px;padding:60px 0 64px;color:#FFFFFF}
+.why::before{content:"";position:absolute;z-index:-1;top:0;bottom:0;left:calc(50% - 50vw);right:calc(50% - 50vw);background:var(--hero-bg)}
+.why h2{margin:0 0 16px;font-size:20px;line-height:1.3;color:#FFFFFF}
+.why h2::after{content:"";display:block;width:72px;height:5px;margin-top:16px;border-radius:3px;background:var(--accent-on-dark)}
+.why p{margin:0}
+.why-lead{font-size:clamp(32px,4.6vw,56px);line-height:1.12;font-weight:700;letter-spacing:-.02em;max-width:21ch;text-wrap:balance}
+.why .why-more{margin-top:22px;font-size:clamp(20px,2.2vw,27px);line-height:1.4;font-weight:600;max-width:44ch}
+.why .why-licence{margin-top:24px;font-size:17px;line-height:1.7;color:var(--hero-sub);max-width:66ch;text-wrap:pretty}
+.why .why-licence a{color:#FFFFFF;white-space:nowrap}
+@media (max-width:640px){.why{padding:44px 0 48px}}
 .cite-box h3{margin:0 0 4px;font-size:17px;color:var(--primary)}
 .cite-box .cite-help{margin:0 0 10px;font-size:14.5px;color:var(--muted)}
 .cite-box label{display:block;margin:0 0 6px;font-size:14px;font-weight:700;color:var(--primary)}
@@ -931,15 +929,21 @@ main:focus{outline:none}
     '</section>';
   }
 
+  /* The mission statement: a full-width band right under the cards */
+  function renderWhyHtml() {
+    return '<section class="why" aria-labelledby="openTitle">' +
+      '<h2 id="openTitle">Why everything here is free</h2>' +
+      '<p class="why-lead">' + PULL[0] + '</p>' +
+      '<p class="why-more">' + PULL[1] + '</p>' +
+      '<p class="why-licence">' + LICENCE + '</p>' +
+    '</section>';
+  }
+
   function renderOpenNoteHtml() {
-    return '<section class="home-section" aria-labelledby="openTitle">' +
-      '<div class="section-head">' +
-        '<h2 id="openTitle">Why everything here is free</h2>' +
-      '</div>' +
+    return '<section class="home-section" aria-labelledby="useTitle">' +
+      '<h2 id="useTitle" class="visually-hidden">Using this work</h2>' +
       '<div class="open-note">' +
         '<div>' +
-          '<p class="pull">' + PULL + '</p>' +
-          '<p class="licence">' + LICENCE + '</p>' +
           '<div class="cite-box">' +
             '<h3>How to credit this work</h3>' +
             '<p class="cite-help">The licence asks you to credit the original. Copy this line into your course, slides or handout. If you changed anything, add “Adapted by” with your name and what you changed.</p>' +
@@ -1086,7 +1090,7 @@ main:focus{outline:none}
   }
   var ADOPT_MAIL = 'mailto:andrew@opensourcenursing.ca?subject=' + encodeURIComponent('I am using OpenSourceNursing.ca in my course') +
     '&body=' + encodeURIComponent('Institution:\nCourse:\nResource(s) I am using:\nApproximate number of students:\n');
-  var PULL ='Knowledge that heals belongs to everyone it might help. A barrier between a nursing student and that knowledge is a barrier to safe patient care.';
+  var PULL = ['Knowledge that heals belongs to everyone it might help.', 'A barrier between a nursing student and that knowledge is a barrier to safe patient care.'];
   var LICENCE = 'That is why every resource on OpenSourceNursing.ca is free to read, print and adapt under a <a href="https://creativecommons.org/licenses/by-nc-sa/4.0/" target="_blank" rel="noopener">CC BY-NC-SA 4.0 licence</a>. The site is built to meet AODA and WCAG 2.1 AA accessibility standards.';
   var FACULTY_MAIL = 'mailto:andrew@opensourcenursing.ca?subject=Faculty%20Resources%20Request';
 
@@ -1097,6 +1101,7 @@ main:focus{outline:none}
       '</div></section>' +
       '<h2 class="paths-head" id="paths" tabindex="-1">Read it, practise it, play it</h2>' +
       '<div class="hl-wrap">' + highlightCardsHtml() + '</div>' +
+      renderWhyHtml() +
       '<section class="home-section" aria-labelledby="findTitle"><h2 id="findTitle" class="visually-hidden">Find a topic</h2>' +
         '<div class="find-band">' + findFormHtml() +
           '<div><span class="chips-label" id="chipsLabel">Popular topics</span>' + topicChipsHtml().replace('<ul class="topic-chips">', '<ul class="topic-chips" aria-labelledby="chipsLabel">') + '</div>' +
