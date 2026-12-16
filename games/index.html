@@ -668,15 +668,15 @@ main:focus{outline:none}
 .game p{margin:0;font-size:15.5px;flex:1}
 .game p a{color:var(--primary);font-weight:700}
 .game .facts-line{font-size:14px;color:var(--muted);flex:0}
-.game .hl-actions{display:flex;flex-wrap:wrap;gap:8px;margin-top:6px}
 .game .hl-kicker{font-size:13px;font-weight:700;color:var(--accent-ink)}
-/* The whole card opens its main link (class "card-open"). Other links and buttons in the card stay on top and work as usual. */
-.hl,.game{position:relative}
-.hl .card-open::before,.game .card-open::before{content:"";position:absolute;inset:0;z-index:1}
-.hl a:not(.card-open),.game a:not(.card-open){position:relative;z-index:2}
-.hl .card-open,.hl .card-open:hover,.hl .card-open:active,.game .card-open,.game .card-open:hover,.game .card-open:active{position:static;filter:none;transform:none}
-.hl:has(.card-open:hover) h3,.game:has(.card-open:hover) h2{text-decoration:underline;text-decoration-thickness:2px;text-underline-offset:3px}
-.hl:has(.card-open:hover),.game:has(.card-open:hover){outline:3px solid var(--primary);outline-offset:0}
+/* The whole card opens the link in its title (class "card-open"). Other links in the card stay on top and work as usual. */
+.game{position:relative}
+.game .card-open{color:inherit;text-decoration:none}
+.game .card-open::before{content:"";position:absolute;inset:0;z-index:1}
+.game .card-open::after{content:"";display:inline-block;width:8px;height:8px;margin-left:9px;vertical-align:.12em;border-right:2.5px solid currentColor;border-top:2.5px solid currentColor;transform:rotate(45deg)}
+.game a:not(.card-open){position:relative;z-index:2;color:var(--primary);font-weight:700}
+.game:has(.card-open:hover) h2{text-decoration:underline;text-decoration-thickness:2px;text-underline-offset:3px}
+.game:has(.card-open:hover){outline:3px solid var(--primary);outline-offset:0}
 @media (max-width:960px){.game-grid{grid-template-columns:1fr}}
 </style>
 <style id="games-alt">
@@ -719,19 +719,17 @@ main:focus{outline:none}
   <li class="game cc">
     <img class="hl-shot" src="../assets/img/home/critical-cues-card-5dd961d0.webp" width="1200" height="675" alt="Pixel art: a nurse with a clipboard thinking over the cues at the bedside of a sleeping patient." decoding="async">
     <span class="hl-kicker">Clinical judgment</span>
-    <h2>Critical Cues</h2>
+    <h2><a class="card-open" href="critical-cues/">Critical Cues</a></h2>
     <p>A pixel-art clinical judgment game built from the EHR simulator. Walk a hospital unit, notice what matters and act on it, then see how you did on each step of the clinical judgment model. Play as an RN or an RPN.</p>
     <p class="facts-line">31 shifts across 7 hospital units</p>
-    <div class="hl-actions"><a class="btn go card-open" href="critical-cues/">Play Critical Cues</a></div>
     <p class="alt-way"><strong>Using a keyboard or a screen reader?</strong> Critical Cues is drawn on a canvas, which assistive technology cannot read. The <a href="../ehrsim">EHR simulator</a> it was built from teaches the same skills: noticing what matters in a chart, acting on it and checking your clinical judgment, with standard buttons and form fields.</p>
   </li>
   <li class="game cy">
     <img class="hl-shot" src="../assets/img/home/rosies-rounds-card-68e6885a.webp" width="1200" height="675" alt="Pixel art: Rosie the red blood cell waving and holding a fan of flash cards, with a cheeky green germ nearby." decoding="async">
     <span class="hl-kicker">Flash cards</span>
-    <h2>Rosie's Rounds</h2>
+    <h2><a class="card-open" href="rosies-rounds/">Rosie's Rounds</a></h2>
     <p>Study key terms with Rosie, a cheerful red blood cell. Learn, quiz, match, spell and race the clock, with daily goals and exam prep. Covers anatomy and physiology and the key terms in every chapter of <a href="../#medsurg">Medical-Surgical Nursing: A Canadian Open Text</a>.</p>
     <p class="facts-line">840 anatomy and physiology cards and 1,555 med-surg key terms</p>
-    <div class="hl-actions"><a class="btn go card-open" href="rosies-rounds/">Play Rosie's Rounds</a></div>
     <p class="alt-way"><strong>Using a keyboard or a screen reader?</strong> All 840 anatomy and physiology cards are also on an <a href="anatomy-cards">accessible page</a>, with search and a quiz-yourself mode. The med-surg terms are on each chapter's Key Terms page: see <a href="#key-terms">Key terms by chapter</a> below.</p>
   </li>
 </ul>

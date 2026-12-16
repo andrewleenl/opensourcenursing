@@ -529,7 +529,6 @@ a,button,summary,[role=button]{font-family:"OSN Chevron",var(--osn-font,"Atkinso
 .hl-kicker{font-size:13px;font-weight:700;color:var(--accent-ink)}
 .hl h3{margin:0;font-size:21px;line-height:1.25;color:var(--primary)}
 .hl p{margin:0;font-size:15px;flex:1}
-.hl-actions{display:flex;flex-wrap:wrap;gap:8px;margin-top:6px}
 @media (max-width:960px){.hl-row {grid-template-columns:1fr}}
 /* An odd last card sits centred under the others instead of alone on the left */
 @media (min-width:961px){.hl-row>.hl:last-child:nth-child(odd){grid-column:1/-1;justify-self:center;width:calc(50% - 9px)}}
@@ -589,13 +588,14 @@ main:focus{outline:none}
 .site-header a.brand-block{text-decoration:none}
 .footer-links{display:flex;flex-wrap:wrap;gap:8px;margin-top:8px}
 @media (max-width:640px){.main-nav{gap:2px}.nav-tab{padding:8px 10px;font-size:14px}}
-/* The whole card opens its main link (class "card-open"). Other links and buttons in the card stay on top and work as usual. */
-.hl,.game{position:relative}
-.hl .card-open::before,.game .card-open::before{content:"";position:absolute;inset:0;z-index:1}
-.hl a:not(.card-open),.game a:not(.card-open){position:relative;z-index:2}
-.hl .card-open,.hl .card-open:hover,.hl .card-open:active,.game .card-open,.game .card-open:hover,.game .card-open:active{position:static;filter:none;transform:none}
-.hl:has(.card-open:hover) h3,.game:has(.card-open:hover) h2{text-decoration:underline;text-decoration-thickness:2px;text-underline-offset:3px}
-.hl:has(.card-open:hover),.game:has(.card-open:hover){outline:3px solid var(--primary);outline-offset:0}
+/* The whole card opens the link in its title (class "card-open"). Other links in the card stay on top and work as usual. */
+.hl{position:relative}
+.hl .card-open{color:inherit;text-decoration:none}
+.hl .card-open::before{content:"";position:absolute;inset:0;z-index:1}
+.hl .card-open::after{content:"";display:inline-block;width:8px;height:8px;margin-left:9px;vertical-align:.12em;border-right:2.5px solid currentColor;border-top:2.5px solid currentColor;transform:rotate(45deg)}
+.hl .hl-link{position:relative;z-index:2;color:var(--primary);font-weight:700;text-decoration:underline;text-underline-offset:3px}
+.hl:has(.card-open:hover) h3{text-decoration:underline;text-decoration-thickness:2px;text-underline-offset:3px}
+.hl:has(.card-open:hover){outline:3px solid var(--primary);outline-offset:0}
 .hl-shot{display:block;width:100%;height:auto;aspect-ratio:16/9;object-fit:cover;object-position:top;border:1px solid var(--line);border-radius:6px;background:var(--surface-alt);margin:0 0 4px}
 .find-band{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.2fr);gap:24px 40px;align-items:end;background:var(--primary-soft);border-radius:var(--radius);padding:26px 28px}
 .find label{display:block;font-size:16px;font-weight:700;color:var(--primary);margin-bottom:6px}
@@ -1058,32 +1058,22 @@ main:focus{outline:none}
     var t = bookTotals();
     return '<div class="hl-row">' +
       '<article class="hl hl-book">' + shot('medsurg') + '<span class="hl-kicker">Open textbook</span>' +
-        '<h3>Medical-Surgical Nursing: A Canadian Open Text</h3>' +
+        '<h3><a class="card-open" data-action="go-view" data-target="medsurg" href="#medsurg">Medical-Surgical Nursing: A Canadian Open Text</a></h3>' +
         '<p>' + t.chapters + ' chapters written for Canadian practice, each with a PowerPoint lecture deck and REx-PN and NCLEX-RN style review questions.</p>' +
-        '<p class="hl-meta">' + EDITION.medsurg + '</p>' +
-        '<div class="hl-actions"><a class="btn go card-open" data-action="go-view" data-target="medsurg" href="#medsurg">Read the textbook</a>' +
-        '<a class="btn outline sm go" data-action="go-view" data-target="medsurg" href="#medsurg">Lecture slides</a>' +
-        '<a class="btn outline sm" href="Medical-Surgical_Nursing_A_Canadian_Open_Text.pdf" download>Download the PDF (22 MB)</a></div></article>' +
+        '<p class="hl-meta">' + EDITION.medsurg + '</p></article>' +
       '<article class="hl hl-math">' + shot('math') + '<span class="hl-kicker">Open textbook</span>' +
-        '<h3>Survival Math: A Canadian Open Text</h3>' +
+        '<h3><a class="card-open" href="Survival_Math/">Survival Math: A Canadian Open Text</a></h3>' +
         '<p>Medication math with a calculator, one formula at a time. 15 chapters take you from units and labels to IV rates, insulin and heparin, with practice tools, a formula sheet and a glossary.</p>' +
-        '<p class="hl-meta">' + EDITION.math + '</p>' +
-        '<div class="hl-actions"><a class="btn go card-open" href="Survival_Math/">Read Survival Math</a>' +
-        '<a class="btn outline sm" href="Survival_Math/Survival_Math.pdf" download>Download the PDF (1 MB)</a></div></article>' +
+        '<p class="hl-meta">' + EDITION.math + '</p></article>' +
       '<article class="hl hl-sim">' + shot('sim') + '<span class="hl-kicker">Clinical simulation</span>' +
-        '<h3>Open Clinical EHR Simulator</h3>' +
-        '<p>A simulated Canadian hospital chart and eMAR with 31 scenarios across 7 hospital units. Practise in Learn mode with tips, or test yourself with no hints, then review a debrief at the end of each shift. For skills labs, OSCE stations and case studies, in English and French.</p>' +
-        '<div class="hl-actions"><a class="btn go card-open" href="ehrsim.html">Launch the simulator</a>' +
-        '<a class="btn outline sm go" href="ehrsim-fr.html" hreflang="fr-CA" lang="fr-CA">Version française</a></div></article>' +
+        '<h3><a class="card-open" href="ehrsim.html">Open Clinical EHR Simulator</a></h3>' +
+        '<p>A simulated Canadian hospital chart and eMAR with 31 scenarios across 7 hospital units. Practise in Learn mode with tips, or test yourself with no hints, then review a debrief at the end of each shift. For skills labs, OSCE stations and case studies, in English and <a class="hl-link" href="ehrsim-fr.html" hreflang="fr-CA">French</a>.</p></article>' +
       '<article class="hl hl-game">' + shot('game') + '<span class="hl-kicker">Browser game</span>' +
-        '<h3>Critical Cues</h3>' +
-        '<p>A pixel-art clinical judgment game built from the EHR simulator: 31 shifts across 7 hospital units, played right in your browser with nothing to install. Play as an RN or an RPN and see how your decisions line up with each step of clinical judgment.</p>' +
-        '<div class="hl-actions"><a class="btn go card-open" href="games/critical-cues/">Play Critical Cues</a>' +
-        '<a class="btn outline sm go" href="games/">See all the games</a></div></article>' +
+        '<h3><a class="card-open" href="games/critical-cues/">Critical Cues</a></h3>' +
+        '<p>A pixel-art clinical judgment game built from the EHR simulator: 31 shifts across 7 hospital units, played right in your browser with nothing to install. Play as an RN or an RPN and see how your decisions line up with each step of clinical judgment.</p></article>' +
       '<article class="hl hl-game hl-rosie">' + shot('rosie') + '<span class="hl-kicker">Flash-card game</span>' +
-        '<h3>Rosie&#39;s Rounds</h3>' +
-        '<p>Study key terms with Rosie, a cheerful red blood cell: 840 anatomy and physiology cards and 1,555 med-surg key terms. Learn, quiz, match, spell and race the clock, with daily goals and exam prep. Plays in your browser on a computer, tablet or phone.</p>' +
-        '<div class="hl-actions"><a class="btn go card-open" href="games/rosies-rounds/">Play Rosie&#39;s Rounds</a></div></article>' +
+        '<h3><a class="card-open" href="games/rosies-rounds/">Rosie&#39;s Rounds</a></h3>' +
+        '<p>Study key terms with Rosie, a cheerful red blood cell: 840 anatomy and physiology cards and 1,555 med-surg key terms. Learn, quiz, match, spell and race the clock, with daily goals and exam prep. Plays in your browser on a computer, tablet or phone.</p></article>' +
     '</div>';
   }
   /* Shown under each book's description. Update when a book is revised (see the errata page). */
