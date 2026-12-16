@@ -1116,8 +1116,8 @@ main:focus{outline:none}
         '<div class="find-band">' + findFormHtml() +
           '<div><span class="chips-label" id="chipsLabel">Popular topics</span>' + topicChipsHtml().replace('<ul class="topic-chips">', '<ul class="topic-chips" aria-labelledby="chipsLabel">') + '</div>' +
         '</div></section>' +
-      renderOpenNoteHtml() +
-      renderPlannedHtml();
+      renderOpenNoteHtml();
+      /* The planned books are off the homepage for now. To bring them back, end the line above with: + renderPlannedHtml(); */
   }
 
   function renderMedSurgView() {
