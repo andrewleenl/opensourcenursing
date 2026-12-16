@@ -2,7 +2,12 @@
 <html lang="en">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<!-- Added to an iPhone or iPad home screen, the page opens without the browser's bars. -->
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="Rosie's Rounds">
+<link rel="icon" type="image/svg+xml" href="/icon.svg">
+<link rel="apple-touch-icon" href="/icon-192.png">
 <title>Rosie's Rounds: Flash-Card Adventures for Nursing Students | OpenSourceNursing.ca</title>
 <meta name="description" content="Rosie's Rounds is a free flash-card game for nursing students: 840 anatomy and physiology cards and 1,555 med-surg key terms. Play in your browser.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -64,6 +69,7 @@
   header .btn { background: transparent; border: 2px solid #fff; margin: 0; }
   footer { border-top: 1px solid var(--line); padding: 1.25rem; font-size: .9rem; }
 </style>
+<link rel="stylesheet" href="/games/fullscreen.css">
 </head>
 <body>
 <header>
@@ -77,7 +83,7 @@
   <h1>Rosie's Rounds</h1>
   <p class="tagline">Flash-card adventures for nursing students. Study key terms with Rosie, a cheerful red blood cell.</p>
 
-  <div class="game">
+  <div class="game" data-fullscreen>
     <iframe
       src="https://itch.io/embed-upload/21484321?color=221c3d"
       title="Rosie's Rounds flash-card game"
@@ -87,7 +93,7 @@
       <a href="https://twelvegaugemage.itch.io/rosies-rounds">Play Rosie's Rounds on itch.io</a>
     </iframe>
   </div>
-  <p class="hint">Tip: use the fullscreen button in the top-right corner of the game for the best view. On a phone or tablet, turn it sideways.</p>
+  <p class="hint">Use the Full screen button above the game for the best view. On an iPhone, the one inside the game cannot work.</p>
 
   <a class="btn" href="https://twelvegaugemage.itch.io/rosies-rounds">Open on itch.io (Windows download) &gt;</a>
 
@@ -113,5 +119,6 @@
 <footer>
   <div class="wrap">Made by Andrew Lee, BEd, BN, MN, RN, CCN(C). Licensed CC BY-NC-SA 4.0.</div>
 </footer>
+<script src="/games/fullscreen.js"></script>
 </body>
 </html>

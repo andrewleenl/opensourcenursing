@@ -2,7 +2,10 @@
 <html lang="en-CA">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<!-- Added to an iPhone or iPad home screen, the page opens without the browser's bars. -->
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="Critical Cues">
 <meta name="theme-color" content="#1E3A5F">
 <title>Critical Cues: a clinical judgment game · OpenSourceNursing.ca</title>
 <meta name="description" content="Critical Cues: a free pixel-art game for nursing students. Walk a hospital unit, notice what matters and act on it in 31 clinical judgment shifts. It plays in your browser, with nothing to install.">
@@ -48,6 +51,7 @@ a:focus-visible { outline: 3px solid #E8A33D; outline-offset: 2px; }
 .about li { margin-bottom: 6px; }
 .note { color: var(--muted); font-size: 15px; border-top: 1px solid var(--line); padding-top: 16px; }
 </style>
+<link rel="stylesheet" href="/games/fullscreen.css">
 </head>
 <body>
 <header><a href="/">OpenSourceNursing.ca</a></header>
@@ -55,7 +59,7 @@ a:focus-visible { outline: 3px solid #E8A33D; outline-offset: 2px; }
 	<h1>Critical Cues</h1>
 	<p class="lead">Walk a hospital unit, notice what matters and act on it. A free pixel-art clinical judgment game for nursing students, built from the scenarios in the <a href="/ehrsim.html">EHR simulator</a>. It plays right here in your browser, with nothing to install.</p>
 
-	<div class="game-embed">
+	<div class="game-embed" data-fullscreen>
 	  <iframe src="https://itch.io/embed-upload/21498975?color=12202a"
 	          title="Critical Cues"
 	          allow="fullscreen; autoplay"
@@ -73,8 +77,9 @@ a:focus-visible { outline: 3px solid #E8A33D; outline-offset: 2px; }
 			<li><strong>Play as an RN or an RPN.</strong> Some decisions change with your scope of practice.</li>
 			<li><strong>Clinical judgment, step by step.</strong> Every decision is tagged with a step of the clinical judgment model, and the debrief shows how you did on each.</li>
 		</ul>
-		<p class="note">Best played on a computer or a tablet held sideways. If the game does not load here, <a href="https://twelvegaugemage.itch.io/critical-cues">open it on itch.io</a>. All patients and staff are fictional; this is not clinical guidance.</p>
+		<p class="note">Best played on a computer or a tablet held sideways. Use the Full screen button above the game: on an iPhone, the one inside the game cannot work. If the game does not load here, <a href="https://twelvegaugemage.itch.io/critical-cues">open it on itch.io</a>. All patients and staff are fictional; this is not clinical guidance.</p>
 	</section>
 </main>
+<script src="/games/fullscreen.js"></script>
 </body>
 </html>
