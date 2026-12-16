@@ -531,6 +531,8 @@ a,button,summary,[role=button]{font-family:"OSN Chevron",var(--osn-font,"Atkinso
 .hl p{margin:0;font-size:15px;flex:1}
 .hl-actions{display:flex;flex-wrap:wrap;gap:8px;margin-top:6px}
 @media (max-width:960px){.hl-row {grid-template-columns:1fr}}
+/* An odd last card sits centred under the others instead of alone on the left */
+@media (min-width:961px){.hl-row>.hl:last-child:nth-child(odd){grid-column:1/-1;justify-self:center;width:calc(50% - 9px)}}
 
 .hero{grid-template-columns:1fr;gap:0;padding:46px 0 120px;margin-bottom:0}
 .hero h1{max-width:26ch}
@@ -1034,12 +1036,13 @@ main:focus{outline:none}
     }).join('') + '</ul>';
   }
 
-  /* The four projects as short cards: med-surg textbook, Survival Math, simulator, games. Each has a real screenshot. */
+  /* The five projects as short cards: med-surg textbook, Survival Math, simulator, Critical Cues, Rosie's Rounds. Each has a real screenshot. */
   var SHOTS = {
     medsurg: ['assets/img/home/medsurg-577a5047.webp', 'A chapter page from the textbook: section 16.3, ECG Interpretation Fundamentals, with a labelled ECG waveform figure.'],
     math: ['assets/img/home/survival-math-77d61bd3.webp', 'The Survival Math title page: pixel-art campsite at night with a tent, a first-aid kit and a calculator character.'],
     sim: ['assets/img/home/ehr-simulator-c23cfb36.webp', 'The EHR simulator unit board for 5 North Medicine, with a patient assignment and a worklist of medications and assessments due.'],
-    game: ['assets/img/home/critical-cues-48161c73.webp', 'The Critical Cues title screen: a pixel-art hospital unit with buttons to choose Registered Nurse or Registered Practical Nurse and start a shift.']
+    game: ['assets/img/home/critical-cues-48161c73.webp', 'The Critical Cues title screen: a pixel-art hospital unit with buttons to choose Registered Nurse or Registered Practical Nurse and start a shift.'],
+    rosie: ['assets/img/home/rosies-rounds-55e3e3ac.webp', 'The Rosie\'s Rounds title screen: Rosie the red blood cell with a heart on the Cell Yeah! side and in a detective hat beside a germ on the Patho Pursuit side, each with a Play button.']
   };
   function shot(k) {
     return '<img class="hl-shot" src="' + SHOTS[k][0] + '" width="1200" height="675" alt="' + esc(SHOTS[k][1]) + '" decoding="async">';
@@ -1065,12 +1068,15 @@ main:focus{outline:none}
         '<p>A simulated Canadian hospital chart and eMAR with 31 scenarios across 7 hospital units. Practise in Learn mode with tips, or test yourself with no hints, then review a debrief at the end of each shift. For skills labs, OSCE stations and case studies, in English and French.</p>' +
         '<div class="hl-actions"><a class="btn go" href="ehrsim.html">Launch the simulator</a>' +
         '<a class="btn outline sm go" href="ehrsim-fr.html" hreflang="fr-CA" lang="fr-CA">Version française</a></div></article>' +
-      '<article class="hl hl-game">' + shot('game') + '<span class="hl-kicker">Browser games</span>' +
+      '<article class="hl hl-game">' + shot('game') + '<span class="hl-kicker">Browser game</span>' +
         '<h3>Critical Cues</h3>' +
-        '<p>A pixel-art clinical judgment game built from the EHR simulator: 31 shifts across 7 hospital units, played right in your browser with nothing to install. A flash-card game sits alongside it: <strong>Rosie&#39;s Rounds</strong>, with anatomy and physiology cards and the key terms in every med-surg chapter.</p>' +
+        '<p>A pixel-art clinical judgment game built from the EHR simulator: 31 shifts across 7 hospital units, played right in your browser with nothing to install. Play as an RN or an RPN and see how your decisions line up with each step of clinical judgment.</p>' +
         '<div class="hl-actions"><a class="btn go" href="games/critical-cues/">Play Critical Cues</a>' +
-        '<a class="btn outline sm go" href="games/rosies-rounds/">Play Rosie&#39;s Rounds</a>' +
         '<a class="btn outline sm go" href="games/">See all the games</a></div></article>' +
+      '<article class="hl hl-game hl-rosie">' + shot('rosie') + '<span class="hl-kicker">Flash-card game</span>' +
+        '<h3>Rosie&#39;s Rounds</h3>' +
+        '<p>Study key terms with Rosie, a cheerful red blood cell: 848 anatomy and physiology cards and 1,555 med-surg key terms. Learn, quiz, match, spell and race the clock, with daily goals and exam prep. Plays in your browser on a computer, tablet or phone.</p>' +
+        '<div class="hl-actions"><a class="btn go" href="games/rosies-rounds/">Play Rosie&#39;s Rounds</a></div></article>' +
     '</div>';
   }
   /* Shown under each book's description. Update when a book is revised (see the errata page). */
