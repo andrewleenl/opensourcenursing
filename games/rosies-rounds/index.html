@@ -1,0 +1,117 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Rosie's Rounds: Flash-Card Adventures for Nursing Students | OpenSourceNursing.ca</title>
+<meta name="description" content="Rosie's Rounds is a free flash-card game for nursing students: 848 anatomy and physiology cards and 1,555 med-surg key terms. Play in your browser.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible:ital,wght@0,400;0,700;1,400&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --lake: #1E3A5F;
+    --maple: #B3261E;
+    --ink: #1b1f24;
+    --paper: #f7f5f1;
+    --line: #d9d4cc;
+  }
+  * { box-sizing: border-box; }
+  body {
+    margin: 0;
+    font-family: "Atkinson Hyperlegible", system-ui, sans-serif;
+    color: var(--ink);
+    background: var(--paper);
+    line-height: 1.6;
+  }
+  header {
+    background: var(--lake);
+    color: #fff;
+    padding: 1rem 1.25rem;
+  }
+  header .wrap { display: flex; align-items: center; justify-content: space-between; gap: 1rem; flex-wrap: wrap; }
+  header a.site { color: #fff; font-weight: 700; text-decoration: none; font-size: 1.1rem; }
+  .wrap { max-width: 1000px; margin: 0 auto; }
+  main { padding: 1.5rem 1.25rem 3rem; }
+  h1 { color: var(--lake); margin: 0 0 .25rem; font-size: 2rem; line-height: 1.2; }
+  .tagline { margin: 0 0 1.25rem; font-size: 1.1rem; }
+  .game {
+    position: relative;
+    width: 100%;
+    aspect-ratio: 960 / 560;
+    background: #221c3d;
+    border-radius: 10px;
+    overflow: hidden;
+    box-shadow: 0 6px 20px rgba(0,0,0,.18);
+  }
+  .game iframe { position: absolute; inset: 0; width: 100%; height: 100%; border: 0; }
+  .hint { font-size: .95rem; margin: .6rem 0 1.5rem; }
+  h2 { color: var(--lake); font-size: 1.35rem; margin: 1.75rem 0 .5rem; }
+  ul { padding-left: 1.25rem; }
+  .btn {
+    display: inline-block;
+    background: var(--maple);
+    color: #fff;
+    font-weight: 700;
+    text-decoration: none;
+    padding: .65rem 1.1rem;
+    border-radius: 8px;
+    margin: .25rem .5rem .25rem 0;
+  }
+  .btn.secondary { background: var(--lake); }
+  .btn:hover, .btn:focus-visible { filter: brightness(1.12); }
+  .btn:focus-visible, a:focus-visible { outline: 3px solid #f2b705; outline-offset: 2px; }
+  header .btn { background: transparent; border: 2px solid #fff; margin: 0; }
+  footer { border-top: 1px solid var(--line); padding: 1.25rem; font-size: .9rem; }
+</style>
+</head>
+<body>
+<header>
+  <div class="wrap">
+    <a class="site" href="/">OpenSourceNursing.ca</a>
+    <a class="btn" href="/">Home &gt;</a>
+  </div>
+</header>
+
+<main class="wrap">
+  <h1>Rosie's Rounds</h1>
+  <p class="tagline">Flash-card adventures for nursing students. Study key terms with Rosie, a cheerful red blood cell.</p>
+
+  <div class="game">
+    <iframe
+      src="https://itch.io/embed-upload/21484321?color=221c3d"
+      title="Rosie's Rounds flash-card game"
+      allow="autoplay; fullscreen"
+      allowfullscreen
+      loading="lazy">
+      <a href="https://twelvegaugemage.itch.io/rosies-rounds">Play Rosie's Rounds on itch.io</a>
+    </iframe>
+  </div>
+  <p class="hint">Tip: use the fullscreen button in the top-right corner of the game for the best view. On a phone or tablet, turn it sideways.</p>
+
+  <a class="btn" href="https://twelvegaugemage.itch.io/rosies-rounds">Open on itch.io (Windows download) &gt;</a>
+
+  <h2>Two games in one</h2>
+  <ul>
+    <li><strong>Cell Yeah!</strong> – 848 anatomy and physiology cards, organized by body system.</li>
+    <li><strong>Patho Pursuit</strong> – 1,555 key terms from <em>Medical-Surgical Nursing: A Canadian Open Text</em>, organized by chapter.</li>
+  </ul>
+
+  <h2>Five ways to study</h2>
+  <ul>
+    <li><strong>Learn</strong> – flip cards at your own pace.</li>
+    <li><strong>Quiz quest</strong> – multiple-choice rounds on the cards you need to review.</li>
+    <li><strong>Match</strong> – pair terms with their meanings.</li>
+    <li><strong>Spell it</strong> – build the term letter by letter.</li>
+    <li><strong>Rush</strong> – a quick timed round, just for fun.</li>
+  </ul>
+  <p>Daily goals, streaks, levels and trophies keep you coming back, and exam prep lets you pick the chapters on your exam and take a practice test.</p>
+
+  <p><em>Study aid only. Always follow your program, your textbook and current practice standards.</em></p>
+</main>
+
+<footer>
+  <div class="wrap">Made by Andrew Lee, BEd, BN, MN, RN, CCN(C). Licensed CC BY-NC-SA 4.0.</div>
+</footer>
+</body>
+</html>
