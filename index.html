@@ -589,6 +589,13 @@ main:focus{outline:none}
 .site-header a.brand-block{text-decoration:none}
 .footer-links{display:flex;flex-wrap:wrap;gap:8px;margin-top:8px}
 @media (max-width:640px){.main-nav{gap:2px}.nav-tab{padding:8px 10px;font-size:14px}}
+/* The whole card opens its main link (class "card-open"). Other links and buttons in the card stay on top and work as usual. */
+.hl,.game{position:relative}
+.hl .card-open::before,.game .card-open::before{content:"";position:absolute;inset:0;z-index:1}
+.hl a:not(.card-open),.game a:not(.card-open){position:relative;z-index:2}
+.hl .card-open,.hl .card-open:hover,.hl .card-open:active,.game .card-open,.game .card-open:hover,.game .card-open:active{position:static;filter:none;transform:none}
+.hl:has(.card-open:hover) h3,.game:has(.card-open:hover) h2{text-decoration:underline;text-decoration-thickness:2px;text-underline-offset:3px}
+.hl:has(.card-open:hover),.game:has(.card-open:hover){outline:3px solid var(--primary);outline-offset:0}
 .hl-shot{display:block;width:100%;height:auto;aspect-ratio:16/9;object-fit:cover;object-position:top;border:1px solid var(--line);border-radius:6px;background:var(--surface-alt);margin:0 0 4px}
 .find-band{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.2fr);gap:24px 40px;align-items:end;background:var(--primary-soft);border-radius:var(--radius);padding:26px 28px}
 .find label{display:block;font-size:16px;font-weight:700;color:var(--primary);margin-bottom:6px}
@@ -1036,13 +1043,13 @@ main:focus{outline:none}
     }).join('') + '</ul>';
   }
 
-  /* The five projects as short cards: med-surg textbook, Survival Math, simulator, Critical Cues, Rosie's Rounds. Each has a real screenshot. */
+  /* The five projects as short cards: med-surg textbook, Survival Math, simulator, Critical Cues, Rosie's Rounds. Pictures are drawn in Aseprite. */
   var SHOTS = {
-    medsurg: ['assets/img/home/medsurg-577a5047.webp', 'A chapter page from the textbook: section 16.3, ECG Interpretation Fundamentals, with a labelled ECG waveform figure.'],
-    math: ['assets/img/home/survival-math-77d61bd3.webp', 'The Survival Math title page: pixel-art campsite at night with a tent, a first-aid kit and a calculator character.'],
-    sim: ['assets/img/home/ehr-simulator-c23cfb36.webp', 'The EHR simulator unit board for 5 North Medicine, with a patient assignment and a worklist of medications and assessments due.'],
-    game: ['assets/img/home/critical-cues-8723d7a4.webp', 'The Critical Cues title screen: a pixel-art hospital at sunset with an ambulance outside, and buttons to choose Registered Nurse or Registered Practical Nurse and start a shift.'],
-    rosie: ['assets/img/home/rosies-rounds-55e3e3ac.webp', 'The Rosie\'s Rounds title screen: Rosie the red blood cell with a heart on the Cell Yeah! side and in a detective hat beside a germ on the Patho Pursuit side, each with a Play button.']
+    medsurg: ['assets/img/home/medsurg-card-233702a9.webp', 'Pixel art: an anatomical heart glowing above an open textbook in a library, with a heart tracing behind it.'],
+    math: ['assets/img/home/survival-math-card-e0fdf4f3.webp', 'Pixel art: a smiling calculator in a camp hat toasting a marshmallow beside a tent on a starry night.'],
+    sim: ['assets/img/home/ehr-simulator-card-a27b4938.webp', 'Pixel art: a hospital chart on a computer screen, with a scanner reading a patient wristband on the desk.'],
+    game: ['assets/img/home/critical-cues-card-5dd961d0.webp', 'Pixel art: a nurse with a clipboard thinking over the cues at the bedside of a sleeping patient.'],
+    rosie: ['assets/img/home/rosies-rounds-card-68e6885a.webp', 'Pixel art: Rosie the red blood cell waving and holding a fan of flash cards, with a cheeky green germ nearby.']
   };
   function shot(k) {
     return '<img class="hl-shot" src="' + SHOTS[k][0] + '" width="1200" height="675" alt="' + esc(SHOTS[k][1]) + '" decoding="async">';
@@ -1054,29 +1061,29 @@ main:focus{outline:none}
         '<h3>Medical-Surgical Nursing: A Canadian Open Text</h3>' +
         '<p>' + t.chapters + ' chapters written for Canadian practice, each with a PowerPoint lecture deck and REx-PN and NCLEX-RN style review questions.</p>' +
         '<p class="hl-meta">' + EDITION.medsurg + '</p>' +
-        '<div class="hl-actions"><a class="btn go" data-action="go-view" data-target="medsurg" href="#medsurg">Read the textbook</a>' +
+        '<div class="hl-actions"><a class="btn go card-open" data-action="go-view" data-target="medsurg" href="#medsurg">Read the textbook</a>' +
         '<a class="btn outline sm go" data-action="go-view" data-target="medsurg" href="#medsurg">Lecture slides</a>' +
         '<a class="btn outline sm" href="Medical-Surgical_Nursing_A_Canadian_Open_Text.pdf" download>Download the PDF (22 MB)</a></div></article>' +
       '<article class="hl hl-math">' + shot('math') + '<span class="hl-kicker">Open textbook</span>' +
         '<h3>Survival Math: A Canadian Open Text</h3>' +
         '<p>Medication math with a calculator, one formula at a time. 15 chapters take you from units and labels to IV rates, insulin and heparin, with practice tools, a formula sheet and a glossary.</p>' +
         '<p class="hl-meta">' + EDITION.math + '</p>' +
-        '<div class="hl-actions"><a class="btn go" href="Survival_Math/">Read Survival Math</a>' +
+        '<div class="hl-actions"><a class="btn go card-open" href="Survival_Math/">Read Survival Math</a>' +
         '<a class="btn outline sm" href="Survival_Math/Survival_Math.pdf" download>Download the PDF (1 MB)</a></div></article>' +
       '<article class="hl hl-sim">' + shot('sim') + '<span class="hl-kicker">Clinical simulation</span>' +
         '<h3>Open Clinical EHR Simulator</h3>' +
         '<p>A simulated Canadian hospital chart and eMAR with 31 scenarios across 7 hospital units. Practise in Learn mode with tips, or test yourself with no hints, then review a debrief at the end of each shift. For skills labs, OSCE stations and case studies, in English and French.</p>' +
-        '<div class="hl-actions"><a class="btn go" href="ehrsim.html">Launch the simulator</a>' +
+        '<div class="hl-actions"><a class="btn go card-open" href="ehrsim.html">Launch the simulator</a>' +
         '<a class="btn outline sm go" href="ehrsim-fr.html" hreflang="fr-CA" lang="fr-CA">Version française</a></div></article>' +
       '<article class="hl hl-game">' + shot('game') + '<span class="hl-kicker">Browser game</span>' +
         '<h3>Critical Cues</h3>' +
         '<p>A pixel-art clinical judgment game built from the EHR simulator: 31 shifts across 7 hospital units, played right in your browser with nothing to install. Play as an RN or an RPN and see how your decisions line up with each step of clinical judgment.</p>' +
-        '<div class="hl-actions"><a class="btn go" href="games/critical-cues/">Play Critical Cues</a>' +
+        '<div class="hl-actions"><a class="btn go card-open" href="games/critical-cues/">Play Critical Cues</a>' +
         '<a class="btn outline sm go" href="games/">See all the games</a></div></article>' +
       '<article class="hl hl-game hl-rosie">' + shot('rosie') + '<span class="hl-kicker">Flash-card game</span>' +
         '<h3>Rosie&#39;s Rounds</h3>' +
         '<p>Study key terms with Rosie, a cheerful red blood cell: 840 anatomy and physiology cards and 1,555 med-surg key terms. Learn, quiz, match, spell and race the clock, with daily goals and exam prep. Plays in your browser on a computer, tablet or phone.</p>' +
-        '<div class="hl-actions"><a class="btn go" href="games/rosies-rounds/">Play Rosie&#39;s Rounds</a></div></article>' +
+        '<div class="hl-actions"><a class="btn go card-open" href="games/rosies-rounds/">Play Rosie&#39;s Rounds</a></div></article>' +
     '</div>';
   }
   /* Shown under each book's description. Update when a book is revised (see the errata page). */
