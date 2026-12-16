@@ -21,7 +21,7 @@
   var openBtn = bar.querySelector('.fs-open'), tip = bar.querySelector('.fs-tip');
   tip.textContent = !iphone ? 'On a phone or tablet, turn it sideways.'
     : installed ? 'Turn your phone sideways.'
-    : 'Turn your phone sideways. To hide Safari’s bars as well, tap Share, then Add to Home Screen, and open the game from there.';
+    : 'Turn your phone sideways. To hide the browser bars as well, tap Share, then Add to Home Screen, and open the game from there.';
 
   var closeBtn = document.createElement('button');
   closeBtn.type = 'button';
