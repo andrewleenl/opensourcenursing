@@ -225,13 +225,6 @@ body {
   border-radius: 3px;
   background: var(--accent-on-dark);
 }
-.hero-lead {
-  font-size: clamp(17px, 1.45vw, 19px);
-  line-height: 1.62;
-  color: var(--hero-sub);
-  max-width: 54ch;
-  margin: 0 0 28px;
-}
 
 /* Table of contents card in the hero */
 
@@ -523,11 +516,9 @@ a,button,summary,[role=button]{font-family:"OSN Chevron",var(--osn-font,"Atkinso
 
 .hero{grid-template-columns:1fr;gap:0;padding:46px 0 120px;margin-bottom:0}
 .hero h1{max-width:26ch}
-.hero-lead{max-width:68ch;margin-bottom:0}
-.paths-head{position:relative;margin:-84px 0 14px;background:var(--hero-bg);color:#fff;font-size:15px;font-weight:700;letter-spacing:.06em;text-transform:uppercase}
-.hl-wrap{position:relative;z-index:1;margin:0 0 56px}
-#paths,#instructors{scroll-margin-top:96px}
-#paths:focus,#instructors:focus{outline:none}
+.hl-wrap{position:relative;z-index:1;margin:-76px 0 56px}
+#instructors{scroll-margin-top:96px}
+#instructors:focus{outline:none}
 /* Edition and update line on the book cards */
 .hl-meta{margin:0;font-size:13.5px;font-weight:600;color:var(--muted)}
 /* Instructor box buttons and the credit line */
@@ -1097,9 +1088,8 @@ main:focus{outline:none}
   function renderHomeView() {
     return '<section class="hero" aria-labelledby="heroTitle"><div>' +
         '<h1 id="heroTitle" tabindex="-1">Free Canadian nursing textbooks, lecture slides and clinical tools</h1>' +
-        '<p class="hero-lead">Open resources for practical and registered nursing students and the faculty who teach them, written and maintained by Andrew Lee, BEd, BN, MN, RN, CCN(C). Licensed CC BY-NC-SA 4.0.</p>' +
       '</div></section>' +
-      '<h2 class="paths-head" id="paths" tabindex="-1">Read it, practise it, play it</h2>' +
+      '<h2 class="visually-hidden">Textbooks, simulator and games</h2>' +
       '<div class="hl-wrap">' + highlightCardsHtml() + '</div>' +
       renderWhyHtml() +
       '<section class="home-section" aria-labelledby="findTitle"><h2 id="findTitle" class="visually-hidden">Find a topic</h2>' +
