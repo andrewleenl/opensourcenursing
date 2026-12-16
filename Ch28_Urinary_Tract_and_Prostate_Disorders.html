@@ -9,8 +9,8 @@ try{var osnT=localStorage.getItem("osn-theme");if(osnT==="light"||osnT==="dark")
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="theme-color" content="#1E3A5F">
 <link rel="manifest" href="manifest.json">
-<link rel="icon" type="image/svg+xml" href="icon.svg">
-<link rel="apple-touch-icon" href="icon-192.png">
+<link rel="icon" type="image/svg+xml" href="icon.svg?v=2">
+<link rel="apple-touch-icon" href="icon-192.png?v=2">
 <title>Chapter 28: Urinary Tract and Prostate Disorders · Medical-Surgical Nursing: A Canadian Open Text</title>
 <meta name="author" content="Andrew Lee, BEd, BN, MN, RN, CCN(C)">
 <meta name="description" content="Chapter 28 of Medical-Surgical Nursing: A Canadian Open Text — urinary tract infection, urolithiasis, urinary retention and obstruction, incontinence, benign prostatic hyperplasia, prostatitis, and bladder and prostate cancer.">
@@ -22,14 +22,14 @@ try{var osnT=localStorage.getItem("osn-theme");if(osnT==="light"||osnT==="dark")
 <meta property="og:url" content="https://opensourcenursing.ca/Ch28_Urinary_Tract_and_Prostate_Disorders">
 <meta property="og:title" content="Chapter 28: Urinary Tract and Prostate Disorders · Medical-Surgical Nursing: A Canadian Open Text">
 <meta property="og:description" content="Chapter 28 of Medical-Surgical Nursing: A Canadian Open Text — urinary tract infection, urolithiasis, urinary retention and obstruction, incontinence, benign prostatic hyperplasia, prostatitis, and bladder and prostate cancer.">
-<meta property="og:image" content="https://opensourcenursing.ca/assets/og/ch28-131fabce.png">
+<meta property="og:image" content="https://opensourcenursing.ca/assets/og/ch28-30b91841.png">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
 <meta property="og:image:alt" content="Chapter 28: Urinary Tract and Prostate Disorders, from Medical-Surgical Nursing: A Canadian Open Text. OpenSourceNursing.ca">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:title" content="Chapter 28: Urinary Tract and Prostate Disorders · Medical-Surgical Nursing: A Canadian Open Text">
 <meta name="twitter:description" content="Chapter 28 of Medical-Surgical Nursing: A Canadian Open Text — urinary tract infection, urolithiasis, urinary retention and obstruction, incontinence, benign prostatic hyperplasia, prostatitis, and bladder and prostate cancer.">
-<meta name="twitter:image" content="https://opensourcenursing.ca/assets/og/ch28-131fabce.png">
+<meta name="twitter:image" content="https://opensourcenursing.ca/assets/og/ch28-30b91841.png">
 <style>
 :root{
   --bg:#F3F5F8; --surface:#FFFFFF; --sand:#E6EAF0; --ink:#1F2933; --muted:#536070;
@@ -393,7 +393,7 @@ main .osn-open ul.osn-toc a:hover{text-decoration:underline!important}
   "license": "https://creativecommons.org/licenses/by-nc-sa/4.0/"
  },
  "position": 28,
- "image": "https://opensourcenursing.ca/assets/og/ch28-131fabce.png"
+ "image": "https://opensourcenursing.ca/assets/og/ch28-30b91841.png"
 }
 </script>
 <style id="osn-chapter-auto-dark">
@@ -415,14 +415,26 @@ html:not([data-theme="light"]){--osn-hdr-bg:#16202C;--osn-hdr-title:#E6EBF1;--os
 /* Colour contrast fixes found by axe-core (optimize_site.py) */
 :root{--line-strong:#56657A}html[data-theme="dark"]{--line-strong:#929DAC}@media (prefers-color-scheme:dark){html:not([data-theme="light"]){--line-strong:#929DAC}}
 </style>
+<style id="osn-logo">
+/* Header logo, drawn in Aseprite (optimize_site.py). The title has a light and a dark version. */
+html body .osn-header [class*="crest"]{display:block!important;flex:none;width:auto!important;height:auto!important;min-width:0!important;padding:0!important;background:none!important;border:0!important;border-radius:0!important;box-shadow:none!important}
+.osn-logo-mark{display:block;height:54px;width:auto;max-width:none;margin:0;border:0;border-radius:0;background:none}
+.osn-logo-title{display:block;width:304px;max-width:100%;height:auto;margin:0;border:0;border-radius:0;background:none}
+.osn-logo-title.on-dark{display:none}
+html[data-theme="dark"] .osn-logo-title.on-dark{display:block}
+html[data-theme="dark"] .osn-logo-title.on-light{display:none}
+@media (prefers-color-scheme:dark){html:not([data-theme="light"]) .osn-logo-title.on-dark{display:block}html:not([data-theme="light"]) .osn-logo-title.on-light{display:none}}
+@media (max-width:700px){.osn-logo-mark{height:42px}.osn-logo-title{width:min(228px,50vw)}}
+@media print{html .osn-logo-title.on-dark{display:none!important}html .osn-logo-title.on-light{display:block!important}}
+</style>
 </head>
 <body>
 <a class="skip" href="#main">Skip to main content</a>
 
 <header class="osn-header">
-  <div class="crest" aria-hidden="true">ON</div>
+  <div class="crest" aria-hidden="true"><img class="osn-logo-mark" src="assets/img/logo/osn-mark-d27b5787.webp" width="368" height="336" alt=""></div>
   <div class="brand">
-    <span class="site">OpenSourceNursing.ca</span>
+    <span class="site"><img class="osn-logo-title on-light" src="assets/img/logo/osn-title-light-93f917e2.webp" width="1140" height="120" alt="OpenSourceNursing.ca"><img class="osn-logo-title on-dark" src="assets/img/logo/osn-title-dark-39db3a73.webp" width="1140" height="120" alt="OpenSourceNursing.ca"></span>
     <span class="tag">Canadian Open Educational Resources for Nursing Education &bull; CC BY-NC-SA 4.0</span>
   </div>
   <div class="bookref" id="bookref"></div>

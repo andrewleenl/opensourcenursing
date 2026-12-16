@@ -26,7 +26,9 @@ What it does:
      book and chapter details that search engines read.
   8. Search. The search index for the Search page is rebuilt from both books
      (assets/search/).
-  9. Sitemap. The Games page and last-updated dates are added to sitemap.xml
+  9. Logo. Every chapter's header gets the maple-leaf logo and the lettered
+     title in place of the old "ON" square (pictures in assets/img/logo/).
+ 10. Sitemap. The Games page and last-updated dates are added to sitemap.xml
      (the dates come from Git; without Git this step is skipped).
 
 It is safe to run again and again: pages that are already done are left alone.
@@ -372,7 +374,7 @@ LICENCE_URL = "https://creativecommons.org/licenses/by-nc-sa/4.0/"
 OG_DIR = ASSETS + "/og"
 SEARCH_DIR = ASSETS + "/search"
 TOOLS_FONTS = "_tools/fonts"
-OG_VERSION = "og1"
+OG_VERSION = "og2"
 MED_BOOK = "Medical-Surgical Nursing: A Canadian Open Text"
 SM_BOOK = "Survival Math: A Canadian Open Text"
 
@@ -546,12 +548,11 @@ def draw_og(kicker, label, title, footer, fonts):
     im = Image.new("RGB", (W, H), bg)
     d = ImageDraw.Draw(im)
     d.rectangle((0, H - 14, W, H), fill=red)
-    x0, y0 = 72, 64
-    d.rounded_rectangle((x0, y0, x0 + 64, y0 + 64), radius=10, fill=white)
-    d.rectangle((x0, y0 + 58, x0 + 64, y0 + 64), fill=red)
-    f = ImageFont.truetype(bold, 30)
-    d.text((x0 + 32 - d.textlength("ON", font=f) / 2, y0 + 13), "ON", font=f, fill=bg)
-    d.text((x0 + 84, y0 + 14), "OpenSourceNursing.ca", font=ImageFont.truetype(bold, 32), fill=white)
+    mark = Image.open("_tools/logo/mark-on-navy.png").convert("RGBA").resize((144, 132), Image.NEAREST)
+    name = Image.open("_tools/logo/header-title-dark.png").convert("RGBA")
+    name = name.resize((name.width // 2, name.height // 2), Image.NEAREST)
+    im.paste(mark, (66, 40), mark)
+    im.paste(name, (228, 78), name)
     d.text((72, 196), kicker.upper(), font=ImageFont.truetype(bold, 24), fill="#F28B82")
     y = 240
     if label:
@@ -843,6 +844,41 @@ def a11y_css(page):
         return None
     return '<style id="osn-a11y-fixes">\n/* Colour contrast fixes found by axe-core (optimize_site.py) */\n' + "\n".join(parts) + "\n</style>\n"
 
+# ---------------------------------------------------------------- header logo in the chapters
+LOGO_DIR = IMG_DIR + "/logo"
+LOGO_CSS = """/* Header logo, drawn in Aseprite (optimize_site.py). The title has a light and a dark version. */
+html body .osn-header [class*="crest"]{display:block!important;flex:none;width:auto!important;height:auto!important;min-width:0!important;padding:0!important;background:none!important;border:0!important;border-radius:0!important;box-shadow:none!important}
+.osn-logo-mark{display:block;height:54px;width:auto;max-width:none;margin:0;border:0;border-radius:0;background:none}
+.osn-logo-title{display:block;width:304px;max-width:100%;height:auto;margin:0;border:0;border-radius:0;background:none}
+.osn-logo-title.on-dark{display:none}
+html[data-theme="dark"] .osn-logo-title.on-dark{display:block}
+html[data-theme="dark"] .osn-logo-title.on-light{display:none}
+@media (prefers-color-scheme:dark){html:not([data-theme="light"]) .osn-logo-title.on-dark{display:block}html:not([data-theme="light"]) .osn-logo-title.on-light{display:none}}
+@media (max-width:700px){.osn-logo-mark{height:42px}.osn-logo-title{width:min(228px,50vw)}}
+@media print{html .osn-logo-title.on-dark{display:none!important}html .osn-logo-title.on-light{display:block!important}}
+"""
+CREST_RE = re.compile(r'(<(a|span|div)\b[^>]*class="[^"]*crest[^"]*"[^>]*>)\s*ON\s*(</\2>)')
+
+
+def header_logo(page, text):
+    """Swap the old "ON" square and typed site name in a chapter's header for the logo pictures."""
+    m = CREST_RE.search(text)
+    if m:
+        pre = rel_prefix(page)
+
+        def img(kind, cls, alt):
+            path = sorted(glob.glob("%s/osn-%s-*.webp" % (LOGO_DIR, kind)))[-1].replace("\\", "/")
+            w, h = {"mark": (368, 336)}.get(kind, (1140, 120))
+            return '<img class="%s" src="%s%s" width="%d" height="%d" alt="%s">' % (cls, pre, path, w, h, alt)
+        name = img("title-light", "osn-logo-title on-light", "OpenSourceNursing.ca") + img("title-dark", "osn-logo-title on-dark", "OpenSourceNursing.ca")
+        head, tail = text[:m.start()], text[m.end():]
+        tail = re.sub(r">OpenSourceNursing\.ca(</\w+>)(?:<br>)?", lambda t: ">" + name + t.group(1), tail, count=1)
+        text = head + m.group(1) + img("mark", "osn-logo-mark", "") + m.group(3) + tail
+    if 'class="osn-logo-mark"' in text:
+        text = set_block(text, "osn-logo", '<style id="osn-logo">\n' + LOGO_CSS + "</style>\n", "head-end")
+    return text
+
+
 # ---------------------------------------------------------------- run all the extras
 def site_extras(all_pages, dry):
     notes, state = [], {}
@@ -869,6 +905,11 @@ def site_extras(all_pages, dry):
         fixes = a11y_css(page)
         if fixes:
             text = set_block(text, "osn-a11y-fixes", fixes, "head-end")
+        if kind_of(page) in ("med", "sm") or page.startswith("Survival_Math/"):
+            new = header_logo(page, text)
+            if new != text:
+                text = new
+                done.append("header logo")
         text, note = share_image(page, text, dry, state)
         if note:
             done.append(note)

@@ -236,8 +236,8 @@ class Shell:
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="theme-color" content="#1E3A5F">
 <link rel="manifest" href="{SITE}manifest.json">
-<link rel="icon" type="image/svg+xml" href="{SITE}icon.svg">
-<link rel="apple-touch-icon" href="{SITE}icon-192.png">
+<link rel="icon" type="image/svg+xml" href="{SITE}icon.svg?v=2">
+<link rel="apple-touch-icon" href="{SITE}icon-192.png?v=2">
 <title>{html.escape(title)}</title>
 <meta name="description" content="{html.escape(desc)}">
 <meta name="author" content="{AUTHOR}">
@@ -248,14 +248,14 @@ class Shell:
 <meta property="og:url" content="{url}">
 <meta property="og:title" content="{t}">
 <meta property="og:description" content="{d}">
-<meta property="og:image" content="https://opensourcenursing.ca/og-image.png">
+<meta property="og:image" content="https://opensourcenursing.ca/og-image.png?v=2">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
 <meta property="og:image:alt" content="OpenSourceNursing.ca: free Canadian nursing textbooks, lecture slides and clinical tools">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:title" content="{t}">
 <meta name="twitter:description" content="{d}">
-<meta name="twitter:image" content="https://opensourcenursing.ca/og-image.png">
+<meta name="twitter:image" content="https://opensourcenursing.ca/og-image.png?v=2">
 {self.site_styles}
 {self.extra}{more}
 </head>"""

@@ -9,8 +9,8 @@ try{var osnT=localStorage.getItem("osn-theme");if(osnT==="light"||osnT==="dark")
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="theme-color" content="#1E3A5F">
 <link rel="manifest" href="manifest.json">
-<link rel="icon" type="image/svg+xml" href="icon.svg">
-<link rel="apple-touch-icon" href="icon-192.png">
+<link rel="icon" type="image/svg+xml" href="icon.svg?v=2">
+<link rel="apple-touch-icon" href="icon-192.png?v=2">
 <title>Chapter 31: Stroke · Medical-Surgical Nursing: A Canadian Open Text</title>
 <meta name="description" content="Chapter 31 of Medical-Surgical Nursing: A Canadian Open Text — transient ischemic attack, ischemic stroke, intracerebral hemorrhage, aneurysmal subarachnoid hemorrhage, stroke unit care and secondary prevention.">
 <!-- osn-share-preview -->
@@ -21,14 +21,14 @@ try{var osnT=localStorage.getItem("osn-theme");if(osnT==="light"||osnT==="dark")
 <meta property="og:url" content="https://opensourcenursing.ca/Ch31_Stroke">
 <meta property="og:title" content="Chapter 31: Stroke · Medical-Surgical Nursing: A Canadian Open Text">
 <meta property="og:description" content="Chapter 31 of Medical-Surgical Nursing: A Canadian Open Text — transient ischemic attack, ischemic stroke, intracerebral hemorrhage, aneurysmal subarachnoid hemorrhage, stroke unit care and secondary prevention.">
-<meta property="og:image" content="https://opensourcenursing.ca/assets/og/ch31-7cbe37d4.png">
+<meta property="og:image" content="https://opensourcenursing.ca/assets/og/ch31-cd60b414.png">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
 <meta property="og:image:alt" content="Chapter 31: Stroke, from Medical-Surgical Nursing: A Canadian Open Text. OpenSourceNursing.ca">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:title" content="Chapter 31: Stroke · Medical-Surgical Nursing: A Canadian Open Text">
 <meta name="twitter:description" content="Chapter 31 of Medical-Surgical Nursing: A Canadian Open Text — transient ischemic attack, ischemic stroke, intracerebral hemorrhage, aneurysmal subarachnoid hemorrhage, stroke unit care and secondary prevention.">
-<meta name="twitter:image" content="https://opensourcenursing.ca/assets/og/ch31-7cbe37d4.png">
+<meta name="twitter:image" content="https://opensourcenursing.ca/assets/og/ch31-cd60b414.png">
 <meta name="author" content="Andrew Lee, BEd, BN, MN, RN, CCN(C)">
 <style>
 :root{
@@ -323,15 +323,27 @@ main .osn-open ul.osn-toc a:hover{text-decoration:underline!important}
   "license": "https://creativecommons.org/licenses/by-nc-sa/4.0/"
  },
  "position": 31,
- "image": "https://opensourcenursing.ca/assets/og/ch31-7cbe37d4.png"
+ "image": "https://opensourcenursing.ca/assets/og/ch31-cd60b414.png"
 }
 </script>
+<style id="osn-logo">
+/* Header logo, drawn in Aseprite (optimize_site.py). The title has a light and a dark version. */
+html body .osn-header [class*="crest"]{display:block!important;flex:none;width:auto!important;height:auto!important;min-width:0!important;padding:0!important;background:none!important;border:0!important;border-radius:0!important;box-shadow:none!important}
+.osn-logo-mark{display:block;height:54px;width:auto;max-width:none;margin:0;border:0;border-radius:0;background:none}
+.osn-logo-title{display:block;width:304px;max-width:100%;height:auto;margin:0;border:0;border-radius:0;background:none}
+.osn-logo-title.on-dark{display:none}
+html[data-theme="dark"] .osn-logo-title.on-dark{display:block}
+html[data-theme="dark"] .osn-logo-title.on-light{display:none}
+@media (prefers-color-scheme:dark){html:not([data-theme="light"]) .osn-logo-title.on-dark{display:block}html:not([data-theme="light"]) .osn-logo-title.on-light{display:none}}
+@media (max-width:700px){.osn-logo-mark{height:42px}.osn-logo-title{width:min(228px,50vw)}}
+@media print{html .osn-logo-title.on-dark{display:none!important}html .osn-logo-title.on-light{display:block!important}}
+</style>
 </head>
 <body>
 <a class="skip" href="#main">Skip to content</a>
 <header class="osn-header" role="banner">
-  <a class="crest" href="index.html#home" aria-label="OpenSourceNursing.ca home">ON</a>
-  <div class="osn-brand"><span class="t">OpenSourceNursing.ca</span><span class="s">Canadian Open Educational Resources for Nursing Education • CC BY-NC-SA 4.0</span></div>
+  <a class="crest" href="index.html#home" aria-label="OpenSourceNursing.ca home"><img class="osn-logo-mark" src="assets/img/logo/osn-mark-d27b5787.webp" width="368" height="336" alt=""></a>
+  <div class="osn-brand"><span class="t"><img class="osn-logo-title on-light" src="assets/img/logo/osn-title-light-93f917e2.webp" width="1140" height="120" alt="OpenSourceNursing.ca"><img class="osn-logo-title on-dark" src="assets/img/logo/osn-title-dark-39db3a73.webp" width="1140" height="120" alt="OpenSourceNursing.ca"></span><span class="s">Canadian Open Educational Resources for Nursing Education • CC BY-NC-SA 4.0</span></div>
   <div class="osn-book">Medical-Surgical Nursing: A Canadian Open Text</div>
   <button class="menu-btn" id="menuBtn" aria-expanded="false" aria-controls="side">Menu</button>
 </header>

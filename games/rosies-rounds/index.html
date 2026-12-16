@@ -6,8 +6,8 @@
 <!-- Added to an iPhone or iPad home screen, the page opens without the browser's bars. -->
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-title" content="Rosie's Rounds">
-<link rel="icon" type="image/svg+xml" href="/icon.svg">
-<link rel="apple-touch-icon" href="/icon-192.png">
+<link rel="icon" type="image/svg+xml" href="/icon.svg?v=2">
+<link rel="apple-touch-icon" href="/icon-192.png?v=2">
 <title>Rosie's Rounds: Flash-Card Adventures for Nursing Students | OpenSourceNursing.ca</title>
 <meta name="description" content="Rosie's Rounds is a free flash-card game for nursing students: 840 anatomy and physiology cards and 1,555 med-surg key terms. Play in your browser.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -68,13 +68,19 @@
   .btn:focus-visible, a:focus-visible { outline: 3px solid #f2b705; outline-offset: 2px; }
   header .btn { background: transparent; border: 2px solid #fff; margin: 0; }
   footer { border-top: 1px solid var(--line); padding: 1.25rem; font-size: .9rem; }
+/* Header logo, drawn in Aseprite */
+header a.logo { display: inline-flex; align-items: center; gap: 12px; vertical-align: middle; }
+header a.logo img { display: block; height: auto; }
+header a.logo .logo-mark { width: 54px; }
+header a.logo .logo-title { width: min(285px, 50vw); }
+@media (max-width: 600px) { header .wrap { flex-wrap: nowrap; gap: .6rem; } header a.logo { gap: 8px; min-width: 0; } header a.logo .logo-mark { width: 42px; } header a.logo .logo-title { width: min(228px, 44vw); } header .btn { flex: none; } }
 </style>
 <link rel="stylesheet" href="/games/fullscreen.css">
 </head>
 <body>
 <header>
   <div class="wrap">
-    <a class="site" href="/">OpenSourceNursing.ca</a>
+    <a class="site logo" href="/"><img class="logo-mark" src="/assets/img/logo/osn-navymark-1283d634.webp" width="384" height="352" alt=""><img class="logo-title" src="/assets/img/logo/osn-title-dark-39db3a73.webp" width="1140" height="120" alt="OpenSourceNursing.ca"></a>
     <a class="btn" href="/">Home &gt;</a>
   </div>
 </header>
