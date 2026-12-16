@@ -112,50 +112,11 @@ body {
   color: inherit;
   text-decoration: none;
 }
-.brand-crest {
-  width: 44px;
-  height: 44px;
-  background: var(--primary);
-  color: #FFFFFF;
-  border-radius: 6px;
-  display: grid;
-  place-items: center;
-  font-weight: 700;
-  font-size: 19px;
-  border-bottom: 3px solid var(--accent);
-  flex-shrink: 0;
-}
-.brand-titles .domain {
-  display: block;
-  font-size: 20px;
-  font-weight: 700;
-  color: var(--primary);
-  letter-spacing: -0.01em;
-  line-height: 1.15;
-}
 .brand-titles .sub {
   display: block;
   font-size: 13px;
   color: var(--muted);
 }
-.main-nav { display: flex; flex-wrap: wrap; gap: 4px; }
-.nav-tab {
-  display: inline-flex;
-  align-items: center;
-  min-height: 44px;
-  padding: 8px 14px;
-  background: transparent;
-  color: var(--ink);
-  border: 1.5px solid transparent;
-  border-radius: 6px;
-  font-size: 15px;
-  font-weight: 700;
-  text-decoration: none;
-  cursor: pointer;
-  transition: background 0.14s ease;
-}
-.nav-tab:hover { background: var(--surface-alt); }
-.nav-tab[aria-current="page"] { background: var(--primary); border-color: var(--primary); color: #FFFFFF; }
 
 /* ---------- Page container ---------- */
 .container {
@@ -551,9 +512,7 @@ a,button,summary,[role=button]{font-family:"OSN Chevron",var(--osn-font,"Atkinso
 /* Filled buttons take their colours from --btn-bg and --btn-ink, so their text stays readable in both modes */
 .btn,.btn:hover,.btn.accent,.ch-btn.go,.ch-btn.go:hover,.nav-tab[aria-current="page"],.unit-pill[aria-pressed="true"],.close-btn:hover{background:var(--btn-bg);border-color:var(--btn-bg);color:var(--btn-ink)}
 /* Header: same crest, title and maple-red rule as the chapter header in both modes */
-.brand-crest{background:var(--crest);border-bottom-color:#B3261E}
 .site-header{border-bottom-color:#B3261E}
-.brand-titles .domain{color:var(--hdr-title)}
 .page .kicker,.site-footer a[href*="creativecommons"]{color:var(--accent-ink)!important}
 :root[data-theme="dark"] .hl-wrap .hl{box-shadow:0 16px 36px rgba(0,0,0,.45)}
 @media (prefers-color-scheme:dark){:root:not([data-theme="light"]) .hl-wrap .hl{box-shadow:0 16px 36px rgba(0,0,0,.45)}}
@@ -569,7 +528,6 @@ a,button,summary,[role=button]{font-family:"OSN Chevron",var(--osn-font,"Atkinso
 main:focus{outline:none}
 .site-header a.brand-block{text-decoration:none}
 .footer-links{display:flex;flex-wrap:wrap;gap:8px;margin-top:8px}
-@media (max-width:640px){.main-nav{gap:2px}.nav-tab{padding:8px 10px;font-size:14px}}
 /* The whole card opens the link in its title (class "card-open"). Other links in the card stay on top and work as usual. */
 .hl{position:relative}
 .hl .card-open{color:inherit;text-decoration:none}
@@ -654,6 +612,19 @@ main:focus{outline:none}
  ]
 }
 </script>
+<style id="osn-logo">
+/* Header logo, drawn in Aseprite. The title has a light and a dark version. */
+.brand-block{gap:14px;min-width:0}
+.brand-mark{display:block;flex:none;height:70px;width:auto}
+.brand-titles{min-width:0}
+.brand-title{display:block;width:428px;max-width:100%;height:auto}
+.brand-titles .sub{margin:2px 0 0 2px;font-size:14px}
+.brand-title.on-dark{display:none}
+:root[data-theme="dark"] .brand-title.on-dark{display:block}
+:root[data-theme="dark"] .brand-title.on-light{display:none}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]) .brand-title.on-dark{display:block}:root:not([data-theme="light"]) .brand-title.on-light{display:none}}
+@media (max-width:640px){.brand-block{gap:10px}.brand-mark{height:50px}}
+</style>
 </head>
 <body>
 <a class="skip-link" href="#mainContainer">Skip to content</a>
@@ -662,19 +633,13 @@ main:focus{outline:none}
 <header class="site-header">
   <div class="site-header-inner">
     <a class="brand-block" id="brandHomeBtn" href="#home">
-      <div class="brand-crest" aria-hidden="true">ON</div>
+      <img class="brand-mark" src="assets/img/logo/osn-mark-d27b5787.webp" width="368" height="336" alt="">
       <div class="brand-titles">
-        <span class="domain">OpenSourceNursing.ca</span>
+        <img class="brand-title on-light" src="assets/img/logo/osn-title-light-93f917e2.webp" width="1140" height="120" alt="OpenSourceNursing.ca">
+        <img class="brand-title on-dark" src="assets/img/logo/osn-title-dark-39db3a73.webp" width="1140" height="120" alt="OpenSourceNursing.ca">
         <span class="sub">Open educational resources for Canadian nursing</span>
       </div>
     </a>
-    <nav class="main-nav" aria-label="Main">
-      <a class="nav-tab" data-view="medsurg" href="#medsurg">Med-surg textbook</a>
-      <a class="nav-tab" href="Survival_Math/">Survival Math</a>
-      <a class="nav-tab" href="ehrsim.html">EHR simulator</a>
-      <a class="nav-tab" href="games/">Games</a>
-      <a class="nav-tab" href="search">Search</a>
-    </nav>
   </div>
 </header>
 
@@ -782,7 +747,7 @@ main:focus{outline:none}
     <div>
       <strong style="color:var(--primary)">OpenSourceNursing.ca</strong> &mdash; written and maintained by <strong>Andrew Lee, BEd, BN, MN, RN, CCN(C)</strong>.<br>
       All textbooks, lecture presentations, and clinical tools are licensed under <a href="https://creativecommons.org/licenses/by-nc-sa/4.0/" target="_blank" rel="noopener" style="color:var(--accent-ink)">Creative Commons CC BY-NC-SA 4.0</a>.
-      <div class="footer-links"><a class="btn outline sm" href="errata">Errata &amp; Corrections</a><a class="btn outline sm" href="accessibility">Accessibility Statement</a><button type="button" class="btn outline sm" id="themeBtn" data-osn-theme>Theme: Auto</button></div>
+      <div class="footer-links"><a class="btn outline sm" href="games/">Games</a><a class="btn outline sm" href="search">Search</a><a class="btn outline sm" href="errata">Errata &amp; Corrections</a><a class="btn outline sm" href="accessibility">Accessibility Statement</a><button type="button" class="btn outline sm" id="themeBtn" data-osn-theme>Theme: Auto</button></div>
     </div>
     <div>Contact: <a href="mailto:andrew@opensourcenursing.ca" style="color:var(--primary);font-weight:700">andrew@opensourcenursing.ca</a></div>
   </div>
