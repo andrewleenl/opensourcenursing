@@ -5606,6 +5606,7 @@ function signInCard() {
 function viewStart() {
   const floor = f => Object.keys(UNITS).filter(k => UNITS[k].floor === f);
   return `<section class="start wrap">
+    <a class="linkbtn bk" href="https://opensourcenursing.ca/">Accueil OpenSourceNursing.ca</a>
     <div class="lobby"><div class="lobby-sign"><span class="ls-mark" aria-hidden="true"><svg viewBox="0 0 32 32" width="78%" height="78%" aria-hidden="true"><path d="M9 7h4.5v6.75h5V7H23v18h-4.5v-7h-5v7H9z" fill="currentColor"/></svg></span><div><p class="eyebrow">Open Resource Nursing · Simulation</p><h1>${HOSPITAL}</h1><p class="ls-sub">Dossier de santé électronique pour la simulation en soins infirmiers</p></div></div></div>
     <div class="directory" aria-label="Répertoire des étages">
       ${[5, 4, 1].map(f => `<div class="floor"><div class="floornum"><span>Étage</span><b>${f}</b></div><div class="floorunits f${f}">${floor(f).map(unitTile).join('')}</div></div>`).join('')}

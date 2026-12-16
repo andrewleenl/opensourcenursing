@@ -542,14 +542,14 @@ function renderHome(box){
   (M.intro||[]).forEach(function(t){h+='<p class="osn-lead">'+esc(t)+'</p>';});
   
   if(M.outcomes)h+='<div class="osn-outcomes">'+M.outcomes+'</div>';
-  h+='<h2 class="osn-h2">How to use this chapter</h2><ul class="osn-how">'+
+  h+='<details class="osn-howto"><summary>How to use this chapter</summary><ul class="osn-how">'+
     (M.how?M.how.map(function(t){return '<li>'+t+'</li>';}).join(""):(
     '<li>Read the pages in order. Each one is short.</li>'+
     '<li>Keep your calculator beside you. Press the keys as you read each example.</li>'+
     (M.tool?'<li>Practise with the <strong>'+esc(M.tool.label)+'</strong> tool.</li>':'')+
     '<li>Do the '+nq+' practice questions. Every question shows the full solution after you answer.</li>'+
     (nt?'<li>Study the '+nt+' key terms as flashcards.</li>':'')))+
-    '<li>Your progress and answers are saved in this browser on this device only.</li></ul>';
+    '<li>Your progress and answers are saved in this browser on this device only.</li></ul></details>';
   h+='<h2 class="osn-h2">In this chapter</h2><ul class="osn-toc">'+P.filter(function(p){return p.id!=="home";}).map(function(p){return '<li><a href="#'+esc(p.id)+'">'+esc(p.title)+'</a></li>';}).join("")+'</ul></div>';
   box.innerHTML=h;
 }

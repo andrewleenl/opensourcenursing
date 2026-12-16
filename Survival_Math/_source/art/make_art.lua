@@ -324,14 +324,14 @@ end
 R(0, 52, 192, 12, "G"); H(0, 52, 192, "l")
 for q = 0, 40 do P(rnd(192), 54 + rnd(9), "l") end
 for q = 0, 30 do P(rnd(192), 54 + rnd(9), "k") end
--- the first-aid tent
+-- the tent
 for y = 30, 55 do
   local half = (y - 30) * 0.9
   H(40 - half, y, half * 2 + 1, "c")
   H(40 - half, y, math.max(1, half * 0.35), "g")
 end
 for y = 42, 55 do local half = (y - 42) * 0.45; H(40 - half, y, half * 2 + 1, "k") end
-R(38, 34, 5, 1, "r"); R(40, 32, 1, 5, "r"); R(39, 33, 3, 3, "r")
+G_(38, 34, { "rr.rr", "rrrrr", ".rrr.", "..r.." })   -- a heart, not a red cross: that emblem is protected in Canada
 L(40, 30, 40, 25, "t"); R(41, 25, 6, 4, "r"); P(46, 27, ".")
 L(16, 56, 22, 50, "t"); L(64, 56, 58, 50, "t")
 -- the camp fire and its glow
@@ -357,8 +357,8 @@ for y = 0, 33 do for x = 0, 33 do
   local px = sticker:getPixel(x, y)
   if pc.rgbaA(px) > 0 then img:drawPixel(112 + x, 27 + y, px) end
 end end
--- a pack with a red cross
-R(70, 49, 9, 9, "r"); R(72, 47, 5, 2, "t"); R(73, 52, 3, 3, "c"); H(72, 53, 5, "c"); V(74, 51, 5, "c")
+-- a first-aid pack with a heart
+R(70, 49, 9, 9, "r"); R(72, 47, 5, 2, "t"); G_(71, 51, { ".cc.cc.", "ccccccc", ".ccccc.", "..ccc..", "...c..." })
 save("hero", 6)
 
 -- ------------------------------------------------------------------ small pieces for the page design

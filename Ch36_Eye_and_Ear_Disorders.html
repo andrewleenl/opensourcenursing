@@ -1013,6 +1013,44 @@ html[data-theme="dark"] .osn-logo-title.on-light{display:none}
 @media (max-width:700px){.osn-logo-mark{height:42px}.osn-logo-title{width:min(228px,50vw)}}
 @media print{html .osn-logo-title.on-dark{display:none!important}html .osn-logo-title.on-light{display:block!important}}
 </style>
+<style id="osn-side-style">
+/* ==== One side menu for every chapter (optimize_site.py) ==== */
+#side.osn-side{--sm-ink:#1F2933;--sm-title:#1E3A5F;--sm-mute:#536070;--sm-line:#66768A;--sm-track:#D5DCE4;--sm-cur:#E3EAF3;--sm-red:#B3261E;--sm-field:#FFFFFF;--sm-bg:#FFFFFF}
+html[data-theme="dark"] #side.osn-side{--sm-ink:#E6EBF1;--sm-title:#E6EBF1;--sm-mute:#A9B5C4;--sm-line:#8A9BB0;--sm-track:#3A4757;--sm-cur:#2A394B;--sm-red:#F07B72;--sm-field:#0F1722;--sm-bg:#16202C;color-scheme:dark}
+@media (prefers-color-scheme:dark){html:not([data-theme="light"]) #side.osn-side{--sm-ink:#E6EBF1;--sm-title:#E6EBF1;--sm-mute:#A9B5C4;--sm-line:#8A9BB0;--sm-track:#3A4757;--sm-cur:#2A394B;--sm-red:#F07B72;--sm-field:#0F1722;--sm-bg:#16202C;color-scheme:dark}}
+html body #side.osn-side{background:var(--sm-bg)!important}
+html body #side.osn-side .brand{margin:0!important;padding:0!important;border:0!important}
+html body #side.osn-side .portal-nav-row{display:flex!important;gap:8px!important;margin:0 0 14px!important;padding:0!important;border:0!important;background:none!important}
+html body #side.osn-side .portal-nav-row a{flex:1 1 0!important;display:inline-flex!important;align-items:center!important;justify-content:center!important;min-height:40px!important;margin:0!important;padding:6px 10px!important;border:1.5px solid var(--sm-line)!important;border-radius:6px!important;background:transparent!important;color:var(--sm-title)!important;font-size:14px!important;font-weight:700!important;line-height:1.2!important;letter-spacing:0!important;text-transform:none!important;text-decoration:none!important;white-space:nowrap}
+html body #side.osn-side .portal-nav-row a:hover{background:var(--sm-cur)!important}
+html body #side.osn-side .osn-s-book{display:none!important}
+html body #side.osn-side .osn-s-chap{display:block!important;margin:0 0 10px!important;padding:0!important;border:0!important;background:none!important;color:var(--sm-title)!important;font-family:inherit!important;font-size:17px!important;font-weight:700!important;font-style:normal!important;line-height:1.3!important;letter-spacing:0!important;text-transform:none!important}
+html body #side.osn-side .osn-s-old{position:absolute!important;width:1px!important;height:1px!important;min-height:0!important;margin:-1px!important;padding:0!important;border:0!important;overflow:hidden!important;clip-path:inset(50%)!important;white-space:nowrap!important}
+.osn-s-prog{margin:0 0 14px;font-size:13.5px;line-height:1.4;color:var(--sm-mute)}
+.osn-s-track{display:block;height:8px;margin:0 0 6px;border-radius:4px;background:var(--sm-track);overflow:hidden}
+.osn-s-track i{display:block;height:100%;width:0;border-radius:4px;background:#2E8B57}
+html body #side.osn-side label[for="q"]:not(.osn-s-old){position:static!important;display:block!important;width:auto!important;height:auto!important;clip:auto!important;clip-path:none!important;overflow:visible!important;margin:0 0 5px!important;padding:0!important;color:var(--sm-title)!important;font-size:14px!important;font-weight:700!important;font-style:normal!important;line-height:1.3!important;letter-spacing:0!important;text-transform:none!important}
+html body #side.osn-side #q{display:block!important;width:100%!important;min-height:44px!important;margin:0!important;padding:8px 12px!important;border:1.5px solid var(--sm-line)!important;border-radius:6px!important;background:var(--sm-field)!important;color:var(--sm-ink)!important;font-size:15px;font-weight:400!important}
+html body #side.osn-side #toc h2,html body #side.osn-side #toc h3,html body #side.osn-side #toc .toc-h{margin:18px 0 4px!important;padding:0 10px!important;border:0!important;background:none!important;color:var(--sm-mute)!important;font-family:inherit!important;font-size:13px!important;font-weight:700!important;line-height:1.3!important;letter-spacing:0!important;text-transform:none!important}
+html body #side.osn-side #toc ul,html body #side.osn-side #toc ol{list-style:none!important;margin:0!important;padding:0!important}
+html body #side.osn-side #toc li{margin:0!important;padding:0!important;border:0!important}
+html body #side.osn-side #toc a{display:flex!important;align-items:baseline!important;justify-content:space-between!important;gap:8px!important;margin:0!important;padding:6px 10px!important;border:0!important;border-left:4px solid transparent!important;border-radius:0 6px 6px 0!important;background:transparent!important;box-shadow:none!important;color:var(--sm-ink)!important;font-size:15px!important;font-weight:400!important;line-height:1.35!important;text-decoration:none!important}
+html body #side.osn-side #toc a:hover{background:var(--sm-cur)!important}
+html body #side.osn-side #toc a[aria-current="page"]{border-left-color:var(--sm-red)!important;background:var(--sm-cur)!important;color:var(--sm-title)!important;font-weight:700!important}
+html body #side.osn-side #toc a>span{color:inherit!important}
+html body #side.osn-side #toc a>span:first-child:not([aria-hidden]){flex:1 1 auto}
+html body #side.osn-side #toc a>[aria-hidden]:first-child{order:2}
+html body #side.osn-side #toc a>[aria-hidden]:first-child+span{flex:1 1 auto}
+html body #side.osn-side #toc a>span+span:not([aria-hidden]+span){flex:none;font-size:13px!important;font-weight:400!important}
+html body #side.osn-side .theme:has([data-th]){display:none!important} /* chapter 2: the one Theme button below works these */
+html body #side.osn-side [data-osn-theme],html body #side.osn-side .theme-row button,html body #side.osn-side .theme button,html body #side.osn-side .side-foot button,html body #side.osn-side>button{min-height:44px!important;border:1.5px solid var(--sm-line)!important;border-radius:6px!important;font-size:14px!important;font-weight:700!important}
+html body #side.osn-side>button,html body #side.osn-side .theme-row>button:only-of-type,html body #side.osn-side .theme>button:only-of-type,html body #side.osn-side .side-foot>button:only-of-type{display:block!important;width:100%!important;background:transparent!important;color:var(--sm-title)!important}
+@media (pointer:coarse){html body #side.osn-side .portal-nav-row a{min-height:44px!important}html body #side.osn-side #toc a{padding-top:10px!important;padding-bottom:10px!important}html body #side.osn-side #q{font-size:16px!important}}
+/* How to use this chapter: folded until it is needed */
+main .osn-open details.osn-howto{margin:1.4rem 0 0}
+main .osn-open details.osn-howto>summary{color:var(--osn-hdr-title,#1E3A5F);font-size:.95rem}
+main .osn-open details.osn-howto>ul.osn-how{margin-top:.9rem!important}
+</style>
 </head>
 <body>
 <a class="skip" href="#main">Skip to content</a>
@@ -1333,12 +1371,12 @@ html[data-theme="dark"] .osn-logo-title.on-light{display:none}
       '</p>';
     (CFG.intro || []).forEach(function(t){ h += '<p class="osn-lead">' + esc(t) + '</p>'; });
     if(CFG.note) h += '<p class="osn-note">' + CFG.note + '</p>';
-    h += '<h2 class="osn-h2">How to use this chapter</h2><ul class="osn-how">' +
+    h += '<details class="osn-howto"><summary>How to use this chapter</summary><ul class="osn-how">' +
       '<li>Work through the sections in order: each one builds on the normal physiology in the Introduction.</li>' +
       '<li><strong>Going Deeper</strong> boxes are required for RN students and optional for PN students.</li>' +
       '<li>Test yourself with the two unfolding cases and ' + nq + ' practice questions. Questions tagged <strong>Core</strong> are for all students; questions tagged <strong>RN</strong> describe more complex, less predictable client situations. Every question has a rationale.</li>' +
       '<li>Use the search box to find any term in the chapter, and the Key Terms page to study ' + nt + ' terms as flashcards.</li>' +
-      '<li>Your progress and answers are saved in this browser on this device only.</li></ul>';
+      '<li>Your progress and answers are saved in this browser on this device only.</li></ul></details>';
     h += '<h2 class="osn-h2">In this chapter</h2><ul class="osn-toc">' +
       PAGES.map(function(p){ return '<li><a href="#' + esc(p.id) + '">' + esc(p.title) + '</a></li>'; }).join("") + '</ul>';
     var w = document.createElement("div");
@@ -1559,6 +1597,50 @@ html[data-theme="dark"] .osn-logo-title.on-light{display:none}
   new MutationObserver(soon).observe(document.body, {subtree: true, childList: true, characterData: true, attributes: true, attributeFilter: ["aria-label"]});
   if(document.readyState === "complete") scan(document.body); else window.addEventListener("load", function(){ scan(document.body); });
   scan(document.body);
+})();
+</script>
+<script id="osn-side-menu">
+/* One side menu for every chapter (optimize_site.py). Each chapter was built with its own menu markup; this names the
+   parts so one style fits them all, and draws one progress bar from the chapter's own "1 of 19 pages read" line.
+   The chapter's own line is only hidden from view, so its code and its screen-reader announcements still work. */
+(function(){
+  var side = document.getElementById("side"), q = document.getElementById("q"), toc = document.getElementById("toc");
+  if(!side || !q || !toc) return;
+  var parts = [], kids = side.children, i, e;
+  for(i = 0; i < kids.length; i++){
+    e = kids[i];
+    if(e === toc || e === q || e.contains(q) || e.tagName === "LABEL") break;
+    if(!e.classList.contains("portal-nav-row")) parts.push(e);
+  }
+  /* one chapter keeps the book and chapter names together in a box */
+  if(parts.length && parts[0].classList.contains("brand") && parts[0].children.length === 2)
+    parts = [parts[0].children[0], parts[0].children[1]].concat(parts.slice(1));
+  if(parts.length < 3) return;
+  var olds = parts.slice(2);
+  function read(){
+    var t = olds.map(function(o){ return o.textContent; }).join(" ");
+    return { p: /(\d+) of (\d+) pages/.exec(t), q: /(\d+) of (\d+) questions/.exec(t) };
+  }
+  var box = document.createElement("div");
+  box.className = "osn-s-prog"; box.setAttribute("aria-hidden", "true");
+  box.innerHTML = '<span class="osn-s-track"><i></i></span><span></span>';
+  function draw(){
+    var r = read(); if(!r.p) return false;
+    box.querySelector("i").style.width = (100 * r.p[1] / r.p[2]) + "%";
+    box.lastChild.textContent = r.p[0] + " read" + (r.q ? " \u00b7 " + r.q[1] + " of " + r.q[2] + " correct" : "");
+    return true;
+  }
+  function start(){
+    if(!draw()) return false;   /* no progress line yet, or wording this does not know: leave the menu as it was */
+    parts[0].classList.add("osn-s-book"); parts[1].classList.add("osn-s-chap");
+    olds.forEach(function(o){ o.classList.add("osn-s-old"); });
+    q.parentNode === side ? side.insertBefore(box, olds[0]) : olds[0].parentNode.insertBefore(box, olds[0]);
+    side.classList.add("osn-side");
+    var mo = new MutationObserver(draw);
+    olds.forEach(function(o){ mo.observe(o, {childList: true, characterData: true, subtree: true}); });
+    return true;
+  }
+  if(!start()) window.addEventListener("load", function(){ setTimeout(start, 0); });
 })();
 </script>
 </body>

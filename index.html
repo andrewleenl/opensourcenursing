@@ -270,6 +270,19 @@ table.booktabs thead th {
 }
 table.booktabs tbody tr:hover { background: var(--surface-alt); }
 .ch-btn { cursor: pointer; }
+table.labs tbody th { color: var(--primary); font-weight: 700; }
+table.labs tbody td:nth-child(3) { color: var(--accent-ink); font-weight: 700; }
+/* Phones: each test is its own block, so the critical value is never off the screen */
+@media (max-width: 640px) {
+  table.labs, table.labs tbody, table.labs tr, table.labs tbody th, table.labs td { display: block; }
+  table.labs thead { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
+  table.labs tbody tr { padding: 12px 0; border-bottom: 1px solid var(--line); }
+  table.labs tbody tr:last-child { border-bottom: 0; }
+  table.labs tbody th, table.labs td { padding: 2px 0; border: 0; font-size: 15px; }
+  table.labs tbody th { font-size: 17px; }
+  table.labs td { display: grid; grid-template-columns: 112px minmax(0, 1fr); gap: 10px; }
+  table.labs td::before { content: attr(data-label); color: var(--muted); font-weight: 400; }
+}
 
 /* ---------- Toast ---------- */
 .toast {
@@ -754,8 +767,8 @@ main:focus{outline:none}
     var appxShown = !term || appx.indexOf(term) >= 0;
     if (appxShown) {
       html += '<h2 class="unit-title">Appendix</h2><ul class="ch-list"><li class="ch-item"><span class="ch-num">A</span>' +
-        '<div><a class="ch-title" data-action="go-view" data-target="labs" href="#labs">Adult Canadian SI Reference Laboratory Intervals</a>' +
-        '<p class="ch-topics">' + SI_LABS.length + ' lab tests with SI reference intervals, critical thresholds and related chapters</p></div></li></ul>';
+        '<div><a class="ch-title" data-action="go-view" data-target="labs" href="#labs">Canadian Lab Values</a>' +
+        '<p class="ch-topics">' + SI_LABS.length + ' lab tests with adult normal ranges in SI units, critical values and related chapters</p></div></li></ul>';
     }
     var count = term ? 'Showing ' + shown + ' of ' + CH_DATA.length + ' chapters' + (appxShown ? ' and the appendix' : '') : CH_DATA.length + ' chapters and an appendix';
     return { html: html || '<p>No chapters match. Try a shorter word, or <a href="search?q=' + encodeURIComponent(term) + '">search inside the chapters</a>.</p>', count: count };
@@ -863,26 +876,24 @@ main:focus{outline:none}
   }
 
   function renderLabsView() {
+    /* The roles keep this a table for screen readers when phones show each test as a block */
+    var heads = ['Test', 'Specimen', 'Normal range', 'Critical value', 'Chapters'];
     var rows = SI_LABS.map(function (r) {
-      return '<tr>' +
-        '<td><strong style="color:var(--primary)">' + esc(r[0]) + '</strong></td>' +
-        '<td>' + esc(r[1]) + '</td>' +
-        '<td><strong style="color:var(--accent)">' + esc(r[2]) + '</strong></td>' +
-        '<td>' + esc(r[3]) + '</td>' +
-        '<td>' + esc(r[4]) + '</td>' +
-      '</tr>';
+      return '<tr role="row">' + r.map(function (v, k) {
+        return k ? '<td role="cell" data-label="' + heads[k] + '">' + esc(v) + '</td>' : '<th role="rowheader" scope="row">' + esc(v) + '</th>';
+      }).join('') + '</tr>';
     }).join('');
     return '<div class="sec-head">' +
         '<div>' +
-          '<h1 id="labsHeading" tabindex="-1">Appendix A &bull; Adult Canadian SI Reference Laboratory Intervals (36 Analytes)</h1>' +
-          '<p>Harmonized with Canadian Society of Clinical Chemists (CSCC), Alberta Precision Laboratories, and Medical Council of Canada SI intervals (mmol/L, µmol/L, g/L, × 10⁹/L)</p>' +
+          '<h1 id="labsHeading" tabindex="-1">Appendix A: Canadian Lab Values</h1>' +
+          '<p>Adult reference intervals in SI units for ' + SI_LABS.length + ' lab tests. Harmonized with the Canadian Society of Clinical Chemists (CSCC), Alberta Precision Laboratories and the Medical Council of Canada.</p>' +
         '</div>' +
-        '<a class="btn outline sm" data-action="go-view" data-target="medsurg" href="#medsurg">&larr; Back to All Chapters</a>' +
+        '<a class="btn outline sm" data-action="go-view" data-target="medsurg" href="#medsurg">&larr; All Chapters</a>' +
       '</div>' +
       '<div class="table-wrap">' +
-        '<table class="booktabs">' +
-          '<thead><tr><th>Analyte</th><th>Specimen</th><th>Adult Canadian SI Reference Interval</th><th>Critical / Escalation Threshold</th><th>Textbook Chapters</th></tr></thead>' +
-          '<tbody>' + rows + '</tbody>' +
+        '<table class="booktabs labs" role="table" aria-labelledby="labsHeading">' +
+          '<thead role="rowgroup"><tr role="row">' + heads.map(function (h) { return '<th role="columnheader" scope="col">' + h + '</th>'; }).join('') + '</tr></thead>' +
+          '<tbody role="rowgroup">' + rows + '</tbody>' +
         '</table>' +
       '</div>';
   }
@@ -891,7 +902,7 @@ main:focus{outline:none}
   var TITLES = {
     home: document.title,
     medsurg: 'Medical-Surgical Nursing: All 36 Chapters & Lecture PowerPoints · OpenSourceNursing.ca',
-    labs: 'Appendix A: Adult Canadian SI Reference Lab Values · Medical-Surgical Nursing · OpenSourceNursing.ca'
+    labs: 'Appendix A: Canadian Lab Values · Medical-Surgical Nursing · OpenSourceNursing.ca'
   };
 
   /* True for a plain left click. Ctrl, Cmd, Shift, Alt or middle clicks are left to the browser,
