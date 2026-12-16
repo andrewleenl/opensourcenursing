@@ -378,6 +378,14 @@ html body #side.osn-side #toc a>span+span:not([aria-hidden]+span){flex:none;font
 html body #side.osn-side .theme:has([data-th]){display:none!important} /* chapter 2: the one Theme button below works these */
 html body #side.osn-side [data-osn-theme],html body #side.osn-side .theme-row button,html body #side.osn-side .theme button,html body #side.osn-side .side-foot button,html body #side.osn-side>button{min-height:44px!important;border:1.5px solid var(--sm-line)!important;border-radius:6px!important;font-size:14px!important;font-weight:700!important}
 html body #side.osn-side>button,html body #side.osn-side .theme-row>button:only-of-type,html body #side.osn-side .theme>button:only-of-type,html body #side.osn-side .side-foot>button:only-of-type{display:block!important;width:100%!important;background:transparent!important;color:var(--sm-title)!important}
+/* search results under the box (chapters 5, 9 and 26) */
+.osn-hits p{margin:8px 0 0!important;font-size:13.5px!important;color:var(--sm-mute)}
+.osn-hits p:empty{display:none}
+.osn-hits ul{list-style:none;margin:6px 0 0;padding:0;max-height:18rem;overflow:auto}
+.osn-hits li{margin:0 0 6px;padding:0}
+.osn-hits a{display:block;padding:8px 10px;border:1px solid var(--sm-line);border-radius:6px;background:var(--sm-field);color:var(--sm-ink);font-size:13.5px;line-height:1.4;text-decoration:none;overflow-wrap:anywhere}
+.osn-hits a:hover{background:var(--sm-cur)}
+.osn-hits a strong{display:block;color:var(--sm-title);font-size:14px}
 @media (pointer:coarse){html body #side.osn-side .portal-nav-row a{min-height:44px!important}html body #side.osn-side #toc a{padding-top:10px!important;padding-bottom:10px!important}html body #side.osn-side #q{font-size:16px!important}}
 /* How to use this chapter: folded until it is needed */
 main .osn-open details.osn-howto{margin:1.4rem 0 0}
@@ -413,6 +421,7 @@ main .osn-open details.osn-howto>ul.osn-how{margin-top:.9rem!important}
 <div class="search" role="search">
 <label for="q">Search this chapter</label>
 <input id="q" type="search" autocomplete="off" placeholder="e.g. nadir, calcium">
+<div class="osn-hits"><p id="hitCount" role="status"></p><ul id="results"></ul></div>
 </div>
 <div class="toc" id="toc"></div>
 <button class="theme" id="themeBtn" type="button" aria-live="polite">Theme: Auto</button>
@@ -564,18 +573,19 @@ qin.addEventListener("input",function(){clearTimeout(timer);timer=setTimeout(doS
 qin.addEventListener("keydown",function(e){if(e.key==="Enter"){e.preventDefault();doSearch();}});
 function rx(s){return new RegExp(s.replace(/[.*+?^${}()|[\]\\]/g,"\\$&"),"gi");}
 function doSearch(){
-var s=qin.value.trim();if(s.length<2){if(current)render(current);return;}
+/* Results are listed under the search box, so the reader keeps their page and an open phone menu cannot cover them. */
+var s=qin.value.trim();if(s.length<2){$("results").innerHTML="";$("hitCount").textContent="";return;}
 var re=rx(s),hits=[];
 INDEX.forEach(function(x){var m,count=0,first=-1;re.lastIndex=0;while((m=re.exec(x.text))){if(first<0)first=m.index;count++;}
 if(re.test(x.title))count+=5;if(count)hits.push({x:x,count:count,first:first});});
 hits.sort(function(a,b){return b.count-a.count;});
-var h='<p class="kicker">Search</p><h1>Results for “'+esc(s)+'”</h1><p role="status">'+hits.length+" page"+(hits.length===1?"":"s")+" found.</p><ul class=\"results\">";
-hits.forEach(function(r){var st=Math.max(0,r.first-70),snip=r.first<0?"":r.x.text.slice(st,st+200);
-h+='<li><a href="#'+r.x.id+'" data-hl="'+esc(s)+'">'+esc(r.x.title)+"</a><p>"+(st>0?"… ":"")+esc(snip).replace(rx(esc(s)),function(m){return"<mark>"+m+"</mark>";})+" …</p></li>";});
-main.innerHTML=h+"</ul>";
+var h="";
+hits.forEach(function(r){var st=Math.max(0,r.first-40),snip=r.first<0?"":r.x.text.slice(st,st+120);
+h+='<li><a href="#'+r.x.id+'" data-hl="'+esc(s)+'"><strong>'+esc(r.x.title)+"</strong>"+(snip?(st>0?"…":"")+esc(snip).replace(rx(esc(s)),function(m){return"<mark>"+m+"</mark>";})+"…":"")+"</a></li>";});
+$("results").innerHTML=h;$("hitCount").textContent=hits.length?hits.length+(hits.length===1?" page":" pages")+" found":"No matches. Try a shorter or different term.";
 }
-main.addEventListener("click",function(e){var a=e.target.closest("a[data-hl]");if(!a)return;e.preventDefault();var id=a.getAttribute("href").slice(1),term=a.dataset.hl;
-history.pushState(null,"","#"+id);render(id,null,term);var m=main.querySelector("mark");if(m)m.scrollIntoView({block:"center"});});
+$("results").addEventListener("click",function(e){var a=e.target.closest("a[data-hl]");if(!a)return;e.preventDefault();var id=a.getAttribute("href").slice(1),term=a.dataset.hl;
+side.classList.remove("open");mb.setAttribute("aria-expanded","false");history.pushState(null,"","#"+id);render(id,null,term);var m=main.querySelector("mark");if(m)m.scrollIntoView({block:"center"});});
 function highlight(term){var re=rx(term),w=document.createTreeWalker(main,NodeFilter.SHOW_TEXT,null),nodes=[],n;
 while((n=w.nextNode())){if(n.parentNode.closest("script,mark,.pager"))continue;re.lastIndex=0;if(re.test(n.nodeValue))nodes.push(n);}
 nodes.forEach(function(node){var f=document.createDocumentFragment(),txt=node.nodeValue,last=0,m;re.lastIndex=0;

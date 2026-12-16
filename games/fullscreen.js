@@ -1,5 +1,5 @@
 /* Full screen button for the embedded games.
-   Safari on iPhone does not let a web page or an embedded game go full screen, so itch.io's own button does nothing there.
+   Safari on iPhone does not let a web page or an embedded game go full screen, so a button inside the game does nothing there.
    This button uses real full screen where the device has it. Where it does not, the game fills the whole browser window.
    Use: put data-fullscreen on the box around the iframe, and load fullscreen.css and this file. */
 (function () {

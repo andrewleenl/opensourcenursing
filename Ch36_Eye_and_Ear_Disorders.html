@@ -1045,6 +1045,14 @@ html body #side.osn-side #toc a>span+span:not([aria-hidden]+span){flex:none;font
 html body #side.osn-side .theme:has([data-th]){display:none!important} /* chapter 2: the one Theme button below works these */
 html body #side.osn-side [data-osn-theme],html body #side.osn-side .theme-row button,html body #side.osn-side .theme button,html body #side.osn-side .side-foot button,html body #side.osn-side>button{min-height:44px!important;border:1.5px solid var(--sm-line)!important;border-radius:6px!important;font-size:14px!important;font-weight:700!important}
 html body #side.osn-side>button,html body #side.osn-side .theme-row>button:only-of-type,html body #side.osn-side .theme>button:only-of-type,html body #side.osn-side .side-foot>button:only-of-type{display:block!important;width:100%!important;background:transparent!important;color:var(--sm-title)!important}
+/* search results under the box (chapters 5, 9 and 26) */
+.osn-hits p{margin:8px 0 0!important;font-size:13.5px!important;color:var(--sm-mute)}
+.osn-hits p:empty{display:none}
+.osn-hits ul{list-style:none;margin:6px 0 0;padding:0;max-height:18rem;overflow:auto}
+.osn-hits li{margin:0 0 6px;padding:0}
+.osn-hits a{display:block;padding:8px 10px;border:1px solid var(--sm-line);border-radius:6px;background:var(--sm-field);color:var(--sm-ink);font-size:13.5px;line-height:1.4;text-decoration:none;overflow-wrap:anywhere}
+.osn-hits a:hover{background:var(--sm-cur)}
+.osn-hits a strong{display:block;color:var(--sm-title);font-size:14px}
 @media (pointer:coarse){html body #side.osn-side .portal-nav-row a{min-height:44px!important}html body #side.osn-side #toc a{padding-top:10px!important;padding-bottom:10px!important}html body #side.osn-side #q{font-size:16px!important}}
 /* How to use this chapter: folded until it is needed */
 main .osn-open details.osn-howto{margin:1.4rem 0 0}
