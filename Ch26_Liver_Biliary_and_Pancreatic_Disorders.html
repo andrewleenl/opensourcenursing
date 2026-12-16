@@ -241,9 +241,9 @@ a,button,summary,label,select,input,textarea,[role=button]{touch-action:manipula
 }
 @media (hover:none){.btn:hover,.btn2:hover,.qbtn:hover,.btn-primary:hover{filter:none}}
 
-/* ==== Links as buttons ==== */
-body a:not([class]):not(:where(nav,header,.toc,#toc,.side,#side,.pager,.portal-nav-row,.cards,.home-grid,.grid-list,.grid-links,.hometiles) *):not(.grid > a),body a.xref,body a.mail{display:inline;padding:0 .42em;border:1.5px solid currentColor;border-radius:6px;background:transparent;font-weight:600;text-decoration:none;-webkit-box-decoration-break:clone;box-decoration-break:clone;overflow-wrap:anywhere;transition:background .15s}
-body a:not([class]):not(:where(nav:hover,header:hover,.toc:hover,#toc:hover,.side:hover,#side:hover,.pager:hover,.portal-nav-row:hover,.cards:hover,.home-grid:hover,.grid-list:hover,.grid-links:hover,.hometiles) *):not(.grid > a):hover,body a.xref:hover,body a.mail:hover{text-decoration:none;background:rgba(127,127,127,.16);background:color-mix(in srgb,currentColor 14%,transparent)}
+/* ==== Links in text: underlined (optimize_site.py) ==== */
+body a:not([class]):not(:where(nav,header,.toc,#toc,.side,#side,.pager,.portal-nav-row,.cards,.home-grid,.grid-list,.grid-links,.hometiles) *):not(.grid > a),body a.xref,body a.mail{font-weight:600;text-decoration:underline;text-decoration-thickness:1px;text-underline-offset:3px;overflow-wrap:anywhere}
+body a:not([class]):not(:where(nav:hover,header:hover,.toc:hover,#toc:hover,.side:hover,#side:hover,.pager:hover,.portal-nav-row:hover,.cards:hover,.home-grid:hover,.grid-list:hover,.grid-links:hover,.hometiles) *):not(.grid > a):hover,body a.xref:hover,body a.mail:hover{text-decoration-thickness:2px;background:rgba(127,127,127,.16);background:color-mix(in srgb,currentColor 14%,transparent)}
 body a:not([class]):not(:where(nav:active,header:active,.toc:active,#toc:active,.side:active,#side:active,.pager:active,.portal-nav-row:active,.cards:active,.home-grid:active,.grid-list:active,.grid-links:active,.hometiles) *):not(.grid > a):active,body a.xref:active,body a.mail:active{background:rgba(127,127,127,.28);background:color-mix(in srgb,currentColor 26%,transparent)}
 a.skip,a.btn,a.btn2,a.btn-primary,a.qbtn{text-decoration:none}
 details > summary{width:-moz-fit-content;width:fit-content;max-width:100%;border:1.5px solid currentColor;border-radius:6px;padding:.5rem .95rem;font-weight:700;cursor:pointer}
@@ -371,7 +371,7 @@ html[data-theme="dark"] .osn-logo-title.on-light{display:none}
 <aside class="side" id="side" aria-label="Chapter navigation">
   <div class="portal-nav-row">
     <a href="index.html#medsurg">← All Chapters</a>
-    <a href="index.html#home">Platform Home</a>
+    <a href="index.html#home">Home</a>
   </div>
   <p class="book" id="sbBook"></p>
   <p class="chap" id="sbChap"></p>

@@ -318,7 +318,7 @@ class Shell:
   <nav class="side" id="side" aria-label="Chapter navigation">
     <div class="portal-nav-row">
       <a href="{TOC_FILE}">← All Chapters</a>
-      <a href="{SITE}index.html#home">Platform Home</a>
+      <a href="{SITE}index.html#home">Home</a>
     </div>
     <p class="bk" id="sideBook"></p>
     <p class="ch" id="sideCh"></p>

@@ -879,6 +879,17 @@ def header_logo(page, text):
     return text
 
 
+# ---------------------------------------------------------------- link style and the Home label
+def plain_links(text):
+    """Links inside text are underlined. Chapters are built with a box around each link, which breaks in two when a
+    long link wraps; this swaps the box for an underline. Also names the link to the homepage "Home" everywhere."""
+    text = re.sub(r"\{display:inline;padding:0 \.42em;border:1\.5px solid currentColor;[^}]*\}",
+                  "{font-weight:600;text-decoration:underline;text-decoration-thickness:1px;text-underline-offset:3px;overflow-wrap:anywhere}", text)
+    text = text.replace("body a.mail:hover{text-decoration:none;", "body a.mail:hover{text-decoration-thickness:2px;")
+    text = text.replace("/* ==== Links as buttons ==== */", "/* ==== Links in text: underlined (optimize_site.py) ==== */")
+    return text.replace(">Platform Home<", ">Home<")
+
+
 # ---------------------------------------------------------------- run all the extras
 def site_extras(all_pages, dry):
     notes, state = [], {}
@@ -910,6 +921,10 @@ def site_extras(all_pages, dry):
             if new != text:
                 text = new
                 done.append("header logo")
+        new = plain_links(text)
+        if new != text:
+            text = new
+            done.append("underlined links, Home label")
         text, note = share_image(page, text, dry, state)
         if note:
             done.append(note)

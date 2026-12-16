@@ -239,9 +239,9 @@ input,select,textarea{font-size:16px}
 }
 @media print{.side,.osn-header,.pager,.menu-btn,.qactions{display:none}.wrap{display:block}}
 
-/* ==== Links as buttons ==== */
-body a:not([class]):not(:where(nav,header,.toc,#toc,.side,#side,.pager,.portal-nav-row) *),body a.xref,body a.mail{display:inline;padding:0 .42em;border:1.5px solid currentColor;border-radius:6px;background:transparent;font-weight:600;text-decoration:none;-webkit-box-decoration-break:clone;box-decoration-break:clone;overflow-wrap:anywhere;transition:background .15s}
-body a:not([class]):not(:where(nav,header,.toc,#toc,.side,#side,.pager,.portal-nav-row) *):hover,body a.xref:hover,body a.mail:hover{text-decoration:none;background:rgba(127,127,127,.16);background:color-mix(in srgb,currentColor 14%,transparent)}
+/* ==== Links in text: underlined (optimize_site.py) ==== */
+body a:not([class]):not(:where(nav,header,.toc,#toc,.side,#side,.pager,.portal-nav-row) *),body a.xref,body a.mail{font-weight:600;text-decoration:underline;text-decoration-thickness:1px;text-underline-offset:3px;overflow-wrap:anywhere}
+body a:not([class]):not(:where(nav,header,.toc,#toc,.side,#side,.pager,.portal-nav-row) *):hover,body a.xref:hover,body a.mail:hover{text-decoration-thickness:2px;background:rgba(127,127,127,.16);background:color-mix(in srgb,currentColor 14%,transparent)}
 a.skip,a.btn{text-decoration:none}
 .pager a:not([class]){display:block;border:1.5px solid currentColor;border-radius:8px;padding:.55rem .9rem;text-decoration:none}
 details > summary{width:fit-content;max-width:100%;border:1.5px solid currentColor;border-radius:6px;padding:.5rem .95rem;font-weight:700;cursor:pointer}
@@ -361,7 +361,7 @@ html[data-theme="dark"] .osn-logo-title.on-light{display:none}
 </header>
 <div class="wrap">
 <aside class="side" id="side" aria-label="Chapter navigation">
-<nav class="portal-nav-row" aria-label="Site"><a class="btn portal-back" href="index.html#medsurg">← All Chapters</a><a class="btn" href="index.html#home">Platform Home</a></nav>
+<nav class="portal-nav-row" aria-label="Site"><a class="btn portal-back" href="index.html#medsurg">← All Chapters</a><a class="btn" href="index.html#home">Home</a></nav>
 <p class="book">Medical-Surgical Nursing: A Canadian Open Text</p>
 <p class="chap">Chapter 3: Fluid, Electrolyte, and Acid–Base Imbalances</p>
 <p class="meter" id="meter" aria-live="polite"></p>

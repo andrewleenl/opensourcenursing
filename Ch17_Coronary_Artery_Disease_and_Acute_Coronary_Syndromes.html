@@ -49,9 +49,9 @@ a,button,summary,label,select,input,textarea,[role=button]{touch-action:manipula
 .btn[aria-pressed="true"]{background:var(--accent-soft);border-color:var(--terracotta);color:var(--ink)}
 @media (pointer:coarse){input,select,textarea{font-size:16px}.toc a{padding-top:14px!important;padding-bottom:14px!important}button,.btn,[role=button]{min-height:44px}}
 @media (hover:none){.btn:hover,.pager a:hover{filter:none}}
-/* ==== Links as buttons ==== */
-body a:not([class]):not(:where(nav,header,.toc,#toc,.side,#side,.pager,.portal-nav-row) *),body a.xref,body a.mail{display:inline;padding:0 .42em;border:1.5px solid currentColor;border-radius:6px;background:transparent;font-weight:600;text-decoration:none;-webkit-box-decoration-break:clone;box-decoration-break:clone;overflow-wrap:anywhere;transition:background .15s}
-body a:not([class]):not(:where(nav,header,.toc,#toc,.side,#side,.pager,.portal-nav-row) *):hover,body a.xref:hover,body a.mail:hover{text-decoration:none;background:rgba(127,127,127,.16);background:color-mix(in srgb,currentColor 14%,transparent)}
+/* ==== Links in text: underlined (optimize_site.py) ==== */
+body a:not([class]):not(:where(nav,header,.toc,#toc,.side,#side,.pager,.portal-nav-row) *),body a.xref,body a.mail{font-weight:600;text-decoration:underline;text-decoration-thickness:1px;text-underline-offset:3px;overflow-wrap:anywhere}
+body a:not([class]):not(:where(nav,header,.toc,#toc,.side,#side,.pager,.portal-nav-row) *):hover,body a.xref:hover,body a.mail:hover{text-decoration-thickness:2px;background:rgba(127,127,127,.16);background:color-mix(in srgb,currentColor 14%,transparent)}
 a.skip,a.btn{text-decoration:none}
 .pager a:not([class]){display:block;border:1.5px solid currentColor;border-radius:8px;padding:.55rem .9rem;text-decoration:none}
 details > summary{width:fit-content;max-width:100%;border:1.5px solid currentColor;border-radius:6px;padding:.5rem .95rem;font-weight:700;cursor:pointer}
@@ -318,7 +318,7 @@ html[data-theme="dark"] .osn-logo-title.on-light{display:none}
 </header>
 <div class="layout">
 <aside class="side" id="side" aria-label="Chapter navigation">
-<div class="portal-nav-row"><a class="btn portal-back" href="index.html#medsurg">← All Chapters</a><a class="btn portal-back" href="index.html#home">Platform Home</a></div>
+<div class="portal-nav-row"><a class="btn portal-back" href="index.html#medsurg">← All Chapters</a><a class="btn portal-back" href="index.html#home">Home</a></div>
 <p class="book-title">Medical-Surgical Nursing</p>
 <p class="ch-title" id="sideTitle"></p>
 <div class="meter" aria-hidden="true"><span id="meterBar"></span></div>
