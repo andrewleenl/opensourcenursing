@@ -1,7 +1,7 @@
-"""Write games/anatomy-cards.html: every Cell Yeah! card as an accessible web page.
+"""Write games/anatomy-cards.html: every anatomy and physiology card in Rosie's Rounds as an accessible web page.
 
-The cards are read straight out of the game (games/cell-yeah/index.pck), so after you
-re-export Cell Yeah! with new cards, run this again and the page matches the game.
+The cards are read from the game's project (GameDev\\Projects\\Rosies-Rounds), so after you
+publish the game with new cards, run this again and the page matches the game.
 
 Run from the site folder (PowerShell):
     python _tools\\make_anatomy_cards.py
@@ -13,20 +13,14 @@ import os
 import re
 
 ROOT = os.path.abspath(os.path.join(os.path.dirname(os.path.abspath(__file__)), '..'))
-PCK = os.path.join(ROOT, 'games', 'cell-yeah', 'index.pck')
+BANK = os.path.join(os.path.expanduser('~'), 'GameDev', 'Projects', 'Rosies-Rounds', 'data', 'ap_terms.json')
 GAMES = os.path.join(ROOT, 'games', 'index.html')
 OUT = os.path.join(ROOT, 'games', 'anatomy-cards.html')
 SITE = 'https://opensourcenursing.ca'
 
 
 def read_bank():
-    raw = open(PCK, 'rb').read()
-    i = raw.find(b'"title": "Anatomy and Physiology Flash Cards')
-    if i < 0:
-        raise SystemExit('Could not find the card bank inside games/cell-yeah/index.pck')
-    start = raw.rfind(b'{', 0, i)
-    bank, _ = json.JSONDecoder().raw_decode(raw[start:].decode('utf-8', 'ignore'))
-    return bank
+    return json.load(open(BANK, encoding='utf-8'))
 
 
 def e(s):
@@ -120,9 +114,9 @@ def main():
                     % (e(s['id']), e(s['id']), e(s['id']), e(s['name']), len(s['cards']), ''.join(items)))
     main_html = f'''<main class="page" id="main" tabindex="-1">
 <p class="back"><a class="btn outline sm" href="./">&larr; Back to Games</a></p>
-<p class="kicker">Cell Yeah! · Accessible version</p>
+<p class="kicker">Rosie's Rounds · Accessible version</p>
 <h1>Anatomy and physiology cards</h1>
-<p class="lead">All {total:,} cards from <a href="cell-yeah/">Cell Yeah!</a> on one page that works with a keyboard, a screen reader and zoom. Find a term with the search box, or choose <strong>Quiz yourself</strong> to hide each definition until you are ready to check it.</p>
+<p class="lead">All {total:,} cards from <a href="rosies-rounds/">Rosie's Rounds</a> on one page that works with a keyboard, a screen reader and zoom. Find a term with the search box, or choose <strong>Quiz yourself</strong> to hide each definition until you are ready to check it.</p>
 <div class="ac-tools" role="search">
  <div class="ac-find"><label for="ac-q">Find a term or a word in a definition</label><input id="ac-q" type="search" autocomplete="off" spellcheck="false"></div>
  <div class="ac-quiz" hidden><input id="ac-quiz" type="checkbox"><label for="ac-quiz">Quiz yourself (hide definitions)</label></div>
@@ -130,11 +124,11 @@ def main():
 <p class="ac-status" id="ac-status" role="status">{total:,} cards.</p>
 <nav aria-label="Body systems"><ul class="ac-toc">{toc}</ul></nav>
 {''.join(secs)}
-<p class="meta">These are the same cards as the game. Card levels: Core, Intermediate and Advanced.</p>
+<p class="meta">These are the same anatomy and physiology cards as the game. Card levels: Core, Intermediate and Advanced.</p>
 </main>'''
     page = open(GAMES, encoding='utf-8').read()
-    title = 'Anatomy and Physiology Cards (Cell Yeah! accessible version) · OpenSourceNursing.ca'
-    desc = 'All %d anatomy and physiology flash cards from Cell Yeah!, by body system, on one accessible page with search and a quiz-yourself mode.' % total
+    title = "Anatomy and Physiology Cards (Rosie's Rounds accessible version) · OpenSourceNursing.ca"
+    desc = "All %d anatomy and physiology flash cards from Rosie's Rounds, by body system, on one accessible page with search and a quiz-yourself mode." % total
     page = re.sub(r'<title>.*?</title>', '<title>%s</title>' % e(title), page, count=1, flags=re.S)
     for attr, nm, val in [('name', 'description', desc), ('property', 'og:title', title), ('property', 'og:description', desc),
                           ('name', 'twitter:title', title), ('name', 'twitter:description', desc),

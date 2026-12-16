@@ -1,3 +1,8 @@
 # The old hospital game was replaced by Critical Cues (December 2026); keep old links working.
 /hospital /games/critical-cues/ 301
 /hospital/* /games/critical-cues/ 301
+# Cell Yeah! and Patho Pursuit were combined into Rosie's Rounds (December 2026); keep old links working.
+/games/cell-yeah /games/rosies-rounds/ 301
+/games/cell-yeah/* /games/rosies-rounds/ 301
+/games/patho-pursuit /games/rosies-rounds/ 301
+/games/patho-pursuit/* /games/rosies-rounds/ 301

@@ -714,8 +714,8 @@ def update_sitemap(dry):
         new = new.replace("  <url><loc>%s/games/critical-cues/</loc>" % SITE,
                           "  <url><loc>%s/games/</loc></url>\n  <url><loc>%s/games/critical-cues/</loc>" % (SITE, SITE), 1)
     if os.path.exists("games/anatomy-cards.html") and "<loc>%s/games/anatomy-cards</loc>" % SITE not in new:
-        new = new.replace("  <url><loc>%s/games/patho-pursuit/</loc>" % SITE,
-                          "  <url><loc>%s/games/anatomy-cards</loc></url>\n  <url><loc>%s/games/patho-pursuit/</loc>" % (SITE, SITE), 1)
+        new = new.replace("  <url><loc>%s/games/rosies-rounds/</loc>" % SITE,
+                          "  <url><loc>%s/games/anatomy-cards</loc></url>\n  <url><loc>%s/games/rosies-rounds/</loc>" % (SITE, SITE), 1)
     if git_date("sitemap.xml") is None:
         note = "sitemap: Git not found, so last-updated dates were not added"
     else:
