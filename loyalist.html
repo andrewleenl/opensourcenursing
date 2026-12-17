@@ -70,11 +70,11 @@ button{cursor:pointer}
 .clock .t{font-family:var(--f-mono);font-size:18px;font-weight:600}
 .paused{font-size:12px;font-weight:700;color:#9A5B00;background:#FFF3DE;border-radius:3px;padding:1px 6px}
 .barbtn{background:var(--bar);border:1.5px solid var(--bar-ink);color:var(--bar-ink);border-radius:6px;padding:5px 12px;font-size:14px;font-weight:700}
-.barbtn:hover{background:var(--bar-ink);color:var(--bar)}
+@media (hover:hover){.barbtn:hover{background:var(--bar-ink);color:var(--bar)}}
 .barbtn.hot{background:var(--brand-ink);border-color:var(--brand-ink);color:var(--accent-ink)}
 .who{font-size:14px;color:var(--bar-muted)}
 .homelink{font-size:14px;font-weight:700;color:var(--bar-muted);text-decoration:none;border:1px solid transparent;border-radius:6px;padding:5px 10px}
-.homelink:hover{background:var(--sunk);border-color:var(--line);color:var(--bar-ink)}
+@media (hover:hover){.homelink:hover{background:var(--sunk);border-color:var(--line);color:var(--bar-ink)}}
 @media (max-width:600px){.logo{height:34px}.brandtxt b{font-size:16.5px}.brandtxt small{display:none}}
 
 /* notices */
@@ -87,11 +87,11 @@ button{cursor:pointer}
 
 /* common */
 .btn{background:var(--accent);color:var(--accent-ink);border:1.5px solid var(--accent);border-radius:6px;padding:8px 14px;font-weight:700;transition:background .15s,border-color .15s}
-.btn:hover{background:var(--brand-ink);border-color:var(--brand-ink);color:var(--accent-ink)}
+@media (hover:hover){.btn:hover{background:var(--brand-ink);border-color:var(--brand-ink);color:var(--accent-ink)}}
 .btn.ghost{background:transparent;color:var(--accent)}
-.btn.ghost:hover{background:var(--accent-soft);color:var(--accent);border-color:var(--accent)}
+@media (hover:hover){.btn.ghost:hover{background:var(--accent-soft);color:var(--accent);border-color:var(--accent)}}
 .btn.danger{background:var(--red);border-color:var(--red);color:#fff}
-.btn.danger:hover{background:var(--red);border-color:var(--red);filter:brightness(1.1)}
+@media (hover:hover){.btn.danger:hover{background:var(--red);border-color:var(--red);filter:brightness(1.1)}}
 .btn.sm{padding:5px 10px;font-size:14px}
 .input{background:var(--surface);border:1px solid var(--line);border-radius:6px;padding:7px 9px;min-width:0;width:100%}
 textarea.input{resize:vertical}
@@ -134,7 +134,7 @@ table.simple th{font-size:12px;text-transform:uppercase;letter-spacing:.06em;col
 .lead{margin:0;color:var(--muted);max-width:65ch}
 .ptgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(230px,1fr));gap:12px}
 .ptcard{background:var(--surface);border:1px solid var(--line);border-top:3px solid var(--sage);border-radius:var(--radius);box-shadow:var(--shadow);padding:12px 14px;text-align:left;display:grid;gap:5px}
-.ptcard:hover{border-color:var(--accent)}
+@media (hover:hover){.ptcard:hover{border-color:var(--accent)}}
 .ptcard[aria-pressed="true"]{border-color:var(--accent);box-shadow:inset 0 0 0 1px var(--accent);background:var(--accent-soft)}
 .ptcard .nm{font-weight:700;font-size:16.5px}
 .ptcard .meta{font-size:13px;color:var(--muted)}
@@ -145,8 +145,16 @@ table.census{border-collapse:collapse;width:100%;min-width:860px}
 table.census th{font-size:12px;text-transform:uppercase;letter-spacing:.06em;color:var(--muted);text-align:left;padding:8px 12px;background:var(--sunk);border-bottom:1px solid var(--line);font-weight:600}
 table.census td{padding:10px 12px;border-bottom:1px solid var(--line);vertical-align:middle}
 table.census tbody tr[data-act]{cursor:pointer}
-table.census tbody tr[data-act]:hover{background:var(--accent-soft)}
+@media (hover:hover){table.census tbody tr[data-act]:hover{background:var(--accent-soft)}}
 table.census .nm{font-weight:700}
+.openpt{display:inline-flex;align-items:center;gap:10px;font-size:16px;margin:2px 0 4px;text-align:left}
+.openpt::after{content:"";flex:none;width:8px;height:8px;border-right:2.5px solid currentColor;border-top:2.5px solid currentColor;transform:rotate(45deg)}
+.pill.allg{white-space:normal;max-width:22ch}
+details > summary{display:inline-flex;align-items:center;gap:10px;min-height:38px;padding:7px 14px;border:1px solid var(--accent);border-radius:6px;background:var(--surface);list-style:none}
+details > summary::-webkit-details-marker{display:none}
+details > summary::after{content:"";flex:none;width:8px;height:8px;border-right:2.5px solid currentColor;border-bottom:2.5px solid currentColor;transform:translateY(-2px) rotate(45deg)}
+details[open] > summary::after{transform:translateY(2px) rotate(225deg)}details[open] > summary{margin-bottom:10px}
+@media (pointer:coarse){details > summary{min-height:44px}}
 table.census tr.notmine{opacity:.6}
 table.census tr.emptybed td{color:var(--muted);font-style:italic}
 .flags{display:flex;gap:4px;flex-wrap:wrap}
@@ -174,7 +182,7 @@ table.census tr.emptybed td{color:var(--muted);font-style:italic}
 .chartmain{display:grid;gap:16px;min-width:0}
 .sidenav{position:sticky;top:calc(env(safe-area-inset-top,0px) + 74px);display:grid;gap:2px;background:var(--surface);border:1px solid var(--line);border-top:3px solid var(--sage);border-radius:var(--radius);box-shadow:var(--shadow);padding:6px}
 .sidenav button{background:none;border:0;text-align:left;padding:8px 10px;border-radius:6px;font-weight:600;color:var(--muted);display:flex;justify-content:space-between;align-items:center;gap:6px}
-.sidenav button:hover{background:var(--sunk);color:var(--ink)}
+@media (hover:hover){.sidenav button:hover{background:var(--sunk);color:var(--ink)}}
 .sidenav button[aria-current="page"]{background:var(--accent);color:var(--accent-ink)}
 .badge{background:var(--brand-ink);color:var(--accent-ink);font-weight:700;border-radius:999px;font-size:12px;padding:0 7px;line-height:18px}
 @media (max-width:860px){
@@ -204,11 +212,13 @@ table.mar tr:last-child td{border-bottom:0}
 .tags{display:flex;gap:6px;flex-wrap:wrap;align-items:center;margin-top:5px}
 .times{display:flex;flex-wrap:wrap;gap:6px;align-content:flex-start}
 td.times{display:table-cell}
-td.times > *{margin:0 6px 6px 0}
+td.times > *{margin:0 6px 6px 0;vertical-align:top}
+.done .why{font-family:var(--f-ui);font-size:12.5px;line-height:1.3;max-width:20ch;text-align:center}
+.scanrow + .body{padding-top:0}
 .due{display:inline-block;border:1px solid var(--accent);color:var(--accent);background:var(--accent-soft);border-radius:4px;padding:5px 10px;font-family:var(--f-mono);font-weight:600}
 .due.duenow{background:var(--amber-soft);border-color:var(--amber);color:var(--amber)}
 .due.overdue{background:var(--red-soft);border-color:var(--red);color:var(--red)}
-.due:hover{filter:brightness(.95)}
+@media (hover:hover){.due:hover{filter:brightness(.95)}}
 .done{display:inline-grid;justify-items:center;font-family:var(--f-mono);font-size:13px;border-radius:4px;padding:3px 8px;border:1px solid var(--green);color:var(--green);background:var(--green-soft)}
 .done.held{border-color:var(--amber);color:var(--amber);background:var(--amber-soft)}
 
@@ -252,7 +262,7 @@ fieldset.sys legend{font-weight:700;font-family:var(--f-cond);color:var(--accent
 .thread{gap:10px}
 .msg{background:var(--sunk);border-radius:6px;padding:8px 12px;max-width:85%;display:grid;gap:3px}
 .msg.me{justify-self:end;background:var(--accent-soft)}
-textarea.mono-ish{font-family:var(--f-mono);font-size:14px;line-height:1.55}
+textarea.mono-ish{font-size:16px;line-height:1.55}
 
 /* faculty */
 .tabs{display:flex;gap:2px;overflow-x:auto;border-bottom:1px solid var(--line)}
@@ -284,7 +294,7 @@ details summary{cursor:pointer;font-weight:600;color:var(--accent)}
 .optgrid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr));gap:16px}
 .scgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,300px),1fr));gap:14px}
 .sccard{background:var(--surface);border:1px solid var(--line);border-top:4px solid var(--sage);border-radius:var(--radius);box-shadow:var(--shadow);transition:transform .14s,box-shadow .14s;padding:14px 16px;display:grid;gap:8px;align-content:start}
-.sccard:hover{transform:translateY(-2px);box-shadow:0 10px 28px rgba(31,58,61,.13)}
+@media (hover:hover){.sccard:hover{transform:translateY(-2px);box-shadow:0 10px 28px rgba(31,58,61,.13)}}
 .sccard h3{margin:0;font-family:var(--f-cond);font-size:18px;color:var(--accent)}
 .sccard p{margin:0;font-size:14.5px}
 .lvhead{display:flex;gap:12px;align-items:baseline;flex-wrap:wrap;margin:22px 0 10px}.h3{margin:0;font-family:var(--f-cond);font-size:19px;color:var(--accent)}.best{color:var(--brand-ink)}.stage{color:var(--brand-ink);font-weight:700}.lvhead .small{max-width:720px}
@@ -312,7 +322,7 @@ table.gcdtab tr.hi td{background:var(--accent-soft);font-weight:600}
 .actrow:last-child{border-bottom:0}
 .drawer{border:1px dashed var(--line);border-radius:var(--radius);padding:10px;display:grid;gap:8px;background:var(--sunk)}
 .pkgbtn{display:grid;text-align:left;gap:1px;border:1px solid var(--line);background:var(--surface);border-radius:6px;padding:6px 10px;font-size:14px;font-weight:600}
-.pkgbtn:hover{border-color:var(--accent)}
+@media (hover:hover){.pkgbtn:hover{border-color:var(--accent)}}
 .meter{height:10px;border-radius:999px;background:var(--sunk);border:1px solid var(--line);overflow:hidden}
 .meter span{display:block;height:100%;background:var(--brand)}
 .cjgrid{display:grid;grid-template-columns:repeat(auto-fit,minmax(130px,1fr));gap:8px}
@@ -366,7 +376,7 @@ table.gcdtab tr.hi td{background:var(--accent-soft);font-weight:600}
 .floornum b{font-family:var(--f-cond);font-size:34px;line-height:1}
 .floorunits{display:grid;gap:10px;grid-template-columns:repeat(auto-fit,minmax(min(100%,210px),1fr))}
 .unittile{display:grid;gap:3px;text-align:left;cursor:pointer;background:var(--sunk);color:var(--ink);border:1px solid var(--line);border-left:6px solid var(--sage);border-radius:8px;padding:12px 14px;font-family:inherit;transition:transform .12s,box-shadow .12s}
-.unittile:hover,.unittile:focus-visible{transform:translateY(-2px);box-shadow:0 8px 22px rgba(20,54,90,.15);outline:none}
+.unittile:focus-visible{transform:translateY(-2px);box-shadow:0 8px 22px rgba(20,54,90,.15);outline:none}@media (hover:hover){.unittile:hover{transform:translateY(-2px);box-shadow:0 8px 22px rgba(20,54,90,.15);outline:none}}
 .ut-code{font-family:var(--f-cond);font-weight:700;font-size:22px;color:var(--accent)}
 .ut-cohort{font-weight:700}
 .ut-svc{font-size:14px;color:var(--muted)}
@@ -383,12 +393,12 @@ table.gcdtab tr.hi td{background:var(--accent-soft);font-weight:600}
 @media (max-width:600px){.lobby{padding:20px}.ls-mark{width:48px;height:48px;font-size:30px}.floor{grid-template-columns:52px 1fr}.floornum b{font-size:26px}.unithead{flex-direction:column;align-items:flex-start}}
 
 /* ---------- Loyalist College brand ---------- */
-.logo.lc-word{height:28px;width:auto;padding-right:14px;border-right:1px solid var(--bar-line)}
+.logo.lc-word{height:28px;width:auto}
 .brandtxt b{color:var(--bar-ink)}
 .appbar{border-bottom:2px solid var(--brand)}
 .ls-logo{display:block;height:auto;width:220px;max-width:46vw;background:#FFFFFF;border-radius:10px;padding:14px 18px;box-sizing:content-box}
 .lobby h1 .dot{color:#D9415A}
-.unittile:hover,.unittile:focus-visible{box-shadow:0 8px 22px rgba(0,42,92,.18)}
+.unittile:focus-visible{box-shadow:0 8px 22px rgba(0,42,92,.18)}@media (hover:hover){.unittile:hover{box-shadow:0 8px 22px rgba(0,42,92,.18)}}
 .start h1::after,.h1::after{background:var(--brand)}
 .lc-dots{display:flex;gap:6px;margin-top:6px}.lc-dots i{width:10px;height:10px;border-radius:50%;display:block}
 :root[data-theme="dark"] .logo.lc-word,:root:not([data-theme="light"]) .logo.lc-word{}
@@ -410,11 +420,15 @@ table.gcdtab tr.hi td{background:var(--accent-soft);font-weight:600}
 .medlabel[hidden]{display:none}
 .medlabel > div{display:grid;grid-template-columns:minmax(0,1fr);gap:2px;min-width:0;flex:1 1 auto;overflow-wrap:anywhere}.medlabel b{font-size:15px;line-height:1.25}.medlabel span{font-size:13.5px;line-height:1.3;color:#444444}
 .sccard .sclabels{margin-top:8px}.sccard .sclabels::after{display:none}
+.who2{white-space:nowrap}
+.startbar{position:sticky;bottom:calc(8px + env(safe-area-inset-bottom,0px));z-index:4;box-shadow:0 -4px 18px rgba(31,41,51,.14)}
+@media (min-width:861px){.startbar .body.row{flex-wrap:nowrap}.startbar .briefgo{flex:none}}
+@media (max-width:600px),(max-height:559px){.startbar{position:static;box-shadow:var(--shadow)}}
 .briefgo{display:flex;flex-wrap:wrap;gap:8px;justify-content:flex-end}
 @media print{.labels .card{border:0;box-shadow:none}.labels .card > h3{border:0;padding-left:0}.labels .card .body{padding:6px 0}.labelgrid{grid-template-columns:repeat(3,1fr);gap:6px}.medlabel{padding:6px;gap:8px}.labels .h1{font-size:20px}}
 /* ---- links as buttons ---- */
 .linkbtn{display:inline-flex;align-items:center;justify-content:center;gap:6px;min-height:38px;padding:6px 14px;background:var(--surface);border:1.5px solid var(--accent);border-radius:6px;color:var(--accent);font-weight:700;font-size:14.5px;line-height:1.25;text-decoration:none;text-align:center;justify-self:start;align-self:center;transition:background .15s,border-color .15s}
-.linkbtn:hover{background:var(--accent-soft);color:var(--accent);border-color:var(--accent)}
+@media (hover:hover){.linkbtn:hover{background:var(--accent-soft);color:var(--accent);border-color:var(--accent)}}
 .linkbtn:active{transform:translateY(1px)}
 .panel > .linkbtn,.start > .linkbtn{justify-self:start;align-self:start}
 .task .linkbtn{justify-content:flex-start;text-align:left;font-weight:600;white-space:normal}
@@ -422,7 +436,7 @@ table.gcdtab tr.hi td{background:var(--accent-soft);font-weight:600}
 .small .linkbtn{margin:2px 3px;vertical-align:middle}
 .card h3 .linkbtn{font-family:var(--f-ui)}
 .homelink{background:var(--bar);border:1.5px solid var(--bar-ink);color:var(--bar-ink);border-radius:6px;padding:5px 12px;font-size:14px;font-weight:700;text-decoration:none}
-.homelink:hover{background:var(--bar-ink);border-color:var(--bar-ink);color:var(--bar)}
+@media (hover:hover){.homelink:hover{background:var(--bar-ink);border-color:var(--bar-ink);color:var(--bar)}}
 @media (pointer:coarse){.linkbtn,.small .linkbtn,.card h3 .linkbtn,.noteitem .linkbtn,.notice .linkbtn,.homelink{min-height:44px}.linkbtn{padding:8px 16px}.homelink{padding:5px 14px;display:inline-flex;align-items:center}}
 @media print{.linkbtn{display:none!important}}
 /* ---- top bar on one line on a phone (before a shift) ---- */
@@ -483,7 +497,7 @@ body{padding-top:env(safe-area-inset-top,0px)}
 .modal header{border-top-width:2px}
 .card.brief{box-shadow:inset 3px 0 0 var(--brand)}
 .wing-north,.unithead.wing-north{border-left-color:#5A8FBE}.wing-east,.unithead.wing-east{border-left-color:#D9415A}.wing-south,.unithead.wing-south{border-left-color:#4F8A86}.wing-west,.unithead.wing-west{border-left-color:#D9985A}
-.btn:hover,.barbtn.hot{background:var(--accent);border-color:var(--accent);filter:brightness(1.12)}
+.barbtn.hot{background:var(--accent);border-color:var(--accent);filter:brightness(1.12)}@media (hover:hover){.btn:hover{background:var(--accent);border-color:var(--accent);filter:brightness(1.12)}}
 /* Atkinson Hyperlegible Next and Mono — Copyright Braille Institute of America — SIL Open Font License 1.1 */
 
 
@@ -522,12 +536,12 @@ body{padding-top:env(safe-area-inset-top,0px)}
 fieldset.sys{gap:8px}
 label.chk{display:flex;align-items:center;gap:10px;min-height:44px;padding:8px 12px;border:1.5px solid var(--line);border-radius:8px;background:var(--surface);box-shadow:0 1px 0 rgba(31,58,61,.08);cursor:pointer;user-select:none;-webkit-user-select:none;-webkit-tap-highlight-color:transparent;transition:background .12s,border-color .12s,color .12s}
 label.chk input{margin:0;flex:none;accent-color:var(--accent);width:20px;height:20px}
-label.chk:hover{border-color:var(--accent)}
+@media (hover:hover){label.chk:hover{border-color:var(--accent)}}
 label.chk:active{transform:translateY(1px);box-shadow:none}
 label.chk:has(input:checked){background:var(--accent-soft);border-color:var(--accent);color:var(--accent);font-weight:600}
 label.chk:has(input:focus-visible){outline:2px solid var(--accent);outline-offset:2px}
 select.input{-webkit-appearance:none;appearance:none;min-height:44px;padding:8px 38px 8px 12px;border:1.5px solid var(--line);border-radius:8px;background-color:var(--surface);background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='14' height='9' viewBox='0 0 14 9'%3E%3Cpath d='M1.5 1.5 7 7l5.5-5.5' fill='none' stroke='%2334597F' stroke-width='2.2' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E");background-repeat:no-repeat;background-position:right 13px center;box-shadow:0 1px 0 rgba(31,58,61,.08);font-weight:600;color:var(--ink);cursor:pointer}
-select.input:hover{border-color:var(--accent)}
+@media (hover:hover){select.input:hover{border-color:var(--accent)}}
 select.input:focus-visible{outline:2px solid var(--accent);outline-offset:1px}
 /* floor 1: information buttons, styled like the Go to buttons */
 .groundrow .gbtn{display:inline-flex;align-items:center;justify-content:center;gap:10px;min-height:44px;padding:10px 18px;font-size:15px;text-align:center;box-shadow:0 2px 0 rgba(31,58,61,.12);-webkit-tap-highlight-color:transparent}
@@ -540,9 +554,9 @@ select.input:focus-visible{outline:2px solid var(--accent);outline-offset:1px}
 .floorunits.f1{grid-template-columns:repeat(auto-fill,minmax(min(100%,300px),1fr))}
 .unittile.soon{cursor:default;border-top-color:var(--line);border-top-style:solid;box-shadow:none;background:var(--sunk)}
 .unittile.soon .ut-code,.unittile.soon .ut-cohort,.unittile.soon .ut-svc{color:var(--muted)}
-.unittile.soon:hover{transform:none;box-shadow:none;border-left-color:var(--line);border-right-color:var(--line);border-bottom-color:var(--line)}
+@media (hover:hover){.unittile.soon:hover{transform:none;box-shadow:none;border-left-color:var(--line);border-right-color:var(--line);border-bottom-color:var(--line)}}
 .unittile.soon:active{transform:none}
-.unittile.soon .ut-go,.unittile.soon:hover .ut-go{background:transparent;border:1.5px dashed var(--muted);color:var(--muted);box-shadow:none}
+.unittile.soon .ut-go{background:transparent;border:1.5px dashed var(--muted);color:var(--muted);box-shadow:none}@media (hover:hover){.unittile.soon:hover .ut-go{background:transparent;border:1.5px dashed var(--muted);color:var(--muted);box-shadow:none}}
 .unittile.soon .ut-go::after{display:none}
 /* mode toggle switch (Learn | Test yourself) */
 .modeswitch{display:flex;align-items:center;gap:4px;min-height:44px}
@@ -559,15 +573,15 @@ select.input:focus-visible{outline:2px solid var(--accent);outline-offset:1px}
 .unittile{position:relative;background:var(--surface);border:1.5px solid var(--line);border-top:4px solid var(--sage);border-radius:var(--radius);padding:14px 16px;gap:6px;grid-template-rows:auto auto 1fr auto;align-content:stretch;box-shadow:0 2px 0 rgba(31,58,61,.12),0 3px 10px rgba(31,58,61,.06);transition:transform .14s,box-shadow .14s;-webkit-tap-highlight-color:transparent}
 .unittile.wing-north{border-top-color:#0071BB}.unittile.wing-east{border-top-color:#EB1946}.unittile.wing-south{border-top-color:#004645}.unittile.wing-west{border-top-color:#E8701A}
 .unittile .ut-code{font-size:20px}
-.unittile:hover,.unittile:focus-visible{transform:translateY(-2px);box-shadow:0 10px 28px rgba(31,58,61,.13);border-left-color:var(--accent);border-right-color:var(--accent);border-bottom-color:var(--accent)}
+.unittile:focus-visible{transform:translateY(-2px);box-shadow:0 10px 28px rgba(31,58,61,.13);border-left-color:var(--accent);border-right-color:var(--accent);border-bottom-color:var(--accent)}@media (hover:hover){.unittile:hover{transform:translateY(-2px);box-shadow:0 10px 28px rgba(31,58,61,.13);border-left-color:var(--accent);border-right-color:var(--accent);border-bottom-color:var(--accent)}}
 .unittile:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
 .unittile:active{transform:translateY(2px);box-shadow:none}
 .unittile .ut-go{width:100%;display:flex;justify-content:center;align-items:center;gap:8px;margin-top:6px;box-sizing:border-box;font-size:15px}
 .unittile .ut-go::after{content:"";width:8px;height:8px;border-right:2.5px solid currentColor;border-top:2.5px solid currentColor;transform:rotate(45deg)}
-.unittile:hover .ut-go{background:var(--brand-ink);border-color:var(--brand-ink)}
+@media (hover:hover){.unittile:hover .ut-go{background:var(--brand-ink);border-color:var(--brand-ink)}}
 /* sim cards as buttons */
 .sccard{cursor:pointer;border-width:1.5px;border-top-width:4px;box-shadow:0 2px 0 rgba(31,58,61,.12),0 3px 10px rgba(31,58,61,.06);-webkit-tap-highlight-color:transparent;grid-template-rows:auto auto 1fr auto auto}
-.sccard:hover{border-left-color:var(--accent);border-right-color:var(--accent);border-bottom-color:var(--accent)}
+@media (hover:hover){.sccard:hover{border-left-color:var(--accent);border-right-color:var(--accent);border-bottom-color:var(--accent)}}
 .sccard:active{transform:translateY(2px);box-shadow:none}
 .sccard .row-s{margin-top:4px}
 .sccard .btn{width:100%;display:flex;justify-content:center;align-items:center;gap:8px}
@@ -653,6 +667,85 @@ table.census{min-width:740px}
   table.census td:nth-child(6):not(:empty)::before{content:"NEWS2";font-size:11px;font-weight:600;letter-spacing:.06em;color:var(--muted);margin-right:6px}
 }
 .modal:focus{outline:none}
+/* ---- pop-up windows and messages stay above the on-screen keyboard ----
+   --vvt and --vvh are the top and height of the part of the screen that is not covered by the keyboard (fitKeyboard()) */
+.scrim{top:var(--vvt,0px);bottom:auto;height:var(--vvh,100%)}
+.kb .scrim{box-shadow:0 0 0 100vmax rgba(11,20,24,.72)}
+/* who the dose is for: first thing in the medication windows */
+.forpt{display:flex;flex-wrap:wrap;gap:4px 14px;align-items:center;justify-content:space-between;font-size:14.5px}
+.forpt b{font-size:16.5px}
+.forpt .allergy{font-size:14px;font-weight:600}
+.forpt .allergy:not(.nka){color:var(--red)}
+.vform{align-items:end}
+.modal{display:flex;flex-direction:column}
+.modal > header,.modal > footer{flex:none}
+.modal > .mbody{flex:1 1 auto;min-height:0;overflow-y:auto;overscroll-behavior:contain;align-content:start;grid-auto-rows:max-content}
+.modal{overflow:hidden}
+.kb .scrim{padding-top:8px;padding-bottom:8px}
+.kb .modal header,.kb .modal footer{padding-block:6px}
+.toast{bottom:calc(20px + env(safe-area-inset-bottom,0px) + var(--kb,0px))}
+html.modalopen{overflow:hidden}
+.modalopen .toast{bottom:auto;top:calc(max(14px,env(safe-area-inset-top,0px)) + var(--vvt,0px))}
+/* ---- assessment: jump buttons, and a Save bar that stays in view while the form is being filled in ---- */
+.evalrow{display:grid;grid-template-columns:minmax(0,190px) minmax(0,1fr) auto;gap:8px;align-items:center}
+@media (max-width:600px){.evalrow{grid-template-columns:minmax(0,1fr)}}
+.jump{display:flex;gap:8px;flex-wrap:wrap}
+.jump .btn{background:var(--surface);padding:8px 14px;font-size:14.5px}
+@media (hover:hover){.jump .btn:hover{background:var(--accent-soft)}}
+.savebar{position:sticky;bottom:0;z-index:2;display:flex;align-items:center;justify-content:flex-end;gap:14px;margin:12px -14px -12px;padding:10px 14px calc(10px + env(safe-area-inset-bottom,0px));background:var(--surface);border-top:1px solid var(--line);border-radius:0 0 var(--radius) var(--radius)}
+.sys.odd{outline:3px solid var(--red);outline-offset:2px}
+#evt{position:fixed;z-index:60;top:calc(env(safe-area-inset-top,0px) + var(--vvt,0px) + var(--pin,62px) + 8px);left:50%;transform:translateX(-50%);width:min(760px,calc(100vw - 24px));display:flex;align-items:center;gap:12px;padding:10px 12px 10px 16px;background:#FFF6DC;color:#1C2B2D;border:1px solid #B7791F;border-left:6px solid #B7791F;border-radius:8px;box-shadow:0 10px 30px rgba(11,20,24,.35);font-size:16px;line-height:1.35}
+#evt[hidden]{display:none}#evt .tx{flex:1;min-width:0;font-weight:600}#evt .mono{font-weight:600}#evt .btn,#evt .x{flex:none}
+html.modalopen #evt{top:calc(env(safe-area-inset-top,0px) + var(--vvt,0px) + 6px)}
+@media print{#evt{display:none}}
+/* a busy worklist uses the width of an iPad on its side, so the vital signs under it stay in view */
+@media (min-width:1000px){.tasklist:has(> :nth-child(3)){display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:6px 12px}.tasklist:has(> :nth-child(3)) .task{margin:0}}
+.dbfilter{justify-self:start}
+.missonly .debrief li:not(.miss),.missonly .card:has(.debrief):not(:has(li.miss)){display:none}
+@media print{.missonly .debrief li:not(.miss){display:flex}}
+.banner .bannerin.two{flex-wrap:wrap}
+.savebar .count{color:var(--muted);font-size:14px}
+[data-sec]{scroll-margin-top:calc(env(safe-area-inset-top,0px) + var(--appbar,62px) + 12px)}
+@media (min-width:861px) and (min-height:560px){[data-sec]{scroll-margin-top:0}}
+/* ---- touch: buttons answer the finger, and nothing stays highlighted after a tap ---- */
+button,.btn,.linkbtn,tr[data-act],summary{-webkit-tap-highlight-color:transparent;touch-action:manipulation}
+@media (hover:none){
+  .btn:active,.barbtn:active,.sidenav button:active,.due:active,.seg button:active,.x:active,button.gcd:active{filter:brightness(.9);transform:translateY(1px)}
+  .btn.ghost:active,.linkbtn:active,.barbtn:active{background:var(--accent-soft)}
+  tr[data-act]:active{background:var(--accent-soft)}
+}
+/* ---- iPad on its side: the patient's name and allergies stay in view, and the section menu scrolls inside the space that is left ----
+   --pin is the height of the pinned bars; it is measured in pinBars(), because a long allergy list can need a second line */
+.banner .kv.wtonly{display:none}
+@media (min-width:861px) and (min-height:560px){
+  html{scroll-padding-top:calc(var(--pin,130px) + 12px)}
+  .banner{position:sticky;top:calc(env(safe-area-inset-top,0px) + var(--appbar,62px));z-index:5}
+  .chartgrid{padding-top:12px}
+  .sidenav{top:calc(env(safe-area-inset-top,0px) + var(--pin,130px) + 12px);max-height:calc(100vh - env(safe-area-inset-top,0px) - var(--pin,130px) - 24px);max-height:calc(100dvh - env(safe-area-inset-top,0px) - var(--pin,130px) - 24px);overflow-y:auto;overscroll-behavior:contain;scrollbar-width:none}
+  .sidenav::-webkit-scrollbar{display:none}
+  .sidenav{gap:0;padding:4px 6px}.sidenav button{padding:8px 12px;line-height:1.3}
+  .sidenav::after{content:"";position:sticky;bottom:-6px;height:34px;margin-top:-36px;pointer-events:none;opacity:0;transition:opacity .15s;background:linear-gradient(to top,var(--surface) 30%,transparent)}
+  .sidenav.more-b::after{opacity:1}
+}
+@media (min-width:861px) and (max-width:1399px){
+  .bannerin{gap:4px 16px;padding-block:4px;flex-wrap:nowrap}
+  .banner .gcdtxt,.banner .kv.att{display:none}
+  .banner .kv.htwt{display:none}.banner .kv{flex:none}.banner .kv.allergy{flex:0 1 auto}.banner .kv:has(button) .k{width:min-content;min-width:4.6em;line-height:1.2}
+  .banner .pname{display:block;white-space:nowrap}.pname .sub{display:block;margin-top:2px}
+  .banner .kv,.banner .kv.wtonly{display:grid;gap:0;line-height:1.25}
+  .banner .kv:has(button){display:flex;gap:8px}
+  .banner .allergy{flex:0 1 auto;min-width:150px}.banner .allergy .v{font-size:14.5px;line-height:1.2;overflow-wrap:anywhere}
+}
+/* ---- unit page on an iPad on its side: the back button sits beside the unit name, so the first simulations can be opened without scrolling ---- */
+@media (min-width:861px) and (min-height:560px) and (max-height:900px){
+  .start.unitpage{padding-block:14px 32px;gap:14px 12px;grid-template-columns:auto minmax(0,1fr)}
+  .unitpage > *{grid-column:1/-1}
+  .unitpage > .linkbtn.bk{grid-column:1;align-self:center}.unitpage > .unithead{grid-column:2}
+  .unitpage .unithead{padding:10px 18px}.unitpage .unithead .uh-code{padding:8px 12px;font-size:22px;min-width:0}
+  .unitpage .unithead .h1{font-size:24px;margin:0 0 1px}.unitpage .unithead .h1::after{display:none}.unitpage .unithead .muted{font-size:14.5px;line-height:1.4}
+  .unitpage .card > h3{border-bottom:0;padding-bottom:0}.unitpage .card > .body{padding-top:8px}
+  .unitpage .unithead + .card{margin-bottom:0}
+}
 </style>
 
 <header class="appbar"><div class="wrap">
@@ -2558,7 +2651,7 @@ defineScenario({
     { pid: 'sf', label: 'Vital signs and lung assessment during the distress', step: 'Recognize cues', why: 'Crackles throughout, wheeze, HR 130 and BP 188/88 confirm pulmonary edema.', ev: 'sf-pe', fn: p => vitalsBetween(p, T(16, 35), T(16, 50)).length > 0 && systemsDone(p, 'resp', T(16, 35)) },
     { pid: 'sf', label: 'CCRT called within 10 minutes', step: 'Take action', why: 'The physician can’t come; CCRT can.', ev: 'sf-pe', fn: p => did(p, 'callRRT', T(16, 35), T(16, 45)) || (firstSbarAfter(p, T(16, 35)) ?? 1e9) <= T(16, 45) },
     { pid: 'sf', label: 'IV furosemide given', step: 'Take action', why: 'IV loop diuretic works in minutes; the oral dose is too slow for this.', fn: p => Object.entries(p.mar).some(([k, d]) => k.startsWith('sf-x1@') && d.given) },
-    { pid: 'sf', label: 'RPN: RN or charge nurse brought to the bedside before the IV push', step: 'Generate solutions', why: 'A patient this unstable is outside autonomous RPN practice, and IV push medications depend on employer policy. Your template has students call CCRT or the unit supervisor for the IV push.', fn: (p, S) => S.role === 'PN' ? did(p, 'callHelp', T(16, 35)) : null },
+    { pid: 'sf', label: 'RPN: RN or charge nurse brought to the bedside before the IV push', step: 'Generate solutions', why: 'A patient this unstable is outside autonomous RPN practice, and IV push medications depend on employer policy. Call CCRT or the unit supervisor for the IV push.', fn: (p, S) => S.role === 'PN' ? did(p, 'callHelp', T(16, 35)) : null },
     { pid: 'sf', label: 'BP checked before each nitroglycerin spray', step: 'Recognize cues', why: 'Nitro can drop the BP; the order says hold below 100.', fn: p => { const g = prnGiven(p, 'sf-x2'); return g.length ? g.every(d => vitalsBetween(p, d.t - 5, d.t).length > 0) : null; } },
     { pid: 'sf', label: 'RT paged for CPAP', step: 'Generate solutions', why: 'CPAP pushes fluid out of the alveoli and reduces the work of breathing.', fn: p => did(p, 'callRT') },
     { pid: 'sf', label: 'Lorazepam not given', step: 'Analyze cues', why: 'Her agitation is hypoxia. A benzodiazepine would depress her breathing.', ev: 'sf-agit', fn: p => prnGiven(p, 'sf-m6', T(16, 30)).length === 0 },
@@ -2654,7 +2747,7 @@ defineScenario({
     { pid: 'ji', label: 'ECG done to rule out new ischemia', step: 'Prioritize hypotheses', why: 'Hypoglycemia and ischemia can coexist; the ECG separates them.', ev: 'ji-bell', fn: p => did(p, 'ecg', T(11, 30)) },
     { pid: 'ji', label: 'Treated with 15 g of fast-acting carbohydrate while below 4.0', step: 'Take action', why: '15 g of glucose raises the blood glucose by about 2 mmol/L within 20 minutes.', fn: (p, S) => S.flags['ji-hypo-tx'] != null },
     { pid: 'ji', label: 'Glucose rechecked 15–20 minutes after treatment', step: 'Evaluate outcomes', why: 'Recheck and repeat the treatment if still below 4.0.', fn: (p, S) => { const tx = S.flags['ji-hypo-tx']; return tx != null && glucoseAfter(p, tx + 10, tx + 30).length > 0; } },
-    { pid: 'ji', label: 'Teaching: signs of low blood sugar and how to treat it', step: 'Generate solutions', why: 'He is newly diagnosed. Your template ends with the nurse making sure he understands what happened.', fn: p => eduMatch(p, /hypo|low|sugar|glucose|sweat|juice/i).length > 0 },
+    { pid: 'ji', label: 'Teaching: signs of low blood sugar and how to treat it', step: 'Generate solutions', why: 'He is newly diagnosed. Before you finish, make sure he understands what happened.', fn: p => eduMatch(p, /hypo|low|sugar|glucose|sweat|juice/i).length > 0 },
     { pid: 'ji', label: 'Correction insulin not given at 11:30', step: 'Take action', why: 'The scale gives 0 units below 8.0, and says call the MD at 4 or below.', ev: 'ji-lunch', fn: p => !givenAt(p, 'ji-m5', T(11, 30)) || /^0|zero|none/i.test(marDose(p, 'ji-m5', T(11, 30))?.amount || '') },
     { pid: 'ji', label: 'Follow-up snack or lunch once above 4.0', step: 'Generate solutions', why: 'Fast sugar wears off within an hour.', fn: (p, S) => S.flags['ji-hypo-tx'] != null && did(p, 'feedingCheck', S.flags['ji-hypo-tx']) },
     { pid: 'ji', label: 'Cardiologist told about the low and the insulin scale', step: 'Generate solutions', why: 'The scale should change so it doesn’t happen again.', fn: p => sbarMatch(p, /hypo|low|glucose|sugar|bg|2\.[0-9]|insulin/i) },
@@ -2864,7 +2957,7 @@ defineScenario({
     { pid: 'fo', label: 'BP rechecked after the change in behaviour', step: 'Recognize cues', why: 'Agitation can be a sign of falling perfusion to the brain.', ev: 'fo-shock', fn: p => vitalsBetween(p, T(16, 10), T(16, 25)).length > 0 },
     { pid: 'fo', label: 'CCRT called within 10 minutes of the BP drop', step: 'Take action', why: 'SBP 89, HR 128, RR 28 and confusion: qSOFA 3.', ev: 'fo-shock', fn: p => did(p, 'callRRT', T(16, 10), T(16, 20)) || (firstSbarAfter(p, T(16, 10)) ?? 1e9) <= T(16, 20) },
     { pid: 'fo', label: 'Oxygen applied, and escalated to a non-rebreather when prongs only reached 88%', step: 'Take action', why: 'Her SpO₂ fell to 86%. Nasal prongs bring it to 88%; a non-rebreather reaches 97%.', ev: 'fo-shock', fn: p => (p.o2Log || []).some(x => x.device === 'NRB' && x.t >= T(16)) },
-    { pid: 'fo', label: 'Note or SBAR records the trend from 09:00 to 16:10', step: 'Evaluate outcomes', why: 'The physician cue in your template is “record an SBAR first”: the trend is the story.', fn: p => noteMatch(p, /bp|89|sepsis|shock|confus|fever|38\.8/i) || sbarMatch(p, /118|109|89|trend|earlier|this morning|14:00|1400/i) },
+    { pid: 'fo', label: 'Note or SBAR records the trend from 09:00 to 16:10', step: 'Evaluate outcomes', why: 'The physician will ask for an SBAR first: the trend is the story.', fn: p => noteMatch(p, /bp|89|sepsis|shock|confus|fever|38\.8/i) || sbarMatch(p, /118|109|89|trend|earlier|this morning|14:00|1400/i) },
     { pid: 'fo', label: 'Blood cultures drawn before the antibiotic', step: 'Prioritize hypotheses', why: 'Antibiotics first can sterilize the cultures and hide the organism.', fn: p => { const c = didAt(p, 'bloodCultures'); const a = Object.entries(p.mar).find(([k, d]) => k.startsWith('fo-x2@') && d.given)?.[1].t; return c != null && (a == null || c <= a); } },
     { pid: 'fo', label: 'Antibiotic given', step: 'Take action', why: 'Each hour of delay in septic shock raises mortality.', fn: p => Object.entries(p.mar).some(([k, d]) => k.startsWith('fo-x2@') && d.given) },
     { pid: 'fo', label: 'Fluid bolus given and BP reassessed after it', step: 'Evaluate outcomes', why: 'You only know if she is fluid-responsive by remeasuring.', fn: (p, S) => S.flags['fo-bolus'] != null && vitalsBetween(p, S.flags['fo-bolus'] + 10).length > 0 },
@@ -3381,7 +3474,7 @@ defineScenario({
     { pid: 'smb', label: 'Pursed-lip breathing coached', step: 'Generate solutions', why: 'It slows the breathing and keeps the airways open longer.', fn: p => did(p, 'pursedLip', T(10)) },
     { pid: 'smb', label: 'PRN salbutamol given and reassessed', step: 'Take action', why: 'A bronchodilator for wheeze and breathlessness; check the effect.', fn: p => prnGiven(p, 'smb-m6', T(10)).length > 0 && prnReassessed(p, 'smb-m6', 60) },
     { pid: 'smb', label: 'Change reported to the RN', step: 'Generate solutions', why: 'A drop below target in a patient due for discharge must be reported.', fn: p => sbarMatch(p, /sob|breath|sat|spo|8[0-9]|dyspn|oxygen|o2/i) },
-    { pid: 'smb', label: 'Vital signs repeated after the salbutamol', step: 'Evaluate outcomes', why: 'Your template ends with a full reassessment: RR down to 24 and SpO₂ up to 90%.', fn: p => { const g = prnGiven(p, 'smb-m6', T(10))[0]; return !!g && vitalsBetween(p, g.t + 5).length > 0; } },
+    { pid: 'smb', label: 'Vital signs repeated after the salbutamol', step: 'Evaluate outcomes', why: 'A full reassessment shows whether the treatment worked: RR down to 24 and SpO₂ up to 90%.', fn: p => { const g = prnGiven(p, 'smb-m6', T(10))[0]; return !!g && vitalsBetween(p, g.t + 5).length > 0; } },
     { pid: 'smb', label: 'Note or handoff report records the episode with before-and-after numbers', step: 'Evaluate outcomes', why: 'The documenter leads the SBAR report in this simulation.', fn: p => noteMatch(p, /spo|sat|8[0-9]|9[0-2]|oxygen|salbutamol|ventolin/i) || handoffMatch(p, null, /spo|sat|oxygen|salbutamol|ventolin|breath/i) },
     { pid: 'smb', label: 'Ann and Samuel taught about the oxygen target or pacing', step: 'Generate solutions', why: 'Keeping the oxygen on, pacing and pursed-lip breathing at home prevent readmission.', ev: 'smb-wife', fn: p => eduMatch(p, /oxygen|o2|88|92|pace|pacing|pursed|energy|spacer|inhaler/i).length > 0 },
   ],
@@ -4970,7 +5063,7 @@ function tasks(p, t = now()) {
       const d = p.mar[`${o.id}@${time}`]; if (d) continue;
       if (time < S0 && time < t - 120) continue;
       const st = t >= time + 60 ? 'overdue' : t >= time - 60 ? 'due' : 'upcoming';
-      out.push({ st, at: time, text: `${m.name} ${m.dose}`, tab: 'mar' });
+      out.push({ st, at: time, text: m.dose.length > 60 ? m.name : `${m.name} ${m.dose}`, tab: 'mar' });   // a whole sliding scale is read on the MAR, not in a task list
     }
   }
   for (const d of p.prn) if (d.given && !d.reassess && d.student) {
@@ -5003,7 +5096,7 @@ function tick() {
   if (!S) return;
   $('#clock') && ($('#clock').textContent = hmClock(now()));
   $('#clockState') && ($('#clockState').hidden = S.clock.running);
-  const t = now(); let changed = false;
+  const t = now(), had = S.notices.length; let changed = false;
   for (const ev of EVENTS) if (!S.fired.includes(ev.id) && t >= ev.at) {
     S.fired.push(ev.id); const msg = (ev.fire && ev.fire(S)) || ev.text || ev.title;
     notice(ev.pid, msg, ev.hint); L(ev.pid, 'event', msg); changed = true;
@@ -5020,7 +5113,16 @@ function tick() {
     notice(r.pid, `New result: ${r.r.test} ${r.r.value} ${r.r.unit}`); L(r.pid, 'result', `${r.r.test} ${r.r.value} ${r.r.unit}`); changed = true;
   }
   for (const p of Object.values(S.pts)) if (p.vsFreqUntil && t >= p.vsFreqUntil) { p.vsFreq = p.vsFreqBase; p.vsFreqUntil = null; changed = true; }
-  if (changed) { save(); requestRender(); }
+  if (changed) { save(); requestRender(); if (S.notices.length > had && (renderPending || ui.modal || scrollY > 60)) showEvent(); }
+  else if ($('#evt') && !$('#evt').hidden && !ui.modal && !renderPending && scrollY <= 60) $('#evt').hidden = true;   // the bar at the top of the page is in view now
+}
+/* something happened while the student was typing, in a window or far down the page: say what it was at once, without touching their work.
+   Closing it leaves the notice in the bar at the top of the page. */
+function showEvent() {
+  const un = S.notices.filter(n => !n.seen && (S.assigned.includes(n.pid) || !n.pid)), n = un[un.length - 1]; if (!n || S.ended) return;
+  let el = $('#evt'); if (!el) { el = document.createElement('div'); el.id = 'evt'; el.setAttribute('role', 'alert'); document.body.appendChild(el); }
+  el.innerHTML = `<span class="mono">${hm(n.t)}</span><span class="tx">${esc(n.text)}</span>${ui.modal ? '' : `<button type="button" class="btn sm" data-act="openNotice" data-id="${n.id}">Open</button>`}<button type="button" class="x" data-act="hideEvent" aria-label="Dismiss">×</button>`;
+  el.hidden = false;
 }
 function notice(pid, text, hint) { S.notices.push({ id: uid('n'), t: now(), pid, text, hint: hint || '', seen: false }); }
 let renderPending = false;
@@ -5042,10 +5144,54 @@ function render() {
   let v = ui.view; if (!S && !['start', 'unit', 'brief', 'labels', 'verify', 'gcdinfo'].includes(v)) v = 'start'; if (S && ['start', 'unit', 'brief'].includes(v)) v = 'census';
   app.innerHTML = ({ start: viewStart, unit: viewUnit, brief: viewBrief, labels: viewLabels, verify: viewVerify, gcdinfo: viewGcdInfo, census: viewCensus, chart: viewChart, report: viewReport, debrief: viewDebrief })[v]();
   ui.panelKey = v === 'chart' ? draftKey() : null;
-  if (v === 'chart') afterChart();
+  if (v === 'chart') afterChart(); else pinBars();
+  rememberPlace(v);
 }
+/* ---- Back swipe and reload ----
+   This is one page, so an iPad's edge swipe (Back) used to leave the simulator in the middle of a shift. Each screen is now a step in the
+   browser's history, and a reload (Safari reloads tabs by itself to save memory) returns to the same screen with what was typed. */
+const DKEY = KEY + '-drafts';
+let placeKey = null, popping = false;
+const place = v => ({ v, shift: S ? S.shiftId : null, pid: v === 'chart' ? ui.pid : null, tab: v === 'chart' ? ui.tab : null, unit: ui.unit || null, brief: ui.briefId || null, labels: v === 'labels' ? ui.labelsId : null, from: v === 'labels' ? ui.labelsFrom || null : null });
+function rememberPlace(v) {
+  const s = place(v), k = JSON.stringify(s); if (k === placeKey) return;
+  try { if (placeKey === null || popping) history.replaceState(s, ''); else history.pushState(s, ''); } catch (e) { }
+  placeKey = k;
+}
+function goPlace(s) {
+  if (!s || !s.v) return false;
+  ui.unit = s.unit || (S ? ui.unit : null); ui.briefId = s.brief || null; if (s.labels) { ui.labelsId = s.labels; ui.labelsFrom = s.from; }
+  if (S && s.shift !== S.shiftId && ['chart', 'census', 'report', 'debrief'].includes(s.v)) ui.view = S.ended ? 'debrief' : 'census';
+  else if (s.v === 'chart' && S && S.pts[s.pid] && TABS.some(t => t[0] === s.tab)) { ui.view = 'chart'; ui.pid = s.pid; ui.tab = s.tab; }
+  else ui.view = s.v === 'chart' || (s.v === 'debrief' && !(S && S.ended)) ? (S ? 'census' : 'start') : s.v;
+  if (S && ['start', 'unit', 'brief'].includes(ui.view)) ui.view = S.ended ? 'debrief' : 'census';
+  if (!S && ['census', 'report', 'debrief'].includes(ui.view)) ui.view = 'start';
+  return true;
+}
+window.addEventListener('popstate', e => {
+  const cam = $('#camRoot'); if (cam && !cam.hidden) { try { history.pushState(JSON.parse(placeKey), ''); } catch (x) { } return cam.querySelector('.cam-close').click(); }
+  if (ui.modal) { try { history.pushState(JSON.parse(placeKey), ''); } catch (x) { } return closeModal(); }   // Back closes an open window first
+  if ($('#stuName')) ui.name = val('stuName') || ui.name;
+  stashDraft(); if (!goPlace(e.state)) return;
+  popping = true; render(); popping = false;
+});
+const keepDrafts = () => { try { stashDraft(); const d = JSON.stringify({ shift: S && S.shiftId, d: DRAFTS }); restoreDraft(); sessionStorage.setItem(DKEY, d); } catch (e) { } };
+/* The shift clock waits while the simulator is not on screen (iPad locked, another app open, page closed), so a break is not a missed dose.
+   The time away goes on the shift report. */
+function clockRest() {
+  if (!S || S.ended || !S.clock.running) return;
+  const c = S.clock, t = Date.now(); S.clock = { base: c.base + (t - c.anchor) / 60000, anchor: t, running: false, away: t }; save();
+}
+function clockWake() {
+  if (!S || !S.clock.away || document.hidden) return;
+  const m = Math.round((Date.now() - S.clock.away) / 60000); S.clock = { base: S.clock.base, anchor: Date.now(), running: true }; save();
+  if (m >= 1) { L(null, 'shift', `Away from the simulator for ${m} min; the shift clock waited`); toast(`Welcome back. The shift clock waited while you were away.`); }
+}
+window.addEventListener('pagehide', () => { keepDrafts(); clockRest(); });
+window.addEventListener('pageshow', clockWake);
+document.addEventListener('visibilitychange', () => { if (document.hidden) { keepDrafts(); clockRest(); } else clockWake(); });
 function renderNotices() {
-  const bar = $('#noticeBar'); if (!S || S.ended) { bar.innerHTML = ''; return; }
+  const bar = $('#noticeBar'); if (!S || S.ended) { bar.innerHTML = ''; if ($('#evt')) $('#evt').hidden = true; return; }
   const un = S.notices.filter(n => !n.seen && (S.assigned.includes(n.pid) || !n.pid));
   bar.innerHTML = un.length ? `<div class="wrap noticewrap">${un.slice(-3).map((n, i, arr) => `<div class="notice${i < arr.length - 1 ? ' older' : ''}"><span class="mono">${hm(n.t)}</span><span>${esc(n.text)}${n.hint && S.mode === 'learn' ? `<span class="hint"><span class="hinttag">Hint</span>${esc(n.hint)}</span>` : ''}</span><button type="button" class="linkbtn" data-act="openNotice" data-id="${n.id}">Open</button><button type="button" class="x" data-act="dismissNotice" data-id="${n.id}" aria-label="Dismiss">×</button></div>`).join('')}${un.length > 3 ? `<div class="notice more desk">+${un.length - 3} more</div>` : ''}${un.length > 1 ? `<div class="notice more phone">+${un.length - 1} earlier</div>` : ''}</div>` : '';
 }
@@ -5058,12 +5204,12 @@ function viewCensus() {
     const p = P(id), lv = latestVitals(p), nw = news2(lv, p.spo2Scale2, p), tk = tasks(p, t), od = tk.filter(x => x.st === 'overdue').length, du = tk.filter(x => x.st === 'due').length;
     const mine = S.assigned.includes(id);
     const newO = p.orders.filter(isUnack).length, newR = p.results.filter(r => r.needsAck && !r.ackT).length, newM = p.messages.filter(m => m.from !== 'student' && !m.read).length;
-    return `<tr class="${mine ? '' : 'notmine'}" data-act="openChart" data-id="${id}" tabindex="0">
+    return `<tr class="${mine ? '' : 'notmine'}" data-act="openChart" data-id="${id}">
       <td class="mono room">${room}</td>
-      <td><div class="nm">${esc(p.name)}</div><div class="muted small">${p.age} ${p.sex} · MRN ${p.mrn}${mine ? '' : ' · not assigned'}</div></td>
+      <td><button type="button" class="btn ghost sm nm openpt" data-act="openChart" data-id="${id}">${esc(p.name)}</button><div class="muted small">${p.age} ${p.sex} · MRN ${p.mrn}${mine ? '' : ' · not assigned'}</div></td>
       <td>${esc(p.dx)}</td>
       <td>${gcdPill(p)}</td>
-      <td><div class="flags">${p.allergies.length ? `<span class="pill crit" title="${esc(p.allergies.map(a => a.agent).join(', '))}">Allergy</span>` : '<span class="pill">NKA</span>'}${p.isolation ? '<span class="pill warn">Isolation</span>' : ''}${p.fall === 'High' ? '<span class="pill warn">Falls</span>' : ''}</div></td>
+      <td><div class="flags">${p.allergies.length ? `<span class="pill crit allg">Allergy: ${esc(p.allergies.map(a => a.agent).join(', '))}</span>` : '<span class="pill">NKA</span>'}${p.isolation ? '<span class="pill warn">Isolation</span>' : ''}${p.fall === 'High' ? '<span class="pill warn">Falls</span>' : ''}</div></td>
       <td>${nw.score != null ? `<span class="news ${newsClass(nw.risk)}">${nw.score}</span><span class="muted small"> ${hm(lv.t)}</span>` : ''}</td>
       <td>${od ? `<span class="pill crit">${od} overdue</span>` : ''}${du ? `<span class="pill warn">${du} due</span>` : ''}${!od && !du ? '<span class="muted small">Up to date</span>' : ''}</td>
       <td><div class="flags">${newO ? `<span class="pill acc">${newO} new order${newO > 1 ? 's' : ''}</span>` : ''}${newR ? `<span class="pill crit">${newR} result</span>` : ''}${newM ? `<span class="pill acc">${newM} message</span>` : ''}</div></td>
@@ -5091,7 +5237,8 @@ function viewChart() {
     <button type="button" class="linkbtn bk back" data-act="census">Unit</button>
     <div class="pname">${esc(p.name)} <span class="pref">“${esc(p.pref)}”</span><span class="sub">${p.age} ${p.sex} · Rm ${p.room} · MRN <span class="mono">${p.mrn}</span> · DOB <span class="mono">${p.dob}</span></span></div>
     <div class="kv"><span class="k">Goals of care</span><span class="v">${gcdPill(p, true)}</span></div>
-    <div class="kv"><span class="k">Ht / Wt / BMI</span><span class="v">${p.ht} cm · ${p.wt} kg · ${bmi}</span></div>
+    <div class="kv wtonly"><span class="k">Weight</span><span class="v">${p.wt} kg</span></div>
+    <div class="kv htwt"><span class="k">Ht / Wt / BMI</span><span class="v">${p.ht} cm · ${p.wt} kg · ${bmi}</span></div>
     <div class="kv att"><span class="k">Attending</span><span class="v">${esc(prescriber(p.attending))}</span></div>
     <div class="kv"><span class="k">NEWS2</span><span class="v">${nw.score != null ? `<span class="news ${newsClass(nw.risk)}">${nw.score}</span> ${nw.risk}` : '—'}</span></div>
     ${p.isolation ? `<div class="iso kv"><span class="k">Isolation</span><span class="v">${esc(p.isolation.type)}</span></div>` : ''}
@@ -5126,20 +5273,38 @@ function restoreDraft() {
 }
 const clearDrafts = () => { for (const k in DRAFTS) delete DRAFTS[k]; };
 /* actions that only move around or pause: everything typed on the section is kept */
-const KEEPS = new Set(['tab', 'census', 'openChart', 'goTab', 'openNotice', 'dismissNotice', 'refresh', 'skipAhead', 'pauseToggle', 'noteType', 'openReport', 'openLabels', 'closeModal', 'toggleStrip', 'showBrief', 'gcdInfo', 'endAsk', 'resetAsk']);
+const KEEPS = new Set(['hideEvent', 'tab', 'census', 'openChart', 'goTab', 'openNotice', 'dismissNotice', 'refresh', 'skipAhead', 'pauseToggle', 'noteType', 'openReport', 'openLabels', 'closeModal', 'toggleStrip', 'jump', 'showBrief', 'gcdInfo', 'endAsk', 'resetAsk']);
 /* the row of chart sections on an iPad held upright or a phone: show whether there is more to either side */
-function navEdges() { const nav = $('.sidenav'); if (!nav) return; nav.classList.toggle('more-l', nav.scrollLeft > 4); nav.classList.toggle('more-r', nav.scrollLeft < nav.scrollWidth - nav.clientWidth - 4); }
+function navEdges() { const nav = $('.sidenav'); if (!nav) return; nav.classList.toggle('more-l', nav.scrollLeft > 4); nav.classList.toggle('more-r', nav.scrollLeft < nav.scrollWidth - nav.clientWidth - 4); nav.classList.toggle('more-b', nav.scrollTop < nav.scrollHeight - nav.clientHeight - 4); }
+/* heights of the top bar and the patient header, for everything that is pinned underneath them */
+function pinBars() {
+  const bar = $('.appbar'), ban = $('.banner'), de = document.documentElement.style, h = bar ? bar.offsetHeight : 0;
+  const row = $('.bannerin'); if (row) { row.classList.remove('two'); row.classList.toggle('two', [...row.children].some(x => x.getBoundingClientRect().right > row.getBoundingClientRect().right - parseFloat(getComputedStyle(row).paddingRight) + .5)); }   // a long name or allergy list takes a second line rather than running off the side
+  de.setProperty('--appbar', h + 'px'); de.setProperty('--pin', h + (ban ? ban.offsetHeight : 0) + 'px');
+}
+/* text boxes grow with what is written, so nothing scrolls inside a small box on a touch screen. They only ever grow, so the page never jumps. */
+function growText(el) { if (el.clientHeight && el.scrollHeight > el.clientHeight + 1) el.style.height = el.scrollHeight + el.offsetHeight - el.clientHeight + 'px'; }
+const growAll = () => $$('#panel textarea, #modalRoot textarea').forEach(growText);
 function afterChart() {
   const p = P();
-  restoreDraft();
+  restoreDraft(); growAll();
+  pinBars();
   const nav = $('.sidenav'), cur = nav && nav.querySelector('[aria-current="page"]');
+  if (cur && nav.scrollHeight > nav.clientHeight + 1) { const a = cur.getBoundingClientRect(), b = nav.getBoundingClientRect(); nav.scrollTop = ui.navTop || 0; const c = cur.offsetTop; if (c < nav.scrollTop || c + a.height > nav.scrollTop + b.height - 40) nav.scrollTop = c - (b.height - a.height) / 2; }
   if (cur && nav.scrollWidth > nav.clientWidth + 1) { const a = cur.getBoundingClientRect(), b = nav.getBoundingClientRect(); nav.scrollLeft += a.left - b.left - (b.width - a.width) / 2; }   // keep the open section in view
-  if (nav) { nav.addEventListener('scroll', navEdges, { passive: true }); navEdges(); }
+  if (nav) { nav.addEventListener('scroll', () => { navEdges(); ui.navTop = nav.scrollTop; }, { passive: true }); navEdges(); }
   if (ui.tab === 'comm') { let ch = false; p.messages.forEach(m => { if (m.from !== 'student' && !m.read) { m.read = true; ch = true; } }); if (ch) { L(p.id, 'view', 'Read prescriber message'); save(); } }
   $('#panel')?.addEventListener('input', () => { ui.dirty = true; }, { once: false });
   $$('[data-live]').forEach(el => el.addEventListener('input', () => liveCalc(el.dataset.live)));
   $$('[data-live]').forEach(el => el.addEventListener('change', () => liveCalc(el.dataset.live)));
-  ['vitals', 'braden', 'morse', 'gcs'].forEach(liveCalc);
+  ['vitals', 'braden', 'morse', 'gcs', 'ciwa', 'cns'].forEach(liveCalc);
+  if ($('#sysCount')) { sysCount(); $('[data-sec="sys"]').addEventListener('input', sysCount); }
+}
+
+/* how many of the eight body systems have something charted, beside the Save button */
+function sysCount() {
+  const n = SYSTEMS.filter(([k]) => { const f = $('#wdl-' + k)?.closest('fieldset'); return f && [...f.querySelectorAll('input')].some(i => isTick(i) ? i.checked : i.value.trim()); }).length;
+  $('#sysCount').textContent = n ? `${n} of ${SYSTEMS.length} body systems charted, not saved yet` : 'Nothing charted yet';
 }
 
 /* ---- summary ---- */
@@ -5154,7 +5319,7 @@ function tSummary(p) {
     </div>` : 'None'}</div></div>
     <div class="card"><h3>About this admission</h3><div class="body stack-s small">
       <div><b>Diagnosis:</b> ${esc(p.dx)}</div><div><b>History:</b> ${esc(p.hx)}</div><div><b>Admitted:</b> ${esc(p.admitted)}</div>
-      <div><b>Diet:</b> ${esc(p.diet)}</div><div><b>Activity:</b> ${esc(p.activity)}</div><div><b>Goals of care:</b> ${p.gcd ? `${p.gcd} — ${esc(GCD[p.gcd].text)}` : '<span class="tx-red">Not yet documented</span>'}</div>
+      <div><b>Diet:</b> ${esc(p.diet)}</div><div><b>Activity:</b> ${esc(p.activity)}</div><div><b>Height, weight, BMI:</b> ${p.ht} cm, ${p.wt} kg, ${(p.wt / ((p.ht / 100) ** 2)).toFixed(1)}</div><div><b>Goals of care:</b> ${p.gcd ? `${p.gcd} — ${esc(GCD[p.gcd].text)}` : '<span class="tx-red">Not yet documented</span>'}</div>
       ${p.isolation ? `<div><b>Isolation:</b> ${esc(p.isolation.type)} (${esc(p.isolation.reason)})</div>` : ''}</div></div>
     <div class="card"><h3>Active medications</h3><div class="body"><ul class="plain small">${medOrders(p).map(o => `<li>${o.status === 'new' ? '<span class="pill acc">New</span> ' : ''}${o.med.highAlert ? '<span class="pill crit">High alert</span> ' : ''}${esc(orderText(o))}</li>`).join('')}</ul></div></div>
     <div class="card"><h3>Abnormal results</h3><div class="body"><ul class="plain small">${abn.map(r => `<li><span class="mono">${hm(r.t)}</span> ${esc(r.test)} <b class="${r.flag === 'C' ? 'tx-red' : ''}">${esc(r.value)} ${esc(r.unit)}</b> <span class="flag">${r.flag === 'C' ? 'CRITICAL' : r.flag}</span></li>`).join('') || '<li class="muted">None</li>'}</ul></div></div>
@@ -5187,7 +5352,7 @@ function tMAR(p) {
     ${m.hold ? `<div class="small tx-amber">${esc(m.hold)}</div>` : ''}${m.scale ? `<div class="small muted">${esc(m.scale)}</div>` : ''}
     <div class="tags">${o.status === 'new' ? '<span class="pill acc">Unacknowledged</span>' : ''}${m.highAlert ? '<span class="pill crit">High alert · double check</span>' : ''}${m.controlled ? '<span class="pill warn">Controlled</span>' : ''}${al && S.settings.alerts ? `<span class="pill crit">ALLERGY: ${esc(al.agent)}</span>` : ''}<span class="muted small">Stock: ${esc(m.stock)}</span></div>`; };
   const chip = (o, time) => { const d = p.mar[`${o.id}@${time}`];
-    if (d) return `<span class="done ${d.given ? '' : 'held'}" title="${esc(d.given ? 'Given' : 'Not given: ' + d.reason)}">${hm(d.t)} ${d.given ? '✓' : '✗'}<span>${esc(d.init)}</span></span>`;
+    if (d) return `<span class="done ${d.given ? '' : 'held'}"><span class="sr">${d.given ? 'Given' : 'Not given'}</span>${hm(d.t)} ${d.given ? '✓' : '✗'}<span>${esc(d.init)}</span>${d.given ? '' : `<span class="why">Not given: ${esc(d.reason)}</span>`}${Math.abs(d.t - time) > 60 ? `<span class="why">due ${hm(time)}</span>` : ''}</span>`;
     const st = t >= time + 60 ? 'overdue' : t >= time - 60 ? 'duenow' : '';
     return `<button class="due ${st}" type="button" data-act="docMed" data-id="${o.id}" data-time="${time}">${hm(time)}</button>`; };
   const prnInfo = o => { const ds = p.prn.filter(d => d.orderId === o.id).sort((a, b) => b.t - a.t); const last = ds.find(d => d.given); const h = freqHours(o.med.freq);
@@ -5284,6 +5449,8 @@ function trendCharts(p) {
 }
 
 /* ---- assessment ---- */
+/* the findings in each list that cannot go with "within defined limits" */
+const NOT_WDL = { neuro: [1, 2, 3, 4], cv: [1, 3, 5], resp: [1, 2, 3, 4, 5], gi: [2, 3, 4], gu: [1, 2, 3, 4], skin: [1, 2, 3, 4, 5], msk: [4, 5], psych: [1, 3, 4] };
 const SYSTEMS = [
   ['neuro', 'Neurological', ['Alert and oriented ×4', 'Confused / disoriented', 'Drowsy', 'Weakness — specify side', 'Speech changes', 'Pupils equal and reactive']],
   ['cv', 'Cardiovascular', ['Apical regular', 'Apical irregular', 'Peripheral pulses palpable', 'Pulses weak / absent', 'Cap refill < 3 s', 'Edema (grade in comment)']],
@@ -5303,32 +5470,34 @@ const CNS = [['Level of consciousness', [['3', 'Alert'], ['1.5', 'Drowsy']]], ['
 const GCS = [['Eye opening', ['4 Spontaneous', '3 To voice', '2 To pain', '1 None']], ['Verbal', ['5 Oriented', '4 Confused', '3 Inappropriate words', '2 Sounds', '1 None']], ['Motor', ['6 Obeys commands', '5 Localizes pain', '4 Withdraws', '3 Abnormal flexion', '2 Extension', '1 None']]];
 function tAssess(p) {
   const hist = [...p.assess].sort((a, b) => b.t - a.t);
+  const jumps = [['sys', 'Head-to-toe'], ...(p.orders.some(o => o.task === 'ciwa' && o.status !== 'dc') ? [['ciwa', 'CIWA-Ar']] : []), ['braden', 'Braden'], ['morse', 'Morse'], ['gcs', 'Glasgow (GCS)'], ['cns', 'Canadian (CNS)'], ['nv', 'Neurovascular'], ['cam', 'Delirium'], ['hist', 'History']];
   return `
-  <div class="card"><h3>Head-to-toe assessment <span class="note">Tick “Within defined limits” or record findings</span></h3><div class="body"><div class="systems">
+  <div class="jump" role="group" aria-label="Go to an assessment on this page">${jumps.map(([k, l]) => `<button type="button" class="btn ghost" data-act="jump" data-to="${k}">${l}</button>`).join('')}</div>
+  <div class="card" data-sec="sys"><h3>Head-to-toe assessment <span class="note">Tick “Within defined limits” or record findings</span></h3><div class="body"><div class="systems">
     ${SYSTEMS.map(([k, l, f]) => `<fieldset class="sys"><legend>${l}</legend><label class="chk"><input type="checkbox" id="wdl-${k}"> Within defined limits</label>
       <div class="chks">${f.map((x, i) => `<label class="chk"><input type="checkbox" id="f-${k}-${i}" value="${esc(x)}"> ${esc(x)}</label>`).join('')}</div>
       <input class="input" id="c-${k}" placeholder="Comment"></fieldset>`).join('')}
-  </div><div class="row end"><button class="btn" type="button" data-act="saveSystems">Save assessment</button></div></div></div>
+  </div><div class="savebar"><span class="count" id="sysCount" aria-live="polite"></span><button class="btn" type="button" data-act="saveSystems">Save assessment</button></div></div></div>
   <div class="grid2c">
-    ${p.orders.some(o => o.task === 'ciwa' && o.status !== 'dc') ? `<div class="card span2"><h3>Alcohol withdrawal (CIWA-Ar) <span class="note">Total <b id="ciwaTot">—</b></span></h3><div class="body stack-s">
+    ${p.orders.some(o => o.task === 'ciwa' && o.status !== 'dc') ? `<div class="card span2" data-sec="ciwa"><h3>Alcohol withdrawal (CIWA-Ar) <span class="note">Total <b id="ciwaTot">—</b></span></h3><div class="body stack-s">
       ${monitor(p).ciwaNote ? `<div class="obs small"><b>What you see and what ${esc(p.pref)} tells you:</b> ${esc(monitor(p).ciwaNote)}</div>` : ''}
       <div class="vform">${CIWA.map(([l, max, anchors], i) => `<div class="field"><label for="ciwa${i}">${l} (0–${max})</label><input class="input mono" id="ciwa${i}" type="number" min="0" max="${max}" data-live="ciwa"><div class="small muted">${esc(anchors)}</div></div>`).join('')}</div>
       <div class="small muted">Under 10 minimal · 10–15 mild · 16–20 moderate · over 20 severe.</div>
       <div class="row end"><button class="btn sm" type="button" data-act="saveCiwa">Save CIWA-Ar</button></div></div></div>` : ''}
-    <div class="card"><h3>Braden scale <span class="note">Total <b id="bradenTot">—</b></span></h3><div class="body stack-s">${BRADEN.map(([l, o], i) => `<div class="field"><label for="br${i}">${l}</label><select class="input" id="br${i}" data-live="braden"><option value="">Select</option>${o.map(x => `<option value="${x[0]}">${esc(x)}</option>`).join('')}</select></div>`).join('')}<div class="row end"><button class="btn sm" type="button" data-act="saveBraden">Save Braden</button></div></div></div>
-    <div class="card"><h3>Morse fall scale <span class="note">Total <b id="morseTot">—</b></span></h3><div class="body stack-s">${MORSE.map(([l, o], i) => `<div class="field"><label for="mo${i}">${l}</label><select class="input" id="mo${i}" data-live="morse"><option value="">Select</option>${o.map(([v, x]) => `<option value="${v}">${esc(x)} (${v})</option>`).join('')}</select></div>`).join('')}<div class="row end"><button class="btn sm" type="button" data-act="saveMorse">Save Morse</button></div></div></div>
-    <div class="card"><h3>Glasgow Coma Scale <span class="note">Total <b id="gcsTot">—</b></span></h3><div class="body stack-s">${GCS.map(([l, o], i) => `<div class="field"><label for="gc${i}">${l}</label><select class="input" id="gc${i}" data-live="gcs"><option value="">Select</option>${o.map(x => `<option value="${x[0]}">${esc(x)}</option>`).join('')}</select></div>`).join('')}<div class="row end"><button class="btn sm" type="button" data-act="saveGcs">Save GCS</button></div></div></div>
-    <div class="card"><h3>Canadian Neurological Scale <span class="note">Total <b id="cnsTot">—</b> / 11.5</span></h3><div class="body stack-s">${monitor(p).cnsNote ? `<div class="obs small"><b>What you find:</b> ${esc(monitor(p).cnsNote)}</div>` : ''}${CNS.map(([l, o], i) => `<div class="field"><label for="cn${i}">${l}</label><select class="input" id="cn${i}" data-live="cns"><option value="">Select</option>${o.map(([v, x]) => `<option value="${v}">${v} ${esc(x)}</option>`).join('')}</select></div>`).join('')}<div class="small muted">Motor section A1 (no comprehension deficit) shown, scored on the weaker side. A drop of 1 point or more from the last score is a change to report.</div><div class="row end"><button class="btn sm" type="button" data-act="saveCns">Save CNS</button></div></div></div>
-    <div class="card"><h3>Neurovascular check</h3><div class="body stack-s">
+    <div class="card" data-sec="braden"><h3>Braden scale <span class="note">Total <b id="bradenTot">—</b></span></h3><div class="body stack-s">${BRADEN.map(([l, o], i) => `<div class="field"><label for="br${i}">${l}</label><select class="input" id="br${i}" data-live="braden"><option value="">Select</option>${o.map(x => `<option value="${x[0]}">${esc(x)}</option>`).join('')}</select></div>`).join('')}<div class="row end"><button class="btn sm" type="button" data-act="saveBraden">Save Braden</button></div></div></div>
+    <div class="card" data-sec="morse"><h3>Morse fall scale <span class="note">Total <b id="morseTot">—</b></span></h3><div class="body stack-s">${MORSE.map(([l, o], i) => `<div class="field"><label for="mo${i}">${l}</label><select class="input" id="mo${i}" data-live="morse"><option value="">Select</option>${o.map(([v, x]) => `<option value="${v}">${esc(x)} (${v})</option>`).join('')}</select></div>`).join('')}<div class="row end"><button class="btn sm" type="button" data-act="saveMorse">Save Morse</button></div></div></div>
+    <div class="card" data-sec="gcs"><h3>Glasgow Coma Scale <span class="note">Total <b id="gcsTot">—</b></span></h3><div class="body stack-s">${GCS.map(([l, o], i) => `<div class="field"><label for="gc${i}">${l}</label><select class="input" id="gc${i}" data-live="gcs"><option value="">Select</option>${o.map(x => `<option value="${x[0]}">${esc(x)}</option>`).join('')}</select></div>`).join('')}<div class="row end"><button class="btn sm" type="button" data-act="saveGcs">Save GCS</button></div></div></div>
+    <div class="card" data-sec="cns"><h3>Canadian Neurological Scale <span class="note">Total <b id="cnsTot">—</b> / 11.5</span></h3><div class="body stack-s">${monitor(p).cnsNote ? `<div class="obs small"><b>What you find:</b> ${esc(monitor(p).cnsNote)}</div>` : ''}${CNS.map(([l, o], i) => `<div class="field"><label for="cn${i}">${l}</label><select class="input" id="cn${i}" data-live="cns"><option value="">Select</option>${o.map(([v, x]) => `<option value="${v}">${v} ${esc(x)}</option>`).join('')}</select></div>`).join('')}<div class="small muted">Motor section A1 (no comprehension deficit) shown, scored on the weaker side. A drop of 1 point or more from the last score is a change to report.</div><div class="row end"><button class="btn sm" type="button" data-act="saveCns">Save CNS</button></div></div></div>
+    <div class="card" data-sec="nv"><h3>Neurovascular check</h3><div class="body stack-s">
       <div class="field"><label for="nvLimb">Limb</label><select class="input" id="nvLimb"><option>Right leg</option><option>Left leg</option><option>Right arm</option><option>Left arm</option></select></div>
       ${[['nvCol', 'Colour', ['Pink', 'Pale', 'Dusky / cyanotic']], ['nvTemp', 'Warmth', ['Warm', 'Cool', 'Cold']], ['nvCap', 'Capillary refill', ['< 3 seconds', '≥ 3 seconds']], ['nvSens', 'Sensation', ['Intact', 'Decreased', 'Numbness / tingling']], ['nvMove', 'Movement', ['Full', 'Limited', 'Unable']], ['nvPulse', 'Distal pulse', ['Strong', 'Weak', 'Absent / Doppler only']]].map(([id, l, o]) => `<div class="field"><label for="${id}">${l}</label><select class="input" id="${id}">${o.map(x => `<option>${esc(x)}</option>`).join('')}</select></div>`).join('')}
       <div class="row end"><button class="btn sm" type="button" data-act="saveNV">Save neurovascular check</button></div></div></div>
-    <div class="card"><h3>Delirium screen (CAM)</h3><div class="body stack-s">
+    <div class="card" data-sec="cam"><h3>Delirium screen (CAM)</h3><div class="body stack-s">
       ${[['cam1', '1. Acute onset or fluctuating course?'], ['cam2', '2. Inattention (easily distracted, can’t follow the conversation)?'], ['cam3', '3. Disorganized thinking?'], ['cam4', '4. Altered level of consciousness?']].map(([id, l]) => `<div class="field"><label for="${id}">${l}</label><select class="input" id="${id}"><option value="">Select</option><option>Yes</option><option>No</option></select></div>`).join('')}
       <div class="small muted">Positive when 1 and 2 are present, plus either 3 or 4.</div>
       <div class="row end"><button class="btn sm" type="button" data-act="saveCam">Save delirium screen</button></div></div></div>
   </div>
-  <div class="card"><h3>Assessment history</h3><div class="body"><ul class="plain">${hist.map(a => `<li class="hist"><span class="mono">${hm(a.t)}</span> <b>${esc(a.label)}</b> — ${esc(a.summary)} <span class="muted small">${esc(a.by)}</span></li>`).join('') || '<li class="muted">No assessments this shift.</li>'}</ul></div></div>`;
+  <div class="card" data-sec="hist"><h3>Assessment history</h3><div class="body"><ul class="plain">${hist.map(a => `<li class="hist"><span class="mono">${hm(a.t)}</span> <b>${esc(a.label)}</b> — ${esc(a.summary)} <span class="muted small">${esc(a.by)}</span></li>`).join('') || '<li class="muted">No assessments this shift.</li>'}</ul></div></div>`;
 }
 
 /* ---- lines & wounds ---- */
@@ -5359,11 +5528,11 @@ function tNotes(p) {
 
 /* ---- care plan ---- */
 function tCare(p) {
-  return `${p.careplan.map(c => `<div class="card"><h3>${esc(c.dx)}</h3><div class="body stack-s small">
+  return `${p.careplan.map(c => `<div class="card"><h3>${esc(c.dx)} <span class="pill ${c.status === 'Met' ? 'ok' : c.status === 'Not met' ? 'warn' : ''}">${esc(c.status || 'Not evaluated')}</span></h3><div class="body stack-s small">
     <div><b>Goal:</b> ${esc(c.goal)}</div><div><b>Interventions:</b><ul>${c.interventions.map(i => `<li>${esc(i)}</li>`).join('')}</ul></div>
     ${(c.evals || []).map(e => `<div class="muted">${hm(e.t)} ${esc(e.by)}: <b>${esc(e.status)}</b> — ${esc(e.text)}</div>`).join('')}
-    <div class="row-s"><select class="input w-auto" id="ev-${c.id}"><option${c.status === 'Met' ? ' selected' : ''}>Met</option><option${c.status === 'Progressing' ? ' selected' : ''}>Progressing</option><option${c.status === 'Not met' ? ' selected' : ''}>Not met</option></select>
-      <input class="input" id="evt-${c.id}" placeholder="Evaluation — what you observed"><button class="btn sm" type="button" data-act="evalCare" data-id="${c.id}">Save evaluation</button></div></div></div>`).join('')}
+    <div class="evalrow"><select class="input" id="ev-${c.id}" aria-label="Goal status now"><option value="">Goal status now</option><option>Met</option><option>Progressing</option><option>Not met</option></select>
+      <input class="input" id="evt-${c.id}" aria-label="What you observed" placeholder="What you observed"><button class="btn sm" type="button" data-act="evalCare" data-id="${c.id}">Save evaluation</button></div></div></div>`).join('')}
   <div class="card"><h3>Add nursing diagnosis</h3><div class="body stack-s">
     <div class="field"><label for="cpDx">Nursing diagnosis (problem, related to, as evidenced by)</label><input class="input" id="cpDx"></div>
     <div class="field"><label for="cpGoal">Goal / expected outcome</label><input class="input" id="cpGoal"></div>
@@ -5405,13 +5574,15 @@ function tComm(p) {
 }
 
 /* ---- handoff ---- */
+const lc1 = s => /^[A-ZÀ-Ý][a-zà-ÿ]/.test(s) ? s[0].toLowerCase() + s.slice(1) : s;   // "Left lower lobe…" in mid-sentence, but COPD stays COPD
+const noDot = s => String(s ?? '').replace(/[.\s]+$/, '');
 function handoffText(p) {
   const lv = latestVitals(p), nw = news2(lv, p.spo2Scale2, p), tk = tasks(p, now()).filter(x => x.st !== 'upcoming');
   const io7 = p.io.filter(i => i.t >= UNIT.shiftStart), sum = k => io7.filter(i => i.kind === k).reduce((s, i) => s + i.ml, 0);
   const pend = p.results.filter(r => r.pending).map(r => r.test);
   const lastA = [...p.assess].filter(a => a.kind === 'systems').sort((a, b) => b.t - a.t)[0];
-  return `S — ${p.name}, ${p.age} ${p.sex}, Rm ${p.room}. ${p.dx}. GCD ${gcdLabel(p.gcd)}${p.isolation ? '. ' + p.isolation.type + ' precautions' : ''}.
-B — ${p.hx}. Allergies: ${p.allergies.map(a => a.agent + ' (' + a.reaction + ')').join(', ') || 'none known'}. ${p.admitted}.
+  return `S — ${p.name}, ${p.age} ${p.sex}, Rm ${p.room}. ${noDot(p.dx)}. GCD ${gcdLabel(p.gcd)}${p.isolation ? '. ' + p.isolation.type + ' precautions' : ''}.
+B — ${noDot(p.hx)}. Allergies: ${p.allergies.map(a => a.agent + ' (' + a.reaction + ')').join(', ') || 'none known'}. ${noDot(p.admitted)}.
 A — Last VS ${lv ? hm(lv.t) : ''}: T ${lv?.temp}, HR ${lv?.hr}, RR ${lv?.rr}, BP ${lv?.sbp}/${lv?.dbp}, SpO₂ ${lv?.spo2}% ${lv?.o2 === 'RA' ? 'RA' : lv?.o2 + ' ' + lv?.flow + ' L'}, pain ${lv?.pain}/10. NEWS2 ${nw.score} (${nw.risk}). Shift I&O: in ${sum('in')} mL / out ${sum('out')} mL.${lastA ? ' Assessment ' + hm(lastA.t) + ': ' + lastA.summary + '.' : ' No head-to-toe documented this shift.'}
 R — Outstanding: ${tk.map(x => x.text).join('; ') || 'nothing outstanding'}. Pending results: ${pend.join(', ') || 'none'}.`;
 }
@@ -5427,6 +5598,7 @@ function tHandoff(p) {
 function tMedrec(p) {
   const bottles = p.homeMeds.some(h => h.bottle != null) && S.flags[p.id + '-bottles'];
   const hasDisc = p.homeMeds.some(h => h.disc != null);
+  if (!p.homeMeds.length) return `<div class="card"><h3>Home medications</h3><div class="body muted">${p.medrecDone ? 'Medication reconciliation was completed on admission. There is nothing to reconcile this shift.' : 'No home medications are listed.'}</div></div>`;
   return `<div class="card"><h3>Home medications ${p.medrecDone ? '<span class="pill ok">Reconciled</span>' : '<span class="pill warn">Not reconciled</span>'}</h3>
     ${p.medrecHint && !p.medrecDone ? `<div class="body small muted">${esc(p.medrecHint)}</div>` : ''}
     <div class="scroll"><table class="simple wide"><thead><tr><th>Medication (${esc(p.homeListSource || 'admission list')})</th>${bottles ? '<th>Pill bottle</th>' : ''}<th>Last dose taken</th><th>Source</th>${hasDisc ? '<th>Matches?</th>' : ''}<th>Verified</th></tr></thead><tbody>
@@ -5522,9 +5694,9 @@ function reportHTML() {
 }
 const inViewer = () => !!(window.claude && typeof window.claude.use === 'function');
 function viewReport() {
-  return `<section class="wrap panel"><div class="row between noprint"><div><h1 class="h1">My shift report</h1><div class="muted">Everything you charted this shift${S.ended ? ', followed by your debrief' : ''}. Save it as a PDF if your instructor asks for it.</div></div>
-    <div class="row-s">${inViewer() ? '' : '<button class="btn" type="button" data-act="printReport">Print or save as PDF</button>'}<button class="btn ${inViewer() ? '' : 'ghost'}" type="button" data-act="downloadReport">Download report</button><button class="btn ghost" type="button" data-act="census">Back to unit</button></div></div>
-    ${inViewer() ? '<div class="alertbox noprint small">Download the report, open the file, then print it and choose <b>Save as PDF</b> to submit a PDF.</div>' : ''}
+  return `<section class="wrap panel"><div class="row between noprint"><div><h1 class="h1">My shift report</h1><div class="muted">Everything you charted this shift${S.ended ? ', followed by your debrief' : ''}. Save it as a PDF to hand in.</div></div>
+    <div class="row-s"><button class="btn" type="button" data-act="reportPdf">${ON_IOS ? 'Save or send as PDF' : 'Save as PDF'}</button>${ON_IOS || inViewer() ? '' : '<button class="btn ghost" type="button" data-act="printReport">Print</button><button class="btn ghost" type="button" data-act="downloadReport">Download as a web page</button>'}<button class="btn ghost" type="button" data-act="census">Back to unit</button></div></div>
+    ${ON_IOS && !inViewer() ? '<div class="alertbox noprint small"><b>Save or send as PDF</b> opens the share sheet. Choose <b>Save to Files</b>, then upload the file in Canvas, or choose <b>Print</b>.</div>' : ''}
     <style>${REPORT_CSS}</style><div class="rpwrap">${reportHTML()}</div></section>`;
 }
 
@@ -5559,7 +5731,7 @@ function unitTile(k) {
 function signInCard() {
   const mode = ui.mode || 'learn';
   return `<div class="card"><h3>Sign in to the unit</h3><div class="body signin">
-      <div class="field signname"><label for="stuName">Your name</label><input class="input" id="stuName" autocomplete="off" placeholder="First and last name" value="${esc(ui.name || '')}"></div>
+      <div class="field signname"><label for="stuName">Your name</label><input class="input" id="stuName" autocomplete="off" autocapitalize="words" autocorrect="off" spellcheck="false" placeholder="First and last name" value="${esc(ui.name || '')}"></div>
       <div class="field"><label id="modeLbl">Mode</label><div class="modeswitch"><button type="button" class="ms-lbl${mode === 'learn' ? ' on' : ''}" data-act="setMode" data-v="learn" tabindex="-1">Learn</button><button type="button" class="ms-track" role="switch" aria-checked="${mode === 'test'}" aria-labelledby="modeLbl" aria-describedby="modeState" data-act="setMode" data-v="${mode === 'test' ? 'learn' : 'test'}"><span class="ms-knob"></span></button><button type="button" class="ms-lbl${mode === 'test' ? ' on' : ''}" data-act="setMode" data-v="test" tabindex="-1">Test yourself</button><span id="modeState" class="sr-only">${mode === 'test' ? 'Test yourself' : 'Learn'}</span></div></div>
       <p class="small muted signnote">${mode === 'learn' ? 'Learn: safety alerts and hints are on.' : 'Test yourself: no safety alerts and no hints.'}</p>
     </div></div>`;
@@ -5574,7 +5746,7 @@ function viewStart() {
       <div class="floor ground"><div class="floornum" aria-label="Main floor"><span>Main</span><b>M</b></div><div class="groundrow"><span>Main entrance · Information</span><button type="button" class="btn gbtn" data-act="showGcdPage">What do R1, M1 and C1 mean?</button><button type="button" class="btn gbtn" data-act="showVerify">Verify a student’s report</button></div></div>
     </div>
     <div class="card"><h3>How the simulator works</h3><div class="body"><p class="muted" style="margin:0 0 10px">Take the elevator to your unit. Each unit is staffed by one cohort and holds the simulations from your courses, rebuilt as short shifts in an electronic health record that runs on a real clock.</p><ul class="tips">
-      <li><b>The clock runs in real time</b> from the start of the shift. Use <b>Pause</b> when you need to stop, and <b>Skip ahead</b> to jump to the next event instead of waiting for it. Skipping passes time: finish your reassessments first, because the debrief checks <i>when</i> you did things.</li>
+      <li><b>The clock runs in real time</b> from the start of the shift. Use <b>Pause</b> when you need to stop, and <b>Skip ahead</b> to jump to the next event instead of waiting for it. The clock also waits if you lock the iPad or leave this page, and your shift report notes the time away. Skipping passes time: finish your reassessments first, because the debrief checks <i>when</i> you did things.</li>
       <li><b>The unit list</b> shows your patients, their goals of care, NEWS2 and tasks due. Select a patient to open their chart.</li>
       <li><b>The chart menu</b> holds every section: orders, MAR, vital signs, assessment, interventions, notes, results, SBAR and handoff.</li>
       <li><b>The yellow banner</b> announces events, like a call bell or a new result. Select <b>Open</b> to go there.</li>
@@ -5587,7 +5759,7 @@ function viewStart() {
 function viewUnit() {
   const k = ui.unit, u = UNITS[k]; if (!u) { ui.view = 'start'; return viewStart(); }
   const list = unitList(k).map((sc, i) => (sc.ix = i + 1, sc));
-  return `<section class="start wrap">
+  return `<section class="start wrap unitpage">
     <button type="button" class="linkbtn bk" data-act="toStart">Floor directory</button>
     <div class="unithead wing-${u.wing.toLowerCase()}"><div class="uh-code">${u.code}</div><div><p class="eyebrow">${esc(u.cohort)} · Floor ${u.floor}, ${u.wing} wing</p><h1 class="h1">${esc(u.service)}</h1><p class="muted">${esc(u.blurb)}</p></div></div>
     ${signInCard()}
@@ -5619,7 +5791,7 @@ function briefHTML(sc, inShift) {
   return `<div class="stack">
     <p class="lead">${esc(sc.brief.situation)}</p>
     <div><div class="eyebrow">Your patients</div><div class="scroll"><table class="simple"><thead><tr><th>Rm</th><th>Patient</th><th>Admitted with</th><th>GCD</th></tr></thead><tbody>
-      ${pts.map(p => `<tr><td class="mono">${p.room}</td><td><b>${esc(p.name)}</b>, ${p.age} ${p.sex}</td><td>${esc(p.dx)}</td><td>${gcdPill(p)}${p.gcd ? `<div class="small muted">${esc(GCD[p.gcd].short)}</div>` : ''}</td></tr>`).join('')}</tbody></table></div></div>
+      ${pts.map(p => `<tr><td class="mono">${p.room}</td><td class="who2"><b>${esc(p.name)}</b><br>${p.age} ${p.sex}</td><td>${esc(p.dx)}</td><td>${gcdPill(p)}${p.gcd ? `<div class="small muted">${esc(GCD[p.gcd].short)}</div>` : ''}</td></tr>`).join('')}</tbody></table></div></div>
     <div><div class="eyebrow">What to do</div><ol class="steps">${sc.brief.steps.map(s => `<li>${s}</li>`).join('')}</ol></div>
     <div><div class="eyebrow">How to finish</div><p>${sc.brief.finish} <span class="muted">Skip ahead passes time, so do your reassessments before you skip.</span></p></div>
     ${learn ? `<div class="alertbox"><b>Tips for Learn mode</b><ul>${sc.brief.tips.map(s => `<li>${s}</li>`).join('')}</ul></div>` : `<div class="alertbox warn">Test yourself mode: no hints or safety alerts. Work as you would on a real shift.</div>`}
@@ -5631,7 +5803,7 @@ function viewBrief() {
     <button type="button" class="linkbtn bk" data-act="${ui.unit ? 'toUnit' : 'toStart'}">${ui.unit ? UNITS[ui.unit].code : 'Floor directory'}</button>
     <div><p class="eyebrow">${esc(sc.unit.name)} · starts ${hmClock(sc.unit.shiftStart)} · about ${sc.minutes} min</p><h1 class="h1">${esc(openTitle(sc))}</h1></div>
     <div class="card"><div class="body">${briefHTML(sc, false)}</div></div>
-    <div class="card"><div class="body row between"><div class="small muted">Mode: <b>${(ui.mode || 'learn') === 'test' ? 'Test yourself' : 'Learn'}</b> · <button type="button" class="linkbtn" data-act="${ui.unit ? 'toUnit' : 'toStart'}">Change</button></div>
+    <div class="card startbar"><div class="body row between"><div class="small muted">${ui.name ? `Name: <b>${esc(ui.name)}</b> · ` : ''}Mode: <b>${(ui.mode || 'learn') === 'test' ? 'Test yourself' : 'Learn'}</b> <button type="button" class="linkbtn" data-act="${ui.unit ? 'toUnit' : 'toStart'}">Change</button></div>
       <div class="briefgo"><button class="btn ghost" type="button" data-act="openLabels" data-id="${sc.id}">Wristband and medication codes</button><button class="btn" type="button" data-act="startScenario" data-id="${sc.id}">Start the shift</button></div></div></div>
   </section>`;
 }
@@ -5650,7 +5822,7 @@ const qrFor = (text, px, label) => qrSVG(text, px).replace(/aria-label="[^"]*"/,
 /* ---- labels as a PDF: on an iPad or iPhone a web app often cannot open the print dialog, so the labels are handed to the share sheet as a PDF ---- */
 const PDF_H = [278,278,355,556,556,889,667,191,333,333,389,584,278,333,278,278,556,556,556,556,556,556,556,556,556,556,278,278,584,584,584,556,1015,667,667,722,722,667,611,778,722,278,500,667,556,833,722,778,667,778,722,667,611,722,667,944,667,667,611,278,278,278,469,556,333,556,556,500,556,556,278,556,556,222,222,500,222,833,556,556,556,556,333,500,278,556,500,722,500,500,500,334,260,334,584];
 const PDF_HB = [278,333,474,556,556,889,722,238,333,333,389,584,278,333,278,278,556,556,556,556,556,556,556,556,556,556,333,333,584,584,584,611,975,722,722,722,722,667,611,778,722,278,556,722,611,833,722,778,667,778,722,667,611,722,667,944,667,667,611,333,278,333,584,556,333,556,611,556,611,556,333,611,611,278,278,556,278,889,611,611,611,611,389,556,333,611,556,778,556,556,500,389,280,389,584];
-const PDF_MAP = { 0x2019: 0x92, 0x2018: 0x91, 0x201C: 0x93, 0x201D: 0x94, 0x2013: 0x96, 0x2014: 0x97, 0x2022: 0x95, 0x2026: 0x85, 0x20AC: 0x80, 0x2122: 0x99, 0x03BC: 0xB5 };
+const PDF_MAP = { 0x2019: 0x92, 0x2018: 0x91, 0x201C: 0x93, 0x201D: 0x94, 0x2013: 0x96, 0x2014: 0x97, 0x2022: 0x95, 0x2026: 0x85, 0x20AC: 0x80, 0x2122: 0x99, 0x03BC: 0xB5, 0x2212: 0x2D, 0x2011: 0x2D, 0x2713: 0x2B, 0x2717: 0x78 };
 /* text -> WinAnsi character codes (the encoding of the PDF's built-in Helvetica) */
 function pdfCodes(str) {
   const out = [];
@@ -5708,9 +5880,13 @@ function buildLabelsPDF(sc, only, filter) {
     if (col === cols - 1 || i === meds.length - 1) y += ch + gap;
   });
   newPage();
+  return { bytes: pdfFile(pages, n => `EHR Simulator · simulation props for training, not for clinical use · Page ${n} of ${pages.length}`, M), pages: pages.length, codes };
+}
+/* page contents -> the bytes of a PDF file, with a footer on every page */
+function pdfFile(pages, footer, M) {
   const objs = ['<< /Type /Catalog /Pages 2 0 R >>', '', '<< /Type /Font /Subtype /Type1 /BaseFont /Helvetica /Encoding /WinAnsiEncoding >>', '<< /Type /Font /Subtype /Type1 /BaseFont /Helvetica-Bold /Encoding /WinAnsiEncoding >>'], kids = [];
   pages.forEach((c, i) => {
-    c += pdfText(pdfCodes(`EHR Simulator · simulation props for training, not for clinical use · Page ${i + 1} of ${pages.length}`), M, 792 - M + 8, 7, false, .45);
+    c += pdfText(pdfCodes(footer(i + 1)), M, 792 - M + 8, 7, false, .45);
     objs.push(`<< /Length ${c.length} >>\nstream\n${c}\nendstream`); const cid = objs.length;
     objs.push(`<< /Type /Page /Parent 2 0 R /MediaBox [0 0 612 792] /Resources << /Font << /F1 3 0 R /F2 4 0 R >> >> /Contents ${cid} 0 R >>`); kids.push(objs.length + ' 0 R');
   });
@@ -5720,7 +5896,66 @@ function buildLabelsPDF(sc, only, filter) {
   const xref = out.length;
   out += `xref\n0 ${objs.length + 1}\n0000000000 65535 f \n${offs.map(o => String(o).padStart(10, '0') + ' 00000 n \n').join('')}trailer\n<< /Size ${objs.length + 1} /Root 1 0 R >>\nstartxref\n${xref}\n%%EOF\n`;
   const bytes = new Uint8Array(out.length); for (let i = 0; i < out.length; i++) bytes[i] = out.charCodeAt(i) & 255;
-  return { bytes, pages: pages.length, codes };
+  return bytes;
+}
+/* the shift report as a PDF. It is read from the same HTML that is shown on the screen, so the two always say the same thing. */
+function buildReportPDF() {
+  const M = 40, W = 612 - M * 2, BOT = 792 - M - 16, pages = []; let s = '', y = M;
+  const root = new DOMParser().parseFromString(reportHTML(), 'text/html').querySelector('.rp');
+  const newPage = () => { if (s) pages.push(s); s = ''; y = M; }, need = h => { if (y + h > BOT) newPage(); };
+  const txt = el => { const c = el.cloneNode(true); c.querySelectorAll('br').forEach(b => b.replaceWith('\n')); return c.textContent; };
+  const wrap = (str, size, bold, w) => String(str).split('\n').flatMap(l => l.trim() ? pdfWrap(l, size, bold, w, 9999) : []);
+  const rule = (x, w, g, lw) => { s += `${g} G ${lw} w ${pdfN(x)} ${pdfN(792 - y)} m ${pdfN(x + w)} ${pdfN(792 - y)} l S\n`; };
+  const para = (str, size, bold, grey, x = M, w = W) => wrap(str, size, bold, w).forEach(l => { need(size + 3); s += pdfText(l, x, y + size, size, bold, grey); y += size + 3.5; });
+  const table = t => {
+    const size = 8.5, lh = 11, pad = 4, rows = [...t.querySelectorAll('tbody tr')].map(r => [...r.children].map(txt)), heads = [...t.querySelectorAll('thead th')].map(txt), n = heads.length;
+    const nat = heads.map((h, i) => Math.max(pdfWidth(pdfCodes(h), size, true), ...rows.flatMap(r => String(r[i] ?? '').split('\n').map(l => pdfWidth(pdfCodes(l.trim()), size, false)))) + pad * 2 + 1);
+    let cw = nat.slice(); const tot = nat.reduce((a, b) => a + b, 0);
+    if (tot <= W) cw[n - 1] += W - tot;
+    else { const fair = W / n, small = nat.map(v => v <= fair), left = W - nat.reduce((a, v, i) => a + (small[i] ? v : 0), 0), big = nat.reduce((a, v, i) => a + (small[i] ? 0 : Math.sqrt(v)), 0); cw = nat.map((v, i) => small[i] ? v : left * Math.sqrt(v) / big); }
+    const row = (cells, bold) => {
+      const ls = cells.map((c, i) => wrap(c ?? '', size, bold, cw[i] - pad * 2)), max = Math.max(1, ...ls.map(l => l.length)); let k = 0;
+      while (k < max) {
+        let fit = Math.floor((BOT - y - 6) / lh); if (fit < Math.min(2, max - k)) { newPage(); if (!bold) row(heads, true); fit = Math.floor((BOT - y - 6) / lh); }
+        const m = Math.min(fit, max - k), h = m * lh + 6; let x = M;
+        if (bold) s += `0.93 g ${M} ${pdfN(792 - y - h)} ${pdfN(W)} ${pdfN(h)} re f\n`;
+        ls.forEach((l, i) => { l.slice(k, k + m).forEach((c, j) => { s += pdfText(c, x + pad, y + 3 + (j + 1) * lh - 2.5, size, bold, bold ? .25 : 0); }); x += cw[i]; });
+        y += h; k += m; rule(M, W, .8, .5);
+      }
+    };
+    need(17 + 28); row(heads, true); rows.forEach(r => row(r, false)); y += 6;
+  };
+  s += pdfText(pdfCodes('LOYALIST COLLEGE  ·  NURSING SIMULATION'), M, y + 9, 9, true, .35); y += 16;
+  para(txt(root.querySelector('h1')), 18, true, 0); para(txt(root.querySelector('.sub')), 9, false, .35); y += 4; rule(M, W, .2, 1.4); y += 10;
+  [...root.querySelectorAll('.rp-meta > div')].forEach((d, i, a) => { const k = d.querySelector('span').textContent, v = d.textContent.slice(k.length), x = M + (i % 2) * (W / 2); s += pdfText(pdfCodes(k.toUpperCase()), x, y + 7, 7, true, .4); wrap(v, 10.5, false, W / 2 - 12).slice(0, 1).forEach(l => { s += pdfText(l, x, y + 19, 10.5, false, 0); }); if (i % 2 || i === a.length - 1) y += 28; });
+  root.querySelectorAll('.rp-pt').forEach(sec => { y += 8; [...sec.children].forEach(el => {
+    const tag = el.tagName;
+    if (tag === 'H2') { need(70); rule(M, W, .2, 1); y += 6; para(txt(el), 14, true, 0); }
+    else if (tag === 'H3') { need(48); y += 7; para(txt(el), 10.5, true, .15); y += 1; }
+    else if (tag === 'TABLE') table(el);
+    else if (el.className === 'none') para(txt(el), 9, false, .45);
+    else { para(txt(el), 9, false, el.className === 'ptsub' ? .3 : 0); if (el.className === 'note') y += 4; }
+  }); });
+  need(56); y += 34; rule(M, W * .6, .3, .8); rule(M + W * .66, W * .34, .3, .8); s += pdfText(pdfCodes('Student signature'), M, y + 10, 8, false, .35) + pdfText(pdfCodes('Date'), M + W * .66, y + 10, 8, false, .35); y += 22;
+  const line = txt(root.querySelector('.rp-vline')).trim(), g = [...root.querySelectorAll('.rp-vgrid > *')].map(txt);
+  need(150); y += 8; const top = y; s += pdfQR(line, M, y, 112); const vx = M + 126, vw = W - 126;
+  para('Report verification', 11, true, 0, vx, vw); for (let i = 0; i < g.length; i += 2) para(`${g[i]}: ${g[i + 1]}`, 9, false, 0, vx, vw); para(txt(root.querySelector('.rp-vnote')), 8, false, .4, vx, vw);
+  y = Math.max(y, top + 118); para(line, 7.5, false, .2); y += 4; para(txt(root.querySelector('.rp-foot')), 7.5, false, .4);
+  newPage();
+  return { bytes: pdfFile(pages, n => `Shift report · ${S.student} · Shift ID ${g[3]} · Page ${n} of ${pages.length}`, M), pages: pages.length, line };
+}
+/* hands a PDF to the iPad share sheet (Files, Print, Mail, Canvas), or downloads it on a computer */
+async function givePDF(bytes, name, done, share) {
+  const file = new File([bytes], name, { type: 'application/pdf' });
+  const download = () => { const a = document.createElement('a'); a.href = URL.createObjectURL(file); a.download = name; document.body.appendChild(a); a.click(); a.remove(); setTimeout(() => URL.revokeObjectURL(a.href), 60000); toast(done); };
+  try {
+    if (inViewer()) { const dl = await window.claude.use('downloads'); if (dl) { await dl.save({ filename: name, data: file }); return; } }
+    if (share && navigator.canShare && navigator.canShare({ files: [file] })) { await navigator.share({ files: [file], title: name }); return; }
+    download();
+  } catch (e) {
+    if (e && (e.name === 'AbortError' || e.code === 'declined')) return;
+    try { download(); } catch (e2) { toast('Saving is not available here. Open the simulator in Safari.'); }
+  }
 }
 const ON_IOS = /iPad|iPhone|iPod/.test(navigator.userAgent) || (navigator.platform === 'MacIntel' && navigator.maxTouchPoints > 1);
 /* hands the labels PDF to the share sheet (Print, Save to Files, AirDrop), or downloads it where there is no share sheet */
@@ -5728,16 +5963,7 @@ async function labelsPDF() {
   const sc = SCN[ui.labelsId]; if (!sc) return;
   let pdf; try { pdf = buildLabelsPDF(sc, !!ui.labelsOnly, $('#labelFilter') ? $('#labelFilter').value : ''); } catch (e) { toast('The labels PDF could not be made.'); return; }
   const name = `Labels - ${String(sc.unit.name).split(' — ')[0]} - ${openTitle(sc)}`.replace(/[^\w\s.-]/g, '').replace(/\s+/g, ' ').trim().slice(0, 90) + '.pdf';
-  const file = new File([pdf.bytes], name, { type: 'application/pdf' });
-  const download = () => { const a = document.createElement('a'); a.href = URL.createObjectURL(file); a.download = name; document.body.appendChild(a); a.click(); a.remove(); setTimeout(() => URL.revokeObjectURL(a.href), 60000); toast('Labels PDF downloaded'); };
-  try {
-    if (inViewer()) { const dl = await window.claude.use('downloads'); if (dl) { await dl.save({ filename: name, data: file }); return; } }
-    if (navigator.canShare && navigator.canShare({ files: [file] })) { await navigator.share({ files: [file], title: name }); return; }
-    download();
-  } catch (e) {
-    if (e && (e.name === 'AbortError' || e.code === 'declined')) return;
-    try { download(); } catch (e2) { toast('Saving is not available here. Open the simulator in Safari.'); }
-  }
+  await givePDF(pdf.bytes, name, 'Labels PDF downloaded', true);
 }
 function viewLabels() {
   const sc = SCN[ui.labelsId]; if (!sc) { ui.view = S ? 'census' : 'start'; return S ? viewCensus() : viewStart(); }
@@ -5816,7 +6042,7 @@ function debriefAll() { return S.assigned.flatMap(id => debriefRows(id).map(r =>
 function viewDebrief() {
   const all = debriefAll(), app = all.filter(r => r.r !== null), met = app.filter(r => r.r).length;
   const pct = app.length ? Math.round(met / app.length * 100) : 0;
-  return `<section class="wrap panel">
+  return `<section class="wrap panel dbpage${ui.missOnly && met && met < app.length ? ' missonly' : ''}">
     <div class="row between"><div><p class="eyebrow">Debrief · ${esc(SC.title)}</p>${SC.source ? `<p class="small muted" style="margin:0 0 4px">From: ${esc(SC.source)}</p>` : ''}<h1 class="h1">${met} of ${app.length} expected actions met</h1>
       <div class="muted">${esc(S.student)} · ${S.mode === 'test' ? 'Test yourself' : 'Learn'} mode · ${S.role === 'PN' ? 'practical nurse' : 'RN'} · shift ended at ${hm(S.ended)}</div></div>
       <div class="row-s"><button class="btn ghost" type="button" data-act="census">Back to the unit</button><button class="btn ghost" type="button" data-act="openReport">Shift report with debrief</button><button class="btn" type="button" data-act="resetAsk">Try another scenario</button></div></div>
@@ -5824,8 +6050,9 @@ function viewDebrief() {
     <div class="card"><div class="body stack-s"><div class="meter" role="img" aria-label="${pct}% met"><span style="width:${pct}%"></span></div>
       <div class="cjgrid">${CJ.map(step => { const rs = app.filter(r => r.step === step); const m = rs.filter(r => r.r).length; return `<div class="cjcell"><span class="small">${step}</span><b>${rs.length ? m + ' / ' + rs.length : '—'}</b></div>`; }).join('')}</div>
       <div class="small muted">Each item is tagged with a step of the clinical judgment model used in REx-PN and NCLEX-RN questions. A low score in one step shows where to focus.</div></div></div>
+    ${met && met < app.length ? `<div class="seg dbfilter" role="group" aria-label="Actions to show"><button type="button" data-act="dbFilter" data-v="0" aria-pressed="${!ui.missOnly}">All actions (${all.length})</button><button type="button" data-act="dbFilter" data-v="1" aria-pressed="${!!ui.missOnly}">Missed only (${app.length - met})</button></div>` : ''}
     ${S.assigned.map(id => { const p = P(id), rows = all.filter(r => r.pid === id), a2 = rows.filter(r => r.r !== null);
-      return `<div class="card"><h3>Rm ${p.room} · ${esc(p.name)} ${gcdPill(p)} <span class="note">${a2.filter(r => r.r).length} of ${a2.length} met</span></h3><div class="body"><ul class="plain debrief">
+      return `<div class="card"><h3>Rm ${p.room} · ${esc(p.name)} ${gcdTag(p.gcd)} <span class="note">${a2.filter(r => r.r).length} of ${a2.length} met</span></h3><div class="body"><ul class="plain debrief">
         ${rows.map(r => `<li class="${r.r === null ? 'na' : r.r ? 'met' : 'miss'}"><span class="mark" aria-hidden="true">${r.r === null ? '—' : r.r ? '✓' : '✗'}</span><div><div><b>${esc(r.label)}</b> <span class="sr">${r.r === null ? 'not applicable' : r.r ? 'met' : 'missed'}</span><span class="cjtag">${esc(r.step)}</span></div>
           <div class="small">${esc(r.why)}</div>${r.why2 ? `<div class="small muted">${r.why2}</div>` : ''}</div></li>`).join('')}
       </ul></div></div>`; }).join('')}
@@ -5869,16 +6096,30 @@ function loadSettings() { try { const r = localStorage.getItem(SKEY); return r ?
 
 /* ---------------- modal ---------------- */
 function modal(title, body, foot, wide) {
-  ui.modal = true;
+  ui.modal = true; document.documentElement.classList.add('modalopen');
   $('#modalRoot').innerHTML = `<div class="scrim"><div class="modal ${wide ? 'wide' : ''}" role="dialog" aria-modal="true" aria-labelledby="mTitle" tabindex="-1">
     <header><h2 id="mTitle">${title}</h2><button class="x" type="button" data-act="closeModal" aria-label="Close">×</button></header>
     <div class="mbody">${body}</div><footer>${foot}</footer></div></div>`;
-  setTimeout(() => ($('#modalRoot .mbody input, #modalRoot .mbody select, #modalRoot .mbody textarea') || $('#modalRoot .modal'))?.focus(), 30);
+  setTimeout(() => {   // on a touch screen only the scanner box is selected by itself: anything else would open the keyboard over the window
+    const root = $('#modalRoot'); if (root.contains(document.activeElement)) return;
+    const first = root.querySelector('.mbody input, .mbody select, .mbody textarea'), box = root.querySelector('.modal');
+    (first && (first.inputMode === 'none' || !matchMedia('(pointer:coarse)').matches) ? first : box)?.focus({ preventScroll: true });
+  }, 30);
 }
-function closeModal() { stashDraft(); ui.modal = false; ui.md = null; $('#modalRoot').innerHTML = ''; if (renderPending) render(); }
+/* the part of the screen that is left when the on-screen keyboard is open */
+function fitKeyboard() {
+  const vv = window.visualViewport, de = document.documentElement; if (!vv || vv.scale > 1.05) return;
+  const kb = Math.max(0, Math.round(innerHeight - vv.height - vv.offsetTop)), open = innerHeight - vv.height > 120;
+  de.classList.toggle('kb', open);
+  if (open) { de.style.setProperty('--vvt', Math.round(vv.offsetTop) + 'px'); de.style.setProperty('--vvh', Math.round(vv.height) + 'px'); de.style.setProperty('--kb', kb + 'px'); }
+  else ['--vvt', '--vvh', '--kb'].forEach(k => de.style.removeProperty(k));
+  if (open && ui.modal) { const el = document.activeElement; if (el && el.closest('.mbody')) el.scrollIntoView({ block: 'center' }); }
+}
+if (window.visualViewport) { visualViewport.addEventListener('resize', fitKeyboard); visualViewport.addEventListener('scroll', fitKeyboard); }
+function closeModal() { document.documentElement.classList.remove('modalopen'); stashDraft(); ui.modal = false; ui.md = null; $('#modalRoot').innerHTML = ''; if (renderPending) render(); }
 function info(title, text, cls = '') { modal(title, `<div class="alertbox ${cls}">${text}</div>`, `<button class="btn" type="button" data-act="closeModal">OK</button>`); }
 function after(msg) { closeModal(); render(); if (msg) toast(msg); }
-function toast(msg) { const el = $('#toast'); el.textContent = msg; el.hidden = false; clearTimeout(toast.t); toast.t = setTimeout(() => { el.hidden = true; }, 2600); }
+function toast(msg) { const el = $('#toast'); el.textContent = msg; el.hidden = false; clearTimeout(toast.t); toast.t = setTimeout(() => { el.hidden = true; }, Math.min(9000, Math.max(2600, msg.length * 65))); }   // a longer message stays up long enough to read
 
 /* ---------------- order helpers ---------------- */
 function orderFromForm(pre, pid, by, source, status) {
@@ -5903,13 +6144,27 @@ function docMed(orderId, time) {
   ui.md = { orderId, time: time === 'prn' ? 'prn' : +time, given: true, warnings: null };
   drawDoc();
 }
+const forPt = p => `<div class="forpt"><span><b>${esc(p.name)}</b> <span class="muted">DOB ${esc(p.dob)} · MRN ${esc(p.mrn)}</span></span><span class="allergy${p.allergies.length ? '' : ' nka'}">${p.allergies.length ? 'Allergies: ' + p.allergies.map(a => esc(a.agent)).join(', ') : 'No known allergies'}</span></div>`;
+const IM_SITES = ['Deltoid — left', 'Deltoid — right', 'Ventrogluteal — left', 'Ventrogluteal — right', 'Vastus lateralis — left', 'Vastus lateralis — right'];
+const SC_SITES = ['Abdomen — left upper', 'Abdomen — right upper', 'Abdomen — left lower', 'Abdomen — right lower', 'Upper arm — left', 'Upper arm — right', 'Thigh — left', 'Thigh — right'];
+/* an order such as IV/IM or PO/PR leaves the route to the nurse, so the route that was used is recorded with the site */
+const routeChoices = r => { const a = String(r || '').split('/').map(x => x.trim()); return a.length > 1 && a.every(x => /^(PO|PR|SL|IV|IM|SC|PEG|NGT)$/.test(x)) ? a : null; };
+function siteField(p, m, keep) {
+  const iv = /IV/.test(m.route), inj = /\bSC\b|\bIM\b|subcut/i.test(m.route), multi = routeChoices(m.route); if (!iv && !inj && !multi) return '';
+  const lines = p.lda.filter(l => /IV/.test(l.type)).map(l => `${l.site} ${l.size}`.trim()), opt = x => `<option value="${esc(x)}"${keep.mdSite === x ? ' selected' : ''}>${esc(x)}</option>`;
+  const noLine = iv && !lines.length ? `<span class="small muted">No IV line is charted. Record a new one under Lines & wounds.</span>` : '';
+  if (multi) { const sites = { IV: lines, IM: IM_SITES, SC: SC_SITES };
+    return `<div class="field"><label for="mdSite">${iv || inj ? 'Route and site' : 'Route given'}</label><select class="input" id="mdSite"><option value="">Select</option>${multi.map(r => (sites[r] ? sites[r].map(x => `${r}: ${x}`) : [r]).map(opt).join('')).join('')}</select>${noLine}</div>`; }
+  return iv ? `<div class="field"><label for="mdSite">IV site</label><select class="input" id="mdSite"><option value="">Select line</option>${lines.map(opt).join('')}</select>${noLine}</div>`
+    : `<div class="field"><label for="mdSite">Injection site</label><select class="input" id="mdSite"><option value="">Select site</option>${(/\bIM\b/.test(m.route) ? IM_SITES : SC_SITES).map(opt).join('')}</select></div>`;
+}
 function drawDoc(keep = {}) {
   const p = P(), o = p.orders.find(x => x.id === ui.md.orderId), m = o.med, prn = ui.md.time === 'prn', g = ui.md.given;
-  const inj = /SC|IM|subcut/i.test(m.route), iv = /IV/.test(m.route), range = /–|-/.test(m.dose);
+  const range = /–|-/.test(m.dose);
   const scannedMed = p.scan.meds.includes(m.code);
   const latestBG = [...p.glucose].sort((a, b) => b.t - a.t)[0];
   const w = ui.md.warnings;
-  const body = `
+  const body = `${forPt(p)}
     <div class="summary"><b>${esc(m.name)} ${esc(m.dose)}</b><span>${esc(m.route)} · ${esc(m.freq)}${m.prn ? ' · ' + esc(m.prnReason) : ''}</span>${m.hold ? `<span class="tx-amber">${esc(m.hold)}</span>` : ''}${m.scale ? `<span class="muted">${esc(m.scale)}</span>` : ''}
       <span class="muted">Stock: ${esc(m.stock)} · ${prn ? 'PRN dose' : 'Due ' + hm(ui.md.time)} · Now ${hm(now())}</span></div>
     <div class="row-s"><span class="pill ${p.scan.band ? 'ok' : ''}">${p.scan.band ? '✓ Wristband scanned' : 'Wristband not scanned'}</span><span class="pill ${scannedMed ? 'ok' : ''}">${scannedMed ? '✓ Medication scanned' : 'Medication not scanned'}</span></div>
@@ -5919,9 +6174,8 @@ function drawDoc(keep = {}) {
     <div class="seg" role="group" aria-label="Result"><button type="button" data-act="mdGiven" data-v="1" aria-pressed="${g}">Given</button><button type="button" data-act="mdGiven" data-v="0" aria-pressed="${!g}">Not given</button></div>
     <div class="vform">
       ${g ? `<div class="field"><label for="mdAmt">Amount given${range ? ' (dose within range)' : ''}</label><input class="input" id="mdAmt" value="${esc(keep.mdAmt || '')}" placeholder="e.g. 2 tabs, 0.5 mL"></div>` :
-        `<div class="field"><label for="mdWhy">Reason not given</label><select class="input" id="mdWhy">${NOT_GIVEN.map(x => `<option${keep.mdWhy === x ? ' selected' : ''}>${x}</option>`).join('')}</select></div>`}
-      ${g && inj ? `<div class="field"><label for="mdSite">Injection site</label><select class="input" id="mdSite"><option value="">Select site</option>${(/\bIM\b/.test(m.route) && !iv ? ['Deltoid — left', 'Deltoid — right', 'Ventrogluteal — left', 'Ventrogluteal — right', 'Vastus lateralis — left', 'Vastus lateralis — right'] : ['Abdomen — left upper', 'Abdomen — right upper', 'Abdomen — left lower', 'Abdomen — right lower', 'Upper arm — left', 'Upper arm — right', 'Thigh — left', 'Thigh — right']).map(x => `<option${keep.mdSite === x ? ' selected' : ''}>${x}</option>`).join('')}</select></div>` : ''}
-      ${g && iv ? `<div class="field"><label for="mdSite">IV site</label><select class="input" id="mdSite"><option value="">Select line</option>${p.lda.filter(l => /IV/.test(l.type)).map(l => `<option${keep.mdSite === l.site ? ' selected' : ''}>${esc(l.site)} ${esc(l.size)}</option>`).join('')}</select></div>` : ''}
+        `<div class="field"><label for="mdWhy">Reason not given</label><select class="input" id="mdWhy"><option value="">Select a reason</option>${NOT_GIVEN.map(x => `<option${keep.mdWhy === x ? ' selected' : ''}>${x}</option>`).join('')}</select></div>`}
+      ${g ? siteField(p, m, keep) : ''}
       ${m.needsBG ? `<div class="field"><label for="mdBG">Blood glucose (mmol/L)</label><input class="input mono" id="mdBG" value="${esc(keep.mdBG ?? (latestBG && now() - latestBG.t <= 30 ? latestBG.v : ''))}"></div>` : ''}
       ${prn && g ? `<div class="field"><label for="mdReason">Reason for PRN</label><input class="input" id="mdReason" value="${esc(keep.mdReason || '')}" placeholder="e.g. pain 7/10 right knee"></div>
         <div class="field"><label for="mdPain">Pain before (0–10)</label><input class="input mono" id="mdPain" type="number" min="0" max="10" value="${esc(keep.mdPain || '')}"></div>` : ''}
@@ -5933,6 +6187,7 @@ function drawDoc(keep = {}) {
     <div class="field"><label for="mdNote">Comment</label><input class="input" id="mdNote" value="${esc(keep.mdNote || '')}"></div>
     ${w?.length ? `<div class="warnbox" role="alert"><b>Check before documenting</b><ul>${w.map(x => `<li>${esc(x)}</li>`).join('')}</ul><div class="field"><label for="mdOv">Override reason</label><input class="input" id="mdOv" placeholder="Required to continue"></div></div>` : ''}`;
   modal('Document medication', body, `<button class="btn ghost" type="button" data-act="closeModal">Cancel</button><button class="btn ${w?.length ? 'danger' : ''}" type="button" data-act="mdSave">${w?.length ? 'Override and document' : 'Document'}</button>`, true);
+  if (w?.length) setTimeout(() => { const b = $('#modalRoot .warnbox'); if (!b) return; const m = b.closest('.mbody'); m.scrollTop = m.scrollHeight; }, 40);   // a safety warning is never left below the fold
 }
 function drawerFor(p) { if (p.drawer) return p.drawer; const seen = new Set(); return medOrders(p).filter(o => o.status !== 'new' && !seen.has(o.med.code) && seen.add(o.med.code)).map(o => ({ code: o.med.code, label: o.med.stock })); }
 function keepDoc() { const k = {}; ['mdAmt', 'mdWhy', 'mdSite', 'mdBG', 'mdReason', 'mdPain', 'mdRR', 'mdPoss', 'mdDC', 'mdWaste', 'mdWit', 'mdNote'].forEach(id => { if ($('#' + id)) k[id] = $('#' + id).value; }); return k; }
@@ -5942,6 +6197,10 @@ function docWarnings(p, o, d) {
   if (!p.scan.band) w.push('Patient wristband has not been scanned.');
   if (!p.scan.meds.includes(m.code)) w.push('This medication has not been scanned.');
   const al = allergyHit(p, m.name); if (al) w.push(`ALLERGY: ${p.name} is allergic to ${al.agent} (${al.reaction}).`);
+  if (ui.md && ui.md.time !== 'prn' && t < ui.md.time - 60) {   // the same 60 minutes that turn a time on the MAR amber
+    const early = (m.times || []).filter(x => x < ui.md.time && x >= UNIT.shiftStart - 60 && !p.mar[`${o.id}@${x}`]).sort((a, b) => a - b)[0];
+    w.push(`Right time: this dose is due at ${hm(ui.md.time)} and it is ${hm(t)}, more than 60 minutes early.${early != null ? ` The ${hm(early)} dose has not been documented yet.` : ''}`);
+  }
   if (m.highAlert && !d.dc) w.push('High-alert medication: enter the name of the nurse who did the independent double check.');
   if (m.controlled && d.waste && !/^none|^0/i.test(d.waste) && !d.wit) w.push('Controlled substance waste needs a witness.');
   const hr = m.holdRule;
@@ -5965,6 +6224,7 @@ function mdSave() {
   const d = { given: ui.md.given, t, by: S.student, init: S.student.split(/\s+/).map(x => x[0]).join('').toUpperCase(), student: true,
     amount: val('mdAmt'), reason: ui.md.given ? '' : val('mdWhy'), site: val('mdSite'), bg: $('#mdBG') ? val('mdBG') : null, dc: val('mdDC'), waste: val('mdWaste'), wit: val('mdWit'), note: val('mdNote') };
   if (prn) Object.assign(d, { reason: ui.md.given ? val('mdReason') : d.reason, prePain: $('#mdPain') && val('mdPain') !== '' ? +val('mdPain') : null, preRR: $('#mdRR') && val('mdRR') !== '' ? +val('mdRR') : null, prePoss: $('#mdPoss') ? val('mdPoss') : null });
+  if (!d.given && !d.reason) { $('#mdWhy').focus(); return toast('Select why it was not given.'); }
   if (d.given && !d.amount) { $('#mdAmt').focus(); return toast('Enter the amount given.'); }
   if (d.given && $('#mdSite') && !d.site) { $('#mdSite').focus(); return toast('Select the site.'); }
   if (!ui.md.warnings) { const w = docWarnings(p, o, d); if (w.length) { ui.md.warnings = w; const k = keepDoc(); L(p.id, 'alert', `Medication warning (${m.name}): ${w.join(' ')}`); return drawDoc(k); } }
@@ -5996,7 +6256,8 @@ const ACT = {
   setOnscreen(el) { const on = el.dataset.v === 'on'; try { localStorage.setItem(OSKEY, on ? '1' : '0'); } catch (e) { } render(); $('#osSwitch')?.focus(); toast(on ? 'On-screen scanning turned on for this device' : 'On-screen scanning turned off'); },
   osScan(el) { if (!S || !onscreenScan()) return; S.onscreen = true; doScan(el.dataset.code, true); save(); },
   osMdScan(el) { if (!S || !onscreenScan()) return; S.onscreen = true; mdScan(el.dataset.code, true); save(); },
-  startScenario(el) { newShift(ui.name || 'Student', el.dataset.id, ui.mode || 'learn', roleFor(el.dataset.id)); ui.view = 'census'; render(); window.scrollTo({ top: 0 }); },
+  startScenario(el) { if (!ui.name) { ACT.toUnit(); $('#stuName')?.focus(); return toast('Enter your name first.'); }
+    newShift(ui.name, el.dataset.id, ui.mode || 'learn', roleFor(el.dataset.id)); ui.view = 'census'; render(); window.scrollTo({ top: 0 }); },
   showBrief() { modal(esc(openTitle(SC)) + ' — directions', briefHTML(SC, true), `<button class="btn" type="button" data-act="closeModal">Close</button>`, true); },
   toggleStrip() { S.flags.briefHidden = !(S.flags.briefHidden !== false); save(); render(); },
   gcdInfo(el) { const g = el.dataset.g; if (S && ui.view === 'chart' && ui.pid && S.flags[ui.pid + '-gcd'] == null) { S.flags[ui.pid + '-gcd'] = now(); L(ui.pid, 'view', 'Checked goals of care designation'); } modal(g ? `Goals of care: ${g}` : 'Goals of care not documented', `${g ? `<div class="alertbox"><b>${g} — ${GCD[g].approach} care.</b> ${esc(GCD[g].text)}</div>` : '<div class="alertbox warn">No goals of care designation has been ordered. Find out what the patient wants and make sure the prescriber has the conversation.</div>'}<p class="small">${GCD_INTRO}</p>${gcdTable(g)}<p class="small muted">${GCD_SOURCE}</p>`, `<button class="btn" type="button" data-act="closeModal">Close</button>`, true); },
@@ -6005,8 +6266,14 @@ const ACT = {
     if (next == null) return toast('Nothing else is scheduled. Finish your charting, then end the shift.');
     const to = Math.max(t, next); setClock(to); L(null, 'clock', `Skipped ahead to ${hm(to)}`); tick(); render(); toast(`Skipped to ${hm(to)}`); },
   endAsk() { if (S.ended) { ui.view = 'debrief'; return render(); }
-    modal('End the shift?', `<p>The clock stops and your debrief opens. You can still look back at the charts afterwards.</p><div class="alertbox warn small">Anything still undone counts as missed. Check your worklist first.</div>`, `<button class="btn ghost" type="button" data-act="closeModal">Keep working</button><button class="btn" type="button" data-act="endGo">End shift</button>`); },
-  endGo() { S.ended = now(); setClock(S.ended, false); L(null, 'shift', 'Shift ended'); closeModal(); saveProgress(); ui.view = 'debrief'; render(); window.scrollTo({ top: 0 }); },
+    const left = Object.keys(DRAFTS).map(k => k.split('|')).filter(([pid, tab]) => P(pid) && TABS.some(x => x[0] === tab));
+    const due = S.assigned.map(id => [P(id), tasks(P(id)).filter(x => x.st !== 'upcoming').length]).filter(x => x[1]);
+    const unsaved = left.length ? `<div class="alertbox crit small" role="alert"><b>You have charting that is not saved.</b> It will not count and it will not be on your report. Open it and save it first.<div class="row-s" style="margin-top:8px">${left.map(([pid, tab, nt]) => `<button type="button" class="btn ghost sm" data-act="goUnsaved" data-id="${pid}" data-tab="${tab}" data-nt="${nt || ''}">${esc(P(pid).name)}: ${esc(TABS.find(x => x[0] === tab)[1])}${nt ? ` (${esc(nt)})` : ''}</button>`).join('')}</div></div>` : '';
+    const still = due.length ? `<p class="small"><b>Still on your worklist:</b> ${due.map(([q, n]) => `${esc(q.name)} (${n})`).join(', ')}</p>` : '';
+    modal('End the shift?', `${unsaved}<p>The clock stops and your debrief opens. You can still look back at the charts afterwards.</p>${still}<div class="alertbox warn small">Anything still undone counts as missed. Check your worklist first.</div>`, `<button class="btn ghost" type="button" data-act="closeModal">Keep working</button><button class="btn" type="button" data-act="endGo">End shift</button>`); },
+  goUnsaved(el) { const { id, tab, nt } = el.dataset; if (nt) ui.noteType = nt; closeModal(); openChart(id, tab); },
+  dbFilter(el) { ui.missOnly = el.dataset.v === '1'; $('.dbpage').classList.toggle('missonly', ui.missOnly); $$('.dbfilter button').forEach(b => b.setAttribute('aria-pressed', String(b === el))); },
+  endGo() { ui.missOnly = false; S.ended = now(); setClock(S.ended, false); L(null, 'shift', 'Shift ended'); closeModal(); saveProgress(); ui.view = 'debrief'; render(); window.scrollTo({ top: 0 }); },
   doAction(el) { const k = el.dataset.k, a = NURSING_ACTIONS[k]; ui.actKey = k;
     if (!a.ask) return recordAction(k, '');
     modal(esc(a.label), `<div class="small muted">${esc(a.desc)}</div><div class="field"><label for="actDetail">${esc(a.ask)}</label><input class="input" id="actDetail" autocomplete="off"></div>`, `<button class="btn ghost" type="button" data-act="closeModal">Cancel</button><button class="btn" type="button" data-act="actGo">Save</button>`); },
@@ -6024,9 +6291,11 @@ const ACT = {
   openChart(el) { openChart(el.dataset.id, 'summary'); },
   goTab(el) { openChart(el.dataset.id, el.dataset.tab); },
   tab(el) { ui.tab = el.dataset.tab; L(ui.pid, 'view', 'Opened ' + TABS.find(x => x[0] === ui.tab)[1]); render(); window.scrollTo({ top: 0 }); },
-  openNotice(el) { const n = S.notices.find(x => x.id === el.dataset.id); n.seen = true; save(); if (n.pid) openChart(n.pid, /result/i.test(n.text) ? 'results' : /replied/i.test(n.text) ? 'comm' : 'summary'); else render(); },
+  hideEvent() { $('#evt').hidden = true; },
+  openNotice(el) { if ($('#evt')) $('#evt').hidden = true; const n = S.notices.find(x => x.id === el.dataset.id); n.seen = true; save(); if (n.pid) openChart(n.pid, /result/i.test(n.text) ? 'results' : /replied/i.test(n.text) ? 'comm' : 'summary'); else render(); },
   dismissNotice(el) { S.notices.find(x => x.id === el.dataset.id).seen = true; save(); renderNotices(); },
   refresh() { render(); },
+  jump(el) { const t = $(`[data-sec="${el.dataset.to}"]`); if (!t) return; t.scrollIntoView({ block: 'start', behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth' }); },
   ppeGo() { const all = [...document.querySelectorAll('#modalRoot input[id^=ppe]')].every(c => c.checked); if (!all) return toast('Confirm every item before entering.'); S.flags[ui.ppePid + '-ppe'] = true; L(ui.ppePid, 'ppe', 'Confirmed hand hygiene, gown, gloves, mask and eye protection before entering'); closeModal(); ui.view = 'chart'; ui.pid = ui.ppePid; ui.tab = ui.ppeTab; render(); },
 
   /* orders */
@@ -6069,7 +6338,7 @@ const ACT = {
   mdGiven(el) { const k = keepDoc(); ui.md.given = el.dataset.v === '1'; ui.md.warnings = null; drawDoc(k); },
   mdSave,
   reassess(el) { const d = P().prn.find(x => x.id === el.dataset.id); ui.reId = d.id;
-    modal('PRN reassessment', `<div class="summary">Dose given ${hm(d.t)} · ${esc(d.amount)} · ${esc(d.reason || '')}${d.prePain != null ? ' · pain before ' + d.prePain + '/10' : ''}</div><div class="vform">
+    modal('PRN reassessment', `${forPt(P())}<div class="summary">Dose given ${hm(d.t)} · ${esc(d.amount)} · ${esc(d.reason || '')}${d.prePain != null ? ' · pain before ' + d.prePain + '/10' : ''}</div><div class="vform">
       <div class="field"><label for="raPain">Pain now (0–10)</label><input class="input mono" id="raPain" type="number" min="0" max="10"></div>
       <div class="field"><label for="raRR">RR</label><input class="input mono" id="raRR" type="number"></div>
       <div class="field"><label for="raPoss">POSS</label><select class="input" id="raPoss"><option value="">—</option>${['S', '1', '2', '3', '4'].map(x => `<option>${x}</option>`).join('')}</select></div></div>
@@ -6079,7 +6348,7 @@ const ACT = {
     d.reassess = { t: now(), pain: num('raPain'), rr: num('raRR'), poss: val('raPoss'), note: val('raNote'), by: S.student };
     L(p.id, 'med', `PRN reassessment (${hm(d.t)} dose): pain ${d.reassess.pain ?? '—'}, RR ${d.reassess.rr ?? '—'}, POSS ${d.reassess.poss || '—'}. ${d.reassess.note}`); after('Reassessment saved'); },
   docInf(el) { ui.infId = el.dataset.id; const o = P().orders.find(x => x.id === ui.infId);
-    modal('Document infusion', `<div class="summary"><b>${esc(o.med.name)}</b><span>${esc(o.med.route)} · ordered ${esc(o.med.infusion)}</span>${o.med.conc ? `<span class="muted">Concentration: ${esc(o.med.conc)}</span>` : ''}${o.med.pump && !P().infusionLog.some(x => x.orderId === o.id) ? `<span class="tx-amber">Pump display now: ${esc(o.med.pump)}</span>` : ''}</div><div class="vform">
+    modal('Document infusion', `${forPt(P())}<div class="summary"><b>${esc(o.med.name)}</b><span>${esc(o.med.route)} · ordered ${esc(o.med.infusion)}</span>${o.med.conc ? `<span class="muted">Concentration: ${esc(o.med.conc)}</span>` : ''}${o.med.pump && !P().infusionLog.some(x => x.orderId === o.id) ? `<span class="tx-amber">Pump display now: ${esc(o.med.pump)}</span>` : ''}</div><div class="vform">
       <div class="field"><label for="ifAct">Action</label><select class="input" id="ifAct"><option>Verified rate, line and site</option><option>Hung new bag</option><option>Changed rate</option><option>Paused / stopped</option></select></div>
       <div class="field"><label for="ifRate">Rate (mL/h)</label><input class="input mono" id="ifRate" value="${esc(o.med.rateMl != null || !/mL\/h/.test(o.med.infusion) ? '' : String(parseFloat(o.med.infusion)))}" placeholder="mL/h"></div>
       <div class="field"><label for="ifVol">Volume infused since last entry (mL)</label><input class="input mono" id="ifVol" type="number"></div></div>`,
@@ -6102,7 +6371,12 @@ const ACT = {
     [['vTemp', m.temp], ['vHr', m.hr], ['vRr', m.rr], ['vSbp', m.sbp], ['vDbp', m.dbp], ['vSpo2', m.spo2], ['vO2', m.o2], ['vFlow', m.flow], ['vAvpu', m.avpu], ['vPain', m.pain], ['vPoss', m.poss]].forEach(([id, v]) => { const el = $('#' + id); if (el) el.value = v ?? ''; });
     ui.dirty = true; liveCalc('vitals'); },
   saveVitals() { const p = P(), v = { t: now(), temp: num('vTemp'), hr: num('vHr'), rr: num('vRr'), sbp: num('vSbp'), dbp: num('vDbp'), spo2: num('vSpo2'), o2: val('vO2'), flow: num('vFlow') ?? 0, avpu: val('vAvpu'), pain: num('vPain'), poss: val('vPoss'), by: S.student, student: true };
-    if ([v.temp, v.hr, v.rr, v.sbp, v.dbp, v.spo2].some(x => x == null)) return toast('Enter temperature, HR, RR, BP and SpO₂.');
+    const gap = [['vTemp', v.temp], ['vHr', v.hr], ['vRr', v.rr], ['vSbp', v.sbp], ['vDbp', v.dbp], ['vSpo2', v.spo2]].find(x => x[1] == null);
+    if (gap) { $('#' + gap[0])?.focus(); return toast('Enter temperature, HR, RR, BP and SpO₂.'); }
+    /* typing slips only: these limits are far wider than any clinical range */
+    const slip = [['vTemp', 'Temperature', v.temp, 25, 45], ['vHr', 'HR', v.hr, 0, 350], ['vRr', 'RR', v.rr, 0, 150], ['vSbp', 'Systolic BP', v.sbp, 0, 300], ['vDbp', 'Diastolic BP', v.dbp, 0, 200], ['vSpo2', 'SpO₂', v.spo2, 0, 100], ['vFlow', 'Flow', v.flow, 0, 100], ['vPain', 'Pain', v.pain, 0, 10]].find(x => x[2] != null && (x[2] < x[3] || x[2] > x[4]));
+    if (slip) { const f = $('#' + slip[0]); f?.focus(); f?.select?.(); return toast(`Check ${slip[1]}: ${slip[2]} is not possible. Enter a value from ${slip[3]} to ${slip[4]}.`); }
+    if (v.sbp > 0 && v.dbp >= v.sbp) { $('#vDbp')?.focus(); $('#vDbp')?.select?.(); return toast('Check the blood pressure: diastolic must be lower than systolic.'); }
     p.vitals.push(v); const n = news2(v, p.spo2Scale2, p);
     L(p.id, 'vitals', `T ${v.temp} HR ${v.hr} RR ${v.rr} BP ${v.sbp}/${v.dbp} SpO₂ ${v.spo2}% ${v.o2 === 'RA' ? 'RA' : v.o2 + ' ' + v.flow + 'L'} ${v.avpu} pain ${v.pain ?? '—'} POSS ${v.poss || '—'} · NEWS2 ${n.score} (${n.risk})`);
     ui.dirty = false; render();
@@ -6121,8 +6395,11 @@ const ACT = {
   /* assessment */
   saveSystems() { const p = P(), data = {}, parts = [];
     for (const [k, l, f] of SYSTEMS) { const wdl = checked('wdl-' + k), fs = f.filter((_, i) => checked(`f-${k}-${i}`)), c = val('c-' + k);
-      if (wdl || fs.length || c) { data[k] = { wdl, findings: fs, comment: c }; parts.push(`${l.split(' ')[0]}: ${wdl ? 'WDL' : ''}${fs.join(', ')}${c ? ' (' + c + ')' : ''}`); } }
+      if (wdl || fs.length || c) { data[k] = { wdl, findings: fs, comment: c }; parts.push(`${l.split(' ')[0]}: ${[wdl && 'WDL', ...fs].filter(Boolean).join(', ')}${c ? ' (' + c + ')' : ''}`); } }
     if (!parts.length) return toast('Document at least one body system.');
+    /* "within defined limits" and an abnormal finding cannot both be true */
+    for (const [k, l, f] of SYSTEMS) { const odd = data[k] && data[k].wdl && f.find((x, i) => NOT_WDL[k].includes(i) && checked(`f-${k}-${i}`));
+      if (odd) { const b = $('#wdl-' + k).closest('fieldset'); b.scrollIntoView({ block: 'center' }); $('#wdl-' + k).focus({ preventScroll: true }); b.classList.add('odd'); setTimeout(() => b.classList.remove('odd'), 4000); return toast(`${l}: “Within defined limits” and “${odd}” are both ticked. Untick one.`); } }
     p.assess.push({ kind: 'systems', t: now(), by: S.student, data, label: 'Head-to-toe', summary: parts.join('; ') }); L(p.id, 'assess', 'Head-to-toe: ' + parts.join('; ')); ui.dirty = false; render(); toast('Assessment saved'); },
   saveBraden() { const v = BRADEN.map((_, i) => num('br' + i)); if (v.some(x => x == null)) return toast('Score every Braden item.'); const tot = v.reduce((a, b) => a + b, 0), r = bradenRisk(tot); saveTool('braden', 'Braden', `${tot} — ${r}`, v); },
   saveMorse() { const v = MORSE.map((_, i) => num('mo' + i)); if (v.some(x => x == null)) return toast('Score every Morse item.'); const tot = v.reduce((a, b) => a + b, 0); saveTool('morse', 'Morse fall scale', `${tot} — ${tot >= 45 ? 'high' : tot >= 25 ? 'moderate' : 'low'} risk`, v); },
@@ -6164,7 +6441,7 @@ const ACT = {
     L(p.id, 'note', `Amended ${hm(n.t)} note — ${val('amWhy')}`); after('Amendment saved'); },
 
   /* care plan */
-  evalCare(el) { const p = P(), c = p.careplan.find(x => x.id === el.dataset.id), st = val('ev-' + c.id), tx = val('evt-' + c.id); if (!tx) return toast('Describe what you observed.');
+  evalCare(el) { const p = P(), c = p.careplan.find(x => x.id === el.dataset.id), st = val('ev-' + c.id), tx = val('evt-' + c.id); if (!st) return toast('Choose the goal status: met, progressing or not met.'); if (!tx) return toast('Describe what you observed.');
     (c.evals = c.evals || []).push({ t: now(), by: S.student, status: st, text: tx }); c.status = st; L(p.id, 'care', `Care plan evaluation — ${c.dx.split(' related')[0]}: ${st}. ${tx}`); ui.dirty = false; render(); toast('Evaluation saved'); },
   addCare() { const p = P(); if (!val('cpDx')) return toast('Enter the nursing diagnosis.');
     p.careplan.push({ id: uid('cp'), dx: val('cpDx'), goal: val('cpGoal'), interventions: val('cpInt').split('\n').map(x => x.trim()).filter(Boolean), status: 'Progressing', by: S.student }); L(p.id, 'care', 'Added nursing diagnosis: ' + val('cpDx')); ui.dirty = false; render(); },
@@ -6176,7 +6453,7 @@ const ACT = {
     r.ackT = now(); r.ackBy = S.student; r.ackHow = how; L(p.id, 'result', `Acknowledged ${r.test} ${r.value} ${r.unit} — ${how}`); render(); toast('Result acknowledged'); },
 
   /* comm */
-  sbarFill() { const p = P(), el = $('#sbB'); el.value = `${p.age}-year-old ${p.sex === 'F' ? 'woman' : 'man'} admitted with ${p.dx.toLowerCase()}. History: ${p.hx}. Allergies: ${p.allergies.map(a => a.agent).join(', ') || 'none known'}. Goals of care: ${gcdLabel(p.gcd)}.`; ui.dirty = true; },
+  sbarFill() { const p = P(), el = $('#sbB'); setTimeout(() => growText(el)); el.value = `${p.age}-year-old ${p.sex === 'F' ? 'woman' : 'man'} admitted with ${lc1(noDot(p.dx))}. History: ${noDot(p.hx)}. Allergies: ${p.allergies.map(a => a.agent).join(', ') || 'none known'}. Goals of care: ${gcdLabel(p.gcd)}.`; ui.dirty = true; },
   sendSbar() { const p = P(), sb = { S: val('sbS'), B: val('sbB'), A: val('sbA'), R: val('sbR') }; if (!sb.S || !sb.A || !sb.R) return toast('Complete situation, assessment and recommendation.');
     const t = now(), to = val('sbTo'); p.messages.push({ id: uid('m'), t, from: 'student', to, by: S.student, sbar: sb });
     L(p.id, 'sbar', `SBAR to ${prescriber(to)} — S: ${sb.S} | A: ${sb.A} | R: ${sb.R}`);
@@ -6198,6 +6475,9 @@ const ACT = {
 
   /* shift report */
   openReport() { L(null, 'report', 'Opened shift report'); ui.view = 'report'; render(); window.scrollTo({ top: 0 }); },
+  reportPdf() { let pdf; try { pdf = buildReportPDF(); } catch (e) { return toast('The PDF could not be made. Take screenshots of this page and tell your instructor.'); }
+    L(null, 'report', 'Saved shift report as a PDF');
+    return givePDF(pdf.bytes, `Shift report - ${S.student.replace(/[^\p{L}\p{N}\s-]/gu, '').trim()} - ${new Date(S.started).toISOString().slice(0, 10)}.pdf`, 'Report PDF downloaded', ON_IOS); },
   printReport() { L(null, 'report', 'Printed / saved shift report'); try { window.print(); } catch (e) { toast('Printing is not available here — use Download report.'); } },
   async downloadReport() {
     const name = `Shift report - ${S.student.replace(/[^\w\s-]/g, '')} - ${new Date(S.started).toISOString().slice(0, 10)}.html`;
@@ -6240,8 +6520,8 @@ function copyText(txt, label) {
   try { navigator.clipboard.writeText(label + '\n' + txt).then(done).catch(fallback); } catch (e) { fallback(); }
 }
 function openChart(id, tab) {
-  const p = P(id); ui.tab = tab || 'summary';
-  if (p.isolation) {
+  const p = P(id), inRoom = ui.view === 'chart' && ui.pid === id; ui.tab = tab || 'summary';
+  if (p.isolation && !inRoom) {   // PPE goes on at the door, not again for every task in the same room
     ui.ppePid = id; ui.ppeTab = ui.tab;
     return modal(`${esc(p.isolation.type)} precautions`, `<div class="alertbox warn"><b>${esc(p.name)}, Rm ${p.room}</b> — ${esc(p.isolation.reason)}. Confirm before entering the room.</div>
       ${(p.isolation.items || ['Hand hygiene', 'Gown', 'Gloves', 'Surgical / procedure mask', 'Eye protection']).map((l, i) => `<label class="chk"><input type="checkbox" id="ppe${i + 1}"> ${esc(l)}</label>`).join('')}`,
@@ -6307,7 +6587,9 @@ document.addEventListener('click', e => {
   const el = e.target.closest('[data-act]'); if (!el || el.tagName === 'FORM') return;
   const fn = ACT[el.dataset.act]; if (fn) { e.preventDefault(); stashDraft(ui.modal || KEEPS.has(el.dataset.act) ? null : el.closest('#panel .card')); fn(el, e); }
 });
-window.addEventListener('resize', navEdges);
+document.addEventListener('touchstart', () => { }, { passive: true });   // iPad Safari only shows :active styles when the page listens for touch
+window.addEventListener('resize', () => { pinBars(); navEdges(); growAll(); });
+document.addEventListener('input', e => { if (e.target.tagName === 'TEXTAREA') growText(e.target); });
 document.addEventListener('input', e => {
   if (e.target.id === 'labelFilter') { const q = e.target.value.trim().toLowerCase(); $$('#labelGrid .medlabel').forEach(el => { el.hidden = !!q && !el.dataset.name.includes(q); }); }
 });
@@ -6321,10 +6603,23 @@ document.addEventListener('keydown', e => {
 });
 document.addEventListener('input', e => { if (e.target.id === 'verIn') ui.dirty = true; if (e.target.id === 'resetWord') { const b = $('#resetGo'); if (b) b.disabled = e.target.value.trim().toLowerCase() !== 'clear'; } });
 document.addEventListener('keydown', e => { if (e.key === 'Enter' && e.target.id === 'resetWord' && !$('#resetGo')?.disabled) ACT.resetYes(); });
+/* Return on the on-screen keyboard goes to the next box in the same form, so a set of vital signs can be typed without reaching for the screen */
+const NEXT_FIELD = 'input.input:not([type=search]):not(#scanIn):not(#mdScanIn):not(#stuName):not(#resetWord)';
+document.addEventListener('keydown', e => {
+  if (e.key !== 'Enter' || e.isComposing || !e.target.matches?.(NEXT_FIELD)) return;
+  const box = e.target.closest('.mbody, .card'); if (!box) return;
+  e.preventDefault();
+  if (e.target.id === 'actDetail') return ACT.actGo();
+  const all = [...box.querySelectorAll('input.input, textarea.input')].filter(x => x.offsetParent && !x.disabled), next = all[all.indexOf(e.target) + 1];
+  if (next) { next.focus(); if (next.select && next.value) next.select(); } else e.target.blur();
+});
+document.addEventListener('focusin', e => { if (e.target.matches?.(NEXT_FIELD) && !e.target.enterKeyHint) e.target.enterKeyHint = e.target.id === 'actDetail' ? 'done' : 'next'; });
 document.addEventListener('change', e => { if (e.target.id === 'fmPid') { ui.facPid = e.target.value; render(); } });
 if (S && (!S.scenario || !useScenario(S.scenario))) { S = null; try { localStorage.removeItem(KEY); } catch (e) { } }
 if (S) { ui.view = S.ended ? 'debrief' : 'census'; } else ui.view = 'start';
-render(); setInterval(tick, 1000);
+try { const k = JSON.parse(sessionStorage.getItem(DKEY) || 'null'); if (k && S && k.shift === S.shiftId) Object.assign(DRAFTS, k.d); } catch (e) { }
+if (history.state && history.state.v && (!S || history.state.shift === S.shiftId)) goPlace(history.state);
+render(); clockWake(); setInterval(tick, 1000);
 /* what the camera should ask for next while a dose is being documented; null closes the camera */
 window.scanNext = function () {
   try {
@@ -6367,7 +6662,7 @@ document.addEventListener('visibilitychange', keepAwake); setInterval(keepAwake,
 .camscan{white-space:nowrap}
 #camRoot[hidden]{display:none}
 .cam-scrim{position:fixed;inset:0;z-index:9999;background:rgba(0,0,0,.78);display:grid;place-items:center;padding:16px}
-.cam-box{background:var(--surface);color:var(--ink);border:1px solid var(--line);border-radius:12px;padding:14px;width:min(560px,100%);display:grid;gap:10px;text-align:center}
+.cam-box{background:var(--surface);color:var(--ink);border:1px solid var(--line);border-radius:12px;padding:14px;width:min(720px,100%,max(280px,calc((100vh - 200px) * 4 / 3)));display:grid;gap:10px;text-align:center}
 .cam-title{margin:0;font-weight:700;color:var(--accent)}
 .cam-view{position:relative;aspect-ratio:4/3;background:#000;border-radius:8px;overflow:hidden}
 .cam-view video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
@@ -6405,7 +6700,7 @@ document.addEventListener('visibilitychange', keepAwake); setInterval(keepAwake,
   var msg = root.querySelector('.cam-msg');
   var canvas = document.createElement('canvas');
   var ctx = canvas.getContext('2d', { willReadFrequently: true });
-  var stream = null, raf = 0, targetId = null, busy = false, odd = false, seen = {};
+  var stream = null, raf = 0, targetId = null, busy = false, odd = false, turn = 0, seen = {};
 
   function say(text, isErr) { msg.textContent = text; msg.classList.toggle('err', !!isErr); }
 
@@ -6447,11 +6742,15 @@ document.addEventListener('visibilitychange', keepAwake); setInterval(keepAwake,
     raf = requestAnimationFrame(loop);
     odd = !odd; if (odd || busy || video.readyState < 2) return;   // decode every second frame
     var vw = video.videoWidth, vh = video.videoHeight; if (!vw || !vh) return;
-    var scale = Math.min(1, 800 / Math.max(vw, vh));
-    var w = Math.round(vw * scale), h = Math.round(vh * scale);
+    /* only the square is read (with a small margin): on a sheet of labels the one beside it must never be picked up by mistake */
+    /* each try looks at the whole square, then closer in on its centre, so it also works when several codes are in the square, and a little wider for a code held too close */
+    turn = (turn + 1) % 4; var near = [.62, 1, .4, 1.3][turn];
+    var cw = Math.min(vw, vh * 4 / 3) * .6 * near, ch = Math.min(vh, vw * 3 / 4) * .76 * near;
+    var scale = Math.min(1, 800 / Math.max(cw, ch));
+    var w = Math.round(cw * scale), h = Math.round(ch * scale);
     if (canvas.width !== w) canvas.width = w;
     if (canvas.height !== h) canvas.height = h;
-    ctx.drawImage(video, 0, 0, w, h);
+    ctx.drawImage(video, (vw - cw) / 2, (vh - ch) / 2, cw, ch, 0, 0, w, h);
     var r = jsQR(ctx.getImageData(0, 0, w, h).data, w, h, { inversionAttempts: 'dontInvert' });
     if (r && r.data && r.data.trim()) { var c = r.data.trim(); if (seen[c]) return; found(c); }
   }
