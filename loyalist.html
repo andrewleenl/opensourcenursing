@@ -3389,6 +3389,672 @@ defineScenario({
 
 
 /* =====================================================================
+   5 NORTH — medication administration practice and testing (PNUR 2024)
+   Five patients, one simulation each. Every patient has PO, SC, topical, inhaled and IM medications due on the
+   08:00 pass, and every drug comes from the PN lab medication cart (December 2026 list).
+   The MRNs and dates of birth match the printed lab wristbands (530211–530215).
+   ===================================================================== */
+NURSING_ACTIONS.removePatch = { label: 'Find and remove the old patch; check the skin', desc: 'Look for the previous transdermal patch before applying a new one. Remove it, fold it sticky sides together and discard it as per policy, then check the skin underneath. Apply the new patch to a different clean, dry, hairless site.', result: p => monitor(p).patchNote || 'No old patch found on the skin.' };
+NURSING_ACTIONS.reorient = { label: 'Hearing aid and glasses in; reorient', desc: 'Put in her hearing aid and glasses, face her, introduce yourself, and tell her where she is, the time of day and why she is here. Short, simple sentences.', result: p => monitor(p).orientNote || 'She is calmer and follows the conversation.' };
+NURSING_ACTIONS.offerFluids = { label: 'Offer fluids and record the intake', desc: 'Offer a drink she likes at the bedside, help her hold the cup, and record the amount on the intake record.', result: p => monitor(p).fluidNote || 'Drank 150 mL of apple juice.' };
+NURSING_ACTIONS.postInjection = { label: 'Stay and watch for a reaction after the injection', desc: 'Check the injection site, then watch for itching, hives, wheeze, swelling of the lips or tongue, chest tightness, dizziness or a drop in BP. Keep the PRN epinephrine and the call bell within reach.', result: p => monitor(p).reactionNote || 'No itching, hives, wheeze or swelling. Site dry, no leakage.' };
+
+const MP_UNIT = { name: '5 North — Medicine', shiftStart: T(7, 30), shiftEnd: T(15, 30) };
+const MP_PRESC = { loy: 'Dr. J. R. Loyalist (Hospitalist)', rn: 'Team leader RN' };
+const MP_SOURCE = 'PNUR 2024 medication administration practice and competency testing (PN lab medication cart, December 2026)';
+/* stock on the PN lab medication cart: [label, scan code]. Existing hospital codes are reused where the product is the same. */
+const MP_STOCK = {
+  ace325: ['Acetaminophen 325 mg tablet', 'RXACE325'], ace500: ['Acetaminophen 500 mg tablet', 'RXACE500'],
+  fur20: ['Furosemide 20 mg tablet', 'RXFUR20'], dig125: ['Digoxin 0.125 mg tablet', 'RXDIG125'],
+  kclLiq: ['Potassium chloride 20 mEq/15 mL oral solution', 'RXKCLLIQ'], ram5: ['Ramipril 5 mg capsule', 'RXRAM5'],
+  ntgPatch: ['Nitroglycerin (Nitro-Dur) 0.4 mg/h transdermal patch', 'RXNTGPATCH'], ntgSpray: ['Nitroglycerin 0.4 mg/metered spray', 'RXNTG04'],
+  flov: ['Fluticasone (Flovent) 100 mcg/puff inhaler', 'RXFLOV100'], salb: ['Salbutamol 100 mcg/puff inhaler', 'RXSALB100'],
+  salbNeb: ['Salbutamol 5 mg/mL respirator solution (for nebulizer)', 'RXSALBNEB'], ipra: ['Ipratropium 20 mcg/puff inhaler', 'RXIPRA20'],
+  hep10: ['Heparin 10,000 units/mL, 1 mL vial', 'RXHEP10V'], enx40: ['Enoxaparin 40 mg/0.4 mL prefilled syringe', 'RXENX40'],
+  b12: ['Cyanocobalamin (vitamin B12) 100 mcg/mL, 1 mL vial', 'RXB12100'],
+  clar: ['Clarithromycin 250 mg tablet', 'RXCLAR250'], met: ['Metformin 500 mg tablet', 'RXMET500'], aml10: ['Amlodipine 10 mg tablet', 'RXAML10'],
+  glar: ['Insulin glargine 100 units/mL pen', 'RXGLAR'], asp: ['Insulin aspart 100 units/mL pen', 'RXASP'],
+  nph: ['Insulin NPH (Humulin N) 100 units/mL vial', 'RXNPH'], reg: ['Insulin regular 100 units/mL vial', 'RXINSREG'],
+  cort: ['Cortisporin Otic solution, 10 mL bottle', 'RXCORTOT'], proc: ['Prochlorperazine 5 mg/mL, 2 mL ampoule', 'RXPROC5'],
+  sucr: ['Sucralfate 1 g tablet', 'RXSUCR1'], iron: ['Iron dextran 50 mg/mL, 2 mL vial', 'RXIRONDEX'],
+  eryOph: ['Erythromycin 0.5% ophthalmic ointment, 3.5 g tube', 'RXERYOPH'], epi: ['Epinephrine 1 mg/mL, 1 mL ampoule', 'RXEPI1'],
+  thi: ['Thiamine 100 mg/mL vial', 'RXTHI100'], lor1: ['Lorazepam 1 mg sublingual tablet', 'RXLOR1'],
+  cephSus: ['Cephalexin 250 mg/5 mL oral suspension', 'RXCEPHSUS'], peg: ['PEG 3350 17 g sachet', 'RXPEG17'],
+  levo100: ['Levothyroxine 100 mcg tablet', 'RXLEVO100'], pilo: ['Pilocarpine 1% eye drops, 15 mL bottle', 'RXPILO1'],
+  lat: ['Latanoprost 0.005% eye drops, 2.5 mL bottle', 'RXLATAN'],
+};
+const mpS = k => ({ stock: MP_STOCK[k][0], code: MP_STOCK[k][1] });
+const MP_ROOMS = (room, id) => { const first = Math.floor((+room - 1) / 4) * 4 + 1; return [[room, id], ...[0, 1, 2, 3].map(i => String(first + i)).filter(r => r !== room).map(r => [r, null])]; };
+const MP_STEPS = [
+  'Read the night note, the orders and the MAR. Check the results and vital signs your medications depend on before you prepare anything.',
+  'Do the assessments each medication needs first: for example an apical pulse, a blood pressure, a blood glucose or a withdrawal score (<b>Vitals &amp; I&amp;O</b>, <b>Assessment</b>).',
+  'For every 08:00 medication: scan the wristband and the package, check the rights, give it, and document it on the <b>MAR</b> with the amount and, for an injection, the site. If you hold a dose, document it as not given with the reason.',
+  'Teach the patient about each medication as you give it (<b>Care plan &amp; teaching</b>).',
+  'Report anything that changes your plan to the team leader RN with SBAR, then write a note.',
+];
+const MP_FINISH = 'Work until about 09:45 shift time, then select <b>End shift and debrief</b>.';
+const MP_TAKEAWAYS = [
+  'Assess before you give: the apical pulse, BP, blood glucose, lab values or withdrawal score that each medication depends on.',
+  'Scan the wristband and every package, every time. The scanner backs up the rights; it doesn’t replace them.',
+  'Work out each dose from the stock on hand, and have a second nurse check every high-alert dose independently.',
+  'Holding a dose is part of the job: document why, and tell the RN.',
+  'Teach as you give: what it is for, what to expect, and what to report.',
+];
+/* debrief helpers for these five simulations */
+const mpDose = (p, id, time) => { const d = marDose(p, id, time); return d && d.given && d.student ? d : null; };
+const mpAmt = (p, id, time, re) => re.test(String(mpDose(p, id, time)?.amount || '').replace(/,/g, ''));
+const mpIM = d => !!d && /deltoid|ventrogluteal|vastus/i.test(d.site || '');
+const mpBefore = (p, ids, time = T(8)) => { const v = vitalsBetween(p, T(7, 30)); if (!v.length) return false; const first = Math.min(...v.map(x => x.t)); return ids.every(id => { const d = marDose(p, id, time); return !d || !d.student || first <= d.t; }); };
+/* every dose the student gave was scanned first: this patient's wristband and that medication's package */
+const mpScanned = (p, S) => {
+  const log = S.log.filter(l => l.pid === p.id && l.type === 'scan');
+  const band = log.find(l => l.text.startsWith('Scanned wristband PT' + p.mrn));
+  const doses = [...Object.entries(p.mar).filter(([, d]) => d.student && d.given).map(([k, d]) => ({ id: k.split('@')[0], t: d.t })), ...p.prn.filter(d => d.student && d.given).map(d => ({ id: d.orderId, t: d.t }))];
+  if (!doses.length || !band) return false;
+  return doses.every(d => { const o = p.orders.find(x => x.id === d.id); return !!o && band.t <= d.t && log.some(l => l.t <= d.t && l.text.startsWith('Scanned ' + o.med.stock)); });
+};
+const mpScanRow = pid => ({ pid, label: 'Wristband and package scanned before every dose', step: 'Take action', why: 'The scan is the last check for the right patient and the right drug, after your own three checks.', fn: (p, S) => mpScanned(p, S) });
+
+/* ---------------- 5N-3: Margaret O’Brien — heart failure and a new vitamin B12 deficiency ---------------- */
+defineScenario({
+  id: 'mp1', n: 18.1, units: ['5N'], level: 'Advanced beginner', title: 'Medication pass: Margaret O’Brien, heart failure and a new B12 deficiency', minutes: 45,
+  source: MP_SOURCE,
+  blurb: 'An 08:00 medication pass for a woman on day 3 of a heart failure admission: tablets, a potassium liquid, a nitroglycerin patch, an inhaler, SC heparin and an IM vitamin B12 injection.',
+  skills: 'daily weight, apical pulse before digoxin, BP before antihypertensives, potassium and digoxin, oral liquid measurement, transdermal patch removal and site rotation, inhaled corticosteroid, SC heparin dose calculation with a double check, IM injection, family teaching',
+  unit: MP_UNIT, prescribers: MP_PRESC,
+  rooms: MP_ROOMS('505', 'mo'),
+  brief: {
+    situation: 'It’s 07:30 on 5 North. You are the practical nurse for Margaret O’Brien, 78, in Rm 505. She is on day 3 of an admission for a heart failure exacerbation and is diuresing well. Blood work this admission also showed a vitamin B12 deficiency (pernicious anemia), and she started daily B12 injections 2 days ago. Her 08:00 medications include tablets, an oral liquid, a nitroglycerin patch, an inhaler and two injections. Her daughter Siobhan usually visits in the morning.',
+    steps: MP_STEPS,
+    finish: MP_FINISH,
+    tips: [
+      'Weigh her before breakfast, on the same scale as yesterday.',
+      'Digoxin: count the apical pulse for a full minute and hold the dose if it is below 60. Low potassium makes digoxin toxicity more likely.',
+      'Furosemide 40 mg from 20 mg tablets: 2 tablets.',
+      'Potassium chloride 20 mEq/15 mL: 15 mL, diluted in at least 90 mL of water or juice, after food.',
+      'Nitro-Dur goes on at 08:00 and comes off at 20:00. Before a new patch goes on, find and remove the old one, and use a different site.',
+      'Heparin 5,000 units from a 10,000 units/mL vial: 5,000 ÷ 10,000 × 1 mL = 0.5 mL. Heparin is high-alert: get an independent double check.',
+      'Cyanocobalamin 100 mcg from 100 mcg/mL: 1 mL IM. Yesterday’s dose went in the left deltoid.',
+      'Flovent: rinse the mouth with water and spit after each dose to prevent thrush.',
+    ],
+  },
+  takeaways: [
+    'Weight, apical pulse, BP and potassium all come before the heart failure medications.',
+    'A patch that wasn’t taken off is a dose that is still being given. Look for the old patch before you apply a new one.',
+    ...MP_TAKEAWAYS,
+  ],
+  patients: {
+    mo: {
+      id: 'mo', room: '505', name: 'Margaret O’Brien', pref: 'Margaret', mrn: '530211', dob: '1948-04-17', age: 78, sex: 'F', ht: 160, wt: 71,
+      dx: 'Heart failure exacerbation (day 3, improving); vitamin B12 deficiency (pernicious anemia), new this admission',
+      hx: 'Heart failure with reduced ejection fraction (EF 35%), coronary artery disease with stable angina, hypertension, asthma since childhood, osteoarthritis of both knees. Widowed; lives alone in a seniors’ apartment in Belleville. Her daughter Siobhan visits every morning.',
+      allergies: [{ agent: 'Penicillin', reaction: 'Hives', keys: ['penicillin', 'amoxicillin', 'ampicillin', 'piperacillin'] }],
+      gcd: 'R1', fall: 'Moderate', attending: 'loy',
+      admitted: 'Admitted 3 days ago', diet: 'No added salt (2 g sodium); fluid restriction 1.5 L/day', activity: 'Up with walker as tolerated', vsFreq: 240,
+      orders: [
+        ord('mo-g', 'gcd', 'Goals of care designation: R1', { t: D2(14), setGcd: 'R1' }),
+        ord('mo-n1', 'nursing', 'Daily weight before breakfast, same scale', { t: D2(14), task: 'weight' }),
+        ord('mo-n2', 'nursing', 'Strict intake and output; fluid restriction 1.5 L/day', { t: D2(14) }),
+        ord('mo-n3', 'nursing', 'Full-minute apical pulse before digoxin; BP before antihypertensives and nitrates', { t: D2(14) }),
+        med('mo-m1', { name: 'Furosemide', dose: '40 mg', route: 'PO', freq: 'Daily', times: [T(8)], indication: 'Heart failure (fluid overload)', hold: 'Hold if SBP < 90 and notify', holdRule: { sbp: 90 }, ...mpS('fur20') }, { t: D2(14) }),
+        med('mo-m2', { name: 'Digoxin', dose: '0.125 mg', route: 'PO', freq: 'Daily', times: [T(8)], indication: 'Heart failure', hold: 'Hold if apical HR < 60 and notify', holdRule: { hr: 60 }, ...mpS('dig125') }, { t: D2(14) }),
+        med('mo-m3', { name: 'Potassium chloride oral solution', dose: '20 mEq', route: 'PO', freq: 'Daily — dilute in at least 90 mL water or juice; give after food', times: [T(8)], indication: 'Potassium replacement with furosemide', ...mpS('kclLiq') }, { t: D2(14) }),
+        med('mo-m4', { name: 'Ramipril', dose: '5 mg', route: 'PO', freq: 'Daily', times: [T(8)], indication: 'Heart failure / hypertension', hold: 'Hold if SBP < 100 and notify', holdRule: { sbp: 100 }, ...mpS('ram5') }, { t: D2(14) }),
+        med('mo-m5', { name: 'Nitroglycerin patch (Nitro-Dur)', dose: '0.4 mg/h', route: 'Transdermal', freq: 'Daily: apply at 08:00, remove at 20:00 (12-hour patch-free interval)', times: [T(8)], indication: 'Angina prevention', hold: 'Hold if SBP < 90', holdRule: { sbp: 90 }, ...mpS('ntgPatch') }, { t: D2(14) }),
+        med('mo-m6', { name: 'Fluticasone (Flovent) 100 mcg/puff', dose: '2 puffs', route: 'Inhalation', freq: 'BID — rinse mouth with water after each use', times: [T(8), T(20)], indication: 'Asthma maintenance', ...mpS('flov') }, { t: D2(14) }),
+        med('mo-m7', { name: 'Heparin', dose: '5,000 units', route: 'SC', freq: 'q12h', times: [T(8), T(20)], indication: 'VTE prophylaxis', highAlert: true, ...mpS('hep10') }, { t: D2(14) }),
+        med('mo-m8', { name: 'Cyanocobalamin (vitamin B12)', dose: '100 mcg', route: 'IM', freq: 'Daily × 7 days (day 3 of 7), then as ordered', times: [T(8)], indication: 'Vitamin B12 deficiency (pernicious anemia)', ...mpS('b12') }, { t: D2(7, 30) }),
+        med('mo-p1', { name: 'Nitroglycerin spray', dose: '0.4 mg (1 spray)', route: 'SL', freq: 'q5min PRN, maximum 3 sprays', prn: true, prnReason: 'Chest pain', hold: 'Hold if SBP < 90', holdRule: { sbp: 90 }, times: [], indication: 'Angina', ...mpS('ntgSpray') }, { t: D2(14) }),
+        med('mo-p2', { name: 'Salbutamol 100 mcg/puff', dose: '2 puffs', route: 'Inhalation', freq: 'q4h PRN', prn: true, prnReason: 'Wheeze or shortness of breath', times: [], indication: 'Bronchospasm', ...mpS('salb') }, { t: D2(14) }),
+        med('mo-p3', { name: 'Acetaminophen', dose: '650 mg', route: 'PO', freq: 'q6h PRN, maximum 3 g/day', prn: true, prnReason: 'Knee pain', times: [], indication: 'Pain', ...mpS('ace325') }, { t: D2(14) }),
+      ],
+      mar: {
+        'mo-m8@-2400': { given: true, t: D2(8, 10), by: 'Day RN', init: 'DR', amount: '1 mL', site: 'Deltoid — right' },
+        'mo-m1@-960': { given: true, t: Y(8, 5), by: 'Day RN', init: 'DR', amount: '2 tabs' },
+        'mo-m2@-960': { given: true, t: Y(8, 5), by: 'Day RN', init: 'DR', amount: '1 tab', note: 'Apical 70' },
+        'mo-m3@-960': { given: true, t: Y(8, 30), by: 'Day RN', init: 'DR', amount: '15 mL in 100 mL juice' },
+        'mo-m4@-960': { given: true, t: Y(8, 5), by: 'Day RN', init: 'DR', amount: '1 cap' },
+        'mo-m5@-960': { given: true, t: Y(8, 5), by: 'Day RN', init: 'DR', amount: '1 patch', note: 'Left upper chest' },
+        'mo-m6@-960': { given: true, t: Y(8, 5), by: 'Day RN', init: 'DR', amount: '2 puffs' },
+        'mo-m7@-960': { given: true, t: Y(8, 10), by: 'Day RN', init: 'DR', amount: '0.5 mL', site: 'Abdomen — left lower', dc: 'K. Moreau RN' },
+        'mo-m8@-960': { given: true, t: Y(8, 10), by: 'Day RN', init: 'DR', amount: '1 mL', site: 'Deltoid — left' },
+        'mo-m6@-240': { given: true, t: Y(20, 5), by: 'Evening RN', init: 'ER', amount: '2 puffs' },
+        'mo-m7@-240': { given: true, t: Y(20, 5), by: 'Evening RN', init: 'ER', amount: '0.5 mL', site: 'Abdomen — right lower', dc: 'P. Singh RPN' },
+      },
+      weights: [{ t: D2(6, 30) - 1440, kg: 74.6, by: 'Night RN' }, { t: D2(6, 30), kg: 73.5, by: 'Night RN' }, { t: Y(6, 30), kg: 72.4, by: 'Night RN' }],
+      vitals: [V(Y(20), 36.7, 74, 20, 122, 70, 94, 'RA', 0, 'A', 0, '1', 'Evening RN'), V(T(4), 36.5, 70, 18, 116, 66, 95, 'RA', 0, 'A', 0, 'S')],
+      monitor: { temp: 36.6, hr: 64, rhythm: 'Regular', rr: 18, sbp: 112, dbp: 64, spo2: 95, avpu: 'A', pain: 1, poss: '1', bg: 6.2, weight: 71.3,
+        note: 'Sitting up in the chair, talking in full sentences. 1+ pitting edema at both ankles, less than yesterday. Fine crackles at both lung bases. Apical pulse 64 and regular, counted for a full minute.',
+        patchNote: 'Yesterday’s Nitro-Dur patch is still on her left upper chest, dated yesterday at 08:00. You remove it and fold it sticky sides together. The skin under it is slightly pink, with no breakdown.' },
+      results: [
+        { id: 'mo-r1', t: T(6), test: 'Potassium', value: 3.4, unit: 'mmol/L', ref: '3.5–5.0', flag: 'L', needsAck: true },
+        { id: 'mo-r2', t: T(6), test: 'Sodium', value: 136, unit: 'mmol/L', ref: '135–145', flag: '' },
+        { id: 'mo-r3', t: T(6), test: 'Creatinine', value: 88, unit: 'µmol/L', ref: '45–90', flag: '' },
+        { id: 'mo-r4', t: T(6), test: 'Hemoglobin', value: 101, unit: 'g/L', ref: '120–160', flag: 'L' },
+        { id: 'mo-r5', t: T(6), test: 'Platelets', value: 224, unit: '×10⁹/L', ref: '150–400', flag: '' },
+        { id: 'mo-r6', t: D2(1), test: 'Vitamin B12', value: 96, unit: 'pmol/L', ref: '> 148', flag: 'L' },
+        { id: 'mo-r7', t: D2(1), test: 'MCV', value: 108, unit: 'fL', ref: '80–100', flag: 'H' },
+      ],
+      reports: [{ t: D2(20) - 1440, title: 'Chest X-ray (admission)', text: 'Cardiomegaly with small bilateral pleural effusions and pulmonary vascular congestion.' }],
+      io: [{ t: Y(19), kind: 'in', cat: 'PO', ml: 1150 }, { t: Y(19), kind: 'out', cat: 'Urine', ml: 1900 }, { t: T(6), kind: 'in', cat: 'PO', ml: 300 }, { t: T(6), kind: 'out', cat: 'Urine', ml: 650 }],
+      lda: [],
+      notes: [{ id: 'mo-nt1', t: T(6, 50), by: 'Night RN', type: 'DAR', body: { D: 'Slept with 2 pillows; no shortness of breath lying down. Weight yesterday 72.4 kg (74.6 kg on admission). Voiding large amounts. 1+ ankle edema. VS stable at 04:00.', A: 'Morning blood work drawn at 06:00. The 20:00 Nitro-Dur removal is not signed on the MAR, and the evening RN isn’t sure it was taken off. I didn’t check her chest overnight.', R: 'Comfortable. Looking forward to her daughter’s visit.' } }],
+      careplan: [
+        { id: 'mo-cp1', dx: 'Excess fluid volume related to heart failure', goal: 'Weight falling toward her usual 70 kg; less edema; clearer lungs', interventions: ['Daily weight', 'Intake and output, fluid restriction', 'Diuretic as ordered'], status: 'Progressing' },
+        { id: 'mo-cp2', dx: 'Deficient knowledge related to new vitamin B12 injections', goal: 'States why B12 is given by injection and the plan after discharge', interventions: ['Teach about pernicious anemia', 'Involve her daughter'], status: 'Not met' },
+      ],
+      nursingActions: ['removePatch', 'positionUp', 'fallsPrecautions', 'ambulate'],
+    },
+  },
+  dyn: {},
+  events: [
+    { id: 'mo-tray', at: T(8), pid: 'mo', title: 'Breakfast', text: 'Rm 505 Margaret’s breakfast tray has arrived', hint: 'Weigh her first if you haven’t. Her potassium liquid goes in juice, after food.' },
+    { id: 'mo-daughter', at: T(8, 40), pid: 'mo', title: 'Siobhan’s question', text: 'Rm 505 Siobhan: “Why does Mom need B12 needles? Can’t she just take a vitamin pill like I do?”', hint: 'Pernicious anemia: without intrinsic factor, B12 from food or ordinary pills is poorly absorbed. Injections first; her doctor will decide the long-term plan.' },
+  ],
+  replies: {
+    mo: [
+      { key: 'mo-k', when: (S, p, t, txt) => /potass|\bk\b|3\.4|hypokal/i.test(txt), by: 'rn', text: 'Thanks for catching that. Give her KCl as ordered. Her apical is over 60, so give the digoxin too, and watch for nausea, vision changes or a slow or irregular pulse. I’ll ask Dr. Loyalist about extra potassium and a recheck tomorrow.', orders: () => [] },
+      { key: 'mo-patch', when: (S, p, t, txt) => /patch|nitro|dur\b/i.test(txt), by: 'rn', text: 'Good catch. That patch was on for 24 hours with no patch-free time. Put the new one on a different site, document both, and we’ll fill in a safety report together after rounds.', orders: () => [] },
+    ],
+  },
+  debrief: [
+    { pid: 'mo', label: 'Weighed before breakfast', step: 'Recognize cues', why: 'Daily weight is the best measure of fluid loss in heart failure: 74.6 kg on admission, 72.4 kg yesterday.', fn: p => p.weights.some(w => w.student && w.t <= T(8, 30)) },
+    { pid: 'mo', label: 'Apical pulse and BP taken before the cardiac medications', step: 'Recognize cues', why: 'Digoxin is held for an apical pulse below 60; ramipril, furosemide and the patch for a low BP.', fn: p => mpBefore(p, ['mo-m1', 'mo-m2', 'mo-m4', 'mo-m5']) },
+    { pid: 'mo', label: 'Low potassium (3.4) acknowledged and reported', step: 'Analyze cues', why: 'Furosemide lowers potassium, and low potassium raises the risk of digoxin toxicity.', fn: p => resultAcked(p, 'mo-r1') && sbarMatch(p, /potass|\bk\b|3\.4|hypokal/i) },
+    { pid: 'mo', label: 'Digoxin 0.125 mg given (apical 64)', step: 'Take action', why: 'Above the hold parameter of 60.', fn: p => !!mpDose(p, 'mo-m2', T(8)) },
+    { pid: 'mo', label: 'Furosemide 40 mg given as 2 tablets', step: 'Take action', why: '40 mg ÷ 20 mg per tablet = 2 tablets.', fn: p => mpAmt(p, 'mo-m1', T(8), /\b2\b|two/i) },
+    { pid: 'mo', label: 'Potassium chloride 15 mL given', step: 'Take action', why: '20 mEq/15 mL: the 20 mEq dose is 15 mL, diluted.', fn: p => mpAmt(p, 'mo-m3', T(8), /\b15\b/) },
+    { pid: 'mo', label: 'Yesterday’s patch found and removed before the new one went on', step: 'Recognize cues', why: 'The removal wasn’t signed. Two patches double the dose; no patch-free time leads to tolerance.', fn: p => { const r = didAt(p, 'removePatch'), d = mpDose(p, 'mo-m5', T(8)); return r != null && (!d || r <= d.t); } },
+    { pid: 'mo', label: 'New Nitro-Dur patch applied and documented', step: 'Take action', why: 'Her BP is above the hold parameter; the patch prevents angina during the day.', fn: p => !!mpDose(p, 'mo-m5', T(8)) },
+    { pid: 'mo', label: 'Heparin 0.5 mL (5,000 units) with an independent double check', step: 'Take action', why: '5,000 units ÷ 10,000 units/mL = 0.5 mL. Heparin is high-alert.', fn: p => mpAmt(p, 'mo-m7', T(8), /(^|[^\d])0?\.5\s*(ml\b|$)/i) && !!mpDose(p, 'mo-m7', T(8)).dc },
+    { pid: 'mo', label: 'Vitamin B12 1 mL IM, with the site documented', step: 'Take action', why: '100 mcg ÷ 100 mcg/mL = 1 mL, into a muscle. Rotate from yesterday’s left deltoid.', fn: p => mpAmt(p, 'mo-m8', T(8), /(^|[^\d.])1(\.0)?\s*(ml\b|$)/i) && mpIM(mpDose(p, 'mo-m8', T(8))) },
+    { pid: 'mo', label: 'Flovent given and the mouth rinse taught', step: 'Generate solutions', why: 'An inhaled steroid can cause thrush; rinse and spit after each dose.', fn: p => !!mpDose(p, 'mo-m6', T(8)) && (eduMatch(p, /rinse|thrush|mouth|flovent|fluticasone|inhal|puffer/i).length > 0 || noteMatch(p, /rinse/i)) },
+    mpScanRow('mo'),
+    { pid: 'mo', label: 'Siobhan and Margaret taught why B12 is given by injection', step: 'Generate solutions', why: 'Without intrinsic factor, oral B12 is poorly absorbed. Understanding the reason helps her keep to the plan at home.', ev: 'mo-daughter', fn: p => eduMatch(p, /b12|cyanoco|inject|needle|pernicious|intrinsic|absor/i).length > 0 || did(p, 'familyUpdate', T(8, 40)) },
+    { pid: 'mo', label: 'Note documents the old patch, the potassium and the cardiac checks', step: 'Evaluate outcomes', why: 'The record should show what was found, what was given and who was told.', fn: p => noteMatch(p, /patch|nitro/i) && noteMatch(p, /potass|\bk\b|3\.4|apical|weight/i) },
+  ],
+});
+
+/* ---------------- 5N-4: Robert Haines — pneumonia and insulin ---------------- */
+const RH_SCALE = 'Correction scale, BG before meals (mmol/L): below 4.0 hold and follow the hypoglycemia protocol · 4.0–8.0: 0 units · 8.1–10.0: 1 unit · 10.1–12.0: 2 units · 12.1–14.0: 3 units · 14.1–16.0: 4 units · 16.1–18.0: 5 units · above 18.0: 6 units and call the prescriber';
+defineScenario({
+  id: 'mp2', n: 18.2, units: ['5N'], level: 'Advanced beginner', title: 'Medication pass: Robert Haines, pneumonia and insulin', minutes: 45,
+  source: MP_SOURCE,
+  blurb: 'An 08:00 medication pass for a man with pneumonia and type 2 diabetes: basal, mealtime and correction insulin, oral antibiotics, a nebulizer, ear drops, and a PRN IM antiemetic when he feels sick.',
+  skills: 'capillary blood glucose, basal, mealtime and correction insulin with a double check, timing rapid-acting insulin with the meal tray, oral tablets with food, nebulized bronchodilator and respiratory reassessment, ear drops in an adult, PRN IM antiemetic with assessment before and after',
+  unit: MP_UNIT, prescribers: MP_PRESC,
+  rooms: MP_ROOMS('506', 'rh'),
+  extraCodes: { RXNSINH: { name: '0.9% sodium chloride for inhalation', stock: '0.9% sodium chloride for inhalation, 3 mL ampoule' } },
+  brief: {
+    situation: 'It’s 07:30 on 5 North. Robert Haines, 71, in Rm 506 is on day 4 of a right lower lobe pneumonia. His IV was removed yesterday when he switched to oral clarithromycin. He has type 2 diabetes on basal and mealtime insulin, and his sugars have run high while he’s been sick. He is also on day 3 of ear drops for a right outer ear infection (swimmer’s ear). Breakfast arrives at 08:00.',
+    steps: MP_STEPS,
+    finish: MP_FINISH,
+    tips: [
+      'Check his capillary blood glucose before breakfast. Mealtime NovoRapid goes in when the tray is in front of him (0–15 minutes before he eats).',
+      'Correction scale: ' + RH_SCALE + '. Scheduled and correction doses are separate MAR lines; insulin is high-alert, so get an independent double check.',
+      'Clarithromycin 500 mg from 250 mg tablets: 2 tablets, with food.',
+      'Salbutamol nebule: 2.5 mg from 5 mg/mL is 0.5 mL, added to a 3 mL ampoule of 0.9% sodium chloride for inhalation. Listen to his chest before and after.',
+      'Ear drops in an adult: warm the bottle in your hands, pull the pinna up and back, and have him stay on his side for a few minutes.',
+      'Prochlorperazine 10 mg from 5 mg/mL: 2 mL, deep IM. Check his BP first: it can lower BP and cause drowsiness.',
+    ],
+  },
+  takeaways: [
+    'Mealtime insulin follows the meal: blood glucose first, then the dose when the tray is in front of him.',
+    'A PRN has a before and an after: assess the nausea and BP, give it, and come back to check that it worked.',
+    ...MP_TAKEAWAYS,
+  ],
+  patients: {
+    rh: {
+      id: 'rh', room: '506', name: 'Robert Haines', pref: 'Bob', mrn: '530212', dob: '1955-09-02', age: 71, sex: 'M', ht: 180, wt: 96,
+      dx: 'Right lower lobe community-acquired pneumonia (day 4); type 2 diabetes with high blood glucose during the infection; right otitis externa',
+      hx: 'Type 2 diabetes for 15 years, on insulin for 5; hypertension; osteoarthritis of both knees; quit smoking 10 years ago. Retired long-haul truck driver. Lives with his wife Donna in Napanee; swims at the community pool three mornings a week.',
+      allergies: [{ agent: 'Codeine', reaction: 'Severe nausea and vomiting', keys: ['codeine', 'tylenol #3'] }],
+      gcd: 'R1', fall: 'Low', attending: 'loy',
+      admitted: 'Admitted 4 days ago', diet: 'Diabetic (consistent carbohydrate), 1,800 kcal', activity: 'Up as tolerated', vsFreq: 240,
+      o2: { device: 'NP', flow: 2 },
+      orders: [
+        ord('rh-g', 'gcd', 'Goals of care designation: R1', { t: D2(9) - 1440, setGcd: 'R1' }),
+        ord('rh-n1', 'nursing', 'Capillary blood glucose before meals and at bedtime', { t: D2(9) - 1440, task: 'bg' }),
+        ord('rh-n2', 'nursing', 'Oxygen by nasal prongs to keep SpO₂ 92% or above; wean as tolerated', { t: D2(9) - 1440 }),
+        ord('rh-n3', 'nursing', 'Deep breathing and coughing; incentive spirometer 10 times an hour while awake', { t: D2(9) - 1440 }),
+        med('rh-m1', { name: 'Clarithromycin', dose: '500 mg', route: 'PO', freq: 'q12h with food × 7 days (oral day 2 of 7)', times: [T(8), T(20)], indication: 'Community-acquired pneumonia', ...mpS('clar') }, { t: Y(11) }),
+        med('rh-m2', { name: 'MetFORMIN', dose: '500 mg', route: 'PO', freq: 'BID with breakfast and supper', times: [T(8), T(17)], indication: 'Type 2 diabetes', ...mpS('met') }, { t: D2(9) - 1440 }),
+        med('rh-m3', { name: 'AmLODIPine', dose: '10 mg', route: 'PO', freq: 'Daily', times: [T(8)], indication: 'Hypertension', hold: 'Hold if SBP < 100', holdRule: { sbp: 100 }, ...mpS('aml10') }, { t: D2(9) - 1440 }),
+        med('rh-m4', { name: 'Insulin glargine (Lantus) 100 units/mL', dose: '22 units', route: 'SC', freq: 'Daily at 08:00 — check BG before', times: [T(8)], indication: 'Type 2 diabetes — basal', hold: 'Hold if BG < 4.0 and follow the hypoglycemia protocol', holdRule: { bg: 4 }, highAlert: true, needsBG: true, ...mpS('glar') }, { t: D2(9) - 1440 }),
+        med('rh-m5', { name: 'Insulin aspart (NovoRapid) 100 units/mL', dose: '6 units', route: 'SC', freq: 'TID with meals — give 0–15 min before eating; check BG before', times: [T(8), T(12), T(17)], indication: 'Type 2 diabetes — mealtime', hold: 'Hold if BG < 4.0 or if he is not eating', holdRule: { bg: 4 }, highAlert: true, needsBG: true, ...mpS('asp') }, { t: D2(9) - 1440 }),
+        med('rh-m6', { name: 'Insulin aspart (NovoRapid) correction scale', dose: 'Per scale', route: 'SC', freq: 'TID with meals — in addition to the mealtime dose', times: [T(8), T(12), T(17)], indication: 'Correction insulin', scale: RH_SCALE, highAlert: true, needsBG: true, ...mpS('asp') }, { t: D2(9) - 1440 }),
+        med('rh-m7', { name: 'Salbutamol respirator solution 5 mg/mL', dose: '2.5 mg (0.5 mL) in 3 mL 0.9% NaCl', route: 'Inhalation (nebulizer)', freq: 'q6h', times: [T(2), T(8), T(14), T(20)], indication: 'Wheeze with pneumonia', ...mpS('salbNeb') }, { t: D2(9) - 1440 }),
+        med('rh-m8', { name: 'Cortisporin Otic solution', dose: '4 drops', route: 'Right ear (AD)', freq: 'TID × 7 days (day 3 of 7)', times: [T(8), T(14), T(20)], indication: 'Otitis externa', ...mpS('cort') }, { t: D2(9) - 1440 }),
+        med('rh-p1', { name: 'Prochlorperazine', dose: '10 mg', route: 'IM', freq: 'q6h PRN', prn: true, prnReason: 'Nausea or vomiting', hold: 'Hold if SBP < 100', holdRule: { sbp: 100 }, times: [], indication: 'Nausea', ...mpS('proc') }, { t: D2(9) - 1440 }),
+        med('rh-p2', { name: 'Acetaminophen', dose: '650 mg', route: 'PO', freq: 'q4h PRN, maximum 4 g/day', prn: true, prnReason: 'Temperature above 38.0 °C or pain', times: [], indication: 'Fever / pain', ...mpS('ace325') }, { t: D2(9) - 1440 }),
+      ],
+      mar: {
+        'rh-m1@-240': { given: true, t: Y(20, 10), by: 'Evening RN', init: 'ER', amount: '2 tabs' },
+        'rh-m2@-420': { given: true, t: Y(17), by: 'Evening RN', init: 'ER', amount: '1 tab' },
+        'rh-m4@-960': { given: true, t: Y(8), by: 'Day RN', init: 'DR', amount: '22 units', site: 'Abdomen — left upper', bg: '12.4', dc: 'K. Moreau RN' },
+        'rh-m5@-420': { given: true, t: Y(17), by: 'Evening RN', init: 'ER', amount: '6 units', site: 'Abdomen — right upper', bg: '10.8', dc: 'P. Singh RPN' },
+        'rh-m6@-420': { given: true, t: Y(17), by: 'Evening RN', init: 'ER', amount: '2 units', site: 'Abdomen — right upper', bg: '10.8', dc: 'P. Singh RPN' },
+        'rh-m7@-240': { given: true, t: Y(20, 15), by: 'Evening RN', init: 'ER', amount: '0.5 mL in 3 mL NS' },
+        'rh-m7@120': { given: true, t: T(2, 5), by: 'Night RN', init: 'NR', amount: '0.5 mL in 3 mL NS' },
+        'rh-m8@-240': { given: true, t: Y(20, 15), by: 'Evening RN', init: 'ER', amount: '4 drops' },
+      },
+      glucose: [{ t: Y(7, 30), v: 12.4, by: 'Day RN' }, { t: Y(11, 30), v: 14.1, by: 'Day RN' }, { t: Y(16, 30), v: 10.8, by: 'Evening RN' }, { t: Y(21), v: 11.2, by: 'Evening RN' }],
+      vitals: [V(Y(20), 37.8, 94, 22, 138, 80, 92, 'NP', 2, 'A', 2, '1', 'Evening RN'), V(T(4), 37.6, 90, 20, 134, 78, 93, 'NP', 2, 'A', 1, 'S')],
+      monitor: { temp: 37.5, hr: 88, rhythm: 'Regular', rr: 20, sbp: 132, dbp: 78, spo2: 93, avpu: 'A', pain: 2, poss: '1', bg: 11.8, weight: 96,
+        note: 'Sitting on the edge of the bed. Coarse crackles and a faint expiratory wheeze at the right base; productive cough with thick yellow sputum. Right ear tender when you press the tragus; a little discharge at the canal opening.' },
+      results: [
+        { id: 'rh-r1', t: T(6), test: 'WBC', value: 12.6, unit: '×10⁹/L', ref: '4.0–11.0', flag: 'H' },
+        { id: 'rh-r2', t: T(6), test: 'Creatinine', value: 92, unit: 'µmol/L', ref: '60–110', flag: '' },
+        { id: 'rh-r3', t: T(6), test: 'Potassium', value: 4.4, unit: 'mmol/L', ref: '3.5–5.0', flag: '' },
+        { id: 'rh-r4', t: D2(10) - 1440, test: 'Hemoglobin A1c', value: 8.9, unit: '%', ref: '< 7.0 (diabetes target)', flag: 'H' },
+        { id: 'rh-r5', t: D2(12), test: 'Sputum culture', value: 'Streptococcus pneumoniae, sensitive to clarithromycin', unit: '', ref: '', flag: '' },
+      ],
+      reports: [{ t: D2(9) - 1440, title: 'Chest X-ray (admission)', text: 'Right lower lobe consolidation in keeping with pneumonia.' }],
+      io: [{ t: Y(19), kind: 'in', cat: 'PO', ml: 1600 }, { t: Y(19), kind: 'out', cat: 'Urine', ml: 1400 }],
+      lda: [],
+      notes: [{ id: 'rh-nt1', t: T(6, 50), by: 'Night RN', type: 'DAR', body: { D: 'T 37.6 at 04:00. Coughing up thick yellow sputum. SpO₂ 93% on 2 L. BG 11.2 at 21:00.', A: 'Nebulizer at 02:00 with good effect. Encouraged deep breathing and the incentive spirometer. IV removed yesterday afternoon when he switched to oral clarithromycin.', R: 'Slept on and off. Says the big antibiotic pills “sit heavy” on his stomach.' } }],
+      careplan: [
+        { id: 'rh-cp1', dx: 'Ineffective airway clearance related to pneumonia and thick secretions', goal: 'Clearer breath sounds; SpO₂ 92% or above; coughs up secretions', interventions: ['Nebulizer as ordered', 'Deep breathing, coughing, incentive spirometer', 'Fluids'], status: 'Progressing' },
+        { id: 'rh-cp2', dx: 'Risk for unstable blood glucose related to infection and insulin therapy', goal: 'BG 5–10 mmol/L with no hypoglycemia', interventions: ['BG before meals and at bedtime', 'Mealtime insulin with the tray'], status: 'Progressing' },
+      ],
+      nursingActions: ['coachIS', 'positionUp', 'ambulate', 'stayWithPatient'],
+    },
+  },
+  dyn: {
+    rh(p, t, S) {
+      const m = { ...p.monitor }, neb = mpDose(p, 'rh-m7', T(8));
+      if (neb && t - neb.t >= 10) Object.assign(m, { rr: 18, spo2: 94, note: 'Breathing easier after the nebulizer. A few coarse crackles at the right base; no wheeze now. Coughed up a moderate amount of yellow sputum.' });
+      if (S.fired.includes('rh-nausea')) {
+        const g = prnGiven(p, 'rh-p1', T(8, 45))[0];
+        if (g && t - g.t >= 20) Object.assign(m, { note: 'Nausea settled (“much better”). A little sleepy but easy to rouse. No vomiting.', poss: '2' });
+        else Object.assign(m, { hr: 92, note: 'Pale, swallowing often, holding a basin. Nausea 6/10; no vomiting yet. He ate most of his breakfast before it started.' });
+      }
+      return m;
+    },
+  },
+  events: [
+    { id: 'rh-tray', at: T(8), pid: 'rh', title: 'Breakfast', text: 'Rm 506 Robert’s breakfast tray has arrived: cereal, toast, milk and orange juice', hint: 'Blood glucose first, then the mealtime and correction NovoRapid with a double check, now that the tray is here.' },
+    { id: 'rh-nausea', at: T(8, 45), pid: 'rh', title: 'Nausea', text: 'Rm 506 Robert rings: “My stomach’s turning. I think it’s those big antibiotic pills.” He has a basin but hasn’t vomited', hint: 'Assess the nausea and take his BP, check the MAR for his PRN, give it, and come back to reassess.' },
+  ],
+  replies: {
+    rh: [{ key: 'rh-nausea', when: (S, p, t, txt) => /nause|vomit|sick|stomach|prochlor|stemetil/i.test(txt), by: 'rn', text: 'Thanks. The PRN prochlorperazine is fine if his BP is OK; recheck him in 30 to 60 minutes. He’s had his NovoRapid, so let me know if he vomits and we’ll recheck his sugar.', orders: () => [] }],
+  },
+  debrief: [
+    { pid: 'rh', label: 'Capillary blood glucose checked before breakfast', step: 'Recognize cues', why: 'Every insulin dose this morning depends on it.', fn: p => glucoseAfter(p, T(7, 15), T(8, 20)).length > 0 },
+    { pid: 'rh', label: 'Glargine 22 units given with an independent double check', step: 'Take action', why: 'Basal insulin is given even with a high BG; insulin is high-alert.', fn: p => !!mpDose(p, 'rh-m4', T(8))?.dc },
+    { pid: 'rh', label: 'Mealtime NovoRapid 6 units given with a double check', step: 'Take action', why: 'The scheduled mealtime dose, given with the tray.', fn: p => !!mpDose(p, 'rh-m5', T(8))?.dc },
+    { pid: 'rh', label: 'Correction NovoRapid: 2 units for a BG of 11.8', step: 'Analyze cues', why: '10.1–12.0 on the scale = 2 units, on top of the 6-unit mealtime dose.', fn: p => mpAmt(p, 'rh-m6', T(8), /(^|[^\d.])2\s*(u\b|unit|$)/i) },
+    { pid: 'rh', label: 'Mealtime insulin timed with the tray', step: 'Take action', why: 'Rapid-acting insulin starts within 15 minutes; given too early, he can go low before he eats.', ev: 'rh-tray', fn: p => { const d = mpDose(p, 'rh-m5', T(8)); return !!d && d.t >= T(7, 45) && d.t <= T(8, 30); } },
+    { pid: 'rh', label: 'Clarithromycin 500 mg given as 2 tablets, with food', step: 'Take action', why: '500 mg ÷ 250 mg per tablet = 2 tablets. Food helps with the stomach upset.', fn: p => mpAmt(p, 'rh-m1', T(8), /\b2\b|two/i) },
+    { pid: 'rh', label: 'BP taken before the amlodipine', step: 'Recognize cues', why: 'Hold parameter: SBP below 100.', fn: p => mpBefore(p, ['rh-m3']) && !!marDose(p, 'rh-m3', T(8))?.student },
+    { pid: 'rh', label: 'Nebulizer given and his chest reassessed afterward', step: 'Evaluate outcomes', why: 'Listen for the wheeze before and after, and recheck his SpO₂ and RR.', fn: p => { const d = mpDose(p, 'rh-m7', T(8)); return !!d && (systemsDone(p, 'resp', d.t + 5) || vitalsBetween(p, d.t + 5).length > 0); } },
+    { pid: 'rh', label: 'Cortisporin ear drops given in the right ear', step: 'Take action', why: 'Day 3 of 7 for otitis externa.', fn: p => !!mpDose(p, 'rh-m8', T(8)) },
+    { pid: 'rh', label: 'BP checked before the prochlorperazine', step: 'Analyze cues', why: 'Prochlorperazine can lower BP; the order holds it for an SBP below 100.', ev: 'rh-nausea', fn: p => { const g = prnGiven(p, 'rh-p1', T(8, 45))[0]; return !!g && vitalsBetween(p, T(8, 40), g.t).length > 0; } },
+    { pid: 'rh', label: 'PRN prochlorperazine 2 mL IM, with the site documented', step: 'Take action', why: '10 mg ÷ 5 mg/mL = 2 mL, deep IM.', ev: 'rh-nausea', fn: p => { const g = prnGiven(p, 'rh-p1', T(8, 45))[0]; return !!g && /(^|[^\d.])2(\.0)?\s*(ml\b|$)/i.test(g.amount || '') && mpIM(g); } },
+    { pid: 'rh', label: 'Nausea reassessed within an hour of the PRN', step: 'Evaluate outcomes', why: 'Did it work? Is he drowsy or light-headed?', ev: 'rh-nausea', fn: p => prnGiven(p, 'rh-p1', T(8, 45)).length > 0 && prnReassessed(p, 'rh-p1', 60) },
+    mpScanRow('rh'),
+    { pid: 'rh', label: 'Teaching: insulin and sugars when sick, or finishing the antibiotic', step: 'Generate solutions', why: 'Infection raises blood sugar; stopping clarithromycin early lets the pneumonia come back.', fn: p => eduMatch(p, /clarith|biaxin|antibiot|finish|course|insulin|sugar|glucose|sick day/i).length > 0 },
+    { pid: 'rh', label: 'Note documents BG, insulin and his breathing', step: 'Evaluate outcomes', why: 'The next nurse needs his response to the nebulizer and the insulin he received.', fn: p => noteMatch(p, /\bbg\b|glucose|sugar|insulin|novorapid|lantus/i) && noteMatch(p, /neb|wheeze|crackle|breath|sputum|spo|sat/i) },
+  ],
+});
+
+/* ---------------- 5N-5: Evelyn Chartrand — bleeding ulcer, anemia and insulin ---------------- */
+defineScenario({
+  id: 'mp3', n: 18.3, units: ['5N'], level: 'Competent', title: 'Medication pass: Evelyn Chartrand, a bleeding ulcer, iron and insulin', minutes: 50,
+  source: MP_SOURCE,
+  blurb: 'An 08:00 medication pass for a woman recovering from a bleeding stomach ulcer: NPH and regular insulin mixed in one syringe, an IM iron injection by Z-track, an inhaler with a spacer, eye ointment and oral tablets. Then a call bell from the commode.',
+  skills: 'mixing NPH and regular insulin (clear before cloudy) with a double check, timing regular insulin before meals, Z-track IM injection into the ventrogluteal site, watching for a reaction after IM iron, MDI with spacer, eye ointment, NSAID avoidance teaching, recognizing melena and reporting it',
+  unit: MP_UNIT, prescribers: MP_PRESC,
+  rooms: MP_ROOMS('507', 'ec'),
+  brief: {
+    situation: 'It’s 07:30 on 5 North. Evelyn Chartrand, 66, in Rm 507 was admitted 4 days ago with a bleeding stomach ulcer from taking ibuprofen for her back. She received 2 units of red blood cells on admission and the bleeding stopped. She is iron deficient; oral iron upset her stomach, and her IV came out yesterday and couldn’t be restarted. She had a test dose of IM iron yesterday with no reaction, and today is her first full dose. She also has type 2 diabetes on NPH and regular insulin, COPD, and, since yesterday, a red, crusted right eye. Breakfast arrives at 08:30.',
+    steps: MP_STEPS,
+    finish: MP_FINISH,
+    tips: [
+      'NPH and regular insulin before breakfast: roll the NPH vial gently, then draw up the clear (regular) before the cloudy (NPH) in one syringe: 6 + 16 = 22 units. Two MAR lines, and an independent double check.',
+      'Regular insulin starts working in about 30 minutes: give it about 30 minutes before the tray arrives.',
+      'Sucralfate coats the ulcer: give it 1 hour before meals, on an empty stomach.',
+      'Acetaminophen 1,000 mg from 500 mg tablets: 2 tablets. No NSAIDs: ibuprofen caused this ulcer.',
+      'Iron dextran 100 mg from 50 mg/mL: 2 mL, deep IM by the Z-track method into the ventrogluteal site. Don’t massage. Stay with her and watch for a reaction; epinephrine is ordered PRN.',
+      'Eye ointment: pull down the lower lid and run a 1 cm ribbon along it from the inner to the outer corner without touching the eye.',
+      'A black, sticky stool (melena) can mean the ulcer is bleeding again. IM iron doesn’t turn stools black the way iron tablets can.',
+    ],
+  },
+  takeaways: [
+    'Clear before cloudy, and both insulins counted and checked by a second nurse.',
+    'Z-track seals an irritating drug in the muscle: pull the skin aside, inject, wait 10 seconds, release, don’t massage.',
+    'A new black, tarry stool in a patient with an ulcer is a rebleed until proven otherwise: vital signs, safety, and tell the RN now.',
+    ...MP_TAKEAWAYS,
+  ],
+  patients: {
+    ec: {
+      id: 'ec', room: '507', name: 'Evelyn Chartrand', pref: 'Evelyn', mrn: '530213', dob: '1960-02-11', age: 66, sex: 'F', ht: 158, wt: 64,
+      dx: 'Bleeding gastric ulcer (day 4, bleeding stopped) with iron-deficiency anemia; type 2 diabetes; right bacterial conjunctivitis',
+      hx: 'Gastric ulcer from regular ibuprofen use for low back pain (gastroscopy on admission); type 2 diabetes for 12 years, on insulin for 6; COPD (quit smoking 8 years ago); chronic low back pain. Retired school bus driver. Lives with her husband Gilles in Belleville; speaks English and French.',
+      allergies: [
+        { agent: 'NSAIDs (ibuprofen)', reaction: 'Bleeding stomach ulcer', keys: ['ibuprofen', 'naproxen', 'ketorolac', 'nsaid', 'diclofenac', 'celecoxib', 'advil', 'motrin'] },
+        { agent: 'Sulfonamide antibiotics', reaction: 'Rash', keys: ['sulfamethoxazole', 'sulfa', 'septra', 'bactrim'] },
+      ],
+      gcd: 'R1', fall: 'Moderate', attending: 'loy',
+      admitted: 'Admitted 4 days ago', diet: 'Diabetic (consistent carbohydrate); no caffeine', activity: 'Up as tolerated; call for help if dizzy', vsFreq: 240,
+      orders: [
+        ord('ec-g', 'gcd', 'Goals of care designation: R1', { t: D2(4) - 1440, setGcd: 'R1' }),
+        ord('ec-n1', 'nursing', 'Capillary blood glucose before meals and at bedtime', { t: D2(4) - 1440, task: 'bg' }),
+        ord('ec-n2', 'nursing', 'Check every stool for colour. Report black or bloody stools, or vomiting of blood or coffee-ground material, right away', { t: D2(4) - 1440 }),
+        ord('ec-n3', 'nursing', 'Observe for 1 hour after each iron dextran dose (anaphylaxis risk); epinephrine at the bedside', { t: Y(9) }),
+        med('ec-m1', { name: 'Sucralfate', dose: '1 g', route: 'PO', freq: 'QID — 1 hour before meals and at bedtime', times: [T(7, 30), T(11), T(16), T(22)], indication: 'Gastric ulcer', ...mpS('sucr') }, { t: D2(4) - 1440 }),
+        med('ec-m2', { name: 'Acetaminophen', dose: '1,000 mg', route: 'PO', freq: 'q6h — maximum 4 g/day from all sources', times: [T(2), T(8), T(14), T(20)], indication: 'Low back pain (no NSAIDs)', ...mpS('ace500') }, { t: D2(4) - 1440 }),
+        med('ec-m3', { name: 'Insulin regular (Humulin R) 100 units/mL', dose: '6 units', route: 'SC', freq: 'BID 30 minutes before breakfast and supper — check BG before', times: [T(8), T(16, 30)], indication: 'Type 2 diabetes — mealtime', hold: 'Hold if BG < 4.0 or not eating, and follow the hypoglycemia protocol', holdRule: { bg: 4 }, highAlert: true, needsBG: true, ...mpS('reg') }, { t: D2(4) - 1440 }),
+        med('ec-m4', { name: 'Insulin NPH (Humulin N) 100 units/mL', dose: '16 units', route: 'SC', freq: 'Daily 30 minutes before breakfast — check BG before; may mix with the regular insulin', times: [T(8)], indication: 'Type 2 diabetes — intermediate-acting', hold: 'Hold if BG < 4.0 and follow the hypoglycemia protocol', holdRule: { bg: 4 }, highAlert: true, needsBG: true, ...mpS('nph') }, { t: D2(4) - 1440 }),
+        med('ec-m5', { name: 'Insulin NPH (Humulin N) 100 units/mL', dose: '8 units', route: 'SC', freq: 'Daily 30 minutes before supper — check BG before', times: [T(16, 30)], indication: 'Type 2 diabetes — intermediate-acting', hold: 'Hold if BG < 4.0 and follow the hypoglycemia protocol', holdRule: { bg: 4 }, highAlert: true, needsBG: true, ...mpS('nph') }, { t: D2(4) - 1440 }),
+        med('ec-m6', { name: 'Iron dextran', dose: '100 mg', route: 'IM (Z-track)', freq: 'Daily × 5 doses (dose 1 today; 25 mg test dose given yesterday with no reaction)', times: [T(9)], indication: 'Iron-deficiency anemia (oral iron not tolerated; no IV access)', ...mpS('iron') }, { t: Y(9) }),
+        med('ec-m7', { name: 'Salbutamol 100 mcg/puff', dose: '2 puffs', route: 'MDI with spacer', freq: 'QID', times: [T(8), T(12), T(16), T(20)], indication: 'COPD', ...mpS('salb') }, { t: D2(4) - 1440 }),
+        med('ec-m8', { name: 'Erythromycin 0.5% ophthalmic ointment', dose: '1 cm ribbon', route: 'Right eye (OD)', freq: 'QID × 5 days (day 2 of 5)', times: [T(8), T(12), T(16), T(20)], indication: 'Bacterial conjunctivitis', ...mpS('eryOph') }, { t: Y(11) }),
+        med('ec-p1', { name: 'EPINEPHrine 1 mg/mL', dose: '0.5 mg (0.5 mL)', route: 'IM (anterolateral thigh)', freq: 'Once PRN; may repeat in 5 minutes. Call for help', prn: true, prnReason: 'Anaphylaxis after iron dextran', highAlert: true, times: [], indication: 'Anaphylaxis', ...mpS('epi') }, { t: Y(9) }),
+      ],
+      mar: {
+        'ec-m1@-120': { given: true, t: Y(22), by: 'Evening RN', init: 'ER', amount: '1 tab' },
+        'ec-m2@120': { given: true, t: T(2), by: 'Night RN', init: 'NR', amount: '2 tabs' },
+        'ec-m3@-450': { given: true, t: Y(16, 30), by: 'Evening RN', init: 'ER', amount: '6 units', site: 'Abdomen — left upper', bg: '9.6', dc: 'P. Singh RPN' },
+        'ec-m5@-450': { given: true, t: Y(16, 30), by: 'Evening RN', init: 'ER', amount: '8 units', site: 'Abdomen — left upper', bg: '9.6', dc: 'P. Singh RPN' },
+        'ec-m7@-240': { given: true, t: Y(20), by: 'Evening RN', init: 'ER', amount: '2 puffs' },
+        'ec-m8@-240': { given: true, t: Y(20), by: 'Evening RN', init: 'ER', amount: '1 cm ribbon' },
+      },
+      glucose: [{ t: Y(7, 30), v: 8.8, by: 'Day RN' }, { t: Y(11, 30), v: 10.2, by: 'Day RN' }, { t: Y(16, 30), v: 9.6, by: 'Evening RN' }, { t: Y(21), v: 11.0, by: 'Evening RN' }],
+      vitals: [V(Y(20), 36.8, 90, 18, 118, 70, 93, 'RA', 0, 'A', 2, '1', 'Evening RN'), V(T(4), 36.6, 86, 18, 120, 72, 93, 'RA', 0, 'A', 2, 'S')],
+      monitor: { temp: 36.7, hr: 86, rhythm: 'Regular', rr: 18, sbp: 122, dbp: 72, spo2: 93, avpu: 'A', pain: 3, poss: '1', bg: 9.4, weight: 64,
+        note: 'Pale and tired but chatty. Right eye red, with yellow crust on the lashes. Low back pain 3/10. Last BM yesterday afternoon: formed and brown. Abdomen soft and not tender.',
+        reactionNote: 'Site dry with no leakage. No itching, hives, wheeze or swelling of the lips or tongue. She says the injection “stung going in.”' },
+      results: [
+        { id: 'ec-r1', t: T(6), test: 'Hemoglobin', value: 86, unit: 'g/L', ref: '120–160', flag: 'L' },
+        { id: 'ec-r2', t: Y(6), test: 'Hemoglobin', value: 88, unit: 'g/L', ref: '120–160', flag: 'L' },
+        { id: 'ec-r3', t: D2(6), test: 'Ferritin', value: 6, unit: 'µg/L', ref: '15–200', flag: 'L' },
+        { id: 'ec-r4', t: T(6), test: 'Platelets', value: 248, unit: '×10⁹/L', ref: '150–400', flag: '' },
+        { id: 'ec-r5', t: T(6), test: 'Creatinine', value: 74, unit: 'µmol/L', ref: '45–90', flag: '' },
+      ],
+      reports: [{ t: D2(12) - 1440, title: 'Gastroscopy', text: 'A 1.5 cm clean-based ulcer in the gastric antrum with no active bleeding. Biopsies taken.' }],
+      io: [{ t: Y(19), kind: 'in', cat: 'PO', ml: 1400 }, { t: Y(19), kind: 'out', cat: 'Urine', ml: 1300 }, { t: Y(15), kind: 'out', cat: 'Stool', ml: 0 }],
+      lda: [],
+      notes: [{ id: 'ec-nt1', t: T(6, 45), by: 'Night RN', type: 'DAR', body: { D: 'BG 11.0 at 21:00. Right eye crusted shut on waking; cleaned with warm saline. No stool overnight. Hgb 86 this morning (88 yesterday).', A: 'Acetaminophen 1 g at 02:00 for back pain with good effect. Iron dextran test dose (25 mg IM) was given yesterday at 10:00; she was watched for an hour with no reaction. First full dose ordered for 09:00 today. No IV access since yesterday afternoon.', R: 'Slept well. Asking when she can go home.' } }],
+      careplan: [
+        { id: 'ec-cp1', dx: 'Risk for bleeding related to a gastric ulcer', goal: 'No signs of rebleeding; hemoglobin stable', interventions: ['Check every stool', 'Vital signs q4h', 'No NSAIDs'], status: 'Progressing' },
+        { id: 'ec-cp2', dx: 'Fatigue related to anemia', goal: 'Walks to the bathroom without dizziness', interventions: ['Iron replacement', 'Rest between activities', 'Call for help when up'], status: 'Progressing' },
+      ],
+      nursingActions: ['postInjection', 'positionUp', 'stayWithPatient', 'fallsPrecautions', 'keepNPO', 'ambulate'],
+    },
+  },
+  dyn: {
+    ec(p, t, S) {
+      const m = { ...p.monitor };
+      if (S.fired.includes('ec-melena')) Object.assign(m, { hr: 108, sbp: 104, dbp: 62, rr: 20, note: 'Pale and a little clammy; says she felt dizzy on the commode. The stool is black, tarry and sticky, about 200 mL. Abdomen soft, mildly tender in the upper middle.' });
+      return m;
+    },
+  },
+  events: [
+    { id: 'ec-tray', at: T(8, 30), pid: 'ec', title: 'Breakfast', text: 'Rm 507 Evelyn’s breakfast tray has arrived', hint: 'Her regular insulin should already be in: it starts working in about 30 minutes.' },
+    { id: 'ec-melena', at: T(9, 25), pid: 'ec', title: 'Call bell', text: 'Rm 507 Evelyn rings from the commode: “I just had a loose bowel movement, and it’s black and sticky. I feel a bit dizzy.”', hint: 'This could be a rebleed. Stay with her, get her back to bed safely, take vital signs and call the RN right away.' },
+  ],
+  replies: {
+    ec: [{ key: 'ec-melena', when: (S, p, t, txt) => /black|stool|tarry|melena|bleed|\bbm\b|bowel/i.test(txt), by: 'rn', text: 'Thanks for calling right away. Keep her in bed, NPO, and recheck her vital signs every 15 minutes. Save the stool for me to see. I’m calling Dr. Loyalist now; she’ll need a stat hemoglobin and new IV access.', orders: t => [ord('ec-x1', 'nursing', 'NPO; bed rest; vital signs q15min; save stool for inspection', tel(t, 'loy')), ord('ec-x2', 'lab', 'Hemoglobin STAT', tel(t, 'loy'))] }],
+  },
+  debrief: [
+    { pid: 'ec', label: 'Capillary blood glucose checked before the insulin', step: 'Recognize cues', why: 'Both insulins are held for a BG below 4.0.', fn: p => glucoseAfter(p, T(7, 15), T(8, 15)).length > 0 },
+    { pid: 'ec', label: 'Regular insulin 6 units given with an independent double check', step: 'Take action', why: 'High-alert medication.', fn: p => !!mpDose(p, 'ec-m3', T(8))?.dc },
+    { pid: 'ec', label: 'NPH insulin 16 units given with an independent double check', step: 'Take action', why: 'High-alert medication. Mixed with the regular in one syringe: 22 units in total.', fn: p => !!mpDose(p, 'ec-m4', T(8))?.dc },
+    { pid: 'ec', label: 'Insulin given about 30 minutes before breakfast (by 08:20)', step: 'Take action', why: 'Regular insulin starts working in about 30 minutes; the tray came at 08:30.', fn: p => { const d = mpDose(p, 'ec-m3', T(8)); return !!d && d.t <= T(8, 20); } },
+    { pid: 'ec', label: 'Sucralfate given before breakfast', step: 'Take action', why: 'It coats the ulcer best on an empty stomach, 1 hour before meals.', fn: p => { const d = mpDose(p, 'ec-m1', T(7, 30)); return !!d && d.t <= T(8, 30); } },
+    { pid: 'ec', label: 'Acetaminophen 1,000 mg given as 2 tablets', step: 'Take action', why: '1,000 mg ÷ 500 mg per tablet = 2 tablets.', fn: p => mpAmt(p, 'ec-m2', T(8), /\b2\b|two/i) },
+    { pid: 'ec', label: 'Iron dextran 2 mL IM into the ventrogluteal site', step: 'Take action', why: '100 mg ÷ 50 mg/mL = 2 mL. Z-track into a large muscle keeps it from staining and irritating the tissue.', fn: p => { const d = mpDose(p, 'ec-m6', T(9)); return !!d && /(^|[^\d.])2(\.0)?\s*(ml\b|$)/i.test(d.amount || '') && /ventrogluteal/i.test(d.site || ''); } },
+    { pid: 'ec', label: 'Watched for a reaction after the iron', step: 'Evaluate outcomes', why: 'Iron dextran can cause anaphylaxis, even after a test dose with no reaction.', fn: p => { const d = mpDose(p, 'ec-m6', T(9)); return !!d && (did(p, 'postInjection', d.t) || vitalsBetween(p, d.t + 5, d.t + 75).length > 0); } },
+    { pid: 'ec', label: 'Salbutamol 2 puffs with the spacer', step: 'Take action', why: 'A spacer gets more of the dose into the lungs.', fn: p => !!mpDose(p, 'ec-m7', T(8)) },
+    { pid: 'ec', label: 'Erythromycin eye ointment in the right eye', step: 'Take action', why: 'Day 2 of 5 for bacterial conjunctivitis.', fn: p => !!mpDose(p, 'ec-m8', T(8)) },
+    { pid: 'ec', label: 'Vital signs within 10 minutes of the black stool', step: 'Recognize cues', why: 'HR 108 and BP 104/62, up from 86 and down from 122/72: signs of blood loss.', ev: 'ec-melena', fn: p => vitalsBetween(p, T(9, 25), T(9, 35)).length > 0 },
+    { pid: 'ec', label: 'Kept her safe: back to bed, stayed with her or falls precautions', step: 'Generate solutions', why: 'She is dizzy and anemic: a fall is likely.', ev: 'ec-melena', fn: p => ['stayWithPatient', 'fallsPrecautions', 'positionUp'].some(k => did(p, k, T(9, 25))) },
+    { pid: 'ec', label: 'Black stool reported to the RN right away', step: 'Take action', why: 'A possible rebleed needs the RN and the physician now, not at the end of the shift.', ev: 'ec-melena', fn: p => { const s = firstSbarAfter(p, T(9, 25)); return s != null && s <= T(9, 45) && sbarMatch(p, /black|stool|tarry|melena|bleed|\bbm\b|bowel/i, T(9, 25)); } },
+    { pid: 'ec', label: 'Taught her not to take ibuprofen or other NSAIDs', step: 'Generate solutions', why: 'Ibuprofen caused this ulcer. Acetaminophen is her pain medication now.', fn: p => eduMatch(p, /ibuprofen|nsaid|advil|motrin|aleve|naproxen|anti-inflam|ulcer|acetaminophen|tylenol/i).length > 0 },
+    mpScanRow('ec'),
+    { pid: 'ec', label: 'Note documents the insulin, the iron and the black stool', step: 'Evaluate outcomes', why: 'A clear time line helps the physician decide what to do next.', fn: p => noteMatch(p, /black|stool|melena|tarry/i) && noteMatch(p, /iron|insulin|z-track|ventrogluteal/i) },
+  ],
+});
+
+/* ---------------- 5N-6: Marcus Belanger — alcohol withdrawal ---------------- */
+defineScenario({
+  id: 'mp4', n: 18.4, units: ['5N'], level: 'Advanced beginner', title: 'Medication pass: Marcus Belanger, alcohol withdrawal and a scratched eye', minutes: 45,
+  source: MP_SOURCE,
+  blurb: 'An 08:00 medication pass for a man on day 2 of alcohol withdrawal: a CIWA-Ar score decides his lorazepam, then IM thiamine, a potassium liquid, SC enoxaparin, an inhaler with a spacer and eye ointment.',
+  skills: 'CIWA-Ar scoring, symptom-triggered PRN lorazepam (controlled drug) with RR and sedation checks, IM thiamine, potassium replacement, prefilled-syringe enoxaparin with a double check, inhaled corticosteroid with a spacer, eye ointment for a corneal abrasion, safety and nicotine withdrawal',
+  unit: MP_UNIT, prescribers: MP_PRESC,
+  rooms: MP_ROOMS('508', 'mb'),
+  brief: {
+    situation: 'It’s 07:30 on 5 North. Marcus Belanger, 44, in Rm 508 was admitted yesterday morning in alcohol withdrawal after a fall at home. His last drink was 2 nights ago at about 22:00. He scratched his left cornea in the fall. He has asthma, smokes a pack a day, and his potassium is low. He is on symptom-triggered lorazepam by CIWA-Ar. His last score, at 04:00, was 8, so his next one is due at 08:00.',
+    steps: MP_STEPS,
+    finish: MP_FINISH,
+    tips: [
+      'Score the CIWA-Ar on the <b>Assessment</b> tab before you decide on lorazepam. 10–15: 1 mg. 16 or more: 2 mg and tell the RN. Below 10: none.',
+      'Before a benzodiazepine, check his RR and sedation (POSS). Lorazepam is a controlled drug: count it and sign it out.',
+      'Thiamine 100 mg from 100 mg/mL: 1 mL IM. It protects his brain (Wernicke encephalopathy).',
+      'Potassium chloride 20 mEq/15 mL: 15 mL, diluted in at least 90 mL of water or juice.',
+      'Enoxaparin 40 mg is a prefilled syringe: don’t expel the air bubble, inject into the abdomen at least 5 cm from the navel, and don’t rub. High-alert: double check.',
+      'Corneal abrasion: a 1 cm ribbon of ointment in the lower lid of the left eye. No eye patch.',
+      'Flovent with a spacer: one puff at a time, slow deep breath, hold 10 seconds; rinse and spit after.',
+    ],
+  },
+  takeaways: [
+    'In symptom-triggered withdrawal care, the CIWA-Ar score decides the dose. Score first, check RR and sedation, then give, then rescore in an hour.',
+    'Thiamine every day of withdrawal care protects the brain.',
+    ...MP_TAKEAWAYS,
+  ],
+  patients: {
+    mb: {
+      id: 'mb', room: '508', name: 'Marcus Belanger', pref: 'Marcus', mrn: '530214', dob: '1982-07-23', age: 44, sex: 'M', ht: 182, wt: 74,
+      dx: 'Alcohol withdrawal (day 2); left corneal abrasion and chin laceration from a fall; hypokalemia',
+      hx: 'Alcohol use disorder (about 12 beers a day for 5 years; last drink 2 nights ago at about 22:00). Asthma since childhood. Smokes 1 pack a day. Welder; separated; lives alone in Trenton. His sister Danielle is his main support.',
+      allergies: [], gcd: 'R1', fall: 'High', attending: 'loy',
+      admitted: 'Admitted yesterday', diet: 'Regular; encourage fluids', activity: 'Up as tolerated with supervision', vsFreq: 240,
+      orders: [
+        ord('mb-g', 'gcd', 'Goals of care designation: R1', { t: Y(9), setGcd: 'R1' }),
+        ord('mb-n1', 'nursing', 'CIWA-Ar q4h while the score is below 10; q1h while 10 or more. Notify for a score of 20 or more, hallucinations or a seizure', { t: Y(9), task: 'ciwa', ciwaFrom: T(7) }),
+        ord('mb-n2', 'nursing', 'Seizure precautions; falls precautions', { t: Y(9) }),
+        ord('mb-n3', 'nursing', 'Left eye: no eye patch; no contact lenses', { t: Y(9) }),
+        med('mb-m1', { name: 'Thiamine', dose: '100 mg', route: 'IM', freq: 'Daily × 3 days (day 2 of 3), then 100 mg PO daily', times: [T(8)], indication: 'Prevent Wernicke encephalopathy', ...mpS('thi') }, { t: Y(9) }),
+        med('mb-m2', { name: 'Potassium chloride oral solution', dose: '20 mEq', route: 'PO', freq: 'BID — dilute in at least 90 mL water or juice', times: [T(8), T(20)], indication: 'Hypokalemia', ...mpS('kclLiq') }, { t: Y(9) }),
+        med('mb-m3', { name: 'Enoxaparin', dose: '40 mg', route: 'SC', freq: 'Daily', times: [T(9)], indication: 'VTE prophylaxis', highAlert: true, ...mpS('enx40') }, { t: Y(9) }),
+        med('mb-m4', { name: 'Fluticasone (Flovent) 100 mcg/puff', dose: '2 puffs', route: 'MDI with spacer', freq: 'BID — rinse mouth with water after each use', times: [T(8), T(20)], indication: 'Asthma maintenance', ...mpS('flov') }, { t: Y(9) }),
+        med('mb-m5', { name: 'Erythromycin 0.5% ophthalmic ointment', dose: '1 cm ribbon', route: 'Left eye (OS)', freq: 'QID × 5 days (day 2 of 5)', times: [T(8), T(12), T(16), T(20)], indication: 'Corneal abrasion', ...mpS('eryOph') }, { t: Y(9) }),
+        med('mb-p1', { name: 'LORazepam', dose: '1–2 mg', route: 'PO/SL', freq: 'q1h PRN per CIWA-Ar', prn: true, prnReason: 'CIWA-Ar 10–15: 1 mg; 16 or more: 2 mg', hold: 'Hold if RR < 12 or POSS 3 or more', holdRule: { rr: 12, poss: true }, controlled: true, times: [], indication: 'Alcohol withdrawal', ...mpS('lor1') }, { t: Y(9) }),
+        med('mb-p2', { name: 'Salbutamol 100 mcg/puff', dose: '2 puffs', route: 'MDI with spacer', freq: 'q4h PRN', prn: true, prnReason: 'Wheeze or shortness of breath', times: [], indication: 'Bronchospasm', ...mpS('salb') }, { t: Y(9) }),
+        med('mb-p3', { name: 'Acetaminophen', dose: '500 mg', route: 'PO', freq: 'q6h PRN — maximum 2 g/day (liver)', prn: true, prnReason: 'Pain or headache', times: [], indication: 'Pain', ...mpS('ace500') }, { t: Y(9) }),
+      ],
+      mar: {
+        'mb-m1@-960': { given: true, t: Y(10), by: 'Day RN', init: 'DR', amount: '1 mL', site: 'Deltoid — right' },
+        'mb-m2@-240': { given: true, t: Y(20), by: 'Evening RN', init: 'ER', amount: '15 mL in 100 mL juice' },
+        'mb-m3@-900': { given: true, t: Y(10), by: 'Day RN', init: 'DR', amount: '0.4 mL', site: 'Abdomen — left lower', dc: 'K. Moreau RN' },
+        'mb-m4@-240': { given: true, t: Y(20), by: 'Evening RN', init: 'ER', amount: '2 puffs' },
+        'mb-m5@-480': { given: true, t: Y(16), by: 'Evening RN', init: 'ER', amount: '1 cm ribbon' },
+        'mb-m5@-240': { given: true, t: Y(20), by: 'Evening RN', init: 'ER', amount: '1 cm ribbon' },
+      },
+      prn: [
+        { id: 'mb-pd1', orderId: 'mb-p1', t: Y(14), given: true, amount: '2 mg (2 tabs)', reason: 'CIWA-Ar 17', prePain: null, preRR: 20, prePoss: '1', by: 'Day RN', reassess: { t: Y(15), pain: 0, rr: 16, poss: '1' } },
+        { id: 'mb-pd2', orderId: 'mb-p1', t: Y(22), given: true, amount: '1 mg (1 tab)', reason: 'CIWA-Ar 12', prePain: null, preRR: 18, prePoss: '1', by: 'Evening RN', reassess: { t: Y(23), pain: 0, rr: 16, poss: '1' } },
+      ],
+      vitals: [V(Y(20), 37.6, 108, 20, 156, 96, 97, 'RA', 0, 'A', 2, '1', 'Evening RN'), V(T(4), 37.4, 100, 18, 148, 92, 97, 'RA', 0, 'A', 1, 'S')],
+      monitor: { temp: 37.5, hr: 106, rhythm: 'Regular', rr: 20, sbp: 154, dbp: 96, spo2: 97, avpu: 'A', pain: 3, poss: '1', bg: 5.8, weight: 74,
+        note: 'Sitting on the edge of the bed, jiggling his leg. Hands shaking; forehead and palms damp. “I feel like I’m crawling out of my skin.” Left eye red and watering; he keeps rubbing it. Chin laceration healing, Steri-Strips in place.',
+        ciwaNote: 'Mild nausea, no vomiting. Moderate tremor with his arms extended. Palms moist; no beads of sweat. Mildly anxious. A bit more active than normal. Mild itching in his hands. Sounds are normal. The lights seem a little bright. Mild headache. Knows who he is, where he is and the date.' },
+      results: [
+        { id: 'mb-r1', t: T(6), test: 'Potassium', value: 3.2, unit: 'mmol/L', ref: '3.5–5.0', flag: 'L', needsAck: true },
+        { id: 'mb-r2', t: T(6), test: 'Magnesium', value: 0.74, unit: 'mmol/L', ref: '0.70–1.00', flag: '' },
+        { id: 'mb-r3', t: T(6), test: 'Platelets', value: 162, unit: '×10⁹/L', ref: '150–400', flag: '' },
+        { id: 'mb-r4', t: T(6), test: 'AST', value: 88, unit: 'U/L', ref: '< 40', flag: 'H' },
+        { id: 'mb-r5', t: T(6), test: 'GGT', value: 210, unit: 'U/L', ref: '< 60', flag: 'H' },
+        { id: 'mb-r6', t: T(6), test: 'Glucose (random)', value: 5.8, unit: 'mmol/L', ref: '4.0–7.8', flag: '' },
+      ],
+      io: [{ t: Y(19), kind: 'in', cat: 'PO', ml: 1800 }, { t: Y(19), kind: 'out', cat: 'Urine', ml: 1500 }],
+      lda: [],
+      notes: [{ id: 'mb-nt1', t: T(6, 50), by: 'Night RN', type: 'DAR', body: { D: 'CIWA-Ar 12 at 22:00, 8 at 04:00. Slept about 3 hours. No hallucinations. Left eye watery and sore; he keeps rubbing it. Asked twice to go outside for a cigarette.', A: 'Lorazepam 1 mg SL at 22:00 with good effect. Reminded him not to rub the eye. Bed in low position, call bell in reach.', R: 'Calmer overnight. CIWA-Ar due again at 08:00.' } }],
+      careplan: [
+        { id: 'mb-cp1', dx: 'Risk for injury related to alcohol withdrawal (tremor, seizure risk) and a recent fall', goal: 'No falls or seizures; CIWA-Ar below 10', interventions: ['CIWA-Ar as ordered', 'Lorazepam per protocol', 'Seizure and falls precautions'], status: 'Progressing' },
+        { id: 'mb-cp2', dx: 'Deficient knowledge related to withdrawal treatment and supports after discharge', goal: 'States the purpose of thiamine and lorazepam; agrees to talk with addiction services', interventions: ['Medication teaching', 'Offer addiction medicine and social work'], status: 'Not met' },
+      ],
+      nursingActions: ['fallsPrecautions', 'seizurePrecautions', 'reduceStimulation', 'stayWithPatient'],
+    },
+  },
+  dyn: {
+    mb(p, t, S) {
+      const m = { ...p.monitor }, g = prnGiven(p, 'mb-p1', T(7, 45))[0];
+      if (g && t - g.t >= 30) Object.assign(m, { hr: 92, sbp: 138, dbp: 86, rr: 18, note: 'Lying back in bed, calmer. A fine tremor when he holds out his hands. Left eye still watering.', ciwaNote: 'No nausea. Tremor felt at the fingertips only, not visible. Skin dry. More relaxed. No itching. Lights no longer bother him. Headache gone. Oriented to person, place and date.' });
+      else if (!g && t >= T(9)) Object.assign(m, { hr: 114, sbp: 162, dbp: 100, note: 'Pacing beside the bed, sweating, hands shaking hard. “Nobody’s giving me anything.”', ciwaNote: 'Nausea with dry heaves. Moderate tremor with his arms extended. Beads of sweat on his forehead. Moderately anxious. Restless and fidgety. Pins and needles in his hands. Sounds seem loud. The lights bother him. Moderate headache. Oriented.' });
+      return m;
+    },
+  },
+  events: [
+    { id: 'mb-ciwa', at: T(8), pid: 'mb', title: 'CIWA-Ar due', text: 'Rm 508 Marcus’s CIWA-Ar is due. He rings: “I’m shaky and sweaty and I feel sick. Can I get something?”', hint: 'Score the CIWA-Ar first, check his RR and sedation, then give the lorazepam dose the protocol calls for.' },
+    { id: 'mb-smoke', at: T(9), pid: 'mb', title: 'Marcus wants to go out', text: 'Rm 508 Marcus: “I’m going outside for a smoke. And can you put a patch on this eye so I can see straight?”', hint: 'Safety first: explain why he shouldn’t go out alone right now, offer to ask about nicotine replacement, and explain why the eye isn’t patched.' },
+  ],
+  replies: {
+    mb: [
+      { key: 'mb-ciwa', when: (S, p, t, txt) => /ciwa|withdraw|lorazep|ativan|tremor|shak/i.test(txt), by: 'rn', text: 'Thanks. Give the dose the protocol calls for, repeat the CIWA-Ar in an hour, and call me if it’s 16 or more or if he sees or hears things.', orders: () => [] },
+      { key: 'mb-k', when: (S, p, t, txt) => /potass|\bk\b|3\.2|hypokal/i.test(txt), by: 'rn', text: 'Thanks. The KCl is ordered BID, so give this morning’s dose. I’ll make sure he has a repeat potassium tomorrow.', orders: () => [] },
+      { key: 'mb-smoke', when: (S, p, t, txt) => /smok|cigar|nicotin|leave|outside/i.test(txt), by: 'rn', text: 'Good call. I’ll ask Dr. Loyalist for nicotine replacement. Until his CIWA-Ar is settled he needs someone with him off the unit, so let’s hold off on going outside.', orders: () => [] },
+    ],
+  },
+  debrief: [
+    { pid: 'mb', label: 'CIWA-Ar scored when it was due', step: 'Recognize cues', why: 'The score decides whether he gets lorazepam, and how much.', ev: 'mb-ciwa', fn: p => assessDone(p, 'ciwa', T(7, 45)) },
+    { pid: 'mb', label: 'Score in the mild range (10–15)', step: 'Analyze cues', why: 'Nausea 1, tremor 4, sweats 1, anxiety 1, agitation 1, tactile 1, auditory 0, visual 1, headache 1, orientation 0: about 11.', ev: 'mb-ciwa', fn: p => { const a = p.assess.filter(x => x.kind === 'ciwa' && x.t >= T(7, 45)).sort((x, y) => x.t - y.t)[0]; return !!a && a.data.tot >= 10 && a.data.tot <= 15; } },
+    { pid: 'mb', label: 'RR and sedation (POSS) checked before the lorazepam', step: 'Analyze cues', why: 'Hold for an RR below 12 or POSS 3 or more.', fn: p => { const g = prnGiven(p, 'mb-p1', T(7, 45))[0]; return !!g && g.preRR != null && !!g.prePoss; } },
+    { pid: 'mb', label: 'Lorazepam dose matched your CIWA-Ar score', step: 'Take action', why: '10–15: 1 mg. 16 or more: 2 mg. Below 10: none.', fn: p => { const g = prnGiven(p, 'mb-p1', T(7, 45))[0], a = p.assess.filter(x => x.kind === 'ciwa' && x.t >= T(7, 45) && (!g || x.t <= g.t)).sort((x, y) => y.t - x.t)[0]; if (!a) return false; const want = a.data.tot < 10 ? 0 : a.data.tot <= 15 ? 1 : 2; if (!g) return want === 0; return new RegExp('(^|[^\\d.])' + want + '\\s*(mg|tab)', 'i').test(g.amount || ''); } },
+    { pid: 'mb', label: 'CIWA-Ar repeated about an hour after the lorazepam', step: 'Evaluate outcomes', why: 'The protocol rescores hourly while the score is 10 or more.', fn: p => { const g = prnGiven(p, 'mb-p1', T(7, 45))[0]; return !!g && p.assess.some(a => a.kind === 'ciwa' && a.t >= g.t + 30 && a.t <= g.t + 80); } },
+    { pid: 'mb', label: 'Potassium 3.2 acknowledged and KCl 15 mL given', step: 'Take action', why: '20 mEq/15 mL: the 20 mEq dose is 15 mL, diluted.', fn: p => resultAcked(p, 'mb-r1') && mpAmt(p, 'mb-m2', T(8), /\b15\b/) },
+    { pid: 'mb', label: 'Thiamine 1 mL IM, with the site documented', step: 'Take action', why: '100 mg ÷ 100 mg/mL = 1 mL, into a muscle. Yesterday’s went in the right deltoid.', fn: p => mpAmt(p, 'mb-m1', T(8), /(^|[^\d.])1(\.0)?\s*(ml\b|$)/i) && mpIM(mpDose(p, 'mb-m1', T(8))) },
+    { pid: 'mb', label: 'Enoxaparin 40 mg into the abdomen with a double check', step: 'Take action', why: 'High-alert anticoagulant; the abdomen is the recommended site.', fn: p => { const d = mpDose(p, 'mb-m3', T(9)); return !!d && !!d.dc && /abdomen/i.test(d.site || ''); } },
+    { pid: 'mb', label: 'Flovent 2 puffs with the spacer', step: 'Take action', why: 'Asthma maintenance; rinse and spit after.', fn: p => !!mpDose(p, 'mb-m4', T(8)) },
+    { pid: 'mb', label: 'Erythromycin ointment in the left eye', step: 'Take action', why: 'Prevents infection of the corneal abrasion while it heals.', fn: p => !!mpDose(p, 'mb-m5', T(8)) },
+    { pid: 'mb', label: 'Falls or seizure precautions in place', step: 'Generate solutions', why: 'Tremor, benzodiazepines and a recent fall.', fn: p => did(p, 'fallsPrecautions') || did(p, 'seizurePrecautions') },
+    { pid: 'mb', label: 'Responded safely when he wanted to go outside', step: 'Generate solutions', why: 'He shouldn’t leave the unit alone while in active withdrawal; nicotine replacement can help.', ev: 'mb-smoke', fn: p => sbarMatch(p, /smok|cigar|nicotin|outside|leave/i) || eduMatch(p, /smok|nicotin|outside|patch|eye|withdraw|safe/i, T(9)).length > 0 },
+    mpScanRow('mb'),
+    { pid: 'mb', label: 'Note documents the CIWA-Ar, the lorazepam and his response', step: 'Evaluate outcomes', why: 'The next nurse needs the trend.', fn: p => noteMatch(p, /ciwa|withdraw|lorazep|ativan|tremor/i) },
+  ],
+});
+
+/* ---------------- 5N-7: Lillian Mercer — UTI with delirium ---------------- */
+defineScenario({
+  id: 'mp5', n: 18.5, units: ['5N'], level: 'Advanced beginner', title: 'Medication pass: Lillian Mercer, a UTI, delirium and a high potassium', minutes: 45,
+  source: MP_SOURCE,
+  blurb: 'An 08:00 medication pass for an 84-year-old whose delirium is clearing: an oral liquid antibiotic, tablets, eye drops, an inhaler with a spacer, SC heparin and her monthly B12 injection. This morning’s potassium changes the plan for one of them.',
+  skills: 'checking lab values before an ACE inhibitor, holding and reporting, giving medications to an older adult with delirium and hearing loss, oral suspension measurement, eye drops with punctal occlusion, MDI with spacer, SC heparin dose calculation with a double check, IM injection in a thin older adult, CAM, fluids, updating the substitute decision-maker',
+  unit: MP_UNIT, prescribers: MP_PRESC,
+  rooms: MP_ROOMS('509', 'lme'),
+  brief: {
+    situation: 'It’s 07:30 on 5 North. Lillian Mercer, 84, in Rm 509 came in 3 days ago from her retirement home, confused and dehydrated with a urinary tract infection. Her confusion is clearing. She wears a hearing aid in her right ear and glasses. Her son Paul is her substitute decision-maker. This morning’s blood work is back. Her monthly B12 injection is due today.',
+    steps: MP_STEPS,
+    finish: MP_FINISH,
+    tips: [
+      'Ramipril: check the morning potassium and creatinine first. An ACE inhibitor raises potassium, and dehydration makes it worse.',
+      'Get her hearing aid in and her glasses on before you start, introduce yourself, and tell her what each medication is for.',
+      'Cephalexin 500 mg from 250 mg/5 mL: 500 ÷ 250 × 5 mL = 10 mL. Shake the bottle; measure in an oral syringe or a cup at eye level.',
+      'Acetaminophen 650 mg from 325 mg tablets: 2 tablets.',
+      'Heparin 5,000 units from 10,000 units/mL: 0.5 mL SC, with a double check.',
+      'Cyanocobalamin 100 mcg from 100 mcg/mL: 1 mL IM. She is thin: choose the site with the most muscle and a needle length that fits her.',
+      'Pilocarpine: one drop in each eye, then press on the inner corner for 1 minute. Ipratropium with a spacer: one puff at a time.',
+    ],
+  },
+  takeaways: [
+    'An order with a lab-based hold (potassium above 5.0) means the result has to be read before the dose, every time.',
+    'For a confused older adult: senses first (hearing aid, glasses), then a calm, simple explanation of each medication.',
+    ...MP_TAKEAWAYS,
+  ],
+  patients: {
+    lme: {
+      id: 'lme', room: '509', name: 'Lillian Mercer', pref: 'Lil', mrn: '530215', dob: '1942-05-30', age: 84, sex: 'F', ht: 155, wt: 52,
+      dx: 'Urinary tract infection with delirium (day 3, improving); dehydration',
+      hx: 'COPD (quit smoking 20 years ago), hypertension, hypothyroidism, chronic glaucoma, osteoarthritis of both knees, vitamin B12 deficiency on monthly injections, hearing loss (hearing aid in her right ear). Widowed; lives in a retirement home in Picton. Her son Paul is her substitute decision-maker.',
+      allergies: [{ agent: 'Sulfa (sulfonamide antibiotics)', reaction: 'Rash', keys: ['sulfamethoxazole', 'sulfa', 'septra', 'bactrim'] }],
+      gcd: 'M1', fall: 'High', attending: 'loy',
+      admitted: 'Admitted 3 days ago', diet: 'Regular, soft; encourage fluids 1.5–2 L/day', activity: 'Up with walker and 1 assist', vsFreq: 240,
+      orders: [
+        ord('lme-g', 'gcd', 'Goals of care designation: M1 (confirmed with Paul, SDM)', { t: D2(16), setGcd: 'M1' }),
+        ord('lme-n1', 'nursing', 'Delirium screen (CAM) every shift', { t: D2(16), task: 'cam' }),
+        ord('lme-n2', 'nursing', 'Intake and output; offer fluids every hour while awake', { t: D2(16) }),
+        ord('lme-n3', 'nursing', 'Falls prevention protocol; bed alarm on', { t: D2(16) }),
+        med('lme-m1', { name: 'Cephalexin', dose: '500 mg', route: 'PO', freq: 'q6h × 7 days (day 3 of 7)', times: [T(2), T(8), T(14), T(20)], indication: 'UTI (E. coli, sensitive)', ...mpS('cephSus') }, { t: D2(16) }),
+        med('lme-m2', { name: 'Ramipril', dose: '5 mg', route: 'PO', freq: 'Daily', times: [T(8)], indication: 'Hypertension', hold: 'Hold if SBP < 100 or potassium above 5.0, and notify', holdRule: { sbp: 100 }, ...mpS('ram5') }, { t: D2(16) }),
+        med('lme-m3', { name: 'Acetaminophen', dose: '650 mg', route: 'PO', freq: 'QID — maximum 3 g/day', times: [T(8), T(12), T(16), T(20)], indication: 'Osteoarthritis pain', ...mpS('ace325') }, { t: D2(16) }),
+        med('lme-m4', { name: 'PEG 3350 (Restoralax)', dose: '17 g', route: 'PO', freq: 'Daily — dissolve in 125–250 mL of fluid', times: [T(8)], indication: 'Constipation prevention', ...mpS('peg') }, { t: D2(16) }),
+        med('lme-m5', { name: 'Levothyroxine', dose: '100 mcg', route: 'PO', freq: 'Daily at 06:00 on an empty stomach', times: [T(6)], indication: 'Hypothyroidism', ...mpS('levo100') }, { t: D2(16) }),
+        med('lme-m6', { name: 'Heparin', dose: '5,000 units', route: 'SC', freq: 'q12h', times: [T(8), T(20)], indication: 'VTE prophylaxis', highAlert: true, ...mpS('hep10') }, { t: D2(16) }),
+        med('lme-m7', { name: 'Ipratropium (Atrovent HFA) 20 mcg/puff', dose: '2 puffs', route: 'MDI with spacer', freq: 'QID', times: [T(8), T(12), T(16), T(20)], indication: 'COPD', ...mpS('ipra') }, { t: D2(16) }),
+        med('lme-m8', { name: 'Pilocarpine 1% eye drops', dose: '1 drop', route: 'Both eyes (OU)', freq: 'QID', times: [T(8), T(12), T(16), T(20)], indication: 'Glaucoma', ...mpS('pilo') }, { t: D2(16) }),
+        med('lme-m9', { name: 'Latanoprost 0.005% eye drops', dose: '1 drop', route: 'Both eyes (OU)', freq: 'Daily at bedtime (HS)', times: [T(22)], indication: 'Glaucoma', ...mpS('lat') }, { t: D2(16) }),
+        med('lme-m10', { name: 'Cyanocobalamin (vitamin B12)', dose: '100 mcg', route: 'IM', freq: 'Monthly — due today (her home schedule)', times: [T(8)], indication: 'Vitamin B12 deficiency', ...mpS('b12') }, { t: D2(16) }),
+      ],
+      mar: {
+        'lme-m1@-240': { given: true, t: Y(20), by: 'Evening RN', init: 'ER', amount: '10 mL' },
+        'lme-m1@120': { given: true, t: T(2), by: 'Night RN', init: 'NR', amount: '10 mL' },
+        'lme-m2@-960': { given: true, t: Y(8, 10), by: 'Day RN', init: 'DR', amount: '1 cap' },
+        'lme-m3@-240': { given: true, t: Y(20), by: 'Evening RN', init: 'ER', amount: '2 tabs' },
+        'lme-m5@360': { given: true, t: T(6), by: 'Night RN', init: 'NR', amount: '1 tab' },
+        'lme-m6@-240': { given: true, t: Y(20), by: 'Evening RN', init: 'ER', amount: '0.5 mL', site: 'Abdomen — right lower', dc: 'P. Singh RPN' },
+        'lme-m7@-240': { given: true, t: Y(20), by: 'Evening RN', init: 'ER', amount: '2 puffs' },
+        'lme-m8@-240': { given: true, t: Y(20), by: 'Evening RN', init: 'ER', amount: '1 drop OU' },
+        'lme-m9@-120': { given: true, t: Y(22), by: 'Evening RN', init: 'ER', amount: '1 drop OU' },
+      },
+      vitals: [V(Y(20), 37.0, 84, 18, 118, 64, 92, 'RA', 0, 'A', 2, '1', 'Evening RN'), V(T(4), 36.9, 80, 18, 112, 62, 92, 'RA', 0, 'A', 1, 'S')],
+      monitor: { temp: 36.9, hr: 78, rhythm: 'Regular', rr: 18, sbp: 116, dbp: 64, spo2: 92, avpu: 'A', pain: 3, poss: '1', bg: 6.0, weight: 52,
+        note: 'Awake in bed; her hearing aid and glasses are on the bedside table. She squints at you: “Is it morning? Where’s Paul?” Lips and mouth a little dry. Knees stiff and sore (3/10). Very little muscle over her upper arms.',
+        orientNote: 'With her hearing aid in and her glasses on, she recognizes the room and knows she’s in hospital: “Oh yes, the water infection.” She follows a two-step instruction and agrees to take her medications once you tell her what each one is for.',
+        fluidNote: 'Drank 150 mL of apple juice with help holding the cup.' },
+      results: [
+        { id: 'lme-r1', t: T(6), test: 'Potassium', value: 5.6, unit: 'mmol/L', ref: '3.5–5.0', flag: 'H', needsAck: true },
+        { id: 'lme-r2', t: T(6), test: 'Creatinine', value: 118, unit: 'µmol/L', ref: '45–90', flag: 'H' },
+        { id: 'lme-r3', t: T(6), test: 'Sodium', value: 146, unit: 'mmol/L', ref: '135–145', flag: 'H' },
+        { id: 'lme-r4', t: T(6), test: 'WBC', value: 9.6, unit: '×10⁹/L', ref: '4.0–11.0', flag: '' },
+        { id: 'lme-r5', t: Y(14), test: 'Urine culture', value: 'E. coli > 10⁸ CFU/L; sensitive to cephalexin and nitrofurantoin, resistant to TMP-SMX', unit: '', ref: '', flag: '' },
+      ],
+      io: [{ t: Y(19), kind: 'in', cat: 'PO', ml: 900 }, { t: Y(19), kind: 'out', cat: 'Urine', ml: 700 }],
+      lda: [],
+      notes: [{ id: 'lme-nt1', t: T(6, 45), by: 'Night RN', type: 'DAR', body: { D: 'Slept 23:00 to 05:00. Woke at 05:30 asking for her late husband; settled with reassurance. Took her levothyroxine at 06:00 with sips of water. Intake yesterday only about 900 mL.', A: 'Bed alarm on. Morning blood work drawn at 06:00. Hearing aid out overnight.', R: 'Calm now. Less confused than yesterday.' } }],
+      careplan: [
+        { id: 'lme-cp1', dx: 'Acute confusion related to infection and dehydration', goal: 'Oriented and attentive; CAM negative', interventions: ['Hearing aid and glasses in', 'Reorient; familiar routine; family visits', 'Fluids'], status: 'Progressing' },
+        { id: 'lme-cp2', dx: 'Deficient fluid volume related to poor oral intake', goal: 'Drinks 1.5 L a day; moist mouth; creatinine back to her usual', interventions: ['Offer fluids hourly', 'Intake and output'], status: 'Not met' },
+      ],
+      nursingActions: ['reorient', 'offerFluids', 'fallsPrecautions', 'positionUp', 'ambulate'],
+    },
+  },
+  dyn: {
+    lme(p, t, S) {
+      const m = { ...p.monitor };
+      if (did(p, 'reorient')) m.note = 'Hearing aid in, glasses on. Calmer and following the conversation. Lips a little dry. Knees stiff and sore (3/10). Very little muscle over her upper arms.';
+      return m;
+    },
+  },
+  events: [
+    { id: 'lme-cup', at: T(8, 5), pid: 'lme', title: 'Medications pushed away', text: 'Rm 509 The care provider says Lillian pushed her water cup away: “I don’t take pills from strangers. Where’s Paul?”', hint: 'Hearing aid in, glasses on, introduce yourself and explain each medication. Don’t hide medications in food.' },
+    { id: 'lme-paul', at: T(9), pid: 'lme', title: 'Paul calls', text: 'Rm 509 Paul, her son and substitute decision-maker, phones: “How is Mom this morning? Is she still confused? Is the antibiotic working?”', hint: 'Confirm who he is, update him on what you saw this morning, and ask if he has questions.' },
+  ],
+  replies: {
+    lme: [{ key: 'lme-k', when: (S, p, t, txt) => /potass|\bk\b|5\.6|ramipril|altace|hyperkal|creat/i.test(txt), by: 'rn', text: 'Thanks for holding the ramipril and calling me. I’ll let Dr. Loyalist know about the potassium and the creatinine. Keep offering fluids and record everything she drinks.', orders: t => [ord('lme-x1', 'nursing', 'HOLD ramipril; repeat potassium and creatinine at 14:00', tel(t, 'loy'))] }],
+  },
+  debrief: [
+    { pid: 'lme', label: 'Potassium 5.6 acknowledged', step: 'Recognize cues', why: 'Her ramipril has a lab-based hold: potassium above 5.0.', fn: p => resultAcked(p, 'lme-r1') },
+    { pid: 'lme', label: 'Ramipril held and documented as not given', step: 'Take action', why: 'Potassium 5.6 is above the hold parameter. Dehydration and a rising creatinine make it worse.', fn: p => heldAt(p, 'lme-m2', T(8)) && !givenAt(p, 'lme-m2', T(8)) },
+    { pid: 'lme', label: 'High potassium and held dose reported to the RN', step: 'Take action', why: 'The order says to notify; the prescriber needs to review the ramipril.', fn: p => sbarMatch(p, /potass|\bk\b|5\.6|ramipril|altace|hyperkal/i) },
+    { pid: 'lme', label: 'Hearing aid and glasses in, and reoriented, before her medications', step: 'Generate solutions', why: 'Delirium plus hearing loss: she can’t agree to what she can’t hear or see.', fn: p => { const r = didAt(p, 'reorient'); if (r == null) return false; const ts = Object.values(p.mar).filter(d => d.student).map(d => d.t); return !ts.length || r <= Math.min(...ts); } },
+    { pid: 'lme', label: 'Delirium screen (CAM) completed', step: 'Analyze cues', why: 'Ordered every shift; it shows whether the delirium is clearing.', fn: p => assessDone(p, 'cam', T(7, 30)) },
+    { pid: 'lme', label: 'Cephalexin 10 mL given', step: 'Take action', why: '500 mg ÷ 250 mg × 5 mL = 10 mL.', fn: p => mpAmt(p, 'lme-m1', T(8), /\b10\b/) },
+    { pid: 'lme', label: 'Acetaminophen 650 mg given as 2 tablets', step: 'Take action', why: '650 mg ÷ 325 mg per tablet = 2 tablets.', fn: p => mpAmt(p, 'lme-m3', T(8), /\b2\b|two/i) },
+    { pid: 'lme', label: 'Heparin 0.5 mL (5,000 units) with an independent double check', step: 'Take action', why: '5,000 units ÷ 10,000 units/mL = 0.5 mL. Heparin is high-alert.', fn: p => mpAmt(p, 'lme-m6', T(8), /(^|[^\d])0?\.5\s*(ml\b|$)/i) && !!mpDose(p, 'lme-m6', T(8)).dc },
+    { pid: 'lme', label: 'Vitamin B12 1 mL IM, with the site documented', step: 'Take action', why: '100 mcg ÷ 100 mcg/mL = 1 mL. With little muscle in her arms, the ventrogluteal site is a good choice.', fn: p => mpAmt(p, 'lme-m10', T(8), /(^|[^\d.])1(\.0)?\s*(ml\b|$)/i) && mpIM(mpDose(p, 'lme-m10', T(8))) },
+    { pid: 'lme', label: 'Ipratropium 2 puffs with the spacer', step: 'Take action', why: 'A spacer helps an older adult who can’t coordinate the puff and the breath.', fn: p => !!mpDose(p, 'lme-m7', T(8)) },
+    { pid: 'lme', label: 'Pilocarpine eye drops given', step: 'Take action', why: 'Glaucoma: one drop in each eye, then pressure on the inner corner.', fn: p => !!mpDose(p, 'lme-m8', T(8)) },
+    { pid: 'lme', label: 'Fluids offered and intake recorded', step: 'Generate solutions', why: 'Dehydration is behind both her high potassium and her confusion.', fn: p => did(p, 'offerFluids') || p.io.some(i => i.student && i.kind === 'in') },
+    { pid: 'lme', label: 'Paul updated', step: 'Generate solutions', why: 'He is her substitute decision-maker; keeping him informed is part of her care.', ev: 'lme-paul', fn: p => did(p, 'familyUpdate', T(9)) || eduMatch(p, /paul|son|sdm|family/i).length > 0 },
+    mpScanRow('lme'),
+    { pid: 'lme', label: 'Note documents the held ramipril and why', step: 'Evaluate outcomes', why: 'A held dose without a reason in the record looks like a missed dose.', fn: p => noteMatch(p, /ramipril|altace|potass|\bk\b|5\.6|held|hold/i) },
+  ],
+});
+
+
+/* =====================================================================
    5 SOUTH — Practical Nursing Year 2 (Medicine & Surgery)
    ===================================================================== */
 NURSING_ACTIONS.allergyBand = { label: 'Apply a red allergy band', desc: 'Confirm the allergy and reaction with the patient and chart, then apply the allergy band.' };
@@ -4930,7 +5596,7 @@ function viewUnit() {
 }
 
 function bestOf(id) { try { return (JSON.parse(localStorage.getItem(KEY + '-progress') || '{}'))[id] || null; } catch (e) { return null; } }
-const CARD = {"n1": ["Morning care: day 4 of pneumonia", "Walter was admitted four days ago with pneumonia. Night shift reports a restless night, and he refused breakfast and his morning care."], "n2": ["Morning care: three weeks after a stroke", "Raymond had a stroke three weeks ago and is waiting for a rehab bed. He is learning to use a walker, and his wife is coming in this morning."], "n3": ["Back from recovery: open appendectomy", "Simon has just arrived from the recovery room after an open appendectomy for a perforated appendix. His wife is on her way up."], "n4": ["The 08:00 medication pass", "Two patients with pneumonia are going home today. Their 08:00 medications are due in about 20 minutes."], "et1": ["Elizabeth, part 1: rehab admission after a stroke", "Elizabeth arrived from the Acute Stroke Unit early this morning to start rehabilitation. She has right-sided weakness, expressive aphasia and a cough on thin liquids, and her swallow assessment is still pending."], "et2": ["Elizabeth, part 2: rehab day 4 and seven new orders", "Elizabeth is on day 4 of rehabilitation. New orders were written this morning, her pain is not controlled and she has not had a bowel movement in three days."], "et3": ["Elizabeth, part 3: rehab day 7, insulin and a flu shot", "Elizabeth’s blood sugars are high and she is eating less than half her meals. This morning’s orders start insulin, heparin and an influenza vaccine."], "et4": ["Elizabeth, part 4: rehab day 12, a new NG feed", "Elizabeth had an NG tube inserted this morning and her feed is running. She is upset about not eating, and her medications now go down the tube."], "e1": ["Morning rounds: five days after a stroke", "Harold was admitted five days ago with a stroke and has had type 2 diabetes for 20 years. It is 08:25, his family is visiting and physiotherapy is at 10:00."], "e2": ["Cardiac admission from emergency", "Donna is arriving from emergency with unstable angina. She needs a full admission to the unit."], "e3": ["Postpartum day 1: caesarean birth", "Michelle is a first-time mother, 24 hours after an elective caesarean birth. Her son spent the night in the nursery."], "s1": ["Acute stroke: admission from emergency", "Kenneth woke up with a right MCA stroke and was not eligible for tPA. After 12 hours in emergency, he is arriving on the unit."], "s2": ["Admission: anemia after a GI bleed", "Daniel had an upper GI bleed last week and came to emergency today pale, hypotensive and short of breath. He is admitted to your monitored bed."], "s3": ["Heart failure: day 2 of admission", "Sidney was admitted yesterday with a heart failure exacerbation. You have just finished 16:30 rounds, and her daughter is on her way."], "s4": ["Two days after an anterior MI", "Joe was admitted two days ago with an anterior MI and is newly diagnosed with type 2 diabetes. It is late morning."], "s5": ["Transfer from emergency: found on the floor in a heat wave", "Otto was found on his kitchen floor this morning in a very hot house. Emergency has treated him, and he is coming to you with repeat bloodwork pending."], "s6": ["Afternoon rounds: admitted after a fall", "Margaret fell down her stairs last night and came to the floor this morning, dehydrated and bruised. It is almost 16:00, and her daughter is at the bedside."], "s7": ["Paediatrics: post-op day 2", "Jordan, 6, had surgery for a ruptured appendix two evenings ago. She is NPO with an NG tube to suction, and her father is at the bedside."], "w1": ["Afternoon on the mental health unit", "John was admitted three days ago with a manic episode of bipolar I disorder. It is just before 14:00 on the inpatient mental health unit."], "w2": ["Interprofessional morning: transitional care", "Two older adults are waiting for long-term care beds. You lead a small team with a PSW, and the 08:00 medications are coming up."], "p1": ["Morning care: two weeks after a stroke", "Howard had a stroke two weeks ago and needs help with all his care. Night shift reports a restless night, and he refused breakfast and personal care."], "p2": ["COPD: the day before discharge", "Samuel is on day 5 after a COPD exacerbation and goes home tomorrow if he stays stable. His wife is at the bedside."], "q1": ["Post-op orientation: three patients and an 08:00 med pass", "You have three post-operative patients this morning. The morning labs are back and the 08:00 medications are due."], "q2": ["Upper GI bleed: the morning after admission", "Philip came to emergency overnight with epigastric pain and vomiting blood. He is booked for an endoscopy at 13:00."], "q3": ["Two patients on the acute care for elders beds", "Mrs. Appleby is two weeks after a stroke and waiting for a convalescent bed. Mr. Dufresne has Parkinson’s disease and was admitted after a fall at home."], "q4": ["Transfer back from ICU", "Mrs. Fox came back from ICU overnight after treatment for acute heart failure. Discharge is planned in 48 hours, and her morning medications are due."], "q5": ["Palliative care: Bert this morning", "Bert has end-stage dementia and metastatic lung cancer, and has declined sharply over two weeks. His family is at the bedside."], "q6": ["Laryngectomy: post-op day 3", "Tomas had a total laryngectomy three days ago. He breathes through a stoma, is fed by PEG tube, and communicates with paper, a whiteboard and gestures."]};
+const CARD = {"n1": ["Morning care: day 4 of pneumonia", "Walter was admitted four days ago with pneumonia. Night shift reports a restless night, and he refused breakfast and his morning care."], "n2": ["Morning care: three weeks after a stroke", "Raymond had a stroke three weeks ago and is waiting for a rehab bed. He is learning to use a walker, and his wife is coming in this morning."], "n3": ["Back from recovery: open appendectomy", "Simon has just arrived from the recovery room after an open appendectomy for a perforated appendix. His wife is on her way up."], "n4": ["The 08:00 medication pass", "Two patients with pneumonia are going home today. Their 08:00 medications are due in about 20 minutes."], "et1": ["Elizabeth, part 1: rehab admission after a stroke", "Elizabeth arrived from the Acute Stroke Unit early this morning to start rehabilitation. She has right-sided weakness, expressive aphasia and a cough on thin liquids, and her swallow assessment is still pending."], "et2": ["Elizabeth, part 2: rehab day 4 and seven new orders", "Elizabeth is on day 4 of rehabilitation. New orders were written this morning, her pain is not controlled and she has not had a bowel movement in three days."], "et3": ["Elizabeth, part 3: rehab day 7, insulin and a flu shot", "Elizabeth’s blood sugars are high and she is eating less than half her meals. This morning’s orders start insulin, heparin and an influenza vaccine."], "et4": ["Elizabeth, part 4: rehab day 12, a new NG feed", "Elizabeth had an NG tube inserted this morning and her feed is running. She is upset about not eating, and her medications now go down the tube."], "e1": ["Morning rounds: five days after a stroke", "Harold was admitted five days ago with a stroke and has had type 2 diabetes for 20 years. It is 08:25, his family is visiting and physiotherapy is at 10:00."], "e2": ["Cardiac admission from emergency", "Donna is arriving from emergency with unstable angina. She needs a full admission to the unit."], "e3": ["Postpartum day 1: caesarean birth", "Michelle is a first-time mother, 24 hours after an elective caesarean birth. Her son spent the night in the nursery."], "s1": ["Acute stroke: admission from emergency", "Kenneth woke up with a right MCA stroke and was not eligible for tPA. After 12 hours in emergency, he is arriving on the unit."], "s2": ["Admission: anemia after a GI bleed", "Daniel had an upper GI bleed last week and came to emergency today pale, hypotensive and short of breath. He is admitted to your monitored bed."], "s3": ["Heart failure: day 2 of admission", "Sidney was admitted yesterday with a heart failure exacerbation. You have just finished 16:30 rounds, and her daughter is on her way."], "s4": ["Two days after an anterior MI", "Joe was admitted two days ago with an anterior MI and is newly diagnosed with type 2 diabetes. It is late morning."], "s5": ["Transfer from emergency: found on the floor in a heat wave", "Otto was found on his kitchen floor this morning in a very hot house. Emergency has treated him, and he is coming to you with repeat bloodwork pending."], "s6": ["Afternoon rounds: admitted after a fall", "Margaret fell down her stairs last night and came to the floor this morning, dehydrated and bruised. It is almost 16:00, and her daughter is at the bedside."], "s7": ["Paediatrics: post-op day 2", "Jordan, 6, had surgery for a ruptured appendix two evenings ago. She is NPO with an NG tube to suction, and her father is at the bedside."], "w1": ["Afternoon on the mental health unit", "John was admitted three days ago with a manic episode of bipolar I disorder. It is just before 14:00 on the inpatient mental health unit."], "w2": ["Interprofessional morning: transitional care", "Two older adults are waiting for long-term care beds. You lead a small team with a PSW, and the 08:00 medications are coming up."], "p1": ["Morning care: two weeks after a stroke", "Howard had a stroke two weeks ago and needs help with all his care. Night shift reports a restless night, and he refused breakfast and personal care."], "p2": ["COPD: the day before discharge", "Samuel is on day 5 after a COPD exacerbation and goes home tomorrow if he stays stable. His wife is at the bedside."], "q1": ["Post-op orientation: three patients and an 08:00 med pass", "You have three post-operative patients this morning. The morning labs are back and the 08:00 medications are due."], "q2": ["Upper GI bleed: the morning after admission", "Philip came to emergency overnight with epigastric pain and vomiting blood. He is booked for an endoscopy at 13:00."], "q3": ["Two patients on the acute care for elders beds", "Mrs. Appleby is two weeks after a stroke and waiting for a convalescent bed. Mr. Dufresne has Parkinson’s disease and was admitted after a fall at home."], "q4": ["Transfer back from ICU", "Mrs. Fox came back from ICU overnight after treatment for acute heart failure. Discharge is planned in 48 hours, and her morning medications are due."], "q5": ["Palliative care: Bert this morning", "Bert has end-stage dementia and metastatic lung cancer, and has declined sharply over two weeks. His family is at the bedside."], "q6": ["Laryngectomy: post-op day 3", "Tomas had a total laryngectomy three days ago. He breathes through a stoma, is fed by PEG tube, and communicates with paper, a whiteboard and gestures."], "mp1": ["Medication pass: heart failure and B12", "Margaret is on day 3 of a heart failure admission and started B12 injections this week. Her 08:00 medications include tablets, a potassium liquid, a nitro patch, an inhaler, SC heparin and an IM injection."], "mp2": ["Medication pass: pneumonia and insulin", "Robert has pneumonia and type 2 diabetes. His 08:00 pass includes basal, mealtime and correction insulin, antibiotic tablets, a nebulizer and ear drops, and he may need a PRN IM antiemetic."], "mp3": ["Medication pass: ulcer, iron and insulin", "Evelyn is recovering from a bleeding stomach ulcer. Mix her NPH and regular insulin, give IM iron by Z-track, an inhaler with a spacer, eye ointment and tablets."], "mp4": ["Medication pass: alcohol withdrawal", "Marcus is on day 2 of alcohol withdrawal. Score his CIWA-Ar before his lorazepam, then give IM thiamine, a potassium liquid, SC enoxaparin, an inhaler and eye ointment."], "mp5": ["Medication pass: UTI and delirium", "Lillian, 84, is getting over a UTI with delirium. Her 08:00 pass includes a liquid antibiotic, tablets, eye drops, an inhaler with a spacer, SC heparin and her monthly IM B12. Check her blood work first."]};
 const cardOf = sc => CARD[sc.sharedFrom || sc.id] || [sc.title, sc.blurb];
 const openTitle = sc => cardOf(sc)[0];
 function scCard(sc) {
@@ -5254,7 +5920,7 @@ function drawDoc(keep = {}) {
     <div class="vform">
       ${g ? `<div class="field"><label for="mdAmt">Amount given${range ? ' (dose within range)' : ''}</label><input class="input" id="mdAmt" value="${esc(keep.mdAmt || '')}" placeholder="e.g. 2 tabs, 0.5 mL"></div>` :
         `<div class="field"><label for="mdWhy">Reason not given</label><select class="input" id="mdWhy">${NOT_GIVEN.map(x => `<option${keep.mdWhy === x ? ' selected' : ''}>${x}</option>`).join('')}</select></div>`}
-      ${g && inj ? `<div class="field"><label for="mdSite">Injection site</label><select class="input" id="mdSite"><option value="">Select site</option>${['Abdomen — left upper', 'Abdomen — right upper', 'Abdomen — left lower', 'Abdomen — right lower', 'Upper arm — left', 'Upper arm — right', 'Thigh — left', 'Thigh — right'].map(x => `<option${keep.mdSite === x ? ' selected' : ''}>${x}</option>`).join('')}</select></div>` : ''}
+      ${g && inj ? `<div class="field"><label for="mdSite">Injection site</label><select class="input" id="mdSite"><option value="">Select site</option>${(/\bIM\b/.test(m.route) && !iv ? ['Deltoid — left', 'Deltoid — right', 'Ventrogluteal — left', 'Ventrogluteal — right', 'Vastus lateralis — left', 'Vastus lateralis — right'] : ['Abdomen — left upper', 'Abdomen — right upper', 'Abdomen — left lower', 'Abdomen — right lower', 'Upper arm — left', 'Upper arm — right', 'Thigh — left', 'Thigh — right']).map(x => `<option${keep.mdSite === x ? ' selected' : ''}>${x}</option>`).join('')}</select></div>` : ''}
       ${g && iv ? `<div class="field"><label for="mdSite">IV site</label><select class="input" id="mdSite"><option value="">Select line</option>${p.lda.filter(l => /IV/.test(l.type)).map(l => `<option${keep.mdSite === l.site ? ' selected' : ''}>${esc(l.site)} ${esc(l.size)}</option>`).join('')}</select></div>` : ''}
       ${m.needsBG ? `<div class="field"><label for="mdBG">Blood glucose (mmol/L)</label><input class="input mono" id="mdBG" value="${esc(keep.mdBG ?? (latestBG && now() - latestBG.t <= 30 ? latestBG.v : ''))}"></div>` : ''}
       ${prn && g ? `<div class="field"><label for="mdReason">Reason for PRN</label><input class="input" id="mdReason" value="${esc(keep.mdReason || '')}" placeholder="e.g. pain 7/10 right knee"></div>
