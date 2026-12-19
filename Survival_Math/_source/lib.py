@@ -1,8 +1,9 @@
 """Shared pieces for building Survival Math chapters: number formatting, the page shell
 (reusing the live site's own style blocks), worked-example and question builders."""
-import base64, json, re, html, struct
+import json, re, html
 from decimal import Decimal, ROUND_HALF_UP, ROUND_DOWN
 from pathlib import Path
+import figures
 
 HERE = Path(__file__).parent
 BOOK = "Survival Math: A Canadian Open Text"
@@ -49,30 +50,13 @@ TITLES = {
     14: "Intake and Output",
     15: "The Survival Test",
 }
-# ----------------------------------------------------------------- pixel art (drawn in Aseprite by art/make_art.lua)
-ART = HERE / "art"
-HERO_ALT = ("Pixel art. A smiling calculator waves beside a camp fire and a first-aid tent at night. "
-            "The stars above spell D ÷ H × Q.")
-
-
-def art_uri(name):
-    """A drawing as a data URI, so every web page stays one self-contained file."""
-    return "data:image/png;base64," + base64.b64encode((ART / f"{name}.png").read_bytes()).decode()
-
-
+# ----------------------------------------------------------------- teaching figures (drawn by figures.py)
 def fig(name, label, caption, alt):
-    """A teaching figure (drawn by art/make_figures.lua), with a numbered caption and a full text description."""
-    data = (ART / f"{name}.png").read_bytes()
-    w, h = struct.unpack(">II", data[16:24])
-    return (f'<figure class="sm-fig"><img src="data:image/png;base64,{base64.b64encode(data).decode()}" '
-            f'alt="{label}. Described under Show figure text, below." width="{w}" height="{h}">'
+    """A teaching figure, with a numbered caption and a full text description."""
+    return (f'<figure class="sm-fig">{figures.draw(name, label + ". Described under Show figure text, below.")}'
             f'<figcaption><strong>{label}</strong> {caption} '
             f'<button type="button" class="sm-figzoom">Enlarge figure</button></figcaption>'
             f'<details class="sm-figtext"><summary>Show figure text</summary><p>{html.escape(alt)}</p></details></figure>')
-
-
-def badge_name(n):
-    return "badgeA" if n == "A" else f"badge{n:02d}"
 
 
 ISMP_REF = ("<p>Institute for Safe Medication Practices Canada. (2025). <em>Do not use: List of dangerous abbreviations, "
@@ -218,10 +202,13 @@ FOOTER = """<footer class="osn-footer" role="contentinfo">
 class Shell:
     def __init__(self, ref_path):
         ref = Path(ref_path).read_text(encoding="utf-8")
-        self.site_styles = "\n".join(m.group(0) for m in re.finditer(r"<style[^>]*>.*?</style>", ref, re.S))
+        # The site's own four blocks, whichever state the chapter is in: optimize_site.py adds more blocks and moves the fonts to assets/
+        blocks = [m.group(0) for m in re.finditer(r"<style[^>]*>.*?</style>", ref, re.S)]
+        blocks = blocks[:1] + [b for b in blocks[1:] if re.match(r'<style id="osn-(ehr-style|site-look|site-tidy-style)"', b)]
+        self.site_styles = re.sub(r"(?<![./\w])assets/fonts/", SITE + "assets/fonts/", "\n".join(blocks))
         assert self.site_styles.count("<style") == 4, "expected the four site style blocks"
         self.extra = ('<style id="survival-math-style">\n'
-                      + (HERE / "extra.css").read_text(encoding="utf-8").replace("RIDGE_URI", art_uri("ridge")) + "</style>")
+                      + (HERE / "extra.css").read_text(encoding="utf-8") + "</style>")
         self.engine = (HERE / "engine.js").read_text(encoding="utf-8")
         self.glossary = {}
 
@@ -305,13 +292,11 @@ class Shell:
         for q in bank.q:
             for h in re.findall(r'href="#([^"]+)"', q["rat"] + q["stem"]):
                 assert h in ids, (n, q["id"], h)
-        badge = art_uri(badge_name(n))
-        meta["art"] = badge
         data = {"meta": meta, "pages": P, "questions": bank.q, "terms": []}
         if extra_data:
             data.update(extra_data)
         return self.head(f"{meta['label']}: {title} · {BOOK}", desc,
-                         f'\n<style>:root{{--sm-badge:url("{badge}")}}</style>', file=APPX_FILE if appx else FILES[n]) + f"""
+                         file=APPX_FILE if appx else FILES[n]) + f"""
 <body>
 {self.header(True)}
 <div class="wrap">

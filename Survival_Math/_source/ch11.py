@@ -112,7 +112,7 @@ def build(shell):
 {box("clinical-safety", "Read the package", "<p>You cannot tell the drop factor by looking at the tubing. Read it on the package every time. The wrong drop factor makes the whole calculation wrong.</p>")}
 <p>Figure 11.1 shows a macrodrip and a microdrip chamber.</p>
 {fig("fig_ch11_drip", "Figure 11.1", "Two drip chambers. Count the drops for one minute, and set the speed with the roller clamp.",
-     "Pixel drawing of two drip chambers, each with a red roller clamp on the tubing below it. The macrodrip chamber, 10, 15 or 20 drops/mL, makes big drops. The microdrip chamber, 60 drops/mL, has a thin needle that makes tiny drops. Between them is a stopwatch: count the drops for one minute. The drop factor is on the tubing package. mL times drop factor divided by minutes equals drops per minute.")}"""
+     "Drawing of two drip chambers, each with a roller clamp on the tubing below it. The macrodrip chamber, 10, 15 or 20 drops/mL, makes big drops. The microdrip chamber, 60 drops/mL, has a thin needle that makes tiny drops. Between them is a stopwatch: count the drops for one minute. The drop factor is on the tubing package. mL times drop factor divided by minutes equals drops per minute.")}"""
 
     assert rnd(1000 * 15 / 480, 0) == 31
     ex1 = drip_ex(1, "A bag over 8 hours", "The time is in hours, so it has to be changed first.", "1000 mL normal saline IV over 8 hours", 1000, 8, "h", 15, 31,

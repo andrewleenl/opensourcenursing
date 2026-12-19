@@ -107,7 +107,7 @@ def build(shell):
 ], row_head=True)}
 <p>Choose the smallest syringe that holds the dose. The lines are easier to read.</p>
 {fig("fig_ch12_insulin", "Figure 12.1", "An insulin syringe is marked in units, not mL. This one is filled to 6 units.",
-     "Pixel drawing of a 0.3 mL insulin syringe with an orange plunger, drawn to scale. It has a line every 1 unit and a number every 5 units, up to 30. It is filled to the 6 line, marked 6 units in red. The order says 6 units. Draw up to the 6 line. No math. Never use a mL syringe for insulin.")}
+     "Drawing of a 0.3 mL insulin syringe with an orange plunger, drawn to scale. It has a line every 1 unit and a number every 5 units, up to 30. It is filled to the 6 line, marked 6 units in red. The order says 6 units. Draw up to the 6 line. No math. Never use a mL syringe for insulin.")}
 {box("clinical-safety", "Never use a syringe marked in mL for insulin", "<p>8 units of U-100 insulin is 0.08 mL. In a syringe marked in mL, the decimal point is easy to put in the wrong place. Then 0.08 mL becomes 0.8 mL. That is 80 units. Ten times the dose.</p><p>Use an insulin syringe or an insulin pen. Always.</p>")}
 {box("clinical-safety", "Insulin pens", "<p>One pen, one patient. Never share a pen, even with a new needle.</p><p>Prime the pen before every dose. This means giving a small test shot into the air, often 2 units. Follow the pen’s instructions. This priming shot is not part of the dose.</p><p>After the dose, hold the needle in for as long as the pen’s instructions say, often 6 to 10 seconds.</p>")}
 {box("clinical-safety", "Write the word units", f"<p>Never write U for units. A handwritten U looks like a zero, so 10U is read as 100 ({ISMP_CITE}).</p><p>In a dose, always write the word units.</p>")}

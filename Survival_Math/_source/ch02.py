@@ -123,7 +123,7 @@ def build(shell):
 <div class="sm-ladder"><span class="units">kg → g → mg → mcg</span><span class="how">Biggest unit on the left. Smallest unit on the right.</span></div>
 <div class="sm-ladder"><span class="units">L → mL</span><span class="how">Bigger unit on the left. Smaller unit on the right.</span></div>
 {fig("fig_ch02_stairs", "Figure 2.1", "The weight ladder, drawn as steps. Each step down is × 1000. Each step up is ÷ 1000.",
-     "Pixel drawing of four stairs going down from left to right, labelled kg, g, mg and mcg. A small calculator character stands on the top step, kg. A red arrow at each step down is marked times 1000. A key says: down a step, times 1000; up a step, divide by 1000.")}
+     "Drawing of four stairs going down from left to right, labelled kg (kilograms), g (grams), mg (milligrams) and mcg (micrograms). A red arrow at each step down is marked times 1000. A key says: down a step, times 1000; up a step, divide by 1000.")}
 <div class="sm-formula" role="group" aria-label="The rule"><span class="lbl">The one rule</span>
 <span class="f">Big unit to small unit: × 1000</span><span class="f">Small unit to big unit: ÷ 1000</span></div>
 <p class="sm-say">Smaller unit, bigger number. Bigger unit, smaller number.</p>

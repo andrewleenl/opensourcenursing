@@ -133,7 +133,7 @@ def build(shell):
 <p>You press the keys in the same order (Figure 1.1):</p>
 {keys(["75", "÷", "80", "×", "2"], "1.875")}
 {fig("fig_ch01_keys", "Figure 1.1", "Type left to right. The numbered tags show the order of the keys.",
-     "Pixel drawing of a calculator. Its screen shows 1.875. Yellow tags number the keys in the order they are pressed: 7, 5, divide, 8, 0, times, 2, then equals. Beside it: the formula says 75 divided by 80 times 2. Press the keys in the same order, 1 to 8. Press equals once, at the end. Then read the screen: 1.875.")}
+     "Drawing of a calculator. Its screen shows 1.875. Small tags number the keys in the order they are pressed: 7, 5, divide, 8, 0, times, 2, then equals. Beside it: the formula says 75 divided by 80 times 2. Press the keys in the same order, 1 to 8. Press equals once, at the end. Then read the screen: 1.875.")}
 {box("scope-in-practice", "Which calculator?", "<p>Use a basic calculator that your school or agency allows. Your phone may not be allowed in a test or on the unit. Practise with the calculator you will really use.</p>")}"""
 
     assert rnd(75 / 80 * 2, 1) == 1.9 and rnd(75 / 80, 1) == 0.9 and fmt(0.9 * 2) == "1.8"

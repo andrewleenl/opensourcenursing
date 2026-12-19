@@ -33,19 +33,18 @@ PDF are built from the same chapter files, so they always match.
   appA.py           the online RN appendix
   engine.js         the in-page engine: navigation, questions, practice tools
   extra.css         Survival Math styles added on top of the site styles
-  pdf/fonts         the fonts the PDF uses (Atkinson Hyperlegible, SIL OFL)
-  art/make_figures.lua  draws the 15 teaching figures in Aseprite (fig_*.png),
-                    one for each chapter.
+  pdf/fonts         the fonts the PDF uses (Atkinson Hyperlegible, SIL OFL).
+                    SMMicro holds one letter, the micro sign, which Atkinson lacks.
+  figures.py        draws the 15 teaching figures, one for each chapter, and the
+                    cover. They are vector drawings (SVG), so they stay sharp at
+                    any size. The web pages and the PDF use the same drawings.
                     Every number in a figure comes from a worked example in its
                     chapter. If you change the example, change the figure too.
-                    Run it the same way as make_art.lua, below.
-  art/make_art.lua  draws the pixel art in Aseprite: a badge for every chapter,
-                    the camp scene and the mountain strip. Beside it are the
-                    drawings it wrote: .aseprite (editable) and .png (used by
-                    the build). To redraw after editing the script, from _source:
-                      Aseprite.exe -b --script-param out=art --script art\make_art.lua
-                    Then rebuild. If you edit a .aseprite by hand instead, export
-                    it to the same .png name at 8 times size (the camp scene at 6).
+                    To look at all of them on one page, from _source:
+                      python figures.py preview.html
+  art/              the earlier pixel-art figures and badges, with the Aseprite
+                    scripts that drew them. Kept for reference. The build does
+                    not use them.
 
 To rebuild after an edit (Python 3.10 or newer):
   1. Save any current chapter page from opensourcenursing.ca as a single .html

@@ -126,7 +126,7 @@ def build(shell):
 <p>When there is no number after the slash, it means 1. So 10 mg/mL is 10 mg in 1 mL. For tablets and capsules, Q is always 1: 1 tablet or 1 capsule.</p>
 <p>Figure 3.1 points to each part of the amoxicillin label.</p>
 {fig("fig_ch03_label", "Figure 3.1", "Where H and Q are on a label. The total in the bottle is not Q.",
-     "Pixel drawing of an amber medicine bottle. Its label reads: amoxicillin, oral suspension, 250 mg/5 mL, 150 mL, then a DIN, a lot number and an expiry date. Lines point to each part. Drug name: match it to the order. The strength, 250 mg/5 mL, is highlighted: H = 250 mg and Q = 5 mL. 150 mL is the whole bottle. It is not Q. Expiry date: do not give it after this date. Read the slash as in.")}
+     "Drawing of an amber medicine bottle. Its label reads: amoxicillin, oral suspension, 250 mg/5 mL, 150 mL, then a DIN, a lot number and an expiry date. Lines point to each part. Drug name: match it to the order. The strength, 250 mg/5 mL, is highlighted: H = 250 mg and Q = 5 mL. 150 mL is the whole bottle. It is not Q. Expiry date: do not give it after this date. Read the slash as in.")}
 <h3>Four traps</h3>
 {checks([
     ("The total is not Q.", ["A bottle of amoxicillin 250 mg/5 mL holds 150 mL. Q is 5 mL, not 150 mL.", "A bottle of metoprolol 50 mg holds 100 tablets. Q is 1 tablet, not 100."]),

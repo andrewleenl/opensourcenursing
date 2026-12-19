@@ -4,10 +4,12 @@
 Usage: python3 pdf.py <reference_chapter.html> <out.pdf>
 Needs WeasyPrint (pip install weasyprint) and the fonts in pdf/fonts.
 """
+import base64
 import re, sys, html as H
 from pathlib import Path
 from weasyprint import HTML
-from lib import HERO_ALT, badge_name, BOOK, AUTHOR, FILES, TITLES, TOC_FILE, SHEET_FILE, GLOSS_FILE, APPX_FILE, APPX_TITLE, NOTES, fmt
+import figures
+from lib import BOOK, AUTHOR, FILES, TITLES, TOC_FILE, SHEET_FILE, GLOSS_FILE, APPX_FILE, APPX_TITLE, NOTES, fmt
 from capture import collect
 
 HERE = Path(__file__).parent
@@ -124,21 +126,16 @@ def questions_page(c, pg):
     return head + intro + '<div class="qs">' + "".join(q_html(QS[i], n) for i in qids) + "</div>"
 
 
-# ------------------------------------------------------------------ pixel art (drawn in Aseprite: art/make_art.lua)
-def art(n):
-    """Path of a chapter's badge, as seen from the pdf folder."""
-    return f"../art/{badge_name(n)}.png"
-
-
+# ------------------------------------------------------------------ part pages
 def part_page(num):
-    """A full navy page before the first chapter of each part: its chapters as badges, over the camp scene."""
+    """A full navy page before the first chapter of each part: its name and its chapters."""
     _, name, chs = PARTS[num - 1]
-    rows = "".join(f'<tr><td class="pt-b"><img src="{art(n)}" alt=""></td>'
-                   f'<td class="pt-t"><span class="pt-n">Chapter {n}</span>{H.escape(TITLES[n])}</td></tr>' for n in chs)
-    return (f'<section class="part"><p class="pt-kicker">Survival Math · Part {num} of {len(PARTS)}</p>'
+    rows = "".join(f'<tr><td class="pt-n">{n}</td><td class="pt-t"><a href="#c{n}">{H.escape(TITLES[n])}</a></td></tr>' for n in chs)
+    first = " pt-first" if num == 1 else ""
+    return (f'<section class="part{first}"><p class="pt-kicker">Part {num}</p>'
             f'<p class="pt-title">{H.escape(name)}</p><div class="pt-rule"></div>'
             f'<table class="pt-list">{rows}</table>'
-            f'<img class="pt-hero" src="../art/hero.png" alt=""></section>')
+            f'<div class="pt-band">{figures.part_band()}</div></section>')
 
 
 # ------------------------------------------------------------------ chapters
@@ -160,56 +157,22 @@ def chapter_html(c):
             inner = fix_links(clean(body, n), n)
         if pid == "summary":
             cls.append("sec-summary")
-            inner = inner.replace('<div class="sm-card2">', f'<div class="sm-card2"><img class="sc-badge" src="{art(n)}" alt="">', 1)
         secs.append(f'<section class="{" ".join(cls)}" id="{sid}">{inner}</section>')
     num, pname = PART_OF[n]
     first = " ch-first" if n == 1 else ""
     lead = "".join(f'<p class="ch-lead">{H.escape(t)}</p>' for t in c["intro"])
     return (part_page(num) if n == PARTS[num - 1][2][0] else "") + (
             f'<section class="chapter{first}" id="c{n}">'
-            f'<header class="ch-open"><div class="ch-head"><div class="ch-hl"><p class="ch-kicker">Part {num}: {H.escape(pname)} · Chapter {n}</p>'
+            f'<header class="ch-open"><p class="ch-kicker">Part {num} · {H.escape(pname)}</p>'
+            f'<div class="ch-head"><p class="ch-num"><span class="ch-w">Chapter </span>{n}</p>'
             f'<h1 class="ch-title" data-run="Chapter {n} · {H.escape(title)}" data-bm="{n}. {H.escape(title)}">{H.escape(title)}</h1></div>'
-            f'<div class="ch-hr"><img class="ch-badge" src="{art(n)}" alt=""></div></div>'
             f'{lead}{fix_links(c["outcomes"], n)}</header>' + "".join(secs) + "</section>")
 
 
 # ------------------------------------------------------------------ front matter
-# The cover's "Required" checklist: two ticked items and one crossed out.
-# The drawings are fixed-size SVGs (1 unit = 1pt) so they need no scaling.
-CV_TICK = (f'<svg class="cv-box" width="30pt" height="30pt" viewBox="0 0 40 40" aria-hidden="true">'
-           f'<rect x="3" y="3" width="34" height="34" rx="6" fill="#fff" stroke="{LAKE}" stroke-width="3"/>'
-           f'<path d="M10 21 L17.5 28.5 L31 12" fill="none" stroke="{OK}" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/></svg>')
-CV_CROSS = (f'<svg class="cv-box" width="30pt" height="30pt" viewBox="0 0 40 40" aria-hidden="true">'
-            f'<rect x="3" y="3" width="34" height="34" rx="6" fill="#fff" stroke="{MUTED}" stroke-width="3"/>'
-            f'<path d="M11 11 L29 29 M29 11 L11 29" fill="none" stroke="{MAPLE}" stroke-width="5" stroke-linecap="round"/></svg>')
-# Sized to cross out "Being good at math" at 23pt. If that wording or size changes, change the 226 widths to match.
-CV_STRIKE = (f'<svg class="cv-strike" width="226pt" height="30pt" viewBox="0 0 226 30" aria-hidden="true">'
-             f'<path d="M2 18 C 45 11, 83 20, 128 14 S 197 12, 224 16" fill="none" stroke="{MAPLE}" stroke-width="4" stroke-linecap="round"/>'
-             f'<path d="M6 13 C 60 19, 113 10, 162 17 S 207 19, 221 11" fill="none" stroke="{MAPLE}" stroke-width="2.5" stroke-linecap="round" opacity=".85"/></svg>')
-
-cover = f"""<section class="cover">
-<p class="cv-top">OpenSourceNursing.ca · Canadian Open Educational Resources for Nursing Education</p>
-<div class="cv-mid">
-<p class="cv-formula" aria-hidden="true">D ÷ H × Q</p>
-<h1 class="cv-title">Survival Math</h1>
-<p class="cv-sub">A Canadian Open Text</p>
-<div class="cv-rule"></div>
-</div>
-<div class="cv-card-wrap"><div class="cv-card-sh"></div>
-<div class="cv-card"><div class="cv-card-bar"></div>
-<p class="cv-req">Required</p>
-<ul class="cv-list">
-<li>{CV_TICK}A calculator</li>
-<li>{CV_TICK}The ability to plug in numbers</li>
-<li class="cv-no">{CV_CROSS}<s>Being good at math</s>{CV_STRIKE}<span class="cv-stamp">Not required</span></li>
-</ul>
-</div></div>
-<div class="cv-bot"><p class="cv-author">Andrew Lee</p><p class="cv-cred">BEd, BN, MN, RN, CCN(C)</p>
-<p class="cv-ed">First edition · December 2026 · CC BY-NC-SA 4.0</p></div>
-</section>"""
+cover = f'''<section class="cover">{figures.cover("Andrew Lee", "BEd, BN, MN, RN, CCN(C)", "First edition, December 2026")}</section>'''
 
 titlepage = f"""<section class="titlepage fm">
-<img class="tp-hero" src="../art/hero.png" alt="{H.escape(HERO_ALT)}">
 <p class="tp-title">Survival Math</p>
 <p class="tp-sub">A Canadian Open Text</p>
 <div class="tp-rule"></div>
@@ -300,7 +263,7 @@ references = """<section class="backm refs-page" id="book-references"><h1 class=
 # ------------------------------------------------------------------ styles
 CSS = (HERE / "pdf" / "fonts.css").read_text(encoding="utf-8") + f"""
 @page {{
-  size: letter; margin: 0.9in 0.85in 0.85in 0.85in;
+  size: letter; margin: 0.85in 0.85in 0.75in 0.85in;
   @top-left {{ content: none }} @top-right {{ content: none }}
   @bottom-left {{ content: none }} @bottom-right {{ content: none }}
 }}
@@ -318,10 +281,12 @@ CSS = (HERE / "pdf" / "fonts.css").read_text(encoding="utf-8") + f"""
   @bottom-center {{ content: counter(page, lower-roman); font: 700 9pt "Atkinson Hyperlegible Next"; color: {LAKE}; vertical-align: top; padding-top: 14pt }} }}
 @page cover {{ margin: 0; background: {LAKE}; @bottom-center {{ content: none }} }}
 @page part {{ margin: 0; background: {LAKE}; @top-left {{ content: none }} @top-right {{ content: none }} @bottom-left {{ content: none }} @bottom-right {{ content: none }} }}
+@page partfirst {{ margin: 0; background: {LAKE}; counter-reset: page 1; @top-left {{ content: none }} @top-right {{ content: none }} @bottom-left {{ content: none }} @bottom-right {{ content: none }} }}
 @page blank {{ @top-left {{ content: none }} @top-right {{ content: none }} @bottom-left {{ content: none }} @bottom-right {{ content: none }} }}
-@page :nth(1 of chfirst) {{ counter-reset: page 1; @top-left {{ content: none }} @top-right {{ content: none }} }}
+@page :nth(1 of chfirst) {{ @top-left {{ content: none }} @top-right {{ content: none }} }}
 
-html {{ font-family: "Atkinson Hyperlegible Next", sans-serif; font-size: 10.6pt; line-height: 1.5; color: {INK}; }}
+.mu {{ font-family: "SM Micro" }}
+html {{ font-family: "Atkinson Hyperlegible Next", sans-serif; font-size: 10.5pt; line-height: 1.46; color: {INK}; }}
 body {{ margin: 0 }}
 p {{ margin: 0 0 7pt; orphans: 3; widows: 3 }}
 a {{ color: {MAPLE}; text-decoration: none }}
@@ -329,6 +294,7 @@ strong, b {{ font-weight: 700 }}
 h1, h2, h3, h4 {{ color: {LAKE}; line-height: 1.22; break-after: avoid; bookmark-level: none }}
 h2 {{ font-size: 15pt; margin: 20pt 0 8pt; padding-top: 6pt; border-top: 1.2pt solid {LINE}; bookmark-level: 2 }}
 .sec > h2:first-child {{ margin-top: 22pt }}
+h2 + p {{ break-after: avoid }}
 h3 {{ font-size: 11.6pt; margin: 13pt 0 5pt }}
 ul, ol {{ margin: 0 0 8pt; padding-left: 18pt }}
 li {{ margin: 0 0 3pt }}
@@ -338,46 +304,25 @@ small {{ font-size: 85% }}
 a.pref::after {{ content: " (p.\\00a0" target-counter(attr(href url), page) ")"; color: {MUTED}; font-size: 88% }}
 
 /* cover */
-.cover {{ page: cover; height: 11in; padding: 0.85in 0.9in; box-sizing: border-box; color: #fff; position: relative; bookmark-level: none }}
-.cv-top {{ font-size: 8.5pt; letter-spacing: .08em; text-transform: uppercase; color: #C9D6E6; margin: 0 }}
-.cv-mid {{ position: absolute; left: 0.9in; right: 0.9in; top: 1.55in }}
-.cv-formula {{ font-family: "Atkinson Hyperlegible Mono"; font-weight: 600; font-size: 22pt; color: #F2B8B2; letter-spacing: .06em; margin: 0 0 14pt }}
-.cv-title {{ font-size: 60pt; font-weight: 700; color: #fff; margin: 0; line-height: 1.02; bookmark-level: none }}
-.cv-sub {{ font-size: 22pt; color: #DCE5F0; margin: 6pt 0 0 }}
-.cv-rule {{ width: 1.6in; height: 5pt; background: {MAPLE}; margin: 22pt 0 0 }}
-.cv-card-wrap {{ position: absolute; left: 0.9in; right: 0.9in; top: 4.75in }}
-.cv-card-sh {{ position: absolute; left: 0; right: 0; top: 10pt; bottom: -10pt; background: #172C48; border-radius: 10pt }}
-.cv-card {{ position: relative; background: #FBFAF6; color: {INK}; border-radius: 10pt; padding: 22pt 28pt 26pt }}
-.cv-card-bar {{ position: absolute; left: 0; right: 0; top: 0; height: 9pt; background: {MAPLE}; border-radius: 10pt 10pt 0 0 }}
-.cv-req {{ font-size: 12pt; font-weight: 700; letter-spacing: .16em; text-transform: uppercase; color: {LAKE}; margin: 6pt 0 12pt; line-height: 1.22 }}
-ul.cv-list {{ list-style: none; margin: 0; padding: 0 }}
-.cv-list li {{ position: relative; margin: 0; padding: 13pt 0 13pt 46pt; border-top: 1.2pt solid #D9DEE5; font-size: 23pt; font-weight: 600; line-height: 30pt }}
-.cv-box {{ position: absolute; left: 0; top: 13pt; width: 30pt; height: 30pt }}
-.cv-no s {{ text-decoration: none; color: {MUTED} }}
-.cv-strike {{ position: absolute; left: 38pt; top: 13pt; width: 226pt; height: 30pt }}
-.cv-stamp {{ position: absolute; right: 0; top: 17pt; font-size: 11pt; font-weight: 700; letter-spacing: .12em; text-transform: uppercase; color: {MAPLE}; border: 2.2pt solid {MAPLE}; border-radius: 5pt; padding: 5pt 9pt 4pt; line-height: 1; transform: rotate(-6deg) }}
-.cv-bot {{ position: absolute; left: 0.9in; right: 0.9in; bottom: 0.85in; border-top: 1pt solid #4A6585; padding-top: 14pt }}
-.cv-author {{ font-size: 16pt; font-weight: 700; margin: 0 }}
-.cv-cred {{ font-size: 10pt; color: #C9D6E6; margin: 2pt 0 10pt }}
-.cv-ed {{ font-size: 9pt; color: #C9D6E6; margin: 0; letter-spacing: .04em }}
+.cover {{ page: cover; height: 11in; bookmark-level: none }}
+.cover .sm-svg {{ display: block; width: 8.5in; height: 11in }}
 
 /* front matter */
 .fm {{ page: front; break-before: page }}
-.titlepage {{ text-align: center; padding-top: 0.2in }}
-.tp-hero {{ display: block; width: 100%; margin: 0 0 0.75in; border: 2.5pt solid #12233B; border-radius: 7pt; image-rendering: pixelated }}
-.tp-title {{ font-size: 38pt; font-weight: 700; color: {LAKE}; margin: 0; line-height: 1.05 }}
-.tp-sub {{ font-size: 17pt; color: {MUTED}; margin: 6pt 0 0 }}
-.tp-rule {{ width: 1.2in; height: 4pt; background: {MAPLE}; margin: 22pt auto }}
-.tp-author {{ font-size: 13pt; font-weight: 700; margin: 0 }}
+.titlepage {{ padding-top: 1.5in }}
+.tp-title {{ font-size: 46pt; font-weight: 700; color: {LAKE}; margin: 0; line-height: 1.05; letter-spacing: -.01em }}
+.tp-sub {{ font-size: 18pt; color: {MUTED}; margin: 8pt 0 0 }}
+.tp-rule {{ width: 0.9in; height: 3.5pt; background: {MAPLE}; margin: 24pt 0 26pt }}
+.tp-author {{ font-size: 13.5pt; font-weight: 700; margin: 0 }}
 .tp-org {{ color: {MUTED}; margin: 2pt 0 0 }}
-.tp-pub {{ margin-top: 1.7in; font-weight: 600; color: {LAKE} }}
+.tp-pub {{ margin-top: 3.4in; font-weight: 600; color: {LAKE} }}
 .tp-ed {{ color: {MUTED}; font-size: 9.5pt }}
 .copyright {{ font-size: 8.6pt; line-height: 1.42; padding-top: 0 }}
 .copyright p {{ margin-bottom: 5pt }}
 .cp-notes {{ padding-left: 13pt; margin: 0 0 6pt }} .cp-notes li {{ margin: 0 0 3pt }}
 .cp-h {{ font-size: 9.5pt; border: 0; padding: 0; margin: 12pt 0 3pt; bookmark-level: none; text-transform: uppercase; letter-spacing: .06em }}
 .hang {{ padding-left: 2.2em; text-indent: -2.2em }}
-.fm-title, .bm-title {{ font-size: 26pt; margin: 0 0 6pt; padding-bottom: 10pt; border-bottom: 4pt solid {MAPLE}; bookmark-level: 1 }}
+.fm-title, .bm-title {{ font-size: 26pt; margin: 0 0 6pt; padding-bottom: 10pt; border-bottom: 1.6pt solid {LAKE}; bookmark-level: 1 }}
 .fm-lead {{ font-size: 12.5pt; line-height: 1.45; color: {LAKE}; margin: 12pt 0 12pt }}
 
 /* contents */
@@ -397,31 +342,30 @@ ul.toc {{ list-style: none; padding: 0; margin: 10pt 0 0; font-size: 10.2pt }}
 .chapter {{ page: chapter; break-before: page }}
 .ch-first {{ page: chfirst }}
 .ch-open {{ margin: 0 0 4pt }} .ch-open h2 {{ bookmark-level: none }}
-.ch-head {{ display: table; width: 100%; margin: 0 0 14pt; padding-bottom: 10pt; border-bottom: 4pt solid {MAPLE} }}
-.ch-hl {{ display: table-cell; vertical-align: bottom }}
-.ch-hr {{ display: table-cell; width: 96pt; vertical-align: bottom; text-align: right }}
-.ch-badge {{ width: 68pt; height: 68pt; padding: 5pt; background: #FBF6E6; border: 2.2pt solid #12233B; border-radius: 9pt; image-rendering: pixelated }}
-.sc-badge {{ position: absolute; right: 14pt; top: -34pt; width: 44pt; height: 44pt; padding: 3pt; background: #FBF6E6; border: 1.8pt solid #12233B; border-radius: 6pt; image-rendering: pixelated }}
+.ch-kicker {{ font-size: 8.6pt; font-weight: 700; letter-spacing: .12em; text-transform: uppercase; color: {MUTED}; margin: 0 0 16pt }}
+.ch-head {{ margin: 0 0 16pt; padding-bottom: 13pt; border-bottom: 1.6pt solid {LAKE} }}
+.ch-num {{ font-size: 50pt; font-weight: 700; line-height: 1; color: {MAPLE}; margin: 0 0 6pt; break-after: avoid }}
+.ch-w {{ font-size: 14pt; letter-spacing: .02em }}
 
 /* teaching figures */
 figure.sm-fig {{ margin: 12pt auto 12pt; padding: 0; width: 5.3in; break-inside: avoid }}
-.sm-fig img {{ display: block; width: 100%; border-radius: 5pt; image-rendering: pixelated }}
+.sm-fig .sm-svg {{ display: block; width: 100%; height: auto; border: 0.8pt solid {LINE}; border-radius: 4pt; box-sizing: border-box }}
 .sm-fig figcaption {{ margin-top: 5pt; font-size: 9.2pt; color: {MUTED}; line-height: 1.4 }}
 .sm-fig figcaption strong {{ color: {LAKE} }}
 .sm-figzoom, .sm-figtext {{ display: none }}
 
 /* part pages */
-.part {{ page: part; break-before: page; height: 11in; padding: 1in 0.9in 0; box-sizing: border-box; position: relative; color: #fff; overflow: hidden }}
-.pt-kicker {{ font-size: 9.5pt; font-weight: 700; letter-spacing: .16em; text-transform: uppercase; color: #F2B8B2; margin: 0 0 10pt }}
-.pt-title {{ font-size: 40pt; font-weight: 700; line-height: 1.05; color: #fff; margin: 0 }}
-.pt-rule {{ width: 1.6in; height: 5pt; background: {MAPLE}; margin: 20pt 0 22pt }}
-table.pt-list {{ width: auto; border-collapse: collapse; font-size: 15pt; line-height: 1.25 }}
-table.pt-list td, table.pt-list tr:last-child td {{ border: 0; padding: 0 0 12pt; vertical-align: middle; color: #fff; font-weight: 700 }}
-table.pt-list td.pt-b {{ width: 62pt }}
-.pt-b img {{ display: block; width: 40pt; height: 40pt; padding: 3pt; background: #FBF6E6; border-radius: 7pt; image-rendering: pixelated }}
-.pt-n {{ display: block; font-size: 8.5pt; font-weight: 700; letter-spacing: .12em; text-transform: uppercase; color: #C9D6E6 }}
-.pt-hero {{ position: absolute; left: 0; bottom: 0; width: 8.5in; height: 2.8333in; image-rendering: pixelated }}
-.ch-kicker {{ font-size: 10pt; font-weight: 700; letter-spacing: .16em; text-transform: uppercase; color: {MAPLE}; margin: 0 0 4pt }}
+.part {{ page: part; break-before: page; height: 11in; padding: 1.5in 0.85in 0; box-sizing: border-box; position: relative; color: #fff; overflow: hidden }}
+.pt-first {{ page: partfirst }}
+.pt-kicker {{ font-size: 15pt; font-weight: 700; color: #F2B8B2; margin: 0 0 8pt }}
+.pt-title {{ font-size: 42pt; font-weight: 700; line-height: 1.08; color: #fff; margin: 0; letter-spacing: -.01em }}
+.pt-rule {{ width: 0.9in; height: 3.5pt; background: #D0342B; margin: 22pt 0 30pt }}
+table.pt-list {{ width: 100%; border-collapse: collapse; font-size: 15pt; line-height: 1.3 }}
+table.pt-list td, table.pt-list tr:last-child td {{ border: 0; border-bottom: 0.7pt solid #4A6585; padding: 10pt 0; vertical-align: baseline; color: #fff }}
+table.pt-list tr td.pt-n, table.pt-list tr:last-child td.pt-n {{ width: 36pt; font-weight: 700; color: #F2B8B2 }}
+.pt-t a {{ color: #fff }}
+.pt-band {{ position: absolute; left: 0; bottom: 0.7in; width: 8.5in }}
+.pt-band .sm-svg {{ display: block; width: 8.5in; height: auto }}
 .ch-title {{ font-size: 28pt; margin: 0; string-set: run attr(data-run); bookmark-level: 1; bookmark-label: attr(data-bm) }}
 .ch-lead {{ font-size: 12.5pt; line-height: 1.45; color: {LAKE}; margin: 0 0 8pt }}
 .sec-summary, .sec-questions {{ break-before: page }}
@@ -448,7 +392,6 @@ td.fx {{ font-family: "Atkinson Hyperlegible Mono"; font-size: 9pt }}
 ol.steps, ol.sm-checks {{ list-style: none; padding: 0; counter-reset: st; margin: 8pt 0 12pt }}
 ol.steps > li, ol.sm-checks > li {{ counter-increment: st; position: relative; padding: 0 0 0 26pt; margin: 0 0 7pt; break-inside: avoid }}
 ol.steps > li::before, ol.sm-checks > li::before {{ content: counter(st); position: absolute; left: 0; top: 0; width: 17pt; height: 17pt; border-radius: 9pt; background: {LAKE}; color: #fff; font-weight: 700; font-size: 9pt; text-align: center; line-height: 17pt }}
-ol.sm-checks > li::before {{ background: {MAPLE} }}
 ol.sm-checks > li > strong:first-child {{ display: block; color: {LAKE}; font-size: 11pt; margin-bottom: 1pt }}
 ol.sm-checks > li p {{ margin: 2pt 0 0 }}
 
@@ -470,10 +413,10 @@ ol.sm-checks > li p {{ margin: 2pt 0 0 }}
 .box-online::before {{ content: "Online practice tool"; color: #6A4C93 }}
 
 /* formula boxes */
-.sm-formula {{ margin: 12pt 0; padding: 12pt 14pt 30pt; background: {LAKE} url("../art/ridge.png") left bottom / auto 22pt repeat-x; image-rendering: pixelated; border-radius: 7pt; text-align: center; break-inside: avoid }}
-.sm-formula .lbl {{ display: block; font-size: 7.8pt; font-weight: 700; letter-spacing: .12em; text-transform: uppercase; color: #F2B8B2; margin-bottom: 4pt }}
-.sm-formula .f {{ display: block; font-size: 13pt; font-weight: 700; color: #fff; line-height: 1.4 }}
-.sm-formula .short {{ display: block; margin-top: 4pt; font-family: "Atkinson Hyperlegible Mono"; font-size: 10pt; color: #DCE5F0 }}
+.sm-formula {{ margin: 13pt 0; padding: 11pt 14pt 12pt; background: {TINT}; border: solid {LAKE}; border-width: 1.4pt 0; text-align: center; break-inside: avoid }}
+.sm-formula .lbl {{ display: block; font-size: 7.8pt; font-weight: 700; letter-spacing: .12em; text-transform: uppercase; color: {MAPLE}; margin-bottom: 4pt }}
+.sm-formula .f {{ display: block; font-size: 13pt; font-weight: 700; color: {LAKE}; line-height: 1.4 }}
+.sm-formula .short {{ display: block; margin-top: 4pt; font-family: "Atkinson Hyperlegible Mono"; font-size: 10pt; color: {INK} }}
 .sm-say {{ font-weight: 600; font-size: 11.4pt; color: {LAKE}; border-left: 3pt solid {MAPLE}; padding: 2pt 0 2pt 10pt; margin: 12pt 0 }}
 p.formula {{ font-family: "Atkinson Hyperlegible Mono"; font-size: 12pt; font-weight: 600; text-align: center; color: {LAKE} }}
 .sm-ladder {{ margin: 10pt 0; padding: 8pt; border: 1pt solid {LINE}; border-radius: 4pt; text-align: center; break-inside: avoid }}
@@ -489,9 +432,10 @@ table.pair td .sm-card {{ border: 0; padding: 0; background: transparent }}
 .sm-one {{ break-inside: avoid }}
 .sm-card .who {{ display: block; font-size: 7.2pt; font-weight: 700; letter-spacing: .1em; text-transform: uppercase; color: {MUTED}; margin-bottom: 2pt }}
 .sm-card .what {{ display: block; font-family: "Atkinson Hyperlegible Mono"; font-size: 9.6pt; font-weight: 600; line-height: 1.4 }}
+.sm-card .what small {{ display: block; font-weight: 400; color: {MUTED} }}
 
 /* worked examples */
-.sm-ex {{ margin: 14pt 0; padding: 9pt 12pt 6pt; border: 0.8pt solid {LINE}; border-top: 6pt solid {LAKE}; border-radius: 0 0 4pt 4pt; break-inside: avoid; background: #fff }}
+.sm-ex {{ margin: 14pt 0; padding: 9pt 12pt 6pt; border: 0.8pt solid {LINE}; border-top: 2.4pt solid {LAKE}; border-radius: 0 0 3pt 3pt; break-inside: avoid; background: #fff }}
 .sm-ex > h3 {{ margin: 0 0 1pt; font-size: 11.4pt }}
 .sm-ex .why {{ color: {MUTED}; font-size: 9.6pt; margin: 0 0 5pt }}
 .sm-step {{ display: table; width: 100%; border-top: 0.6pt solid #E1E7EE; padding: 5pt 0 2pt }}
@@ -507,7 +451,7 @@ table.pair td .sm-card {{ border: 0; padding: 0; background: transparent }}
 .sm-stop {{ background: {BADSOFT}; border: 1pt solid {MAPLE}; color: #7D1A14 }}
 
 /* survival card */
-.sm-card2 {{ position: relative; margin: 26pt 0 10pt; padding: 4pt 16pt 10pt; border: 2pt dashed {LAKE}; border-radius: 8pt; background: #FBFCFD }}
+.sm-card2 {{ margin: 12pt 0 10pt; padding: 5pt 18pt 10pt; border: 0.8pt solid #8A99AB; border-top: 2.4pt solid {MAPLE}; border-radius: 0 0 3pt 3pt; background: #fff }}
 .sm-card2 h3 {{ margin: 10pt 0 3pt; font-size: 10.6pt; text-transform: uppercase; letter-spacing: .06em; color: {MAPLE} }}
 .sm-card2 ol, .sm-card2 ul {{ margin-bottom: 4pt }}
 .sm-card2 .sm-formula {{ margin: 6pt 0 }}
@@ -547,7 +491,7 @@ dl.gloss dd {{ margin: 0 0 3pt; break-before: avoid }}
 .refs-page h2 {{ bookmark-level: none }}
 .refs p {{ padding-left: 2.2em; text-indent: -2.2em; margin-bottom: 7pt }}
 .sheet .sh-h {{ bookmark-level: none }}
-.sheet .tbl {{ break-inside: auto }}
+.sheet .tbl[aria-label^="Every formula"] {{ break-inside: auto }}
 .sheet table {{ font-size: 9.2pt }}
 .sheet td a {{ font-weight: 700 }}
 """
@@ -562,6 +506,28 @@ doc = f"""<!doctype html><html lang="en-CA"><head><meta charset="utf-8">
 {cover}{titlepage}{copyright}{toc}
 """ + "".join(chapter_html(c) for c in CH) + formula_sheet + answers + glossary + references + "</body></html>"
 
+# Screen readers: WeasyPrint gives a description to an <img>, not to an inline drawing. So each drawing goes in as an
+# <img>. A chapter figure gets its whole "Show figure text" description, the cover its label, and the part bands none.
+def as_img(m):
+    svg, after = m.group(1), doc[m.end():m.end() + 6000]
+    if 'aria-hidden="true"' in svg[:400]:
+        alt = ""
+    elif svg_label(svg).startswith("Figure "):
+        alt = re.search(r'<details class="sm-figtext"><summary>Show figure text</summary><p>(.*?)</p>', after, re.S).group(1)
+    else:
+        alt = svg_label(svg)
+    data = base64.b64encode(svg.encode("utf-8")).decode("ascii")
+    return f'<img class="sm-svg" alt="{alt}" src="data:image/svg+xml;base64,{data}">'
+
+
+def svg_label(svg):
+    return re.search(r'aria-label="([^"]*)"', svg).group(1)
+
+
+doc, n_img = re.subn(r'(<svg class="sm-svg".*?</svg>)', as_img, doc, flags=re.S)
+assert n_img == 1 + 6 + 15, f"expected the cover, 6 part bands and 15 figures, found {n_img}"
+# Atkinson has no micro sign. Without this, the "never write" rows print an empty box.
+doc = doc.replace("µ", '<span class="mu">µ</span>')
 (HERE / "pdf" / "book.html").write_text(doc, encoding="utf-8")
 HTML(string=doc, base_url=str(HERE / "pdf") + "/").write_pdf(str(OUT), pdf_tags=True)
 print(OUT, f"{OUT.stat().st_size:,} bytes")

@@ -161,7 +161,7 @@ def build(shell):
     ["Part 3", "23 to 30", "12 to 14: insulin, heparin and other infusions, intake and output"],
 ], row_head=True)}
 {fig("fig_ch15_map", "Figure 15.1", "The Survival Test has three parts. Each part covers a group of chapters.",
-     "Cal the calculator stands at the bottom of a mountain. A trail climbs past three numbered markers to a flag at the top. Part 1: questions 1 to 12, chapters 1 to 7. Part 2: questions 13 to 22, chapters 8 to 11. Part 3: questions 23 to 30, chapters 12 to 14. Below: 30 questions. No new math. Find. Plug. Check.")}
+     "A row of 30 numbered boxes, one for each question, in three colours. Part 1: questions 1 to 12, chapters 1 to 7. Part 2: questions 13 to 22, chapters 8 to 11. Part 3: questions 23 to 30, chapters 12 to 14. Below: 30 questions. No new math. Find. Plug. Check.")}
 {box("clinical-safety", "Why every question matters", "<p>A wrong answer here is useful. It shows you what to review before you meet a real patient. If you miss a question, study the chapter its solution names, then try again.</p>")}
 <p class="osn-x-row"><a class="osn-x-btn primary" href="#practice-1">Start Part 1 →</a><a class="osn-x-btn" href="{SHEET_FILE}">Formula sheet</a></p>"""
 

@@ -7,7 +7,8 @@ The reference chapter is one live chapter from opensourcenursing.ca. Only its
 """
 import sys, html
 from pathlib import Path
-from lib import PDF_FILE, art_uri, badge_name, HERO_ALT, Shell, BOOK, AUTHOR, FILES, TITLES, TOC_FILE, SHEET_FILE, GLOSS_FILE, APPX_FILE, APPX_TITLE, FOOTER, fmt, table
+import figures
+from lib import PDF_FILE, Shell, BOOK, AUTHOR, FILES, TITLES, TOC_FILE, SHEET_FILE, GLOSS_FILE, APPX_FILE, APPX_TITLE, FOOTER, fmt, table
 import ch01, ch02, ch03, ch04, ch05, ch06, ch07, ch08, ch09, ch10, ch11, ch12, ch13, ch14, ch15, appA
 
 shell = Shell(sys.argv[1])
@@ -54,11 +55,11 @@ PARTS = [
     ]),
 ]
 def level(href, n, title, fx, extra=""):
-    """One chapter as a card: its badge, its number, its title and its formula."""
+    """One chapter as a row: its number, its title and its formula."""
     cls = "fx" if not fx.startswith(("No formula", "Mixed", "Mix as")) else "fx plain"
-    label = "Appendix A" if n == "A" else f"Chapter {n}"
-    return (f'<li class="sm-lv"><a class="sm-lva" href="{href}"><img src="{art_uri(badge_name(n))}" alt="" width="64" height="64">'
-            f'<span class="no">{label}{extra}</span><span class="ti">{html.escape(title)}</span><span class="{cls}">{fx}</span></a></li>\n')
+    label = "Appendix " if n == "A" else "Chapter "
+    return (f'<li class="sm-lv"><a class="sm-lva" href="{href}"><span class="no"><span class="sr-only">{label}</span>{n}</span>'
+            f'<span class="ti">{html.escape(title)}{extra}</span><span class="{cls}">{fx}</span></a></li>\n')
 
 
 rows = ""
@@ -75,12 +76,15 @@ contents = shell.head(f"{BOOK} · OpenSourceNursing.ca",
 <body>
 {shell.header(False)}
 <main id="main" tabindex="-1" class="sm-wide sm-toc">
-<p class="sm-hero"><img src="{art_uri("hero")}" alt="{html.escape(HERO_ALT)}" width="1152" height="384"></p>
 <div class="osn-open">
+<div class="sm-title">
+<div class="sm-cover" aria-hidden="true">{figures.cover("Andrew Lee", "BEd, BN, MN, RN, CCN(C)", "First edition, December 2026")}</div>
+<div>
 <p class="osn-kicker">OpenSourceNursing.ca · First Edition, December 2026</p>
 <h1 class="osn-h1">Survival Math: A Canadian Open Text</h1>
 <p class="osn-by">{AUTHOR} · Open Source Nursing · CC BY-NC-SA 4.0</p>
 <p class="osn-x-row"><a class="osn-x-btn primary" href="{FILES[1]}">Start with Chapter 1 →</a><a class="osn-x-btn" href="{SHEET_FILE}">Formula sheet</a><a class="osn-x-btn" href="{FILES[15]}">The Survival Test</a><a class="osn-x-btn" href="{PDF_FILE}" download>Download the book (PDF, 1 MB)</a></p>
+</div></div>
 <p class="osn-lead">You survive your training. Your patients survive because you check every calculation.</p>
 <p class="osn-lead">This book assumes you always have a calculator. Most chapters teach one formula. Every chapter has worked examples that show which keys to press. Chapters 1 to 14 also have survival checks, a practice tool, a one-screen survival card and practice questions with full solutions. Do the chapters in order, one at a time. Plan about an hour for each, with its practice questions. You are done when you have taken the Survival Test (Chapter 15) and reviewed every question you missed.</p>
 <h2 class="osn-h2">Every chapter works the same way</h2>

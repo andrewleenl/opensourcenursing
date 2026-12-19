@@ -532,7 +532,7 @@ function initBalance(root){
 /* ---------- page renderers ---------- */
 function renderHome(box){
   var first=P[1]?P[1].id:"home",nq=D.questions.length,nt=D.terms.length;
-  var h='<div class="osn-open">'+(M.art?'<img class="sm-badge" src="'+M.art+'" alt="" width="104" height="104">':'')+'<p class="osn-kicker">'+esc(M.book)+'</p><h1 class="osn-h1">'+esc(chLabel)+'</h1>'+
+  var h='<div class="osn-open">'+'<p class="osn-kicker">'+esc(M.book)+'</p><h1 class="osn-h1">'+esc(chLabel)+'</h1>'+
     '<p class="osn-by">'+[M.author,M.org,M.version,M.licence].filter(Boolean).map(esc).join(" · ")+'</p>'+
     '<p class="osn-x-row"><a class="osn-x-btn primary" href="#'+esc(first)+'">Start reading →</a>'+
     (M.tool&&byId[M.tool.id]?'<a class="osn-x-btn" href="#'+esc(M.tool.id)+'">'+esc(M.tool.label)+' tool</a>':'')+
@@ -655,7 +655,7 @@ qIn.addEventListener("input",function(){
   if(rc)rc.textContent=n?n+(n>1?" pages match.":" page matches."):"No matches.";
 });
 function highlight(root,term){
-  var rx=new RegExp(rxEsc(term),"ig"),rt=new RegExp(rxEsc(term),"i");var walker=document.createTreeWalker(root,NodeFilter.SHOW_TEXT,{acceptNode:function(n){return n.parentNode&&/^(SCRIPT|STYLE|MARK|INPUT|BUTTON)$/.test(n.parentNode.nodeName)?NodeFilter.FILTER_REJECT:(rt.test(n.nodeValue)?NodeFilter.FILTER_ACCEPT:NodeFilter.FILTER_SKIP);}});
+  var rx=new RegExp(rxEsc(term),"ig"),rt=new RegExp(rxEsc(term),"i");var walker=document.createTreeWalker(root,NodeFilter.SHOW_TEXT,{acceptNode:function(n){if(n.parentNode&&n.parentNode.closest("svg"))return NodeFilter.FILTER_REJECT;return n.parentNode&&/^(SCRIPT|STYLE|MARK|INPUT|BUTTON)$/.test(n.parentNode.nodeName)?NodeFilter.FILTER_REJECT:(rt.test(n.nodeValue)?NodeFilter.FILTER_ACCEPT:NodeFilter.FILTER_SKIP);}});
   var nodes=[];while(walker.nextNode())nodes.push(walker.currentNode);
   nodes.forEach(function(n){rx.lastIndex=0;var f=document.createDocumentFragment(),last=0,m,s=n.nodeValue;
     while((m=rx.exec(s))){f.appendChild(document.createTextNode(s.slice(last,m.index)));var mk=document.createElement("mark");mk.textContent=m[0];f.appendChild(mk);last=m.index+m[0].length;}
@@ -664,7 +664,7 @@ function highlight(root,term){
 
 /* Figures: "Enlarge figure" makes a figure wider than a small screen so its labels are easy to read; scroll sideways to see it all. */
 document.addEventListener("click",function(e){
-  var t=e.target.closest?e.target.closest(".sm-figzoom, .sm-fig img"):null;if(!t)return;
+  var t=e.target.closest?e.target.closest(".sm-figzoom, .sm-fig .sm-svg"):null;if(!t)return;
   var f=t.closest(".sm-fig"),b=f.querySelector(".sm-figzoom");if(!b||getComputedStyle(b).display==="none")return;
   var on=f.classList.toggle("zoom");b.textContent=on?"Shrink figure":"Enlarge figure";if(on)f.setAttribute("tabindex","0");else f.removeAttribute("tabindex");
 });
