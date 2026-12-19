@@ -38,6 +38,10 @@ PDF are built from the same chapter files, so they always match.
   figures.py        draws the 15 teaching figures, one for each chapter, and the
                     cover. They are vector drawings (SVG), so they stay sharp at
                     any size. The web pages and the PDF use the same drawings.
+                    They are narrow so that text fits beside them: in a
+                    chapter file, <div class="sm-wrap"> lets the text flow
+                    around a figure, and beside(example, figure) stands a
+                    worked example next to its figure.
                     Every number in a figure comes from a worked example in its
                     chapter. If you change the example, change the figure too.
                     To look at all of them on one page, from _source:

@@ -89,12 +89,14 @@ def build(shell):
     ["More than 3 mL", "5 mL or 10 mL syringe", "0.2 mL", "One decimal place (see below)"],
 ], row_head=True)}
 <p class="sm-say">Under 1 mL: two decimal places. 1 mL or more: one decimal place. Never end with a zero: 0.5 mL, not 0.50 mL.</p>
+<div class="sm-wrap">
+{fig("fig_ch06_syringes", "Figure 6.1", "Examples 1 and 3: the syringe decides how you round. Read the dose at the front edge of the stopper.",
+     "Drawing of two upright syringes, side by side, each drawn to scale with the needle at the top. The first is a 1 mL syringe with a line every 0.01 mL and a number every 0.1 mL. It is filled to 0.4 mL: 4 mg from 10 mg/mL, 4 divided by 10 times 1 equals 0.4. The second is a 3 mL syringe with a line every 0.1 mL and a number every 0.5 mL. It is filled to 1.9 mL: 75 mg from 80 mg/2 mL, 75 divided by 80 times 2 equals 1.875, which rounds to 1.9. On each syringe a red line marks the dose at the front edge of the stopper.")}
 <p>Choose the smallest syringe that holds the dose. A small dose in a big syringe is hard to measure.</p>
 <p>A 5 mL or 10 mL syringe is often marked every 0.2 mL. An answer such as 7.5 mL falls between two lines. Stop the plunger (the part you push) halfway between the 7.4 and 7.6 lines. Or use a syringe marked every 0.1 mL. For more than 10 mL, use a syringe big enough to hold the whole dose.</p>
 <p>Figure 6.1 shows two doses you will work out soon. Example 1 is 0.4 mL in a 1 mL syringe. Example 3 is 1.9 mL in a 3 mL syringe.</p>
-{fig("fig_ch06_syringes", "Figure 6.1", "Examples 1 and 3: the syringe decides how you round. Read the dose at the front edge of the stopper.",
-     "Drawing of two syringes drawn to scale. The first is a 1 mL syringe with a line every 0.01 mL and a number every 0.1 mL. It is filled to 0.4 mL: 4 mg from 10 mg/mL, 4 divided by 10 times 1 equals 0.4. The second is a 3 mL syringe with a line every 0.1 mL and a number every 0.5 mL. It is filled to 1.9 mL: 75 mg from 80 mg/2 mL, 75 divided by 80 times 2 equals 1.875, which rounds to 1.9. On each syringe a red line marks the dose at the front edge of the stopper.")}
-{box("scope-in-practice", "Follow your school’s rules", "<p>Syringes are not all marked the same way. If your instructor or your agency rounds differently, use their rule.</p>")}"""
+{box("scope-in-practice", "Follow your school’s rules", "<p>Syringes are not all marked the same way. If your instructor or your agency rounds differently, use their rule.</p>")}
+</div>"""
 
     ex1 = liquid_example(1, "A dose under 1 mL", "D is smaller than H.",
                          "morphine 4 mg IV every 4 hours as needed for pain", "morphine 10 mg/mL · 1 mL ampoule",

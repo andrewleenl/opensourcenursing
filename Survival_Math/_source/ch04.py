@@ -119,10 +119,9 @@ def build(shell):
 <li><strong>Plug.</strong> Type D ÷ H × Q = on your calculator.</li>
 <li><strong>Check.</strong> Ask the five survival questions in <a href="#s4-4">4.4</a>. Do this before you give anything.</li>
 </ol>
-<p>Here are the three steps in action (Figure 4.1). Press the keys on your own calculator as you read.</p>
-{ex1}
-{fig("fig_ch04_dhq", "Figure 4.1", "Example 1: D comes from the order. H and Q come from the label.",
-     "An order card above a bottle label, with tags to the right. The order reads acetaminophen 650 mg PO every 6 hours as needed for pain; 650 mg is marked D. The bottle label reads acetaminophen 325 mg tablets, 100 tablets; 325 mg is marked H and 1 tablet is marked Q. Below: D ÷ H × Q, 650 ÷ 325 × 1 = 2. Give 2 tablets. Two tablets are drawn.")}"""
+<p class="sm-next">Here are the three steps in action (Figure 4.1). Press the keys on your own calculator as you read.</p>
+{beside(ex1, fig("fig_ch04_dhq", "Figure 4.1", "Example 1: D comes from the order. H and Q come from the label.",
+     "An order card above a bottle label, with tags to the right. The order reads acetaminophen 650 mg PO every 6 hours as needed for pain; 650 mg is marked D. The bottle label reads acetaminophen 325 mg tablets, 100 tablets; 325 mg is marked H and 1 tablet is marked Q. Below: D ÷ H × Q, 650 ÷ 325 × 1 = 2. Give 2 tablets. Two tablets are drawn."))}"""
 
     assert fmt(0.1 / 50) == "0.002"
     skip = step("If you skip the fix", keys(["0.1", "÷", "50", "×", "1"], fmt(0.1 / 50)) +

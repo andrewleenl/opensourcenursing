@@ -113,7 +113,10 @@ def pair(order, label):
 
 
 def step(name, body):
-    return f'<div class="sm-step"><b>{name}</b><div>{body}</div></div>'
+    # used by the PDF layout: short values such as D = 25 mg share a line, and the answer stands beside its label
+    values = all(" = " in p and len(p) < 40 for p in re.findall(r"<p>(.*?)</p>", body))
+    cls = " give" if name in ("Give", "Answer") else " find" if name == "Find" and values else ""
+    return f'<div class="sm-step{cls}"><b>{name}</b><div>{body}</div></div>'
 
 
 def ex(cid, num, title, why, steps, cards=""):
@@ -148,6 +151,11 @@ def table(caption, heads, rows, row_head=False):
 
 def box(kind, title, body):
     return f'<div class="box box-{kind}"><h3>{title}</h3>{body}</div>'
+
+
+def beside(example, figure):
+    """A worked example with its figure next to it. On a phone the figure comes below."""
+    return f'<div class="sm-side">{example}{figure}</div>'
 
 
 def ch_link(n, text=None):

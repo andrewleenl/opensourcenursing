@@ -348,7 +348,28 @@ ul.toc {{ list-style: none; padding: 0; margin: 10pt 0 0; font-size: 10.2pt }}
 .ch-w {{ font-size: 14pt; letter-spacing: .02em }}
 
 /* teaching figures */
-figure.sm-fig {{ margin: 12pt auto 12pt; padding: 0; width: 5.3in; break-inside: avoid }}
+figure.sm-fig {{ margin: 0; padding: 0; width: 222pt; break-inside: avoid }}
+/* text flows around a figure (sm-wrap), or a worked example stands next to it (sm-side) */
+.sm-wrap {{ margin: 0 0 8pt }}
+.sm-wrap > .sm-fig {{ float: right; margin: 3pt 0 9pt 16pt }}
+.sm-wrap > .box, .sm-wrap > .tbl, .sm-wrap > .sm-formula, .sm-wrap > .sm-ladder, .sm-wrap > .sm-one {{ display: flow-root; width: 251pt; box-sizing: border-box }}
+.sm-wrap > .box:last-child {{ margin-bottom: 4pt }}
+.sm-wrap > .tbl tbody th {{ white-space: nowrap }}
+.sm-next {{ break-after: avoid }}
+.sec, .sec > *, .chapter > * {{ clear: both }}
+.sm-side {{ display: flex; gap: 16pt; align-items: flex-start; margin: 10pt 0 14pt; break-inside: avoid; font-size: 10pt; line-height: 1.42 }}
+.sm-side > .sm-ex {{ flex: 1 1 0; min-width: 0; margin: 0; padding: 8pt 10pt 4pt }}
+.sm-side > .sm-fig {{ flex: 0 0 222pt }}
+.sm-side .sm-step {{ display: block; padding: 3pt 0 0 }}
+.sm-side table.pair {{ margin: 4pt 0 6pt }}
+.sm-side .keys {{ margin: 0 0 3pt; line-height: 1.85 }}
+.sm-side .sm-step > b, .sm-side .sm-step > div {{ display: block; width: auto }}
+.sm-side .sm-step > b {{ padding: 0 0 1pt }}
+.sm-side .sm-step.give {{ display: table; padding-top: 6pt }}
+.sm-side .sm-step.give > b {{ display: table-cell; width: 48pt; padding-top: 4pt }}
+.sm-side .sm-step.give > div {{ display: table-cell }}
+.sm-side .sm-card .what {{ font-size: 9pt }}
+.sm-side .keys kbd {{ padding: 0.5pt 4pt; min-width: 14pt; margin-right: 1.5pt }}
 .sm-fig .sm-svg {{ display: block; width: 100%; height: auto; border: 0.8pt solid {LINE}; border-radius: 4pt; box-sizing: border-box }}
 .sm-fig figcaption {{ margin-top: 5pt; font-size: 9.2pt; color: {MUTED}; line-height: 1.4 }}
 .sm-fig figcaption strong {{ color: {LAKE} }}
@@ -442,6 +463,7 @@ table.pair td .sm-card {{ border: 0; padding: 0; background: transparent }}
 .sm-step > b {{ display: table-cell; width: 62pt; font-size: 7.8pt; letter-spacing: .1em; text-transform: uppercase; color: {MAPLE}; padding-top: 2pt }}
 .sm-step > div {{ display: table-cell }}
 .sm-step > div > p {{ margin: 0 0 3pt }}
+.sm-step.find > div > p {{ display: inline-block; margin: 0 16pt 2pt 0 }}
 .keys {{ margin: 2pt 0 5pt; line-height: 2 }}
 .keys kbd {{ display: inline-block; min-width: 16pt; padding: 0.5pt 5pt; margin: 0 2.5pt 2pt 0; font-family: "Atkinson Hyperlegible Mono"; font-weight: 600; font-size: 9.4pt; line-height: 1.55; text-align: center; color: {INK}; background: #EEF1F4; border: 0.8pt solid #AEB9C6; border-bottom-width: 1.8pt; border-radius: 3pt }}
 .keys kbd.op {{ background: {LAKE}; color: #fff; border-color: {LAKE} }}
@@ -529,5 +551,20 @@ assert n_img == 1 + 6 + 15, f"expected the cover, 6 part bands and 15 figures, f
 # Atkinson has no micro sign. Without this, the "never write" rows print an empty box.
 doc = doc.replace("µ", '<span class="mu">µ</span>')
 (HERE / "pdf" / "book.html").write_text(doc, encoding="utf-8")
+
+
+def keep_figures_whole():
+    """WeasyPrint splits a floated figure over two pages even when it is told not to. This makes it listen."""
+    from weasyprint.layout import block
+    layout = block.float_layout
+
+    def whole(context, box, containing_block, absolute_boxes, fixed_boxes, bottom_space, skip_stack):
+        if box.style["break_inside"] == "avoid":
+            bottom_space = -float("inf")
+        return layout(context, box, containing_block, absolute_boxes, fixed_boxes, bottom_space, skip_stack)
+    block.float_layout = whole
+
+
+keep_figures_whole()
 HTML(string=doc, base_url=str(HERE / "pdf") + "/").write_pdf(str(OUT), pdf_tags=True)
 print(OUT, f"{OUT.stat().st_size:,} bytes")

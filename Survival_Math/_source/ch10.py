@@ -151,10 +151,9 @@ def build(shell):
 <li><strong>Plug.</strong> Type mL ÷ hours = on your calculator. Round to a whole number.</li>
 <li><strong>Check.</strong> Ask the five survival questions in <a href="#s10-6">10.6</a>.</li>
 </ol>
-{ex1}
-<p>Figure 10.1 shows Example 1 on the pump.</p>
-{fig("fig_ch10_pump", "Figure 10.1", "Example 1 on the pump: 1000 mL over 8 hours is 125 mL/h.",
-     "Drawing of a 1000 mL bag of normal saline on a pole. Its tubing runs through a drip chamber into an IV pump and on to the patient. The pump screen shows a rate of 125 mL/h and a volume to be infused of 1000 mL. Beside it: the order is 1000 mL over 8 hours. mL divided by hours equals mL/h. 1000 divided by 8 equals 125.")}"""
+<p class="sm-next">Figure 10.1 shows Example 1 on the pump.</p>
+{beside(ex1, fig("fig_ch10_pump", "Figure 10.1", "Example 1 on the pump: 1000 mL over 8 hours is 125 mL/h.",
+     "Drawing of a 1000 mL bag of normal saline on a pole. Its tubing runs through a drip chamber into an IV pump and on to the patient. The pump screen shows a rate of 125 mL/h and a volume to be infused of 1000 mL. Below: the order is 1000 mL over 8 hours. mL divided by hours equals mL/h. 1000 divided by 8 equals 125."))}"""
 
     ex2 = rate_ex(2, "An answer that needs rounding", "The calculator gives a long answer.", "1000 mL normal saline IV over 12 hours", 1000, 12, "h", 83,
                   "<p>The time is more than 1 hour, so the rate must be smaller than the volume. It is.</p>")

@@ -90,10 +90,12 @@ def build(shell):
     ["Final strength", "100 mg/mL", "This gives you H and Q: H = 100 mg, Q = 1 mL."],
     ["Time limit", "on the label", "How long the mixed drug stays good, and how to store it."],
 ], row_head=True)}
+<div class="sm-wrap">
 {fig("fig_ch07_mix", "Figure 7.1", "Mix first. Only the final strength goes into the formula.",
      "Drawing in three steps. Step 1, powder: a vial labelled 1 g with powder at the bottom. That is the amount in the vial. It is not H. Step 2: a syringe adds 9.6 mL of sterile water to the vial. That is the diluent. It is not Q. Step 3, mixed: the vial is full of liquid and labelled 100 mg/mL. That is the final strength: H = 100 mg and Q = 1 mL.")}
 {box("clinical-safety", "The powder takes up space", "<p>When powder dissolves, the liquid gets bigger. This is called displacement. Add 2.5 mL to a 1 g vial of cefazolin and you get about 3 mL.</p><p>So you cannot work out the strength from the vial amount and the diluent. Always use the final strength printed on the label.</p><p>Some powders take up almost no space, so the mixed volume is about the same as the diluent. You still use the final strength.</p>")}
-{box("clinical-judgment", "One vial, more than one way to mix", "<p>Some labels give different instructions for different routes. Ceftriaxone is mixed to 100 mg/mL for IV use and to a stronger 250 mg/mL for IM use.</p><p>Mix it for the route that was ordered. Then use the final strength that goes with the way you mixed it.</p>")}"""
+{box("clinical-judgment", "One vial, more than one way to mix", "<p>Some labels give different instructions for different routes. Ceftriaxone is mixed to 100 mg/mL for IV use and to a stronger 250 mg/mL for IM use.</p><p>Mix it for the route that was ordered. Then use the final strength that goes with the way you mixed it.</p>")}
+</div>"""
 
     ex1 = liquid_example(1, "An IV antibiotic", "The dose is part of a vial.",
                          "ceftriaxone 750 mg IV daily", "ceftriaxone 1 g vial<br>Add 9.6 mL sterile water for injection<br>Final strength: 100 mg/mL",

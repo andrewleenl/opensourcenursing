@@ -118,10 +118,9 @@ def build(shell):
 <li><strong>Plug.</strong> Type kg × dose per kg = on your calculator.</li>
 <li><strong>Check.</strong> Ask the five survival questions in <a href="#s8-5">8.5</a>.</li>
 </ol>
-{ex1}
-<p>Figure 8.1 shows Example 1: one lot of 15 mg for each kilogram.</p>
-{fig("fig_ch08_weight", "Figure 8.1", "Example 1: the dose is 15 mg for each kilogram. Twenty kilograms, twenty lots of 15 mg.",
-     "A child stands on a scale that reads 20.0 kg. The order is 15 mg/kg. Twenty blocks, one for each kilogram, each hold 15 mg. kg × dose per kg: 20 × 15 = 300 mg. A note says: Weight in pounds? Fix it first: 154 lb ÷ 2.2 = 70 kg. Kilograms only.")}"""
+<p class="sm-next">Figure 8.1 shows Example 1: one lot of 15 mg for each kilogram.</p>
+{beside(ex1, fig("fig_ch08_weight", "Figure 8.1", "Example 1: the dose is 15 mg for each kilogram. Twenty kilograms, twenty lots of 15 mg.",
+     "A child stands on a scale that reads 20.0 kg. The order is 15 mg/kg. Twenty blocks, one for each kilogram, each hold 15 mg. kg × dose per kg: 20 × 15 = 300 mg. A note says: Weight in pounds? Fix it first: 154 lb ÷ 2.2 = 70 kg. Kilograms only."))}"""
 
     assert lb_to_kg(154) == 70 and fmt(70 * 1) == "70" and fmt(75 * 80) == "6000"
     ex2 = ex("ex2", 2, "The weight is in pounds", "Change pounds to kilograms before anything else.", [

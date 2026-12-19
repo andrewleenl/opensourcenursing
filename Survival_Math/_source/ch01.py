@@ -128,13 +128,15 @@ def build(shell):
     ("Do it twice.", ["Clear, then type it all again. Same answer both times? Go to the next step. Different answers? Find the mistake. Start again from the formula."]),
 ])}
 <h3>What left to right looks like</h3>
+<div class="sm-wrap">
+{fig("fig_ch01_keys", "Figure 1.1", "Type left to right. The numbered tags show the order of the keys.",
+     "Drawing of a calculator. Its screen shows 1.875. Small tags number the keys in the order they are pressed: 7, 5, divide, 8, 0, times, 2, then equals. Above it: the formula says 75 divided by 80 times 2. Below it: press the keys in the same order, 1 to 8. Press equals once, at the end. Then read the screen: 1.875.")}
 <p>A formula in this book looks like this:</p>
 <p class="formula">75 ÷ 80 × 2</p>
 <p>You press the keys in the same order (Figure 1.1):</p>
 {keys(["75", "÷", "80", "×", "2"], "1.875")}
-{fig("fig_ch01_keys", "Figure 1.1", "Type left to right. The numbered tags show the order of the keys.",
-     "Drawing of a calculator. Its screen shows 1.875. Small tags number the keys in the order they are pressed: 7, 5, divide, 8, 0, times, 2, then equals. Beside it: the formula says 75 divided by 80 times 2. Press the keys in the same order, 1 to 8. Press equals once, at the end. Then read the screen: 1.875.")}
-{box("scope-in-practice", "Which calculator?", "<p>Use a basic calculator that your school or agency allows. Your phone may not be allowed in a test or on the unit. Practise with the calculator you will really use.</p>")}"""
+{box("scope-in-practice", "Which calculator?", "<p>Use a basic calculator that your school or agency allows. Your phone may not be allowed in a test or on the unit. Practise with the calculator you will really use.</p>")}
+</div>"""
 
     assert rnd(75 / 80 * 2, 1) == 1.9 and rnd(75 / 80, 1) == 0.9 and fmt(0.9 * 2) == "1.8"
     assert rnd("39.6", 0) == 40

@@ -109,15 +109,14 @@ def build(shell):
 <li>A <strong>positive</strong> balance means more went in than came out.</li>
 <li>A <strong>negative</strong> balance means more came out than went in. Your calculator shows a minus sign. Do not ignore it.</li>
 </ul>
-{ex("ex2", 2, "One shift", "Add the intake, add the output, then subtract.", [
+{beside(ex("ex2", 2, "One shift", "Add the intake, add the output, then subtract.", [
     ("Intake", "<p>Breakfast drinks 550 mL, other drinks 400 mL, IV fluid 800 mL, IV antibiotic 100 mL</p>" + add_keys(I)),
     ("Output", "<p>Urine 450 mL, 500 mL and 350 mL, emesis 150 mL, drain 80 mL</p>" + add_keys(O)),
     ("Plug", keys(["1850", "−", "1530"], "320 mL")),
     ("Check", "<p>Intake is bigger than output, so the balance is positive.</p>"),
     ("Answer", give("Balance: +320 mL.")),
-])}
-{fig("fig_ch14_balance", "Figure 14.1", "Example 2: everything that went in, everything that came out, and the difference.",
-     "Two measuring cylinders drawn to the same scale. Intake, from the bottom: breakfast drinks 550 mL, other drinks 400 mL, IV fluid 800 mL, IV antibiotic 100 mL. Total 1850 mL. Output, from the bottom: urine 450 mL, urine 500 mL, urine 350 mL, emesis 150 mL, drain 80 mL. Total 1530 mL. The intake cylinder is fuller. Intake − output: 1850 − 1530 = +320 mL.")}
+]), fig("fig_ch14_balance", "Figure 14.1", "Example 2: everything that went in, everything that came out, and the difference.",
+     "Two measuring cylinders drawn to the same scale. Intake, from the bottom: breakfast drinks 550 mL, other drinks 400 mL, IV fluid 800 mL, IV antibiotic 100 mL. Total 1850 mL. Output, from the bottom: urine 450 mL, urine 500 mL, urine 350 mL, emesis 150 mL, drain 80 mL. Total 1530 mL. The intake cylinder is fuller. Intake − output: 1850 − 1530 = +320 mL."))}
 {box("clinical-judgment", "Always intake first", "<p>Type intake, then −, then output. If you type output first, the sign (+ or −) flips, and the balance means the opposite.</p>")}
 <p>For a <strong>fluid restriction</strong>, start with the daily limit, not the intake. Subtract the intake so far to find what is left. A limit of 1800 mL with 1250 mL taken: 1800 − 1250 = 550 mL.</p>"""
 

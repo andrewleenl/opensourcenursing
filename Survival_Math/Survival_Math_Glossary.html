@@ -435,7 +435,23 @@ ol.sm-checks>li p{margin:.3rem 0 0}
 .sm-lv .fx{font-size:.95rem;line-height:1.5;color:var(--muted)}
 @media (max-width:700px){.sm-lv a{grid-template-columns:2.2rem minmax(0,1fr)}.sm-lv .fx{grid-column:2}}
 /* teaching figures (figures.py): a white plate in both themes, so the drawing and its lettering keep their contrast */
-.sm-fig{margin:1.8rem 0;padding:0;max-width:46rem}
+.sm-fig{margin:1.8rem 0;padding:0;max-width:26rem}
+/* text flows around a figure (sm-wrap), or a worked example stands next to it (sm-side). One column on a phone or tablet */
+.sm-wrap{display:flow-root}
+.sm-side{margin:1.8rem 0}
+.sm-side>.sm-ex{margin:0}
+@media screen and (min-width:760px) and (max-width:900px),screen and (min-width:1120px),print{
+.sm-wrap>.sm-fig{float:right;width:46%;max-width:23rem;margin:.4rem 0 1.2rem 1.8rem}
+.sm-wrap>.box,.sm-wrap>.tbl,.sm-wrap>.sm-formula,.sm-wrap>.sm-ladder,.sm-wrap>.sm-one{display:flow-root}
+.sm-wrap>.tbl table{min-width:0}
+.sm-wrap>.tbl th,.sm-wrap>.tbl td{padding:.5rem .5rem}
+.sm-wrap>.tbl tbody th{white-space:nowrap}
+.sm-wrap>ol.sm-checks>li,.sm-wrap>p.formula{display:flow-root}
+.sm-side{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,46%);gap:1.6rem;align-items:start}
+.sm-side>.sm-fig{margin:0}
+.sm-side .sm-step{grid-template-columns:1fr}
+.sm-side .sm-pair{grid-template-columns:1fr}
+}
 .sm-fig .sm-svg{display:block;width:100%;height:auto;background:#fff;border:1px solid var(--line-strong);border-radius:6px}
 .sm-fig figcaption{margin-top:.6rem;font-size:.95rem;color:var(--muted);line-height:1.5}
 .sm-fig figcaption strong{color:var(--accent)}
@@ -444,7 +460,7 @@ ol.sm-checks>li p{margin:.3rem 0 0}
 .sm-figzoom{display:block}
 .sm-fig .sm-svg{cursor:zoom-in}
 .sm-fig.zoom{overflow-x:auto}
-.sm-fig.zoom .sm-svg{width:46rem;max-width:none;cursor:zoom-out}
+.sm-fig.zoom .sm-svg{width:40rem;max-width:none;cursor:zoom-out}
 }
 @media print{.sm-fig{break-inside:avoid}.sm-figzoom{display:none}}
 

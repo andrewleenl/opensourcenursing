@@ -130,10 +130,9 @@ def build(shell):
 <li><strong>Plug.</strong> Type D ÷ H × Q = on your calculator. Round to a whole number.</li>
 <li><strong>Check.</strong> Check it backwards, from the pump rate to the dose. The box after Example 1 shows how. Then ask the survival questions in <a href="#s13-6">13.6</a>.</li>
 </ol>
-{ex1}
-<p>Figure 13.1 shows Example 1 on the bag and the pump.</p>
-{fig("fig_ch13_heparin", "Figure 13.1", "Example 1: D is the dose per hour. H and Q describe the whole bag.",
-     "An IV bag labelled heparin 25 000 units in 500 mL hangs above a pump that shows 24 mL/h. The order is heparin 1200 units/h, so D = 1200 units each hour. From the bag label, H = 25 000 units and Q = 500 mL, the whole bag. D ÷ H × Q = mL/h: 1200 ÷ 25000 × 500 = 24 mL/h. Check it backwards: 24 ÷ 500 × 25000 = 1200.")}
+<p class="sm-next">Figure 13.1 shows Example 1 on the bag and the pump.</p>
+{beside(ex1, fig("fig_ch13_heparin", "Figure 13.1", "Example 1: D is the dose per hour. H and Q describe the whole bag.",
+     "An IV bag labelled heparin 25 000 units in 500 mL hangs above a pump that shows 24 mL/h. The order is heparin 1200 units/h, so D = 1200 units each hour. From the bag label, H = 25 000 units and Q = 500 mL, the whole bag. D ÷ H × Q = mL/h: 1200 ÷ 25000 × 500 = 24 mL/h. Check it backwards: 24 ÷ 500 × 25000 = 1200."))}
 {F_BACK}
 <p>Do this every time. It takes ten seconds. Read the rate on the pump. Read H and Q on the bag in your hand, not in your notes. Then the check catches a wrong key, a wrong bag and a pump set wrong.</p>"""
 

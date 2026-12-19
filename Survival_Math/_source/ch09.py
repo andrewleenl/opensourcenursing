@@ -142,10 +142,9 @@ def build(shell):
     ], cards=trio("acetaminophen 1080 mg PO every 6 hours", "72 kg", "acetaminophen: 10 to 15 mg/kg for each dose<br>Never more than 1000 mg for each dose", who="teenager"))
     s93 = f"""<h2>9.3 Worked Examples</h2>
 <p>Press the keys as you read.</p>
-{ex2}
-<p>Figure 9.1 shows Examples 1 and 2 on a number line.</p>
-{fig("fig_ch09_range", "Figure 9.1", "Examples 1 and 2: work out the lowest and highest safe dose, then see where the order falls.",
-     "Two number lines. First: a 20 kg child, reference 10 to 15 mg/kg each dose. 20 × 10 = 200 and 20 × 15 = 300, so the safe range is 200 to 300 mg, shaded green on a line from 0 to 400 mg. The order, 250 mg, is marked inside the range: safe. Second: a 12 kg child, reference 5 to 10 mg/kg each dose. 12 × 5 = 60 and 12 × 10 = 120, so the safe range is 60 to 120 mg on a line from 0 to 240 mg. The order, 200 mg, is marked above the range, in the red part: do not give it.")}
+<p class="sm-next">Figure 9.1 shows Examples 1 and 2 on a number line.</p>
+{beside(ex2, fig("fig_ch09_range", "Figure 9.1", "Examples 1 and 2: work out the lowest and highest safe dose, then see where the order falls.",
+     "Two number lines. First: a 20 kg child, reference 10 to 15 mg/kg each dose. 20 × 10 = 200 and 20 × 15 = 300, so the safe range is 200 to 300 mg, shaded green on a line from 0 to 400 mg. The order, 250 mg, is marked inside the range: safe. Second: a 12 kg child, reference 5 to 10 mg/kg each dose. 12 × 5 = 60 and 12 × 10 = 120, so the safe range is 60 to 120 mg on a line from 0 to 240 mg. The order, 200 mg, is marked above the range, in the red part: do not give it."))}
 {ex3}{ex4}
 {box("clinical-safety", "A maximum for the whole day", "<p>Some drugs also have a maximum for the whole day, for adults too. Acetaminophen is the one you will meet most. It is also in some products that have two drugs in one, such as acetaminophen with codeine.</p>"
      "<p>Before each as-needed dose, read the medication administration record (MAR). Add every dose from the last 24 hours, from every product. Then add the dose you plan to give. The total must not be over the maximum.</p>"

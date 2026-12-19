@@ -155,14 +155,16 @@ def build(shell):
 <li><strong>Type or choose your answer, then check it.</strong> Every question shows the solution and tells you which chapter to review.</li>
 </ol>
 <p>The test has three parts (Table 15.1 and Figure 15.1).</p>
+<div class="sm-wrap">
+{fig("fig_ch15_map", "Figure 15.1", "The Survival Test has three parts. Each part covers a group of chapters.",
+     "Thirty numbered boxes, one for each question, in three rows of different colours. Part 1: questions 1 to 12, chapters 1 to 7. Part 2: questions 13 to 22, chapters 8 to 11. Part 3: questions 23 to 30, chapters 12 to 14. Below: 30 questions. No new math. Find. Plug. Check.")}
 {table("Table 15.1 The three parts of the test", ["Part", "Questions", "Chapters"], [
     ["Part 1", "1 to 12", "1 to 7: rounding, safe writing, units, labels, tablets, liquids, injections, reconstitution"],
     ["Part 2", "13 to 22", "8 to 11: weight-based doses, safe-dose ranges, pump rates and infusion time, drip rates"],
     ["Part 3", "23 to 30", "12 to 14: insulin, heparin and other infusions, intake and output"],
 ], row_head=True)}
-{fig("fig_ch15_map", "Figure 15.1", "The Survival Test has three parts. Each part covers a group of chapters.",
-     "A row of 30 numbered boxes, one for each question, in three colours. Part 1: questions 1 to 12, chapters 1 to 7. Part 2: questions 13 to 22, chapters 8 to 11. Part 3: questions 23 to 30, chapters 12 to 14. Below: 30 questions. No new math. Find. Plug. Check.")}
 {box("clinical-safety", "Why every question matters", "<p>A wrong answer here is useful. It shows you what to review before you meet a real patient. If you miss a question, study the chapter its solution names, then try again.</p>")}
+</div>
 <p class="osn-x-row"><a class="osn-x-btn primary" href="#practice-1">Start Part 1 →</a><a class="osn-x-btn" href="{SHEET_FILE}">Formula sheet</a></p>"""
 
     p1 = """<p>Chapters 1 to 7. Twelve questions.</p>"""

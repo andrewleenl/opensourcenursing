@@ -78,10 +78,9 @@ def build(shell):
 <li><strong>Plug.</strong> Type D ÷ H × Q = on your calculator. Round at the end.</li>
 <li><strong>Check.</strong> Ask the five survival questions in <a href="#s5-4">5.4</a>. Do this before you give anything.</li>
 </ol>
-{ex1}
-<p>Figure 5.1 shows Example 1 in a medicine cup.</p>
-{fig("fig_ch05_cup", "Figure 5.1", "Example 1 in a medicine cup: 10 mL.",
-     "Drawing of a medicine cup with a line every 5 mL, from 5 mL to 30 mL. The liquid reaches the 10 mL line, and a red arrow points to it. Beside it: the order says amoxicillin 500 mg. The label says 250 mg/5 mL. 500 divided by 250 times 5 equals 10. Give 10 mL. Put the cup on a flat surface. Read the line at eye level.")}"""
+<p class="sm-next">Figure 5.1 shows Example 1 in a medicine cup.</p>
+{beside(ex1, fig("fig_ch05_cup", "Figure 5.1", "Example 1 in a medicine cup: 10 mL.",
+     "Drawing of a medicine cup with a line every 5 mL, from 5 mL to 30 mL. The liquid reaches the 10 mL line, and a red arrow points to it. Beside it: the order says amoxicillin 500 mg. The label says 250 mg/5 mL. Put the cup on a flat surface. Read the line at eye level. Below: 500 divided by 250 times 5 equals 10. Give 10 mL."))}"""
 
     ex2 = liquid_example(2, "When Q is not 5", "The strength on this label is 10 g in 15 mL.",
                          "lactulose 20 g PO daily", "lactulose oral solution 10 g/15 mL", 20, "g", 10, "g", 15, 30,

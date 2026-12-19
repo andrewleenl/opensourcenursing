@@ -119,13 +119,15 @@ def build(shell):
 {box("canadian-context", "Canadian context", "<p>In Canada, doses, volumes and weights use the metric system. You will still see pounds, because many patients know their weight in pounds.</p>")}"""
 
     s22 = f"""<h2>2.2 The One Rule</h2>
+<div class="sm-wrap">
+{fig("fig_ch02_stairs", "Figure 2.1", "The weight ladder, drawn as steps. Each step down is × 1000. Each step up is ÷ 1000.",
+     "Drawing of four stairs going down from left to right, labelled kg (kilograms), g (grams), mg (milligrams) and mcg (micrograms). A red arrow at each step down is marked times 1000. A key says: down a step, times 1000; up a step, divide by 1000.")}
 <p>The weight units sit on a ladder (Figure 2.1). So do the volume units. Each step on the ladder is 1000.</p>
 <div class="sm-ladder"><span class="units">kg → g → mg → mcg</span><span class="how">Biggest unit on the left. Smallest unit on the right.</span></div>
 <div class="sm-ladder"><span class="units">L → mL</span><span class="how">Bigger unit on the left. Smaller unit on the right.</span></div>
-{fig("fig_ch02_stairs", "Figure 2.1", "The weight ladder, drawn as steps. Each step down is × 1000. Each step up is ÷ 1000.",
-     "Drawing of four stairs going down from left to right, labelled kg (kilograms), g (grams), mg (milligrams) and mcg (micrograms). A red arrow at each step down is marked times 1000. A key says: down a step, times 1000; up a step, divide by 1000.")}
 <div class="sm-formula" role="group" aria-label="The rule"><span class="lbl">The one rule</span>
 <span class="f">Big unit to small unit: × 1000</span><span class="f">Small unit to big unit: ÷ 1000</span></div>
+</div>
 <p class="sm-say">Smaller unit, bigger number. Bigger unit, smaller number.</p>
 {conv_ex(1, "Grams to milligrams", "The order is in g. The label is in mg.", 0.5, "g", "mg", 500)}
 {conv_ex(2, "Micrograms to milligrams", "The order is in mcg. The label is in mg.", 125, "mcg", "mg", 0.125, "<p>Write 0.125, never .125.</p>")}

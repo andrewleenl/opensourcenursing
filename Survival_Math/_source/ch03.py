@@ -125,8 +125,9 @@ def build(shell):
 <p class="sm-say">Read the slash as “in”. 250 mg/5 mL is 250 mg in 5 mL.</p>
 <p>When there is no number after the slash, it means 1. So 10 mg/mL is 10 mg in 1 mL. For tablets and capsules, Q is always 1: 1 tablet or 1 capsule.</p>
 <p>Figure 3.1 points to each part of the amoxicillin label.</p>
+<div class="sm-wrap">
 {fig("fig_ch03_label", "Figure 3.1", "Where H and Q are on a label. The total in the bottle is not Q.",
-     "Drawing of an amber medicine bottle. Its label reads: amoxicillin, oral suspension, 250 mg/5 mL, 150 mL, then a DIN, a lot number and an expiry date. Lines point to each part. Drug name: match it to the order. The strength, 250 mg/5 mL, is highlighted: H = 250 mg and Q = 5 mL. 150 mL is the whole bottle. It is not Q. Expiry date: do not give it after this date. Read the slash as in.")}
+     "Drawing of an amber medicine bottle. Its label reads: amoxicillin, oral suspension, 250 mg/5 mL, 150 mL, then a DIN, a lot number and an expiry date. Numbered lines point to four parts, explained below the bottle. One, drug name: match it to the order. Two, the strength, 250 mg/5 mL, is highlighted: H = 250 mg and Q = 5 mL. Three: 150 mL is the whole bottle. It is not Q. Four, expiry date: do not give it after this date. Read the slash as in.")}
 <h3>Four traps</h3>
 {checks([
     ("The total is not Q.", ["A bottle of amoxicillin 250 mg/5 mL holds 150 mL. Q is 5 mL, not 150 mL.", "A bottle of metoprolol 50 mg holds 100 tablets. Q is 1 tablet, not 100."]),
@@ -136,7 +137,8 @@ def build(shell):
         "This is the hardest part of this chapter. Read it slowly. It is fine to come back to it later. Older labels and references may write a ratio, such as 1:1000. That means 1 g in 1000 mL. 1 g is 1000 mg, so it is 1000 mg in 1000 mL: 1 mg/mL. For D ÷ H × Q (Chapter 4), use the mg/mL on the label, not the ratio. Epinephrine 1 mg/mL (1:1000) gives H = 1 mg and Q = 1 mL.",
         "Epinephrine also comes as 1:10 000. That is 1 g, or 1000 mg, in 10 000 mL. On your calculator: 1000 ÷ 10000 = 0.1 mg in each mL. That is ten times weaker than 1:1000. Read which one you hold.",
         "This book writes large numbers with a space, such as 10 000. On your calculator, type 10000 with no space."]),
-])}"""
+])}
+</div>"""
 
     s35 = f"""<h2>3.5 Match Before You Calculate</h2>
 <p>Before you plug in anything, hold the order beside the label. Ask these five questions.</p>
