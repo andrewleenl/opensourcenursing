@@ -1,4 +1,4 @@
-const CACHE_NAME = 'osn-pwa-v2';
+const CACHE_NAME = 'osn-pwa-v3';
 // Big game builds are never kept offline (each is about 10 MB or more)
 const SKIP_PREFIXES = ['/hospital/', '/games/'];
 const CORE_ASSETS = [

@@ -374,7 +374,7 @@ LICENCE_URL = "https://creativecommons.org/licenses/by-nc-sa/4.0/"
 OG_DIR = ASSETS + "/og"
 SEARCH_DIR = ASSETS + "/search"
 TOOLS_FONTS = "_tools/fonts"
-OG_VERSION = "og2"
+OG_VERSION = "og3"
 MED_BOOK = "Medical-Surgical Nursing: A Canadian Open Text"
 SM_BOOK = "Survival Math: A Canadian Open Text"
 
@@ -548,11 +548,12 @@ def draw_og(kicker, label, title, footer, fonts):
     im = Image.new("RGB", (W, H), bg)
     d = ImageDraw.Draw(im)
     d.rectangle((0, H - 14, W, H), fill=red)
-    mark = Image.open("_tools/logo/mark-on-navy.png").convert("RGBA").resize((144, 132), Image.NEAREST)
-    name = Image.open("_tools/logo/header-title-dark.png").convert("RGBA")
-    name = name.resize((name.width // 2, name.height // 2), Image.NEAREST)
+    mark = Image.open("_tools/logo/mark-on-navy-smooth.png").convert("RGBA")
+    mark = mark.resize((144, round(144 * mark.height / mark.width)), Image.LANCZOS)
+    name = Image.open("_tools/logo/title-on-navy-smooth.png").convert("RGBA")
+    name = name.resize((570, round(570 * name.height / name.width)), Image.LANCZOS)
     im.paste(mark, (66, 40), mark)
-    im.paste(name, (228, 78), name)
+    im.paste(name, (232, 80), name)
     d.text((72, 196), kicker.upper(), font=ImageFont.truetype(bold, 24), fill="#F28B82")
     y = 240
     if label:
@@ -846,7 +847,7 @@ def a11y_css(page):
 
 # ---------------------------------------------------------------- header logo in the chapters
 LOGO_DIR = IMG_DIR + "/logo"
-LOGO_CSS = """/* Header logo, drawn in Aseprite (optimize_site.py). The title has a light and a dark version. */
+LOGO_CSS = """/* Header logo (optimize_site.py), drawn by _tools/make_logo_files.py. The title has a light and a dark version. */
 html body .osn-header [class*="crest"]{display:block!important;flex:none;width:auto!important;height:auto!important;min-width:0!important;padding:0!important;background:none!important;border:0!important;border-radius:0!important;box-shadow:none!important}
 .osn-logo-mark{display:block;height:54px;width:auto;max-width:none;margin:0;border:0;border-radius:0;background:none}
 .osn-logo-title{display:block;width:304px;max-width:100%;height:auto;margin:0;border:0;border-radius:0;background:none}
@@ -867,8 +868,8 @@ def header_logo(page, text):
         pre = rel_prefix(page)
 
         def img(kind, cls, alt):
-            path = sorted(glob.glob("%s/osn-%s-*.webp" % (LOGO_DIR, kind)))[-1].replace("\\", "/")
-            w, h = {"mark": (368, 336)}.get(kind, (1140, 120))
+            path = sorted(glob.glob("%s/osn-%s-*.svg" % (LOGO_DIR, kind)))[-1].replace("\\", "/")
+            w, h = map(int, re.search(r'width="(\d+)" height="(\d+)"', open(path, encoding="utf-8").read()).groups())
             return '<img class="%s" src="%s%s" width="%d" height="%d" alt="%s">' % (cls, pre, path, w, h, alt)
         name = img("title-light", "osn-logo-title on-light", "OpenSourceNursing.ca") + img("title-dark", "osn-logo-title on-dark", "OpenSourceNursing.ca")
         head, tail = text[:m.start()], text[m.end():]
