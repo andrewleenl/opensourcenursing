@@ -997,6 +997,20 @@ def side_menu(text):
     return text
 
 
+# ---------------------------------------------------------------- textbook look for the medical-surgical chapters
+def book_look(text):
+    """One textbook look for all 36 chapters. The style and the script are in _tools/book_look.css and book_look.js."""
+    with open("_tools/book_look.css", encoding="utf-8") as fh:
+        css = fh.read()
+    with open("_tools/book_look.js", encoding="utf-8") as fh:
+        js = fh.read()
+    # both go last, so they apply over the chapter's own styles and after its own page code
+    text = re.sub(r'<(style|script) id="osn-book"[^>]*>.*?</\1>\r?\n?', "", text, flags=re.S)
+    text = re.sub(r'<style id="osn-book-style">.*?</style>\r?\n?', "", text, flags=re.S)
+    text = set_block(text, "osn-book-style", '<style id="osn-book-style">\n' + css + "</style>\n", "head-end")
+    return set_block(text, "osn-book", '<script id="osn-book">\n' + js + "</script>\n", "body-end")
+
+
 # ---------------------------------------------------------------- run all the extras
 def site_extras(all_pages, dry):
     notes, state = [], {}
@@ -1032,6 +1046,11 @@ def site_extras(all_pages, dry):
             if new != text:
                 text = new
                 done.append("header logo")
+        if kind_of(page) == "med" and chapter_data(text):
+            new = book_look(text)
+            if new != text:
+                text = new
+                done.append("textbook look")
         new = plain_links(text)
         if new != text:
             text = new

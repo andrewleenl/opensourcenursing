@@ -10,7 +10,7 @@ Run from the site folder (PowerShell):
     python _tools\\medsurg_pdf\\build_medsurg_pdf.py
 
 Needs: pip install weasyprint beautifulsoup4 pillow
-It takes about 15 to 25 minutes and several GB of memory. Pictures are shrunk into
+It takes about 3 minutes on a fast computer (up to 25 on a slow one) and several GB of memory. Pictures are shrunk into
 _tools/medsurg_pdf/cache the first time (the cache is reused after that).
 """
 import glob
@@ -18,12 +18,15 @@ import hashlib
 import io
 import json
 import os
+import pathlib
 import re
 import sys
 import time
 
 from bs4 import BeautifulSoup, NavigableString
 from PIL import Image
+
+import cover_art
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 ROOT = os.path.abspath(os.path.join(HERE, '..', '..'))
@@ -38,6 +41,17 @@ SUB = 'A Canadian Open Text'
 AUTHOR = 'Andrew Lee'
 CREDS = 'BEd, BN, MN, RN, CCN(C)'
 EDITION = 'First Edition, December 2026'
+UNITS = [   # the same units as the chapter list on the home page
+    ('I', 'Foundations of Canadian Medical-Surgical Practice', range(1, 7)),
+    ('II', 'Cross-Cutting Clinical Priorities in Adult Care', range(7, 12)),
+    ('III', 'Respiratory Nursing Care', range(12, 16)),
+    ('IV', 'Cardiovascular & Vascular Nursing Care', range(16, 20)),
+    ('V', 'Hematologic, Immunologic & Endocrine Care', range(20, 24)),
+    ('VI', 'Gastrointestinal, Hepatic, Biliary & Pancreatic Care', range(24, 27)),
+    ('VII', 'Renal, Urologic & Reproductive Health Care', range(27, 30)),
+    ('VIII', 'Neurologic & Cerebrovascular Nursing Care', range(30, 33)),
+    ('IX', 'Musculoskeletal, Integumentary & Sensory Care', range(33, 37)),
+]
 
 BOX_TYPES = {
     'clinical-safety': 'Clinical Safety', 'clinical-judgment': 'Clinical Judgment',
@@ -64,6 +78,11 @@ def log(*a):
     print(time.strftime('%H:%M:%S'), *a, flush=True)
 
 
+def uri(path):
+    """A file address that works on Windows as well as Linux and Mac."""
+    return pathlib.Path(path).resolve().as_uri()
+
+
 # ---------------------------------------------------------------- fonts
 def ranges(path):
     from fontTools.ttLib import TTFont
@@ -82,12 +101,14 @@ def font_css():
     css = []
     for f in sorted(glob.glob(os.path.join(SITE_FONTS, 'atkinson-hyperlegible-next-*.woff2'))):
         m = re.search(r'next-(\d+)(-italic)?-', os.path.basename(f))
-        css.append('@font-face{font-family:"Atkinson Hyperlegible Next";src:url("file://%s");font-weight:%s;font-style:%s;unicode-range:%s}'
-                   % (f, m.group(1), 'italic' if m.group(2) else 'normal', ranges(f)))
+        css.append('@font-face{font-family:"Atkinson Hyperlegible Next";src:url("%s");font-weight:%s;font-style:%s;unicode-range:%s}'
+                   % (uri(f), m.group(1), 'italic' if m.group(2) else 'normal', ranges(f)))
     for f in sorted(glob.glob(os.path.join(FONTS, 'noto-serif-*.woff2'))):
         m = re.search(r'-(\d+)-(normal|italic)\.woff2$', f)
-        css.append('@font-face{font-family:"Noto Serif";src:url("file://%s");font-weight:%s;font-style:%s;unicode-range:%s}'
-                   % (f, m.group(1), m.group(2), ranges(f)))
+        css.append('@font-face{font-family:"Noto Serif";src:url("%s");font-weight:%s;font-style:%s;unicode-range:%s}'
+                   % (uri(f), m.group(1), m.group(2), ranges(f)))
+    # Atkinson has no micro sign; this one is drawn to match it
+    css.append('@font-face{font-family:"Micro Sign";src:url("%s");unicode-range:U+00B5,U+03BC}' % uri(os.path.join(FONTS, 'micro-sign-400.woff2')))
     return '\n'.join(css)
 
 
@@ -144,6 +165,22 @@ def qid_list(v):
 
 def esc(s):
     return s.replace('&', '&amp;').replace('<', '&lt;').replace('>', '&gt;')
+
+
+def split_title(pg, body):
+    """Many pages repeat their title as the first heading of the text. Print it once, using the longer wording."""
+    title = pg['title'] if '<' in pg['title'] else esc(pg['title'])
+    body = re.sub(r'^\s*<p class="kicker">\s*Chapter \d+[^<]*</p>', '', body)     # the running header already says it
+    m = re.match(r'\s*((?:<(?:div|section|article)\b[^>]*>\s*)*)<h([1-6])\b([^>]*)>(.*?)</h\2>', body, re.S)
+    if not m:
+        return title, body
+    bare = lambda s: norm(re.sub(r'&amp;|&|\band\b', ' ', re.sub(r'<[^>]+>', '', s)))
+    num = re.match(r'\d+\.\d+\b', pg['title'])
+    if bare(m.group(4)) != bare(title) and not (num and re.sub(r'<[^>]+>', '', m.group(4)).strip().startswith(num.group(0) + ' ')):
+        return title, body
+    i = re.search(r'\bid="([^"]+)"', m.group(3))
+    anchor = '<span id="%s"></span>' % i.group(1) if i else ''
+    return m.group(4).strip(), m.group(1) + anchor + body[m.end():]
 
 
 def norm(s):
@@ -209,6 +246,8 @@ class Chapter:
             if kind is None:
                 txt = norm(box.get_text()[:60])
                 kind = next((k for k, v in BOX_TYPES.items() if txt.startswith(norm(v))), None)
+            if kind == 'going-deeper' and re.match(r'\s*RN only\b', box.get_text()):
+                kind = 'rn-only'       # the title says it is not required for PN students, so the label must too
             box['class'] = ['box'] + (['bx-' + kind] if kind else [])
             if box.has_attr('aria-label'):
                 del box['aria-label']
@@ -271,7 +310,7 @@ class Chapter:
                 if k not in ('href',):
                     del a[k]
         for img in soup.find_all('img'):
-            img['src'] = 'file://' + small_image(img['src'])
+            img['src'] = uri(small_image(img['src']))
             for k in ('loading', 'decoding', 'width', 'height'):
                 if img.has_attr(k):
                     del img[k]
@@ -282,11 +321,10 @@ class Chapter:
         return soup
 
     # --- page bodies
-    def text_page(self, pg):
-        return str(self.clean(pg['html']))
+    def text_page(self, pg, html):
+        return str(self.clean(html))
 
-    def case_page(self, pg):
-        body = pg['html'] if pg.get('html', '').strip() else pg.get('case', '')
+    def case_page(self, pg, body):
         qids = qid_list(pg['qids'])
         soup = self.clean(body)
         slots = soup.find_all(class_=['qslot', 'q-slot'])
@@ -316,12 +354,12 @@ class Chapter:
                 soup.append(BeautifulSoup(self.question(i), 'html.parser'))
         return str(soup)
 
-    def questions_page(self, pg):
+    def questions_page(self, pg, html):
         h = ''
         if pg.get('intro'):
             h += str(self.clean(pg['intro']))
-        if pg.get('html', '').strip():
-            h += str(self.clean(pg['html']))
+        if html.strip():
+            h += str(self.clean(html))
         return h + ''.join(self.question(i) for i in qid_list(pg['qids']))
 
     def terms_page(self):
@@ -336,7 +374,7 @@ class Chapter:
         run = 'Chapter %d · %s' % (self.n, self.title)
         size = len(pages) + len(re.sub(r'<[^>]+>', '', lead)) / 85 + (2 if len(self.title) > 38 else 0) + (2 if len(self.title) > 60 else 0)
         out = ['<section class="chapter%s" id="%sstart">' % (' tight' if size > 24 else '', self.p),
-               '<div class="opener"><div class="band" aria-hidden="true"><span class="bandk">Chapter</span><span class="bandn">%d</span></div>' % self.n,
+               '<div class="opener"><p class="opnum"><span>Chapter</span> %d</p>' % self.n,
                '<h1 data-run="%s" data-bm="Chapter %d · %s">%s</h1>' % (esc(run), self.n, esc(self.title), esc(self.title)),
                '<p class="lead">%s</p>' % lead,
                '<nav class="inthis" aria-label="In this chapter"><p class="ithead">In this chapter</p><ol>%s</ol></nav></div>' % toc]
@@ -344,12 +382,16 @@ class Chapter:
             if os.environ.get('OPENERS_ONLY'):
                 break
             k = pg['kind']
+            html = pg.get('html') or ''
+            if k == 'case' and not html.strip():
+                html = pg.get('case', '')
+            title, html = split_title(pg, html)
             if k == 'text':
-                body = self.text_page(pg)
+                body = self.text_page(pg, html)
             elif k == 'case':
-                body = self.case_page(pg)
+                body = self.case_page(pg, html)
             elif k == 'questions':
-                body = self.questions_page(pg)
+                body = self.questions_page(pg, html)
             elif k == 'terms':
                 body = self.terms_page()
             else:
@@ -357,7 +399,7 @@ class Chapter:
             cls = {'text': 'pg-text', 'case': 'pg-case', 'questions': 'pg-q', 'terms': 'pg-terms'}[k]
             if pg['id'] == 'references':
                 cls += ' pg-refs'
-            out.append('<section class="%s" id="%s%s"><h2>%s</h2>%s</section>' % (cls, self.p, pg['id'], esc(pg['title']) if '<' not in pg['title'] else pg['title'], body))
+            out.append('<section class="%s" id="%s%s"><h2>%s</h2>%s</section>' % (cls, self.p, pg['id'], title, body))
         out.append('</section>')
         missing = [i for i in self.q if i not in self.placed]
         if missing and not os.environ.get('OPENERS_ONLY'):
@@ -378,22 +420,23 @@ class Chapter:
 
 # ---------------------------------------------------------------- front matter
 def front(chs):
-    rows = ''.join('<li><a href="#c%d-start"><span class="cn">%d</span><span class="t">%s</span><span class="pg" data-t="#c%d-start"></span></a></li>'
-                   % (c.n, c.n, esc(c.title), c.n) for c in chs)
-    rows += '<li><a href="#appendix-a"><span class="cn">A</span><span class="t">Answers and Rationales</span><span class="pg" data-t="#appendix-a"></span></a></li>'
+    rows = ''
+    for num, name, has in UNITS:
+        inside = [c for c in chs if c.n in has]
+        if inside:
+            rows += '<li class="tu"><p><a href="#unit-%s">Unit %s: %s</a></p><ol>%s</ol></li>' % (num, num, esc(name), ''.join(
+                '<li><a href="#c%d-start"><span class="cn">%d</span><span class="t">%s</span><span class="pg" data-t="#c%d-start"></span></a></li>'
+                % (c.n, c.n, esc(c.title), c.n) for c in inside))
+    rows += '<li class="tu"><p>Appendix</p><ol><li><a href="#appendix-a"><span class="cn">A</span><span class="t">Answers and Rationales</span><span class="pg" data-t="#appendix-a"></span></a></li></ol></li>'
+    cover = cover_art.cover(BOOK, SUB, ['Thirty-six chapters on safe, entry-level medical-surgical practice', 'for Canadian RN and RPN students, with unfolding cases,', 'practice questions and rationales'],
+                            AUTHOR, CREDS, EDITION)
     legend = ''.join('<div class="box bx-%s"><p class="bx-label">%s</p><p>%s</p></div>' % (k, BOX_TYPES[k], t) for k, t in BOX_LEGEND)
     return f'''
-<section class="cover" data-bm="Cover">
- <p class="ck">Open Source Nursing</p>
- <h1 class="ct">{BOOK}</h1>
- <p class="cs">{SUB}</p>
- <p class="cb">Thirty-six chapters on safe, entry-level medical-surgical practice for Canadian RN and RPN students, with unfolding cases, practice questions and rationales</p>
- <div class="cfoot"><p class="ca">{AUTHOR}</p><p class="cc">{CREDS}</p><p class="ce">{EDITION}</p></div>
-</section>
+<section class="cover" data-bm="Cover">{cover}</section>
 <section class="titlepage" data-bm="Title page">
- <p class="tt">{BOOK}</p><p class="ts">{SUB}</p><p class="te">{EDITION}</p>
+ <h1 class="tt">{BOOK}</h1><p class="ts">{SUB}</p>
  <p class="ta">{AUTHOR}, {CREDS}</p>
- <p class="tp">Open Source Nursing<br>opensourcenursing.ca</p>
+ <p class="tp"><strong>Open Source Nursing</strong><br>opensourcenursing.ca<br>{EDITION}</p>
 </section>
 <section class="copyright" data-bm="Copyright">
  <p><strong>Medical-Surgical Nursing: A Canadian Open Text</strong><br>{EDITION}<br>Author: {AUTHOR}, {CREDS}<br>Publisher: Open Source Nursing, opensourcenursing.ca</p>
@@ -427,155 +470,179 @@ def front(chs):
 '''
 
 
+def unit_page(num, name, chs):
+    return ('<section class="unit" id="unit-%s"><p class="uk">Unit %s</p><h1 data-bm="Unit %s · %s">%s</h1><ol>%s</ol></section>'
+            % (num, num, num, esc(name), esc(name), ''.join('<li><a href="#c%d-start"><span class="un">%d</span><span class="ut">%s</span></a></li>' % (c.n, c.n, esc(c.title)) for c in chs)))
+
+
 CSS = r'''
-@page { size: letter; margin: 58pt 57.6pt 54pt 68.4pt;
-  @top-center { content: none } }
-@page body:left { margin-left: 68.4pt; margin-right: 57.6pt;
-  @top-center { content: counter(page) "\2002\2002" string(run); text-align: left; } }
-@page body:right { margin-left: 57.6pt; margin-right: 68.4pt;
-  @top-center { content: string(sec) "\2002\2002" counter(page); text-align: right; } }
-@page body { @top-center { font: 400 8pt "Atkinson Hyperlegible Next", sans-serif; color: #5a6573; text-transform: uppercase;
-  letter-spacing: .02em; vertical-align: bottom; padding-bottom: 7pt; margin-bottom: 7pt; border-bottom: .5pt solid #c9d2dd; width: 100% } }
-@page front { margin: 61.2pt 64.8pt 54pt 64.8pt;
-  @bottom-center { content: counter(page, lower-roman); font: 8.5pt "Atkinson Hyperlegible Next", sans-serif; color: #5a6573; vertical-align: top; padding-top: 16pt } }
-@page cover { margin: 0; background: linear-gradient(to bottom, #1e3a5f 0, #1e3a5f 575pt, #fff 575pt, #fff 783pt, #b3261e 783pt) }
-@page titlep { margin: 61.2pt 64.8pt }
-@page opener { margin: 72pt 64.8pt 54pt 64.8pt;
-  @bottom-center { content: counter(page); font: 8.5pt "Atkinson Hyperlegible Next", sans-serif; color: #5a6573; vertical-align: top; padding-top: 16pt } }
-html { font-family: "Noto Serif", "DejaVu Serif", serif; font-size: 9.6pt; line-height: 1.45; color: #1d232b; hyphens: auto; }
+/* The same look as Survival Math (Survival_Math/_source/pdf.py). Callout colours are the ones used online (_tools/book_look.css). */
+@page { size: letter; margin: 61pt 63pt 56pt 63pt }
+@page body:left { @top-left { content: string(run); font: 600 7.5pt "Atkinson Hyperlegible Next"; color: #55616f; letter-spacing: .06em; text-transform: uppercase; white-space: nowrap; vertical-align: bottom; padding-bottom: 14pt }
+  @bottom-left { content: counter(page); font: 700 9pt "Atkinson Hyperlegible Next"; color: #1e3a5f; vertical-align: top; padding-top: 14pt } }
+@page body:right { @top-right { content: string(sec); font: 600 7.5pt "Atkinson Hyperlegible Next"; color: #55616f; letter-spacing: .06em; text-transform: uppercase; white-space: nowrap; vertical-align: bottom; padding-bottom: 14pt }
+  @bottom-right { content: counter(page); font: 700 9pt "Atkinson Hyperlegible Next"; color: #1e3a5f; vertical-align: top; padding-top: 14pt } }
+@page front { @bottom-center { content: counter(page, lower-roman); font: 700 9pt "Atkinson Hyperlegible Next"; color: #1e3a5f; vertical-align: top; padding-top: 14pt } }
+@page cover { margin: 0; background: #1e3a5f }
+@page unit { margin: 0 }   /* main() adds the heart rhythm as the background */
+@page titlep { margin: 61pt 63pt }
+@page opener { @bottom-center { content: counter(page); font: 700 9pt "Atkinson Hyperlegible Next"; color: #1e3a5f; vertical-align: top; padding-top: 14pt } }
+html { font-family: "Atkinson Hyperlegible Next", "Micro Sign", "Segoe UI", "Segoe UI Symbol", "DejaVu Sans", "Noto Serif", sans-serif; font-size: 10pt; line-height: 1.46; color: #1d2733 }
 body { margin: 0 }
-.vh { position: absolute; width: 1px; height: 1px; overflow: hidden; color: transparent; font-size: 1pt }
-h1, h2, h3, h4, h5, h6, .bx-label, .bx-title, caption, figcaption, table, .qhead, .qans, .ol, .terms dt, .toc, .inthis, .ahead, .cover, .titlepage { font-family: "Atkinson Hyperlegible Next", "Fira Sans", "DejaVu Sans", sans-serif; hyphens: manual }
-h1, h2, h3, h4, h5, h6 { color: #1e3a5f; font-weight: 700; line-height: 1.2; break-after: avoid; }
+h1, h2, h3, h4, h5, h6 { color: #1e3a5f; font-weight: 700; line-height: 1.24; break-after: avoid }
 a { color: inherit; text-decoration: none }
-p { margin: 0 0 6.5pt }
-ul, ol { margin: 0 0 7pt; padding-left: 13pt }
+p { margin: 0 0 6.5pt; orphans: 3; widows: 3 }
+ul, ol { margin: 0 0 7pt; padding-left: 17pt }
 li { margin-bottom: 2.5pt }
 sub, sup { font-size: 72%; line-height: 0 }
 
-/* cover */
-.cover { page: cover; color: #fff; padding: 70.6pt 64.8pt 0; height: 721pt; position: relative; bookmark-label: "Cover"; bookmark-level: 1 }
-.cover .ck { font-size: 10pt; letter-spacing: .3em; text-transform: uppercase; font-weight: 700; margin: 0 0 128pt; border-top: 1.5pt solid #fff; padding-top: 9pt; width: 260pt }
-.cover .ct { font-size: 34pt; font-weight: 700; margin: 0 0 6pt; line-height: 1.15; color: #fff; bookmark-level: none }
-.cover .cs { font-size: 30pt; color: #cfe0f3; margin: 0 0 22pt; line-height: 1.15 }
-.cover .cs::after { content: ""; display: block; width: 72pt; height: 4pt; background: #b3261e; margin-top: 22pt }
-.cover .cb { font: 13pt/1.45 "Noto Serif", serif; color: #e3ecf6; width: 300pt }
-.cover .cfoot { position: absolute; top: 620pt; left: 64.8pt; color: #1e3a5f }
-.cover .ca { font-size: 18pt; font-weight: 700; margin: 0 0 4pt }
-.cover .cc { font-size: 10pt; color: #5a6573; margin: 0 0 14pt }
-.cover .ce { font-size: 10pt; letter-spacing: .12em; text-transform: uppercase; font-weight: 700 }
-.titlepage { page: titlep; break-before: page; padding-top: 150pt; position: relative; height: 650pt; bookmark-label: "Title page"; bookmark-level: 1 }
-.titlepage .tt { font-size: 28pt; font-weight: 700; color: #1e3a5f; margin: 0 0 6pt }
-.titlepage .ts { font-size: 24pt; color: #2c4f7c; margin: 0 0 12pt }
-.titlepage .te { font-size: 11pt; color: #5a6573; margin: 0 0 28pt }
-.titlepage .te::after { content: ""; display: block; width: 72pt; height: 4pt; background: #b3261e; margin-top: 28pt }
-.titlepage .ta { font-size: 13pt; font-weight: 700 }
-.titlepage .tp { position: absolute; top: 560pt; font-size: 9pt; color: #5a6573 }
+/* cover, title page, front matter */
+.cover { page: cover; height: 11in; bookmark-label: "Cover"; bookmark-level: 1 }
+.cover svg { display: block; width: 8.5in; height: 11in }
+.titlepage { page: titlep; break-before: page; padding-top: 1.35in; position: relative; height: 560pt; bookmark-label: "Title page"; bookmark-level: 1 }
+.titlepage .tt { font-size: 44pt; letter-spacing: -.01em; line-height: 1.06; margin: 0; bookmark-level: none }
+.titlepage .ts { font-size: 18pt; color: #55616f; margin: 9pt 0 26pt }
+.titlepage .ts::after { content: ""; display: block; width: .9in; height: 3.5pt; background: #b3261e; margin-top: 24pt }
+.titlepage .ta { font-size: 13.5pt; font-weight: 700 }
+.titlepage .tp { position: absolute; top: 585pt; color: #55616f; line-height: 1.5 }
+.titlepage .tp strong { color: #1e3a5f }
 .copyright, .contents, .howto { page: front; break-before: page }
-.copyright { font-size: 8.4pt; padding-top: 15pt; bookmark-label: "Copyright"; bookmark-level: 1 }
-.copyright h2 { font-size: 9pt; margin: 14pt 0 4pt; bookmark-level: none }
-.fh { font-size: 24pt; border-bottom: 2pt solid #1e3a5f; padding-bottom: 8pt; margin: 0 0 16pt }
+.copyright { font-size: 8.8pt; bookmark-label: "Copyright"; bookmark-level: 1 }
+.copyright h2 { font-size: 9.5pt; text-transform: uppercase; letter-spacing: .06em; margin: 13pt 0 3pt; bookmark-level: none }
+.fh { font-size: 26pt; border-bottom: 1.6pt solid #1e3a5f; padding-bottom: 10pt; margin: 0 0 14pt }
 .contents h1, .howto h1 { bookmark-level: 1 }
-.toc { list-style: none; padding: 0; margin: 0 }
-.toc li { margin: 0; border-bottom: .75pt solid #e1e6ec; font-size: 10.5pt }
-.toc a { display: flex; padding: 6pt 0 5pt }
+.toc, .toc ol { list-style: none; padding: 0; margin: 0 }
+.toc li { margin: 0 }
+.toc .tu { border-top: .8pt solid #c9d3df; padding: 4pt 0 6pt; break-inside: avoid }
+.toc .tu:first-child { border-top: 0; padding-top: 0 }
+.toc .tu p { font-size: 11pt; font-weight: 700; color: #1e3a5f; margin: 0 0 1pt }
+.toc li li { font-size: 10.2pt }
+.toc li a { display: flex; padding: 1.1pt 0 }
+.toc .tu p a { display: inline; padding: 0 }
 .toc .cn { color: #b3261e; font-weight: 700; width: 25pt; flex: none }
-.toc .t { flex: 1 }
-.toc .t::after { content: leader(". "); color: #1e3a5f }
+.toc .t, .inthis .t { flex: 1 }
+.toc .t::after { content: leader(". "); color: #8a99ab }
 .toc .pg, .inthis .pg { color: #1e3a5f; font-weight: 700 }
 .pg::after { content: target-counter(attr(data-t), page) }
+.howto { font-size: 9.4pt; line-height: 1.4 } .howto .fh { margin-bottom: 11pt; padding-bottom: 8pt }
+.howto .box { font-size: 9pt; padding-top: 4.5pt; padding-bottom: 4.5pt; margin: 5.5pt 0 }
 .howto .box p:last-child { margin: 0 }
 
-/* chapter opener */
+/* unit pages */
+.unit { page: unit; break-before: page; height: 11in; padding: 1.35in .875in 0; box-sizing: border-box; position: relative; color: #fff; overflow: hidden }
+.uk { font-size: 15pt; font-weight: 700; color: #f2b8b2; margin: 0 0 8pt }
+.unit h1 { font-size: 34pt; line-height: 1.1; color: #fff; margin: 0; letter-spacing: -.01em; hyphens: none; bookmark-level: 1; bookmark-label: attr(data-bm) }
+.unit h1::after { content: ""; display: block; width: .9in; height: 3.5pt; background: #d0342b; margin: 22pt 0 20pt }
+.unit ol { list-style: none; margin: 0; padding: 0 }
+.unit li { margin: 0; border-bottom: .7pt solid #4a6585 }
+.unit li a { display: flex; padding: 8.5pt 0; font-size: 14pt; line-height: 1.3; color: #fff }
+.unit .un { flex: none; width: 36pt; font-weight: 700; color: #f2b8b2 }
+.unit .ut { flex: 1 }
+
+/* chapter openers */
 .chapter { page: body }
-.opener { page: opener; break-before: page; }
-.band { margin: -72pt -64.8pt 0; padding: 0 64.8pt; height: 172pt; background: #1e3a5f; border-bottom: 6pt solid #b3261e; color: #fff }
-.bandk { display: block; font: 700 11pt "Atkinson Hyperlegible Next", sans-serif; letter-spacing: .3em; text-transform: uppercase; color: #cfe0f3; padding-top: 66pt }
-.bandn { display: block; font: 700 72pt/1 "Atkinson Hyperlegible Next", sans-serif }
-.opener h1 { font-size: 26pt; margin: 20pt 0 14pt; string-set: run attr(data-run); bookmark-label: attr(data-bm); bookmark-level: 1 }
-.lead { font-size: 10.4pt; line-height: 1.42; color: #2b3440; border-left: 3pt solid #b3261e; padding-left: 12pt; margin: 0 0 14pt; hyphens: manual }
-.inthis { background: #edf2f6; padding: 12pt 16pt 14pt }
-.ithead { font: 700 8.5pt "Atkinson Hyperlegible Next", sans-serif; letter-spacing: .25em; text-transform: uppercase; color: #1e3a5f; margin: 0 0 6pt }
-.inthis ol { list-style: none; padding: 0; margin: 0 }
-.inthis li { font-size: 9.2pt; margin: 0; border-bottom: .75pt solid #d6dde6 }
-.inthis a { display: flex; padding: 2.4pt 0 2pt }
-.tight .inthis li { font-size: 8.6pt }
-.tight .inthis a { padding: 1.5pt 0 1.2pt }
-.tight .lead { font-size: 10pt }
-.inthis .t { flex: 1 }
+.opener { page: opener; break-before: page }
+.opnum { font-size: 50pt; font-weight: 700; line-height: 1; color: #b3261e; margin: 0 0 8pt; break-after: avoid }
+.opnum span { font-size: 14pt; letter-spacing: .02em }
+.opener h1 { font-size: 28pt; line-height: 1.16; margin: 0 0 16pt; padding-bottom: 13pt; border-bottom: 1.6pt solid #1e3a5f; string-set: run attr(data-run); bookmark-label: attr(data-bm); bookmark-level: 2 }
+.lead { font-size: 12pt; line-height: 1.45; color: #1e3a5f; margin: 0 0 18pt }
+.inthis { border-top: 0 }
+.ithead { font-size: 11.6pt; font-weight: 700; color: #1e3a5f; margin: 0 0 4pt }
+.inthis ol { list-style: none; padding: 0; margin: 0; border-top: .8pt solid #c9d3df }
+.inthis li { font-size: 10pt; margin: 0; border-bottom: .6pt solid #dde4ec }
+.inthis a { display: flex; padding: 3.2pt 0 }
+.tight .inthis li { font-size: 9.4pt }
+.tight .inthis a { padding: 2.2pt 0 }
+.tight .lead { font-size: 11pt }
 
 /* chapter pages */
 .pg-terms, .pg-case, .pg-q, .pg-refs, .answersec { break-before: page }
-.chapter > section > h2 { font-size: 16pt; border-bottom: 1.5pt solid #1e3a5f; padding-bottom: 6pt; margin: 0 0 12pt; string-set: sec content(text); bookmark-level: 2 }
-h3 { font-size: 12pt; margin: 14pt 0 5pt; bookmark-level: none }
-h4 { font-size: 10.5pt; margin: 11pt 0 4pt; bookmark-level: none }
-h5, h6 { font-size: 9.8pt; margin: 9pt 0 3pt; bookmark-level: none }
-h3.stagehd, h4.stagehd { border-left: 3pt solid #b3261e; padding-left: 8pt; margin-top: 16pt }
-.case-intro, .case-lede { font-style: italic; color: #5a6573 }
+.chapter > section { margin-top: 24pt }
+.opener + section { margin-top: 0 }
+.chapter > section > h2 { font-size: 17pt; border-bottom: 1.2pt solid #1e3a5f; padding-bottom: 6pt; margin: 0 0 11pt; string-set: sec content(text); bookmark-level: 3 }
+h3 { font-size: 13pt; margin: 16pt 0 5pt; bookmark-level: none }
+h4 { font-size: 11pt; margin: 12pt 0 4pt; bookmark-level: none }
+h5, h6 { font-size: 10pt; margin: 9pt 0 3pt; bookmark-level: none }
+.case-intro, .case-lede { color: #55616f }
+
+/* smaller parts that only some chapters use */
+.stagehead { font-size: 13pt; font-weight: 700; color: #1e3a5f; margin: 16pt 0 5pt; break-after: avoid }
+.box .box-sub { font-size: 11pt; font-weight: 700; color: #1e3a5f; margin: 0 0 4pt; break-after: avoid }
+.note, .small, .tnote, .tbl-note, .fig-note { font-size: 8.8pt; color: #55616f }
+.formula { font-weight: 700; text-align: center; color: #1e3a5f; border: solid #c9d3df; border-width: .8pt 0; padding: 7pt 10pt; margin: 9pt 0 11pt; break-inside: avoid }
+div.sbar, dl.sbar, p.sbar, ul.sbar { border-left: 2pt solid #8a99ab; padding: 2pt 0 2pt 11pt; margin: 8pt 0 10pt }
+ul.sbar { list-style: none }
+.sbar-title, .sbar dt { font-weight: 700; color: #1e3a5f; break-after: avoid }
+.sbar dd { margin: 0 0 4pt }
+.content-note { border-left: 4pt solid #a3231c; padding: 2pt 0 2pt 11pt }
+.credits, .fig-credits { font-size: 8.4pt; line-height: 1.38 }
+
+/* numbered steps and takeaways */
+ol.steps, ol.takeaways { list-style: none; padding: 0; counter-reset: st; margin: 8pt 0 12pt }
+ol.steps > li, ol.takeaways > li { counter-increment: st; position: relative; padding: 0 0 0 26pt; margin: 0 0 6pt; break-inside: avoid }
+ol.steps > li::before, ol.takeaways > li::before { content: counter(st); position: absolute; left: 0; top: 0; width: 17pt; height: 17pt; border-radius: 9pt; background: #1e3a5f; color: #fff; font-weight: 700; font-size: 9pt; text-align: center; line-height: 17pt }
 
 /* boxes */
-.box { background: #ebf0f6; border-left: 3pt solid #1e3a5f; padding: 8pt 12pt 8pt 13pt; margin: 10pt 0 12pt; font-size: 9pt; break-inside: avoid-page }
-.box .bx-label { font: 700 7.6pt "Atkinson Hyperlegible Next", sans-serif; letter-spacing: .12em; text-transform: uppercase; color: #1e3a5f; margin: 0 0 3pt }
-.box .bx-title { font-size: 10.4pt; font-weight: 700; margin: 0 0 5pt; line-height: 1.25 }
-.box h3, .box h4, .box h5, .box h6 { font-size: 9.6pt; color: #1d232b; margin: 7pt 0 3pt }
+.box { margin: 12pt 0; padding: 9pt 12pt 9pt 14pt; border-left: 4pt solid #1f6173; background: #f2f6f7; border-radius: 0 3pt 3pt 0; font-size: 9.6pt; break-inside: avoid-page }
+.box .bx-label { font-size: 7.5pt; font-weight: 700; letter-spacing: .09em; text-transform: uppercase; color: #1f6173; margin: 0 0 2pt; break-after: avoid }
+.box .bx-title { font-size: 11pt; font-weight: 700; color: #1e3a5f; margin: 0 0 4pt; line-height: 1.25; break-after: avoid }
+.box h3, .box h4, .box h5, .box h6 { font-size: 10pt; margin: 7pt 0 3pt }
 .box > :last-child { margin-bottom: 0 }
-.bx-clinical-safety { background: #fcefee; border-color: #b3261e } .bx-clinical-safety .bx-label { color: #b3261e }
-.bx-clinical-judgment { background: #edf5ea; border-color: #2f6b2a } .bx-clinical-judgment .bx-label { color: #2f6b2a }
-.bx-medications { background: #e7f4f7; border-color: #0b6880 } .bx-medications .bx-label { color: #0b6880 }
-.bx-patient-education { background: #eaf5f1; border-color: #16705a } .bx-patient-education .bx-label { color: #16705a }
-.bx-scope-in-practice { background: #ebf0f6; border-color: #1e3a5f }
-.bx-canadian-context { background: #faeef1; border-color: #9e2a47 } .bx-canadian-context .bx-label { color: #9e2a47 }
-.bx-lifespan-considerations { background: #fcf3e5; border-color: #9a5b00 } .bx-lifespan-considerations .bx-label { color: #9a5b00 }
-.bx-going-deeper, .bx-rn-only { background: #f2eef9; border-color: #5b3e96 } .bx-going-deeper .bx-label, .bx-rn-only .bx-label { color: #5b3e96 }
-.bx-practice-story { background: #f6f1eb; border-color: #6b4f3a } .bx-practice-story .bx-label { color: #6b4f3a }
+.bx-clinical-safety { background: #faf5f1; border-color: #a34a06 } .bx-clinical-safety .bx-label { color: #a34a06 }
+.bx-clinical-judgment { background: #f3f6f8; border-color: #2b547e } .bx-clinical-judgment .bx-label { color: #2b547e }
+.bx-patient-education { background: #f2f7f4; border-color: #2a663b } .bx-patient-education .bx-label { color: #2a663b }
+.bx-scope-in-practice { background: #f2f5f8; border-color: #1f3a5f } .bx-scope-in-practice .bx-label { color: #1f3a5f }
+.bx-canadian-context { background: #fbf3f2; border-color: #a3231c } .bx-canadian-context .bx-label { color: #a3231c }
+.bx-lifespan-considerations { background: #f9f5f2; border-color: #7d4f2a } .bx-lifespan-considerations .bx-label { color: #7d4f2a }
+.bx-going-deeper, .bx-rn-only { background: #f6f5f9; border-color: #5a4b81 } .bx-going-deeper .bx-label, .bx-rn-only .bx-label { color: #5a4b81 }
+.bx-practice-story { background: #f5f6f7; border-color: #4a5568 } .bx-practice-story .bx-label { color: #4a5568 }
 
 /* tables */
-.tbl { margin: 10pt 0 12pt }
-table { width: 100%; border-collapse: collapse; font-size: 8pt; line-height: 1.3 }
-caption { caption-side: top; text-align: left; font-size: 8.6pt; font-weight: 700; color: #1e3a5f; padding-bottom: 5pt; line-height: 1.3 }
-th { background: #1e3a5f; color: #fff; text-align: left; font-weight: 700; padding: 4pt 5pt; vertical-align: bottom }
-td { padding: 3.5pt 5pt; border-bottom: .5pt solid #c9d2dd; vertical-align: top }
-tbody tr:nth-child(even) td { background: #f6f8fb }
+.tbl { margin: 11pt 0 13pt }
+table { width: 100%; border-collapse: collapse; font-size: 8.6pt; line-height: 1.34; border-bottom: 1.2pt solid #1e3a5f }
+caption { caption-side: top; text-align: left; font-size: 9.4pt; font-weight: 700; color: #1e3a5f; padding-bottom: 5pt; line-height: 1.3 }
+th, td { text-align: left; vertical-align: top; padding: 4pt 5.5pt; border-bottom: .6pt solid #c9d3df }
+thead th { background: #e6ecf3; color: #1e3a5f; font-weight: 700; vertical-align: bottom; border-top: 1.2pt solid #1e3a5f; border-bottom: 1.2pt solid #1e3a5f }
+tbody th { font-weight: 700; color: #1e3a5f }
 thead { display: table-header-group }
 tr { break-inside: avoid }
-tbody th { background: none; color: #1d232b; border-bottom: .5pt solid #c9d2dd }
 
 /* figures */
-figure { margin: 10pt 0 12pt; break-inside: avoid; text-align: center }
-figure img { max-width: 100%; max-height: 270pt; }
-figcaption { text-align: left; font-size: 8pt; line-height: 1.35; margin-top: 5pt; color: #1d232b }
-figcaption .credit, .credit { display: block; color: #5a6573; font-size: 7pt; margin-top: 2pt }
+figure { margin: 12pt 0 13pt; break-inside: avoid; text-align: center }
+figure img { max-width: 100%; max-height: 270pt; box-sizing: border-box; border: .6pt solid #c9d3df; border-radius: 3pt }
+figcaption { text-align: left; font-size: 9pt; line-height: 1.38; margin-top: 5pt }
+figcaption > strong:first-child, figcaption > b:first-child { color: #1e3a5f }
+figcaption .credit, .credit { display: block; color: #55616f; font-size: 7.4pt; margin-top: 2pt }
 .fig-row { display: flex; gap: 10pt } .fig-row figure { flex: 1 }
 
 /* questions */
-.qcard { border: .75pt solid #c8d1dd; border-top: 3pt solid #1e3a5f; padding: 9pt 13pt 7pt; margin: 10pt 0 12pt; font-size: 9.3pt; break-inside: avoid }
-.qhead { display: flex; justify-content: space-between; font-size: 7.8pt; margin: 0 0 6pt }
-.qno { color: #1e3a5f; font-weight: 700; letter-spacing: .1em; text-transform: uppercase }
-.qmeta { color: #5a6573 }
-.stem p:last-child { margin-bottom: 6pt }
+.qcard { border: .8pt solid #c9d3df; border-top: 2.4pt solid #1e3a5f; border-radius: 0 0 3pt 3pt; padding: 8pt 12pt 6pt; margin: 11pt 0 12pt; font-size: 9.8pt; break-inside: avoid }
+.qhead { display: flex; justify-content: space-between; font-size: 8pt; margin: 0 0 5pt }
+.qno { color: #1e3a5f; font-weight: 700 }
+.qmeta { color: #55616f }
+.stem { margin-bottom: 5pt } .stem > :last-child { margin-bottom: 0 }
 .opts { list-style: none; padding: 0; margin: 0 0 4pt }
-.opts li { padding-left: 15pt; text-indent: -15pt; margin-bottom: 3pt }
-.ol { color: #1e3a5f; font-weight: 700; display: inline-block; width: 15pt; text-indent: 0 }
-.qans { text-align: right; font-size: 7.2pt; color: #5a6573; margin: 0 }
+.opts li { padding-left: 17pt; text-indent: -17pt; margin-bottom: 3pt }
+.ol { color: #1e3a5f; font-weight: 700; display: inline-block; width: 17pt; text-indent: 0 }
+.qans { text-align: right; font-size: 7.6pt; color: #55616f; margin: 0 }
 
-/* key terms, summary, references */
-.terms { columns: 2; column-gap: 20pt; margin: 0 }
-.terms dt { font-size: 9.4pt; font-weight: 700; color: #1e3a5f; break-after: avoid; margin-top: 7pt }
-.terms dd { margin: 1pt 0 0; font-size: 8.8pt; line-height: 1.35; break-before: avoid }
-ol.takeaways { padding-left: 18pt }
-.pg-refs .refs p, .refs p { font-size: 8pt; line-height: 1.35; padding-left: 14pt; text-indent: -14pt; margin-bottom: 4pt; hyphens: manual; overflow-wrap: anywhere }
+/* key terms, references */
+.terms { columns: 2; column-gap: 24pt; margin: 0 }
+.terms dt { font-size: 9.8pt; font-weight: 700; color: #1e3a5f; break-after: avoid; margin-top: 7pt }
+.terms dd { margin: 1pt 0 0; font-size: 9.2pt; line-height: 1.38; break-before: avoid }
+.pg-refs .refs p, .refs p { font-size: 8.6pt; line-height: 1.38; padding-left: 16pt; text-indent: -16pt; margin-bottom: 4.5pt; overflow-wrap: anywhere }
 
 /* appendix */
 .appendix { page: body }
 .appendix .opener h1 { bookmark-level: 1 }
-.answers { font-size: 8.2pt; line-height: 1.38 }
-.anschap { columns: 2; column-gap: 20pt }
-.anschap h2 { column-span: all; font-size: 14pt; border-bottom: 1.5pt solid #1e3a5f; padding-bottom: 4pt; margin: 18pt 0 10pt; string-set: sec "Appendix A · Answers and Rationales"; bookmark-level: 2 }
+.answers { font-size: 8.6pt; line-height: 1.4 }
+.anschap { columns: 2; column-gap: 22pt }
+.anschap h2 { column-span: all; font-size: 14pt; border-bottom: 1.2pt solid #1e3a5f; padding-bottom: 4pt; margin: 18pt 0 10pt; string-set: sec "Appendix A · Answers and Rationales"; bookmark-level: 2 }
 .anschap:first-child h2 { margin-top: 0 }
 .ans { margin-bottom: 7pt }
 .ans p { margin: 0 0 3.5pt }
 .ahead { font-weight: 700; color: #1e3a5f; break-after: avoid; margin: 0 0 2pt !important }
-.akey { color: #b3261e; margin-left: 4pt }
+.akey { color: #2e6b47; margin-left: 4pt }
 .ans a { color: inherit }
 '''
 
@@ -588,18 +655,21 @@ def main():
         chs = [c for c in chs if c.n in only]
     log('chapters', len(chs))
     parts = [front(chs)]
-    for c in chs:
-        parts.append(c.build())
+    for num, name, has in UNITS:
+        inside = [c for c in chs if c.n in has]
+        if inside:
+            parts.append(unit_page(num, name, inside))
+        parts += [c.build() for c in inside]
     log('chapters built')
     ans = ''.join(c.answers() for c in chs)
-    parts.append('<section class="appendix" id="appendix-a"><div class="opener"><div class="band" aria-hidden="true"><span class="bandk">Appendix</span><span class="bandn">A</span></div>'
+    parts.append('<section class="appendix" id="appendix-a"><div class="opener"><p class="opnum"><span>Appendix</span> A</p>'
                  '<h1 data-run="Appendix A · Answers and Rationales" data-bm="Appendix A · Answers and Rationales">Answers and Rationales</h1>'
                  '<p class="lead">Answers and rationales for every case and practice question, grouped by chapter. Each answer links back to its question, and each question links here. Try the question first, then check your reasoning against the rationale.</p></div>'
                  '<section class="answersec"><div class="answers">%s</div></section></section>' % ans)
     doc = ('<!DOCTYPE html><html lang="en-CA"><head><meta charset="utf-8"><title>Medical-Surgical Nursing: A Canadian Open Text</title>'
            '<meta name="author" content="Andrew Lee"><meta name="description" content="Thirty-six chapters on safe, entry-level medical-surgical practice for Canadian RN and RPN students.">'
            '<meta name="keywords" content="medical-surgical nursing, Canada, RPN, RN, open textbook">'
-           '<style>%s\n%s</style></head><body>%s</body></html>' % (font_css(), CSS, '\n'.join(parts)))
+           '<style>%s\n%s\n@page unit { background: #1e3a5f url(%s) no-repeat 0 608.8pt / 612pt 140pt }</style></head><body>%s</body></html>' % (font_css(), CSS, cover_art.unit_band(), '\n'.join(parts)))
     if os.environ.get('SAVE_HTML'):
         open(os.environ['SAVE_HTML'], 'w', encoding='utf-8').write(doc)
     log('html ready (%d KB); laying out pages' % (len(doc) // 1024))
