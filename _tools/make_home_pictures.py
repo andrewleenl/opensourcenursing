@@ -98,29 +98,82 @@ def critical_cues():
 
 
 def rosies_rounds():
-    """A fan of flash cards. The front card is a red blood cell."""
+    """Rosie, the red blood cell from the game, waving and holding a hand of flash cards."""
     f = scene()
-    def card(angle, dx, fill, inner=""):
-        f.o.append(f'<g transform="translate({320 + dx} 400) rotate({angle})">')
-        f.rect(-88, -346, 176, 238, fill, LAKE, 2.2, 12)
-        if inner:
-            inner()
-        f.o.append("</g>")
-    def edge(c):
-        def g():
-            f.rect(-74, -332, 148, 210, "none", c, 2, 6)
-        return g
-    card(-26, -26, LAKE, edge("#5F82AD"))
-    card(26, 26, "#2F6F7E", edge("#8DB7C1"))
-    card(-13, -14, MID, edge("#A9C3E0"))
-    card(13, 14, MAPLE, edge("#E79A94"))
-    def front():
-        f.circle(0, -252, 52, "#C8372E", "#8E1E17", 2.4)
-        f.circle(0, -252, 27, "#E0665D")
-        f.path("M-38 -270 C-30 -290 -14 -296 2 -296", "none", "#F0A29B", 5)
-        f.text(0, -164, "Red blood cell", 21, LAKE, True, "middle")
-        f.text(0, -138, "Carries oxygen", 18, MUTED, False, "middle")
-    card(0, 0, WHITE, front)
+    add = f.o.append
+    BODY, SHADE, LIGHT, EDGE, DARK = "#E2483F", "#C8372E", "#F58A80", "#8E1E17", "#3A1114"
+
+    def limb(d):
+        add(f'<path d="{d}" fill="none" stroke="{EDGE}" stroke-width="25" stroke-linecap="round"/>')
+        add(f'<path d="{d}" fill="none" stroke="{SHADE}" stroke-width="19" stroke-linecap="round"/>')
+
+    def ball(x, y, rx, ry):
+        add(f'<ellipse cx="{x}" cy="{y}" rx="{rx}" ry="{ry}" fill="{BODY}" stroke="{EDGE}" stroke-width="3"/>')
+
+    def heart():
+        f.path("M0 34 C-52 2 -40 -34 -18 -34 C-6 -34 0 -24 0 -18 C0 -24 6 -34 18 -34 C40 -34 52 2 0 34 Z", "#C8372E", "#8E1E17", 2.4)
+        f.path("M-25 -8 C-26 -18 -22 -23 -16 -24", "none", "#F0A29B", 5)
+
+    def bone():
+        add('<g transform="rotate(35)">')
+        f.path("M-9 -20 C-26 -20 -24 -44 -8 -38 C-4 -50 18 -46 13 -30 C10 -25 9 -22 9 -18 V18 C9 22 10 25 13 30 C18 46 -4 50 -8 38 C-24 44 -26 20 -9 20 Z", "#F3E9D6", "#8A7A5C", 2.4)
+        add("</g>")
+
+    def germ():
+        for a in range(0, 360, 45):
+            add(f'<g transform="rotate({a})">')
+            f.line(0, -20, 0, -36, "#3E7A34", 5)
+            f.circle(0, -37, 5.5, "#E0A030", "#8A5A10", 1.6)
+            add("</g>")
+        f.circle(0, 0, 25, "#8CC152", "#3E7A34", 2.4)
+        for s in (-1, 1):
+            f.circle(s * 9, -1, 6, WHITE)
+            f.circle(s * 8, 0, 3, "#22331C")
+            f.path(f"M{s * 17} -13 L{s * 4} -7", "none", "#22331C", 3.4)
+        f.path("M-8 13 Q0 8 8 13", "none", "#22331C", 3)
+
+    add('<g transform="translate(-16 -16)">')
+    # the cards, fanned from her right hand
+    for angle, side, top, icon in ((-17, -20, LAKE, heart), (15, -19, "#2F6F7E", bone), (47, 0, MAPLE, germ)):
+        add(f'<g transform="translate(424 284) rotate({angle})">')
+        f.rect(-62, -216, 124, 184, WHITE, r=10)
+        f.path("M-62 -188 V-206 a10 10 0 0 1 10 -10 H52 a10 10 0 0 1 10 10 V-188 Z", top)
+        f.rect(-62, -216, 124, 184, "none", LAKE, 2.8, 10)
+        add(f'<g transform="translate({side} -134) scale({1 if not side else .84})">')
+        icon()
+        add("</g>")
+        f.line(side - 30, -78, side + 30, -78, "#B9C6D6", 5)
+        f.line(side - 20, -64, side + 20, -64, "#B9C6D6", 5)
+        add("</g>")
+
+    add('<g transform="translate(-14 26) scale(.92)">')
+    add('<ellipse cx="236" cy="334" rx="112" ry="9" fill="#C6D3E2"/>')
+    limb("M200 280 V312")
+    limb("M272 280 V312")
+    ball(190, 320, 29, 15)
+    ball(282, 320, 29, 15)
+    limb("M134 150 C112 134 102 114 98 88")
+    ball(96, 76, 21, 20)
+    limb("M334 214 C360 244 396 262 438 258")
+    # her body: a red blood cell is thinner in the middle, shown by the paler dish
+    add(f'<ellipse cx="236" cy="182" rx="124" ry="108" fill="{BODY}" stroke="{EDGE}" stroke-width="3.4"/>')
+    f.path("M356 160 C366 238 304 288 236 288 C184 288 140 262 122 222 C164 262 224 268 272 252 C322 235 350 202 356 160 Z", SHADE)
+    add(f'<ellipse cx="236" cy="184" rx="88" ry="72" fill="#EE6A60"/>')
+    f.path("M134 150 C144 116 172 94 206 86", "none", LIGHT, 11)
+    f.circle(226, 83, 5.5, LIGHT)
+    for x in (204, 268):
+        add(f'<ellipse cx="{x}" cy="170" rx="14" ry="20" fill="{DARK}"/>')
+        f.circle(x - 4, 162, 5.6, WHITE)
+        f.circle(x + 5, 179, 2.8, WHITE)
+    for x in (174, 298):
+        add(f'<ellipse cx="{x}" cy="200" rx="13" ry="8" fill="#F9A79F"/>')
+    f.path("M212 204 H260 C260 230 248 240 236 240 C224 240 212 230 212 204 Z", DARK, DARK, 4)
+    f.path("M217 206 H255 V212 H217 Z", WHITE)
+    f.path("M223 231 C228 222 244 222 249 231 C245 237 240 238 236 238 C232 238 227 237 223 231 Z", "#F58A80")
+    ball(450, 254, 25, 22)
+    for x in (440, 450, 460):
+        f.path(f"M{x} 234 v13", "none", EDGE, 2.6)
+    add("</g></g>")
     return f
 
 
