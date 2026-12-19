@@ -9,7 +9,7 @@ has its language set to English (Canada), a document title, and bookmarks.
 Run from the site folder (PowerShell):
     python _tools\\medsurg_pdf\\build_medsurg_pdf.py
 
-Needs: pip install weasyprint beautifulsoup4 pillow
+Needs: pip install weasyprint beautifulsoup4 pillow pikepdf
 It takes about 3 minutes on a fast computer (up to 25 on a slow one) and several GB of memory. Pictures are shrunk into
 _tools/medsurg_pdf/cache the first time (the cache is reused after that).
 """
@@ -27,6 +27,7 @@ from bs4 import BeautifulSoup, NavigableString
 from PIL import Image
 
 import cover_art
+import slim_pdf
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 ROOT = os.path.abspath(os.path.join(HERE, '..', '..'))
@@ -677,6 +678,8 @@ def main():
     out = os.environ.get('OUT_PDF', OUT)
     # pictures are resampled to 90 dpi at the size they print: Cloudflare will not publish a file over 25 MiB
     HTML(string=doc, base_url=ROOT).write_pdf(out, pdf_tags=True, custom_metadata=True, dpi=90, jpeg_quality=68, optimize_images=True)
+    log('laid out (%.1f MB); making it smaller' % (os.path.getsize(out) / 1e6))
+    slim_pdf.slim(out, out)      # about an eighth smaller, with the same look, words and tags
     log('wrote %s (%.1f MB) in %.0f s' % (out, os.path.getsize(out) / 1e6, time.time() - t0))
 
 
