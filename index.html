@@ -414,8 +414,8 @@ a,button,summary,[role=button]{font-family:"OSN Chevron",var(--osn-font,"Atkinso
 @media (min-width:521px) and (max-width:760px){.hl-tools .hl{display:grid;grid-template-columns:232px minmax(0,1fr);grid-template-rows:auto auto 1fr;gap:4px 24px}.hl-tools .hl-shot{grid-row:1/-1;margin:0}}
 @media (max-width:480px){.hl-book{grid-template-columns:116px minmax(0,1fr);gap:0 18px;align-items:start}.hl-book h3{font-size:19px}.hl-book p{font-size:15px}}
 
-#instructors{scroll-margin-top:96px}
-#instructors:focus{outline:none}
+#instructors,#about{scroll-margin-top:96px}
+#instructors:focus,#about:focus{outline:none}
 .use-note>p{margin:0 0 18px;max-width:75ch}
 /* Why everything here is free: a full-width band under the tools */
 .why{position:relative;isolation:isolate;margin:56px 0 0;padding:44px 0 48px;color:#FFFFFF}
@@ -656,6 +656,11 @@ main:focus{outline:none}
       <li><a href="Ch35_Skin_Wounds_and_Burns.html">Chapter 35: Skin, Wounds and Burns</a></li>
       <li><a href="Ch36_Eye_and_Ear_Disorders.html">Chapter 36: Eye and Ear Disorders</a></li>
   </ul>
+  <h2 id="about">About the author</h2>
+  <p>Andrew Lee, BEd, BN, MN, RN, CCN(C), is a Professor of Nursing at Loyalist College in Belleville, Ontario, where he has taught in the Practical Nursing program since 2018. He is a Registered Nurse with a cardiovascular nursing specialty certification and a background in cardiac and critical care. He writes the textbooks and builds the simulator and games on this site so that cost is never a barrier between a nursing student and safe practice.</p>
+  <ul>
+    <li><a href="Andrew_Lee_CV.pdf">Curriculum vitae (PDF)</a></li>
+  </ul>
 </main>
 
 <!-- TOAST FEEDBACK -->
@@ -721,6 +726,17 @@ main:focus{outline:none}
       '<p class="why-lead">' + PULL[0] + '</p>' +
       '<p class="why-lead">' + PULL[1] + '</p>' +
       '<p class="why-licence">' + LICENCE + '</p>' +
+    '</section>';
+  }
+
+  /* About the author, with the CV, at the bottom of the home page */
+  function renderAboutHtml() {
+    return '<section class="home-sec use-note" id="about" tabindex="-1" aria-labelledby="aboutTitle">' +
+      '<h2 class="home-h" id="aboutTitle">About the author</h2>' +
+      '<p>Andrew Lee, BEd, BN, MN, RN, CCN(C), is a Professor of Nursing at Loyalist College in Belleville, Ontario, where he has taught in the Practical Nursing program since 2018. He is a Registered Nurse with a cardiovascular nursing specialty certification and a background in cardiac and critical care. He writes the textbooks and builds the simulator and games on this site so that cost is never a barrier between a nursing student and safe practice.</p>' +
+      '<div class="btn-row">' +
+        '<a class="btn outline sm go" href="Andrew_Lee_CV.pdf">Curriculum vitae (PDF)</a>' +
+      '</div>' +
     '</section>';
   }
 
@@ -860,7 +876,8 @@ main:focus{outline:none}
       '<section class="home-sec" aria-labelledby="booksTitle"><h2 class="home-h" id="booksTitle">Textbooks</h2>' + booksHtml() + '</section>' +
       '<section class="home-sec" aria-labelledby="toolsTitle"><h2 class="home-h" id="toolsTitle">Simulator and games</h2>' + toolsHtml() + '</section>' +
       renderWhyHtml() +
-      renderOpenNoteHtml();
+      renderOpenNoteHtml() +
+      renderAboutHtml();
   }
 
   function renderMedSurgView() {
