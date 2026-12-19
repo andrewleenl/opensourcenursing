@@ -13,6 +13,7 @@ Needs: pip install weasyprint beautifulsoup4 pillow pikepdf
 It takes about 3 minutes on a fast computer (up to 25 on a slow one) and several GB of memory. Pictures are shrunk into
 _tools/medsurg_pdf/cache the first time (the cache is reused after that).
 """
+import collections
 import glob
 import hashlib
 import io
@@ -27,6 +28,7 @@ from bs4 import BeautifulSoup, NavigableString
 from PIL import Image
 
 import cover_art
+import figure_wrap
 import slim_pdf
 
 HERE = os.path.dirname(os.path.abspath(__file__))
@@ -73,6 +75,9 @@ BOX_LEGEND = [
     ('rn-only', 'Critical-care content beyond entry-level practical nursing, such as ventilator management and infusion titration. PN students are not expected to learn it.'),
     ('practice-story', 'A short account from practice that shows a principle at work.'),
 ]
+
+
+WRAPS = collections.Counter()          # how many figures have text beside them
 
 
 def log(*a):
@@ -283,6 +288,9 @@ class Chapter:
                 sub = {'going-deeper': ' · RN required, PN optional', 'rn-only': ' · not required for PN students'}.get(kind, '')
                 lab.string = label + sub
                 box.insert(0, lab)
+        for box in soup.find_all('aside'):
+            if len(box.get_text()) > 1100:          # about a third of a page or more: may continue on the next page
+                box['class'] = (box.get('class') or []) + ['long']
         # headings: shift so the top level in the page becomes <h{base}>
         hs = soup.find_all(re.compile(r'^h[1-6]$'))
         if hs:
@@ -311,10 +319,15 @@ class Chapter:
                 if k not in ('href',):
                     del a[k]
         for img in soup.find_all('img'):
-            img['src'] = uri(small_image(img['src']))
+            name, small = os.path.basename(img['src']), small_image(img['src'])
+            img['src'] = uri(small)
+            fig = img.find_parent('figure')
+            if fig is not None and fig.parent is soup and len(fig.find_all('img')) == 1:
+                WRAPS[figure_wrap.place(fig, Image.open(small).size, name not in figure_wrap.WIDE)] += 1
             for k in ('loading', 'decoding', 'width', 'height'):
                 if img.has_attr(k):
                     del img[k]
+        figure_wrap.lower_headings(soup)
         for el in soup.find_all(True):
             for k in list(el.attrs):
                 if k.startswith('data-') and k not in ('data-qids', 'data-q') or k in ('onclick', 'tabindex', 'aria-expanded', 'aria-controls', 'role'):
@@ -585,6 +598,7 @@ ol.steps > li::before, ol.takeaways > li::before { content: counter(st); positio
 
 /* boxes */
 .box { margin: 12pt 0; padding: 9pt 12pt 9pt 14pt; border-left: 4pt solid #1f6173; background: #f2f6f7; border-radius: 0 3pt 3pt 0; font-size: 9.6pt; break-inside: avoid-page }
+.box.long { break-inside: auto; box-decoration-break: clone }
 .box .bx-label { font-size: 7.5pt; font-weight: 700; letter-spacing: .09em; text-transform: uppercase; color: #1f6173; margin: 0 0 2pt; break-after: avoid }
 .box .bx-title { font-size: 11pt; font-weight: 700; color: #1e3a5f; margin: 0 0 4pt; line-height: 1.25; break-after: avoid }
 .box h3, .box h4, .box h5, .box h6 { font-size: 10pt; margin: 7pt 0 3pt }
@@ -601,7 +615,7 @@ ol.steps > li::before, ol.takeaways > li::before { content: counter(st); positio
 /* tables */
 .tbl { margin: 11pt 0 13pt }
 table { width: 100%; border-collapse: collapse; font-size: 8.6pt; line-height: 1.34; border-bottom: 1.2pt solid #1e3a5f }
-caption { caption-side: top; text-align: left; font-size: 9.4pt; font-weight: 700; color: #1e3a5f; padding-bottom: 5pt; line-height: 1.3 }
+caption { break-after: avoid; caption-side: top; text-align: left; font-size: 9.4pt; font-weight: 700; color: #1e3a5f; padding-bottom: 5pt; line-height: 1.3 }
 th, td { text-align: left; vertical-align: top; padding: 4pt 5.5pt; border-bottom: .6pt solid #c9d3df }
 thead th { background: #e6ecf3; color: #1e3a5f; font-weight: 700; vertical-align: bottom; border-top: 1.2pt solid #1e3a5f; border-bottom: 1.2pt solid #1e3a5f }
 tbody th { font-weight: 700; color: #1e3a5f }
@@ -614,6 +628,10 @@ figure img { max-width: 100%; max-height: 270pt; box-sizing: border-box; border:
 figcaption { text-align: left; font-size: 9pt; line-height: 1.38; margin-top: 5pt }
 figcaption > strong:first-child, figcaption > b:first-child { color: #1e3a5f }
 figcaption .credit, .credit { display: block; color: #55616f; font-size: 7.4pt; margin-top: 2pt }
+figure.wrap { float: right; clear: both; margin: 3pt 0 9pt 16pt; }
+.wrap img { max-height: none }
+.wrap figcaption { margin-top: 4pt }
+.below, .tbl, .box, .qcard, .fig-row, figure, .chapter > section, .chapter > section > h2, .formula, .sbar { clear: both }
 .fig-row { display: flex; gap: 10pt } .fig-row figure { flex: 1 }
 
 /* questions */
@@ -661,7 +679,7 @@ def main():
         if inside:
             parts.append(unit_page(num, name, inside))
         parts += [c.build() for c in inside]
-    log('chapters built')
+    log('chapters built; figures:', dict(WRAPS))
     ans = ''.join(c.answers() for c in chs)
     parts.append('<section class="appendix" id="appendix-a"><div class="opener"><p class="opnum"><span>Appendix</span> A</p>'
                  '<h1 data-run="Appendix A · Answers and Rationales" data-bm="Appendix A · Answers and Rationales">Answers and Rationales</h1>'
@@ -675,9 +693,10 @@ def main():
         open(os.environ['SAVE_HTML'], 'w', encoding='utf-8').write(doc)
     log('html ready (%d KB); laying out pages' % (len(doc) // 1024))
     from weasyprint import HTML
+    figure_wrap.keep_whole()
     out = os.environ.get('OUT_PDF', OUT)
     # pictures are resampled to 90 dpi at the size they print: Cloudflare will not publish a file over 25 MiB
-    HTML(string=doc, base_url=ROOT).write_pdf(out, pdf_tags=True, custom_metadata=True, dpi=90, jpeg_quality=68, optimize_images=True)
+    HTML(string=doc, base_url=ROOT).write_pdf(out, pdf_tags=True, custom_metadata=True, dpi=110, jpeg_quality=68, optimize_images=True)
     log('laid out (%.1f MB); making it smaller' % (os.path.getsize(out) / 1e6))
     slim_pdf.slim(out, out)      # about an eighth smaller, with the same look, words and tags
     log('wrote %s (%.1f MB) in %.0f s' % (out, os.path.getsize(out) / 1e6, time.time() - t0))
