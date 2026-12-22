@@ -179,7 +179,7 @@ def rosies_rounds():
 
 def medsurg_cover():
     import pymupdf
-    d = pymupdf.open("Medical-Surgical_Nursing_A_Canadian_Open_Text.pdf")
+    d = pymupdf.open("Medical-Surgical_Nursing/Medical-Surgical_Nursing_A_Canadian_Open_Text.pdf")
     s = d[0].get_svg_image(text_as_path=True)
     return re.sub(r"(\d+\.\d{3})\d+", r"\1", re.sub(r">\s+<", "><", s))
 

@@ -6,7 +6,7 @@
 import collections, concurrent.futures as cf, os, re, sys
 import pymupdf
 HERE = os.path.dirname(os.path.abspath(__file__))
-WEB = os.path.join(HERE, '..', '..', 'Medical-Surgical_Nursing_A_Canadian_Open_Text.pdf')
+WEB = os.path.join(HERE, '..', '..', 'Medical-Surgical_Nursing', 'Medical-Surgical_Nursing_A_Canadian_Open_Text.pdf')
 
 
 def part(job):

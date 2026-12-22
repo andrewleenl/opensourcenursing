@@ -1,6 +1,6 @@
 """Make the lecture slide decks easier to use with a screen reader, without changing how they look.
 
-For every Ch##_..._Lecture_Presentation.pptx in the site folder:
+For every Ch##_..._Lecture_Presentation.pptx in the site's Medical-Surgical_Nursing folder:
   * the big heading on each slide becomes the slide's real title (a title placeholder), so
     PowerPoint's Accessibility Checker, screen readers and the outline view can find it;
   * the title is read first, as long as moving it to the front does not put it behind a coloured shape;
@@ -151,7 +151,7 @@ def fix_deck(path, out=None):
 def main():
     root = os.path.abspath(os.path.join(os.path.dirname(os.path.abspath(__file__)), '..'))
     out_dir = sys.argv[1] if len(sys.argv) > 1 else None
-    decks = sorted(glob.glob(os.path.join(root, 'Ch[0-9][0-9]_*_Lecture_Presentation.pptx')))
+    decks = sorted(glob.glob(os.path.join(root, 'Medical-Surgical_Nursing', 'Ch[0-9][0-9]_*_Lecture_Presentation.pptx')))
     for d in decks:
         out = os.path.join(out_dir, os.path.basename(d)) if out_dir else None
         n = fix_deck(d, out)

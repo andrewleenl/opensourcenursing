@@ -24,7 +24,7 @@ PROPER = ['Canadian', 'Glasgow', 'Edmonton', 'Faces Pain Scale', 'New York Heart
 
 def main():
     found = collections.defaultdict(collections.Counter)
-    for f in sorted(glob.glob(os.path.join(ROOT, 'Ch[0-9][0-9]_*.html'))):
+    for f in sorted(glob.glob(os.path.join(ROOT, 'Medical-Surgical_Nursing', 'Ch[0-9][0-9]_*.html'))):
         d = json.loads(re.search(r'<script id="data" type="application/json">(.*?)</script>', open(f, encoding='utf-8').read(), re.S)[1])
         for p in d['pages']:
             if p['id'] == 'references':

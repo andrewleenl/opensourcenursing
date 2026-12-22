@@ -1,7 +1,7 @@
 """Build one chapter of Clinical Nursing Skills as a single web page.
 
     python build.py 13                      (writes ..\\CNS13_Injections.html)
-    python build.py ..\\..\\Ch22_Diabetes.html ..\\CNS13_Injections.html     (the older form still works)
+    python build.py ..\\..\\Medical-Surgical_Nursing\\Ch22_Diabetes.html ..\\CNS13_Injections.html     (the older form still works)
 
 The chapter comes from chNN_meta.py: TITLE, FILE, INTRO_LINE, DESC, HOWTO, SKILLS, INTRO_TITLE, CASE_TITLE and the
 content (OUTCOMES, INTRO, SUMMARY, CASE, Q, PRACTICE_QIDS, TERMS, REFS, ABOUT). Figures come from figures_chNN.py
@@ -13,7 +13,7 @@ import html, importlib, json, os, re, sys
 import chart_tables, common, qtypes
 
 HERE = os.path.dirname(os.path.abspath(__file__))
-SHELL = os.path.join(HERE, "..", "..", "Ch22_Diabetes.html")
+SHELL = os.path.join(HERE, "..", "..", "Medical-Surgical_Nursing", "Ch22_Diabetes.html")
 BOOK = "Clinical Nursing Skills: A Canadian Open Text"
 
 EXTRA_CSS = """
@@ -119,6 +119,10 @@ def main(ch, shell_path=SHELL, out_path=None):
     js = to_js(data, RAW)
 
     s = open(shell_path, encoding="utf-8").read()
+    # The med-surg chapters sit in their own folder since December 2026, so their links start with "../".
+    # Put the shell's links back as they are written from the site root: the steps below expect that form.
+    s = re.sub(r'\b(href|src)=(\\?")\.\./', r"\1=\2", s).replace("url(../assets/", "url(assets/").replace("register('../sw.js')", "register('sw.js')")
+    s = s.replace("https://opensourcenursing.ca/Medical-Surgical_Nursing/", "https://opensourcenursing.ca/")
     # parts that belong to the med-surg book only: its question formats (this book has its own, in qtypes.py) and the link to its About page
     s = re.sub(r'<style id="osn-formats-style">.*?</style>\n?', "", s, flags=re.S)
     s = re.sub(r'<script id="osn-formats">.*?</script>\n?', "", s, flags=re.S)

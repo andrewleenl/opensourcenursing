@@ -15,7 +15,7 @@ December 19, 2026. This file tells you how to continue.
 | `_source/AUTHORING.md` | **How to write a chapter**: files, order of work, evidence, figure, writing and question rules, and every command. Read it first. |
 | `_source/chNN_*.py`, `chNN_meta.py`, `figures_chNN.py` + `.json` | One chapter's content, title and page order, and figures. Chapter 13 uses the older `figures.py`. |
 | `_source/common.py`, `lib.py`, `figlib.py` | Shared text and references (`REFLIB`, `INITIATE`, `about()`), page helpers, figure credits. A change here changes every chapter: rebuild and check them all. |
-| `_source/build.py` | Builds a chapter (`python build.py 5`), reusing `Ch22_Diabetes.html` as the page shell. |
+| `_source/build.py` | Builds a chapter (`python build.py 5`), reusing `Medical-Surgical_Nursing/Ch22_Diabetes.html` as the page shell. |
 | `_source/check_chapter.py`, `browser_check.py` | Content checks; every page in Edge, light and dark, desktop and phone. |
 | `_source/find_figures.py`, `resolve_figures.py`, `download_figures.py` | Search Commons, check licence and size, download. |
 | `_source/make_contents.py`, `index.html` | The book's contents page and the script that makes it. It reads the chapter titles and the size of the PDF. |

@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """Keep OpenSourceNursing.ca fast, searchable and consistent.
 
-Run it from your site folder (the one with index.html and the Ch01_... files),
+Run it from your site folder (the one with index.html and the Medical-Surgical_Nursing folder),
 after any chapter is rebuilt, added or renamed, and before you publish:
 
     python optimize_site.py
@@ -38,7 +38,7 @@ Other ways to run it:
     python optimize_site.py --dry-run         show what would change, change nothing
     python optimize_site.py --fonts-only      move fonts, leave pictures inside the pages
     python optimize_site.py --prune           also delete files in assets/ that no page uses
-    python optimize_site.py --embed Ch03_Fluids_Electrolytes_Acid_Base.html
+    python optimize_site.py --embed Medical-Surgical_Nursing/Ch03_Fluids_Electrolytes_Acid_Base.html
                                               write a one-file copy (fonts and pictures
                                               back inside) to single_file/, for uploading
                                               a chapter somewhere on its own
@@ -66,6 +66,7 @@ ASSETS = "assets"
 FONT_DIR = ASSETS + "/fonts"
 IMG_DIR = ASSETS + "/img"
 SINGLE_DIR = "single_file"
+MED_DIR = "Medical-Surgical_Nursing"       # the med-surg chapters, slide decks and PDFs (in the site folder until December 2026)
 
 # Pages that are never changed.
 SKIP_FILES = {"ehrsim.html", "ehrsim-fr.html", "loyalist.html"}
@@ -91,7 +92,7 @@ ASSET_URL_RE = re.compile(r"(?:\.\./)*assets/(?:fonts|img|og|search)/[A-Za-z0-9.
 
 def pages():
     """Every page this script looks after, as paths with forward slashes."""
-    found = sorted(glob.glob("*.html")) + sorted(glob.glob("Survival_Math/*.html")) + sorted(glob.glob("Clinical_Nursing_Skills/*.html")) + sorted(glob.glob("games/*.html")) + sorted(glob.glob("games/*/index.html"))
+    found = sorted(glob.glob("*.html")) + sorted(glob.glob(MED_DIR + "/*.html")) + sorted(glob.glob("Survival_Math/*.html")) + sorted(glob.glob("Clinical_Nursing_Skills/*.html")) + sorted(glob.glob("games/*.html")) + sorted(glob.glob("games/*/index.html"))
     out = []
     for f in found:
         f = f.replace("\\", "/")
@@ -117,6 +118,8 @@ def page_slug(page):
     m = re.match(r"(Ch\d+|SM[0-9A-Z]+|CNS\d+)_", name)
     base = m.group(1) if m else name
     folder = page.rsplit("/", 1)[0] if "/" in page else ""
+    if folder == MED_DIR:        # these chapters keep the short names they had in the site folder (ch03, not medical-surgical-nursing-ch03)
+        folder = ""
     return (slug(folder) + "-" if folder else "") + slug(base)
 
 
@@ -639,7 +642,7 @@ def share_image(page, text, dry, state):
 # ---------------------------------------------------------------- search index
 def search_entries():
     out = []
-    for page in sorted(glob.glob("Ch[0-9][0-9]_*.html")) + sorted(glob.glob("Survival_Math/S*.html")) + sorted(glob.glob("Clinical_Nursing_Skills/CNS*.html")):
+    for page in sorted(glob.glob(MED_DIR + "/Ch[0-9][0-9]_*.html")) + sorted(glob.glob("Survival_Math/S*.html")) + sorted(glob.glob("Clinical_Nursing_Skills/CNS*.html")):
         page = page.replace("\\", "/")
         if any(p in page for p in SKIP_PARTS):
             continue
@@ -1118,8 +1121,8 @@ def main():
     except AttributeError:
         pass
 
-    if not os.path.exists("index.html") or not glob.glob("Ch[0-9][0-9]_*.html"):
-        sys.exit("Run this from your site folder (the one with index.html and the Ch01_... files).")
+    if not os.path.exists("index.html") or not glob.glob(MED_DIR + "/Ch[0-9][0-9]_*.html"):
+        sys.exit("Run this from your site folder (the one with index.html and the %s folder)." % MED_DIR)
 
     if args.embed:
         for p in args.embed:

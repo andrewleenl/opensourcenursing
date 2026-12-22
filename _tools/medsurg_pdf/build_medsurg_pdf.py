@@ -1,7 +1,7 @@
 """Build the tagged (accessible) PDF of Medical-Surgical Nursing: A Canadian Open Text.
 
 Reads the 36 chapter files (Ch01_... .html, the JSON in <script id="data">) and writes
-Medical-Surgical_Nursing_A_Canadian_Open_Text.pdf at the top of the site folder.
+Medical-Surgical_Nursing_A_Canadian_Open_Text.pdf in the Medical-Surgical_Nursing folder of the site.
 
 The PDF is tagged (headings, paragraphs, lists, tables, figures with alt text, links),
 has its language set to English (Canada), a document title, and bookmarks.
@@ -9,7 +9,7 @@ has its language set to English (Canada), a document title, and bookmarks.
 Run from the site folder (PowerShell):
     python _tools\\medsurg_pdf\\build_medsurg_pdf.py            the whole book for the website
     python _tools\\medsurg_pdf\\build_medsurg_pdf.py print      a copy for a print shop: pictures at up to 300 dpi, in _tools/medsurg_pdf/print/
-    python _tools\\medsurg_pdf\\build_medsurg_pdf.py units      one PDF for each unit, in Medical-Surgical_Units/ (add I, II ... for only some)
+    python _tools\\medsurg_pdf\\build_medsurg_pdf.py units      one PDF for each unit, in Medical-Surgical_Nursing/units/ (add I, II ... for only some)
     python _tools\\medsurg_pdf\\build_medsurg_pdf.py 4 9        only these chapters, for a quick look (set OUT_PDF)
 
 The index uses the page numbers of the build before: build the whole book twice after an edit. The log says when another run is needed.
@@ -40,7 +40,8 @@ import slim_pdf
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 ROOT = os.path.abspath(os.path.join(HERE, '..', '..'))
-OUT = os.path.join(ROOT, 'Medical-Surgical_Nursing_A_Canadian_Open_Text.pdf')
+BOOK_DIR = os.path.join(ROOT, 'Medical-Surgical_Nursing')      # the chapters, the slide decks and the PDFs
+OUT = os.path.join(BOOK_DIR, 'Medical-Surgical_Nursing_A_Canadian_Open_Text.pdf')
 CACHE = os.path.join(HERE, 'cache')
 FONTS = os.path.join(HERE, 'fonts')
 SITE_FONTS = os.path.join(ROOT, 'assets', 'fonts')
@@ -48,7 +49,7 @@ LEADS = json.load(open(os.path.join(HERE, 'leads.json'), encoding='utf-8'))
 
 PRINT = 'print' in sys.argv and os.path.basename(sys.argv[0]) == 'build_medsurg_pdf.py'
 PRINT_OUT = os.path.join(HERE, 'print', 'Medical-Surgical_Nursing_print.pdf')
-UNIT_DIR = os.path.join(ROOT, 'Medical-Surgical_Units')
+UNIT_DIR = os.path.join(BOOK_DIR, 'units')
 
 BOOK = 'Medical-Surgical Nursing'
 SUB = 'A Canadian Open Text'
@@ -176,8 +177,9 @@ def small_image(src):
 # ---------------------------------------------------------------- chapter data
 def load_chapters():
     chs = []
-    for f in sorted(glob.glob(os.path.join(ROOT, 'Ch[0-9][0-9]_*.html'))):
+    for f in sorted(glob.glob(os.path.join(BOOK_DIR, 'Ch[0-9][0-9]_*.html'))):
         t = open(f, encoding='utf-8').read()
+        t = t.replace('src=\\"../assets/', 'src=\\"assets/')      # picture paths are read from the site folder (ROOT)
         d = json.loads(re.search(r'<script id="data" type="application/json">(.*?)</script>', t, re.S).group(1))
         d['file'] = os.path.basename(f)
         chs.append(d)

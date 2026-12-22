@@ -24,7 +24,7 @@ CSS = '''<style id="map-style">
 
 def main():
     chs = []
-    for f in sorted(glob.glob(os.path.join(ROOT, 'Ch[0-9][0-9]_*.html'))):
+    for f in sorted(glob.glob(os.path.join(ROOT, 'Medical-Surgical_Nursing', 'Ch[0-9][0-9]_*.html'))):
         d = json.loads(re.search(r'<script id="data" type="application/json">(.*?)</script>', open(f, encoding='utf-8').read(), re.S)[1])
         d['file'] = os.path.basename(f)
         chs.append(d)
@@ -34,7 +34,7 @@ def main():
     s = s.replace(desc, DESC).replace('<title>' + old, '<title>' + TITLE).replace('content="%s ·' % old, 'content="%s ·' % TITLE)
     head, rest = s.split('</head>', 1)
     head = head.replace('opensourcenursing.ca/accessibility"', 'opensourcenursing.ca/medsurg-competency-map"')
-    link = lambda d, name: '<a href="%s">%s</a>' % (d['file'], name)
+    link = lambda d, name: '<a href="Medical-Surgical_Nursing/%s">%s</a>' % (d['file'], name)
     body = '''<p class="back"><a class="btn outline sm" href="./">&larr; Home</a></p>
 <p class="kicker">Medical-Surgical Nursing</p>
 <h1>%s</h1>

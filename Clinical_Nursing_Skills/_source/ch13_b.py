@@ -153,5 +153,5 @@ MIX = skill_open(
  "Please review the insulin order. Do you want any insulin with breakfast, once her glucose is back above our protocol's limit?") + '''
 <h2 id="{ID}-doc">Documentation example</h2>
 ''' + doc("2026-11-09 0735 Capillary glucose 8.4 mmol/L. Breakfast tray on unit. Regular insulin 6 units and NPH insulin 14 units mixed in one syringe (total 20 units). Independent double check with J. Singh, RPN. Given subcut, left lower abdomen. 0830 Ate all of breakfast. ——— Noah Whitford, PN student") + '''
-<p>For the types of insulin and how they work, see the diabetes chapter of <a href="../Ch22_Diabetes.html#s22-4"><em>Medical-Surgical Nursing: A Canadian Open Text</em></a>. For the arithmetic, see the insulin topic of <a href="../Survival_Math/SM12_Insulin.html"><em>Survival Math</em></a>.</p>
+<p>For the types of insulin and how they work, see the diabetes chapter of <a href="../Medical-Surgical_Nursing/Ch22_Diabetes.html#s22-4"><em>Medical-Surgical Nursing: A Canadian Open Text</em></a>. For the arithmetic, see the insulin topic of <a href="../Survival_Math/SM12_Insulin.html"><em>Survival Math</em></a>.</p>
 '''

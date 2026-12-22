@@ -90,12 +90,12 @@ Andrew works on Windows 11. Whenever he has to run something, give the exact Pow
 
 1. Generalize `build.py` the first time you build a chapter other than 13: chapter number, title, file name,
    intro line and content modules become parameters, and Chapter 13 must still build the same. The page shell
-   is any Medical-Surgical chapter (`Ch22_Diabetes.html`); `build.py` swaps in the content, fixes the titles,
+   is any Medical-Surgical chapter (`Medical-Surgical_Nursing/Ch22_Diabetes.html`); `build.py` swaps in the content, fixes the titles,
    metadata and relative paths (the chapter sits one folder below the site root), and adds the skills styles.
 2. Build, then check:
    ```powershell
    cd C:\Users\andre\OneDrive\Documents\GitHub\opensourcenursing\Clinical_Nursing_Skills\_source
-   python build.py ..\..\Ch22_Diabetes.html ..\CNSNN_Title.html
+   python build.py ..\..\Medical-Surgical_Nursing\Ch22_Diabetes.html ..\CNSNN_Title.html
    cd ..\..
    python Clinical_Nursing_Skills\_source\check_chapter.py Clinical_Nursing_Skills\CNSNN_Title.html
    ```
