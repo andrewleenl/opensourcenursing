@@ -15,7 +15,10 @@ CNO = {
  "directives": ("2025", "Directives"),
  "documentation": ("2025", "Documentation"),
  "medication": ("2025", "Medication"),
+ "virtual": ("2026", "Virtual care"),
+ "social": ("2026", "Social media: Reflect before you post"),
  "deathcert": ("2025", "Decision tree for registered nurses"),
+ "maid": ("2025", "Guidance on nurses' roles in medical assistance in dying"),
 }
 # New versions that will replace the ones above. check_book.py reports a problem from the date given, until "done" is True.
 CNO_CHANGES = [{"date": "2027-03-01", "docs": ["scope", "medication"], "done": False},
@@ -64,6 +67,7 @@ REFLIB = {
  "scope": 'College of Nurses of Ontario. ({y:scope}). <em>Scope of practice</em> [Practice standard, updated July 2025]. ' + link("https://cno.org/Assets/CNO/Documents/Standard-and-Learning/Practice-Standards/49041-scope-of-practice.pdf"),
  "rpn": 'College of Nurses of Ontario. ({y:rpn}). <em>Entry-to-practice competencies for registered practical nurses</em>. ' + link("https://www.cno.org/Assets/CNO/Documents/Become-a-Nurse/41042_entrypracrpn-2020.pdf"),
  "conduct": 'College of Nurses of Ontario. ({y:conduct}). <em>Code of conduct</em> [Practice standard, updated March 2026]. ' + link("https://cno.org/Assets/CNO/Documents/Standard-and-Learning/Practice-Standards/49040_code-of-conduct.pdf"),
+ "virtual": 'College of Nurses of Ontario. ({y:virtual}). <em>Virtual care</em> [Practice guideline, updated November 2026]. ' + link(C + "practice-guideline-virtual-care-en.pdf"),
  "consent": 'College of Nurses of Ontario. ({y:consent}). <em>Consent</em> [Practice guideline]. ' + link("https://cno.org/Assets/CNO/Documents/Standard-and-Learning/Practice-Standards/41020_consent.pdf"),
  "documentation": 'College of Nurses of Ontario. ({y:documentation}). <em>Documentation</em> [Practice standard, in effect February 1, 2026]. ' + link(C + "41001_documentation.pdf"),
  "medication": 'College of Nurses of Ontario. ({y:medication}). <em>Medication</em> [Practice standard]. ' + link(C + "41007_medication.pdf"),
@@ -83,6 +87,8 @@ def ref(key):
 INITIATE = ("In some settings outside hospitals, RNs and RPNs who have the competence may <strong>initiate</strong> certain controlled acts without an order. "
             "Since July 1, 2023, the list in the regulation is the same for RNs and RPNs (O. Reg. 275/94, ss. 15, 15.1). "
             "In a hospital, nurses always need an order or directive, because the <em>Public Hospitals Act</em> requires one, and an employer can limit what a nurse does (CNO, {y:scope}).")
+# For the second and later sections of one chapter, so that the full paragraph is read once
+INITIATE_SHORT = ("In a hospital, nurses always need an order or directive. In some other settings, RNs and RPNs who have the competence may <strong>initiate</strong> it (Section 1.4).")
 
 import signoff
 REVIEWERS = {"build": json.load(open(os.path.join(os.path.dirname(os.path.abspath(__file__)), "changelog.json"), encoding="utf-8"))["entries"][0]["date"], "chapters": signoff.signed(), "questions": signoff.signed_questions()}      # who signed off: only from REVIEWER_SIGNOFF.md. build: the date of the newest change log entry

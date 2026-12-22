@@ -3,7 +3,7 @@
 Made by `python evidence.py lists` from the chapters, December 22, 2026. Step numbers are the current ones; ★ is a critical step.
 “Alone” means that the step has no other type of evidence. “With others” means that something else supports it too.
 
-## Convention: 172 steps alone, 64 with others
+## Convention: 173 steps alone, 65 with others
 
 Punch list 2.3. Steps that cite standard nursing practice. No published source was found.
 
@@ -25,7 +25,7 @@ Punch list 2.3. Steps that cite standard nursing practice. No published source w
 | 3.23 | Fitting an aid and starting to walk | 11 |  | standard nursing practice |
 | 3.26 | Passive and active-assisted range of motion | 3, 4, 8, 10, 11 |  | standard nursing practice |
 | 4.4 | Giving a complete bed bath | 2, 6, 16 |  | standard nursing practice |
-| 4.5 | Giving perineal care | 10 |  | standard nursing practice |
+| 4.5 | Giving perineal care | 10 | 7 | standard nursing practice |
 | 4.7 | Mouth care for a conscious client | 2 |  | standard nursing practice |
 | 4.9 | Mouth care for an unconscious client | 2, 14 |  | standard nursing practice |
 | 4.10 | Removing, cleaning and replacing dentures | 2, 5, 13 |  | standard nursing practice |
@@ -91,6 +91,7 @@ Punch list 2.3. Steps that cite standard nursing practice. No published source w
 | 14.7 | Priming a set and starting a primary infusion | 16, 17 |  | standard nursing practice |
 | 14.9 | Programming an infusion pump | 2, 11 |  | standard nursing practice |
 | 14.13 | Setting a gravity flow rate | 6, 8 |  | standard nursing practice |
+| 14.15 | Changing an IV bag and tubing | 10 |  | standard nursing practice |
 | 14.17 | Flushing and locking a peripheral IV | 8 |  | standard nursing practice |
 | 14.18 | Giving a secondary (piggyback) medication | 5, 6, 12 |  | standard nursing practice |
 | 14.20 | Giving an IV push medication | 15 |  | standard nursing practice |
@@ -126,7 +127,7 @@ Punch list 2.3. Steps that cite standard nursing practice. No published source w
 | 20.25 | Steps for continuous bladder irrigation |  | 11 | standard nursing practice |
 | 20.31 | Steps for care of the body after an expected death |  | 13 | standard nursing practice |
 
-## Monograph: 59 steps alone, 102 with others
+## Monograph: 60 steps alone, 94 with others
 
 Punch list 2.5. Look for general technique that rests on the monograph of one drug. A monograph is the right source for how that drug or device is used.
 
@@ -149,21 +150,21 @@ Punch list 2.5. Look for general technique that rests on the monograph of one dr
 | 12.21 | Giving a nasal spray | ★2, 4 | ★7, 9 | GlaxoSmithKline Consumer Healthcare (2019) |
 | 12.24 | Using a dry powder inhaler |  | ★5 | AstraZeneca Canada (2021) |
 | 12.25 | Giving a medication by nebulizer | 4, 7, ★8, ★10 | 5, 9 | AA Pharma (2023); GlaxoSmithKline (2025) |
-| 12.27 | Giving a vaginal medication | 14 | ★2, 8, ★9, ★10, 11, 12 | Bayer (2024); maker's instructions |
+| 12.27 | Giving a vaginal medication | 14 | ★2, ★9, 11, 12 | Bayer (2024); maker's instructions |
 | 13.3 | Drawing up medication from a vial | 6, 8 | 7, ★9 | Eli Lilly Canada (2021); Novo Nordisk Canada (2024) |
 | 13.4 | Drawing up medication from an ampule | 3 | 9 | Novartis Pharmaceuticals Canada (2026) |
 | 13.6 | Reconstituting a powdered medication | ★2, ★4, ★8, 10 | 6, 9 | Fresenius Kabi Canada (2022) |
 | 13.7 | Mixing two insulins in one syringe | ★4 | ★2, ★3, 5, ★9, 10, ★11, ★12 | Sanofi-aventis Canada (2021a); Novo Nordisk Canada (2024); Eli Lilly Canada (2021) |
 | 13.8 | Giving insulin with a pen |  | ★2, ★3, ★4, 15 | Sanofi-aventis Canada (2021a); Novo Nordisk Canada (2024) |
 | 13.11 | Giving a subcutaneous injection | ★2, ★3, ★4, 6, 8, ★9 | 7, 10, 11 | Sanofi-aventis Canada (2021b) |
-| 14.7 | Priming a set and starting a primary infusion | ★4 | ★2, ★3, 6, ★7 | Baxter Corporation (2018b) |
+| 14.7 | Priming a set and starting a primary infusion | ★3, ★4 | 6, ★7 | Baxter Corporation (2018b) |
 | 14.9 | Programming an infusion pump | 3 |  | maker's instructions |
 | 14.13 | Setting a gravity flow rate | ★10 |  | Baxter Corporation (2018a) |
 | 14.15 | Changing an IV bag and tubing |  | ★6 | Baxter Corporation (2018b) |
-| 14.17 | Flushing and locking a peripheral IV |  | ★10, ★11 | Hoffmann-La Roche (2018) |
+| 14.17 | Flushing and locking a peripheral IV |  | ★11 | Hoffmann-La Roche (2018) |
 | 14.18 | Giving a secondary (piggyback) medication | 10 | ★2, ★3, ★4 | Baxter Corporation (2018a); maker's instructions |
-| 14.20 | Giving an IV push medication |  | ★1, 6, ★7, ★8, ★10, ★11, ★12, 13 | Sandoz Canada (2026); Baxter Corporation (2018a) |
-| 14.25 | Changing a PICC dressing and flushing the line |  | ★16, ★17, ★18 | Hoffmann-La Roche (2018) |
+| 14.20 | Giving an IV push medication |  | ★1, ★7, ★8, ★11, ★12, 13 | Sandoz Canada (2026); Baxter Corporation (2018a) |
+| 14.25 | Changing a PICC dressing and flushing the line |  | ★17, ★18 | Hoffmann-La Roche (2018) |
 | 15.6 | Putting on sterile gloves by the open method, and taking them off | 4, 5, 6, 7, 8, 9, 13 | ★3, 10, 11, ★14 | B. Braun (2016) |
 | 15.24 | Monitoring negative pressure wound therapy |  | 1, ★2, 5, 6, 7, 8, ★9, ★10, ★11, ★12, 13, ★15, 16, ★17 | KCI (2007); Solventum (2026a); Solventum (2026b) |
 | 17.15 | Applying a sequential compression device | 5, 6 | ★3, 9, ★14 | Covidien (2013); maker's instructions |
@@ -173,7 +174,7 @@ Punch list 2.5. Look for general technique that rests on the monograph of one dr
 | 19.22 | Responding to suspected opioid toxicity | 8, 13 | ★6, 7, ★12 | Emergent Operations Ireland (2026) |
 | 19.25 | Treating hypoglycemia in an adult | 7, 9 |  | Amphastar Pharmaceuticals (2024); Strides Pharma Canada (2026) |
 
-## Patient handout: 75 steps alone, 124 with others
+## Patient handout: 75 steps alone, 122 with others
 
 Punch list 2.6. A handout is a fair source for what to teach a client, and a weak one for how a nurse does the skill.
 
@@ -218,7 +219,7 @@ Punch list 2.6. A handout is a fair source for what to teach a client, and a wea
 | 12.25 | Giving a medication by nebulizer |  | ★12, ★13 | Hospital for Sick Children (2022) |
 | 12.27 | Giving a vaginal medication |  | 12, 13 | American Society of Health-System Pharmacists (2010) |
 | 13.7 | Mixing two insulins in one syringe | 7, 8 | 13 | HealthLink BC (2023) |
-| 14.25 | Changing a PICC dressing and flushing the line | ★9 | 3, ★4, ★5, 6, 7 | Hamilton Health Sciences (2015); AboutKidsHealth (2021); Toronto East Health Network (n.d.) |
+| 14.25 | Changing a PICC dressing and flushing the line | ★9 | 3, ★4, 6, 7 | Hamilton Health Sciences (2015); AboutKidsHealth (2021); Toronto East Health Network (n.d.) |
 | 15.20 | Emptying a closed suction drain |  | 4, 5, 8, ★9, ★11, ★13 | AHS (2022); Toronto East Health Network (2019); TEHN (2019); Humber River Health (2023) |
 | 15.24 | Monitoring negative pressure wound therapy | 4, 14 | 5, 8, ★15 | CISSS des Laurentides (2021) |
 | 16.3 | Deep breathing, coughing and incentive spirometry | 5, 6, 7, 10, 11 | 4, 8, ★9 | Centre hospitalier de l'Université de Montréal (2025); MyHealth.Alberta.ca (2026); MyHealth.Alberta.ca (2024b); Ottawa Hospital Research Institute (n.d.) |
@@ -228,7 +229,7 @@ Punch list 2.6. A handout is a fair source for what to teach a client, and a wea
 | 16.17 | Monitoring a chest drainage system |  | 5, 13 | McGill University Health Centre (2025) |
 | 16.22 | Collecting a sputum specimen by coughing | 9 | 5, ★8 | MyHealth.Alberta.ca (2024c) |
 | 17.5 | Preoperative checklist and preparation |  | 13 | London Health Sciences Centre (n.d.) |
-| 17.14 | Measuring and applying anti-embolism stockings | 6, 7, 8 | ★9, 10, 12, ★13 | Norfolk and Norwich University Hospitals (n.d.); Nova Scotia Health (2025) |
+| 17.14 | Measuring and applying anti-embolism stockings | 6, 7, 8 | ★9, 12, ★13 | Norfolk and Norwich University Hospitals (n.d.); Nova Scotia Health (2025) |
 | 17.18 | First time up after surgery, with a splinted incision | 7, 8 | 6 | MyHealth.Alberta.ca (2026) |
 | 18.16 | Care during and after a seizure | 11, ★12, ★13, 15 | 1, 2, 3, ★4, ★5, 14 | Epilepsy Ontario (n.d.); London Health Sciences Centre (n.d.) |
 | 20.3 | Steps for newborn assessment and vital signs | 15 |  | Canadian Paediatric Society (2021) |
@@ -236,7 +237,7 @@ Punch list 2.6. A handout is a fair source for what to teach a client, and a wea
 | 20.18 | Steps for taking a child's vital signs |  | ★11 | CPS (2022) |
 | 20.23 | Steps for giving an oral medicine to a child | ★3 | ★5, 10 | ISMP Canada (2017); ISMP Canada (2022b); ISMP Canada (2011a) |
 
-## Textbook: 154 steps alone, 226 with others
+## Textbook: 155 steps alone, 221 with others
 
 Punch list 2.7. The book says that a textbook supports a step only when nothing else does.
 
@@ -279,7 +280,7 @@ Punch list 2.7. The book says that a textbook supports a step only when nothing 
 | 7.4 | Assessing pain | 6, 11 | ★10, 12 | Ernstmeyer & Christman (2024); NYSORA (2026) |
 | 7.14 | Giving non-drug comfort | 2, 12 | ★3 | Ernstmeyer & Christman (2024); NYSORA (2026) |
 | 8.9 | Measuring intake and output | 5, 12 |  | Bowen (2024) |
-| 8.12 | Inserting a nasogastric tube in an adult |  | 4, 5, 8, 9, 12 | Doyle & McCutcheon (2015) |
+| 8.12 | Inserting a nasogastric tube in an adult |  | 4, 5, 8, 9, 12, ★17 | Doyle & McCutcheon (2015); Malik (2025) |
 | 8.15 | Checking a feeding tube before each use |  | 4 | Doyle & McCutcheon (2015) |
 | 8.18 | Giving an enteral feed |  | 9, 13 | Ernstmeyer & Christman (2023) |
 | 8.25 | Removing a nasogastric tube |  | 1, 3, 5, ★6, 7 | Doyle & McCutcheon (2015) |
@@ -299,14 +300,14 @@ Punch list 2.7. The book says that a textbook supports a step only when nothing 
 | 12.18 | Changing a transdermal patch | 9 |  | Thompson Rivers University (TRU (2018) |
 | 12.23 | Giving an MDI with a spacer |  | 3, 4 | Thompson Rivers University (TRU (2018) |
 | 12.25 | Giving a medication by nebulizer | 3 | 5, 9, 11 | Thompson Rivers University (TRU (2018) |
-| 12.27 | Giving a vaginal medication | 7 | 4, 5, 8, ★9, ★10, 11, 13 | Thompson Rivers University (TRU (2018) |
+| 12.27 | Giving a vaginal medication | 7 | 4, 5, ★9, 11, 13 | Thompson Rivers University (TRU (2018) |
 | 13.3 | Drawing up medication from a vial |  | 7 | Doyle & McCutcheon (2015) |
 | 13.4 | Drawing up medication from an ampule |  | ★8, 9 | Doyle & McCutcheon (2015) |
 | 13.6 | Reconstituting a powdered medication |  | 5 | Doyle & McCutcheon (2015) |
 | 13.11 | Giving a subcutaneous injection |  | 10, 11 | Doyle & McCutcheon (2015) |
 | 13.13 | Giving an intramuscular injection |  | 7, 11, 12, 15 | Doyle & McCutcheon (2015) |
-| 14.4 | Starting a peripheral IV | 6, 11, 12 | ★8, ★9, ★10, 13, ★14, ★15, ★16, ★17, ★18, 19, ★20 | Ernstmeyer & Christman (2023); Liu (2025); Olinde (2025) |
-| 14.7 | Priming a set and starting a primary infusion |  | 5, 8, 9, ★10, 11, 12, 13 | Doyle & McCutcheon (2015) |
+| 14.4 | Starting a peripheral IV | 6, 11, 12, ★17 | ★8, ★9, ★10, 13, ★14, ★16, ★18, ★20 | Ernstmeyer & Christman (2023); Liu (2025); Olinde (2025) |
+| 14.7 | Priming a set and starting a primary infusion |  | 5, 8, 9, ★10, 12, 13 | Doyle & McCutcheon (2015) |
 | 14.13 | Setting a gravity flow rate |  | 5, 7, 11 | Doyle & McCutcheon (2015) |
 | 14.15 | Changing an IV bag and tubing |  | 1, 5, 7, 8, 9 | Doyle & McCutcheon (2015) |
 | 14.17 | Flushing and locking a peripheral IV |  | 5, 7, 12, 13 | Doyle & McCutcheon (2015) |
@@ -329,7 +330,7 @@ Punch list 2.7. The book says that a textbook supports a step only when nothing 
 | 20.3 | Steps for newborn assessment and vital signs | 6 | 4, 7 | Lapum et al. (2021) |
 | 20.18 | Steps for taking a child's vital signs | 7 | 5, ★11 | Lapum et al. (2021) |
 
-## Agency policy: 28 steps alone, 126 with others
+## Agency policy: 28 steps alone, 122 with others
 
 Policies of Ontario agencies, and steps that say “agency policy”.
 
@@ -367,13 +368,13 @@ Policies of Ontario agencies, and steps that say “agency policy”.
 | 9.24 | Applying an external urine device to a vulva |  | 4, ★7 | agency policy |
 | 10.5 | Supporting a bowel routine |  | 12 | agency policy |
 | 10.12 | Giving an enema |  | 14 | agency policy |
-| 14.4 | Starting a peripheral IV |  | 7, ★8, ★9, ★10, 13, ★14, ★15, ★20, 22 | London Health Sciences Centre (2025d); LHSC (2025d); LHSC (n.d.-b); Ontario Health atHome (2025) |
+| 14.4 | Starting a peripheral IV |  | 7, ★8, ★9, 13, ★20, 22 | London Health Sciences Centre (2025d); LHSC (2025d); LHSC (n.d.-b); Ontario Health atHome (2025) |
 | 14.9 | Programming an infusion pump | 7 | 4 | agency policy |
 | 14.13 | Setting a gravity flow rate | 3 | 7 | LHSC (n.d.-a) |
 | 14.15 | Changing an IV bag and tubing |  | 9 | LHSC (2023) |
 | 14.17 | Flushing and locking a peripheral IV |  | ★6, 7, 9 | LHSC (2024); LHSC (2023); Ontario Health atHome (2025) |
 | 14.23 | Assessing and removing a peripheral IV |  | 2, ★3, 6, 8, ★10, 11 | LHSC (2025c); LHSC (2025d); LHSC (2025b) |
-| 14.25 | Changing a PICC dressing and flushing the line | 13, 14, 19 | 2, 3, ★4, ★5, 6, 7, ★8, 10, ★11, 12, ★15, ★16, ★17, ★18, 20 | LHSC (2025b); LHSC (2023); LHSC (2025a); LHSC (2025d); LHSC (2024); Ontario Health atHome (2025) |
+| 14.25 | Changing a PICC dressing and flushing the line | 13, 14, 19 | 2, 3, ★4, ★5, 6, 7, ★8, 10, ★11, 12, ★15, ★17, ★18, 20 | LHSC (2025b); LHSC (2023); LHSC (2025a); LHSC (2025d); LHSC (2024); Ontario Health atHome (2025) |
 | 15.10 | Assessing and measuring a wound | 13 |  | agency policy |
 | 15.12 | Changing a simple dry dressing |  | 1 | agency policy |
 | 15.24 | Monitoring negative pressure wound therapy |  | 1, 7, ★15, 16, ★17 | Ontario Health atHome North East (2024); agency policy |

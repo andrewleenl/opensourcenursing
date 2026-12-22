@@ -523,7 +523,7 @@ Count for 15 seconds | 10 to 11 drops | About 31 drops
 2. Drug | Give it at its own rate. Watch the client and the site
 3. Saline | First part: same rate as the drug, because the tubing still holds drug
 4. Lock | Finish with push-pause: 1 mL at a time, with a short stop between. Clamp and disconnect in the cap's order
-* When no drug is due, do only steps 1 and 4. The swirl of push-pause cleans the catheter wall better in laboratory tests, but there is little proof yet in clients. If it will not flush, check the clamps and kinks, and do not force it. Force can split the catheter or push a clot into the blood. For a central line, use a 10 mL size syringe.
+* When no drug is due, do only steps 1 and 4. If it will not flush, never force it (Table 14.17, steps 10 and 11).
 ## 14 push_time Table 14.19
 = Timing an IV push: an example of 4 mL over 2 minutes
 ^ Clock | Give
@@ -543,7 +543,7 @@ Suspect it | A line came apart, or was just removed, and the client has sudden s
 3. Position | Left side, head lower than the heart
 4. Oxygen | 100%, by order or directive
 5. Stay | Vital signs, report, document
-* Sealing the opening and getting help come first. The position is the usual teaching, but the proof for it is weak. Most people tolerate small bubbles. Still, remove all the air you can.
+* Sealing the opening and getting help come first. Never sit the client up.
 ## 14 transfusion_time Table 14.28
 = One unit of red cells: the 4-hour clock
 ^ When | What to do
@@ -554,7 +554,7 @@ Start | Bedside check first. 50 mL/h. Stay with the client
 About 2 hours | Usual end. Vital signs. Flush with saline
 4 h | Must be finished. Stop if any is left
 After the unit | Keep watching for at least 30 minutes. Reactions can start up to 4 hours later, and breathing problems up to 24 hours later
-* In the line: only 0.9% sodium chloride, and no drugs. Use a blood set with a filter (170 to 260 microns), and a new set after 4 units or 4 hours.
+* Use a new blood set after 4 units or 4 hours.
 ## 14 reaction Table 14.30
 = Suspected transfusion reaction: do these in order
 ^ Order | What to do
@@ -584,6 +584,7 @@ Amount | About 100 to 150 mL, or until the fluid runs clear
 Temperature | Room or body temperature. Cold fluid hurts
 Protection | Gloves, gown and face shield. Expect splashes
 Getting it out | All the fluid must come out. No known end to the wound? Do not irrigate
+* The amount is from Tecson et al. (2025) and the Winnipeg Regional Health Authority [WRHA] (2026).
 ## 15 moisture Table 15.16
 = Match the dressing to the moisture
 ^ Drainage | Dressing | What it does
@@ -593,7 +594,7 @@ Moderate | Foam | Soaks up and cushions
 A lot | Alginate or gelling fibre, plus a cover | Holds a lot of fluid
 Too wet: white, soggy skin around the wound, or leaks | One that holds more, or change it sooner | –
 Too dry: the dressing sticks, and it hurts to remove | Soak it off. One that holds moisture, or leave it on longer | –
-* As the wound changes, the dressing changes too. Dry, hard, stable black eschar on a heel or a foot with poor blood flow: keep it dry.
+* As the wound changes, the dressing changes too. One kind of wound should stay dry: see the safety box in this section.
 ## 16 cough Table 16.4
 = Breathe, hold, support, then cough or huff
 ^ Step | How

@@ -111,7 +111,11 @@ NEURO = skill_open(
 <li>a severe or growing headache, or vomiting that does not stop, develops</li>
 <li>one pupil is newly larger, or an arm, a leg or one side of the face is newly weak.</li>
 </ul>
-<p>These are the NICE (2023b) triggers. If you are worried, call before any of them is met. New face drooping, arm weakness or speech trouble (<a href="#fig-facial_droop">{{ref:facial_droop}}</a>) is a possible stroke: activate your agency's stroke response, and tell the team when the client was last well.</p>''') + '''
+<p>These are the NICE (2023b) triggers. If you are worried, call before any of them is met. New face drooping, arm weakness or speech trouble (<a href="#fig-facial_droop">{{ref:facial_droop}}</a>) is a possible stroke: activate your agency's stroke response, and tell the team when the client was last well (Section 19.1).</p>''') + '''
+<h3>Read the vital signs with the score</h3>
+<p>When pressure builds up inside the skull, the body raises the blood pressure to push blood into the brain. Later, the heart slows and the breathing becomes uneven. A rising systolic pressure with a widening gap between systolic and diastolic, a slow pulse and irregular breathing are together called <strong>Cushing's triad</strong> (Dinallo &amp; Waseem, 2023).</p>
+<p>It is a <strong>late</strong> sign. The brain may be about to be pushed down onto the brainstem, so call the rapid response team at once, even if only two of the three signs are there. Do not wait for it. Headache, nausea, vomiting and a drop in the level of consciousness come earlier, and so may a high blood pressure with a <em>fast</em> pulse (Dinallo &amp; Waseem, 2023). Look at the trend across several checks, because each number alone may look harmless. Low blood pressure with a fast pulse is a different pattern: think of bleeding or sepsis.</p>
+''' + '''
 {{fig:facial_droop}}
 ''' + box("deeper", "The words changed, and a score was added", '''<p>In 2014 the authors of the GCS updated it. "To pain" became "to pressure", because the aim is to get a response, not to cause pain. "Withdrawal" became "normal flexion". Do not rub the sternum with your knuckles, although you may still see it done: it tears and bruises the skin (Cook et al., 2025). NT (not testable) replaced scoring 1 for a missing part (Teasdale et al., 2014).</p>
 <p>You may also see the <strong>GCS-Pupils score (GCS-P)</strong>. Take the GCS total, and subtract 2 if neither pupil reacts to light, 1 if one does not react, and 0 if both react. The range is 1 to 15. It predicts the outcome after a brain injury better than the GCS alone (Brennan et al., 2018). It does not replace charting the three parts and the pupils.</p>''') + box("rn", "Deciding what the trend means", '''<ul>
@@ -173,7 +177,17 @@ NV = skill_open(
 <li><strong>Check again</strong> within 30 minutes, or sooner, after the dressings are released (BOA, 2025). Stay with the client.</li>
 <li><strong>Treat the pain</strong> as ordered. Chart the dose, the time and how well it worked. Needing more and more is a sign in itself.</li>
 </ol>''') + box("deeper", "The Ps, and what they are worth", '''<p>Students learn five, six or seven Ps: pain, paresthesia (tingling), pallor, paralysis, pulselessness, poikilothermia (the limb takes on the temperature of the room), and pressure (a tight limb). They are a good checklist, but they do not arrive together. Pain comes first. The pulse is usually still there, and capillary refill is often normal, even when compartment syndrome is well established (Taylor et al., 2012).</p>
-<p>A review of the research found that each clinical sign alone was poor at finding compartment syndrome in the lower leg (sensitivity 13% to 19%), but a client without the signs was unlikely to have it (negative predictive value 97% to 98%) (Ulmer, 2002). One sign is a reason to call. Pain can also be missing late on, when the nerve has died.</p>''') + '''
+<p>A review looked at how well each clinical sign finds compartment syndrome in the lower leg (Ulmer, 2002). Alone, each sign was poor at finding it (sensitivity 13% to 19%). But a client without the signs was unlikely to have it (negative predictive value 97% to 98%). One sign is a reason to call. Pain can also be missing late on, when the nerve has died.</p>''') + '''
+<h2 id="{ID}-cast">Caring for a new cast</h2>
+<ul>
+<li><strong>Let it dry.</strong> Fibreglass is ready soon. Plaster takes about 48 hours, and sometimes longer (Hôpital Montfort, 2016; HealthLink BC, 2023). Until then, lift it with your open palms, rest it on a soft pillow, and leave it uncovered. Fingertips and hard edges make dents that press on the skin.</li>
+<li><strong>Raise the limb</strong> on a pillow, above the level of the heart, to limit swelling. If you suspect compartment syndrome, keep it at heart level instead, and call.</li>
+<li><strong>Move the fingers or toes</strong> often, if they were not injured.</li>
+<li><strong>Check the edges every shift</strong> for red, rubbed or broken skin. Report a warm or painful spot under the cast, a bad smell, drainage or a new fever. There may be a sore or an infection that you cannot see.</li>
+<li><strong>Keep it dry, and put nothing inside.</strong> For an itch, blow cool air from a hair dryer into the cast. Never use a ruler, a needle, powder or lotion.</li>
+<li><strong>No weight on it</strong> until the order says so, and never on a cast that is not made for walking.</li>
+</ul>
+<p>Teach the same points before the client goes home, with a number to call. The danger signs are the ones in this section: pain that grows, numbness, tingling, a cold, pale or blue hand or foot, or a cast that feels too tight. New chest pain or trouble breathing needs 911, because a clot can form in a limb that does not move.</p>
 <h2 id="{ID}-often">How often?</h2>
 <p>Guidelines differ, so follow the order or your agency's protocol. One British standard says every hour for a client at risk of compartment syndrome (BOA, 2025). An Australian guide gives a minimum for adults (ACI, 2026): every hour for the first 8 hours, every 2 hours for the next 24 hours, then every 4 hours up to 60 hours. Start again after surgery or a new cast. If you find a change, check at least every 30 minutes until the client is reviewed.</p>
 ''' + box("life", "Limbs at different ages", '''<ul>

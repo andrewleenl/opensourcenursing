@@ -13,7 +13,9 @@ SUMMARY = '''<h2 id="takeaways">Key takeaways</h2>
 <li><strong>Pain out of proportion, or pain when you move the fingers or toes, is compartment syndrome until proven otherwise.</strong> A pulse does not rule it out.</li>
 <li><strong>Keep a limb with possible compartment syndrome at heart level,</strong> and get the cast or dressing opened.</li>
 <li><strong>Never massage a calf that may have a clot,</strong> and do not test for Homans' sign.</li>
-<li><strong>Sudden confusion or sleepiness is delirium until proven otherwise.</strong> Screen, report, and look for the cause.</li>
+<li><strong>After an angiogram, check the site and then the limb.</strong> If it bleeds, press hard and call. Low blood pressure with back or belly pain is hidden bleeding until proven otherwise.</li>
+<li><strong>Sudden confusion or sleepiness is delirium until proven otherwise.</strong> Screen, report, and look for the cause. Work to prevent it from the first day: orient, protect sleep, move, drink, and glasses and hearing aids on.</li>
+<li><strong>Monitor alarm: go to the client first,</strong> and then look at the wires.</li>
 <li><strong>After a stroke, nothing by mouth, not even pills,</strong> until a trained person has done the swallowing screen and the client has passed.</li>
 </ol>
 '''
@@ -156,9 +158,35 @@ Q = [
          ["insert the tube", "wait for the son", "hold, and call the prescriber"]],
   ans=[1, 0, 2],
   rat="<strong>The client's own refusal counts.</strong> A person may be incapable of deciding about a treatment at one time and capable at another. If the client becomes capable after a substitute has consented, the client's own decision governs (<em>Health Care Consent Act, 1996</em>, ss. 15 and 16). At 1500 he understood the treatment and saw what could happen without it. That is the test, not the diagnosis of delirium or the morning's answer. The RN does not insert the tube, tells the prescriber what the client said and how he showed that he understood, and charts it. His thinking may change again, so a clear time is the time to ask what matters to him."),
+ dict(id="n6", tag="Core", level="Applying", skill=["6.4"],
+  stem="A client on telemetry is sitting up and eating lunch. The nurse at the central screen calls: the line has gone flat, and the alarm is ringing. What should the client's nurse do first?",
+  opts=["Go to the client, and check for a response and breathing",
+        "Silence the alarm, and wait to see if the line comes back",
+        "Call a code from the desk, and bring the defibrillator",
+        "Change all five of the electrodes, and then check the battery"],
+  ans=["a"],
+  rat="<strong>A is correct.</strong> Go to the client first. A flat line in a client who is talking and eating is most often a loose wire or a dry electrode, but you know that only when you see the client. <strong>B</strong> is incorrect: if the heart has stopped, every second of waiting matters. Alarms are never turned off (Huron Perth Healthcare Alliance, 2018). <strong>C</strong> is incorrect: call a code as soon as you find no response and no normal breathing. <strong>D</strong> is incorrect as a first step: it comes after you know that the client is well."),
+ dict(id="w1", tag="Core", level="Applying", multi=True, skill=["6.9"],
+  stem="A client, 79, is admitted with a broken hip. The client is thinking clearly. Which actions help to prevent delirium? Select all that apply.",
+  opts=["Check that the client's glasses are on, and that the hearing aids work",
+        "Ask for a sleeping pill every night, so that the client is well rested",
+        "Say the day and the place at each visit, and keep a clock in view",
+        "Keep a urinary catheter in until discharge, to save trips to the bathroom",
+        "Ask the team which night checks can wait, so that the client can sleep",
+        "Help the client to get up and walk as soon as the plan allows it"],
+  ans=["a", "c", "e", "f"],
+  rat="<strong>A, C, E and F are correct.</strong> A broken hip and an age of 65 or older both put a client at risk, so prevention starts on the first day. Seeing and hearing well, orientation, sleep without interruptions and walking are all part of it (Ontario Health, 2021). <strong>B</strong> is incorrect: sedatives are a common cause of delirium (CCSMH, 2024). Use quiet and low light first. <strong>D</strong> is incorrect: a catheter with no clear reason should come out. A toileting routine is better (Ontario Health, 2021)."),
+ dict(id="w2", tag="Core", level="Analyzing", multi=False, skill=["6.8"],
+  stem="Two hours after a cardiac catheterization through the right groin, a client says that their lower back aches and that they feel sweaty. The dressing is dry, and the groin is soft. Blood pressure was 128/74 mmHg and is now 88/50 mmHg. What should the nurse do first?",
+  opts=["Help the client to turn on their side, and give the ordered acetaminophen for the back pain",
+        "Call the rapid response team, and keep the client flat",
+        "Take the blood pressure again in 15 minutes, as the order set says",
+        "Take off the dressing, and put on a thicker pressure dressing"],
+  ans=["b"],
+  rat="<strong>B is correct.</strong> Low blood pressure, sweating and back pain after a groin puncture can mean bleeding behind the abdomen. In one study, 92% of clients with this bleed had low blood pressure (Farouque et al., 2005). The site can look normal. <strong>A</strong> is incorrect: lying still can make a back ache, but it does not explain the fall in blood pressure. <strong>C</strong> is incorrect: the client is unstable now, and 15 minutes is too long. <strong>D</strong> is incorrect: the bleeding is inside, so a new dressing does nothing and loses time."),
 ]
 
-PRACTICE_QIDS = ["q10", "n1", "q8", "q7", "n2", "q6", "n3", "q9", "n4", "n5"]
+PRACTICE_QIDS = ["q10", "n1", "q8", "q7", "n2", "q6", "n3", "q9", "n4", "n5", "n6", "w1", "w2"]
 
 TERMS = [
  ("4AT", "A free, 2-minute test for delirium. A score of 4 or more means possible delirium."),
@@ -166,6 +194,7 @@ TERMS = [
  ("adventitious sounds", "Added lung sounds that are not expected, such as crackles and wheezes."),
  ("aneurysm", "A weak, widened part of an artery. In the abdomen it can burst."),
  ("apex of the heart", "The lower tip of the heart, felt and heard at the fifth left intercostal space in most adults."),
+ ("aphasia", "Trouble with speaking, understanding, reading or writing after damage to the brain. It does not take away intelligence."),
  ("aspiration", "Food, fluid or saliva going into the airway or lungs. Silent aspiration happens with no cough."),
  ("auscultation", "Listening to the body, usually with a stethoscope."),
  ("bruit", "A whooshing sound over an artery, caused by rough blood flow."),
@@ -192,11 +221,15 @@ TERMS = [
  ("S1 and S2", "The two normal heart sounds. S1 is the mitral and tricuspid valves closing, and S2 is the aortic and pulmonic valves closing."),
  ("stridor", "A harsh, high sound, usually on the breath in, from a narrowed upper airway."),
  ("systole", "The part of the heartbeat when the ventricles squeeze."),
+ ("telemetry", "Watching the heart rhythm all the time, through a small box that the client wears and a screen that staff can see."),
  ("wheeze", "A long, high, musical lung sound from narrowed airways."),
 ]
 
 D = "https://doi.org/"
 REFS = [
+ 'ACT Ambulance Service. (n.d.). <em>12 lead ECG placement</em> (Clinical management guidelines). Retrieved December 22, 2026, from ' + link("https://www.esa.act.gov.au/sites/default/files/wp-content/uploads/17-12-LEAD-ECG-PLACEMENT-left-justified.pdf"),
+ 'Alzheimer Society of Canada. (n.d.). <em>Communicating with people living with dementia</em>. Retrieved December 22, 2026, from ' + link("https://alzheimer.ca/communication"),
+ 'Alzheimer Society of Canada. (2016). <em>Communication</em> (Day to Day Series). ' + link("https://admin.alzheimer.ca/sites/default/files/files/national/brochures-day-to-day/day_to_day_communications_e.pdf"),
  'Arts, L., Lim, E. H. T., van de Ven, P. M., Heunks, L., &amp; Tuinman, P. R. (2020). The diagnostic accuracy of lung auscultation in adult patients with acute pulmonary pathologies: A meta-analysis. <em>Scientific Reports, 10</em>(1), Article 7347. ' + link(D + "10.1038/s41598-020-64405-6"),
  'BC Guidelines. (2023, July 26). <em>Atrial fibrillation: Diagnosis and management</em>. Government of British Columbia. ' + link("https://www2.gov.bc.ca/gov/content/health/practitioner-professional-resources/bc-guidelines/atrial-fibrillation"),
  'Boaden, E., Burnell, J., Hives, L., Dey, P., Clegg, A., Lyons, M. W., Lightbody, C. E., Hurley, M. A., Roddam, H., McInnes, E., Alexandrov, A., &amp; Watkins, C. L. (2021). Screening for aspiration risk associated with dysphagia in acute stroke. <em>Cochrane Database of Systematic Reviews, 2021</em>(10), Article CD012679. ' + link(D + "10.1002/14651858.CD012679.pub2"),
@@ -204,13 +237,19 @@ REFS = [
  'British Orthopaedic Association. (2025). <em>Diagnosis and management of compartment syndrome of the extremities</em> [BOA standard, updated July 2025]. ' + link("https://www.boa.ac.uk/resource/boast-10-pdf.html"),
  'Brodovicz, K. G., McNaughton, K., Uemura, N., Meininger, G., Girman, C. J., &amp; Yale, S. H. (2009). Reliability and feasibility of methods to quantitatively assess peripheral edema. <em>Clinical Medicine &amp; Research, 7</em>(1–2), 21–31. ' + link(D + "10.3121/cmr.2009.819"),
  'Brodsky, M. B., Suiter, D. M., González-Fernández, M., Michtalik, H. J., Frymark, T. B., Venediktov, R., &amp; Schooling, T. (2016). Screening accuracy for aspiration using bedside water swallow tests: A systematic review and meta-analysis. <em>Chest, 150</em>(1), 148–163. ' + link(D + "10.1016/j.chest.2016.03.059"),
+ 'Burton, J. K., Craig, L., Yong, S. Q., Siddiqi, N., Teale, E. A., Woodhouse, R., Barugh, A. J., Shepherd, A. M., Brunton, A., Freeman, S. C., Sutton, A. J., &amp; Quinn, T. J. (2021). Non-pharmacological interventions for preventing delirium in hospitalised non-ICU patients. <em>Cochrane Database of Systematic Reviews, 2021</em>(11), Article CD013307. ' + link(D + "10.1002/14651858.CD013307.pub3"),
  'Çalış, A. S., Kaya, E., Mehmetaj, L., Yılmaz, B., Demir, E. N., Öztuna, D., Üstüner, E., Açar, H. İ., Tokgöz, S., Akkoca, M., &amp; Kuzu, M. A. (2019). Abdominal palpation and percussion maneuvers do not affect bowel sounds. <em>Turkish Journal of Surgery, 35</em>(4), 309–313. ' + link(D + "10.5578/turkjsurg.4291"),
  'Canadian Coalition for Seniors\' Mental Health. (2006). <em>National guidelines for seniors\' mental health: The assessment and treatment of delirium</em>. ' + link("https://baycrest.echoontario.ca/wp-content/uploads/2021/03/National-Guidelines-for-Seniors-Mental-Health_Delirium-2006.pdf"),
  'Canadian Coalition for Seniors\' Mental Health. (2024). <em>Delirium: Assessment and treatment of older adults</em> [Pocket card]. ' + link("https://ccsmh.ca/wp-content/uploads/2024/02/CCSMH-Delirium-Pocket-Card.pdf"),
  'Canadian Red Cross. (2025). <em>First aid &amp; CPR</em> [Learner guide]. ' + link("https://cdn.redcross.ca/prodmedia/crc/azure/documents/first-aid-program-2025/fa_cpr_learner_guide_en.pdf"),
  ref("rn"), ref("scope"), ref("rpn"), ref("consent"), ref("documentation"),
+ 'Clark, J. B., &amp; Hyrkas, K. (2024). Early identification of vascular access site complications and frequent heart rate and blood pressure monitoring after cardiac catheterization: A scoping review. <em>Journal of Vascular Nursing, 42</em>(4), 228–239. ' + link("https://doi.org/10.1016/j.jvn.2024.08.001"),
  'Cook, N., Trout, R., Waterhouse, C., Braine, M., Barrett, C., Brennan, P., Teasdale, G., Hansen, O. A., Caponnetto, V., Santana, P. R. C., Küçükakgün, H., Lynch, C., Shepherd, A., Tulek, Z., &amp; Wahl, Z. (2025). The Glasgow Coma Scale: An international standard for education and practice with adults. <em>British Journal of Neuroscience Nursing, 21</em>(Suppl. 1c), S1–S36. ' + link(D + "10.12968/bjnn.2025.21.Sup1c.S1"),
+ 'Dinallo, S., &amp; Waseem, M. (2023). Cushing reflex. In <em>StatPearls</em>. StatPearls Publishing. ' + link("https://www.ncbi.nlm.nih.gov/books/NBK549801/"),
+ 'Cvach, M. M., Biggs, M., Rothwell, K. J., &amp; Charles-Hudson, C. (2013). Daily electrode change and effect on cardiac monitor alarms: An evidence-based practice approach. <em>Journal of Nursing Care Quality, 28</em>(3), 265–271. ' + link("https://doi.org/10.1097/NCQ.0b013e31827993bc"),
+ 'Emergency Health Services. (2019). <em>Clinical practice guideline 6228.03: Chest pain</em>. Government of Nova Scotia. ' + link("https://novascotia.ca/dhw/ehs/documents/CPG/EHS6228.03%20Chest%20Pain.pdf"),
  'Ernstmeyer, K., &amp; Christman, E. (Eds.). (2023). <em>Nursing skills</em> (2nd ed.). Open RN. ' + link("https://wtcs.pressbooks.pub/nursingskills/"),
+ 'Farouque, H. M. O., Tremmel, J. A., Raissi Shabari, F., Aggarwal, M., Fearon, W. F., Ng, M. K. C., Rezaee, M., Yeung, A. C., &amp; Lee, D. P. (2005). Risk factors for the development of retroperitoneal hematoma after percutaneous coronary intervention in the era of glycoprotein IIb/IIIa inhibitors and vascular closure devices. <em>Journal of the American College of Cardiology, 45</em>(3), 363–368. ' + link("https://doi.org/10.1016/j.jacc.2004.10.042"),
  'Felder, S., Margel, D., Murrell, Z., &amp; Fleshner, P. (2014). Usefulness of bowel sound auscultation: A prospective evaluation. <em>Journal of Surgical Education, 71</em>(5), 768–773. ' + link(D + "10.1016/j.jsurg.2014.02.003"),
  'Fernando, S. M., Tran, A., Cheng, W., Rochwerg, B., Strauss, S. A., Mutter, E., McIsaac, D. I., Kyeremanteng, K., Kubelik, D., Jetty, P., Nagpal, S. K., Thiruganasambandamoorthy, V., Roberts, D. J., &amp; Perry, J. J. (2022). Accuracy of presenting symptoms, physical examination, and imaging for diagnosis of ruptured abdominal aortic aneurysm: Systematic review and meta-analysis. <em>Academic Emergency Medicine, 29</em>(4), 486–496. ' + link(D + "10.1111/acem.14475"),
  'Global Initiative for Asthma. (2026). <em>Asthma management and prevention for adults, adolescents and children 6–11 years: A summary guide for healthcare providers</em>. ' + link("https://ginasthma.org/wp-content/uploads/2026/07/GINA-Summary-Guide-2026-WEB-WMS.pdf"),
@@ -221,17 +260,22 @@ REFS = [
  'Heart and Stroke Foundation of Canada. (2020). <em>Taking action for optimal community and long-term stroke care (TACLS): Swallowing and nutrition</em> [Slides]. ' + link("https://www.strokebestpractices.ca/resources/professional-resources/tacls"),
  'Heart and Stroke Foundation of Canada. (2022). <em>Canadian stroke best practice recommendations: Acute stroke management</em> (7th ed., update 2022, with a 2025 interim update on thrombectomy). ' + link("https://www.strokebestpractices.ca/recommendations/acute-stroke-management"),
  'Inouye, S. K., van Dyck, C. H., Alessi, C. A., Balkin, S., Siegal, A. P., &amp; Horwitz, R. I. (1990). Clarifying confusion: The Confusion Assessment Method. <em>Annals of Internal Medicine, 113</em>(12), 941–948. ' + link(D + "10.7326/0003-4819-113-12-941"),
+ 'Kagan, A., Black, S. E., Duchan, J. F., Simmons-Mackie, N., &amp; Square, P. (2001). Training volunteers as conversation partners using “Supported Conversation for Adults with Aphasia” (SCA): A controlled trial. <em>Journal of Speech, Language, and Hearing Research, 44</em>(3), 624–638. ' + link("https://doi.org/10.1044/1092-4388(2001/051)"),
  'Lapum, J., &amp; Hughes, M. (2024). <em>Introduction to health assessment for the nursing professional</em> (Canadian ed.). Toronto Metropolitan University Pressbooks. ' + link("https://pressbooks.library.torontomu.ca/assessmentnursingmain/"),
  'Lederle, F. A., &amp; Simel, D. L. (1999). Does this patient have abdominal aortic aneurysm? <em>JAMA, 281</em>(1), 77–82. ' + link(D + "10.1001/jama.281.1.77"),
  'MacLullich, A. (2026). <em>4AT delirium detection test: Complete clinical user guide</em>. The 4AT. ' + link("https://www.the4at.com/userguide"),
  'Massey, R. L. (2012). Return of bowel sounds indicating an end of postoperative ileus: Is it time to cease this long-standing nursing tradition? <em>MEDSURG Nursing, 21</em>(3), 146–150.',
  'Melbye, H., Garcia-Marcos, L., Brand, P., Everard, M., Priftis, K., &amp; Pasterkamp, H. (2016). Wheezes, crackles and rhonchi: Simplifying description of lung sounds increases the agreement on their classification: A study of 12 physicians\' classification of lung sounds from video recordings. <em>BMJ Open Respiratory Research, 3</em>(1), Article e000136. ' + link(D + "10.1136/bmjresp-2016-000136"),
+ 'MyHealth.Alberta.ca. (2026). <em>Aphasia</em>. ' + link("https://myhealth.alberta.ca/speech-language-hearing/adult-speech-and-language/aphasia"),
  'Napolitani, M., Bezzini, D., Moirano, F., Bedogni, C., &amp; Messina, G. (2020). Methods of disinfecting stethoscopes: Systematic review. <em>International Journal of Environmental Research and Public Health, 17</em>(6), Article 1856. ' + link(D + "10.3390/ijerph17061856"),
  'National Institute for Health and Care Excellence. (2023a). <em>Delirium: Prevention, diagnosis and management in hospital and long-term care</em> (Clinical guideline CG103, updated January 2023). ' + link("https://www.nice.org.uk/guidance/cg103"),
  'National Institute for Health and Care Excellence. (2023b). <em>Head injury: Assessment and early management</em> (NICE guideline NG232). ' + link("https://www.nice.org.uk/guidance/ng232"),
  'National Pressure Injury Advisory Panel, European Pressure Ulcer Advisory Panel, &amp; Pan Pacific Pressure Injury Alliance. (2026). <em>Prevention and treatment of pressure ulcers/injuries: Clinical practice guideline. The international guideline</em> (4th ed.; E. Haesler, Ed.). ' + link("https://internationalguideline.com"),
+ 'NHS Borders. (n.d.). <em>12 lead ECG</em> (Clinical guidelines). Right Decisions. Retrieved December 22, 2026, from ' + link("https://www.rightdecisions.scot.nhs.uk/nhs-borders-clinical-guidelines/cardiology/12-lead-ecg/"),
+ 'Nova Scotia Health. (2026, December 11). <em>Clinical practice supports: Radial compression devices</em>. ' + link("https://library.nshealth.ca/Clinical-Practice-Nursing/Radial-Compression"),
  'NSW Agency for Clinical Innovation. (2026). <em>Neurovascular assessment: Clinical practice guide</em>. ' + link("https://aci.health.nsw.gov.au/__data/assets/pdf_file/0004/458185/ACI-MSK-Neurovascular-assessment.pdf"),
  'Olinic, D.-M., Stanek, A., Tătaru, D.-A., Homorodean, C., &amp; Olinic, M. (2019). Acute limb ischemia: An update on diagnosis and management. <em>Journal of Clinical Medicine, 8</em>(8), Article 1215. ' + link(D + "10.3390/jcm8081215"),
+ 'Ontario Health. (2021). <em>Delirium: Care for adults</em> [Quality standard]. ' + link("https://www.ontariohealth.ca/content/dam/ontariohealth/documents/filter-list/qs/qs-delirium-quality-standard-en.pdf"),
  'Ouyang, M., Boaden, E., Arima, H., Lavados, P. M., Billot, L., Hackett, M. L., Olavarría, V. V., Muñoz-Venturelli, P., Song, L., Rogers, K., Middleton, S., Pontes-Neto, O. M., Lee, T.-H., Watkins, C., Robinson, T., &amp; Anderson, C. S. (2020). Dysphagia screening and risks of pneumonia and adverse outcomes after acute stroke: An international multicenter study. <em>International Journal of Stroke, 15</em>(2), 206–215. ' + link(D + "10.1177/1747493019858778"),
  'Papadopoulos, L. (2026). Wound assessment in individuals with darker skin tones: Introducing a new resource. <em>Wound Care Canada, 24</em>(1), 80–82. ' + link(D + "10.56885/132092nrrolz"),
  'Pasterkamp, H., Brand, P. L. P., Everard, M., Garcia-Marcos, L., Melbye, H., &amp; Priftis, K. N. (2016). Towards the standardisation of lung sound nomenclature. <em>European Respiratory Journal, 47</em>(3), 724–732. ' + link(D + "10.1183/13993003.01132-2015"),
@@ -241,13 +285,18 @@ REFS = [
  'Sartelli, M., Chichom-Mefire, A., Labricciosa, F. M., Hardcastle, T., Abu-Zidan, F. M., Adesunkanmi, A. K., Ansaloni, L., Bala, M., Balogh, Z. J., Beltrán, M. A., Ben-Ishay, O., Biffl, W. L., Birindelli, A., Cainzos, M. A., Catalini, G., Ceresoli, M., Che Jusoh, A., Chiara, O., Coccolini, F., . . . Catena, F. (2017). The management of intra-abdominal infections from a global perspective: 2017 WSES guidelines for management of intra-abdominal infections. <em>World Journal of Emergency Surgery, 12</em>, Article 29. ' + link(D + "10.1186/s13017-017-0141-6"),
  'Schriger, D. L., &amp; Baraff, L. (1988). Defining normal capillary refill: Variation with age, sex, and temperature. <em>Annals of Emergency Medicine, 17</em>(9), 932–935. ' + link(D + "10.1016/S0196-0644(88)80675-9"),
  'Sneed, N. V., &amp; Hollerbach, A. D. (1992). Accuracy of heart rate assessment in atrial fibrillation. <em>Heart &amp; Lung, 21</em>(5), 427–433.',
+ 'HealthLink BC. (2023). <em>Cast care tips</em>. ' + link("https://www.healthlinkbc.ca/healthwise/cast-care-tips"),
+ 'Hôpital Montfort. (2016). <em>Caring for your cast</em>. ' + link("https://hopitalmontfort.com/sites/default/files/2026-03/A_Prendre%20soin%20de%20votre%20pla%CC%82tre_en_web.pdf"),
+ 'Huron Perth Healthcare Alliance. (2018). <em>Cardiac monitoring guidelines</em>. ' + link("https://www.ppno.ca/wp-content/uploads/2023/06/Huron-Perth-Healthcare-Alliance-Cardiac-Monitoring-Policy.pdf"),
  'Sutham, K., Na-Nan, S., Paiboonsithiwong, S., Chaksuwat, P., &amp; Tongsong, T. (2020). Leg massage during pregnancy with unrecognized deep vein thrombosis could be life threatening: A case report. <em>BMC Pregnancy and Childbirth, 20</em>(1), Article 237. ' + link(D + "10.1186/s12884-020-02924-w"),
  'Taylor, R. M., Sullivan, M. P., &amp; Mehta, S. (2012). Acute compartment syndrome: Obtaining diagnosis, providing treatment, and minimizing medicolegal risk. <em>Current Reviews in Musculoskeletal Medicine, 5</em>(3), 206–213. ' + link(D + "10.1007/s12178-012-9126-y"),
  'Teasdale, G. (2015). <em>Glasgow Coma Scale: Do it this way</em> [Assessment aid]. Institute of Neurological Sciences, NHS Greater Glasgow and Clyde. ' + link("https://www.glasgowcomascale.org/downloads/GCS-Assessment-Aid-English.pdf"),
  'Teasdale, G., Allan, D., Brennan, P., McElhinney, E., &amp; Mackinnon, L. (2014). Forty years on: Updating the Glasgow Coma Scale. <em>Nursing Times, 110</em>(42), 12–16.',
  'Tieges, Z., MacLullich, A. M. J., Anand, A., Brookes, C., Cassarino, M., O\'Connor, M., Ryan, D., Saller, T., Arora, R. C., Chang, Y., Agarwal, K., Taffet, G., Quinn, T., Shenkin, S. D., &amp; Galvin, R. (2021). Diagnostic accuracy of the 4AT for delirium detection in older adults: Systematic review and meta-analysis. <em>Age and Ageing, 50</em>(3), 733–743. ' + link(D + "10.1093/ageing/afaa224"),
  'Ulmer, T. (2002). The clinical diagnosis of compartment syndrome of the lower leg: Are clinical findings predictive of the disorder? <em>Journal of Orthopaedic Trauma, 16</em>(8), 572–577. ' + link(D + "10.1097/00005131-200209000-00006"),
+ 'Vancouver Coastal Health. (n.d.). <em>Going home after your coronary angiogram</em>. Retrieved December 22, 2026, from ' + link("https://www.vch.ca/en/going-home-after-your-coronary-angiogram"),
  'Wei, L. A., Fearing, M. A., Sternberg, E. J., &amp; Inouye, S. K. (2008). The Confusion Assessment Method: A systematic review of current usage. <em>Journal of the American Geriatrics Society, 56</em>(5), 823–830. ' + link(D + "10.1111/j.1532-5415.2008.01674.x"),
+ 'WisTech Open. (2023). Checklist: Obtain a 12-lead ECG. In <em>Nursing advanced skills</em>. ' + link("https://wtcs.pressbooks.pub/nursingadvancedskills/chapter/7-6-checklist-obtaining-a-12-lead-ecg/"),
 ]
 
 ABOUT = about(6, "Physical assessment techniques", 13)

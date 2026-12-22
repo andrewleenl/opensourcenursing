@@ -9,6 +9,7 @@ SUMMARY = '''<h2 id="takeaways">Key takeaways</h2>
 <li><strong>Change the oxygen, then stay 5 minutes.</strong> Never stop it suddenly. A rising oxygen need is an alarm.</li>
 <li><strong>Simple mask: never under 5 L/min. Venturi: the flow printed on the adapter. Non-rebreather: the bag stays full.</strong></li>
 <li><strong>Fire:</strong> no smoking, no vaping, no flames, no oily products.</li>
+<li><strong>Sleep apnea: CPAP on for every sleep, and that includes naps.</strong> Oxygen does not replace it.</li>
 <li><strong>Breathe deeply, cough, huff and walk.</strong> The incentive spirometer is a reminder, not the treatment. Treat pain first.</li>
 <li><strong>Peak flow:</strong> stand, deepest breath, hard and fast, best of three, then the zones on the client's own plan.</li>
 <li><strong>Suction for a reason, not by the clock.</strong> Lowest pressure that works, no suction on the way in, about 10 seconds and never over 15, then oxygen and rest.</li>
@@ -147,8 +148,16 @@ Q = [
           dict(label="Actions to take first", opts=["Strip the tube toward the unit", "Call the rapid response team and the surgeon", "Clamp the tube until the X-ray is done", "Raise the oxygen to reach the target", "Lift the unit to the height of the bed"], ans=["b", "d"]),
           dict(label="What to watch most closely", opts=["Blood pressure and pulse", "Peak flow", "Breathing effort and SpO₂", "Temperature"], ans=["a", "c"])],
   rat="<strong>The problem:</strong> when a tube that drains blood stops suddenly, think of a clot. Blood then collects and can cause a tension hemothorax (London Health Sciences Centre, 2023). Falling blood pressure, a fast pulse and quiet breath sounds fit this. A lung that had filled again would make the client better, not worse. Swelling after fast drainage brings cough and chest pain while fluid is flowing. High wall suction does not stop the drainage. <strong>First actions:</strong> call the rapid response team and the surgeon, because the client needs a working tube and perhaps surgery. Raise the oxygen toward the target. Stripping can create very high suction in the chest (Doyle &amp; McCutcheon, 2015), a clamp makes the pressure worse, and a raised unit lets fluid run back. <strong>Watch</strong> the blood pressure and pulse, and the breathing and SpO₂. They show how fast the pressure is rising. Peak flow and temperature do not change the next step."),
+ dict(id="n5", tag="Core", level="Applying", skill=["16.2"],
+  stem="A client with sleep apnea had surgery this morning, and has an opioid ordered for pain. The client is dozing with nasal prongs at 2 L/min, and the SpO₂ is 95%. The client's own CPAP machine, already checked by the agency, is in the closet. What should the nurse do?",
+  opts=["Leave the client to rest, and check the SpO₂ again in 1 hour",
+        "Check breathing and sedation, and help the client to put on the CPAP",
+        "Raise the oxygen to 4 L/min for as long as the client is asleep",
+        "Keep the CPAP in the closet until the client settles for the night"],
+  ans=["b"],
+  rat="<strong>B is correct.</strong> The throat can close in any sleep, and opioids make this more likely. A client who normally uses CPAP goes on using it after surgery (Holt et al., 2019). <strong>A</strong> is incorrect: with oxygen on, the SpO₂ can look good while the breathing slows and carbon dioxide rises. <strong>C</strong> is incorrect: oxygen does not replace CPAP, and it can hide the problem. <strong>D</strong> is incorrect: a nap carries the same risk as the night, and most serious events happen in the first 24 hours (Chaudhry et al., 2024)."),
 ]
-PRACTICE_QIDS = ["p1", "n1", "p2", "n2", "n3", "p3", "p4", "p5", "n4"]
+PRACTICE_QIDS = ["p1", "n1", "p2", "n2", "n3", "p3", "p4", "p5", "n4", "n5"]
 
 TERMS = list({
  "Acid-fast bacilli (AFB)": "Bacteria, such as the ones that cause tuberculosis, that hold on to a special stain. The name of the laboratory test for them.",
@@ -156,6 +165,7 @@ TERMS = list({
  "Atelectasis": "Closed or collapsed air sacs in part of a lung.",
  "Carbon dioxide retention (hypercapnia)": "Too much carbon dioxide in the blood, because breathing does not clear it.",
  "Chest tube": "A tube in the pleural space that lets out air, blood or fluid.",
+ "CPAP": "Continuous positive airway pressure. A machine blows air through a mask to hold the throat open during sleep.",
  "Cuff": "A small balloon near the end of a tracheostomy tube that seals the trachea.",
  "Deep suction": "Suction in which the catheter goes past the end of the tube until it touches the airway.",
  "FiO₂": "The fraction of inspired oxygen: how much of the air that a person breathes in is oxygen. Room air is 0.21, or 21%.",
@@ -167,6 +177,7 @@ TERMS = list({
  "Laryngectomy": "Removal of the voice box. The stoma in the neck is then the only airway.",
  "Nasopharyngeal suction": "Suction with a soft catheter through the nose to the throat. A controlled act.",
  "Non-rebreather mask": "An oxygen mask with a reservoir bag and one-way valves, for a high concentration of oxygen.",
+ "Obstructive sleep apnea": "A condition in which the throat closes again and again during sleep, so that breathing stops for a short time.",
  "Obturator": "A solid guide with a rounded tip, used to put in a tracheostomy tube and then taken out at once.",
  "Peak expiratory flow (PEF)": "The fastest speed at which a person can blow air out after a full breath in.",
  "Personal best": "The client's highest peak flow over two to three weeks of good asthma control.",
@@ -197,6 +208,7 @@ REFS = [
  'Canadian Lung Association. (n.d.). <em>My asthma action plan</em>. Retrieved December 19, 2026, from ' + link("https://www.lung.ca/wp-content/uploads/2026/09/Adult-Asthma-Action-Plan-0926-1.pdf"),
  'Centre hospitalier de l\'Université de Montréal. (2025). <em>Breathing exercises after surgery</em>. ' + link("https://www.chumontreal.qc.ca/sites/default/files/2026-02/1329-1-Breathing-exercises-after-surgery.pdf"),
  'Chang, S. J., Kim, E., Kwon, Y. O., Im, H., Park, K., Kim, J., Jeong, D., Kim, D., &amp; Park, J. H. (2023). Benefits and harms of normal saline instillation before endotracheal suctioning in mechanically ventilated adult patients in intensive care units: A systematic literature review and meta-analysis. <em>Intensive and Critical Care Nursing, 78</em>, Article 103477. ' + link(D + "10.1016/j.iccn.2023.103477"),
+ 'Chaudhry, R. A., Zarmer, L., West, K., &amp; Chung, F. (2024). Obstructive sleep apnea and risk of postoperative complications after non-cardiac surgery. <em>Journal of Clinical Medicine, 13</em>(9), Article 2538. ' + link("https://doi.org/10.3390/jcm13092538"),
  'Chu, D. K., Kim, L. H.-Y., Young, P. J., Zamiri, N., Almenawer, S. A., Jaeschke, R., Szczeklik, W., Schünemann, H. J., Neary, J. D., &amp; Alhazzani, W. (2018). Mortality and morbidity in acutely ill adults treated with liberal versus conservative oxygen therapy (IOTA): A systematic review and meta-analysis. <em>The Lancet, 391</em>(10131), 1693–1705. ' + link(D + "10.1016/S0140-6736(18)30479-3"),
  ref("rn"), ref("scope"), ref("rpn"),
  'Chen, R., Tang, L.-h., Sun, T., Zeng, Z., Zhang, Y.-y., Ding, K., &amp; Meng, Q.-t. (2020). Mechanism and management of fentanyl-induced cough. <em>Frontiers in Pharmacology, 11</em>, Article 584177. ' + link("https://doi.org/10.3389/fphar.2020.584177"),
@@ -222,6 +234,7 @@ REFS = [
  'MyHealth.Alberta.ca. (2024b). <em>Learning about using an incentive spirometer</em>. ' + link("https://myhealth.alberta.ca/Health/aftercareinformation/pages/conditions.aspx?hwid=abk9577"),
  'MyHealth.Alberta.ca. (2024c). <em>Sputum culture</em>. ' + link("https://myhealth.alberta.ca/Health/pages/conditions.aspx?hwid=hw5693"),
  'MyHealth.Alberta.ca. (2026). <em>Deep breathing, coughing, and moving after surgery</em>. ' + link("https://myhealth.alberta.ca/Alberta/Pages/deep-breathing-coughing-after-surgery.aspx"),
+ 'Holt, N. R., Downey, G., &amp; Naughton, M. T. (2019). Perioperative considerations in the management of obstructive sleep apnoea. <em>Medical Journal of Australia, 211</em>(7), 326–332. ' + link("https://doi.org/10.5694/mja2.50326"),
  'National Tracheostomy Safety Project. (2013). <em>Comprehensive tracheostomy care</em>. ' + link("https://www.tracheostomy.org.uk/storage/files/Comprehensive%20Tracheostomy%20Care.pdf"),
  'NHS Greater Glasgow and Clyde. (2022). <em>Care of patients with a tracheostomy or laryngectomy</em> (Version 3) [Clinical guideline]. ' + link("https://rightdecisions.scot.nhs.uk/media/2668/668-care-of-patients-with-a-tracheostomy.pdf"),
  'Nova Scotia Health. (2026). <em>Tracheostomy care at home</em> [Patient and family guide]. ' + link("https://www.nshealth.ca/sites/default/files/documents/0244-2026.06.02.pdf"),

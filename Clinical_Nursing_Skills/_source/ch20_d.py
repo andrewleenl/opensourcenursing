@@ -26,6 +26,7 @@ SUMMARY = '''<h2 id="takeaways">Key takeaways</h2>
 <li><strong>Children's vital signs:</strong> quiet things first. Low blood pressure is a late sign. The arm decides the cuff.</li>
 <li><strong>Children's doses:</strong> weight in kg, mg for each kg, daily limit, mL, then ask if it makes sense. Oral syringe, upright, into the cheek. Never call medicine candy.</li>
 <li><strong>Bladder irrigation:</strong> saline by gravity, colour sets the rate. True urine = total emptied − saline in. <strong>No outflow: close the irrigation first.</strong></li>
+<li><strong>In the last days of life,</strong> treat the discomfort, not the number. Turn for noisy breathing, keep the mouth moist, and keep talking to the client. If a client asks about MAID, listen, give facts, never persuade, and tell the prescriber the same day.</li>
 <li><strong>After a death:</strong> pronounced? coroner? Trillium Gift of Life within 1 hour? Only then give care, with the family's wishes in the lead. If you are not sure, leave everything in place.</li></ol>'''
 
 CASE = '''<p class="case-intro">Sagal Duale has just given birth to her third child, a boy named Ayaan. He was born at 39 weeks and weighed 3500 g. The birth was vaginal, and the measured blood loss was 350 mL. Sagal plans to breastfeed. Her daughter Hibo is 4. Her mother-in-law and her husband, Liban, are with her. Teresa Nowak, RN, is her nurse, and Owen Wabano, BScN student, is working with her.</p>
@@ -189,8 +190,25 @@ Q = [
         "Give oxygen, and attach a saturation monitor"],
   ans=["c"],
   rat="<strong>C is correct.</strong> Newborns breathe in bursts, with pauses of a few seconds, so a short count can be far too high or too low (Lapum et al., 2021; Simoes et al., 1991). This baby shows no hard work of breathing and has good colour. A full minute gives a number that you can trust. <strong>A</strong> is incorrect: short pauses in a pink baby are normal, and rubbing spoils the count. <strong>B</strong> is incorrect: 24 is a guess from 15 seconds. Call if the full count is outside 30 to 60, or if the baby looks unwell. <strong>D</strong> is incorrect: nothing here shows a need for oxygen."),
+ dict(id="w2", tag="Core", level="Applying", multi=True, skill=["20.8"],
+  stem="A client is expected to die within a day or two, and the goal of care is comfort. The breathing is wet and noisy, with pauses. The client does not respond, and the face is relaxed. The family is upset by the sound. What should the nurse do? Select all that apply.",
+  opts=["Turn the client onto one side",
+        "Pass a suction catheter deep into the throat until the noise stops",
+        "Tell the family that the sound is common, and is unlikely to upset the client",
+        "Offer sips of water to clear the throat",
+        "Show the family how to moisten the lips, and tell them that they can keep talking to the client"],
+  ans=["a","c","e"],
+  rat="<strong>A, C and E are correct.</strong> Turning lets the fluid move, and the noise is much like snoring (AHS, 2019). Many unresponsive clients may still hear (Blundon et al., 2020), and mouth care gives the family something to do. <strong>B</strong> is incorrect: deep suction is distressing, and the fluid comes back. <strong>D</strong> is incorrect: a client who does not respond cannot swallow safely, and the water can go into the lungs."),
+ dict(id="w3", tag="Core", level="Applying", multi=False, skill=["20.8"],
+  stem="At 0300, a client with advanced cancer says to the RPN, “I've had enough. I want to ask about MAID.” What is the best first response?",
+  opts=["“I don't take part in that, so I'll find another nurse for you.”",
+        "“Your doctor will be here in the morning. Try to get some sleep until then.”",
+        "“You would meet the conditions, so I can start the request for you now.”",
+        "“Thank you for telling me. What has been hardest for you tonight?”"],
+  ans=["d"],
+  rat="<strong>D is correct.</strong> It keeps the client talking, and finds out about pain, fear or other needs that can be helped now. Next, the nurse gives facts if the client wants them, tells the prescriber the same day, and charts the client's words. <strong>A</strong> is incorrect: a nurse may object, but does not tell the client so (CNO, {y:maid}). <strong>B</strong> is incorrect: it closes the talk, and leaves the client alone with it. <strong>C</strong> is incorrect: only a physician or nurse practitioner decides who is eligible (CNO, {y:maid})."),
 ]
-PRACTICE_QIDS = ["q6", "n5", "n2", "n3", "n6", "n1", "q10", "q7", "q8", "q9", "n4", "w1"]
+PRACTICE_QIDS = ["q6", "n5", "n2", "n3", "n6", "n1", "q10", "q7", "q8", "q9", "n4", "w1", "w2", "w3"]
 
 TERMS = [
  ("Apgar score", "a score from 0 to 10 for a newborn's heart rate, breathing, tone, response and colour, at 1 and 5 minutes"),
@@ -236,11 +254,13 @@ REFS = [
  'Agency for Clinical Innovation. (2026b). <em>Bladder irrigation toolkit: Manual irrigation</em>. NSW Government. ' + link(ACI + "manual"),
  'Agency for Clinical Innovation. (2026c). <em>Bladder irrigation toolkit: Overview</em>. NSW Government. ' + link(ACI + "overview"),
  'Alberta Health Services. (2015). <em>Health care and religious beliefs</em> (2nd ed.). ' + link("https://www.albertahealthservices.ca/assets/programs/ps-1026227-health-care-religious-beliefs.pdf"),
+ 'Alberta Health Services. (2019). <em>Care of the imminently dying pathway: Nursing symptom and care assessment and documentation</em> (Form 21201). ' + link("https://www.albertahealthservices.ca/frm-21201.pdf"),
  'Alberta Health Services. (2023). <em>Well newborn guidance</em>. Maternal Newborn Child &amp; Youth Strategic Clinical Network. ' + link("https://www.albertahealthservices.ca/assets/about/scn/ahs-scn-mncy-well-newborn-guidance.pdf"),
  cps("Altit, G., Hamilton, D., &amp; O'Brien, K.", "2024", "Skin-to-skin care (SSC) for term and preterm infants", "Position statement", "skin-to-skin-care"),
  'American College of Obstetricians and Gynecologists. (2015). Committee Opinion No. 644: The Apgar score. <em>Obstetrics &amp; Gynecology, 126</em>(4), e52–e55. ' + doi("10.1097/AOG.0000000000001108"),
  'Association of Ontario Midwives. (2024). <em>Prevention and management of postpartum hemorrhage</em> (Clinical Practice Guideline No. 17). ' + link("https://ontariomidwives.ca/sites/default/files/2024-06/CPG-Postpartum%20Hemorrhage-2024-PUB.pdf"),
  'Bereavement Authority of Ontario. (2020). <em>Family-led death care</em>. ' + GOT + link("https://thebao.ca/for-consumers/family-led-death-care/"),
+ 'Blundon, E. G., Gallagher, R. E., &amp; Ward, L. M. (2020). Electrophysiological evidence of preserved hearing at the end of life. <em>Scientific Reports, 10</em>(1), Article 10336. ' + link("https://doi.org/10.1038/s41598-020-67234-9"),
  'Bonafide, C. P., Brady, P. W., Keren, R., Conway, P. H., Marsolo, K., &amp; Daymont, C. (2013). Development of heart and respiratory rate percentile curves for hospitalized children. <em>Pediatrics, 131</em>(4), e1150–e1157. ' + doi("10.1542/peds.2012-2443"),
  cps("Burstein, B., Lirette, M.-P., Beck, C., Chauvin-Kimoff, L., &amp; Chan, K.", "2023", "Management of well-appearing febrile young infants aged ≤90 days", "Position statement, updated May 2026", "management-of-well-appearing-febrile-young-infants-aged-90-days"),
  'Butalia, S., Audibert, F., Côté, A.-M., Firoz, T., Logan, A. G., Magee, L. A., Mundle, W., Rey, E., Rabi, D. M., Daskalopoulou, S. S., &amp; Nerenberg, K. A. (2018). Hypertension Canada\'s 2018 guidelines for the management of hypertension in pregnancy. <em>Canadian Journal of Cardiology, 34</em>(5), 526–531. ' + doi("10.1016/j.cjca.2018.02.021"),
@@ -254,9 +274,11 @@ REFS = [
  'Clarke, G., &amp; Hannon, J. (2018, July 20). Hemolytic disease of the fetus and newborn and perinatal immune thrombocytopenia. In <em>Clinical guide to transfusion</em>. Canadian Blood Services. ' + link("https://professionaleducation.blood.ca/en/transfusion/clinical-guide/hemolytic-disease-fetus-and-newborn-and-perinatal-immune"),
  'College of Nurses of Ontario. ({y:deathcert}). <em>Decision tree for registered nurses (General Class): Should I complete a medical certificate of death?</em> ' + link("https://cno.org/Assets/CNO/Documents/Standard-and-Learning/Practice-Standards/mcod-decision-tree-en.pdf"),
  'College of Nurses of Ontario. (n.d.). <em>Certifying death</em>. ' + GOT + link("https://cno.org/standards-learning/educational-tools/certifying-death"),
+ 'College of Nurses of Ontario. ({y:maid}). <em>Guidance on nurses’ roles in medical assistance in dying</em>. ' + link("https://www.cno.org/Assets/CNO/Documents/Standard-and-Learning/Practice-Standards/41056-guidance-on-nurses-roles-in-maid.pdf"),
  '<em>Coroners Act</em>, R.S.O. 1990, c. C.37. ' + link(ONT + "statute/90c37"),
  cps("Coughlin, K. W.", "2018", "Medical decision-making in paediatrics: Infancy to adolescence", "Position statement", "medical-decision-making-in-paediatrics-infancy-to-adolescence"),
  'Dennis, C.-L., Jackson, K., &amp; Watson, J. (2014). ' + coch("2014", 12, "Interventions for treating painful nipples among breastfeeding women.", "CD007366.pub2"),
+ 'Department of Justice Canada. (2026, October 27). <em>Canada’s medical assistance in dying (MAID) law</em>. ' + link("https://www.justice.gc.ca/eng/cj-jp/ad-am/bk-di.html"),
  'Dietitians of Canada, &amp; Canadian Paediatric Society. (2014). <em>A health professional\'s guide for using the WHO growth charts for Canada</em>. ' + link("https://www.dietitians.ca/DietitiansOfCanada/media/Documents/WHO%20Growth%20Charts/2014-A-Health-Professionals-Guide-to-Using-the-Charts.pdf"),
  'Dionne, J. M., Harris, K. C., Benoit, G., Feber, J., Poirier, L., Cloutier, L., Nakhla, M., Rabi, D. M., Daskalopoulou, S. S., &amp; Fournier, A. (2017). Hypertension Canada’s 2017 guidelines for the diagnosis, assessment, prevention, and treatment of pediatric hypertension. <em>Canadian Journal of Cardiology, 33</em>(5), 577–585. ' + doi("10.1016/j.cjca.2017.03.007"),
  'Douglas, P. (2023). Does the Academy of Breastfeeding Medicine\'s Clinical Protocol #36 “The mastitis spectrum” promote overtreatment and risk worsened outcomes for breastfeeding families? Commentary. <em>International Breastfeeding Journal, 18</em>, Article 51. ' + doi("10.1186/s13006-023-00588-8"),
@@ -267,12 +289,14 @@ REFS = [
  'Gallos, I., Devall, A., Martin, J., Middleton, L., Beeson, L., Galadanci, H., Alwy Al-beity, F., Qureshi, Z., Hofmeyr, G. J., Moran, N., Fawcus, S., Sheikh, L., Gwako, G., Osoti, A., Aswat, A., Mammoliti, K.-M., Sindhu, K. N., Podesek, M., Horne, I., . . . Coomarasamy, A. (2023). Randomized trial of early detection and treatment of postpartum hemorrhage. <em>New England Journal of Medicine, 389</em>(1), 11–21. ' + doi("10.1056/NEJMoa2303966"),
  'Garnemark, C. A., Lernfelt, G., Dahlander, M., Diep, L., Eriksson, A. L., &amp; Kindblom, J. M. (2025). If a child vomits after an oral medication: Should we re-dose or not? <em>Acta Paediatrica, 114</em>(10), 2506–2510. ' + doi("10.1111/apa.70121"),
  '<em>Gift of Life Act</em>, R.S.O. 1990, c. H.20. ' + link(ONT + "statute/90h20"),
+ 'Government of Ontario. (n.d.). <em>Medical assistance in dying and end-of-life decisions</em>. Retrieved December 22, 2026, from ' + link("https://www.ontario.ca/page/medical-assistance-dying-and-end-life-decisions"),
  'Guha, S., Niswander, W., Herman, A., Antonino, M. J., Venkataraman Rao, P., White, K., Haugen, S., &amp; Vesnovsky, O. (2022). Assessing dosing errors in legacy and low dose tip ENFit syringes. <em>Journal of Clinical Pharmacy and Therapeutics, 47</em>(2), 218–227. ' + doi("10.1111/jcpt.13559"),
  'Hahn, R. G. (1991). The transurethral resection syndrome. <em>Acta Anaesthesiologica Scandinavica, 35</em>(7), 557–567. ' + doi("10.1111/j.1399-6576.1991.tb03348.x"),
  cps("Hendson, L., &amp; Davies, D.", "2018", "Supporting and communicating with families experiencing a perinatal loss", "Practice point", "perinatal-loss"),
  'Hofmeyr, G. J., Abdel-Aleem, H., &amp; Abdel-Aleem, M. A. (2013). ' + coch("2013", 7, "Uterine massage for preventing postpartum haemorrhage.", "CD006431.pub3"),
  'Hospice UK. (2025). <em>Care after death</em> (Ed. 5.2). ' + link("https://www.hospiceuk.org/publications-and-resources/care-after-death"),
  cps("Huth, K., Vandecruys, P., Orkin, J., &amp; Patel, H.", "2020", "Medication safety for children with medical complexity", "Practice point", "medication-safety-for-children-with-medical-complexity"),
+ 'Ian Anderson Program in End-of-Life Care. (2000). <em>Module 7: The last hours</em>. University of Toronto. ' + link("https://www.cpd.utoronto.ca/endoflife/Modules/LAST%20HOURS.pdf"),
  'Institute for Safe Medication Practices Canada. (2011a, July 27). <em>Preventing errors with children\'s medicines, Part 2: At home and away from home</em>. SafeMedicationUse.ca. ' + link("https://safemedicationuse.ca/newsletter/newsletter_children_part2.html"),
  'Institute for Safe Medication Practices Canada. (2011b, August 31). <em>Preventing errors with children\'s medicines, Part 3: Over-the-counter medicines</em>. SafeMedicationUse.ca. ' + link("https://safemedicationuse.ca/newsletter/newsletter_children_part3.html"),
  'Institute for Safe Medication Practices Canada. (2017, May 10). Know and share your weight in kilograms. <em>SafeMedicationUse.ca Newsletter, 8</em>(4). ' + link("https://www.safemedicationuse.ca/newsletter/downloads/201705NewsletterV8N4-WeightKg.pdf"),
@@ -291,11 +315,13 @@ REFS = [
  'Moore, E. R., Brimdyr, K., Blair, A., Jonas, W., Lilliesköld, S., Svensson, K., Ahmed, A. H., Bastarache, L. R., Crenshaw, J. T., Giugliani, E. R. J., Grady, J. E., Zakarija-Grkovic, I., Haider, R., Hill, R. R., Kagawa, M. N., Mbalinda, S. N., Stevens, J., Takahashi, Y., &amp; Cadwell, K. (2025). ' + coch("2025", 10, "Immediate or early skin-to-skin contact for mothers and their healthy newborn infants.", "CD003519.pub5"),
  cps("Narvey, M., Wong, K., &amp; Fournier, A.", "2017", "Pulse oximetry screening in newborns to enhance detection of critical congenital heart disease", "Position statement, reaffirmed January 2026", "pulse-oximetry-screening"),
  cps("Narvey, M. R., &amp; Marks, S. D.", "2019", "The screening and management of newborns at risk for low blood glucose", "Position statement, updated March 2025", "newborns-at-risk-for-low-blood-glucose"),
+ 'National Cancer Institute. (2025, February 12). <em>Last days of life (PDQ): Health professional version</em>. ' + link("https://www.cancer.gov/about-cancer/advanced-cancer/caregivers/planning/last-days-hp-pdq"),
  'Newborn Screening Ontario. (n.d.). <em>Dried blood spot screening</em>. ' + GOT + link("https://www.newbornscreening.on.ca/en/screening/types-of-screening/dried-blood-spot/"),
  cps("Ng, E., Altit, G., Joynt, C., Radziminski, N., &amp; Narvey, M.", "2025", "Guidelines for detection and management of hyperbilirubinemia in term and late preterm newborns (≥35 weeks gestational age)", "Position statement", "hyperbilirubinemia-newborns"),
  cps("Ng, E., &amp; Loewy, A. D.", "2018", "Guidelines for vitamin K prophylaxis in newborns", "Position statement", "vitamin-k-prophylaxis-in-newborns"),
  'Ontario Health atHome. (2025). <em>Expected Death in the Home Protocol: EDITH protocol guidelines</em>. ' + link("https://ontariohealthathome.ca/wp-content/uploads/2025/04/CW-EDITH-Protocol-EN.pdf"),
  'Ontario Human Rights Commission. (2015). Indigenous spiritual practices. In <em>Policy on preventing discrimination based on creed</em>. ' + link("https://www.ohrc.on.ca/en/policy-preventing-discrimination-based-creed/11-indigenous-spiritual-practices"),
+ 'Ontario Ministry of Health. (2026, September 28). <em>Infant and high-risk children respiratory syncytial virus (RSV) prevention program factsheet for health care providers</em> (Version 3.0). ' + link("https://www.ontario.ca/files/2026-09/moh-infant-high-risk-children-rsv-factsheet-hcp-en-2026-09-25.pdf"),
  'Pacagnella, R. C., &amp; Borovac-Pinheiro, A. (2019). Assessing and managing hypovolemic shock in puerperal women. <em>Best Practice &amp; Research Clinical Obstetrics &amp; Gynaecology, 61</em>, 89–105. ' + doi("10.1016/j.bpobgyn.2019.05.012"),
  'Parshuram, C. S., Dryden-Palmer, K., Farrell, C., Gottesman, R., Gray, M., Hutchison, J. S., Helfaer, M., Hunt, E. A., Joffe, A. R., Lacroix, J., Moga, M. A., Nadkarni, V., Ninis, N., Parkin, P. C., Wensley, D., Willan, A. R., &amp; Tomlinson, G. A. (2018). Effect of a pediatric early warning system on all-cause mortality in hospitalized pediatric patients: The EPOCH randomized clinical trial. <em>JAMA, 319</em>(10), 1002–1012. ' + doi("10.1001/jama.2018.0948"),
  'Priyadarshi, M., Balachander, B., Gupta, S., &amp; Sankar, M. J. (2022). Timing of first bath in term healthy newborns: A systematic review. <em>Journal of Global Health, 12</em>, Article 12004. ' + doi("10.7189/jogh.12.12004"),

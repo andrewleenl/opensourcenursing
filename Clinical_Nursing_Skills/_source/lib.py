@@ -30,6 +30,7 @@ KINDS = {"scope": "Scope in Practice", "safety": "Clinical Safety", "life": "Lif
 
 def box(kind, title, inner):
     lab = KINDS[kind]
+    title = title[:1].upper() + title[1:]      # the title stands on a line of its own
     cls = lab.lower().replace(" ", "-")
     return f'<aside class="box box-{cls}" aria-label="{lab}">\n<h3>{lab}: {title}</h3>\n{inner}\n</aside>'
 

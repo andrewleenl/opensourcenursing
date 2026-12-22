@@ -80,7 +80,7 @@ TOPICAL = skill_open(
 
 EYE = skill_open(
  '<p>Eye drops and ointments treat infection, glaucoma, dryness and inflammation, and they open the pupil for an examination. The eye holds less than one drop, so a second drop at the same time is wasted. Technique matters for three reasons: to get the medication into the eye, to keep the bottle clean, and to keep the medication out of the rest of the body.</p>',
- "Eye medications", '''<p>Eye medications are not controlled acts. A prescription product needs an order, and in a hospital every product does (CNO, {y:medication}). Write “left eye”, “right eye” or “both eyes” in full, never OS, OD or OU (ISMP Canada, 2025a). If you must flush a chemical out of an eye, that is an emergency: start flushing with water at once, and call for help.</p>''',
+ "Eye medications", '''<p>Eye medications are not controlled acts. A prescription product needs an order, and in a hospital every product does (CNO, {y:medication}). Write “left eye”, “right eye” or “both eyes” in full, never OS, OD or OU (ISMP Canada, 2025a). If you must flush a chemical out of an eye, that is an emergency: start flushing with water at once, and call for help. The steps are at the end of this section.</p>''',
  ["MAR, and drops or ointment labelled <strong>ophthalmic</strong> or “for the eye”", "Gloves, if there is discharge, or if policy asks for them", "Tissues or gauze, and warm water or saline to clean the lids", "The client's own bottle: never share one"]) + '''
 {{fig:eye}}
 {{fig:tear_system}}
@@ -104,6 +104,17 @@ EYE = skill_open(
 <li><strong>Adults with tremor or arthritis:</strong> ask about a drop aid, or a once-a-day product.</li>
 <li><strong>Older adults:</strong> the heart may respond strongly to beta blocker drops. Ask about dizziness and falls.</li>
 </ul>''') + '''
+<h2 id="{ID}-flush">When a chemical gets into an eye</h2>
+<p>A cleaning product, a disinfectant or the wrong drops can burn an eye within minutes. Flush first, and ask questions while the water runs.</p>
+<ol>
+<li><strong>Start now, with the nearest clean water:</strong> an eyewash station, a tap, or a bag of normal saline with IV tubing. Do not go to look for something better. Call for help from where you are.</li>
+<li><strong>Take out contact lenses</strong> if they come out easily. If one does not, flush with it in place (MyHealth.Alberta.ca, 2024e).</li>
+<li><strong>Protect the other eye.</strong> Turn the head so that the injured eye is lower, and the water runs away from the good one. Wear gloves and eye protection.</li>
+<li><strong>Hold the lids open.</strong> The eye will want to squeeze shut. With IV tubing, hold the end 3 to 5 cm away, and let the fluid run over the whole eye and under both lids. Never aim it straight at the cornea (Brady, 2025). Ask the client to look up, down, left and right.</li>
+<li><strong>Keep going.</strong> At home, the advice is 30 minutes, or until the pain stops, whichever is longer (MyHealth.Alberta.ca, 2024e). In a hospital, the team tests the eye with pH paper. Flushing goes on until the pH is normal, about 7. The pH is tested again 20 minutes later, because the chemical can keep coming out of the tissue. An alkali, such as oven or drain cleaner, can need hours (Brady, 2025).</li>
+<li><strong>Find out what it was.</strong> Send someone for the container or the safety data sheet. A poison centre can advise you at any hour: 1-844-764-7669.</li>
+</ol>
+<p>The client needs a physician or a nurse practitioner right away, even if the eye feels better. Check the vision only after the flushing. Do not cover the eye or press on it. <strong>One exception:</strong> if something has cut or gone through the eye, do not flush it unless the physician tells you to (Brady, 2025). Keep the client still, and get help.</p>
 <h2 id="{ID}-report">What to report</h2>
 <p>Report at once: sudden loss of vision, severe pain, or the wrong medication in the eye. Also report new redness, swelling or thick discharge, a slow heart rate, and wheezing.</p>
 ''' + sbar("This is Anneke, RN on 6 East. Mr. Solano in bed 3 became wheezy after his first dose of timolol eye drops.",

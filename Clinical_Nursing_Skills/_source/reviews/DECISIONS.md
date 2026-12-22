@@ -22,6 +22,9 @@ December 22, 2026. Everything else on the punch list is done. Nothing here was c
 
 ## Evidence
 
+- [ ] **When does the second nurse check mixed insulins? (Table 13.7, step 14.)** The check comes after mixing, when the syringe shows only the total. A new paragraph under the table says so, and sends the reader to agency policy. No guideline that sets the time was found: ISMP Canada (2005) says only how to do a double check, and one hospital policy (Connecticut Valley Hospital, 2018) has the second nurse there from the start, to watch the type and the units drawn. Do you want a step of its own after step 9, "Have a second nurse check the 6 units of regular insulin before you add the NPH"?
+- [ ] **14.4 step 17 (starred), press on the vein and release the tourniquet:** rests on the Merck Manual alone since December 22, when each split step kept only the sources that support it.
+
 Every step now has a type of evidence, and `EVIDENCE_LISTS.md` lists the steps that rest on each weaker type.
 
 - [ ] **Three types that you did not approve yet (2.4).** Your six types did not fit textbooks, patient handouts, or the policies of Ontario agencies. I added "Textbook", "Patient handout" and "Agency policy". "Monograph" also covers the maker's instructions for a device. Keep them?
@@ -49,8 +52,8 @@ Every step now has a type of evidence, and `EVIDENCE_LISTS.md` lists the steps t
 | 3.19 | Shows a scoot transfer, which no step teaches |
 | 3.26 | Bare feet, on purpose: the caption asks what is wrong |
 | 5.17 | The arm has no support, and the caption does not say so |
-| 6.22 | The caption on nerve areas against "outer side" in Table 6.20 |
-| 6.28 | The foot is dusky; the text says pale |
+| 6.23 | The caption on nerve areas against "outer side" in Table 6.20 |
+| 6.29 | The foot is dusky; the text says pale |
 | 8.12 | A drainage (sump) tube, in the steps for feeding |
 | 11.1 | Lancets, where the text talks about the meter |
 | 11.5 | Bare hands with a urine strip |

@@ -66,6 +66,21 @@ PREOP = skill_open('''<p>The preoperative checklist has one purpose: to find the
 <li><strong>Tissue that will be removed.</strong> Some clients need a part of the body, a placenta or cut hair to come home, or to be buried. Ask early: \"Is there anything that you would like us to return to you?\" Write the answer down, and tell the surgeon and the operating room <strong>before</strong> surgery. Afterward it may be too late. The laboratory may need the tissue first, and there are rules for infection risk and safe handling (College of Physicians and Surgeons of British Columbia, 2026; Vancouver Coastal Health, 2017).</li>
 <li><strong>Language.</strong> Use a trained medical interpreter, in person, by phone or by video, for consent and for the safety checks. A relative should not interpret. Chart the interpreter's name or number (University Health Network, 2026).</li></ul>
 <p>Offer an Elder or an Indigenous patient navigator, if your hospital has one. Ask each client. Never guess what someone believes.</p>''') + '''
+<h2 id="{ID}-needle">Helping with a needle procedure at the bedside</h2>
+<p>A physician or nurse practitioner may drain or sample fluid in the client's own room. The dangers are like those of a small operation: the wrong client, the wrong side, bleeding and infection. The nurse prepares the client, holds the position, watches the client and labels the samples.</p>
+<p><strong>For all three procedures below:</strong></p>
+<ol>
+<li><strong>Before:</strong> check that consent was given, and check allergies, blood thinners and recent clotting results. Report anything that is not right before the needle goes in. Take a full set of vital signs. Offer the toilet.</li>
+<li><strong>Pause together.</strong> Say the client's name, the procedure and the side out loud, as in the time out in Table 17.7.</li>
+<li><strong>During:</strong> stay with the client, and help them to keep still. Watch the face, breathing, pulse and SpO₂. Speak up at once if something changes.</li>
+<li><strong>Label the samples at the bedside,</strong> and send them right away. Number the tubes in the order that they were filled.</li>
+<li><strong>After:</strong> cover the site. Check vital signs, pain and the dressing as ordered. Chart the time, who did it, the amount and look of the fluid, the samples sent, and how the client did.</li>
+</ol>
+<ul>
+<li><strong>Lumbar puncture</strong> (fluid from around the spinal cord). The client lies on one side with the knees up and the chin down, or sits and leans forward (Canadian Cancer Society, 2026a). Some clinics still ask the client to lie flat afterward, to prevent a headache. A Cochrane review found that bed rest does not prevent it, and probably makes it a little more common (Arevalo-Rodriguez et al., 2016). Follow the order, and share this if you are asked. <strong>Call at once</strong> for new weakness or numbness in the legs, trouble passing urine, back pain that gets worse, a severe headache, fever, or drowsiness.</li>
+<li><strong>Thoracentesis</strong> (fluid from around the lung). The client sits on the edge of the bed and leans on a table (Canadian Cancer Society, 2024). Stand in front, so that they cannot fall forward. Ask them to tell you before they cough or move. A chest X-ray usually follows. <strong>Call at once</strong> for new shortness of breath, a falling SpO₂, chest pain, a cough that does not stop, or coughing up blood. The lung may have collapsed, or it may be filling with fluid.</li>
+<li><strong>Paracentesis</strong> (fluid from the abdomen). The client empties the bladder first, and then lies back with the head a little raised (Canadian Cancer Society, 2026b). Blood pressure can fall when a lot of fluid is drained, so albumin may be ordered. One Toronto hospital network has the nurse call if the blood pressure and heart rate change by 20% from the start and the SpO₂ is below 92% (University Health Network, 2016). Do not wait for both if the client looks unwell. <strong>Call at once</strong> for dizziness, a fast pulse, a hard or very painful abdomen, or bleeding. A small leak from the site is common. Help the client the first time they stand.</li>
+</ul>
 <h2 id="{ID}-report">What to report</h2>
 <ul><li><strong>Before the client leaves the unit:</strong> consent missing or in doubt; wrong or missing site mark; a short fast or vomiting; a blood thinner, SGLT2 inhibitor or GLP-1 drug that the team may not know about; a new allergy; glucose out of range; fever, cough, chest pain or a skin infection near the site; abnormal laboratory results.</li>
 <li><strong>If the client says no, or wants to wait:</strong> stop, and tell the surgeon. Do not persuade.</li></ul>
@@ -83,7 +98,7 @@ POSTOP = skill_open('''<p>The first hours after surgery are a time of fast chang
  ["Oxygen with tubing, and working suction with a tip", "Vital signs equipment and pulse oximeter", "Watch with a second hand", "Your agency's sedation scale and pain scale", "Gloves, marker and extra dressings", "IV pole and pump", "Basin or bag for vomiting", "Warm blankets", "Bladder scanner on the unit", "Orders, chart and monitoring record"]) + '''
 <h2 id="{ID}-evidence">How often? What we know, and what we do not</h2>
 <p>Every hospital has a schedule, and most are based on tradition. In 47 hospital procedures in one survey, the most common pattern was every hour for 4 hours and then every 4 hours, and only about a quarter used it (Zeitz &amp; McCutcheon, 2002). A small trial compared two schedules in healthy clients and found no difference in what was detected (Fernandez &amp; Griffiths, 2005). A Canadian review found no national guideline on how often to check (Clark &amp; Bailey, 2023).</p>
-<p>So follow your policy, and <strong>use your judgment to do more</strong>. A schedule is the least that a client gets. Use your agency's early warning score if there is one (Section 5.11). <a href="#fig-bays">{{ref:bays}}</a> shows a small recovery room with the nursing desk close by.</p>
+<p>So follow your policy, and <strong>use your judgment to do more</strong>. A schedule is the least that a client gets. Use your agency's early warning score if there is one (Section 5.11). In a recovery room, the nurse can see every face from the desk (<a href="#fig-bays">{{ref:bays}}</a>). On a surgical unit you lose that view, so your checks have to replace it.</p>
 {{tab:schedule}}
 {{fig:pacu}}
 {{fig:bays}}
@@ -120,7 +135,17 @@ POSTOP = skill_open('''<p>The first hours after surgery are a time of fast chang
  ("<strong>Clot in a leg or lung</strong>", "New swelling or pain in one leg. Sudden shortness of breath, chest pain, fast pulse, low oxygen", "Stay. Sit the client up, oxygen as ordered, call now. No compression device on that leg"),
  ("<strong>Delirium</strong>", "New confusion that comes and goes, or unusual sleepiness, hours to days after surgery", "Look for a cause: low oxygen, pain, full bladder, infection, drugs. Screen (Section 6.9). Report the same day, or now if sudden"),
  ("<strong>Slow bowel (ileus)</strong>", "Bloated and tight belly, nausea, vomiting, no gas", "Hold food if vomiting. Report. Help the client to walk"),
-], "Sources: Aldecoa et al. (2024); Bowen et al. (2024a); Hopkins et al. (2021); Lee et al. (2015); Yentis et al. (2020). First actions are standard nursing practice.") + box("judge", "A fever after surgery: which day is it?", '''<ul>
+], "Sources: Aldecoa et al. (2024); Bowen et al. (2024a); Hopkins et al. (2021); Lee et al. (2015); Yentis et al. (2020). First actions are standard nursing practice.") + '''
+<h3>Nausea and vomiting after surgery</h3>
+<p>About 30% of clients have nausea or vomiting after a planned operation, and up to 80% of those at the highest risk. It is more than unpleasant. Vomiting can dry the client out, open a wound, or send stomach contents into the lungs (Elvir-Lazo et al., 2020).</p>
+<ul>
+<li><strong>Know who is at risk.</strong> Four things raise the risk in an adult: being female, not smoking, nausea after an earlier operation or motion sickness, and opioids after surgery. With none of them the risk is about 10%. With all four it is about 80% (Elvir-Lazo et al., 2020). Ask before surgery, and tell the anesthesia team.</li>
+<li><strong>Protect the airway first.</strong> Turn a sleepy client onto their side, and have suction ready. Sit an awake client up, if the orders allow it.</li>
+<li><strong>Give the ordered drug early</strong>, and go back to see if it worked. Some of these drugs, such as dimenhydrinate, also cause sleepiness (Elvir-Lazo et al., 2020), so check sedation as you do with an opioid.</li>
+<li><strong>Still sick? Call.</strong> In the first 6 hours, a drug from a different class is advised, and not more of the one given to prevent it (Elvir-Lazo et al., 2020). Say which drugs the client has had, and when.</li>
+<li><strong>Look for a cause.</strong> Check pain, blood pressure, the last opioid and the abdomen. Vomiting with a swollen belly and no gas may be a bowel that has stopped or is blocked. Do not put it down to the anesthetic.</li>
+</ul>
+''' + box("judge", "A fever after surgery: which day is it?", '''<ul>
 <li><strong>First 48 hours:</strong> a mild fever is common, and usually comes from the body's reaction to the surgery. Infection is less likely (Pile, 2006). You may hear that early fever comes from closed air sacs in the lungs (atelectasis). The evidence does not support this.</li>
 <li><strong>After 48 hours:</strong> infection becomes more likely. Think of urine, lungs, incision and IV site, and also clots and drugs.</li>
 <li><strong>At any time, call now</strong> if the client looks ill: shaking chills, fast pulse, low blood pressure, confusion, or severe pain at the incision. A very high fever during or just after anesthesia can be malignant hyperthermia.</li></ul>

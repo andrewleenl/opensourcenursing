@@ -27,7 +27,7 @@ INTRO = '''
  ("<em>Health Care Consent Act, 1996</em>, s. 26", "No emergency treatment if you have good reason to believe that the person refused it earlier, when capable and aged 16 or older.", "A known wish counts, even in an emergency."),
  ("<em>Good Samaritan Act, 2001</em>", "Protects health professionals who give free emergency first aid outside a hospital or a place that is equipped for it.", "It is for the sidewalk, not for your shift."),
  ("<em>Good Samaritan Drug Overdose Act</em> (Canada)", "People at an overdose who call for help cannot be charged with simple drug possession.", "Tell people this. It saves lives. See Section 19.6."),
-], "Sources: O. Reg. 107/96; CNO ({{y:scope}}); Health Canada (2026); and the Acts named in the table.") + f'''<p>{INITIATE} The emergency exception applies in every setting.</p>
+], "Sources: O. Reg. 107/96; CNO ({y:scope}); Health Canada (2026); and the Acts named in the table.") + f'''<p>{INITIATE} The emergency exception applies in every setting.</p>
 <p><strong>RN and RPN.</strong> Both recognize the emergency, call, and start. CNO lists "recognizes and responds immediately" to a client in trouble among the entry competencies for RPNs (CNO, {{y:rpn}}). A client whose condition is unstable needs an RN working with the RPN, and often a transfer of care. Nobody waits for the RN before calling the team or starting CPR.</p>
 <h2 id="code-status">Code status: know it before you need it</h2>
 <p>Everyone gets CPR unless there is a reason not to start: serious danger to the rescuer, clear signs of irreversible death, or a valid direction that refuses it (HSFC, 2025a). So learn each client's code status at the start of the shift, and say it at every handover.</p>

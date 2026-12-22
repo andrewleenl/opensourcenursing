@@ -8,6 +8,7 @@ SUMMARY = '''<h2 id="takeaways">Key takeaways</h2>
 <li><strong>For a powder, trust the label.</strong> Use the diluent, the volume and the concentration that it gives for your route.</li>
 <li><strong>Insulin is measured in units.</strong> Use only an insulin syringe or a pen. Mix clear before cloudy. Never mix long-acting insulin. If a mixed dose is wrong, throw it out.</li>
 <li><strong>Pens:</strong> one pen for one client. Use a new needle, prime until insulin flows, and count to 10. Never draw from a pen with a syringe.</li>
+<li><strong>Insulin pump:</strong> never stop it or take it off until there is an order for other insulin. The client needs that insulin within 2 hours.</li>
 <li><strong>Read a TST in millimetres</strong> of firm swelling, across the forearm, at 48 to 72 hours.</li>
 <li><strong>Before a blood thinner, look for bleeding and check the platelets and kidneys.</strong> Leave the air bubble in a 30 or 40 mg enoxaparin syringe.</li>
 <li><strong>Choose the ventrogluteal site</strong> for most adult IM drugs, and the deltoid or thigh for vaccines. Find every site by its landmarks. Avoid the dorsogluteal site. Do not aspirate at these sites unless the monograph asks you to.</li>
@@ -170,9 +171,27 @@ Q = [
         "Give nothing more, because the window is often wrong"],
   ans=["b"],
   rat="<strong>B is correct.</strong> The window shows what was not given. The client got 7 units and still needs 3. The cartridge may be empty or the needle blocked, so change it, prime, and give the rest (Berard et al., 2020). Follow agency policy on charting and a second check. <strong>A:</strong> the chart would be false, and the glucose would rise for no clear reason. <strong>C:</strong> the total would be 17 units, which can cause severe low blood glucose. <strong>D:</strong> the window is how the pen tells you that the dose is complete."),
+ dict(id="n8", tag="Core", level="Applying", skill=["13.5"],
+  stem="A client with type 1 diabetes runs an insulin pump in hospital. The CT department asks the nurse to send the client with the pump off. There is no order for other insulin. What should the nurse do?",
+  opts=["Disconnect the pump, and reconnect it when the client is back",
+        "Ask the client to give a large bolus dose, and then remove the pump",
+        "Call the prescriber for an insulin plan before the pump comes off",
+        "Send the client with the pump on, and let the CT staff decide"],
+  ans=["c"],
+  rat="<strong>C is correct.</strong> A pump holds only rapid-acting insulin. When it stops, the client soon has none, and ketoacidosis can begin within 2 to 4 hours. Other insulin is needed within 2 hours (AHS, 2021), so the plan comes before the pump is removed. <strong>A</strong> is incorrect: a scan can be delayed, and nobody has planned for that. <strong>B</strong> is incorrect: an extra dose without an order can cause low glucose. <strong>D</strong> is incorrect: some scans can damage a pump, and it passes the problem to people who do not know the client."),
+ dict(id="w1", tag="Core", level="Applying", multi=True, skill=["13.8"],
+  stem="A client comes to a clinic for a monthly injection of a long-acting antipsychotic. Which actions are part of safe care? Select all that apply.",
+  opts=["Check the date of the last injection against the product's dosing window",
+        "Split the dose between the two arms, so that it hurts less",
+        "Use the needle that comes in the kit for this site and this client's weight",
+        "Ask about stiffness, restlessness and dizziness since the last dose",
+        "Give it without asking for consent, since the client agreed last month",
+        "Book the next injection before the client leaves"],
+  ans=["a","c","d","f"],
+  rat="<strong>A, C, D and F are correct.</strong> The date shows if the dose is early, on time or late. The kit's needles match the product (Janssen Inc., 2023). Side effects are a common reason to stop treatment, so ask each time. A booked date makes a missed dose less likely. <strong>B</strong> is incorrect: the dose goes in as one injection, unless the monograph allows it to be split. <strong>E</strong> is incorrect: consent is needed every time, and a client may change their mind."),
 ]
 
-PRACTICE_QIDS = ["n1", "n2", "q6", "q10", "n7", "q9", "q8", "q7", "n4", "n3", "n6", "n5"]
+PRACTICE_QIDS = ["n1", "n2", "q6", "q10", "n7", "q9", "q8", "q7", "n4", "n3", "n6", "n5", "n8", "w1"]
 
 TERMS = [
  ("ampule", "A sealed glass container with a narrow neck that is snapped open. It is used once, then discarded."),
@@ -191,7 +210,9 @@ TERMS = [
  ("intradermal injection", "An injection into the dermis, just under the surface, at 5° to 15° with the bevel up."),
  ("intramuscular injection", "An injection into a muscle, at 90°."),
  ("lipohypertrophy", "A firm, rubbery lump of fat where insulin has been injected many times. It absorbs insulin in an uneven way."),
+ ("long-acting antipsychotic", "An antipsychotic given by IM injection every few weeks or months, in place of a daily pill."),
  ("multi-dose vial", "A vial that holds more than one dose. It is dated when opened, and discarded after 28 days or on the manufacturer's date, whichever is first."),
+ ("neuroleptic malignant syndrome", "A rare and dangerous reaction to an antipsychotic: fever, stiff muscles, confusion, sweating, and an unstable pulse and blood pressure."),
  ("priming", "Pushing a small amount of insulin, often 2 units, through a pen needle. This clears the air and shows that the pen works. Also called an air shot."),
  ("reconstitution", "Dissolving a powdered medication by adding a diluent."),
  ("safety-engineered needle", "A needle with a built-in device that covers or retracts it after use. It is required in Ontario workplaces."),
@@ -206,6 +227,11 @@ TERMS = [
 ]
 
 REFS = [
+ 'Alberta Health Services. (2017). <em>Insulin pump therapy in hospital: Required package</em> (Forms 20102, 20114 and 20369). <a href="https://www.albertahealthservices.ca/assets/about/scn/ahs-scn-don-ipumpit-required-package.pdf">https://www.albertahealthservices.ca/assets/about/scn/ahs-scn-don-ipumpit-required-package.pdf</a>',
+ 'Alberta Health Services. (2021). <em>Guidelines for the safe management of insulin pump therapy in hospital</em>. <a href="https://cumming.ucalgary.ca/sites/default/files/teams/90/clp-ahs-scn-don-guidelines-for-safe-management-of-ipt-in-hospital.pdf">https://cumming.ucalgary.ca/sites/default/files/teams/90/clp-ahs-scn-don-guidelines-for-safe-management-of-ipt-in-hospital.pdf</a>',
+ 'CIUSSS de la Capitale-Nationale. (2025). <em>Administration des antipsychotiques intramusculaires longue action</em> [Administration of long-acting intramuscular antipsychotics]. <a href="https://www.ciusss-capitalenationale.gouv.qc.ca/sites/d8/files/docs/ProfSante/Pharmacie/Tableau-sites-injection-antipsychotiques.pdf">https://www.ciusss-capitalenationale.gouv.qc.ca/sites/d8/files/docs/ProfSante/Pharmacie/Tableau-sites-injection-antipsychotiques.pdf</a>',
+ 'Janssen Inc. (2023). <em>INVEGA SUSTENNA (paliperidone palmitate)</em> [Product monograph]. <a href="https://www.janssen.com/canada/sites/www_janssen_com_canada/files/prod_files/live/invega_sustenna_cpm.pdf">https://www.janssen.com/canada/sites/www_janssen_com_canada/files/prod_files/live/invega_sustenna_cpm.pdf</a>',
+ 'Malcolm, J., Halperin, I., Miller, D. B., Moore, S., Nerenberg, K. A., Woo, V., &amp; Yu, C. H. (2018). In-hospital management of diabetes. <em>Canadian Journal of Diabetes, 42</em>(Suppl. 1), S115–S123. <a href="https://doi.org/10.1016/j.jcjd.2017.10.014">https://doi.org/10.1016/j.jcjd.2017.10.014</a>',
  'Bari, B., Corbeil, M.-A., Farooqui, H., Menzies, S., Pflug, B., Smith, B. K., Vasquez, A., &amp; Berard, L. (2020). Insulin injection practices in a population of Canadians with diabetes: An observational study. <em>Diabetes Therapy, 11</em>(11), 2595–2609. <a href="https://doi.org/10.1007/s13300-020-00913-y">https://doi.org/10.1007/s13300-020-00913-y</a>',
  'Ayinde, O., Hayward, R. S., &amp; Ross, J. D. C. (2021). The effect of intramuscular injection technique on injection associated pain; a systematic review and meta-analysis. <em>PLOS ONE, 16</em>(5), Article e0250883. <a href="https://doi.org/10.1371/journal.pone.0250883">https://doi.org/10.1371/journal.pone.0250883</a>',
  'Berard, L., Goulet-Delorme, C., Hagerty, D., MacNeill, G., &amp; Roscoe, R. (2020). <em>FIT Forum for Injection Technique Canada: Recommendations for best practice in injection technique</em> (4th ed.). FIT Canada. <a href="https://www.bcpharmacy.ca/system/files/assets/content/fit_recommendations_2020.pdf">https://www.bcpharmacy.ca/system/files/assets/content/fit_recommendations_2020.pdf</a>',
@@ -214,10 +240,12 @@ REFS = [
  'Cuker, A., Arepally, G. M., Chong, B. H., Cines, D. B., Greinacher, A., Gruel, Y., Linkins, L. A., Rodner, S. B., Selleng, S., Warkentin, T. E., Wex, A., Mustafa, R. A., Morgan, R. L., &amp; Santesso, N. (2018). American Society of Hematology 2018 guidelines for management of venous thromboembolism: Heparin-induced thrombocytopenia. <em>Blood Advances, 2</em>(22), 3360–3392. <a href="https://doi.org/10.1182/bloodadvances.2018024489">https://doi.org/10.1182/bloodadvances.2018024489</a>',
  'Eli Lilly Canada. (2021). <em>HUMULIN (insulin, human biosynthetic)</em> [Product monograph]. <a href="https://pdf.hres.ca/dpd_pm/00060544.PDF">https://pdf.hres.ca/dpd_pm/00060544.PDF</a>',
  'Erkoc Hut, A., &amp; Yazici, Z. A. (2021). Glass particle contamination threat in nursing practice: A pilot study. <em>Journal of Advanced Nursing, 77</em>(7), 3189–3191. <a href="https://doi.org/10.1111/jan.14847">https://doi.org/10.1111/jan.14847</a>',
+ 'Fresenius Kabi Canada. (2021). <em>Heparin sodium injection, USP</em> [Prescribing information]. <a href="https://pdf.hres.ca/dpd_pm/00060646.PDF">https://pdf.hres.ca/dpd_pm/00060646.PDF</a>',
  'Fresenius Kabi Canada. (2022). <em>Ceftriaxone for injection USP</em> [Product monograph]. <a href="https://pdf.hres.ca/dpd_pm/00064292.PDF">https://pdf.hres.ca/dpd_pm/00064292.PDF</a>',
  'Gulnar, E., Ordu, Y., Biyik Bayram, S., &amp; Çalışkan, N. (2023). Gluteal muscle and subcutaneous tissue thicknesses in adults: A systematic review and meta-analysis. <em>Journal of Research in Nursing, 28</em>(3), 181–196. <a href="https://doi.org/10.1177/17449871231155769">https://doi.org/10.1177/17449871231155769</a>',
  'HealthLink BC. (2023). <em>How to prepare a mixed dose of insulin</em>. <a href="https://www.healthlinkbc.ca/healthwise/how-prepare-mixed-dose-insulin">https://www.healthlinkbc.ca/healthwise/how-prepare-mixed-dose-insulin</a>',
  'Holliday, R. M., Gupta, V., &amp; Vibhute, P. G. (2019). Body mass index: A reliable predictor of subcutaneous fat thickness and needle length for ventral gluteal intramuscular injections. <em>American Journal of Therapeutics, 26</em>(1), e72–e78. <a href="https://doi.org/10.1097/MJT.0000000000000474">https://doi.org/10.1097/MJT.0000000000000474</a>',
+ 'Institute for Safe Medication Practices Canada. (2004). A need to “flush” out high concentration heparin products. <em>ISMP Canada Safety Bulletin, 4</em>(10). <a href="https://www.ismp-canada.org/download/safetyBulletins/ISMPCSB2004-10.pdf">https://www.ismp-canada.org/download/safetyBulletins/ISMPCSB2004-10.pdf</a>',
  'Institute for Safe Medication Practices Canada. (2005). Lowering the risk of medication errors: Independent double checks. <em>ISMP Canada Safety Bulletin, 5</em>(1). <a href="https://ismpcanada.ca/wp-content/uploads/ISMPCSB2005-01.pdf">https://ismpcanada.ca/wp-content/uploads/ISMPCSB2005-01.pdf</a>',
  'Institute for Safe Medication Practices Canada. (2023, December 19). Pre-pouring medications: A risky approach. <em>ISMP Canada Safety Bulletin, 23</em>(12). <a href="https://ismpcanada.ca/wp-content/uploads/ISMPCSB2023-i12-Pre-Pouring.pdf">https://ismpcanada.ca/wp-content/uploads/ISMPCSB2023-i12-Pre-Pouring.pdf</a>',
  'Kasprzak, C. (2016). Insulin medication incidents in the community: A multi-incident analysis by ISMP Canada. <em>Pharmacy Connection</em>. <a href="https://www.ismp-canada.org/download/PharmacyConnection/PC2016-InsulinMedicationIncidentsintheCommunity.pdf">https://www.ismp-canada.org/download/PharmacyConnection/PC2016-InsulinMedicationIncidentsintheCommunity.pdf</a>',
@@ -225,11 +253,13 @@ REFS = [
  'Lega, I. C., Yale, J.-F., Chadha, A., Paty, B., Roscoe, R., Snider, M., Steier, J., Bajaj, H. S., Barnes, T., Gilbert, J., Honshorst, K., Kim, J., Lewis, J., MacDonald, B., MacKay, D., Mansell, K., Senior, P., Rabi, D., &amp; Sherifali, D. (2023). Hypoglycemia in adults. <em>Canadian Journal of Diabetes, 47</em>(7), 548–559. <a href="https://doi.org/10.1016/j.jcjd.2023.08.003">https://doi.org/10.1016/j.jcjd.2023.08.003</a>',
  'Manitoba Health, Seniors and Long-Term Care. (2026). <em>Public health nurse administration of intramuscular immunoglobulin (Ig): Provincial population &amp; public health guideline</em>. <a href="https://www.manitoba.ca/health/publichealth/docs/staff-docs/pph-guideline-ig-administration.pdf">https://www.manitoba.ca/health/publichealth/docs/staff-docs/pph-guideline-ig-administration.pdf</a>',
  'Mohammady, M., Radmehr, M., &amp; Janani, L. (2021). Slow versus fast subcutaneous heparin injections for prevention of bruising and site pain intensity. <em>Cochrane Database of Systematic Reviews, 2021</em>(6), Article CD008077. <a href="https://doi.org/10.1002/14651858.CD008077.pub6">https://doi.org/10.1002/14651858.CD008077.pub6</a>',
+ 'MyHealth.Alberta.ca. (2025). <em>Learning about long-acting injectable antipsychotic medicines</em>. <a href="https://myhealth.alberta.ca/Health/aftercareinformation/pages/conditions.aspx?hwid=acm0421">https://myhealth.alberta.ca/Health/aftercareinformation/pages/conditions.aspx?hwid=acm0421</a>',
  'National Association of Pharmacy Regulatory Authorities. (2016). <em>Model standards for pharmacy compounding of non-hazardous sterile preparations</em>. <a href="https://www.napra.ca/wp-content/uploads/2024/03/NAPRA-Mdl-Stnds-Pharmacy-Compounding-Non-Hazardous-Sterile-Preparations-EN-Nov-2015-Revised-Nov-2016.pdf">https://www.napra.ca/wp-content/uploads/2024/03/NAPRA-Mdl-Stnds-Pharmacy-Compounding-Non-Hazardous-Sterile-Preparations-EN-Nov-2015-Revised-Nov-2016.pdf</a>',
  'Nova Scotia Health Pharmacy &amp; IWK Drug Information Service. (2024). <em>Insulin products available in Canada</em>. <a href="https://www.endo-metab.ca/wp-content/uploads/2025/06/Insulin-Chart.pdf">https://www.endo-metab.ca/wp-content/uploads/2025/06/Insulin-Chart.pdf</a>',
  'Novartis Pharmaceuticals Canada. (2026). <em>Sandostatin and Sandostatin LAR (octreotide)</em> [Product monograph]. <a href="https://pdf.hres.ca/dpd_pm/00083516.PDF">https://pdf.hres.ca/dpd_pm/00083516.PDF</a>',
  'Novo Nordisk Canada. (2024). <em>Novolin ge (insulin, human biosynthetic)</em> [Product monograph]. <a href="https://pdf.hres.ca/dpd_pm/00077108.PDF">https://pdf.hres.ca/dpd_pm/00077108.PDF</a>',
  'Pandian, J. D., Bose, S., Daniel, V., Singh, Y., &amp; Abraham, A. P. (2006). Nerve injuries following intramuscular injections: A clinical and neurophysiological study from Northwest India. <em>Journal of the Peripheral Nervous System, 11</em>(2), 165–171. <a href="https://doi.org/10.1111/j.1085-9489.2006.00082.x">https://doi.org/10.1111/j.1085-9489.2006.00082.x</a>',
+ 'Pfizer Canada. (2015). <em>Heparin sodium injection USP</em> [Product monograph]. <a href="https://pdf.hres.ca/dpd_pm/00031244.PDF">https://pdf.hres.ca/dpd_pm/00031244.PDF</a>',
  'Preston, S. T., &amp; Hegadoren, K. (2004). Glass contamination in parenterally administered medication. <em>Journal of Advanced Nursing, 48</em>(3), 266–270. <a href="https://doi.org/10.1111/j.1365-2648.2004.03195.x">https://doi.org/10.1111/j.1365-2648.2004.03195.x</a>',
  'Provincial Infectious Diseases Advisory Committee. (2026). <em>Infection prevention and control for clinical office practice</em> (2nd rev.; content current to June 2013). Public Health Ontario. <a href="https://www.publichealthontario.ca/-/media/documents/B/2013/bp-clinical-office-practice.pdf">https://www.publichealthontario.ca/-/media/documents/B/2013/bp-clinical-office-practice.pdf</a>',
  'Public Health Agency of Canada. (2026a). Immunization of persons with chronic diseases. In <em>Canadian immunization guide</em>. <a href="https://www.canada.ca/en/public-health/services/publications/healthy-living/canadian-immunization-guide-part-3-vaccination-specific-populations/page-7-immunization-persons-with-chronic-diseases.html">https://www.canada.ca/en/public-health/services/publications/healthy-living/canadian-immunization-guide-part-3-vaccination-specific-populations/page-7-immunization-persons-with-chronic-diseases.html</a>',

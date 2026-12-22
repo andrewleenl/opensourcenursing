@@ -20,7 +20,7 @@ def main():
            "client-specific orders in place of directives, with the delegating nurse on site for the whole procedure. The new *Scope of Practice* also replaces *Decisions About Procedures and Authority* "
            "and two guidelines (*Authorizing Mechanisms*; *RN and RPN Practice: The Client, the Nurse and the Environment*).", "",
            "## Edit once, for the whole book", "",
-           "- `common.py`, `INITIATE`: the paragraph about initiating controlled acts outside hospitals. It appears in most chapters.",
+           "- `common.py`, `INITIATE`: the paragraph about initiating controlled acts outside hospitals. It appears in most chapters. `INITIATE_SHORT`, just below it, is the short form for later sections of the same chapter.",
            "- `common.py`, `CNO` and `REFLIB`: the years, titles and links.", "- `ch01_c.py`: Section 1.4 (tables 1.8 to 1.10, the delegation box and the box about this change).", "", "## Every sentence to check", ""]
     for key, name in NAMES.items():
         rows = []

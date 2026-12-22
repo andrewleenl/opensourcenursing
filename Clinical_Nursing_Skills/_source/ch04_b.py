@@ -24,7 +24,7 @@ BATH = skill_open(
  (False, "Check the care plan for activity limits, precautions, allergies to products, and lines or tubes. Offer pain medication first if moving hurts, and wait until it works.", "Turning a client the wrong way can cause harm. Care given without pain control is remembered.", "Standard nursing practice"),
  (False, "Ask about preferences: time, products, privacy, who helps, and what the client will do alone. Offer the toilet. Close windows and doors, and warm the room.", "The client keeps control, and does not have to stop partway through.", "Schachter et al. (2009); " + HCA),
  (True, "Fill the basin (<a href=\"#fig-wash_basin\">{{ref:wash_basin}}</a>). Check the water with a thermometer: 38 to 43 °C for anyone 13 or older, and 36.7 to 38 °C for a younger child, unless your agency sets a lower limit.", "Hot water burns, and clients with poor sensation may not feel it.", "O. Reg. 246/22, s. 96 (upper limit for hot water in long-term care homes); AHS (2025a)"),
- (False, "Let the client feel it. Keep the basin off the client's bed while you step away.", "The client can tell you if it is too hot. A basin on the bed can spill.", "O. Reg. 246/22, s. 96 (upper limit for hot water in long-term care homes); AHS (2025a)"),
+ (False, "Let the client feel it. Keep the basin off the client's bed while you step away.", "The client can tell you if it is too hot. A basin on the bed can spill.", "AHS (2025a)"),
  (False, "Cover the client with a bath blanket, then remove the gown and top linen from underneath. If there is an intravenous line, take the gown off the free arm first. Do not disconnect the line to change a gown.", "Keeps the client warm and covered. An open line can let in air or microorganisms.", "Standard nursing practice"),
  (True, "Put on gloves for contact with body fluids, broken skin, mucous membranes or soiled linen. Gloves are not needed to wash healthy, intact skin. Change them, and clean your hands, when you move from a dirty area to a clean one.", "Gloves protect against body fluids. Worn for everything, they carry microorganisms from place to place.", "Provincial Infectious Diseases Advisory Committee [PIDAC] (2025b)"),
  (False, "Wash the eyes with water only, from the inner corner outward (Section 4.8). Then wash the face, ears and neck. Ask about soap on the face.", "Protects the eyes, and avoids drying the face.", HCA),
@@ -38,6 +38,18 @@ BATH = skill_open(
  (False, "Help the client to dress, starting with the weaker arm. Change damp linen, and smooth out wrinkles.", "Dressing the weaker side first needs less movement of that arm.", "Standard nursing practice"),
  (False, "Clean and disinfect the basin, dry it, and store it by your agency's method. Use it only for bathing, and for one client only. Complete the after-care routine (Section 1.1).", "Bath basins often carry microorganisms, including resistant ones.", "Johnson et al. (2009); Marchaim et al. (2012)"),
 ]) + '''
+<h2 id="{ID}-shower">Helping a client in the tub or shower</h2>
+<p>Many clients would rather have a shower than a bed bath, and getting there is good exercise. The two dangers are burns and falls. The British safety regulator says that many scalds in health and social care have been fatal, and that they happened mainly in a bath or shower (Health and Safety Executive, n.d.).</p>
+<ol>
+<li><strong>Decide whether it is safe today.</strong> A client who is weak or frail never stands in a shower alone. Use a shower chair, or give a bed bath. Check whether a dressing, a cast or an intravenous site has to stay dry.</li>
+<li><strong>Get the room ready first.</strong> Warm it. Take away loose rugs. Put in the shower chair or a rubber mat. Check that the grab bars are firm, and that you know how to call for help from that room.</li>
+<li><strong>Run the water, and measure it before the client is in it</strong> (Table 4.2). Fill a tub before the client gets in. Then let the client feel the water. When two staff help, one of them runs the water, checks it, charts the temperature and does the washing (AHS, 2025a). That way, nobody assumes that the other person checked.</li>
+<li><strong>Help the client to undress just before they get in</strong>, so that they do not get cold.</li>
+<li><strong>Stay.</strong> If the client stands to shower, or is weak, stay in the room, and draw the curtain for privacy. A client who is independent may want to be alone. Show them the grab bars and the call bell, and check on them at least every 5 minutes.</li>
+<li><strong>Watch for faintness.</strong> Warm water can make a person feel faint, sick or tired. Keep a bath to 20 minutes or less. Stop at the first sign of weakness.</li>
+<li><strong>Turn the water off, and drain the tub, before the client gets out.</strong> Dry the client well, and look at the skin as you would in a bed bath.</li>
+</ol>
+<p>Source, unless another is named: Christianson and Morris (2024). A client who has seizures should have a shower and not a bath (Chapter 18).</p>
 <h2 id="{ID}-basin">Basin, disposable cloths or chlorhexidine?</h2>
 <ul>
 <li><strong>Basins can hold microorganisms.</strong> In one study of 92 basins from 3 hospitals, 98% grew bacteria (Johnson et al., 2009). In a larger study of 1,103 basins from 88 hospitals in the United States and Canada, 62% were contaminated with common hospital organisms (Marchaim et al., 2012). These studies show contamination, not infection, but they are a good reason to clean, dry and not share a basin.</li>
@@ -54,7 +66,7 @@ BATH = skill_open(
 </ul>''') + '''
 {{fig:infant_bath}}
 <h2 id="{ID}-report">What to report</h2>
-<p>Report new redness or darkening that does not fade, broken skin, a rash in a fold, bruises without a clear cause, swelling, a hot or painful calf, shortness of breath when lying flat, or new confusion. Unexplained injuries may be a sign of abuse: tell the nurse in charge the same day.</p>
+<p>Report new redness or darkening that does not fade, broken skin, a rash in a fold, bruises without a clear cause, swelling, a hot or painful calf, shortness of breath when lying flat, or new confusion. Unexplained injuries may be a sign of abuse: tell the nurse in charge the same day. Section 18.6 covers how to ask, and what you must report.</p>
 ''' + sbar("\"This is Devon, RPN on 3 East, about Iris Cardinal, date of birth June 3, 1948. I have just finished her bath and found a new dark area on her sacrum.\"",
  "\"She had a stroke 4 days ago and cannot turn by herself. Her skin was intact in yesterday's charting.\"",
  "\"The area is 4 by 3 cm, purple, warmer and firmer than the skin around it, and painful when touched. The skin is not broken. I think this may be a deep tissue pressure injury.\"",
@@ -74,7 +86,7 @@ PERI = skill_open(
  (False, "Place the waterproof pad. Drape the client with the bath blanket so that only the perineal area shows. Help them to lie on their back with knees bent, or on their side if that is easier.", "Keeps the bed dry and the client covered. Hip pain or contractures may make the back position impossible.", HCA),
  (False, "Clean your hands and put on clean gloves. If there is stool, wipe most of it away first with a disposable cloth, wiping toward the back. Then change gloves and clean your hands.", "Gloves are needed for contact with mucous membranes, urine and stool. Removing stool first keeps it away from the urethra.", "PIDAC (2025b)"),
  (True, "<strong>Client with a vulva:</strong> gently separate the labia. Wash from front to back, from the urethra toward the anus (<a href=\"#fig-perineum\">{{ref:perineum}}</a>), one stroke at a time. Use a clean section of cloth for every stroke.", "Wiping forward carries bowel bacteria to the urethra.", "Nurses Specialized in Wound, Ostomy and Continence Canada et al. (2020); AHS (2025b)"),
- (False, "Wash the folds on each side, then rinse and pat dry.", "The inside of the vagina is never washed.", "Nurses Specialized in Wound, Ostomy and Continence Canada et al. (2020); AHS (2025b)"),
+ (False, "Wash the folds on each side, then rinse and pat dry. Do not wash inside the vagina.", "Skin folds that stay damp break down more easily. The inside of the vagina does not need washing.", "Nurses Specialized in Wound, Ostomy and Continence Canada et al. (2020); AHS (2025b); standard nursing practice"),
  (False, "<strong>Client with a penis:</strong> hold it gently. If there is a foreskin and it moves easily, draw it back. Wash from the tip outward in a circle, with a clean section of cloth each time. Rinse and dry. Then wash the shaft toward the body, the scrotum, and the skin behind it.", "Secretions collect under the foreskin. Moving away from the urethra keeps bacteria away from it.", HCA),
  (True, "<strong>Slide the foreskin forward over the tip again at once.</strong> Never force a foreskin back. If it will not come forward, get help right away.", "A foreskin left back can tighten and cut off the blood supply (paraphimosis). This is an emergency.", "Dave et al. (2018); Nurses Specialized in Wound, Ostomy and Continence Canada et al. (2020); Shenot (2025)"),
  (False, "If there is a urinary catheter, hold it still where it leaves the body, and wash the catheter away from the body. Do not pull (Chapter 9).", "Pulling injures the urethra. Wiping toward the body carries bacteria in.", "Standard nursing practice"),
@@ -99,7 +111,7 @@ PERI = skill_open(
 <li><strong>Older adults:</strong> tissue is thin and dry after menopause and tears easily. Use no-rinse cleanser and very light pressure.</li>
 </ul>''') + '''
 <h2 id="{ID}-report">What to report</h2>
-<p>Report unusual discharge or odour, bleeding, sores, swelling, broken skin, pain, or burning when passing urine. Call the prescriber or the nurse in charge <strong>at once</strong> for a foreskin that cannot be slid forward. Report any injury that could mean abuse, and any disclosure of abuse, right away.</p>
+<p>Report unusual discharge or odour, bleeding, sores, swelling, broken skin, pain, or burning when passing urine. Call the prescriber or the nurse in charge <strong>at once</strong> for a foreskin that cannot be slid forward. Report any injury that could mean abuse, and any disclosure of abuse, right away (Section 18.6).</p>
 ''' + sbar("\"This is Lena Fiddler, RN, 5 South, about Mateo Reyes, date of birth February 9, 1957. His foreskin is stuck behind the tip of his penis and I cannot bring it forward.\"",
  "\"He had a catheter put in this morning. The foreskin was not returned, and I found this during his wash at 1400.\"",
  "\"The tip is swollen, dark and very painful, 8 out of 10. I think this is paraphimosis.\"",

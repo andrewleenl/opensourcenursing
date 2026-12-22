@@ -151,9 +151,17 @@ Q = [
           dict(label="Most likely problem", opts=["Measles", "Scabies", "Shingles", "Influenza"], ans=["a"]),
           dict(label="What to monitor", opts=["Stool pattern and fluid loss", "The room's pressure monitor", "The list of people who shared the air", "Wound drainage"], ans=["b", "c"])],
   rat="<strong>Problem:</strong> fever, cough, runny nose and red eyes, and then a rash that starts at the hairline and moves down, fit measles (Public Health Ontario, 2026). Scabies and shingles do not begin this way, and influenza does not cause this rash. <strong>Actions:</strong> source control, the right room, and a call to public health without waiting for the laboratory. An N95 that fits is not enough for the assigned nurse, who also needs proof of immunity. <strong>Monitor:</strong> the room protects others only while the pressure is negative. The contact list is urgent, because vaccine can protect contacts only within 72 hours (Public Health Ontario, 2025b)."),
+ dict(id="w1", tag="Core", level="Applying", multi=False, skill=["2.7"],
+  stem="A client had chemotherapy yesterday morning. A nurse is about to empty the client's urinal. What should the nurse wear?",
+  opts=["One pair of clean gloves, as for any other client's urine",
+        "An N95 respirator, and one pair of clean gloves",
+        "Two pairs of gloves, and a protective gown",
+        "A thin isolation gown, and no gloves"],
+  ans=["c"],
+  rat="<strong>C is correct.</strong> Small amounts of the drug leave the body in urine, usually for 48 hours after the last dose (BC Cancer, 2026). The Ontario guideline asks for two pairs of gloves and a protective gown, with face protection if anything could splash (Kennedy et al., 2023). <strong>A</strong> is incorrect: this is enough for germs, and not for this drug. <strong>B</strong> is incorrect: the main risk here is contact with the skin, and the arms and clothes are not covered. <strong>D</strong> is incorrect: fluid can go through a thin gown, and the hands are bare."),
 ]
 
-PRACTICE_QIDS = ["q6", "q7", "q8", "q9", "q10", "n1", "n2", "n3", "n4"]
+PRACTICE_QIDS = ["q6", "q7", "q8", "q9", "q10", "n1", "n2", "n3", "n4", "w1"]
 
 TERMS = [
  ("additional precautions", "Measures added to routine practices for certain infections or symptoms: contact, droplet and airborne precautions."),
@@ -188,6 +196,9 @@ PHO = "https://www.publichealthontario.ca/-/media/"
 REFS = [
  ref("rn"), ref("rpn"),
  ref("hh"), ref("needle"),
+ 'BC Cancer. (2026). <em>Handling cancer drugs and body fluids in the home</em>. ' + link("https://www.bccancer.bc.ca/drug-database-site/Documents/Handling%20Cancer%20Drugs%20and%20Body%20Fluids.pdf"),
+ 'Health Products Stewardship Association. (n.d.). <em>Returning medical sharps</em>. Retrieved December 22, 2026, from ' + link("https://healthsteward.ca/consumers/returning-medical-sharps/"),
+ 'Kennedy, K., Vu, K., Coakley, N., Daley-Morris, J., Forbes, L., Hartzell, R., &amp; Lessels, D. (2023). Safe handling of hazardous drugs. <em>Journal of Oncology Pharmacy Practice, 29</em>(2), 401–412. ' + link("https://doi.org/10.1177/10781552221135121"),
  'Provincial Infectious Diseases Advisory Committee. (2013). <em>Annex C: Testing, surveillance and management of</em> Clostridium difficile <em>in all health care settings</em>. Public Health Ontario. ' + link("https://www.publichealthontario.ca/-/media/documents/C/2013/cdiff-testing-surveillance-management.pdf"),
  'Provincial Infectious Diseases Advisory Committee. (2025a). <em>Best practices for the prevention of acute respiratory infection transmission in all health care settings</em> (2nd rev.). Public Health Ontario. ' + link(PHO + "Documents/A/24/acute-respiratory-infection-transmission.pdf"),
  'Provincial Infectious Diseases Advisory Committee. (2025b). <em>Routine practices and additional precautions in all health care settings</em> (3rd ed., revised June 2025). Public Health Ontario. ' + link(PHO + "Documents/B/2012/bp-rpap-healthcare-settings.pdf"),

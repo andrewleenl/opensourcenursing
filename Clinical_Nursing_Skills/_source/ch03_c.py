@@ -71,7 +71,15 @@ TRANSFER = skill_open(
 </ul>
 <p>Manitoba's 2026 screen adds one more. With the belt on, the client puts both hands on the bed, leans forward, and raises their buttocks off it. If this takes more than a little help, sit them back down and do not go on (Provincial Workplace Safety and Health Working Group [PWSHWG], 2026g).</p>
 <h2 id="{ID}-belt">When not to use a belt</h2>
-<p>The belt presses on the abdomen and lower ribs. One Canadian health authority advises against it, unless a physiotherapist or occupational therapist recommends it, for clients with a spine, rib or pelvic fracture, a recent chest, abdominal or back incision, a feeding tube in the abdomen, a colostomy, a chest tube, peritoneal dialysis, serious breathing problems, severe osteoporosis or advanced pregnancy (Winnipeg Regional Health Authority [WRHA], 2009). Others place the belt higher for some of these clients (Wintersgill, 2019). Check your agency's policy, and ask.</p>
+<p>The belt presses on the abdomen and lower ribs. One Canadian health authority advises against it for the clients below, unless a physiotherapist or occupational therapist recommends it (Winnipeg Regional Health Authority [WRHA], 2009):</p>
+<ul>
+<li>a spine, rib or pelvic fracture, or severe osteoporosis</li>
+<li>a recent chest, abdominal or back incision</li>
+<li>a feeding tube in the abdomen, a colostomy, a chest tube, or peritoneal dialysis</li>
+<li>serious breathing problems</li>
+<li>advanced pregnancy.</li>
+</ul>
+<p> Others place the belt higher for some of these clients (Wintersgill, 2019). Check your agency's policy, and ask.</p>
 {{tab:chair}}
 <h2 id="{ID}-steps">Steps</h2>
 ''' + steps("Table 3.14 Bed to chair with a transfer belt, one person assisting (★ critical step)", [

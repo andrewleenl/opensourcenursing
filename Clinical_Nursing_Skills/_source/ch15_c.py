@@ -1,5 +1,5 @@
 from lib import steps, box, table, doc, sbar, skill_open
-from common import INITIATE
+from common import INITIATE_SHORT
 
 ORN = "Ernstmeyer &amp; Christman (2023)"
 SNP = "Standard nursing practice"
@@ -67,7 +67,7 @@ DRY = skill_open('''<p>A simple dry dressing protects a closed wound, or a shall
 
 IRRIG = skill_open('''<p><strong>Irrigation</strong> washes a wound with a gentle, steady stream. It clears out loose debris, bacteria and old dressing without scraping. <strong>Packing</strong> loosely fills a deep space, so that fluid can drain and the wound closes from the bottom up. If the top closes first, it traps fluid, and an abscess can form underneath.</p>
 <p>These two skills carry the greatest risk in this chapter: fluid that goes in and does not come out, and packing that is left behind.</p>''',
- "irrigation and packing", '''<p>Irrigating, probing and packing a wound below the dermis are <strong>controlled acts</strong> (O. Reg. 275/94, ss. 14, 15, 15.1). ''' + INITIATE + '''</p>
+ "irrigation and packing", '''<p>Irrigating, probing and packing a wound below the dermis are <strong>controlled acts</strong> (O. Reg. 275/94, ss. 14, 15, 15.1). ''' + INITIATE_SHORT + '''</p>
 <p>The order or care plan names the solution, the packing, the cover dressing and how often. Cutting away dead tissue with a blade needs extra education and is not taught here. Consult the wound care nurse or the prescriber when the wound has a tunnel, or bone, tendon or a surgical implant shows.</p>''',
  ["Ordered solution at room or body temperature, usually sterile saline", "30 or 35 mL syringe with a blunt 18 or 19 gauge tip or catheter. Never a sharp needle", "Basin, and a waterproof pad", "Gloves, gown, and a mask with eye protection, or a face shield", "Ruler and sterile swabs", "Ordered packing, as one continuous piece", "Sterile scissors and forceps", "Barrier film for the skin, and a cover dressing", "Pain relief, given early enough to work"]) + '''
 <h2 id="{ID}-evidence">What the evidence says</h2>
@@ -80,7 +80,6 @@ IRRIG = skill_open('''<p><strong>Irrigation</strong> washes a wound with a gentl
  ], "Sources: BCPNSWC (2015); IWII (2025); Orsted et al. (2025). A Cochrane review could not say whether tap water changes the infection rate compared with saline: the risk ratio was 0.84, with a range from 0.59 to 1.19 (Fernandez et al., 2022).") + '''
 <p>Sources do not agree on how long to run the tap. One says 15 to 30 seconds (Tecson et al., 2025), and another says 2 to 5 minutes (IWII, 2025). Follow your policy.</p>
 <p><strong>How hard?</strong> You will hear "8 to 15 psi". Psi means pounds per square inch, a measure of pressure. The goal is a stream strong enough to lift debris, and too gentle to drive it deeper. A <strong>30 or 35 mL syringe with an 18 or 19 gauge tip</strong> gets you there. Published ranges differ: 4 to 15 (Orsted et al., 2025), 7 to 12 (Tecson et al., 2025) and 8 to 15 psi (IWII, 2025). Above 15 calls for great care. For fragile skin, stay at 8 or less (Orsted et al., 2025). A smaller syringe makes <em>more</em> pressure, not less.</p>
-<p><strong>How much?</strong> About 100 to 150 mL, or until the fluid runs clear (Tecson et al., 2025; Winnipeg Regional Health Authority [WRHA], 2026).</p>
 {{tab:irrigate}}
 <p><strong>To pack or not?</strong> For many years, drained skin abscesses were packed as a routine. Eight small trials, with 485 people, found similar healing without packing, and less pain (Tecson et al., 2025). Ask whether the packing is still needed. When a wound is packed, <strong>tight packing slows healing</strong>.</p>
 <p><strong>No more wet-to-dry.</strong> Letting moist gauze dry in the wound and then pulling it out was once routine. It removes healthy tissue along with the dead, and it hurts. Wounds Canada strongly discourages it, and the British Columbia guideline says that it must not be used (BCPNSWC, 2015; Orsted et al., 2025). If you see it ordered, ask the prescriber or the wound nurse about a moist dressing instead.</p>

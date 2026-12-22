@@ -8,7 +8,7 @@ MECH = skill_open(
  ["Closed, slip-resistant shoes, and clothing that lets you bend", "A bed, stretcher or chair whose height you can change", "The equipment named in the care plan: slider sheets, transfer belt or lift", "A second person, if the plan calls for one", "No necklaces or dangling jewellery that a client could grab"]) + '''
 {{fig:load}}
 <h2 id="{ID}-limit">When is a load too heavy?</h2>
-<p>The 16 kg (35 lb) limit applies only when conditions are good: the client can follow directions and is not combative, you can estimate the weight you will handle, the lift is slow and smooth, and your hands do not have to change position (Waters, 2007). When any condition in Table 3.3 is present, the limit is <em>lower</em>.</p>
+<p>The 16 kg (35 lb) limit applies only when conditions are good (Waters, 2007). The client can follow directions and is not combative. You can estimate the weight that you will handle. The lift is slow and smooth, and your hands do not have to change position. When any condition in Table 3.3 is present, the limit is <em>lower</em>.</p>
 ''' + table("Table 3.3 Conditions that make even 16 kg too much", ["Condition", "Example"], [
  ["Arms stretched out", "Reaching across a wide bed"],
  ["Near the floor", "A client who has fallen"],
@@ -39,7 +39,7 @@ MECH = skill_open(
 <p>One method divides the experts. In a <strong>pivot transfer</strong>, the client is turned on the spot. Ontario guidance from 2008 still includes it, with one or two caregivers (PSHSA, 2008), and the Manitoba manual lists it as out of practice. When the client can take small steps to turn, the question does not come up (Section 3.6).</p>''') + box("life", "Adapting to the client", '''<ul>
 <li><strong>Infants and children:</strong> small weights still count when you reach over a crib side or lift from the floor. Lower the side, get close, and let a child who can climb do the climbing.</li>
 <li><strong>Older adults:</strong> allow time. A client who is given a minute to get ready often does half of the work.</li>
-<li><strong>Larger clients:</strong> plan ahead for equipment with the right weight limit and for extra staff. Speak about it as your need for the right equipment, not as a problem with the person.</li>
+<li><strong>Clients with a larger body:</strong> plan ahead for equipment with the right weight limit and for extra staff. The chapter introduction has a list. Speak about it as your need for the right equipment, not as a problem with the person.</li>
 <li><strong>Home and community:</strong> beds may be low and fixed. Ask for a hospital bed or a lift before you are hurt, not after.</li>
 </ul>''') + '''
 <h2 id="{ID}-report">What to report</h2>
@@ -90,6 +90,14 @@ POSITION = skill_open(
 {{fig:pressure}}
 <h2 id="{ID}-often">How often?</h2>
 <p>You will hear "turn every 2 hours" as a fixed rule. The 2026 international guideline advises an individual plan. For most people at risk who are on a suitable mattress, it suggests every 2 <em>or</em> 3 hours, and it advises against routinely stretching the time to 4 hours or more (NPIAP et al., 2026). The evidence behind any one schedule is weak (Latimer et al., 2026). In an Ontario <strong>long-term care home</strong>, the law sets the longest gap: a resident who depends on staff is repositioned every 2 hours, or more often if needed (O. Reg. 246/22, s. 55). A sleeping resident is turned only if there is a clinical reason. Turn sooner if the skin is red or the client is uncomfortable. No mattress, however advanced, takes the place of turning (NPIAP et al., 2026).</p>
+<h2 id="{ID}-hip">After a hip replacement: ask about precautions</h2>
+<p>Some surgeons order hip precautions, so that the new joint does not come out of its socket. Others do not. In a review of 6,900 people who had surgery through the back of the hip, about 2% had a dislocation, with or without precautions (Crompton et al., 2020). So do not guess. <strong>Read the order before the first turn, and before the client sits up.</strong> If you cannot find one, ask the surgical team, and protect the hip until you know. The usual three rules (Alberta Health Services [AHS], 2020; London Health Sciences Centre [LHSC], n.d.):</p>
+<ul>
+<li><strong>Do not bend the hip past 90°.</strong> The knee stays lower than the hip. Use a high chair and a raised toilet seat. The client does not lean forward to reach the feet, the floor or the blankets.</li>
+<li><strong>Do not cross the legs or the ankles.</strong> In bed, keep a pillow between the legs, also when you turn the client.</li>
+<li><strong>Do not twist.</strong> The toes point forward. The client takes small steps to turn, and does not pivot on the leg. Put the call bell and the table where they can reach them without twisting.</li>
+</ul>
+<p>The rules last for at least 6 weeks in one Ontario hospital, and at least 3 months in Alberta. Surgery through the front of the hip can have different rules. <strong>Call the surgeon at once</strong> for sudden, severe hip pain, or a leg that is newly shorter or turned in or out. The hip may be dislocated. Do not move the leg, and do not stand the client.</p>
 ''' + box("life", "Adapting to the client", '''<ul>
 <li><strong>Infants:</strong> healthy babies sleep on their backs, on a firm surface, with no pillows or positioning aids. Pillows in this section are for older children and adults.</li>
 <li><strong>Pregnancy:</strong> in later pregnancy, avoid leaving a client flat on the back. A tilt to the side keeps the uterus off the large blood vessels.</li>
@@ -125,7 +133,20 @@ SLIDER = skill_open(
 ]) + '''
 {{fig:chin_tuck}}
 {{fig:moveup}}
-''' + box("safety", "A soaker pad is not a slider sheet", '''<p>In many units, staff still pull clients up with a soaker pad or a cotton drawsheet. These are made to absorb fluid and to protect the bed. They grip the mattress instead of sliding over it, and they can tear. They are not intended for repositioning (Health PEI, 2026a). If there are no slider sheets on your unit, say so: missing equipment is a hazard to report.</p>''') + box("teach", "What to tell the client", '''<p>"We are going to slide you up the bed. Cross your arms and tuck in your chin when I say three. We will do the work with the sheet. Please don't grab the rails or us." Tell the client that the sheet is slippery and that they should not sit up until it is out.</p>''') + box("life", "Adapting to the client", '''<ul>
+''' + box("safety", "A soaker pad is not a slider sheet", '''<p>In many units, staff still pull clients up with a soaker pad or a cotton drawsheet. These are made to absorb fluid and to protect the bed. They grip the mattress instead of sliding over it, and they can tear. They are not intended for repositioning (Health PEI, 2026a). If there are no slider sheets on your unit, say so: missing equipment is a hazard to report.</p>''') + '''
+<h2 id="{ID}-stretcher">From bed to stretcher</h2>
+<p>A client who goes for a test or an operation often moves lying down, from the bed to a stretcher and back. The method is the same: slide, do not lift. The danger is the gap. If either surface rolls, the client can fall between the two. Manitoba has one procedure for slider sheets and one for a roller board (Provincial Workplace Safety and Health Working Group, 2026j, 2026k). Their main points:</p>
+<ol>
+<li><strong>Check first.</strong> Do the CARE check (Table 3.2). If the client may have a spinal injury, or has an unstable fracture of a long bone or the pelvis, stop and ask the team how to move them. A roller board may be the wrong choice.</li>
+<li><strong>Get enough people.</strong> Manitoba asks for two or more, with extra help for a client who weighs more than 90 kg (200 lb), is very tall, has a cast or many lines, or has had recent surgery. A New Brunswick guide asks for three or more (WorkSafeNB, n.d.), and a British Columbia text for three to four (Doyle &amp; McCutcheon, 2015). Follow your policy. If you have none, plan for three.</li>
+<li><strong>Set the height.</strong> Both surfaces are flat, at the waist height of the shortest person. The one that the client is going to can be slightly lower.</li>
+<li><strong>Place the aid</strong> under the client: two slider sheets, with a third on the stretcher, or a roller board with a sheet over it. Use a hard board to bridge a gap.</li>
+<li><strong>Close the gap, and put the brakes on</strong> on the bed and on the stretcher. Push each one to check that it does not roll.</li>
+<li><strong>Move the lines first.</strong> Pumps, tubes and drains go to the stretcher side before the client does.</li>
+<li><strong>Slide on the count.</strong> The client crosses their arms on the chest. One person pushes at the shoulder and hip. The other pulls the top slider or the sheet. Both shift their weight, and do not lift.</li>
+<li><strong>Take out the sliders or the board</strong> before anyone leaves the bedside. Raise the stretcher rails, and check the lines and the client.</li>
+</ol>
+''' + box("teach", "What to tell the client", '''<p>"We are going to slide you up the bed. Cross your arms and tuck in your chin when I say three. We will do the work with the sheet. Please don't grab the rails or us." Tell the client that the sheet is slippery and that they should not sit up until it is out.</p>''') + box("life", "Adapting to the client", '''<ul>
 <li><strong>Children:</strong> a small child can often wriggle up in a game. Use the same sheets for a child who cannot help.</li>
 <li><strong>Older adults:</strong> check elbows, heels and sacrum after the move. Skin tears happen at these points.</li>
 <li><strong>Breathing problems:</strong> a client may tolerate lying flat for only a few seconds. Have everything ready first, or use a lift with the head raised.</li>

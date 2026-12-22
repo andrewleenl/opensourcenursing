@@ -72,8 +72,8 @@ HWB = skill_open(
 {{fig:stadiometer}}
 {{fig:scale}}
 <h2 id="{ID}-daily">Daily weights</h2>
-<p>A daily weight is the simplest way to follow fluid in clients with heart failure, kidney disease or swelling. One litre of fluid weighs about one kilogram. Weigh at the same time each day, before breakfast and after the client has passed urine, on the same scale and in similar clothes (Island Health, 2012).</p>
-<p>In heart failure, Canadian teaching sheets ask clients to call when they gain <strong>more than 2 kg in 2 days, or more than 2.5 kg in 1 week</strong> (Island Health, 2012). The numbers differ a little from one program to another, so use the ones on the client's own plan. A bed scale must be zeroed with the same linens and equipment each time.</p>
+<p>A daily weight is the simplest way to follow fluid in clients with heart failure, kidney disease or swelling. One litre of fluid weighs about one kilogram. Weigh at the same time each day, before breakfast and after the client has passed urine, on the same scale and in similar clothes (Island Health, 2012; Royal Victoria Regional Health Centre, n.d.).</p>
+<p>In heart failure, Canadian teaching sheets ask clients to call when they gain <strong>more than 2 kg in 2 days, or more than 2.5 kg in 1 week</strong> (Island Health, 2012; Royal Victoria Regional Health Centre, n.d.). The numbers differ a little. The Ontario clinic's own diary says to call sooner, for more than 1 kg in one day. Use the numbers on the client's own plan. A bed scale must be zeroed with the same linens and equipment each time.</p>
 <h2 id="{ID}-bmi">Body mass index and its limits</h2>
 <p>Example: a client weighs 69 kg and is 173 cm (1.73 m) tall. BMI = 69 ÷ (1.73 × 1.73) = 69 ÷ 2.99 = 23 kg/m².</p>
 ''' + table("Table 5.24 Canadian body weight classification for adults", ["BMI (kg/m²)", "Classification used by Health Canada", "Risk of health problems in a population"], [

@@ -59,6 +59,17 @@ PRECAUTIONS = skill_open(
 <li><strong>Clients who speak another language:</strong> use a professional interpreter by phone or video. Masks make a second language harder.</li>
 <li><strong>Home and community:</strong> an airborne infection isolation room is not possible at home. Ask your agency and public health for a plan before you visit.</li>
 </ul>''') + '''
+<h2 id="{ID}-chemo">After chemotherapy: protect yourself from body fluids</h2>
+<p>These precautions stop a drug, and not a germ. After chemotherapy, small amounts of the drug leave the body in urine, stool, vomit, blood and saliva (BC Cancer, 2026). The amounts are small, but you may meet them every shift for years. Some of these drugs can harm a pregnancy.</p>
+<ul>
+<li><strong>How long:</strong> usually for 48 hours after the last dose. If the client takes a cancer drug every day, it is the whole time, and 48 hours after the drug is stopped (BC Cancer, 2026). Look for a sign at the door, and ask what the stop date is.</li>
+<li><strong>What to wear:</strong> two pairs of gloves and a protective gown, for body fluids, soiled linen and soiled equipment. Add face protection if anything could splash. This is the Ontario guideline (Kennedy et al., 2023). An ordinary cloth or thin isolation gown may let fluid through, so ask for the right one.</li>
+<li><strong>Toilet:</strong> ask everyone to sit. Put the lid down before you flush (BC Cancer, 2026). Empty a bedpan, a urinal or a drainage bag close to the bowl, and slowly.</li>
+<li><strong>Linen and waste:</strong> do not shake it. Use the bags that your agency has for cytotoxic waste.</li>
+<li><strong>If it touches you:</strong> wash the skin with soap and water at once. Rinse an eye for 15 minutes (BC Cancer, 2026). Then report it, as you would report a splash of blood (Section 2.8).</li>
+<li><strong>If you are pregnant, breastfeeding or trying to conceive,</strong> tell your manager or teacher. The Ontario guideline asks employers to consider other duties for you (Kennedy et al., 2023). You do not have to give a reason in front of others.</li>
+</ul>
+<p>Tell the client why you dress this way: "The medicine helps you. I do not need it, so I cover up." At home, family members wear gloves for body fluids, and wash soiled laundry twice, the first time on its own (BC Cancer, 2026). Hugging and eating together are safe.</p>
 <h2 id="{ID}-report">What to report</h2>
 ''' + sbar("\"This is Noor Siddiqui, RPN, on 2 West, about Ms. Gloria Mensah in room 8. She has had four loose, watery stools since midnight.\"",
  "\"She is 71, and 6 days into antibiotics for pneumonia. She shares a room and a toilet with one other client.\"",
@@ -123,8 +134,16 @@ SHARPS = skill_open(
 <li><strong>Children:</strong> have a second person to hold and comfort the child. Keep sharps and the container out of the child's sight and reach.</li>
 <li><strong>Older adults and clients who are confused:</strong> a tremor or a sudden pull can cause an injury. Explain each step, and do not rush.</li>
 <li><strong>Pregnant or breastfeeding staff:</strong> report at once, and say so. Do not assume that you cannot be treated.</li>
-<li><strong>Home and community:</strong> carry a small sharps container. Teach clients who inject to use one from a pharmacy or public health, and to keep it locked away from children and pets. Look before you sit, or before you put your hand into bedding or a bag.</li>
-</ul>''') + '''
+<li><strong>Home and community:</strong> carry a small sharps container. Look before you sit, or before you put your hand into bedding or a bag.</li>
+</ul>''') + box("teach", "Used needles and lancets at home", '''<p>Never put used sharps in the garbage or the recycling. They can hurt family members, pets and the workers who handle the waste (Health Products Stewardship Association [HPSA], n.d.). Before the client goes home, teach them to:</p>
+<ul>
+<li><strong>Get a free sharps container</strong> from a pharmacy that takes part in the Ontario Sharps Collection Program.</li>
+<li><strong>Drop each sharp in right after use:</strong> needles, pen needles, lancets, syringes, auto-injectors and infusion sets. Put nothing else in it.</li>
+<li><strong>Keep it where children and pets cannot reach it.</strong></li>
+<li><strong>Close it for good when it is full,</strong> and take it back to a pharmacy that takes part. This is also free.</li>
+<li><strong>Take unwanted medications back too,</strong> but never in the sharps container.</li>
+</ul>
+<p>The program is for people at home. It does not take containers from hospitals, long-term care homes or offices (HPSA, n.d.).</p>''') + '''
 <h2 id="{ID}-report">What to report</h2>
 <p>Report every exposure, even a scratch from a needle that looked clean. Report near misses as well: a needle left on a tray, or a container that is too full.</p>
 ''' + sbar("\"This is Kai Desjardins, nursing student with Ms. Alvarez on 5 South. I stuck my left index finger with a used insulin needle at 0835, about 5 minutes ago.\"",

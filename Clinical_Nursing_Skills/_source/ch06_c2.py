@@ -53,6 +53,18 @@ PVA = skill_open(
 <li><strong>Pregnancy and the weeks after birth:</strong> some ankle swelling is common. Sudden swelling of the face and hands with a headache can be pre-eclampsia. The risk of a clot is higher, so one swollen leg is urgent.</li>
 <li><strong>Older adults:</strong> refill is slower, and foot pulses can be hard to feel. Thin, shiny, hairless skin, thick nails and pain when walking suggest narrowed arteries. Protect the heels.</li>
 </ul>''') + '''
+<h2 id="{ID}-angio">After an angiogram: check the site, and then the limb</h2>
+<p>For an angiogram or a cardiac catheterization, a tube goes into an artery at the wrist (radial) or the groin (femoral). Afterward, two things can go wrong. The artery can bleed, or it can block. So each check has two parts: the site, and the limb past the site. Your order set says how often to check, how long the client stays in bed, and when a wrist band comes off.</p>
+<p><strong>At each check</strong></p>
+<ul>
+<li><strong>Look at the site and feel it.</strong> A small, soft lump or bruise is common. A lump that suddenly gets bigger or harder is not (Vancouver Coastal Health [VCH], n.d.). Look under the client too, because blood runs down and pools behind the hip. Mark the edge of a bruise with a pen.</li>
+<li><strong>Check the limb past the site:</strong> pulse, warmth, colour, feeling and movement. Compare it with the other side, and with the check before the procedure.</li>
+<li><strong>Ask about pain.</strong> After a groin site, new pain in the back, belly or groin can mean bleeding behind the abdomen, where you cannot see it. In a study of 26 clients with this bleed, 92% had low blood pressure, 58% were sweating and 46% had groin pain (Farouque et al., 2005). The dressing can be dry.</li>
+<li><strong>Do not rely on vital signs alone.</strong> Take them as ordered. But a review of 20 articles found little proof that frequent pulse and blood pressure checks find site problems early. It supported looking at the site often, and teaching the client what to report (Clark &amp; Hyrkas, 2024).</li>
+</ul>
+<p><strong>A wrist site with a pressure band.</strong> The band should stop the bleeding without stopping the blood flow to the hand. Two arteries feed the hand, so the hand can look well while the radial artery is blocked. Check the pulse past the band, and put the oximeter on the thumb or index finger of that hand to look for a good waveform. Forearm pain can be the first sign of bleeding into the arm, which can lead to compartment syndrome (Section 6.7). The client does not push up from a chair with that hand for 24 hours (Nova Scotia Health, 2026). In Nova Scotia, only RNs look after these bands. Follow your policy and the order for letting air out.</p>
+<p><strong>A groin site.</strong> The client keeps that leg straight, and presses on the dressing to cough or sneeze (VCH, n.d.). Offer a bedpan or urinal, so that nobody gets up too early.</p>
+''' + box("safety", "If the site bleeds", '''<ol><li><strong>Press hard with a gloved hand, and call for help.</strong> Do not leave to get supplies. Do not only add gauze on top.</li><li><strong>Lay the client flat</strong> if it is the groin.</li><li><strong>Keep pressing without lifting to look.</strong> One Canadian health authority teaches clients to press for a full 15 minutes. For the groin, it says to press about 2.5 cm (1 inch) above the puncture if the bleeding goes on (VCH, n.d.).</li><li><strong>Someone else</strong> takes the vital signs and calls the prescriber or the rapid response team (Section 19.1).</li></ol><p>Call at once, without waiting for bleeding that you can see, for low blood pressure, new back or belly pain, or a limb that is cold, pale, numb or without a pulse.</p>''') + '''
 <h2 id="{ID}-report">What to report</h2>
 ''' + sbar("\"This is Olena, RPN on Rehab. Gerald Commanda, date of birth September 22, 1953, may have a clot in his left leg.\"",
  "\"He had a hip replacement 12 days ago. He has been walking less this week because of pain.\"",
@@ -118,6 +130,44 @@ DEL = skill_open(
 <li><strong>After birth:</strong> sudden confusion, mania or strange beliefs can be postpartum psychosis, an emergency.</li>
 <li><strong>Older adults:</strong> screen on admission, after surgery, and with any change. New confusion is never "just old age".</li>
 </ul>''') + '''
+<h2 id="{ID}-prevent">Preventing delirium</h2>
+<p>Delirium can often be prevented, and most of the work is ordinary nursing care. In a review of 14 trials, several simple measures given together lowered the number of hospital clients who developed it from about 18 in 100 to about 10 (Burton et al., 2021).</p>
+<p><strong>Who is at risk?</strong> Anyone who is 65 or older, or who has dementia or another problem with thinking, a broken hip, a severe illness, delirium in the past, or a problem with alcohol or other substances (Ontario Health, 2021). Look for these on admission, chart them, and pass them on at each handover.</p>
+<p><strong>What to do from the first day.</strong> Choose what fits the client (Ontario Health, 2021):</p>
+<ul>
+<li><strong>Orient.</strong> Say the day, the place and your name as part of each visit. Keep a clock and a calendar in view.</li>
+<li><strong>Help the client to see, hear and chew.</strong> Glasses on, hearing aids working, dentures in.</li>
+<li><strong>Protect sleep.</strong> Daylight by day, and low light and little noise at night. Ask the team which night checks can wait.</li>
+<li><strong>Move.</strong> Help the client to walk. If they cannot, do range-of-motion exercises.</li>
+<li><strong>Offer drinks and food</strong> through the day, if they are allowed.</li>
+<li><strong>Keep to a toileting routine.</strong> Prevent constipation. Question a urinary catheter that has no clear reason.</li>
+<li><strong>Treat pain,</strong> and ask for a medication review.</li>
+<li><strong>Bring in people and interests.</strong> Family visits, music, reading, a crossword. Avoid room changes, and avoid restraints.</li>
+</ul>
+<p>Do not rely on one measure. The benefit was shown for several together. Orientation, activities for the mind and better sleep had the clearest link with less delirium (Burton et al., 2021). If delirium starts anyway, keep going: the same care helps to manage it (Ontario Health, 2021).</p>
+<h2 id="{ID}-talk">Talking with a client who has dementia</h2>
+<p>Your assessment is only as good as the conversation. The person can lose words, but still feel how you speak to them. What they say and do has meaning, even when it is hard to follow (Alzheimer Society of Canada, n.d.).</p>
+<ul>
+<li><strong>Set up first.</strong> Turn off the television. Check that glasses are clean and on, and that hearing aids work.</li>
+<li><strong>Come from the front,</strong> at eye level. Say who you are each time, and use the name that the person prefers.</li>
+<li><strong>Say one short thing at a time,</strong> slowly and calmly. Then wait. Count to ten in your head before you say it again, in the same words.</li>
+<li><strong>Ask questions that need only a yes or a no,</strong> or offer two choices: "Tea or juice?" (Alzheimer Society of Canada, 2016).</li>
+<li><strong>Show as well as tell.</strong> Hold up the cuff, or touch your own arm first.</li>
+<li><strong>Connect, do not correct.</strong> If a client asks for her mother, who died long ago, do not argue, and do not break the news again. Answer the feeling: "You miss her. Tell me about her."</li>
+<li><strong>Never talk over the person,</strong> or use baby talk. They may understand more than they can say.</li>
+<li><strong>If the person pulls away or shouts, stop.</strong> Step back, and look for pain, fear, cold or a full bladder. Try again in 10 minutes. Care that can wait should wait.</li>
+</ul>
+<p>Ask the family what the person likes, fears and used to do, and write it where the whole team can see it. In a second language, people often go back to the first one that they learned (Alzheimer Society of Canada, 2016), so ask about an interpreter. A sudden change is not "just the dementia". Screen for delirium.</p>
+<h2 id="{ID}-aphasia">Talking with a client who has aphasia</h2>
+<p><strong>Aphasia</strong> is trouble with language after damage to the brain, most often from a stroke. The person may not find words, or may not follow yours. It does not take away intelligence (MyHealth.Alberta.ca, 2026). Aphasia that starts suddenly is a sign of stroke: call at once.</p>
+<ul>
+<li><strong>Say that you know:</strong> "I know that you know what you want to say. Take your time."</li>
+<li><strong>If words will not come:</strong> wait. Do not finish the sentence unless the person asks. Ask yes-or-no questions, or ask them to point, show or write. Then say back what you understood: "Your left arm hurts. Yes?"</li>
+<li><strong>If your words do not get through:</strong> say one short thing, and pause. Write the key word in large letters, draw it, or point to the object. Do not raise your voice.</li>
+<li><strong>Test the yes and the no.</strong> Some people say "yes" and mean "no". Ask something that you both know, such as "Are we in a hospital?", and turn a question around to check it.</li>
+<li><strong>Tiredness makes it worse,</strong> so plan the important talks for the morning. Ask for a speech-language pathologist.</li>
+</ul>
+<p>These habits can be learned. In a controlled trial, people who had training in them were better at showing what their partner with aphasia knew (Kagan et al., 2001). A client with aphasia may still be able to consent. Give them the help to show it before anyone says that they cannot (Section 1.3).</p>
 <h2 id="{ID}-report">What to report</h2>
 ''' + sbar("\"This is Anjali, RPN at Maple Grove long-term care. I am calling about Ruth Rosenberg, date of birth December 2, 1938. Her delirium screen is positive.\"",
  "\"She has mild dementia, but knows her family and dresses herself. She started oxybutynin 5 days ago.\"",

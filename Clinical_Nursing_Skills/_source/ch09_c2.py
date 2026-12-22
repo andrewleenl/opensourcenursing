@@ -95,7 +95,7 @@ CARE = skill_open(
 <li><strong>End of life:</strong> comfort comes first. A catheter that spares painful turning may be the right choice, if the client wants it.</li>
 </ul>''') + '''
 <h2 id="{ID}-report">What to report</h2>
-<p>Report at once: signs of autonomic dysreflexia, no drainage with a full bladder, heavy bleeding (<a href="#fig-blood_bag">{{ref:blood_bag}}</a>) or clots, fever or chills, or a suprapubic catheter that has come out. Report the same day: a catheter with no reason, leaking around it, spasms, sores, or a securement device that damages the skin.</p>
+<p>Report at once: signs of autonomic dysreflexia, no drainage with a full bladder, heavy bleeding (<a href="#fig-blood_bag">{{ref:blood_bag}}</a>) or clots, fever or chills, a urethral catheter that has been pulled out with the balloon full, or a suprapubic catheter that has come out. Report the same day: a catheter with no reason, leaking around it, spasms, sores, or a securement device that damages the skin.</p>
 {{fig:blood_bag}}
 ''' + sbar("\"This is Hana Yoshimoto, RPN in Rehab, about Darius Lemieux, date of birth June 21, 1996. He has autonomic dysreflexia. I need help now.\"",
  "\"He has a spinal cord injury at T4. His usual blood pressure is 100 over 60. He has an indwelling catheter.\"",
@@ -139,6 +139,13 @@ REMOVE = skill_open(
 <li>If the order or your policy allows, add 2 to 3 mL of sterile water to clear the channel. Then leave a syringe attached for 20 to 40 minutes, so that it can drain slowly (Geng et al., 2024).</li>
 <li>If it empties but the catheter sticks, the balloon may have a ridge. Putting 1 to 2 mL of sterile water back in can smooth it out (Geng et al., 2024).</li>
 <li>Still stuck? <strong>Stop, and call the prescriber or urology.</strong> Never pull hard. <strong>Never cut the catheter or the balloon valve</strong> (SHA, 2025): the catheter can slide into the bladder, with the balloon still full.</li>
+</ol>''') + box("safety", "The client has pulled the catheter out, with the balloon still full", '''<p>This can happen when a client is confused or is waking from an anesthetic, or when the tubing catches during a transfer (Leslie et al., 2026). A full balloon can tear the urethra on the way out. Injuries like this often narrow the urethra later. In rare cases the bleeding is life-threatening (Knisely, 2025; Leslie et al., 2026).</p>
+<ol>
+<li><strong>Stay with the client, and look for bleeding.</strong> Check the opening of the urethra and the skin around it, including the scrotum, for blood, swelling and bruising. Take the pulse and blood pressure. Call for emergency help if bleeding is heavy, the pulse is fast or the pressure is low.</li>
+<li><strong>Do not put in a new catheter yourself.</strong> The urethra may be torn. Call the prescriber now, and say if the client takes an anticoagulant. Saskatchewan's procedure says to escalate a traumatic removal, and that after an injury to the urethra only a urologist inserts a catheter (SHA, 2025).</li>
+<li><strong>Keep the catheter, and look at all of it.</strong> Is the balloon whole? A piece left in the bladder can block it, cause infection or become a stone. Report a missing piece, and chart what you find (Leslie et al., 2026).</li>
+<li><strong>Watch for retention.</strong> Note the time, measure each void, and scan as in Table 9.21. Call again if the client cannot void.</li>
+<li><strong>Ask if a catheter is still needed.</strong> If one must go back in, secure it with slack, keep the tubing under clothing and out of sight, and free it from the bed rails before each move. Treat pain, spasms and delirium. Do not restrain the client to protect it (Chapter 18).</li>
 </ol>''') + box("life", "After removal at different ages", '''<ul>
 <li><strong>Infants:</strong> weigh diapers to check output.</li>
 <li><strong>Children:</strong> pain on the first void can make a child hold on. A warm bath, or voiding in the bath, can help.</li>
@@ -171,9 +178,9 @@ EXTERNAL = skill_open(
 <h2 id="{ID}-steps">Steps: sheath (condom) catheter</h2>
 ''' + steps("Table 9.23 Applying an external sheath catheter (★ critical step)", [
  (False, "Complete the before-care routine (Section 1.1).", "Sets up safe care.", "Section 1.1"),
- (True, "<strong>Check for latex and adhesive allergy.</strong>", "Latex allergy can be severe.", SHA + "; Chrouser et al. (2024)"),
+ (True, "<strong>Check for latex and adhesive allergy.</strong>", "Latex allergy can be severe.", "SHA (2025)"),
  (True, "<strong>Scan the bladder</strong> if you suspect retention.", "A sheath on a client with retention hides the problem.", SHA + "; Chrouser et al. (2024)"),
- (True, "Ask for consent.", "Consent is needed for each part of care.", SHA + "; Chrouser et al. (2024)"),
+ (True, "Ask for consent.", "Consent is needed for each part of care.", "CNO ({y:consent})"),
  (False, "<strong>Measure</strong> with the maker's guide, at the base of the soft penis. Do not guess. Between two sizes, choose the smaller.", "Too tight acts as a tourniquet. Too loose leaks and falls off.", SHA),
  (False, "With gloves on, roll off the old sheath. If it sticks, wrap a warm, wet cloth around it for a few minutes. Never pull.", "Pulling tears the skin.", SNP),
  (False, "Wash, rinse and dry the penis.", "Prepares the skin for the sheath.", "NSWOCC et al. (2020); European Association of Urology Nurses (2016); " + SHA),

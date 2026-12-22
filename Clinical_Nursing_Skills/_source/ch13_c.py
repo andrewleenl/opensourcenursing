@@ -43,7 +43,7 @@ PEN = skill_open(
 <li><strong>Never draw insulin out of a pen with a syringe.</strong> Some pens hold 200, 300 or 500 units in each mL. Insulin syringes are marked for 100 units/mL, so the dose could be two to five times too high. Concentrated insulin is given only with its own pen (Berard et al., 2020).</li>
 <li><strong>Take care with a skin lift.</strong> The needle can go through the fold and into your finger. For hospitals, FIT Canada prefers a short safety needle (5 mm) with no lift (Berard et al., 2020).</li></ul>''') + box("teach", "pen technique at home", '''<p>In a Canadian study of adults who use pens, everyone made at least one error. Common ones were pressing too hard, using too small an area, taking the needle out too soon, reusing needles, and injecting into lumps (Bari et al., 2020). Watch the client give a dose. Then teach what is missing:</p>
 <ul>
-<li>Use a new needle every time. Never share a pen.</li>
+<li>Use a new needle every time. Never share a pen. Put the used needle in a sharps container, never in the garbage. Pharmacies give the containers free (Section 2.8).</li>
 <li>Count to 10 before you take the needle out.</li>
 <li>Stay in one area, such as the abdomen. Move each injection 1 to 2 cm from the last one, about a finger's width. Move to a new quarter of the area each week.</li>
 <li>Feel for lumps. Tell the diabetes team if you find one. Insulin works better in healthy skin, so the dose may need to come down when you move.</li>
@@ -53,6 +53,18 @@ PEN = skill_open(
 <li><strong>Pregnancy:</strong> the abdomen is the first choice. In the third trimester, use the sides of the abdomen, where the skin is not tight (Berard et al., 2020).</li>
 <li><strong>Older adults:</strong> check that they can see the dose window, press the button fully, and remember the last dose. A magnifier, or a pen with larger numbers, can help.</li>
 </ul>''') + '''
+<h2 id="{ID}-pump">When the client has an insulin pump</h2>
+<p>An insulin pump gives rapid-acting insulin under the skin all day and night, through a small tube or a pod that sticks to the skin. The client has no long-acting insulin to fall back on. If the pump stops, ketoacidosis can start within 2 to 4 hours (Alberta Health Services [AHS], 2021). <strong>Never stop, disconnect or remove a pump until there is an order for other insulin.</strong> The client needs that insulin within 2 hours (AHS, 2021).</p>
+<p>A client who is well enough may keep running their own pump in hospital, if the prescriber agrees and the agency allows it (Malcolm et al., 2018). The client runs the pump. You check that it is safe to continue. These points come from Alberta's forms (AHS, 2017), so follow your own agency's policy:</p>
+<ul>
+<li><strong>On admission,</strong> tell the prescriber about the pump. Ask for orders that say who runs it, and what insulin to give if it stops.</li>
+<li><strong>Every shift,</strong> ask yourself whether the client is alert and able to work the pump. Look at the site for redness, swelling, leaking or a loose set. The client usually changes the set every 2 to 3 days.</li>
+<li><strong>Test with the hospital's meter,</strong> at least before meals and at bedtime, even if the client wears a sensor.</li>
+<li><strong>Above 14 mmol/L, test for ketones,</strong> and tell the prescriber. If ketones are present, insulin may not be getting in. The usual order is insulin by pen or syringe, and a new set at a new site.</li>
+<li><strong>Before an X-ray, CT, MRI or an anesthetic,</strong> ask the prescriber and the department for the plan. The pump may have to come off, and the 2-hour limit still applies.</li>
+<li><strong>Chart</strong> the insulin that the client gives with the pump, as your agency asks. Many use a log that the client fills in and the nurse signs.</li>
+</ul>
+<p><strong>Call the prescriber at once</strong> if the client becomes confused or drowsy, if the pump alarms and the client cannot fix it, or if the client is vomiting or has ketones. Treat low glucose in the usual way (Section 19.7). If it is severe, get emergency help. Alberta's guide then has the pump suspended until the glucose is above 6.0 mmol/L (AHS, 2021).</p>
 <h2 id="{ID}-report">What to report</h2>
 <ul>
 <li><strong>Right away:</strong> a glucose below 3.9 mmol/L (many agencies use below 4.0), or signs of low glucose such as sweating, shaking or confusion. Treat first, then call (Section 11.1).</li>
@@ -158,6 +170,15 @@ SC = skill_open(
  (False, "Watch the site, and watch for bleeding or low glucose. Complete your after-care routine (Section 1.1), and chart the site.", "Trouble that is seen early is easier to treat.", MED)]) + '''
 {{fig:sc_bcit}}
 {{fig:lmwh}}
+<h2 id="{ID}-heparin">Heparin: read the strength first</h2>
+<p>Unfractionated heparin is older than the LMWHs, and hospitals still use it. The usual dose to prevent a clot is 5,000 units under the skin every 8 to 12 hours (Pfizer Canada, 2015). The steps in Table 13.11 are the same. The extra danger is the strength.</p>
+<ul>
+<li><strong>The same 5,000 units can be three different volumes.</strong> It is 5 mL from a vial of 1,000 units/mL, 1 mL from 5,000 units/mL, and 0.5 mL from 10,000 units/mL. The vials can look alike. Read the units in each mL, and work out the volume every time.</li>
+<li><strong>A mix-up can kill.</strong> Infants and children have died after a vial for injection was taken for a vial of catheter lock flush (Pfizer Canada, 2015). An adult in Canada was given 10,000 units/mL in a central line instead of 1,000 units/mL, bled, and died weeks later of complications (ISMP Canada, 2004).</li>
+<li><strong>Use a single-dose syringe if your agency has one</strong>, such as 5,000 units in 0.5 mL (Fresenius Kabi Canada, 2021). It leaves nothing to measure. Get an independent double check if your policy asks for one (Section 12.2).</li>
+<li><strong>Inject deep into the fat of the abdomen, and never into a muscle.</strong> Use a different site each time (Pfizer Canada, 2015).</li>
+<li><strong>Heparin and an LMWH do not replace each other unit for unit</strong> (Sanofi-aventis Canada, 2021b). If the MAR shows both, stop, and call the prescriber before you give either one.</li>
+</ul>
 ''' + box("deeper", "does a slow injection bruise less?", '''<p>A Cochrane review compared slow and fast injections of heparin under the skin. The slow ones may cause smaller bruises, and slightly less pain two days later. The evidence is weak (Mohammady et al., 2021). Going slowly is safe, so it is a fair choice for a client who bruises badly.</p>''') + box("rn", "complications of low molecular weight heparin", '''<p>The needle takes a few seconds. The RN's work is to ask whether this client should have the dose at all.</p>
 <ul>
 <li><strong>Heparin-induced thrombocytopenia (HIT).</strong> The immune system attacks platelets, and the blood clots <em>more</em>, not less. It usually starts 5 to 14 days after the first dose. It can start within hours if the client had heparin in the past 30 days (Cuker et al., 2018). Compare today's platelet count with the one before treatment. If it has dropped, or if a new clot forms, hold the dose and call right away. A client who had HIT in the past 100 days must not get enoxaparin (Sanofi-aventis Canada, 2021b).</li>
@@ -245,6 +266,19 @@ IM = skill_open(
 <li><strong>Toddlers and children:</strong> the deltoid is often chosen, because a sore thigh can make it hard to walk. The vastus lateralis is also fine (PHAC, 2026b).</li>
 <li><strong>Older adults:</strong> muscles shrink with age. Use the site with the most muscle, and a shorter needle for a thin client. A thin or older client may tolerate only 2 mL (Doyle &amp; McCutcheon, 2015).</li>
 </ul>''') + '''
+<h2 id="{ID}-lai">When the medication is a long-acting antipsychotic</h2>
+<p>Some clients with schizophrenia or bipolar disorder get their medication as an injection every few weeks or months, in place of a daily pill (MyHealth.Alberta.ca, 2025). The steps in Table 13.13 still apply. These points are extra. The examples come from the Canadian monograph for paliperidone (Invega Sustenna; Janssen Inc., 2023), so read the monograph for the product in your hand.</p>
+<ul>
+<li><strong>Check the exact name.</strong> Names in one family look alike. Clopixol Depot is a long-acting injection. Clopixol-Acuphase is for acute agitation, and must not be confused with it (CIUSSS de la Capitale-Nationale, 2025).</li>
+<li><strong>Check the date of the last injection.</strong> A monthly dose of Invega Sustenna can be given up to 7 days early or late. Outside that window, call the prescriber before you give it, because the plan may change.</li>
+<li><strong>Use the kit's own needles</strong>, in place of Table 13.12. The kit has one needle for the deltoid of a client under 90 kg, and a longer one for heavier clients and for the gluteal site.</li>
+<li><strong>Mix it as the product says.</strong> Many are suspensions that settle. Invega Sustenna is shaken hard for at least 10 seconds.</li>
+<li><strong>Choose the site from the order and the monograph.</strong> The first two doses of Invega Sustenna go into the deltoid. For the gluteal site, a Quebec hospital guide uses the ventrogluteal site, and no longer advises the dorsogluteal. Alternate left and right (CIUSSS de la Capitale-Nationale, 2025).</li>
+<li><strong>Give the whole dose slowly, in one injection.</strong> Do not split it unless the monograph for your product allows it.</li>
+<li><strong>Ask how the client has been.</strong> Look for stiffness, restlessness, tremor, dizziness on standing and sleepiness. Ask what they think of the medication. An injection needs consent every time (Section 1.3), and a client may refuse it. If they do, listen, do not pressure them, and tell the prescriber the same day.</li>
+<li><strong>Book the next injection</strong> before the client leaves, and say whom to call if they cannot come.</li>
+</ul>
+<p><strong>Call at once for fever with stiff muscles, confusion, sweating, a fast pulse or an unstable blood pressure.</strong> This can be <strong>neuroleptic malignant syndrome</strong>, which is rare and can be fatal (Janssen Inc., 2023). The drug cannot be taken back out, so the client needs medical care now.</p>
 <h2 id="{ID}-report">What to report</h2>
 <ul>
 <li><strong>At once:</strong> hives, swelling, wheezing or faintness after an injection. Call for help, and treat it as anaphylaxis (Section 19.5).</li>

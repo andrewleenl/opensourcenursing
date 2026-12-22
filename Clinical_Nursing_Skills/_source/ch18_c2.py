@@ -18,7 +18,7 @@ SEIZURE = skill_open(
   ("Generalized absence", "A blank stare for a few seconds, most often in a child", "Petit mal"),
  ], "Source: Beniczky et al. (2025), simplified. The other two groups are \"unknown\" and \"unclassified\". If you are not sure, do not name it. Describe what you saw.") + '''
 <h2 id="{ID}-before">Before: set up seizure precautions</h2>
-<p>Use them for a client with recent seizures, a new brain injury, stroke or brain surgery, withdrawal from alcohol or a sedative, eclampsia risk, or a change in antiseizure medication. An expert panel on epilepsy units advises a plan for each client (Shafer et al., 2012). <a href="#fig-sensor">{{ref:sensor}}</a> shows a wrist sensor that some clients bring to hospital.</p>
+<p>Use them for a client with recent seizures, a new brain injury, stroke or brain surgery, withdrawal from alcohol or a sedative, eclampsia risk, or a change in antiseizure medication. An expert panel on epilepsy units advises a plan for each client (Shafer et al., 2012). Some clients bring a wrist sensor that detects shaking (<a href="#fig-sensor">{{ref:sensor}}</a>). It can miss seizures without shaking, so it does not replace your checks.</p>
 <ul>
 <li><strong>Know the plan.</strong> Ask: What do your seizures look like? How long do they last? What sets them off? What helps? Find the rescue medication order <em>now</em>. If there is none, ask for one.</li>
 <li><strong>Test the suction and the oxygen</strong> at the start of each shift.</li>
@@ -75,6 +75,17 @@ SEIZURE = skill_open(
 <li>Showers, not baths. Never swim alone. Use the back burners of the stove.</li>
 <li>Ask the prescriber about driving. In Ontario, prescribers must report some conditions that make driving unsafe.</li>
 <li>Sleep, alcohol, illness and missed doses are common triggers. Keep a seizure diary.</li></ul>''') + '''
+<h2 id="{ID}-alcohol">When a client may be in alcohol withdrawal</h2>
+<p>A client who drinks heavily, and who cannot drink in hospital, may go into withdrawal. It usually starts 6 to 24 hours after the last drink, is worst at 24 to 48 hours, and passes in 5 to 7 days (British Columbia Centre on Substance Use [BCCSU], 2019). It can cause seizures. The most serious form, <strong>delirium tremens</strong>, brings severe confusion, hallucinations, and a racing pulse, fever and sweating. People die of it without treatment.</p>
+<ul>
+<li><strong>Ask every client, kindly and as a routine:</strong> "How much do you drink in a week? When was your last drink? Have you ever been shaky, had a seizure or seen things when you stopped?" Say why: "It helps us to keep you safe here." Past withdrawal seizures or delirium tremens mean a high risk (Wood et al., 2023).</li>
+<li><strong>Know the early signs:</strong> shaking hands, sweating, nausea, anxiety, poor sleep, and a fast pulse. After surgery, they are easy to mistake for pain or an infection. Those can be there as well, so check.</li>
+<li><strong>Use the scale that is ordered.</strong> The CIWA-Ar scores ten signs of withdrawal. In Alberta's order set, a score of 0 to 9 is repeated every 4 hours, and a score of 10 or more every hour. Medication is given by the score. The CIWA-Ar does not work for a client who is confused, or who cannot answer. Ask for another plan (Alberta Health Services [AHS], 2018).</li>
+<li><strong>Check breathing and sedation before each dose</strong> of a benzodiazepine. Hold it and call if the client breathes fewer than 10 times a minute (AHS, 2018).</li>
+<li><strong>Thiamine</strong> (vitamin B1) is usually ordered. Alberta's order set gives it by IV before any IV fluid that contains dextrose (AHS, 2018). If you see an order for dextrose and none for thiamine, ask.</li>
+<li><strong>Keep the room calm and well lit,</strong> with seizure and falls precautions. Offer fluids and food. Stay with a client who is frightened.</li>
+</ul>
+<p><strong>Call right away</strong> for a seizure, new confusion, hallucinations, a fever, a score of 20 or more, or a client who is hard to wake. Withdrawal is an illness, and not bad behaviour. Speak of "a client with alcohol use disorder". Before the client goes home, ask about a referral. Withdrawal care alone is not treatment for alcohol use disorder (BCCSU, 2019).</p>
 <h2 id="{ID}-report">What to report</h2>
 ''' + sbar("\"This is Adaeze Okoye, RPN on 6 North. I need the rapid response team to bed 18. Devon Abernathy, date of birth June 27, 1991, has been having a tonic-clonic seizure for 1 minute. It is his first one that we know of.\"",
  "\"He was admitted yesterday for alcohol withdrawal. There is no history of epilepsy. He has an intravenous line, and an order for intravenous lorazepam for a seizure that lasts 5 minutes or more.\"",
@@ -112,7 +123,7 @@ DEESC = skill_open(
  (False, "Set clear limits with respect. Name the behaviour, not the person: \"I want to help. I can't do that while you throw things.\"", "Limits work best when they are fair, calm and explained.", BETA),
  (True, "<strong>Leave, and call for help</strong>, if there is a threat, a weapon, or a feeling that you are not safe. Use your alarm (<a href=\"#fig-alarm\">{{ref:alarm}}</a>).", "You cannot help anyone if you are hurt.", BETA + "; <em>Occupational Health and Safety Act</em>, s. 32.0.2; Health PEI (2025)"),
  (False, "Follow the agency's code (often <strong>code white</strong> for a violent person).", "The code brings the people who are trained for this.", BETA + "; <em>Occupational Health and Safety Act</em>, s. 32.0.2; Health PEI (2025)"),
- (True, "Do not try to take a weapon or block the door.", "Trust your gut.", BETA + "; <em>Occupational Health and Safety Act</em>, s. 32.0.2; Health PEI (2025)"),
+ (True, "Do not try to take a weapon or block the door.", "Both you and the client need to be able to leave the room, without feeling that the other is in the way.", "Richmond et al. (2012)"),
  (False, "Afterward, check everyone for injury. Debrief with the client: what happened, what helped, what we should do next time. Debrief with staff. Update the plan.", "This prevents the next one.", BETA + "; NICE (2015)"),
  (False, "Report every incident and every threat, even without injury. Tell your supervisor, complete the report, and chart the facts. Complete the after-care routine.", "What is not reported is not fixed. You also protect the next nurse, and your right to benefits.", "<em>Occupational Health and Safety Act</em>, s. 28; " + AP.lower()),
 ]) + '''
@@ -130,6 +141,41 @@ DEESC = skill_open(
 <li><strong>Autism or developmental disability:</strong> less light, less noise, no touch, more time. Repeated movements may be how they calm themselves. Do not stop them.</li>
 <li><strong>Deafness, or another language:</strong> get an interpreter early. Shouting in the wrong language helps nobody.</li>
 <li><strong>Psychosis:</strong> do not agree with a false belief, and do not attack it. "I don't hear the voices. I can see that they frighten you."</li></ul>''') + '''
+<h2 id="{ID}-suicide">When a client may be thinking about suicide</h2>
+<p>This can happen on any unit, and not only in mental health. A client may say "I don't want to be here anymore", give away belongings, or seem to have lost hope. Take it seriously every time.</p>
+<ol>
+<li><strong>Ask, in plain words.</strong> Sit down, in private: "Sometimes people who feel this way think about killing themselves. Are you having thoughts like that?" Asking does not put the idea there. A review found no study in which asking led to more suicidal thoughts (Dazzi et al., 2014).</li>
+<li><strong>Listen more than you talk.</strong> Stay calm, and do not argue, judge or promise that all will be well. "Thank you for telling me. I am going to stay with you, and we will get help."</li>
+<li><strong>Do not promise to keep it a secret.</strong> Say who you have to tell, and why.</li>
+<li><strong>If the answer is yes, or you are not sure, do not leave the client alone.</strong> Use the call bell or ask a colleague to get the nurse in charge. A plan, and an intent to act on it, are warning signs of a high risk. One Ontario hospital keeps a client at high risk under constant observation until a further assessment is done and the risk has settled (Mackenzie Health, 2021).</li>
+<li><strong>Tell the prescriber right away,</strong> and ask for a mental health assessment. A screening tool helps. If you believe that the client is at risk, act on that, whatever the score says (Mackenzie Health, 2021).</li>
+<li><strong>Make the space safer.</strong> Follow your agency's checklist for the room, the belongings and what visitors bring. Explain each step, and protect the client's dignity.</li>
+<li><strong>Watch as ordered.</strong> With <strong>constant care</strong>, one person stays with one client all the time, also in the bathroom. Do not leave until the next person has taken over, face to face. Pass on the risk and the plan at every handover, break and test.</li>
+</ol>
+<p>Do not ask the client to promise not to act on the thoughts. Manitoba's provincial policy says that such promises are not based on evidence and should not be used (Shared Health, 2026). What helps more is a <strong>safety plan</strong>, made with the client by someone with the training. It lists the client's own warning signs, reasons for living, ways to cope and people to call. Before any client who has been at risk goes home, make sure that the client has a copy of the plan, a follow-up visit, and someone to call. Anyone in Canada can call or text <strong>9-8-8</strong>, the Suicide Crisis Helpline, at any hour (9-8-8: Suicide Crisis Helpline, n.d.). In immediate danger outside a hospital, call 911.</p>
+<p><strong>Chart</strong> the client's own words, what you asked, who you told and when, and how the client is being watched. The line is there for you too. If this part is hard to read, or a client's story stays with you, talk to someone you trust, your school's counsellor, or 9-8-8.</p>
+<h2 id="{ID}-abuse">When you think that someone is hurting your client</h2>
+<p>Abuse can be physical, sexual or emotional. It can also be about money, or about care that someone does not give. It happens to people of every age, gender and income. Clients may tell a nurse first, or a nurse may be the first to notice.</p>
+<p><strong>What may make you wonder.</strong> No single sign proves abuse. Look again at injuries that happen often or that the story does not explain, and at a partner or relative who answers for the client or will not leave (World Health Organization [WHO] et al., 2014). In older adults, look also for fear, withdrawal, poor hygiene, too little food, unpaid bills and unusual bank withdrawals (Government of Ontario, 2026a).</p>
+<p><strong>How to ask.</strong></p>
+<ul>
+<li><strong>Only when you are alone with the client.</strong> No partner, relative or friend should hear, and no child older than 2 years (WHO et al., 2014). You may need a reason, such as a form that the visitor can fill out at the desk. If the client needs an interpreter, use a professional.</li>
+<li><strong>Say why you are asking, and use plain words.</strong> "Many people have trouble with someone at home. Are you afraid of anyone? Has anyone hurt you, or threatened to?"</li>
+<li><strong>If the answer is yes, believe the client.</strong> "It is not your fault. Thank you for telling me." Do not confront the other person. That can put the client, and you, in danger (Government of Ontario, 2026a).</li>
+<li><strong>If the answer is no, do not push.</strong> Say what help exists, and leave the door open.</li>
+<li><strong>Ask whether it is safe to go home.</strong> The danger is higher if the violence is getting worse, a weapon has been used, the client was beaten while pregnant or has been strangled, or the client believes that this person could kill them (WHO et al., 2014). Get help before the client leaves.</li>
+</ul>
+<p><strong>Ask about pressure on the neck, and use those words.</strong> People often say "choked", or say nothing. About half have no mark on the skin (Faculty of Forensic &amp; Legal Medicine, 2024), but strangulation can tear an artery in the neck and cause a stroke later. It is also a strong warning: the risk of being killed by that partner is about seven times higher (Victoire et al., 2022). Tell the prescriber right away, even if the client looks well. Call for emergency help for trouble breathing, a changed voice, trouble swallowing, a swollen neck, a severe headache, confusion, weakness or a seizure (Faculty of Forensic &amp; Legal Medicine, 2024).</p>
+<p><strong>What must you report?</strong> In Ontario, it depends on who is being hurt.</p>
+<ul>
+<li><strong>A child under 16:</strong> you must report a reasonable suspicion yourself, right away, to a children's aid society. For ages 16 and 17, you may (<em>Child, Youth and Family Services Act, 2017</em>, s. 125).</li>
+<li><strong>A person who lives in a long-term care home:</strong> you must report harm, or a risk of harm, to the ministry: 1-866-434-0144. For a <strong>retirement home</strong>, you must report to the Retirement Homes Regulatory Authority: 1-855-275-7472. This is so whoever caused the harm: staff, family or another resident (Community Legal Education Ontario, 2019).</li>
+<li><strong>An adult who is hurt by a partner:</strong> there is no general duty to report. Respect the client's decision as much as possible. Some facts can be shared without consent, but only to reduce a serious risk of harm. Ask your manager before you do. If a child is also at risk, the duty to report the child's situation still applies (CNO, 2026).</li>
+<li><strong>An older adult who lives at home:</strong> the law does not require a report (Community Legal Education Ontario, 2019). Ask what they want, and offer help.</li>
+<li><strong>Abuse by a nurse or another member of the team:</strong> your duty to protect clients from harm covers this too (CNO, 2026). Tell the nurse in charge or your employer, whoever it is.</li>
+</ul>
+<p>Tell the nurse in charge and the prescriber, and ask for social work. Chart what you saw and the client's own words, in quotation marks. Tell the client what you will write. Do not leave it where a visitor can read it.</p>
+<p><strong>Numbers to offer, at any hour:</strong> 911 for immediate danger; Assaulted Women's Helpline, 1-866-863-0511; Talk4Healing, for Indigenous women, 1-855-554-4325; Seniors Safety Line, 1-866-299-1011; and 211 for local services (Government of Ontario, 2026a, 2026b). Ask whether it is safe to take a paper home. A list of helplines in a pocket can put a client in danger. Students: tell your instructor or preceptor at once. For a child, you still make the report yourself.</p>
 <h2 id="{ID}-you">After it happens to you</h2>
 <p>Being hit, threatened, or called a racist or sexist name hurts, even when the client is ill. Get first aid, and have injuries recorded. Tell your supervisor the same day. Your employer reports a work injury to the Workplace Safety and Insurance Board, and you may have a claim. Use the debrief, the employee assistance program and your union. Students: tell your instructor at once, and follow your school's process. Poor sleep, replaying the event, or dreading a room are normal at first. If they last, get help.</p>
 <h2 id="{ID}-report">What to report</h2>

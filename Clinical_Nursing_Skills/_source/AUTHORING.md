@@ -64,6 +64,7 @@ step only when none of these covers it. Where a starred step rests on a source f
   even when the table grows past 14 steps. Supporting detail goes in the Reason column or in the next step, without a star.
 - The routine from Section 1.1 is a step of its own, without a star and with nothing beside it ("Complete your before-care routine (Section 1.1).", "Sets up safe care.", "Section 1.1").
   It is step 1, unless something urgent or a check before the visit comes first. The closing routine is the last step. `step_rules.py` holds these rules and `check_chapter.py` runs them.
+- When you split a step, do not copy its sources to every part: each new step cites only the sources that support it.
 - When you add or split a step, correct every mention of a step number in that table: source notes, questions, other sections.
 - Every figure is mentioned where the reader needs it: `(<a href="#fig-slug">{{ref:slug}}</a>)`. `check_chapter.py` reports a figure that is not.
 - Fictional people only, with varied backgrounds. Use "they" when a person's pronouns are not given. Students sign as "PN student" or "BScN student", never "RPN student" or "SN" ("RPN" is a protected title).

@@ -27,5 +27,17 @@ INTRO = '''<p>Helping people move is one of the most common things that nurses d
  ["R: Resistance", "Is the client willing and calm?", "Frightened, angry, pulling away"],
  ["E: Equipment and environment", "Is the right equipment here and working, and is the path clear?", "Wrong size of sling; wet floor"],
 ], "Adapted from PSHSA (2008). If anything has changed, stop and reassess. You may move up to a safer method on your own judgment. Moving down to one with less help needs a new assessment first (PSHSA, 2008).") + '''
+<h2 id="larger-body">When the client has a larger body</h2>
+<p>Good care starts with the right equipment, and with respect. Some hospital furniture and equipment holds no more than 113 kg (250 lb). Alberta's hospital guideline therefore asks for a check of what the client needs at that weight or above, and sooner if the client's shape or height calls for it (Alberta Health Services [AHS], 2022). The points below come from that guideline.</p>
+<ul>
+<li><strong>Check two things on everything that the client will use: the weight limit and the width.</strong> This means the bed, chair, wheelchair, commode, walker, lift and sling. A toilet that is fixed to the wall may not be safe. A commode with the right limit can stand over it.</li>
+<li><strong>Weigh the client early and in private.</strong> Do not comment on the number. Send it ahead to the next department, so that the right table and chair are waiting.</li>
+<li><strong>Find the right sizes:</strong> gown, blood pressure cuff (Section 5.6), transfer belt and compression stockings. An injection into a muscle may need a longer needle (Section 13.8).</li>
+<li><strong>Ask how the client manages at home.</strong> They know what works. Ask the family to bring the client's own walker, and the CPAP machine if they sleep with one.</li>
+<li><strong>Help the lungs.</strong> Lying flat can make it hard to breathe. Raise the head of the bed to about 30°.</li>
+<li><strong>Look inside every skin fold at least every 12 hours.</strong> Lift folds gently, with enough helpers, and keep them dry. Do not use cornstarch, because yeast grows in it. Fat does not protect the skin: pressure injuries can form over bone, in a fold, or under a tube.</li>
+<li><strong>Use a lift, and not more people.</strong> If the client starts to fall, this guideline says not to slow the fall or lower the client. Move furniture out of the way. For other clients, Section 3.9 teaches how to guide a fall. Learn your agency's rule.</li>
+<li><strong>Do not blame every problem on weight.</strong> People who have been shamed in health care stay away from it, and come in sicker. Say "a client with obesity", not "an obese client".</li>
+</ul>
 <p>Two related topics are in other chapters. Measuring blood pressure lying and standing is taught in Chapter 5. Preventing falls, bed and chair alarms, and restraints are in Chapter 18.</p>
 '''

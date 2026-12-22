@@ -120,7 +120,7 @@ def not_addressed():
     n = common.COMPETENCIES["not_addressed"]
     return {"rn": [(ROLES[k[0]] + " " + k, v) for k, v in n["rn"].items()], "rpn": list(n["rpn"].items())}
 
-NAMES = re.compile(r"^(?:Braden|Morse|Glasgow|Korotkoff|Sims|Fowler|Trendelenburg|Foley|Jackson|Hemovac|Penrose|Yankauer|Allen|Homans|Huber|Bristol|Heimlich|Canadian|Ontario|Indigenous|Two-Spirit|Confusion Assessment|International Dysphagia|College|Wong|Cheyne|Kussmaul|Biot|Apgar|Haldane|French|Levine|Rh |Venturi|Anti-HBs)")
+NAMES = re.compile(r"^(?:Braden|Bromage|Morse|Glasgow|Korotkoff|Sims|Fowler|Trendelenburg|Foley|Jackson|Hemovac|Penrose|Yankauer|Allen|Homans|Huber|Bristol|Heimlich|Canadian|Ontario|Indigenous|Two-Spirit|Confusion Assessment|International Dysphagia|College|Wong|Cheyne|Kussmaul|Biot|Apgar|Haldane|French|Levine|Rh |Venturi|Anti-HBs)")
 
 def index_terms(chs):
     """{entry: pattern}. Glossary terms and extra topics. Entries start with a small letter unless they are names."""

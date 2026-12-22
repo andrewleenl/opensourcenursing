@@ -185,6 +185,41 @@ CARD = skill_open(
 <li><strong>Pregnancy:</strong> blood volume rises. A soft murmur or an S3 may be normal. It is still reported if it is new.</li>
 <li><strong>Older adults:</strong> irregular rhythms and valve disease are common. Ask, "Has anyone told you that you have a murmur or an irregular heartbeat?"</li>
 </ul>''') + '''
+<h2 id="{ID}-ecg">Recording a 12-lead ECG</h2>
+<p>An electrocardiogram (ECG) is a tracing of the electrical activity of the heart. Ten electrodes give 12 views of it. For new chest pain, get help first. Then the ECG should be recorded within 10 minutes of the first contact with the client (Emergency Health Services, 2019). Reading it takes more training. Your part is a clean tracing, with every electrode in the right place, because an electrode in the wrong place changes the tracing.</p>
+<ol>
+<li><strong>Start with an order or a directive, and two identifiers.</strong> Enter the client's name in the machine before you record.</li>
+<li><strong>Explain, and give privacy.</strong> The test does not hurt. The client's chest has to be bare, so close the curtain, and offer a gown that opens at the front. Raise the head of the bed to about 45°.</li>
+<li><strong>Prepare the skin.</strong> Wipe off lotion, oil and sweat. Remove hair only where it stops an electrode from sticking. Rub each spot lightly with the pad from the kit.</li>
+<li><strong>Put one electrode on each limb</strong>, just above the wrist or the ankle. If a tremor or an amputation means that you have to go higher, write that on the ECG.</li>
+<li><strong>Find V1 by counting.</strong> Slide a finger down from the notch at the top of the sternum to the angle of Louis. The space beside and just below it is the second space. Count down to the fourth. Then place all six (<a href="#fig-ecg_leads">{{ref:ecg_leads}}</a>):
+<ul>
+<li>V1: fourth space, right edge of the sternum</li>
+<li>V2: fourth space, left edge of the sternum. Count again on this side.</li>
+<li>V4: fifth space, left midclavicular line</li>
+<li>V3: halfway between V2 and V4</li>
+<li>V5: level with V4, at the front of the armpit (anterior axillary line)</li>
+<li>V6: level with V4, below the middle of the armpit (midaxillary line)</li>
+</ul></li>
+<li><strong>Put V4, V5 and V6 under the breast, and not on it.</strong> Ask the client to lift the breast, or lift it with the back of your hand. Never use the nipples as a guide.</li>
+<li><strong>Match the letters on the wires, and not the colours.</strong> Colours differ between countries. Then cover the client.</li>
+<li><strong>Record.</strong> Ask the client to lie still, relax the shoulders, and not talk. If the lines are fuzzy or wander, check the electrodes and the skin, and record again.</li>
+<li><strong>Give it at once to someone who can read it.</strong> Write on it whether the client has chest pain now. Do not rely on the reading that the machine prints.</li>
+<li><strong>If it looks abnormal, look at the client first:</strong> are they awake, is there a pulse, do they have chest pain or trouble breathing? Get emergency help if so.</li>
+</ol>
+<p class="small">Sources: NHS Borders (n.d.); WisTech Open (2023); ACT Ambulance Service (n.d.), for finding V1. If a wound or a dressing covers a spot, leave that electrode off, and write it on the ECG.</p>
+{{fig:ecg_leads}}
+<h2 id="{ID}-telemetry">When the client is on a heart monitor</h2>
+<p>A 12-lead ECG is one moment. <strong>Telemetry</strong> shows the heart rhythm all the time, on a screen that may be far from the room. The client wears a small box with five wires. The screen does not replace you: a normal line can hide a sick client, and a frightening line can be a loose wire. The points on electrodes, alarms and trips are from an Ontario hospital policy (Huron Perth Healthcare Alliance, 2018). Follow your own agency's.</p>
+<ul>
+<li><strong>Place the five electrodes on clean, dry, flat skin,</strong> away from bone. Follow the picture on the monitor or its case. In most systems, two go below the collarbones, two go below the ribs, and the fifth goes on a chest position from <a href="#fig-ecg_leads">{{ref:ecg_leads}}</a>, often V1.</li>
+<li><strong>Change the electrodes every day,</strong> and look at the skin under them. In a project on two hospital units, a daily change was followed by 46% fewer alarms (Cvach et al., 2013). Fewer false alarms make it easier to notice a real one.</li>
+<li><strong>Check the alarms at the start of every shift.</strong> Make sure that they are on, and that the limits fit this client. Never turn them off. Find out why one keeps ringing.</li>
+<li><strong>Feel the pulse yourself</strong> when you take vital signs. If it is irregular, count the apical pulse (Section 5.3).</li>
+<li><strong>Tell the person who watches the screen</strong> before the client goes for a test, has a shower or changes rooms. The signal may stop outside the unit. The Ontario policy sends a portable monitor and a qualified staff member with the client, unless the order says otherwise.</li>
+<li><strong>Teach the client</strong> to call for chest pain, dizziness, a racing heart or trouble breathing, and to say when a wire comes off.</li>
+</ul>
+<p><strong>When an alarm rings or the screen looks wrong, go to the client first.</strong> No response and no normal breathing: call a code and start CPR (Section 19.2). Awake but unwell: take vital signs, and call for urgent help. Awake and well: check the electrodes, the wires and the battery. Then ask the nurse in charge to look at the rhythm with you.</p>
 <h2 id="{ID}-report">What to report</h2>
 <p><strong>Call for emergency help</strong> for chest pain, fainting, a very fast or very slow heart rate with symptoms, or cool, clammy skin with low blood pressure. <strong>Report promptly</strong> a new irregular rhythm, a new murmur or extra sound, distended neck veins, or sudden weight gain with swelling.</p>
 ''' + sbar("\"This is Astrid, RN on 6 East, about Tomasz Wojcik, date of birth November 8, 1957. He has a new irregular heartbeat.\"",

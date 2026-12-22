@@ -1,5 +1,5 @@
 from lib import steps, box, table, doc, sbar, skill_open
-from common import INITIATE
+from common import INITIATE_SHORT
 
 CNOD = "CNO ({y:documentation})"
 TRU = "Thompson Rivers University (TRU, 2018)"
@@ -15,7 +15,7 @@ AHSV = "Alberta Health Services (AHS, 2023d)"
 
 INHALED = skill_open(
  '<p>Inhaled medications go straight to the airways, so a small dose works fast with fewer effects on the rest of the body. But the dose that reaches the lungs depends on <strong>technique</strong>, and many clients have never been shown. Each time that you give an inhaler is a chance to watch, correct and teach.</p>',
- "Inhaled medications", f'''<p><strong>Giving a substance by inhalation is a controlled act</strong> (CNO, {{y:scope}}), and this includes inhalers, nebulizers and oxygen. You need an order from a prescriber who has the authority. {INITIATE} When clients use their own inhaler by themselves, they are doing their own care. You still check, teach and document. Students do this under supervision.</p>''',
+ "Inhaled medications", f'''<p><strong>Giving a substance by inhalation is a controlled act</strong> (CNO, {{y:scope}}), and this includes inhalers, nebulizers and oxygen. You need an order or a directive in every setting, because inhalation is not on the list of acts that nurses may initiate (O. Reg. 275/94, ss. 15, 15.1). When clients use their own inhaler by themselves, they are doing their own care. You still check, teach and document. Students do this under supervision.</p>''',
  ["MAR and the client's own inhaler", "Spacer (valved holding chamber) with a mouthpiece, or with a mask that fits", "For a nebulizer: cup, tubing, mouthpiece or mask, and a compressed air source", "Stethoscope, pulse oximeter and watch", "Water, a cup and a basin for rinsing", "Personal protective equipment if the client may have a respiratory infection"]) + '''
 <h2 id="{ID}-type">Which device is it?</h2>
 ''' + table("Table 12.22 Three ways to inhale a medication", ["Device", "How the medication moves", "How to breathe in"], [
@@ -99,7 +99,7 @@ INHALED = skill_open(
 
 RECTVAG = skill_open(
  '<p>The rectal and vaginal routes are used when a medication must act where it is placed, or when the client cannot take it by mouth. These are private areas, and some clients have a history of trauma. Consent, a clear explanation and a covered body matter as much as the technique.</p>',
- "Rectal and vaginal medications", f'''<p>Putting an instrument, a hand or a finger beyond the <strong>anal verge</strong> or the <strong>labia majora</strong> is a controlled act (CNO, {{y:scope}}), and these routes need it. {INITIATE} The medication itself may also need an order. Clients who insert their own medication are doing their own care, and many prefer this. Students do this under supervision.</p>''',
+ "Rectal and vaginal medications", f'''<p>Putting an instrument, a hand or a finger beyond the <strong>anal verge</strong> or the <strong>labia majora</strong> is a controlled act (CNO, {{y:scope}}), and these routes need it. {INITIATE_SHORT} The medication itself may also need an order. Clients who insert their own medication are doing their own care, and many prefer this. Students do this under supervision.</p>''',
  ["MAR and the medication. Check the label for the route and for storage in the refrigerator", "Gloves", "Water-based lubricant", "Applicator, if the product has one", "Waterproof pad, drape, tissues, and a panty liner or pad", "Good light, a private space, and a second person if the client or policy asks for one"]) + '''
 {{fig:supps}}
 <h2 id="{ID}-rectal">Rectal medications</h2>
@@ -124,9 +124,9 @@ RECTVAG = skill_open(
  (False, "Close the door and the curtain. Help the client to lie on their back with knees bent and feet flat. Cover them, and uncover only what you need. If they cannot lie this way, try the side.", "The position relaxes the muscles. Covering protects dignity.", TRU + "; " + AHSV),
  (False, "Clean your hands, put on gloves, and lubricate the tip of the suppository or applicator with a <strong>water-based</strong> product. Fill an applicator as the label says.", "Lubricant prevents friction. Petroleum jelly can irritate the lining.", AHSV),
  (False, "Gently separate the labia with your other hand. Look for discharge, sores, swelling or bleeding.", "New findings may need a swab or a call before treatment.", TRU),
- (False, "Ask the client to take a slow breath.", "Helps the client to relax.", AHSV + "; " + TRU + "; " + BAYER),
+ (False, "Ask the client to take a slow breath.", "Helps the client to relax.", "Alberta Health Services (AHS, 2023d)"),
  (True, "Slide the medication in along the <strong>back wall</strong>, toward the lower back (<a href=\"#fig-vaginal\">{{ref:vaginal}}</a>). Stop at the depth on the label, or when the client feels that it is far enough.", "The vagina slopes toward the back.", AHSV + "; " + TRU + "; " + BAYER),
- (True, "<strong>If there is resistance or pain, stop.</strong>", "Force can injure tissue.", AHSV + "; " + TRU + "; " + BAYER),
+ (True, "<strong>If there is resistance or pain, stop.</strong>", "Force can injure tissue.", "Alberta Health Services (AHS, 2023d)"),
  (False, "With an applicator, press the plunger (<a href=\"#fig-applicator\">{{ref:applicator}}</a>), then take the applicator out with the plunger still pressed in.", "If you pull back on the plunger, it draws the medication out.", BAYER + "; " + TRU),
  (False, "Wipe away extra lubricant, from front to back. Offer a pad, not a tampon.", "Leaking is normal. A tampon soaks up the medication.", BAYER + "; " + AHSV + "; American Society of Health-System Pharmacists (2010)"),
  (False, "Ask the client to stay lying down for as long as the label says. Bedtime is often the best time for a dose.", "Lying down keeps the medication in place.", TRU + "; American Society of Health-System Pharmacists (2010)"),
@@ -147,7 +147,7 @@ RECTVAG = skill_open(
 <li><strong>Trans and non-binary clients:</strong> ask which words they use for their body, and use those.</li>
 </ul>''') + '''
 <h2 id="{ID}-report">What to report</h2>
-<p>Report bleeding, sores, severe pain, a foul smell, fever, an object that should not be there, or anything that makes you worry about abuse or assault. For suspected abuse, follow your agency's policy and the law, and stay with the client.</p>
+<p>Report bleeding, sores, severe pain, a foul smell, fever, an object that should not be there, or anything that makes you worry about abuse or assault. For suspected abuse, stay with the client, and follow the law and your agency's policy (Section 18.6).</p>
 ''' + sbar("This is Amara, RPN on the evening shift. I have stopped a vaginal treatment for Mrs. Oduya, because she is bleeding.",
  "She is 74. She has an order for estradiol vaginal tablets for dryness. Tonight was her first dose.",
  "When I separated the labia, I saw bright red blood, about the size of a two-dollar coin on the pad. I had not inserted anything. She has no pain. She says she has had spotting for a week, and has told no one.",

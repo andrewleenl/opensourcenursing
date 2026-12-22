@@ -235,6 +235,7 @@ REFS = [
  'General, O. Reg. 246/22. (2022). Under <em>Fixing Long-Term Care Act, 2021</em>, S.O. 2021, c. 39, Sched. 1. ' + link("https://www.ontario.ca/laws/regulation/220246"),
  'Groven, F. M. V., Zwakhalen, S. M. G., Odekerken-Schröder, G., Joosten, E. J. T., &amp; Hamers, J. P. H. (2017). How does washing without water perform compared to the traditional bed bath: A systematic review. <em>BMC Geriatrics, 17</em>(1), Article 31. ' + link("https://doi.org/10.1186/s12877-017-0425-4"),
  'Hamilton Health Sciences. (2014). <em>Apixaban</em> [Patient education booklet, PD 7585]. ' + link("https://hamiltonhealthsciences.ca/wp-content/uploads/2019/08/DrugCardBookletApixaban-trh.pdf"),
+ 'Health and Safety Executive. (n.d.). <em>Scalding and burning</em>. Retrieved December 22, 2026, from ' + link("https://www.hse.gov.uk/healthServices/scalding-burning.htm"),
  'Health Canada. (2024). <em>Factsheet: Button batteries</em>. ' + link("https://www.canada.ca/en/health-canada/services/household-products/battery-safety/resources/factsheet-button-batteries.html"),
  'Health Sense Ai. (n.d.). <em>Braden Scale</em>. Retrieved December 20, 2026, from ' + link("https://www.bradenscale.com/"),
  'Heart and Stroke Foundation of Canada. (n.d.). <em>Anticoagulants</em>. Retrieved December 19, 2026, from ' + link("https://www.heartandstroke.ca/heart-disease/treatments/medications/anticoagulants"),

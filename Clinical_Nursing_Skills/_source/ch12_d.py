@@ -13,6 +13,7 @@ SUMMARY = '''<h2 id="takeaways">Key takeaways</h2>
 <li><strong>Nitroglycerin:</strong> sit down first, ask about sildenafil-type medications, and get urgent help if the pain is no better in 5 minutes.</li>
 <li><strong>Patch:</strong> find the old one first, fold it, lock it away, choose a new site, press, and record. No heat.</li>
 <li><strong>Eye:</strong> one drop in the lower pouch, at least 5 minutes between drops, drops before ointment. Press on the inner corner after a beta blocker drop. <strong>Ear:</strong> warm the bottle and straighten the canal. <strong>Nose:</strong> opposite hand, and aim away from the septum.</li>
+<li><strong>Chemical in an eye: flush now,</strong> with the nearest clean water, and ask questions while it runs.</li>
 <li><strong>MDI: slow breath, with a spacer, one puff at a time. DPI: fast breath, no spacer.</strong> Rinse and spit after a corticosteroid.</li>
 <li><strong>Ask about cost, traditional medicines and language.</strong> A medication that the client cannot pay for, or does not understand, does not work.</li>
 <li><strong>After an error: client first,</strong> then tell the nurse in charge, the prescriber and the client. Document the facts and file the report.</li>
@@ -178,8 +179,16 @@ Q = [
         "Show her how to use the applicator at home, standing with one foot on a chair"],
   ans=["c"],
   rat="<strong>C is correct.</strong> The Canadian label says that an applicator may not be wanted in some pregnancies (Bayer, 2024), so the nurse asks first. <strong>A</strong> is incorrect: this changes the dose and does not answer the question. <strong>B</strong> is incorrect: the direction is right for most clients, but the applicator itself is the concern. <strong>D</strong> is incorrect: self-care is a good goal once the prescriber has said how the cream should go in."),
+ dict(id="w1", tag="Core", level="Applying", multi=False, skill=["12.6"],
+  stem="A cleaning product splashes into a co-worker's right eye. The co-worker wears contact lenses, and the nearest sink is two steps away. What should the nurse do first?",
+  opts=["Look up the product's safety data sheet, to see whether water is safe to use",
+        "Take the co-worker to the eyewash station on the next unit, because it flushes both eyes",
+        "Start flushing at the sink, with the right eye lower than the left one",
+        "Take out the contact lens, and check the vision in each eye"],
+  ans=["c"],
+  rat="<strong>C is correct.</strong> A chemical can burn the eye within minutes, so flushing starts at once with the nearest clean water. The injured eye is lower, so that the water runs away from the good one. <strong>A</strong> is incorrect: someone else finds the data sheet while the water runs. <strong>B</strong> is incorrect: the walk costs time, and tap water works. <strong>D</strong> is incorrect: the lens comes out if it is easy. If not, flush with it in place (MyHealth.Alberta.ca, 2024e). The vision is checked after the flushing (Brady, 2025)."),
 ]
-PRACTICE_QIDS = ["p1", "p2", "n1", "n2", "n3", "p3", "n4", "p4", "n5", "p5", "n6", "n7", "n8", "n9"]
+PRACTICE_QIDS = ["p1", "p2", "n1", "n2", "n3", "p3", "n4", "p4", "n5", "p5", "n6", "n7", "n8", "n9", "w1"]
 
 TERMS = list({
  "Best possible medication history (BPMH)": "A list of what a client really takes, from an interview and at least one other reliable source.",
@@ -236,6 +245,7 @@ REFS = [
  'BC College of Nurses and Midwives. (2026b, June 30). <em>Medication: Frequently asked questions</em>. ' + link("https://www.bccnm.ca/RN/learning/medication/Pages/Default.aspx"),
  'Benninger, M. S. (2008). Epistaxis and its relationship to handedness with use of intranasal steroid spray. <em>Ear, Nose &amp; Throat Journal, 87</em>(8), 463–465. ' + link("https://pubmed.ncbi.nlm.nih.gov/18712695/"),
  'Benninger, M. S., Hadley, J. A., Osguthorpe, J. D., Marple, B. F., Leopold, D. A., Derebery, M. J., &amp; Hannley, M. (2004). Techniques of intranasal steroid use. <em>Otolaryngology–Head and Neck Surgery, 130</em>(1), 5–24. ' + link(D + "10.1016/S0194-5998(03)02085-0"),
+ 'Brady, C. J. (2025). <em>How to irrigate the eye and do eyelid eversion</em>. MSD Manual Professional Edition. ' + link("https://www.msdmanuals.com/professional/eye-disorders/how-to-do-eye-procedures/how-to-irrigate-the-eye-and-do-eyelid-eversion"),
  'Canadian Lung Association. (n.d.-a). <em>Diskus inhaler</em>. Retrieved December 19, 2026, from ' + link("https://www.lung.ca/reduce-symptoms-lung-disease/how-use-your-inhaler/diskus-inhaler/"),
  'Canadian Lung Association. (n.d.-b). <em>How to use your puffer</em>. Retrieved December 19, 2026, from ' + link("https://www.lung.ca/reduce-symptoms-lung-disease/how-use-your-inhaler/how-use-your-puffer/"),
  'Canadian Patient Safety Institute &amp; Institute for Safe Medication Practices Canada. (2017). <em>Medication reconciliation in acute care: Getting started kit</em> (Version 4). ' + link("https://www.ismp-canada.org/download/MedRec/MedRec-AcuteCare-GSK-EN.pdf"),
@@ -249,7 +259,7 @@ REFS = [
  'College of Respiratory Therapists of Ontario. (2022). <em>Administering &amp; dispensing medications</em> [Professional practice guideline]. ' + link("https://www.crto.on.ca/pdf/PPG/Dispensing.pdf"),
  'Cornish, P. (2005). “Avoid the crush”: Hazards of medication administration in patients with dysphagia or a feeding tube. <em>Canadian Medical Association Journal, 172</em>(7), 871–872. ' + link(D + "10.1503/cmaj.050176"),
  'Davies, I. J., Brown, N. H., Wen, J. C., Stinnett, S. S., Kubelick, K., Patel, R. P., Benokraitis, K. L., Greene, L., Cheek, C., &amp; Muir, K. W. (2016). An upright eyedrop bottle: Accuracy, usage of excess drops, and contamination compared to a conventional bottle. <em>Clinical Ophthalmology, 10</em>, 1411–1417. ' + link(D + "10.2147/OPTH.S104751"),
- 'Disclosure Working Group. (2011). <em>Canadian disclosure guidelines: Being open and honest with patients and families</em>. Canadian Patient Safety Institute. ' + link("https://a-ca.storyblok.com/f/850807391887861/0cf6435fc0/canadian-disclosure-guidelines-appendix-d-checklist-for-disclosure-p-final-uae.pdf"),
+ 'Disclosure Working Group. (2011). <em>Canadian disclosure guidelines: Being open and honest with patients and families</em>. Canadian Patient Safety Institute. ' + link("https://cfhi-fcass.ca/media/v4zni14t/cpsi-canadian-disclosure-guidelines-final-ua.pdf"),
  'Ernstmeyer, K., &amp; Christman, E. (Eds.). (2023). <em>Nursing skills</em> (2nd ed.). WisTech Open. ' + link("https://wtcs.pressbooks.pub/nursingskills/"),
  'Flach, A. J. (2008). The importance of eyelid closure and nasolacrimal occlusion following the ocular instillation of topical glaucoma medications, and the need for the universal inclusion of one of these techniques in all patient treatments and clinical studies. <em>Transactions of the American Ophthalmological Society, 106</em>, 138–145. ' + link("https://pmc.ncbi.nlm.nih.gov/articles/PMC2646444/"),
  'Galderma Canada. (2022). <em>Clobex Spray (clobetasol propionate spray)</em> [Product monograph]. ' + link("https://pdf.hres.ca/dpd_pm/00066338.PDF"),
@@ -263,6 +273,8 @@ REFS = [
  'Government of Ontario. (2026c). <em>Get help with high prescription drug costs</em>. ' + link("https://www.ontario.ca/page/get-help-high-prescription-drug-costs"),
  'Great Ormond Street Hospital. (2024). <em>How to give your child ear drops or spray</em>. ' + link("https://www.gosh.nhs.uk/conditions-and-treatments/medicines-information/medicines-advice/how-give-your-child-ear-drops-or-spray/"),
  'Health Canada. (2005, April 26). <em>Association of transdermal drug patches with thermal burns during magnetic resonance imaging procedures: Notice to hospitals</em>. ' + link("https://recalls-rappels.canada.ca/en/alert-recall/association-transdermal-drug-patches-thermal-burns-during-magnetic-resonance-imaging"),
+ 'Health Canada. (2015, July 9). <em>Summary safety review: Acetaminophen – Liver injury</em>. ' + link("https://dhpp.hpfb-dgpsa.ca/documents-d-examen/ressource/SSR00120"),
+ 'Health Canada. (2016). <em>Let\'s talk about acetaminophen</em>. ' + link("https://www.healthycanadians.gc.ca/publications/drugs-products-medicaments-produits/let-s-talk-acetaminophen-parlons-acetaminophene/alt/pub-eng.pdf"),
  'Health Canada. (2019). <em>Module 1: Overview of Vanessa\'s Law and reporting requirements</em>. ' + link("https://www.canada.ca/en/health-canada/services/drugs-health-products/medeffect-canada/adverse-reaction-reporting/mandatory-hospital-reporting/education/module-1.html"),
  ref("hcca"),
  'Heart and Stroke Foundation of Canada. (2021). <em>Taking action for optimal community and long-term stroke care: Section 3.3, nutrition and swallowing</em> [Slides]. ' + link("https://heartandstroke.ca/-/media/1-stroke-best-practices/tacls/tacls-swallowingnutrition-april20"),
@@ -281,6 +293,7 @@ REFS = [
  IS + '(2016a). <em>Frequently asked questions: Disposal of fentanyl patches</em>. ' + link("https://www.ismp-canada.org/download/ocil/FAQ-fentanyl-patches-discarded.pdf"),
  IS + '(2016b). <em>Frequently asked questions: Independent double checks</em>. ' + link("https://www.ismp-canada.org/download/ocil/FAQ-IDC-high-risk-meds-1Nurse.pdf"),
  IS + '(2016c). <em>Frequently asked questions: Range dose orders</em>. ' + link("https://www.ismp-canada.org/download/ocil/FAQ-prescriber-orders-range-doses.pdf"),
+ IS + '(2017). Acetaminophen: Preventing harm through safe use. <em>ISMP Canada Safety Bulletin, 17</em>(4), 1–7. ' + link("https://www.ismp-canada.org/download/safetyBulletins/2017/ISMPCSB2017-04-Acetaminophen.pdf"),
  IS + '(2018, November 21). Do not use a syringe for a topical product: A focus on chlorhexidine disinfectant solutions. <em>ISMP Canada Safety Bulletin, 18</em>(9). ' + link("https://www.ismp-canada.org/download/safetyBulletins/2018/ISMPCSB2018-i9-Chlorhexidine.pdf"),
  IS + '(2021, November 11). Lack of pediatric formulations: A call to action. <em>ISMP Canada Safety Bulletin, 21</em>(10). ' + link("https://ismpcanada.ca/wp-content/uploads/2022/01/ISMPCSB2021-i10-Pediatric-Formulations-1.pdf"),
  IS + '(2023, December 19). Pre-pouring medications: A risky approach. <em>ISMP Canada Safety Bulletin, 23</em>(12). ' + link("https://ismpcanada.ca/wp-content/uploads/ISMPCSB2023-i12-Pre-Pouring.pdf"),
@@ -295,7 +308,10 @@ REFS = [
  'MyHealth.Alberta.ca. (2024b). <em>Inserting eardrops safely</em>. ' + link("https://myhealth.alberta.ca/Health/pages/conditions.aspx?hwid=zm6165"),
  'MyHealth.Alberta.ca. (2024c). <em>Using a dry powder inhaler: Care instructions</em>. ' + link("https://myhealth.alberta.ca/Health/aftercareinformation/pages/conditions.aspx?hwid=ud2113"),
  'MyHealth.Alberta.ca. (2024d). <em>Using nitroglycerin for angina</em>. ' + link("https://myhealth.alberta.ca/Health/pages/conditions.aspx?hwid=hw85228spec"),
+ 'MyHealth.Alberta.ca. (2024e). <em>Eye injury: First aid for chemical burns</em>. ' + link("https://myhealth.alberta.ca/Health/Pages/conditions.aspx?hwid=tw9187"),
+ 'MyHealth.Alberta.ca. (2024f). <em>Taking medicines as prescribed</em>. ' + link("https://myhealth.alberta.ca/Health/pages/conditions.aspx?hwid=zp4125"),
  'National Asthma Council Australia. (2026). <em>Inhaler technique for people with asthma or COPD</em>. ' + link("https://files.nationalasthma.org.au/resources/Inhaler-technique-people-with-asthma-COPD_2026.pdf"),
+ 'NHS Specialist Pharmacy Service. (2025). <em>Advising on missed or delayed doses of medicines</em>. ' + link("https://www.sps.nhs.uk/articles/advising-on-missed-or-delayed-doses-of-medicines/"),
  'Nova Scotia Health. (2026). <em>How to use your metered-dose inhaler (MDI) with a spacer device</em> (Pamphlet 1302). ' + link("https://www.nshealth.ca/sites/default/files/documents/1302-2026.07.20.pdf"),
  'Novartis Pharmaceuticals Canada. (2017). <em>Ciprodex (ciprofloxacin and dexamethasone otic suspension)</em> [Product monograph]. ' + link("https://pdf.hres.ca/dpd_pm/00041611.PDF"),
  'O\'Driscoll, B. R., Howard, L. S., Earis, J., &amp; Mak, V. (2017). British Thoracic Society guideline for oxygen use in adults in healthcare and emergency settings. <em>BMJ Open Respiratory Research, 4</em>(1), Article e000170. ' + link(D + "10.1136/bmjresp-2016-000170"),

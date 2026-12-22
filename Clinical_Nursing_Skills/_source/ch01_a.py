@@ -3,7 +3,7 @@ from common import outcomes
 
 OUTCOMES = outcomes(1)      # the outcomes and their competency numbers are in competencies.json
 
-INTRO = '''<p>This book teaches 167 skills. This chapter teaches the six that go with all the others. Whether you are giving a bed bath or starting an intravenous line, you clean your hands, introduce yourself, confirm who the client is, explain what you will do, obtain consent, decide that you are the right person to do it, document it, and tell the team what matters. These steps look simple, and they are easy to skip on a busy shift. They are also where many serious errors begin: the right procedure done perfectly on the wrong client is still a harmful incident.</p>
+INTRO = '''<p>This book teaches 167 skills. This chapter teaches the six that go with all the others. They are the same for a bed bath and for an intravenous line. You clean your hands, introduce yourself, and confirm who the client is. You explain what you will do, obtain consent, and decide whether you are the right person to do it. Then you document it, and tell the team what matters. These steps look simple, and they are easy to skip on a busy shift. They are also where many serious errors begin: the right procedure done perfectly on the wrong client is still a harmful incident.</p>
 <p>Later chapters do not repeat these steps in full. When a steps table begins with "Complete the before-care routine", it means Section 1.1.</p>
 ''' + box("canada", "Rules that apply to every skill in this book", '''<ul>
 <li>The College of Nurses of Ontario (CNO) sets the practice standards that all Ontario nurses must meet. Its <em>Documentation</em> standard was rewritten and has been in effect since February 1, 2026 (CNO, {y:documentation}).</li>
@@ -23,4 +23,5 @@ INTRO = '''<p>This book teaches 167 skills. This chapter teaches the six that go
 
 <h2 id="error">When something goes wrong</h2>
 <p>Everyone makes errors, including experienced nurses. What protects clients is what happens next. If you make an error or nearly make one, look after the client first, then tell your instructor or the nurse in charge, document the facts and complete your agency's incident report. Nurses report errors and learn from them (CNO, {y:conduct}). A near miss that is reported lets the team fix the cause before someone is harmed.</p>
+<p>The client also has a right to know. Canadian guidelines say that an incident that harmed a client is always disclosed to them, and that one that reached them without harm generally is (Disclosure Working Group, 2011). This means the facts in plain words, an apology, and what will happen next. A student does not do this alone: ask your instructor or the nurse in charge who will lead the talk. Chapter 12 (its introduction) and Section 18.2 say more.</p>
 '''

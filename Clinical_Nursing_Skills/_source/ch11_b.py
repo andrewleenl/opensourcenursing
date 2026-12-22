@@ -55,13 +55,22 @@ GLUCOSE = skill_open('''<p>A drop of blood from a finger gives a glucose result 
 <li><strong>Cannot swallow safely, or cannot be roused:</strong> nothing by mouth. Call the rapid response team, or 911 outside a hospital. Glucagon or IV glucose is needed, by order or directive.</li></ul>
 <p class="small">Source: Lega et al. (2023). Section 19.7 teaches the full response. Hold insulin and call the prescriber.</p>
 {{fig:lo}}
+<h2 id="{ID}-sensor">When the client wears a glucose sensor</h2>
+<p>Many clients with diabetes wear a continuous glucose monitor (CGM): a small sensor on the arm or the abdomen that sends a reading to a phone, a reader or an insulin pump. It measures the glucose in the fluid under the skin, and not in the blood. In hospital, many things can affect how well it works. Alberta's rules for hospitals (MyHealth.Alberta.ca, 2026) are a good guide where your agency has none:</p>
+<ul>
+<li><strong>Use the hospital meter for every decision:</strong> an insulin dose, a change in medication, and low glucose. The client's own sensor or home meter is not approved for this.</li>
+<li><strong>Let the client keep the sensor on, and look at the trend together.</strong> A falling line, or an alarm for low glucose, is a reason to do a finger test now.</li>
+<li><strong>Do finger tests even if the sensor runs an insulin pump.</strong> Some pumps change the insulin by themselves, from the sensor's reading. Tell the prescriber that the client has one.</li>
+<li><strong>Ask before a scan.</strong> Most sensors come off for magnetic resonance imaging (MRI), because the magnet can heat them or pull them out. A few models may stay on. For most X-rays and CT scans the sensor can stay, unless it is in the area to be imaged. Tell the imaging department the model.</li>
+<li><strong>Check the skin</strong> around the sensor when you do a skin assessment, and chart where it is.</li>
+</ul>
 ''' + box("life", "glucose testing at every age", '''<ul>
 <li><strong>Newborns and infants:</strong> use the outer or inner side of the heel, never the finger. World guidance changes to the finger at about 6 months and 10 kg (World Health Organization, n.d.). Some Canadian hospitals wait until 1 year (Fraser Health, 2021). Follow your pediatric policy, and use a lancet made for infants.</li>
 <li><strong>Children:</strong> let them choose the finger. Use a shorter lancet. After two failed tries, stop and ask a colleague (World Health Organization, n.d.).</li>
 <li><strong>Pregnancy:</strong> targets are tighter and tests are more frequent. Use the targets in the order.</li>
 <li><strong>Older adults:</strong> low glucose may look like a stroke, a fall or sudden confusion. Test early. Skin is thin, so use light pressure and a shallow lancet.</li>
 <li><strong>Dark skin:</strong> bruises and calluses on the fingertips can be harder to see. Feel for them.</li>
-<li><strong>Clients who wear a glucose sensor:</strong> do a finger test when the sensor and the symptoms do not match, and whenever your agency's policy requires one for insulin doses.</li></ul>''') + '''
+<li><strong>Clients who wear a glucose sensor:</strong> do a finger test when the sensor and the symptoms do not match, and before any insulin dose in hospital. See the part above.</li></ul>''') + '''
 <h2 id="{ID}-report">What to report</h2>
 <ul><li><strong>Right away:</strong> below 3.9 mmol/L, or "Lo" on the screen (<a href="#fig-lo">{{ref:lo}}</a>); "Hi" on the screen; a high result in a client who is vomiting, drowsy or breathing fast and deep.</li>
 <li><strong>The same shift:</strong> results outside the limits in the order; two or more results above target; a client who is not eating but has insulin ordered.</li></ul>

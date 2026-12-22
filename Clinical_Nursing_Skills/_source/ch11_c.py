@@ -16,7 +16,16 @@ MIDSTREAM = skill_open('''<p>Urine in the bladder is usually close to free of ge
  "midstream urine", '''<p>This is not a controlled act. RNs and RPNs collect urine, and teach clients to collect their own. Care providers who have been taught may help. The <strong>test</strong> still needs an order or a directive. If your unit has a directive that lets nurses send a culture, it will list the symptoms that the client must have. Follow that list.</p>''',
  ["Sterile, leak-proof container with a lid", "Cleansing wipes from the kit, or soap, water and a clean cloth", "Gloves, if you are helping", "Label and requisition", "Biohazard bag", "Bedpan, commode or urinal, clean, for a client who cannot use the toilet", "A written or picture guide in the client's language"]) + '''
 <h2 id="{ID}-should">Should this be sent?</h2>
-<p>Send a culture because of symptoms, not because of how the urine looks or smells. For a long-term care resident without a catheter, the minimum is <strong>new burning or pain when passing urine</strong>, or <strong>two or more</strong> of these: fever, new or worse urgency or frequency, pain above the pubic bone, blood that can be seen, pain in the side, or new incontinence (Choosing Wisely Canada, n.d.). Pregnant clients, and clients about to have certain urinary tract procedures, are tested even without symptoms (Choosing Wisely Canada, 2021).</p>
+<p>Send a culture because of symptoms, not because of how the urine looks or smells. For a long-term care resident without a catheter, the minimum is <strong>new burning or pain when passing urine</strong>, or <strong>two or more</strong> of these (Choosing Wisely Canada, n.d.):</p>
+<ul>
+<li>fever</li>
+<li>new or worse urgency or frequency</li>
+<li>new incontinence</li>
+<li>pain above the pubic bone</li>
+<li>pain in the side</li>
+<li>blood that can be seen.</li>
+</ul>
+<p>Pregnant clients, and clients about to have certain urinary tract procedures, are tested even without symptoms (Choosing Wisely Canada, 2021).</p>
 <h2 id="{ID}-clean">Does cleaning first make a difference?</h2>
 <p>Less than tradition says. In women, studies show about the same contamination with or without cleaning first (LaRocco et al., 2016; Llor et al., 2023). The review by LaRocco and colleagues still recommends midstream collection <strong>with</strong> cleaning for women, men and children, because the evidence is not strong enough to support leaving it out. So teach it. If an adult cannot manage the wipes, a good midstream specimen is still worth sending. In children, the review advises against skipping the cleaning. What clearly matters is <strong>midstream, not the first part</strong>, and <strong>getting it cold</strong>.</p>
 <h2 id="{ID}-steps">Steps</h2>

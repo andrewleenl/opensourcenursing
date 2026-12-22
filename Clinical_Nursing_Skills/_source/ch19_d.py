@@ -9,6 +9,9 @@ DPD = "https://pdf.hres.ca/dpd_pm/"
 SUMMARY = '''<h2 id="takeaways">Key takeaways</h2>
 <ol class="takeaways">
 <li><strong>Call early.</strong> One trigger, a high score, or your own worry is enough. Nobody needs permission.</li>
+<li><strong>Heavy bleeding: press hard and do not let go.</strong> If that fails on an arm or a leg, use a tourniquet, and write down the time.</li>
+<li><strong>Face, arm or speech trouble that is new: call the stroke team now.</strong> Say when the client was last well, test the sugar, and give nothing by mouth.</li>
+<li><strong>Fire:</strong> people out, door closed, alarm, call. Fight it only if it is small, you are trained, and you are not alone.</li>
 <li><strong>No normal breathing and no pulse, or not sure, after 10 seconds: start CPR.</strong> Gasping is not breathing.</li>
 <li><strong>Good CPR:</strong> 100 to 120 a minute, 5 to 6 cm, all the way up, 30:2, pauses under 10 seconds, change every 2 minutes. Stay in the bed, and press the CPR release.</li>
 <li><strong>AED:</strong> on first, bare and dry chest, pad 2 under the left armpit, oxygen 1 metre away, and back to compressions at once.</li>
@@ -181,8 +184,24 @@ Q = [
         "Stay with the client, and test the glucose again at 1025"],
   ans=["d"],
   rat="<strong>D is correct.</strong> The sugar needs about 15 minutes to work, so a test or a second dose at 5 minutes is too soon. Test at 1025, and give another 15 g if the result is still below 3.9 mmol/L (Lega et al., 2023). Stay, because the client could get worse. <strong>A</strong> and <strong>B</strong> are incorrect: more sugar before the test can swing the glucose high for hours. <strong>C</strong> is incorrect: glucagon is for a client who cannot swallow safely or will not wake."),
+ dict(id="w2", tag="Core", level="Applying", multi=False, skill=["19.1"],
+  stem="A nurse finds a client with bright red blood pouring from a dialysis fistula in the arm. The nurse presses hard on it with gauze and calls out for help. In less than a minute, the gauze is soaked. What should the nurse do next?",
+  opts=["Put more gauze on top, and press harder",
+        "Lift the gauze to find where the blood comes from",
+        "Leave to get a tourniquet from the supply room",
+        "Wrap the arm loosely, and take the blood pressure"],
+  ans=["a"],
+  rat="<strong>A is correct.</strong> Leave the soaked gauze in place, add more, and press harder (Canadian Red Cross, 2025). <strong>B</strong> is incorrect: lifting the gauze takes the pressure away. <strong>C</strong> is incorrect: the client could bleed to death while the nurse is gone. Send someone else, and keep pressing. <strong>D</strong> is incorrect: a loose wrap does not stop the bleeding, and the blood pressure can wait until someone else can take it."),
+ dict(id="w3", tag="Core", level="Applying", multi=False, skill=["19.1"],
+  stem="At 0630, a client on a surgical unit wakes with a weak left arm and slurred speech. The night nurse says that the client was well at 2300 and asleep at 0300. Blood glucose is 5.9 mmol/L. What should the nurse report as the time when the client was last well?",
+  opts=["0630, because this is when the signs were first seen",
+        "0300, because this is when the client was last checked",
+        "2300, because this is when someone last saw the client well",
+        "No time, because no one knows when the signs began"],
+  ans=["c"],
+  rat="<strong>C is correct.</strong> The time last well is the last time that someone saw the client without the signs. At 2300 the client was awake and well. <strong>A</strong> is incorrect: the stroke may have started hours before the client woke, and a wrong time could lead to a treatment that is not safe. <strong>B</strong> is incorrect: a nurse cannot see a weak arm or slurred speech in a client who is asleep. <strong>D</strong> is incorrect: the team needs a time to choose a treatment, and some clients can be treated up to 24 hours after they were last seen well (Stroke Services BC, 2026)."),
 ]
-PRACTICE_QIDS = ["p1", "n1", "p2", "n2", "p3", "n3", "p4", "n4", "p5", "n5", "n6", "n7", "w1"]
+PRACTICE_QIDS = ["p1", "n1", "p2", "n2", "p3", "n3", "p4", "n4", "p5", "n5", "n6", "n7", "w1", "w2", "w3"]
 
 TERMS = list({
  "Abdominal thrust": "A sharp push in and up, just above the navel, that forces air out of the lungs to move an object from the airway.",
@@ -208,6 +227,7 @@ TERMS = list({
  "Recoil": "The chest coming all the way back up between compressions, so that the heart can fill.",
  "Recovery position": "Lying on the side with the upper knee bent, for a person who is not fully awake but breathes normally.",
  "Sepsis": "An infection that has begun to damage the body's own organs.",
+ "Tourniquet": "A tight band above a wound on an arm or a leg. It stops bleeding that pressure cannot control.",
 }.items())
 
 ILC = "2025 International Liaison Committee on Resuscitation consensus on science with treatment recommendations"
@@ -238,14 +258,17 @@ REFS = [
  'Halperin, I. J., Wicklow, B., Amed, S., Chambers, A., Courage, C., Cummings, E., Kirkland, P., MacKay, D., Nakhla, M., Punthakee, Z., Ryan, P. M., Sawatsky, L., Senior, P. A., Sidhu, B. S., &amp; Weisman, A. (2025). Glycemic management across the lifespan for people with type 1 diabetes: A clinical practice guideline. <em>Canadian Journal of Diabetes, 49</em>(1), 5–18. ' + link(D + "10.1016/j.jcjd.2025.01.001"),
  'Health Canada. (2026). <em>About the Good Samaritan Drug Overdose Act</em>. Government of Canada. ' + link("https://www.canada.ca/en/health-canada/services/opioids/about-good-samaritan-drug-overdose-act.html"),
  ref("hcca"),
+ 'Heart and Stroke Foundation of Canada. (2022). <em>Canadian stroke best practice recommendations: Acute stroke management</em> (7th ed., update 2022, with a 2025 interim update on thrombectomy). ' + link("https://www.strokebestpractices.ca/recommendations/acute-stroke-management"),
  'Heart and Stroke Foundation of Canada. (2025a). <em>Highlights of the 2025 American Heart Association guidelines for CPR and ECC: Heart and Stroke Foundation of Canada edition</em>. ' + link(HSF + "GuidelinesHighlightsEN2025"),
  'Heart and Stroke Foundation of Canada. (2025b, October 22). <em>New CPR guidelines for Canada released</em> [News release]. ' + link("https://www.heartandstroke.ca/what-we-do/media-centre/news-releases/new-cpr-guidelines-for-canada-released"),
  'Heart and Stroke Foundation of Canada. (2025c). <em>2025 interim training materials: ACLS provider manual and ACLS for experienced providers manual and resource text changes</em>. ' + link(HSF + "Guidelines2025InterimACLSProviderManualEN"),
  'Heart and Stroke Foundation of Canada. (2025d). <em>2025 interim training materials: BLS provider manual changes</em>. ' + link(HSF + "Guidelines2025InterimBLSProviderManualEN"),
  'Heart and Stroke Foundation of Canada. (2025e). <em>2025 interim training materials: Heartsaver student workbook changes</em>. ' + link(HSF + "Guidelines2025InterimHeartsaverStudentWorkbookEN"),
  'Heart and Stroke Foundation of Canada. (2025f). <em>2025 interim training materials: PEARS provider manual changes</em>. ' + link(HSF + "Guidelines2025InterimPEARSProviderManualEN"),
+ 'Holland Bloorview Kids Rehabilitation Hospital. (n.d.). <em>Emergency preparedness</em>. Retrieved December 22, 2026, from ' + link("https://www.hollandbloorview.ca/node/17736"),
  'Institute for Safe Medication Practices Canada. (2017). Epinephrine use for anaphylaxis: A multi-incident analysis. <em>ISMP Canada Safety Bulletin, 17</em>(6). ' + link("https://ismpcanada.ca/wp-content/uploads/ISMPCSB2017-06-EpinephrineAnaphylaxis.pdf"),
  'Lega, I. C., Yale, J.-F., Chadha, A., Paty, B., Roscoe, R., Snider, M., Steier, J., Bajaj, H. S., Barnes, T., Gilbert, J., Honshorst, K., Kim, J., Lewis, J., MacDonald, B., MacKay, D., Mansell, K., Senior, P., Rabi, D., &amp; Sherifali, D. (2023). Hypoglycemia in adults. <em>Canadian Journal of Diabetes, 47</em>(7), 548–559. ' + link(D + "10.1016/j.jcjd.2023.08.003"),
+ 'London Health Sciences Centre. (n.d.). <em>Fire response and evacuation review</em> [Learning module]. Retrieved December 22, 2026, from ' + link("https://medicalaffairs.lhsc.on.ca/fire/files/Fire%20Learning%20-%20PARTIALLY%20ACCESSIBLE.pdf"),
  'Maharaj, R., Raffaele, I., &amp; Wendon, J. (2015). Rapid response systems: A systematic review and meta-analysis. <em>Critical Care, 19</em>(1), Article 254. ' + link(D + "10.1186/s13054-015-0973-y"),
  'McGaughey, J., Fergusson, D. A., Van Bogaert, P., &amp; Rose, L. (2021). Early warning systems and rapid response systems for the prevention of patient deterioration on acute adult hospital wards. <em>Cochrane Database of Systematic Reviews, 2021</em>(11), Article CD005529. ' + link(D + "10.1002/14651858.CD005529.pub3"),
  'McLane, P., Bill, L., Healy, B., Barnabe, C., Plume, T. B., Bird, A., Colquhoun, A., Holroyd, B. R., Janvier, K., Louis, E., Rittenbach, K., Curtin, K. D., Fitzpatrick, K. M., Mackey, L., MacLean, D., &amp; Rosychuk, R. J. (2024). Leaving emergency departments without completing treatment among First Nations and non–First Nations patients in Alberta: A mixed-methods study. <em>Canadian Medical Association Journal, 196</em>(15), E510–E523. ' + link(D + "10.1503/cmaj.231019"),
@@ -267,6 +290,7 @@ REFS = [
  f'Scholefield, B. R., Acworth, J., Ng, K.-C., Tiwari, L. K., Raymond, T. T., Christoff, A., Katzenschlager, S., Escalante-Kanashiro, R., Bansal, A., Topjian, A., Kleinman, M., Kurosawa, H., Myburgh, M. C., del Castillo, J., Rossano, J., Djakow, J., Guerguerian, A.-M., Nadkarni, V. M., Bittencourt Couto, T., . . . de Caen, A. R. (2025). Pediatric life support: {ILC}. <em>Circulation, 152</em>(16_suppl_1), S116–S164. ' + link(D + "10.1161/cir.0000000000001362"),
  'Soh, L., Ling, R. R., Chua, W. L., Aw, J. J., Robertson, N., Saripalli, K. R., Sharp, D., Zhao, S., Jones, D., &amp; Subramaniam, A. (2026). Prevalence, treatment, and outcomes of sepsis during rapid response team calls: A systematic review and meta-analysis. <em>Critical Care and Resuscitation, 28</em>(1), Article 100172. ' + link(D + "10.1016/j.ccrj.2026.100172"),
  'Strides Pharma Canada. (2026). <em>Acarbose tablets</em> [Product monograph]. Health Canada Drug Product Database. ' + link(DPD + "00084907.PDF"),
+ 'Stroke Services BC. (2026). <em>Position statement: FAST VAN</em>. Provincial Health Services Authority. ' + link("https://www.phsa.ca/Stroke-Services-Site/Documents/FAST%20VAN%20Position%20Statement_2026%20FINAL.pdf"),
  'Turpel-Lafond, M. E. (2020). <em>In plain sight: Addressing Indigenous-specific racism and discrimination in B.C. health care</em> [Full report]. ' + link("https://engage.gov.bc.ca/app/uploads/sites/613/2020/11/In-Plain-Sight-Full-Report-2020.pdf"),
  'Viatris Specialty. (2026). <em>EpiPen and EpiPen Jr (epinephrine auto-injectors)</em> [Prescribing information]. Health Canada Drug Product Database. ' + link(DPD + "00084800.PDF"),
 ]

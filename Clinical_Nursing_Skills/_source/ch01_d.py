@@ -6,11 +6,14 @@ SUMMARY = '''<h2 id="takeaways">Key takeaways</h2>
 <li><strong>Two identifiers, every time.</strong> Ask the client to <em>tell</em> you their name and date of birth, then match them to the band and the order. A room number is never an identifier. If something does not match, stop.</li>
 <li><strong>Consent is a conversation.</strong> Explain the treatment, its benefits, risks and alternatives, and what may happen without it. Check with teach-back. A client can refuse or change their mind at any time.</li>
 <li><strong>There is no minimum age of consent in Ontario.</strong> Capacity depends on the decision and can change.</li>
+<li><strong>Ask how the client wants to communicate.</strong> Face a client who is hard of hearing. Say who you are to a client who is blind. Book a sign language interpreter for consent.</li>
 <li><strong>Ask four questions before you act:</strong> authority, context, competence, client. One "no" or "not sure" means stop and consult.</li>
 <li><strong>In a hospital, every controlled act needs an order or directive.</strong> Elsewhere, competent RNs and RPNs may initiate the procedures listed in the regulation.</li>
+<li><strong>Assign the task, and keep the thinking.</strong> Check that the person can do it, say what to call you about, and follow up.</li>
 <li><strong>Document facts, promptly, under your own login.</strong> Never in advance, never for someone else, never by deleting the original.</li>
 <li><strong>Open only the records you need.</strong> Curiosity is not a reason.</li>
 <li><strong>Report with SBAR, read back, and escalate</strong> until the client is safe.</li>
+<li><strong>On the phone or on video,</strong> ask where the client is right now, so that you can send help.</li>
 </ol>
 '''
 
@@ -187,9 +190,41 @@ Q = [
         "Take the supplies away, and chart “Client refused feeding tube”"],
   ans=["a"],
   rat="<strong>A is correct.</strong> A client can change their mind at any time, even after signing. Asking why may show a fear or a question that someone can answer, and the practitioner needs to know (CNO, {y:consent}). <strong>B</strong> is incorrect: a signed form does not cancel a refusal. <strong>C</strong> is incorrect: nothing here suggests that the client is incapable, so nobody else decides. <strong>D</strong> is incorrect: it respects the refusal, but it ends the talk too soon. The reason is missing, and the practitioner does not know."),
+ dict(id="w2", tag="Core", level="Applying", multi=False, skill=["1.3"],
+  stem="A nurse phones a client at home, 2 days after surgery. The client has given two identifiers and agreed to the call. Halfway through a sentence, the client becomes too short of breath to talk. What should the nurse have asked for at the start, so that help can be sent now?",
+  opts=["The name of the client's family doctor and pharmacy",
+        "The client's health card number and its expiry date",
+        "The time of the client's next visit to the surgeon",
+        "The address of the place where the client is right now"],
+  ans=["d"],
+  rat="<strong>D is correct.</strong> Someone who calls from a phone could be anywhere. CNO expects nurses to check where the client is during virtual care (CNO, {y:virtual}), and an ambulance needs the address. The nurse gets 911 to that place, and stays on the line. <strong>A, B and C</strong> are useful facts for the chart, but none of them tells the ambulance where to go."),
+ dict(id="w3", tag="Core", level="Applying", multi=False, skill=["1.4"],
+  stem="A nurse has six clients and asks a personal support worker for help. Which request is best?",
+  opts=["“Please walk Ms. Roy to the bathroom, and decide whether she is steady enough to go alone from now on.”",
+        "“Could you look after beds 4 and 6 this morning? Just let me know if anything comes up.”",
+        "“Please help Mr. Hall to wash. He tires fast. Stop and call me if he is short of breath, and tell me how his heels look.”",
+        "“You did a dressing for someone last month, so could you do Mrs. Lee's abdominal wound and chart it?”"],
+  ans=["c"],
+  rat="<strong>C is correct.</strong> It names the client and the task, gives the risk, says when to stop and call, and asks for a report. The nurse then follows up (CNO, n.d.). <strong>A</strong> is incorrect: helping her to walk is a fair task, but deciding whether she is safe alone is an assessment, and that is the nurse's. <strong>B</strong> is incorrect: it does not say what to do or what to watch for, so a warning sign can be missed. <strong>D</strong> is incorrect: one dressing on another client does not show competence for this one. The nurse has not assessed the wound, and an open wound below the skin may be a controlled act."),
+ dict(id="w4", tag="Core", level="Applying", multi=False, skill=["1.3"],
+  stem="A client who is Deaf and uses American Sign Language is booked for surgery tomorrow. The surgeon is on the way to explain it and obtain consent. The client's daughter signs well and offers to help. What should the nurse do?",
+  opts=["Ask the daughter to interpret, and record her name and relationship in the chart",
+        "Give the client the printed consent form, and ask them to write down any questions",
+        "Speak slowly and loudly, and check that the client can read lips",
+        "Book a professional sign language interpreter, and tell the surgeon"],
+  ans=["d"],
+  rat="<strong>D is correct.</strong> Consent is a detailed talk, and it needs a professional interpreter (Southlake Regional Health Centre &amp; Canadian Hearing Society, 2015). The daughter can stay for support if the client wants her there. <strong>A</strong> is incorrect: a family member may leave out or soften bad news, and may not know the medical signs. <strong>B</strong> is incorrect: English may be the client's second language, and a form does not replace the talk. <strong>C</strong> is incorrect: loud speech does not help, and lip reading misses too much for a talk like this one."),
+ dict(id="w5", tag="Core", level="Analyzing", multi=False, skill=["1.5"],
+  stem="After a hard shift, a nursing student writes to a private group of classmates: “Today I helped look after a teenager who lost a hand in a snowblower in our town. So proud of my team.” The post has no name, no hospital and no photo. What is the best judgment?",
+  opts=["It is a privacy breach, because people in the town could work out who the client is",
+        "It is acceptable, because the group is private and only has nursing students in it",
+        "It is acceptable, because the post has no name, no photo and no hospital",
+        "It would be acceptable if the student added that the family is doing well"],
+  ans=["a"],
+  rat="<strong>A is correct.</strong> The age, the place and a rare injury point to one person, so the story identifies the client without a name (CNO, {y:social}). The student should take it down, and tell the instructor and the agency's privacy office. <strong>B</strong> is incorrect: anyone in the group can copy or repeat it, and classmates have no reason to know. <strong>C</strong> is incorrect: taking out the name is not enough. <strong>D</strong> is incorrect: that adds more private information."),
 ]
 
-PRACTICE_QIDS = ["n1", "q9", "n2", "q7", "n8", "q6", "n3", "q10", "q8", "n7", "n5", "n4", "n6", "w1"]
+PRACTICE_QIDS = ["n1", "q9", "n2", "q7", "n8", "q6", "n3", "q10", "q8", "n7", "n5", "n4", "n6", "w1", "w2", "w3", "w4", "w5"]
 
 TERMS = [
  ("accountability", "The obligation to answer for your own decisions and actions."),
@@ -224,18 +259,28 @@ TERMS = [
 ]
 
 REFS = [
- ref("rn"), ref("scope"), ref("rpn"), ref("consent"), ref("documentation"), ref("medication"), ref("conduct"),
+ ref("rn"), ref("scope"), ref("rpn"), ref("consent"), ref("documentation"), ref("medication"), ref("conduct"), ref("virtual"),
+ 'Alberta Health Services. (2024). <em>Tips to communicate with a person with hearing challenges</em>. ' + link("https://www.albertahealthservices.ca/assets/info/hpsp/if-hpsp-ca-hearing-challenges.pdf"),
+ 'CNIB. (n.d.-a). <em>Step-by-step: A how-to manual for guiding someone who is blind or partially sighted</em>. Retrieved December 22, 2026, from ' + link("https://cnib.ca/sites/default/files/2022-01/Step-By-Step%20Guide_ENG_0.pdf"),
+ 'CNIB. (n.d.-b). <em>Vision loss etiquette 101</em>. Retrieved December 22, 2026, from ' + link("https://cdn.halifax.ca/media/75095"),
+ 'College of Nurses of Ontario. (n.d.). <em>Working with unregulated care providers</em>. Retrieved December 22, 2026, from ' + link("https://cno.org/standards-learning/ask-practice/working-with-unregulated-care-providers"),
  'College of Nurses of Ontario. ({y:council}, October 14). <em>Council approves changes to the Scope of Practice and Medication standards</em>. ' + link("https://cno.org/news/council-approves-changes-scope-of-practice-and-medication-standards"),
  ref("hcca"), ref("phipa"), ref("reg275"), ref("hh"), ref("bccampus"), ref("dnu"),
  'Accreditation Canada. (2020). <em>Required organizational practices: 2021 handbook</em>. Vitalité Health Network. ' + link("https://vitalitenb.ca/images/files/documents/medecins/2021_rop_handbook.pdf"),
  'Adelman, J. S., Kalkut, G. E., Schechter, C. B., Weiss, J. M., Berger, M. A., Reissman, S. H., Cohen, H. W., Lorenzen, S. J., Burack, D. A., &amp; Southern, W. N. (2013). Understanding and preventing wrong-patient electronic orders: A randomized controlled trial. <em>Journal of the American Medical Informatics Association, 20</em>(2), 305–310. ' + link("https://doi.org/10.1136/amiajnl-2012-001055"),
+ 'College of Nurses of Ontario. ({y:social}). <em>Social media: Reflect before you post</em>. ' + link("https://cno.org/standards-learning/educational-tools/social-media-reflect-before-you-post"),
+ 'Disclosure Working Group. (2011). <em>Canadian disclosure guidelines: Being open and honest with patients and families</em>. Canadian Patient Safety Institute. ' + link("https://cfhi-fcass.ca/media/v4zni14t/cpsi-canadian-disclosure-guidelines-final-ua.pdf"),
  'Health Standards Organization. (2025). <em>Client identification</em> (HSO 5010:2025) [Standard, for purchase]. ' + link("https://store.healthstandards.org/products/client-identification-hso-5010-2025-e"),
  'Hui, C. (2024). Access to appropriate interpretation is essential for the health of children. <em>Paediatrics &amp; Child Health, 29</em>(1), 43–49. ' + link("https://doi.org/10.1093/pch/pxad054"),
  'Heart and Stroke Foundation of Canada. (n.d.). <em>Cardiac arrest</em>. Retrieved December 22, 2026, from ' + link("https://www.heartandstroke.ca/heart/conditions/cardiac-arrest"),
  'Barenfanger, J., Sautter, R. L., Lang, D. L., Collins, S. M., Hacek, D. M., &amp; Peterson, L. R. (2004). Improving patient safety by repeating (read-back) telephone reports of critical information. <em>American Journal of Clinical Pathology, 121</em>(6), 801–803. ' + link("https://doi.org/10.1309/9DYM-6R0T-M830-U95Q"),
+ 'Hahn-Goldberg, S., Huynh, T., Chaput, A., Krahn, M., Rac, V., Tomlinson, G., Matelski, J., Abrams, H., Bell, C., Madho, C., Ferguson, C., Turcotte, A., Free, C., Hogan, S., Nicholas, B., Oldershaw, B., &amp; Okrainec, K. (2021). Implementation, spread and impact of the Patient Oriented Discharge Summary (PODS) across Ontario hospitals: A mixed methods evaluation. <em>BMC Health Services Research, 21</em>, Article 361. ' + link("https://doi.org/10.1186/s12913-021-06374-8"),
+ 'London Health Sciences Centre. (n.d.). <em>Patient rights and responsibilities</em>. Retrieved December 22, 2026, from ' + link("https://www.lhsc.on.ca/patients-visitors/patient-rights-and-responsibilities"),
+ 'Ontario Health. (2026). <em>Transitions between hospital and home: Care for people of all ages</em> (Quality standard). ' + link("https://ontariohealth.ca/content/dam/ontariohealth/documents/filter-list/qs/qs-transitions-between-hospital-and-home-quality-standard-2026-en.pdf"),
  'Health PEI. (2025). <em>Required Organizational Practice (ROP) of the month: Client identification</em>. Quality and Patient Safety Division. ' + link("https://src.healthpei.ca/sites/src.healthpei.ca/files/Accreditation/ROP%20of%20the%20Month/ROPoftheMonthClientIdentification.pdf"),
  'Karliner, L. S., Jacobs, E. A., Chen, A. H., &amp; Mutha, S. (2007). Do professional interpreters improve clinical care for patients with limited English proficiency? A systematic review of the literature. <em>Health Services Research, 42</em>(2), 727–754. ' + link("https://doi.org/10.1111/j.1475-6773.2006.00629.x"),
  'Müller, M., Jürgens, J., Redaèlli, M., Klingberg, K., Hautz, W. E., &amp; Stock, S. (2018). Impact of the communication and patient hand-off tool SBAR on patient safety: A systematic review. <em>BMJ Open, 8</em>(8), Article e022202. ' + link("https://doi.org/10.1136/bmjopen-2018-022202"),
+ 'Southlake Regional Health Centre, &amp; Canadian Hearing Society. (2015). <em>Toolkit for deaf, deafened and hard of hearing Southlake patients</em>. ' + link("https://southlake.ca/wp-content/uploads/2020/01/Southlake_and_CHS_-_Hospital_Toolkit_for_Deaf_Deafened_and_Hard_of_Heari....pdf"),
  'Starmer, A. J., Spector, N. D., Srivastava, R., West, D. C., Rosenbluth, G., Allen, A. D., Noble, E. L., Tse, L. L., Dalal, A. K., Keohane, C. A., Lipsitz, S. R., Rothschild, J. M., Wien, M. F., Yoon, C. S., Zigmont, K. R., Wilson, K. M., O\'Toole, J. K., Solan, L. G., Aylor, M., . . . Landrigan, C. P. (2014). Changes in medical errors after implementation of a handoff program. <em>The New England Journal of Medicine, 371</em>(19), 1803–1812. ' + link("https://doi.org/10.1056/NEJMsa1405556"),
  'Talevski, J., Wong Shee, A., Rasmussen, B., Kemp, G., &amp; Beauchamp, A. (2020). Teach-back: A systematic review of implementation and impacts. <em>PLOS ONE, 15</em>(4), Article e0231350. ' + link("https://doi.org/10.1371/journal.pone.0231350"),
  'Tsou, A. Y., Lehmann, C. U., Michel, J., Solomon, R., Possanza, L., &amp; Gandhi, T. (2017). Safe practices for copy and paste in the EHR: Systematic review, recommendations, and novel model for health IT collaboration. <em>Applied Clinical Informatics, 8</em>(1), 12–34. ' + link("https://doi.org/10.4338/ACI-2016-09-R-0150"),

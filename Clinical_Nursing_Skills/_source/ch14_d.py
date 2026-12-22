@@ -15,6 +15,7 @@ SUMMARY = '''<h2 id="takeaways">Key takeaways</h2>
 <li><strong>IV push:</strong> by the clock, and the first part of the flush at the same rate. Never dilute in a flush syringe. Never push potassium chloride.</li>
 <li><strong>Problem at the site? Stop the infusion first.</strong> If the drug can destroy tissue, leave the catheter in and do not flush.</li>
 <li><strong>Central line:</strong> masks, sterile gloves, full dry time, 10 mL size syringe, blood return. If it opens, clamp first.</li>
+<li><strong>Parenteral nutrition:</strong> two people check each bag, its own lumen, a pump and a filter. Never speed it up, and never let it stop suddenly.</li>
 <li><strong>Blood:</strong> check at the bedside, stay for 15 minutes, finish within 4 hours. Any new sign means stop.</li>
 </ol>
 '''
@@ -177,8 +178,16 @@ Q = [
         "Raise the pressure limit on the pump, and press start"],
   ans=["c"],
   rat="<strong>C is correct.</strong> The alarm means that something is blocking the flow between the pump and the vein. A closed clamp, a kink, a bent arm and an infiltrated site are the usual causes, and each has a different answer (Section 14.4). Look before you touch the pump. <strong>A</strong> is incorrect: starting again pushes against the block, and can send fluid into the tissue. <strong>B</strong> is incorrect: a firm flush can harm a vein that has already failed, or push a clot into it. <strong>D</strong> is incorrect: a higher limit only hides the warning."),
+ dict(id="w2", tag="RN", level="Applying", multi=False, skill=["14.11"],
+  stem="A client gets parenteral nutrition through a PICC at 80 mL/h. The bag is almost empty, and pharmacy says that the next one will be 3 hours late. What should the nurse do?",
+  opts=["Slow the pump to 25 mL/h, so that the bag lasts until the new one comes",
+        "Let the bag finish, flush the lumen with saline, and lock it until the new bag comes",
+        "Call the prescriber now for an order for a dextrose solution at the same rate, and check the glucose",
+        "Hang 0.9% sodium chloride at 80 mL/h, and run the new bag faster when it comes"],
+  ans=["c"],
+  rat="<strong>C is correct.</strong> The body is making insulin to match the sugar in the bag. If the sugar stops suddenly, the glucose can fall within 15 to 30 minutes (Nova Scotia Health, 2023). Another sugar solution at the same rate protects the client until the new bag comes (WACHS, 2025). <strong>A</strong> is incorrect: the nurse does not change the rate without an order, and the client would get much less sugar. <strong>B</strong> is incorrect: this is the sudden stop that causes low glucose. <strong>D</strong> is incorrect: saline has no sugar, and parenteral nutrition is never run faster to catch up."),
 ]
-PRACTICE_QIDS = ["n2", "n1", "n3", "q6", "q7", "q8", "n4", "n5", "n6", "q9", "q10", "n7", "w1"]
+PRACTICE_QIDS = ["n2", "n1", "n3", "q6", "q7", "q8", "n4", "n5", "n6", "q9", "q10", "n7", "w1", "w2"]
 
 TERMS = [
  ("Air embolism", "Air in the blood that blocks flow through the heart or lungs."),
@@ -191,6 +200,7 @@ TERMS = [
  ("Extravasation", "A leak into the tissue of a drug that can destroy it."),
  ("Flash", "Blood that appears in the chamber of the catheter when the needle enters the vein."),
  ("Hemolysis", "The breaking of red blood cells, in a tube or in the body."),
+ ("Hypodermoclysis", "Fluid that runs slowly into the tissue under the skin, and not into a vein."),
  ("Infiltration", "A leak of ordinary IV fluid into the tissue around the vein."),
  ("IV push", "A dose that is injected by hand into a vein over a set time."),
  ("Locking", "Leaving saline in the catheter after a flush, so that blood does not clot in it."),
@@ -239,6 +249,9 @@ REFS = [
  'Health Service Executive. (2026). <em>Prevention of intravascular catheter related infections</em> (Version 2.1). ' + link("https://file.hpsc.ie/uploads/infectioncontrolandhai/guidance/1782915554.pdf"),
  'Hoffmann-La Roche Limited. (2018). <em>Cathflo (alteplase, recombinant): Product monograph</em>. ' + link("https://pdf.hres.ca/dpd_pm/00043027.PDF"),
  'Institute for Safe Medication Practices. (2015). <em>ISMP safe practice guidelines for adult IV push medications</em>. ' + link("https://www.ismp.org/sites/default/files/attachments/2017-11/ISMP97-Guidelines-071415-3.%20FINAL.pdf"),
+ 'Medicines and Healthcare products Regulatory Agency. (2026). <em>Filters should be used during the administration of parenteral nutrition for patients in all care settings</em> (DSI/2026/011). ' + link("https://www.gov.uk/drug-device-alerts/filters-should-be-used-during-the-administration-of-parenteral-nutrition-for-patients-in-all-care-settings-dsi-slash-2026-slash-011"),
+ 'Nova Scotia Health. (2023). <em>The Nova Scotia home parenteral nutrition program for adults: Patient and family guide</em> (Pamphlet 2322). ' + link("https://www.nshealth.ca/sites/default/files/documents/pamphlets/2322.pdf"),
+ 'Nova Scotia Health. (2026, December 11). <em>Clinical practice supports: Parenteral nutrition (PN)</em>. ' + link("https://library.nshealth.ca/Clinical-Practice-Nursing/PN"),
  'U, D., &amp; Hyland, S. (2002). Pharmacists\' role in preventing medication errors with potassium chloride. <em>Canadian Journal of Hospital Pharmacy, 55</em>(4), 278–280. ' + link("https://www.ismp-canada.org/download/cjhp/cjhp0209.pdf"),
  'Colquhoun, M., &amp; Koczmara, C. (2005). Narcotic (opioid) safety: An ISMP Canada medication safety support service project. <em>Canadian Journal of Hospital Pharmacy, 58</em>(3), 162–164. ' + link("https://www.ismp-canada.org/download/cjhp/cjhp0506.pdf"),
  'Institute for Safe Medication Practices Canada. (2005). <em>Potassium chloride safety recommendations: Summary</em>. ' + link("https://www.ismp-canada.org/download/PotassiumChlorideSafetyRecommendations2005.pdf"),
@@ -246,6 +259,7 @@ REFS = [
  'Institute for Safe Medication Practices Canada. (2014, December). Multiple IV infusions: Risks and recommendations. <em>Ontario Critical Incident Learning</em>, (11). ' + link("https://www.ismp-canada.org/download/ocil/ISMPCONCIL2014-11_MultipleIV-Infusions.pdf"),
  'Institute for Safe Medication Practices Canada. (2021). Ambulatory infusion pumps: Analysis of errors and recommendations for safe use. <em>ISMP Canada Safety Bulletin, 21</em>(9). ' + link("https://ismpcanada.ca/wp-content/uploads/2021/11/ISMPCSB2021-i9-Ambulatory-Pumps.pdf"),
  'Institute for Safe Medication Practices Canada. (2024). High-alert medications. <em>ISMP Canada Safety Bulletin, 24</em>(1). ' + link("https://ismpcanada.ca/wp-content/uploads/ISMPCSB2024-i1-High-Alert-Medications.pdf"),
+ 'Island Health. (2017). <em>Residential services: Hypodermoclysis (subcutaneous fluid infusion)</em> [Clinical order set]. ' + link("https://opentextbc.ca/wp-content/uploads/sites/532/2026/10/RESI-Residential-Services-Hypodermoclysis-Subcutaneous-Fluid-Infusion.pdf"),
  'Island Health. (2021). <em>Intravenous medication administration: Continuous and intermittent</em> (Standard 22.1.14). ' + link("https://opentextbc.ca/wp-content/uploads/sites/532/2026/10/ISLAND-HEALTH-IV-Medication-Administration-Continuous-Intermittent.pdf"),
  'Kidney Foundation of Canada. (2020). <em>AV fistula: Hemodialysis access</em>. ' + link("https://rein.ca/files/av-fistula.pdf"),
  'Liu, Y. T. (2025). How to insert a peripheral intravenous catheter. In <em>Merck manual professional version</em>. ' + link("https://www.merckmanuals.com/en-ca/professional/critical-care-medicine/how-to-do-peripheral-vascular-procedures/how-to-insert-a-peripheral-intravenous-catheter"),
@@ -277,8 +291,11 @@ REFS = [
  'Tarpey, A., Narechania, S., &amp; Malesker, M. (2023). What is the optimal approach to infiltration and extravasation of nonchemotherapy medications? <em>Cleveland Clinic Journal of Medicine, 90</em>(5), 292–296. ' + link("https://doi.org/10.3949/ccjm.90a.22029"),
  'Toronto East Health Network. (n.d.). <em>Caring for your PICC line</em> [Patient handout]. Michael Garron Hospital. ' + link("https://www.tehn.ca/documents/patient-education/picc-line-care-one-pager"),
  'Ullman, A. J., Cooke, M. L., Gillies, D., Marsh, N., Daud, A., McGrail, M. R., O\'Riordan, E., &amp; Rickard, C. M. (2013). Optimal timing for intravascular administration set replacement. <em>Cochrane Database of Systematic Reviews, 2013</em>(9), Article CD003588. ' + link("https://doi.org/10.1002/14651858.CD003588.pub3"),
+ 'WA Country Health Service. (2025). <em>Adult central parenteral nutrition procedure</em> (Version 4.00). Government of Western Australia. ' + link("https://www.wacountry.health.wa.gov.au/~/media/WACHS/Documents/About-us/Policies/Adult-Central-Parenteral-Nutrition-Procedure-400.pdf"),
  'Wang, G., Zhao, Z., Zhou, G., &amp; Feng, Z. (2024). Surgical removal of a peripheral venous catheter fragment in the heart in a preterm infant. <em>Journal of Cardiothoracic Surgery, 19</em>(1), Article 306. ' + link("https://doi.org/10.1186/s13019-024-02818-4"),
  'Western Australia Department of Health. (2025). <em>Insertion and management of peripheral intravenous cannulae in healthcare facilities guideline</em> (Guideline 0009). ' + link("https://www.health.wa.gov.au/~/media/Corp/Policy-Frameworks/Public-Health/Insertion-and-Management-of-Peripheral-Intravenous-Cannulae-in-Healthcare-Facilities-Policy/Supporting/Insertion-and-Management-of-Peripheral-Intravenous-Cannulae-in-Healthcare-Facilities-Guideline.pdf"),
+ 'Winnipeg Regional Health Authority. (2018). <em>Hypodermoclysis (HDC) therapy in personal care homes: Information for prescriber decision making</em>. Adapted from Fraser Health. ' + link("https://professionals.wrha.mb.ca/files/covid-19-ltc-hypodermoclysis-prescriber-info.pdf"),
+ 'Winnipeg Regional Health Authority. (2025). <em>Quick reference guide: Hypodermoclysis</em> (Revised March 2025). ' + link("https://professionals.wrha.mb.ca/files/covid-19-ltc-hypodermoclysis-quick-reference-guide.pdf"),
  'World Health Organization. (2024). <em>Guidelines for the prevention of bloodstream infections and other infections associated with the use of intravascular catheters: Part I: Peripheral catheters</em>. ' + link("https://www.who.int/publications/i/item/9789240093829"),
  'World Health Organization. (2026). <em>Guidelines for the prevention of bloodstream infections and other infections associated with the use of intravascular catheters: Part 2: Central venous catheters</em>. ' + link("https://www.who.int/publications/i/item/9789240121805"),
  'Zingg, W., Barton, A., Bitmead, J., Eggimann, P., Pujol, M., Simon, A., &amp; Tatzel, J. (2023). Best practice in the use of peripheral venous catheters: A scoping review and expert consensus. <em>Infection Prevention in Practice, 5</em>(2), Article 100271. ' + link("https://doi.org/10.1016/j.infpip.2023.100271"),

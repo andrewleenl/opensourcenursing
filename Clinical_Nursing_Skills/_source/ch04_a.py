@@ -3,7 +3,7 @@ from common import outcomes
 
 OUTCOMES = outcomes(4)      # the outcomes and their competency numbers are in competencies.json
 
-INTRO = '''<p>Washing, brushing teeth, combing hair and making a bed can look like the simplest work in nursing. They are also some of the most important. Good mouth care can help prevent pneumonia in hospital. Good skin care helps to prevent pressure injuries. And few other parts of the day give you so much time with a client: while you wash a person's back you can look at their skin, hear them breathe, see how they move, and listen to what is worrying them.</p>
+INTRO = '''<p>Washing, brushing teeth, combing hair and making a bed can look like the simplest work in nursing. They are also some of the most important. Good mouth care can help prevent pneumonia in hospital. Good skin care helps to prevent pressure injuries. And few other parts of the day give you so much time with a client. While you wash a person's back, you can look at their skin and hear them breathe. You can see how they move, and listen to what is worrying them.</p>
 <p>Some of what is taught about hygiene is habit, not evidence. This chapter follows the evidence, and tells you where it has changed. The box below lists the main changes.</p>
 ''' + box("canada", "What the evidence has changed", '''<ul>
 <li><strong>Mouthwash is not a replacement for a toothbrush.</strong> Chlorhexidine mouth rinse was once routine for clients on a ventilator. It is now generally not recommended for preventing pneumonia. Daily toothbrushing is (Klompas et al., 2022).</li>

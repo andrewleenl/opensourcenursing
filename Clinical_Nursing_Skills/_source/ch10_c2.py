@@ -95,7 +95,7 @@ CHANGE = skill_open('''<p>Changing the pouching system means taking off the old 
 <h2 id="{ID}-look">Look at the stoma first</h2>
 {{fig:stoma}}
 {{fig:side}}
-<p>A healthy stoma is pink to red, moist and shiny, like the inside of the mouth (<a href="#fig-stoma">{{ref:stoma}}</a>). It is swollen at first, and shrinks over 6 to 8 weeks. It may bleed a little when wiped, and stop with light pressure (NSWOCC, 2022b). <a href="#fig-side">{{ref:side}}</a> shows how an ileostomy stands out from the skin. After surgery, look at it every time you take post-operative vital signs, then at least once a shift, and at every change (WA Country Health Service, 2025). Hospitals use a clear pouch at first so that you can see.</p>
+<p>A healthy stoma is pink to red, moist and shiny, like the inside of the mouth (<a href="#fig-stoma">{{ref:stoma}}</a>). It is swollen at first, and shrinks over 6 to 8 weeks. It may bleed a little when wiped, and stop with light pressure (NSWOCC, 2022b). An ileostomy stands out from the skin like a spout (<a href="#fig-side">{{ref:side}}</a>), so that liquid stool falls into the pouch. After surgery, look at it every time you take post-operative vital signs, then at least once a shift, and at every change (WA Country Health Service, 2025). Hospitals use a clear pouch at first so that you can see.</p>
 {{fig:colours}}
 ''' + table("Table 10.18 Skin and stoma problems", ["What you see", "Likely cause", "What to do"], [
   ("Red, raw, wet, painful skin where stool has touched", "Opening too big, or a leak", "Measure again and refit. A thin dust of ostomy powder on moist, raw skin only, with the extra brushed off. Call the NSWOC if it does not improve."),

@@ -62,7 +62,7 @@ CHOKE = skill_open('''<p><strong>Choking</strong> is a foreign body, most often 
 <li>Back blows, thrusts and CPR are <strong>not controlled acts</strong>. Registered nurses (RNs), registered practical nurses (RPNs), students and the public all do them.</li>
 <li>Ask "Are you choking? Can I help?" A nod is consent. If the person cannot answer, the emergency rules apply (<em>Health Care Consent Act, 1996</em>, s. 25).</li>
 <li>Removing an object with forceps and a laryngoscope is for people trained in it, such as physicians, paramedics and respiratory therapists.</li>
-<li>A client with a swallowing problem needs a plan before the next meal. See Section 8.1.</li>
+<li>A client with a swallowing problem needs a plan before the next meal. See Section 8.2.</li>
 </ul>''',
 ["Your hands", "Phone or code button", "Gloves", "At the bedside of a client at risk: suction with a Yankauer tip, and oxygen", "Bag-valve-mask and automated external defibrillator (AED), if the person goes limp"]) + '''
 <h2 id="{ID}-steps">Steps</h2>
@@ -83,7 +83,7 @@ CHOKE = skill_open('''<p><strong>Choking</strong> is a foreign body, most often 
  (True, "Before the 2 breaths, open the mouth and <strong>look</strong>. Take out an object only if you can see it. <strong>Never sweep a finger blindly.</strong>", "A blind sweep can push the object deeper, and it injures the throat.", "HSFC (2025a); Djärv et al. (2025)"),
  (False, "Give 2 breaths. If the chest does not rise, tilt the head again, try once more, and go back to compressions. Use the AED when it comes.", "Some air may pass after the object moves.", "HSFC (2025a)"),
  (False, "Once it is clear, give oxygen if the SpO₂ is low. Have a physician or nurse practitioner assess everyone who had a severe blockage or any thrusts.", "Thrusts can injure organs inside the belly or chest, and part of the object may still be there.", "Canadian Red Cross (2017)"),
- (False, "Stop the meal. Hold food, fluids and oral medications until swallowing has been assessed. Save the object. Report and document.", "The next bite may do the same.", "Agency policy; Section 8.1"),
+ (False, "Stop the meal. Hold food, fluids and oral medications until swallowing has been assessed. Save the object. Report and document.", "The next bite may do the same.", "Agency policy; Section 8.2"),
 ]) + '''
 {{fig:backblow}}
 {{fig:thrust}}
@@ -110,6 +110,6 @@ CHOKE = skill_open('''<p><strong>Choking</strong> is a foreign body, most often 
 ''' + sbar("\"This is Oriane Desrosiers, RPN at Lakeview long-term care. A resident choked at lunch. The food is out, but his SpO₂ is 90%.\"",
 "\"Mr. Baldeep Sohal, 81, had a stroke in May. He is on minced food. He was given a piece of sausage by mistake at 1215.\"",
 "\"He went silent and grey. I gave 5 back blows and 4 abdominal thrusts, and a piece about 3 centimetres long came out. He is awake. Respirations 26, coarse sounds at the right base, and his belly is sore.\"",
-"\"I think he needs to be seen in emergency today, for aspiration and for injury from the thrusts. Can you send the order? I'm holding food, and I've put oxygen on under the directive.\"") + '''
+"\"911 was called, and the paramedics are on the way. I think he needs to be seen in emergency, for aspiration and for injury from the thrusts. Do you agree? I'm holding food, and I've put oxygen on under the directive.\"") + '''
 <h2 id="{ID}-doc">Documentation example</h2>
 ''' + doc("1215 In dining room, stopped talking, hands at throat, no cough, lips grey. 911 called by dietary aide 1215. 5 back blows, no relief. 4 abdominal thrusts; piece of sausage approx. 3 cm came out 1217. Stayed conscious. RR 26, SpO₂ 90% on room air, P 112, BP 148/84. Coarse crackles R base. Oxygen 3 L/min NP per directive, SpO₂ 94%. Abdomen soft, tender above navel, no bruising. NPO. Dr. Lam notified 1222: send to emergency. Son notified 1225. Tray had the wrong texture; incident report filed, kitchen informed. Paramedics took over 1231. ——— O. Desrosiers, RPN")

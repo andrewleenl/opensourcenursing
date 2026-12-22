@@ -168,6 +168,13 @@ NPWT = skill_open('''<p><strong>Negative pressure wound therapy (NPWT)</strong> 
   ("Pump stopped", "How long has it been off?", "Fix it, or <strong>change to another dressing before 2 hours have passed</strong>"),
  ], "Sources: Centre intégré de santé et de services sociaux [CISSS] des Laurentides (2021); KCI (2007); Solventum (2026b); standard nursing practice. Alarms differ between pumps. Read the guide for yours.") + '''
 <p><strong>Why 2 hours?</strong> Sealed foam without suction holds warm, wet fluid against the wound. KCI, the maker of a common system, says never to leave the dressing in place for more than 2 hours without active therapy. If that happens, the old dressing comes off, the wound is irrigated, and a new dressing goes on: fresh foam, or another type that the prescriber chooses (KCI, 2007). Its patient guide says the same, and asks for at least 22 hours of therapy a day (Solventum, 2026b). A Quebec home care program tells clients to call right away after 2 hours off (CISSS des Laurentides, 2021), and an Ontario program also asks for 22 hours a day (Ontario Health atHome North East, 2024). The number comes from the maker and from expert opinion. We found no trial of it. Single-use pumps have their own rules, so read the guide for the one you have.</p>
+''' + box("safety", "Before an MRI, a shock or a hyperbaric chamber", '''<p>These rules are from the maker of one common system (KCI, 2007). Read the guide for yours.</p>
+<ul>
+<li><strong>Magnetic resonance imaging (MRI):</strong> the pump never goes into the scanner room. Tell the imaging staff about it when the scan is booked. The dressing can usually stay on, if suction is off for no more than 2 hours. Ask first if the foam contains silver.</li>
+<li><strong>Defibrillation:</strong> if the dressing is where a pad must go, take it off. The dressing can block the shock.</li>
+<li><strong>Hyperbaric oxygen:</strong> the pump never goes into the chamber, because it is a fire hazard. The dressing is changed or covered first, as the chamber's staff direct.</li>
+</ul>
+<p>Write down the time that the suction stops, and the time that it starts again.</p>''') + '''
 <h2 id="{ID}-steps">Steps</h2>
 ''' + steps("Table 15.24 Monitoring negative pressure wound therapy (★ critical step)", [
   (False, "Read the order and the last note: pressure, mode, date of the last change, and <strong>how many pieces of foam are inside</strong>.", "The pump shows what it was set to, and not what was ordered.", KCI + "; " + ONT),

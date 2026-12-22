@@ -65,4 +65,20 @@ INTRO = '''<p>A laboratory can only test what it receives. If the specimen is fr
 ''' + box("safety", "A needlestick or a splash", '''<p>Any blood or body fluid can carry hepatitis B, hepatitis C or HIV. If a used lancet or needle breaks your skin, <strong>encourage the wound to bleed, then wash it right away, well but gently, with soap and water; do not scrub</strong> (Provincial Infectious Diseases Advisory Committee [PIDAC], 2026). Rinse splashed eyes, nose or mouth with plenty of water. Tell your instructor or supervisor at once, and get assessed the same hour. Section 2.8 has every step.</p>''') + box("judge", "Does this result fit this client?", '''<p>Ask that question before you act on any number. A glucose of 22.4 in a client who feels well and was peeling an orange a minute ago may be a true emergency, or it may be orange juice. A urine strip that is positive in a client with no symptoms may mean nothing at all.</p>
 <ul><li>If the result fits the client, act on it.</li>
 <li>If it does not fit, look at the client first. Are they safe? Then repeat the test with good technique, or ask for a laboratory test.</li>
-<li>Never wait for a second test when the client is clearly unwell.</li></ul>''')
+<li>Never wait for a second test when the client is clearly unwell.</li></ul>''') + '''
+<h2 id="{ID}-critical">When the laboratory phones with a critical result</h2>
+<p>A critical result is one that may mean that the client is in danger now. The laboratory does not wait for someone to look in the chart. It calls. In a survey of 16 hospital laboratories in the Greater Toronto Area, all worked in a similar way: the caller gives the client's name, the test and the result, and the person who answers reads all three back (Leung et al., 2022).</p>
+<ol>
+<li><strong>Write it down as you hear it.</strong> Then read back the client's name, the test and the number, and wait for a yes (Section 1.6). Ask for a second identifier.</li>
+<li><strong>Go to the client.</strong> How do they look? Take the vital signs.</li>
+<li><strong>Call the physician or nurse practitioner right away.</strong> Give the result, the last result, how the client looks, and any medication that could be the cause. If nobody answers, go up the chain (Section 1.6).</li>
+<li><strong>Chart</strong> the result, the time of the call, who you told and when, and what was ordered.</li>
+</ol>
+<p>Each laboratory sets its own limits, so learn yours. These examples show how much they vary. They are the lowest and highest limits in the same survey, and some are for children (Leung et al., 2022):</p>
+<ul>
+<li><strong>Potassium:</strong> low at 2.5 to 3.1 mmol/L, high at 5.5 to 6.6 mmol/L</li>
+<li><strong>Sodium:</strong> low at 120 to 125 mmol/L, high at 150 to 160 mmol/L</li>
+<li><strong>Glucose:</strong> low at 2.2 to 3.0 mmol/L, high at 16.7 to 30.0 mmol/L</li>
+</ul>
+<p>These are the limits for a phone call, and not for treatment. A client with a glucose below 3.9 mmol/L who takes insulin is treated now, whether or not the laboratory calls (Section 11.1).</p>
+'''

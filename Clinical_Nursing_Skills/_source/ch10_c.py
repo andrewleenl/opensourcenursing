@@ -1,5 +1,5 @@
 from lib import steps, box, table, doc, sbar, skill_open
-from common import INITIATE
+from common import INITIATE_SHORT
 
 STD = "Standard nursing practice"
 RCN = "Royal College of Nursing (2026)"
@@ -14,7 +14,7 @@ NIV = "Niv et al. (2013)"
 
 ENEMA = skill_open('''<p>An enema puts fluid into the rectum and lower colon. It may be given to empty the bowel, to soften hard stool, to prepare for a test or surgery, or to deliver a drug. It is <strong>not</strong> the first treatment for constipation. Toileting, fluids, food and laxatives by mouth come first, then a suppository, then a small-volume enema, and only then a large one (Royal College of Nursing, 2026).</p>
 <p>Take enemas seriously. At one hospital's emergency department, all the enemas for severe constipation were sodium phosphate. The rate of perforated (torn) bowel was 1.4%, and 3.9% of the clients died within 30 days. The hospital then wrote guidelines, gave fewer enemas, kept each one to 250 mL or less, and stopped using phosphate. There were no perforations in the next period, and deaths fell to 0.7% (Niv et al., 2013). This was one small before-and-after study, but the warning is clear.</p>''',
- "enemas", f'''<p>Putting an instrument beyond the anal verge is a controlled act (CNO, {{y:scope}}). {INITIATE}</p>
+ "enemas", f'''<p>Putting an instrument beyond the anal verge is a controlled act (CNO, {{y:scope}}). {INITIATE_SHORT}</p>
 <p>Many enemas are also medications, so check the order against the medication administration record (MAR) and the label (CNO, {{y:medication}}). Giving an enema through a stoma is a different act. It needs its own order and added training.</p>''',
  ["Ordered enema, checked against the MAR and the expiry date", "For a large volume: container, tubing with a clamp, rectal tip, and a bath or solution thermometer", "Water-based lubricant, gloves, gown if splashing is likely", "Waterproof pad, drape, tissues", "Commode, bedpan or a clear path to the toilet", "Call bell and non-slip footwear"]) + '''
 {{fig:enema_small}}
@@ -41,9 +41,9 @@ ENEMA = skill_open('''<p>An enema puts fluid into the rectum and lower colon. It
 ''' + steps("Table 10.12 Giving an enema (★ critical step)", [
   (False, "Complete your before-care routine (Section 1.1).", "Sets up safe care.", "Section 1.1"),
  (False, "Check the order, the product (see <a href=\"#fig-phosphate_label\">{{ref:phosphate_label}}</a> for the active ingredient on a label), the last enema given and the last bowel movement.", "A second phosphate enema on the next shift is a real and preventable error.", "CNO ({y:medication}); " + STD),
-  (True, "<strong>Do the rectal safety screen</strong> (see the <a href=\"#rectal-screen\">Introduction</a>).", "Perforation, bleeding and severe electrolyte changes are rare, but can kill.", FDA + "; " + NIV + "; " + RCN),
- (True, "For a phosphate enema, also check age, kidney function, heart disease, hydration, medications, and <strong>when the last one was given</strong>.", "A second phosphate enema within 24 hours adds to the first.", FDA + "; " + NIV + "; " + RCN),
- (True, "If there is a risk, do not give it. Call the prescriber.", "The prescriber can choose something else.", FDA + "; " + NIV + "; " + RCN),
+  (True, "<strong>Do the rectal safety screen</strong> (see the <a href=\"#rectal-screen\">Introduction</a>).", "Perforation, bleeding and severe electrolyte changes are rare, but can kill.", "Niv et al. (2013); Royal College of Nursing (2026)"),
+ (True, "For a phosphate enema, also check age, kidney function, heart disease, hydration, medications, and <strong>when the last one was given</strong>.", "A second phosphate enema within 24 hours adds to the first.", "U.S. Food and Drug Administration (2023); Niv et al. (2013)"),
+ (True, "If there is a risk, do not give it. Call the prescriber.", "The prescriber can choose something else.", "U.S. Food and Drug Administration (2023); Royal College of Nursing (2026)"),
   (False, "Assess the abdomen (Section 6.5). Take a baseline pulse if the client is frail or has heart disease. Offer the toilet to empty the bladder.", "You will need something to compare with if the client feels faint.", RCN + "; " + STD),
   (True, "<strong>Large volume: warm the solution to about 40 °C and measure it.</strong> Use a thermometer. Do not use a microwave.", "Hot fluid burns tissue that the client cannot see. Cold fluid causes cramps.", HCA),
  (False, "Give ready-to-use products as the label says, most often at room temperature.", "Each product has its own directions.", HCA),
@@ -78,7 +78,7 @@ ENEMA = skill_open('''<p>An enema puts fluid into the rectum and lower colon. It
 
 IMPACT = skill_open('''<p>A fecal impaction is a large mass of hard stool that the client cannot pass. It can cause pain, confusion, urinary retention, pressure injury of the bowel wall and even perforation. The commonest trap is <strong>overflow</strong>: liquid stool leaks around the mass and is charted as diarrhea (<a href="#fig-impaction">{{ref:impaction}}</a>).</p>
 <p>This section covers the digital rectal examination (DRE), a check with one finger, and the digital removal of feces (DRF), sometimes called manual disimpaction. For most clients DRF is used only after other measures have failed, because it is painful and can injure. For some clients with a spinal cord injury, it is part of everyday care.</p>''',
- "rectal checks and stool removal", f'''<p>Both put a finger beyond the anal verge, which is a controlled act (CNO, {{y:scope}}). {INITIATE}</p>
+ "rectal checks and stool removal", f'''<p>Both put a finger beyond the anal verge, which is a controlled act (CNO, {{y:scope}}). {INITIATE_SHORT}</p>
 <p>Employers often add limits: which nurses may do this, whether an order is needed every time, and what training you must have. Students do it only with their instructor or preceptor beside them. If you are not competent, the client still needs the care. Find a nurse who is (Royal College of Nursing, 2026).</p>''',
  ["Gloves, nitrile if possible (you may double-glove the hand you use), and a gown", "Plenty of water-based lubricant, or lidocaine 2% gel if ordered", "Waterproof pad, drape, tissues, cleanser", "Bedpan or lined container", "Pulse oximeter or watch, and a blood pressure cuff", "Call bell, and a second staff member"]) + '''
 {{fig:impaction}}

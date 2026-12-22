@@ -22,7 +22,10 @@ SUMMARY = '''<h2 id="takeaways">Key takeaways</h2>
 <li><strong>In Ontario long-term care,</strong> the law says: check at least every hour, release at least every 2 hours, reassess at least every 8 hours. In a hospital, your policy sets the times.</li>
 <li><strong>Seizure:</strong> time it, protect the head, turn the client to the side, and stay. Put nothing in the mouth. Do not hold the client down.</li>
 <li><strong>At 5 minutes, a seizure is an emergency.</strong> Call the team, and give the ordered benzodiazepine.</li>
+<li><strong>Ask about alcohol on admission.</strong> Shaking, sweating and a fast pulse a day later may be withdrawal, and it can kill.</li>
 <li><strong>De-escalation:</strong> one person talks, 2 arm's lengths, a way out for both, short sentences, real choices, clear limits. If you do not feel safe, leave and call for help.</li>
+<li><strong>Worried about suicide? Ask in plain words.</strong> If the answer is yes, or you are not sure, stay with the client and get help.</li>
+<li><strong>Worried about abuse? Ask when you are alone with the client.</strong> You must report harm to a child, or to a person who lives in a long-term care or retirement home.</li>
 <li><strong>Report every fall, every restraint and every threat.</strong> Then ask what you will change today.</li></ol>'''
 
 CASE = '''<p class="case-intro">Fiorella Bianchi is 84, and she came in with pneumonia. She takes apixaban for an irregular heartbeat, and a diuretic. Today, zopiclone was ordered to help her sleep. She has never fallen before, so her fall score on admission says "low risk". She lives with her son, Dario. Adaeze Okoye, RPN, and Luc Deschamps, RN, share her care on a medical unit.</p>
@@ -185,18 +188,53 @@ Q = [
         "Place a soft airway between the teeth, and give oxygen"],
   ans=["b"],
   rat="<strong>B is correct.</strong> The order starts at 5 minutes. After that, a seizure is unlikely to stop by itself (Glauser et al., 2016; Trinka et al., 2015). Until then, the clock, the side position and a drug that is ready are the care. Turn the client as soon as you can do it without force. <strong>A</strong> is incorrect: it does not follow the order, and the drug can slow the breathing. <strong>C</strong> is incorrect: holding does not stop a seizure, and can break bones (Epilepsy Ontario, n.d.). <strong>D</strong> is incorrect: nothing goes in the mouth during a seizure."),
+ dict(id="w2", tag="Core", level="Applying", multi=False, skill=["18.6"],
+  stem="While a nurse changes a dressing on a surgical unit, the client says quietly, “My family would be better off without me.” What should the nurse say?",
+  opts=["“You don't mean that. Your family loves you, and they need you.”",
+        "“I will ask the doctor to talk to you about it on rounds tomorrow.”",
+        "“Please promise me that you will not do anything to hurt yourself.”",
+        "“Are you having thoughts of killing yourself? I'm here to listen.”"],
+  ans=["d"],
+  rat="<strong>D is correct.</strong> A plain and kind question shows that it is safe to talk. A review found no study in which asking led to more suicidal thoughts (Dazzi et al., 2014). If the answer is yes or unclear, the nurse stays, and gets help right away. <strong>A</strong> is incorrect: it closes the talk, although it is meant well. <strong>B</strong> is incorrect: tomorrow is too late to find out. <strong>C</strong> is incorrect: promises like this are not based on evidence, and should not be used (Shared Health, 2026). Reading this may be hard. You can call or text 9-8-8 at any hour."),
+ dict(id="w3", tag="Core", level="Analyzing", multi=False, skill=["18.5"],
+  stem="A client had surgery for a broken hip yesterday morning. Tonight the client is sweating, with shaking hands and a pulse of 116, and says, \"There are ants on the wall.\" The family says that the client drinks a bottle of wine every day. What should the nurse do first?",
+  opts=["Give the ordered opioid, as these are signs of pain",
+        "Turn off the lights, and let the client sleep",
+        "Apply wrist restraints, so that the client stays in bed",
+        "Stay with the client, and call for help right away"],
+  ans=["d"],
+  rat="<strong>D is correct.</strong> The last drink was more than a day ago. Shaking, sweating, a fast pulse and hallucinations point to severe alcohol withdrawal, which can bring seizures and can kill (BCCSU, 2019). The client needs treatment now, and must not be left alone. <strong>A</strong> is incorrect: pain may be there too, but it does not make a client see ants. <strong>B</strong> is incorrect: the room should be calm and well lit, and this client needs close watching. <strong>C</strong> is incorrect: restraints add fear and injury, and do not treat the cause (Section 18.3)."),
+ dict(id="w4", tag="Core", level="Applying", multi=False, skill=["18.6"],
+  stem="A client of 34 has bruises on both arms and says that she fell. Her husband answers most of the questions and stays beside the bed. What should the nurse do first?",
+  opts=["Ask her about the bruises now, while the husband is there to add details",
+        "Tell the husband that the bruises do not look like an injury from a fall",
+        "Find a reason to see her alone, and then ask whether anyone has hurt her",
+        "Call the police, because a nurse must report every injury from a partner"],
+  ans=["c"],
+  rat="<strong>C is correct.</strong> The question is asked only when no one else can hear it, because an answer in front of the husband could put her in danger (World Health Organization et al., 2014). <strong>A</strong> is incorrect: she cannot speak freely, and he may be the person who hurt her. <strong>B</strong> is incorrect: confronting him can make things worse for her. <strong>D</strong> is incorrect: Ontario has no general duty to report violence by a partner. The nurse respects her decision as much as possible (CNO, 2026). The rule is different if a child is at risk."),
+ dict(id="w5", tag="Core", level="Applying", multi=True, skill=["18.6"],
+  stem="In which situations does Ontario law require a nurse to make a report? Select all that apply.",
+  opts=["A child of 6 says that a parent burned her hand on purpose",
+        "A resident of a long-term care home has a slap mark, and says that a visitor did it",
+        "A man of 45 tells the nurse that his partner pushed him last week, and he wants no help",
+        "A resident of a retirement home says that a staff member takes money from her purse",
+        "A woman of 78 who lives in her own home says that her son shouts at her"],
+  ans=["a", "b", "d"],
+  rat="<strong>A, B and D are correct.</strong> <strong>A:</strong> anyone who has reasonable grounds to suspect harm to a child under 16 must report it to a children's aid society. <strong>B</strong> and <strong>D:</strong> abuse of a person who lives in a long-term care or retirement home must be reported, and that includes misuse of money and harm by a visitor (Community Legal Education Ontario, 2019). <strong>C</strong> is incorrect: there is no general duty to report violence between adult partners (CNO, 2026). <strong>E</strong> is incorrect: the law does not require a report when an older adult lives at home. For C and E, the nurse still listens, asks about safety and offers help."),
 ]
 
-PRACTICE_QIDS = ["q6", "n1", "q7", "n2", "q8", "n3", "q9", "n4", "n5", "q10", "n6", "w1"]
+PRACTICE_QIDS = ["q6", "n1", "q7", "n2", "q8", "n3", "q9", "n4", "n5", "q10", "n6", "w1", "w2", "w3", "w4", "w5"]
 
 TERMS = [
  ("Absence seizure", "A generalized seizure with a blank stare for a few seconds. It is most common in children."),
  ("Benzodiazepine", "A group of drugs that calm the brain, such as lorazepam and midazolam. It is the first treatment for a seizure that does not stop. It can slow breathing."),
  ("Chemical restraint", "A drug that is given to control behaviour or movement, and not to treat an illness."),
+ ("CIWA-Ar", "A scale that scores ten signs of alcohol withdrawal. It guides how often to check and when to give medication."),
  ("Code white", "The usual name in Ontario hospitals for an emergency call about a violent person. Check your own agency's codes."),
  ("Common-law duty", "A duty that comes from court decisions. It lets a caregiver restrain a person when immediate action is needed to prevent serious bodily harm."),
  ("Critical incident", "In Ontario hospitals, an unintended event during treatment that leads to death or serious harm, and that is not mainly due to the illness or a known risk."),
  ("De-escalation", "Using words, voice and body position to help an upset person to regain control."),
+ ("Delirium tremens", "The most serious form of alcohol withdrawal: severe confusion, hallucinations, fever, sweating and a racing pulse. It can kill."),
  ("Disclosure", "Telling the client, or the substitute decision-maker, what happened, what it means, and what is being done."),
  ("Eclampsia", "Seizures in pregnancy or the weeks after birth, linked with high blood pressure. It is an emergency."),
  ("Entrapment", "Being caught by the head, neck or chest in a gap of a bed system, such as between the rail and the mattress."),
@@ -214,6 +252,7 @@ TERMS = [
  ("Positional asphyxia", "Death or collapse because the position of the body stops a person from breathing."),
  ("Post-ictal phase", "The recovery time after a seizure. The client may be sleepy, confused, sore or weak."),
  ("Quick-release tie", "A knot that holds when the limb pulls, and opens with one pull on the loose end."),
+ ("Safety plan", "A plan that a client who has had thoughts of suicide makes with a trained person. It lists warning signs, ways to cope and people to call."),
  ("Seizure precautions", "What you set up before a seizure: a plan, suction, oxygen, a rescue drug, a low bed and a clear space."),
  ("Status epilepticus", "A seizure that does not stop. For a tonic-clonic seizure, treat it as an emergency at 5 minutes."),
  ("Subdural bleeding", "Blood between the brain and its tough outer cover. It can build up slowly after a blow to the head."),
@@ -237,9 +276,21 @@ REFS = [
  'Canadian Medical Protective Association. (2024). <em>Using restraints and helping ensure patient safety</em>. ' + link("https://cmpa-acpm.ca/en/advice-publications/browse-articles/2024/using-restraints-and-helping-ensure-patient-safety"),
  'Canadian Red Cross. (2017). <em>Comprehensive guide for first aid &amp; CPR</em>. ' + link("https://cdn.redcross.ca/prodmedia/crc/documents/Comprehensive_Guide_for_FirstAidCPR_en.pdf"),
  'Canadian Red Cross. (2025). <em>First aid &amp; CPR</em> [Learner guide]. ' + link("https://cdn.redcross.ca/prodmedia/crc/azure/documents/first-aid-program-2025/fa_cpr_learner_guide_en.pdf"),
+ '<em>Child, Youth and Family Services Act, 2017</em>, S.O. 2017, c. 14, Sched. 1. ' + link("https://www.ontario.ca/laws/statute/17c14"),
  'Clinical Excellence Commission. (2026). <em>Post falls management guide</em> (Version 2.0). New South Wales Health. ' + link("https://cec.health.nsw.gov.au/__data/assets/pdf_file/0003/258465/Post-Falls-Management-Guide.pdf"),
+ 'College of Nurses of Ontario. (2026, June 10). <em>Dear CNO: Duty to report</em>. ' + link("https://cno.org/news/dear-cno-duty-to-report"),
  'College of Nurses of Ontario. (n.d.). <em>Understanding restraints</em>. ' + RD + link("https://cno.org/standards-learning/educational-tools/understanding-restraints"),
  'College of Physicians and Surgeons of Ontario. (2023, June). Adopt least restraint principles. <em>Dialogue</em>. ' + link("https://dialogue.cpso.on.ca/articles/adopt-least-restraint-principles"),
+ 'Alberta Health Services. (2018). <em>Alcohol withdrawal, adult inpatient orders</em> (Form 21050). ' + link("https://www.albertahealthservices.ca/frm-21050.pdf"),
+ 'British Columbia Centre on Substance Use. (2019). <em>Provincial guideline for the clinical management of high-risk drinking and alcohol use disorder</em>. ' + link("https://www.bccsu.ca/wp-content/uploads/2021/01/AUD-Guideline.pdf"),
+ 'Community Legal Education Ontario. (2019). <em>Elder abuse: The hidden crime</em>. ' + link("https://www.cleo.on.ca/en/publications/elderab/all"),
+ 'Faculty of Forensic &amp; Legal Medicine. (2024). <em>Guidelines for clinical management of non-fatal strangulation in acute and emergency care services</em>. ' + link("https://www.rightdecisions.scot.nhs.uk/media/peobucoy/non-fatal-strangulation.pdf"),
+ 'Government of Ontario. (2026a). <em>Information about elder abuse</em>. ' + link("https://ontario.ca/page/information-about-elder-abuse"),
+ 'Government of Ontario. (2026b). <em>Connect with supports for survivors of violence</em>. ' + link("https://www.ontario.ca/page/get-help-if-you-are-experiencing-violence"),
+ 'Victoire, A., De Boos, J., &amp; Lynch, J. (2022). “I thought I was about to die”: Management of non-fatal strangulation in general practice. <em>Australian Journal of General Practice, 51</em>(11), 871–876. ' + link("https://doi.org/10.31128/AJGP-10-21-6195"),
+ 'Wood, E., Bright, J., Hsu, K., Goel, N., Ross, J. W. G., Hanson, A., Teed, R., Poulin, G., Denning, B., Corace, K., Chase, C., Halpape, K., Lim, R., Kealey, T., &amp; Rehm, J. (2023). Canadian guideline for the clinical management of high-risk drinking and alcohol use disorder. <em>Canadian Medical Association Journal, 195</em>(40), E1364–E1379. ' + link("https://doi.org/10.1503/cmaj.230715"),
+ 'Dazzi, T., Gribble, R., Wessely, S., &amp; Fear, N. T. (2014). Does asking about suicide and related behaviours induce suicidal ideation? What is the evidence? <em>Psychological Medicine, 44</em>(16), 3361–3363. ' + link("https://doi.org/10.1017/S0033291714001299"),
+ '9-8-8: Suicide Crisis Helpline. (n.d.). <em>9-8-8: Suicide Crisis Helpline</em>. Retrieved December 22, 2026, from ' + link("https://988.ca/"),
  'Du, M., Wang, X., Yin, S., Shu, W., Hao, R., Zhao, S., Rao, H., Yeung, W.-L., Jayaram, M. B., &amp; Xia, J. (2017). ' + coch(2017, 4, "De-escalation techniques for psychosis-induced aggression or agitation.", "CD009922.pub2"),
  'Dyer, S. M., Kwok, W. S., Suen, J., Dawson, R., Kneale, D., Sutcliffe, K., Seppala, L. J., Hill, K. D., Kerse, N., Murray, G. R., van der Velde, N., Sherrington, C., &amp; Cameron, I. D. (2025). ' + coch(2025, 8, "Interventions for preventing falls in older people in care facilities.", "CD016064"),
  'Dykes, P. C., Burns, Z., Adelman, J., Benneyan, J., Bogaisky, M., Carter, E., Ergai, A., Lindros, M. E., Lipsitz, S. R., Scanlan, M., Shaykevich, S., &amp; Bates, D. W. (2020). Evaluation of a patient-centered fall-prevention tool kit to reduce falls and injuries: A nonrandomized controlled trial. <em>JAMA Network Open, 3</em>(11), Article e2025889. ' + doi("10.1001/jamanetworkopen.2020.25889"),
@@ -292,12 +343,15 @@ REFS = [
  'Shafer, P. O., Buelow, J. M., Noe, K., Shinnar, R., Dewar, S., Levisohn, P. M., Dean, P., Ficker, D., Pugh, M. J., &amp; Barkley, G. L. (2012). A consensus-based approach to patient safety in epilepsy monitoring units: Recommendations for preferred practices. <em>Epilepsy &amp; Behavior, 25</em>(3), 449–456. ' + doi("10.1016/j.yebeh.2012.07.014"),
  'Shorr, R. I., Chandler, A. M., Mion, L. C., Waters, T. M., Liu, M., Daniels, M. J., Kessler, L. A., &amp; Miller, S. T. (2012). Effects of an intervention to increase bed alarm use to prevent falls in hospitalized patients: A cluster randomized trial. <em>Annals of Internal Medicine, 157</em>(10), 692–699. ' + doi("10.7326/0003-4819-157-10-201211200-00005"),
  'Silbergleit, R., Durkalski, V., Lowenstein, D., Conwit, R., Pancioli, A., Palesch, Y., &amp; Barsan, W. (2012). Intramuscular versus intravenous therapy for prehospital status epilepticus. <em>New England Journal of Medicine, 366</em>(7), 591–600. ' + doi("10.1056/NEJMoa1107494"),
+ 'Mackenzie Health. (2021). <em>Suicide prevention and intervention</em>. ' + link("https://www.ppno.ca/wp-content/uploads/2022/07/Suicide-Prevention-and-Intervention.pdf"),
+ 'Shared Health. (2026). <em>Suicide prevention: Safety and mitigation within healthcare settings</em> (Provincial clinical policy 600.105.118). ' + link("https://professionals.wrha.mb.ca/files/Shared-Health-Policy-Suicide-Prevention-Safety-and-Mitigation-Within-Healthcare-Settings-600.105.118.pdf"),
  'Spencer, S., Johnson, P., &amp; Smith, I. C. (2018). ' + coch(2018, 7, "De-escalation techniques for managing non-psychosis induced aggression in adults.", "CD012034.pub2"),
  'Steinberg, A. (2021). Prone restraint cardiac arrest: A comprehensive review of the scientific literature and an explanation of the physiology. <em>Medicine, Science and the Law, 61</em>(3), 215–226. ' + doi("10.1177/0025802420988370"),
  'Stephen, S., Wong, E. W. W., Idris, A. M., &amp; Lim, A. K. H. (2019). Intracranial haemorrhage detected by cerebral computed tomography after falls in hospital acute medical wards. <em>BMC Health Services Research, 19</em>, Article 792. ' + doi("10.1186/s12913-019-4634-8"),
  'Sultana, M., Taylor, C., McPhee, D., Chandler, A., Hyde, H., Yekinni, I., Sayeed, N., &amp; Bessey, M. (2025). Reducing falls in inpatient older adults: Quality improvement initiative. <em>Journal of Alzheimer\'s Disease, 107</em>(1), 86–91. ' + doi("10.1177/13872877251360031"),
  'TIDI Products. (2018). <em>Posey limb holders: Application instructions</em>. ' + link("https://cdn.shopify.com/s/files/1/1046/1086/files/TIDI-Posey-Limb-Holders-2631-Application-Instructions.pdf"),
  'Trinka, E., Cock, H., Hesdorffer, D., Rossetti, A. O., Scheffer, I. E., Shinnar, S., Shorvon, S., &amp; Lowenstein, D. H. (2015). A definition and classification of status epilepticus: Report of the ILAE Task Force on Classification of Status Epilepticus. <em>Epilepsia, 56</em>(10), 1515–1523. ' + doi("10.1111/epi.13121"),
+ 'World Health Organization, UN Women, &amp; United Nations Population Fund. (2014). <em>Health care for women subjected to intimate partner violence or sexual violence: A clinical handbook</em> (WHO/RHR/14.26). ' + link("https://www.philippines.unfpa.org/sites/default/files/pub-pdf/WHO_RHR_14.26_eng_1.pdf"),
 ]
 
 ABOUT = about(18, "Client safety: Falls, restraints, seizures and de-escalation", 9)

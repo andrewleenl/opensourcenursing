@@ -42,7 +42,7 @@ The step was left as it is unless it says "changed". Quotes and links are in the
 - [ ] **Ch 14, IV bag (14.13):** change it at about 100 mL (book) or 150 mL (Ontario paramedic standard)?
 - [ ] **Ch 14, times:** drying time before an IV start (14.4), and how long to press after taking one out (14.19).
 - [ ] **Ch 16, suction:** pressures for portable machines; whether to keep the tip moving; cheek pockets; 15 or 20 seconds; whether to turn the catheter.
-- [ ] **Ch 6, facial droop (Figure 6.18):** the old drawing said "Eyelid droops". A stroke usually weakens the lower face and spares the forehead and the eyelids, so a drooping eyelid can point to another cause. The new drawing shows only the mouth. This has not been checked against a guideline. Is the mouth alone right?
+- [ ] **Ch 6, facial droop (Figure 6.21):** the old drawing said "Eyelid droops". A stroke usually weakens the lower face and spares the forehead and the eyelids, so a drooping eyelid can point to another cause. The new drawing shows only the mouth. This has not been checked against a guideline. Is the mouth alone right?
 - [ ] **Ch 18, after a fall:** the book says that a bleed grows faster with a blood thinner. An Ontario study (abstract read only) found a higher risk with warfarin, and no significant difference with the newer drugs.
 - [ ] **Ch 19, naloxone:** for someone who breathes normally but does not wake, the Red Cross public guide says to give naloxone. The book says to stop. Ontario's public page lists naloxone before breaths. The book gives breaths first, as Heart and Stroke does for health professionals.
 

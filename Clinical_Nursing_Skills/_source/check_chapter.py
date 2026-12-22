@@ -13,6 +13,12 @@ import evidence, qtypes, step_rules
 
 def txt_all(h): return html.unescape(re.sub(r"<[^>]+>", " ", h))
 
+def _strings(v):
+    """Every piece of text inside a question or a key term."""
+    if isinstance(v, str): return [v]
+    if isinstance(v, dict): v = list(v.values())
+    return [x for y in v for x in _strings(y)] if isinstance(v, (list, tuple)) else []
+
 def main(path):
     s = open(path, encoding="utf-8").read()
     D = json.loads(re.search(r'<script id="data" type="application/json">(.*?)</script>', s, re.S).group(1).replace("<\\/", "</"))
@@ -24,7 +30,9 @@ def main(path):
     everything = body + (refs_page["html"] if refs_page else "")
 
     # placeholders
-    for m in re.findall(r"\{\{[^}]*\}\}|\{ID\}|TODO|XXX", everything):
+    # (also code brackets that were not filled in, such as "CNO ({2023b})", in the text, the questions and the key terms)
+    shown = txt_all(everything + " ".join(v for q in D["questions"] + D["terms"] for v in _strings(q)))
+    for m in re.findall(r"\{+[\w:. -]{0,60}\}+|TODO|XXX", shown):
         probs.append("placeholder left in text: " + m)
     # ids and anchors
     ids = re.findall(r'id="([^"]+)"', everything)

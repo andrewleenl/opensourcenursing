@@ -34,24 +34,24 @@ PIV = skill_open('''<p>A peripheral intravenous (IV) catheter is a short, soft t
 <h2 id="{ID}-steps">Steps</h2>
 ''' + steps("Table 14.4 Starting a peripheral IV (★ critical step)", [
  (False, "Complete your before-care routine (Section 1.1).", "Sets up safe care.", "Section 1.1"),
- (True, "Check the order and the reason.", "A client who can take fluids and drugs by mouth may not need an IV.", HSE + "; CANNT (2023); CNO ({y:consent})"),
- (True, "Ask about allergies (chlorhexidine, latex, tape), blood thinners, past trouble with IVs, and <strong>any arm that must not be used</strong>.", "The client often knows which vein works.", HSE + "; CANNT (2023); CNO ({y:consent})"),
- (True, "Explain, and ask for consent.", "Consent comes before the needle.", HSE + "; CANNT (2023); CNO ({y:consent})"),
+ (True, "Check the order and the reason.", "A client who can take fluids and drugs by mouth may not need an IV.", "HSE (2026)"),
+ (True, "Ask about allergies (chlorhexidine, latex, tape), blood thinners, past trouble with IVs, and <strong>any arm that must not be used</strong>.", "The client often knows which vein works.", "HSE (2026); CANNT (2023)"),
+ (True, "Explain, and ask for consent.", "Consent comes before the needle.", "HSE (2026); CNO ({y:consent})"),
  (False, "Set up a clean surface. Prime the extension set with saline. Open the catheter package. Put the sharps container within reach. Sit down, with good light.", "Once the needle is in, you cannot go looking for things.", HSE),
  (False, "Put the tourniquet 10 to 15 cm above the site. It should be snug, but you can still feel the radial pulse. Find the vein with your fingertip. <strong>Then release the tourniquet.</strong>", "It should hold back the veins and not the arteries. Left on, it hurts and can injure the arm.", "Ernstmeyer &amp; Christman (2023); Liu (2025); " + OL),
  (False, "Wash the skin if it is dirty. Clip long hair; do not shave it. Clean your hands and put on gloves.", "Antiseptic does not work through dirt. Shaving leaves small cuts.", "HSE (2026); Western Australia Department of Health (2025); London Health Sciences Centre [LHSC] (2025d)"),
  (True, "<strong>Scrub the site with chlorhexidine in alcohol for 30 seconds,</strong> back and forth.", "Germs on the skin can follow the catheter into the vein.", "WHO (2024); HSE (2026); LHSC (2025d); O'Grady et al. (2011); Olinde (2025)"),
  (True, "<strong>Let it dry by itself.</strong> Do not blow, fan or wipe.", "The antiseptic works while it dries.", "WHO (2024); HSE (2026); LHSC (2025d); O'Grady et al. (2011); Olinde (2025)"),
- (True, "Do not touch the site again.", "A touch puts germs back.", "WHO (2024); HSE (2026); LHSC (2025d); O'Grady et al. (2011); Olinde (2025)"),
+ (True, "Do not touch the site again.", "A touch puts germs back.", "WHO (2024); HSE (2026); O'Grady et al. (2011); Olinde (2025)"),
  (False, "Put the tourniquet back on. With your other hand, pull the skin gently toward the hand, below the site.", "This holds the vein still, so that it does not roll away.", "Liu (2025)"),
  (False, "Hold the catheter <strong>bevel up, at 10° to 30°</strong> (<a href=\"#fig-puncture\">{{ref:puncture}}</a>). Go in slowly, in the same direction as the vein. Use the lower angle for a shallow vein. <strong>Stop when you see blood in the flash chamber.</strong>", "A steep or fast entry goes through the back of the vein.", "Liu (2025)"),
- (False, "Lower the catheter until it is almost flat. Advance 1 to 2 mm.", "The needle tip is ahead of the catheter tip (<a href=\"#fig-insert\">{{ref:insert}}</a>).", "Wang et al. (2024); LHSC (n.d.-b); Liu (2025)"),
- (True, "Then <strong>hold the needle still and slide the catheter off it</strong> into the vein, up to the hub.", "The soft catheter goes in, and the needle goes no further.", "Wang et al. (2024); LHSC (n.d.-b); Liu (2025)"),
- (True, "Never push the needle back into the catheter.", "A needle that goes back in can cut off a piece of the catheter.", "Wang et al. (2024); LHSC (n.d.-b); Liu (2025)"),
+ (False, "Lower the catheter until it is almost flat. Advance 1 to 2 mm.", "The needle tip is ahead of the catheter tip (<a href=\"#fig-insert\">{{ref:insert}}</a>).", "LHSC (n.d.-b); Liu (2025)"),
+ (True, "Then <strong>hold the needle still and slide the catheter off it</strong> into the vein, up to the hub.", "The soft catheter goes in, and the needle goes no further.", "Wang et al. (2024); Liu (2025)"),
+ (True, "Never push the needle back into the catheter.", "A needle that goes back in can cut off a piece of the catheter.", "Wang et al. (2024)"),
  (True, "<strong>Stop and take it out</strong> if the client feels an electric shock, tingling or numbness, if bright red blood pulses back, or if a lump forms. Do not probe. Press with gauze.", "These are signs of a nerve, an artery, or a leaking vein.", "Boeson et al. (2000), for nerves; Gorski (2024); Liu (2025)"),
- (True, "Release the tourniquet. Press on the vein above the catheter tip.", "Pressure stops the bleeding.", HSE + "; Liu (2025); O. Reg. 474/07"),
+ (True, "Release the tourniquet. Press on the vein above the catheter tip.", "Pressure stops the bleeding.", "Liu (2025)"),
  (True, "Take out the needle, set off the safety device, and <strong>drop it straight into the sharps container.</strong>", "A used hollow needle is the most dangerous sharp on the ward (Section 2.8).", HSE + "; Liu (2025); O. Reg. 474/07"),
- (False, "Connect the extension set.", "Closes the line.", HSE + "; Liu (2025); O. Reg. 474/07"),
+ (False, "Connect the extension set.", "Closes the line.", "HSE (2026)"),
  (True, "<strong>Draw back for blood, then flush with 3 to 5 mL of saline,</strong> slowly. Watch and feel above the site. Swelling, pain or resistance means that the catheter is not in the vein.", "Nothing else goes in until you know that it is in the vein.", HSE + "; Liu (2025); Ontario Health atHome (2025)"),
  (False, "Secure the hub, and cover the site with a clear dressing. Do not put tape over the hole in the skin. Write the date, time and size on the dressing.", "You must be able to see the site. A catheter that moves irritates the vein.", WHO + "; " + HSE),
  (False, "<strong>Two tries, then stop.</strong> After two failed attempts, ask someone with more skill. Use a new catheter each time.", "Each failed try hurts, uses up a vein and raises the risk of infection.", "LHSC (2025d); HSE (2026); Western Australia Department of Health (2025)"),
@@ -99,7 +99,7 @@ VENI = skill_open('''<p>Venipuncture is putting a needle into a vein to take blo
 <h2 id="{ID}-steps">Steps</h2>
 ''' + steps("Table 14.6 Venipuncture for blood samples (★ critical step)", [
  (False, "Complete your before-care routine (Section 1.1).", "Sets up safe care.", "Section 1.1"),
- (True, "Check the order and what the test needs: fasting, time, ice.", "The wrong timing or handling can spoil the result.", EFLM + "; Berta (2020)"),
+ (True, "Check the order and what the test needs: fasting, time, ice.", "The wrong timing or handling can spoil the result.", "Simundic et al. (2018)"),
  (True, "<strong>Ask the client to say their full name and date of birth, and match them to the armband, the order and the labels.</strong>", "A wrong name on a tube can lead to wrong treatment. On a blood bank sample, it can lead to death.", EFLM + "; Berta (2020)"),
  (False, "Seat or lay the client down. Ask about fainting, blood thinners, latex and arms that must not be used. Line up the tubes in order.", "People faint. They should not be standing or on a high stool.", EFLM),
  (False, "Clean your hands. Put on new gloves.", "Gloves go on before the tourniquet, so that it is not on for too long.", EFLM),
@@ -134,16 +134,16 @@ PRIME = skill_open('''<p>Priming means filling the tubing with fluid to push out
 <h2 id="{ID}-steps">Steps</h2>
 ''' + steps("Table 14.7 Priming a set and starting a primary infusion (★ critical step)", [
  (False, "Complete your before-care routine (Section 1.1).", "Sets up safe care.", "Section 1.1"),
- (True, "<strong>Check the bag against the order three times</strong> (Section 12.1): fluid, strength, additives, volume, expiry.", "Bags look alike.", "CNO ({y:medication}); " + KCL),
- (True, "Check allergies, kidney and heart disease, and the last electrolytes.", "Too much fluid, or the wrong one, can harm a client with heart or kidney disease.", "CNO ({y:medication}); " + KCL),
+ (True, "<strong>Check the bag against the order three times</strong> (Section 12.1): fluid, strength, additives, volume, expiry.", "Bags look alike.", "CNO ({y:medication})"),
+ (True, "Check allergies, kidney and heart disease, and the last electrolytes.", "Too much fluid, or the wrong one, can harm a client with heart or kidney disease.", "Baxter Corporation (2018b)"),
  (True, "Take off the outer wrap. Squeeze the bag. <strong>Do not use it if it leaks, is cloudy, or has bits in it.</strong>", "A leak or a cloudy look means that it may not be sterile.", KCL),
  (False, "<strong>Close the roller clamp</strong> before you spike the bag.", "An open clamp lets fluid run out and fills the line with air.", "Queensland Ambulance Service (2020); Doyle &amp; McCutcheon (2015)"),
- (False, "Take the cover off the bag port and the spike. Push the spike straight in with a twist.", "Both are sterile and open into the fluid. Spike a bag only once.", "Baxter Corporation (2018b); Berta (2020), for blood bags; HSE (2026)"),
+ (False, "Take the cover off the bag port and the spike. Push the spike straight in with a twist.", "Both are sterile and open into the fluid. Spike a bag only once.", "Baxter Corporation (2018b); HSE (2026)"),
  (True, "<strong>Do not touch the spike or the port.</strong> If you do, get a new one.", "A part that has been touched is no longer sterile.", "Baxter Corporation (2018b); Berta (2020), for blood bags; HSE (2026)"),
  (False, "Hang the bag. Squeeze the drip chamber and let go, until it is <strong>one third to one half full</strong>.", "Too low, and air goes down the line. Too full, and you cannot see the drops (<a href=\"#fig-drip_chamber\">{{ref:drip_chamber}}</a>).", "Queensland Ambulance Service (2020), for filling the chamber; Doyle &amp; McCutcheon (2015), for the level"),
- (False, "Open the clamp slowly. Turn each port and the back-check valve upside down, and tap them as the fluid passes.", "Ports trap air. Slow filling makes fewer bubbles.", "McCarthy et al. (2016); Queensland Ambulance Service (2020); Doyle &amp; McCutcheon (2015)"),
+ (False, "Open the clamp slowly. Turn each port and the back-check valve upside down, and tap them as the fluid passes.", "Ports trap air. Slow filling makes fewer bubbles.", "Queensland Ambulance Service (2020); Doyle &amp; McCutcheon (2015)"),
  (True, "<strong>Run fluid to the very end, until no air is left.</strong>", "Air in the tubing can go into the vein.", "McCarthy et al. (2016); Queensland Ambulance Service (2020); Doyle &amp; McCutcheon (2015)"),
- (False, "Close the clamp.", "Stops the flow until you are ready.", "McCarthy et al. (2016); Queensland Ambulance Service (2020); Doyle &amp; McCutcheon (2015)"),
+ (False, "Close the clamp.", "Stops the flow until you are ready.", "Queensland Ambulance Service (2020)"),
  (False, "Keep the sterile cap on the end. If you use a pump, load the tubing.", "The end goes straight into the client's blood.", "Island Health (2021); HSE (2026); Doyle &amp; McCutcheon (2015)"),
  (False, "Label the bag with the client's name, additives, date, time and your initials. Label the tubing with the date that it must be changed (Section 14.6).", "A label shows the next nurse how old it is. Do not write on the bag itself; use a label.", "Fraser Health (2023b); " + DM),
  (False, "At the bedside, check two identifiers again. Look at the site. <strong>Scrub the cap for 15 seconds and let it dry.</strong> Draw back for blood, and flush.", "Never start an infusion into a line that you have not tested.", HSE + "; Island Health (2021)"),
@@ -158,6 +158,17 @@ PRIME = skill_open('''<p>Priming means filling the tubing with fluid to push out
 <li><strong>Children:</strong> always use a pump. Work from the weight-based order, and hang a bag or a small chamber that does not hold more than a few hours of fluid, as policy says.</li>
 <li><strong>Older adults, and heart or kidney disease:</strong> fluid overload can come quickly. Listen to the lungs and weigh the client daily.</li>
 <li><strong>At home:</strong> teach the client who to call, how to close the clamp, and what a good site looks like.</li></ul>''') + '''
+<h2 id="{ID}-subcut">Fluid under the skin (hypodermoclysis)</h2>
+<p>Not every dry client needs an IV. Fluid can also run slowly into the fat under the skin. It is used for mild or moderate dehydration, most often in long-term care and palliative care, when a client cannot drink enough. It is not for shock, severe dehydration, or anyone who needs fluid fast. It needs an order, and it has to fit the client's goals of care. The main points of a Winnipeg guide (Winnipeg Regional Health Authority [WRHA], 2025):</p>
+<ul>
+<li><strong>Stop and ask first</strong> if the client has heart failure or fluid overload, a bleeding or clotting disorder, a blood thinner, a lot of edema, very little fat, or broken skin at the sites (Island Health, 2017; WRHA, 2018).</li>
+<li><strong>Read the order.</strong> It names the reason, the solution, the rate, the total volume and when to reassess. The usual solution is 0.9% sodium chloride.</li>
+<li><strong>Choose the thigh or the abdomen.</strong> The upper arm is second choice. Use a separate line for the fluid, label it "hypodermoclysis only", and give no medication through it.</li>
+<li><strong>Run it slowly.</strong> Winnipeg uses 30 to 50 mL an hour, and no more than 1,000 to 1,500 mL in 24 hours. Island Health (2017) in British Columbia starts at 30 mL an hour, allows up to 100 mL an hour if it is tolerated, and sets a limit of 1,000 mL a day at each site. Follow the order and your policy.</li>
+<li><strong>Check the site and the client every hour while it runs.</strong> Some soft swelling is expected. Change the site for redness, pain, a leak, or fluid that pools and does not absorb.</li>
+<li><strong>Change the site</strong> every 24 to 48 hours, or after 1.5 to 2 L. Use new tubing with each new site, and a new bag every 24 hours.</li>
+<li><strong>Stop, and call at once,</strong> for shortness of breath, a new cough, full neck veins, restlessness, or new confusion. These can be fluid overload or a salt imbalance.</li>
+</ul>
 <h2 id="{ID}-report">What to report</h2>
 <ul><li>Shortness of breath, new crackles, fast weight gain or a falling oxygen saturation. Slow the fluid to the lowest rate that policy allows, sit the client up, and call.</li>
 <li>An order that does not fit: for example, fluid with potassium when the client has passed no urine.</li>

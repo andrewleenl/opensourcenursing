@@ -138,6 +138,26 @@
   "change": "Cropped."
  },
  {
+  "slug": "ecg_leads",
+  "commons_title": null,
+  "file": "cns06_ecg_leads.jpg",
+  "width": 1280,
+  "height": 947,
+  "licence": "CC0",
+  "author": "Mikael Häggström",
+  "source": {
+   "kind": "Illustration",
+   "title": "Precordial leads in ECG",
+   "author": "Mikael Häggström",
+   "prep": "via",
+   "place": "Wikimedia Commons",
+   "url": "https://commons.wikimedia.org/wiki/File:Precordial_leads_in_ECG.png",
+   "licence": "CC0",
+   "licence_url": "https://creativecommons.org/publicdomain/zero/1.0/"
+  },
+  "change": "Cropped. White background added."
+ },
+ {
   "slug": "valves_s1",
   "commons_title": "Blausen 0459 Heart VentriclesContract.png",
   "file": "cns06_valves_s1.png",

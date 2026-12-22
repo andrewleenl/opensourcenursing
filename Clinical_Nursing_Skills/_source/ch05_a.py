@@ -19,7 +19,7 @@ INTRO = '''<p>Vital signs are temperature, pulse, respirations, blood pressure a
 <li><strong>Early warning scores are used in Canadian hospitals, but there is no single national score.</strong> NEWS2, used as the example here, comes from the United Kingdom. Use the tool your agency has chosen.</li>
 </ul>''') + '''
 <h2 id="when">When to measure vital signs</h2>
-<p>Measure a full set on admission or first contact, as often as the order or care plan says, before and after a procedure or a medication that can change them, when the client's condition changes, and whenever a client says they feel different. You do not need an order to check more often. If you are worried, check now.</p>
+<p>Measure a full set on admission or first contact, and then as often as the order or care plan says. Measure before and after a procedure or a medication that can change them. Measure again when the client's condition changes, and whenever a client says that they feel different. You do not need an order to check more often. If you are worried, check now.</p>
 <h2 id="order">Plan the order, and use clean equipment</h2>
 <ul>
 <li>Choose the order to suit the client. With an adult, many nurses put the oximeter on first, then take the pulse, respirations, blood pressure and temperature (Lapum et al., 2021). Leave anything that hurts or upsets the client until last.</li>

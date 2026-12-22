@@ -346,6 +346,70 @@ null,
 "a"
 ]
 ],
+"Q1-20": [
+[
+"The name of the client's family doctor and pharmacy",
+"The client's health card number and its expiry date",
+"The time of the client's next visit to the surgeon",
+"The address of the place where the client is right now"
+],
+null,
+null,
+null,
+null,
+null,
+[
+"d"
+]
+],
+"Q1-21": [
+[
+"“Please walk Ms. Roy to the bathroom, and decide whether she is steady enough to go alone from now on.”",
+"“Could you look after beds 4 and 6 this morning? Just let me know if anything comes up.”",
+"“Please help Mr. Hall to wash. He tires fast. Stop and call me if he is short of breath, and tell me how his heels look.”",
+"“You did a dressing for someone last month, so could you do Mrs. Lee's abdominal wound and chart it?”"
+],
+null,
+null,
+null,
+null,
+null,
+[
+"c"
+]
+],
+"Q1-22": [
+[
+"Ask the daughter to interpret, and record her name and relationship in the chart",
+"Give the client the printed consent form, and ask them to write down any questions",
+"Speak slowly and loudly, and check that the client can read lips",
+"Book a professional sign language interpreter, and tell the surgeon"
+],
+null,
+null,
+null,
+null,
+null,
+[
+"d"
+]
+],
+"Q1-23": [
+[
+"It is a privacy breach, because people in the town could work out who the client is",
+"It is acceptable, because the group is private and only has nursing students in it",
+"It is acceptable, because the post has no name, no photo and no hospital",
+"It would be acceptable if the student added that the family is doing well"
+],
+null,
+null,
+null,
+null,
+null,
+[
+"a"
+]
+],
 "Q2-01": [
 [
 "Send a stool specimen, and start precautions if the result is positive",
@@ -634,6 +698,22 @@ null,
 null,
 null,
 null
+],
+"Q2-15": [
+[
+"One pair of clean gloves, as for any other client's urine",
+"An N95 respirator, and one pair of clean gloves",
+"Two pairs of gloves, and a protective gown",
+"A thin isolation gown, and no gloves"
+],
+null,
+null,
+null,
+null,
+null,
+[
+"c"
+]
 ],
 "Q3-01": [
 [
@@ -977,6 +1057,22 @@ null,
 null,
 null,
 null
+],
+"Q3-18": [
+[
+"Find four people who are strong enough to lift the client by hand",
+"Check that the bed, the lift, the sling and the commode are wide enough, and rated for the client's weight",
+"Lay the bed flat, so that it is easier to slide the client across",
+"Plan to weigh the client on the scale in the hallway, before the client goes to the room"
+],
+null,
+null,
+null,
+null,
+null,
+[
+"b"
+]
 ],
 "Q4-01": [
 [
@@ -1925,6 +2021,59 @@ null,
 2
 ]
 ],
+"Q6-16": [
+[
+"Go to the client, and check for a response and breathing",
+"Silence the alarm, and wait to see if the line comes back",
+"Call a code from the desk, and bring the defibrillator",
+"Change all five of the electrodes, and then check the battery"
+],
+null,
+null,
+null,
+null,
+null,
+[
+"a"
+]
+],
+"Q6-17": [
+[
+"Check that the client's glasses are on, and that the hearing aids work",
+"Ask for a sleeping pill every night, so that the client is well rested",
+"Say the day and the place at each visit, and keep a clock in view",
+"Keep a urinary catheter in until discharge, to save trips to the bathroom",
+"Ask the team which night checks can wait, so that the client can sleep",
+"Help the client to get up and walk as soon as the plan allows it"
+],
+null,
+null,
+null,
+null,
+null,
+[
+"a",
+"c",
+"e",
+"f"
+]
+],
+"Q6-18": [
+[
+"Help the client to turn on their side, and give the ordered acetaminophen for the back pain",
+"Call the rapid response team, and keep the client flat",
+"Take the blood pressure again in 15 minutes, as the order set says",
+"Take off the dressing, and put on a thicker pressure dressing"
+],
+null,
+null,
+null,
+null,
+null,
+[
+"b"
+]
+],
 "Q7-01": [
 [
 "\"Let's repeat her vital signs in an hour, and act if they rise.\"",
@@ -2245,6 +2394,22 @@ null,
 null,
 [
 "c"
+]
+],
+"Q7-17": [
+[
+"Chart a good effect, since the pain at the incision is low",
+"Call the anesthesia or acute pain team right away",
+"Turn the client to the right side, and test the leg again in 4 hours",
+"Put a warm pack on the back, and give acetaminophen"
+],
+null,
+null,
+null,
+null,
+null,
+[
+"b"
 ]
 ],
 "Q8-01": [
@@ -3990,6 +4155,22 @@ null,
 "c"
 ]
 ],
+"Q12-20": [
+[
+"Look up the product's safety data sheet, to see whether water is safe to use",
+"Take the co-worker to the eyewash station on the next unit, because it flushes both eyes",
+"Start flushing at the sink, with the right eye lower than the left one",
+"Take out the contact lens, and check the vision in each eye"
+],
+null,
+null,
+null,
+null,
+null,
+[
+"c"
+]
+],
 "Q13-01": [
 [
 "Draw up 6 units of regular insulin",
@@ -4285,6 +4466,43 @@ null,
 null,
 [
 "a"
+]
+],
+"Q13-18": [
+[
+"Disconnect the pump, and reconnect it when the client is back",
+"Ask the client to give a large bolus dose, and then remove the pump",
+"Call the prescriber for an insulin plan before the pump comes off",
+"Send the client with the pump on, and let the CT staff decide"
+],
+null,
+null,
+null,
+null,
+null,
+[
+"c"
+]
+],
+"Q13-19": [
+[
+"Check the date of the last injection against the product's dosing window",
+"Split the dose between the two arms, so that it hurts less",
+"Use the needle that comes in the kit for this site and this client's weight",
+"Ask about stiffness, restlessness and dizziness since the last dose",
+"Give it without asking for consent, since the client agreed last month",
+"Book the next injection before the client leaves"
+],
+null,
+null,
+null,
+null,
+null,
+[
+"a",
+"c",
+"d",
+"f"
 ]
 ],
 "Q14-01": [
@@ -4619,6 +4837,22 @@ null
 "Flush the catheter firmly with 10 mL of saline",
 "Look at the site, and trace the line for a clamp or kink",
 "Raise the pressure limit on the pump, and press start"
+],
+null,
+null,
+null,
+null,
+null,
+[
+"c"
+]
+],
+"Q14-19": [
+[
+"Slow the pump to 25 mL/h, so that the bag lasts until the new one comes",
+"Let the bag finish, flush the lumen with saline, and lock it until the new bag comes",
+"Call the prescriber now for an order for a dextrose solution at the same rate, and check the glucose",
+"Hang 0.9% sodium chloride at 80 mL/h, and run the new bag faster when it comes"
 ],
 null,
 null,
@@ -5250,6 +5484,22 @@ null,
 null,
 null,
 null
+],
+"Q16-15": [
+[
+"Leave the client to rest, and check the SpO₂ again in 1 hour",
+"Check breathing and sedation, and help the client to put on the CPAP",
+"Raise the oxygen to 4 L/min for as long as the client is asleep",
+"Keep the CPAP in the closet until the client settles for the night"
+],
+null,
+null,
+null,
+null,
+null,
+[
+"b"
+]
 ],
 "Q17-01": [
 [
@@ -5883,6 +6133,73 @@ null,
 "b"
 ]
 ],
+"Q18-18": [
+[
+"“You don't mean that. Your family loves you, and they need you.”",
+"“I will ask the doctor to talk to you about it on rounds tomorrow.”",
+"“Please promise me that you will not do anything to hurt yourself.”",
+"“Are you having thoughts of killing yourself? I'm here to listen.”"
+],
+null,
+null,
+null,
+null,
+null,
+[
+"d"
+]
+],
+"Q18-19": [
+[
+"Give the ordered opioid, as these are signs of pain",
+"Turn off the lights, and let the client sleep",
+"Apply wrist restraints, so that the client stays in bed",
+"Stay with the client, and call for help right away"
+],
+null,
+null,
+null,
+null,
+null,
+[
+"d"
+]
+],
+"Q18-20": [
+[
+"Ask her about the bruises now, while the husband is there to add details",
+"Tell the husband that the bruises do not look like an injury from a fall",
+"Find a reason to see her alone, and then ask whether anyone has hurt her",
+"Call the police, because a nurse must report every injury from a partner"
+],
+null,
+null,
+null,
+null,
+null,
+[
+"c"
+]
+],
+"Q18-21": [
+[
+"A child of 6 says that a parent burned her hand on purpose",
+"A resident of a long-term care home has a slap mark, and says that a visitor did it",
+"A man of 45 tells the nurse that his partner pushed him last week, and he wants no help",
+"A resident of a retirement home says that a staff member takes money from her purse",
+"A woman of 78 who lives in her own home says that her son shouts at her"
+],
+null,
+null,
+null,
+null,
+null,
+[
+"a",
+"b",
+"d"
+]
+],
 "Q19-01": [
 [
 "Give 15 g of glucose tablets, and test again in 15 minutes",
@@ -6226,6 +6543,38 @@ null,
 "d"
 ]
 ],
+"Q19-19": [
+[
+"Put more gauze on top, and press harder",
+"Lift the gauze to find where the blood comes from",
+"Leave to get a tourniquet from the supply room",
+"Wrap the arm loosely, and take the blood pressure"
+],
+null,
+null,
+null,
+null,
+null,
+[
+"a"
+]
+],
+"Q19-20": [
+[
+"0630, because this is when the signs were first seen",
+"0300, because this is when the client was last checked",
+"2300, because this is when someone last saw the client well",
+"No time, because no one knows when the signs began"
+],
+null,
+null,
+null,
+null,
+null,
+[
+"c"
+]
+],
 "Q20-01": [
 [
 "Take the blood pressure again in 15 minutes",
@@ -6526,6 +6875,41 @@ null,
 null,
 [
 "c"
+]
+],
+"Q20-18": [
+[
+"Turn the client onto one side",
+"Pass a suction catheter deep into the throat until the noise stops",
+"Tell the family that the sound is common, and is unlikely to upset the client",
+"Offer sips of water to clear the throat",
+"Show the family how to moisten the lips, and tell them that they can keep talking to the client"
+],
+null,
+null,
+null,
+null,
+null,
+[
+"a",
+"c",
+"e"
+]
+],
+"Q20-19": [
+[
+"“I don't take part in that, so I'll find another nurse for you.”",
+"“Your doctor will be here in the morning. Try to get some sleep until then.”",
+"“You would meet the conditions, so I can start the request for you now.”",
+"“Thank you for telling me. What has been hardest for you tonight?”"
+],
+null,
+null,
+null,
+null,
+null,
+[
+"d"
 ]
 ]
 }

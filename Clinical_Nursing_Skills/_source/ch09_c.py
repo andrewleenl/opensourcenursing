@@ -1,5 +1,5 @@
 from lib import steps, box, table, doc, sbar, skill_open
-from common import INITIATE
+from common import INITIATE, INITIATE_SHORT
 
 INS = "SHA (2025)"
 CIC = "NSWOCC et al. (2020)"
@@ -25,8 +25,8 @@ ICATH = skill_open(
 <h2 id="{ID}-steps">Steps</h2>
 ''' + steps("Table 9.12 Intermittent catheterization with aseptic technique (★ critical step)", [
  (False, "Complete the before-care routine (Section 1.1).", "Sets up safe care.", "Section 1.1"),
- (True, "Check the order, the allergies and the last scan.", "Allergies to latex or chlorhexidine can be severe.", "CNO ({y:consent}); Schachter et al. (2009); " + GENG),
- (True, "Explain, offer choices, agree on a stop signal, and ask for consent.", "Consent and control matter most in intimate procedures.", "CNO ({y:consent}); Schachter et al. (2009); " + GENG),
+ (True, "Check the order, the allergies and the last scan.", "Allergies to latex or chlorhexidine can be severe.", "SHA (2025); Geng et al. (2024)"),
+ (True, "Explain, offer choices, agree on a stop signal, and ask for consent.", "Consent and control matter most in intimate procedures.", "CNO ({y:consent}); Schachter et al. (2009)"),
  (False, "Position the client. <strong>Female:</strong> on the back, knees bent and apart. <strong>Male:</strong> on the back, legs straight and slightly apart. Use a side-lying position if this hurts. Drape, and set up the light.", "You need to see the urethral opening. Hip pain or contractures may rule out the usual position.", INS),
  (False, "With clean gloves, wash the perineal area with soap and water, and dry it. Find the urethral opening now. Remove the gloves, and clean your hands.", "Washing removes soil, so that the antiseptic can work. Looking first saves time in the sterile part.", INS),
  (False, "Open the tray and add the sterile supplies.", "Everything is ready before you touch the client.", PAT + "; " + INS),
@@ -84,7 +84,7 @@ ICATH = skill_open(
 
 FEMALE = skill_open(
  '<p>An <strong>indwelling catheter</strong>, often called a Foley, stays in the bladder. A small balloon near the tip is filled with sterile water to hold it there (<a href="#fig-foley_parts">{{ref:foley_parts}}</a>). This section covers insertion through a <strong>female urethra</strong>, which is short and opens just in front of the vagina. Two things go wrong most often: the catheter goes into the vagina, and the sterile field is broken. Good light, good positioning and a second person prevent both.</p>',
- "Controlled act: an order, or authority to initiate", f'''<p>Putting a catheter beyond the opening of the urethra is a controlled act. In hospital, RNs and RPNs need an order or a directive. {INITIATE} Section 9.4 explains the purpose that the regulation allows. An indwelling catheter needs an accepted reason, which you write in the chart, and a date to review or remove it. If you cannot name the reason, do not insert it: ask. If you have not done this before, or if the client has had surgery in this area, get an experienced nurse to help.</p>''',
+ "Controlled act: an order, or authority to initiate", f'''<p>Putting a catheter beyond the opening of the urethra is a controlled act. {INITIATE_SHORT} Section 9.4 explains the purpose that the regulation allows. An indwelling catheter needs an accepted reason, which you write in the chart, and a date to review or remove it. If you cannot name the reason, do not insert it: ask. If you have not done this before, or if the client has had surgery in this area, get an experienced nurse to help.</p>''',
  ["Indwelling catheter: adult female urethra, usually 10 to 14 Fr with a <strong>10 mL balloon</strong>. Have a spare", "Sterile catheter tray with the drainage bag already connected, if your agency has one", "Sterile gloves and drapes", "Sterile antiseptic for the meatus, with no alcohol in it, and at least 3 swabs", "Sterile, single-use, water-soluble lubricant, or 2% lidocaine jelly if ordered", "Syringe filled with <strong>sterile water</strong>, to the volume on the package", "Securement device", "Waterproof pad, blanket, good light, supplies for perineal care, clean gloves", "A second person to help with position and watch the sterile field"]) + '''
 {{fig:foley_parts}}
 <h2 id="{ID}-size">Choosing the catheter</h2>
@@ -108,9 +108,9 @@ FEMALE = skill_open(
 <h2 id="{ID}-steps">Steps</h2>
 ''' + steps("Table 9.14 Inserting an indwelling catheter: female urethra (★ critical step)", [
  (False, "Complete the before-care routine (Section 1.1).", "Sets up safe care.", "Section 1.1"),
- (True, "Confirm the order and the <strong>reason</strong>.", "No reason means no catheter.", "CNO ({y:consent}); " + PAT),
- (True, "Check allergies (latex, iodine, chlorhexidine, lidocaine).", "An allergy to one of these can be severe.", "CNO ({y:consent}); " + PAT),
- (True, "Explain, offer a support person, agree on a stop signal, and ask for consent.", "Consent is needed, and it can be withdrawn.", "CNO ({y:consent}); " + PAT),
+ (True, "Confirm the order and the <strong>reason</strong>.", "No reason means no catheter.", "Patel et al. (2023); SHA (2025)"),
+ (True, "Check allergies (latex, iodine, chlorhexidine, lidocaine).", "An allergy to one of these can be severe.", "SHA (2025); Geng et al. (2024)"),
+ (True, "Explain, offer a support person, agree on a stop signal, and ask for consent.", "Consent is needed, and it can be withdrawn.", "CNO ({y:consent})"),
  (False, "Help the client onto their back with knees bent and apart, or on their side with the upper knee drawn up. Drape. Set up the light.", "You must be able to see the opening. Lying on the side may be easier for a client with hip pain.", INS),
  (False, "With clean gloves, wash the perineal area with soap and water. Look for the urethral opening (<a href=\"#fig-female_front\">{{ref:female_front}}</a>). Remove the gloves, and clean your hands.", "Removes soil, and shows you where to aim.", INS),
  (False, "Open the tray.", "Everything is ready before you touch the client.", PAT + "; " + INS),
@@ -153,7 +153,7 @@ FEMALE = skill_open(
 
 MALE = skill_open(
  '<p>This section covers inserting an indwelling catheter through a <strong>male urethra</strong>. It is long, it bends twice, and it passes through the prostate (<a href="#fig-male_system">{{ref:male_system}}</a>). The opening is easy to find. The danger lies further in: a catheter that is forced can tear the urethra, and <strong>a balloon that is filled in the urethra can cause serious and lasting injury</strong>. The rule that prevents this is simple: go in all the way to the Y, see urine, and only then fill the balloon.</p>',
- "Controlled act: an order, or authority to initiate", f'''<p>Putting a catheter beyond the opening of the urethra is a controlled act. In hospital, RNs and RPNs need an order or a directive. {INITIATE} Section 9.4 explains the purpose that the regulation allows. Know your limits: a client with a known stricture, recent prostate or urethral surgery, or earlier failed attempts needs someone with more experience. Nurses do not use guide wires unless they have special training and authority.</p>''',
+ "Controlled act: an order, or authority to initiate", f'''<p>Putting a catheter beyond the opening of the urethra is a controlled act. {INITIATE_SHORT} Section 9.4 explains the purpose that the regulation allows. Know your limits: a client with a known stricture, recent prostate or urethral surgery, or earlier failed attempts needs someone with more experience. Nurses do not use guide wires unless they have special training and authority.</p>''',
  ["Indwelling catheter, <strong>standard (long) length</strong>: adult male urethra, usually 14 or 16 Fr with a 10 mL balloon. Have a spare", "Coudé (curved-tip) catheter, if ordered and if you have been taught to use one", "Sterile catheter tray with the drainage bag already connected, if your agency has one", "Sterile gloves and drapes", "Sterile antiseptic for the meatus, with no alcohol in it, and at least 3 swabs", "Sterile lubricant, or 2% lidocaine jelly in an applicator if ordered", "Syringe filled with <strong>sterile water</strong>, to the volume on the package", "Securement device, waterproof pad, blanket, good light, clean gloves"]) + '''
 {{fig:male_side}}
 {{fig:male_system}}
@@ -161,13 +161,13 @@ MALE = skill_open(
 <h2 id="{ID}-steps">Steps</h2>
 ''' + steps("Table 9.15 Inserting an indwelling catheter: male urethra (★ critical step)", [
  (False, "Complete the before-care routine (Section 1.1).", "Sets up safe care.", "Section 1.1"),
- (True, "Confirm the order and the <strong>reason</strong>.", "An accepted reason is needed for every catheter.", "CNO ({y:consent}); " + PAT),
- (True, "Check allergies. Ask about prostate problems (<a href=\"#fig-bph\">{{ref:bph}}</a>), past catheters and surgery.", "Past trouble predicts trouble now.", "CNO ({y:consent}); " + PAT),
- (True, "Explain, agree on a stop signal, and ask for consent.", "Consent is needed, and it can be withdrawn.", "CNO ({y:consent}); " + PAT),
+ (True, "Confirm the order and the <strong>reason</strong>.", "An accepted reason is needed for every catheter.", "Patel et al. (2023); SHA (2025)"),
+ (True, "Check allergies. Ask about prostate problems (<a href=\"#fig-bph\">{{ref:bph}}</a>), past catheters and surgery.", "Past trouble predicts trouble now.", "SHA (2025); Geng et al. (2024)"),
+ (True, "Explain, agree on a stop signal, and ask for consent.", "Consent is needed, and it can be withdrawn.", "CNO ({y:consent})"),
  (False, "Help the client onto their back with legs straight and slightly apart. Drape. With clean gloves, wash the area with soap and water. Remove the gloves, and clean your hands.", "Gives a straight path, and removes soil.", "Saskatchewan Health Authority [SHA] (2025)"),
  (False, "Open the tray.", "Everything is ready before you touch the client.", PAT + "; " + INS),
  (True, "Put on <strong>sterile gloves</strong>, and place the sterile drape.", "Sterile equipment and gloves keep hospital bacteria out of the bladder.", PAT + "; " + INS),
- (False, "Prepare the antiseptic, water syringe, lubricant and bag.", "The system stays closed.", PAT + "; " + INS),
+ (False, "Prepare the antiseptic, water syringe, lubricant and bag.", "Everything is ready before you start, and the system stays closed.", PAT + "; " + INS),
  (True, "<strong>Do not inflate the balloon to test it.</strong>", "Testing can damage the balloon.", PAT + "; " + INS),
  (False, "Hold the penis just below the head with your non-dominant hand. Draw back the foreskin only if it moves easily. <strong>This hand is no longer sterile.</strong> Do not let go.", "Keeps the cleaned area from touching skin.", INS),
  (True, "Clean in a circle, from the opening outward, with 3 swabs, one circle for each. Let it dry.", "Moves bacteria away from the opening.", PAT + "; " + INS),

@@ -51,6 +51,13 @@
 {
 "ch": 1,
 "kind": "doi",
+"link": "10.1186/s12913-021-06374-8",
+"state": "ok",
+"note": "registered outside Crossref"
+},
+{
+"ch": 1,
+"kind": "doi",
 "link": "10.1309/9DYM-6R0T-M830-U95Q",
 "state": "ok",
 "note": ""
@@ -73,6 +80,13 @@
 "ch": 1,
 "kind": "url",
 "link": "https://cdn.who.int/media/docs/default-source/patient-safety/patient-safety-solutions/ps-solution2-patient-identification.pdf",
+"state": "ok",
+"note": ""
+},
+{
+"ch": 1,
+"kind": "url",
+"link": "https://cnib.ca/sites/default/files/2022-01/Step-By-Step%20Guide_ENG_0.pdf",
 "state": "ok",
 "note": ""
 },
@@ -114,6 +128,13 @@
 {
 "ch": 1,
 "kind": "url",
+"link": "https://cno.org/standards-learning/educational-tools/social-media-reflect-before-you-post",
+"state": "ok",
+"note": ""
+},
+{
+"ch": 1,
+"kind": "url",
 "link": "https://healthproviders.sharedhealthmb.ca/files/swp-log-roll-for-spinal-precautions-on-bed-or-stretcher.pdf",
 "state": "ok",
 "note": ""
@@ -128,6 +149,13 @@
 {
 "ch": 1,
 "kind": "url",
+"link": "https://ontariohealth.ca/content/dam/ontariohealth/documents/filter-list/qs/qs-transitions-between-hospital-and-home-quality-standard-2026-en.pdf",
+"state": "ok",
+"note": ""
+},
+{
+"ch": 1,
+"kind": "url",
 "link": "https://opentextbc.ca/clinicalskills/",
 "state": "ok",
 "note": ""
@@ -136,6 +164,13 @@
 "ch": 1,
 "kind": "url",
 "link": "https://opentextbc.ca/wp-content/uploads/sites/532/2026/10/patient-handling-safe-work-procedures-repositioning-turning.pdf",
+"state": "ok",
+"note": ""
+},
+{
+"ch": 1,
+"kind": "url",
+"link": "https://southlake.ca/wp-content/uploads/2020/01/Southlake_and_CHS_-_Hospital_Toolkit_for_Deaf_Deafened_and_Hard_of_Heari....pdf",
 "state": "ok",
 "note": ""
 },
@@ -163,6 +198,20 @@
 {
 "ch": 1,
 "kind": "url",
+"link": "https://web.archive.org/web/20240130044437/https://www.corhealthontario.ca/06-Comfort-Rounds.pdf",
+"state": "ok",
+"note": ""
+},
+{
+"ch": 1,
+"kind": "url",
+"link": "https://www.albertahealthservices.ca/assets/info/hpsp/if-hpsp-ca-hearing-challenges.pdf",
+"state": "ok",
+"note": ""
+},
+{
+"ch": 1,
+"kind": "url",
 "link": "https://www.cno.org/Assets/CNO/Documents/Become-a-Nurse/41042_entrypracrpn-2020.pdf",
 "state": "ok",
 "note": ""
@@ -184,7 +233,21 @@
 {
 "ch": 1,
 "kind": "url",
+"link": "https://www.cno.org/Assets/CNO/Documents/Standard-and-Learning/Practice-Standards/practice-guideline-virtual-care-en.pdf",
+"state": "ok",
+"note": ""
+},
+{
+"ch": 1,
+"kind": "url",
 "link": "https://www.ismp-canada.org/download/ISMPCanadaListOfDangerousAbbreviations.pdf",
+"state": "ok",
+"note": ""
+},
+{
+"ch": 1,
+"kind": "url",
+"link": "https://www.lhsc.on.ca/patients-visitors/patient-rights-and-responsibilities",
 "state": "ok",
 "note": ""
 },
@@ -233,13 +296,6 @@
 {
 "ch": 1,
 "kind": "url",
-"link": "https://www.resus.org.uk/professional-library/2025-resuscitation-guidelines/adult-basic-life-support-guidelines",
-"state": "ok",
-"note": ""
-},
-{
-"ch": 1,
-"kind": "url",
 "link": "https://www.womenscollegehospital.ca/wp-content/uploads/2022/08/2022-08-QTIP-19-Client-ID.pdf",
 "state": "ok",
 "note": ""
@@ -247,9 +303,65 @@
 {
 "ch": 1,
 "kind": "url",
-"link": "https://web.archive.org/web/2023/https://www.corhealthontario.ca/06-Comfort-Rounds.pdf",
+"link": "https://cdn.halifax.ca/media/75095",
 "state": "redirect",
-"note": "https://web.archive.org/web/20231215203941/https://www.corhealthontario.ca/06-Comfort-Rounds.pdf"
+"note": "https://www.halifax.ca/sites/default/files/documents/city-hall/meetings/211018aacInformationItem2.pdf"
+},
+{
+"ch": 1,
+"kind": "url",
+"link": "https://cfhi-fcass.ca/media/v4zni14t/cpsi-canadian-disclosure-guidelines-final-ua.pdf",
+"state": "redirect",
+"note": "https://a-ca.storyblok.com/f/850807391887861/904d0aadef/cpsi-canadian-disclosure-guidelines-final-ua.pdf"
+},
+{
+"ch": 1,
+"kind": "url",
+"link": "https://cno.org/standards-learning/ask-practice/working-with-unregulated-care-providers",
+"state": "redirect",
+"note": "https://cno.org/standards-learning/practice-support/practice-support-faqs/working-with-unregulated-care-providers"
+},
+{
+"ch": 1,
+"kind": "url",
+"link": "https://www.heartandstroke.ca/heart/conditions/cardiac-arrest",
+"state": "redirect",
+"note": "https://www.heartandstroke.ca/heart-disease/conditions/cardiac-arrest"
+},
+{
+"ch": 1,
+"kind": "year",
+"link": "CNIB. (n.d.-a). Step-by-step: A how-to manual for guiding someone who is blind or partially sighted. Retrieved December 22, 2026, from https",
+"state": "undated",
+"note": "https://cnib.ca/sites/default/files/2022-01/Step-By-Step%20Guide_ENG_0.pdf"
+},
+{
+"ch": 1,
+"kind": "year",
+"link": "CNIB. (n.d.-b). Vision loss etiquette 101. Retrieved December 22, 2026, from https://cdn.halifax.ca/media/75095",
+"state": "undated",
+"note": "https://cdn.halifax.ca/media/75095"
+},
+{
+"ch": 1,
+"kind": "year",
+"link": "College of Nurses of Ontario. (n.d.). Working with unregulated care providers. Retrieved December 22, 2026, from https://cno.org/standards-l",
+"state": "undated",
+"note": "https://cno.org/standards-learning/ask-practice/working-with-unregulated-care-providers"
+},
+{
+"ch": 1,
+"kind": "year",
+"link": "Heart and Stroke Foundation of Canada. (n.d.). Cardiac arrest. Retrieved December 22, 2026, from https://www.heartandstroke.ca/heart/conditi",
+"state": "undated",
+"note": "https://www.heartandstroke.ca/heart/conditions/cardiac-arrest"
+},
+{
+"ch": 1,
+"kind": "year",
+"link": "London Health Sciences Centre. (n.d.). Patient rights and responsibilities. Retrieved December 22, 2026, from https://www.lhsc.on.ca/patient",
+"state": "undated",
+"note": "https://www.lhsc.on.ca/patients-visitors/patient-rights-and-responsibilities"
 },
 {
 "ch": 1,
@@ -296,6 +408,13 @@
 {
 "ch": 2,
 "kind": "doi",
+"link": "10.1177/10781552221135121",
+"state": "ok",
+"note": ""
+},
+{
+"ch": 2,
+"kind": "doi",
 "link": "10.1186/s13756-016-0141-4",
 "state": "ok",
 "note": ""
@@ -324,7 +443,21 @@
 {
 "ch": 2,
 "kind": "url",
+"link": "https://healthsteward.ca/consumers/returning-medical-sharps/",
+"state": "ok",
+"note": ""
+},
+{
+"ch": 2,
+"kind": "url",
 "link": "https://my.clevelandclinic.org/-/scassets/files/org/landing/preparing-for-coronavirus/cdc-ppe-sequence.pdf",
+"state": "ok",
+"note": ""
+},
+{
+"ch": 2,
+"kind": "url",
+"link": "https://www.bccancer.bc.ca/drug-database-site/Documents/Handling%20Cancer%20Drugs%20and%20Body%20Fluids.pdf",
 "state": "ok",
 "note": ""
 },
@@ -497,6 +630,13 @@
 "note": "https://my.clevelandclinic.org/-/scassets/files/org/landing/preparing-for-coronavirus/cdc-ppe-sequence.pdf"
 },
 {
+"ch": 2,
+"kind": "year",
+"link": "Health Products Stewardship Association. (n.d.). Returning medical sharps. Retrieved December 22, 2026, from https://healthsteward.ca/consum",
+"state": "undated",
+"note": "https://healthsteward.ca/consumers/returning-medical-sharps/"
+},
+{
 "ch": 3,
 "kind": "doi",
 "link": "10.1002/14651858.CD005955.pub3",
@@ -556,6 +696,13 @@
 "ch": 3,
 "kind": "doi",
 "link": "10.1016/j.pmrj.2014.09.018",
+"state": "ok",
+"note": ""
+},
+{
+"ch": 3,
+"kind": "doi",
+"link": "10.1080/17453674.2020.1795598",
 "state": "ok",
 "note": ""
 },
@@ -640,6 +787,20 @@
 "ch": 3,
 "kind": "url",
 "link": "https://healthproviders.sharedhealthmb.ca/files/swp-fall-recovery-from-floor-total-mechanical-assist-no-injury.pdf",
+"state": "ok",
+"note": ""
+},
+{
+"ch": 3,
+"kind": "url",
+"link": "https://healthproviders.sharedhealthmb.ca/files/swp-lateral-transfer-with-full-length-slider-sheets.pdf",
+"state": "ok",
+"note": ""
+},
+{
+"ch": 3,
+"kind": "url",
+"link": "https://healthproviders.sharedhealthmb.ca/files/swp-lateral-transfer-with-rollerboard.pdf",
 "state": "ok",
 "note": ""
 },
@@ -849,6 +1010,20 @@
 {
 "ch": 3,
 "kind": "url",
+"link": "https://www.albertahealthservices.ca/assets/about/scn/ahs-scn-bjh-hf-movement-precautions.pdf",
+"state": "ok",
+"note": ""
+},
+{
+"ch": 3,
+"kind": "url",
+"link": "https://www.albertahealthservices.ca/assets/about/scn/ahs-scn-don-guidelines-for-hospitalized-patients-bariatric-needs.pdf",
+"state": "ok",
+"note": ""
+},
+{
+"ch": 3,
+"kind": "url",
 "link": "https://www.canada.ca/en/health-canada/services/drugs-medical-devices/patient-lifts.html",
 "state": "ok",
 "note": ""
@@ -913,6 +1088,13 @@
 "ch": 3,
 "kind": "url",
 "link": "https://www.heu.org/sites/default/files/uploads/patient%20handling.pdf",
+"state": "ok",
+"note": ""
+},
+{
+"ch": 3,
+"kind": "url",
+"link": "https://www.lhsc.on.ca/joint-replacement-surgery/hip-precautions",
 "state": "ok",
 "note": ""
 },
@@ -996,6 +1178,13 @@
 {
 "ch": 3,
 "kind": "url",
+"link": "https://www.worksafenb.ca/media/60438/stretcher-to-bed.pdf",
+"state": "ok",
+"note": ""
+},
+{
+"ch": 3,
+"kind": "url",
 "link": "https://www.cheo.on.ca/en/resources-and-support/resources/P5536E.pdf",
 "state": "redirect",
 "note": "https://www.cheo.on.ca/en/resources-and-support/a-z-resources/crutches/"
@@ -1003,9 +1192,23 @@
 {
 "ch": 3,
 "kind": "year",
+"link": "London Health Sciences Centre. (n.d.). Hip precautions. Retrieved December 22, 2026, from https://www.lhsc.on.ca/joint-replacement-surgery/h",
+"state": "undated",
+"note": "https://www.lhsc.on.ca/joint-replacement-surgery/hip-precautions"
+},
+{
+"ch": 3,
+"kind": "year",
 "link": "NHS Fife. (n.d.). Manual handling procedure GP/M1, Appendix 2: Controversial techniques. Retrieved December 20, 2026, from https://www.nhsfi",
 "state": "undated",
 "note": "https://www.nhsfife.org/media/9smob9nz/gp-m1-appendix-2-controversial-techniques.pdf"
+},
+{
+"ch": 3,
+"kind": "year",
+"link": "WorkSafeNB. (n.d.). Practical techniques for client handling: Stretcher to bed. Retrieved December 22, 2026, from https://www.worksafenb.ca/",
+"state": "undated",
+"note": "https://www.worksafenb.ca/media/60438/stretcher-to-bed.pdf"
 },
 {
 "ch": 4,
@@ -1360,6 +1563,13 @@
 {
 "ch": 4,
 "kind": "url",
+"link": "https://www.hse.gov.uk/healthServices/scalding-burning.htm",
+"state": "ok",
+"note": ""
+},
+{
+"ch": 4,
+"kind": "url",
 "link": "https://www.merckmanuals.com/en-ca/professional/genitourinary-disorders/penile-and-scrotal-disorders/phimosis-and-paraphimosis",
 "state": "ok",
 "note": ""
@@ -1517,6 +1727,13 @@
 "link": "Health Sense Ai. (n.d.). Braden Scale. Retrieved December 20, 2026, from https://www.bradenscale.com/",
 "state": "undated",
 "note": "https://www.bradenscale.com/"
+},
+{
+"ch": 4,
+"kind": "year",
+"link": "Health and Safety Executive. (n.d.). Scalding and burning. Retrieved December 22, 2026, from https://www.hse.gov.uk/healthServices/scalding-",
+"state": "undated",
+"note": "https://www.hse.gov.uk/healthServices/scalding-burning.htm"
 },
 {
 "ch": 4,
@@ -1913,6 +2130,13 @@
 {
 "ch": 5,
 "kind": "url",
+"link": "https://www.rvh.on.ca/wp-content/uploads/2024/01/heartfailure-package.pdf",
+"state": "ok",
+"note": ""
+},
+{
+"ch": 5,
+"kind": "url",
 "link": "https://www2.gov.bc.ca/assets/gov/health/about-bc-s-health-care-system/bc-guidelines/hypertension_appendix_a.pdf",
 "state": "ok",
 "note": ""
@@ -1928,8 +2152,8 @@
 "ch": 5,
 "kind": "url",
 "link": "https://www23.statcan.gc.ca/imdb-bmdi/instrument/5071_Q2_V5-eng.pdf",
-"state": "ok",
-"note": ""
+"state": "refused",
+"note": "TimeoutError: The read operation timed out"
 },
 {
 "ch": 5,
@@ -1946,6 +2170,13 @@
 "note": "https://www.lhsc.on.ca/media/2719/download"
 },
 {
+"ch": 5,
+"kind": "year",
+"link": "Royal Victoria Regional Health Centre. (n.d.). The 7 steps for successful management of heart failure. Retrieved December 22, 2026, from htt",
+"state": "undated",
+"note": "https://www.rvh.on.ca/wp-content/uploads/2024/01/heartfailure-package.pdf"
+},
+{
 "ch": 6,
 "kind": "doi",
 "link": "10.1001/jama.281.1.77",
@@ -1956,6 +2187,13 @@
 "ch": 6,
 "kind": "doi",
 "link": "10.1002/14651858.CD012679.pub2",
+"state": "ok",
+"note": ""
+},
+{
+"ch": 6,
+"kind": "doi",
+"link": "10.1002/14651858.CD013307.pub3",
 "state": "ok",
 "note": ""
 },
@@ -1983,6 +2221,13 @@
 {
 "ch": 6,
 "kind": "doi",
+"link": "10.1016/j.jacc.2004.10.042",
+"state": "ok",
+"note": ""
+},
+{
+"ch": 6,
+"kind": "doi",
 "link": "10.1016/j.jhsa.2017.09.002",
 "state": "ok",
 "note": ""
@@ -1997,7 +2242,21 @@
 {
 "ch": 6,
 "kind": "doi",
+"link": "10.1016/j.jvn.2024.08.001",
+"state": "ok",
+"note": ""
+},
+{
+"ch": 6,
+"kind": "doi",
 "link": "10.1038/s41598-020-64405-6",
+"state": "ok",
+"note": ""
+},
+{
+"ch": 6,
+"kind": "doi",
+"link": "10.1044/1092-4388(2001/051)",
 "state": "ok",
 "note": ""
 },
@@ -2012,6 +2271,13 @@
 "ch": 6,
 "kind": "doi",
 "link": "10.1097/00005131-200209000-00006",
+"state": "ok",
+"note": ""
+},
+{
+"ch": 6,
+"kind": "doi",
+"link": "10.1097/NCQ.0b013e31827993bc",
 "state": "ok",
 "note": ""
 },
@@ -2137,6 +2403,13 @@
 {
 "ch": 6,
 "kind": "url",
+"link": "https://aci.health.nsw.gov.au/__data/assets/pdf_file/0004/458185/ACI-MSK-Neurovascular-assessment.pdf",
+"state": "ok",
+"note": ""
+},
+{
+"ch": 6,
+"kind": "url",
 "link": "https://baycrest.echoontario.ca/wp-content/uploads/2021/03/National-Guidelines-for-Seniors-Mental-Health_Delirium-2006.pdf",
 "state": "ok",
 "note": ""
@@ -2186,6 +2459,13 @@
 {
 "ch": 6,
 "kind": "url",
+"link": "https://hopitalmontfort.com/sites/default/files/2026-03/A_Prendre%20soin%20de%20votre%20pla%CC%82tre_en_web.pdf",
+"state": "ok",
+"note": ""
+},
+{
+"ch": 6,
+"kind": "url",
 "link": "https://internationalguideline.com",
 "state": "ok",
 "note": ""
@@ -2193,7 +2473,28 @@
 {
 "ch": 6,
 "kind": "url",
+"link": "https://library.nshealth.ca/Clinical-Practice-Nursing/Radial-Compression",
+"state": "ok",
+"note": ""
+},
+{
+"ch": 6,
+"kind": "url",
+"link": "https://novascotia.ca/dhw/ehs/documents/CPG/EHS6228.03%20Chest%20Pain.pdf",
+"state": "ok",
+"note": ""
+},
+{
+"ch": 6,
+"kind": "url",
 "link": "https://pressbooks.library.torontomu.ca/assessmentnursingmain/",
+"state": "ok",
+"note": ""
+},
+{
+"ch": 6,
+"kind": "url",
+"link": "https://wtcs.pressbooks.pub/nursingadvancedskills/chapter/7-6-checklist-obtaining-a-12-lead-ecg/",
 "state": "ok",
 "note": ""
 },
@@ -2235,7 +2536,28 @@
 {
 "ch": 6,
 "kind": "url",
+"link": "https://www.esa.act.gov.au/sites/default/files/wp-content/uploads/17-12-LEAD-ECG-PLACEMENT-left-justified.pdf",
+"state": "ok",
+"note": ""
+},
+{
+"ch": 6,
+"kind": "url",
 "link": "https://www.glasgowcomascale.org/downloads/GCS-Assessment-Aid-English.pdf",
+"state": "ok",
+"note": ""
+},
+{
+"ch": 6,
+"kind": "url",
+"link": "https://www.healthlinkbc.ca/healthwise/cast-care-tips",
+"state": "ok",
+"note": ""
+},
+{
+"ch": 6,
+"kind": "url",
+"link": "https://www.ncbi.nlm.nih.gov/books/NBK549801/",
 "state": "ok",
 "note": ""
 },
@@ -2263,7 +2585,28 @@
 {
 "ch": 6,
 "kind": "url",
+"link": "https://www.ontariohealth.ca/content/dam/ontariohealth/documents/filter-list/qs/qs-delirium-quality-standard-en.pdf",
+"state": "ok",
+"note": ""
+},
+{
+"ch": 6,
+"kind": "url",
+"link": "https://www.ppno.ca/wp-content/uploads/2023/06/Huron-Perth-Healthcare-Alliance-Cardiac-Monitoring-Policy.pdf",
+"state": "ok",
+"note": ""
+},
+{
+"ch": 6,
+"kind": "url",
 "link": "https://www.rcp.ac.uk/resources/national-early-warning-score-news-2/",
+"state": "ok",
+"note": ""
+},
+{
+"ch": 6,
+"kind": "url",
+"link": "https://www.rightdecisions.scot.nhs.uk/nhs-borders-clinical-guidelines/cardiology/12-lead-ecg/",
 "state": "ok",
 "note": ""
 },
@@ -2305,9 +2648,58 @@
 {
 "ch": 6,
 "kind": "url",
-"link": "https://aci.health.nsw.gov.au/__data/assets/pdf_file/0004/458185/ACI-MSK-Neurovascular-assessment.pdf",
+"link": "https://admin.alzheimer.ca/sites/default/files/files/national/brochures-day-to-day/day_to_day_communications_e.pdf",
+"state": "redirect",
+"note": "https://archive.alzheimer.ca/sites/default/files/files/national/brochures-day-to-day/day_to_day_communications_e.pdf"
+},
+{
+"ch": 6,
+"kind": "url",
+"link": "https://alzheimer.ca/communication",
+"state": "redirect",
+"note": "https://alzheimer.ca/en/help-information/i-have-friend-or-family-member-who-lives-dementia/communicating-people-living"
+},
+{
+"ch": 6,
+"kind": "url",
+"link": "https://www.vch.ca/en/going-home-after-your-coronary-angiogram",
+"state": "redirect",
+"note": "https://www.vch.ca/en/patients-and-visitors/patient-guides/patient-guide-coronary-angiogram/going-home-after-your"
+},
+{
+"ch": 6,
+"kind": "url",
+"link": "https://myhealth.alberta.ca/speech-language-hearing/adult-speech-and-language/aphasia",
 "state": "refused",
-"note": "HTTP 403"
+"note": "ConnectionResetError: [WinError 10054] An existing connection was forcibly closed by the remote host"
+},
+{
+"ch": 6,
+"kind": "year",
+"link": "ACT Ambulance Service. (n.d.). 12 lead ECG placement (Clinical management guidelines). Retrieved December 22, 2026, from https://www.esa.act",
+"state": "undated",
+"note": "https://www.esa.act.gov.au/sites/default/files/wp-content/uploads/17-12-LEAD-ECG-PLACEMENT-left-justified.pdf"
+},
+{
+"ch": 6,
+"kind": "year",
+"link": "Alzheimer Society of Canada. (n.d.). Communicating with people living with dementia. Retrieved December 22, 2026, from https://alzheimer.ca/",
+"state": "undated",
+"note": "https://alzheimer.ca/communication"
+},
+{
+"ch": 6,
+"kind": "year",
+"link": "NHS Borders. (n.d.). 12 lead ECG (Clinical guidelines). Right Decisions. Retrieved December 22, 2026, from https://www.rightdecisions.scot.n",
+"state": "undated",
+"note": "https://www.rightdecisions.scot.nhs.uk/nhs-borders-clinical-guidelines/cardiology/12-lead-ecg/"
+},
+{
+"ch": 6,
+"kind": "year",
+"link": "Vancouver Coastal Health. (n.d.). Going home after your coronary angiogram. Retrieved December 22, 2026, from https://www.vch.ca/en/going-ho",
+"state": "undated",
+"note": "https://www.vch.ca/en/going-home-after-your-coronary-angiogram"
 },
 {
 "ch": 7,
@@ -2613,6 +3005,20 @@
 {
 "ch": 7,
 "kind": "url",
+"link": "https://novascotia.ca/dhw/ehs/documents/medications/EHS-Hydromorphone.pdf",
+"state": "ok",
+"note": ""
+},
+{
+"ch": 7,
+"kind": "url",
+"link": "https://pdf.hres.ca/dpd_pm/00066268.PDF",
+"state": "ok",
+"note": ""
+},
+{
+"ch": 7,
+"kind": "url",
 "link": "https://psnet.ahrq.gov/web-mm/fatal-patient-controlled-analgesia-pca-opioid-induced-respiratory-depression",
 "state": "ok",
 "note": ""
@@ -2621,6 +3027,13 @@
 "ch": 7,
 "kind": "url",
 "link": "https://psnet.ahrq.gov/web-mm/too-hot-comfort",
+"state": "ok",
+"note": ""
+},
+{
+"ch": 7,
+"kind": "url",
+"link": "https://publicshare.albertahealthservices.ca/teams/policydocuments/1/clp-pain-mgmt-epidural-non-labour-adult-hcs-290-01.pdf",
 "state": "ok",
 "note": ""
 },
@@ -2649,6 +3062,13 @@
 "ch": 7,
 "kind": "url",
 "link": "https://www.albertahealthservices.ca/frm-21524Bond.pdf",
+"state": "ok",
+"note": ""
+},
+{
+"ch": 7,
+"kind": "url",
+"link": "https://www.bc-cpc.ca/wp-content/uploads/2024/12/BCCPC-Opioid-Guideline.pdf",
 "state": "ok",
 "note": ""
 },
@@ -2899,6 +3319,13 @@
 },
 {
 "ch": 8,
+"kind": "doi",
+"link": "10.1503/cmaj.181504",
+"state": "ok",
+"note": ""
+},
+{
+"ch": 8,
 "kind": "url",
 "link": "https://cno.org/Assets/CNO/Documents/Become-a-Nurse/41037-entry-to-practice-competencies-2020.pdf",
 "state": "ok",
@@ -3096,6 +3523,13 @@
 {
 "ch": 8,
 "kind": "url",
+"link": "https://www.health.nsw.gov.au/sabs/Documents/2023-sn-025.pdf",
+"state": "ok",
+"note": ""
+},
+{
+"ch": 8,
+"kind": "url",
 "link": "https://www.lhsc.on.ca/critical-care-trauma-centre/procedure-insertion-of-an-oral/nasal-small-bowel-feeding-tube",
 "state": "ok",
 "note": ""
@@ -3111,6 +3545,13 @@
 "ch": 8,
 "kind": "url",
 "link": "https://www.lhsc.on.ca/critical-care-trauma-centre/standards-for-fluid-balance-monitoring",
+"state": "ok",
+"note": ""
+},
+{
+"ch": 8,
+"kind": "url",
+"link": "https://www.merckmanuals.com/en-ca/professional/gastrointestinal-disorders/how-to-do-gastrointestinal-procedures/how-to-insert-a-nasogastric-tube",
 "state": "ok",
 "note": ""
 },
@@ -3313,6 +3754,13 @@
 {
 "ch": 9,
 "kind": "doi",
+"link": "10.51894/001c.144542",
+"state": "ok",
+"note": ""
+},
+{
+"ch": 9,
+"kind": "doi",
 "link": "10.5489/cuaj.6697",
 "state": "ok",
 "note": ""
@@ -3510,6 +3958,13 @@
 "ch": 9,
 "kind": "url",
 "link": "https://www.msdprevention.com/sites/default/files/2024-03/Client%20Handling%20Appendices%20PDF%20FINAL.pdf",
+"state": "ok",
+"note": ""
+},
+{
+"ch": 9,
+"kind": "url",
+"link": "https://www.ncbi.nlm.nih.gov/books/NBK482270/",
 "state": "ok",
 "note": ""
 },
@@ -3945,7 +4400,7 @@
 "kind": "doi",
 "link": "10.1093/cid/ciy1121",
 "state": "ok",
-"note": ""
+"note": "registered outside Crossref"
 },
 {
 "ch": 11,
@@ -4070,6 +4525,13 @@
 "ch": 11,
 "kind": "url",
 "link": "https://lab.easternhealth.ca/wp-content/plugins/download-attachments/includes/download.php?id=974",
+"state": "ok",
+"note": ""
+},
+{
+"ch": 11,
+"kind": "url",
+"link": "https://lmp.utoronto.ca/db-resource/biochemistry-and-haematology-critical-values-policies-across-gta",
 "state": "ok",
 "note": ""
 },
@@ -4271,6 +4733,13 @@
 },
 {
 "ch": 11,
+"kind": "url",
+"link": "https://myhealth.alberta.ca/alberta/Pages/blood-glucose-hospital.aspx",
+"state": "refused",
+"note": "ConnectionResetError: [WinError 10054] An existing connection was forcibly closed by the remote host"
+},
+{
+"ch": 11,
 "kind": "year",
 "link": "Choosing Wisely Canada. (n.d.). Using antibiotics wisely in long-term care. Retrieved December 19, 2026, from https://choosingwiselycanada.o",
 "state": "undated",
@@ -4399,13 +4868,6 @@
 "ch": 12,
 "kind": "doi",
 "link": "10.4212/cjhp.v72i5.2934",
-"state": "ok",
-"note": ""
-},
-{
-"ch": 12,
-"kind": "url",
-"link": "https://a-ca.storyblok.com/f/850807391887861/0cf6435fc0/canadian-disclosure-guidelines-appendix-d-checklist-for-disclosure-p-final-uae.pdf",
 "state": "ok",
 "note": ""
 },
@@ -4846,6 +5308,13 @@
 {
 "ch": 12,
 "kind": "url",
+"link": "https://www.healthycanadians.gc.ca/publications/drugs-products-medicaments-produits/let-s-talk-acetaminophen-parlons-acetaminophene/alt/pub-eng.pdf",
+"state": "ok",
+"note": ""
+},
+{
+"ch": 12,
+"kind": "url",
 "link": "https://www.healthychildren.org/English/safety-prevention/at-home/medication-safety/Pages/How-to-Give-Ear-Drops.aspx",
 "state": "ok",
 "note": ""
@@ -4903,6 +5372,13 @@
 "ch": 12,
 "kind": "url",
 "link": "https://www.lung.ca/reduce-symptoms-lung-disease/how-use-your-inhaler/how-use-your-puffer/",
+"state": "ok",
+"note": ""
+},
+{
+"ch": 12,
+"kind": "url",
+"link": "https://www.msdmanuals.com/professional/eye-disorders/how-to-do-eye-procedures/how-to-irrigate-the-eye-and-do-eyelid-eversion",
 "state": "ok",
 "note": ""
 },
@@ -4986,6 +5462,13 @@
 {
 "ch": 12,
 "kind": "url",
+"link": "https://www.sps.nhs.uk/articles/advising-on-missed-or-delayed-doses-of-medicines/",
+"state": "ok",
+"note": ""
+},
+{
+"ch": 12,
+"kind": "url",
 "link": "https://www.strokebestpractices.ca/recommendations/stroke-rehabilitation-delivery/6-swallowing-nutrition-and-oral-care",
 "state": "ok",
 "note": ""
@@ -5000,6 +5483,20 @@
 {
 "ch": 12,
 "kind": "url",
+"link": "https://cfhi-fcass.ca/media/v4zni14t/cpsi-canadian-disclosure-guidelines-final-ua.pdf",
+"state": "redirect",
+"note": "https://a-ca.storyblok.com/f/850807391887861/904d0aadef/cpsi-canadian-disclosure-guidelines-final-ua.pdf"
+},
+{
+"ch": 12,
+"kind": "url",
+"link": "https://dhpp.hpfb-dgpsa.ca/documents-d-examen/ressource/SSR00120",
+"state": "redirect",
+"note": "https://dhpp.hpfb-dgpsa.ca/review-documents/resource/SSR00120"
+},
+{
+"ch": 12,
+"kind": "url",
 "link": "https://www.ismp-canada.org/download/ISMPCSB2008-06Hydromorphone.pdf",
 "state": "redirect",
 "note": "https://ismpcanada.ca/wp-content/uploads/ISMPCSB2008-06Hydromorphone.pdf"
@@ -5007,9 +5504,23 @@
 {
 "ch": 12,
 "kind": "url",
+"link": "https://www.ismp-canada.org/download/safetyBulletins/2017/ISMPCSB2017-04-Acetaminophen.pdf",
+"state": "redirect",
+"note": "https://ismpcanada.ca/wp-content/uploads/ISMPCSB2017-04-Acetaminophen.pdf"
+},
+{
+"ch": 12,
+"kind": "url",
 "link": "https://www.ismp-canada.org/download/safetyBulletins/2018/ISMPCSB2018-i9-Chlorhexidine.pdf",
 "state": "redirect",
 "note": "https://ismpcanada.ca/wp-content/uploads/ISMPCSB2018-i9-Chlorhexidine.pdf"
+},
+{
+"ch": 12,
+"kind": "url",
+"link": "https://myhealth.alberta.ca/Health/Pages/conditions.aspx?hwid=tw9187",
+"state": "refused",
+"note": "ConnectionResetError: [WinError 10054] An existing connection was forcibly closed by the remote host"
 },
 {
 "ch": 12,
@@ -5029,6 +5540,13 @@
 "ch": 12,
 "kind": "url",
 "link": "https://myhealth.alberta.ca/Health/pages/conditions.aspx?hwid=zm6165",
+"state": "refused",
+"note": "ConnectionResetError: [WinError 10054] An existing connection was forcibly closed by the remote host"
+},
+{
+"ch": 12,
+"kind": "url",
+"link": "https://myhealth.alberta.ca/Health/pages/conditions.aspx?hwid=zp4125",
 "state": "refused",
 "note": "ConnectionResetError: [WinError 10054] An existing connection was forcibly closed by the remote host"
 },
@@ -5065,7 +5583,7 @@
 "kind": "doi",
 "link": "10.1002/14651858.CD008077.pub6",
 "state": "ok",
-"note": "registered outside Crossref"
+"note": ""
 },
 {
 "ch": 13,
@@ -5085,6 +5603,13 @@
 "ch": 13,
 "kind": "doi",
 "link": "10.1016/j.ejps.2025.107184",
+"state": "ok",
+"note": ""
+},
+{
+"ch": 13,
+"kind": "doi",
+"link": "10.1016/j.jcjd.2017.10.014",
 "state": "ok",
 "note": ""
 },
@@ -5182,6 +5707,13 @@
 {
 "ch": 13,
 "kind": "url",
+"link": "https://cumming.ucalgary.ca/sites/default/files/teams/90/clp-ahs-scn-don-guidelines-for-safe-management-of-ipt-in-hospital.pdf",
+"state": "ok",
+"note": ""
+},
+{
+"ch": 13,
+"kind": "url",
 "link": "https://ismpcanada.ca/wp-content/uploads/ISMPCSB2005-01.pdf",
 "state": "ok",
 "note": ""
@@ -5203,7 +5735,21 @@
 {
 "ch": 13,
 "kind": "url",
+"link": "https://pdf.hres.ca/dpd_pm/00031244.PDF",
+"state": "ok",
+"note": ""
+},
+{
+"ch": 13,
+"kind": "url",
 "link": "https://pdf.hres.ca/dpd_pm/00060544.PDF",
+"state": "ok",
+"note": ""
+},
+{
+"ch": 13,
+"kind": "url",
+"link": "https://pdf.hres.ca/dpd_pm/00060646.PDF",
 "state": "ok",
 "note": ""
 },
@@ -5225,6 +5771,13 @@
 "ch": 13,
 "kind": "url",
 "link": "https://pdf.hres.ca/dpd_pm/00083516.PDF",
+"state": "ok",
+"note": ""
+},
+{
+"ch": 13,
+"kind": "url",
+"link": "https://www.albertahealthservices.ca/assets/about/scn/ahs-scn-don-ipumpit-required-package.pdf",
 "state": "ok",
 "note": ""
 },
@@ -5253,6 +5806,13 @@
 "ch": 13,
 "kind": "url",
 "link": "https://www.canada.ca/en/public-health/services/publications/healthy-living/canadian-immunization-guide-part-3-vaccination-specific-populations/page-7-immunization-persons-with-chronic-diseases.html",
+"state": "ok",
+"note": ""
+},
+{
+"ch": 13,
+"kind": "url",
+"link": "https://www.ciusss-capitalenationale.gouv.qc.ca/sites/d8/files/docs/ProfSante/Pharmacie/Tableau-sites-injection-antipsychotiques.pdf",
 "state": "ok",
 "note": ""
 },
@@ -5353,6 +5913,27 @@
 "link": "https://www.sanofi.com/assets/countries/canada/docs/products/prescription-products/lovenox-en.pdf",
 "state": "ok",
 "note": ""
+},
+{
+"ch": 13,
+"kind": "url",
+"link": "https://www.ismp-canada.org/download/safetyBulletins/ISMPCSB2004-10.pdf",
+"state": "redirect",
+"note": "https://ismpcanada.ca/wp-content/uploads/ISMPCSB2004-10.pdf"
+},
+{
+"ch": 13,
+"kind": "url",
+"link": "https://www.janssen.com/canada/sites/www_janssen_com_canada/files/prod_files/live/invega_sustenna_cpm.pdf",
+"state": "redirect",
+"note": "https://www.jnjlabels.com/ca/content/labelling/INVEGA_SUSTENNA/invega_sustenna_cpm.pdf"
+},
+{
+"ch": 13,
+"kind": "url",
+"link": "https://myhealth.alberta.ca/Health/aftercareinformation/pages/conditions.aspx?hwid=acm0421",
+"state": "refused",
+"note": "ConnectionResetError: [WinError 10054] An existing connection was forcibly closed by the remote host"
 },
 {
 "ch": 14,
@@ -5532,6 +6113,13 @@
 {
 "ch": 14,
 "kind": "url",
+"link": "https://ambulance.qld.gov.au/__data/assets/pdf_file/0022/219235/cpp_priming-alaris-giving-set.pdf",
+"state": "ok",
+"note": ""
+},
+{
+"ch": 14,
+"kind": "url",
 "link": "https://cdn.ymaws.com/cannt-acitn.ca/resource/resmgr/standards/cannt-va-guidelines-2023-end.pdf",
 "state": "ok",
 "note": ""
@@ -5602,6 +6190,13 @@
 {
 "ch": 14,
 "kind": "url",
+"link": "https://library.nshealth.ca/Clinical-Practice-Nursing/PN",
+"state": "ok",
+"note": ""
+},
+{
+"ch": 14,
+"kind": "url",
 "link": "https://louis.pressbooks.pub/intravenoustherapy/chapter/initiating/",
 "state": "ok",
 "note": ""
@@ -5617,6 +6212,13 @@
 "ch": 14,
 "kind": "url",
 "link": "https://opentextbc.ca/wp-content/uploads/sites/532/2026/10/ISLAND-HEALTH-IV-Medication-Administration-Continuous-Intermittent.pdf",
+"state": "ok",
+"note": ""
+},
+{
+"ch": 14,
+"kind": "url",
+"link": "https://opentextbc.ca/wp-content/uploads/sites/532/2026/10/RESI-Residential-Services-Hypodermoclysis-Subcutaneous-Fluid-Infusion.pdf",
 "state": "ok",
 "note": ""
 },
@@ -5652,6 +6254,20 @@
 "ch": 14,
 "kind": "url",
 "link": "https://pmc.ncbi.nlm.nih.gov/articles/PMC4549602/",
+"state": "ok",
+"note": ""
+},
+{
+"ch": 14,
+"kind": "url",
+"link": "https://professionals.wrha.mb.ca/files/covid-19-ltc-hypodermoclysis-prescriber-info.pdf",
+"state": "ok",
+"note": ""
+},
+{
+"ch": 14,
+"kind": "url",
+"link": "https://professionals.wrha.mb.ca/files/covid-19-ltc-hypodermoclysis-quick-reference-guide.pdf",
 "state": "ok",
 "note": ""
 },
@@ -5736,6 +6352,13 @@
 "ch": 14,
 "kind": "url",
 "link": "https://www.fraserhealth.ca/-/media/Project/FraserHealth/FraserHealth/employees/clinical-resources/acute-care-orientation/PIV-Insertion-and-Maintenance-Record.pdf",
+"state": "ok",
+"note": ""
+},
+{
+"ch": 14,
+"kind": "url",
+"link": "https://www.gov.uk/drug-device-alerts/filters-should-be-used-during-the-administration-of-parenteral-nutrition-for-patients-in-all-care-settings-dsi-slash-2026-slash-011",
 "state": "ok",
 "note": ""
 },
@@ -5847,6 +6470,13 @@
 {
 "ch": 14,
 "kind": "url",
+"link": "https://www.nshealth.ca/sites/default/files/documents/pamphlets/2322.pdf",
+"state": "ok",
+"note": ""
+},
+{
+"ch": 14,
+"kind": "url",
 "link": "https://www.ontario.ca/laws/regulation/070474",
 "state": "ok",
 "note": ""
@@ -5875,6 +6505,13 @@
 {
 "ch": 14,
 "kind": "url",
+"link": "https://www.wacountry.health.wa.gov.au/~/media/WACHS/Documents/About-us/Policies/Adult-Central-Parenteral-Nutrition-Procedure-400.pdf",
+"state": "ok",
+"note": ""
+},
+{
+"ch": 14,
+"kind": "url",
 "link": "https://www.who.int/publications/i/item/9789240093829",
 "state": "ok",
 "note": ""
@@ -5892,13 +6529,6 @@
 "link": "https://www.tehn.ca/documents/patient-education/picc-line-care-one-pager",
 "state": "redirect",
 "note": "https://www.tehn.ca/sites/default/files/2026-06/picc_line_care_one-pager.pdf"
-},
-{
-"ch": 14,
-"kind": "url",
-"link": "https://ambulance.qld.gov.au/__data/assets/pdf_file/0022/219235/cpp_priming-alaris-giving-set.pdf",
-"state": "refused",
-"note": "HTTP 403"
 },
 {
 "ch": 14,
@@ -6477,6 +7107,13 @@
 {
 "ch": 16,
 "kind": "doi",
+"link": "10.3390/jcm13092538",
+"state": "ok",
+"note": ""
+},
+{
+"ch": 16,
+"kind": "doi",
 "link": "10.4187/respcare.01471",
 "state": "ok",
 "note": ""
@@ -6492,6 +7129,13 @@
 "ch": 16,
 "kind": "doi",
 "link": "10.4187/respcare.09548",
+"state": "ok",
+"note": ""
+},
+{
+"ch": 16,
+"kind": "doi",
+"link": "10.5694/mja2.50326",
 "state": "ok",
 "note": ""
 },
@@ -6834,6 +7478,13 @@
 {
 "ch": 17,
 "kind": "doi",
+"link": "10.1002/14651858.CD009199.pub3",
+"state": "ok",
+"note": ""
+},
+{
+"ch": 17,
+"kind": "doi",
 "link": "10.1002/14651858.CD009261.pub7",
 "state": "ok",
 "note": ""
@@ -7037,6 +7688,13 @@
 {
 "ch": 17,
 "kind": "doi",
+"link": "10.12688/f1000research.21832.1",
+"state": "ok",
+"note": ""
+},
+{
+"ch": 17,
+"kind": "doi",
 "link": "10.1378/chest.11-2297",
 "state": "ok",
 "note": ""
@@ -7136,6 +7794,27 @@
 "ch": 17,
 "kind": "url",
 "link": "https://a-ca.storyblok.com/f/850807391887861/a95e12a328/hec-11265-erc-colorectal-pathway-bowel-surgery-en-110123.pdf",
+"state": "ok",
+"note": ""
+},
+{
+"ch": 17,
+"kind": "url",
+"link": "https://cancer.ca/en/treatments/tests-and-procedures/lumbar-puncture",
+"state": "ok",
+"note": ""
+},
+{
+"ch": 17,
+"kind": "url",
+"link": "https://cancer.ca/en/treatments/tests-and-procedures/paracentesis",
+"state": "ok",
+"note": ""
+},
+{
+"ch": 17,
+"kind": "url",
+"link": "https://cancer.ca/en/treatments/tests-and-procedures/thoracentesis",
 "state": "ok",
 "note": ""
 },
@@ -7408,6 +8087,13 @@
 {
 "ch": 17,
 "kind": "url",
+"link": "https://www.uhn.ca/UHNReferrals/Paracentesis_Order_Set.pdf",
+"state": "ok",
+"note": ""
+},
+{
+"ch": 17,
+"kind": "url",
 "link": "https://www.uhn.ca/corporate/AboutUHN/Governance_Leadership/Policies/Documents/3.40.011_Interpretation_Translation_Services.pdf",
 "state": "ok",
 "note": ""
@@ -7534,6 +8220,13 @@
 {
 "ch": 18,
 "kind": "doi",
+"link": "10.1017/S0033291714001299",
+"state": "ok",
+"note": ""
+},
+{
+"ch": 18,
+"kind": "doi",
 "link": "10.1046/j.1365-2648.2003.02501.x",
 "state": "ok",
 "note": ""
@@ -7639,6 +8332,20 @@
 {
 "ch": 18,
 "kind": "doi",
+"link": "10.1503/cmaj.230715",
+"state": "ok",
+"note": ""
+},
+{
+"ch": 18,
+"kind": "doi",
+"link": "10.31128/AJGP-10-21-6195",
+"state": "ok",
+"note": ""
+},
+{
+"ch": 18,
+"kind": "doi",
 "link": "10.5698/1535-7597-16.1.48",
 "state": "ok",
 "note": ""
@@ -7661,6 +8368,13 @@
 "ch": 18,
 "kind": "doi",
 "link": "10.7326/M19-2628",
+"state": "ok",
+"note": ""
+},
+{
+"ch": 18,
+"kind": "url",
+"link": "https://988.ca/",
 "state": "ok",
 "note": ""
 },
@@ -7695,6 +8409,13 @@
 {
 "ch": 18,
 "kind": "url",
+"link": "https://cec.health.nsw.gov.au/__data/assets/pdf_file/0003/258465/Post-Falls-Management-Guide.pdf",
+"state": "ok",
+"note": ""
+},
+{
+"ch": 18,
+"kind": "url",
 "link": "https://cmpa-acpm.ca/en/advice-publications/browse-articles/2024/using-restraints-and-helping-ensure-patient-safety",
 "state": "ok",
 "note": ""
@@ -7717,6 +8438,13 @@
 "ch": 18,
 "kind": "url",
 "link": "https://cno.org/Assets/CNO/Documents/Standard-and-Learning/Practice-Standards/49041-scope-of-practice.pdf",
+"state": "ok",
+"note": ""
+},
+{
+"ch": 18,
+"kind": "url",
+"link": "https://cno.org/news/dear-cno-duty-to-report",
 "state": "ok",
 "note": ""
 },
@@ -7800,6 +8528,20 @@
 {
 "ch": 18,
 "kind": "url",
+"link": "https://ontario.ca/page/information-about-elder-abuse",
+"state": "ok",
+"note": ""
+},
+{
+"ch": 18,
+"kind": "url",
+"link": "https://professionals.wrha.mb.ca/files/Shared-Health-Policy-Suicide-Prevention-Safety-and-Mitigation-Within-Healthcare-Settings-600.105.118.pdf",
+"state": "ok",
+"note": ""
+},
+{
+"ch": 18,
+"kind": "url",
 "link": "https://rcp.ac.uk/media/xmte0pcc/post-fall-resources-december-2025-plain-text.pdf",
 "state": "ok",
 "note": ""
@@ -7828,7 +8570,28 @@
 {
 "ch": 18,
 "kind": "url",
+"link": "https://www.albertahealthservices.ca/frm-21050.pdf",
+"state": "ok",
+"note": ""
+},
+{
+"ch": 18,
+"kind": "url",
+"link": "https://www.bccsu.ca/wp-content/uploads/2021/01/AUD-Guideline.pdf",
+"state": "ok",
+"note": ""
+},
+{
+"ch": 18,
+"kind": "url",
 "link": "https://www.canada.ca/en/health-canada/services/drugs-health-products/medical-devices/application-information/guidance-documents/guidance-document-adult-hospital-beds-patient-hazards-side-rail-other-hazards.html",
+"state": "ok",
+"note": ""
+},
+{
+"ch": 18,
+"kind": "url",
+"link": "https://www.cleo.on.ca/en/publications/elderab/all",
 "state": "ok",
 "note": ""
 },
@@ -7912,6 +8675,13 @@
 {
 "ch": 18,
 "kind": "url",
+"link": "https://www.ontario.ca/laws/statute/17c14",
+"state": "ok",
+"note": ""
+},
+{
+"ch": 18,
+"kind": "url",
 "link": "https://www.ontario.ca/laws/statute/21f39",
 "state": "ok",
 "note": ""
@@ -7954,6 +8724,20 @@
 {
 "ch": 18,
 "kind": "url",
+"link": "https://www.philippines.unfpa.org/sites/default/files/pub-pdf/WHO_RHR_14.26_eng_1.pdf",
+"state": "ok",
+"note": ""
+},
+{
+"ch": 18,
+"kind": "url",
+"link": "https://www.ppno.ca/wp-content/uploads/2022/07/Suicide-Prevention-and-Intervention.pdf",
+"state": "ok",
+"note": ""
+},
+{
+"ch": 18,
+"kind": "url",
 "link": "https://www.rcp.ac.uk/media/4l2nnnlo/post-fall-medical-examination-explanatory-notes.pdf",
 "state": "ok",
 "note": ""
@@ -7968,9 +8752,23 @@
 {
 "ch": 18,
 "kind": "url",
-"link": "https://cec.health.nsw.gov.au/__data/assets/pdf_file/0003/258465/Post-Falls-Management-Guide.pdf",
-"state": "refused",
-"note": "HTTP 403"
+"link": "https://www.rightdecisions.scot.nhs.uk/media/peobucoy/non-fatal-strangulation.pdf",
+"state": "ok",
+"note": ""
+},
+{
+"ch": 18,
+"kind": "url",
+"link": "https://www.ontario.ca/page/get-help-if-you-are-experiencing-violence",
+"state": "redirect",
+"note": "https://www.ontario.ca/page/connect-supports-survivors-violence?redirect_id=page%2Fget-help-if-you-are-experiencing-violence&redirect_year=2025"
+},
+{
+"ch": 18,
+"kind": "year",
+"link": "9-8-8: Suicide Crisis Helpline. (n.d.). 9-8-8: Suicide Crisis Helpline. Retrieved December 22, 2026, from https://988.ca/",
+"state": "undated",
+"note": "https://988.ca/"
 },
 {
 "ch": 18,
@@ -8227,6 +9025,13 @@
 {
 "ch": 19,
 "kind": "url",
+"link": "https://medicalaffairs.lhsc.on.ca/fire/files/Fire%20Learning%20-%20PARTIALLY%20ACCESSIBLE.pdf",
+"state": "ok",
+"note": ""
+},
+{
+"ch": 19,
+"kind": "url",
 "link": "https://pdf.hres.ca/dpd_pm/00074561.PDF",
 "state": "ok",
 "note": ""
@@ -8367,6 +9172,13 @@
 {
 "ch": 19,
 "kind": "url",
+"link": "https://www.phsa.ca/Stroke-Services-Site/Documents/FAST%20VAN%20Position%20Statement_2026%20FINAL.pdf",
+"state": "ok",
+"note": ""
+},
+{
+"ch": 19,
+"kind": "url",
 "link": "https://www.publichealthontario.ca/-/media/Documents/A/24/acute-respiratory-infection-transmission.pdf",
 "state": "ok",
 "note": ""
@@ -8415,10 +9227,38 @@
 },
 {
 "ch": 19,
+"kind": "url",
+"link": "https://www.strokebestpractices.ca/recommendations/acute-stroke-management",
+"state": "ok",
+"note": ""
+},
+{
+"ch": 19,
+"kind": "url",
+"link": "https://www.hollandbloorview.ca/node/17736",
+"state": "redirect",
+"note": "https://hollandbloorview.ca/about-us/public-reporting/emergency-preparedness"
+},
+{
+"ch": 19,
 "kind": "year",
 "link": "British Columbia Emergency Health Services. (n.d.). PR06: High performance CPR. BCEHS Handbook. Retrieved December 19, 2026, from https://ha",
 "state": "undated",
 "note": "https://handbook.bcehs.ca/clinical-practice-guidelines/pr-clinical-procedure-guide/pr06-high-performance-cpr/"
+},
+{
+"ch": 19,
+"kind": "year",
+"link": "Holland Bloorview Kids Rehabilitation Hospital. (n.d.). Emergency preparedness. Retrieved December 22, 2026, from https://www.hollandbloorvi",
+"state": "undated",
+"note": "https://www.hollandbloorview.ca/node/17736"
+},
+{
+"ch": 19,
+"kind": "year",
+"link": "London Health Sciences Centre. (n.d.). Fire response and evacuation review [Learning module]. Retrieved December 22, 2026, from https://medi",
+"state": "undated",
+"note": "https://medicalaffairs.lhsc.on.ca/fire/files/Fire%20Learning%20-%20PARTIALLY%20ACCESSIBLE.pdf"
 },
 {
 "ch": 20,
@@ -8501,6 +9341,13 @@
 "ch": 20,
 "kind": "doi",
 "link": "10.1016/j.jogc.2022.10.002",
+"state": "ok",
+"note": ""
+},
+{
+"ch": 20,
+"kind": "doi",
+"link": "10.1038/s41598-020-67234-9",
 "state": "ok",
 "note": ""
 },
@@ -8633,7 +9480,7 @@
 {
 "ch": 20,
 "kind": "url",
-"link": "https://aci.health.nsw.gov.au/networks/urology/resources/bladder-irrigation/continuous",
+"link": "https://aci.health.nsw.gov.au/networks/urology/resources/bladder-irrigation/manual",
 "state": "ok",
 "note": ""
 },
@@ -8885,6 +9732,13 @@
 {
 "ch": 20,
 "kind": "url",
+"link": "https://web.archive.org/web/20240111210818/https://www.corhealthontario.ca/Implantable-Cardioverter-Defibrillator-Deactivation-A-Guide-for-Health-Care-Professionals.pdf",
+"state": "ok",
+"note": ""
+},
+{
+"ch": 20,
+"kind": "url",
 "link": "https://www.aboutkidshealth.ca/acetaminophen",
 "state": "ok",
 "note": ""
@@ -8900,6 +9754,13 @@
 "ch": 20,
 "kind": "url",
 "link": "https://www.albertahealthservices.ca/assets/programs/ps-1026227-health-care-religious-beliefs.pdf",
+"state": "ok",
+"note": ""
+},
+{
+"ch": 20,
+"kind": "url",
+"link": "https://www.albertahealthservices.ca/frm-21201.pdf",
 "state": "ok",
 "note": ""
 },
@@ -8927,6 +9788,13 @@
 {
 "ch": 20,
 "kind": "url",
+"link": "https://www.cancer.gov/about-cancer/advanced-cancer/caregivers/planning/last-days-hp-pdq",
+"state": "ok",
+"note": ""
+},
+{
+"ch": 20,
+"kind": "url",
 "link": "https://www.cno.org/Assets/CNO/Documents/Become-a-Nurse/41042_entrypracrpn-2020.pdf",
 "state": "ok",
 "note": ""
@@ -8941,7 +9809,14 @@
 {
 "ch": 20,
 "kind": "url",
-"link": "https://www.dietitians.ca/DietitiansOfCanada/media/Documents/WHO%20Growth%20Charts/2014-A-Health-Professionals-Guide-to-Using-the-Charts.pdf",
+"link": "https://www.cno.org/Assets/CNO/Documents/Standard-and-Learning/Practice-Standards/41056-guidance-on-nurses-roles-in-maid.pdf",
+"state": "ok",
+"note": ""
+},
+{
+"ch": 20,
+"kind": "url",
+"link": "https://www.cpd.utoronto.ca/endoflife/Modules/LAST%20HOURS.pdf",
 "state": "ok",
 "note": ""
 },
@@ -8983,6 +9858,13 @@
 {
 "ch": 20,
 "kind": "url",
+"link": "https://www.justice.gc.ca/eng/cj-jp/ad-am/bk-di.html",
+"state": "ok",
+"note": ""
+},
+{
+"ch": 20,
+"kind": "url",
 "link": "https://www.newbornscreening.on.ca/en/screening/types-of-screening/dried-blood-spot/",
 "state": "ok",
 "note": ""
@@ -8991,6 +9873,13 @@
 "ch": 20,
 "kind": "url",
 "link": "https://www.ohrc.on.ca/en/policy-preventing-discrimination-based-creed/11-indigenous-spiritual-practices",
+"state": "ok",
+"note": ""
+},
+{
+"ch": 20,
+"kind": "url",
+"link": "https://www.ontario.ca/files/2026-09/moh-infant-high-risk-children-rsv-factsheet-hcp-en-2026-09-25.pdf",
 "state": "ok",
 "note": ""
 },
@@ -9019,6 +9908,13 @@
 "ch": 20,
 "kind": "url",
 "link": "https://www.ontario.ca/laws/statute/96h02",
+"state": "ok",
+"note": ""
+},
+{
+"ch": 20,
+"kind": "url",
+"link": "https://www.ontario.ca/page/medical-assistance-dying-and-end-life-decisions",
 "state": "ok",
 "note": ""
 },
@@ -9060,16 +9956,16 @@
 {
 "ch": 20,
 "kind": "url",
-"link": "https://web.archive.org/web/2023/https://www.corhealthontario.ca/Implantable-Cardioverter-Defibrillator-Deactivation-A-Guide-for-Health-Care-Professionals.pdf",
-"state": "redirect",
-"note": "https://web.archive.org/web/20240111210818/https://www.corhealthontario.ca/Implantable-Cardioverter-Defibrillator-Deactivation-A-Guide-for-Health-Care-Professionals.pdf"
+"link": "https://aci.health.nsw.gov.au/networks/urology/resources/bladder-irrigation/continuous",
+"state": "refused",
+"note": "HTTP 403"
 },
 {
 "ch": 20,
 "kind": "url",
-"link": "https://aci.health.nsw.gov.au/networks/urology/resources/bladder-irrigation/manual",
+"link": "https://www.dietitians.ca/DietitiansOfCanada/media/Documents/WHO%20Growth%20Charts/2014-A-Health-Professionals-Guide-to-Using-the-Charts.pdf",
 "state": "refused",
-"note": "HTTP 403"
+"note": "TimeoutError: [WinError 10060] A connection attempt failed because the connected party did not"
 },
 {
 "ch": 20,
@@ -9084,6 +9980,13 @@
 "link": "Government of Nunavut. (n.d.). Care of the deceased (Section 20) [Infection prevention and control manual]. Retrieved December 20, 2026, fro",
 "state": "undated",
 "note": "https://www.gov.nu.ca/sites/default/files/documents/2023-12/20._care_of_the_deceased.pdf"
+},
+{
+"ch": 20,
+"kind": "year",
+"link": "Government of Ontario. (n.d.). Medical assistance in dying and end-of-life decisions. Retrieved December 22, 2026, from https://www.ontario.",
+"state": "undated",
+"note": "https://www.ontario.ca/page/medical-assistance-dying-and-end-life-decisions"
 },
 {
 "ch": 20,

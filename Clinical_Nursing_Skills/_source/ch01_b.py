@@ -122,7 +122,7 @@ CONSENT = skill_open(
 ]) + '''
 {{tab:teachback}}
 <h2 id="{ID}-sdm">When the client is not capable</h2>
-<p>Consent comes from the <strong>substitute decision-maker</strong> who ranks highest in the Act, is available and is willing. The order is: a guardian appointed by the court; an attorney for personal care; a representative appointed by the Consent and Capacity Board; then a spouse or partner; a child (16 or older), a parent with custody or a children's aid society; a parent who has only a right of access; a brother or sister; another relative; and, last, the Public Guardian and Trustee (CNO, {y:consent}). The substitute follows the wishes the client expressed when they were capable and at least 16 years old. If those wishes are not known, the substitute decides in the client's best interests.</p>
+<p>Consent comes from the <strong>substitute decision-maker</strong> who ranks highest in the Act, is available and is willing. The order is (CNO, {y:consent}): (1) a guardian appointed by the court; (2) an attorney for personal care; (3) a representative appointed by the Consent and Capacity Board; (4) a spouse or partner; (5) a child (16 or older), a parent with custody or a children's aid society; (6) a parent who has only a right of access; (7) a brother or sister; (8) another relative. The Public Guardian and Trustee comes last. The substitute follows the wishes the client expressed when they were capable and at least 16 years old. If those wishes are not known, the substitute decides in the client's best interests.</p>
 <p>Include the client as much as you can, even when someone else decides. Nurses do not act as substitute decision-makers for their own clients.</p>
 ''' + box("rn", "You found that the client is not capable. What now?", '''<p>The nurse who proposes a treatment decides whether the client is capable of consenting to it. In wound care, foot care or a clinic, that is often the RN. A finding takes away a person's right to decide, so it comes with duties. The last four below are set out by CNO ({y:consent}):</p>
 <ul>
@@ -144,6 +144,39 @@ CONSENT = skill_open(
 <li><strong>Older adults:</strong> speak to the client, not over them to the family. Being hard of hearing is not being incapable.</li>
 <li><strong>Clients with changing alertness</strong> (delirium, pain, sedation): choose the clearest time of day, and reassess.</li>
 </ul>''') + '''
+<h2 id="{ID}-senses">When the client cannot hear or see well</h2>
+<p>Ask each client who has hearing or vision loss one question first: "What is the best way for us to talk?" Do not guess (Alberta Health Services [AHS], 2024). Write the answer in the care plan, so that the client does not have to teach every shift.</p>
+<p><strong>A client who is Deaf or hard of hearing</strong></p>
+<ul>
+<li>Get the client's attention before you speak. Say their name, wave, or tap them gently. Face them in good light, and keep your hands away from your mouth. Speak slowly and clearly, in short sentences (AHS, 2024).</li>
+<li>If you are not understood, say it in another way. Write down what matters. Ask the client to tell it back to you (AHS, 2024).</li>
+<li>Your mask hides your lips. If you must keep it on, write or type instead.</li>
+<li>For many people who are culturally Deaf, sign language is their first language, and English is their second. Written notes are fine for a short exchange. For consent, teaching or bad news, book a sign language interpreter (Southlake Regional Health Centre &amp; Canadian Hearing Society, 2015). In Canada, that may be American Sign Language (ASL) or Langue des signes québécoise (LSQ).</li>
+<li>Look at the client, and speak to the client, not to the interpreter. The interpreter stands or sits beside you, so that the client can see both of you (Southlake Regional Health Centre &amp; Canadian Hearing Society, 2015).</li>
+<li><strong>Answer the call bell in person.</strong> A voice over the speaker is no use to this client. With the client's permission, mark the call system, the chart and the ID band (Southlake Regional Health Centre &amp; Canadian Hearing Society, 2015).</li>
+<li>Keep hearing aids and cochlear implant parts in a labelled container, never in a tissue or on a meal tray, where they are thrown out by mistake. Section 4.8 has their care.</li>
+</ul>
+<p><strong>A client who is blind or has low vision</strong></p>
+<ul>
+<li>Say who you are every time you come in, even if you were there ten minutes ago (CNIB, n.d.-b). Say when you leave, so that the client is not left talking to an empty room.</li>
+<li>Use your normal voice. Say what you will do before you touch the client. Say what things are, and exactly where: "The call bell is by your right hand", not "It's over there."</li>
+<li>Ask before you help. To guide someone, offer your arm. The client holds it just above the elbow, and walks half a step behind you. Never push or pull the client along (CNIB, n.d.-a). Do not touch a white cane or a guide dog without asking.</li>
+<li>Put things back exactly where they were. Leave doors fully open or fully closed, because a half-open door can hurt someone (CNIB, n.d.-b).</li>
+<li>At meals, describe the plate as a clock: "Your potatoes are at three o'clock" (CNIB, n.d.-b).</li>
+<li>Offer to read forms aloud, in private. A signature on a page that nobody read to the client is not informed consent.</li>
+</ul>
+<h2 id="{ID}-virtual">Care by phone or video</h2>
+<p>You may call a client at home after surgery, or see them on a screen. The same standards apply as in person (CNO, {y:virtual}). What changes is that you cannot touch the client, and you may not see them.</p>
+<ol>
+<li><strong>Say who you are:</strong> your name, title and role.</li>
+<li><strong>Check who they are, and where they are.</strong> Use two identifiers. Ask for the address where they are right now, so that you can send help. CNO also expects you to confirm that they are in Ontario. If they are not, the rules of that place apply, so ask before you give care.</li>
+<li><strong>Ask whether they can talk privately.</strong> Someone else in the room may change what they feel safe to say. Be in a private place yourself, and use only the phone or program that your employer approves.</li>
+<li><strong>Get consent for the call.</strong> Say what it can and cannot do, whether it is recorded, and who else is listening. They can stop at any time, or ask to be seen in person.</li>
+<li><strong>Ask more, because you see less.</strong> Listen to the breathing and the speech. Can they finish a sentence? Ask them to describe what they see, or to show you on the camera.</li>
+<li><strong>Use teach-back,</strong> and say exactly when to call again, and when to call 911.</li>
+<li><strong>Chart it</strong> like any other visit: the time, the way you spoke, who was there, what you heard, the advice that you gave, and the plan.</li>
+</ol>
+<p><strong>If you are not sure, the client needs to be seen in person.</strong> For chest pain, trouble breathing, signs of a stroke, or a client who stops answering, get 911 to the address, and stay on the line. Know the plan for a dropped call before you begin.</p>
 <h2 id="{ID}-report">What to report</h2>
 <p>Stop, and tell the practitioner who proposed the treatment, when:</p>
 <ul>

@@ -32,7 +32,7 @@ BREATHING = skill_open('''<p>After surgery, pain, opioids and lying still make p
 {{fig:is_use}}
 {{fig:is_volume}}
 {{fig:is_flow}}
-<p>The wording on these devices varies. The number on a volume spirometer is in millilitres (<a href="#fig-is_volume">{{ref:is_volume}}</a>). Set the goal marker with the physiotherapist or respiratory therapist, and praise the trend, not one number. <a href="#fig-is_flow">{{ref:is_flow}}</a> shows a flow type, with three coloured balls. Supporting an incision is also covered in Section 17.5.</p>
+<p>There are two kinds: a volume type (<a href="#fig-is_volume">{{ref:is_volume}}</a>) and a flow type (<a href="#fig-is_flow">{{ref:is_flow}}</a>). With either one, praise the trend, not one number. Supporting an incision is also covered in Section 17.5.</p>
 ''' + box("life", "breathing exercises at every age", '''<ul>
 <li><strong>Children:</strong> blow bubbles, a pinwheel or a paper tissue across the table. A long breath out is followed by a deep breath in. A teddy bear makes a good splint.</li>
 <li><strong>Older adults:</strong> the cough is weaker, and chest walls are stiffer. Plan shorter sets, more often. Someone with dementia may copy you better than they follow words.</li>
@@ -58,7 +58,7 @@ OXYGEN = skill_open('''<p>Oxygen therapy treats <strong>hypoxemia</strong>, whic
 </ul>''',
 ["Order or directive, with a target SpO₂ range", "Oxygen flow meter (checked: oxygen, not medical air) or a cylinder with a regulator", "The device: nasal prongs, simple mask, Venturi mask or non-rebreather mask, in the client's size", "Pulse oximeter and stethoscope", "Humidifier only if your agency uses one at that flow", "Water-based lubricant for a dry nose, and soft padding for the ears", "“Oxygen in use” sign, if your agency or the home needs one"]) + '''
 <h2 id="{ID}-target">What is the target?</h2>
-<p>Guidelines do not agree on one number for most adults. Table 16.5 shows three of them. A fourth, from the American Association for Respiratory Care, also uses 94 to 98% for most hospital clients (Piraino et al., 2022). No Canadian Thoracic Society guideline on oxygen for acutely ill adults was found when this chapter was written.</p>
+<p>Guidelines do not agree on one number for most adults. Table 16.5 shows four of them. No Canadian Thoracic Society guideline on oxygen for acutely ill adults was found when this chapter was written.</p>
 ''' + table("Table 16.5 Target oxygen saturation for adults on oxygen", ["Client", "Target in the guideline", "Who says so"], [
  ("Most adults", "<strong>92 to 96%</strong>", "Alberta Health Services (2026); the general target in a Canadian commentary (Rocker, 2017)"),
  ("Most adults", "94 to 98%", "British Thoracic Society (BTS) (O'Driscoll et al., 2017); American Association for Respiratory Care (Piraino et al., 2022)"),
@@ -89,13 +89,13 @@ OXYGEN = skill_open('''<p>Oxygen therapy treats <strong>hypoxemia</strong>, whic
  (False, "If the client is in distress, start oxygen and call for help first.", "Routine must not delay oxygen in an emergency.", "O'Driscoll et al. (2017)"),
  (False, "Assess first: breathing rate and effort, speech, skin and lip colour, alertness, breath sounds and SpO₂ (Sections 5.5, 5.9 and 6.3). Sit the client up.", "You need a starting point. Never act on the SpO₂ alone.", "CRTO (2022)"),
  (True, "Read the order or directive. Find the <strong>target range</strong>.", "Too little and too much oxygen both do harm.", "CNO ({y:scope}); O'Driscoll et al. (2017)"),
- (True, "Ask about COPD, home oxygen and past high carbon dioxide.", "The range is different for clients at risk of carbon dioxide retention.", "CNO ({y:scope}); O'Driscoll et al. (2017)"),
- (True, "No target? Ask the prescriber.", "Without a target, you cannot tell too little from too much.", "CNO ({y:scope}); O'Driscoll et al. (2017)"),
+ (True, "Ask about COPD, home oxygen and past high carbon dioxide.", "The range is different for clients at risk of carbon dioxide retention.", "O'Driscoll et al. (2017)"),
+ (True, "No target? Ask the prescriber.", "Without a target, you cannot tell too little from too much.", "O'Driscoll et al. (2017)"),
  (True, "Check that the flow meter and the outlet both say <strong>oxygen</strong> (<a href=\"#fig-flowwall\">{{ref:flowwall}}</a>). Remove a medical air meter that is not in use.", "Clients have been harmed when tubing was connected to air instead of oxygen.", "O'Driscoll et al. (2017)"),
  (False, "Choose the device (Table 16.6 and <a href=\"#fig-devices\">{{ref:devices}}</a>), connect it, and set the flow with the <strong>middle of the ball</strong> on the line (<a href=\"#fig-flowmeter\">{{ref:flowmeter}}</a>). Feel the flow. Trace the tubing from the outlet to the device.", "A kinked or loose tube delivers nothing.", "Standard nursing practice"),
- (False, "Fit the device. <strong>Prongs:</strong> curve down (<a href=\"#fig-prongs\">{{ref:prongs}}</a>), tubing over the ears, snug under the chin.", "Each device has its own way to fail.", "Alberta Health Services (2026)"),
+ (False, "Fit the device. <strong>Prongs:</strong> check that the nostrils are not blocked. Curve down (<a href=\"#fig-prongs\">{{ref:prongs}}</a>), tubing over the ears, snug under the chin.", "Prongs work less well when mucus or another tube blocks the nose.", "Alberta Health Services (2026)"),
  (True, "<strong>Simple mask:</strong> never under 5 L/min.", "A low flow means the client breathes in their own carbon dioxide.", "Alberta Health Services (2026)"),
- (True, "<strong>Venturi:</strong> flow as printed (<a href=\"#fig-venturi\">{{ref:venturi}}</a>).", "The flow and the colour or number on the device go together.", "Alberta Health Services (2026)"),
+ (True, "<strong>Venturi:</strong> flow as printed (<a href=\"#fig-venturi\">{{ref:venturi}}</a>).", "The adapter needs at least the flow printed on it to give its concentration.", "Alberta Health Services (2026)"),
  (True, "<strong>Non-rebreather:</strong> fill the bag first (<a href=\"#fig-nrb\">{{ref:nrb}}</a>), then keep it from collapsing on a breath in.", "A flat bag means the client breathes in their own carbon dioxide.", "Alberta Health Services (2026)"),
  (False, "Stay and watch the SpO₂ for <strong>at least 5 minutes</strong> after you start or change oxygen. Look at the client as well.", "It takes a few minutes for the saturation to settle.", "O'Driscoll et al. (2017)"),
  (True, "<strong>Below the range?</strong> Check the device, the tubing and the position.", "The cause may be simple.", "Alberta Health Services (2026)"),
@@ -132,6 +132,17 @@ OXYGEN = skill_open('''<p>Oxygen therapy treats <strong>hypoxemia</strong>, whic
 <li><strong>Older adults:</strong> confusion may be the first sign of low oxygen. Thin skin breaks down fast behind the ears. Long tubing is a fall hazard at home.</li>
 <li><strong>Dark skin:</strong> look for blue or grey colour inside the lips and on the palms. Remember that the oximeter may read too high (Section 5.9).</li>
 </ul>''') + '''
+<h2 id="{ID}-cpap">When the client has sleep apnea and a CPAP machine</h2>
+<p>In obstructive sleep apnea, the throat closes again and again during sleep. A CPAP machine (continuous positive airway pressure) blows air through a mask to hold it open. A BiPAP machine gives two pressures, one to breathe in and one to breathe out. In hospital, sedatives, opioids and lying flat all make the throat close more easily. Most serious events after surgery happen in the first 24 hours. A common pattern is a client who is awake and well, and who then gets worse after falling asleep (Chaudhry et al., 2024).</p>
+<ul>
+<li><strong>Ask on admission:</strong> "Do you have sleep apnea? Do you use a machine at night? Did you bring it?" If not, ask the family to bring it, with the mask. Tell the prescriber and the respiratory therapist. Many agencies must check the client's machine before it is plugged in.</li>
+<li><strong>Put it on for every sleep, and that includes naps.</strong> A client who normally uses it should go on using it after surgery (Holt et al., 2019). Do not change the pressure. That needs an order.</li>
+<li><strong>Oxygen does not replace it</strong> (Holt et al., 2019). Oxygen can keep the SpO₂ up while the breathing slows and carbon dioxide rises. If oxygen is ordered as well, ask the respiratory therapist to connect it.</li>
+<li><strong>Raise the head of the bed, or turn the client to the side,</strong> unless an order says not to. Avoid flat on the back.</li>
+<li><strong>Watch the client asleep.</strong> Count the breathing for a full minute, listen for snoring that stops and starts, and check sedation before every opioid dose (Section 7.5). Ask for continuous oximetry if it is not ordered.</li>
+<li><strong>Fit and skin:</strong> the mask should seal without being tight. Look at the bridge of the nose for redness at each check. Remove it at once if the client vomits or cannot take it off alone. A client who cannot remove a full face mask needs close watching.</li>
+</ul>
+<p><strong>Call for help right away</strong> if the client is hard to wake, breathes slowly, or stops breathing for long pauses. Wake them, open the airway, and follow Section 19.6 if they had an opioid. If a client refuses the machine, find out why (a dry mouth, a leak, fear), try to fix it, and tell the prescriber.</p>
 <h2 id="{ID}-report">What to report</h2>
 <p><strong>Call the rapid response team</strong> (Section 19.1) or 911 in the community for: severe distress, blue or grey lips, new confusion or drowsiness, or an SpO₂ that stays below the target after you raise the oxygen. <strong>Call the RN, RRT or prescriber now</strong> for an oxygen need that keeps rising, any client who needs a non-rebreather mask, or a drop of 3% or more from a steady SpO₂. In a client at risk of carbon dioxide retention, headache, flushed skin, drowsiness or a flapping hand tremor can mean that carbon dioxide is rising.</p>
 ''' + sbar("\"This is Tobias, RPN on 5 West. Mrs. Corazon Ilagan in bed 12 needs more and more oxygen, and I need you to see her now.\"",
@@ -167,7 +178,7 @@ PEAK = skill_open('''<p><strong>Peak expiratory flow (PEF)</strong>, or peak flo
 ]) + '''
 {{fig:pfmeters}}
 <h2 id="{ID}-zones">Personal best and the zones</h2>
-<p>A client's <strong>personal best</strong> is the highest peak flow they reach over two to three weeks when the asthma is under control (MedlinePlus, 2026). The action plan turns it into three zones, like a traffic light (<a href="#fig-zones">{{ref:zones}}</a>). Canadian plans from Asthma Canada (n.d.) and the Canadian Lung Association (n.d.) use <strong>80% and 60%</strong>. Other plans, and many textbooks, use 80% and <strong>50%</strong>. GINA (2026) counts a peak flow below 50% of best as a sign of a severe attack. Use the numbers written on the client's own plan. <a href="#fig-pfchart">{{ref:pfchart}}</a> shows normal peak flow by age, sex and height.</p>
+<p>A client's <strong>personal best</strong> is the highest peak flow they reach over two to three weeks when the asthma is under control (MedlinePlus, 2026). The action plan turns it into three zones, like a traffic light (<a href="#fig-zones">{{ref:zones}}</a>). Canadian plans from Asthma Canada (n.d.) and the Canadian Lung Association (n.d.) use <strong>80% and 60%</strong>. Other plans, and many textbooks, use 80% and <strong>50%</strong>. GINA (2026) counts a peak flow below 50% of best as a sign of a severe attack. Use the numbers written on the client's own plan. Normal values change with sex, height and age (<a href="#fig-pfchart">{{ref:pfchart}}</a>), so one number does not fit everyone.</p>
 {{fig:zones}}
 {{tab:zones}}
 {{fig:pfchart}}

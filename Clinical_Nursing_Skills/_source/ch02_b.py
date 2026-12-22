@@ -33,7 +33,7 @@ RUB = skill_open(
 {{fig:pump}}
 {{tab:missed}}
 {{fig:rubsteps}}
-<p>You will see different times on different posters. Some charts from other countries ask for 30 seconds or more. Ontario's number is a <em>minimum</em> of 15 seconds, and the real end point is dry hands (PIDAC, 2014). Nobody needs a stopwatch. Use enough product, cover everything, and rub until dry. <a href="#fig-agar">{{ref:agar}}</a> shows a culture plate touched by unwashed, washed and disinfected hands.</p>
+<p>You will see different times on different posters. Some charts from other countries ask for 30 seconds or more. Ontario's number is a <em>minimum</em> of 15 seconds, and the real end point is dry hands (PIDAC, 2014). Nobody needs a stopwatch. Use enough product, cover everything, and rub until dry. <a href="#fig-agar">{{ref:agar}}</a> shows why the method matters: an unwashed, a washed and a disinfected hand touched the same plate.</p>
 {{fig:agar}}
 ''' + box("safety", "Gloves do not replace clean hands", '''<p>Clean your hands <strong>before</strong> you put gloves on for an aseptic task, and <strong>every time</strong> you take gloves off. Never wash gloves or use them again (PIDAC, 2014, 2025b). Wearing the same gloves from one task to the next spreads microorganisms just as bare hands do, and it feels safe, which makes it worse.</p>''') + box("deeper", "Three common worries about hand rub", '''<ul>
 <li><strong>"It stings, so I must be allergic."</strong> Stinging usually means that the skin is already damaged, often by too much soap and water. Hand rub is less irritating than washing. Moisturize, and see occupational health if it goes on (PIDAC, 2014).</li>
@@ -123,6 +123,16 @@ PCRA = skill_open(
  (False, "Clean and disinfect shared equipment, such as a blood pressure cuff or glucose meter, before the next client.", "Equipment carries microorganisms between clients just as hands do.", "PIDAC (2025b)"),
  (False, "Complete the after-care routine (Section 1.1). Report new symptoms, and document.", "The next person needs to know what you found.", "PIDAC (2025b)"),
 ]) + '''
+<h2 id="{ID}-shared">Cleaning a shared item between clients</h2>
+<p>A quick swipe is not enough. A disinfectant works only on a clean surface, and only if it has time to act. These steps are for items that touch intact skin, such as a blood pressure cuff, stethoscope, oximeter probe, thermometer, scale, wheelchair or walker, and for pumps and poles (PIDAC, 2026):</p>
+<ol>
+<li><strong>Do it right after use</strong>, before the item goes back on the shelf or to the next client. Put on gloves if the item is soiled or the product label says so.</li>
+<li><strong>Clean first.</strong> Wipe off anything that you can see. Some products clean and disinfect in one step. The label tells you.</li>
+<li><strong>Disinfect, and keep the surface wet for the contact time on the label.</strong> A wipe can dry too soon. If it does, use another one.</li>
+<li><strong>Finish as the label says.</strong> Some products must be rinsed or wiped off with water. Let the item dry before you use it.</li>
+<li>Take off your gloves, and clean your hands.</li>
+</ol>
+<p>Use a product that your agency supplies and that the maker of the item allows. Hand rub is for skin, and is not a surface disinfectant (PIDAC, 2026). After a client with <em>C. difficile</em>, use a sporicide (Section 2.7). Items that touch mucous membranes or broken skin need more than this. Send them for reprocessing, or throw them out if they are for single use.</p>
 <h2 id="{ID}-examples">What would you wear?</h2>
 ''' + table("Table 2.10 Matching protection to the task, for a client with no signs of infection", ["Task", "Gloves", "Mask and eye protection", "Gown"], [
  ["Taking blood pressure on healthy skin", "No", "No", "No"],

@@ -107,7 +107,7 @@ PEDMEDS = skill_open('''<p>Adults mostly get one standard dose. Children do not.
  (True, "Find a <strong>weight in kg</strong> from this visit. If there is none, weigh the child now.", "The dose can only be as good as the weight. A child has been given the wrong dose because 18 kg was read as 18 pounds.", "ISMP Canada (2017)"),
  (True, "<strong>Check the dose:</strong> mg for each kg, highest single dose, highest daily dose, and time since the last dose. If it is outside the limits, do not give it. Call.", "The nurse is the last check before the child.", "CNO ({y:medication}); ISMP Canada (2022a)"),
  (True, "Read the strength on the label. Work out the <strong>volume in mL</strong>. Ask for an independent double check if your policy requires it.", "The second person works it out alone. Looking at your answer is not a check.", "ISMP Canada (2022a, 2022b); " + POL),
- (False, "Shake the bottle if the label says so.", "Mixes the medicine evenly.", "Yin et al. (2016); Section 12.3"),
+ (False, "Shake the bottle if the label says so.", "Mixes the medicine evenly.", "Section 12.3"),
  (True, "Draw up the dose with an <strong>oral syringe</strong>, never a syringe for injections.", "An oral syringe does not fit a needle or an IV line, so the liquid cannot go into a vein by mistake.", "Yin et al. (2016); Section 12.3"),
  (True, "Read the edge of the plunger at eye level. Remove bubbles.", "A tilted view or a bubble makes the dose wrong.", "Yin et al. (2016); Section 12.3"),
  (True, "At the bedside, do the <strong>10 rights</strong>. Read the child's <strong>ID band</strong> and compare two identifiers, even if a parent tells you the name.", "Children answer to any name, trade beds and take off bands.", "Section 12.1; CNO ({y:medication})"),

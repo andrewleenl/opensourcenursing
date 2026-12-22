@@ -13,6 +13,7 @@ SUMMARY = '''<h2 id="takeaways">Key takeaways</h2>
 <li><strong>Sedation comes before slow breathing.</strong> If the client cannot stay awake to talk, give no more opioid, stay, and call.</li>
 <li><strong>A good saturation on extra oxygen does not prove good breathing.</strong></li>
 <li><strong>Only the client presses the PCA button.</strong></li>
+<li><strong>Epidural:</strong> test the legs at every check. New weakness, numbness or back pain means call at once.</li>
 <li><strong>Hard to wake, or fewer than 8 breaths a minute, is an emergency.</strong> Your agency's limits may be higher. Know them.</li>
 </ol>
 '''
@@ -160,14 +161,24 @@ Q = [
           dict(label="Most likely problem", opts=["Gas pain", "Opioid tolerance", "Leak where the bowel was joined", "Pulled muscle"], ans=["c"]),
           dict(label="What to follow most closely", opts=["Appetite at supper", "Blood pressure, pulse and breathing", "Skin under the tape", "Alertness and urine output", "Hours of sleep"], ans=["b", "d"])],
   rat="<strong>A leak where the bowel was joined.</strong> Pain that had been settling and then became sudden, severe and widespread is a warning of a complication after surgery, such as a leak or bleeding (NYSORA, 2026). The hard abdomen, fever, fast pulse and falling blood pressure fit with infection spreading in the abdomen. <strong>First actions:</strong> call for help now and stay. Give nothing by mouth, because he may need surgery. Ask for pain relief by another route: calling for help does not mean leaving the pain untreated. A warm pack, a walk or breathing exercises would delay the call. <strong>Follow</strong> the vital signs, alertness and urine output, because they show early shock. Gas, tolerance and a pulled muscle would not cause fever with a falling blood pressure."),
+ dict(id="w1", tag="Core", level="Analyzing", multi=False, skill=["7.5"],
+  stem="A client has an epidural infusion after abdominal surgery. At 0800, the client could bend both knees. At 1200, the client cannot bend the left knee, and has new pain in the middle of the back. Pain at the incision is 2 out of 10. What should the nurse do?",
+  opts=["Chart a good effect, since the pain at the incision is low",
+        "Call the anesthesia or acute pain team right away",
+        "Turn the client to the right side, and test the leg again in 4 hours",
+        "Put a warm pack on the back, and give acetaminophen"],
+  ans=["b"],
+  rat="<strong>B is correct.</strong> New weakness in a leg with new back pain can mean that blood or infection is pressing on the spinal cord. Lost time can mean lasting paralysis. <strong>A</strong> is incorrect: good pain relief does not explain a leg that has become weaker. <strong>C</strong> is incorrect: 4 hours is too long to wait. <strong>D</strong> is incorrect: heat can burn numb skin, and it delays the call."),
 ]
-PRACTICE_QIDS = ["p1", "n6", "p2", "n5", "p3", "n4", "n3", "p4", "n1", "n2", "p5"]
+PRACTICE_QIDS = ["p1", "n6", "p2", "n5", "p3", "n4", "n3", "p4", "n1", "n2", "p5", "w1"]
 
 TERMS = list({
+ "Bromage scale": "A score for leg strength in a client who has an epidural or a spinal. It goes from free movement to no movement.",
  "Capnography": "A monitor that measures the carbon dioxide a person breathes out. It can show shallow breathing before the oxygen saturation falls.",
  "Chronic pain": "Pain that lasts or keeps coming back for more than 3 months.",
  "Comfort-function goal": "The level of pain that lets a client do what matters to them, such as coughing or walking.",
  "Demand dose": "The small dose that a PCA pump gives when the client presses the button.",
+ "Epidural infusion": "Pain medication that runs through a thin catheter into the space around the spinal cord.",
  "Erythema ab igne": "A net-like red or brown skin pattern caused by weeks or months of mild heat.",
  "FLACC": "A pain scale based on watching a child's face, legs, activity, cry and consolability.",
  "Lockout interval": "The time after a PCA dose when pressing the button gives no more medication.",
@@ -187,8 +198,10 @@ def doi(d): return link("https://doi.org/" + d)
 REFS = [
  'Aggarwal, A., Adie, S., Harris, I. A., &amp; Naylor, J. (2025). Cryotherapy following total knee replacement. <em>Cochrane Database of Systematic Reviews, 2025</em>(10), Article CD007911. ' + doi("10.1002/14651858.CD007911.pub4"),
  'Alberta Health Services. (2020). <em>PCA adult standard order set</em> (Form 21524). ' + link("https://www.albertahealthservices.ca/frm-21524Bond.pdf"),
+ 'Alberta Health Services. (2022). <em>Management of epidural analgesia infusions: Adult (non-labour)</em> (HCS-290-01). ' + link("https://publicshare.albertahealthservices.ca/teams/policydocuments/1/clp-pain-mgmt-epidural-non-labour-adult-hcs-290-01.pdf"),
  'Alford, D. P., Compton, P., &amp; Samet, J. H. (2006). Acute pain management for patients receiving maintenance methadone or buprenorphine therapy. <em>Annals of Internal Medicine, 144</em>(2), 127–134. ' + doi("10.7326/0003-4819-144-2-200601170-00010"),
  'Arbour, C., &amp; Gélinas, C. (2010). Are vital signs valid indicators for the assessment of pain in postoperative cardiac surgery ICU adults? <em>Intensive and Critical Care Nursing, 26</em>(2), 83–90. ' + doi("10.1016/j.iccn.2009.11.003"),
+ 'BC Centre for Palliative Care. (2025). <em>B.C. inter-professional palliative symptom management guidelines: Opioid prescribing and management</em>. ' + link("https://www.bc-cpc.ca/wp-content/uploads/2024/12/BCCPC-Opioid-Guideline.pdf"),
  'Behera, C., Devassy, S., Mridha, A. R., Chauhan, M., &amp; Gupta, S. K. (2018). Leg massage by mother resulting in fatal pulmonary thromboembolism. <em>Medico-Legal Journal, 86</em>(3), 146–150. ' + doi("10.1177/0025817217706645"),
  'Birnie, K. A., Noel, M., Chambers, C. T., Uman, L. S., &amp; Parker, J. A. (2018). Psychological interventions for needle-related procedural pain and distress in children and adolescents. <em>Cochrane Database of Systematic Reviews, 2018</em>(10), Article CD005179. ' + doi("10.1002/14651858.CD005179.pub4"),
  'Braun, C., Bailey, L., Flores, D., Buchanan, C., &amp; Nizum, N. (2025). Registered Nurses\' Association of Ontario\'s (RNAO) best practice guideline on pain. <em>Pain Management Nursing, 26</em>(6), 640–646. ' + doi("10.1016/j.pmn.2025.07.017"),
@@ -198,6 +211,7 @@ REFS = [
  ref("rn"), ref("scope"), ref("rpn"),
  ref("medication"), ref("documentation"),
  'Czarnecki, M., Cooney, M. F., &amp; Wuhrman, E. (2024). ASPMN position statement: Authorized agent controlled analgesia. <em>Pain Management Nursing, 25</em>(3), 209–210. ' + doi("10.1016/j.pmn.2024.03.016"),
+ 'Emergency Health Services Nova Scotia. (2023). <em>Medication: Hydromorphone</em>. ' + link("https://novascotia.ca/dhw/ehs/documents/medications/EHS-Hydromorphone.pdf"),
  'Ernstmeyer, K., &amp; Christman, E. (Eds.). (2024). Pain assessment methods. In <em>Nursing fundamentals</em> (2nd ed.). WisTech Open. ' + link("https://wtcs.pressbooks.pub/nursingfundamentals/chapter/11-3-pain-assessment-methods/"),
  'Farrar, J. T., Young, J. P., LaMoreaux, L., Werth, J. L., &amp; Poole, M. R. (2001). Clinical importance of changes in chronic pain intensity measured on an 11-point numerical pain rating scale. <em>Pain, 94</em>(2), 149–158. ' + doi("10.1016/S0304-3959(01)00349-9"),
  'Fazio, S., &amp; Firestone, R. (2020). <em>Fatal patient-controlled analgesia (PCA) opioid-induced respiratory depression</em>. PSNet, Agency for Healthcare Research and Quality. ' + link("https://psnet.ahrq.gov/web-mm/fatal-patient-controlled-analgesia-pca-opioid-induced-respiratory-depression"),
@@ -241,6 +255,7 @@ REFS = [
  'Registered Nurses\' Association of Ontario. (2025, February 18). <em>New evidence-based recommendations for pain prevention, assessment and management</em> [News release]. ' + link("https://www.newswire.ca/news-releases/new-evidence-based-recommendations-for-pain-prevention-assessment-and-management-896326958.html"),
  'Sutham, K., Na-Nan, S., Paiboonsithiwong, S., Chaksuwat, P., &amp; Tongsong, T. (2020). Leg massage during pregnancy with unrecognized deep vein thrombosis could be life threatening: A case report. <em>BMC Pregnancy and Childbirth, 20</em>, Article 237. ' + doi("10.1186/s12884-020-02924-w"),
  'Tarasova, N., Asirvatham, U., Goetz, R. D., Rivera, M., Sprung, J., &amp; Weingarten, T. N. (2024). Evaluation of nursing approach to assessment of post-operative respiratory depression using a simulation model. <em>Journal of Perioperative Nursing, 37</em>(1), e23–e28. ' + doi("10.26550/2209-1092.1289"),
+ 'Teva Canada. (2022). <em>Teva-Fentanyl (fentanyl transdermal system)</em> [Product monograph]. ' + link("https://pdf.hres.ca/dpd_pm/00066268.PDF"),
  'Trottier, E. D., Doré-Bergeron, M.-J., Chauvin-Kimoff, L., Baerg, K., &amp; Ali, S. (2019). Managing pain and distress in children undergoing brief diagnostic and therapeutic procedures. <em>Paediatrics &amp; Child Health, 24</em>(8), 509–521. Updated March 2025. ' + link("https://cps.ca/en/documents/position/managing-pain-and-distress"),
  'Turpel-Lafond, M. E. (2020). <em>In plain sight: Addressing Indigenous-specific racism and discrimination in B.C. health care: Summary report</em>. ' + link("https://www.islandhealth.ca/sites/default/files/news/documents/in-plain-sight-summary-report.pdf"),
  'Vila, H., Smith, R. A., Augustyniak, M. J., Nagi, P. A., Soto, R. G., Ross, T. W., Cantor, A. B., Strickland, J. M., &amp; Miguel, R. V. (2005). The efficacy and safety of pain management before and after implementation of hospital-wide pain management standards: Is patient safety compromised by treatment based solely on numerical pain ratings? <em>Anesthesia &amp; Analgesia, 101</em>(2), 474–480. ' + doi("10.1213/01.ANE.0000155970.45321.A8"),

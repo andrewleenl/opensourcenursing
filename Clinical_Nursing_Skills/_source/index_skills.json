@@ -777,6 +777,9 @@
   "GCS": [
    "Glasgow Coma Scale"
   ],
+  "heart monitor": [
+   "telemetry"
+  ],
   "heart rate": [
    "apical pulse"
   ],
@@ -842,6 +845,9 @@
   ],
   "SDM": [
    "substitute decision-maker"
+  ],
+  "sleep apnea": [
+   "obstructive sleep apnea"
   ],
   "SSI": [
    "surgical site infection"

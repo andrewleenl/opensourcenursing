@@ -34,7 +34,7 @@ RRT = skill_open('''<p>A <strong>rapid response team</strong> (RRT) brings criti
  (False, "Work out the score. Then look at the <strong>trend</strong> over the last 24 hours, not only at the number now.", "A slow drift is easy to miss when each nurse sees one point of it.", "RCP (2017)"),
  (False, "Ask aloud: \"Could this be sepsis?\" Look for infection, shivering, mottled skin and little urine.", "Sepsis was behind about 1 in 4 rapid response calls in a 2026 review.", "Soh et al. (2026); Prescott et al. (2026)"),
  (True, "<strong>Call.</strong> Use the team number if there is a trigger, a high score, or strong worry. If the first person does not act and you are still worried, call the next.", "A team can only help if somebody calls. A call that turns out to be nothing is still a good call.", "Heart and Stroke Foundation of Canada [HSFC] (2025a); agency policy"),
- (False, "Stay with the client. Send someone else for the cart (<a href=\"#fig-cart\">{{ref:cart}}</a>), the chart and the RN. <a href=\"#fig-drawer\">{{ref:drawer}}</a> shows airway and oxygen supplies in an open drawer.", "A client who meets a trigger can stop breathing in the minute you are away.", "Agency policy"),
+ (False, "Stay with the client. Send someone else for the cart (<a href=\"#fig-cart\">{{ref:cart}}</a> and <a href=\"#fig-drawer\">{{ref:drawer}}</a>), the chart and the RN.", "A client who meets a trigger can stop breathing in the minute you are away.", "Agency policy"),
  (False, "Start what your directives let you start: oxygen to the target, a better position, IV access. Repeat the vital signs every few minutes.", "The team can work at once if the basics are done.", "Agency policy"),
  (False, "When the team arrives, say the code status aloud, and hand over with SBAR in under a minute. Then stay.", "You know this client, and the team does not. Your story helps them more than your tasks.", "Section 1.6"),
  (False, "Before the team leaves, agree on a plan: who watches, how often, and what to call back for.", "A client can get worse again after the first call.", "Agency policy"),
@@ -72,6 +72,47 @@ RRT = skill_open('''<p>A <strong>rapid response team</strong> (RRT) brings criti
 <li><strong>Older adults:</strong> new confusion, a fall, or not eating may be the only sign. There may be no fever. A pressure of 110 is a large drop for someone who lives at 160.</li>
 <li><strong>People with darker skin:</strong> look for a colour change in the gums, the inner eyelids and the palms. A pulse oximeter may read too high (Section 5.9).</li>
 </ul>''') + '''
+<h2 id="{ID}-stroke">When a client may be having a stroke</h2>
+<p>A stroke can start while a client is in bed for something else, and it can happen at any age. About 2 million brain cells die every minute without treatment (HSFC, 2022). Treatment depends on how fast you call, and on what you can tell the team.</p>
+<ul>
+<li><strong>Check with FAST.</strong> <strong>F</strong>ace: ask for a smile. Does one side droop? <strong>A</strong>rms: ask the client to raise both. Does one drift down? <strong>S</strong>peech: is it slurred, jumbled or gone? <strong>T</strong>ime: call now. British Columbia also teaches <strong>VAN</strong>: new trouble with <strong>v</strong>ision, with words (<strong>a</strong>phasia), or with noticing one side (<strong>n</strong>eglect) (Stroke Services BC, 2026).</li>
+<li><strong>Call your agency's stroke code or the rapid response team right away,</strong> or 911 outside a hospital. Call even if the signs have gone away (HSFC, 2022).</li>
+<li><strong>Find out when the client was last well.</strong> This is not the time when you found the signs. A client who went to bed well at 2200 and woke with a weak arm at 0600 was last well at 2200. Ask the last nurse, the family and the roommate. Never decide that it is too late to call. Some clients can be treated up to 24 hours after they were last seen well (Stroke Services BC, 2026).</li>
+<li><strong>Test the blood sugar.</strong> Low sugar can look like a stroke. Also take the heart rate and rhythm, blood pressure, temperature and SpO₂, and watch for a seizure (HSFC, 2022).</li>
+<li><strong>Do not treat a high blood pressure without an order.</strong> If it falls too fast, more of the brain can be damaged (HSFC, 2022). Tell the team the number.</li>
+<li><strong>Nothing by mouth, not even pills,</strong> until a swallowing screen is done and passed (HSFC, 2022). See Section 6.10.</li>
+<li><strong>Find the blood thinner on the MAR,</strong> and the time of the last dose. This can change the treatment (HSFC, 2022). Tell the team about recent surgery too.</li>
+<li><strong>Stay with the client, and get ready to move.</strong> A scan of the brain comes first, and nothing should delay it.</li>
+</ul>
+<h2 id="{ID}-bleed">When a client is bleeding heavily</h2>
+<p>A client can bleed to death within minutes from a wound, a fresh incision, a dialysis fistula, or an arterial line that has come apart. You do not need an order to press.</p>
+<ol>
+<li><strong>Press hard, right away,</strong> on the exact place that bleeds. Use gauze, a towel, or your gloved hand if that is all you have. Call for help while you press (Canadian Red Cross, 2025).</li>
+<li><strong>Keep pressing.</strong> Do not lift the dressing to look. If blood soaks through, leave it there and put another one on top (Canadian Red Cross, 2025). Then press harder.</li>
+<li><strong>Send someone else</strong> to call the rapid response team, or 911 in the community, and to bring oxygen and supplies. Say "heavy bleeding" and where.</li>
+<li><strong>If pressure does not control bleeding from an arm or a leg, use a tourniquet.</strong> Place it 5 to 10 cm above the wound, and at least 2.5 cm above a joint. Tighten it until the bleeding stops. Write down the time (Canadian Red Cross, 2025). It hurts, so say so before you tighten it. Do not loosen it. The team that takes over decides when it comes off.</li>
+<li><strong>If something is stuck in the wound, leave it there.</strong> Press around it, and not on it.</li>
+<li><strong>Lay the client flat, and keep them warm.</strong> Give nothing to eat or drink. Check breathing, pulse, blood pressure and alertness again and again.</li>
+<li><strong>Save what you can measure:</strong> dressings, pads and drains. Tell the team about blood thinners and the last dose.</li>
+</ol>
+<p><strong>Bleeding can also be hidden.</strong> Look under the client, behind the back and in the drains. A fast pulse, pale and clammy skin, restlessness, thirst, or a belly or thigh that grows hard can be the only signs. Do not wait for the blood pressure to fall.</p>
+<h2 id="{ID}-fire">When there is a fire, and what the code colours mean</h2>
+<p>Ontario hospitals use the same colours for overhead emergency calls. Learn the emergency number, the nearest alarm and two ways out on your first day on a unit. Many hospitals teach the word <strong>REACT</strong> for a fire (Holland Bloorview Kids Rehabilitation Hospital, n.d.; London Health Sciences Centre, n.d.):</p>
+<ol>
+<li><strong>R, remove</strong> anyone in danger from the room. Smoke kills more people than flames do.</li>
+<li><strong>E, ensure</strong> that doors and windows are closed. A closed door holds back smoke.</li>
+<li><strong>A, activate</strong> the nearest alarm.</li>
+<li><strong>C, call</strong> the emergency number. Give the exact place, and say what is burning.</li>
+<li><strong>T, try</strong> to put it out only if you are trained, someone is with you, and it is smaller than a small garbage can. If not, get out and keep the door closed.</li>
+</ol>
+<p>If you can do it safely, turn off the oxygen in the room that is burning. Your agency says who may shut off oxygen for a whole unit, because other clients need it. Clear the burning room first, then the rooms beside it and across from it. Next come the clients who can walk, then those in wheelchairs, and then those who need to be carried or moved in bed. Go through the next set of fire doors on the same floor (London Health Sciences Centre, n.d.). Do not use an elevator unless the fire department says so. Count your clients when you arrive.</p>
+<p><strong>The colours</strong> (Holland Bloorview Kids Rehabilitation Hospital, n.d.):</p>
+<ul>
+<li><strong>Blue:</strong> medical emergency. <strong>Red:</strong> fire. <strong>White:</strong> violent behaviour. <strong>Yellow:</strong> missing person.</li>
+<li><strong>Green:</strong> evacuation. <strong>Orange:</strong> disaster outside the hospital. <strong>Brown:</strong> chemical spill. <strong>Grey:</strong> failure of a building system.</li>
+<li><strong>Silver:</strong> a person with a weapon. <strong>Purple:</strong> hostage. <strong>Black:</strong> bomb threat.</li>
+</ul>
+<p>Some hospitals add others, such as pink for a baby or a child. In Code Silver, do not go to help. Hide, lock or block the door, and stay silent until the all clear.</p>
 <h2 id="{ID}-report">What to report</h2>
 <p>Report at once: any trigger, a score that calls for it, a new change in alertness, or a client or relative who says that something is very wrong. Say how fast it changed, and what you need. A plain opening line works best: "I am worried about this client, and I need you here now."</p>
 ''' + sbar("\"Rapid response to 5 West, bed 12. This is Imani Boakye, RPN. My client is Florentyna Wisniewska, 74, full code. Her blood pressure is 86 over 48, and she is newly confused.\"",

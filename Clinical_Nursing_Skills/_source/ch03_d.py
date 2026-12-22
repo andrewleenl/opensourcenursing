@@ -8,6 +8,7 @@ SUMMARY = '''<h2 id="takeaways">Key takeaways</h2>
 <li><strong>Never lift under the arms,</strong> and never let a client hold you around the neck.</li>
 <li><strong>Tilt to 30 degrees, not 90.</strong> Float the heels, keep the head of the bed at 30 degrees or lower when you can, and plan turns for the person.</li>
 <li><strong>Slide, do not lift.</strong> Two slider sheets, two people, bed flat, pillow at the headboard. Take the sheets out afterward.</li>
+<li><strong>After a hip replacement,</strong> find the order on hip precautions before the first turn. If you cannot find one, ask, and protect the hip until you know.</li>
 <li><strong>In a logroll, the person at the head leads.</strong> Use at least three people. Check movement and sensation before and after.</li>
 <li><strong>Sit, stretch, stand, step.</strong> Dizzy, pale, short of breath or in new pain means stop and lie down.</li>
 <li><strong>Before every lift, check weight, match, size, label and damage.</strong> Arms go inside the sling of a total lift and outside the sling of a sit-to-stand lift.</li>
@@ -172,8 +173,16 @@ Q = [
           dict(label="Most likely problem", opts=["Weak muscles after a day in bed", "A nerve disorder that stops the heart from speeding up", "Blood loss", "Anxiety about getting up"], ans=["c"]),
           dict(label="What to follow most closely", opts=["Blood pressure and heart rate", "Bowel sounds", "Range of motion of the knee", "Drain output and urine output", "Appetite at the next meal"], ans=["a", "d"])],
   rat="<strong>Blood loss.</strong> The systolic pressure fell by 32 mmHg while the heart rate rose by 32. The reflex works, so a nerve disorder is unlikely: there, the heart rate hardly changes (Arnold &amp; Raj, 2017). The drain gained 230 mL in 3 hours, and 60 mL of urine in 4 hours is very little. Weak muscles and anxiety do not explain these numbers. <strong>First actions:</strong> lay the client down and stay (SAFEMOB Task Force, 2012), and call the surgeon now, with the numbers. A second try or a chair keeps the client upright while bleeding, and a blood pressure tablet would lower the pressure further. <strong>Follow:</strong> blood pressure, heart rate, drain and urine show whether the loss goes on. The other findings can wait."),
+ dict(id="w1", tag="Core", level="Applying", multi=False, skill=["3.7"],
+  stem="A client who weighs 140 kg will arrive on the unit in 20 minutes. The client cannot stand. What should the nurse do first?",
+  opts=["Find four people who are strong enough to lift the client by hand",
+        "Check that the bed, the lift, the sling and the commode are wide enough, and rated for the client's weight",
+        "Lay the bed flat, so that it is easier to slide the client across",
+        "Plan to weigh the client on the scale in the hallway, before the client goes to the room"],
+  ans=["b"],
+  rat="<strong>B is correct.</strong> Some hospital equipment holds no more than 113 kg, so the weight limit and the width of each item are checked before the client needs it (AHS, 2022). <strong>A</strong> is incorrect: more people do not make a lift by hand safe. A mechanical lift carries the weight. <strong>C</strong> is incorrect: lying flat can make it hard for this client to breathe. <strong>D</strong> is incorrect: a weight is taken in private, and it can be sent ahead by the department that the client is leaving."),
 ]
-PRACTICE_QIDS = ["n1", "p2", "n2", "n7", "n3", "p1", "p3", "n4", "p5", "p4", "n6", "n5"]
+PRACTICE_QIDS = ["n1", "p2", "n2", "n7", "n3", "p1", "p3", "n4", "p5", "p4", "n6", "n5", "w1"]
 
 TERMS = [
  ("Body mechanics", "The way a person uses their body to move, push, pull or reach. Good body mechanics keeps the back in line and the load close."),
@@ -206,10 +215,13 @@ OT = "https://opentextbc.ca/wp-content/uploads/sites/532/2026/10/"
 
 REFS = [
  ref("rn"), ref("scope"), ref("rpn"), ref("bccampus"),
+ 'Alberta Health Services. (2020). <em>Precautions after hip surgery</em>. ' + link("https://www.albertahealthservices.ca/assets/about/scn/ahs-scn-bjh-hf-movement-precautions.pdf"),
+ 'Alberta Health Services. (2022). <em>Guidelines for the care of hospitalized patients with bariatric care needs</em> (Version 1.4). ' + link("https://www.albertahealthservices.ca/assets/about/scn/ahs-scn-don-guidelines-for-hospitalized-patients-bariatric-needs.pdf"),
  'Arnold, A. C., &amp; Raj, S. R. (2017). Orthostatic hypotension: A practical approach to investigation and management. <em>Canadian Journal of Cardiology, 33</em>(12), 1725–1728. ' + link("https://doi.org/10.1016/j.cjca.2017.05.007"),
  'Boynton, T., Kumpar, D., &amp; VanGilder, C. (2020). The Bedside Mobility Assessment Tool 2.0: Advancing patient mobility. <em>American Nurse Journal, 15</em>(7), 18–22. ' + link("https://www.myamericannurse.com/wp-content/uploads/2020/06/an7-Mobility-618.pdf"),
  'Canadian Centre for Occupational Health and Safety. (2025b). <em>Safe patient handling program</em>. ' + link("https://www.ccohs.ca/oshanswers/hsprograms/patient_handling.html"),
  'Chan, G. N. Y., Smith, A. W., Kirtley, C., &amp; Tsang, W. W. N. (2005). Changes in knee moments with contralateral versus ipsilateral cane usage in females with knee osteoarthritis. <em>Clinical Biomechanics, 20</em>(4), 396–404. ' + link("https://doi.org/10.1016/j.clinbiomech.2004.12.005"),
+ 'Crompton, J., Osagie-Clouard, L., &amp; Patel, A. (2020). Do hip precautions after posterior-approach total hip arthroplasty affect dislocation rates? A systematic review of 7 studies with 6,900 patients. <em>Acta Orthopaedica, 91</em>(6), 687–692. ' + link("https://doi.org/10.1080/17453674.2020.1795598"),
  'Ernstmeyer, K., &amp; Christman, E. (Eds.). (2021). Mobility: Basic concepts. In <em>Nursing fundamentals</em>. Chippewa Valley Technical College. ' + link("https://openwa.pressbooks.pub/nursingfundamentals/chapter/13-2-basic-concepts/"),
  'Fang, M. A., Heiney, C., Yentes, J. M., Harada, N. D., Masih, S., &amp; Perell-Gerson, K. L. (2015). Effects of contralateral versus ipsilateral cane use on gait in people with knee osteoarthritis. <em>PM&amp;R, 7</em>(4), 400–406. ' + link("https://doi.org/10.1016/j.pmrj.2014.09.018"),
  'Fraser Health. (2021). <em>Post-fall assessment and management algorithm: Acute care</em>. ' + link("https://www.fraserhealth.ca/-/media/Project/FraserHealth/FraserHealth/employees/clinical-resources/acute-care-orientation/Post-Fall-AlgorithmAcute-care-April-2021.pdf"),
@@ -230,6 +242,7 @@ REFS = [
  'Hu, C. T., DiPaola, C. P., Conrad, B. P., Horodyski, M., Del Rossi, G., &amp; Rechtine, G. R. (2013). Motion is reduced in the unstable spine with the use of mechanical devices for bed transfers. <em>The Journal of Spinal Cord Medicine, 36</em>(1), 58–65. ' + link("https://doi.org/10.1179/2045772312Y.0000000027"),
  'Latimer, S. L., Chaboyer, W. P., Probst, S., Thalib, L., Palipana, D., Lapkin, S., McInnes, E., Downes, M. J., &amp; Gillespie, B. M. (2026). Repositioning for pressure injury prevention in adults. <em>Cochrane Database of Systematic Reviews, 2026</em>(6), Article CD009958. ' + link("https://doi.org/10.1002/14651858.CD009958.pub4"),
  'Liu, B., Moore, J. E., Almaawiy, U., Chan, W.-H., Khan, S., Ewusie, J., Hamid, J. S., Straus, S. E., &amp; MOVE ON Collaboration. (2018). Outcomes of Mobilisation of Vulnerable Elders in Ontario (MOVE ON): A multisite interrupted time series evaluation of an implementation intervention to increase patient mobilisation. <em>Age and Ageing, 47</em>(1), 112–119. ' + link("https://doi.org/10.1093/ageing/afx128"),
+ 'London Health Sciences Centre. (n.d.). <em>Hip precautions</em>. Retrieved December 22, 2026, from ' + link("https://www.lhsc.on.ca/joint-replacement-surgery/hip-precautions"),
  'Martimo, K.-P., Verbeek, J., Karppinen, J., Furlan, A. D., Takala, E.-P., Kuijer, P. P. F. M., Jauhiainen, M., &amp; Viikari-Juntura, E. (2008). Effect of training and lifting equipment for preventing back pain in lifting and handling: Systematic review. <em>BMJ, 336</em>(7641), 429–431. ' + link("https://doi.org/10.1136/bmj.39463.418380.BE"),
  'McCue, J. Y. (2026). How to fit and walk with underarm crutches. <em>Merck Manual Professional Edition</em>. ' + link("https://www.merckmanuals.com/en-ca/professional/injuries-poisoning/how-to-do-casting-procedures/how-to-fit-and-walk-with-underarm-crutches"),
  'MedlinePlus. (2024). <em>Crutches and children: Stairs</em>. U.S. National Library of Medicine. ' + link("https://medlineplus.gov/ency/patientinstructions/000643.htm"),
@@ -250,6 +263,8 @@ REFS = [
  'Provincial Workplace Safety and Health Working Group. (2026g). <em>Safe work procedure: Pre-transfer screen</em>. Shared Health Manitoba. ' + link("https://healthproviders.sharedhealthmb.ca/files/swp-sph-pre-transfer-screen.pdf"),
  'Provincial Workplace Safety and Health Working Group. (2026h). <em>Safe work procedure: Two assist floor lift transfer</em>. Shared Health Manitoba. ' + link("https://healthproviders.sharedhealthmb.ca/files/swp-two-assist-floor-lift-transfer.pdf"),
  'Provincial Workplace Safety and Health Working Group. (2026i). <em>Safe work procedure: Two assist mechanical sit to stand transfer</em>. Shared Health Manitoba. ' + link("https://healthproviders.sharedhealthmb.ca/files/swp-two-assist-mechanical-sit-to-stand-transfer.pdf"),
+ 'Provincial Workplace Safety and Health Working Group. (2026j). <em>Safe work procedure: Lateral transfer with full length slider sheets</em>. Shared Health Manitoba. ' + link("https://healthproviders.sharedhealthmb.ca/files/swp-lateral-transfer-with-full-length-slider-sheets.pdf"),
+ 'Provincial Workplace Safety and Health Working Group. (2026k). <em>Safe work procedure: Lateral transfer with rollerboard</em>. Shared Health Manitoba. ' + link("https://healthproviders.sharedhealthmb.ca/files/swp-lateral-transfer-with-rollerboard.pdf"),
  'Public Services Health and Safety Association. (2008). <em>Optimizing your safe client handling program: Appendices</em>. ' + link("https://www.msdprevention.com/sites/default/files/2024-03/Client%20Handling%20Appendices%20PDF%20FINAL.pdf"),
  'Reuter-Sandquist, M. (Ed.). (2022). <em>Nursing assistant</em>. Chippewa Valley Technical College. ' + link("https://wtcs.pressbooks.pub/nurseassist/"),
  'Reynolds, C. D., Brazier, K. V., Burgess, E. A. A., Golla, J. A., Le, J., Parks, B. A., O\'Hoski, S., &amp; Beauchamp, M. K. (2021). Effects of unstructured mobility programs in older hospitalized general medicine patients: A systematic review and meta-analysis. <em>Journal of the American Medical Directors Association, 22</em>(10), 2063–2073.e6. ' + link("https://doi.org/10.1016/j.jamda.2020.12.008"),
@@ -268,6 +283,7 @@ REFS = [
  'Winnipeg Regional Health Authority. (2026). <em>Safe work procedure SCH 1A: Sit-stand lift</em>. ' + link("https://professionals.wrha.mb.ca/old/professionals/safety/files/MSIP/WRHA%20Home%20Care%20-%20SWP/Transfers/SCH1ASitStandLift.pdf"),
  'Wintersgill, W. (2019, May 3). Gait belts 101: A tool for patient and nurse safety. <em>American Nurse Today</em>. ' + link("https://www.myamericannurse.com/gait-belts-101-a-tool-for-patient-and-nurse-safety/"),
  'WorkSafeBC. (2012). <em>Incident investigation case example: Patient handling</em> (WorkSafe Bulletin WS 2012-06). ' + link("https://www.heu.org/sites/default/files/uploads/patient%20handling.pdf"),
+ 'WorkSafeNB. (n.d.). <em>Practical techniques for client handling: Stretcher to bed</em>. Retrieved December 22, 2026, from ' + link("https://www.worksafenb.ca/media/60438/stretcher-to-bed.pdf"),
  'Wrightington, Wigan and Leigh Teaching Hospitals NHS Foundation Trust. (2024). <em>Passive range of movement exercises: Patient and carer information</em> (CM 317). ' + link("https://wwl.nhs.uk/media/.leaflets/66ba00aa06ca84.70198874.pdf"),
  'Canadian Centre for Occupational Health and Safety. (2025a). <em>Back injury prevention</em>. ' + link("https://www.ccohs.ca/oshanswers/ergonomics/inj_prev.html"),
  'CHEO. (2021). <em>Crutches</em> (P5536E). ' + link("https://www.cheo.on.ca/en/resources-and-support/resources/P5536E.pdf"),
