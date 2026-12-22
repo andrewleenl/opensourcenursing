@@ -54,7 +54,7 @@ The step was left as it is unless it says "changed". Quotes and links are in the
 - [ ] **Other pages that refuse automated reading or need a login:** Kingston Health Sciences Centre (central lines, chest tubes), the current Accreditation Canada practices, the SickKids nasogastric tube policy, and an American Heart Association page about a 2026 resuscitation update (Ch 19).
 - [ ] **Also not opened:** the *Canadian Family Physician* article on foreskin care (2025;71(2):97-102), CMAJ 191(13):E365, the Vancouver procedure for continuous bladder irrigation, and the 2025 Australian falls guideline.
 - [ ] **Three dates come from hidden page data**, not from text that a reader can see: Ostomy Canada (2024), NYSORA (2026) and Bereavement Authority of Ontario (2020). Keep them, or go back to "n.d."?
-- [ ] **How this book was made and reviewed:** check the wording (in `common.py`, `made()`). It says that Claude drafted the book and that no clinician has signed off yet.
+- [ ] **How this book was made and reviewed:** check the wording (in `common.py`, `made()`). Since December 22, 2026 it says that Andrew has reviewed all of the clinical content, that no outside clinician has signed off yet, and, in one sentence, that AI tools were used.
 - [ ] **Reviewers:** fill in the chapter's sheet in `REVIEWER_SIGNOFF.md` and rebuild. Start with Chapters 14, 12, 19, 13, 8 and 16.
 - [ ] **Ten new questions need a clinician who agrees with the answer:** Q1-19, Q5-17, Q9-16, Q10-18, Q14-18, Q15-18, Q17-16, Q18-17, Q19-18 and Q20-17. In each, the careful answer is right. Claude wrote them. Each has its own line in `REVIEWER_SIGNOFF.md`.
 - [ ] **Library:** `LIBRARY_LIST.md` lists the guidelines to get and the steps that they would support.

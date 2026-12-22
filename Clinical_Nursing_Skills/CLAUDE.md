@@ -31,7 +31,7 @@ December 19, 2026. This file tells you how to continue.
 | `_source/calc_checks.json` | The sum behind every calculation question, for `check_book.py`. |
 | `chapters/` | One PDF for each chapter, made by `build_skills_pdf.py chapters`. |
 | `_source/make_reference.py`, `reference.html`, `Clinical_Nursing_Skills_Checklists.pdf` | The online reference page and the steps-only checklists, and the script that makes both. |
-| `_source/reviews/chNN.md` | Clinical review notes: the source read for each ★ step, what changed, weak evidence, questions, and a sign-off line. These are an AI read; **a clinician has not signed them**. |
+| `_source/reviews/chNN.md` | Clinical review notes: the source read for each ★ step, what changed, weak evidence, questions, and a sign-off line. These notes are an AI read. Andrew confirmed on December 22, 2026 having reviewed all of the clinical content; the sign-off lines are still empty. |
 | `_source/cno_changes.py`, `CNO_2027.md` | Every sentence that cites a CNO standard that changes on March 1, 2027. CNO does not allow AI tools to read the new *Scope of Practice*: Andrew reads it. |
 | `_source/check_book.py` | Book-wide checks: question mix, guessable keys, calculations, cross-references, competencies, index, Appendix E, change log, ★ share, links, dated CNO wording, and `check_chapter.py` for all 20. `--table` shows each chapter. |
 | `_source/drawings/` | Old scripts for drawings that the book no longer uses. **Do not run them, and do not draw anything new** (rule 5). |
@@ -136,9 +136,9 @@ errors, all figures load, every `#fig-…` link resolves, and the reference cros
   accessibility pages, and the PDF. Done December 19, 2026.
 - Link the matching skills from the PNUR 1019 and PNUR 2024 week guides in Canvas (Andrew does this, or
   asks for it in the Claude app, which has Canvas access through Chrome).
-- December 21, 2026: every figure was reviewed and every drawing made for the book is gone. Open images replaced some, 114 became tables (`_source/chart_tables.py`), and the rest were removed. The cover is a public domain photo (`cover_art.py`). The before-and-after page is `C:\Users\andre\Downloads\Open_Images_Review\review.html`. A clinician has not looked at the new pictures and tables. Photographs that Andrew could take are in `reviews/LAB_PHOTOS.md`.
+- December 21, 2026: every figure was reviewed and every drawing made for the book is gone. Open images replaced some, 114 became tables (`_source/chart_tables.py`), and the rest were removed. The cover is a public domain photo (`cover_art.py`). The before-and-after page is `C:\Users\andre\Downloads\Open_Images_Review\review.html`. Andrew has since reviewed them (December 22, 2026). Photographs that Andrew could take are in `reviews/LAB_PHOTOS.md`.
 - December 21, 2026 (later): 97 more open images were added across the 20 chapters (543 figures now), only as `{{fig:slug}}` lines; no other text changed. Every later figure in a chapter was renumbered. Andrew's review page, with the points for him to decide and what was looked for and not found, is `C:\Users\andre\Downloads\More_Images_Review\review.html` (reports `chNN.json` beside it). `_tools/skills_pdf/figure_places.json` is keyed by figure number: after adding figures, re-key it by slug before `tune_figures.py`.
-- All 20 chapters are written. Next: Andrew reviews them and deploys.
+- All 20 chapters are written. Andrew has reviewed all of the clinical content (December 22, 2026); `common.AUTHOR_REVIEW` says so in the book. Keep the AI statement to one short sentence at the end of `common.made()`: do not remove it, and do not make it more prominent.
 
 ## Andrew's preferences
 

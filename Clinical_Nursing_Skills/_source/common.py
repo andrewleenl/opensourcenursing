@@ -84,15 +84,16 @@ INITIATE = ("In some settings outside hospitals, RNs and RPNs who have the compe
             "In a hospital, nurses always need an order or directive, because the <em>Public Hospitals Act</em> requires one, and an employer can limit what a nurse does (CNO, {y:scope}).")
 
 import signoff
-REVIEWERS = {"ai_check": "2026-12-20", "build": json.load(open(os.path.join(os.path.dirname(os.path.abspath(__file__)), "changelog.json"), encoding="utf-8"))["entries"][0]["date"], "chapters": signoff.signed()}      # who signed off: only from REVIEWER_SIGNOFF.md. ai_check: the last AI check of the steps. build: the date of the newest change log entry
+REVIEWERS = {"build": json.load(open(os.path.join(os.path.dirname(os.path.abspath(__file__)), "changelog.json"), encoding="utf-8"))["entries"][0]["date"], "chapters": signoff.signed()}      # who signed off: only from REVIEWER_SIGNOFF.md. build: the date of the newest change log entry
 ERRATA = "https://opensourcenursing.ca/errata.html"
+# Andrew confirmed on December 22, 2026 having reviewed all of the clinical content. An outside reviewer still comes only from REVIEWER_SIGNOFF.md.
+AUTHOR_REVIEW = "The author, Andrew Lee, RN, CCN(C), has reviewed all of the clinical content in this %s."
 
 def reviewed(ch):
     """Who has read the chapter, in one or two sentences. The names come from REVIEWER_SIGNOFF.md, which only the author or the reviewer fills in."""
-    ai = f"AI tools last checked its steps, against the cited sources that they could open, on {long_date(REVIEWERS['ai_check'])}."
     r = REVIEWERS["chapters"].get(int(ch))
-    if not r: return f"No clinician has signed off on this chapter yet. {ai}"
-    return f"Signed off by {_h.escape(r['name'])} on {long_date(r['date'])}{', with changes listed' if 'changes' in r['outcome'] else ''} (build reviewed: {_h.escape(r['build'])}). {ai}"
+    if not r: return AUTHOR_REVIEW % "chapter"
+    return f"{AUTHOR_REVIEW % 'chapter'} Signed off by {_h.escape(r['name'])} on {long_date(r['date'])}{', with changes listed' if 'changes' in r['outcome'] else ''} (build reviewed: {_h.escape(r['build'])})."
 
 def long_date(d):
     y, m, day = d.split("-")
@@ -106,13 +107,14 @@ HIERARCHY = ("When sources disagree, this book uses them in this order: (1) Onta
 def made():
     """How the book was made and reviewed: one wording for the PDF, the chapters and the contents page."""
     done = sorted(REVIEWERS["chapters"])
-    state = ("At the time of this build, no chapter has been signed off by a clinician." if not done else
+    state = ("No outside clinician has signed off on a chapter yet." if not done else
              f"At the time of this build, a named reviewer has signed off on {'Chapter' if len(done) == 1 else 'Chapters'} {', '.join(map(str, done[:-1])) + ' and ' * (len(done) > 1) + str(done[-1])}, and not on the others." if len(done) < 20 else
              "A named reviewer has signed off on every chapter.")
-    return (f"Andrew Lee is the author and is responsible for the content. The text, tables, cases, questions and answers were written for this book, and were drafted with Claude, an artificial intelligence (AI) tool made by Anthropic. "
+    return (f"Andrew Lee, RN, CCN(C), is the author and is responsible for the content. The author has reviewed all of the clinical content in this book, including the steps, tables, cases, questions and answers. "
             f"Facts, statistics and guideline recommendations are cited to their sources in each chapter's reference list. "
-            f"AI tools also compared the steps with the cited sources that they could open, and scripts check the links, the calculations and the answer keys. These checks are not a clinical review. {state} "
-            f"The page “About This Book” in each online chapter names its reviewers and the dates. Every change is dated in the change log at opensourcenursing.ca/errata.html.")
+            f"Scripts check the links, the calculations and the answer keys. The clinical review is the author's own. {state} "
+            f"The page “About This Book” in each online chapter names its reviewers. Every change is dated in the change log at opensourcenursing.ca/errata.html. "
+            f"The text was written for this book. Artificial intelligence (AI) tools were used in the drafting and to compare the steps with their sources.")
 
 KIT = {1, 2, 3, 4, 5, 6, 9, 11, 12, 17, 18, 19, 20}       # chapters with drawings from drawings/kit
 def count_originals(ch):

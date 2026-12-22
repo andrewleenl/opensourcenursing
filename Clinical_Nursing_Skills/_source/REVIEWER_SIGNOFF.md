@@ -1,6 +1,6 @@
 # Reviewer sign-off sheets: Clinical Nursing Skills, First Edition
 
-One sheet per chapter, for the clinician who reviews it. Built from the 1,236-page build of December 21, 2026; page numbers refer to that build.
+One sheet per chapter, for the clinician who reviews it. Built from the 1,236-page build of December 22, 2026; page numbers refer to that build.
 
 ## For the reviewer
 

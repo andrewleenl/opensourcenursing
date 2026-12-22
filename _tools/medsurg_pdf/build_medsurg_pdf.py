@@ -561,7 +561,7 @@ def front(chs, whole=True, part=''):
  <p>The text of this book is licensed under a Creative Commons Attribution-NonCommercial-ShareAlike 4.0 International licence (CC BY-NC-SA 4.0). You may share and adapt it for non-commercial purposes, provided that you give appropriate credit and distribute any adaptations under the same licence.</p>
  <p>The figures are third-party works that carry their own open licences (public domain, CC0, CC BY or CC BY-SA). Each licence and its source are given in the figure caption. Figures are not covered by the book's licence; reuse each one under the terms of its own licence.</p>
  <h2>Original authorship</h2>
- <p>The text, tables, cases and questions were written for this book, with the help of artificial intelligence (AI) tools. See "How This Book Was Made and Reviewed".</p>
+ <p>The text, tables, cases and questions were written for this book. The author has reviewed all of the clinical content. See "How This Book Was Made and Reviewed".</p>
  <h2>Accessibility</h2>
  <p>The online edition is designed to meet the Accessibility for Ontarians with Disabilities Act (AODA) and the Web Content Accessibility Guidelines (WCAG) 2.1 Level AA, with descriptive alternative text for every figure. This print edition is generated from the same source. It is a tagged PDF: headings, lists, tables, links and figure descriptions can be read by screen readers, and the bookmarks follow the chapters and sections.</p>
  <h2>How to cite this book</h2>

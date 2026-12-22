@@ -120,10 +120,10 @@ REFS_HTML = '<div class="refs">' + "".join(f"<p>{r}</p>" for r in REFS) + "</div
 # How the book was made: one text for the web pages and the PDF. Add a reviewer here only when a real person has agreed to be named.
 MAKING = [
     ("How this book was made", [
-        "Andrew Lee is the author and is responsible for the content. The text, the questions and the page code were drafted with Claude, an artificial intelligence (AI) tool made by Anthropic. "
-        "The build works out every answer in the key again and stops if one does not match. That checks the math. It is not a clinical review."]),
+        "Andrew Lee, RN, CCN(C), is the author and is responsible for the content. The author has reviewed all of the clinical content in this book, including the questions and answers. "
+        "The build works out every answer in the key again and stops if one does not match. Artificial intelligence (AI) tools were used in the drafting and for the page code."]),
     ("Review", [
-        "No outside pharmacist or faculty member has reviewed this edition yet. When one does, their name, their role and the date will be listed here. "
+        "The clinical review is the author’s own. No outside pharmacist or faculty member has reviewed this edition yet. When one does, their name, their role and the date will be listed here. "
         'If you teach medication math or work in pharmacy and would like to review a chapter, please email <a href="mailto:andrew@opensourcenursing.ca">andrew@opensourcenursing.ca</a>.']),
     ("Acknowledgements", [
         "This book relies on work that others share openly: the safety work of the Institute for Safe Medication Practices Canada, Health Canada’s drug information, and Canadian clinical guidelines. "

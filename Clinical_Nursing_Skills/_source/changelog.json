@@ -2,6 +2,17 @@
  "about": "Change log of the book, newest first. Add an entry for every build that changes a chapter, then run python book_log.py stamp. See book_log.py.",
  "entries": [
   {
+   "date": "2026-12-22",
+   "rows": [
+    [
+     "Clinical Skills, whole book",
+     "About This Book; front matter",
+     "The author, Andrew Lee, RN, CCN(C), has reviewed all of the clinical content, including the questions, tables and pictures that earlier entries list as not yet checked by a clinician. “How this book was made and reviewed” now says so, and is shorter. No clinical content changed."
+    ]
+   ],
+   "build": "404e39a92198c879"
+  },
+  {
    "date": "2026-12-21",
    "rows": [
     [
