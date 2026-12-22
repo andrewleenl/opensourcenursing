@@ -90,7 +90,14 @@ figure_wrap.WIDE = set(json.load(open(os.path.join(HERE, 'wide_figures.json'), e
 figure_wrap.PAGE = 486
 LARGE = set(json.load(open(os.path.join(HERE, 'large_figures.json'), encoding='utf-8')))      # small labels: never narrower than half the text
 LARGE_WIDE = 244
+BIGGER = json.load(open(os.path.join(HERE, 'bigger_figures.json'), encoding='utf-8'))        # {file name: printed width in points}: the few that need a width of their own
 SVG_HIGH = 345                                          # points: the tallest that a drawing may print, unless its lettering needs more
+COLUMN_CSS = """
+/* a figure beside the heading, paragraphs, callout or list around it (Chapter.columns) */
+.col-row { display: flex; gap: 16pt; align-items: flex-start; margin: 4pt 0 13pt; clear: both; break-inside: avoid }
+.col-row figure { flex: none; margin: 4pt 0 0; text-align: left } .coltext { flex: none } .coltext > :first-child { margin-top: 0 } .coltext > :last-child { margin-bottom: 0 }
+.coltext .box { margin-left: 0; margin-right: 0 }
+"""
 SMALL_PRINT = 7.5                                       # points: the smallest lettering of a drawing in print
 
 
@@ -337,12 +344,76 @@ class Chapter(book.Chapter):
                 high = min(215, *(HALF / s for s in shapes)) if max(shapes) < 2.2 else 215
                 if any(map(large, two)):
                     high = max(HALF / s for s in shapes)
-                high = max(high, 150)                                      # the same height where that does not make one tiny
+                high = max(high, 150, min(300, 130 / min(shapes)))         # the same height where that does not make one tiny
                 for f, s in zip(two, shapes):
                     f.find('img')['style'] = 'width:%.0fpt;max-height:none' % min(HALF, high * s)
                     row.append(f.extract())
                     PAIRED.append(1)
             run = []
+
+    def columns(self, soup):
+        """A figure that would have only its caption beside it: the heading, paragraphs, callout or list around it, if they are about as tall."""
+        PAGE, GAP, lines, done = figure_wrap.PAGE, page_layout.GAP, figure_wrap.lines, 0
+        kind = lambda e: set(e.get('class') or [])
+
+        def fits(e):
+            return e is not None and id(e) not in figure_wrap.used and (e.name in ('h2', 'h3', 'p', 'ul', 'ol') and not kind(e) & {'blank', 'source', 'note', 'formula', 'tbl-title', 'tcap', 'lead'}
+                                      or e.name == 'aside' and 'box' in kind(e))
+
+        def tall(e, w):
+            if e.name == 'aside':
+                return page_layout.box_height(e, w) + 25
+            if e.name in ('h2', 'h3'):
+                return 36
+            if e.name == 'p':
+                return lines(e.get_text(' ', strip=True), w, 10) * 14.8 + 7
+            return sum(lines(li.get_text(' ', strip=True), w - 17, 10) * 14.8 + 3 for li in e.find_all('li')) + 7
+
+        for fig in [f for f in page_layout.elements(soup.children) if f.name == 'figure' and 'cap' in kind(f)]:
+            if CHANGES.get(figure_wrap.number(fig), {}).get('plain'):          # a column here would leave a gap at the foot of the page (tune_figures.py)
+                continue
+            before, after, e = [[]], [[]], fig.find_previous_sibling()
+            while fits(e) and len(before) < 5:
+                before.append([e] + before[-1])
+                if e.name in ('h2', 'h3'):
+                    break
+                e = e.find_previous_sibling()
+            e = fig.find_next_sibling()
+            while fits(e) and len(after) < 4:
+                after.append(after[-1] + [e])
+                e = e.find_next_sibling()
+            best = None
+            for x in before:
+                first = x[0] if x else fig
+                over = first.find_previous_sibling()
+                if over is not None and over.name in ('h2', 'h3'):                    # a heading never stays behind alone
+                    continue
+                for y in after:
+                    col = x + y
+                    if not col or col[-1].name in ('h2', 'h3') or col[-1].name == 'p' and col[-1].get_text(strip=True).endswith(':'):
+                        continue
+                    for wide in range(int(max(LARGE_WIDE if large(fig) else 0, 150)), 246, 5):
+                        high = wide / self.shape(fig) + page_layout.caption_height(fig, wide)
+                        text = sum(tall(e, PAGE - wide - GAP) for e in col)
+                        cost = abs(high - text) / max(high, text) + .015 * len(col)
+                        if max(high, text) <= 430 and cost < .26 and (best is None or cost < best[0]):
+                            best = (cost, wide, col)
+            if best is None:
+                continue
+            _, wide, col = best
+            row, text = soup.new_tag('div'), soup.new_tag('div')
+            row['class'], text['class'] = ['col-row'], ['coltext']
+            (col[0] if col[0] in before[-1] else fig).insert_before(row)
+            text['style'] = 'width:%dpt' % (PAGE - wide - GAP)
+            for e in col:
+                text.append(e.extract())
+            fig['class'] = [c for c in fig['class'] if c != 'cap']
+            fig['style'] = 'width:%dpt' % wide
+            fig.find('img')['style'] = 'width:%dpt;max-height:none' % wide
+            row.append(text)
+            row.append(fig.extract())
+            done += 1
+        return done
 
     def arrange(self, soup):
         """Figures that would leave a gap at the foot of a page: a little smaller, or past the next paragraphs or boxes."""
@@ -358,7 +429,8 @@ class Chapter(book.Chapter):
                 w, h = book.Image.open(path).size
                 m = re.search(r'width:([\d.]+)pt', img.get('style', ''))
                 wide = float(m.group(1)) if m else min(figure_wrap.PAGE, 270 * w / h)
-                small = wide * max(change.get('scale', 1), 1 if source_name(path) in LARGE else 0, .85 if source_name(path) in figure_wrap.WIDE else 0)
+                small = wide * max(change.get('scale', 1), 1 if source_name(path) in LARGE or source_name(path) in BIGGER else 0, .85 if source_name(path) in figure_wrap.WIDE else 0)
+                small = max(small, min(wide, 120 if block.name == 'div' else 150))      # never tiny
                 if path.endswith('.svg'):
                     small = max(small, min(wide, readable(path, w, h)))      # keep the lettering readable
                 img['style'] = 'width:%.0fpt;max-height:none' % small
@@ -383,7 +455,10 @@ class Chapter(book.Chapter):
                 first.replace_with(first[:at] + first[at].upper() + first[at + 1:])
         for fig in soup.find_all('figure'):
             img = fig.find('img')
-            if img is not None and (img['src'].endswith('.svg') or '/redrawn/' in img['src']):
+            if img is not None and source_name(img['src']) in BIGGER:
+                if 'wrap' not in (fig.get('class') or []):
+                    img['style'] = 'width:%.0fpt;max-height:none' % BIGGER[source_name(img['src'])]
+            elif img is not None and (img['src'].endswith('.svg') or '/redrawn/' in img['src']):
                 if 'wrap' not in (fig.get('class') or []):
                     w, h = book.Image.open(book.small_path(img['src'])).size
                     wide = min(figure_wrap.PAGE, max(SVG_HIGH * w / h, readable(book.small_path(img['src']), w, h) if img['src'].endswith('.svg') else 0))
@@ -394,6 +469,7 @@ class Chapter(book.Chapter):
         for kind, n in page_layout.figures(soup, self.shape, half, lambda fig: LARGE_WIDE if large(fig) else 0).items():
             book.WRAPS[kind] += n
         self.arrange(soup)
+        book.WRAPS['column'] = book.WRAPS.get('column', 0) + self.columns(soup)
         book.WRAPS['flow'] += page_layout.beside(soup, self.shape)
         for t in soup.find_all('table'):
             for col in t.find_all('colgroup'):
@@ -706,7 +782,7 @@ def document(only=()):
     head = ('<title>%s</title><meta name="author" content="%s"><meta name="description" content="%s">'
             '<meta name="keywords" content="clinical nursing skills, psychomotor skills, Canada, Ontario, RPN, RN, open textbook">' % (TITLE, AUTHOR, BLURB))
     return ('<!DOCTYPE html><html lang="en-CA"><head><meta charset="utf-8">%s<style>%s\n%s\n%s\n%s\n@page unit { background: #1e3a5f url(%s) no-repeat 0 558.8pt / 612pt 190pt }</style></head><body>%s</body></html>'
-            % (head, book.font_css(), mono_css(), book.CSS, page_layout.CSS + CSS, art.unit_band(), page_layout.band('\n'.join(parts))))
+            % (head, book.font_css(), mono_css(), book.CSS, page_layout.CSS + COLUMN_CSS + CSS, art.unit_band(), page_layout.band('\n'.join(parts))))
 
 
 CHAPTER_PDFS = os.path.join(os.path.dirname(OUT), 'chapters')

@@ -2,7 +2,7 @@
  {
   "slug": "syringe_parts",
   "commons_title": "Injection Syringe.png",
-  "file": "cns13_syringe_parts.png",
+  "file": "cns13_syringe_parts_trim.png",
   "width": 1024,
   "height": 768,
   "licence": "CC BY-SA 4.0",
@@ -26,7 +26,7 @@
  {
   "slug": "bevel",
   "commons_title": "Beveled tip of a hypodermic needle 20090714 001.JPG",
-  "file": "cns13_bevel.jpg",
+  "file": "cns13_bevel_trim.jpg",
   "width": 1600,
   "height": 1067,
   "licence": "CC BY-SA 3.0",
@@ -117,12 +117,12 @@
   "licence_url": "https://creativecommons.org/publicdomain/zero/1.0/",
   "author": "MallardTV",
   "alt": "Photograph of a small glass vial with a silver-grey cap, standing on a brown surface. The label reads Fiasp, insulin aspart injection, 100 units per mL, U-100, for subcutaneous or intravenous use, one 10 mL multiple-dose vial.",
-  "caption": "A 10 mL vial of insulin aspart, a rapid-acting insulin. Read the name, because many insulins look alike, and read the concentration every time, because strengths other than 100 units in each mL exist. This label is from the United States and writes “units”, as you must in Canada. The cap shows that nobody has opened the vial; take it off, and scrub the stopper under it. When you open a vial, write the client's name and the date on it, and throw it out after 28 days, or when the maker says, whichever comes first."
+  "caption": "A 10 mL vial of insulin aspart, a rapid-acting insulin. Read the name and the concentration every time: many insulins look alike, and strengths other than 100 units in each mL exist. This label is from the United States and writes “units”, as you must in Canada. The cap shows that nobody has opened the vial."
  },
  {
   "slug": "withdraw_dose",
   "commons_title": "Insulin Step 2 Withdraw Dose.png",
-  "file": "cns13_withdraw_dose.png",
+  "file": "cns13_withdraw_dose_crop.jpg",
   "width": 768,
   "height": 1024,
   "licence": "CC BY-SA 4.0",
@@ -164,8 +164,8 @@
   "licence": "CC BY-SA 3.0",
   "licence_url": "https://creativecommons.org/licenses/by-sa/3.0/",
   "author": "Grook Da Oger",
-  "alt": "Photograph of a French box of ceftriaxone, 1 g in 3.5 mL, beside a glass ampoule of diluent, a vial of powder with a green cap, and a wrapped syringe with a needle. A red band on the box and on the vial says, in French, do not inject by the intravenous route.",
-  "caption": "A vial of dry powder, with the ampoule of diluent that comes with it. Read the whole label before you mix. This French product is for intramuscular or subcutaneous use only, and its red band says not to give it intravenously. The same 1 g makes different concentrations, so the amount of diluent for the route matters (Table 13.5). After mixing, write on the vial the concentration you made, the date and time, the time to discard it, and your initials."
+  "alt": "Photograph of a French box of ceftriaxone, 1 g in 3.5 mL, beside a glass ampule of diluent, a vial of powder with a green cap, and a wrapped syringe with a needle. A red band on the box and on the vial says, in French, do not inject by the intravenous route.",
+  "caption": "A vial of dry powder, with the ampule of diluent that comes with it. This French product is for intramuscular or subcutaneous use only, and its red band says not to give it intravenously. The same 1 g makes different concentrations, so the amount of diluent for the route matters (Table 13.5)."
  },
  {
   "slug": "diluent",
@@ -210,7 +210,7 @@
  {
   "slug": "roll_bottle",
   "commons_title": "Insulin Step 1 Roll Bottle.png",
-  "file": "cns13_roll_bottle.png",
+  "file": "cns13_roll_bottle_crop.jpg",
   "width": 1024,
   "height": 768,
   "licence": "CC BY-SA 4.0",
@@ -258,7 +258,7 @@
  {
   "slug": "mix_pen",
   "commons_title": "Mixing Cloudy Insulin in Insulin Pen.png",
-  "file": "cns13_mix_pen.png",
+  "file": "cns13_mix_pen.jpg",
   "width": 1500,
   "height": 1500,
   "licence": "CC BY-SA 4.0",
@@ -306,7 +306,7 @@
  {
   "slug": "tst_drawing",
   "commons_title": "TB Skin Test.png",
-  "file": "cns13_tst_drawing.png",
+  "file": "cns13_tst_drawing.jpg",
   "width": 1500,
   "height": 1500,
   "licence": "CC BY-SA 4.0",
@@ -314,18 +314,6 @@
   "author": "BruceBlaus",
   "alt": "Drawing of a gloved hand giving a tuberculin skin test into the inner forearm, with the forearm and needle labelled.",
   "caption": "The tuberculin skin test site: the inner (volar) forearm, about 10 cm below the elbow."
- },
- {
-  "slug": "tst_followup",
-  "commons_title": "TB Skin Test Followup.png",
-  "file": "cns13_tst_followup.png",
-  "width": 1500,
-  "height": 1500,
-  "licence": "CC BY-SA 4.0",
-  "licence_url": "https://creativecommons.org/licenses/by-sa/4.0/",
-  "author": "BruceBlaus",
-  "alt": "Drawing of a forearm with a small mark at the test site and a note reading: get TB test checked in 2 to 3 days.",
-  "caption": "The client returns in 48 to 72 hours so a trained health care provider can read the test."
  },
  {
   "slug": "tst_reading",
@@ -342,9 +330,9 @@
  {
   "slug": "sc_iac",
   "commons_title": "Subcutaneous (Subcut) Injections.svg",
-  "file": "cns13_sc_iac.svg",
-  "width": 405,
-  "height": 347,
+  "file": "cns13_sc_iac_trim.svg",
+  "width": 362,
+  "height": 256,
   "licence": "Public domain",
   "licence_url": null,
   "author": "Immunization Action Coalition",
@@ -354,38 +342,19 @@
  {
   "slug": "sc_sites",
   "commons_title": "Injection Sites Subcutaneous.png",
-  "file": "cns13_sc_sites.png",
+  "file": "cns13_sc_sites_trim.jpg",
   "width": 768,
   "height": 1024,
   "licence": "CC BY-SA 4.0",
   "licence_url": "https://creativecommons.org/licenses/by-sa/4.0/",
   "author": "BruceBlaus",
   "alt": "Drawing of the front and back of a standing adult with blue patches on the backs of the upper arms, the abdomen, the fronts of the thighs and the upper buttocks.",
-  "caption": "Subcutaneous injection sites: abdomen, thighs, upper outer arms and upper buttocks."
- },
- {
-  "slug": "sc_posterior",
-  "commons_title": "Insulin Injection Sites (Posterior).png",
-  "file": "cns13_sc_posterior.png",
-  "width": 750,
-  "height": 1500,
-  "licence": "CC BY-SA 4.0",
-  "licence_url": "https://creativecommons.org/licenses/by-sa/4.0/",
-  "author": "BruceBlaus",
-  "alt": "Drawing of the back of a standing adult with blue patches on the backs of the upper arms, the flanks, the upper buttocks and the backs of the thighs.",
-  "caption": "Insulin injection sites seen from the back. Clients who inject themselves usually use the abdomen and thighs; the back of the arm is hard to reach safely without help.",
-  "crop": [
-   0,
-   0,
-   1,
-   0.88
-  ],
-  "change": "Cropped."
+  "caption": "Subcutaneous injection sites, front and back: abdomen, thighs, upper outer arms and upper buttocks. Clients who inject themselves usually use the abdomen and thighs, because the back of the arm is hard to reach safely without help."
  },
  {
   "slug": "sc_angles",
   "commons_title": "Injection Subcutaneous Correct Angles.png",
-  "file": "cns13_sc_angles.png",
+  "file": "cns13_sc_angles_crop.jpg",
   "width": 1024,
   "height": 768,
   "licence": "CC BY-SA 4.0",
@@ -397,7 +366,7 @@
  {
   "slug": "pinch",
   "commons_title": "Insulin Pinch & Inject.png",
-  "file": "cns13_pinch.png",
+  "file": "cns13_pinch_crop.jpg",
   "width": 1024,
   "height": 768,
   "licence": "CC BY-SA 4.0",
@@ -427,15 +396,15 @@
   "licence": "CC BY-SA 4.0",
   "licence_url": "https://creativecommons.org/licenses/by-sa/4.0/",
   "author": "Whispyhistory",
-  "alt": "Photograph of a single-dose prefilled syringe of dalteparin with an orange plunger and a needle guard, lying on a white surface.",
-  "caption": "A prefilled syringe of a low molecular weight heparin. In the 30 mg and 40 mg sizes of enoxaparin, do not expel the air bubble."
+  "alt": "Photograph of a single-dose prefilled syringe labelled Fragmin, lying on a grey surface. A grey cap covers the needle, an orange safety guard is folded back beside it, and the plunger is clear.",
+  "caption": "A prefilled syringe of dalteparin (Fragmin), a low molecular weight heparin. The orange guard covers the needle after use. For the air bubble in an enoxaparin syringe, see Table 13.11."
  },
  {
   "slug": "im_iac",
   "commons_title": "Intramuscular (IM) Injections.svg",
-  "file": "cns13_im_iac.svg",
-  "width": 424,
-  "height": 412,
+  "file": "cns13_im_iac_trim.svg",
+  "width": 373,
+  "height": 295,
   "licence": "Public domain",
   "licence_url": null,
   "author": "Immunization Action Coalition",
@@ -457,7 +426,7 @@
  {
   "slug": "vg_hand_drawing",
   "commons_title": "Injection Sites Intramuscular Hip.png",
-  "file": "cns13_vg_hand_drawing.png",
+  "file": "cns13_vg_hand_drawing_trim.jpg",
   "width": 1024,
   "height": 664,
   "licence": "CC BY-SA 4.0",
@@ -469,32 +438,13 @@
  {
   "slug": "vl_drawing",
   "commons_title": "Injection Sites Intramuscular Thigh Adult.png",
-  "file": "cns13_vl_drawing.png",
+  "file": "cns13_vl_drawing.jpg",
   "width": 940,
   "height": 656,
   "licence": "CC BY-SA 4.0",
   "licence_url": "https://creativecommons.org/licenses/by-sa/4.0/",
   "author": "BruceBlaus",
-  "alt": "Drawing of an adult's pelvis and thighs from the front with a box over the outer middle third of each thigh, labelled vastus lateralis.",
-  "caption": "The vastus lateralis site: the outer (lateral) middle third of the thigh."
- },
- {
-  "slug": "vl_grid",
-  "commons_title": "Intramuscular site of adrenaline.jpg",
-  "file": "cns13_vl_grid.jpg",
-  "width": 1205,
-  "height": 1600,
-  "licence": "CC0 1.0",
-  "licence_url": "https://creativecommons.org/publicdomain/zero/1.0/",
-  "author": "Mikael Häggström",
-  "alt": "Anatomical drawing of the thigh with a grid dividing it into thirds; the outer middle third over the vastus lateralis is highlighted.",
-  "caption": "Dividing the thigh into thirds, from the greater trochanter to the knee, locates the middle third of the vastus lateralis. This is also the site for epinephrine in anaphylaxis.",
-  "crop": [
-   0,
-   0.178,
-   1,
-   1
-  ],
-  "change": "Cropped."
+  "alt": "Drawing of an adult's pelvis and thighs from the front with a box over the front and outer side of each thigh, from below the hip to above the knee. Lines divide each box into thirds. The outer part of the middle third is labelled vastus lateralis, and on one thigh it is blue.",
+  "caption": "The vastus lateralis site: the outer (lateral) middle third of the thigh. The box is split into thirds, and the blue part shows where to inject. This is also the site for epinephrine in anaphylaxis."
  }
 ]

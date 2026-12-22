@@ -2,7 +2,7 @@
  {
   "slug": "pan_types",
   "commons_title": "Different Types of Bedpans.png",
-  "file": "cns09_pan_types.png",
+  "file": "cns09_pan_types.jpg",
   "width": 1024,
   "height": 768,
   "licence": "CC BY-SA 4.0",
@@ -26,12 +26,19 @@
  {
   "slug": "fibre_pan",
   "commons_title": "Bettpfanneklein.jpg",
-  "file": "cns09_fibre_pan.jpg",
-  "width": 945,
-  "height": 635,
+  "file": "cns09_fibre_pan_trim.jpg",
+  "width": 614,
+  "height": 540,
   "licence": "CC BY-SA 3.0",
   "licence_url": "https://creativecommons.org/licenses/by-sa/3.0",
   "author": "Bosk Corp",
+  "change": "Cropped.",
+  "crop": [
+   0.23,
+   0.115,
+   0.88,
+   0.965
+  ],
   "alt": "Photograph of a single-use bedpan made of moulded white paper fibre.",
   "caption": "A disposable fibre pan. It is used once and then goes into a macerator, so there is nothing to clean and share."
  },
@@ -50,14 +57,40 @@
  {
   "slug": "sphincter",
   "commons_title": "Urinary Sphincter.png",
-  "file": "cns09_sphincter.png",
+  "file": "cns09_sphincter_cut.jpg",
   "width": 1500,
-  "height": 1500,
+  "height": 1300,
   "licence": "CC BY-SA 4.0",
   "licence_url": "https://creativecommons.org/licenses/by-sa/4.0",
   "author": "BruceBlaus",
+  "change": "Cropped.",
+  "crop": [
+   0,
+   0,
+   1,
+   0.867
+  ],
   "alt": "Labelled drawing of a bladder in cross-section, with urine inside, the bladder muscle around it, and the sphincter muscles around the top of the urethra. A small figure shows where the bladder sits in the body.",
   "caption": "To stay dry, the bladder muscle must relax while the sphincters stay closed. Voiding is the reverse. Illness, drugs or nerve damage can upset either part."
+ },
+ {
+  "slug": "scan_screen",
+  "commons_title": null,
+  "file": "cns09_scan_screen_photo.jpg",
+  "width": 1456,
+  "height": 654,
+  "licence": "CC BY 4.0",
+  "author": "Henry C. Wright and others (2025)",
+  "source": {
+   "kind": "Images",
+   "title": "Handheld ultrasound probe and its bladder scanning function (Figure 1)",
+   "author": "Henry C. Wright and others (2025)",
+   "place": "Frontiers in Urology, 4, 1362734",
+   "url": "https://doi.org/10.3389/fruro.2024.1362734",
+   "licence": "CC BY 4.0",
+   "licence_url": "https://creativecommons.org/licenses/by/4.0/"
+  },
+  "change": "Two of three parts, cropped, numbered and placed side by side."
  },
  {
   "slug": "retention_ct",
@@ -98,24 +131,38 @@
  {
   "slug": "self_female",
   "commons_title": "Female Self-Catheterization.png",
-  "file": "cns09_self_female.png",
-  "width": 1024,
-  "height": 768,
+  "file": "cns09_self_female_cut.jpg",
+  "width": 819,
+  "height": 661,
   "licence": "CC BY-SA 4.0",
   "licence_url": "https://creativecommons.org/licenses/by-sa/4.0",
   "author": "BruceBlaus",
+  "change": "Cropped.",
+  "crop": [
+   0.09,
+   0.04,
+   0.89,
+   0.9011
+  ],
   "alt": "Drawing of a seated person holding the labia apart with one hand and guiding a thin catheter into the urethra with the other.",
   "caption": "Clean self-catheterization. Clients wash their hands and need no gloves. A nurse uses sterile gloves and equipment."
  },
  {
   "slug": "self_male",
   "commons_title": "Male Self-Catheterization.png",
-  "file": "cns09_self_male.png",
-  "width": 1024,
-  "height": 768,
+  "file": "cns09_self_male_cut.jpg",
+  "width": 819,
+  "height": 661,
   "licence": "CC BY-SA 4.0",
   "licence_url": "https://creativecommons.org/licenses/by-sa/4.0",
   "author": "BruceBlaus",
+  "change": "Cropped.",
+  "crop": [
+   0.09,
+   0.04,
+   0.89,
+   0.9002
+  ],
   "alt": "Drawing of a seated person holding the penis upright with one hand and guiding a thin catheter into the urethra with the other.",
   "caption": "Holding the penis up straightens the first bend in the urethra."
  },
@@ -146,7 +193,7 @@
  {
   "slug": "female_side",
   "commons_title": "Pelvic Muscles (Female Side) (cropped).png",
-  "file": "cns09_female_side.png",
+  "file": "cns09_female_side.jpg",
   "width": 1500,
   "height": 1355,
   "licence": "CC BY-SA 4.0",
@@ -158,12 +205,19 @@
  {
   "slug": "female_front",
   "commons_title": "Female Perineum.png",
-  "file": "cns09_female_front.png",
+  "file": "cns09_female_front_cut.jpg",
   "width": 1024,
-  "height": 768,
+  "height": 690,
   "licence": "CC BY-SA 4.0",
   "licence_url": "https://creativecommons.org/licenses/by-sa/4.0",
   "author": "BruceBlaus",
+  "change": "Cropped.",
+  "crop": [
+   0,
+   0,
+   1,
+   0.898
+  ],
   "alt": "Drawing of the vulva with labels: clitoris, urethral opening, labia, vaginal opening and anus.",
   "caption": "The urethral opening is between the clitoris and the vaginal opening. It can be hard to see, because a fold of tissue may cover it."
  },
@@ -200,31 +254,26 @@
  {
   "slug": "male_side",
   "commons_title": "Pelvic Muscles (Male Side).png",
-  "file": "cns09_male_side.png",
+  "file": "cns09_male_side_cut.jpg",
   "width": 1500,
-  "height": 1500,
+  "height": 1370,
   "licence": "CC BY-SA 4.0",
   "licence_url": "https://creativecommons.org/licenses/by-sa/4.0",
   "author": "BruceBlaus",
+  "change": "Cropped.",
+  "crop": [
+   0,
+   0,
+   1,
+   0.913
+  ],
   "alt": "Side view drawing of the male pelvis with labels: bladder, pubic bone, prostate, urethra, rectum, anus and pelvic floor muscle. The urethra makes an S shape from the bladder, through the prostate, to the tip of the penis.",
   "caption": "The male urethra is long, has two bends, and passes through the prostate. Lifting the penis straightens the bend nearest the tip."
  },
  {
-  "slug": "male_system",
-  "commons_title": "Urinary System (Male) (cropped).png",
-  "file": "cns09_male_system.png",
-  "width": 1500,
-  "height": 1403,
-  "licence": "CC BY-SA 4.0",
-  "licence_url": "https://creativecommons.org/licenses/by-sa/4.0",
-  "author": "BruceBlaus",
-  "alt": "Front view drawing of the male urinary system with labels: kidney, ureter, bladder, prostate and urethra.",
-  "caption": "The prostate surrounds the urethra just below the bladder. When it is enlarged, it is the most likely place to meet resistance."
- },
- {
   "slug": "foley_place",
   "commons_title": "Foley Catheter.png",
-  "file": "cns09_foley_place.png",
+  "file": "cns09_foley_place.jpg",
   "width": 1500,
   "height": 1500,
   "licence": "CC BY-SA 4.0",
@@ -232,18 +281,6 @@
   "author": "BruceBlaus",
   "alt": "Drawing of a catheter in the bladder. An enlarged view shows the inflated balloon resting at the bottom of the bladder, where the urethra begins.",
   "caption": "The balloon holds the catheter in place. Any pull on the catheter is a pull on the neck of the bladder."
- },
- {
-  "slug": "closed_drain",
-  "commons_title": "Closed Urinary Drainage.png",
-  "file": "cns09_closed_drain.png",
-  "width": 1500,
-  "height": 1500,
-  "licence": "CC BY-SA 4.0",
-  "licence_url": "https://creativecommons.org/licenses/by-sa/4.0",
-  "author": "BruceBlaus",
-  "alt": "Drawing of a client lying in bed with catheter tubing running over the leg to a drainage bag. Labels read: do not lie on tubing, and hang bag on frame of bed.",
-  "caption": "Gravity does the work. The bag stays lower than the bladder in bed, in a chair, and on a stretcher."
  },
  {
   "slug": "closed_system",
@@ -267,31 +304,45 @@
  {
   "slug": "empty_bag",
   "commons_title": "Empty the Urinary Drainage Bag.png",
-  "file": "cns09_empty_bag.png",
-  "width": 1500,
-  "height": 1500,
+  "file": "cns09_empty_bag_cut.jpg",
+  "width": 930,
+  "height": 1352,
   "licence": "CC BY-SA 4.0",
   "licence_url": "https://creativecommons.org/licenses/by-sa/4.0",
   "author": "BruceBlaus",
+  "change": "Cropped.",
+  "crop": [
+   0.21,
+   0.0,
+   0.83,
+   0.901
+  ],
   "alt": "Drawing of two gloved hands holding a drainage bag over a measuring container while urine runs from the open spout. The spout does not touch the container.",
   "caption": "Gloves on, a container for this client only, and no contact between the spout and the container."
  },
  {
   "slug": "leg_bag",
   "commons_title": "Foley Catheter Drainage.png",
-  "file": "cns09_leg_bag.png",
+  "file": "cns09_leg_bag_cut.jpg",
   "width": 750,
-  "height": 1500,
+  "height": 1136,
   "licence": "CC BY-SA 4.0",
   "licence_url": "https://creativecommons.org/licenses/by-sa/4.0",
   "author": "BruceBlaus",
-  "alt": "Drawing of a leg bag held on the thigh with two straps. Labels read: keep the tubing tension free, and strap the drainage bag to the thigh.",
+  "change": "Cropped.",
+  "crop": [
+   0,
+   0,
+   1,
+   0.757
+  ],
+  "alt": "Drawing of a leg bag held on the thigh with two straps. A label reads: keep the tubing tension free.",
   "caption": "A leg bag lets a client walk and dress with less notice from others. Leave enough slack for the hip to move, and keep the straps loose enough for blood to flow."
  },
  {
   "slug": "supra_female",
   "commons_title": "Female Suprapubic Catheter.png",
-  "file": "cns09_supra_female.png",
+  "file": "cns09_supra_female.jpg",
   "width": 1500,
   "height": 750,
   "licence": "CC BY-SA 4.0",
@@ -303,7 +354,7 @@
  {
   "slug": "supra_clean",
   "commons_title": "Cleaning a Suprapubic Catheter.png",
-  "file": "cns09_supra_clean.png",
+  "file": "cns09_supra_clean.jpg",
   "width": 1500,
   "height": 1500,
   "licence": "CC BY-SA 4.0",
@@ -313,30 +364,30 @@
   "caption": "Hold the catheter still, and clean from the opening outward."
  },
  {
-  "slug": "deflate",
+  "slug": "wick",
   "commons_title": null,
-  "file": "cns09_deflate_photo.jpg",
-  "width": 1600,
-  "height": 1000,
+  "file": "cns09_wick_photo.jpg",
+  "width": 1416,
+  "height": 540,
   "licence": "CC BY 4.0",
-  "author": "British Columbia Institute of Technology (BCIT)",
+  "author": "Jorge Calle Medina and others (2025)",
   "source": {
-   "kind": "Photo",
-   "title": "Insert syringe in balloon port and drain fluid from balloon",
-   "author": "British Columbia Institute of Technology (BCIT)",
-   "place": "Clinical Procedures for Safer Patient Care",
-   "url": "https://opentextbc.ca/clinicalskills/chapter/10-3-urinary-catheters/",
+   "kind": "Images",
+   "title": "External catheter and urine collection system (Figure 1)",
+   "author": "Jorge Calle Medina and others (2025)",
+   "place": "Journal of Clinical Medicine, 14(24), 8699",
+   "url": "https://doi.org/10.3390/jcm14248699",
    "licence": "CC BY 4.0",
    "licence_url": "https://creativecommons.org/licenses/by/4.0/"
   },
-  "change": "Cropped."
+  "change": "Numbered and placed side by side."
  },
  {
-  "slug": "sheath_photo",
-  "commons_title": "Condom Catheter.png",
-  "file": "cns09_sheath_photo.png",
+  "slug": "sheath_leg",
+  "commons_title": "Condom Cather Drainage.png",
+  "file": "cns09_sheath_leg_cut.jpg",
   "width": 768,
-  "height": 809,
+  "height": 798,
   "licence": "CC BY-SA 4.0",
   "licence_url": "https://creativecommons.org/licenses/by-sa/4.0",
   "author": "BruceBlaus",
@@ -345,20 +396,8 @@
    0,
    0,
    1,
-   0.79
+   0.779
   ],
-  "alt": "Drawing of an external sheath catheter. It is a soft sleeve, open at the top, that narrows to a drainage tip.",
-  "caption": "An external sheath catheter. The narrow tip connects to a drainage bag."
- },
- {
-  "slug": "sheath_leg",
-  "commons_title": "Condom Cather Drainage.png",
-  "file": "cns09_sheath_leg.png",
-  "width": 768,
-  "height": 1024,
-  "licence": "CC BY-SA 4.0",
-  "licence_url": "https://creativecommons.org/licenses/by-sa/4.0",
-  "author": "BruceBlaus",
   "alt": "Drawing of an external sheath catheter connected by tubing to a leg bag that is strapped to the thigh.",
   "caption": "The sheath drains to a leg bag by day, or to a larger bag at night."
  },
@@ -389,24 +428,38 @@
  {
   "slug": "pelvic_floor",
   "commons_title": "Pelvic Muscles (Female Inferior).png",
-  "file": "cns09_pelvic_floor.png",
+  "file": "cns09_pelvic_floor_cut.jpg",
   "width": 1500,
-  "height": 1500,
+  "height": 1348,
   "licence": "CC BY-SA 4.0",
   "licence_url": "https://creativecommons.org/licenses/by-sa/4.0",
   "author": "BruceBlaus",
+  "change": "Cropped.",
+  "crop": [
+   0,
+   0,
+   1,
+   0.899
+  ],
   "alt": "Labelled drawing of the female pelvis seen from below. Layers of red muscle fill the space between the pelvic bones like a sling, around the urethra and two other openings. Labels read: urethra, pubococcygeus muscle, puborectalis muscle and iliococcygeus muscle.",
   "caption": "The pelvic floor seen from below. The muscles form a sling around the urethra, vagina and anus. These are the muscles that the client squeezes and lifts in pelvic floor muscle exercises."
  },
  {
   "slug": "bph",
   "commons_title": "Benign Prostatic Hyperplasia (BPH).png",
-  "file": "cns09_bph.png",
+  "file": "cns09_bph_cut.jpg",
   "width": 1200,
-  "height": 1200,
+  "height": 1070,
   "licence": "CC BY-SA 4.0",
   "licence_url": "https://creativecommons.org/licenses/by-sa/4.0",
   "author": "BruceBlaus",
+  "change": "Cropped.",
+  "crop": [
+   0,
+   0,
+   1,
+   0.892
+  ],
   "alt": "Labelled drawing in two parts. Above, a normal prostate below the bladder, with the urethra running through its middle. Below, an enlarged prostate that squeezes the urethra, labelled narrowed urethra.",
   "caption": "An enlarged prostate narrows the urethra where it passes through. This is why a catheter may pause or meet resistance at this point, and why you never force it."
  },
@@ -431,33 +484,22 @@
   "change": "Turned upright and resized."
  },
  {
-  "slug": "remove_steps",
+  "slug": "removal",
   "commons_title": null,
-  "file": "cns09_remove_steps_photo.jpg",
-  "width": 1600,
-  "height": 594,
-  "licence": "CC BY 4.0; CC BY 4.0",
-  "author": "British Columbia Institute of Technology (BCIT); British Columbia Institute of Technology (BCIT)",
-  "source": [
-   {
-    "kind": "Photos",
-    "title": "Remove catheter securement device",
-    "author": "British Columbia Institute of Technology (BCIT)",
-    "place": "Clinical Procedures for Safer Patient Care",
-    "url": "https://opentextbc.ca/clinicalskills/chapter/10-3-urinary-catheters/",
-    "licence": "CC BY 4.0",
-    "licence_url": "https://creativecommons.org/licenses/by/4.0/"
-   },
-   {
-    "kind": "Photos",
-    "title": "Pull catheter out slowly and smoothly",
-    "author": "British Columbia Institute of Technology (BCIT)",
-    "place": "Clinical Procedures for Safer Patient Care",
-    "url": "https://opentextbc.ca/clinicalskills/chapter/10-3-urinary-catheters/",
-    "licence": "CC BY 4.0",
-    "licence_url": "https://creativecommons.org/licenses/by/4.0/"
-   }
-  ],
+  "file": "cns09_removal_photo.jpg",
+  "width": 2012,
+  "height": 520,
+  "licence": "CC BY 4.0",
+  "author": "British Columbia Institute of Technology (BCIT)",
+  "source": {
+   "kind": "Photos",
+   "title": "Remove catheter securement device; Insert syringe in balloon port and drain fluid from balloon; Pull catheter out slowly and smoothly",
+   "author": "British Columbia Institute of Technology (BCIT)",
+   "place": "Clinical Procedures for Safer Patient Care",
+   "url": "https://opentextbc.ca/clinicalskills/chapter/10-3-urinary-catheters/",
+   "licence": "CC BY 4.0",
+   "licence_url": "https://creativecommons.org/licenses/by/4.0/"
+  },
   "change": "Cropped, numbered and placed side by side."
  },
  {

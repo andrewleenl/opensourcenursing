@@ -9,7 +9,8 @@ ANA = skill_open('''<p><strong>Anaphylaxis</strong> is a sudden, severe allergic
 <li>Intravenous (IV) epinephrine for anaphylaxis is for critical care teams. It is not a ward procedure.</li>
 <li>A student or colleague with their own auto-injector can use it, or you can help them. Do not use one client's device for another unless there is nothing else and life is at risk.</li>
 </ul>''',
-["Epinephrine 1 mg/mL ampule or vial, 1 mL syringe, filter needle for an ampule, and needles for an IM injection (Section 13.8)", "Or an epinephrine auto-injector: 0.3 mg, and 0.15 mg for small children", "The dose chart, in the kit", "Oxygen with a face mask, oral airway, bag-valve-mask", "Vital signs equipment, and a clock", "IV supplies and 0.9% sodium chloride, where staff can use them", "Phone or code button"]) + '''
+["Epinephrine 1 mg/mL ampule (<a href=\"#fig-ampoule\">{{ref:ampoule}}</a>) or vial, 1 mL syringe, filter needle for an ampule, and needles for an IM injection (Section 13.8)", "Or an epinephrine auto-injector: 0.3 mg, and 0.15 mg for small children", "The dose chart, in the kit", "Oxygen with a face mask, oral airway, bag-valve-mask", "Vital signs equipment, and a clock", "IV supplies and 0.9% sodium chloride, where staff can use them", "Phone or code button"]) + '''
+{{fig:ampoule}}
 <h2 id="{ID}-recognize">Is it anaphylaxis?</h2>
 <p>Think of anaphylaxis when signs start suddenly, get worse over minutes, and involve <strong>two or more body systems</strong> (Public Health Agency of Canada [PHAC], 2026a). If the client has just met something that they are known to be allergic to, do not wait for a second system when the airway tightens or the blood pressure falls.</p>
 <ul>
@@ -37,7 +38,7 @@ ANA = skill_open('''<p><strong>Anaphylaxis</strong> is a sudden, severe allergic
  (True, "<strong>Never let them stand or sit up suddenly</strong>, not even to go to a stretcher, and not even if they feel better. Wait until the team says that they are stable.", "The heart can empty, and death can follow within seconds.", "PHAC (2026a); Abrams et al. (2024)"),
  (True, "<strong>Give epinephrine 1 mg/mL, 0.01 mg for each kilogram, up to 0.5 mg, IM into the middle of the outer thigh.</strong> Go through clothing if you must. An adult over 45 kg gets 0.5 mg (0.5 mL).", "The thigh muscle takes it up faster than the arm does. It is never too early in anaphylaxis.", "PHAC (2026a)"),
  (True, "<strong>With an ampule or vial (<a href=\"#fig-ampoule\">{{ref:ampoule}}</a>), read the label aloud with a second person</strong>: \"1 milligram in 1 millilitre, 0.5 millilitres, IM.\"", "The box on the crash cart (0.1 mg/mL) is for IV use in cardiac arrest. In a Canadian review, epinephrine given into a vein by mistake was the most common cause of harm.", "ISMP Canada (2017)"),
- (False, "<strong>Or use the auto-injector:</strong> fist around it, blue cap off (<a href=\"#fig-trainer\">{{ref:trainer}}</a>), orange tip against the outer thigh at a right angle (<a href=\"#fig-pen\">{{ref:pen}}</a>). Push hard until it pops, and <strong>hold for 3 seconds</strong>. Keep your thumb off both ends.", "It works through clothes and in shaking hands. A thumb over the wrong end gets the dose.", "Viatris Specialty (2026)"),
+ (False, "<strong>Or use the auto-injector:</strong> fist around it, blue cap off (<a href=\"#fig-injector\">{{ref:injector}}</a>, 1), orange tip against the outer thigh at a right angle (<a href=\"#fig-injector\">{{ref:injector}}</a>, 2). Push hard until it pops, and <strong>hold for 3 seconds</strong>. Keep your thumb off both ends.", "It works through clothes and in shaking hands. A thumb over the wrong end gets the dose.", "Viatris Specialty (2026)"),
  (False, "Say the time aloud and write it down.", "The next dose is counted from it.", "PHAC (2026a)"),
  (False, "Check the airway, breathing, pulse, blood pressure and SpO₂ now, and every few minutes. Give oxygen by mask if they are blue, short of breath, or need a second dose. If they stop breathing normally, start CPR.", "Signs can change from one minute to the next.", "PHAC (2026a); Section 19.2"),
  (True, "<strong>Not better after 5 minutes? Give a second dose.</strong>", "Most people improve after 1 or 2 doses.", "PHAC (2026a); RCUK (2025c); Abrams et al. (2024)"),
@@ -49,9 +50,7 @@ ANA = skill_open('''<p><strong>Anaphylaxis</strong> is a sudden, severe allergic
  (False, "Record the allergy in the chart and on the wristband. Document, and report the reaction.", "The next dose of the same drug could be fatal.", "CNO ({y:documentation}); agency policy"),
 ]) + '''
 {{tab:position}}
-{{fig:trainer}}
-{{fig:pen}}
-{{fig:ampoule}}
+{{fig:injector}}
 {{tab:epitime}}
 ''' + table("Table 19.20 Epinephrine for anaphylaxis by weight, IM in the thigh", ["Weight", "Measured dose of 1 mg/mL", "Auto-injector, only if you cannot measure"], [
  ("Under 5 kg", "0.01 mg/kg (0.01 mL/kg)", "Not recommended"),

@@ -8,12 +8,11 @@ SOGC = "Robinson et al. (2022)"
 PH6 = "PHAC (2019)"
 
 FUNDUS = skill_open('''<p>After the placenta comes out, the place where it was attached is an open wound with large blood vessels. The uterus stops the bleeding by squeezing itself small and hard, which pinches those vessels shut. If it stays soft, the client can lose a large amount of blood in minutes.</p>
-<p>The <strong>fundus</strong> is the top of the uterus. <strong>Lochia</strong> (LOH-kee-uh) is the normal bleeding and discharge after birth. Together they tell you if the uterus is doing its job. One Canadian schedule is every 15 minutes for the first hour, then at 2 hours. After a vaginal birth, it is then once a shift. After a Caesarean, it is every 4 hours for the first 24 hours, then once a shift (Manitoba Health, 2019b). Your unit's policy comes first.</p>''',
+<p>The <strong>fundus</strong> is the top of the uterus. <strong>Lochia</strong> (LOH-kee-uh) is the normal bleeding and discharge after birth. Together they tell you if the uterus is doing its job. One Canadian schedule is every 15 minutes for the first hour, then at 2 hours. After a vaginal birth, it is then once a shift. After a Caesarean, it is every 4 hours for the first 24 hours, then once a shift (Manitoba Health, 2019b). Your unit's policy comes first.</p>{{fig:fundus}}''',
  "postpartum assessment", '''<p>Feeling the uterus through the abdomen and looking at a pad are not controlled acts. RNs and RPNs both do this. The first hours after birth, heavy bleeding, or a client whose condition is changing need an RN, and the RPN consults (CNO, {y:scope}).</p>
 <p><strong>An internal check, oxytocin and other drugs, an IV, and a catheter all need an order or a directive.</strong> Rubbing a soft uterus, and calling for help, do not.</p>''',
  ["Gloves", "Clean pads and an absorbent under-pad", "Scale for weighing pads, with the dry weights", "Blood pressure cuff, thermometer, oximeter, watch", "Good light, and a drape", "Squeeze bottle with warm water", "Pain medicine if ordered and wanted", "The records: type of birth, blood lost so far, blood type, stitches, risk factors"]) + '''
 <h2 id="{ID}-evidence">What you are looking for</h2>
-{{fig:fundus}}
 <p>Feel for four things: <strong>firm or soft</strong>, <strong>height</strong>, <strong>middle or to one side</strong>, and <strong>tender or not</strong>. The whole postpartum check is often taught as BUBBLE: <strong>B</strong>reasts, <strong>U</strong>terus, <strong>B</strong>ladder, <strong>B</strong>owels, <strong>L</strong>ochia, and <strong>E</strong>pisiotomy or other stitches. Add legs, mood, pain and the bond with the baby.</p>
 {{fig:twohand}}
 ''' + box("judge", "Do not rub a firm uterus", '''<p>For many years, nurses rubbed every uterus, every time. Research did not show that routine rubbing prevents bleeding when oxytocin has been given (Hofmeyr et al., 2013), and Ontario midwives do not recommend it as a routine (Association of Ontario Midwives, 2024). It hurts, and it can tire the muscle. <strong>Feel every time. Rub only when it is soft.</strong></p>''') + '''
@@ -54,6 +53,7 @@ FUNDUS = skill_open('''<p>After the placenta comes out, the place where it was a
 ], "Sources: Butalia et al. (2018); Manitoba Health (2019b); Provincial Council for Maternal and Child Health [PCMCH] (2026).") + '''
 <h3>If the client's blood is Rh-negative</h3>
 <p>An RhD-negative client with an RhD-positive baby needs <strong>Rh immune globulin within 72 hours</strong> of the birth. It stops the body from making antibodies that could harm a later baby. If 72 hours have passed, it should still be given as soon as anyone notices, up to 28 days after the birth (Clarke &amp; Hannon, 2018). It is a blood product, so it needs an order, consent and the checks in Section 14.12.</p>
+{{fig:peribottle}}
 ''' + box("teach", "Going home: warning signs for a whole year", '''<p>Say these out loud, and give them in writing, in the client's language (PCMCH, 2026).</p>
 <p><strong>Call 911</strong> for chest pain, trouble breathing, a seizure, fainting, or thoughts of harming yourself or the baby. You can also call or text <strong>9-8-8</strong>, the suicide crisis helpline.</p>
 <p><strong>Get care the same day, and say “I had a baby”,</strong> for:</p>
@@ -64,7 +64,6 @@ FUNDUS = skill_open('''<p>After the placenta comes out, the place where it was a
 <li><strong>Ask about safety at home</strong> when the client is alone, never in front of a partner or family member.</li>
 <li><strong>Loss:</strong> a client whose baby died still needs every check in this section, and has milk and lochia too. Know before you walk in. See Section 20.8.</li>
 <li><strong>Surrogacy, adoption, trans and non-binary parents:</strong> ask who will care for the baby and which words to use. The body still needs the same care.</li></ul>''') + '''
-{{fig:peribottle}}
 <h2 id="{ID}-report">What to report</h2>
 <ul><li><strong>Right away:</strong> a soft uterus that does not become or stay firm, a pad filled within 1 hour, 500 mL or more of measured loss, a pulse over 100 with more bleeding, any sign in Table 20.11, or severe perineal pain or pressure.</li>
 <li><strong>The same shift:</strong> a uterus that is higher than yesterday, clots bigger than a loonie, no urine 6 hours after birth, foul lochia, or pain not eased by medicine.</li></ul>
@@ -83,10 +82,8 @@ FEEDING = skill_open('''<p>Human milk protects babies from infection, and it is 
 <h2 id="{ID}-evidence">How it works</h2>
 <p>The first milk, <strong>colostrum</strong>, is thick, yellow and small in amount. A newborn's stomach is also small, so it is enough. Around day 3 or 4 the breasts feel full, and the amount goes up. After that, supply follows demand: milk that is taken out tells the body to make more. This is why <strong>8 or more feeds in 24 hours</strong>, day and night, matter in the first weeks (PHAC, 2019).</p>
 <p>Feed on <strong>cues</strong>, not the clock: stirring, hands to the mouth, turning the head and opening the mouth. Crying is a late cue. Calm the baby first, skin to skin, and then offer the breast.</p>
-{{fig:crosscradle}}
-{{fig:football}}
-{{fig:sidelying}}
-<p>There is no best position. The best one is where the parent is not in pain, the baby is held close, and the baby's nose and mouth are clear. Many parents also like to lean back, with the baby on the chest, so that the baby's own reflexes help. The cross-cradle position (<a href="#fig-crosscradle">{{ref:crosscradle}}</a>) gives good control while both are learning. The football position (<a href="#fig-football">{{ref:football}}</a>) keeps the baby off the incision after a Caesarean. The side-lying position (<a href="#fig-sidelying">{{ref:sidelying}}</a>) helps a parent who is sore or tired.</p>
+{{fig:positions}}
+<p>There is no best position. The best one is where the parent is not in pain, the baby is held close, and the baby's nose and mouth are clear. Many parents also like to lean back, with the baby on the chest, so that the baby's own reflexes help. <a href="#fig-positions">{{ref:positions}}</a> shows five positions. The cross-cradle position gives good control while both are learning. The football position keeps the baby off the incision after a Caesarean. The side-lying position helps a parent who is sore or tired.</p>
 {{fig:latch}}
 <h2 id="{ID}-steps">Steps</h2>
 ''' + steps("Table 20.12 Steps for helping with a latch (★ critical step)", [

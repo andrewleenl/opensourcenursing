@@ -14,10 +14,9 @@ SNP = "Standard nursing practice"
 AP = "Agency policy"
 
 RIGHTS = skill_open(
- '<p>Every medication, by every route, goes through the same checks. This section gives you the routine. Sections 12.2 to 12.10, and Chapters 13 and 14, build on it.</p>',
+ '<p>Every medication, by every route, goes through the same checks. This section gives you the routine. Sections 12.2 to 12.10, and Chapters 13 and 14, build on it.</p>{{fig:cart}}',
  "Giving a medication", '''<p>RNs and RPNs need an order when the route is a controlled act, when the medication needs a prescription, or when the law for the setting requires an order, as it does in a hospital (CNO, {y:medication}). Give a medication only if you know what it is for, the usual dose, the effects to watch for, and when to hold it. If you do not know, look it up or ask first. Students give medications only under the supervision that their school and agency require.</p>''',
  ["Medication administration record (MAR), or the electronic version (eMAR), and a barcode scanner if used", "A reliable drug reference", "The medication, in its labelled package", "Anything needed for assessment: a blood pressure cuff, glucose meter or recent lab results", "Water, medicine cup and labels", "Medication cart or a secure container (<a href=\"#fig-cart\">{{ref:cart}}</a>)"]) + '''
-{{fig:cart}}
 {{fig:barcode_scan}}
 <h2 id="{ID}-rights">The 10 rights</h2>
 <p>The rights are a memory aid. They do not replace judgment, and they do not fix a bad system. The number differs between schools, and CNO does not give a list. The first five are about the dose in your hand. The other five are about the client, the record and the result.</p>
@@ -135,7 +134,7 @@ HIGHALERT = skill_open(
  (True, "If the count is wrong, <strong>report it right away</strong>, as policy says. Do not go home, and do not “fix” the sheet.", "A missing opioid can harm someone today. It is easiest to find when everyone is still there.", DIV),
  (True, "Before you take out a dose, do the first check, and assess pain and sedation. Check when the last dose was given, by every route (Section 7.5).", "A long-acting tablet, a patch and a PRN dose can add up. In one hospital, 94% of clients with serious opioid sedation had a drop in alertness on record first.", "Vila et al. (2005); Teva Canada (2022)"),
  (False, "Count what is there, take out only what you need, and sign at once: client, dose, time, and the number left.", "A dose that is not on the sheet looks like a missing dose, or is given again.", DIV + "; " + CNOD),
- (False, "If you need only part of a tablet, ampoule or syringe, the rest is <strong>waste</strong>. Find a witness <strong>before</strong> you discard it.", "A witness who comes afterward has seen nothing.", DIV + "; " + PEI),
+ (False, "If you need only part of a tablet, ampule or syringe, the rest is <strong>waste</strong>. Find a witness <strong>before</strong> you discard it.", "A witness who comes afterward has seen nothing.", DIV + "; " + PEI),
  (True, "The witness sees the medication, sees the amount, and <strong>watches you discard it</strong>. Then you both sign.", "The signature says “I saw it.” Never sign for waste that you did not see.", DIV + "; " + PEI),
  (False, "Discard it where no one can get it back, as policy says. Do not use a regular garbage bag or a sink unless your policy tells you to.", "Waste has been taken from garbage and misused.", "ISMP Canada (2016a); " + DIV),
  (False, "Keep the dose in your hand or in your sight until you give it. Never put it in your pocket for later.", "Pockets lead to mix-ups, lost doses and questions.", PEI + "; CNO ({y:medication})"),

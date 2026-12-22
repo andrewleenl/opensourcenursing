@@ -34,7 +34,7 @@ RRT = skill_open('''<p>A <strong>rapid response team</strong> (RRT) brings criti
  (False, "Work out the score. Then look at the <strong>trend</strong> over the last 24 hours, not only at the number now.", "A slow drift is easy to miss when each nurse sees one point of it.", "RCP (2017)"),
  (False, "Ask aloud: \"Could this be sepsis?\" Look for infection, shivering, mottled skin and little urine.", "Sepsis was behind about 1 in 4 rapid response calls in a 2026 review.", "Soh et al. (2026); Prescott et al. (2026)"),
  (True, "<strong>Call.</strong> Use the team number if there is a trigger, a high score, or strong worry. If the first person does not act and you are still worried, call the next.", "A team can only help if somebody calls. A call that turns out to be nothing is still a good call.", "Heart and Stroke Foundation of Canada [HSFC] (2025a); agency policy"),
- (False, "Stay with the client. Send someone else for the cart (<a href=\"#fig-cart\">{{ref:cart}}</a> and <a href=\"#fig-drawer\">{{ref:drawer}}</a>), the chart and the RN.", "A client who meets a trigger can stop breathing in the minute you are away.", "Agency policy"),
+ (False, "Stay with the client. Send someone else for the cart (<a href=\"#fig-cart\">{{ref:cart}}</a>), the chart and the RN.", "A client who meets a trigger can stop breathing in the minute you are away.", "Agency policy"),
  (False, "Start what your directives let you start: oxygen to the target, a better position, IV access. Repeat the vital signs every few minutes.", "The team can work at once if the basics are done.", "Agency policy"),
  (False, "When the team arrives, say the code status aloud, and hand over with SBAR in under a minute. Then stay.", "You know this client, and the team does not. Your story helps them more than your tasks.", "Section 1.6"),
  (False, "Before the team leaves, agree on a plan: who watches, how often, and what to call back for.", "A client can get worse again after the first call.", "Agency policy"),
@@ -42,7 +42,6 @@ RRT = skill_open('''<p>A <strong>rapid response team</strong> (RRT) brings criti
 ]) + '''
 {{tab:roles}}
 {{fig:cart}}
-{{fig:drawer}}
 ''' + box("judge", "sepsis cannot wait for a perfect score", '''<p><strong>Sepsis</strong> is an infection that has begun to damage the body's own organs. The 2026 international guideline (Prescott et al., 2026) says:</p>
 <ul>
 <li>Screen with a tool such as NEWS2, and not with the short qSOFA score alone.</li>
@@ -131,6 +130,7 @@ CPR = skill_open('''<p><strong>Cardiopulmonary resuscitation</strong> (CPR) does
 <li>Section 25 of the <em>Health Care Consent Act, 1996</em> lets you treat without consent in an emergency like this one.</li>
 </ul>''',
 ["Code button or phone", "Gloves, gown, eye protection, and an N95 respirator or mask", "AED or defibrillator", "Bag-valve-mask (<a href=\"#fig-bvm\">{{ref:bvm}}</a>) with a filter, in the right size, and oxygen", "Oral airway (<a href=\"#fig-airways\">{{ref:airways}}</a>) and suction", "Firm surface: the bed's CPR setting, and a board if your agency uses one", "Step stool", "Clock or timer, and the resuscitation record"]) + '''
+{{fig:hands}}
 <h2 id="{ID}-steps">Steps</h2>
 {{tab:bls}}
 ''' + steps("Table 19.9 Basic life support for an adult (★ critical step)", [
@@ -141,7 +141,7 @@ CPR = skill_open('''<p><strong>Cardiopulmonary resuscitation</strong> (CPR) does
  (False, "Lay the client flat. <strong>Leave a hospital client in the bed.</strong> Press the CPR release to firm up the mattress. Set the bed height, or use a stool, so that the chest is at about the level of your knees.", "Moving to the floor costs time. A soft mattress hides poor depth. A high bed wastes your body weight.", "HSFC (2025a); Bray et al. (2025), for staying in the bed"),
  (False, "Bare the chest.", "You need to see where to put your hands.", "Canadian Red Cross (2017)"),
  (True, "Put the heel of one hand on the <strong>lower half of the breastbone</strong>, and the other hand on top (<a href=\"#fig-hands\">{{ref:hands}}</a>).", "The pressure goes on the bone and not on the ribs.", "Canadian Red Cross (2017); Bray et al. (2025)"),
- (True, "Lace and lift the fingers (not yet lifted in <a href=\"#fig-manikin\">{{ref:manikin}}</a>). Shoulders over hands, elbows straight (<a href=\"#fig-compress\">{{ref:compress}}</a>).", "Your weight goes straight down, and your fingers stay off the ribs.", "RCUK (2025b)"),
+ (True, "Lace and lift the fingers. Shoulders over hands, elbows straight (<a href=\"#fig-hands\">{{ref:hands}}</a>).", "Your weight goes straight down, and your fingers stay off the ribs.", "RCUK (2025b)"),
  (True, "Push hard and fast: <strong>at least 5 cm and not more than 6 cm deep, 100 to 120 a minute</strong>. Let the chest come <strong>all the way up</strong> each time. Count aloud.", "The push moves blood out. The release lets the heart fill.", "Canadian Red Cross (2017); British Columbia Emergency Health Services [BCEHS] (n.d.), for why the chest must come up"),
  (False, "After <strong>30 compressions, give 2 breaths</strong>. Tilt the head and lift the chin (<a href=\"#fig-tilt\">{{ref:tilt}}</a>). Give each breath over 1 second, just until the chest rises.", "Too much air fills the stomach and slows the blood coming back. Too little does nothing.", "HSFC (2025a); Canadian Red Cross (2017)"),
  (False, "Keep <strong>every pause under 10 seconds</strong>. If the chest does not rise, tilt the head again for the second breath, then go back to compressions.", "Blood flow to the heart and brain stops when you stop.", "BCEHS (n.d.), for the 10 seconds; Canadian Red Cross (2025), for the second breath"),
@@ -152,9 +152,6 @@ CPR = skill_open('''<p><strong>Cardiopulmonary resuscitation</strong> (CPR) does
  (False, "Hand over the times: found, CPR started, shocks, medications. Care for the family. Restock, debrief and document.", "The times are the backbone of the record.", "HSFC (2025a); agency policy"),
 ]) + '''
 <p class="small">Source note: For the low risk of harm from CPR (step 4) and the position of the fingers and arms (step 8), we found no Canadian or ILCOR source that we could open in December 2026. Guidance from the United Kingdom is cited for those two details only.</p>
-{{fig:hands}}
-{{fig:compress}}
-{{fig:manikin}}
 {{fig:tilt}}
 {{fig:jaw}}
 {{fig:bvm}}

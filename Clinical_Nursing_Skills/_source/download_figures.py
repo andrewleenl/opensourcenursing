@@ -68,6 +68,9 @@ def shrink(data, it, dest):
     except ImportError:
         open(dest, "wb").write(data); return "kept larger size (pip install pillow to resize)"
     im = Image.open(io.BytesIO(data))
+    if im.format == "PNG" and dest.lower().endswith(".jpg"):      # a PNG that the book keeps as a much smaller JPEG
+        im.convert("RGB").resize((it["width"], it["height"]), Image.LANCZOS).save(dest, quality=90, subsampling=0, optimize=True, progressive=True)
+        return "changed to JPEG"
     if im.width <= it["width"] + 2:
         open(dest, "wb").write(data); return ""
     im = im.resize((it["width"], it["height"]), Image.LANCZOS)

@@ -38,64 +38,24 @@
   "change": "Cropped, numbered and placed in order."
  },
  {
-  "slug": "glove1",
-  "commons_title": "Surgical gloves 06.JPG",
-  "file": "cns15_glove1.jpg",
-  "width": 1600,
-  "height": 1200,
+  "slug": "gloving",
+  "commons_title": null,
+  "file": "cns15_gloving_photo.jpg",
+  "width": 1598,
+  "height": 968,
   "licence": "Public domain",
-  "licence_url": null,
   "author": "Werneuchen",
-  "alt": "Photograph of two bare hands peeling open the paper outer pack of sterile gloves over a pillow.",
-  "caption": "Peel the outer pouch open. The inner wrap is still closed. Use a hard, clean surface, and not a pillow."
- },
- {
-  "slug": "glove2",
-  "commons_title": "Surgical gloves 11.JPG",
-  "file": "cns15_glove2.jpg",
-  "width": 1600,
-  "height": 1200,
-  "licence": "Public domain",
-  "licence_url": null,
-  "author": "Werneuchen",
-  "alt": "Photograph of an open white inner wrap with two green gloves lying flat in it, one for each hand. The cuff of each glove is folded back.",
-  "caption": "The inner wrap lies flat. The folded cuffs show the inside of each glove, and that is the only part that bare skin may touch."
- },
- {
-  "slug": "glove3",
-  "commons_title": "Surgical gloves 13.JPG",
-  "file": "cns15_glove3.jpg",
-  "width": 1600,
-  "height": 1200,
-  "licence": "Public domain",
-  "licence_url": null,
-  "author": "Werneuchen",
-  "alt": "Photograph of one bare hand holding a green glove by its folded cuff, while the other hand slides into the glove.",
-  "caption": "First glove. The bare hand holds the folded cuff and nothing else."
- },
- {
-  "slug": "glove4",
-  "commons_title": "Surgical gloves 22.JPG",
-  "file": "cns15_glove4.jpg",
-  "width": 1600,
-  "height": 1200,
-  "licence": "Public domain",
-  "licence_url": null,
-  "author": "Werneuchen",
-  "alt": "Photograph of a gloved hand with its fingers tucked under the folded cuff of the second green glove. The gloved thumb is held out, away from the glove.",
-  "caption": "Second glove. Gloved fingers go under the cuff, where the glove is sterile. The thumb stays out of the way."
- },
- {
-  "slug": "glove5",
-  "commons_title": "Surgical gloves 24.JPG",
-  "file": "cns15_glove5.jpg",
-  "width": 1600,
-  "height": 1200,
-  "licence": "Public domain",
-  "licence_url": null,
-  "author": "Werneuchen",
-  "alt": "Photograph of the second hand sliding into its glove. The gloved hand holds the cuff from underneath, with the thumb held away from the bare wrist.",
-  "caption": "The second hand slides in. Keep the gloved thumb away from the bare wrist until the cuff is up."
+  "source": {
+   "kind": "Photos",
+   "title": "Surgical gloves 06, 11, 13, 22 and 24",
+   "author": "Werneuchen",
+   "url": "https://commons.wikimedia.org/wiki/File:Surgical_gloves_06.JPG",
+   "place": "Wikimedia Commons",
+   "prep": "via",
+   "licence": "Public domain",
+   "licence_url": "https://creativecommons.org/publicdomain/mark/1.0/"
+  },
+  "change": "Cropped, numbered and placed together."
  },
  {
   "slug": "tissue",
@@ -319,7 +279,7 @@
  {
   "slug": "jp",
   "commons_title": "Jackson-Pratt Drain.png",
-  "file": "cns15_jp.png",
+  "file": "cns15_jp.jpg",
   "width": 750,
   "height": 1372,
   "licence": "CC BY-SA 4.0",
@@ -336,16 +296,35 @@
   "caption": "A Jackson-Pratt drain. The bulb is squeezed flat, hangs below the wound, and is fastened so that it cannot pull."
  },
  {
-  "slug": "jpempty",
-  "commons_title": "Jackson-Pratt Emptying.png",
-  "file": "cns15_jpempty.png",
-  "width": 1500,
-  "height": 1500,
-  "licence": "CC BY-SA 4.0",
-  "licence_url": "https://creativecommons.org/licenses/by-sa/4.0",
-  "author": "BruceBlaus",
-  "alt": "Drawing of a hand squeezing a drain bulb upside down, so that red fluid runs from the open spout into a measuring cup marked in millilitres.",
-  "caption": "Emptying the bulb. The spout does not touch the cup. This shows a client at home. Nurses wear gloves."
+  "slug": "jp_empty",
+  "commons_title": null,
+  "file": "cns15_jp_empty_close_photo.jpg",
+  "width": 1696,
+  "height": 700,
+  "licence": "CC BY-SA 4.0; CC BY-SA 4.0",
+  "author": "BruceBlaus; BruceBlaus",
+  "source": [
+   {
+    "kind": "Drawings",
+    "title": "Jackson-Pratt Emptying",
+    "author": "BruceBlaus",
+    "prep": "via",
+    "url": "https://commons.wikimedia.org/wiki/File:Jackson-Pratt_Emptying.png",
+    "place": "Wikimedia Commons",
+    "licence": "CC BY-SA 4.0",
+    "licence_url": "https://creativecommons.org/licenses/by-sa/4.0/"
+   },
+   {
+    "title": "Jackson-Pratt Closed",
+    "author": "BruceBlaus",
+    "prep": "via",
+    "url": "https://commons.wikimedia.org/wiki/File:Jackson-Pratt_Closed.png",
+    "place": "Wikimedia Commons",
+    "licence": "CC BY-SA 4.0",
+    "licence_url": "https://creativecommons.org/licenses/by-sa/4.0/"
+   }
+  ],
+  "change": "Cropped, numbered and placed side by side."
  },
  {
   "slug": "reactivate",
@@ -365,18 +344,6 @@
    "licence_url": "https://creativecommons.org/licenses/by/4.0/"
   },
   "change": "Cropped, numbered and placed side by side."
- },
- {
-  "slug": "jpclosed",
-  "commons_title": "Jackson-Pratt Closed.png",
-  "file": "cns15_jpclosed.png",
-  "width": 1500,
-  "height": 1500,
-  "licence": "CC BY-SA 4.0",
-  "licence_url": "https://creativecommons.org/licenses/by-sa/4.0",
-  "author": "BruceBlaus",
-  "alt": "Drawing of one hand squeezing an empty drain bulb while the other hand pushes the plug into the spout.",
-  "caption": "Squeeze the air out first, and hold it while you close the plug. Nurses wear gloves."
  },
  {
   "slug": "redon",
@@ -455,12 +422,19 @@
  {
   "slug": "stapleafter",
   "commons_title": "Surgical staple - after.JPG",
-  "file": "cns15_stapleafter.jpg",
-  "width": 977,
-  "height": 591,
+  "file": "cns15_stapleafter_close.jpg",
+  "width": 816,
+  "height": 556,
   "licence": "CC BY-SA 3.0",
   "licence_url": "https://creativecommons.org/licenses/by-sa/3.0",
   "author": "Jakubtr",
+  "change": "Cropped.",
+  "crop": [
+   0.15,
+   0.03,
+   0.985,
+   0.97
+  ],
   "alt": "Close-up photograph of a removed staple, about 10 mm wide. The middle is bent down, and the two ends point down and out, like the letter M.",
   "caption": "A staple after removal. The remover bends the middle down, and the ends come out of the skin."
  },
@@ -536,7 +510,7 @@
   "licence_url": "http://creativecommons.org/licenses/by-sa/3.0/",
   "author": "Shortcut27",
   "alt": "Photograph of a lower leg with dark foam sealed under clear film, reaching toward the ankle. Part of a tubing pad can be seen on the film.",
-  "caption": "Dark foam under clear film on a leg. The film reaches onto the skin around it, to make a seal."
+  "caption": "Dark foam under clear film on a leg. The film reaches onto the skin around it, to make a seal. With the suction on, the foam should be shrunk and firm."
  },
  {
   "slug": "canister",

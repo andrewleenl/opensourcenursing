@@ -15,7 +15,7 @@ BC = "BCPNSWC (2015)"
 INE = "INESSS (2024)"
 
 DRY = skill_open('''<p>A simple dry dressing protects a closed wound, or a shallow one that drains very little. It soaks up a few drops, stops clothing from rubbing, and keeps fingers out. You will change more of these than any other dressing.</p>
-<p>It is also the moment when problems are found. <strong>Most of the skill is looking.</strong></p>''',
+<p>It is also the moment when problems are found. <strong>Most of the skill is looking.</strong></p>{{fig:new_dressing}}''',
  "simple dressings", '''<p>Covering a closed incision, or dressing a wound that does not go below the dermis, is not a controlled act. If the wound is open below the dermis, cleansing and dressing it <strong>is</strong> one, and you need an order, a directive or the authority to initiate (see the introduction).</p>
 <p>Many surgeons and hospitals want to decide on the first change themselves. Check the order before you lift a new surgical dressing.</p>''',
  ["Clean gloves, two pairs", "Sterile gloves or sterile forceps, if your policy or the client's risk calls for them", "Sterile gauze", "Sterile saline in a single-use container", "New dressing, big enough to cover at least 2.5 cm past the wound", "Gentle tape, or an adhesive dressing", "Alcohol-based hand rub", "Garbage bag", "Pain relief, if it is needed"]) + '''
@@ -56,7 +56,6 @@ DRY = skill_open('''<p>A simple dry dressing protects a closed wound, or a shall
 <li><strong>Children:</strong> let the child help to peel the edge, or cover a doll first.</li>
 <li><strong>Older adults:</strong> use silicone tape or a soft wrap, and not strong adhesive. A skin tear from tape is a new wound, caused by care.</li>
 <li><strong>Under a fold:</strong> an incision below the abdomen or a breast stays damp. Keep it dry, and look every day.</li></ul>''') + '''
-{{fig:new_dressing}}
 <h2 id="{ID}-report">What to report</h2>
 <ul><li><strong>Right away:</strong> an incision that has opened, bleeding that does not stop with pressure, or signs of spreading infection.</li>
 <li><strong>The same shift:</strong> new drainage after it had stopped, local signs of infection, a missing staple or suture with a gap, or blisters under the tape.</li>

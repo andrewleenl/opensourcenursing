@@ -14,36 +14,57 @@
  {
   "slug": "skin_layers",
   "commons_title": "Blausen 0810 SkinAnatomy 01.png",
-  "file": "cns04_skin_layers.png",
+  "file": "cns04_skin_layers_cut.jpg",
   "width": 1600,
-  "height": 1600,
+  "height": 1214,
   "licence": "CC BY 3.0",
   "licence_url": "https://creativecommons.org/licenses/by/3.0",
   "author": "BruceBlaus (Blausen.com staff, 2014)",
+  "change": "Cropped.",
+  "crop": [
+   0,
+   0.09,
+   1,
+   0.849
+  ],
   "alt": "Labelled drawing of a block of skin. From the top: epidermis, dermis and hypodermis, with hair, glands, nerves and blood vessels.",
   "caption": "The layers of the skin. The thin outer layer, the epidermis, is the barrier that harsh soap, hot water and rubbing can damage."
  },
  {
   "slug": "infant_bath",
   "commons_title": "Infant Tub Bathing.png",
-  "file": "cns04_infant_bath.png",
+  "file": "cns04_infant_bath_cut.jpg",
   "width": 768,
-  "height": 1024,
+  "height": 889,
   "licence": "CC BY-SA 4.0",
   "licence_url": "https://creativecommons.org/licenses/by-sa/4.0",
   "author": "BruceBlaus",
+  "change": "Cropped.",
+  "crop": [
+   0,
+   0,
+   1,
+   0.868
+  ],
   "alt": "Drawing of a woman bathing a baby in a small tub. One arm is behind the baby's head and shoulders, and the other hand holds a cloth.",
   "caption": "One arm always supports the baby's head and shoulders. Never take your hand off a baby in or near water."
  },
  {
   "slug": "perineum",
   "commons_title": "Female Perineum.png",
-  "file": "cns04_perineum.png",
+  "file": "cns04_perineum_cut.jpg",
   "width": 1024,
-  "height": 768,
+  "height": 690,
   "licence": "CC BY-SA 4.0",
   "licence_url": "https://creativecommons.org/licenses/by-sa/4.0",
   "author": "BruceBlaus",
+  "change": "Cropped.",
+  "crop": [
+   0,
+   0,
+   1,
+   0.898
+  ],
   "alt": "Anatomical drawing of the female perineum with labels: clitoris, urethral opening, labia, vaginal opening and anus.",
   "caption": "The female perineum. The urethra, the vagina and the anus are very close together, which is why the direction of wiping matters."
  },
@@ -74,12 +95,19 @@
  {
   "slug": "mouth",
   "commons_title": "Blausen 0653 MouthAnatomy.png",
-  "file": "cns04_mouth.png",
+  "file": "cns04_mouth_cut.jpg",
   "width": 1024,
-  "height": 768,
+  "height": 636,
   "licence": "CC BY 3.0",
   "licence_url": "https://creativecommons.org/licenses/by/3.0",
   "author": "BruceBlaus (Blausen.com staff, 2014)",
+  "change": "Cropped.",
+  "crop": [
+   0,
+   0,
+   1,
+   0.828
+  ],
   "alt": "Labelled drawing of an open mouth, showing the hard palate, soft palate, uvula, tonsils, tongue, gums (gingiva) and the vestibule, which is the space between the lips and the gums.",
   "caption": "Look at every part of the mouth: lips, gums, tongue, cheeks, palate and the floor of the mouth."
  },
@@ -158,7 +186,7 @@
  {
   "slug": "comb_straight",
   "commons_title": "Hair Care Combing Hair.png",
-  "file": "cns04_comb_straight.png",
+  "file": "cns04_comb_straight.jpg",
   "width": 1024,
   "height": 768,
   "licence": "CC BY-SA 4.0",
@@ -170,7 +198,7 @@
  {
   "slug": "follicle",
   "commons_title": "Blausen 0438 HairFollicleAnatomy 02.png",
-  "file": "cns04_follicle.png",
+  "file": "cns04_follicle.jpg",
   "width": 1600,
   "height": 1600,
   "licence": "CC BY 3.0",
@@ -237,48 +265,76 @@
  {
   "slug": "foot_inspect",
   "commons_title": "Foot Care Dry & Inspect Feet.png",
-  "file": "cns04_foot_inspect.png",
-  "width": 1024,
-  "height": 768,
+  "file": "cns04_foot_inspect_trim.jpg",
+  "width": 870,
+  "height": 653,
   "licence": "CC BY-SA 4.0",
   "licence_url": "https://creativecommons.org/licenses/by-sa/4.0",
   "author": "BruceBlaus",
+  "change": "Cropped.",
+  "crop": [
+   0.07,
+   0.1,
+   0.92,
+   0.95
+  ],
   "alt": "Two drawings: hands drying between the toes with a cloth, labelled Keep Your Toes Dry, and the sole of a foot seen in a mirror, labelled Look at Your Feet Every Day.",
   "caption": "Dry between the toes, and look at every surface. A mirror shows the sole."
  },
  {
   "slug": "nails",
   "commons_title": "Foot Care Trim Nails.png",
-  "file": "cns04_nails.png",
-  "width": 768,
-  "height": 1024,
+  "file": "cns04_nails_cut.png",
+  "width": 699,
+  "height": 813,
   "licence": "CC BY-SA 4.0",
   "licence_url": "https://creativecommons.org/licenses/by-sa/4.0",
   "author": "BruceBlaus",
-  "alt": "Drawing titled Correct Way to Trim Toenails. The correct line is straight across the nail. The wrong line curves down at the corners.",
+  "change": "Cropped.",
+  "crop": [
+   0.05,
+   0.07,
+   0.96,
+   0.8638
+  ],
+  "alt": "Drawing of the front of a foot, with a close-up of a big toe. The line marked right is straight across the nail. The line marked wrong curves down at the corners.",
   "caption": "Straight across, level with the end of the toe. For a client with diabetes, this is done by someone with foot care training."
  },
  {
   "slug": "shoes",
   "commons_title": "Foot Care Fitting Shoes.png",
-  "file": "cns04_shoes.png",
-  "width": 1024,
-  "height": 768,
+  "file": "cns04_shoes_cut.jpg",
+  "width": 850,
+  "height": 570,
   "licence": "CC BY-SA 4.0",
   "licence_url": "https://creativecommons.org/licenses/by-sa/4.0",
   "author": "BruceBlaus",
+  "change": "Cropped.",
+  "crop": [
+   0.09,
+   0.03,
+   0.92,
+   0.772
+  ],
   "alt": "Two drawings of a foot inside a shoe. In the one marked right, the toes lie flat with space around them. In the one marked wrong, the toes are squeezed together.",
   "caption": "Shoes that squeeze the toes cause ulcers. Check the fit, and feel inside the shoe."
  },
  {
   "slug": "foot_ulcer",
   "commons_title": "Foot Problems Bunion & Ulcer.png",
-  "file": "cns04_foot_ulcer.png",
-  "width": 1024,
-  "height": 768,
+  "file": "cns04_foot_ulcer_trim.jpg",
+  "width": 922,
+  "height": 684,
   "licence": "CC BY-SA 4.0",
   "licence_url": "https://creativecommons.org/licenses/by-sa/4.0",
   "author": "BruceBlaus",
+  "change": "Cropped.",
+  "crop": [
+   0.03,
+   0.06,
+   0.93,
+   0.95
+  ],
   "alt": "Two drawings of feet: the bones of a foot with a red, swollen bunion at the base of the big toe, and the sole of a foot with two round ulcers under the ball of the foot.",
   "caption": "A bunion, and ulcers under the ball of the foot. A client who has lost feeling may not know that an ulcer is there."
  },
@@ -309,12 +365,19 @@
  {
   "slug": "ear_anatomy",
   "commons_title": "Ear Anatomy and Mastoid Bone.png",
-  "file": "cns04_ear_anatomy.png",
+  "file": "cns04_ear_anatomy_cut.jpg",
   "width": 1500,
-  "height": 1500,
+  "height": 1372,
   "licence": "CC BY-SA 4.0",
   "licence_url": "https://creativecommons.org/licenses/by-sa/4.0",
   "author": "BruceBlaus",
+  "change": "Cropped.",
+  "crop": [
+   0,
+   0,
+   1,
+   0.915
+  ],
   "alt": "Labelled drawing of the ear, showing the external ear, the external auditory canal, the eardrum, the middle ear bones, the mastoid bone and the Eustachian tube.",
   "caption": "The ear canal is short and ends at the eardrum. A cotton swab can push wax against the eardrum, or tear it."
  },
@@ -340,7 +403,7 @@
   "licence_url": "http://creativecommons.org/publicdomain/zero/1.0/deed.en",
   "author": "Theo",
   "alt": "Photograph of two hearing aids in a black charger. The left place is marked with a blue L, and the right place with a red R.",
-  "caption": "Rechargeable hearing aids go into the charger every night. Here, blue marks the left and red marks the right."
+  "caption": "Rechargeable hearing aids go into the charger every night. On this charger, a blue L marks the left place and a red R the right."
  },
  {
   "slug": "ear_wax",
@@ -420,8 +483,8 @@
   "licence": "CC BY-SA 3.0",
   "licence_url": "https://creativecommons.org/licenses/by-sa/3.0",
   "author": "Jmarchn",
-  "alt": "Two drawings of a person lying on the side, seen from behind, and lying on the back. Coloured spots mark where bones press on the surface, such as the back of the head, shoulders, sacrum, hips, knees, ankles and heels.",
-  "caption": "Pressure points change with position. Check the points that match how the client has been lying, and the sitting bones if they have been in a chair."
+  "alt": "Two drawings of a person lying on the side, seen from behind, and lying on the back. Red and blue spots mark where bones press on the surface, such as the back of the head, shoulders, sacrum, hips, knees, ankles and heels.",
+  "caption": "Pressure points, lying on the side (top) and on the back (bottom). In each drawing, look at the spots along the mattress: blue for the side, red for the back. Check the points that match how the client has been lying, and the sitting bones if they have been in a chair."
  },
  {
   "slug": "float_heels",
@@ -485,21 +548,60 @@
   "caption": "A pressure-redistribution cushion for a chair, with the cover folded back to show its air cells. In a chair, support the feet, use a cushion, and help the client to shift their weight every 15 minutes."
  },
  {
+  "slug": "stages",
+  "commons_title": null,
+  "file": "cns04_stages_margin_photo.jpg",
+  "width": 1623,
+  "height": 1490,
+  "licence": "CC BY-NC-SA 4.0",
+  "author": "OpenStax",
+  "source": {
+   "kind": "Illustrations",
+   "title": "Stages of pressure injury (Figures 8.2 to 8.6)",
+   "author": "OpenStax",
+   "place": "Clinical Nursing Skills (OpenStax)",
+   "url": "https://openstax.org/books/clinical-nursing-skills/pages/8-1-wound-classification",
+   "licence": "CC BY-NC-SA 4.0",
+   "licence_url": "https://creativecommons.org/licenses/by-nc-sa/4.0/"
+  },
+  "change": "Five figures, numbered and placed together. White margin added."
+ },
+ {
   "slug": "shear",
   "commons_title": null,
-  "file": "cns04_shear_photo.jpg",
-  "width": 2048,
-  "height": 789,
+  "file": "cns04_shear_slide_photo.jpg",
+  "width": 1156,
+  "height": 1316,
   "licence": "CC BY 4.0",
   "author": "Meredith Pomietlo at Chippewa Valley Technical College",
   "source": {
-   "kind": "Illustrations",
-   "title": "Shear Force and Shear Force Closeup",
+   "kind": "Illustration",
+   "title": "Shear Force",
    "author": "Meredith Pomietlo at Chippewa Valley Technical College",
    "place": "Nursing Assistant (Open RN)",
    "url": "https://wtcs.pressbooks.pub/nurseassist/chapter/8-2-moving-and-positioning-clients/",
    "licence": "CC BY 4.0",
    "licence_url": "https://creativecommons.org/licenses/by/4.0/"
-  }
+  },
+  "change": "Cropped and enlarged."
+ },
+ {
+  "slug": "shear_close",
+  "commons_title": null,
+  "file": "cns04_shear_close_photo.jpg",
+  "width": 1452,
+  "height": 789,
+  "licence": "CC BY 4.0",
+  "author": "Meredith Pomietlo at Chippewa Valley Technical College",
+  "source": {
+   "kind": "Illustration",
+   "title": "Shear Force Closeup",
+   "author": "Meredith Pomietlo at Chippewa Valley Technical College",
+   "place": "Nursing Assistant (Open RN)",
+   "url": "https://wtcs.pressbooks.pub/nurseassist/chapter/8-2-moving-and-positioning-clients/",
+   "licence": "CC BY 4.0",
+   "licence_url": "https://creativecommons.org/licenses/by/4.0/"
+  },
+  "change": "Cropped."
  }
 ]

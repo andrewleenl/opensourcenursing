@@ -16,7 +16,22 @@ def whole(name, w, crop=None):
     if crop: im = im.crop(tuple(round(c * s) for c, s in zip(crop, im.size * 2)))
     return im.resize((w, round(im.height * w / im.width)), Image.LANCZOS)
 
+def clots():
+    """1, Heilman's photo; 2, PHIL 1345, turned so that the foot is at the bottom. Both trimmed to one shape."""
+    cells = []
+    for n, turn in (("ch06_dvt", 0), ("ch06_clot_leg", 90)):
+        im = Image.open(os.path.join(HERE, "photos", n + ".jpg")).convert("RGB").rotate(turn, expand=True); h = round(im.width * 1180 / 760)
+        if h <= im.height: im = im.crop((0, im.height - h, im.width, im.height))
+        else: w = round(im.height * 760 / 1180); im = im.crop(((im.width - w) // 2, 0, (im.width + w) // 2, im.height))
+        cells.append(im.resize((760, 1180), Image.LANCZOS))
+    sheet("cns06/cns06_clots_photo.jpg", cells, 2)
+
 FIGS = dict(
+    clots=clots,
+    # 1 and 2, James Heilman's photo cut in two (thumb on, thumb off); 3, right half of Figure 1 in Pustake et al. (2022), without its letter B.
+    pitting=lambda: sheet("cns06/cns06_pitting_set_photo.jpg", [
+        photo("ch06_pitting", 620, 726, (0, 0, .496, .6)), photo("ch06_pitting", 620, 726, (.503, 0, 1, .6)),
+        photo("ch06_pitting_brown", 620, 726, (.516, .1, .995, 1))], 3),
     # Open RN (CVTC) photos, 940 x 788: enlarged to 1200 px wide.
     lungs_back=lambda: save("cns06/cns06_lungs_back_photo.jpg", whole("ch06_lungs_back", 1200)),
     lungs_front=lambda: save("cns06/cns06_lungs_front_photo.jpg", whole("ch06_lungs_front", 1200)),

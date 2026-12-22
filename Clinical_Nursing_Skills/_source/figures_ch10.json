@@ -2,7 +2,7 @@
  {
   "slug": "colon",
   "commons_title": "Blausen 0603 LargeIntestine Anatomy.png",
-  "file": "cns10_colon.png",
+  "file": "cns10_colon.jpg",
   "width": 1500,
   "height": 1500,
   "licence": "CC BY 3.0",
@@ -14,12 +14,19 @@
  {
   "slug": "supp_size",
   "commons_title": "Suppository size adults.jpg",
-  "file": "cns10_supp_size.jpg",
+  "file": "cns10_supp_size_trim.jpg",
   "width": 1600,
-  "height": 1200,
+  "height": 903,
   "licence": "Public domain",
   "licence_url": null,
   "author": "Alcibiades",
+  "change": "Cropped.",
+  "crop": [
+   0.07,
+   0.3,
+   1.0,
+   1.0
+  ],
   "alt": "Photograph of a white, bullet-shaped adult rectal suppository above a ruler. It is about 3 centimetres long, with one pointed end and one flat, blunt end.",
   "caption": "An adult rectal suppository, about 3 cm long. One end is rounded to a point and the other is blunt."
  },
@@ -81,7 +88,7 @@
  {
   "slug": "xray",
   "commons_title": "Constipation(lots).png",
-  "file": "cns10_xray.png",
+  "file": "cns10_xray.jpg",
   "width": 868,
   "height": 1099,
   "licence": "CC BY-SA 4.0",
@@ -93,19 +100,26 @@
  {
   "slug": "ileostomy",
   "commons_title": "Ileostomy.png",
-  "file": "cns10_ileostomy.png",
+  "file": "cns10_ileostomy_cut.jpg",
   "width": 1500,
-  "height": 1500,
+  "height": 1408,
   "licence": "CC BY-SA 4.0",
   "licence_url": "https://creativecommons.org/licenses/by-sa/4.0",
   "author": "BruceBlaus",
-  "alt": "Labelled drawing of the abdomen showing the stomach, small intestine, large intestine, and a red stoma on the lower right side labelled stoma. The title is Ileostomy.",
+  "change": "Cropped.",
+  "crop": [
+   0,
+   0,
+   1,
+   0.939
+  ],
+  "alt": "Labelled drawing of the abdomen showing the stomach, small intestine, large intestine, and a red stoma on the lower right side labelled stoma.",
   "caption": "An ileostomy is usually on the lower right side. Stool has not passed through the colon, so it is liquid to pasty and hard on the skin."
  },
  {
   "slug": "colostomy",
   "commons_title": "Blausen 0247 Colostomy.png",
-  "file": "cns10_colostomy.png",
+  "file": "cns10_colostomy.jpg",
   "width": 1500,
   "height": 1500,
   "licence": "CC BY 3.0",
@@ -141,7 +155,7 @@
  {
   "slug": "emptying",
   "commons_title": "Ostomy Emptying Bag.png",
-  "file": "cns10_emptying.png",
+  "file": "cns10_emptying.jpg",
   "width": 1024,
   "height": 768,
   "licence": "CC BY-SA 4.0",
@@ -149,18 +163,6 @@
   "author": "BruceBlaus",
   "alt": "Drawing in three parts. A man sits on a toilet and squeezes the contents of his pouch into the bowl between his legs. He then wipes the lower opening of the pouch, and pours in water to rinse it.",
   "caption": "Emptying your own pouch. Wiping the opening is essential, because stool left there smells and stops it sealing. Rinsing is optional. Follow your agency's and the client's routine."
- },
- {
-  "slug": "stoma",
-  "commons_title": "Ileostomy 2017-02-20 5349.jpg",
-  "file": "cns10_stoma.jpg",
-  "width": 1600,
-  "height": 1275,
-  "licence": "CC BY-SA 4.0",
-  "licence_url": "https://creativecommons.org/licenses/by-sa/4.0",
-  "author": "Salicyna",
-  "alt": "Close photograph of a round, red, moist, shiny ileostomy stoma on an abdomen. The skin right beside it is slightly pink, and the rest is the client's usual colour.",
-  "caption": "A healthy ileostomy stoma: red, moist and shiny. Look at the skin too. It is a little pinker next to the stoma than elsewhere. Chart this, and check how well the barrier fits."
  },
  {
   "slug": "side",
@@ -196,7 +198,7 @@
  {
   "slug": "colours",
   "commons_title": null,
-  "file": "cns10_colours_photo.jpg",
+  "file": "cns10_colours_pair_photo.jpg",
   "width": 1496,
   "height": 560,
   "licence": "CC BY-SA 4.0; CC BY 4.0",
@@ -226,12 +228,19 @@
  {
   "slug": "puton",
   "commons_title": "Ostomy (Putting Bag On).png",
-  "file": "cns10_puton.png",
+  "file": "cns10_puton_trim.jpg",
   "width": 1024,
-  "height": 768,
+  "height": 430,
   "licence": "CC BY-SA 4.0",
   "licence_url": "https://creativecommons.org/licenses/by-sa/4.0",
   "author": "BruceBlaus",
+  "change": "Cropped.",
+  "crop": [
+   0.0,
+   0.21,
+   1.0,
+   0.77
+  ],
   "alt": "Drawing in three parts: a card with holes of different sizes is held over the stoma to measure it, a square skin barrier wafer is placed around the stoma, and a pouch is attached to the wafer.",
   "caption": "Putting on a two-piece system: measure, apply the barrier, attach the pouch. Nurses wear gloves for this. The client caring for their own stoma does not need to."
  },
@@ -341,12 +350,19 @@
  {
   "slug": "hemorrhoids",
   "commons_title": "Hemorrhoids.png",
-  "file": "cns10_hemorrhoids.png",
+  "file": "cns10_hemorrhoids_cut.jpg",
   "width": 1024,
-  "height": 768,
+  "height": 670,
   "licence": "CC BY-SA 4.0",
   "licence_url": "https://creativecommons.org/licenses/by-sa/4.0",
   "author": "BruceBlaus",
+  "change": "Cropped.",
+  "crop": [
+   0,
+   0,
+   1,
+   0.872
+  ],
   "alt": "Drawing of the anal canal cut open. Swollen blue veins inside the canal are labelled internal hemorrhoid, and one at the opening is labelled external hemorrhoid.",
   "caption": "Internal and external hemorrhoids. Look for hemorrhoids, bleeding and tears before you insert the tip."
  },

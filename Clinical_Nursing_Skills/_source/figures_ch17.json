@@ -20,8 +20,8 @@
   "licence": "CC BY-SA 4.0",
   "licence_url": "https://creativecommons.org/licenses/by-sa/4.0",
   "author": "Jack M. Kartush, MD",
-  "alt": "Close view of the side of a client's head, with the hair tied back. A hand holds a black skin marker and draws a small dark mark on the skin just behind the lower part of the ear.",
-  "caption": "The surgeon marks the site of the operation on the skin while the client is awake, here behind one ear. Your part is to look for the mark and compare the side with the consent, the order and the client's own words. Do not make the mark yourself, and do not wash it off. No mark, or the wrong side: the client waits."
+  "alt": "Close view of the side of a client's head, with the hair tied back. A hand holds a black skin marker and draws a small dark mark on the ear lobe.",
+  "caption": "The surgeon marks the site of the operation on the skin while the client is awake, here on the ear lobe. Your part is to look for the mark, and compare the side with the consent, the order and the client's own words."
  },
  {
   "slug": "pacu",
@@ -178,9 +178,9 @@
  {
   "slug": "splint",
   "commons_title": null,
-  "file": "cns17_splint_photo.jpg",
-  "width": 1306,
-  "height": 953,
+  "file": "cns17_splint_steps_photo.jpg",
+  "width": 1363,
+  "height": 1000,
   "licence": "CC BY-NC-SA 4.0",
   "author": "OpenStax",
   "source": {
@@ -191,7 +191,8 @@
    "place": "Maternal-Newborn Nursing (OpenStax)",
    "licence": "CC BY-NC-SA 4.0",
    "licence_url": "https://creativecommons.org/licenses/by-nc-sa/4.0/"
-  }
+  },
+  "change": "Cropped, rearranged and numbered."
  },
  {
   "slug": "rolling",
@@ -298,14 +299,14 @@
   "licence_url": "https://creativecommons.org/licenses/by-sa/3.0",
   "author": "Milorad Dimić (Intermedichbo)",
   "alt": "Photo of a long incision on a lower leg. Toward one end the line is thin and closed. In the middle, the edges have pulled apart into an open gap with yellow and dark red tissue in it, and the skin around the gap is pink and red.",
-  "caption": "An incision that is not healing well: the skin around it is red, and part of it has opened (a partial dehiscence). Compare it with the incision in the hip photo above, where the edges meet along the whole line. Report a gap, spreading colour, pus or more pain the same day. If the wound opens deeply, or anything shows through it, it is an emergency."
+  "caption": "An incision that is not healing well: the skin around it is red, and part of it has opened (a partial dehiscence). Compare it with the incision in the hip photo above, where the edges meet along the whole line. Report a gap, spreading colour, pus or more pain the same day."
  },
  {
   "slug": "evis",
   "commons_title": null,
-  "file": "cns17_evis_photo.jpg",
-  "width": 1202,
-  "height": 561,
+  "file": "cns17_evis_margin_photo.jpg",
+  "width": 1242,
+  "height": 597,
   "licence": "CC BY-NC-SA 4.0",
   "author": "Rice University, OpenStax",
   "source": {
@@ -316,6 +317,7 @@
    "url": "https://openstax.org/books/fundamentals-nursing/pages/24-4-wound-healing",
    "licence": "CC BY-NC-SA 4.0",
    "licence_url": "https://creativecommons.org/licenses/by-nc-sa/4.0/"
-  }
+  },
+  "change": "White margin added."
  }
 ]

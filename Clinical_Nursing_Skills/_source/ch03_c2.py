@@ -1,7 +1,7 @@
 from lib import steps, box, table, doc, sbar, skill_open
 
 WALK = skill_open(
- '<p>Assisting with walking (ambulation) means going with a client at their pace, close enough to steady them. It keeps muscles, lungs and bowels working, and it rebuilds confidence after illness.</p>',
+ '<p>Assisting with walking (ambulation) means going with a client at their pace, close enough to steady them. It keeps muscles, lungs and bowels working, and it rebuilds confidence after illness.</p>{{fig:walking}}',
  "Who does this", '<p>This is not a controlled act. Check the activity and weight-bearing orders, and the care plan for the aid, the distance and the number of staff. RNs, RPNs, students and trained care staff all help clients to walk. Ask a physiotherapist to see a client who is unsteady, who has new weakness, or who needs a new aid.</p>',
  ["Transfer belt", "Shoes that enclose the foot, or non-slip footwear", "The client's own walking aid, checked (Section 3.10)", "A chair along the route, or a second person who follows with a wheelchair", "A second gown or a housecoat, for dignity", "A pole with wheels for an intravenous bag, if there is one"]) + '''
 <h2 id="{ID}-steps">Steps</h2>
@@ -19,7 +19,6 @@ WALK = skill_open(
  (True, "Have the client feel the chair or bed against both legs and reach back before sitting. Lock the brakes first.", "A chair that rolls away, or a seat that is not there, means a fall.", "PWSHWG (2026a); Hamilton Health Sciences (2018); Nova Scotia Health (2024)"),
  (False, "Remove the belt, check vital signs if needed, and complete the after-care routine. Chart the distance, the help and how the client coped.", "The next person needs to know what is possible.", "SAFEMOB Task Force (2012)"),
 ]) + '''
-{{fig:walking}}
 {{fig:barefoot}}
 <p><strong>Which side should you stand on?</strong> Textbooks disagree. One open nursing text tells the nurse to move to the client's <em>stronger</em> side (Doyle &amp; McCutcheon, 2015), and another says the <em>weaker</em> side (Reuter-Sandquist, 2022). We found no study that settles it. What both agree on matters more: stay close, stay slightly behind, and keep a hand on the belt.</p>
 <h2 id="{ID}-fall">If the client starts to fall</h2>
@@ -47,7 +46,7 @@ WALK = skill_open(
 ''' + doc("2026-04-09 1500. Walked 20 m in hallway with 2-wheeled walker, transfer belt, x 1 staff; second staff followed with wheelchair. Steps even. At 15 m: mild shortness of breath, SpO₂ 92% on room air, rested sitting 2 min, recovered to 95%. Returned to chair. No dizziness or pain. Goal for evening: 20 m. ——— A. Student, PN student")
 
 AIDS = skill_open(
- '<p>Canes, walkers and crutches move some of the body\'s weight from a leg to the arms, and widen the base of support. An aid that is the wrong size, or used on the wrong side, can cause the fall it was meant to prevent.</p>',
+ '<p>Canes, walkers and crutches move some of the body\'s weight from a leg to the arms, and widen the base of support. An aid that is the wrong size, or used on the wrong side, can cause the fall it was meant to prevent.</p>{{fig:canetypes}}',
  "Who does this", '<p>This is not a controlled act. A physiotherapist usually chooses and fits the aid and sets the walking pattern. Nurses check the fit, repeat the teaching, and watch how the client really uses it. In places without a physiotherapist, such as some emergency departments and clinics, trained nurses fit crutches and teach them. The physician or nurse practitioner orders how much weight the leg may carry. If there is no weight-bearing order after a leg injury or surgery, ask before the client stands.</p>',
  ["The aid, with clean rubber tips that are not worn smooth, and tight screws and buttons", "Transfer belt", "The shoes that the client will wear", "A chair with arms, and no wheels", "For stair teaching: stairs with a solid rail, and a second trained person"]) + '''
 <h2 id="{ID}-weight">Weight-bearing words</h2>
@@ -73,10 +72,9 @@ AIDS = skill_open(
  (False, "Walk with the client, using the belt, until they can show you that they are safe. Then complete the after-care routine, and leave the aid within reach.", "A demonstration shows more than a nod.", "Standard nursing practice"),
 ]) + '''
 <p>Where should the crutch tips rest while you measure? Sources differ. McCue (2026) puts them about 5 cm out from the side of the shoe and 15 cm ahead of the toes, as in Table 3.22. Nova Scotia Health (2024) puts them 16 cm out from the sides of the feet. Whichever you use, check the gap at the armpit and the bend at the elbow. Forearm crutches (<a href="#fig-forearm">{{ref:forearm}}</a>) have a cuff and no armpit pad, so there is no armpit gap to check.</p>
-{{fig:canetypes}}
 {{fig:caneflat}}
-{{fig:walker}}
 {{fig:rollator}}
+{{fig:walker}}
 {{fig:crutchwalk}}
 {{fig:forearm}}
 ''' + box("deeper", "How sure are we about the side of the cane?", '''<p>In a study of 14 women with knee arthritis, the load on the sore knee was lowest with the cane in the opposite hand and highest with it on the same side (Chan et al., 2005). A later study of people with the same condition found no difference between the two sides in the peak force through the leg (Fang et al., 2015). The studies are small and measured different things. Patient guides still teach the opposite hand, and so does this book. If a long-time user does well with the cane on the "wrong" side, ask the physiotherapist before you change it.</p>''') + '''
@@ -86,12 +84,11 @@ AIDS = skill_open(
  (True, "Check that the client is ready: they walk safely on the flat, and the physiotherapist or order allows stairs. Put on the belt. Most clients should not take a walker on stairs.", "Crutches on stairs need strength and good balance.", "University Health Network (2015); McCue (2026); HealthLink BC (2023b)"),
  (False, "Have the client hold the rail with one hand, and both crutches (or the cane) in the other.", "A solid rail is steadier than a crutch.", "Nova Scotia Health (2024)"),
  (True, "Stand below the client: behind when they go up, and in front when they go down. Keep one hand on the belt. While the client is learning, have a second trained person with you.", "People tend to fall down the stairs, not up. A Scottish training program says that staff should never take a client onto the stairs alone.", "University Health Network (2015); MedlinePlus (2024); NHS Education for Scotland (2012)"),
- (False, "<strong>Up:</strong> stronger leg, then weaker leg, then aid (<a href=\"#fig-crutchup\">{{ref:crutchup}}</a>).", "The strong leg lifts the body.", "Nova Scotia Health (2024)"),
- (False, "<strong>Down:</strong> aid, then weaker leg, then stronger leg (<a href=\"#fig-crutchdown\">{{ref:crutchdown}}</a>).", "The strong leg lowers the body, and the aid is ready below.", "Nova Scotia Health (2024)"),
+ (False, "<strong>Up:</strong> stronger leg, then weaker leg, then aid (<a href=\"#fig-crutchstairs\">{{ref:crutchstairs}}</a>, 1).", "The strong leg lifts the body.", "Nova Scotia Health (2024)"),
+ (False, "<strong>Down:</strong> aid, then weaker leg, then stronger leg (<a href=\"#fig-crutchstairs\">{{ref:crutchstairs}}</a>, 2).", "The strong leg lowers the body, and the aid is ready below.", "Nova Scotia Health (2024)"),
  (False, "One step at a time. Stop on each step until the client is steady. If it is too hard, the client can go up or down sitting on the stairs.", "Sitting is slow but safe.", "McCue (2026)"),
 ]) + '''
-{{fig:crutchup}}
-{{fig:crutchdown}}
+{{fig:crutchstairs}}
 ''' + box("teach", "Before the client goes home", '''<ul>
 <li>Remove loose rugs and cords, and watch for pets underfoot.</li>
 <li>Check the rubber tips every week. Use ice tips outdoors in winter, and remove them indoors.</li>
@@ -111,7 +108,7 @@ AIDS = skill_open(
 ''' + doc("2026-04-14 1620. Underarm crutches fitted: pads 5 cm below axillae, grips at wrist crease, elbows slightly bent, tips intact. Order: non-weight-bearing L leg x 6 weeks. Taught flat walking, sit to stand, and stairs with rail. Client returned demonstration on 4 stairs up and down with belt x 1 staff; kept L foot off floor, weight on hands. Wife present. Written guide given. Knows to report numb hands. ——— A. Student, PN student")
 
 ROM = skill_open(
- '<p>Range of motion (ROM) is the full movement that a joint can make. ROM exercises move joints that the client is not using enough. They are <strong>active</strong> when the client does the movement alone, <strong>active-assisted</strong> when you help, and <strong>passive</strong> when you do all of the movement.</p>',
+ '<p>Range of motion (ROM) is the full movement that a joint can make. ROM exercises move joints that the client is not using enough. They are <strong>active</strong> when the client does the movement alone, <strong>active-assisted</strong> when you help, and <strong>passive</strong> when you do all of the movement.</p>{{fig:rom}}',
  "Who does this", '<p>This is not a controlled act when you move a joint gently within its <em>usual</em> range. A physiotherapist usually writes the plan. Check it, or ask, before you move a joint that is fractured, newly operated on, dislocated, hot and swollen, or near a blood clot.</p>',
  ["The exercise plan: which joints, how far, how many times", "Pillow or rolled towel for support", "Sheet or blanket to keep the client covered", "Pain medication, given early enough to work"]) + '''
 <h2 id="{ID}-why">What ROM exercises can and cannot do</h2>
@@ -121,7 +118,7 @@ ROM = skill_open(
 ''' + table("Table 3.25 Main joints and their movements", ["Joint", "Movements"], [
  ["Neck", "Chin to chest and back to level; ear to shoulder; look left and right. <strong>Active only</strong>, unless a therapist directs you"],
  ["Shoulder", "Arm forward and up (flexion), back down (extension; <a href=\"#fig-flexext\">{{ref:flexext}}</a>), out to the side (abduction), back in (adduction; <a href=\"#fig-abad\">{{ref:abad}}</a>), turn in and out (rotation)"],
- ["Elbow and forearm", "Bend and straighten; palm up (supination) and palm down (pronation)"],
+ ["Elbow and forearm", "Bend and straighten; palm up (supination) and palm down (pronation; <a href=\"#fig-hand_moves\">{{ref:hand_moves}}</a>)"],
  ["Wrist and fingers", "Bend and straighten; side to side; make a fist; spread the fingers; thumb to each fingertip (opposition)"],
  ["Hip", "Knee toward chest (flexion), leg down (extension), out to the side and back (abduction and adduction), roll in and out (rotation; <a href=\"#fig-rotation\">{{ref:rotation}}</a>)"],
  ["Knee", "Bend and straighten"],
@@ -131,6 +128,7 @@ ROM = skill_open(
 {{fig:abad}}
 {{fig:rotation}}
 {{fig:special}}
+{{fig:hand_moves}}
 <h2 id="{ID}-steps">Steps</h2>
 ''' + steps("Table 3.26 Passive and active-assisted range of motion (★ critical step)", [
  (False, "Complete the before-care routine (Section 1.1).", "Sets up safe care.", "Section 1.1"),
@@ -145,7 +143,6 @@ ROM = skill_open(
  (False, "Work in order, for example from shoulder to fingers and from hip to toes, and then the other side.", "A routine means that no joint is missed.", "Standard nursing practice"),
  (False, "Complete the after-care routine. Report and chart what you found.", "A change from yesterday is the useful part.", "Standard nursing practice"),
 ]) + '''
-{{fig:rom}}
 ''' + box("safety", "Stop and report", '''<p>Do not exercise a calf or arm that is newly swollen, warm and painful. This may be a blood clot (deep vein thrombosis). Report it, and wait for direction. Stop if the client has new chest pain or shortness of breath, or if a joint is suddenly more painful, hot or out of shape.</p>''') + box("life", "Adapting to the client", '''<ul>
 <li><strong>Infants and children:</strong> use songs and play, and teach the parents. Never swing or pull a young child by the hands or forearms, because the elbow can slip out of joint.</li>
 <li><strong>Older adults:</strong> a joint may have been stiff for years. Keep the range it has, and do not try to regain the rest.</li>

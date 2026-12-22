@@ -8,7 +8,7 @@ DOW = "Downey (2020)"
 WC9 = "Tecson et al. (2025)"
 
 MOBIL = skill_open('''<p><strong>Early mobilization</strong> means getting a client to sit, stand and walk as soon as it is safe after surgery, often on the same day. Lying still has a price: muscles shrink, the base of the lungs closes, clots form, and the bowel sleeps.</p>
-<p>Pain is the main barrier, and <strong>splinting</strong> helps. The client holds a firm pillow or folded blanket over the incision while moving, coughing, laughing or sneezing.</p>''',
+<p>Pain is the main barrier, and <strong>splinting</strong> helps. The client holds a firm pillow or folded blanket over the incision while moving, coughing, laughing or sneezing.</p>{{fig:splint}}''',
  "mobilizing after surgery", '''<p>Helping a client to move is not a controlled act. Most recovery plans include it from the first day. <strong>Check the orders for limits</strong>: weight bearing, a brace, hip rules, bed rest after some procedures, or how high the head may be.</p>
 <p>RNs and RPNs both do this. The first time up after surgery needs a nurse or a physiotherapist at the bedside. Family and care staff can help later. Ask the physiotherapist to assess first if the client was weak before surgery, or had joint, spine or chest surgery.</p>''',
  ["Order and activity limits", "Firm pillow or folded blanket", "Non-slip shoes or socks, and a transfer belt if policy says", "Walker or cane, if the client uses one", "Blood pressure cuff and pulse oximeter", "IV pole on wheels, and clips for drains and catheter", "Chair with arms, close to the bed", "A second person for the first time up"]) + '''
@@ -21,7 +21,6 @@ MOBIL = skill_open('''<p><strong>Early mobilization</strong> means getting a cli
 ''' + box("deeper", "Does everybody need to cough?", '''<p>Traditional teaching is, "Turn, cough and deep breathe every hour." Some Canadian client handouts still advise it (MyHealth.Alberta.ca, 2026). The evidence for routine chest exercises after surgery is thin (Pasquina et al., 2006). The American respiratory therapists' guideline does not recommend special treatments to clear the airway if the client can clear it with a cough (Strickland et al., 2013).</p>
 <p>A reasonable plan: <strong>deep breaths and walking for everyone. Coughing for clients who have mucus to clear.</strong> Follow your agency's plan, and see Section 16.1.</p>
 <p><strong>Ask the surgeon before you ask for a strong cough</strong> after surgery on the brain or the eye, or a hernia repair. A cough raises the pressure in the head, the eye and the abdomen (Chen et al., 2020). Advice on this comes from how the body works, and not from trials.</p>''') + '''
-{{fig:splint}}
 <h2 id="{ID}-steps">Steps</h2>
 ''' + steps("Table 17.18 First time up after surgery, with a splinted incision (★ critical step)", [
  (False, "Complete your before-care routine (Section 1.1), with two identifiers.", "Sets up safe care.", "Section 1.1"),
@@ -69,7 +68,7 @@ MOBIL = skill_open('''<p><strong>Early mobilization</strong> means getting a cli
 ''' + doc("1640 Day of surgery. Awake, oriented, pain 3/10 thirty min after analgesia, nausea 0. Straight leg raise strong both sides. Lying BP 126/74, P 80. Taught splinting with pillow; client showed it back. Log-rolled, sat on edge of bed 5 min: BP 120/72, P 86, no dizziness. Stood with 2 assists, walked 3 m to chair. After: SpO₂ 96% RA, RR 16, pain 4/10, dressing dry. In chair 25 min, back to bed with 1 assist. SCD reapplied, cycle seen. Plan: hallway walk this evening. ——— T. Beaulieu, BScN student")
 
 INCISION = skill_open('''<p>An <strong>incision</strong> is a cut made by a surgeon and closed with sutures, staples, glue or strips. When the edges are held together, they heal in a thin line. This is <strong>healing by primary intention</strong>.</p>
-<p>Your task is to compare: today with yesterday (<a href="#fig-healing">{{ref:healing}}</a>), this side with the other side, and what you see with what is normal for this day. This page is about closed surgical incisions. Open wounds are in Section 15.3, dressings in Section 15.4, and taking out sutures and staples in Section 15.8.</p>''',
+<p>Your task is to compare: today with yesterday (<a href="#fig-healing">{{ref:healing}}</a>), this side with the other side, and what you see with what is normal for this day. This page is about closed surgical incisions. Open wounds are in Section 15.3, dressings in Section 15.4, and taking out sutures and staples in Section 15.8.</p>{{fig:staples}}''',
  "assessing an incision", '''<p>Looking at an incision is not a controlled act and needs no order. <strong>Taking off the first surgical dressing may need one.</strong> Many surgeons want to see the wound first, or want the dressing left for a set time. Check before you lift the edge.</p>
 <p>RNs and RPNs both assess incisions. An RPN consults the RN or the surgeon when the incision is opening, when infection seems to be spreading, or when the client is unwell.</p>''',
  ["The order about the first dressing", "Operation date, and the last wound note", "Good light", "Clean gloves, and sterile gloves or forceps if policy says", "Single-use ruler, and a skin marker", "New dressing", "Sterile saline and sterile gauze: <strong>know where they are</strong>, in case a wound opens"]) + '''
@@ -97,7 +96,6 @@ INCISION = skill_open('''<p>An <strong>incision</strong> is a cut made by a surg
  (False, "Complete your after-care routine (Section 1.1). Document what you saw, and not just \"looks good\".", "The next nurse has to compare with your words.", STD),
 ]) + '''
 <p class="small">Source note: For a sudden gush of fluid as a sign that the deep layers have opened (step 8), we found no Ontario or Canadian guideline that we could open in December 2026. A surgery manual and a nursing journal from the United States are cited instead.</p>
-{{fig:staples}}
 {{fig:ports}}
 {{fig:healing}}
 {{fig:bruise}}

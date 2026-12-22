@@ -2,12 +2,19 @@
  {
   "slug": "cups",
   "commons_title": "Home Care Cup Types.png",
-  "file": "cns08_cups.png",
-  "width": 1024,
-  "height": 768,
+  "file": "cns08_cups_trim.png",
+  "width": 1014,
+  "height": 384,
   "licence": "CC BY-SA 4.0",
   "licence_url": "https://creativecommons.org/licenses/by-sa/4.0",
   "author": "BruceBlaus",
+  "change": "Cropped.",
+  "crop": [
+   0.0,
+   0.22,
+   0.99,
+   0.72
+  ],
   "alt": "Drawing of five adapted cups: one with two handles, one with a T-shaped handle, one with a V-shaped cut-out in the rim, and two with lids that have a small opening.",
   "caption": "Adapted cups. Two handles help weak or shaky hands. A cut-out rim leaves room for the nose, so the client can drink without tipping the head back."
  },
@@ -106,24 +113,38 @@
  {
   "slug": "fine_tube",
   "commons_title": "Enteral feeding tube stylet retracted.png",
-  "file": "cns08_fine_tube.png",
+  "file": "cns08_fine_tube_trim.jpg",
   "width": 1600,
-  "height": 964,
+  "height": 891,
   "licence": "CC BY-SA 4.0",
   "licence_url": "https://creativecommons.org/licenses/by-sa/4.0",
   "author": "Tenbergen",
+  "change": "Cropped.",
+  "crop": [
+   0.04,
+   0.09,
+   0.97,
+   0.95
+  ],
   "alt": "Photograph of a long, thin, flexible yellow feeding tube in a loop, with centimetre marks. A wire stylet is partly pulled out at the connector end.",
   "caption": "A small-bore feeding tube, size 8 French, with its wire stylet partly withdrawn. The stylet stiffens the tube for insertion. Never put it back in while the tube is in the client."
  },
  {
   "slug": "ng_route",
   "commons_title": "Nasogastric Intubation.png",
-  "file": "cns08_ng_route.png",
+  "file": "cns08_ng_route_cut.jpg",
   "width": 750,
-  "height": 1500,
+  "height": 1384,
   "licence": "CC BY-SA 4.0",
   "licence_url": "https://creativecommons.org/licenses/by-sa/4.0",
   "author": "BruceBlaus",
+  "change": "Cropped.",
+  "crop": [
+   0,
+   0,
+   1,
+   0.923
+  ],
   "alt": "Anatomical drawing of the head and torso showing a tube that passes through the nose, down the throat and esophagus, and into the stomach.",
   "caption": "The route of a nasogastric tube. At the back of the throat, the opening to the airway lies just in front of the esophagus, so a tube can go the wrong way."
  },
@@ -158,6 +179,24 @@
   "change": "Cropped, numbered and placed side by side."
  },
  {
+  "slug": "tube_holes",
+  "commons_title": null,
+  "file": "cns08_tube_holes_photo.jpg",
+  "width": 1029,
+  "height": 1259,
+  "licence": "CC BY 4.0",
+  "author": "Yen-Chun Chen and others (2014)",
+  "source": {
+   "kind": "Photo",
+   "title": "A common type of nasogastric tube (Figure 3)",
+   "author": "Yen-Chun Chen and others (2014)",
+   "place": "PLoS ONE, 9(2), e88046",
+   "url": "https://doi.org/10.1371/journal.pone.0088046",
+   "licence": "CC BY 4.0",
+   "licence_url": "https://creativecommons.org/licenses/by/4.0/"
+  }
+ },
+ {
   "slug": "ng_secured",
   "commons_title": "Man with NG feeding tube wearing a zebra baseball cap.jpg",
   "file": "cns08_ng_secured.jpg",
@@ -172,7 +211,7 @@
  {
   "slug": "xray",
   "commons_title": "ETTubeandNGtubeMarked.png",
-  "file": "cns08_xray.png",
+  "file": "cns08_xray.jpg",
   "width": 860,
   "height": 931,
   "licence": "CC BY-SA 4.0",
@@ -203,14 +242,21 @@
  {
   "slug": "ph_strips",
   "commons_title": "PH strips-different range.jpg",
-  "file": "cns08_ph_strips.jpg",
+  "file": "cns08_ph_strips_trim.jpg",
   "width": 1600,
-  "height": 1133,
+  "height": 865,
   "licence": "CC BY-SA 3.0",
   "licence_url": "https://creativecommons.org/licenses/by-sa/3.0",
   "author": "Lilly_M",
+  "change": "Cropped.",
+  "crop": [
+   0.0,
+   0.198,
+   1.0,
+   0.962
+  ],
   "alt": "Photograph of three clear boxes of pH strips with colour charts on the front. The first covers pH 0 to 14 in steps of 1. The second covers pH 5 to 10 in steps of 0.5. The third covers pH 4.0 to 7.0 in smaller steps: 4.0, 4.4, 4.7, 5.0, 5.3, 5.5 and 5.8 can be read.",
-  "caption": "Three ranges of pH strip. The box on the right helps most with a feeding tube: its small steps lie where the decision is made, and the wide-range box on the left has only whole numbers. A pH of 5.5 or lower fits with the stomach; some agencies use 5.0. Use strips approved for gastric fluid (these are laboratory strips), and read the strip against the chart on its own pack."
+  "caption": "Three ranges of pH strip. The box on the right helps most with a feeding tube: its small steps lie where the decision is made, and the wide-range box on the left has only whole numbers. Use strips approved for gastric fluid (these are laboratory strips), and read the strip against the chart on its own pack."
  },
  {
   "slug": "formula",
@@ -279,7 +325,7 @@
  {
   "slug": "gtube",
   "commons_title": "Gastric Feeding Tube Adult.png",
-  "file": "cns08_gtube.png",
+  "file": "cns08_gtube.jpg",
   "width": 750,
   "height": 1500,
   "licence": "CC BY-SA 4.0",

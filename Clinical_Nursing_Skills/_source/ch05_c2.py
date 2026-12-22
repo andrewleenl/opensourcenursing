@@ -7,10 +7,9 @@ CH = "Statistics Canada (2016)"
 RCP = "RCP (2017)"
 
 SPO2 = skill_open(
- '<p>A pulse oximeter shines red and infrared light through a finger, toe or earlobe and estimates how much of the hemoglobin in the arteries is carrying oxygen. The result, <strong>SpO₂</strong>, is a percentage. It is quick and painless. It is also an estimate: it can be wrong, and it does not measure how well the client is breathing out carbon dioxide or how much hemoglobin they have.</p>',
+ '<p>A pulse oximeter shines red and infrared light through a finger, toe or earlobe and estimates how much of the hemoglobin in the arteries is carrying oxygen. The result, <strong>SpO₂</strong>, is a percentage. It is quick and painless. It is also an estimate: it can be wrong, and it does not measure how well the client is breathing out carbon dioxide or how much hemoglobin they have.</p>{{fig:spo2_finger}}',
  "Who does this", '<p>Pulse oximetry is not a controlled act and needs no order. RNs, RPNs and students under supervision do it. Giving oxygen in response to the number is a different decision with its own rules: see Chapter 16.</p>',
  ["Pulse oximeter licensed as a medical device in Canada", "A sensor made for the site (finger, earlobe, forehead or toe)", "A watch, to count the pulse for comparison", "Nail polish remover, and a warm blanket", "Disinfectant wipes"]) + '''
-{{fig:spo2_finger}}
 <h2 id="{ID}-steps">Steps</h2>
 ''' + steps("Table 5.20 Measuring oxygen saturation (★ critical step)", [
  (False, "Complete the before-care routine (Section 1.1).", "Sets up safe care.", "Section 1.1"),
@@ -51,7 +50,7 @@ SPO2 = skill_open(
 ''' + doc("2026-07-07 1410. SpO₂ 94% RA, R index finger, good signal, P on oximeter 98 (radial 98). RR 24 (18 at 1000), restless, says \"I can't get enough air\". Repeated L earlobe: 93% RA. Reading may be falsely high in relation to presentation. HOB raised. K. Boateng, RN, at bedside 1412; ABG requested. ——— S. Whitford, RPN")
 
 HWB = skill_open(
- '<p>Weight is used to calculate medication doses, plan nutrition and track fluid. Height is needed for body mass index (BMI) and for many doses. A wrong weight can lead to a wrong dose, so measure it. Do not estimate it or copy an old value (Institute for Safe Medication Practices Canada [ISMP Canada], 2016). For many people, being weighed is also stressful. How you do it decides whether they come back.</p>',
+ '<p>Weight is used to calculate medication doses, plan nutrition and track fluid. Height is needed for body mass index (BMI) and for many doses. A wrong weight can lead to a wrong dose, so measure it. Do not estimate it or copy an old value (Institute for Safe Medication Practices Canada [ISMP Canada], 2016). For many people, being weighed is also stressful. How you do it decides whether they come back.</p>{{fig:scale}}',
  "Who does this", '<p>Measuring height, weight and waist is not a controlled act and needs no order. RNs, RPNs, students and, in many settings, unregulated care providers do it. The nurse interprets the result. Use a mechanical lift with a scale only if you have been trained on it (Section 3.7).</p>',
  ["Calibrated scale for this client: standing, chair, wheelchair (<a href=\"#fig-scale\">{{ref:scale}}</a>), bed or lift scale, with enough capacity", "Wall-mounted height measure (stadiometer)", "Flexible, non-stretch tape measure", "Clean paper or a wipe for the scale platform", "A private space"]) + '''
 <h2 id="{ID}-steps">Steps</h2>
@@ -70,7 +69,6 @@ HWB = skill_open(
 ]) + '''
 {{tab:height}}
 {{fig:stadiometer}}
-{{fig:scale}}
 <h2 id="{ID}-daily">Daily weights</h2>
 <p>A daily weight is the simplest way to follow fluid in clients with heart failure, kidney disease or swelling. One litre of fluid weighs about one kilogram. Weigh at the same time each day, before breakfast and after the client has passed urine, on the same scale and in similar clothes (Island Health, 2012; Royal Victoria Regional Health Centre, n.d.).</p>
 <p>In heart failure, Canadian teaching sheets ask clients to call when they gain <strong>more than 2 kg in 2 days, or more than 2.5 kg in 1 week</strong> (Island Health, 2012; Royal Victoria Regional Health Centre, n.d.). The numbers differ a little. The Ontario clinic's own diary says to call sooner, for more than 1 kg in one day. Use the numbers on the client's own plan. A bed scale must be zeroed with the same linens and equipment each time.</p>
@@ -149,7 +147,8 @@ EWS = skill_open(
 <li><strong>Clients at the end of life:</strong> the goals of care decide what is measured. Comfort comes first, and a high score may not call for a rapid response team.</li>
 </ul>''') + '''
 <h2 id="{ID}-report">What to report</h2>
-<p>Report in plain words: what changed, how fast, and what you want. Section 19.1 covers the rapid response team and what happens when it arrives.</p>
+<p>Report in plain words: what changed, how fast, and what you want (<a href="#fig-call">{{ref:call}}</a>). Section 19.1 covers the rapid response team and what happens when it arrives.</p>
+{{fig:call}}
 ''' + sbar("\"Rapid response to 3 North, bed 8. Solange Dubois, born January 30, 1958, NEWS2 of 10, up from 2 at noon.\"",
  "\"She is day 1 after bowel surgery. She has type 2 diabetes. She was walking this morning.\"",
  "\"Respirations 26, SpO₂ 94% on 2 litres, blood pressure 98/54, pulse 114, temperature 38.0, alert. Her abdomen is hard and she is sweating. I am worried about sepsis or a leak.\"",

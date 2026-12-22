@@ -8,6 +8,7 @@ were saved as JPG). This script only crops, places side by side and numbers. The
 source= in figures_ch17.py. Then run resolve_figures.py 17.
 """
 import sys
+from PIL import Image
 from photo_figures import photo, sheet, save
 
 OUT = "cns17/cns17_{}_photo.jpg"
@@ -22,7 +23,8 @@ def applyaes():
 
 
 def evis():
-    save(OUT.format("evis"), photo("ch17_openstax_dehiscence", 1202, 561))
+    im = photo("ch17_openstax_dehiscence", 1202, 561)
+    s = Image.new("RGB", (im.width + 40, im.height + 36), "white"); s.paste(im, (20, 20)); save(OUT.format("evis_margin"), s)
 
 
 def scd():
@@ -30,8 +32,19 @@ def scd():
     save(OUT.format("scd"), photo("ch17_openstax_scd", 1533, 1118))
 
 def splint():
-    # OpenStax Maternal-Newborn Nursing, Figure 21.8 (its own labels, a and b).
-    save(OUT.format("splint"), photo("ch17_openstax_splint", 1306, 953))
+    """OpenStax Maternal-Newborn Nursing, Figure 21.8: the pillow drawing, then the three steps of getting up, one below the other."""
+    from PIL import Image, ImageChops
+    from photo_figures import number, HERE
+    import os
+    sp = Image.open(os.path.join(HERE, "photos", "ch17_openstax_splint.jpg")).convert("RGB")
+    a = sp.crop((490, 0, 835, 505)); a = a.resize((round(345 * 1000 / 505), 1000), Image.LANCZOS); steps = []
+    for x in (0, 447, 896):
+        q = sp.crop((x, 595, x + 410, 908)); box = ImageChops.difference(q, Image.new("RGB", q.size, "white")).convert("L").point(lambda v: 255 * (v > 25)).getbbox()
+        q = q.crop((0, max(0, box[1] - 4), 410, min(313, box[3] + 4))); steps.append(q.resize((590, round(q.height * 590 / 410)), Image.LANCZOS))
+    gap = (1000 - sum(q.height for q in steps)) // 2; s = Image.new("RGB", (a.width + 90 + 590, 1000), "white"); s.paste(number(a, 1), (0, 0)); y = 0
+    for i, q in enumerate(steps):
+        s.paste(q, (a.width + 90, y)); s.paste(number(Image.new("RGB", (84, 84), "white"), i + 2), (a.width + 12, y)); y += q.height + gap
+    save("cns17/cns17_splint_steps_photo.jpg", s)
 
 def healing():
     # The same stitched elbow incision 4, 9 and 15 days after surgery (three Commons photos by one author).

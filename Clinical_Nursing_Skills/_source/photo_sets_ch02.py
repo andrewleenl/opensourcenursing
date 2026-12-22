@@ -27,6 +27,27 @@ def hamper():
         photo("ch02_hospital_bins", 960, 900, (.1, 0, .9, 1))])
 
 
+def ppe_order():
+    """The four pieces in the order they go on: 1 gown, 2 mask, 3 visor, 4 gloves. The two wide photos stand one above the other."""
+    h = 900; m = (h - GAP) // 2
+    c = [photo("ch02_auckland_gown", 560, h, mid=(.5, .5)), photo("ch02_auckland_mask", 780, m, (0, .055, 1, .715)),
+         photo("ch02_auckland_visor", 780, m, (.1, .295, .86, .835)), photo("ch02_auckland_gloves", 620, h, (.065, .12, 1, 1), mid=(.5, .3))]
+    s = Image.new("RGB", (560 + 780 + 620 + 2 * GAP, h), "white")
+    for i, (x, y) in enumerate([(0, 0), (560 + GAP, 0), (560 + GAP, m + GAP), (560 + 780 + 2 * GAP, 0)]):
+        s.paste(number(c[i], i + 1), (x, y))
+    save("cns02/cns02_ppe_order_photo.jpg", s)
+
+
+def needle():
+    """The same safety syringe: 1 needle exposed, 2 shield locked over it."""
+    row("cns02/cns02_needle_photo.jpg", [photo("ch02_needle_open", 1000, 740), photo("ch02_needle_shut", 680, 740, (0, .045, .59, 1))])
+
+
+def n95():
+    """Two shapes of N95 respirator: 1 cup shape from outside, 2 cup shape from inside, 3 duckbill, folded flat."""
+    row("cns02/cns02_n95_photo.jpg", [photo("ch02_n95_front", 420, 560, (.195, .11, .775, .67)), photo("ch02_n95_inside", 560, 560, (.185, .2, .815, .64)), photo("ch02_duckbill", 751, 560)])
+
+
 def rub():
     """The eight pictures around the clock of Hegasy's poster, in order. The tan poster background becomes grey."""
     import numpy as np
@@ -70,7 +91,7 @@ def signs():
     save("cns02/cns02_signs_photo.jpg", s)
 
 
-FIGS = dict(hamper=hamper, rub=rub, monitor=monitor, doff=doff, signs=signs)
+FIGS = dict(ppe_order=ppe_order, n95=n95, needle=needle, hamper=hamper, rub=rub, monitor=monitor, doff=doff, signs=signs)
 
 if __name__ == "__main__":
     for k in (sys.argv[1:] or FIGS): FIGS[k]()

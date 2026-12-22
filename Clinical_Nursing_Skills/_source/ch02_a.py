@@ -5,7 +5,6 @@ OUTCOMES = outcomes(2)      # the outcomes and their competency numbers are in c
 
 INTRO = '''<p>Most microorganisms in health care travel on hands (<a href="#fig-handprint">{{ref:handprint}}</a>). They move from a client to a bed rail, from the bed rail to a nurse, and from the nurse to the next client. No one sees it happen. This chapter teaches the eight skills that break that chain: cleaning your hands in two ways, deciding what protection you need, putting it on, taking it off, checking an N95 respirator, setting up precautions, and staying safe around sharps.</p>
 <p>These skills protect three people at once: the client in front of you, the next client, and you. Later chapters do not repeat them. When a steps table says "Clean your hands" or "Put on PPE", it means the steps taught here.</p>
-{{fig:handprint}}
 ''' + box("canada", "Whose rules are these?", '''<ul>
 <li>In Ontario, the main guidance comes from the Provincial Infectious Diseases Advisory Committee (PIDAC), which advises Public Health Ontario. This chapter uses its documents on hand hygiene (PIDAC, 2014), acute respiratory infection (PIDAC, 2025a), routine practices and additional precautions (PIDAC, 2025b) and clinical offices (PIDAC, 2026).</li>
 <li>Canada-wide guidance comes from the Public Health Agency of Canada (PHAC).</li>
@@ -13,6 +12,7 @@ INTRO = '''<p>Most microorganisms in health care travel on hands (<a href="#fig-
 <li>Guidance changes. Public Health Ontario updated parts of its material in 2025 and 2026. Check for the current version when you start on a new unit.</li>
 </ul>''') + '''
 <h2 id="chain">How infection spreads, and where you can stop it</h2>
+{{fig:handprint}}
 <p>For an infection to spread, a microorganism needs a source, a way out, a route to travel, a way in, and a person who can be infected. Nurses can break the chain at almost every link, but the route is where your hands and your equipment matter most. There are three main routes:</p>
 <ul>
 <li><strong>Contact:</strong> by touch, either directly from the person or from a surface or item they have contaminated.</li>

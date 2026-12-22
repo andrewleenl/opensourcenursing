@@ -75,7 +75,7 @@ BATH = skill_open(
 ''' + doc("2026-04-23 0930. Assisted bed bath with disposable cloths. Washed own face, hands and chest. Skin warm, dry and intact. Folds under breasts clean and dry. Skin over sacrum and both heels same colour, temperature and firmness as skin nearby. No pain on touch. Moisturizer to lower legs. Shortness of breath when flat for 2 min; settled with head of bed raised, SpO₂ 95% on room air. ——— D. Moreau, RPN")
 
 PERI = skill_open(
- '<p>Perineal care is washing the genital and anal areas. It removes urine, stool and discharge, which break down the skin, and it reduces odour and discomfort. It is part of the daily bath, and is also given after each time a client is incontinent. Clients who can wash themselves should be offered the chance.</p>',
+ '<p>Perineal care is washing the genital and anal areas. It removes urine, stool and discharge, which break down the skin, and it reduces odour and discomfort. It is part of the daily bath, and is also given after each time a client is incontinent. Clients who can wash themselves should be offered the chance.</p>{{fig:perineum}}',
  "Order, authority and consent", '<p>Washing the outside of the genital area is not a controlled act and needs no order. RNs, RPNs and trained unregulated care providers give this care. Putting anything <em>into</em> the vagina, urethra or rectum is a controlled act, and is not part of perineal care. Ask for consent for this step on its own, even if the client has agreed to a bath. If the client says no, find out why, offer choices (a different caregiver, a later time, washing themselves), and respect the answer.</p>',
  ["Clean gloves, 2 pairs or more", "Basin of fresh warm water (38 to 43 °C for an adult) and a mild cleanser, <strong>or</strong> disposable perineal cloths", "4 or more washcloths, and towels", "Waterproof pad", "Skin protectant (barrier) product if the client is incontinent", "Clean brief or pad, if used", "Bath blanket for draping"]) + '''
 <h2 id="{ID}-steps">Steps</h2>
@@ -95,7 +95,6 @@ PERI = skill_open(
  (True, "Remove the pad and gloves, clean your hands, cover the client and complete the after-care routine (Section 1.1). Thank the client, and ask how that was for them.", "Gloves that have touched this area contaminate everything they touch next.", "PIDAC (2025b)"),
 ]) + '''
 {{tab:peri_direction}}
-{{fig:perineum}}
 ''' + box("safety", "The foreskin: three rules", '''<ol>
 <li><strong>Never force it.</strong> Forcing causes pain, bleeding and scarring.</li>
 <li><strong>Do not draw back a young child's foreskin.</strong> It separates from the tip of the penis slowly, over years. It may not draw back fully until age 3 to 5, or even until after puberty. Wash the outside only (Canadian Paediatric Society, 2021).</li>

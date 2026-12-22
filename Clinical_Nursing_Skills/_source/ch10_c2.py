@@ -8,7 +8,7 @@ QCH = "Queensway Carleton Hospital (2024)"
 WA = "WA Country Health Service (2025)"
 
 EMPTY = skill_open('''<p>An ostomy is a surgical opening that lets stool or urine leave through the abdomen. The part you can see is the <strong>stoma</strong>: the inner lining of the bowel, turned back and stitched to the skin. It has no feeling, and the client cannot hold anything back, so a pouch collects the output (<a href="#fig-bags">{{ref:bags}}</a>). Most pouches are emptied several times a day.</p>
-<p>Emptying is the first skill a client needs before going home. It is also when you find dehydration, blockage and bleeding.</p>''',
+<p>Emptying is the first skill a client needs before going home. It is also when you find dehydration, blockage and bleeding.</p>{{fig:worn}}''',
  "emptying a pouch", '''<p>Emptying a pouch is not a controlled act, because nothing goes into the stoma (CNO, {y:scope}). RNs, RPNs and students can do it, and unregulated care providers can be taught to. The nurse still assesses the output and the stoma, and acts on them.</p>
 <p>The expert to call is an <strong>NSWOC</strong>: a nurse specialized in wound, ostomy and continence, who can also help you to find the right product. Many clients and older books still say "ET nurse". This chapter follows the national guides written by these nurses for clients (Nurses Specialized in Wound, Ostomy and Continence Canada [NSWOCC], 2022a, 2022b).</p>''',
  ["Gloves, and eye protection and a gown if splashing is likely", "Measuring container, if output is recorded", "Toilet, commode or bedpan", "Toilet paper or tissues", "Waterproof pad", "Pouch deodorant, if the client uses it"]) + '''
@@ -39,7 +39,6 @@ EMPTY = skill_open('''<p>An ostomy is a surgical opening that lets stool or urin
   (False, "Complete your after-care routine (Section 1.1). Record the output and add it to the fluid balance (Section 8.3).", "One pouch means little. The 24-hour total tells the story.", WA),
  ]) + '''
 {{fig:emptying}}
-{{fig:worn}}
 <p><strong>Gas</strong> fills a pouch too. Many pouches have a filter. If not, tilt the end up, open it a little, let the gas out, and close it. Never poke a hole in a pouch.</p>
 <h2 id="{ID}-high">Too much: high output and dehydration</h2>
 <p>The colon takes back water and salt, and a client with an ileostomy has lost that step. Dehydration is the leading stoma-related reason for going back to hospital after ileostomy surgery. About 6 in 100 clients are readmitted with it in the first 30 days (Vogel et al., 2022).</p>
@@ -73,11 +72,11 @@ EMPTY = skill_open('''<p>An ostomy is a surgical opening that lets stool or urin
 <li>Thin tubes called stents may come out through a new stoma. <strong>Never pull or remove them.</strong> Follow your agency's policy on sterile technique while it is new.</li>
 <li>During a change, hold a rolled gauze at the opening to soak up urine, so that the skin stays dry. Do not push it in.</li></ul>''') + '''
 {{fig:urostomy}}
+{{fig:kids}}
 ''' + box("life", "emptying a pouch at every age", '''<ul>
 <li><strong>Newborns and infants:</strong> small pouches fill fast and babies dry out fast. Weigh or measure output, and know the limit set in mL per kilogram. Empty at each diaper change (<a href="#fig-kids">{{ref:kids}}</a>).</li>
 <li><strong>Children and teens:</strong> let them learn a step at a time. Ask who at school knows. Teens often worry most about odour, sports and dating.</li>
 <li><strong>Older adults:</strong> weak hands, poor sight or tremor make closures hard. An NSWOC can find an easier one. Clients who cannot say that they are thirsty need their output watched.</li></ul>''') + '''
-{{fig:kids}}
 <h2 id="{ID}-report">What to report</h2>
 <ul><li><strong>Emergency:</strong> no output with cramps or vomiting; steady bleeding from the stoma or blood filling the pouch; fainting or confusion with high output; no urine from a urostomy.</li>
 <li><strong>The same shift:</strong> output above your agency's limit; thirst, dizziness, cramps, dark urine; whole pills in the pouch.</li></ul>
@@ -88,14 +87,13 @@ EMPTY = skill_open('''<p>An ostomy is a surgical opening that lets stool or urin
 <h2 id="{ID}-doc">Documentation example</h2>
 ''' + doc("1100 Ileostomy pouch 1/3 full. Emptied 220 mL thin, dark green-brown stool, no blood. Client opened and closed the clip with verbal cues. Stoma red, moist. Barrier edge intact, no itching. Output since 0700: 410 mL. Intake 600 mL. States not thirsty, no dizziness. ——— S. Arsenault, RPN")
 
-CHANGE = skill_open('''<p>Changing the pouching system means taking off the old skin barrier and pouch, checking the stoma and the skin, and putting on a new system that fits. The barrier is also called the <strong>wafer</strong> or <strong>flange</strong> (<a href="#fig-wafer">{{ref:wafer}}</a>). The aim is simple: no leaks and healthy skin. In a study of people in their first year with a stoma, 85% had some skin damage around it, and 43% had a leak outside the barrier in the 2 weeks before they were asked (Brady et al., 2025).</p>''',
+CHANGE = skill_open('''<p>Changing the pouching system means taking off the old skin barrier and pouch, checking the stoma and the skin, and putting on a new system that fits. The barrier is also called the <strong>wafer</strong> or <strong>flange</strong> (<a href="#fig-wafer">{{ref:wafer}}</a>). The aim is simple: no leaks and healthy skin. In a study of people in their first year with a stoma, 85% had some skin damage around it, and 43% had a leak outside the barrier in the 2 weeks before they were asked (Brady et al., 2025).</p>{{fig:wafer}}''',
  "changing a pouch and barrier", '''<p>This is not a controlled act, because nothing goes into the stoma (CNO, {y:scope}). RNs, RPNs and students can do it with competence. In many hospitals the NSWOC does the first change after surgery, or is with you for it. Know your policy.</p>
 <p>Some things are <strong>not</strong> yours to do without an order, training or both: removing a rod, putting a finger, tube, suppository or enema into a stoma, and irrigating a colostomy.</p>''',
  ["New pouching system, one-piece or two-piece", "Measuring guide, pen and curved scissors", "Warm water and soft, dry cloths. No baby wipes", "Adhesive remover, barrier ring or paste, and ostomy powder, <em>if</em> they are in the plan", "Gloves, waterproof pad, garbage bag", "Good light, and a mirror for the client"]) + '''
 <h2 id="{ID}-look">Look at the stoma first</h2>
-{{fig:stoma}}
 {{fig:side}}
-<p>A healthy stoma is pink to red, moist and shiny, like the inside of the mouth (<a href="#fig-stoma">{{ref:stoma}}</a>). It is swollen at first, and shrinks over 6 to 8 weeks. It may bleed a little when wiped, and stop with light pressure (NSWOCC, 2022b). An ileostomy stands out from the skin like a spout (<a href="#fig-side">{{ref:side}}</a>), so that liquid stool falls into the pouch. After surgery, look at it every time you take post-operative vital signs, then at least once a shift, and at every change (WA Country Health Service, 2025). Hospitals use a clear pouch at first so that you can see.</p>
+<p>A healthy stoma is pink to red, moist and shiny, like the inside of the mouth (<a href="#fig-colours">{{ref:colours}}</a>, 1). It is swollen at first, and shrinks over 6 to 8 weeks. It may bleed a little when wiped, and stop with light pressure (NSWOCC, 2022b). An ileostomy stands out from the skin like a spout (<a href="#fig-side">{{ref:side}}</a>), so that liquid stool falls into the pouch. After surgery, look at it every time you take post-operative vital signs, then at least once a shift, and at every change (WA Country Health Service, 2025). Hospitals use a clear pouch at first so that you can see.</p>
 {{fig:colours}}
 ''' + table("Table 10.18 Skin and stoma problems", ["What you see", "Likely cause", "What to do"], [
   ("Red, raw, wet, painful skin where stool has touched", "Opening too big, or a leak", "Measure again and refit. A thin dust of ostomy powder on moist, raw skin only, with the extra brushed off. Call the NSWOC if it does not improve."),
@@ -119,7 +117,7 @@ CHANGE = skill_open('''<p>Changing the pouching system means taking off the old 
   (True, "<strong>If there is a rod under the stoma, do not pull or remove it.</strong> Slide it gently to one side to free the pouch. If there are stents, leave them alone.", "The rod holds a new loop stoma above the skin. Only the surgeon or ostomy nurse takes it out.", "Miller et al. (2017); " + BC + "; " + WA),
   (False, "Look at the back of the old barrier. Where has it worn away or leaked?", "It shows you where the next leak will start.", STD),
   (False, "<strong>Wash the skin with warm water and a soft cloth, and pat it fully dry.</strong> Soap is not needed. No baby wipes, alcohol, oils, creams or lotion.", "These leave a film or irritate, and the barrier will not stick.", ILEO + "; Trillium Health Partners (2014)"),
-  (True, "<strong>Assess the stoma and skin. A pale, dusky, purple, brown or black stoma must be reported now (<a href=\"#fig-colours\">{{ref:colours}}</a>).</strong>", "It may be losing its blood supply.", "Trillium Health Partners (2014); " + QCH + "; " + WA),
+  (True, "<strong>Assess the stoma and skin. A pale, dusky, purple, brown or black stoma must be reported now (<a href=\"#fig-colours\">{{ref:colours}}</a>, 2).</strong>", "It may be losing its blood supply.", "Trillium Health Partners (2014); " + QCH + "; " + WA),
   (True, "<strong>Measure the stoma, and cut the opening 1 to 2 mm larger,</strong> following its shape (<a href=\"#fig-sizing\">{{ref:sizing}}</a>). Smooth the cut edge with your finger. Measure at each change for the first 6 to 8 weeks.", "Too big burns the skin. Too small rubs or cuts the stoma. The stoma shrinks, so last week's template is too large.", COLO + "; " + ILEO + "; " + WA),
   (False, "Use extras only if they are in the plan: powder on moist raw skin (brush off the rest), then a ring or paste to fill a dip. Let any skin barrier film dry.", "More products often mean more leaks.", "Nova Scotia Health (2023); " + QCH),
   (False, "<strong>Peel off the backing. Centre the opening over the stoma, starting at the lower edge, and smooth outward.</strong> Press next to the stoma first, with no wrinkles.", "The seal beside the stoma is the one that protects the skin.", WA + "; " + QCH),
@@ -129,7 +127,6 @@ CHANGE = skill_open('''<p>Changing the pouching system means taking off the old 
  ]) + '''
 {{fig:puton}}
 {{fig:sizing}}
-{{fig:wafer}}
 {{fig:wornwafer}}
 <p><strong>How big a gap?</strong> Canadian guides from NSWOCC say no more than 1 to 2 mm (NSWOCC, 2022a, 2022b). An older Canadian text says 2 mm (Doyle &amp; McCutcheon, 2015), and some hospitals say 3 mm (Queensway Carleton Hospital, 2024). They all agree on the idea: the barrier should not touch the stoma, and almost no skin should show (<a href="#fig-wornwafer">{{ref:wornwafer}}</a>).</p>
 <p><strong>How often?</strong> Most people change the system once or twice a week, on a set day (NSWOCC, 2022b). During the first weeks, twice a week lets you measure again. If it always leaks on day 5, change it on day 4. A leak, itching or burning means change it <em>now</em>.</p>

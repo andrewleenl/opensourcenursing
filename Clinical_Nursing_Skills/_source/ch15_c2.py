@@ -15,7 +15,7 @@ SNP = "Standard nursing practice"
 ONT = "Ontario Health atHome North East (2024)"
 
 DRAINS = skill_open('''<p>After some operations, fluid collects in the space that is left. A <strong>surgical drain</strong> lets it out, so that it does not press on the incision or become infected. The drain also tells you what is happening inside. A sudden change in colour or amount is often the first sign of bleeding or a leak.</p>
-<p>Your job is simple to describe: <strong>empty it, measure it, look at it, and turn the suction back on.</strong> The last part is the one that gets forgotten.</p>''',
+<p>Your job is simple to describe: <strong>empty it, measure it, look at it, and turn the suction back on.</strong> The last part is the one that gets forgotten.</p>{{fig:redon}}''',
  "emptying a drain", '''<p>Emptying and measuring a drain is not a controlled act. Follow the care plan and agency policy. <strong>Taking a drain out</strong> is different: it needs an order, and training in your agency (TRU, 2018). Flushing a drain also needs an order. Neither is taught here.</p>
 <p>RPNs and RNs both empty drains. An RPN consults the RN right away when the output changes suddenly, because the client may have become unstable.</p>''',
  ["Clean gloves, and eye and face protection if there is a risk of a splash", "Clean measuring cup, one for each client and labelled for each drain", "Alcohol swabs", "Waterproof pad", "Drain sponge or gauze and tape, if the site dressing needs changing", "Safety pin or clip to fasten the bulb", "Intake and output record"]) + '''
@@ -27,7 +27,6 @@ DRAINS = skill_open('''<p>After some operations, fluid collects in the space tha
 <li><strong>Vacuum bottle (Redon):</strong> a bottle with the air already taken out (<a href="#fig-redon">{{ref:redon}}</a>). You change it when the vacuum is gone, as the maker describes.</li>
 <li><strong>Penrose:</strong> a flat, soft tube with no suction. It drains onto gauze. A safety pin keeps it from sliding in. Change the dressing often, protect the skin, and describe or weigh what is on the gauze.</li></ul>
 {{fig:jp}}
-{{fig:redon}}
 <h2 id="{ID}-evidence">What to expect</h2>
 ''' + table("Table 15.19 Reading the drainage", ["What you see", "What it often means", "What to do"], [
   ("Red, then pink, then pale yellow, with less each day", "Expected healing", "Keep measuring. Tell the team when it is low"),
@@ -39,9 +38,8 @@ DRAINS = skill_open('''<p>After some operations, fluid collects in the space tha
  ], "Sources: Alberta Health Services [AHS] (2022); Ernstmeyer and Christman (2023); RCH (2023); standard nursing practice. No single number is normal for every operation. Ask the surgeon what amount should make you call, and write it on the care plan.") + '''
 <p><strong>When is a drain taken out?</strong> The prescriber decides, usually when the amount over 24 hours is low. Studies have not found one best time (Tecson et al., 2025). Your careful numbers are what the decision rests on.</p>
 <p><strong>Milking and stripping.</strong> <em>Milking</em> means squeezing the tube in short sections to move a clot. <em>Stripping</em> means sliding your fingers along the whole tube. Do not do either as a routine. If a clot blocks the tube and the prescriber or policy allows it, pinch the tube at the skin with one hand so that it cannot be pulled, and milk away from the client (AHS, 2022). We found no trial that shows a benefit from routine milking of wound drains.</p>
-{{fig:jpempty}}
+{{fig:jp_empty}}
 {{fig:reactivate}}
-{{fig:jpclosed}}
 <h2 id="{ID}-steps">Steps</h2>
 ''' + steps("Table 15.20 Emptying a closed suction drain (★ critical step)", [
   (False, "Complete your before-care routine (Section 1.1), with two identifiers.", "Sets up safe care.", "Section 1.1"),
@@ -50,9 +48,9 @@ DRAINS = skill_open('''<p>After some operations, fluid collects in the space tha
   (False, "<strong>Look before you empty:</strong> the site, the tube and its stitch, the bulb, and the colour. Follow the tube from the skin to the bulb.", "Clots, kinks and a loose stitch are easy to miss once the bulb is empty.", RCH + "; " + AHS),
   (False, "Empty it when it is <strong>one-third to one-half full, and at least once each shift</strong>.", "A full bulb has no suction left, and its weight pulls on the stitch.", TR + "; " + AHS),
   (True, "Open the plug, pointing it <strong>away from your face</strong>. Do not touch the inside of the spout or the plug.", "A splash can carry blood-borne viruses into your eyes. A clean spout protects the client from germs.", RP + "; " + TR),
-  (False, "Turn the bulb over and pour into the cup (<a href=\"#fig-jpempty\">{{ref:jpempty}}</a>). <strong>The spout must not touch the cup.</strong>", "The cup is not sterile.", ORN),
+  (False, "Turn the bulb over and pour into the cup (<a href=\"#fig-jp_empty\">{{ref:jp_empty}}</a>, 1). <strong>The spout must not touch the cup.</strong>", "The cup is not sterile.", ORN),
   (False, "Wipe the spout and the plug with an alcohol swab.", "It removes fluid in which germs can grow.", AHS + "; " + TR),
-  (True, "<strong>Squeeze all of the air out. While it is flat, put the plug in (<a href=\"#fig-jpclosed\">{{ref:jpclosed}}</a>).</strong> For a Hemovac, press it flat on a firm surface (<a href=\"#fig-reactivate\">{{ref:reactivate}}</a>).", "Flat and plugged means that the suction is on. A bulb plugged while full of air does nothing, and blood collects inside the client.", "RCH (2023); Toronto East Health Network [TEHN] (2019); AHS (2022)"),
+  (True, "<strong>Squeeze all of the air out. While it is flat, put the plug in (<a href=\"#fig-jp_empty\">{{ref:jp_empty}}</a>, 2).</strong> For a Hemovac, press it flat on a firm surface (<a href=\"#fig-reactivate\">{{ref:reactivate}}</a>).", "Flat and plugged means that the suction is on. A bulb plugged while full of air does nothing, and blood collects inside the client.", "RCH (2023); Toronto East Health Network [TEHN] (2019); AHS (2022)"),
   (False, "<strong>Let go, and watch.</strong> It should stay flat, and refill only slowly. If it fills with air, look for an open plug, a loose join, or holes in the tube that have slipped out of the skin.", "An air leak means no suction.", RCH),
   (True, "Fasten it to the gown, <strong>below the level of the wound, with slack in the tube</strong>. Never fasten it to the bed.", "When the client stands up, a drain that is pinned to the bed comes out.", "RCH (2023); TEHN (2019); TRU (2018)"),
   (False, "Read the amount at eye level, on a flat surface. Note the colour, thickness and smell.", "A tilted cup gives a wrong number.", TR),
@@ -78,10 +76,11 @@ DRAINS = skill_open('''<p>After some operations, fluid collects in the space tha
 <h2 id="{ID}-doc">Documentation example</h2>
 ''' + doc("0600 Drain 1 (JP, R lower abdomen): 35 mL serosanguineous, no odour. Previous shift 40 mL. Spout and plug cleaned, bulb compressed, holding suction at 0615. Drain 2 (JP, L lower abdomen): 10 mL serous, previous 15 mL. Both stitches intact, sites dry, no swelling. Both pinned to gown with slack. 45 mL added to output. ——— C. Nakagawa, RPN")
 
-SUTURES = skill_open('''<p>Sutures (stitches) and staples hold the edges of a wound together until the skin can hold itself. If they come out too early, the wound can open. If they stay too long, they leave marks and can become infected. The cutting takes a minute. The judgment, <strong>is this wound ready?</strong>, is the skill.</p>''',
+SUTURES = skill_open('''<p>Sutures (stitches) and staples hold the edges of a wound together until the skin can hold itself. If they come out too early, the wound can open. If they stay too long, they leave marks and can become infected. The cutting takes a minute. The judgment, <strong>is this wound ready?</strong>, is the skill.</p>{{fig:staples}}''',
  "suture and staple removal", '''<p>You need an <strong>order or directive, in every setting</strong>. Suture and staple removal is not on the list of procedures that nurses may initiate (O. Reg. 275/94, ss. 15, 15.1). The order should say when, and whether to take out all of them or every second one.</p>
 <p>RPNs and RNs both do this skill. If the wound does not look ready, do not carry out the order. Call the prescriber.</p>''',
  ["Suture removal kit: fine scissors or stitch cutter, and forceps; or a staple remover (<a href=\"#fig-remover\">{{ref:remover}}</a>)", "Clean gloves; sterile supplies if policy or the wound calls for them", "Sterile saline and gauze", "Adhesive skin strips", "Dry gauze, to count the removed stitches or staples on", "Dressing, if it is needed", "Sharps container", "Good light"]) + '''
+{{fig:remover}}
 <p class="small">Source note: For steps 9, 11 and 13, we found no Ontario or Canadian nursing guideline that we could open in December 2026, only patient guides from hospitals in Ontario and Alberta. A nursing guideline from a hospital in Australia is cited first.</p>
 <h2 id="{ID}-evidence">When is it time?</h2>
 ''' + table("Table 15.21 Usual time before sutures come out", ["Place", "Days (U.S. family physicians)", "Days (Queen's University)"], [
@@ -97,8 +96,6 @@ SUTURES = skill_open('''<p>Sutures (stitches) and staples hold the edges of a wo
 <p><strong>Slow healers need more time.</strong> Think about diabetes, steroids, poor nutrition, smoking, obesity, radiation, infection, and a chronic cough. Mention them when you call to check the order.</p>
 <p><strong>Clean or sterile?</strong> If the incision has been open to the air and the edges are closed, clean technique is enough (TRU, 2018).</p>
 {{fig:suture}}
-{{fig:staples}}
-{{fig:remover}}
 {{fig:staple}}
 {{fig:stapleafter}}
 {{fig:staplegloves}}
@@ -142,7 +139,7 @@ SUTURES = skill_open('''<p>Sutures (stitches) and staples hold the edges of a wo
 ''' + doc("1100 Order verified: remove alternate staples, R knee, day 12. Incision 16 cm, approximated, dry, no warmth or swelling. 13 of 26 staples removed, all whole. Edges stayed closed. 10 adhesive strips applied. 13 staples remain. Pain 2/10 during removal. Taught: shower, pat dry, leave strips on, when to call. Return in 3 days as ordered. ——— C. Nakagawa, RPN")
 
 NPWT = skill_open('''<p><strong>Negative pressure wound therapy (NPWT)</strong> uses a pump to put gentle suction on a sealed wound (<a href="#fig-npwt">{{ref:npwt}}</a>). It removes fluid, pulls the edges together and keeps the wound covered. You may hear it called "the VAC", after one brand.</p>
-<p>The wound care nurse or a trained nurse usually applies it. <strong>This skill is what every nurse on every shift must do: check that it is working, keep the client safe, and know when to turn it off.</strong></p>''',
+<p>The wound care nurse or a trained nurse usually applies it. <strong>This skill is what every nurse on every shift must do: check that it is working, keep the client safe, and know when to turn it off.</strong></p>{{fig:vacleg}}''',
  "negative pressure therapy", '''<p>Monitoring NPWT is not a controlled act. Starting it, choosing the pressure and stopping it for good need an order. <strong>Changing the dressing</strong> means cleansing and packing a wound below the dermis. That is a controlled act, and most agencies ask for extra education first.</p>
 <p>RPNs and RNs both monitor. An RPN consults the RN when the client takes a blood thinner, the wound is near a large blood vessel or an organ, or the client is unstable.</p>''',
  ["The order: pressure, continuous or intermittent, and how often to change the dressing", "The pump, its charger, and the maker's alarm guide", "Spare canister", "Extra clear film, to patch a leak", "Gloves, and eye protection for a canister change", "Sterile saline, gauze and a cover dressing at the bedside, in case the pump has to stop"]) + '''
@@ -156,7 +153,6 @@ NPWT = skill_open('''<p><strong>Negative pressure wound therapy (NPWT)</strong> 
 ''' + box("safety", "Question the order before you continue", '''<p>Call the prescriber or the wound nurse if you find any of these (FDA, 2011; KCI, 2007; Ontario Health atHome North East, 2024):</p>
 <ul><li>Cancer in the wound</li><li>Bone infection or wound infection that is not being treated</li><li>Dead tissue or eschar that has not been removed</li><li>Active bleeding, or a clotting problem that is not under control. <strong>Take great care with blood thinners.</strong></li><li>Blood vessels, nerves, organs or bowel joins that are not covered</li><li>A fistula or tunnel that nobody has explored</li><li>Allergy to the foam, film or silver</li></ul>''') + '''
 {{fig:npwt}}
-{{fig:vacleg}}
 {{fig:canister}}
 <h2 id="{ID}-trouble">Solving problems</h2>
 ''' + table("Table 15.23 NPWT: common problems", ["Problem", "Look for", "Do"], [

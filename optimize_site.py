@@ -1034,6 +1034,12 @@ def figure_lists(text):
     return names("_tools/medsurg_pdf/wide_figures.json", "_tools/skills_pdf/wide_figures.json"), names("_tools/skills_pdf/large_figures.json")
 
 
+def least_widths(text):
+    """The narrowest width (px) at which the lettering of a picture on this page can be read, for book_flow.js."""
+    with open("_tools/skills_pdf/web_min_width.json", encoding="utf-8") as fh:
+        return json.dumps({n: w for n, w in json.load(fh).items() if n in text}, sort_keys=True)
+
+
 def book_look(text, kind):
     """One textbook look for the chapters of all three books: _tools/book_look.css and book_look.js for the page,
     book_flow.css and book_flow.js for the text around the figures."""
@@ -1054,7 +1060,7 @@ def book_look(text, kind):
     if kind != "sm":                                       # Survival Math sets its own figures (sm-wrap in its extra.css)
         content = re.search(r'<script id="data" type="application/json">.*?</script>', text, re.S).group(0)
         wide, large = figure_lists(content)
-        js = js.replace("/*WIDE*/[]", wide).replace("/*LARGE*/[]", large)
+        js = js.replace("/*WIDE*/[]", wide).replace("/*LARGE*/[]", large).replace("/*MIN*/{}", least_widths(content))
         text = re.sub(r'<(style|script) id="osn-flow(?:-style)?"[^>]*>.*?</\1>\r?\n?', "", text, flags=re.S)
         text = set_block(text, "osn-flow-style", '<style id="osn-flow-style">\n' + css + "</style>\n", "head-end")
         text = set_block(text, "osn-flow", '<script id="osn-flow">\n' + js + "</script>\n", "body-end")

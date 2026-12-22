@@ -59,7 +59,7 @@ DANGLE = skill_open(
 ''' + doc("2026-03-28 0930. Dangled at bedside x 2 staff, first time since surgery. Supine BP 124/76, HR 84, SpO₂ 96% on room air. Sitting 1 min: pale, diaphoretic, \"light-headed\", BP 96/58, HR 112, SpO₂ 95% on room air. Returned to supine at once. 0940: BP 118/72, HR 88, colour normal, denies dizziness. Abdominal dressing dry and intact. RN P. Chen notified 0935 and assessed. Bed rest until reviewed. Call bell in reach. ——— A. Student, PN student")
 
 TRANSFER = skill_open(
- '<p>A transfer moves the client from the bed to a chair, commode or wheelchair while the client bears weight. The transfer belt, also called a gait belt (<a href="#fig-belt">{{ref:belt}}</a>), gives you a secure place to hold. It is for steadying and guiding. It is not a handle for lifting.</p>',
+ '<p>A transfer moves the client from the bed to a chair, commode or wheelchair while the client bears weight. The transfer belt, also called a gait belt (<a href="#fig-belt">{{ref:belt}}</a>), gives you a secure place to hold. It is for steadying and guiding. It is not a handle for lifting.</p>{{fig:stand_belt}}',
  "Who does this", '<p>This is not a controlled act and needs no order, but the transfer method must be in the care plan (see <a href="#fig-scoot">{{ref:scoot}}</a> for a different method, the scoot transfer). RNs, RPNs, students and trained care staff do it. If the client cannot bear weight, cannot follow directions, or is unpredictable, this is not the right method: use a lift (Public Services Health and Safety Association [PSHSA], 2008).</p>',
  ["Transfer belt, clean, with a working buckle", "Wheelchair or sturdy chair with arms", "Shoes or non-slip footwear", "Walker, if the client uses one", "A second person, if the care plan says so or if you are unsure"]) + '''
 <h2 id="{ID}-check">The check just before you stand the client</h2>
@@ -99,7 +99,6 @@ TRANSFER = skill_open(
 ]) + '''
 {{fig:belt}}
 {{fig:belt_apply}}
-{{fig:stand_belt}}
 {{fig:pivot}}
 {{fig:scoot}}
 ''' + box("safety", "One person or two?", '''<p>One person may assist only if the client is cooperative and predictable, can bear weight on both legs, and can take small steps. If not, use two people or a mechanical lift (Doyle &amp; McCutcheon, 2015). With two people, the client must still sit without support, bear weight reliably, and stand with only a little help from each of you (PWSHWG, 2026a). Two people do not double the weight that can be lifted safely. If either of you finds that you are <em>lifting</em>, sit the client down and change the plan.</p>''') + box("rn", "When the plan is wrong, fix the plan", '''<p>Any caregiver may give <em>more</em> help than the plan says, and must then ask for a new assessment. Giving <em>less</em> help needs a formal mobility assessment first (PSHSA, 2008). The RN who takes that call has more to do than change a word on the whiteboard:</p>
@@ -119,12 +118,11 @@ TRANSFER = skill_open(
 ''' + doc("2026-03-31 1200. Bed to wheelchair on L (stronger) side with transfer belt x 1 staff. Passed pre-transfer check: holds both legs up 5 s, sits unsupported, follows directions. Stood on first try, no dizziness, 3 small steps. Up in chair x 45 min for lunch, belt removed, footrests on, call bell in reach. Skin intact under belt. ——— A. Student, PN student")
 
 LIFT = skill_open(
- '<p>A total lift (also called a full-body lift or hoist) carries the client\'s whole weight in a sling. It is the method for anyone who cannot bear weight, cannot cooperate, or has fallen. It may run on a floor base with wheels or on a track in the ceiling (<a href="#fig-ceiling">{{ref:ceiling}}</a>).</p>',
+ '<p>A total lift (also called a full-body lift or hoist) carries the client\'s whole weight in a sling. It is the method for anyone who cannot bear weight, cannot cooperate, or has fallen. It may run on a floor base with wheels or on a track in the ceiling (<a href="#fig-ceiling">{{ref:ceiling}}</a>).</p>{{fig:sling}}',
  "Who does this", '<p>This is not a controlled act and needs no order. In Ontario hospitals and long-term care homes, only workers trained on the equipment may operate it (O. Reg. 67/93, s. 44). Students may operate a lift only after training, and with the supervision that the agency requires. The care plan names the type of lift, the sling size, the loops to use and the number of staff.</p>',
  ["Total lift, charged, with its emergency stop and lowering control", "The sling named in the care plan, approved for this lift", "The client's current weight", "Receiving chair or bed, ready, with its wheels locked", "At least two trained people. Plan for three for a client with bariatric needs (Health PEI, 2026c)"]) + '''
 <h2 id="{ID}-risk">Why the checks matter</h2>
 <p>Serious injuries from lifts are rare, but they include head injury, fractures and death. The risk rises when the sling is the wrong size or past its lifespan, when the client moves during the lift, when furniture is in the way, and when the manufacturer's instructions are not followed (Health Canada, 2023).</p>
-{{fig:sling}}
 <h2 id="{ID}-steps">Steps</h2>
 ''' + steps("Table 3.15 Moving a client with a total lift (★ critical step)", [
  (False, "Complete the before-care routine (Section 1.1).", "Sets up safe care.", "Section 1.1"),
@@ -165,7 +163,7 @@ LIFT = skill_open(
 ''' + doc("2026-04-04 1030. Bed to wheelchair with ceiling lift and size M full-body sling, yellow loops at shoulders and blue at legs, x 2 staff. Client weight 78 kg; lift and sling limits checked. Sling intact, label legible. Calm, arms crossed. Sling removed. Skin intact on backs of thighs. ——— A. Student, PN student")
 
 SITSTAND = skill_open(
- '<p>A sit-to-stand lift helps a client who can bear some weight to rise to their feet. A belt-like sling goes around the trunk, the knees rest against a pad, and the client holds on and pushes up. It keeps the legs working, so it is also a form of exercise.</p>',
+ '<p>A sit-to-stand lift helps a client who can bear some weight to rise to their feet. A belt-like sling goes around the trunk, the knees rest against a pad, and the client holds on and pushes up. It keeps the legs working, so it is also a form of exercise.</p>{{fig:sitstand}}',
  "Who does this", '<p>This is not a controlled act and needs no order, but the client must be assessed for it. The same training rules apply as for the total lift. Ontario guidance calls for two caregivers (Public Services Health and Safety Association [PSHSA], 2008). Some home care programs allow one trained worker for selected clients (Winnipeg Regional Health Authority [WRHA], 2026). Follow your agency\'s policy and the manual for the lift.</p>',
  ["Sit-to-stand lift, charged, with its own sling", "The client's current weight", "Shoes or non-slip footwear", "Receiving chair, commode or bed, ready, with its wheels locked", "Two trained people"]) + '''
 <h2 id="{ID}-choose">Right client, right lift</h2>
@@ -177,7 +175,6 @@ SITSTAND = skill_open(
  ["Do they step?", "Yes, small steps", "Not needed", "Not needed"],
 ], "Based on PSHSA (2008), Doyle &amp; McCutcheon (2015) and Health PEI (2026c, 2026d). If you are between two columns, choose the one on the right.") + '''
 <p>Do not use a sit-to-stand lift for a client with severe shoulder problems, a back injury or severe osteoporosis unless the therapist has approved it (Vancouver Island Health Authority [VIHA], 2009). The sling pulls upward under the arms and around the back.</p>
-{{fig:sitstand}}
 <h2 id="{ID}-steps">Steps</h2>
 ''' + steps("Table 3.18 Using a sit-to-stand lift (★ critical step)", [
  (False, "Complete the before-care routine (Section 1.1).", "Sets up safe care.", "Section 1.1"),

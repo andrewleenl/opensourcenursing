@@ -11,7 +11,7 @@ HSE = "HSE (2026)"
 WHO = "WHO (2024)"
 RL = "Baxter Corporation (2018a)"
 
-GRAV = skill_open('''<p>Without a pump, gravity moves the fluid, and you control it with a roller clamp. You count drops to know how fast it runs. Some tubing has a dial instead (<a href="#fig-dial">{{ref:dial}}</a>). Its numbers are only a guide, so count the drops there too. Gravity is still used in home care, long-term care, emergencies and power failures.</p>''',
+GRAV = skill_open('''<p>Without a pump, gravity moves the fluid, and you control it with a roller clamp. You count drops to know how fast it runs. Some tubing has a dial instead (<a href="#fig-dial">{{ref:dial}}</a>). Its numbers are only a guide, so count the drops there too. Gravity is still used in home care, long-term care, emergencies and power failures.</p>{{fig:roller}}''',
  "gravity infusions", '''<p>The order gives the volume and the time, or the rate in millilitres an hour (mL/h). You work out the drops. Gravity suits plain fluids and some antibiotics in stable adults. Do not use it for high-alert drugs, potassium, central lines, children, or rates below 60 mL/h. These need a pump (Doyle &amp; McCutcheon, 2015; Section 14.4).</p>''',
  ["Ordered bag on a pole", "Primed set, with its package (it shows the drop factor)", "Watch with a second hand", "Calculator and paper", "Time-tape label", "Labels for bag and tubing"]) + '''
 <h2 id="{ID}-calc">The calculation</h2>
@@ -39,7 +39,6 @@ GRAV = skill_open('''<p>Without a pump, gravity moves the fluid, and you control
  (False, "Complete your after-care routine (Section 1.1). Chart the rate in mL/h and drops, and the amount that went in.", "The amount goes on the intake record.", "CNO ({y:documentation})"),
 ]) + '''
 <p class="small">Source note: For steps 5 and 11, no Ontario or Canadian guideline, standard or policy was found in December 2026. A United States laboratory study shows that height changes the flow. The 90 cm, and the advice about the arm, come from a Canadian open textbook.</p>
-{{fig:roller}}
 {{fig:dial}}
 ''' + box("judge", "the rate looks right and the client does not", '''<p>An older client's 1,000 mL bag was to run for 12 hours. After 5 hours, 700 mL are gone. The drops are now exactly right, because someone has just reset the clamp. The count is correct, and the client still had 280 mL more than planned. Listen to the lungs, take vital signs, look at the urine output, and report. Always compare the <strong>bag</strong> with the clock, and not only the drops.</p>''') + box("life", "gravity infusions", '''<ul>
 <li><strong>Children:</strong> do not use gravity alone. Use a pump.</li>
@@ -54,6 +53,7 @@ GRAV = skill_open('''<p>Without a pump, gravity moves the fluid, and you control
 CHANGE = skill_open('''<p>Bags run out, and tubing gets old. Each time the system is opened, germs can enter. So change things on time, and not more often than needed. A stopcock (<a href="#fig-stopcock">{{ref:stopcock}}</a>) adds open ports, so keep a sterile cap on each one that is not in use.</p>''',
  "bags and tubing", '''<p>A new bag needs a current order, just like the first one. Changing the tubing is part of running the infusion that was ordered. Follow your agency's times: they differ, and Table 14.14 shows why.</p>''',
  ["New bag, checked against the order", "New primary set, if it is due", "Sterile caps", "Alcohol wipes", "Flush syringe with 0.9% sodium chloride", "Labels", "Clean gloves"]) + '''
+{{fig:bag_level}}
 <h2 id="{ID}-when">When to change the tubing</h2>
 ''' + table("Table 14.14 How long tubing can stay up", ["What runs in it", "Change", "Source"], [
  ("Primary set that runs without a break, with the secondary set left attached", "No sooner than every 96 hours, and <strong>at least every 7 days</strong>. Many Canadian policies say 96 hours or 7 days.", "HSE (2026); Buetti et al. (2022); Fraser Health (2023b)"),
@@ -65,10 +65,9 @@ CHANGE = skill_open('''<p>Bags run out, and tubing gets old. Each time the syste
  ("Any set that was dropped, opened, or has blood stuck in it", "Right away.", "Standard nursing practice"),
 ], "A Cochrane review found that sets without blood or lipids can stay for up to 96 hours with no more infection (Ullman et al., 2013). Newer studies support up to 7 days (Buetti et al., 2022). Follow agency policy.") + '''
 <p>A bag is different from the tubing. Many agencies throw away a bag 24 hours after it was spiked, even if fluid is left (Doyle &amp; McCutcheon, 2015; HSE, 2026). A bag is spiked only once (HSE, 2026).</p>
-{{fig:two_bags}}
 <h2 id="{ID}-steps">Steps</h2>
 ''' + steps("Table 14.15 Changing an IV bag and tubing (★ critical step)", [
- (False, "Plan ahead. Bring the new bag when about 100 mL is left. Do not wait until it looks like the bag on the right in <a href=\"#fig-two_bags\">{{ref:two_bags}}</a>.", "A bag that runs dry lets air into the line and the catheter may clot.", "Ontario Ministry of Health (2023), which says 150 mL; Doyle &amp; McCutcheon (2015), for 100 mL"),
+ (False, "Plan ahead. Read the fluid line on the bag (<a href=\"#fig-bag_level\">{{ref:bag_level}}</a>), and bring the new bag when about 100 mL is left.", "A bag that runs dry lets air into the line and the catheter may clot.", "Ontario Ministry of Health (2023), which says 150 mL; Doyle &amp; McCutcheon (2015), for 100 mL"),
  (False, "Complete your before-care routine (Section 1.1).", "Sets up safe care.", "Section 1.1"),
  (True, "<strong>Check the new bag against the order, not against the old bag.</strong>", "The old bag may be the wrong one, or the order may have changed.", "CNO ({y:medication})"),
  (False, "Check the site. If it is sore, swollen or leaking, change the site and not only the bag.", "New fluid into a bad site does more harm.", HSE),
@@ -141,12 +140,11 @@ FLUSH = skill_open('''<p>A peripheral IV with nothing running through it is "loc
 <h2 id="{ID}-document">Documentation example</h2>
 ''' + doc("2000 L forearm 22 G, day 2: clear, soft, no pain. Cap scrubbed, blood return seen, flushed with 5 mL 0.9% NaCl, no resistance, locked. Still needed: IV antibiotic q8h until tomorrow. ——— Mika Laurent, BScN student")
 
-PIGGY = skill_open('''<p>A secondary infusion is a small bag of medication, often an antibiotic, that runs through a port on the primary line. It is called a "piggyback". When it is empty, the primary fluid starts again by itself.</p>''',
+PIGGY = skill_open('''<p>A secondary infusion is a small bag of medication, often an antibiotic, that runs through a port on the primary line. It is called a "piggyback". When it is empty, the primary fluid starts again by itself.</p>{{fig:piggyback}}''',
  "secondary infusions", '''<p>You need an order for the drug, dose, route and time, and your IV drug manual for the volume and the rate. Do the full medication checks (Section 12.1). Ask about allergies at the bedside every time: an IV antibiotic can cause anaphylaxis within minutes (Section 19.5).</p>''',
  ["Medication bag, labelled", "Secondary set and a hanger for the primary bag", "IV drug manual, and a compatibility chart", "Alcohol wipes", "Pump", "Flush syringes with 0.9% sodium chloride", "Labels"]) + '''
 <h2 id="{ID}-why">Why the set-up matters</h2>
 <p>Most pumps cannot tell which bag the fluid is coming from. In a Canadian simulation with 40 nurses, 11% of secondary infusions were started with the secondary clamp still closed. The pump then gave the primary fluid at the drug's rate, with <strong>no alarm</strong> (Pinkney et al., 2014). The client got no antibiotic, and the screen said "complete".</p>
-{{fig:piggyback}}
 <h2 id="{ID}-steps">Steps</h2>
 ''' + steps("Table 14.18 Giving a secondary (piggyback) medication (★ critical step)", [
  (False, "Complete your before-care routine (Section 1.1).", "Sets up safe care.", "Section 1.1"),

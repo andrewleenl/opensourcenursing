@@ -11,13 +11,13 @@ PAN = skill_open(
  ["Regular bedpan, fracture pan or urinal, labelled for this client or single-use", "Waterproof pad", "Clean gloves, 2 pairs", "Toilet tissue, washcloths or wipes, and skin barrier product if needed", "Cloth or wipe for the client's hands", "Cover for the pan", "Measuring container if intake and output are recorded", "Gown and eye protection if splashing is likely"]) + '''
 {{fig:pan_types}}
 <h2 id="{ID}-choose">Which one?</h2>
+{{fig:fracture_real}}
 <ul>
 <li><strong>Regular bedpan:</strong> for a client who can lift the hips or roll.</li>
 <li><strong>Fracture (slipper) pan:</strong> flatter at one end (<a href="#fig-fracture_real">{{ref:fracture_real}}</a>). Use it for a client who cannot lift the hips, or after back or hip injury or surgery (Christianson &amp; Morris, 2024).</li>
 <li><strong>Urinal:</strong> for urine only. Standing or sitting up makes voiding easier. Female urinals work best sitting on the edge of the bed, or lying with the knees bent.</li>
 </ul>
 {{tab:bedpan_place}}
-{{fig:fracture_real}}
 <h2 id="{ID}-steps">Steps: bedpan</h2>
 ''' + steps("Table 9.4 Helping a client to use a bedpan (★ critical step)", [
  (False, "Complete the before-care routine (Section 1.1).", "Sets up safe care.", "Section 1.1"),
@@ -65,7 +65,7 @@ PAN = skill_open(
 ''' + doc("2026-08-20 1040. Assisted onto fracture pan with 3 staff, logrolled, spinal precautions kept. Voided 310 mL clear yellow urine. No stool. Perineal care given. Skin over sacrum intact, no change in colour or temperature. Hands cleaned. ——— A. Fairweather, PN student")
 
 TOILET = skill_open(
- '<p>Helping a client to the toilet or a commode keeps them moving, and helps the bladder and bowel to empty. Done on time, it also prevents <strong>incontinence</strong>, which is the loss of urine or stool that the person cannot control (see <a href="#fig-sphincter">{{ref:sphincter}}</a> for the bladder and its muscles). Incontinence is common in older age, but it is not a normal part of aging. It is a sign that has a cause, and often the cause can be treated.</p>',
+ '<p>Helping a client to the toilet or a commode keeps them moving, and helps the bladder and bowel to empty. Done on time, it also prevents <strong>incontinence</strong>, which is the loss of urine or stool that the person cannot control (see <a href="#fig-sphincter">{{ref:sphincter}}</a> for the bladder and its muscles). Incontinence is common in older age, but it is not a normal part of aging. It is a sign that has a cause, and often the cause can be treated.</p>{{fig:sphincter}}',
  "Order, authority and assignment", '''<p>Toileting is not a controlled act and needs no order. RNs and RPNs assess continence and make the plan. Unregulated care providers can carry out the plan. In Ontario long-term care homes, the law says that each resident who is incontinent must be assessed for the cause, type and pattern of the incontinence, and for whether function can be restored. Each must have their own plan. Pads and briefs <strong>must not be used instead of helping a person to the toilet</strong> (O. Reg. 246/22, s. 56).</p>''',
  ["Commode (<a href=\"#fig-commode\">{{ref:commode}}</a>), or a raised toilet seat (<a href=\"#fig-raised_seat\">{{ref:raised_seat}}</a>) and grab bars", "Transfer belt, walker or lift, as the care plan says", "Shoes or non-slip footwear", "Clean gloves, tissue, and supplies for perineal care", "Clean, dry pad or brief if the client uses one", "Bladder diary", "Collection container if output is measured"]) + '''
 {{fig:commode}}
@@ -88,7 +88,6 @@ TOILET = skill_open(
  (False, "Empty and clean the commode. Label it for this client. Disinfect it before any other client uses it. A client with <em>C. difficile</em> needs their own commode.", "Commodes carry bowel bacteria from person to person.", "PHAC (2013); " + PID),
  (False, "Write the time and result in the bladder diary, and tell the client when you will check again. Complete the after-care routine (Section 1.1).", "A regular offer helps the client to wait without fear.", SNP),
 ]) + '''<p class="small">Source note: No Ontario or Canadian source was found in December 2026 for staying with a client on the toilet who is at high risk of falling (step 8). Guidance from the state of Victoria, Australia, is cited instead.</p>
-{{fig:sphincter}}
 <h2 id="{ID}-types">Find the cause before you reach for a pad</h2>
 ''' + table("Table 9.7 Types of urinary incontinence and where to start", ["Type", "What the client tells you", "Where to start"], [
  ["Stress", "Leaks with a cough, sneeze, laugh or lift", "Pelvic floor muscle exercises; treat a chronic cough and constipation"],
@@ -140,12 +139,13 @@ SCAN = skill_open(
  (False, "Put a generous amount of gel on the probe, without air bubbles. Warn the client that it is cool.", "Ultrasound does not travel through air.", "AHRQ (2020)"),
  (False, "Place the probe in the midline, about <strong>3 cm above the pubic bone</strong>, angled slightly down toward the bladder. Point the head of the picture on the probe toward the client's head.", "The bladder sits just behind and above the pubic bone.", "AHRQ (2020); Royal Hospital for Women (2024)"),
  (False, "Press the scan button, and hold the probe still until the scan ends. Look at the aiming screen. If the dark area is not in the centre, tilt the probe a little and scan again.", "Movement or a poor angle gives a false low reading.", "AHRQ (2020)"),
- (False, "Take <strong>2 or 3 readings</strong>, and use the largest. If a \"greater than\" sign (&gt;) shows beside the number, aim again.", "The sign means that part of the bladder was outside the picture, and the true volume is larger.", "AHRQ (2020); Royal Hospital for Women (2024)"),
+ (False, "Take <strong>2 or 3 readings</strong>, and use the largest. If a \"greater than\" sign (&gt; or ≥) shows beside the number, aim again (<a href=\"#fig-scan_screen\">{{ref:scan_screen}}</a>).", "The sign means that part of the bladder was outside the picture, and the true volume is larger.", "AHRQ (2020); Royal Hospital for Women (2024)"),
  (False, "Wipe the gel off the client, and cover them. Tell them the result.", "Comfort, and respect for the client's right to know.", SNP),
  (True, "Ask about fullness, pain or leaking, and look at the whole picture. Does the number fit the client? Then act on the order or directive.", "The scanner is an aid. Treat the client, not the number.", "Royal Hospital for Women (2024); Chrouser et al. (2024)"),
  (True, "Clean and disinfect the probe and cable by the maker's directions. Complete the after-care routine (Section 1.1), and document the volume.", "The scanner goes from client to client, and can carry microorganisms.", "Patel et al. (2023)"),
 ]) + '''<p class="small">Source note: No Ontario or Canadian source was found in December 2026 for the checks before a bladder scan (step 2). A guideline from a hospital in New South Wales, Australia, is cited instead.</p>
 {{tab:scan_probe}}
+{{fig:scan_screen}}
 <h2 id="{ID}-volumes">What does the number mean?</h2>
 <p>There is no single volume that is right for everyone, and published numbers differ. Use the volumes in the client's order. Table 9.10 shows three examples.</p>
 ''' + table("Table 9.10 Bladder volumes used in three published plans for adults", ["Source", "When to scan", "When to catheterize"], [

@@ -138,10 +138,9 @@ NEURO = skill_open(
 ''' + doc("2026-08-02 1600. Neurological check, every 2 h. E4 V5 M6 = 15/15. Pupils equal and round, 3 mm, both brisk to light. Grips and foot pushes strong and equal. No arm drift. Face symmetrical, speech clear. Headache 2/10, unchanged. BP 132/78, HR 72 regular, RR 16, SpO₂ 97% on room air. No change from 1400. ——— B. Warsame, RN")
 
 NV = skill_open(
- '<p>A neurovascular assessment checks the nerves and the blood supply of an arm or leg. It is done after a fracture, a cast or splint, limb or joint surgery, traction, a burn, a crush injury, or a procedure through an artery. The most serious problem that it looks for is <strong>acute compartment syndrome</strong>. Pressure builds up inside a closed space of muscle until blood cannot get in (<a href="#fig-compartment">{{ref:compartment}}</a>). Muscle and nerve can be damaged for good within hours, and the client can lose the limb.</p>',
+ '<p>A neurovascular assessment checks the nerves and the blood supply of an arm or leg. It is done after a fracture, a cast or splint, limb or joint surgery, traction, a burn, a crush injury, or a procedure through an artery. The most serious problem that it looks for is <strong>acute compartment syndrome</strong>. Pressure builds up inside a closed space of muscle until blood cannot get in (<a href="#fig-compartment">{{ref:compartment}}</a>). Muscle and nerve can be damaged for good within hours, and the client can lose the limb.</p>{{fig:compartment}}',
  "Order and authority", SCOPE + "The frequency comes from the order or the protocol, and you can check more often. Loosening a bandage may be covered by your agency's policy. Splitting or removing a cast needs an order and a person who is trained to do it. Find out before your shift who that is and how to reach them.</p>",
  ["Pain scale that suits the client (Section 7.1)", "Watch or clock that shows seconds", "Good light", "Skin marker and tape measure", "Doppler device if a pulse may be hard to feel", "Neurovascular flow sheet, with the last results"]) + '''
-{{fig:compartment}}
 <h2 id="{ID}-steps">Steps</h2>
 ''' + steps("Table 6.19 Neurovascular assessment of a limb (★ critical step)", [
  (False, "Complete the before-care routine (Section 1.1).", "Sets up safe care.", "Section 1.1"),

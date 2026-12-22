@@ -53,9 +53,15 @@ def pump_channels():
     plain("ch14_pump_channels.jpg", "cns14/cns14_pump_channels_photo.jpg", (0, .04, 1, .80), 1400)
 
 def tubing_label():
-    plain("ch14_tubing_label.jpg", "cns14/cns14_tubing_label_photo.jpg", (.18, 0, .92, .95), 1400)
+    """1, the label below the drip chamber; 2, the same photo, closer."""
+    from photo_figures import number
+    im = Image.open(os.path.join(P, "ch14_tubing_label.jpg")).convert("RGB"); W, H = im.size; b = im.crop((round(.18 * W), 0, round(.92 * W), round(.95 * H))); k = b.width / 722
+    a = b.crop((round(150 * k), round(60 * k), round(640 * k), b.height)); c = b.crop((round(200 * k), round(1020 * k), round(500 * k), round(1290 * k)))
+    a, c = (i.resize((round(i.width * 900 / i.height), 900), Image.LANCZOS) for i in (a, c)); s = Image.new("RGB", (a.width + 10 + c.width, 900), "white")
+    s.paste(number(a, 1), (0, 0)); s.paste(number(c, 2), (a.width + 10, 0)); save("cns14/cns14_tubing_label_close_photo.jpg", s)
 
-FIGS = dict(set_parts=set_parts, piggyback=piggyback, site_problems=site_problems, flush_steps=flush_steps, iv_push=iv_push, removal=removal,
+FIGS = dict(bag_level=lambda: save("cns14/cns14_bag_level_photo.jpg", photo("ch14_two_bags", 864, 570, (.03, .335, .57, .715))),
+    set_parts=set_parts, piggyback=piggyback, site_problems=site_problems, flush_steps=flush_steps, iv_push=iv_push, removal=removal,
             blood_check=blood_check, pump_channels=pump_channels, tubing_label=tubing_label)
 
 if __name__ == "__main__":

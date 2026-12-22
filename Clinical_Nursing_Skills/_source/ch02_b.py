@@ -56,7 +56,7 @@ RUB = skill_open(
 ''' + doc("2026-02-04 1140. Taught client and daughter to use hand rub before meals and after toilet: 2 pumps, cover fingertips and thumbs, rub until dry. Both showed correct technique. Daughter reports client cannot reach dispenser from chair; small bottle placed on overbed table. ——— A. Student, PN student")
 
 WASH = skill_open(
- '<p>Washing with soap and running water lifts soil and microorganisms off the skin so that they can be rinsed away. You need it when your hands are visibly soiled, because hand rub cannot remove dirt, blood or body fluid (Provincial Infectious Diseases Advisory Committee [PIDAC], 2014). The time you spend lathering and the way you dry your hands matter as much as the soap.</p>',
+ '<p>Washing with soap and running water lifts soil and microorganisms off the skin so that they can be rinsed away. You need it when your hands are visibly soiled, because hand rub cannot remove dirt, blood or body fluid (Provincial Infectious Diseases Advisory Committee [PIDAC], 2014). The time you spend lathering and the way you dry your hands matter as much as the soap.</p>{{fig:sink}}',
  "Who does this", '<p>Hand washing is not a controlled act and needs no order. The decision between soap and hand rub is yours, every time. Follow your agency\'s policy for clients with <em>Clostridioides difficile</em> (<em>C. difficile</em>), because policies differ.</p>',
  ["A sink used only for hand washing, with warm running water", "Liquid or foam soap in a dispenser. Plain soap is enough for routine care", "Paper towels", "A waste container you can use without touching it", "Hand moisturizer supplied or approved by your agency"]) + '''
 <h2 id="{ID}-which">Choosing the right method</h2>
@@ -67,7 +67,6 @@ WASH = skill_open(
  ["Norovirus, hands not visibly soiled", "Hand rub with at least 70% alcohol, or soap and water, as your agency directs", "Alcohol of 70% to 90% inactivates norovirus"]],
  "Sources: PIDAC (2013, 2014, 2026).") + box("safety", "What about C. difficile?", '''<p>You may have been taught, "Never use hand rub for <em>C. difficile</em>." The Ontario guidance is more careful than that. <em>C. difficile</em> forms tough spores, and in theory soap and water is better at removing them. But washing helps only if a proper staff sink is right there. Walking down a hall with unclean hands to find one is worse. So: use the staff sink if it is immediately available, and hand rub if it is not (PIDAC, 2013, 2014). Either way, <strong>wear gloves</strong>. Gloves keep your hands cleaner, and have been shown to reduce the spread of <em>C. difficile</em> (PIDAC, 2013).</p>
 <p>Your agency may tell you to wash every time. If so, follow its policy.</p>''') + '''
-{{fig:sink}}
 <h2 id="{ID}-steps">Steps</h2>
 ''' + steps("Table 2.7 Hand washing with soap and water (★ critical step)", [
  (True, "Decide that washing is needed, and go to a staff hand washing sink (<a href=\"#fig-sink\">{{ref:sink}}</a>). Do not use the client's sink or a sink where equipment or fluids are emptied.", "A contaminated sink puts microorganisms back on your hands.", "PIDAC (2013, 2026)"),

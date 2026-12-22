@@ -62,8 +62,8 @@
  {
   "slug": "sublingual",
   "commons_title": null,
-  "file": "cns12_sublingual_photo.jpg",
-  "width": 875,
+  "file": "cns12_sublingual_margin_photo.jpg",
+  "width": 901,
   "height": 924,
   "licence": "CC BY-NC-SA 4.0",
   "author": "Rice University, OpenStax",
@@ -76,7 +76,7 @@
    "licence": "CC BY-NC-SA 4.0",
    "licence_url": "https://creativecommons.org/licenses/by-nc-sa/4.0/"
   },
-  "change": "Numbered and placed one above the other."
+  "change": "Numbered and placed one above the other. White margin added."
  },
  {
   "slug": "patch_apply",
@@ -158,26 +158,21 @@
   "caption": "Ear drops for an adult. One hand straightens the canal, and the other holds the bottle just above the opening."
  },
  {
-  "slug": "ear1",
-  "commons_title": "Ear Drops - Pull Up and Back (Step 1).png",
-  "file": "cns12_ear1.png",
-  "width": 768,
-  "height": 1024,
-  "licence": "CC BY-SA 4.0",
-  "licence_url": "https://creativecommons.org/licenses/by-sa/4.0",
-  "author": "BruceBlaus",
-  "alt": "Drawing of an ear. A thumb and finger hold the top of the ear and pull it up and back.",
-  "caption": "In an adult, hold the top of the ear and pull it gently up and back."
- },
- {
   "slug": "ear2",
   "commons_title": "Ear Drops - Press Ear Flap (Step 2).png",
-  "file": "cns12_ear2.png",
-  "width": 768,
-  "height": 1024,
+  "file": "cns12_ear2_cut.jpg",
+  "width": 730,
+  "height": 705,
   "licence": "CC BY-SA 4.0",
   "licence_url": "https://creativecommons.org/licenses/by-sa/4.0",
   "author": "BruceBlaus",
+  "change": "Cropped.",
+  "crop": [
+   0.05,
+   0.11,
+   1.0,
+   0.7981
+  ],
   "alt": "Drawing of a finger pressing the small flap in front of the ear canal.",
   "caption": "After the drops, press the flap in front of the ear canal (the tragus) gently, if the label says so."
  },
@@ -222,19 +217,7 @@
    0.87
   ],
   "alt": "Photograph of a girl in profile using an inhaler with a spacer. Her lips are sealed around the mouthpiece of a clear, tube-shaped spacer. The inhaler fits into the far end, canister up, and her finger rests on top of the canister.",
-  "caption": "A metered-dose inhaler with a spacer. The lips seal around the mouthpiece, the canister stays upright, and one press is followed by a slow, deep breath in. Table 12.23 gives every step."
- },
- {
-  "slug": "mdi_adult",
-  "commons_title": "Metered-Dose Inhaler Spacer (Adult).png",
-  "file": "cns12_mdi_adult.png",
-  "width": 1024,
-  "height": 768,
-  "licence": "CC BY-SA 4.0",
-  "licence_url": "https://creativecommons.org/licenses/by-sa/4.0",
-  "author": "BruceBlaus",
-  "alt": "Drawing of an adult with the lips around one end of a short tube-shaped spacer. The inhaler is in the other end, and a finger rests on the canister.",
-  "caption": "Spacer with a mouthpiece. The lips make a seal, and the chin is level."
+  "caption": "A metered-dose inhaler with a spacer. The chin is level, the lips seal around the mouthpiece, the canister stays upright, and one press is followed by a slow, deep breath in. Table 12.23 gives every step."
  },
  {
   "slug": "spacer_mask",
@@ -251,19 +234,26 @@
  {
   "slug": "dpi",
   "commons_title": "Dry powder inhalers.jpg",
-  "file": "cns12_dpi.jpg",
+  "file": "cns12_dpi_trim.jpg",
   "width": 1600,
-  "height": 1067,
+  "height": 595,
   "licence": "CC BY-SA 4.0",
   "licence_url": "https://creativecommons.org/licenses/by-sa/4.0",
   "author": "BrettMontgomery",
+  "change": "Cropped.",
+  "crop": [
+   0.0,
+   0.235,
+   0.95,
+   0.765
+  ],
   "alt": "Photograph of three dry powder inhalers: one a white tube with a red base, one a round disc, and one a rounded rectangle with a side cover.",
   "caption": "Dry powder inhalers come in many shapes. Each one loads in its own way, so use the instructions for that device."
  },
  {
   "slug": "neb",
   "commons_title": "Nebulizer Mouthpiece.png",
-  "file": "cns12_neb.png",
+  "file": "cns12_neb.jpg",
   "width": 750,
   "height": 1312,
   "licence": "CC BY-SA 4.0",

@@ -78,6 +78,7 @@ SUPP = skill_open('''<p>A rectal suppository is a small, solid dose that melts o
   ("Bisacodyl 10 mg", "Stimulates the bowel wall", "15 to 60 minutes", "It <strong>must touch the rectal wall</strong>. It does nothing inside hard stool. Can cause cramps."),
  ], "Sources: Alberta Health Services (2022). Your product's label comes first.") + '''
 {{fig:glycerin}}
+{{fig:supp_place}}
 <h2 id="{ID}-end">Which end goes in first?</h2>
 <p>You may be taught one firm rule. The evidence does not support one. A single study of 100 people found that suppositories inserted blunt end first were easier to keep in, and that people hardly ever needed to push a finger into the anal canal (Abd-el-Maeboud et al., 1991). A later review found no other good research and judged that one study too weak to change practice alone (Bradshaw &amp; Price, 2007). Canadian teaching material says rounded end first (Alberta Health Services, 2023). Follow the product label and your agency's policy. Then put your effort into what does matter: <strong>past the sphincter, against the wall, not in the stool</strong> (<a href="#fig-supp_place">{{ref:supp_place}}</a>).</p>
 <h2 id="{ID}-steps">Steps</h2>
@@ -97,7 +98,6 @@ SUPP = skill_open('''<p>A rectal suppository is a small, solid dose that melts o
   (True, "<strong>Leave the call bell in the client's hand, and come back in the expected time.</strong> Help them to the toilet.", "A sudden urge in a weak client is a fall about to happen.", "Hamilton Health Sciences (2018); " + RCN + "; Tzeng (2010)"),
   (False, "Complete your after-care routine (Section 1.1). Chart the dose, the time and the result.", "The result shows whether the plan works.", "CNO ({y:documentation})"),
  ]) + '''
-{{fig:supp_place}}
 ''' + box("life", "suppositories at every age", '''<ul>
 <li><strong>Infants and young children:</strong> use only the product, strength and size ordered for the child. Insert less far than in an adult: 1 to 2 inches, or about 2.5 to 5 cm (Ernstmeyer &amp; Christman, 2023). In a small infant even that can be too far, so follow your pediatric policy. Never cut a suppository unless pharmacy says that you can.</li>
 <li><strong>Children and teens:</strong> ask the child's permission as well as the parent's. Let a parent hold their hand.</li>

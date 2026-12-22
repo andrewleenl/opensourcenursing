@@ -7,7 +7,7 @@ R246 = "O. Reg. 246/22"
 MAKER = "TIDI Products (2018)"
 
 ALT = skill_open(
- '<p><strong>Least restraint</strong> means that you look for the cause of a behaviour, meet the need, and try everything that is less restrictive first. A restraint is a last resort, for the shortest time. In practice, good assessment removes the need for most restraints.</p>',
+ '<p><strong>Least restraint</strong> means that you look for the cause of a behaviour, meet the need, and try everything that is less restrictive first. A restraint is a last resort, for the shortest time. In practice, good assessment removes the need for most restraints.</p>{{fig:lowbed}}',
  "The law expects this", '<p>Using an alternative is not a controlled act and does not need an order. RNs, RPNs, support staff and families all do it. In Ontario, hospital policies must encourage alternatives (' + PRMA + ', s. 7). A long-term care home may not restrain a resident for the convenience of staff, or as a punishment. It must consider alternatives, and try them where that makes sense, before any device is used (' + FLTC + ', ss. 34, 35). A bed or chair alarm that is used to prevent serious harm in a hospital is a monitoring device under the Act. Check your policy on consent before you turn it on.</p>',
  ["Pen and a behaviour log", "The client's glasses, hearing aids, dentures and walking aid", "Things that matter to this client: photos, music, a warm drink, something to hold or sort", "Equipment as the plan needs: low bed, floor mat, sleeve or wrap for a tube, commode, night light"]) + '''
 <h2 id="{ID}-need">Every behaviour has a reason</h2>
@@ -35,7 +35,6 @@ ALT = skill_open(
  (False, "If you use an alarm, test it, and decide who will answer it. Tell the client and family what it is for.", "An alarm does not stop a fall. It only calls a person. If nobody comes, it does nothing.", "Pu et al. (2026); Shorr et al. (2012)"),
  (False, "Write what you tried and what happened. Change the plan if it is not working. Tell the next shift. Complete the after-care routine.", "The law asks for proof that alternatives were considered, and tomorrow's team needs to know what worked.", FLTC + ", s. 35; " + STD.lower()),
 ]) + '''
-{{fig:lowbed}}
 <h2 id="{ID}-rails">Side rails: help, restraint or trap?</h2>
 <p>A short rail near the head can help a client to turn and sit up (<a href="#fig-rails">{{ref:rails}}</a>). That is an aid. Full rails that keep in a client who wants to get out are a restraint. The reason decides, not the rail. A rail that is up while a client is drowsy after surgery, or on a stretcher, is there to stop them from rolling out by accident. Check your agency's policy, because some count every full set of rails as a restraint.</p>
 {{fig:rails}}

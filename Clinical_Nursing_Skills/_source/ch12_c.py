@@ -11,7 +11,7 @@ CRTO = "College of Respiratory Therapists of Ontario (CRTO, 2022)"
 NTG = "Sanofi-aventis Canada (2021)"
 
 ORAL = skill_open(
- '<p>The oral route (PO, “by mouth”) is the most common, and for most clients it is the easiest. This section covers tablets, capsules and liquids. The main risks are choking, a wrong volume of liquid, and a tablet that should not have been crushed.</p>',
+ '<p>The oral route (PO, “by mouth”) is the most common, and for most clients it is the easiest. This section covers tablets, capsules and liquids. The main risks are choking, a wrong volume of liquid, and a tablet that should not have been crushed.</p>{{fig:splitter}}',
  "Oral medications", '''<p>Giving a medication by mouth is not a controlled act. You still need an order if the medication needs a prescription, or if the law for the setting requires an order (CNO, {y:medication}). If the client cannot have tablets, a nurse does not change the form or the route alone. Ask pharmacy and the prescriber. For medications through a feeding tube, see Section 8.7.</p>''',
  ["MAR and medications in their packages", "Disposable medicine cup, and an <strong>oral</strong> syringe for small volumes", "Water or another drink that the client can have", "Pill splitter (<a href=\"#fig-splitter\">{{ref:splitter}}</a>) or crushing device, if pharmacy has said that the product may be altered", "Applesauce, pudding or thickened fluid, if the care plan allows it", "Gloves, if you may touch the medication or the client's mouth"]) + '''
 <h2 id="{ID}-swallow">Can this client swallow it?</h2>
@@ -29,7 +29,6 @@ ORAL = skill_open(
  ["Plain, scored tablet", "A line across the tablet", "It can often be split on the line. Confirm with pharmacy."],
  ["Orally disintegrating tablet", "ODT", "Place it on the tongue. No water is needed. Do not push it through the foil."],
 ], "Compiled from Cornish (2005), ISMP Canada (2013) and TRU (2018). Letters on a label are not standard, and some long-acting products have none.") + '''
-{{fig:splitter}}
 <h2 id="{ID}-steps">Steps: tablets and capsules</h2>
 ''' + steps("Table 12.13 Giving tablets and capsules (★ critical step)", [
  (False, "Do the routine in Table 12.6, with the first two checks.", "Sets up safe care.", "Section 12.1"),
@@ -64,7 +63,7 @@ ORAL = skill_open(
 <li><strong>Children:</strong> offer a choice that is real, such as which cup or which drink after (<a href="#fig-childsyringe">{{ref:childsyringe}}</a> shows a child taking a dose from an oral syringe). Never call medicine “candy”. See Section 20.6.</li>
 <li><strong>Adults with arthritis or poor eyesight:</strong> ask pharmacy for easy-open lids or large print.</li>
 <li><strong>Older adults:</strong> a dry mouth makes tablets stick. Offer water first. If there are many pills, ask for a medication review.</li>
-</ul>''') + box("teach", "Pills at home", '''<p>A weekly organizer can help (<a href="#fig-organizer">{{ref:organizer}}</a>). The pharmacy can also fill blister packs. Teach the client to take each medication with water, to measure liquids with the tool that came with them and never with a kitchen spoon (ISMP Canada, 2011), and to ask the pharmacist before they split, crush or open anything. Store all medications locked, and take old ones back to a pharmacy. Ask the client to show you how they will take the next dose. Use a professional interpreter for this teaching if the client needs one, and ask pharmacy for labels in a language that they read.</p>''') + box("teach", "When a dose is missed at home", '''<p>Every client will forget a dose one day, so plan for it before they go home. The right answer is not the same for every medication (MyHealth.Alberta.ca, 2024f).</p>
+</ul>''') + '''{{fig:organizer}}''' + box("teach", "Pills at home", '''<p>A weekly organizer can help (<a href="#fig-organizer">{{ref:organizer}}</a>). The pharmacy can also fill blister packs. Teach the client to take each medication with water, to measure liquids with the tool that came with them and never with a kitchen spoon (ISMP Canada, 2011), and to ask the pharmacist before they split, crush or open anything. Store all medications locked, and take old ones back to a pharmacy. Ask the client to show you how they will take the next dose. Use a professional interpreter for this teaching if the client needs one, and ask pharmacy for labels in a language that they read.</p>''') + box("teach", "When a dose is missed at home", '''<p>Every client will forget a dose one day, so plan for it before they go home. The right answer is not the same for every medication (MyHealth.Alberta.ca, 2024f).</p>
 <ul>
 <li><strong>Never take two doses to catch up,</strong> unless the prescriber has said so (NHS Specialist Pharmacy Service, 2025).</li>
 <li><strong>Read the leaflet that came with the medication, or call the pharmacist.</strong> Ask before the client goes home, and write the answer beside each medication on their list.</li>
@@ -78,7 +77,6 @@ ORAL = skill_open(
 <li><strong>Non-Insured Health Benefits (NIHB):</strong> for registered First Nations people and recognized Inuit, on or off reserve. There is no deductible and no co-payment. Some medications need <strong>prior approval</strong>: the pharmacy calls the program, and the prescriber fills in a form (Indigenous Services Canada, 2026). Start this before discharge. Waiting for approval can delay the medication or the trip home (Swidrovich, 2019).</li>
 </ul>
 <p>If the client lives on a reserve or in a remote community, ask which pharmacy serves it, and on what days medications arrive. The client may need a supply to take home (Swidrovich, 2019).</p>''') + '''
-{{fig:organizer}}
 <h2 id="{ID}-report">What to report</h2>
 <p>Report coughing or choking, vomiting soon after a dose, pills found in the mouth or the bed, a refused dose, or a form that the client cannot take. If the client vomits, do not repeat the dose. Look for the pill, note the time, and call.</p>
 ''' + sbar("This is Emeka, the nursing student caring for Mrs. Laurier in room 310. She cannot swallow her potassium tablets.",

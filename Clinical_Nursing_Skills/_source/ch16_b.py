@@ -1,6 +1,6 @@
 from lib import steps, box, table, doc, sbar, skill_open
 
-BREATHING = skill_open('''<p>After surgery, pain, opioids and lying still make people take small breaths and swallow their cough. The small air sacs at the bottom of the lungs then close. This is <strong>atelectasis</strong>, and it can lead to low oxygen and pneumonia. Deep breathing opens the air sacs. Coughing and huffing move mucus up and out. An <strong>incentive spirometer</strong> is a hand-held device that shows the client how big a breath they took.</p>''',
+BREATHING = skill_open('''<p>After surgery, pain, opioids and lying still make people take small breaths and swallow their cough. The small air sacs at the bottom of the lungs then close. This is <strong>atelectasis</strong>, and it can lead to low oxygen and pneumonia. Deep breathing opens the air sacs. Coughing and huffing move mucus up and out. An <strong>incentive spirometer</strong> is a hand-held device that shows the client how big a breath they took.</p>{{fig:is_use}}''',
 "no order needed, but check the surgery",
 '''<ul>
 <li>Teaching deep breathing, coughing and incentive spirometry is <strong>not a controlled act</strong>. RNs and RPNs may do it. Physiotherapists and respiratory therapists often start it.</li>
@@ -29,10 +29,8 @@ BREATHING = skill_open('''<p>After surgery, pain, opioids and lying still make p
  (False, "Do the after-care routine. Leave the spirometer, tissues and call bell within reach. Clean the mouthpiece as your agency directs. Document.", "The client can do the next set alone.", "Agency policy"),
 ]) + '''
 {{tab:cough}}
-{{fig:is_use}}
-{{fig:is_volume}}
-{{fig:is_flow}}
-<p>There are two kinds: a volume type (<a href="#fig-is_volume">{{ref:is_volume}}</a>) and a flow type (<a href="#fig-is_flow">{{ref:is_flow}}</a>). With either one, praise the trend, not one number. Supporting an incision is also covered in Section 17.5.</p>
+{{fig:is_types}}
+<p>There are two kinds: a volume type (<a href="#fig-is_types">{{ref:is_types}}</a>, 1) and a flow type (<a href="#fig-is_types">{{ref:is_types}}</a>, 2). With either one, praise the trend, not one number. Supporting an incision is also covered in Section 17.5.</p>
 ''' + box("life", "breathing exercises at every age", '''<ul>
 <li><strong>Children:</strong> blow bubbles, a pinwheel or a paper tissue across the table. A long breath out is followed by a deep breath in. A teddy bear makes a good splint.</li>
 <li><strong>Older adults:</strong> the cough is weaker, and chest walls are stiffer. Plan shorter sets, more often. Someone with dementia may copy you better than they follow words.</li>
@@ -91,8 +89,8 @@ OXYGEN = skill_open('''<p>Oxygen therapy treats <strong>hypoxemia</strong>, whic
  (True, "Read the order or directive. Find the <strong>target range</strong>.", "Too little and too much oxygen both do harm.", "CNO ({y:scope}); O'Driscoll et al. (2017)"),
  (True, "Ask about COPD, home oxygen and past high carbon dioxide.", "The range is different for clients at risk of carbon dioxide retention.", "O'Driscoll et al. (2017)"),
  (True, "No target? Ask the prescriber.", "Without a target, you cannot tell too little from too much.", "O'Driscoll et al. (2017)"),
- (True, "Check that the flow meter and the outlet both say <strong>oxygen</strong> (<a href=\"#fig-flowwall\">{{ref:flowwall}}</a>). Remove a medical air meter that is not in use.", "Clients have been harmed when tubing was connected to air instead of oxygen.", "O'Driscoll et al. (2017)"),
- (False, "Choose the device (Table 16.6 and <a href=\"#fig-devices\">{{ref:devices}}</a>), connect it, and set the flow with the <strong>middle of the ball</strong> on the line (<a href=\"#fig-flowmeter\">{{ref:flowmeter}}</a>). Feel the flow. Trace the tubing from the outlet to the device.", "A kinked or loose tube delivers nothing.", "Standard nursing practice"),
+ (True, "Check that the flow meter and the outlet both say <strong>oxygen</strong> (<a href=\"#fig-flowmeter\">{{ref:flowmeter}}</a>, 1). Remove a medical air meter that is not in use.", "Clients have been harmed when tubing was connected to air instead of oxygen.", "O'Driscoll et al. (2017)"),
+ (False, "Choose the device (Table 16.6 and <a href=\"#fig-devices\">{{ref:devices}}</a>), connect it, and set the flow with the <strong>middle of the ball</strong> on the line (<a href=\"#fig-flowmeter\">{{ref:flowmeter}}</a>, 2). Feel the flow. Trace the tubing from the outlet to the device.", "A kinked or loose tube delivers nothing.", "Standard nursing practice"),
  (False, "Fit the device. <strong>Prongs:</strong> check that the nostrils are not blocked. Curve down (<a href=\"#fig-prongs\">{{ref:prongs}}</a>), tubing over the ears, snug under the chin.", "Prongs work less well when mucus or another tube blocks the nose.", "Alberta Health Services (2026)"),
  (True, "<strong>Simple mask:</strong> never under 5 L/min.", "A low flow means the client breathes in their own carbon dioxide.", "Alberta Health Services (2026)"),
  (True, "<strong>Venturi:</strong> flow as printed (<a href=\"#fig-venturi\">{{ref:venturi}}</a>).", "The adapter needs at least the flow printed on it to give its concentration.", "Alberta Health Services (2026)"),
@@ -107,7 +105,6 @@ OXYGEN = skill_open('''<p>Oxygen therapy treats <strong>hypoxemia</strong>, whic
  (True, "Teach fire safety to the client and visitors: no smoking or vaping, no flames, no oily products.", "Things burn faster and hotter in oxygen.", "Ontario Office of the Fire Marshal (2026)"),
  (False, "Do the after-care routine. Document the device, the flow, the target, the SpO₂ and the response.", "An SpO₂ means nothing without the oxygen that it took.", "Standard nursing practice"),
 ]) + '''
-{{fig:flowwall}}
 {{fig:flowmeter}}
 <h3>Is a humidifier needed?</h3>
 <p>Not at low flow. The CRTO (2022) does not call for humidity below 4 L/min, and the BTS does not require it for low-flow oxygen or for short-term high flow (O'Driscoll et al., 2017). The American guideline says to consider it above 4 L/min (Piraino et al., 2022), and some Ontario hospitals add a bubble bottle at that point. Do not put one on a reservoir mask. A client with a tracheostomy is different: they <strong>always</strong> need humidity (Section 16.6).</p>
@@ -153,7 +150,7 @@ OXYGEN = skill_open('''<p>Oxygen therapy treats <strong>hypoxemia</strong>, whic
 ''' + doc("0930 Resp 24, speaking in full sentences, mild use of neck muscles. SpO₂ 89% on room air, good signal, warm finger. Breath sounds: crackles right base. Head of bed at 45 degrees. Oxygen started by nasal prongs at 2 L/min per order; target 92–96%. 0935 SpO₂ 93%, resp 20, says breathing is easier. Skin behind ears intact, tubing padded. Client and daughter told: no smoking, no flames, no oily lip products; daughter repeated these back. 1035 SpO₂ 94% on 2 L/min. Dr. A. Whitford informed of new oxygen need. ——— T. Bergeron, RPN")
 
 PEAK = skill_open('''<p><strong>Peak expiratory flow (PEF)</strong>, or peak flow, is the fastest speed at which a person can blow air out after a full breath in. It is measured in litres per minute with a small hand-held meter. Narrow airways lower it, often before the client feels worse. It is used mostly in asthma: to see a pattern over days, to follow an action plan, and to check whether a treatment worked.</p>
-<p>The result depends on effort. A poor effort looks like bad asthma, so your coaching is part of the test.</p>''',
+<p>The result depends on effort. A poor effort looks like bad asthma, so your coaching is part of the test.</p>{{fig:pfmeters}}''',
 "no order needed for the measurement",
 '''<ul>
 <li>Measuring peak flow is <strong>not a controlled act</strong>. RNs and RPNs may do it and teach it.</li>
@@ -176,7 +173,6 @@ PEAK = skill_open('''<p><strong>Peak expiratory flow (PEF)</strong>, or peak flo
  (False, "If the order asks for a second set after a reliever, wait the time it gives, and label the results “before” and “after”.", "It shows whether the medication worked.", "Agency policy"),
  (False, "Do the after-care routine. Throw away or clean the mouthpiece. Document.", "Mouthpieces carry germs between clients.", "Agency policy"),
 ]) + '''
-{{fig:pfmeters}}
 <h2 id="{ID}-zones">Personal best and the zones</h2>
 <p>A client's <strong>personal best</strong> is the highest peak flow they reach over two to three weeks when the asthma is under control (MedlinePlus, 2026). The action plan turns it into three zones, like a traffic light (<a href="#fig-zones">{{ref:zones}}</a>). Canadian plans from Asthma Canada (n.d.) and the Canadian Lung Association (n.d.) use <strong>80% and 60%</strong>. Other plans, and many textbooks, use 80% and <strong>50%</strong>. GINA (2026) counts a peak flow below 50% of best as a sign of a severe attack. Use the numbers written on the client's own plan. Normal values change with sex, height and age (<a href="#fig-pfchart">{{ref:pfchart}}</a>), so one number does not fit everyone.</p>
 {{fig:zones}}

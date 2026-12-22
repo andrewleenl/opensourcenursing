@@ -2,33 +2,59 @@
  {
   "slug": "is_use",
   "commons_title": "Incentive Spirometer.png",
-  "file": "cns16_is_use.png",
+  "file": "cns16_is_use_cut.jpg",
   "width": 1500,
-  "height": 1500,
+  "height": 1340,
   "licence": "CC BY-SA 4.0",
   "licence_url": "https://creativecommons.org/licenses/by-sa/4.0",
   "author": "BruceBlaus",
+  "change": "Cropped.",
+  "crop": [
+   0,
+   0,
+   1,
+   0.893
+  ],
   "alt": "Illustration. A person sits upright in a chair and breathes in through the hose of an incentive spirometer, held level at eye height. A close-up labels the goal marker, the piston, which rises with each deep breath, and the mouthpiece.",
   "caption": "A volume incentive spirometer. The client breathes IN. The piston should rise slowly toward the goal marker."
  },
  {
-  "slug": "is_flow",
-  "commons_title": "Exercise incentive spirometer 02.jpg",
-  "file": "cns16_is_flow.jpg",
+  "slug": "is_types",
+  "commons_title": null,
+  "file": "cns16_is_types_photo.jpg",
   "width": 1600,
-  "height": 900,
-  "licence": "CC BY 4.0",
-  "licence_url": "https://creativecommons.org/licenses/by/4.0",
-  "author": "Nizzan Cohen",
-  "alt": "Photograph of a three-chamber incentive spirometer. A blue, an orange and a green ball rest at the bottom of three clear columns, joined to a blue hose.",
-  "caption": "A flow type. The balls rise with the speed of the breath. Fast is not the goal: the aim is a slow breath that holds the balls up."
+  "height": 660,
+  "licence": "CC0; CC BY 4.0",
+  "author": "Stefan Bellini; Nizzan Cohen",
+  "source": [
+   {
+    "kind": "Photos",
+    "title": "Incentive spirometer2",
+    "author": "Stefan Bellini",
+    "prep": "via",
+    "place": "Wikimedia Commons",
+    "url": "https://commons.wikimedia.org/wiki/File:Incentive_spirometer2.JPG",
+    "licence": "CC0",
+    "licence_url": "https://creativecommons.org/publicdomain/zero/1.0/"
+   },
+   {
+    "title": "Exercise incentive spirometer 02",
+    "author": "Nizzan Cohen",
+    "prep": "via",
+    "place": "Wikimedia Commons",
+    "url": "https://commons.wikimedia.org/wiki/File:Exercise_incentive_spirometer_02.jpg",
+    "licence": "CC BY 4.0",
+    "licence_url": "https://creativecommons.org/licenses/by/4.0/"
+   }
+  ],
+  "change": "Cropped, numbered and placed side by side."
  },
  {
   "slug": "devices",
   "commons_title": null,
-  "file": "cns16_devices_row_photo.jpg",
-  "width": 2400,
-  "height": 574,
+  "file": "cns16_devices_grid_photo.jpg",
+  "width": 1626,
+  "height": 1279,
   "licence": "CC BY 4.0",
   "author": "Open Critical Care & World Health Organization",
   "source": {
@@ -41,7 +67,7 @@
    "licence": "CC BY 4.0",
    "licence_url": "https://creativecommons.org/licenses/by/4.0"
   },
-  "change": "Cropped to one row; labels added."
+  "change": "Cropped, rearranged in two rows; labels added."
  },
  {
   "slug": "prongs",
@@ -78,18 +104,6 @@
   "author": "ICUnurses",
   "alt": "Photograph of a clear oxygen mask with a green elastic strap. A large, flat, clear reservoir bag hangs below the mask.",
   "caption": "A non-rebreather mask. Fill the bag before the mask goes on, and keep it full."
- },
- {
-  "slug": "flowwall",
-  "commons_title": "Wall-mounted oxygen regulator valve.JPG",
-  "file": "cns16_flowwall.jpg",
-  "width": 1200,
-  "height": 1600,
-  "licence": "CC BY-SA 3.0",
-  "licence_url": "http://creativecommons.org/licenses/by-sa/3.0/",
-  "author": "BrokenSphere",
-  "alt": "Photograph of a green oxygen flow meter plugged into a wall outlet that is marked with a green oxygen label. The clear tube is numbered up to 15 and the ball rests at the bottom.",
-  "caption": "A wall flow meter, turned off. The green label and the green dial mean oxygen. Read the word, not only the colour."
  },
  {
   "slug": "flowmeter",
@@ -168,9 +182,9 @@
  {
   "slug": "zones",
   "commons_title": null,
-  "file": "cns16_zones_photo.jpg",
-  "width": 1300,
-  "height": 1040,
+  "file": "cns16_zones_large_photo.jpg",
+  "width": 1294,
+  "height": 892,
   "licence": "CC BY-NC-SA 4.0",
   "author": "OpenStax",
   "source": {
@@ -181,7 +195,8 @@
    "place": "Medical-Surgical Nursing (OpenStax)",
    "licence": "CC BY-NC-SA 4.0",
    "licence_url": "https://creativecommons.org/licenses/by-nc-sa/4.0/"
-  }
+  },
+  "change": "Cropped, and the meter enlarged."
  },
  {
   "slug": "yankauer",
@@ -268,7 +283,7 @@
  {
   "slug": "trachcuff",
   "commons_title": "Cuffed inflated tracheotomy tube.png",
-  "file": "cns16_trachcuff.png",
+  "file": "cns16_trachcuff.jpg",
   "width": 1600,
   "height": 1362,
   "licence": "CC BY-SA 4.0",
@@ -321,7 +336,7 @@
  {
   "slug": "closedsuct",
   "commons_title": "Tracheotomy tube with integrated suction tube, suction tube extended.png",
-  "file": "cns16_closedsuct.png",
+  "file": "cns16_closedsuct.jpg",
   "width": 1600,
   "height": 937,
   "licence": "CC BY-SA 4.0",
@@ -333,19 +348,26 @@
  {
   "slug": "pneumo",
   "commons_title": "Blausen 0742 Pneumothorax.png",
-  "file": "cns16_pneumo.png",
+  "file": "cns16_pneumo_cut.jpg",
   "width": 1500,
-  "height": 1500,
+  "height": 1407,
   "licence": "CC BY 3.0",
   "licence_url": "https://creativecommons.org/licenses/by/3.0",
   "author": "BruceBlaus (Blausen.com staff, 2014)",
+  "change": "Cropped.",
+  "crop": [
+   0,
+   0,
+   1,
+   0.938
+  ],
   "alt": "Illustration of a chest. The lung on the left of the picture fills its side and is labelled normal lung. The lung on the right of the picture is shrunken, with a dark space around it, and is labelled collapsed lung.",
   "caption": "A pneumothorax. Air in the pleural space lets the lung fall away from the chest wall."
  },
  {
   "slug": "ctplace",
   "commons_title": "Pleurodesis.png",
-  "file": "cns16_ctplace.png",
+  "file": "cns16_ctplace.jpg",
   "width": 1500,
   "height": 1500,
   "licence": "CC BY-SA 4.0",
@@ -418,9 +440,9 @@
  {
   "slug": "ct_emerg",
   "commons_title": null,
-  "file": "cns16_dressing_photo.jpg",
-  "width": 820,
-  "height": 760,
+  "file": "cns16_dressing_pair_photo.jpg",
+  "width": 1600,
+  "height": 517,
   "licence": "CC BY-NC-SA 4.0",
   "author": "OpenStax",
   "source": {
@@ -432,31 +454,45 @@
    "licence": "CC BY-NC-SA 4.0",
    "licence_url": "https://creativecommons.org/licenses/by-nc-sa/4.0/"
   },
-  "change": "Resized page: white margin added."
+  "change": "Cropped, enlarged and placed side by side."
+ },
+ {
+  "slug": "sputum",
+  "commons_title": null,
+  "file": "cns16_sputum_photo.jpg",
+  "width": 1600,
+  "height": 635,
+  "licence": "CC BY-NC 3.0",
+  "author": "Robert A. Sandhaus and others (2020)",
+  "source": {
+   "kind": "Photo",
+   "title": "Sputum color chart used at Queen Elizabeth Hospital, Birmingham (Figure 2)",
+   "author": "Robert A. Sandhaus and others (2020)",
+   "place": "International Journal of COPD, 15, 3313–3322",
+   "url": "https://doi.org/10.2147/COPD.S276773",
+   "licence": "CC BY-NC 3.0",
+   "licence_url": "https://creativecommons.org/licenses/by-nc/3.0/"
+  },
+  "change": "Cropped."
  },
  {
   "slug": "gram",
   "commons_title": "Sputum in Gram stain showing plenty of pus cells.jpg",
-  "file": "cns16_gram.jpg",
+  "file": "cns16_gram_trim.jpg",
   "width": 1600,
-  "height": 900,
+  "height": 1324,
   "licence": "CC BY-SA 4.0",
   "licence_url": "https://creativecommons.org/licenses/by-sa/4.0",
   "author": "Ajay Kumar Chaurasiya",
+  "change": "Cropped.",
+  "crop": [
+   0.16,
+   0.0,
+   0.84,
+   1.0
+  ],
   "alt": "Photograph through a microscope of stained sputum. Many small, round, pink pus cells lie among pink strands of mucus.",
   "caption": "Sputum under the microscope. Many pus cells, as here, suggest that the sample came from the lungs. Many flat cells from the lining of the mouth would suggest saliva."
- },
- {
-  "slug": "is_volume",
-  "commons_title": "Incentive spirometer2.JPG",
-  "file": "cns16_is_volume.jpg",
-  "width": 1600,
-  "height": 1204,
-  "licence": "CC0",
-  "licence_url": "http://creativecommons.org/publicdomain/zero/1.0/deed.en",
-  "author": "Stefan Bellini",
-  "alt": "Photograph of a clear plastic volume incentive spirometer standing on a table. A scale on the middle column runs up to 5,000 millilitres, and a red sliding marker is set beside 2,500. A smaller column on the left holds a red float. A ribbed hose with a mouthpiece comes from the base.",
-  "caption": "A volume type, with the goal marker set. The number is in millilitres. Set the goal marker with the physiotherapist or respiratory therapist."
  },
  {
   "slug": "wall_suction",

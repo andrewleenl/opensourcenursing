@@ -1,7 +1,7 @@
 from lib import steps, box, table, doc, sbar, skill_open
 
 TRACHCARE = skill_open('''<p>A <strong>tracheostomy</strong> is an opening in the front of the neck into the trachea (windpipe). The opening is called the <strong>stoma</strong>. A tube keeps it open (<a href="#fig-trach_in">{{ref:trach_in}}</a>). People have one because they need a ventilator for a long time, because the upper airway is blocked, or because they cannot clear their own mucus.</p>
-<p>Tracheostomy care has four parts: keep the tube <strong>open</strong>, keep it <strong>in</strong>, keep the skin <strong>healthy</strong>, and be <strong>ready</strong> for an emergency. A plug of mucus or a tube that slips out can kill within minutes.</p>''',
+<p>Tracheostomy care has four parts: keep the tube <strong>open</strong>, keep it <strong>in</strong>, keep the skin <strong>healthy</strong>, and be <strong>ready</strong> for an emergency. A plug of mucus or a tube that slips out can kill within minutes.</p>{{fig:trachworn}}''',
 "an instrument in an artificial opening",
 '''<ul>
 <li>Putting an instrument into an <strong>artificial opening into the body</strong> is a controlled act authorized to RNs and RPNs. This covers the inner cannula and the suction catheter. Cleaning the skin around the stoma and changing ties are not controlled acts, but they can lose the airway, so they need the same competence.</li>
@@ -34,7 +34,6 @@ TRACHCARE = skill_open('''<p>A <strong>tracheostomy</strong> is an opening in th
 <p class="small">Source note: For step 13, we found no Ontario or Canadian source for the cuff pressure in December 2026. The numbers come from a British guideline and a primary study.</p>
 {{fig:trach_care}}
 {{fig:ties}}
-{{fig:trachworn}}
 <h3>How often?</h3>
 ''' + table("Table 16.13 How often to do each part of tracheostomy care", ["Care", "How often", "Source"], [
  ("Check and clean the inner cannula", "At least every 8 to 12 hours. More often with a lot of mucus", "FICM &amp; Intensive Care Society (2020). Others say at least every 8 hours (NTSP, 2013) or every 4 hours (NHS Greater Glasgow and Clyde, 2022)"),
@@ -73,7 +72,7 @@ TRACHCARE = skill_open('''<p>A <strong>tracheostomy</strong> is an opening in th
 ''' + doc("2010 Tracheostomy care with A. Pelletier, RPN. Size 6 cuffed tube, day 12. Resp 18, SpO₂ 96% on 28% humidified oxygen. Inner cannula changed; old one had thin white mucus, open. Stoma pink, clean, no pus or new tissue. Cleaned with normal saline, dried, pre-cut dressing applied. Ties changed with second person holding flange; two fingers fit under. Skin of neck intact. Cuff 24 cmH₂O by manometer. Emergency kit checked: size 6 and size 5 tubes, obturator, inner cannulas, syringe, suction working. Client nodded yes to comfort, writing board and bell in reach. ——— O. Adebayo, RN")
 
 TRACHSUCTION = skill_open('''<p>A client with a tracheostomy cannot close the vocal folds to build a strong cough, and the tube itself makes more mucus. <strong>Tracheostomy suction</strong> removes the mucus that the client cannot cough out of the tube.</p>
-<p>It is done when there is a <strong>sign</strong> that it is needed, never by the clock. Each pass takes oxygen out of the lungs along with the mucus and can scratch the trachea. Ask the client to cough first. Many can clear the tube into a tissue.</p>''',
+<p>It is done when there is a <strong>sign</strong> that it is needed, never by the clock. Each pass takes oxygen out of the lungs along with the mucus and can scratch the trachea. Ask the client to cough first. Many can clear the tube into a tissue.</p>{{fig:closedsuct}}''',
 "a controlled act",
 '''<ul>
 <li>The catheter goes into an <strong>artificial opening into the body</strong>. That is a controlled act authorized to RNs and RPNs. The rules on orders and initiation are the same as in Section 16.6.</li>
@@ -110,7 +109,6 @@ TRACHSUCTION = skill_open('''<p>A client with a tracheostomy cannot close the vo
 <li><strong>Saline:</strong> a review of 16 studies of clients on ventilators found more harm than benefit. Saline brought up more mucus, but in several studies the oxygen level fell and took longer to recover (Chang et al., 2023). Do not use it as a routine. Thick mucus needs <strong>humidity</strong>, and fluids if they are allowed.</li>
 </ul>
 {{fig:suction_port}}
-{{fig:closedsuct}}
 <p><strong>Closed suction</strong> (<a href="#fig-closedsuct">{{ref:closedsuct}}</a>) is used mostly with a ventilator. The same rules apply: need, size, depth, time and oxygen. Pull the catheter all the way back into its sleeve when you finish. A catheter left in the tube blocks the air.</p>
 ''' + box("life", "tracheostomy suction at every age", '''<ul>
 <li><strong>Infants and children:</strong> keep the pressure under 120 mmHg (Blakeman et al., 2022). Pre-measure the depth for every child, and post it at the bedside. The heart slows easily.</li>

@@ -13,7 +13,7 @@ IW25 = "IWII (2025)"
 BC = "BCPNSWC (2015)"
 
 FIELD = skill_open('''<p>A <strong>sterile field</strong> is a small area, usually a drape or the inside of an opened kit, that has no living germs on it (<a href="#fig-field">{{ref:field}}</a>). You work from it so that nothing that enters the client's body has touched anything else. You need one for urinary catheters (Chapter 9), central line dressings (Section 14.11), and wound care that calls for sterile technique.</p>
-<p>Nobody can see a germ land. So a sterile field works only if everyone follows the same rules, and says so out loud when a rule is broken.</p>''',
+<p>Nobody can see a germ land. So a sterile field works only if everyone follows the same rules, and says so out loud when a rule is broken.</p>{{fig:field}}''',
  "sterile fields", '''<p>Setting up a sterile field is not a controlled act. What you do with it often is, such as inserting a catheter or packing a deep wound, and then you need an order, a directive or the authority to initiate (CNO, {y:scope}).</p>
 <p>RPNs and RNs both do this skill. Anyone in the room, including a student, should speak up when they see contamination.</p>''',
  ["Wrapped sterile kit or sterile drape, checked", "Extra sterile supplies in peel pouches, checked", "Sterile solution, unopened and in date, if you need it", "A clean, dry, flat surface at waist height or higher, such as an overbed table", "Disinfectant wipe for the surface", "Alcohol-based hand rub", "Sterile gloves in your size (Section 15.2)", "Garbage bag, placed so that you never reach over the field to use it"]) + '''
@@ -27,7 +27,6 @@ FIELD = skill_open('''<p>A <strong>sterile field</strong> is a small area, usual
   ("Wet means contaminated", "Fluid carries germs through cloth or paper. This is called <strong>strike-through</strong>", "Expert consensus, and a known route"),
   ("Do not reach, talk, cough or sneeze over it", "Skin scales and droplets fall", "Expert consensus"),
  ], "Sources: Dalstrom et al. (2008), a study of 45 trays opened in empty operating rooms or rooms with light traffic, not at bedsides; Ernstmeyer and Christman (2023). The operating room nurses' association (AORN) also says to set up as close as possible to the time of use (Association of periOperative Registered Nurses [AORN], 2025).") + '''
-{{fig:field}}
 <p>There is no safe number of minutes in the study above. The risk simply grows. If you are called away, cover the field only if your policy describes how. If it was out of your sight, throw it out and start again.</p>
 <h2 id="{ID}-steps">Steps</h2>
 ''' + steps("Table 15.5 Setting up a sterile field (★ critical step)", [
@@ -77,12 +76,12 @@ GLOVES = skill_open('''<p>Sterile gloves let you touch something sterile with yo
   (False, "Take off rings, bracelets and your watch. Nails short, with no artificial nails. Set up your field first, so that it is ready.", "Jewellery tears gloves and holds germs.", PIP),
   (True, "Check the package: sealed, dry, in date, and the right size. <strong>Ask about latex allergy, and change to a non-latex pair if anyone has one.</strong>", "Wet or torn means not sterile. Latex can cause a severe reaction in the client, or in you.", "PIDAC (2013); " + RP),
   (True, "<strong>Clean your hands, and let them dry completely.</strong>", "Damp skin sticks to the glove, and gloves are not a perfect barrier.", PIP + "; " + BB),
-  (False, "Peel open the outer pouch (<a href=\"#fig-glove1\">{{ref:glove1}}</a>). Put the inner wrap on the clean surface, with the cuffs toward you.", "The outside of the inner wrap is not sterile.", BB),
-  (False, "Open the inner wrap by its outer edges, and fold them down so that it stays flat (<a href=\"#fig-glove2\">{{ref:glove2}}</a>).", "If it springs shut, it touches the gloves.", BB),
-  (False, "<strong>First glove:</strong> with your non-dominant hand, pick up the glove for your dominant hand <strong>by the folded cuff only</strong> (<a href=\"#fig-glove3\">{{ref:glove3}}</a>). You are touching the inside of the glove.", "The folded-back cuff is the side that will lie against your skin.", BB),
+  (False, "Peel open the outer pouch (<a href=\"#fig-gloving\">{{ref:gloving}}</a>, 1). Put the inner wrap on the clean surface, with the cuffs toward you.", "The outside of the inner wrap is not sterile.", BB),
+  (False, "Open the inner wrap by its outer edges, and fold them down so that it stays flat (<a href=\"#fig-gloving\">{{ref:gloving}}</a>, 2).", "If it springs shut, it touches the gloves.", BB),
+  (False, "<strong>First glove:</strong> with your non-dominant hand, pick up the glove for your dominant hand <strong>by the folded cuff only</strong> (<a href=\"#fig-gloving\">{{ref:gloving}}</a>, 3). You are touching the inside of the glove.", "The folded-back cuff is the side that will lie against your skin.", BB),
   (False, "Step back, lift it clear, and slide your hand in. <strong>Leave the cuff folded.</strong> Do not fix twisted fingers yet.", "Unrolling the cuff now puts bare fingers on the sterile side.", BB),
-  (False, "<strong>Second glove:</strong> slide your gloved fingers <strong>under the cuff</strong>, so that they touch only the outside of the second glove (<a href=\"#fig-glove4\">{{ref:glove4}}</a>). Hold your gloved thumb back, away from your skin.", "Sterile touches sterile. The thumb is the part that most often slips.", BB),
-  (False, "Slide your other hand in (<a href=\"#fig-glove5\">{{ref:glove5}}</a>), and pull the cuff up over your wrist.", "The cuff protects your gloved fingers from your bare wrist.", BB),
+  (False, "<strong>Second glove:</strong> slide your gloved fingers <strong>under the cuff</strong>, so that they touch only the outside of the second glove (<a href=\"#fig-gloving\">{{ref:gloving}}</a>, 4). Hold your gloved thumb back, away from your skin.", "Sterile touches sterile. The thumb is the part that most often slips.", BB),
+  (False, "Slide your other hand in (<a href=\"#fig-gloving\">{{ref:gloving}}</a>, 5), and pull the cuff up over your wrist.", "The cuff protects your gloved fingers from your bare wrist.", BB),
   (False, "Now straighten the fingers and cuffs, glove to glove. Check for tears.", "Both outsides are sterile, so they may touch.", BB + "; " + AORN),
   (False, "<strong>Hold your hands in front of you, above your waist and below your shoulders.</strong> Touch only sterile things.", "Outside that area, you can brush against something without noticing.", BB + "; " + ORN),
   (True, "<strong>If you touch something that is not sterile, stop.</strong> Say so, take the gloves off, clean your hands, and put on a new pair.", "You cannot clean a glove back to sterile.", AORN),
@@ -90,11 +89,7 @@ GLOVES = skill_open('''<p>Sterile gloves let you touch something sterile with yo
   (True, "Slide a bare finger <strong>under</strong> the second cuff, and peel it off over the first. <strong>Clean your hands right away.</strong> Complete your after-care routine (Section 1.1).", "Clean skin touches only the inside. Hands are often contaminated while gloves come off.", PIP + "; " + BB),
  ]) + '''
 <p>These photographs show one person putting on gloves in order. They are working from the top of each picture. In practice, use a hard, clean surface and not a cushion.</p>
-{{fig:glove1}}
-{{fig:glove2}}
-{{fig:glove3}}
-{{fig:glove4}}
-{{fig:glove5}}
+{{fig:gloving}}
 ''' + box("judge", "What am I allowed to touch now?", '''<p>Your gloves are on, and the client's dressing is still taped down. What do you do? This is the most common trap. Take the old dressing off with <strong>clean</strong> gloves first, clean your hands, and then put on sterile gloves. If you have already gloved, ask a helper to remove the dressing. Do not "just lift the corner".</p>''') + box("life", "sterile gloves in special situations", '''<ul>
 <li><strong>Children and restless clients:</strong> have a second person hold the child and hand you supplies. Keep a spare pair open within reach of your helper.</li>
 <li><strong>Left-handed nurses:</strong> the rule is the same. Start with the left glove. It is easier to pick up with the right hand.</li>

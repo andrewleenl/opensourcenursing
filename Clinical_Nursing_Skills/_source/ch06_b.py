@@ -52,7 +52,7 @@ TECH = skill_open(
 ''' + doc("2026-07-15 1010. Firm, round swelling over outer side of left forearm, 3 cm × 2 cm, first noted by client this morning. Skin over it purple-brown and intact; same temperature as skin nearby. Tender to light touch, pain 3/10. No similar swelling on right arm. States bumped arm on door frame last night. Dr. Stoyanov informed at 1015. ——— L. Ibekwe, RPN")
 
 H2T = skill_open(
- '<p>A head-to-toe screening assessment is a quick check of every body system, done in the same order each time. It gives you a <strong>baseline</strong> to compare later findings with, shows you what has changed since the last shift, and tells you which system needs a closer look. It is slow at first, and gets quick with practice.</p>',
+ '<p>A head-to-toe screening assessment is a quick check of every body system, done in the same order each time. It gives you a <strong>baseline</strong> to compare later findings with, shows you what has changed since the last shift, and tells you which system needs a closer look. It is slow at first, and gets quick with practice.</p>{{fig:first_talk}}',
  "Order, authority and assignment", SCOPE + "The nurse who does the assessment must be able to act on it. An RPN who finds that a client is becoming less stable or less predictable consults an RN, nurse practitioner or physician, or transfers the care (CNO, {y:scope}). Unregulated care providers can report what they see, but the assessment belongs to the nurse.</p>",
  ["Stethoscope and wipes", "Equipment for vital signs (Chapter 5)", "Penlight", "Watch or clock that shows seconds", "Gloves", "The client's last assessment, care plan and orders", "Pain scale that suits the client (Section 7.1)"]) + '''
 <h2 id="{ID}-steps">Steps</h2>
@@ -60,7 +60,7 @@ H2T = skill_open(
  (False, "Complete the before-care routine (Section 1.1).", "Sets up safe care.", "Section 1.1"),
  (False, "Read the last assessment, and know what to expect: diagnosis, surgery, lines, allergies and risks.", "You cannot see a change if you do not know where the client started.", STD),
  (True, "<strong>First look.</strong> From the doorway, check that the client is awake, breathing easily and a normal colour. If not, stop here and get help (Section 19.1).", "Airway, breathing and circulation come before a routine assessment. Concern about a client always overrides the routine.", "Royal College of Physicians [RCP] (2017); " + TMU),
- (True, "<strong>Brain and mood.</strong> Ask for the client's full name, where they are, and the date. Listen to the speech. Ask, \"How are you different from yesterday?\"", "New confusion can be the first sign of serious illness. It scores 3 points by itself on an early warning score, which calls for an urgent review (Section 5.11).", "RCP (2017)"),
+ (True, "<strong>Brain and mood.</strong> Ask for the client's full name, where they are, and the date. Listen to the speech (<a href=\"#fig-first_talk\">{{ref:first_talk}}</a>). Ask, \"How are you different from yesterday?\"", "New confusion can be the first sign of serious illness. It scores 3 points by itself on an early warning score, which calls for an urgent review (Section 5.11).", "RCP (2017)"),
  (False, "Ask about pain.", "Pain is easy to miss if you do not ask.", "RCP (2017)"),
  (False, "<strong>Head and neck.</strong> Look at the face for drooping, and at the pupils for size and shape. Look at the lips and the inside of the mouth. Look at the neck veins with the head of the bed at 30 to 45 degrees.", "Shows stroke signs, colour, dryness and fluid overload.", TMU),
  (True, "<strong>Chest.</strong> Count the breathing and look at the effort.", "A change in breathing is an early sign that a client is getting worse. A rate of 25 or more, or 8 or less, scores 3.", "RCP (2017)"),
@@ -98,7 +98,7 @@ H2T = skill_open(
 ''' + doc("2026-07-19 0750. Awake, oriented to person, place and time. Speech clear, face symmetrical. Pain 2/10 at incision. Respirations easy, 16/min. Good air entry to both bases, no added sounds. Heart sounds S1 and S2 heard, rhythm regular. Abdomen soft, not distended; passed gas at 0700, last stool 2026-07-18. Urine clear yellow, voiding on own. Hands and feet warm, pulses equal, capillary refill 2 s. No leg swelling or calf pain. Sacrum and heels intact, no pain or colour change. IV left forearm: site clean, no pain, running at 75 mL/h. Bed low, call bell in reach. ——— R. Castellano, RN")
 
 RESP = skill_open(
- '<p>A focused respiratory assessment answers two questions: is this client breathing well enough now, and is it getting better or worse? You look at the breathing, listen at set points, and compare the two lungs.</p>',
+ '<p>A focused respiratory assessment answers two questions: is this client breathing well enough now, and is it getting better or worse? You look at the breathing, listen at set points, and compare the two lungs.</p>{{fig:lungs_back}}',
  "Order and authority", SCOPE + "Starting oxygen needs an order or a directive in hospital (Section 16.2). If a client has severe trouble breathing, call for help first and finish the assessment later.</p>",
  ["Stethoscope and wipes", "Pulse oximeter (Section 5.9)", "Watch or clock that shows seconds", "Drape or blanket", "Tissues and gloves if the client is coughing up sputum", "Mask and eye protection if your risk assessment calls for them (Section 2.3)"]) + '''
 <h2 id="{ID}-steps">Steps</h2>
@@ -117,7 +117,6 @@ RESP = skill_open(
  (False, "If you hear an added sound, ask the client to cough, then listen again.", "Sounds from mucus in the large airways may clear or move with a cough.", STD),
  (True, "Decide: is air getting to every part of both lungs? Compare with the last assessment. Report new or worse findings now, and complete the after-care routine (Section 1.1).", "Air entry that is absent in one part is urgent, even without any added sound. In asthma, a silent chest is a sign of a severe or life-threatening attack.", "GINA (2026); " + TMU),
 ]) + '''
-{{fig:lungs_back}}
 {{fig:lungs_side}}
 {{fig:lungs_front}}
 <h2 id="{ID}-sounds">What you may hear</h2>

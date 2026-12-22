@@ -15,10 +15,9 @@ HLBC = "HealthLink BC (2023)"
 KOC = "Koczmara et al. (2004)"
 
 VIAL = skill_open(
- '<p>A <strong>vial</strong> is a glass or plastic container with a rubber stopper (<a href="#fig-vial_insulin">{{ref:vial_insulin}}</a>). It may hold one dose or many. A vial is sealed. If you only take fluid out, a vacuum forms and pulls back on the plunger. So you first add air, equal to the dose. Then the fluid comes out easily.</p>',
+ '<p>A <strong>vial</strong> is a glass or plastic container with a rubber stopper (<a href="#fig-vial_insulin">{{ref:vial_insulin}}</a>). It may hold one dose or many. A vial is sealed. If you only take fluid out, a vacuum forms and pulls back on the plunger. So you first add air, equal to the dose. Then the fluid comes out easily.</p>{{fig:vial_insulin}}',
  "drawing up from a vial", '''<p>RNs and RPNs both draw up from vials. You need the order, and you need to know the drug. Some doses must be made by pharmacy, such as chemotherapy. Ask pharmacy when the vial in your hand does not match the order.</p>''',
  ["Order and medication administration record (MAR)", "Vial of medication", "Syringe of the right size", "Needle: a blunt fill needle, or the safety needle that you will inject with, as agency policy says", "70% alcohol swabs", "Sharps container", "Medication label, if the syringe will leave your hand before you give it"]) + '''
-{{fig:vial_insulin}}
 <h2 id="{ID}-steps">Steps</h2>
 ''' + steps("Table 13.3 Drawing up medication from a vial (★ critical step)", [
  (False, "Complete your before-care routine (Section 1.1).", "Sets up safe care.", "Section 1.1"),
@@ -50,10 +49,9 @@ VIAL = skill_open(
 '''
 
 AMPULE = skill_open(
- '<p>An <strong>ampule</strong> is a sealed glass container with a narrow neck. You snap it open (<a href="#fig-ampule">{{ref:ampule}}</a>). Bits of glass can fall into the medication. A <strong>filter needle</strong> has a 5 micron filter in its hub, which traps them as you draw up (<a href="#fig-filter_needle">{{ref:filter_needle}}</a>). An open ampule has no seal, so you do not add air. Discard any medication that is left.</p>',
+ '<p>An <strong>ampule</strong> is a sealed glass container with a narrow neck. You snap it open (<a href="#fig-ampule">{{ref:ampule}}</a>). Bits of glass can fall into the medication. A <strong>filter needle</strong> has a 5 micron filter in its hub, which traps them as you draw up (<a href="#fig-filter_needle">{{ref:filter_needle}}</a>). An open ampule has no seal, so you do not add air. Discard any medication that is left.</p>{{fig:ampule}}',
  "drawing up from an ampule", '''<p>RNs and RPNs both use ampules. Many emergency and controlled medications come this way. If you draw up part of a controlled drug, a second nurse must watch you discard the rest (Section 12.2).</p>''',
  ["Order and MAR", "Ampule of medication", "Syringe of the right size", "Filter needle (or filter straw)", "Safety needle for the injection", "Alcohol swab", "Gauze square or an ampule opener", "Sharps container"]) + '''
-{{fig:ampule}}
 <h2 id="{ID}-steps">Steps</h2>
 ''' + steps("Table 13.4 Drawing up medication from an ampule (★ critical step)", [
  (False, "Complete your before-care routine (Section 1.1).", "Sets up safe care.", "Section 1.1"),
@@ -82,10 +80,9 @@ AMPULE = skill_open(
 ''' + doc("2026-11-03 0910 Haloperidol 2.5 mg IM ordered for agitation. Ampule 5 mg/mL: 0.5 mL drawn up with filter needle, needle changed before injection. Remaining 0.5 mL discarded. Given IM, left ventrogluteal, 0912. ——— Daniel Cruz, PN student")
 
 RECON = skill_open(
- '<p>Some drugs come as a powder, because they do not last in water. <strong>Reconstitution</strong> means adding a liquid, the <strong>diluent</strong>, to dissolve the powder (<a href="#fig-powder_vial">{{ref:powder_vial}}</a>). The label or the product monograph tells you which diluent to use, how much to add, and the concentration that you will have.</p><p>The powder takes up space too. So the final volume is often more than the diluent that you added. <strong>Always use the concentration on the label.</strong> Do not work it out yourself from the amount of diluent.</p>',
+ '<p>Some drugs come as a powder, because they do not last in water. <strong>Reconstitution</strong> means adding a liquid, the <strong>diluent</strong>, to dissolve the powder (<a href="#fig-powder_vial">{{ref:powder_vial}}</a>). The label or the product monograph tells you which diluent to use, how much to add, and the concentration that you will have.</p><p>The powder takes up space too. So the final volume is often more than the diluent that you added. <strong>Always use the concentration on the label.</strong> Do not work it out yourself from the amount of diluent.</p>{{fig:powder_vial}}',
  "mixing a powder", '''<p>RNs and RPNs both reconstitute medications. Outside pharmacy, only mix what your agency lets nurses mix. Never mix chemotherapy or another hazardous drug on a unit. If the label and the monograph do not agree, or if you cannot find the right volume for the route, call pharmacy.</p>''',
  ["Order and MAR", "Vial of powdered medication", "The diluent that the label names", "Syringe and needle for the diluent", "Syringe and safety needle for the dose", "Alcohol swabs", "Label for a multi-dose vial", "Sharps container"]) + '''
-{{fig:powder_vial}}
 ''' + table("Table 13.5 One vial, three concentrations: ceftriaxone 1 g", ["Route and method", "Diluent to add", "Volume you get", "Concentration"], [
  ("IM, regular volume", "3.3 mL", "About 4 mL", "250 mg/mL"),
  ("IM, low volume", "2.2 mL", "About 2.8 mL", "350 mg/mL"),

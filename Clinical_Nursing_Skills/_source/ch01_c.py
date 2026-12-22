@@ -77,7 +77,7 @@ SCOPE = skill_open(
 ''' + doc("2026-01-21 1340. Order received to pack L calf wound. Wound 4 cm deep with undermining; first packing since debridement. Writer has not packed a wound with undermining. Consulted J. Park, RN, who assessed wound and completed packing with writer assisting. See wound record. ——— T. Osei, RPN")
 
 DOCUMENT = skill_open(
- '<p>The health record is how the team thinks together across shifts. It shows what the client needed, what you did, why, and how the client responded. It is also a legal document: if care is not recorded, others may conclude that it was not given (CNO, {y:documentation}).</p>',
+ '<p>The health record is how the team thinks together across shifts. It shows what the client needed, what you did, why, and how the client responded. It is also a legal document: if care is not recorded, others may conclude that it was not given (CNO, {y:documentation}).</p>{{fig:bedside_charting}}',
  "Who documents what", '<p>Documenting is part of every nurse\'s accountability. Document the care <strong>you</strong> gave. Do not chart for someone else, except as the designated recorder in a situation such as a cardiac arrest, and do not co-sign entries (CNO, {y:documentation}). Students document under their own name and title, as their school and agency direct.</p>',
  ["Your own login: never use someone else's, and never share yours", "The correct client's record, checked against two identifiers", "A device placed so that others cannot read the screen", "Your agency's flow sheets, templates and approved abbreviations"]) + '''
 <h2 id="{ID}-what">What good documentation looks like</h2>
@@ -89,6 +89,8 @@ DOCUMENT = skill_open(
  ["\"Refused meds.\"", "\"Declined furosemide 40 mg: 'It keeps me up all night.' Purpose explained. NP L. Roy notified 2110.\"", "The reason leads to a solution"],
  ["\"Seems drunk.\"", "\"Speech slurred, gait unsteady, sweating. Glucose 3.1 mmol/L.\"", "Record what you observe and measure: here, the cause is low blood glucose"]]) + '''
 <p><strong>Subjective</strong> information is what the client or family tells you: put their exact words in quotation marks. <strong>Objective</strong> information is what you see, hear, feel, smell or measure. Agencies use different formats, such as DAR (data, action, response), SOAP (subjective, objective, assessment, plan) or charting by exception. The format matters less than covering what you found, what you did and how the client responded.</p>
+{{fig:clock24}}
+{{fig:nurses_station}}
 <h2 id="{ID}-steps">Steps</h2>
 ''' + steps("Table 1.14 Documenting in the electronic health record (★ critical step)", [
  (False, "Log in with your own credentials. Turn the screen away from others.", "The record shows who looked and who wrote. Your login identifies you.", "CNO ({y:documentation})"),
@@ -102,9 +104,6 @@ DOCUMENT = skill_open(
  (False, "For a late entry, label it \"late entry\", and give both the time you are writing and the time that the care happened.", "An honest late entry is far better than a gap.", "CNO ({y:documentation})"),
  (False, "Sign with your name and title, and <strong>log out or lock the screen</strong> every time you step away (<a href=\"#fig-nurses_station\">{{ref:nurses_station}}</a>).", "Protects the client's privacy, and stops others from charting under your name.", "CNO ({y:documentation}); PHIPA"),
 ]) + '''
-{{fig:bedside_charting}}
-{{fig:clock24}}
-{{fig:nurses_station}}
 ''' + table("Table 1.15 Some dangerous abbreviations: never use these for medications", ["Do not write", "The problem", "Write instead"], [
  ["U or IU", "Read as 0, 4, IV or 10", "unit"],
  ["QD, QOD", "Mistaken for each other, or for \"four times a day\"", "daily; every other day"],

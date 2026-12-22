@@ -9,7 +9,7 @@ FHC = "Fraser Health (2023a)"
 BEBA = "Berta (2020)"
 HSE = "HSE (2026)"
 
-REMOVE = skill_open('''<p>Looking at an IV site takes 20 seconds. It finds problems while they are still small. Taking out a catheter that is not needed is the best way to prevent them.</p>''',
+REMOVE = skill_open('''<p>Looking at an IV site takes 20 seconds. It finds problems while they are still small. Taking out a catheter that is not needed is the best way to prevent them.</p>{{fig:infiltrated}}''',
  "site checks and removal", '''<p>Checking and removing a peripheral IV are not controlled acts. Find out first why the IV is there. Do not remove it only because it is inconvenient: a client with chest pain, a seizure risk or a transfusion under way may need the access. Central lines are different. They are removed only by trained staff under policy.</p>''',
  ["Good light", "Clean gloves", "Sterile gauze and tape", "Adhesive remover if the skin is fragile", "Swab for culture, if there is pus and it is ordered", "Replacement IV supplies, if the client still needs an IV"]) + '''
 <h2 id="{ID}-often">How often to check</h2>
@@ -53,7 +53,6 @@ REMOVE = skill_open('''<p>Looking at an IV site takes 20 seconds. It finds probl
 ]) + '''
 <p class="small">Source note: For steps 5 and 9, no Ontario or Canadian guideline, standard or policy was found in December 2026. The Irish health service, a medical manual and a Canadian open textbook are cited instead. LHSC presses for at least 5 minutes, but that is after a central line.</p>
 {{fig:removal}}
-{{fig:infiltrated}}
 ''' + box("safety", "Extravasation: first steps", '''<p>Extravasation is a leak of a drug that can kill tissue, such as norepinephrine, concentrated potassium or calcium, strong glucose, or some chemotherapy.</p>
 <ol><li><strong>Stop the infusion.</strong></li>
 <li><strong>Leave the catheter in. Do not flush.</strong></li>
@@ -77,11 +76,10 @@ REMOVE = skill_open('''<p>Looking at an IV site takes 20 seconds. It finds probl
 <h2 id="{ID}-document">Documentation example</h2>
 ''' + doc("1500 L forearm IV (day 3): red, warm, sore 3/10, no cord or pus. Phlebitis grade 2. Infusion stopped. Catheter removed, tip intact. Pressure x 3 min, gauze applied. J. Roy, RN, aware. Client drinking well; Dr. Tran changed antibiotic to oral, no new IV needed. ——— Mika Laurent, BScN student")
 
-CENTRAL = skill_open('''<p>A central line is a catheter whose tip lies in a large vein near the heart (<a href="#fig-cvc_types">{{ref:cvc_types}}</a>). A peripherally inserted central catheter (PICC) is one kind: it goes in at the upper arm (<a href="#fig-picc_drawing">{{ref:picc_drawing}}</a>). An implanted port is another: it sits fully under the skin (<a href="#fig-port">{{ref:port}}</a>). These lines last for weeks or longer and can carry strong drugs. They also give germs and air a short road to the heart.</p>''',
+CENTRAL = skill_open('''<p>A central line is a catheter whose tip lies in a large vein near the heart (<a href="#fig-cvc_types">{{ref:cvc_types}}</a>). A peripherally inserted central catheter (PICC) is one kind: it goes in at the upper arm (<a href="#fig-picc_drawing">{{ref:picc_drawing}}</a>). An implanted port is another: it sits fully under the skin (<a href="#fig-port">{{ref:port}}</a>). These lines last for weeks or longer and can carry strong drugs. They also give germs and air a short road to the heart.</p>{{fig:picc_drawing}}''',
  "central lines", '''<p>You need an order or protocol for the flush, and training and certification from your employer. Policies differ on who does this care, and on what an RPN may do with a central line. Read yours. Placing and removing central lines is for specially trained staff. Students do this skill only beside a qualified nurse.</p>''',
  ["Central line dressing kit or sterile tray", "Masks for you, the client and anyone close", "Clean gloves and sterile gloves", "2% chlorhexidine in 70% alcohol swabsticks (2 or 3)", "Skin barrier film", "Securement device", "Clear dressing with a chlorhexidine pad, if your agency uses it", "New cap for each lumen", "10 mL size syringes of 0.9% sodium chloride, 2 to 3 for each lumen", "Measuring tape"]) + '''
 <h2 id="{ID}-types">Know the line</h2>
-{{fig:picc_drawing}}
 {{fig:cvc_types}}
 {{fig:port}}
 <p>A <strong>midline</strong> looks like a PICC, but its tip ends in the upper arm. It is not a central line. Never guess. Read the insertion record. Before first use, the tip must have been confirmed, often by X-ray. For a PICC:</p>
@@ -151,7 +149,7 @@ CENTRAL = skill_open('''<p>A central line is a catheter whose tip lies in a larg
 <h2 id="{ID}-document">Documentation example</h2>
 ''' + doc("1330 R arm double-lumen PICC dressing changed, sterile technique, masks worn. Site clean, no redness or pus. External length 3 cm, same as insertion. Chlorhexidine 2%/alcohol 70%, dried 2 min. New securement, chlorhexidine dressing and 2 caps. Both lumens: blood return, flushed with 20 mL 0.9% NaCl each, no resistance. Next due in 7 days. ——— Daniela Moretti, RN")
 
-BLOOD = skill_open('''<p>A transfusion can save a life. The blood supply in Canada is very safe. The greatest danger at the bedside is a human one: <strong>giving the right blood to the wrong person</strong>. The checks are simple, and they must be done the same way every time.</p>''',
+BLOOD = skill_open('''<p>A transfusion can save a life. The blood supply in Canada is very safe. The greatest danger at the bedside is a human one: <strong>giving the right blood to the wrong person</strong>. The checks are simple, and they must be done the same way every time.</p>{{fig:blood_bag}}''',
  "transfusion", '''<p>You need an order, and informed consent that the prescriber has obtained and charted (CNO, {y:consent}). In Canada, 2 regulated health professionals must be available during a transfusion, and many hospitals ask both to do the bedside check (Berta, 2020). Employer policy decides who may start blood. For an RPN, it also depends on how stable the client is (CNO, {y:rpn}). Students often watch and help with vital signs. Do not act as one of the two checkers unless your policy clearly allows it.</p>''',
  ["Order, signed consent, and a valid group and screen", "Working IV: 20 to 22 gauge suits most adults", "Blood set with a 170 to 260 micron filter (<a href=\"#fig-blood_chamber\">{{ref:blood_chamber}}</a>)", "0.9% sodium chloride, with its own line or flush syringes", "Pump that is approved for blood", "Vital signs equipment", "Gloves", "Reaction kit or forms"]) + '''
 <h2 id="{ID}-know">What you need to know first</h2>
@@ -164,7 +162,6 @@ BLOOD = skill_open('''<p>A transfusion can save a life. The blood supply in Cana
 <li><strong>Only 0.9% sodium chloride</strong> may share the line. Glucose can burst red cells. Ringer's lactate holds calcium, which can make blood clot. <strong>No drugs</strong> in the bag or the line.</li>
 <li><strong>Some people refuse blood.</strong> Jehovah's Witnesses often do, for reasons of faith. Respect this, and tell the prescriber early so that other treatment can be planned.</li></ul>
 {{tab:transfusion_time}}
-{{fig:blood_bag}}
 {{fig:blood_chamber}}
 ''' + box("canada", "The 30-minute rule is now 60 minutes", '''<p>You may hear that red cells must be back in the blood bank within 30 minutes. That was the old Canadian rule. Canadian research found no more growth of bacteria in red cells after 60 minutes at room temperature than after 30 (Ramirez-Arcos et al., 2016). Now an unused unit of red cells may go back into stock if the bag is intact and looks normal. It must also have been kept at the right temperature, or have been <strong>out of controlled storage for no more than 60 minutes</strong> (Rotin &amp; Mack, 2025).</p>
 <p>This is a limit for the blood bank, not extra time for you. Ontario guidance is to return blood as soon as possible (ORBCoN, 2026), and some hospitals also check the temperature of the unit. The 4-hour limit still runs from the time of issue. Platelets and plasma have their own storage rules, so ask the blood bank.</p>''') + '''

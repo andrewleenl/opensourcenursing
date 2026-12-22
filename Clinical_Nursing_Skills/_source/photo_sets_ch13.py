@@ -60,14 +60,14 @@ EN = [("Ângulos de administração das injeções", "Needle angles for injectio
       ("ângulo entre a agulha e a pele", "angle between the needle and the skin"),
       ("Intramuscular (IM)", "Intramuscular (IM)"), ("Subcutânea (SC)", "Subcutaneous (subcut)"), ("Intradérmica (ID)", "Intradermal (ID)"),
       ("Alvo: músculo", "Target: muscle"),
-      ("A agulha atravessa a pele e o tecido", "The needle passes through the skin and"),
-      ("subcutâneo até chegar ao músculo.", "the fat into the muscle."),
+      ("A agulha atravessa a pele e o tecido", "The needle goes through skin"),
+      ("subcutâneo até chegar ao músculo.", "and fat, into the muscle."),
       ("Alvo: tecido subcutâneo", "Target: subcutaneous fat"),
-      ("O medicamento fica sob a derme,", "The medication stays in the fat, above"),
-      ("acima do músculo.", "the muscle. Short needles go in at 90°."),
+      ("O medicamento fica sob a derme,", "The medication stays in the"),
+      ("acima do músculo.", "fat. Short needles: 90°."),
       ("Alvo: derme superficial", "Target: upper dermis"),
-      ("Agulha quase paralela à pele; forma", "The needle is almost flat to the skin;"),
-      ("uma pápula (pequena elevação).", "the fluid raises a small wheal (bleb)."),
+      ("Agulha quase paralela à pele; forma", "Almost flat to the skin."),
+      ("uma pápula (pequena elevação).", "The fluid raises a bleb."),
       (">Epiderme<", ">Epidermis<"), (">Derme<", ">Dermis<"), (">Tecido subcutâneo<", ">Subcutaneous fat<"),
       (">Músculo<", ">Muscle<"), (">Depósito do medicamento<", ">Medication<"),
       ("Esquema didático, fora de escala. Os ângulos são valores usuais e podem variar conforme a técnica, o calibre e o comprimento da agulha, o local de aplicação e o protocolo da instituição.",
@@ -87,13 +87,17 @@ def angles():
     legend = legend.replace('<ellipse cx="722"', '<ellipse cx="626"').replace('<text x="743" y="778"', '<text x="647" y="778"')
     s = s[:i[0]] + id_ + sc + im_ + legend
     for a, b in EN: s = s.replace(a, b)
-    s = s.replace('width="1400" height="880" viewBox="0 0 1400 880"', 'width="1060" height="860" viewBox="0 0 1060 860"')
+    # Larger lettering, because the figure is shown small. The title, the repeated line and the note are left to the caption.
+    for y in ("62", "94", "830", "248"): s = re.sub(r'<text x="(?:40|20)" y="%s"[^>]*>.*?</text>' % y, "", s, flags=re.S)
+    for a, b in (('y="655" font-size="17"', 'y="652" font-size="23"'), ('y="680" font-size="14" fill="#475569"', 'y="679" font-size="20" fill="#334155"'),
+                 ('y="700" font-size="14" fill="#475569"', 'y="703" font-size="20" fill="#334155"'), ('y="778" font-size="15"', 'y="780" font-size="21"')): s = s.replace(a, b)
+    s = s.replace('width="1400" height="880" viewBox="0 0 1400 880"', 'width="1060" height="700" viewBox="0 108 1060 700"')
     assert "Veia" not in s and "ã" not in s, "translation incomplete"
     from playwright.sync_api import sync_playwright
     with sync_playwright() as p:
-        b = p.chromium.launch(channel="msedge"); g = b.new_page(viewport={"width": 1060, "height": 860}, device_scale_factor=1.6)
+        b = p.chromium.launch(channel="msedge"); g = b.new_page(viewport={"width": 1060, "height": 700}, device_scale_factor=1.6)
         g.set_content(f"<body style='margin:0'>{s}</body>"); d = g.locator("svg").screenshot(); b.close()
-    save("cns13/cns13_angles_photo.jpg", Image.open(io.BytesIO(d)).convert("RGB"))
+    save("cns13/cns13_angles_clear_photo.jpg", Image.open(io.BytesIO(d)).convert("RGB"))
 
 def plain(name, out, longest=1600):
     """An open photo as it is, no larger than the book needs."""

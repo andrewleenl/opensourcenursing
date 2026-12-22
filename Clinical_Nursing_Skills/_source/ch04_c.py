@@ -49,10 +49,9 @@ UNCON = skill_open(
 ''' + doc("2026-05-02 2000. Mouth care in L side-lying position, head of bed 30°, with suction. Teeth and tongue brushed, small amount of clear secretions suctioned. Lips dry, small crack at R corner, no bleeding. Moisturizer applied. SpO₂ 95 to 96% throughout, respirations 16 and quiet. ——— A. Nwosu, RN")
 
 DENT = skill_open(
- '<p>Dentures replace some or all of the natural teeth (<a href="#fig-dentures">{{ref:dentures}}</a>). Clean, well-fitting dentures let a client eat, speak clearly and feel like themselves. Dirty dentures carry the same plaque as teeth, and can cause thrush and sore gums. Dentures are costly, easily broken and often lost in hospital, so handling and labelling are part of the skill.</p>',
+ '<p>Dentures replace some or all of the natural teeth (<a href="#fig-dentures">{{ref:dentures}}</a>). Clean, well-fitting dentures let a client eat, speak clearly and feel like themselves. Dirty dentures carry the same plaque as teeth, and can cause thrush and sore gums. Dentures are costly, easily broken and often lost in hospital, so handling and labelling are part of the skill.</p>{{fig:dentures}}',
  "Order, authority and responsibility", '<p>Denture care is not a controlled act and needs no order. Clients who can look after their own dentures should do so. In Ontario long-term care homes, dentures must be labelled within 48 hours of admission, and staff must help residents who cannot put their dentures in before meals (O. Reg. 246/22, ss. 38, 41).</p>',
  ["Labelled denture cup with a lid", "Denture brush or a soft toothbrush kept for dentures", "Mild liquid soap or denture cleanser, <strong>not</strong> regular toothpaste", "Towel or washcloth to line the sink", "Cool or lukewarm water", "Gauze for grip", "Soft toothbrush for the gums and tongue", "Clean gloves"]) + '''
-{{fig:dentures}}
 <h2 id="{ID}-steps">Steps</h2>
 ''' + steps("Table 4.10 Removing, cleaning and replacing dentures (★ critical step)", [
  (False, "Complete the before-care routine (Section 1.1).", "Sets up safe care.", "Section 1.1"),
@@ -96,7 +95,7 @@ DENT = skill_open(
 ''' + doc("2026-05-06 2130. Full upper and lower dentures removed by client, brushed with liquid soap, rinsed and placed in labelled cup on bedside table. Red, sore area 0.5 cm on lower L gum under denture edge. Client states it hurts to chew meat. Dentures left out overnight. Soft diet requested. RN M. Costa informed; dental referral to be arranged. ——— J. Okafor, RPN")
 
 HAIR = skill_open(
- '<p>Clean, cared-for hair and a shaved or trimmed face are part of how people see themselves. For many clients, hair also carries family, faith and culture. Good care starts with a question, "How do you look after your hair at home?", and lets you check the scalp for pressure injury, wounds, lice and dryness.</p>',
+ '<p>Clean, cared-for hair and a shaved or trimmed face are part of how people see themselves. For many clients, hair also carries family, faith and culture. Good care starts with a question, "How do you look after your hair at home?", and lets you check the scalp for pressure injury, wounds, lice and dryness.</p>{{fig:comb_straight}}',
  "Order, authority and consent", '<p>Washing, combing and shaving are not controlled acts and need no order. Check the care plan first for neck or head injury, recent surgery, and bleeding risk. <strong>Never cut, shave off or remove braids, locs, a beard or any hair without clear consent</strong> from the client or their substitute decision-maker, except in an emergency. For some First Nations, Inuit and Métis people, and for many Sikh, Muslim, Jewish and Rastafari clients, hair and beards have deep spiritual meaning. Cutting them without permission can cause lasting harm.</p>',
  ["The client's own comb, brush and products, if possible", "Wide-tooth comb for curly, coiled or tangled hair", "Shampoo and conditioner, or a no-rinse shampoo cap", "Wash tray or basin, jug, waterproof pad and towels", "Moisturizer, leave-in conditioner or hair oil that the client uses", "Satin or silk bonnet, scarf or pillowcase, if the client uses one", "Electric shaver, or a new disposable razor with shaving cream", "Clean gloves", "Sharps container, for blades"]) + '''
 <h2 id="{ID}-steps">Steps: hair</h2>
@@ -113,7 +112,6 @@ HAIR = skill_open(
  (False, "Style the hair as the client likes, cover it at night if they do so at home, and complete the after-care routine (Section 1.1).", "Restores identity and protects the hair.", "Standard nursing practice"),
 ]) + '''
 {{fig:coiled_comb}}
-{{fig:comb_straight}}
 {{fig:follicle}}
 <h2 id="{ID}-shave">Steps: shaving the face</h2>
 ''' + steps("Table 4.13 Shaving a client's face (★ critical step)", [

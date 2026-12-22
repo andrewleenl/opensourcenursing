@@ -1274,16 +1274,19 @@ route();
      full  a picture with small lettering, or a very wide one, keeps the whole column
    A figure moves up past the paragraphs that lead to it when that puts text beside it, never out of its section and
    never past another figure. On a phone everything is one column. "Enlarge" opens the picture at full size.
+   MIN gives the narrowest width, in pixels, at which the lettering of a picture can be read
+   (_tools/skills_pdf/web_min_width.json): no figure is set narrower than that where the column allows it.
    Names in WIDE and LARGE come from _tools/<book>_pdf/wide_figures.json and large_figures.json. No wording is changed. */
 (function(){
   "use strict";
-  var WIDE = [], LARGE = [];
+  var WIDE = [], LARGE = [], MIN = {};
   var main = document.querySelector("main"); if(!main) return;
   var NARROW = 540, TALL = 430, GAP = 28, WIDEST = 2.6, log = [], last = 0;
 
   function name(f){ var i = f.querySelector("img"); return i ? (i.getAttribute("src") || "").split("/").pop() : ""; }
   function ratio(f){ var i = f.querySelector("img"), w = +i.getAttribute("width"), h = +i.getAttribute("height"); return w && h ? w / h : i.naturalWidth / i.naturalHeight || 1.4; }
   function has(list, f){ return list.indexOf(name(f)) >= 0; }
+  function need(f){ return Math.min(MIN[name(f)] || 0, f.parentNode.clientWidth || 0); }
   function box(e){ return e.getBoundingClientRect(); }
   function add(e, c){ if(!e.classList.contains(c)){ e.classList.add(c); log.push(function(){ e.classList.remove(c); }); } }
   function width(f, v){ f.style.setProperty("--fw", v); log.push(function(){ f.style.removeProperty("--fw"); }); }
@@ -1310,7 +1313,7 @@ route();
   function side(f, size, own){
     var W = f.parentNode.clientWidth, r = ratio(f);
     var w = r >= 1.15 ? .46 * W : Math.max(.29 * W, Math.min(.44 * W, TALL * r));
-    w = Math.min(.53 * W, Math.max(has(LARGE, f) ? .5 * W : 0, w * size));
+    w = Math.min(.53 * W, Math.max(has(LARGE, f) ? .5 * W : 0, w * size, need(f)));
     add(f, "bk-side"); width(f, (100 * w / W).toFixed(2) + "%");
     var F = box(f), end = F.top, e = f.nextElementSibling, seen = [], b, late;
     while(e){
@@ -1364,7 +1367,17 @@ route();
   function cap(f){
     var W = f.parentNode.clientWidth, r = ratio(f);
     if(r > 1.9){ mode(f, "full"); return; }
-    add(f, "bk-cap"); width(f, (100 * Math.min(.58, TALL * r / W)).toFixed(2) + "%"); mode(f, "cap");
+    add(f, "bk-cap"); width(f, (100 * Math.max(need(f) / W, Math.min(.58, TALL * r / W))).toFixed(2) + "%"); mode(f, "cap");
+  }
+  function full(f){                   /* the whole column; a tall picture may be higher than usual if its lettering needs it */
+    var im = f.querySelector("img"), n = need(f), r = ratio(f), rem = parseFloat(getComputedStyle(document.documentElement).fontSize) || 16;
+    mode(f, "full");
+    if(n && 36 * rem * r < n){ im.style.maxHeight = Math.min(900, Math.ceil(n / r)) + "px"; log.push(function(){ im.style.maxHeight = ""; }); }
+  }
+  function shares(figs){ var rs = figs.map(ratio), all = rs.reduce(function(a, b){ return a + b; }, 0); return rs.map(function(r){ return Math.max(r, .56 * all / figs.length); }); }
+  function readable(figs){            /* does every picture of this row get the width that its lettering needs? */
+    var rs = shares(figs), sum = rs.reduce(function(a, b){ return a + b; }, 0), gaps = GAP * (figs.length - 1), W = Math.min(figs[0].parentNode.clientWidth, 400 * sum + gaps) - gaps;
+    return figs.every(function(f, i){ return W * rs[i] / sum >= need(f) - 1; });
   }
   function row(figs){
     var W = figs[0].parentNode.clientWidth, d = document.createElement("div"), sum = 0, p = figs[0].parentNode;
@@ -1385,7 +1398,8 @@ route();
       var r3 = figs.slice(0, 3).map(ratio), s = r3[0] + r3[1] + r3[2];
       three = s <= 4.3 && Math.min.apply(null, r3) * (W - 2 * GAP) / s >= 165;
     }
-    var k = three ? 3 : 2;
+    var k = three && readable(figs.slice(0, 3)) ? 3 : 2;
+    if(k === 2 && !readable(figs.slice(0, 2))){ if(!beside(figs[0])) cap(figs[0]); rows(figs.slice(1)); return; }
     row(figs.slice(0, k)); rows(figs.slice(k));
   }
   function solve(run){
@@ -1398,6 +1412,7 @@ route();
     }
     rows(run.slice(a ? 1 : 0, run.length - (z ? 1 : 0)));
   }
+  function whole(f){ return has(WIDE, f) || ratio(f) > WIDEST || need(f) > .6 * f.parentNode.clientWidth; }
   function lay(){
     var figs = Array.prototype.slice.call(main.querySelectorAll("figure.fig")).filter(isFig);
     if(!figs.length || figs.every(function(f){ return f.hasAttribute("data-fl"); }) && main.clientWidth === last) return;
@@ -1407,9 +1422,9 @@ route();
     figs.forEach(function(f, i){
       var p = f.parentNode, plain = !p.classList.contains("fig-row") && p.clientWidth >= NARROW && !f.closest(".bk-q");
       if(!plain){ mode(f, "as-is"); return; }
-      if(has(WIDE, f) || ratio(f) > WIDEST){ mode(f, "full"); return; }
+      if(whole(f)){ full(f); return; }
       run.push(f);
-      if(f.nextElementSibling === figs[i + 1] && figs[i + 1] && !has(WIDE, figs[i + 1]) && ratio(figs[i + 1]) <= WIDEST) return;
+      if(f.nextElementSibling === figs[i + 1] && figs[i + 1] && !whole(figs[i + 1])) return;
       solve(run); run = [];
     });
   }

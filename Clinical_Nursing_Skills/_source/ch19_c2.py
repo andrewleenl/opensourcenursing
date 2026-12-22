@@ -10,7 +10,8 @@ HYPO = skill_open('''<p><strong>Hypoglycemia</strong> is low blood sugar. The br
 <li>Glucagon also comes as a nasal powder, which is not an injection. At work it still needs an order or a directive.</li>
 <li>Both registered nurses (RNs) and registered practical nurses (RPNs) treat a client who can swallow. A client who cannot swallow is unstable: call the RN and the team. Section 14.9 covers medication given directly into a vein.</li>
 </ul>''',
-["Glucose meter and strips (Section 11.1)", "Glucose tablets, or 150 mL of juice or regular pop, or sugar packets", "The hypoglycemia directive or order", "Glucagon: 3 mg nasal powder, or 1 mg for injection", "IV glucose 50% in water (D50W), where staff can give it", "A snack with carbohydrate and protein"]) + '''
+["Glucose meter and strips (Section 11.1)", "Glucose tablets, or 150 mL of juice or regular pop, or sugar packets (<a href=\"#fig-fifteen\">{{ref:fifteen}}</a>)", "The hypoglycemia directive or order", "Glucagon: 3 mg nasal powder, or 1 mg for injection", "IV glucose 50% in water (D50W), where staff can give it", "A snack with carbohydrate and protein"]) + '''
+{{fig:fifteen}}
 <h2 id="{ID}-recognize">Recognize it</h2>
 <ul>
 <li><strong>Early warning signs:</strong> shaking, sweating, a fast heart, hunger, anxiety, nausea, tingling.</li>
@@ -35,7 +36,6 @@ HYPO = skill_open('''<p><strong>Hypoglycemia</strong> is low blood sugar. The br
  (False, "<strong>Ask why.</strong> Missed or late meal? Vomiting? New dose? More activity? Alcohol? Weaker kidneys? Call before the next insulin or diabetes pill.", "The same dose at the same time tomorrow will do the same thing.", "Lega et al. (2023); Section 13.5"),
  (False, "Document the numbers, the times, what was given, and who was told.", "Two lows in a few days should change the plan, and only the chart shows the pattern.", "CNO ({y:documentation})"),
 ]) + '''
-{{fig:fifteen}}
 {{fig:cubes}}
 {{fig:glucagon}}
 <p><strong>What not to reach for.</strong> Diet drinks have no sugar. Chocolate and milk are slow, because of the fat and protein. Orange juice is slower than tablets. Glucose gel raises the level by less than 1 mmol/L in 20 minutes (Lega et al., 2023). Use a slower food if it is all you have, and then test again.</p>

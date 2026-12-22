@@ -6,7 +6,7 @@ CAS = "Dobson et al. (2026)"
 ERC = "Healthcare Excellence Canada (2023)"
 
 PREOP = skill_open('''<p>The preoperative checklist has one purpose: to find the mistake while it can still be fixed. A wrong side, a missed allergy, a blood thinner that was not stopped, or breakfast that nobody asked about can all be caught by a nurse who takes ten minutes to check.</p>
-<p>The same visit prepares the client. People who know what will happen, and what they will have to do, recover with fewer problems.</p>''',
+<p>The same visit prepares the client. People who know what will happen, and what they will have to do, recover with fewer problems.</p>{{fig:clipper}}''',
  "preoperative preparation", '''<p>Completing the checklist, teaching and preparing the skin are not controlled acts. Medications, IV lines, enemas and catheters before surgery need an order. Do not start, hold or restart a drug on your own decision: call the surgeon, the anesthesia team or the preadmission clinic.</p>
 <p>RNs and RPNs both do this skill. Consult the RN or the anesthesia team if the client is unstable, has new symptoms, or has a serious illness that is not under control. Marking the site and getting the consent for surgery belong to the surgeon.</p>''',
  ["The checklist, the chart and the consent form", "Identification band and allergy band", "Vital signs equipment, scale and glucose meter", "Clean gown, cap and non-slip socks", "Warm blankets or a warming gown", "Cases with name labels for glasses, hearing aids and dentures", "Envelope or locker for valuables, as policy says", "Clippers with a single-use head, only if ordered"]) + '''
@@ -20,7 +20,6 @@ PREOP = skill_open('''<p>The preoperative checklist has one purpose: to find the
 <li><strong>Glasses, hearing aids and dentures.</strong> In a small study of people aged 70 or older with a broken hip, keeping these until anesthesia and returning them on waking went together with less delirium, 40.5% instead of 65.0% (Busse et al., 2025). It compared two time periods, so it is not proof. It costs nothing, and it is kind.</li>
 <li><strong>The surgical safety checklist.</strong> When all Ontario hospitals had to use it, deaths did not clearly fall (Urbach et al., 2014). A form alone saves nobody. The talk that it starts is what counts.</li></ul>
 {{tab:fasting}}
-{{fig:clipper}}
 <h2 id="{ID}-steps">Steps</h2>
 ''' + steps("Table 17.5 Preoperative checklist and preparation (★ critical step)", [
  (False, "Complete your before-care routine (Section 1.1), with two identifiers.", "Sets up safe care.", "Section 1.1"),
@@ -92,16 +91,15 @@ PREOP = skill_open('''<p>The preoperative checklist has one purpose: to find the
 ''' + doc("0810 Preoperative checklist completed. ID band correct x 2 identifiers. Allergy: latex (hives), band on, OR informed by phone 0745. Consent signed, matches order and schedule; client states \"left knee replacement\". L knee marked with initials by Dr. Osei 0755. Last solid food 1900, water 250 mL at 0600. Apixaban last taken 3 days ago, AM. T 36.6 °C, P 72 reg, BP 134/78, RR 14, SpO₂ 97% RA. Glucose 6.8 mmol/L. Showered this AM, skin intact, no hair removal. Ring and watch given to spouse. Hearing aids in place, labelled case with chart. Voided 0800. Handover to OR nurse 0810. ——— M. Duarte, RPN")
 
 POSTOP = skill_open('''<p>The first hours after surgery are a time of fast change. Anesthetic drugs wear off, pain starts, blood pressure moves, and a small vessel can begin to bleed. This skill has two parts: a first assessment that is always done in the same order, and a schedule of checks that shows you the <strong>trend</strong>.</p>
-<p>One set of numbers tells you little. Three sets in a row tell you where the client is going.</p>''',
+<p>One set of numbers tells you little. Three sets in a row tell you where the client is going.</p>{{fig:pacu}}''',
  "postoperative assessment", '''<p>Assessment is not a controlled act and needs no order. The orders and the agency's policy say how often to check, and which results to report. <strong>You may always check more often.</strong> You never need an order to look at a client.</p>
 <p>RNs and RPNs both assess after surgery. An RPN consults the RN when the client is unstable, needs frequent changes in treatment, or has an epidural, if agency policy assigns that to RNs. A client who is getting worse needs the rapid response team (Section 19.1), and not a longer discussion.</p>''',
  ["Oxygen with tubing, and working suction with a tip", "Vital signs equipment and pulse oximeter", "Watch with a second hand", "Your agency's sedation scale and pain scale", "Gloves, marker and extra dressings", "IV pole and pump", "Basin or bag for vomiting", "Warm blankets", "Bladder scanner on the unit", "Orders, chart and monitoring record"]) + '''
 <h2 id="{ID}-evidence">How often? What we know, and what we do not</h2>
 <p>Every hospital has a schedule, and most are based on tradition. In 47 hospital procedures in one survey, the most common pattern was every hour for 4 hours and then every 4 hours, and only about a quarter used it (Zeitz &amp; McCutcheon, 2002). A small trial compared two schedules in healthy clients and found no difference in what was detected (Fernandez &amp; Griffiths, 2005). A Canadian review found no national guideline on how often to check (Clark &amp; Bailey, 2023).</p>
+{{fig:bays}}
 <p>So follow your policy, and <strong>use your judgment to do more</strong>. A schedule is the least that a client gets. Use your agency's early warning score if there is one (Section 5.11). In a recovery room, the nurse can see every face from the desk (<a href="#fig-bays">{{ref:bays}}</a>). On a surgical unit you lose that view, so your checks have to replace it.</p>
 {{tab:schedule}}
-{{fig:pacu}}
-{{fig:bays}}
 <h2 id="{ID}-steps">Steps</h2>
 ''' + steps("Table 17.10 First assessment and monitoring after surgery (★ critical step)", [
  (False, "Before the client comes, get the room ready (<a href=\"#fig-pacu\">{{ref:pacu}}</a>). <strong>Test the oxygen and the suction.</strong> Clear a path, raise the bed to stretcher height, and lock it.", "If the airway blocks, you have no time to look for a suction tip.", CAS + "; " + STD),

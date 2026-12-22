@@ -5,7 +5,7 @@ ORN = "Ernstmeyer &amp; Christman (2024)"
 SKIN = "National Pressure Injury Advisory Panel et al. (2026)"
 
 COMFORT = skill_open('''<p>Non-drug comfort measures are the things a nurse can do with hands, voice and the room itself: position, quiet, touch, breathing, music and something else to think about. They are low in risk, the client can control them, and they work alongside medication. The current Ontario nursing guideline on pain calls for an integrative approach, shared by a team from different professions (Braun et al., 2025; Registered Nurses' Association of Ontario [RNAO], 2025).</p>
-<p>Be honest about the evidence. Many studies are small, and no one can be "blinded" to a massage or a song. The benefits are modest but real for many people, and the cost of trying is low.</p>''',
+<p>Be honest about the evidence. Many studies are small, and no one can be "blinded" to a massage or a song. The benefits are modest but real for many people, and the cost of trying is low.</p>{{fig:dog}}''',
  "non-drug comfort", '''<p>These measures are not controlled acts and do not need an order. RNs, RPNs, students, unregulated care providers and families can all give them. The nurse still assesses the pain, checks for reasons to be careful, and decides whether the measure is enough. Acupuncture, electrical nerve stimulation and hypnosis need extra training, and are not taught here. For heat and cold, see Sections 7.2 and 7.3.</p>''',
  ["Pillows, wedges and a rolled towel", "Blanket, eye mask and earplugs", "Music or video, with clean headphones, chosen by the client", "Unscented lotion and a towel for massage", "For children: bubbles, a book, a toy or a tablet"]) + '''
 <h2 id="{ID}-choose">Choosing a measure</h2>
@@ -36,7 +36,6 @@ COMFORT = skill_open('''<p>Non-drug comfort measures are the things a nurse can 
 {{fig:hand1}}
 {{fig:foot}}
 <p>The pillows in <a href="#fig-sleep_pos">{{ref:sleep_pos}}</a> are one way to support a sore back. A hand massage (<a href="#fig-hand1">{{ref:hand1}}</a>) is a good place to start, because the client can stay dressed and can easily pull away. Some clients like a foot massage (<a href="#fig-foot">{{ref:foot}}</a>). Some hospitals and long-term care homes also have visiting therapy animals (<a href="#fig-dog">{{ref:dog}}</a>). Ask about allergies, fear and beliefs first, and follow your agency's infection control rules. After abdominal or chest surgery, show the client how to hold a pillow over the incision to cough (Section 17.5).</p>
-{{fig:dog}}
 ''' + box("life", "comfort at every age", '''<ul>
 <li><strong>Newborns:</strong> breastfeeding, skin-to-skin holding and oral sucrose (when ordered) reduce the pain of heel pokes and blood draws (Trottier et al., 2019).</li>
 <li><strong>Children:</strong> let the child sit up, on a parent's lap if they are small. Being held down flat adds fear. Do not say, "This won't hurt" (Trottier et al., 2019).</li>
@@ -56,6 +55,7 @@ OPIOID = skill_open('''<p>Opioids such as morphine and hydromorphone treat sever
 {{fig:pca_pump}}
 {{fig:opioid_vials}}
 <h2 id="{ID}-risk">Who is at higher risk</h2>
+{{fig:naloxone_inj}}
 <p>Any client can become too sedated. The risk is highest in the first 24 hours, and between midnight and 6 a.m. (Fazio &amp; Firestone, 2020). In the claims review, 88% of events happened within 24 hours of surgery (Lee et al., 2015). Watch more closely when the client:</p>
 <ul>
 <li>has sleep apnea, obesity, or lung, heart, kidney or liver disease</li>
@@ -118,7 +118,6 @@ OPIOID = skill_open('''<p>Opioids such as morphine and hydromorphone treat sever
 <li>To the family: "Please never press it, even if they look sore in their sleep. Call me. Call me at once if they are hard to wake, or if the snoring is new."</li>
 <li>Before going home: no alcohol or sedating drugs with opioids, never share them, store them somewhere secure and out of children's reach, and take leftovers to a pharmacy. Very sleepy, slow breathing or cannot be woken: call 911 (Health Canada, 2019). Offer a naloxone kit (<a href="#fig-nalox">{{ref:nalox}}</a>).</li></ul>''') + '''
 {{fig:nalox}}
-{{fig:naloxone_inj}}
 ''' + box("judge", "the number is not the order", '''<p>A client says that the pain is 8, but nods off in the middle of the sentence. Both things are true. More opioid is not safe. No treatment is not fair. Hold the opioid, use non-drug measures, and call the prescriber about other options, such as a regular non-opioid drug or a nerve block. The same care applies to a client who takes daily methadone or buprenorphine. These clients are at particular risk of undertreated pain (Alford et al., 2006). The regular medication does not replace treatment for a new pain. Opioid doses are matched to the client's tolerance, so they may look high, and they are held if the client is sedated (Kleinman &amp; Thakrar, 2023). Check each dose with the prescriber and pharmacist.</p>''') + box("life", "opioids and PCA", '''<ul>
 <li><strong>Children:</strong> PCA needs a child who understands that the button brings relief. One children's hospital generally uses it above 7 years of age. Younger children there may have <em>nurse</em>-controlled analgesia, where only the nurse presses (Hospital for Sick Children, 2025). Some agencies have a written policy that names one trained person, such as a parent. That is different from PCA by proxy, which the American Society for Pain Management Nursing does not support (Czarnecki et al., 2024).</li>
 <li><strong>Older adults:</strong> lower starting doses are common. Watch for confusion as well as sleepiness (Section 6.9), and for falls.</li>

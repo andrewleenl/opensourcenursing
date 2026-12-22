@@ -91,6 +91,7 @@ python Clinical_Nursing_Skills\_source\make_contents.py
 - `tune_figures.py 5` closes the blank gaps that figures leave in a chapter (here Chapter 5) and saves its choices in
   `figure_places.json`. Run it after adding or moving figures. `wide_figures.json` lists pictures with small
   labels, which always print at full width. `large_figures.json` lists tall or square ones that print at about half the width.
+  `bigger_figures.json` gives a printed width in points to the few that need a width of their own. Tuning never changes it.
 - `crop=(left, top, right, bottom)` in a `figures_chNN.py` entry keeps part of a Commons picture, as fractions of its size, and adds "Cropped." to the credit. Chapter 13 uses `CROP` in `figures.py`.
 - The home page (`index.html` in the site root) gives the PDF's size in words: change it there if it changes.
 

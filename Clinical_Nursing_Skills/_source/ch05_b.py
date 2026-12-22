@@ -21,6 +21,7 @@ TEMP = skill_open(
  ["Temporal", "No agreed range; often 0.3 to 0.6 °C below oral", "A quick screen that does not disturb the client", "A fever must not be missed. Sweat, hair and drafts change the reading."],
  ["Rectal", "36.3 to 37.8 °C", "When an exact temperature changes treatment", "The client has had rectal surgery, bleeding or severe diarrhea, or has a very low platelet or white cell count, unless the prescriber agrees"]],
  "The oral, tympanic, axillary and rectal ranges all come from one systematic review of 36 studies of healthy adults (Geneva et al., 2019). Each is the average plus or minus two standard deviations, rounded to one decimal place. Adults aged 60 and over averaged about 0.2 °C lower. Children have their own ranges (Section 20.5). The temporal difference and the 1 °C axillary caution are from Ernstmeyer and Christman (2023). The other cautions are from Lapum et al. (2021), Ernstmeyer and Christman (2023) and, for low white cells, Olchowski et al. (2023). Published ranges differ, so follow your agency's.") + '''
+{{fig:temp_digital}}
 <p id="{ID}-fever"><strong>Above usual is not always a fever.</strong> Every usual range in Table 5.4 ends below 38.0 °C, and <strong>in this book a fever is 38.0 °C or higher</strong>. Some situations add their own rule. During a transfusion, a fever must also be at least 1 °C above the baseline (Section 14.12). In babies and children, 38.0 °C means a rectal reading (Chapter 20). In frail residents of long-term care homes, a single oral reading above 37.8 °C already counts (High et al., 2009). NEWS2, an early warning score (Section 5.11), starts to add points at 38.1 °C (Table 5.25), so a reading of exactly 38.0 °C scores 0, but you still report it.</p>
 <p>A reading between the top of the usual range and 37.9 °C is a warning. Check your technique, compare the reading with the client's baseline, look for other signs of infection, and measure again soon.</p>
 ''' + box("deeper", "A normal reading does not rule out fever", '''<p>A systematic review of 75 studies compared the mouth, ear, armpit and forehead with core temperature. The readings were often off by more than 0.5 °C in either direction. When a peripheral thermometer showed a fever, it was nearly always right (specificity 96%). But it missed about one fever in three (sensitivity 64%) (Niven et al., 2015).</p>
@@ -31,14 +32,13 @@ TEMP = skill_open(
  (False, "Check that the oral route is safe: the client is awake, follows directions, breathes through the nose and can close the lips around the probe.", "A client who bites, chokes or cannot seal the lips may be hurt, and the reading will be wrong.", "Lapum et al. (2021)"),
  (True, "Ask about hot or cold food or drink, gum and smoking. Use another route, or wait at least 30 minutes after a hot or cold drink, and about 5 minutes after gum or smoking.", "Each of these warms or cools the mouth. A cold drink can hide a fever.", "Quatrara et al. (2007); Lapum et al. (2021)"),
  (False, "Take out the oral (blue) probe and push it into a new probe cover without touching the cover.", "A clean cover prevents spread of infection.", "Lapum et al. (2021)"),
- (False, "Place the tip far back under the tongue, to one side of the midline, in the heat pocket beside the base of the tongue.", "Arteries close to the surface warm this pocket. The front of the mouth is cooler.", "Erickson (1980); Lapum et al. (2021)"),
+ (False, "Place the tip far back under the tongue, to one side of the midline, in the heat pocket beside the base of the tongue (<a href=\"#fig-temp_oral\">{{ref:temp_oral}}</a>).", "Arteries close to the surface warm this pocket. The front of the mouth is cooler.", "Erickson (1980); Lapum et al. (2021)"),
  (False, "Ask the client to close the lips, not the teeth, around the probe (<a href=\"#fig-temp_oral\">{{ref:temp_oral}}</a>). Hold the probe if the client cannot.", "Open lips let cool air in.", "Lapum et al. (2021)"),
  (False, "Leave the probe in place until the device signals, then read the number (see <a href=\"#fig-temp_digital\">{{ref:temp_digital}}</a> for a digital stick thermometer).", "The device needs steady contact to calculate the temperature.", "Lapum et al. (2021)"),
  (False, "Eject the cover into the waste without touching it. Disinfect the device.", "The cover carries saliva. Shared equipment spreads infection.", CLEAN),
  (True, "Compare the reading with the client's baseline and how they look. Repeat by another route if it does not fit.", "Peripheral readings miss about one fever in three.", "Niven et al. (2015)"),
  (False, END + ". Record the temperature <em>and the route</em>.", "A number without a route cannot be compared with the next one.", "Ernstmeyer &amp; Christman (2023); CNO ({y:documentation})"),
 ]) + '''
-{{fig:temp_digital}}
 {{fig:temp_oral}}
 <h2 id="{ID}-other">Tympanic, axillary and temporal technique</h2>
 <p>The opening and closing steps are the same as for the oral route. Only the technique changes.</p>
@@ -74,10 +74,9 @@ TEMP = skill_open(
 ''' + doc("2026-06-03 0805. T 38.4 °C tympanic, R ear (37.1 °C tympanic at 2000). Skin warm and flushed, shivering. Alert, oriented. P 104 reg, RR 20, BP 118/70, SpO₂ 96% RA. RN M. Sato informed at 0808. Will repeat T in 1 hour. ——— A. Student, PN student")
 
 RADIAL = skill_open(
- '<p>Each time the left side of the heart contracts, a wave of pressure travels down the arteries. You can feel it where an artery lies close to the skin over something firm (<a href="#fig-pulse_sites">{{ref:pulse_sites}}</a>). The radial pulse, at the wrist, is the easiest to reach. It tells you the rate, the rhythm, the force, and whether blood is reaching the hand.</p>',
+ '<p>Each time the left side of the heart contracts, a wave of pressure travels down the arteries. You can feel it where an artery lies close to the skin over something firm (<a href="#fig-pulse_sites">{{ref:pulse_sites}}</a>). The radial pulse, at the wrist, is the easiest to reach. It tells you the rate, the rhythm, the force, and whether blood is reaching the hand.</p>{{fig:pulse_sites}}',
  "Who does this", '<p>Taking a pulse is not a controlled act and needs no order. RNs, RPNs and students under supervision do it. If the radial pulse is irregular, weak or hard to count, take the apical pulse (Section 5.3).</p>',
  ["A watch or clock that shows seconds", "Stethoscope, in case you need to listen to the apical pulse"]) + '''
-{{fig:pulse_sites}}
 <h2 id="{ID}-steps">Steps</h2>
 ''' + steps("Table 5.7 Measuring the radial pulse (★ critical step)", [
  (False, "Complete the before-care routine (Section 1.1).", "Sets up safe care.", "Section 1.1"),
@@ -105,17 +104,15 @@ RADIAL = skill_open(
 ''' + doc("2026-06-08 0910. Radial P 92, irregular, 2+, equal bilaterally. No previous record of irregular rhythm. Apical P 96, irregular, counted over 60 s. Denies chest pain, dizziness or palpitations. BP 134/78 manual, L arm, sitting. RN M. Sato informed at 0915; 12-lead ECG ordered by J. Roy, NP. ——— A. Student, PN student")
 
 APICAL = skill_open(
- '<p>The <strong>apical pulse</strong> is the heartbeat heard through a stethoscope at the apex, the lower tip of the heart. It is the most reliable pulse at the bedside, because you are listening to the heart itself and not to a wave that has to travel to the wrist. Use it when the radial pulse is irregular, weak or hard to count, in children under 5, and before some heart medications, such as digoxin (Lapum et al., 2021).</p>',
+ '<p>The <strong>apical pulse</strong> is the heartbeat heard through a stethoscope at the apex, the lower tip of the heart. It is the most reliable pulse at the bedside, because you are listening to the heart itself and not to a wave that has to travel to the wrist. Use it when the radial pulse is irregular, weak or hard to count, in children under 5, and before some heart medications, such as digoxin (Lapum et al., 2021).</p>{{fig:apical_landmarks}}',
  "Who does this", '<p>Listening to the apical pulse is not a controlled act and needs no order. RNs, RPNs and students under supervision do it. Chapter 6 (Section 6.4) teaches a full cardiac assessment and the heart sounds.</p>',
  ["Stethoscope with a diaphragm and a bell", "A watch or clock that shows seconds", "Disinfectant wipes for the earpieces and chest piece"]) + '''
-{{fig:apical_site}}
-{{fig:apical_landmarks}}
 <h2 id="{ID}-steps">Steps</h2>
 ''' + steps("Table 5.8 Measuring the apical pulse (★ critical step)", [
  (False, "Complete the before-care routine (Section 1.1).", "Sets up safe care.", "Section 1.1"),
  (False, "Close the curtain, and explain that you need to listen on the skin of the left chest.", "This is a private area. An explanation prevents distress.", "Section 1.1"),
  (False, "Disinfect the stethoscope. Have the client sit, or lie with the head raised. Uncover only the left side of the chest.", "Stethoscopes carry microorganisms. Sitting up brings the heart closer to the chest wall.", "PIDAC (2026)"),
- (False, "Find the site: feel the sternal angle, the ridge below the notch of the neck. Slide to the client's left into the second space, and count down to the fifth (<a href=\"#fig-apical_landmarks\">{{ref:apical_landmarks}}</a>). Move out to the midclavicular line (<a href=\"#fig-apical_site\">{{ref:apical_site}}</a>).", "The fifth intercostal space at the left midclavicular line is where an adult's apical beat is heard best.", "Lapum et al. (2021)"),
+ (False, "Find the site: feel the sternal angle, the ridge below the notch of the neck. Slide to the client's left into the second space, and count down to the fifth (<a href=\"#fig-apical_landmarks\">{{ref:apical_landmarks}}</a>). Move out to the midclavicular line.", "The fifth intercostal space at the left midclavicular line is where an adult's apical beat is heard best.", "Lapum et al. (2021)"),
  (False, "If breast tissue covers the site, ask the client to move it (<a href=\"#fig-apical_listen\">{{ref:apical_listen}}</a>), or lift it with the side of your hand after asking.", "You need the chest wall, and the client's permission.", "Lapum et al. (2021)"),
  (False, "Warm the diaphragm in your hand, and place it firmly on bare skin.", "Clothing rubs and hides the sounds.", "Lapum et al. (2021)"),
  (False, "Listen for \"lub-dub\". Each pair is one beat. Decide whether the rhythm is regular before you start to count.", "Counting both sounds doubles the rate.", "Lapum et al. (2021)"),
@@ -124,8 +121,7 @@ APICAL = skill_open(
  (False, "If the rhythm is irregular, ask a second nurse to help you check for a pulse deficit (Section 5.4).", "Beats may be heard but not reach the arteries.", "Standard nursing practice"),
  (False, END + ". Disinfect the stethoscope. Record the rate as \"apical\", with the rhythm.", "The next count needs to be done the same way to be compared.", "PIDAC (2026); CNO ({y:documentation})"),
 ]) + '''
-{{fig:apical_listen}}
-''' + box("teach", "If you cannot hear it", '''<p>Turn off the television and ask visitors to pause. Check that the chest piece is turned to the side you are using, and that the earpieces point forward. Ask the client to lean forward or roll a little to the left, which brings the apex closer to the chest wall. Then move the diaphragm a finger's width at a time around the site.</p>''') + box("life", "Apical pulse across the lifespan", '''<ul>
+''' + box("teach", "If you cannot hear it", '''<p>Turn off the television and ask visitors to pause. Check that the chest piece is turned to the side you are using, and that the earpieces point forward. Ask the client to lean forward or roll a little to the left, which brings the apex closer to the chest wall. Then move the diaphragm a finger's width at a time around the site.</p>''') + '''{{fig:apical_listen}}''' + box("life", "Apical pulse across the lifespan", '''<ul>
 <li><strong>Infants and young children:</strong> the site is higher, at the fourth intercostal space at the midclavicular line (Lapum et al., 2021). Use a pediatric chest piece, and listen while the child is calm. Section 20.5 gives the details.</li>
 <li><strong>Pregnancy:</strong> the uterus pushes the heart upward and to the left late in pregnancy, so the apex may be higher and farther out.</li>
 <li><strong>Clients with a large body, a barrel chest or an enlarged heart:</strong> the sounds may be faint or farther to the left. Find the place where they are loudest, and write it down.</li>
@@ -140,7 +136,7 @@ APICAL = skill_open(
 ''' + doc("2026-06-12 0830. Apical P 48, regular, counted over 60 s at 5th ICS L MCL. BP 112/64 R arm, sitting. Reports nausea, ate no breakfast. Digoxin 0.125 mg PO due 0830 held as per order (hold if AP below 60). J. Roy, NP, notified at 0835. ——— A. Yusuf, RPN")
 
 DEFICIT = skill_open(
- '<p>A <strong>pulse deficit</strong> is the difference between the apical rate and the radial rate, counted over the same minute. In a healthy person the two are equal. When the heart beats too early or too weakly, there is a sound at the apex but no wave at the wrist (Table 5.9). A deficit shows that some heartbeats are not moving enough blood. It is most often seen in atrial fibrillation (AF).</p>',
+ '<p>A <strong>pulse deficit</strong> is the difference between the apical rate and the radial rate, counted over the same minute. In a healthy person the two are equal. When the heart beats too early or too weakly, there is a sound at the apex but no wave at the wrist (Table 5.9 and <a href="#fig-af_pulse">{{ref:af_pulse}}</a>). A deficit shows that some heartbeats are not moving enough blood. It is most often seen in atrial fibrillation (AF).</p>{{fig:af_pulse}}',
  "Who does this", '<p>This is not a controlled act and needs no order. It takes two people who can count a pulse, usually two nurses. Interpreting a new deficit and deciding what to do may be complex, so an RPN consults the RN or the prescriber when the finding is new or the client is not stable (CNO, {y:scope}).</p>',
  ["Stethoscope, disinfected", "<strong>One</strong> watch or clock that both nurses can see", "A second nurse"]) + '''
 {{tab:deficit}}

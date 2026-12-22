@@ -14,7 +14,7 @@ DPIAB = "MyHealth.Alberta.ca (2024c)"
 AHSV = "Alberta Health Services (AHS, 2023d)"
 
 INHALED = skill_open(
- '<p>Inhaled medications go straight to the airways, so a small dose works fast with fewer effects on the rest of the body. But the dose that reaches the lungs depends on <strong>technique</strong>, and many clients have never been shown. Each time that you give an inhaler is a chance to watch, correct and teach.</p>',
+ '<p>Inhaled medications go straight to the airways, so a small dose works fast with fewer effects on the rest of the body. But the dose that reaches the lungs depends on <strong>technique</strong>, and many clients have never been shown. Each time that you give an inhaler is a chance to watch, correct and teach.</p>{{fig:neb_mask}}',
  "Inhaled medications", f'''<p><strong>Giving a substance by inhalation is a controlled act</strong> (CNO, {{y:scope}}), and this includes inhalers, nebulizers and oxygen. You need an order or a directive in every setting, because inhalation is not on the list of acts that nurses may initiate (O. Reg. 275/94, ss. 15, 15.1). When clients use their own inhaler by themselves, they are doing their own care. You still check, teach and document. Students do this under supervision.</p>''',
  ["MAR and the client's own inhaler", "Spacer (valved holding chamber) with a mouthpiece, or with a mask that fits", "For a nebulizer: cup, tubing, mouthpiece or mask, and a compressed air source", "Stethoscope, pulse oximeter and watch", "Water, a cup and a basin for rinsing", "Personal protective equipment if the client may have a respiratory infection"]) + '''
 <h2 id="{ID}-type">Which device is it?</h2>
@@ -33,14 +33,13 @@ INHALED = skill_open(
  (False, "Seat the client upright. Look inside the spacer and the mouthpiece for dust or small objects.", "Sitting up gives the lungs room. Loose objects can be inhaled.", NAC + "; " + TRU),
  (False, "Check the dose counter. If the inhaler is new, or has not been used lately, prime it as the label says.", "An empty inhaler can still spray gas with no medication.", TRU + "; " + NSH),
  (False, "<strong>Shake the inhaler</strong> 5 or 6 times, unless the label says not to. Take off the caps, and fit it into the spacer.", "In most MDIs, the medication and the gas separate between puffs. A few are solutions, and do not need it.", "GINA (2026); " + LUNG + "; " + NAC),
- (False, "Ask the client to breathe out, away from the spacer, and then to seal their lips around the mouthpiece (<a href=\"#fig-mdi_adult\">{{ref:mdi_adult}}</a>).", "Empty lungs can take a deeper breath. A leak loses medication.", LUNG),
+ (False, "Ask the client to breathe out, away from the spacer, and then to seal their lips around the mouthpiece (<a href=\"#fig-mdi\">{{ref:mdi}}</a>).", "Empty lungs can take a deeper breath. A leak loses medication.", LUNG),
  (False, "Press the canister <strong>once</strong>. The client breathes in <strong>slowly</strong> and deeply, over 3 to 5 seconds. A whistle means that the breath is too fast.", "A slow breath carries the mist past the throat and into the lungs.", "National Asthma Council Australia (2026); " + NSH),
  (False, "Ask them to hold the breath for up to 10 seconds, or for as long as is comfortable, and then to breathe out.", "It gives the medication time to settle.", NSH + "; " + LUNG),
  (False, "If they cannot hold a breath, leave the mouthpiece in place and let them take 4 to 6 normal breaths after each puff.", "The spacer holds the medication for a few breaths.", NSH + "; " + LUNG),
  (False, "For a second puff, <strong>wait 30 to 60 seconds, shake again</strong>, and repeat. Never press two puffs into the spacer at once.", "Two puffs together stick to each other and to the spacer.", "GINA (2026); " + NSH + "; " + LUNG),
  (False, "After an inhaled <strong>corticosteroid</strong>, ask the client to rinse, gargle and <strong>spit</strong>.", "Steroid left in the mouth can cause thrush and a hoarse voice.", "GINA (2026); " + NAC),
  (True, "Assess breathing again, at the time that fits the medication. Document the device, the number of puffs, and the “before” and “after”. If a reliever does not help, call for help.", "No relief is a warning sign, not a reason to wait. This step shows whether the dose reached the lungs.", "GINA (2026); " + CNOD)]) + '''
-{{fig:mdi_adult}}
 {{fig:spacer_mask}}
 ''' + box("deeper", "30 seconds or 1 minute?", '''<p>Nova Scotia Health (2026) says to wait 30 seconds between puffs. Canadian Lung Association (n.d.-b) advice is one minute. Use the time in the product's instructions or your policy. The parts that matter most are that the inhaler is shaken each time, and that only one puff goes in at a time.</p>''') + '''
 <h2 id="{ID}-dpi">Steps: dry powder inhaler</h2>
@@ -74,15 +73,13 @@ INHALED = skill_open(
  (True, "Clean the equipment as policy says. One client, one set.", "Nebulizers have spread serious lung infections.", "Provincial Infectious Diseases Advisory Committee (2013); Hospital for Sick Children (2022)"),
  (True, "Take it apart, clean it, disinfect it, rinse with <strong>sterile</strong> water, and let it air dry. Do not leave it wet in a bag.", "Tap water can carry germs.", "Provincial Infectious Diseases Advisory Committee (2013); Hospital for Sick Children (2022)"),
  (False, "Assess again, and document the medication, the gas and flow, and the change.", "The “before” and “after” show whether it worked.", CNOD)]) + '''
-{{fig:neb}}
-{{fig:neb_mask}}
 ''' + box("teach", "Show me how you use it", '''<p>Ask the client to <strong>show</strong> you, not tell you. Watch with a checklist. Praise what is right, correct one thing at a time, and watch again. You may need to repeat this two or three times, and at later visits (GINA, 2026). Also teach them to:</p>
 <ul>
 <li>wash the spacer once a week with mild soap and warm water, and let it air dry without wiping (Nova Scotia Health, 2026);</li>
 <li>use the dose counter. Never float a canister in water to see whether it is empty (Nova Scotia Health, 2026);</li>
 <li>carry the reliever everywhere, and tell someone if they need it more often;</li>
 <li>return old inhalers to the pharmacy.</li>
-</ul>''') + box("life", "inhaled medications at every age", '''<ul>
+</ul>''') + '''{{fig:neb}}''' + box("life", "inhaled medications at every age", '''<ul>
 <li><strong>Babies and young children:</strong> use a spacer with a mask that fits snugly over the nose and mouth (<a href="#fig-spacer_mask">{{ref:spacer_mask}}</a>). Let the child take about 6 breaths for each puff (Canadian Lung Association, n.d.-b). A crying child gets very little medication, so calm them first.</li>
 <li><strong>Older children:</strong> change to a mouthpiece as soon as they can seal their lips and follow instructions. One hospital suggests about age 4 (BC Children's Hospital, 2015).</li>
 <li><strong>Older adults:</strong> weak hands may not be able to press a canister, and a weak breath may not empty a DPI. Ask for another device. A mask is an option for adults too.</li>
@@ -98,7 +95,7 @@ INHALED = skill_open(
 ''' + doc("2026-09-28 1005 Salbutamol 100 mcg/puff, 2 puffs by MDI with spacer and mouthpiece, 1 min apart. Before: RR 24, HR 88, SpO₂ 93% RA, expiratory wheeze both lungs. 1020 After: RR 18, HR 96, SpO₂ 96% RA, faint wheeze at right base. 1025 Budesonide 200 mcg by DPI, 1 inhalation; mouth rinsed and water spat out. On return demonstration, client breathed into DPI; corrected, and second demonstration correct. — T. Student, PN student")
 
 RECTVAG = skill_open(
- '<p>The rectal and vaginal routes are used when a medication must act where it is placed, or when the client cannot take it by mouth. These are private areas, and some clients have a history of trauma. Consent, a clear explanation and a covered body matter as much as the technique.</p>',
+ '<p>The rectal and vaginal routes are used when a medication must act where it is placed, or when the client cannot take it by mouth. These are private areas, and some clients have a history of trauma. Consent, a clear explanation and a covered body matter as much as the technique.</p>{{fig:vaginal}}',
  "Rectal and vaginal medications", f'''<p>Putting an instrument, a hand or a finger beyond the <strong>anal verge</strong> or the <strong>labia majora</strong> is a controlled act (CNO, {{y:scope}}), and these routes need it. {INITIATE_SHORT} The medication itself may also need an order. Clients who insert their own medication are doing their own care, and many prefer this. Students do this under supervision.</p>''',
  ["MAR and the medication. Check the label for the route and for storage in the refrigerator", "Gloves", "Water-based lubricant", "Applicator, if the product has one", "Waterproof pad, drape, tissues, and a panty liner or pad", "Good light, a private space, and a second person if the client or policy asks for one"]) + '''
 {{fig:supps}}
@@ -115,7 +112,6 @@ RECTVAG = skill_open(
 <p>A suppository for fever or pain must <strong>stay in</strong> to work. If the client passes it within a few minutes, look to see whether it is whole, do not simply give another, and ask the prescriber.</p>
 <h2 id="{ID}-steps">Steps: vaginal medication</h2>
 <p>Vaginal tablets, suppositories (ovules), creams and gels treat infection, dryness after menopause and other conditions. A vaginal suppository is larger and rounder than a rectal one (<a href="#fig-supps">{{ref:supps}}</a>).</p>
-{{fig:vaginal}}
 ''' + steps("Table 12.27 Giving a vaginal medication (★ critical step)", [
  (False, "Do the routine in Table 12.6.", "Sets up safe care.", "Section 12.1"),
  (True, "Confirm that the product is for <strong>vaginal</strong> use. Ask about pregnancy, allergies, and latex condoms or a diaphragm.", "Products are not interchangeable. Some creams weaken latex. In pregnancy, the prescriber may not want an applicator used.", BC + "; " + BAYER),

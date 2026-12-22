@@ -1,27 +1,34 @@
 [
  {
   "slug": "cart",
-  "commons_title": "WaterlooRedCrashCart.png",
-  "file": "cns19_cart.png",
+  "commons_title": null,
+  "file": "cns19_cart_open_photo.jpg",
   "width": 1600,
-  "height": 1285,
-  "licence": "CC BY 4.0",
-  "licence_url": "https://creativecommons.org/licenses/by/4.0",
-  "author": "Paul Odermatt",
-  "alt": "Photograph of a tall red metal cart on wheels, with several labelled drawers, standing on a bare floor with a hand resting on its top.",
-  "caption": "A crash cart. The layout differs between units. Open every drawer of yours on your first shift, before you need it."
- },
- {
-  "slug": "drawer",
-  "commons_title": "WaterlooCrashCartTopDrawer.png",
-  "file": "cns19_drawer.png",
-  "width": 1600,
-  "height": 1068,
-  "licence": "CC BY 4.0",
-  "licence_url": "https://creativecommons.org/licenses/by/4.0",
-  "author": "Paul Odermatt",
-  "alt": "Photograph looking down into the open top drawer of a crash cart. Wrapped oxygen masks, coiled tubing, airway supplies and a blue tray fill the drawer.",
-  "caption": "Airway and oxygen supplies in an open drawer. Could you find the right mask in here, in five seconds?"
+  "height": 594,
+  "licence": "CC BY 4.0; CC BY 4.0",
+  "author": "Paul Odermatt; Paul Odermatt",
+  "source": [
+   {
+    "kind": "Photos",
+    "title": "WaterlooRedCrashCart",
+    "author": "Paul Odermatt",
+    "prep": "via",
+    "place": "Wikimedia Commons",
+    "url": "https://commons.wikimedia.org/wiki/File:WaterlooRedCrashCart.png",
+    "licence": "CC BY 4.0",
+    "licence_url": "https://creativecommons.org/licenses/by/4.0/"
+   },
+   {
+    "title": "WaterlooCrashCartTopDrawer",
+    "author": "Paul Odermatt",
+    "prep": "via",
+    "place": "Wikimedia Commons",
+    "url": "https://commons.wikimedia.org/wiki/File:WaterlooCrashCartTopDrawer.png",
+    "licence": "CC BY 4.0",
+    "licence_url": "https://creativecommons.org/licenses/by/4.0/"
+   }
+  ],
+  "change": "Cropped, numbered and placed side by side."
  },
  {
   "slug": "hands",
@@ -43,50 +50,40 @@
   "change": "Cropped."
  },
  {
-  "slug": "compress",
-  "commons_title": "CPR Adult Chest Compression 2.png",
-  "file": "cns19_compress.png",
-  "width": 1024,
-  "height": 768,
-  "licence": "CC BY-SA 4.0",
-  "licence_url": "https://creativecommons.org/licenses/by-sa/4.0",
-  "author": "BruceBlaus (Blausen.com staff, 2014)",
-  "alt": "Illustration of a rescuer kneeling beside an adult who lies flat. The rescuer's arms are straight, the shoulders are above the hands, and the hands are stacked on the middle of the chest.",
-  "caption": "Shoulders over hands, elbows locked. Your body weight does the work, not your arms."
- },
- {
-  "slug": "manikin",
-  "commons_title": "Camp Foster hosts evacuation preparedness event (9884744).jpg",
-  "file": "cns19_manikin.jpg",
-  "width": 1600,
-  "height": 1067,
-  "licence": "Public domain",
-  "licence_url": null,
-  "author": "U.S. Marine Corps photo by Lance Cpl. Joseph Kreis",
-  "alt": "Close-up photograph of two stacked hands with the fingers laced together, pressing on the middle of the chest of a training manikin. The fingers of the lower hand still rest on the chest.",
-  "caption": "Hands stacked and fingers laced. Here the fingers still rest on the chest: lift them, so that only the heel of the lower hand presses."
- },
- {
   "slug": "tilt",
   "commons_title": "CPR Adult Airway.png",
-  "file": "cns19_tilt.png",
-  "width": 1024,
-  "height": 768,
+  "file": "cns19_tilt_cut.jpg",
+  "width": 748,
+  "height": 614,
   "licence": "CC BY-SA 4.0",
   "licence_url": "https://creativecommons.org/licenses/by-sa/4.0",
   "author": "BruceBlaus (Blausen.com staff, 2014)",
+  "change": "Cropped.",
+  "crop": [
+   0.07,
+   0.2001,
+   0.8,
+   1.0
+  ],
   "alt": "Illustration of an adult lying flat. One of the rescuer's hands presses on the forehead and the fingertips of the other lift the bony part of the chin, so that the head tilts back.",
   "caption": "Head tilt and chin lift. Lift the bone of the chin, not the soft part under it."
  },
  {
   "slug": "jaw",
   "commons_title": "CPR Adult Jaw Thrust.png",
-  "file": "cns19_jaw.png",
+  "file": "cns19_jaw_cut.jpg",
   "width": 1024,
-  "height": 768,
+  "height": 657,
   "licence": "CC BY-SA 4.0",
   "licence_url": "https://creativecommons.org/licenses/by-sa/4.0",
   "author": "BruceBlaus (Blausen.com staff, 2014)",
+  "change": "Cropped.",
+  "crop": [
+   0,
+   0,
+   1,
+   0.855
+  ],
   "alt": "Illustration of a rescuer at the head of an adult lying flat. The fingers of both hands sit behind the angles of the jaw and push it forward, and the head does not tilt.",
   "caption": "Jaw thrust, for a possible neck injury. If it does not open the airway, use the head tilt and chin lift."
  },
@@ -116,15 +113,22 @@
  },
  {
   "slug": "aedpads",
-  "commons_title": "Automated External Defibrillator.png",
-  "file": "cns19_aedpads.png",
-  "width": 1500,
-  "height": 750,
-  "licence": "CC BY-SA 4.0",
-  "licence_url": "https://creativecommons.org/licenses/by-sa/4.0",
-  "author": "BruceBlaus (Blausen.com staff, 2014)",
-  "alt": "Illustration of an adult chest with two AED pads connected to the machine. One pad is on the right upper chest and the other is on the left side of the chest.",
-  "caption": "The current has to pass through the heart, so the two pads sit on opposite sides of it."
+  "commons_title": null,
+  "file": "cns19_aedpads_photo.jpg",
+  "width": 1296,
+  "height": 580,
+  "licence": "CC BY-NC 3.0",
+  "author": "Mathilde Stærk and others (2017)",
+  "source": {
+   "kind": "Photos",
+   "title": "Rescuer sitting on the left and right sides of a manikin (Figure 1)",
+   "author": "Mathilde Stærk and others (2017)",
+   "place": "Open Access Emergency Medicine, 9, 73–79",
+   "url": "https://doi.org/10.2147/OAEM.S140220",
+   "licence": "CC BY-NC 3.0",
+   "licence_url": "https://creativecommons.org/licenses/by-nc/3.0/"
+  },
+  "change": "Cropped, numbered and placed side by side."
  },
  {
   "slug": "aedcheck",
@@ -160,26 +164,40 @@
  {
   "slug": "thrust",
   "commons_title": "Heimlich Adult & Child.png",
-  "file": "cns19_thrust.png",
+  "file": "cns19_thrust_cut.jpg",
   "width": 1024,
-  "height": 768,
+  "height": 605,
   "licence": "CC BY-SA 4.0",
   "licence_url": "https://creativecommons.org/licenses/by-sa/4.0",
   "author": "BruceBlaus",
-  "alt": "Two drawings. Heimlich with adult: the rescuer stands behind a man who holds his throat, with both arms around his waist; a close-up shows his fist, held by the other hand, on the belly above the belt. Heimlich with child: the rescuer kneels on one knee behind a young boy, so that the arms are at the height of the child's waist.",
+  "change": "Cropped.",
+  "crop": [
+   0,
+   0,
+   1,
+   0.788
+  ],
+  "alt": "Two drawings. Left, an adult: the rescuer stands behind a man who holds his throat, with both arms around his waist; a close-up shows his fist, held by the other hand, on the belly above the belt. Right, a child: the rescuer kneels on one knee behind a young boy, so that the arms are at the height of the child's waist.",
   "caption": "Abdominal thrusts for an adult and a child. The fist sits just above the navel, never on the ribs or the tip of the breastbone. For a child, kneel so that your arms are at the right height."
  },
  {
   "slug": "hives_dark",
-  "commons_title": "ゼラチンアレルギー.jpg",
-  "file": "cns19_hives_dark.jpg",
-  "width": 1600,
-  "height": 1600,
-  "licence": "CC BY-SA 4.0",
-  "licence_url": "https://creativecommons.org/licenses/by-sa/4.0",
-  "author": "Rakurakuda",
-  "alt": "Close-up photograph of a forearm with several raised, pale-centred swellings of different sizes.",
-  "caption": "Hives: raised wheals that itch. On darker skin there may be little redness. Feel for the bumps, and ask about itching."
+  "commons_title": null,
+  "file": "cns19_hives_brown_photo.jpg",
+  "width": 1488,
+  "height": 554,
+  "licence": "CC BY-NC 4.0",
+  "author": "Milan V. Carter and others (2026)",
+  "source": {
+   "kind": "Photos",
+   "title": "Wheals in skin of color (Figure 1)",
+   "author": "Milan V. Carter and others (2026)",
+   "place": "Clinical, Cosmetic and Investigational Dermatology, 19, 641079",
+   "url": "https://doi.org/10.2147/CCID.S641079",
+   "licence": "CC BY-NC 4.0",
+   "licence_url": "https://creativecommons.org/licenses/by-nc/4.0/"
+  },
+  "change": "Cropped to two of the four photos."
  },
  {
   "slug": "hives_light",
@@ -194,28 +212,24 @@
   "caption": "Hives on light skin. About 1 person in 5 to 10 has anaphylaxis with no skin signs at all."
  },
  {
-  "slug": "trainer",
-  "commons_title": "Adrenalina autoinyector9.JPG",
-  "file": "cns19_trainer.jpg",
+  "slug": "injector",
+  "commons_title": null,
+  "file": "cns19_injector_photo.jpg",
   "width": 1600,
-  "height": 1600,
+  "height": 720,
   "licence": "CC BY-SA 4.0",
-  "licence_url": "https://creativecommons.org/licenses/by-sa/4.0",
   "author": "AngelHM",
-  "alt": "Close-up photograph of a fist holding a trainer auto-injector while the other hand pulls the blue safety cap off the end.",
-  "caption": "Blue to the sky. Hold the device in a fist, and pull the cap straight off. This is a trainer with no needle."
- },
- {
-  "slug": "pen",
-  "commons_title": "Adrenalina autoinyector7.JPG",
-  "file": "cns19_pen.jpg",
-  "width": 1600,
-  "height": 1600,
-  "licence": "CC BY-SA 4.0",
-  "licence_url": "https://creativecommons.org/licenses/by-sa/4.0",
-  "author": "AngelHM",
-  "alt": "Close-up photograph of a fist holding an epinephrine auto-injector, with the orange tip pressed straight against the bare outer thigh at a right angle. The label shows the steps in pictures.",
-  "caption": "The orange tip against the middle of the outer thigh, at a right angle. Push until it clicks and hold it, then note the time. The device sold in Canada in December 2026 is held for 3 seconds, as its monograph says."
+  "source": {
+   "kind": "Photos",
+   "title": "Adrenalina autoinyector9 and Adrenalina autoinyector7",
+   "author": "AngelHM",
+   "url": "https://commons.wikimedia.org/wiki/File:Adrenalina_autoinyector9.JPG",
+   "place": "Wikimedia Commons",
+   "prep": "via",
+   "licence": "CC BY-SA 4.0",
+   "licence_url": "https://creativecommons.org/licenses/by-sa/4.0/"
+  },
+  "change": "Cropped, numbered and placed side by side."
  },
  {
   "slug": "kit",
@@ -350,17 +364,24 @@
   "licence_url": null,
   "author": "Tech. Sgt. Rachel Maxwell, U.S. Air Force",
   "alt": "Nurses practise a code blue on an adult training manikin that lies on the floor in a patient gown. One nurse kneels at the head with both hands on the manikin's forehead and chin. A second nurse kneels at the side with both hands on the manikin. A third nurse kneels beside an open AED, holds the pads and speaks to the others. An instructor in uniform watches from behind.",
-  "caption": "A code blue practice in a hospital in Saint Lucia. Each person has one job: the airway at the head, the compressions, and the AED. The nurse with the pads says aloud what she is doing. Practise as a team, so that nobody has to be told their job when it is real."
+  "caption": "A code blue practice in a hospital in Saint Lucia. Each person has one job: the airway at the head, the compressions, and the AED. The nurse with the pads says each step aloud. Practise as a team, so that nobody has to be told their job when it is real."
  },
  {
   "slug": "airways",
   "commons_title": "One-piece Guedel Airways.jpg",
-  "file": "cns19_airways.jpg",
+  "file": "cns19_airways_trim.jpg",
   "width": 1600,
-  "height": 998,
+  "height": 946,
   "licence": "CC BY-SA 3.0",
   "licence_url": "https://creativecommons.org/licenses/by-sa/3.0",
   "author": "Intersurgical Ltd",
+  "change": "Cropped.",
+  "crop": [
+   0.08,
+   0.052,
+   0.92,
+   0.848
+  ],
   "alt": "Eight curved plastic oral airways standing in a row, from a very small one to a large one. Each size has its own colour at the flat end that rests at the lips.",
   "caption": "Oral airways in a range of sizes, each with its own colour. An oral airway and suction belong with the bag-valve-mask in the equipment for every code."
  },
@@ -379,13 +400,20 @@
  {
   "slug": "eyeswell",
   "commons_title": "Angioedema2010.JPG",
-  "file": "cns19_eyeswell.jpg",
-  "width": 1135,
-  "height": 1600,
+  "file": "cns19_eyeswell_crop.jpg",
+  "width": 1541,
+  "height": 910,
   "licence": "CC BY-SA 3.0",
   "licence_url": "https://creativecommons.org/licenses/by-sa/3.0",
   "author": "James Heilman, MD",
-  "alt": "The face of a young child. The eyelids and the skin around both eyes are so swollen and pink that the eyes are closed. The lips look normal.",
+  "change": "Cropped.",
+  "crop": [
+   0.1,
+   0.4,
+   0.9,
+   0.735
+  ],
+  "alt": "Close view of the eyes and nose of a young child. The eyelids and the skin around both eyes are so swollen and pink that the eyes are closed.",
   "caption": "Swelling around both eyes in an allergic reaction. Swollen lips or eyes count as skin signs. Look at once for a second body system: breathing, circulation or the gut."
  },
  {
@@ -409,8 +437,8 @@
   "licence": "CC BY-SA 4.0",
   "licence_url": "https://creativecommons.org/licenses/by-sa/4.0",
   "author": "Whispyhistory",
-  "alt": "A small clear glass ampoule standing upright. Its label reads Adrenaline (Epinephrine) 1 mg/ml (1:1000).",
-  "caption": "An ampoule of epinephrine, labelled 1 mg/mL. With an ampoule or a vial, read the label aloud with a second person: \"1 milligram in 1 millilitre.\" The box on the crash cart (0.1 mg/mL) is for IV use in cardiac arrest."
+  "alt": "A small clear glass ampule standing upright. Its label reads Adrenaline (Epinephrine) 1 mg/ml (1:1000).",
+  "caption": "An ampule of epinephrine, labelled 1 mg/mL. The box on the crash cart (0.1 mg/mL) is for IV use in cardiac arrest."
  },
  {
   "slug": "glucagon",

@@ -6,7 +6,9 @@
 The credits are in figures_ch03.py, under source=. After a change, run resolve_figures.py 3.
 """
 import sys
-from photo_figures import photo, sheet, save
+import os
+from PIL import Image
+from photo_figures import HERE, photo, sheet, save
 
 def corridor():
     """Three aids: 1 floor lift, 2 sit-to-stand lift, 3 wheelchair."""
@@ -61,7 +63,46 @@ def belt_apply():
     """Open RN Nursing Assistant Figure 8.12: two BCcampus photos side by side, as downloaded."""
     save("cns03/cns03_belt_apply_photo.jpg", photo("ch03_belt_apply", 2048, 669))
 
-FIGS = dict(corridor=corridor, logroll=logroll, load=load, rom=rom, shift=shift, chin=chin, dangle=dangle, stand=stand, belt_apply=belt_apply)
+def _moves(out, a, b):
+    """Two drawings of OpenStax "Body Movements II" side by side."""
+    import os
+    from PIL import Image
+    from photo_figures import HERE
+    d = Image.open(os.path.join(HERE, "photos", "ch03_body_movements2.jpg")).convert("RGB")
+    p = [d.crop(x) for x in (a, b)]; H = max(x.height for x in p); s = Image.new("RGB", (p[0].width + p[1].width + 40, H), "white"); x = 0
+    for i in p: s.paste(i, (x, (H - i.height) // 2)); x += i.width + 40
+    save(out, s.resize((1500, round(1500 * s.height / s.width)), Image.LANCZOS))
+
+def foot():
+    """Ankle and foot: dorsiflexion and plantar flexion, inversion and eversion. The jaw movements, and the legends (h) and (i), are left out."""
+    _moves("cns03/cns03_foot_moves_photo.jpg", (795, 200, 1620, 1250), (1629, 200, 2459, 1250))
+
+def hand():
+    """Forearm and thumb: pronation and supination, opposition. The legends (g) and (l) are left out."""
+    _moves("cns03/cns03_hand_moves_photo.jpg", (0, 0, 800, 1240), (1639, 1400, 2459, 2585))
+
+def crutchstairs():
+    """Stairs with crutches: 1 up, 2 down. The titles at the bottom of the drawings are cut off."""
+    c = []
+    for n in ("up", "down"):
+        im = Image.open(os.path.join(HERE, "photos", f"ch03_crutch{n}.png")).convert("RGB"); c.append(im.crop((0, 0, im.width, round(.905 * im.height))))
+    sheet("cns03/cns03_crutchstairs_photo.jpg", c, 2)
+
+
+def slide():
+    """Panels a and c of Figure 1 in Wiggermann et al. (2020), without their letters."""
+    w, h = 1417, 1180
+    sheet("cns03/cns03_slide_photo.jpg", [photo("ch03_slide", 792, 652, (72 / w, 0, 772 / w, 577 / h)), photo("ch03_slide", 792, 652, (72 / w, 603 / h, 772 / w, 1))], 2)
+
+def tilt():
+    """Flat on the back and a 30-degree tilt, from Figure 1 of Caggiari et al. (2025). The third posture is left out."""
+    import os
+    from PIL import Image
+    from photo_figures import HERE
+    im = Image.open(os.path.join(HERE, "photos", "ch03_tilt.jpg")).convert("RGB")
+    save("cns03/cns03_tilt_photo.jpg", im.crop((0, 0, 1004, 500)))
+
+FIGS = dict(crutchstairs=crutchstairs, slide=slide, tilt=tilt, foot=foot, hand=hand, corridor=corridor, logroll=logroll, load=load, rom=rom, shift=shift, chin=chin, dangle=dangle, stand=stand, belt_apply=belt_apply)
 
 if __name__ == "__main__":
     for k in (sys.argv[1:] or FIGS): FIGS[k]()

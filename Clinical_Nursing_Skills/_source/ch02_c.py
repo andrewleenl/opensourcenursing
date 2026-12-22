@@ -9,19 +9,16 @@ DON = skill_open(
  (False, "Read the sign, do your risk assessment, and decide which pieces you need. For contact precautions only: gown and gloves.", "Too little leaves you exposed. Too much wastes supplies and makes mistakes more likely.", "Public Health Ontario (2024); PIDAC (2025b)"),
  (False, "Outside the room or bed space, take off jewellery, tie back long hair, secure your badge and stethoscope, and gather your supplies.", "Once you are in, you should not adjust, reach or go back out.", "Standard nursing practice"),
  (True, "Clean your hands (Section 2.1).", "Dirty hands contaminate the equipment, your face and the client.", "Public Health Ontario (2024)"),
- (False, "Put on the gown with the opening at the back. Tie it at the neck <strong>and</strong> the waist (<a href=\"#fig-gown\">{{ref:gown}}</a>). It should cover you from neck to mid-thigh, and to the wrists.", "An untied gown slips, gapes and touches surfaces.", "Public Health Ontario (2024); PIDAC (2025b)"),
- (True, "Put on the mask (<a href=\"#fig-mask\">{{ref:mask}}</a>) or N95 respirator. Cover your nose, mouth and chin. Secure the ties, loops or straps, and mould the metal piece to your nose.", "Gaps let in droplets and particles.", "Public Health Ontario (2024); PIDAC (2025b)"),
+ (False, "Put on the gown with the opening at the back. Tie it at the neck <strong>and</strong> the waist (<a href=\"#fig-ppe_order\">{{ref:ppe_order}}</a>, 1). It should cover you from neck to mid-thigh, and to the wrists.", "An untied gown slips, gapes and touches surfaces.", "Public Health Ontario (2024); PIDAC (2025b)"),
+ (True, "Put on the mask (<a href=\"#fig-ppe_order\">{{ref:ppe_order}}</a>, 2) or N95 respirator. Cover your nose, mouth and chin. Secure the ties, loops or straps, and mould the metal piece to your nose.", "Gaps let in droplets and particles.", "Public Health Ontario (2024); PIDAC (2025b)"),
  (True, "If it is an N95, do a seal check now (Section 2.6).", "You cannot adjust it safely once you are in the room.", "Public Health Ontario (2024); PIDAC (2025b)"),
- (True, "Put on eye protection and adjust it (<a href=\"#fig-visor\">{{ref:visor}}</a>). A face shield should fit over your brow. Put it on over your glasses, if you wear them.", "Splashes reach the eyes from above and from the sides, around ordinary glasses.", "Public Health Ontario (2024); PIDAC (2025b, 2026)"),
- (False, "Put on gloves last (<a href=\"#fig-gloves\">{{ref:gloves}}</a>). Pull them over the cuffs of the gown.", "No skin shows at the wrist, and your gloves are clean when you reach the client.", "Public Health Ontario (2024)"),
+ (True, "Put on eye protection and adjust it (<a href=\"#fig-ppe_order\">{{ref:ppe_order}}</a>, 3). A face shield should fit over your brow. Put it on over your glasses, if you wear them.", "Splashes reach the eyes from above and from the sides, around ordinary glasses.", "Public Health Ontario (2024); PIDAC (2025b, 2026)"),
+ (False, "Put on gloves last (<a href=\"#fig-ppe_order\">{{ref:ppe_order}}</a>, 4). Pull them over the cuffs of the gown.", "No skin shows at the wrist, and your gloves are clean when you reach the client.", "Public Health Ontario (2024)"),
  (False, "Check yourself in a mirror, or ask a colleague to look at you (<a href=\"#fig-ppe_buddy\">{{ref:ppe_buddy}}</a>): ties done, wrists covered, no gaps at the face.", "It is hard to see your own gaps.", "Standard nursing practice"),
  (False, "Go in. Keep your hands away from your face and your equipment. Work from clean to dirty.", "The outside of everything you wear is now treated as contaminated.", "PIDAC (2025b)"),
  (False, "If the mask gets wet or soiled, or a glove tears, stop when it is safe, take the item off correctly, clean your hands and replace it.", "Wet or torn equipment no longer protects you.", "PIDAC (2025b)"),
 ]) + '''
-{{fig:gown}}
-{{fig:mask}}
-{{fig:visor}}
-{{fig:gloves}}
+{{fig:ppe_order}}
 {{fig:ppe_buddy}}
 ''' + box("judge", "You went in with gloves only, and now you need a gown", '''<p>In acute care, you may enter a contact precautions room with gloves and no gown if your skin and clothing will not touch the client or anything around them, for example to set down a meal tray. If plans change and the client needs to be lifted, do not pull a gown on over dirty gloves. Take the gloves off, clean your hands, put on the gown, and then put on fresh gloves (PIDAC, 2025b). In long-term care, community and clinic settings, gloves and a gown are for direct care (PIDAC, 2025b).</p>''') + box("safety", "PPE is for one person and one use", '''<ul>
 <li>Do not hang a gown on a hook to wear again. Do not wear it from one client to the next (PIDAC, 2025b).</li>
@@ -88,11 +85,11 @@ SEAL = skill_open(
  "Sources: PIDAC (2025b); U.S. Occupational Safety and Health Administration (1998).") + '''
 <h2 id="{ID}-steps">Steps</h2>
 ''' + steps("Table 2.14 Putting on and seal-checking an N95 respirator (★ critical step)", [
- (True, "Check the brand, model and size against your fit-test record (<a href=\"#fig-duckbill\">{{ref:duckbill}}</a>). Was your last test within 2 years? Has your weight, your teeth or your face changed?", "A different model, or a changed face, may not seal.", "PIDAC (2025b); CCOHS (2017)"),
+ (True, "Check the brand, model and size against your fit-test record (<a href=\"#fig-n95\">{{ref:n95}}</a>, 3). Was your last test within 2 years? Has your weight, your teeth or your face changed?", "A different model, or a changed face, may not seal.", "PIDAC (2025b); CCOHS (2017)"),
  (True, "Be clean-shaven wherever the respirator touches your face.", "Even short hair lets air leak under the edge.", "PHAC (2013); CCOHS (2017)"),
- (False, "Inspect the respirator: shell, straps, staples, nose clip and foam (<a href=\"#fig-n95_inside\">{{ref:n95_inside}}</a>). Discard it if it is damaged, wet or dirty.", "A damaged respirator cannot seal.", "CCOHS (2017)"),
+ (False, "Inspect the respirator: shell, straps, staples, nose clip and foam (<a href=\"#fig-n95\">{{ref:n95}}</a>, 2). Discard it if it is damaged, wet or dirty.", "A damaged respirator cannot seal.", "CCOHS (2017)"),
  (False, "Outside the room, clean your hands.", "You are about to touch your face.", "PHAC (2013)"),
- (False, "Place it over your nose and under your chin (<a href=\"#fig-seal\">{{ref:seal}}</a>). Put one strap at the crown of your head and the other at the neck (<a href=\"#fig-n95_front\">{{ref:n95_front}}</a>), as the manufacturer shows. Do not cross the straps, and keep hair, earrings and glasses out of the seal.", "Each strap pulls on a different part of the seal.", "PIDAC (2025b); Manufacturer's instructions"),
+ (False, "Place it over your nose and under your chin (<a href=\"#fig-seal\">{{ref:seal}}</a>). Put one strap at the crown of your head and the other at the neck (<a href=\"#fig-n95\">{{ref:n95}}</a>, 1), as the manufacturer shows. Do not cross the straps, and keep hair, earrings and glasses out of the seal.", "Each strap pulls on a different part of the seal.", "PIDAC (2025b); Manufacturer's instructions"),
  (False, "Use both hands to mould the nose piece to the shape of your nose.", "The nose is a common place for leaks.", "Public Health Ontario (2024); Standard nursing practice"),
  (False, "Cover the respirator with both hands, without pushing on it. <strong>Breathe out.</strong> Feel for air at the nose and edges.", "Slight pressure should build up inside, with no air escaping.", "CCOHS (2017); U.S. Occupational Safety and Health Administration (1998)"),
  (False, "<strong>Breathe in.</strong> The respirator should pull in slightly toward your face, with no air coming in at the edges.", "Breathing in is when a leak would let microorganisms in.", "CCOHS (2017); U.S. Occupational Safety and Health Administration (1998)"),
@@ -103,9 +100,7 @@ SEAL = skill_open(
  (True, "Take it off only after you leave the room and close the door (Section 2.5). Discard it and clean your hands.", "The air in the room may still be infectious.", "Interior Health (2024); PHAC (2013)"),
 ]) + '''
 {{fig:seal}}
-{{fig:n95_front}}
-{{fig:n95_inside}}
-{{fig:duckbill}}
+{{fig:n95}}
 ''' + box("deeper", "A seal check does not replace a fit test", '''<p>It is easy to believe that if it feels sealed, it fits. In a small laboratory study, seven people judged the fit of several respirators by checking them, and then had a machine measure the fit. Their own checks matched the measurements poorly, and most of the N95 models did not fit them well enough (O'Kelly et al., 2021). The check catches a respirator that is on badly. It cannot tell you that you are wearing the right model. You need both.</p>''') + '''
 {{fig:badseal}}
 ''' + box("safety", "Never put an N95 on a client", '''<p>An N95 makes breathing harder, and a person who is already short of breath may not cope. Clients on airborne or droplet precautions wear a <strong>medical mask</strong> when they leave the room, if they can tolerate it (PIDAC, 2025b).</p>''') + box("life", "When your body or your client changes the plan", '''<ul>

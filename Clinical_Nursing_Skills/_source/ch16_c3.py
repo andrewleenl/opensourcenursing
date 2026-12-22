@@ -1,7 +1,7 @@
 from lib import steps, box, table, doc, sbar, skill_open
 
 CHEST = skill_open('''<p>The <strong>pleural space</strong> is the thin gap between the lung and the chest wall. It is sealed, and the pressure in it is lower than in the air around us. That holds the lung open. If air (a <strong>pneumothorax</strong>; <a href="#fig-pneumo">{{ref:pneumo}}</a>), blood (a <strong>hemothorax</strong>) or fluid (a <strong>pleural effusion</strong>) gets in, the lung cannot fill. A <strong>chest tube</strong> lets it out (<a href="#fig-ctplace">{{ref:ctplace}}</a>). A <strong>drainage system</strong> collects it, and a <strong>water seal</strong> stops air from going back (<a href="#fig-chambers">{{ref:chambers}}</a>).</p>
-<p>The nurse does not put the tube in. The nurse is the person who notices first when something goes wrong.</p>''',
+<p>The nurse does not put the tube in. The nurse is the person who notices first when something goes wrong.</p>{{fig:pneumo}}''',
 "monitoring needs no order, but changes do",
 '''<ul>
 <li>Watching, measuring and recording are <strong>not controlled acts</strong>. RNs and RPNs may do them.</li>
@@ -10,7 +10,6 @@ CHEST = skill_open('''<p>The <strong>pleural space</strong> is the thin gap betw
 <li>Some clients go home with a small tube and a one-way valve or bottles. A nurse in the community follows the care plan and the maker's steps.</li>
 </ul>''',
 ["The drainage unit, upright on its stand or hung on the bed frame", "<strong>At the bedside and on every trip:</strong> a bottle of sterile water, two padded (non-toothed) clamps, sterile gauze, petrolatum gauze if your agency uses it, and waterproof tape", "Suction, only if it is ordered", "Pulse oximeter, stethoscope and vital signs equipment", "Gloves, and a mask and eye protection for splashes", "Marker, flow sheet, and a pillow to splint the chest"]) + '''
-{{fig:pneumo}}
 {{fig:ctplace}}
 <h2 id="{ID}-unit">How the unit works</h2>
 {{fig:chambers}}
@@ -77,7 +76,8 @@ CHEST = skill_open('''<p>The <strong>pleural space</strong> is the thin gap betw
 ''' + doc("1600 Right chest tube to water-seal unit at −20 cmH₂O suction as ordered. Resp 18, easy. SpO₂ 95% on room air. Breath sounds quieter at right base, clear elsewhere. Pain 3/10. Dressing dry and intact, depth mark 14 cm, no crackling under skin. Connections secured, no loops. Water seal at 2 cm, tidaling with breaths, small bubbles with cough only (1 of 7). Drainage 40 mL since 1200, pale pink; total 320 mL, level marked. Unit upright on floor stand. Sterile water, 2 clamps, gauze and tape at bedside. Walked 30 m with unit below waist, off suction, port open. ——— J. Seo, RN")
 
 SPUTUM = skill_open('''<p><strong>Sputum</strong> is mucus from the lungs. It is not saliva from the mouth or drip from the nose. A laboratory looks for the germ that causes an infection, and tests which antibiotics work. The common tests are <strong>culture and sensitivity</strong> for bacteria, and <strong>acid-fast bacilli (AFB)</strong> smear and culture for tuberculosis (TB).</p>
-<p>The quality of the sample decides the quality of the answer. A cup of saliva can lead to the wrong antibiotic, or to no answer at all. Under the microscope, many pus cells suggest that the sample came from the lungs (<a href="#fig-gram">{{ref:gram}}</a>). Many flat cells from the lining of the mouth suggest saliva.</p>''',
+<p>The quality of the sample decides the quality of the answer. A cup of saliva can lead to the wrong antibiotic, or to no answer at all. Under the microscope, many pus cells suggest that the sample came from the lungs (<a href="#fig-gram">{{ref:gram}}</a>). Many flat cells from the lining of the mouth suggest saliva.</p>
+{{fig:gram}}''',
 "no controlled act when the client coughs it up",
 '''<ul>
 <li>Collecting sputum that a client coughs up is <strong>not a controlled act</strong>. The test itself needs an order. RNs and RPNs may collect it.</li>
@@ -107,13 +107,13 @@ SPUTUM = skill_open('''<p><strong>Sputum</strong> is mucus from the lungs. It is
  (True, "Rinse or no rinse? <strong>Culture:</strong> dentures out, rinse with water, spit it out. <strong>TB:</strong> no tap water.", "Food and mouth germs spoil a culture. Tap water can give a false positive for TB.", "MyHealth.Alberta.ca (2024c); PHO (2026)"),
  (False, "Sit the client up. Support any incision. Ask for two or three slow, deep breaths, then a deep cough from the chest.", "It moves mucus from the lungs to the mouth.", "MyHealth.Alberta.ca (2024c)"),
  (False, "The client spits straight into the jar, without touching the rim, and repeats until there is enough.", "Sputum that sits in the mouth mixes with saliva.", "Standard nursing practice"),
- (False, "<strong>Look at it.</strong> Thick, or with streaks of colour? Send it. Thin, clear and foamy? That is saliva. Try again.", "A laboratory may reject saliva. A wrong result can mislead treatment.", "PHO (2026)"),
+ (False, "<strong>Look at it</strong> (<a href=\"#fig-sputum\">{{ref:sputum}}</a>). Thick, or with streaks of colour? Send it. Thin, clear and foamy? That is saliva. Try again.", "A laboratory may reject saliva. A wrong result can mislead treatment.", "PHO (2026)"),
  (False, "Close the lid tightly. Wipe the outside if it is soiled. Take off your gloves and clean your hands.", "Leaks put porters and laboratory staff at risk.", "Standard nursing practice"),
  (True, "Label the <strong>jar, not the lid</strong>, in front of the client. Check it against the band and the requisition (Chapter 11). Add the time, and “induced” if it was.", "A sample with the wrong name treats the wrong person.", "PHO (2026)"),
  (False, "Put it in a biohazard bag, with the requisition in the outside pocket. Send it now, or store it as the laboratory says.", "Germs go on growing, or die, while the sample waits.", "PHO (2026); agency policy"),
  (False, "Offer mouth care. Do the after-care routine. Document, and tell the team when the antibiotic can start.", "The first dose is often waiting for this sample.", "Standard nursing practice"),
 ]) + '''
-{{fig:gram}}
+{{fig:sputum}}
 <p><strong>If the client cannot bring anything up:</strong> try again after fluids, a hot drink, a walk, a nebulizer that is already ordered, or huffing (Section 16.1). Then tell the prescriber. Do not send saliva to tick the box. From a tracheostomy, collect by suction into a sterile trap between the catheter and the tubing. Ask for sputum early: antibiotics can turn a culture negative. But <strong>do not hold the first antibiotic dose</strong> for a very sick client while you wait for a cough.</p>
 ''' + box("life", "sputum at every age", '''<ul>
 <li><strong>Young children</strong> swallow their sputum. For TB, the team may collect stomach fluid early in the morning, or induce sputum (Behr et al., 2022). Do not ask a toddler to fill a jar.</li>

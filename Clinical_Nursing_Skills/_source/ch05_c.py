@@ -24,6 +24,7 @@ MANUAL = skill_open(
  ["Intravenous (IV) line, injury, cast, or weakness after a stroke", "Use the other arm if you can. A cuff stops an infusion and can damage the site.", "Standard nursing practice"],
  ["Neither arm can be used", "Ask the RN or prescriber. If no arm cuff fits, a wrist reading may be used. A wrist, forearm or thigh reading needs its own cuff and technique, and the site must be recorded.", "Muntner et al. (2019); agency policy"]]) + '''
 <h2 id="{ID}-position">Position the client</h2>
+<p>The client's position changes the reading. Before you put on the cuff, set the client up as in <a href="#fig-bp_position">{{ref:bp_position}}</a>.</p>
 {{fig:bp_position}}
 <h2 id="{ID}-steps">Steps</h2>
 ''' + steps("Table 5.14 Measuring blood pressure by hand with the two-step method (★ critical step)", [
@@ -78,12 +79,10 @@ MANUAL = skill_open(
 ''' + doc("2026-06-26 1030. BP 148/84 manual, R arm, sitting, large adult cuff (arm 37 cm). Auscultatory gap 130 to 110 noted; palpated systolic 146, peak 176. Repeated 1035: 146/84. P 76, regular. Rested 5 min, no caffeine today. Denies headache or chest pain. RN M. Sato informed. ——— A. Student, PN student")
 
 AUTO = skill_open(
- '<p>An automated device inflates the cuff and senses the small vibrations (<strong>oscillations</strong>) that the pulse makes in the cuff as the pressure falls. It then calculates the systolic and diastolic pressures. It does not hear Korotkoff sounds. Used well, it removes many human errors, such as rounding and letting the cuff down too fast. It does not remove errors of position, cuff size or preparation. Those are still yours.</p>',
+ '<p>An automated device inflates the cuff and senses the small vibrations (<strong>oscillations</strong>) that the pulse makes in the cuff as the pressure falls. It then calculates the systolic and diastolic pressures. It does not hear Korotkoff sounds. Used well, it removes many human errors, such as rounding and letting the cuff down too fast. It does not remove errors of position, cuff size or preparation. Those are still yours.</p>{{fig:bp_auto_seated}}',
  "Who does this", '''<p>Measuring blood pressure (BP) with an automated device is not a controlled act and needs no order. Hypertension Canada prefers a <strong>validated</strong> automated upper-arm device for adults (Goupil et al., 2025). "Validated" means that the model has been tested against a standard method and shown to be accurate. Only about 10% of devices on the world market have been (Goupil et al., 2025).</p>
 <p>The nurse who uses the device is responsible for checking that the result makes sense.</p>''',
  ["Validated automated BP device, with a current maintenance sticker", "Cuffs made for that device, in several sizes", "Chair with a back, and a support for the arm", "Aneroid device and stethoscope, for a manual check", "Disinfectant wipes"]) + '''
-{{fig:bp_auto}}
-{{fig:bp_auto_seated}}
 <h2 id="{ID}-steps">Steps</h2>
 ''' + steps("Table 5.17 Measuring blood pressure with an automated device (★ critical step)", [
  (False, "Complete the before-care routine (Section 1.1).", "Sets up safe care.", "Section 1.1"),
@@ -91,7 +90,7 @@ AUTO = skill_open(
  (True, "Feel the radial pulse. If it is irregular or very fast, or the client is shaking or shivering, plan a manual BP.", "Automated devices need a steady pulse and a still arm. They can be wrong with irregular rhythms.", G + "; Lapum et al. (2021)"),
  (False, "Prepare and position the client as for a manual BP: rest, back supported, feet flat, legs uncrossed, bare arm supported with the cuff at heart level (<a href=\"#fig-bp_position\">{{ref:bp_position}}</a>).", "The device cannot correct for a poor position.", G),
  (True, "Choose the cuff size by measuring the arm and following the manufacturer's range. Use only cuffs made for the device.", "A regular cuff on a large arm can read almost 20 mmHg too high.", "Ishigami et al. (2023); " + HC),
- (False, "Put the artery mark over the brachial artery, with the lower edge 3 cm above the elbow crease (see the cuff in <a href=\"#fig-bp_auto\">{{ref:bp_auto}}</a>). Check that the tube is not bent (<a href=\"#fig-bp_auto_seated\">{{ref:bp_auto_seated}}</a>).", "Poor placement gives error messages and false readings.", HC),
+ (False, "Put the artery mark over the brachial artery, with the lower edge 3 cm above the elbow crease. Check that the tube is not bent (<a href=\"#fig-bp_auto_seated\">{{ref:bp_auto_seated}}</a>).", "Poor placement gives error messages and false readings.", HC),
  (False, "Ask the client to stay still and quiet. Press start, and do not talk to the client.", "Movement and talking disturb the signal and raise the pressure.", G),
  (True, "Read the result. If the systolic is 90 or lower, or the reading is unexpected or an error appears, look at the client first. Then repeat it, or take it by hand.", "A device that struggles to read may be telling you that the pressure is very low. A systolic of 90 or lower scores the full 3 points on NEWS2.", "Royal College of Physicians [RCP] (2017); Lapum et al. (2021)"),
  (False, "To diagnose or monitor hypertension, take 3 readings, 1 minute apart. Average and record all three.", "The average of several readings is closer to the true pressure.", G),
@@ -120,6 +119,7 @@ ORTHO = skill_open(
  '<p>When a person stands up, gravity pulls blood into the legs. The body responds in seconds: the vessels tighten and the heart speeds up. If that does not work well enough, blood pressure (BP) falls and the brain gets less blood. A lasting fall of <strong>20 mmHg or more systolic, or 10 mmHg or more diastolic, within 3 minutes of standing</strong> is <strong>orthostatic hypotension</strong> (Freeman et al., 2011). It is linked to dizziness, falls, fractures and fainting (Juraschek et al., 2017). Common causes are fluid loss, bleeding, bed rest, diabetes, Parkinson disease and many medications.</p>',
  "Who does this", '<p>Measuring orthostatic vital signs is not a controlled act and does not usually need an order. Use judgment about who should stand. Do not start, and ask the RN or the prescriber, if the client has a very low BP lying down, is actively bleeding, has new chest pain, has an order for bed rest, or has not been cleared to bear weight.</p>',
  ["BP device and a cuff that fits, left on the same arm throughout", "A watch or clock that shows seconds", "A chair or bed right behind the client, with the brakes on", "Non-slip footwear, and the client's walking aid", "A second person, if the client is weak or has fallen before"]) + '''
+{{fig:bp_supine}}
 {{tab:ortho}}
 <h2 id="{ID}-steps">Steps</h2>
 ''' + steps("Table 5.19 Measuring orthostatic vital signs (★ critical step)", [
@@ -127,7 +127,7 @@ ORTHO = skill_open(
  (True, "Check that it is safe for the client to stand (Section 3.5). Decide whether you need a second person.", "You are testing for something that makes people fall.", "Royal College of Physicians [RCP] (2025)"),
  (False, "Tell the client what you will do. Ask them to say at once if they feel dizzy, faint, sick or unwell, or see spots.", "Symptoms matter as much as the numbers, and early warning gives you time.", "Standard nursing practice"),
  (False, "Have the client lie flat for at least 5 minutes.", "Blood pressure needs time to settle. Measuring from sitting finds fewer cases.", "Juraschek et al. (2024); Montero-Odasso et al. (2022)"),
- (False, "Measure BP and pulse lying down. Leave the cuff on.", "This is the baseline that everything else is compared with.", "Juraschek et al. (2024)"),
+ (False, "Measure BP and pulse lying down (<a href=\"#fig-bp_supine\">{{ref:bp_supine}}</a>). Leave the cuff on.", "This is the baseline that everything else is compared with.", "Juraschek et al. (2024)"),
  (True, "Help the client to stand. Stay within reach, with the bed or chair directly behind them.", "A fall in blood pressure can bring dizziness and a fall within seconds.", "RCP (2025); Juraschek et al. (2017)"),
  (True, "Measure BP and pulse after <strong>1 minute</strong> of standing, with the arm supported at heart level. Ask about symptoms.", "A fall within the first minute is the one most closely linked with dizziness, falls and fractures.", "Juraschek et al. (2017); Montero-Odasso et al. (2022)"),
  (False, "Keep the client standing and measure again at <strong>3 minutes</strong>.", "In some people the fall is delayed. The definition covers the first 3 minutes.", "Freeman et al. (2011); RCP (2025)"),

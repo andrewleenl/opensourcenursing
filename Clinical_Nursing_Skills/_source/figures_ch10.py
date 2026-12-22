@@ -4,12 +4,12 @@
 # no open picture that teaches the same point was found (see the figure report of that day).
 FIGS = {
  # intro
- "colon": dict(title="Blausen 0603 LargeIntestine Anatomy.png", author="BruceBlaus (Blausen.com staff, 2014)",
+ "colon": dict(title="Blausen 0603 LargeIntestine Anatomy.png", file="cns10_colon.jpg", author="BruceBlaus (Blausen.com staff, 2014)",
    alt="Labelled drawing of the abdomen showing the stomach, small intestine, and the ascending, transverse, descending and sigmoid parts of the colon, leading to the rectum and anus.",
    cap="The large intestine. Follow it from the ascending colon on the client's right, across, down the left side, and through the sigmoid colon to the rectum."),
  # 10.1
  # 10.2
- "supp_size": dict(title="Suppository size adults.jpg",
+ "supp_size": dict(title="Suppository size adults.jpg", file="cns10_supp_size_trim.jpg", crop=(0.07, 0.3, 1.0, 1.0),
    alt="Photograph of a white, bullet-shaped adult rectal suppository above a ruler. It is about 3 centimetres long, with one pointed end and one flat, blunt end.",
    cap="An adult rectal suppository, about 3 cm long. One end is rounded to a point and the other is blunt."),
  "glycerin": dict(title="Glycerin suppositories.jpg",
@@ -25,14 +25,14 @@ FIGS = {
  "impaction": dict(title="Chronic constipation by hariadhi.svg",
    alt="Two drawings of the lower bowel. Normal: a small amount of stool in the rectum. Chronic constipation: a stretched rectum holds a large, hard, impacted stool, with soft stool backing up behind it.",
    cap="Fecal impaction. Hard stool stretches the rectum and soft stool backs up behind it. Liquid stool can leak around the hard mass and look like diarrhea."),
- "xray": dict(title="Constipation(lots).png",
+ "xray": dict(title="Constipation(lots).png", file="cns10_xray.jpg",
    alt="X-ray of an abdomen and pelvis. Mottled grey and white stool fills much of the colon and the rectum.",
    cap="X-ray of severe constipation. The speckled areas are stool. Much of it is too high for a finger to reach, so an empty rectum does not rule out a blockage higher up."),
  # 10.5
- "ileostomy": dict(title="Ileostomy.png",
-   alt="Labelled drawing of the abdomen showing the stomach, small intestine, large intestine, and a red stoma on the lower right side labelled stoma. The title is Ileostomy.",
+ "ileostomy": dict(title="Ileostomy.png", file="cns10_ileostomy_cut.jpg", crop=(0, 0, 1, 0.939),
+   alt="Labelled drawing of the abdomen showing the stomach, small intestine, large intestine, and a red stoma on the lower right side labelled stoma.",
    cap="An ileostomy is usually on the lower right side. Stool has not passed through the colon, so it is liquid to pasty and hard on the skin."),
- "colostomy": dict(title="Blausen 0247 Colostomy.png", author="BruceBlaus (Blausen.com staff, 2014)",
+ "colostomy": dict(title="Blausen 0247 Colostomy.png", file="cns10_colostomy.jpg", author="BruceBlaus (Blausen.com staff, 2014)",
    alt="Drawing titled Colostomy Types, showing red stomas at four places along the colon, labelled ascending, transverse, and descending and sigmoid colostomies.",
    cap="Places for a colostomy. The further along the colon, the firmer the stool."),
  "bags": dict(title="Ileostomy bag.jpg",
@@ -41,26 +41,23 @@ FIGS = {
  "worn": dict(title="Ileostomy 2016-09-09 4158.jpg",
    alt="Photograph of a clear one-piece pouch on a person's lower right abdomen, partly tucked into jeans. The skin around it looks healthy, and there is a healed scar down the middle of the abdomen.",
    cap="A pouch in daily life. It lies flat under clothing when it is emptied before it gets heavy."),
- "emptying": dict(title="Ostomy Emptying Bag.png",
+ "emptying": dict(title="Ostomy Emptying Bag.png", file="cns10_emptying.jpg",
    alt="Drawing in three parts. A man sits on a toilet and squeezes the contents of his pouch into the bowl between his legs. He then wipes the lower opening of the pouch, and pours in water to rinse it.",
    cap="Emptying your own pouch. Wiping the opening is essential, because stool left there smells and stops it sealing. Rinsing is optional. Follow your agency's and the client's routine."),
  # 10.6
- "stoma": dict(title="Ileostomy 2017-02-20 5349.jpg",
-   alt="Close photograph of a round, red, moist, shiny ileostomy stoma on an abdomen. The skin right beside it is slightly pink, and the rest is the client's usual colour.",
-   cap="A healthy ileostomy stoma: red, moist and shiny. Look at the skin too. It is a little pinker next to the stoma than elsewhere. Chart this, and check how well the barrier fits."),
  "side": dict(photo="cns10_side_photo.jpg", source=[
      dict(kind="Photos", title="Ileostomy 2017-02-20 5351", author="Salicyna", prep="via", url="https://commons.wikimedia.org/wiki/File:Ileostomy_2017-02-20_5351.jpg", place="Wikimedia Commons", licence="CC BY-SA 4.0", licence_url="https://creativecommons.org/licenses/by-sa/4.0/"),
      dict(title="Ileostomy 2017-02-20 5353", author="Salicyna", prep="via", url="https://commons.wikimedia.org/wiki/File:Ileostomy_2017-02-20_5353.jpg", place="Wikimedia Commons", licence="CC BY-SA 4.0", licence_url="https://creativecommons.org/licenses/by-sa/4.0/")],
    change="Cropped, numbered and placed side by side.",
    alt="Two photos of the same ileostomy, with no pouch on. 1, seen from the front and a little to the side: a round, red, moist stoma with folds stands out above the skin, which is its usual colour. 2, seen from the side: the stoma sticks out from the abdomen like a short, rounded spout.",
    cap="An ileostomy from the front (1) and from the side (2). The spout lets liquid stool fall into the pouch, and not onto the skin. Chart how far it stands out, and report a stoma that sinks to skin level or grows much longer."),
- "colours": dict(photo="cns10_colours_photo.jpg", source=[
+ "colours": dict(photo="cns10_colours_pair_photo.jpg", source=[
      dict(kind="Photos", title="Ileostomy 2017-02-20 5349", author="Salicyna", prep="via", url="https://commons.wikimedia.org/wiki/File:Ileostomy_2017-02-20_5349.jpg", place="Wikimedia Commons", licence="CC BY-SA 4.0", licence_url="https://creativecommons.org/licenses/by-sa/4.0/"),
      dict(title="Ischemia and necrosis (Figure 3 of Diagnosis, treatment, and prevention of ileostomy complications: An updated review)", author="Shingo Tsujinaka and colleagues", url="https://pmc.ncbi.nlm.nih.gov/articles/PMC9883118/", place="Cureus, volume 15, article e34289", licence="CC BY 4.0", licence_url="https://creativecommons.org/licenses/by/4.0/")],
    change="Cropped, numbered and placed side by side.",
    alt="Two close photographs of ileostomy stomas on the abdomen. 1: a round stoma that is red, moist and shiny all over, with normal skin around it. 2: a new stoma, with stitches at its edge, where most of the tissue is yellow-grey and dark brown; only one part in the middle is still red.",
-   cap="1, a healthy stoma: pink to red, moist and shiny. 2, a stoma losing its blood supply soon after surgery: much of it has turned yellow-grey and dark brown, and only part is still red. A stoma that is pale, dusky, purple, brown, grey or black must be reported now."),
- "puton": dict(title="Ostomy (Putting Bag On).png",
+   cap="1, a healthy stoma: pink to red, moist and shiny. Look at the skin too: here it is a little pinker next to the stoma than elsewhere. Chart this, and check how well the barrier fits. 2, a stoma losing its blood supply soon after surgery: much of it has turned yellow-grey and dark brown, and only part is still red. Report it now."),
+ "puton": dict(title="Ostomy (Putting Bag On).png", file="cns10_puton_trim.jpg", crop=(0.0, 0.21, 1.0, 0.77),
    alt="Drawing in three parts: a card with holes of different sizes is held over the stoma to measure it, a square skin barrier wafer is placed around the stoma, and a pouch is attached to the wafer.",
    cap="Putting on a two-piece system: measure, apply the barrier, attach the pouch. Nurses wear gloves for this. The client caring for their own stoma does not need to."),
  "sizing": dict(photo="cns10_sizing_photo.jpg", source=dict(kind="Photo", title="DSC_1284 (Once size is traced onto back of flange, cut out size to fit stoma)", author="British Columbia Institute of Technology (BCIT)", place="Clinical Procedures for Safer Patient Care", url="https://opentextbc.ca/clinicalskills/chapter/10-6-ostomies/", licence="CC BY 4.0", licence_url="https://creativecommons.org/licenses/by/4.0/"), change="Cropped.",
@@ -88,7 +85,7 @@ FIGS = {
  "phosphate_label": dict(title="Laxatives- Use Caution (11825448006).jpg", author="U.S. Food and Drug Administration (Michael J. Ermarth)",
    alt="Cartoon of a man in glasses reading a green box marked laxative. Behind him is a large Drug Facts label. Its active ingredient line reads sodium phosphate, in each 118 mL.",
    cap="Read the active ingredient before you give an enema. This label reads sodium phosphate, the product with the limits listed in the safety box."),
- "hemorrhoids": dict(title="Hemorrhoids.png",
+ "hemorrhoids": dict(title="Hemorrhoids.png", file="cns10_hemorrhoids_cut.jpg", crop=(0, 0, 1, 0.872),
    alt="Drawing of the anal canal cut open. Swollen blue veins inside the canal are labelled internal hemorrhoid, and one at the opening is labelled external hemorrhoid.",
    cap="Internal and external hemorrhoids. Look for hemorrhoids, bleeding and tears before you insert the tip."),
  "anal_canal": dict(title="Diagram showing the anatomy of the anus CRUK 282.svg",

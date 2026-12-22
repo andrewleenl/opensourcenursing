@@ -44,6 +44,8 @@ def gauge():
     save("cns08/cns08_bed_angle_photo.jpg", im)
 
 FIGS = dict(
+    # Figure 3 of Chen et al. (2014), whole.
+    tube_holes=lambda: save("cns08/cns08_tube_holes_photo.jpg", whole("ch08_tube_holes", w=1029)),
     # The angle gauge on a bed's side rail: the ball sits between 30 and 45 degrees.
     bed_angle=gauge,
     # IDDSI level 5: 1, minced meat whose pieces fit the gap between the prongs; 2, a lump too big for the gap;

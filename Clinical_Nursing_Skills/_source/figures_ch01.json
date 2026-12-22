@@ -38,12 +38,19 @@
  {
   "slug": "bed_manual_electric",
   "commons_title": "Home Care Hospital Bed Manual & Electric.png",
-  "file": "cns01_bed_manual_electric.png",
+  "file": "cns01_bed_manual_electric_cut.jpg",
   "width": 1024,
-  "height": 768,
+  "height": 658,
   "licence": "CC BY-SA 4.0",
   "licence_url": "https://creativecommons.org/licenses/by-sa/4.0",
   "author": "BruceBlaus",
+  "change": "Cropped.",
+  "crop": [
+   0,
+   0,
+   1,
+   0.857
+  ],
   "alt": "Drawing of two hospital beds. The manual bed has hand cranks at the foot end. The electric bed has a hand-held control. Both have wheels.",
   "caption": "Manual and electric beds. Learn how to raise, lower and lock the bed before you need to."
  },
@@ -93,7 +100,7 @@
  {
   "slug": "barcode",
   "commons_title": "Patient Identification.png",
-  "file": "cns01_barcode.png",
+  "file": "cns01_barcode.jpg",
   "width": 1500,
   "height": 1500,
   "licence": "CC BY-SA 4.0",
@@ -156,6 +163,25 @@
   "author": "Bob Nichols, U.S. Department of Agriculture",
   "alt": "Photograph of a nurse in a white lab coat standing at a computer on a wheeled stand beside a hospital bed, typing on its keyboard. The client lies in the bed with the head raised, looking toward the nurse.",
   "caption": "A computer on a wheeled stand at the bedside. Document at the time of the care or as soon as possible after it, and turn the screen away from other people."
+ },
+ {
+  "slug": "explain",
+  "commons_title": null,
+  "file": "cns01_explain_photo.jpg",
+  "width": 840,
+  "height": 570,
+  "licence": "Public domain",
+  "author": "Jason W. Edwards",
+  "source": {
+   "kind": "Photo",
+   "title": "U.S. Army Photo (Figure 17.4)",
+   "author": "Jason W. Edwards",
+   "url": "https://openstax.org/books/fundamentals-nursing/pages/17-2-methods-and-approaches-to-learning-and-teaching",
+   "place": "Fundamentals of Nursing (OpenStax)",
+   "licence": "Public domain",
+   "licence_url": "https://creativecommons.org/publicdomain/mark/1.0/"
+  },
+  "change": "Cropped."
  },
  {
   "slug": "handover_desk",

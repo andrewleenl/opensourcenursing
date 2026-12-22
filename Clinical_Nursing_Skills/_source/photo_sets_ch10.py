@@ -22,8 +22,8 @@ FIGS = dict(
     # Second pass. BCIT DSC_1284: gloved hands cutting the barrier opening along the printed size guide.
     sizing=lambda: save("cns10/cns10_sizing_photo.jpg", photo("ch10_sizing_cut", 1500, 1000, (.12, 0, 1, 1), mid=(.5, .5))),
     # Second pass. 1, healthy ileostomy (Salicyna, Commons); 2, ischemia and necrosis (Tsujinaka et al. 2023, Cureus Fig 3).
-    colours=lambda: sheet("cns10/cns10_colours_photo.jpg", [photo("ch10_stoma_healthy", 740, 560, (.1, .05, .9, .95), mid=(.5, .5)),
-                                                           photo("ch10_stoma_ischemia", 740, 560)], 2),
+    colours=lambda: sheet("cns10/cns10_colours_pair_photo.jpg", [photo("ch10_stoma_healthy", 740, 560, (.1, .05, .9, .95), mid=(.5, .5)),
+                                                           photo("ch10_stoma_ischemia", 740, 560, (.02, .04, 1, 1))], 2),
 )
 
 if __name__ == "__main__":

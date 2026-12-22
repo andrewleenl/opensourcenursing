@@ -1,6 +1,6 @@
 # Reference and link report
 
-Tested 2026-12-22. 1313 ok, 63 undated, 29 refused, 20 redirect, 3 dead.
+Tested 2026-12-22. 1332 ok, 63 undated, 20 redirect, 10 refused, 3 dead.
 
 ## Dead (3)
 
@@ -8,37 +8,18 @@ Tested 2026-12-22. 1313 ok, 63 undated, 29 refused, 20 redirect, 3 dead.
 - Ch 14: https://professionaleducation.blood.ca/en/transfusion/clinical-guide/blood-components (gaierror: [Errno 11001] getaddrinfo failed)
 - Ch 20: https://professionaleducation.blood.ca/en/transfusion/clinical-guide/hemolytic-disease-fetus-and-newborn-and-perinatal-immune (gaierror: [Errno 11001] getaddrinfo failed)
 
-## Site refuses automated visits: open by hand (29)
+## Site refuses automated visits: open by hand (10)
 
 - Ch 4: https://ipac-canada.org/wp-content/uploads/2025/03/Clean-Intermittent-Urethral-Catheterization-Adults-for-Nurses-BPR-May2020.pdf (RemoteDisconnected: Remote end closed connection without response)
-- Ch 4: https://myhealth.alberta.ca/Health/aftercareinformation/pages/conditions.aspx?hwid=uh3303 (ConnectionResetError: [WinError 10054] An existing connection was forcibly closed by the remote host)
-- Ch 4: https://myhealth.alberta.ca/Health/aftercareinformation/pages/conditions.aspx?hwid=uh5234 (ConnectionResetError: [WinError 10054] An existing connection was forcibly closed by the remote host)
-- Ch 4: https://myhealth.alberta.ca/Health/pages/conditions.aspx?Hwid=abq1819 (ConnectionResetError: [WinError 10054] An existing connection was forcibly closed by the remote host)
-- Ch 4: https://myhealth.alberta.ca/Health/pages/conditions.aspx?hwid=earwx (ConnectionResetError: [WinError 10054] An existing connection was forcibly closed by the remote host)
-- Ch 5: https://www23.statcan.gc.ca/imdb-bmdi/instrument/5071_Q2_V5-eng.pdf (TimeoutError: The read operation timed out)
-- Ch 6: https://myhealth.alberta.ca/speech-language-hearing/adult-speech-and-language/aphasia (ConnectionResetError: [WinError 10054] An existing connection was forcibly closed by the remote host)
+- Ch 6: https://aci.health.nsw.gov.au/__data/assets/pdf_file/0004/458185/ACI-MSK-Neurovascular-assessment.pdf (HTTP 403)
 - Ch 7: https://pubmed.ncbi.nlm.nih.gov/9220806/ (HTTP 203)
 - Ch 8: https://www.muhclibraries.ca/Documents/RR_Final-Report_NG-Tube-Placement_AUG2016.pdf (RemoteDisconnected: Remote end closed connection without response)
 - Ch 9: https://ipac-canada.org/wp-content/uploads/2025/03/Clean-Intermittent-Urethral-Catheterization-Adults-for-Nurses-BPR-May2020.pdf (RemoteDisconnected: Remote end closed connection without response)
-- Ch 11: https://myhealth.alberta.ca/alberta/Pages/blood-glucose-hospital.aspx (ConnectionResetError: [WinError 10054] An existing connection was forcibly closed by the remote host)
-- Ch 12: https://myhealth.alberta.ca/Health/Pages/conditions.aspx?hwid=tw9187 (ConnectionResetError: [WinError 10054] An existing connection was forcibly closed by the remote host)
-- Ch 12: https://myhealth.alberta.ca/Health/aftercareinformation/pages/conditions.aspx?hwid=ud2113 (ConnectionResetError: [WinError 10054] An existing connection was forcibly closed by the remote host)
-- Ch 12: https://myhealth.alberta.ca/Health/pages/conditions.aspx?hwid=hw85228spec (ConnectionResetError: [WinError 10054] An existing connection was forcibly closed by the remote host)
-- Ch 12: https://myhealth.alberta.ca/Health/pages/conditions.aspx?hwid=zm6165 (ConnectionResetError: [WinError 10054] An existing connection was forcibly closed by the remote host)
-- Ch 12: https://myhealth.alberta.ca/Health/pages/conditions.aspx?hwid=zp4125 (ConnectionResetError: [WinError 10054] An existing connection was forcibly closed by the remote host)
-- Ch 12: https://myhealth.alberta.ca/health/Pages/conditions.aspx?hwid=za1098 (ConnectionResetError: [WinError 10054] An existing connection was forcibly closed by the remote host)
 - Ch 12: https://pubmed.ncbi.nlm.nih.gov/18712695/ (HTTP 203)
-- Ch 13: https://myhealth.alberta.ca/Health/aftercareinformation/pages/conditions.aspx?hwid=acm0421 (ConnectionResetError: [WinError 10054] An existing connection was forcibly closed by the remote host)
-- Ch 14: https://myhealth.alberta.ca/health/AfterCareInformation/pages/conditions.aspx?HwId=ug6122 (ConnectionResetError: [WinError 10054] An existing connection was forcibly closed by the remote host)
+- Ch 14: https://ambulance.qld.gov.au/__data/assets/pdf_file/0022/219235/cpp_priming-alaris-giving-set.pdf (HTTP 403)
 - Ch 14: https://pubmed.ncbi.nlm.nih.gov/10876452/ (HTTP 203)
-- Ch 15: https://myhealth.alberta.ca/Health/aftercareinformation/pages/conditions.aspx?HwId=ug6099 (ConnectionResetError: [WinError 10054] An existing connection was forcibly closed by the remote host)
-- Ch 16: https://myhealth.alberta.ca/Alberta/Pages/deep-breathing-coughing-after-surgery.aspx (ConnectionResetError: [WinError 10054] An existing connection was forcibly closed by the remote host)
-- Ch 16: https://myhealth.alberta.ca/Health/aftercareinformation/pages/conditions.aspx?hwid=abk9577 (ConnectionResetError: [WinError 10054] An existing connection was forcibly closed by the remote host)
-- Ch 16: https://myhealth.alberta.ca/Health/pages/conditions.aspx?hwid=aa6664 (ConnectionResetError: [WinError 10054] An existing connection was forcibly closed by the remote host)
-- Ch 16: https://myhealth.alberta.ca/Health/pages/conditions.aspx?hwid=hw5693 (ConnectionResetError: [WinError 10054] An existing connection was forcibly closed by the remote host)
-- Ch 17: https://myhealth.alberta.ca/Alberta/Pages/deep-breathing-coughing-after-abdominal-surgery.aspx (ConnectionResetError: [WinError 10054] An existing connection was forcibly closed by the remote host)
-- Ch 20: https://aci.health.nsw.gov.au/networks/urology/resources/bladder-irrigation/continuous (HTTP 403)
-- Ch 20: https://www.dietitians.ca/DietitiansOfCanada/media/Documents/WHO%20Growth%20Charts/2014-A-Health-Professionals-Guide-to-Using-the-Charts.pdf (TimeoutError: [WinError 10060] A connection attempt failed because the connected party did not)
+- Ch 18: https://cec.health.nsw.gov.au/__data/assets/pdf_file/0003/258465/Post-Falls-Management-Guide.pdf (HTTP 403)
+- Ch 20: https://aci.health.nsw.gov.au/networks/urology/resources/bladder-irrigation/overview (HTTP 403)
 
 ## Moved (20)
 

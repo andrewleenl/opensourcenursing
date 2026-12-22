@@ -5,9 +5,10 @@ HCA = "Christianson &amp; Morris (2024)"
 WC = "Norton et al. (2025)"
 
 EYES = skill_open(
- '<p>A client who cannot see or hear well can become isolated, confused and unsafe. Two minutes spent cleaning glasses and checking a hearing aid battery can do more for a client\'s safety than many other tasks. This skill covers cleaning the eyes and outer ears, and caring for glasses, an artificial eye and hearing aids.</p>',
+ '<p>A client who cannot see or hear well can become isolated, confused and unsafe. Two minutes spent cleaning glasses and checking a hearing aid battery can do more for a client\'s safety than many other tasks. This skill covers cleaning the eyes and outer ears, and caring for glasses, an artificial eye and hearing aids.</p>{{fig:glasses}}',
  "Order, authority and limits", '<p>Cleaning the eyes and the <em>outer</em> ear is not a controlled act and needs no order. Putting an instrument, hand or finger beyond the external ear canal <strong>is</strong> a controlled act (CNO, {y:scope}). Softening wax with drops, and irrigating the ear, are separate skills that need an assessment and, where it applies, an order. In Ontario long-term care homes, staff must help residents to use glasses, hearing aids and other personal aids, and must label them within 48 hours of admission (O. Reg. 246/22, s. 41).</p>',
  ["Two or more clean washcloths or soft pads", "Warm water, with no soap for the eyes", "Towel", "Clean gloves, if there is drainage", "Lens cleaner or mild soap, and a soft lens cloth", "Labelled glasses case", "For hearing aids: soft dry cloth, the small brush and wax loop that came with them, spare batteries or charger, labelled case", "For an artificial eye: mild soap or baby shampoo, small bowl, towel, suction cup if the client uses one"]) + '''
+{{fig:eye_prosthesis}}
 <h2 id="{ID}-steps">Steps: eyes, glasses and an artificial eye</h2>
 ''' + steps("Table 4.15 Caring for the eyes (★ critical step)", [
  (False, "Complete the before-care routine (Section 1.1).", "Sets up safe care.", "Section 1.1"),
@@ -21,8 +22,6 @@ EYES = skill_open(
  (False, "Wash it with mild soap or baby shampoo, and rinse it well. <strong>Never use alcohol.</strong> Slide the top under the upper lid, and then pull the lower lid down and over the edge.", "Alcohol damages the surface. Soap left on it irritates the socket.", "Memorial Sloan Kettering Cancer Center (2025)"),
  (False, "Complete the after-care routine (Section 1.1), with glasses and call bell within reach.", "Prevents falls.", "Standard nursing practice"),
 ]) + '''
-{{fig:glasses}}
-{{fig:eye_prosthesis}}
 <h2 id="{ID}-ears">Steps: ears and hearing aids</h2>
 ''' + steps("Table 4.16 Caring for the ears and hearing aids (★ critical step)", [
  (False, "Ask which ear the client hears best with, and whether they wear hearing aids. Speak facing them, in good light. If hearing aids are missing, look for them now.", "Lip-reading and face-to-face speech help. A lost hearing aid can take weeks to replace.", "Standard nursing practice"),
@@ -52,7 +51,7 @@ EYES = skill_open(
 ''' + doc("2026-05-20 0840. Dry yellow crusts on lashes of both eyes softened and wiped away; eyes clear, no redness. Glasses cleaned and on. L hearing aid not working; battery replaced, whistles when cupped. Both aids in. Client now answers questions clearly in a quiet room. No sores behind ears. ——— L. Haddad, PN student")
 
 BED = skill_open(
- '<p>A clean, dry, smooth bed protects the skin, prevents infection and helps a client to rest. You make an <strong>unoccupied</strong> bed when the client can get up, which is better for them and easier for you. You make an <strong>occupied</strong> bed only when the client cannot get up.</p>',
+ '<p>A clean, dry, smooth bed protects the skin, prevents infection and helps a client to rest. You make an <strong>unoccupied</strong> bed when the client can get up, which is better for them and easier for you. You make an <strong>occupied</strong> bed only when the client cannot get up.</p>{{fig:made_bed}}',
  "Order, authority and safety", '<p>Bedmaking is not a controlled act and needs no order. Check the care plan for limits on turning, such as a spine, hip or skull injury, traction, or a recent operation. Those limits may need an order to change. Use two people and a slider sheet for an occupied bed whenever the client cannot help. Chapter 3 teaches turning, slider sheets and body mechanics.</p>',
  ["Clean linen, stacked in the order of use: bottom sheet, slider sheet, absorbent pad if needed, top sheet, blanket, pillowcases", "Linen hamper or bag, brought to the bedside", "Clean gloves, and a gown if the linen is wet or soiled", "Agency disinfectant, if the mattress needs cleaning", "Chair or clean surface for the linen", "Bath blanket, for an occupied bed"]) + '''
 <h2 id="{ID}-linen">Handling linen</h2>
@@ -80,7 +79,6 @@ BED = skill_open(
  (True, "Lower the bed to its lowest height, check the brakes, and put the call bell in reach. Complete the after-care routine (Section 1.1).", "A low, locked bed with the bell in reach is a basic fall precaution for every client.", "Accreditation Canada (2020)"),
 ]) + '''
 {{fig:mitred_corner}}
-{{fig:made_bed}}
 <h2 id="{ID}-occupied">Steps: occupied bed</h2>
 ''' + steps("Table 4.18 Making an occupied bed (★ critical step)", [
  (False, "Complete the before-care routine (Section 1.1).", "Sets up safe care.", "Section 1.1"),
@@ -146,7 +144,7 @@ SKIN = skill_open(
  (True, "Set a turning plan for the person. For most clients at risk, on a good pressure-redistribution mattress (<a href=\"#fig-air_mattress\">{{ref:air_mattress}}</a>), turn every <strong>2 to 3 hours</strong>. Do not routinely stretch it to 4 hours or more.", "Trials found no clear difference between 2 and 3 hours. Longer gaps may mean more injuries.", NPI),
  (True, "<strong>In an Ontario long-term care home, the law sets 2 hours as the longest gap</strong> for a resident who depends on staff to turn.", "A resident who cannot turn depends on staff.", "O. Reg. 246/22, s. 55"),
  (False, "Use a tilt of about <strong>30°</strong> to the side, supported by a wedge or pillow. Slide your hand under the client to check that the sacrum is clear.", "Keeps weight off the sacrum and the hip bone.", NPI),
- (False, "Keep the head of the bed at <strong>30° or lower</strong>, unless the client needs it higher, for example to breathe, eat or prevent aspiration. Raise the knees first.", "Sitting up in bed makes the client slide, which shears the tissue (<a href=\"#fig-shear\">{{ref:shear}}</a>).", NPI + "; " + WC),
+ (False, "Keep the head of the bed at <strong>30° or lower</strong>, unless the client needs it higher, for example to breathe, eat or prevent aspiration. Raise the knees first.", "Sitting up in bed makes the client slide, which shears the tissue (<a href=\"#fig-shear\">{{ref:shear}}</a> and <a href=\"#fig-shear_close\">{{ref:shear_close}}</a>).", NPI + "; " + WC),
  (True, "<strong>Float the heels:</strong> put a pillow lengthwise under the calf, with the knee slightly bent and the heel touching nothing (see <a href=\"#fig-float_heels\">{{ref:float_heels}}</a> for a heel boot).", "The heel has little padding. Pressure on the Achilles tendon also causes injury.", NPI),
  (False, "Lift, do not drag. Use a slider sheet and enough people.", "Dragging causes friction and shear.", NPI),
  (True, "<strong>Do not massage or rub over bony areas. Do not use donut cushions, or gloves or bags filled with fluid.</strong>", "Rubbing may damage tissue that is already injured. Rings and bags put new pressure on the skin.", "NICE (2014); " + WC + "; " + NPI),
@@ -159,6 +157,7 @@ SKIN = skill_open(
 {{fig:air_mattress}}
 {{fig:chair_cushion}}
 {{fig:shear}}
+{{fig:shear_close}}
 <h2 id="{ID}-schedule">A sample turning schedule</h2>
 ''' + table("Table 4.23 Sample plan for a client who cannot turn alone, in hospital, on a pressure-redistribution mattress, with a 3-hourly plan", ["Time", "Position", "Check and do"], [
  ["0600", "Left side, 30° tilt", "Look at the right hip, sacrum and heels"],
@@ -171,6 +170,8 @@ SKIN = skill_open(
  "An example only. In an Ontario long-term care home the interval is 2 hours or less. If the skin is still discoloured when you return, the interval is too long for that client: shorten it. Note the time you <em>actually</em> turned the client.") + '''
 ''' + box("canada", "Two hours, three hours or four?", '''<p>Guidelines differ. The Registered Nurses' Association of Ontario [RNAO] (2024) suggests every 2 to 4 hours for people at risk, and rates the evidence as low. Wounds Canada's 2025 recommendations say the same (Norton et al., 2025). The 2026 international guideline suggests every 2 or 3 hours with a suitable mattress, and suggests <em>not</em> routinely stretching to 4, 5 or 6 hours. It rates the certainty of the evidence as very low (NPIAP et al., 2026). Start at 2 to 3 hours, and let the skin tell you whether that is right.</p><p><strong>In Ontario long-term care homes the law decides.</strong> A resident who depends on staff for repositioning must be repositioned every 2 hours, or more often if needed. A sleeping resident is repositioned only if it is clinically indicated (O. Reg. 246/22, s. 55). In other settings, follow your agency's policy.</p>''') + '''
 <h2 id="{ID}-stages">Stages of pressure injury</h2>
+<p>The stage says how deep the damage goes (<a href="#fig-stages">{{ref:stages}}</a>). Table 4.24 describes what you see at each stage.</p>
+{{fig:stages}}
 ''' + table("Table 4.24 Staging a pressure injury", ["Stage", "What you see"], [
  ["<strong>Stage 1</strong>", "Skin is whole, with colour that does not fade when pressed. In dark skin, look for a different colour, warmth, firmness or pain. Purple or maroon is <em>not</em> stage 1."],
  ["<strong>Stage 2</strong>", "Part of the skin is lost. A shallow, moist, pink or red open area, or a blister with clear fluid."],

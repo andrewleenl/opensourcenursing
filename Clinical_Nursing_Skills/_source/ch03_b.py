@@ -52,7 +52,7 @@ MECH = skill_open(
 ''' + doc("2026-03-12 0810. Attempted one-person transfer bed to chair per care plan. Knees buckled on standing; guided back to sitting on bed with transfer belt. No injury, no pain. Not safe for manual transfer today. Moved to chair with total lift x 2 staff, tolerated well. RN P. Chen informed. Transfer status on care plan and whiteboard changed to total lift pending reassessment. ——— A. Student, PN student")
 
 POSITION = skill_open(
- '<p>Positioning means placing the client\'s body in a helpful, comfortable and well-supported way. Position affects breathing, swallowing, circulation, pain and pressure on the skin. A client who cannot move alone depends on you to change it.</p>',
+ '<p>Positioning means placing the client\'s body in a helpful, comfortable and well-supported way. Position affects breathing, swallowing, circulation, pain and pressure on the skin. A client who cannot move alone depends on you to change it.</p>{{fig:fowler}}',
  "Who does this", '<p>Positioning is not a controlled act and needs no order in most cases. ' + SCOPE_TAIL + ' Check the record first for limits that do need an order or a surgeon\'s instruction, such as "head of bed at 30 degrees", "flat for 4 hours", "no hip bending past 90 degrees" or spinal precautions. Prone positioning for a very ill client on a ventilator is done by a trained team (National Pressure Injury Advisory Panel [NPIAP] et al., 2026).</p>',
  ["Slider sheets (Section 3.3)", "Three to five pillows, and foam wedges if you have them", "Devices named in the care plan, such as heel protectors or a pressure-relief mattress", "Clean linen, if needed", "A second person, for a client who cannot help"]) + '''
 <h2 id="{ID}-names">The common positions</h2>
@@ -64,12 +64,12 @@ POSITION = skill_open(
  ["Sims'", "Between side-lying and prone, upper leg bent well forward", "Enemas, some examinations", "The lower arm must not be trapped"],
  ["Prone", "On the stomach, head turned to one side (<a href=\"#fig-prone\">{{ref:prone}}</a>)", "Selected clients only", "Breathing, neck, face, knees and toes. Do not use without a plan"],
 ], "Sources: Doyle &amp; McCutcheon (2015) and Ernstmeyer &amp; Christman (2021). Textbooks give different angles for Fowler's position (for example, 45°, or 45 to 90°). Chart the number of degrees, not only the name.") + '''
-{{fig:fowler}}
 {{fig:supine}}
 {{fig:prone}}
 <h2 id="{ID}-tilt">Side-lying: 30 degrees, not 90</h2>
-<p>In the traditional side-lying position, the client lies squarely on one hip. All of the weight then presses on the trochanter, the bony point of the hip. The 2026 international guideline suggests a <strong>30-degree tilt</strong> instead, and advises against lying at 90 degrees (NPIAP et al., 2026). It also says that this is a conditional suggestion based on very low certainty evidence, and that some people, such as those with a larger body, may need about 40 degrees. A 2026 Cochrane review found the evidence too uncertain to say which angle prevents more injuries (Latimer et al., 2026). The tilt is the sensible default, but the client's own skin has the last word: check it each time you turn.</p>
+<p>In the traditional side-lying position, the client lies squarely on one hip. All of the weight then presses on the trochanter, the bony point of the hip. The 2026 international guideline suggests a <strong>30-degree tilt</strong> instead (<a href="#fig-tilt">{{ref:tilt}}</a>), and advises against lying at 90 degrees (NPIAP et al., 2026). It also says that this is a conditional suggestion based on very low certainty evidence, and that some people, such as those with a larger body, may need about 40 degrees. A 2026 Cochrane review found the evidence too uncertain to say which angle prevents more injuries (Latimer et al., 2026). The tilt is the sensible default, but the client's own skin has the last word: check it each time you turn.</p>
 {{tab:tilt30}}
+{{fig:tilt}}
 {{fig:sidelying}}
 <h2 id="{ID}-steps">Steps</h2>
 ''' + steps("Table 3.7 Turning a client to a supported 30-degree side-lying position (★ critical step)", [
@@ -111,7 +111,7 @@ POSITION = skill_open(
 ''' + doc("2026-03-17 1400. Turned from back to L side, 30-degree tilt, with slider sheets x 2 staff. Wedge behind back, pillow between legs, heels floated. Sacrum: 2 x 2 cm red area, does not blanch, skin intact, client reports tenderness 2/10. Previously clear at 1130. RN P. Chen notified; plan is to keep off back. Head of bed 20 degrees. Next turn due 1600. Call bell in reach. ——— A. Student, PN student")
 
 SLIDER = skill_open(
- '<p>Clients slide down in bed, especially when the head is raised. A pair of slider sheets lets two people move the client back up by sliding instead of lifting. The client does as much as they can.</p>',
+ '<p>Clients slide down in bed, especially when the head is raised. A pair of slider sheets lets two people move the client back up by sliding instead of lifting. The client does as much as they can.</p>{{fig:moveup}}',
  "Who does this", '<p>This is not a controlled act and needs no order. ' + SCOPE_TAIL + ' Two people do it, after training on the type of slider sheet used in your agency. Slider sheets that stay on the bed lose their effect for clients who weigh more than about 90 kg (200 lb) (Health PEI, 2026a). Above the same weight, a Manitoba procedure says that more than two people may be needed (Provincial Workplace Safety and Health Working Group [PWSHWG], 2026c). For a larger client who cannot help, use a ceiling or floor lift with a repositioning sling.</p>',
  ["Two slider sheets, or one tubular sheet, clean and not torn", "A pillow to protect the head from the headboard", "A second person, one on each side of the bed", "For a client who cannot help or is over the limit: a lift and a repositioning sling"]) + '''
 <h2 id="{ID}-steps">Steps</h2>
@@ -123,7 +123,7 @@ SLIDER = skill_open(
  (False, "Take the pillow from under the head, and stand it against the headboard.", "Protects the head if the client slides too far.", "WRHA (2019)"),
  (False, "Place both sheets under the client from the head to below the hips. Roll the client and tuck the sheets in, or unfold them from the head down. The slippery sides must face each other.", "The two slippery layers move over each other, so that the skin does not rub on the bed.", "WRHA (2019)"),
  (False, "Ask the client to cross their arms on the chest, bend the knees if they can, and tuck the chin down on the count (<a href=\"#fig-chin_tuck\">{{ref:chin_tuck}}</a>).", "Arms are protected, and the head does not drag.", "Health PEI (2026a)"),
- (False, "Stand facing each other across the bed, feet apart and knees bent. Hold the <strong>top</strong> sheet near the client's shoulder and hip (<a href=\"#fig-moveup\">{{ref:moveup}}</a>). Keep your wrists straight and your elbows in.", "A grip close to the body is stronger. Health PEI teaches palms up, and Manitoba teaches thumbs up. Both keep the wrists straight.", "Health PEI (2026a); PWSHWG (2026c)"),
+ (False, "Stand facing each other across the bed, feet apart and knees bent. Hold the <strong>top</strong> sheet near the client's shoulder and hip (<a href=\"#fig-moveup\">{{ref:moveup}}</a> and <a href=\"#fig-slide\">{{ref:slide}}</a>). Keep your wrists straight and your elbows in.", "A grip close to the body is stronger. Health PEI teaches palms up, and Manitoba teaches thumbs up. Both keep the wrists straight.", "Health PEI (2026a); PWSHWG (2026c)"),
  (True, "The leader counts, \"One, two, three, slide.\" Both shift their weight sideways toward the head of the bed. Slide.", "The force comes from your legs and body weight.", "Health PEI (2026a); PWSHWG (2016); NHS Fife (n.d.)"),
  (True, "Do not lift, and do not pull on the client's arms or under the arms.", "Pulling under the arms has a high risk of injury for the client and for you.", "Health PEI (2026a); PWSHWG (2016); NHS Fife (n.d.)"),
  (False, "Use two or three short slides instead of one long one.", "Short moves keep your feet planted and your back in line.", "WRHA (2019)"),
@@ -132,10 +132,10 @@ SLIDER = skill_open(
  (False, "Complete the after-care routine (Section 1.1).", "Leaves the client safe.", "Standard nursing practice"),
 ]) + '''
 {{fig:chin_tuck}}
-{{fig:moveup}}
 ''' + box("safety", "A soaker pad is not a slider sheet", '''<p>In many units, staff still pull clients up with a soaker pad or a cotton drawsheet. These are made to absorb fluid and to protect the bed. They grip the mattress instead of sliding over it, and they can tear. They are not intended for repositioning (Health PEI, 2026a). If there are no slider sheets on your unit, say so: missing equipment is a hazard to report.</p>''') + '''
 <h2 id="{ID}-stretcher">From bed to stretcher</h2>
 <p>A client who goes for a test or an operation often moves lying down, from the bed to a stretcher and back. The method is the same: slide, do not lift. The danger is the gap. If either surface rolls, the client can fall between the two. Manitoba has one procedure for slider sheets and one for a roller board (Provincial Workplace Safety and Health Working Group, 2026j, 2026k). Their main points:</p>
+{{fig:slide}}
 <ol>
 <li><strong>Check first.</strong> Do the CARE check (Table 3.2). If the client may have a spinal injury, or has an unstable fracture of a long bone or the pelvis, stop and ask the team how to move them. A roller board may be the wrong choice.</li>
 <li><strong>Get enough people.</strong> Manitoba asks for two or more, with extra help for a client who weighs more than 90 kg (200 lb), is very tall, has a cast or many lines, or has had recent surgery. A New Brunswick guide asks for three or more (WorkSafeNB, n.d.), and a British Columbia text for three to four (Doyle &amp; McCutcheon, 2015). Follow your policy. If you have none, plan for three.</li>
@@ -143,7 +143,7 @@ SLIDER = skill_open(
 <li><strong>Place the aid</strong> under the client: two slider sheets, with a third on the stretcher, or a roller board with a sheet over it. Use a hard board to bridge a gap.</li>
 <li><strong>Close the gap, and put the brakes on</strong> on the bed and on the stretcher. Push each one to check that it does not roll.</li>
 <li><strong>Move the lines first.</strong> Pumps, tubes and drains go to the stretcher side before the client does.</li>
-<li><strong>Slide on the count.</strong> The client crosses their arms on the chest. One person pushes at the shoulder and hip. The other pulls the top slider or the sheet. Both shift their weight, and do not lift.</li>
+<li><strong>Slide on the count.</strong> The client crosses their arms on the chest. One person pushes at the shoulder and hip. The other pulls the top slider or the sheet (<a href="#fig-slide">{{ref:slide}}</a>). Both shift their weight, and do not lift.</li>
 <li><strong>Take out the sliders or the board</strong> before anyone leaves the bedside. Raise the stretcher rails, and check the lines and the client.</li>
 </ol>
 ''' + box("teach", "What to tell the client", '''<p>"We are going to slide you up the bed. Cross your arms and tuck in your chin when I say three. We will do the work with the sheet. Please don't grab the rails or us." Tell the client that the sheet is slippery and that they should not sit up until it is out.</p>''') + box("life", "Adapting to the client", '''<ul>
@@ -158,11 +158,9 @@ SLIDER = skill_open(
 ''' + doc("2026-03-22 1130. Slid down in bed. Repositioned up with 2 slider sheets x 2 staff; client bent knees and assisted. Tolerated lying flat < 1 min, no shortness of breath. Sheets removed. Skin on sacrum and heels intact. Head of bed 30 degrees, knees raised. ——— A. Student, PN student")
 
 LOGROLL = skill_open(
- '<p>A logroll turns the client\'s body as one unit, like a log, so that the spine does not bend or twist. It is used to check the back, change linen, give hygiene care or place a sling when the spine may be injured or has just been operated on.</p>',
+ '<p>A logroll turns the client\'s body as one unit, like a log, so that the spine does not bend or twist. It is used to check the back, change linen, give hygiene care or place a sling when the spine may be injured or has just been operated on.</p>{{fig:logroll}}',
  "Who does this", '<p>Logrolling is not a controlled act, but the precautions come from an order. Check which part of the spine is protected, whether a collar must be worn, and whether turning is allowed at all. Very unstable fractures may need a different method, and the team should discuss the risk first (Royal Children\'s Hospital Melbourne, 2024). An experienced nurse or other trained clinician leads from the head. Students take the other positions until they are trained to lead.</p>',
  ["At least three trained people. Add more for a larger client, a leg cast, drains, a central line or a client who cannot stay still", "Collar or brace, if ordered", "Pillow or rolled towel to go between the legs", "Clean linen, a sling or a spine board, ready to use", "Gloves, if you may touch body fluids (Chapter 2)"]) + '''
-{{fig:logroll}}
-{{fig:collar}}
 <h2 id="{ID}-steps">Steps</h2>
 ''' + steps("Table 3.9 Logrolling with spinal precautions (★ critical step)", [
  (False, "Complete the before-care routine (Section 1.1).", "Sets up safe care.", "Section 1.1"),
@@ -178,7 +176,8 @@ LOGROLL = skill_open(
  (False, "Roll back on Person 1's count. Let go from the legs up, with the head last.", "The neck is protected until everything else is still.", "Royal Children's Hospital Melbourne (2024)"),
  (True, "Check movement, sensation, strength and pain again. Report any change at once.", "New weakness or numbness may mean that the spinal cord is under pressure.", "NHS Greater Glasgow and Clyde (2019)"),
  (False, "Complete the after-care routine (Section 1.1).", "Leaves the client safe.", "Standard nursing practice"),
-]) + '''<p class="small">Source note: No Ontario or Canadian source was found in December 2026 for checking movement and sensation just before and after the roll (steps 3 and 12). A Scottish children's hospital procedure is cited instead.</p>
+]) + '''{{fig:collar}}
+<p class="small">Source note: No Ontario or Canadian source was found in December 2026 for checking movement and sensation just before and after the roll (steps 3 and 12). A Scottish children's hospital procedure is cited instead.</p>
 ''' + box("deeper", "Does a logroll really keep the spine still?", '''<p>Not completely. In a laboratory study, a logroll let an unstable neck move more than a lift-and-slide did (Horodyski et al., 2011). In another, transfers between beds that avoided the logroll reduced some movement of the spine (Hu et al., 2013). These studies used cadavers, not living clients, and they measured movement, not harm. The logroll is still used because the back has to be seen and cleaned. The lesson for practice: roll only when there is a reason, do several tasks in one roll, and ask the team each day whether the precautions are still needed.</p>
 <p>Agencies also differ on numbers. A Manitoba procedure calls for at least three people (PWSHWG, 2026e), and an Australian children's hospital uses four or five (Royal Children's Hospital Melbourne, 2024). Follow your agency's policy, and treat three as the minimum.</p>''') + box("life", "Adapting to the client", '''<ul>
 <li><strong>Young children:</strong> the head is large for the body, and on a flat bed it tips the neck forward. Children under 8 years need a special pad under the chest (Royal Children's Hospital Melbourne, 2024).</li>

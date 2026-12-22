@@ -31,7 +31,6 @@ Open sources have no picture that shows these points correctly. The figure numbe
 | Done | Figure | Folder | Name in the source | What the figure teaches |
 |---|---|---|---|---|
 | [ ] | Table 2.5 | `cns02` | `missed` | The areas most often missed. |
-| [ ] | Table 3.6 | `cns03` | `tilt30` | A 30-degree tilt keeps pressure off both the sacrum and the hip bone. |
 | [ ] | none now | `cns03` | `slider` | A pair of slider sheets. |
 | [ ] | none now | `cns03` | `drawsheet` | Placing a pair of slider sheets by turning the client from side to side. |
 | [ ] | Table 3.13 | `cns03` | `chair` | Placing the wheelchair. |
@@ -58,13 +57,10 @@ Open sources have no picture that shows these points correctly. The figure numbe
 | [ ] | Table 14.26 | `cns14` | `air` | What to do if you think that air has entered a line. |
 | [ ] | Table 15.14 | `cns15` | `irrigate` | Irrigating a wound. |
 | [ ] | Table 16.4 | `cns16` | `cough` | A splinted cough, and the huff. |
-| [ ] | none now | `cns16` | `sputum` | Look at the sample before you send it. |
 | [ ] | Table 17.12 | `cns17` | `bleeding` | Blood follows gravity. |
 | [ ] | none now | `cns17` | `measure` | Measure both legs. |
 | [ ] | Table 17.16 | `cns17` | `fit` | Two fingers should slide in between the sleeve and the leg (Moore et al., 2013). |
 | [ ] | none now | `cns18` | `strap` | Where the strap goes. |
-| [ ] | Table 19.12 | `cns19` | `pads` | Pad 2 belongs on the side of the chest, under the armpit. |
-| [ ] | none now | `cns19` | `aedhands` | Press the whole pad flat, edges too. |
 | [ ] | Table 19.18 | `cns19` | `position` | Choose a position, then keep it. |
 | [ ] | Table 20.5 | `cns20` | `prepost` | Screening for serious heart disease with a pulse oximeter (Narvey et al., 2017). |
 | [ ] | Table 20.24 | `cns20` | `cheek` | Aim along the inside of the cheek, and let the child swallow between squirts. |
@@ -78,7 +74,7 @@ The row says what is there now.
 | [ ] | 1.7 | `cns01` | `call_pad` | The pad under a hand, and the pad beside a cheek. Now a chart. |
 | [ ] | 2.2 | `cns02` | `pump` | A cupped, dry palm with the rub in it, under a dispenser beside a bed. No rings or bracelets. It can also be the first panel of 2.5. |
 | [ ] | 2.3 | `cns02` | `rubsteps` | Photos of the movements: palm to palm, back of the hand, between the fingers, thumb, fingertips in the palm, and dry hands. Now an open illustration. |
-| [ ] | Table 3.6 | `cns03` | `tilt30` | From the foot of the bed: a manikin tilted about 30 degrees onto a wedge or pillow behind the back, hips off the mattress. No open photo exists. |
+| [ ] | Figure 3.8 (a drawing) | `cns03` | `tilt` | From the foot of the bed: a manikin tilted about 30 degrees onto a wedge or pillow behind the back, hips off the mattress. No open photo exists. |
 | [ ] | none now | `cns03` | `slider` | From the side: a pair of slider sheets under a manikin, the edge of each sheet in view, in two colours. No open photo exists. |
 | [ ] | none now | `cns03` | `drawsheet` | Three photos from the foot of the bed: roll, tuck, roll back. Use slider sheets in two colours. |
 | [ ] | 3.12 | `cns03` | `logroll` | From a step stool: three people and a manikin. The hands must show on the far shoulder, hip, waist and knee. |

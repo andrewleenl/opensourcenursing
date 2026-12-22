@@ -7,7 +7,7 @@ FAT = "MacLullich (2026)"
 HSF = "Heart and Stroke Foundation of Canada [HSF] (2022)"
 
 PVA = skill_open(
- '<p>A peripheral vascular assessment checks whether blood is getting <em>to</em> the limbs (arteries) and back <em>from</em> them (veins). It uses three quick tests: pulses, capillary refill and edema. It can find a blocked artery or a clot in a deep vein, and it shows whether fluid is building up in the body.</p>',
+ '<p>A peripheral vascular assessment checks whether blood is getting <em>to</em> the limbs (arteries) and back <em>from</em> them (veins). It uses three quick tests: pulses, capillary refill and edema. It can find a blocked artery or a clot in a deep vein, and it shows whether fluid is building up in the body.</p>{{fig:dvt}}',
  "Order and authority", SCOPE + "Measuring the ankle-brachial index, and choosing compression stockings, need extra training and an order. Never put compression on a leg before someone has checked that its blood supply is good.</p>",
  ["Watch or clock that shows seconds", "Tape measure in millimetres, and a skin marker", "Doppler device and gel", "Good light", "The client's last results"]) + '''
 <h2 id="{ID}-steps">Steps</h2>
@@ -27,6 +27,7 @@ PVA = skill_open(
  (False, "Compare with the last results, report what is new, and complete the after-care routine (Section 1.1).", "The trend and the difference between sides matter most.", STD),
 ]) + '''
 {{fig:pulse_sites}}
+{{fig:ischemia}}
 ''' + table("Table 6.22 Grading a pulse", ["Grade", "What you feel"], [
  ["0", "No pulse. Use a Doppler, and report it if it is new."], ["1 (1+)", "Weak, thready, easy to lose"], ["2 (2+)", "Normal"], ["3 (3+)", "Bounding, very strong"]],
  "Based on Ernstmeyer and Christman (2023). Some agencies use 0 to 4. Write the scale as well: \"2/3\" or \"2+ on a 0 to 3 scale\".") + '''
@@ -39,15 +40,13 @@ PVA = skill_open(
 <h2 id="{ID}-edema">Edema: describe it, then grade it</h2>
 {{fig:pitting}}
 <p>Scales that run from 1+ to 4+ are in every textbook, but the cut-offs are not the same. Some use depth, some use the time the pit lasts, and some use both. When nurses checked the same legs, they did not agree well on the pit, but agreed closely on the ankle measured with a tape (Brodovicz et al., 2009). "Pit 4 mm deep over both shins, gone in 15 seconds, up to the knees" tells the next nurse much more than "2+ edema".</p>
-<p><strong>Both legs</strong> swollen suggests heart, kidney or liver disease, poor veins, long sitting, or a medication such as amlodipine. <strong>One leg</strong> swollen suggests a clot, an infection, an injury or blocked lymph flow.</p>
-''' + box("safety", "A possible clot in the leg", '''{{fig:dvt}}
-<ul>
+<p><strong>Both legs</strong> swollen suggests heart, kidney or liver disease, poor veins, long sitting, or a medication such as amlodipine. <strong>One leg</strong> swollen (<a href="#fig-dvt">{{ref:dvt}}</a>) suggests a clot, an infection, an injury or blocked lymph flow.</p>
+''' + box("safety", "A possible clot in the leg", '''<ul>
 <li>No single sign can confirm or rule out a DVT (Goodacre et al., 2005). A physician or nurse practitioner combines the signs with the risk factors in a score, and orders a test.</li>
 <li><strong>Homans' sign</strong> (calf pain when the foot is bent up) is still charted in some places. It should not be used to confirm or to rule out a DVT (Pennisi &amp; Costa, 2026). Measure both calves instead. A difference of 3 cm or more, 10 cm below the bump under the knee, is part of the score (Guidelines and Protocols Advisory Committee [GPAC], 2024).</li>
 <li><strong>Never massage a calf that may have a clot.</strong> The evidence is mostly case reports. In one, a pregnant woman collapsed with a massive clot in the lungs during a leg massage (Sutham et al., 2020). The harm is so serious that the rule stands.</li>
 <li><strong>Call for emergency help</strong> for sudden shortness of breath, chest pain, coughing blood or collapse. The clot may have reached the lungs.</li>
 </ul>''') + '''
-{{fig:ischemia}}
 ''' + box("life", "Circulation at different ages", '''<ul>
 <li><strong>Infants and children:</strong> press on the breastbone or forehead if the hands are cold. In a child, 3 seconds or more is a warning sign of shock or fluid loss (Section 20.5). Feel the brachial pulse in a baby.</li>
 <li><strong>Pregnancy and the weeks after birth:</strong> some ankle swelling is common. Sudden swelling of the face and hands with a headache can be pre-eclampsia. The risk of a clot is higher, so one swollen leg is urgent.</li>
@@ -160,9 +159,10 @@ DEL = skill_open(
 <p>Ask the family what the person likes, fears and used to do, and write it where the whole team can see it. In a second language, people often go back to the first one that they learned (Alzheimer Society of Canada, 2016), so ask about an interpreter. A sudden change is not "just the dementia". Screen for delirium.</p>
 <h2 id="{ID}-aphasia">Talking with a client who has aphasia</h2>
 <p><strong>Aphasia</strong> is trouble with language after damage to the brain, most often from a stroke. The person may not find words, or may not follow yours. It does not take away intelligence (MyHealth.Alberta.ca, 2026). Aphasia that starts suddenly is a sign of stroke: call at once.</p>
+{{fig:commboard}}
 <ul>
 <li><strong>Say that you know:</strong> "I know that you know what you want to say. Take your time."</li>
-<li><strong>If words will not come:</strong> wait. Do not finish the sentence unless the person asks. Ask yes-or-no questions, or ask them to point, show or write. Then say back what you understood: "Your left arm hurts. Yes?"</li>
+<li><strong>If words will not come:</strong> wait. Do not finish the sentence unless the person asks. Ask yes-or-no questions, or ask them to point (<a href="#fig-commboard">{{ref:commboard}}</a>), show or write. Then say back what you understood: "Your left arm hurts. Yes?"</li>
 <li><strong>If your words do not get through:</strong> say one short thing, and pause. Write the key word in large letters, draw it, or point to the object. Do not raise your voice.</li>
 <li><strong>Test the yes and the no.</strong> Some people say "yes" and mean "no". Ask something that you both know, such as "Are we in a hospital?", and turn a question around to check it.</li>
 <li><strong>Tiredness makes it worse,</strong> so plan the important talks for the morning. Ask for a speech-language pathologist.</li>
@@ -177,10 +177,9 @@ DEL = skill_open(
 ''' + doc("2026-08-13 1330. Daughter says client has been \"not herself\" since yesterday evening: loses track when talking, better at some times than others. Usually plays cards and manages own money. Hearing aids and glasses on. 4AT = 8 (alertness 0, AMT4 2, attention 2, sudden change 4). Vital signs, SpO₂ and glucose on flow sheet. Pain 0/10. Last stool 4 days ago. Dr. Eze informed at 1340; new orders received. Falls precautions started. Delirium explained to daughter, who will stay this evening. ——— A. Menon, RPN")
 
 SWAL = skill_open(
- '<p>A stroke can weaken the muscles and reflexes of swallowing (<a href="#fig-throat">{{ref:throat}}</a> shows the throat). Trouble swallowing is called <strong>dysphagia</strong>. Food, fluid or saliva can then go into the lungs (<strong>aspiration</strong>; see <a href="#fig-swallow_steps">{{ref:swallow_steps}}</a> for a normal swallow), sometimes with no cough at all. A swallowing screen is a short, pass-or-fail check, done before the client has <em>anything</em> by mouth. It does not say what is wrong with the swallow. It sorts clients into "can start, with care" and "needs an expert first".</p>',
+ '<p>A stroke can weaken the muscles and reflexes of swallowing (<a href="#fig-throat">{{ref:throat}}</a> shows the throat). Trouble swallowing is called <strong>dysphagia</strong>. Food, fluid or saliva can then go into the lungs (<strong>aspiration</strong>; see <a href="#fig-swallow_steps">{{ref:swallow_steps}}</a> for a normal swallow), sometimes with no cough at all. A swallowing screen is a short, pass-or-fail check, done before the client has <em>anything</em> by mouth. It does not say what is wrong with the swallow. It sorts clients into "can start, with care" and "needs an expert first".</p>{{fig:throat}}',
  "Agency policy decides who may screen", "<p>Screening is not a controlled act, but Canadian stroke guidelines say that it must be done by someone <strong>trained to use a validated tool</strong> (HSF, 2022). RNs and RPNs may do it if their agency allows it, and if they have finished the training for that tool. If you are not trained, your job is just as important: keep the client nothing by mouth, and find someone who is. Screening tools such as the Toronto Bedside Swallowing Screening Test (TOR-BSST) are licensed. This page does not reproduce any of them.</p>",
  ["The agency's validated screening tool", "Water and a cup or spoon, as the tool says", "Suction, set up and tested", "Penlight and gloves", "Mouth care supplies (Section 4.3)", "Pulse oximeter (Section 5.9)", "\"Nothing by mouth\" sign"]) + '''
-{{fig:throat}}
 {{fig:swallow_steps}}
 <h2 id="{ID}-rule">The rule: nothing by mouth until the screen is passed</h2>
 {{tab:swallow}}

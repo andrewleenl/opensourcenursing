@@ -7,7 +7,7 @@ TRO = "Trottier et al. (2022)"
 COM = "Trottier et al. (2019)"
 
 PEDVITALS = skill_open('''<p>Children who are getting worse usually show it first in breathing, heart rate and behaviour. Their blood pressure stays normal for a long time, and then falls fast. So the skill is not only to collect numbers. It is to collect them from a calm child, compare them with the right age, and notice a change early.</p>
-<p>The basic methods are in Chapter 5. This section covers what is different in a child.</p>''',
+<p>The basic methods are in Chapter 5. This section covers what is different in a child.</p>{{fig:distress}}''',
  "a child's vital signs", '''<p>Vital signs are not a controlled act, with one exception: <strong>a thermometer in the rectum goes past the anal verge, and that is a controlled act.</strong> In a hospital, you need an order or a directive. An unstable child needs an RN, and the RPN consults (CNO, {y:scope}).</p>
 <p>Vital signs need consent, like all care. A “no” from a toddler is not the same as a refusal by a child who understands. Try again in a few minutes, on a parent's lap, with a choice.</p>''',
  ["Watch or timer that shows seconds", "Stethoscope with a child-size chest piece", "Cuffs in several sizes, and a tape measure", "Oximeter with a sensor that fits the child", "Thermometer for the route in your policy, with covers", "Pain scale for the age", "A toy, book or bubbles", "The normal values for the age, and your unit's early warning form"]) + '''
@@ -36,7 +36,6 @@ PEDVITALS = skill_open('''<p>Children who are getting worse usually show it firs
  (True, "Compare with the age, and with the child's own last numbers. Fill in the early warning score. <strong>If a number does not fit, do it again now.</strong>", "One set is a picture. Two sets are a direction.", "Child Health BC (2025); " + POL),
  (False, "Praise the child for one real thing: “You kept your arm so still.” Do the after-care routine (Section 1.1): side rails up, child with parent. Chart the numbers and what the child was doing.", "“HR 150, crying” and “HR 150, asleep” are two very different findings.", STD),
 ]) + '''
-{{fig:distress}}
 {{fig:cuff}}
 ''' + box("safety", "Low blood pressure is a late sign", '''<p>A child's blood vessels tighten hard, and the heart speeds up, so blood pressure can look fine until a great deal of fluid is lost. <strong>Do not wait for it to fall.</strong> Call now for: a fast heart rate at rest, cold or blotchy hands and feet, refill of 3 seconds or more, few wet diapers, and a child who is too sleepy or cannot be comforted. A slow heart rate in an ill child means that the heart may soon stop.</p>''') + box("rn", "holding on, or letting go?", '''<p>An unstable child is the RN's client. Your job is to decide how far the illness has gone, and to say it clearly on the phone. Resuscitation Council UK (2025) uses two words:</p>
 <ul><li><strong>Compensated:</strong> the body is holding on. Fast breathing with hard work, or a fast heart rate with cool hands, weak wrist pulses and a <strong>normal</strong> blood pressure. The child is often upset or restless.</li>
@@ -82,10 +81,11 @@ PEDMEDS = skill_open('''<p>Adults mostly get one standard dose. Children do not.
 <h2 id="{ID}-dose">Is the dose safe?</h2>
 <p>The prescriber writes the dose, but <strong>you must check it</strong>. You need four facts: today's weight in kg, the safe dose for each kg, the most for one dose, and the most for one day.</p>
 {{tab:dosecheck}}
+{{fig:measure}}
 <p><strong>The example, step by step.</strong> Hibo is 4 years old and weighs 16 kg. The order is acetaminophen 240 mg by mouth every 6 hours if needed. The reference says 15 mg/kg for each dose, every 4 to 6 hours, to a limit of 75 mg/kg a day (Trottier et al., 2022).</p>
 <ol><li><strong>Dose:</strong> 15 mg/kg × 16 kg = 240 mg. The order matches.</li>
 <li><strong>Day:</strong> every 6 hours is at most 4 doses. 4 × 240 mg = 960 mg. The limit is 75 × 16 = 1200 mg. It is safe.</li>
-<li><strong>Volume:</strong> the bottle says 160 mg in 5 mL. 240 ÷ 160 × 5 = <strong>7.5 mL</strong>.</li>
+<li><strong>Volume:</strong> the bottle says 160 mg in 5 mL. 240 ÷ 160 × 5 = <strong>7.5 mL</strong>. Measure it in an oral syringe (<a href="#fig-measure">{{ref:measure}}</a>).</li>
 <li><strong>Sense:</strong> 240 is one and a half times 160, and 7.5 is one and a half times 5. Good.</li></ol>
 <p>The companion book <em>Survival Math</em> has more practice with doses by weight.</p>
 ''' + table("Table 20.21 Two common medicines, as printed in a Canadian guideline", ["Medicine by mouth", "One dose", "Limits"], [

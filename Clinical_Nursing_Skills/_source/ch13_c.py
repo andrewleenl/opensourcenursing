@@ -78,7 +78,7 @@ PEN = skill_open(
 ''' + doc("2026-12-02 1715 Capillary glucose 9.6 mmol/L. Supper tray at bedside. Insulin aspart 6 units given subcut by pen, right upper abdomen. Independent double check with M. Roy, RN. No lumps at site. 1745 Ate all of supper. ——— Mei Lin Zhao, PN student")
 
 TST = skill_open(
- '<p>An intradermal injection puts a tiny volume into the <strong>dermis</strong>, just under the surface of the skin. It is absorbed slowly, and a reaction is easy to see. Nurses use it most for the <strong>tuberculin skin test (TST)</strong>, also called the Mantoux test. The TST looks for tuberculosis (TB) infection. If a person\'s body has met TB bacteria, a firm raised area, called <strong>induration</strong>, forms within 48 to 72 hours (Campbell et al., 2022).</p>',
+ '<p>An intradermal injection puts a tiny volume into the <strong>dermis</strong>, just under the surface of the skin. It is absorbed slowly, and a reaction is easy to see. Nurses use it most for the <strong>tuberculin skin test (TST)</strong>, also called the Mantoux test. The TST looks for tuberculosis (TB) infection. If a person\'s body has met TB bacteria, a firm raised area, called <strong>induration</strong>, forms within 48 to 72 hours (Campbell et al., 2022).</p>{{fig:tst_placing}}',
  "placing and reading a TST", '''<p>Placing a TST is an injection, so you need an order or a directive. Reading it is an assessment. A health care provider who is trained to read the test must do it. Clients do not read their own tests (Campbell et al., 2022). The prescriber or public health decides what the number means for this client.</p>''',
  ["Order or directive", "Tuberculin (Tubersol, 5 tuberculin units in 0.1 mL)", "1 mL tuberculin syringe, with a 26 or 27 gauge needle, 0.6 to 1.3 cm long", "Alcohol swab", "Gauze", "For reading: a caliper or ruler marked in millimetres, and a ballpoint pen", "Sharps container", "Epinephrine and the anaphylaxis kit nearby"]) + '''
 <h2 id="{ID}-steps">Steps: placing the test</h2>
@@ -96,10 +96,9 @@ TST = skill_open(
  (False, "Ask the client to stay for at least 15 minutes. Tell them not to scratch, and that a shower is fine. Book the reading. Complete your after-care routine (Section 1.1), and chart the lot number.", "Anaphylaxis is very rare, less than 1 in a million, but it can happen.", TB)]) + '''
 {{fig:id_injection}}
 {{fig:tst_drawing}}
-{{fig:tst_placing}}
 <h2 id="{ID}-reading">Steps: reading the test</h2>
 ''' + steps("Table 13.10 Reading a tuberculin skin test (★ critical step)", [
- (False, "Check that it has been <strong>48 to 72 hours</strong> (<a href='#fig-tst_followup'>{{ref:tst_followup}}</a>). If it is too late, place a new test at a site that does not overlap the first.", "Earlier or later readings cannot be trusted.", TB),
+ (False, "Check that it has been <strong>48 to 72 hours</strong>. If it is too late, place a new test at a site that does not overlap the first.", "Earlier or later readings cannot be trusted.", TB),
  (False, "Rest the forearm on a firm surface, with the elbow slightly bent. Use good light.", "A relaxed arm makes the edge easier to feel.", TB),
  (False, "Feel for a firm, raised area with your fingertips. Move a ballpoint pen toward it at 45° from each side. Stop where the pen stops. This leaves a mark at each edge.", "The pen catches on the edge of the firm area.", TB),
  (True, "<strong>Measure only the firm area, straight across the forearm,</strong> in millimetres (<a href='#fig-tst_reading'>{{ref:tst_reading}}</a>). Do not measure along the arm. Do not measure the redness.", "Redness is not a reaction to TB. Measuring it can lead to months of treatment that the client does not need.", TB),
@@ -107,7 +106,6 @@ TST = skill_open(
  (True, "Do not round to 5 or 10. Between two marks, use the smaller number.", "The exact number decides how the result is read.", TB),
  (False, "Note any blisters.", "A client who blisters should not have the test again.", TB),
  (False, "Give the client a written copy of the result. Send the result to the prescriber or public health, as agency policy says.", "A clear record can save the client from a repeat test.", TB)]) + '''
-{{fig:tst_followup}}
 {{fig:tst_reading}}
 ''' + box("canada", "two-step testing", '''<p>Some people will be tested again and again, such as nurses and nursing students. They have a <strong>two-step TST</strong> once. The second test is placed 1 to 4 weeks after the first, and each one is read at 48 to 72 hours.</p>
 <p>Why? The body's memory of TB, or of the BCG vaccine, can fade. The first test wakes it up. Without a second test now, next year's larger reaction would look like a new infection. After a two-step test, later tests are a single step (Campbell et al., 2022).</p>''') + box("rn", "what the number means", '''<p>Your reading starts a decision. These cut-offs come from the Canadian standard (Campbell et al., 2022):</p>
@@ -137,11 +135,11 @@ TST = skill_open(
 ''' + doc("Placement: 2027-01-12 1030. Tubersol 5 TU/0.1 mL, lot 123ABC, expiry 2027-09, opened 2027-01-04. Given ID, left inner forearm, 10 cm below elbow. 8 mm wheal. No reaction at 15 min. To return 2027-01-14 or 2027-01-15 for reading. ——— Amara Osei, BScN student") + doc("Reading: 2027-01-14 1100 (48 h). Left forearm: induration 0 mm. No blisters. Written result given to client. ——— Amara Osei, BScN student")
 
 SC = skill_open(
- '<p>A <strong>subcutaneous injection</strong> puts medication into the fat under the skin. It is absorbed slowly and steadily. Nurses use it for insulin (Sections 13.4 and 13.5), for blood thinners such as heparin and the low molecular weight heparins (LMWHs) enoxaparin and dalteparin, for some vaccines, and for many other drugs. Volumes are small, usually 1 mL or less (Doyle &amp; McCutcheon, 2015).</p>',
+ '<p>A <strong>subcutaneous injection</strong> puts medication into the fat under the skin. It is absorbed slowly and steadily. Nurses use it for insulin (Sections 13.4 and 13.5), for blood thinners such as heparin and the low molecular weight heparins (LMWHs) enoxaparin and dalteparin, for some vaccines, and for many other drugs. Volumes are small, usually 1 mL or less (Doyle &amp; McCutcheon, 2015).</p>{{fig:pinch}}',
  "subcutaneous injections", '''<p>RNs and RPNs both give subcutaneous injections with an order. Blood thinners and insulin are high-alert medications, so check your agency's rule on double checks. Consult the RN or the prescriber if the client is bleeding, or if a lab result is outside the range in the order.</p>''',
  ["Order and MAR, with recent lab results for a blood thinner", "Medication: a prefilled syringe (<a href=\"#fig-lmwh\">{{ref:lmwh}}</a>), or a vial and syringe", "Needle: as supplied on a prefilled syringe, 4 to 6 mm for insulin, or 25 gauge and 1.6 cm (5/8 inch) for vaccines", "Alcohol swab and gauze", "Sharps container"]) + '''
 <h2 id="{ID}-sites">Sites and angles</h2>
-<p>You can use the abdomen, the front and outer thighs, the back of the upper arms (<a href="#fig-sc_posterior">{{ref:sc_posterior}}</a>), and the upper buttocks (<a href="#fig-sc_sites">{{ref:sc_sites}}</a>). Each drug has its own best sites:</p>
+<p>You can use the abdomen, the front and outer thighs, the back of the upper arms, and the upper buttocks (<a href="#fig-sc_sites">{{ref:sc_sites}}</a>). Each drug has its own best sites:</p>
 <ul>
 <li><strong>Insulin:</strong> the abdomen absorbs it fastest and is easy to reach. Move around within one area. Stay 2 to 3 cm from the navel (Berard et al., 2020).</li>
 <li><strong>LMWH:</strong> use the lower abdomen, toward the sides, at least 5 cm from the navel. Change sides each time (Sanofi-aventis Canada, 2021b).</li>
@@ -149,10 +147,8 @@ SC = skill_open(
 </ul>
 <p>Short needles of 4 to 6 mm go in at 90°. Use 45°, or a skin lift, when a longer needle or a lean client could let the needle reach muscle (Berard et al., 2020) (<a href="#fig-sc_angles">{{ref:sc_angles}}</a> and <a href="#fig-pinch">{{ref:pinch}}</a>). Subcutaneous vaccines go in at 45° (PHAC, 2026b).</p>
 {{fig:sc_sites}}
-{{fig:sc_posterior}}
 {{fig:sc_iac}}
 {{fig:sc_angles}}
-{{fig:pinch}}
 <h2 id="{ID}-steps">Steps</h2>
 ''' + steps("Table 13.11 Giving a subcutaneous injection (★ critical step)", [
  (False, "Complete your before-care routine (Section 1.1).", "Sets up safe care.", "Section 1.1"),
@@ -204,7 +200,7 @@ SC = skill_open(
 ''' + doc("2026-10-19 0900 Enoxaparin 40 mg subcut given, left lower abdomen, 6 cm from umbilicus. Skin fold held throughout. Bruise on right abdomen from yesterday's dose, 2 cm, not larger. No other bleeding. Platelets 212 and creatinine 70 this morning. ——— Noah Whitford, PN student")
 
 IM = skill_open(
- '<p>An <strong>intramuscular (IM) injection</strong> puts medication into muscle. Muscle has a rich blood supply, so it absorbs faster than fat, and it holds more volume. Nurses use this route for most vaccines, vitamin B12, long-acting antipsychotics, some antibiotics, and epinephrine in anaphylaxis. The needle part is quick. The real skill is to choose the right site and needle for this client, and to find the site by its landmarks.</p>',
+ '<p>An <strong>intramuscular (IM) injection</strong> puts medication into muscle. Muscle has a rich blood supply, so it absorbs faster than fat, and it holds more volume. Nurses use this route for most vaccines, vitamin B12, long-acting antipsychotics, some antibiotics, and epinephrine in anaphylaxis. The needle part is quick. The real skill is to choose the right site and needle for this client, and to find the site by its landmarks.</p>{{fig:deltoid_cdc}}',
  "IM injections", '''<p>RNs and RPNs both give IM injections with an order. Do not inject into a muscle that is injured, infected, paralyzed or poorly supplied with blood. If the client takes a blood thinner, or has a low platelet count or a bleeding disorder, talk with the prescriber first.</p>''',
  ["Order and MAR", "Medication and syringe", "Safety needle, 22 to 25 gauge, of the length in Table 13.12. An oily drug needs a wider one", "Alcohol swab and gauze", "Sharps container"]) + '''
 <h2 id="{ID}-sites">Choosing the site</h2>
@@ -226,14 +222,12 @@ IM = skill_open(
   ["Vastus lateralis, newborn under 28 days", "16 mm (5/8 inch)"]],
  "Sources: PHAC (2026b); Doyle &amp; McCutcheon (2015). Use 22 to 25 gauge for most drugs. Feel the muscle and the fat: two people of the same weight can differ.") + box("deeper", "is 25 mm long enough at the ventrogluteal site?", '''<p>Often, but not always. On scans of 350 adults, 146 had more than 20 mm of fat at this site, so a 25 mm needle would barely reach the muscle. A 38 mm needle was likely to fail in most women with a body mass index over 30, and in most men over 35 (Holliday et al., 2019). Feel the fat, and judge. Choose the longer needle for an average or larger adult. If even 38 mm will not reach, ask about another site or route.</p>''') + '''
 <h2 id="{ID}-landmarks">Finding the landmarks</h2>
+{{fig:vg_hand_drawing}}
 <p><strong>Ventrogluteal.</strong> The client lies on one side with the knee bent, or on the back. Put the heel of your hand on the greater trochanter, the bony bump at the side of the hip. Use your left hand on the client's right hip, and your right hand on the left hip. Point your index finger at the anterior superior iliac spine, the front point of the hip bone. Spread your middle finger back, toward the iliac crest. Inject into the centre of the V between the two fingers (Doyle &amp; McCutcheon, 2015) (<a href="#fig-vg_hand_drawing">{{ref:vg_hand_drawing}}</a>).</p>
 <p><strong>Deltoid.</strong> The client sits with the arm relaxed at the side. Bare the whole shoulder. Find the acromion, the bony point of the shoulder. The site is the thickest part of the muscle, 2.5 to 5 cm below that point, and above the level of the armpit (Doyle &amp; McCutcheon, 2015) (<a href="#fig-im_iac">{{ref:im_iac}}</a> and <a href="#fig-deltoid_cdc">{{ref:deltoid_cdc}}</a>).</p>
-<p><strong>Vastus lateralis.</strong> The client sits or lies. Measure one hand's width below the greater trochanter, and one hand's width above the knee. Split the space between into thirds. Inject into the outer part of the middle third (Doyle &amp; McCutcheon, 2015) (<a href="#fig-vl_drawing">{{ref:vl_drawing}}</a> and <a href="#fig-vl_grid">{{ref:vl_grid}}</a>).</p>
-{{fig:vg_hand_drawing}}
 {{fig:im_iac}}
-{{fig:deltoid_cdc}}
 {{fig:vl_drawing}}
-{{fig:vl_grid}}
+<p><strong>Vastus lateralis.</strong> The client sits or lies. Measure one hand's width below the greater trochanter, and one hand's width above the knee. Split the space between into thirds. Inject into the outer part of the middle third (Doyle &amp; McCutcheon, 2015) (<a href="#fig-vl_drawing">{{ref:vl_drawing}}</a>).</p>
 <h2 id="{ID}-ztrack">The Z-track technique</h2>
 <p>In the <strong>Z-track</strong> technique, you pull the skin and fat 2.5 to 3.5 cm to one side before the needle goes in. You let go only after the needle is out (<a href="#fig-z_track">{{ref:z_track}}</a>). The layers slide back over the needle's path, and seal the drug in the muscle. You can use it wherever the skin will move (Doyle &amp; McCutcheon, 2015). Does it hurt less? A review found too little evidence to say (Ayinde et al., 2021). <strong>For a vaccine, do not use Z-track.</strong> Stretch the skin flat between your thumb and finger (PHAC, 2026b).</p>
 {{fig:z_track}}

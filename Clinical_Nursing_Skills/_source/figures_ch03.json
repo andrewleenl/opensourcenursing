@@ -32,12 +32,19 @@
  {
   "slug": "pushpull",
   "commons_title": "Home Care Carrying Pushing Pulling.png",
-  "file": "cns03_pushpull.png",
+  "file": "cns03_pushpull_trim.jpg",
   "width": 1024,
-  "height": 768,
+  "height": 637,
   "licence": "CC BY-SA 4.0",
   "licence_url": "https://creativecommons.org/licenses/by-sa/4.0",
   "author": "BruceBlaus",
+  "change": "Cropped.",
+  "crop": [
+   0.0,
+   0.13,
+   1.0,
+   0.96
+  ],
   "alt": "Drawing of a man in three postures: carrying a box close to his chest, pushing a chair with one foot ahead and the knees bent, and pulling a chair toward him.",
   "caption": "Carry close to the body. Push with your legs, one foot ahead of the other. When you can choose, push instead of pulling."
  },
@@ -80,74 +87,154 @@
  {
   "slug": "fowler",
   "commons_title": "Home Care Hospital Bed Positions.png",
-  "file": "cns03_fowler.png",
+  "file": "cns03_fowler_cut.jpg",
   "width": 1024,
-  "height": 768,
+  "height": 650,
   "licence": "CC BY-SA 4.0",
   "licence_url": "https://creativecommons.org/licenses/by-sa/4.0",
   "author": "BruceBlaus",
+  "change": "Cropped.",
+  "crop": [
+   0,
+   0,
+   1,
+   0.846
+  ],
   "alt": "Drawing of two electric hospital beds with hand controls. In the upper bed, the head section and the foot section are raised. In the lower bed, the head section is raised and the knee section is bent up.",
   "caption": "The sections of a hospital bed. Raise the knee section a little before the head, so that the client does not slide down. Table 3.5 gives the angle for each position."
  },
  {
   "slug": "supine",
   "commons_title": "Home Care Bed Back-lying Position.png",
-  "file": "cns03_supine.png",
+  "file": "cns03_supine_cut.jpg",
   "width": 1500,
-  "height": 750,
+  "height": 532,
   "licence": "CC BY-SA 4.0",
   "licence_url": "https://creativecommons.org/licenses/by-sa/4.0",
   "author": "BruceBlaus",
+  "change": "Cropped.",
+  "crop": [
+   0,
+   0,
+   1,
+   0.709
+  ],
   "alt": "Drawing of a client lying on the back with a pillow under the head, a small pillow under the lower legs and a pillow supporting the soles of the feet.",
   "caption": "Supine position. The small pillow under the lower legs lifts the heels off the mattress."
  },
  {
   "slug": "prone",
   "commons_title": "Home Care Bed Stomach-lying Position.png",
-  "file": "cns03_prone.png",
-  "width": 1500,
-  "height": 750,
+  "file": "cns03_prone_cut.jpg",
+  "width": 1410,
+  "height": 461,
   "licence": "CC BY-SA 4.0",
   "licence_url": "https://creativecommons.org/licenses/by-sa/4.0",
   "author": "BruceBlaus",
+  "change": "Cropped.",
+  "crop": [
+   0.04,
+   0.13,
+   0.98,
+   0.7442
+  ],
   "alt": "Drawing of a client lying on the stomach with the head turned to one side on a small pillow, a flat pillow under the abdomen and a pillow under the shins.",
   "caption": "Prone position, with pillows under the abdomen and shins. Use it only when it is in the plan."
  },
  {
   "slug": "sidelying",
   "commons_title": "Home Care Bed Side-lying Position.png",
-  "file": "cns03_sidelying.png",
-  "width": 1500,
-  "height": 750,
+  "file": "cns03_sidelying_cut.jpg",
+  "width": 1395,
+  "height": 461,
   "licence": "CC BY-SA 4.0",
   "licence_url": "https://creativecommons.org/licenses/by-sa/4.0",
   "author": "BruceBlaus",
+  "change": "Cropped.",
+  "crop": [
+   0.04,
+   0.13,
+   0.97,
+   0.7442
+  ],
   "alt": "Drawing of a client lying on one side, with a pillow under the head, a pillow held against the chest under the upper arm, and a pillow between the legs.",
   "caption": "Side-lying, with pillows under the upper arm and upper leg. To finish, add a wedge behind the back and let the client lean back onto it, so that the hips are at about 30 degrees."
  },
  {
+  "slug": "tilt",
+  "commons_title": null,
+  "file": "cns03_tilt_photo.jpg",
+  "width": 1004,
+  "height": 500,
+  "licence": "CC BY 4.0",
+  "author": "Silvia Caggiari and others (2025)",
+  "source": {
+   "kind": "Drawing",
+   "title": "Postures adopted during testing (Figure 1)",
+   "author": "Silvia Caggiari and others (2025)",
+   "place": "International Wound Journal, 22(6), e70703",
+   "url": "https://doi.org/10.1111/iwj.70703",
+   "licence": "CC BY 4.0",
+   "licence_url": "https://creativecommons.org/licenses/by/4.0/"
+  },
+  "change": "Cropped to the first two of three postures."
+ },
+ {
   "slug": "pressure",
   "commons_title": "Pressure Ulcer Sites.png",
-  "file": "cns03_pressure.png",
+  "file": "cns03_pressure_cut.jpg",
   "width": 750,
-  "height": 1500,
+  "height": 1353,
   "licence": "CC BY-SA 4.0",
   "licence_url": "https://creativecommons.org/licenses/by-sa/4.0",
   "author": "BruceBlaus",
+  "change": "Cropped.",
+  "crop": [
+   0,
+   0,
+   1,
+   0.902
+  ],
   "alt": "Drawing of a standing person seen from the side, with the skeleton showing through. Red dots mark common sites of pressure injuries: the back of the head, the elbow, the hip, the sacrum, the buttocks, the ankle and the heel.",
   "caption": "Common sites of pressure injuries. When the client lies on the side, check the ear, shoulder and knee as well, and when the client sits, the shoulder blades and sitting bones. Check them at every turn."
  },
  {
   "slug": "moveup",
   "commons_title": "Home Care Transfer Moving In Bed.png",
-  "file": "cns03_moveup.png",
+  "file": "cns03_moveup_cut.jpg",
   "width": 1500,
-  "height": 1500,
+  "height": 1305,
   "licence": "CC BY-SA 4.0",
   "licence_url": "https://creativecommons.org/licenses/by-sa/4.0",
   "author": "BruceBlaus",
+  "change": "Cropped.",
+  "crop": [
+   0,
+   0,
+   1,
+   0.87
+  ],
   "alt": "Drawing of a client lying on the back in bed, arms at the sides, on a sheet whose edges are rolled up. One caregiver stands on each side, bends at the knees, and holds the rolled edges. An arrow shows the client sliding up the bed toward a pillow that stands against the headboard.",
   "caption": "Moving a client up in bed. One caregiver on each side holds the edges of the top sheet, and they slide the client toward the pillow at the headboard. The bottom sheet stays still."
+ },
+ {
+  "slug": "slide",
+  "commons_title": null,
+  "file": "cns03_slide_photo.jpg",
+  "width": 1600,
+  "height": 652,
+  "licence": "CC BY-NC 4.0",
+  "author": "Neal Wiggermann and others (2020)",
+  "source": {
+   "kind": "Photos",
+   "title": "Repositioning activities (Figure 1)",
+   "author": "Neal Wiggermann and others (2020)",
+   "place": "Human Factors, 63(4), 565–577",
+   "url": "https://doi.org/10.1177/0018720819895850",
+   "licence": "CC BY-NC 4.0",
+   "licence_url": "https://creativecommons.org/licenses/by-nc/4.0/"
+  },
+  "change": "Two of four photos, cropped, numbered and placed side by side."
  },
  {
   "slug": "logroll",
@@ -192,19 +279,26 @@
  {
   "slug": "pivot",
   "commons_title": "Home Care Transfer Pivot.png",
-  "file": "cns03_pivot.png",
-  "width": 1500,
-  "height": 1500,
+  "file": "cns03_pivot_cut.jpg",
+  "width": 1035,
+  "height": 814,
   "licence": "CC BY-SA 4.0",
   "licence_url": "https://creativecommons.org/licenses/by-sa/4.0",
   "author": "BruceBlaus",
+  "change": "Cropped.",
+  "crop": [
+   0.14,
+   0.23,
+   0.83,
+   0.7724
+  ],
   "alt": "Drawing of a caregiver with bent knees helping a client to pivot between a bed and a wheelchair. The client wears a gait belt and non-slip shoes.",
   "caption": "A pivot transfer with a belt. The caregiver stays close, with knees bent."
  },
  {
   "slug": "scoot",
   "commons_title": "Home Care Transfer Scoot.png",
-  "file": "cns03_scoot.png",
+  "file": "cns03_scoot.jpg",
   "width": 1500,
   "height": 750,
   "licence": "CC BY-SA 4.0",
@@ -354,12 +448,19 @@
  {
   "slug": "caneflat",
   "commons_title": "Home Care Using a Cane Flat Floors.png",
-  "file": "cns03_caneflat.png",
+  "file": "cns03_caneflat_cut.png",
   "width": 1024,
-  "height": 768,
+  "height": 599,
   "licence": "CC BY-SA 4.0",
   "licence_url": "https://creativecommons.org/licenses/by-sa/4.0",
   "author": "BruceBlaus",
+  "change": "Cropped.",
+  "crop": [
+   0,
+   0,
+   1,
+   0.78
+  ],
   "alt": "Drawing of a man walking with a cane in his right hand. Beside him, footprints in three stages show the left foot and the cane moving forward together, and then the right foot stepping ahead.",
   "caption": "Walking with a cane on a flat floor. Here the left leg is the weaker one, so the cane is in the right hand and moves with the left foot."
  },
@@ -378,7 +479,7 @@
  {
   "slug": "crutchwalk",
   "commons_title": "Home Care Crutches Walking.png",
-  "file": "cns03_crutchwalk.png",
+  "file": "cns03_crutchwalk.jpg",
   "width": 750,
   "height": 1395,
   "licence": "CC BY-SA 4.0",
@@ -407,38 +508,52 @@
   "caption": "Forearm crutches have a cuff around the arm and no pad under the armpit. They are common for long-term use."
  },
  {
-  "slug": "crutchup",
-  "commons_title": "Home Care Crutches Upstairs.png",
-  "file": "cns03_crutchup.png",
-  "width": 750,
-  "height": 1500,
-  "licence": "CC BY-SA 4.0",
-  "licence_url": "https://creativecommons.org/licenses/by-sa/4.0",
-  "author": "BruceBlaus",
-  "alt": "Drawing of a man going up stairs with crutches. The strong leg is already on the next step, and the injured leg and the crutches are still below.",
-  "caption": "Going up: the strong leg is on the next step before the crutches move. When there is a rail, hold it, and put both crutches in the other hand."
- },
- {
-  "slug": "crutchdown",
-  "commons_title": "Home Care Crutches Downstairs.png",
-  "file": "cns03_crutchdown.png",
-  "width": 750,
-  "height": 1500,
-  "licence": "CC BY-SA 4.0",
-  "licence_url": "https://creativecommons.org/licenses/by-sa/4.0",
-  "author": "BruceBlaus",
-  "alt": "Drawing of a man going down stairs with crutches. The crutches are on the lower step, and the injured leg reaches forward.",
-  "caption": "Going down: the crutches go to the lower step first."
+  "slug": "crutchstairs",
+  "commons_title": null,
+  "file": "cns03_crutchstairs_photo.jpg",
+  "width": 1516,
+  "height": 1358,
+  "licence": "CC BY-SA 4.0; CC BY-SA 4.0",
+  "author": "BruceBlaus; BruceBlaus",
+  "source": [
+   {
+    "kind": "Drawings",
+    "title": "Home Care Crutches Upstairs",
+    "author": "BruceBlaus",
+    "prep": "via",
+    "url": "https://commons.wikimedia.org/wiki/File:Home_Care_Crutches_Upstairs.png",
+    "place": "Wikimedia Commons",
+    "licence": "CC BY-SA 4.0",
+    "licence_url": "https://creativecommons.org/licenses/by-sa/4.0/"
+   },
+   {
+    "title": "Home Care Crutches Downstairs",
+    "author": "BruceBlaus",
+    "prep": "via",
+    "url": "https://commons.wikimedia.org/wiki/File:Home_Care_Crutches_Downstairs.png",
+    "place": "Wikimedia Commons",
+    "licence": "CC BY-SA 4.0",
+    "licence_url": "https://creativecommons.org/licenses/by-sa/4.0/"
+   }
+  ],
+  "change": "Cropped, numbered and placed side by side."
  },
  {
   "slug": "flexext",
   "commons_title": "Flexion and extension movements.jpg",
-  "file": "cns03_flexext.jpg",
+  "file": "cns03_flexext_cut.jpg",
   "width": 1600,
-  "height": 907,
+  "height": 816,
   "licence": "CC BY-SA 3.0",
   "licence_url": "https://creativecommons.org/licenses/by-sa/3.0",
   "author": "Tonye Ogele CNX",
+  "change": "Cropped.",
+  "crop": [
+   0,
+   0,
+   1,
+   0.9
+  ],
   "alt": "Line drawings of a man. Arrows show flexion and extension of the shoulder, the knee and the neck.",
   "caption": "Flexion bends a joint, and extension straightens it, shown at the shoulder, knee and neck."
  },
@@ -482,15 +597,43 @@
  },
  {
   "slug": "special",
-  "commons_title": "Body Movements II.jpg",
-  "file": "cns03_special.jpg",
-  "width": 1482,
-  "height": 1600,
+  "commons_title": null,
+  "file": "cns03_foot_moves_photo.jpg",
+  "width": 1500,
+  "height": 929,
   "licence": "CC BY 4.0",
-  "licence_url": "https://creativecommons.org/licenses/by/4.0",
   "author": "Tonye Ogele CNX",
-  "alt": "Six line drawings: pronation and supination of the forearms, dorsiflexion and plantar flexion of the foot, inversion and eversion of the foot, protraction and retraction of the jaw, elevation and depression of the jaw, and opposition of the thumb.",
-  "caption": "Movements of the forearm, ankle, foot and thumb that belong in a range-of-motion routine. (The jaw movements do not.)"
+  "source": {
+   "kind": "Image",
+   "title": "Body Movements II",
+   "author": "Tonye Ogele CNX",
+   "url": "https://commons.wikimedia.org/wiki/File:Body_Movements_II.jpg",
+   "place": "Wikimedia Commons",
+   "prep": "via",
+   "licence": "CC BY 4.0",
+   "licence_url": "https://creativecommons.org/licenses/by/4.0/"
+  },
+  "change": "Cropped: two of the six drawings."
+ },
+ {
+  "slug": "hand_moves",
+  "commons_title": null,
+  "file": "cns03_hand_moves_photo.jpg",
+  "width": 1500,
+  "height": 1120,
+  "licence": "CC BY 4.0",
+  "author": "Tonye Ogele CNX",
+  "source": {
+   "kind": "Image",
+   "title": "Body Movements II",
+   "author": "Tonye Ogele CNX",
+   "url": "https://commons.wikimedia.org/wiki/File:Body_Movements_II.jpg",
+   "place": "Wikimedia Commons",
+   "prep": "via",
+   "licence": "CC BY 4.0",
+   "licence_url": "https://creativecommons.org/licenses/by/4.0/"
+  },
+  "change": "Cropped: two of the six drawings."
  },
  {
   "slug": "rom",

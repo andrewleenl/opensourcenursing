@@ -11,8 +11,9 @@ FALLS = skill_open(
 {{fig:room}}
 <h2 id="{ID}-score">What about the fall risk score?</h2>
 <p>Many hospitals still use a scored tool on admission, after a fall and when the client changes. The <strong>Morse Fall Scale</strong> is a common one, including in Ontario (Sultana et al., 2025). Accreditation Canada also expects a fall program. Its <strong>Required Organizational Practice</strong> (ROP), called "Preventing Falls and Reducing Injuries from Falls", asks for universal precautions, screening, teaching, and a regular look at whether the program works. The current standard is behind a paywall, but one health authority's summary of it is free to read (Health PEI, 2026). So is an older handbook, with the list of bedside precautions (Accreditation Canada, 2020). So you will fill in the form, and you should do it accurately.</p>
+{{fig:wristbands}}
 <p>But know its limits. Nobody can predict a fall with any accuracy, and a score can distract you from the reasons (NICE, 2025). World guidelines advise against scored screening tools in hospitals, and recommend a <strong>multifactorial assessment</strong>, which means a check for many causes, for every hospital client older than 65 (Montero-Odasso et al., 2022). NICE (2025) offers one to everyone 65 and older in hospital, and to people aged 50 to 64 who have a higher risk. In long-term care, treat every resident as being at high risk (Montero-Odasso et al., 2022). The guideline of the Registered Nurses' Association of Ontario points the same way: anyone who has fallen before needs a full assessment (Montero-Odasso et al., 2021).</p>
-<p>Two traps follow from the score. A <strong>low</strong> score can make you skip the assessment. A <strong>high</strong> score can end in a coloured wristband and nothing else.</p>
+<p>Two traps follow from the score. A <strong>low</strong> score can make you skip the assessment. A <strong>high</strong> score can end in a coloured wristband (<a href="#fig-wristbands">{{ref:wristbands}}</a>) and nothing else.</p>
 <h2 id="{ID}-reasons">Look for reasons, and act on each one</h2>
 ''' + table("Table 18.3 Reasons to fall, and what to do", ["Look for", "Ask or check", "Act"], [
   ("Past falls, and fear of falling", "\"Have you fallen in the last year? What happened?\"", "Plan for the same time, place and activity. Fear makes people move less and grow weaker"),
@@ -125,7 +126,9 @@ POSTFALL = skill_open(
 <li><strong>Bring the facts that change treatment:</strong> name and dose of the blood thinner, time of the last dose, kidney function, the latest clotting tests, and the goals of care. Reversing a blood thinner is the prescriber's decision, and these facts drive it.</li>
 <li><strong>Do not explain a change away.</strong> "She is just tired" and "the opioid made him sleepy" are guesses until the head has been ruled out. Wake the client for every check, also at night.</li>
 <li><strong>Change the assignment.</strong> Checks every 15 minutes do not fit beside a full client load. Move other clients, or ask for help, and say so to the charge nurse. Stop the checks early only with an order.</li>
-</ul>''') + box("safety", "Call the physician, or the rapid response team, now if", '''<ul>
+</ul>''') + '''
+{{fig:subdural}}
+''' + box("safety", "Call the physician, or the rapid response team, now if", '''<ul>
 <li>the GCS drops, or the client is sleepier, more confused or "just not right"</li>
 <li>a headache is severe or growing, or the client vomits again</li>
 <li>there is a seizure (Section 18.5), or new weakness, new numbness or unequal pupils</li>
@@ -133,7 +136,6 @@ POSTFALL = skill_open(
 <li>clear fluid or blood comes from the nose or an ear</li>
 <li>pain in the hip, neck, back or belly is new or growing.</li></ul>
 <p>Report a blood thinner even if the client looks well. In one hospital study, about 1 in 100 clients who fell had a bleed (<a href="#fig-subdural">{{ref:subdural}}</a>) inside the skull (Stephen et al., 2019). The Australian guide lists a blood thinner, a change in the GCS, vomiting and a lasting severe headache as strong reasons for a CT scan (CEC, 2026).</p>''') + '''
-{{fig:subdural}}
 <h2 id="{ID}-tell">Tell, report and learn</h2>
 <ul>
 <li><strong>Disclose.</strong> The client has a right to know what happened. In Ontario, hospitals must have a system to disclose a <strong>critical incident</strong>, which is an unintended event during treatment that leads to death or serious harm (Hospital Management, R.R.O. 1990, Reg. 965, s. 2). Give the facts: what happened, what you found, and what you are doing. Do not guess at causes, and do not blame. Say that you are sorry that it happened.</li>

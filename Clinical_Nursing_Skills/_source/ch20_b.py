@@ -9,7 +9,7 @@ DC = "Dietitians of Canada &amp; CPS (2014)"
 LAP = "Lapum et al. (2021)"
 
 NEWBORN = skill_open('''<p>In the first hours after birth, a baby has to start breathing air, change the path of the blood through the heart, keep warm and begin to feed. Most babies do all of this well with skin-to-skin contact and little else. Your assessment finds the few who need help, and shows parents what is normal.</p>
-<p>The baby is checked at birth, at set times over the first day, before going home, and at each visit after that. One Canadian schedule for a healthy full-term baby is: within 15 minutes in the first hour, at 1 hour, at 2 hours, at 6 hours, then once a shift (Manitoba Health, 2019a). <strong>Your unit's schedule comes first.</strong> A baby with a risk factor or an unusual finding is checked more often.</p>''',
+<p>The baby is checked at birth, at set times over the first day, before going home, and at each visit after that. One Canadian schedule for a healthy full-term baby is: within 15 minutes in the first hour, at 1 hour, at 2 hours, at 6 hours, then once a shift (Manitoba Health, 2019a). <strong>Your unit's schedule comes first.</strong> A baby with a risk factor or an unusual finding is checked more often.</p>{{fig:newborncheck}}''',
  "newborn assessment", '''<p>Looking, listening, weighing and taking an armpit temperature are not controlled acts. RNs and RPNs both assess newborns when they have the knowledge, skill and judgment. A baby who is premature, ill or changing needs an RN, and the RPN consults (CNO, {y:scope}).</p>
 <p><strong>Some parts do need an order or a directive:</strong> a heel prick for glucose or bilirubin, vitamin K and nirsevimab by injection, and a temperature taken in the rectum. Follow the orders and medical directives of your unit.</p>''',
  ["Newborn stethoscope with a small chest piece", "Watch or timer that shows seconds", "Digital thermometer for the armpit", "Pulse oximeter with a soft wrap-around newborn sensor", "Gloves: the skin has blood and fluid on it until the first bath", "Warm, dry blankets and a hat", "Diapers", "Infant scale and tape (Section 20.2)", "The records: birth, feeding and diapers, parent's blood type and risk factors"]) + '''
@@ -48,7 +48,6 @@ NEWBORN = skill_open('''<p>In the first hours after birth, a baby has to start b
  (False, "Dress the baby or return to skin-to-skin. Show the parent what you found, and what is normal.", "Parents who know normal will notice a change early.", "PHAC (2024)"),
  (False, "Do the after-care routine (Section 1.1). Put the baby on the back in a flat, empty cot, or in safe skin-to-skin contact. Chart and report.", "Sleeping on the back, on a firm flat surface, lowers the risk of sudden infant death.", "Canadian Paediatric Society [CPS] (2021)"),
 ]) + '''
-{{fig:newborncheck}}
 {{fig:fontanelles}}
 <h2 id="{ID}-screens">Checks and treatments in the first days</h2>
 ''' + table("Table 20.4 Routine care in the first days, and the nurse's part", ["Care", "What and when", "What to know"], [
@@ -88,7 +87,7 @@ NEWBORN = skill_open('''<p>In the first hours after birth, a baby has to start b
 ''' + doc("2026-11-03 0915 Newborn, 2 h old, ID bands match parent. Skin-to-skin on parent's chest, partner present. RR 46 (60 s), no grunting or indrawing. Apical HR 138 (60 s), regular. T 36.8 °C axilla. Lips, tongue and gums pink; hands and feet slightly blue. Anterior fontanelle flat, soft. Moves all limbs. Slate-grey spot 3 x 2 cm over sacrum, shown to parents. Latched at 0840 for 20 min. Passed meconium x 1, no urine yet. Parents shown how to keep face in view. Next check 1315. ——— R. Iyer, BScN student")
 
 MEASURE = skill_open('''<p>Growth is one of the best signs of a child's health. Poor feeding, illness, stress at home and some hormone problems show up as a change in growth before anything else. Weight also decides almost every medicine dose that a child will get (Section 20.6).</p>
-<p>The numbers must be exact. An error of 1 cm in length, or a wet diaper on the scale, can look like a health problem or hide one. The method below is from the guide to the <em>WHO Growth Charts for Canada</em> (Dietitians of Canada &amp; CPS, 2014).</p>''',
+<p>The numbers must be exact. An error of 1 cm in length, or a wet diaper on the scale, can look like a health problem or hide one. The method below is from the guide to the <em>WHO Growth Charts for Canada</em> (Dietitians of Canada &amp; CPS, 2014).</p>{{fig:scale}}''',
  "measuring a child", '''<p>Measuring is not a controlled act. RNs, RPNs and trained care staff can do it. <strong>The nurse reads the pattern</strong>, and decides what to repeat, report or discuss. The diagnosis belongs to the provider.</p>
 <p>Ask a parent before you undress a child, and ask the child too. Measure older children and teenagers in private. Do not say the number out loud.</p>''',
  ["Infant scale that reads to 10 g or less, or a standing scale that reads to 0.1 kg", "Length board with a fixed headboard and a sliding footboard", "Wall-mounted height measure (stadiometer)", "Tape that cannot stretch, marked in mm, single-use or cleaned", "Paper or cloth cover for the scale", "Growth chart for the age and sex", "A second person for length", "Cleaning wipes"]) + '''
@@ -97,7 +96,6 @@ MEASURE = skill_open('''<p>Growth is one of the best signs of a child's health. 
  ("2 to 3 years", "Weight in light clothes. Height, standing. Keep lying-down length if the child cannot stand well. Head circumference", "Each one for age, and body mass index (BMI) for age when you use height"),
  ("3 to 19 years", "Weight and height", "Each one for age, and BMI-for-age. Never use the adult BMI groups from Section 5.10"),
 ], "Sources: Casey and Fenton (2023); Dietitians of Canada and CPS (2014).") + '''
-{{fig:scale}}
 <h2 id="{ID}-steps">Steps</h2>
 ''' + steps("Table 20.7 Steps for measuring weight, length or height, and head circumference (★ critical step)", [
  (False, "Do the before-care routine (Section 1.1).", "Sets up safe care.", "Section 1.1"),

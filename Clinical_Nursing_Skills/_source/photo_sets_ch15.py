@@ -8,7 +8,7 @@ The figures openkit, packing, staple, drains and hemovac are made by photo_figur
 """
 import os, sys
 from PIL import Image
-from photo_figures import photo, sheet, save, HERE
+from photo_figures import photo, sheet, save, number, GAP, HERE
 
 P = os.path.join(HERE, "photos")
 
@@ -65,7 +65,24 @@ def pack_change():
     sheet("cns15/cns15_pack_change_photo.jpg", [photo("ch15_pack_cover_off", 720, 560), photo("ch15_pack_out", 720, 560),
                                                 photo("ch15_pack_moisten", 720, 560)], 3)
 
-FIGS = dict(old_dressing=old_dressing, wound_ruler=wound_ruler, pack_change=pack_change, measure=measure, field=field, suture=suture, tissue=tissue, infection=infection, evisceration=evisceration, npwt=npwt)
+def jp():
+    """Jackson-Pratt bulb: 1 emptying it, 2 closing it while it is squeezed. The titles inside the drawings are cut off."""
+    c = []
+    for n, box in (("ch15_jpempty", (0, .071, 1, 1)), ("ch15_jpclosed", (0, 0, 1, .928))):
+        im = photo(n, 750, 700, box); s = Image.new("RGB", (840, 700), "white"); s.paste(im, (90, 0)); c.append(s)
+    sheet("cns15/cns15_jp_empty_close_photo.jpg", c, 2)
+
+
+def gloving():
+    """Open gloving in five steps. Steps 4 and 5, where the thumb can slip, are larger."""
+    c = [photo("ch15_glove%d" % (i + 1), 522 if i < 3 else 791, 392 if i < 3 else 560) for i in range(5)]
+    s = Image.new("RGB", (1598, 392 + GAP + 560), "white")
+    for i in range(5):
+        s.paste(number(c[i], i + 1), (i * (522 + GAP), 0) if i < 3 else ((i - 3) * (791 + GAP), 392 + GAP))
+    save("cns15/cns15_gloving_photo.jpg", s)
+
+
+FIGS = dict(jp=jp, gloving=gloving, old_dressing=old_dressing, wound_ruler=wound_ruler, pack_change=pack_change, measure=measure, field=field, suture=suture, tissue=tissue, infection=infection, evisceration=evisceration, npwt=npwt)
 
 if __name__ == "__main__":
     for k in (sys.argv[1:] or FIGS): FIGS[k]()

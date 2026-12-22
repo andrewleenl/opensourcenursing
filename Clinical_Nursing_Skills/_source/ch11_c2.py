@@ -13,7 +13,7 @@ HIE = "Hiebert et al. (2021)"
 PIP = "PIDAC (2025b)"
 IW = "IWII (2022)"
 
-STOOL = skill_open('''<p>A stool specimen can find an infection, parasites or hidden blood. Each test needs a different container. The wrong one is thrown away, and the client has to start again. The other common problem is urine or toilet water mixed in with the stool.</p>''',
+STOOL = skill_open('''<p>A stool specimen can find an infection, parasites or hidden blood. Each test needs a different container. The wrong one is thrown away, and the client has to start again. The other common problem is urine or toilet water mixed in with the stool.</p>{{fig:stool}}''',
  "stool specimens", '''<p>Collecting stool that has been passed is not a controlled act. RNs and RPNs do it, and teach clients to collect their own. Taking a specimen from inside the rectum with a finger or swab is a controlled act, because it goes beyond the anal verge (Section 10.4).</p>
 <p>Many hospitals have a directive that lets nurses send a <em>Clostridioides difficile</em> (<em>C. difficile</em>) test when a client has new diarrhea. <strong>Starting contact precautions does not need to wait for an order or a result</strong> (PIDAC, 2013b).</p>''',
  ["The right container for the test (Table 11.14), in date", "Clean, dry pan, commode insert or \"hat\"", "Wooden stick, or the spoon in the lid (<a href=\"#fig-stool\">{{ref:stool}}</a>)", "Gloves, and a gown if the client has diarrhea", "Label, requisition and biohazard bag", "What the client needs to wash, and a clean brief or pad"]) + '''
@@ -24,7 +24,6 @@ STOOL = skill_open('''<p>A stool specimen can find an infection, parasites or hi
   ("Pinworm", "A separate pinworm kit, not a stool vial", "The stool kit for parasites is not meant to find it."),
   ("Colon cancer screening (fecal immunochemical test, FIT)", "The tube in the mailed kit. Enough to cover the grooves of the stick", "For people with <strong>no symptoms</strong>. See below."),
  ], "Sources: PHO (2026a, 2026c, 2026d); Government of Ontario (2026). Other laboratories use other kits. Check your test directory.") + '''
-{{fig:stool}}
 <h2 id="{ID}-steps">Steps</h2>
 ''' + steps("Table 11.15 Collecting a stool specimen (★ critical step)", [
   (False, "Complete your before-care routine (Section 1.1), with two identifiers.", "Sets up safe care.", "Section 1.1"),

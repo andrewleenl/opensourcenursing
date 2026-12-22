@@ -49,7 +49,7 @@ YANKAUER = skill_open('''<p><strong>Oropharyngeal suction</strong> clears saliva
 
 NPSUCTION = skill_open('''<p><strong>Nasopharyngeal suction</strong> uses a soft, flexible catheter (<a href="#fig-suction_catheter">{{ref:suction_catheter}}</a>). It goes in through the nose to the <strong>pharynx</strong> (throat), to take out mucus that the client cannot cough up or swallow. It is for a client with a weak cough, wet noisy breathing and no artificial airway.</p>
 <p>It is unpleasant, and it can do harm: low oxygen, a slow or irregular heartbeat, bleeding, vomiting and spasm of the airway. Try other things first. Sit the client up, treat pain, give fluids if allowed, and help them to cough or huff (Section 16.1).</p>
-<p><strong>Nasotracheal suction</strong> goes further, through the larynx into the trachea. The risks are higher. Respiratory therapists, or nurses with special training, do it. This section stops at the pharynx.</p>''',
+<p><strong>Nasotracheal suction</strong> goes further, through the larynx into the trachea. The risks are higher. Respiratory therapists, or nurses with special training, do it. This section stops at the pharynx.</p>{{fig:np_path}}''',
 "a controlled act",
 '''<ul>
 <li>The catheter goes <strong>beyond the point in the nasal passages where they normally narrow</strong>. That is a controlled act authorized to RNs and RPNs (CNO, {y:scope}).</li>
@@ -75,7 +75,6 @@ NPSUCTION = skill_open('''<p><strong>Nasopharyngeal suction</strong> uses a soft
  (False, "Suction the mouth last with the same catheter or a Yankauer. Never go from the mouth to the nose.", "Work from the cleaner area to the dirtier one.", "Standard nursing practice"),
  (False, "Pull the glove off over the coiled catheter. Return the oxygen to the ordered level. Assess again, give mouth and nose care, do the after-care routine, and document.", "Oxygen that was turned up for suction is often left up by mistake.", "Ernstmeyer &amp; Christman (2023b)"),
 ]) + '''
-{{fig:np_path}}
 {{fig:suction_catheter}}
 <p><strong>If a client needs this often,</strong> each pass hurts the same tissue again. Ask the RRT or prescriber about a soft nasal airway, and about the cause: pain, dry secretions, sedation, a swallowing problem, or a chest infection.</p>
 ''' + box("life", "nasopharyngeal suction at every age", '''<ul>

@@ -129,8 +129,8 @@
   "licence": "CC BY-SA 4.0",
   "licence_url": "https://creativecommons.org/licenses/by-sa/4.0",
   "author": "Social.media stiegelmeyer",
-  "alt": "A hospital bed in a bright, empty room. The mattress platform is lowered close to the floor, and the side rails are folded down below the level of the mattress. A man walks past the foot of the bed.",
-  "caption": "A bed at its lowest height, with the side rails down. A low bed is one measure for a client who may roll out, and with the rails down there is nothing to climb over. Choose it only if it fits the reason for the behaviour."
+  "alt": "A hospital bed in a bright, empty room. The mattress is at about the height of a chair seat, and the side rails are folded down below the level of the mattress. A man walks past the foot of the bed.",
+  "caption": "A hospital bed that has been lowered, with the side rails down. A bed at its lowest height is one measure for a client who may roll out, and with the rails down there is nothing to climb over. Choose it only if it fits the reason for the behaviour."
  },
  {
   "slug": "rails",
@@ -240,5 +240,24 @@
   "author": "tyuta0055",
   "alt": "A small yellow, egg-shaped personal alarm. It has a blue button marked alarm, a pink button marked light, a round green speaker, and a black cord that ends in a metal clip.",
   "caption": "One kind of personal alarm, with a clip. Test yours at the start of the shift. If there is a threat, a weapon, or a feeling that you are not safe, leave, use the alarm and call for help."
+ },
+ {
+  "slug": "wristbands",
+  "commons_title": null,
+  "file": "cns18_wristbands_photo.jpg",
+  "width": 1120,
+  "height": 740,
+  "licence": "CC BY 2.0",
+  "author": "Deb",
+  "source": {
+   "kind": "Photo",
+   "title": "Holding Dad's Hand (Figure 9.1)",
+   "author": "Deb",
+   "url": "https://openstax.org/books/fundamentals-nursing/pages/9-introduction",
+   "place": "Fundamentals of Nursing (OpenStax)",
+   "licence": "CC BY 2.0",
+   "licence_url": "https://creativecommons.org/licenses/by/2.0/"
+  },
+  "change": "Cropped, and the barcodes blurred."
  }
 ]

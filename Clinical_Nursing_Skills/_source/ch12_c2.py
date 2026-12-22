@@ -18,7 +18,7 @@ EARAHS = "AHS (2023a)"
 NOSEAHS = "AHS (2023b)"
 
 TOPICAL = skill_open(
- '<p><strong>Topical</strong> medications act on the skin where you put them: creams, ointments, lotions, gels and powders. A <strong>transdermal patch</strong> is different. It sits on the skin, but the medication goes into the blood and acts on the whole body, for hours or days. A patch is as powerful as a tablet, and its errors are easy to miss.</p>',
+ '<p><strong>Topical</strong> medications act on the skin where you put them: creams, ointments, lotions, gels and powders. A <strong>transdermal patch</strong> is different. It sits on the skin, but the medication goes into the blood and acts on the whole body, for hours or days. A patch is as powerful as a tablet, and its errors are easy to miss.</p>{{fig:patch_clear}}',
  "Topical medications and patches", '''<p>Putting medication on the skin is not a controlled act. You need an order for a prescription product, and for every product in a hospital (CNO, {y:medication}). Opioid patches are controlled substances, so they need a direct order, a count, and whatever witness your policy asks for. Some creams go into a wound below the skin. For that care, see Chapter 15.</p>''',
  ["MAR and the product", "Gloves: clean for intact skin, sterile if policy asks for them on broken skin", "Water, a soft cloth and a towel", "Tongue depressor or cotton-tipped applicator, to take cream from a jar", "For a patch: scissors or clippers for hair, a sticker label if policy uses one, and a secure container for the used patch", "A witness for an opioid patch, if policy asks for one"]) + '''
 <h2 id="{ID}-cream">Steps: creams, ointments and lotions</h2>
@@ -35,7 +35,6 @@ TOPICAL = skill_open(
  (False, "Take off your gloves and clean your hands. Document the product, the site, and how the skin looks.", "The next nurse needs to know whether the skin is better or worse.", TRU + "; " + CNOD)]) + '''
 <h2 id="{ID}-patch">Steps: changing a transdermal patch</h2>
 <p>A common and serious mistake is to add a new patch and leave the old one on. Patches can be clear, small, or hidden on the back (<a href="#fig-patch_clear">{{ref:patch_clear}}</a>). A used patch is still dangerous: 10% to 95% of the medication can be left in it (AHS, 2021).</p>
-{{fig:patch_clear}}
 ''' + steps("Table 12.18 Changing a transdermal patch (★ critical step)", [
  (False, "Do the routine in Table 12.6.", "Sets up safe care.", "Section 12.1"),
  (True, "For an opioid patch, first check <strong>sedation and breathing</strong> (Section 7.5), and check that the client has been taking opioids regularly.", "A fentanyl patch can stop the breathing of a person who is not used to opioids.", FENT + "; " + PATCH),
@@ -79,10 +78,9 @@ TOPICAL = skill_open(
 ''' + doc("2026-09-16 0900 Fentanyl 12 mcg/h patch removed from right upper back, folded and placed in secure container, witnessed by L. Amoako, RN. Old site: skin intact, no redness. New fentanyl 12 mcg/h patch applied to left upper back, pressed 30 s, edges sealed. Next change 2026-09-19 at 0900. Pain 2/10, sedation score 1, respirations 14/min. Reminded client and daughter: no heating pad. — D. Rousseau, RPN")
 
 EYE = skill_open(
- '<p>Eye drops and ointments treat infection, glaucoma, dryness and inflammation, and they open the pupil for an examination. The eye holds less than one drop, so a second drop at the same time is wasted. Technique matters for three reasons: to get the medication into the eye, to keep the bottle clean, and to keep the medication out of the rest of the body.</p>',
+ '<p>Eye drops and ointments treat infection, glaucoma, dryness and inflammation, and they open the pupil for an examination. The eye holds less than one drop, so a second drop at the same time is wasted. Technique matters for three reasons: to get the medication into the eye, to keep the bottle clean, and to keep the medication out of the rest of the body.</p>{{fig:eye}}',
  "Eye medications", '''<p>Eye medications are not controlled acts. A prescription product needs an order, and in a hospital every product does (CNO, {y:medication}). Write “left eye”, “right eye” or “both eyes” in full, never OS, OD or OU (ISMP Canada, 2025a). If you must flush a chemical out of an eye, that is an emergency: start flushing with water at once, and call for help. The steps are at the end of this section.</p>''',
  ["MAR, and drops or ointment labelled <strong>ophthalmic</strong> or “for the eye”", "Gloves, if there is discharge, or if policy asks for them", "Tissues or gauze, and warm water or saline to clean the lids", "The client's own bottle: never share one"]) + '''
-{{fig:eye}}
 {{fig:tear_system}}
 <h2 id="{ID}-steps">Steps</h2>
 ''' + steps("Table 12.19 Giving eye drops and ointment (★ critical step)", [
@@ -139,13 +137,12 @@ EAR = skill_open(
  (False, "<strong>Warm the bottle</strong> in your hand for 1 to 2 minutes. Never use hot water or a microwave.", "Cold drops can cause pain and dizziness.", CIPRO + "; MyHealth.Alberta.ca (2024b)"),
  (False, "Shake the bottle if the label says so. Help the client to lie with the affected ear up.", "Gravity does the work.", EARAHS),
  (False, "Wipe the outer ear if there is drainage. Do not put anything into the canal.", "A swab pushes wax and germs deeper.", "Section 4.8"),
- (False, "<strong>Straighten the canal.</strong> In an adult, pull the top of the ear gently <strong>up and back</strong> (<a href=\"#fig-ear1\">{{ref:ear1}}</a>). In a child under 3 years, pull the lobe <strong>down and back</strong> (<a href=\"#fig-ear\">{{ref:ear}}</a>).", "A curved canal stops the drops from reaching the end.", EARAHS + "; AAP (2022)"),
+ (False, "<strong>Straighten the canal.</strong> In an adult, pull the top of the ear gently <strong>up and back</strong> (<a href=\"#fig-ear\">{{ref:ear}}</a> b). In a child under 3 years, pull the lobe <strong>down and back</strong> (<a href=\"#fig-ear\">{{ref:ear}}</a> a).", "A curved canal stops the drops from reaching the end.", EARAHS + "; AAP (2022)"),
  (False, "Hold the tip just above the opening, without touching the ear (<a href=\"#fig-ear_photo\">{{ref:ear_photo}}</a>). Let the ordered number of drops run down the <strong>side</strong> of the canal.", "A drop that lands in the middle can trap air. A clean tip keeps the bottle clean.", EARAHS + "; AAP (2022)"),
  (False, "If the label says so, press the small flap in front of the canal (the tragus) a few times (<a href=\"#fig-ear2\">{{ref:ear2}}</a>).", "It helps to push the drops down.", CIPRO),
  (False, "Ask the client to stay on their side for as long as the label says. If it does not say, 5 minutes is reasonable.", "The medication needs time to spread.", EARAHS + "; MyHealth.Alberta.ca (2024b)"),
  (False, "Use a cotton ball only if it is ordered. Place it loosely at the opening.", "Dry cotton soaks up the medication.", EARAHS),
  (False, "Repeat on the other side if ordered. Help the client to sit up slowly. Document the ear, the drops, and any drainage, pain or dizziness.", "Dizziness after ear drops is a fall risk.", CNOD)]) + '''
-{{fig:ear1}}
 {{fig:ear2}}
 ''' + box("deeper", "Sources do not agree on age and time", '''<p>Most North American sources change the direction of the pull at about <strong>3 years</strong> (AAP, 2022; AHS, 2023a). One hospital for children pulls the ear lobe back at every age (Great Ormond Street Hospital, 2024). One SickKids handout says up and back, and does not give an age limit (Hospital for Sick Children, 2013). The goal is the same: a canal that you can see into. If one direction does not open it, try the other, gently.</p>
 <p>The time on the side also varies: 60 seconds for one product (Novartis Pharmaceuticals Canada, 2017), 3 to 5 minutes (MyHealth.Alberta.ca, 2024b), and 5 to 10 minutes (AHS, 2023a).</p>''') + box("life", "ear drops at every age", '''<ul>
@@ -163,7 +160,7 @@ EAR = skill_open(
 ''' + doc("2026-09-22 1330 Ciprofloxacin and dexamethasone otic suspension, 4 drops in right ear. Bottle warmed in hand. Client on left side for 5 min. Scant clear drainage on outer ear, wiped away. Pain 3/10, was 5/10 yesterday. No dizziness on sitting up. — A. Student, PN student")
 
 NOSE = skill_open(
- '<p>Nasal sprays treat allergies and congestion. Some nasal sprays act on the whole body instead: naloxone is the best-known example (Section 19.6). Many clients spray straight up the middle and then sniff hard. Both habits cause trouble: nosebleeds, and medication that ends up in the throat.</p>',
+ '<p>Nasal sprays treat allergies and congestion. Some nasal sprays act on the whole body instead: naloxone is the best-known example (Section 19.6). Many clients spray straight up the middle and then sniff hard. Both habits cause trouble: nosebleeds, and medication that ends up in the throat.</p>{{fig:nose_adult}}',
  "Nasal medications", '''<p>Spraying medication just inside the nostril is not a controlled act. Going <strong>beyond the point where the nasal passages normally narrow</strong> is (CNO, {y:scope}), so the tip stays just inside. A prescription product needs an order, and in a hospital every product does (CNO, {y:medication}).</p>''',
  ["MAR, and the spray labelled for the nose", "Tissues", "Gloves, if you will touch secretions", "A clean cloth to wipe the tip", "The product's instructions for priming"]) + '''
 <h2 id="{ID}-steps">Steps</h2>
@@ -179,7 +176,6 @@ NOSE = skill_open(
  (False, "Ask them to breathe out through the mouth. Repeat on the other side if ordered. Wait for a few minutes before they blow their nose.", "It needs time to settle on the lining.", FLON + "; " + SNP),
  (False, "Wipe the tip and put the cap on. Document the product, the nostril and the number of sprays.", "One client, one bottle: never share.", "AHS (2023b); " + CNOD)]) + '''
 {{fig:nose_prime}}
-{{fig:nose_adult}}
 ''' + box("deeper", "How strong is this evidence?", '''<p>Not very strong. A review of research on nasal steroid sprays found no clear proof that one technique is best (Benninger et al., 2004). But there is a clue about safety. In a small group of people whose nose bled while they used a steroid spray, 25 of 32 bleeds (78%) were on the <strong>same side as the hand</strong> that held the bottle (Benninger, 2008). That supports using the opposite hand and aiming outward.</p>
 <p>Handouts also differ. One Alberta sheet tells clients to block the other nostril while they inhale (AHS, 2023b), and many drawings show the same. Kelleher (2016) advises against blocking it, and against a strong sniff. If a product's own instructions are different, follow the label.</p>''') + box("teach", "Two kinds of spray", '''<ul>
 <li><strong>Steroid sprays</strong> for allergies work slowly. They need to be used every day, and it can take days to weeks to feel the full effect.</li>

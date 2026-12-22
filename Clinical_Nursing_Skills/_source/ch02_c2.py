@@ -1,7 +1,7 @@
 from lib import steps, box, table, doc, sbar, skill_open
 
 PRECAUTIONS = skill_open(
- '<p>Additional precautions are added to routine practices when a client has, or may have, an infection that spreads by contact, by droplets or through the air. Setting them up means putting the client in the right place, getting the right equipment to the door, telling everyone who needs to know, and making sure that the client is not forgotten behind it (Provincial Infectious Diseases Advisory Committee [PIDAC], 2025b).</p>',
+ '<p>Additional precautions are added to routine practices when a client has, or may have, an infection that spreads by contact, by droplets or through the air. Setting them up means putting the client in the right place, getting the right equipment to the door, telling everyone who needs to know, and making sure that the client is not forgotten behind it (Provincial Infectious Diseases Advisory Committee [PIDAC], 2025b).</p>{{fig:negroom}}',
  "Nurses can start precautions", '<p>Starting additional precautions is not a controlled act. PIDAC (2025b) says that every health care setting should have a policy that lets <strong>any regulated health professional start them as soon as symptoms appear</strong>, without waiting for a laboratory result. RNs and RPNs do this. Students do it with their instructor or nurse. <strong>Stopping</strong> them is different: consult infection prevention and control (IPAC) first, or follow your agency\'s policy.</p>',
  ["The correct sign for the door or bed space", "A cart or caddy with gloves, gowns, medical masks, eye protection and, for airborne precautions, N95 respirators", "Hand rub inside and outside the room", "Waste container, laundry hamper and, if needed, a sharps container inside the room", "Dedicated equipment: thermometer, stethoscope, blood pressure cuff, commode", "Disinfectant your agency approves, including a sporicide for <em>C. difficile</em>", "Masks, tissues and hand rub for the client"]) + '''
 <h2 id="{ID}-types">The three types</h2>
@@ -41,7 +41,6 @@ PRECAUTIONS = skill_open(
  (False, "Limit transport to what is needed. Call ahead. The client wears a medical mask for droplet or airborne precautions, never an N95. Staff who move a client with TB wear an N95.", "Warns the next department, and controls the source.", "PIDAC (2025b)"),
  (False, "Document the type, the reason, the start time, who was told and what was taught. Review every day. Consult IPAC before you stop.", "Precautions should last as long as the risk does, and no longer.", "PIDAC (2025b)"),
 ]) + '''
-{{fig:negroom}}
 {{fig:monitor}}
 {{fig:signs}}
 <p>After a client on airborne precautions leaves, keep the door closed until the air has cleared. With 12 air changes an hour, it takes about 23 minutes to remove 99% of airborne particles, and about 35 minutes to remove 99.9% (PIDAC, 2025b). If nobody knows the number of air changes, two hours is a careful estimate (Public Health Ontario, 2026). Your agency may set one fixed time. Anyone who goes in sooner needs an N95.</p>
@@ -79,7 +78,7 @@ PRECAUTIONS = skill_open(
 ''' + doc("2026-03-03 0735. Loose watery stools x4 since 0000. T 38.1 °C, HR 98, BP 112/64, abdomen soft, tender LLQ. Contact precautions started 0715: sign posted, gown and gloves at door, dedicated commode and cuff. Reason and hand washing explained; client repeated back correctly. Dr. K. Yellowhorn and IPAC notified 0725. Stool specimen sent 0730 as ordered. ——— N. Siddiqui, RPN")
 
 SHARPS = skill_open(
- '<p>A needlestick can pass hepatitis B, hepatitis C or human immunodeficiency virus (HIV) from one person to another in a second. Most injuries can be prevented by how you plan, hold and discard a sharp. When one does happen, what you do in the first minutes and hours makes a real difference. This section covers both, using guidance from Ontario, the Public Health Agency of Canada (PHAC) and the Canadian Centre for Occupational Health and Safety [CCOHS] (2024). Chapter 13 teaches the sharps steps for injections.</p>',
+ '<p>A needlestick can pass hepatitis B, hepatitis C or human immunodeficiency virus (HIV) from one person to another in a second. Most injuries can be prevented by how you plan, hold and discard a sharp. When one does happen, what you do in the first minutes and hours makes a real difference. This section covers both, using guidance from Ontario, the Public Health Agency of Canada (PHAC) and the Canadian Centre for Occupational Health and Safety [CCOHS] (2024). Chapter 13 teaches the sharps steps for injections.</p>{{fig:sharps_wall}}',
  "Safe sharps are the law in Ontario", '''<p>Handling sharps is part of many controlled acts, but preventing and responding to an injury needs no order. It is a duty.</p>
 <ul>
 <li>Employers must provide safety-engineered needles, and workers must use them, with narrow exceptions (O. Reg. 474/07).</li>
@@ -92,15 +91,13 @@ SHARPS = skill_open(
  (True, "Before you start, put a sharps container within reach. Check that it is below the fill line (<a href=\"#fig-sharps_wall\">{{ref:sharps_wall}}</a>), or less than three-quarters full.", "The shorter the trip to the container, the lower the risk. Overfilled containers injure people.", "PIDAC (2026); CCOHS (2024)"),
  (False, "Use a safety-engineered device, and know how its safety feature works before you use it on a client.", "It is required, and fumbling with a new device is a risk.", "O. Reg. 474/07"),
  (False, "Explain the procedure. Get help if the client may move suddenly. Clear the area and turn on the light.", "Sudden movement and clutter cause injuries.", "CCOHS (2024); Standard nursing practice"),
- (False, "Keep your eyes on the sharp while it is exposed (<a href=\"#fig-needle_open\">{{ref:needle_open}}</a>). Never pass it from hand to hand. If someone else needs it, put it down in a tray or agreed space.", "Passing is a common moment for injury to a colleague.", "CCOHS (2024)"),
- (True, "Right after use, turn on the safety feature (<a href=\"#fig-needle_shut\">{{ref:needle_shut}}</a>). <strong>Do not bend, break or recap</strong> a used needle.", "Recapping moves your other hand toward the point.", "O. Reg. 67/93; PIDAC (2026)"),
+ (False, "Keep your eyes on the sharp while it is exposed (<a href=\"#fig-needle\">{{ref:needle}}</a>, 1). Never pass it from hand to hand. If someone else needs it, put it down in a tray or agreed space.", "Passing is a common moment for injury to a colleague.", "CCOHS (2024)"),
+ (True, "Right after use, turn on the safety feature (<a href=\"#fig-needle\">{{ref:needle}}</a>, 2). <strong>Do not bend, break or recap</strong> a used needle.", "Recapping moves your other hand toward the point.", "O. Reg. 67/93; PIDAC (2026)"),
  (True, "Drop the whole device into the sharps container yourself, at once. Do not set it on the bed, the tray or a table. Never reach in.", "A sharp left behind injures the next person, often a cleaner or the client.", "O. Reg. 67/93; PIDAC (2026)"),
  (False, "Close and replace the container when it reaches the fill line. Do not push sharps down.", "Pushing down can force a point back up.", "PIDAC (2026); Standard nursing practice"),
  (False, "Count your sharps and check the bed and the floor before you leave.", "Finds a lost needle before someone else does.", "Standard nursing practice"),
 ]) + '''
-{{fig:sharps_wall}}
-{{fig:needle_open}}
-{{fig:needle_shut}}
+{{fig:needle}}
 <p>Safety devices help, but they do not remove the risk. A Cochrane review found that the evidence for them was mostly of low quality and that results varied between devices (Reddy et al., 2017). The feature works only if you activate it, every time.</p>
 <h2 id="{ID}-response">Steps: after a needlestick or splash</h2>
 {{tab:needlestick}}

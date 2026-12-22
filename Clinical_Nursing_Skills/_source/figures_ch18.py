@@ -2,7 +2,7 @@ FIGS = {
  # 18.1
  "room": dict(photo="cns18_room_photo.jpg", source=[dict(kind="Photos", title="Private patient room", author="Arousta", prep="via", place="Wikimedia Commons", url="https://commons.wikimedia.org/wiki/File:Private_patient_room.jpg", licence="CC BY-SA 4.0", licence_url="https://creativecommons.org/licenses/by-sa/4.0/"), dict(title="Proper Footwear", author="Glynda Rees Doyle and Jodie Anita McCutcheon", place="Clinical Procedures for Safer Patient Care (BCcampus)", url="https://opentextbc.ca/clinicalskills/chapter/3-7-fall-prevention/", licence="CC BY 4.0", licence_url="https://creativecommons.org/licenses/by/4.0/")], change="Cropped, numbered and placed side by side.",
   alt="Two photos. 1, an empty single hospital room with a wooden floor that is clear and dry. A made bed has split rails: the two at the head are up and the two at the foot are down. A bedside table with a telephone stands at the head of the bed, an overbed table crosses the bed, and an armchair and a sofa stand by the window. 2, close-up of a hand helping a person into their own laced running shoe, over a grey sock, with the heel inside.",
-  cap="Universal fall precautions, for every client, every time. 1, a clear, dry floor, with the table, telephone and water within reach of the bed. Before you leave, also check that the bed is low with the brakes on, the call bell is where the client's hand rests, and there is a light for the way to the toilet. 2, the client's own shoes, with a closed back and a non-slip sole, and the client's own walking aid within reach."),
+  cap="Universal fall precautions, for every client, every time. 1, a clear, dry floor, with the table and the telephone within reach of the bed. Check the bed height, the brakes, the call bell and the night light too. 2, the client's own shoes, with a closed back and a non-slip sole, and the client's own walking aid within reach."),
  "callbell": dict(title="Hill-Rom hospital bed TV remote control.JPG",
   alt="A white hospital bed handset. It has light buttons, a dark red nurse call button with a white cross in the middle, and a blue pad of television and number buttons.",
   cap="A call bell with many buttons. Show the client which one calls you, and watch them press it. A client who cannot see or press it needs another kind, such as a soft pad, or more frequent visits."),
@@ -27,8 +27,8 @@ FIGS = {
   cap="Subdural bleeding after an injury (arrow). The blood presses on the brain and pushes it across. In an older client, or one who takes a blood thinner, this can build up over hours or days."),
  # 18.3
  "lowbed": dict(title="Krankenhausbett Puro.jpg",
-  alt="A hospital bed in a bright, empty room. The mattress platform is lowered close to the floor, and the side rails are folded down below the level of the mattress. A man walks past the foot of the bed.",
-  cap="A bed at its lowest height, with the side rails down. A low bed is one measure for a client who may roll out, and with the rails down there is nothing to climb over. Choose it only if it fits the reason for the behaviour."),
+  alt="A hospital bed in a bright, empty room. The mattress is at about the height of a chair seat, and the side rails are folded down below the level of the mattress. A man walks past the foot of the bed.",
+  cap="A hospital bed that has been lowered, with the side rails down. A bed at its lowest height is one measure for a client who may roll out, and with the rails down there is nothing to climb over. Choose it only if it fits the reason for the behaviour."),
  "rails": dict(title="Hospital Bed 2011.JPG",
   alt="An empty electric hospital bed with split side rails. The rail at the head on the far side is raised. The rails on the near side are lowered.",
   cap="Split rails. One rail up near the head can help a client to turn and sit. All of the rails up, to keep in a client who wants to leave the bed, is a restraint."),
@@ -53,4 +53,8 @@ FIGS = {
  "alarm": dict(title="Personal alarm.jpg",
   alt="A small yellow, egg-shaped personal alarm. It has a blue button marked alarm, a pink button marked light, a round green speaker, and a black cord that ends in a metal clip.",
   cap="One kind of personal alarm, with a clip. Test yours at the start of the shift. If there is a threat, a weapon, or a feeling that you are not safe, leave, use the alarm and call for help."),
+ # December 22, 2026: from OpenStax; viewed, and its licence checked.
+ "wristbands": dict(photo="cns18_wristbands_photo.jpg", source=dict(kind="Photo", title="Holding Dad's Hand (Figure 9.1)", author="Deb", url="https://openstax.org/books/fundamentals-nursing/pages/9-introduction", place="Fundamentals of Nursing (OpenStax)", licence="CC BY 2.0", licence_url="https://creativecommons.org/licenses/by/2.0/"), change="Cropped, and the barcodes blurred.",
+   alt="Close-up photograph of a client's wrist with three bands: a yellow band that says fall risk, a white identification band whose barcodes are blurred, and a red band that says allergy.",
+   cap="Bands that warn about a fall risk and an allergy. A band does not prevent a fall: the plan does. Colours can differ between agencies, so read the words."),
 }

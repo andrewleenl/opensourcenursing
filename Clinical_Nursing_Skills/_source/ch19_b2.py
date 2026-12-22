@@ -1,7 +1,7 @@
 """Chapter 19, skills 19.3 and 19.4."""
 from lib import steps, box, table, doc, sbar, skill_open
 
-AED = skill_open('''<p>An <strong>automated external defibrillator</strong> (AED) reads the heart rhythm. If the rhythm is one that a shock can stop, it tells you to give the shock. The shock does not start a silent heart. It stops an electrical storm, so that the heart can find its own beat again. Each minute without a shock lowers the chance that it will work by about 10% (Schlesinger, 2024a). The AED talks you through the steps. Your skill is to place the pads well, keep everyone clear, and lose almost no time from cardiopulmonary resuscitation (CPR).</p>''',
+AED = skill_open('''<p>An <strong>automated external defibrillator</strong> (AED) reads the heart rhythm. If the rhythm is one that a shock can stop, it tells you to give the shock. The shock does not start a silent heart. It stops an electrical storm, so that the heart can find its own beat again. Each minute without a shock lowers the chance that it will work by about 10% (Schlesinger, 2024a). The AED talks you through the steps. Your skill is to place the pads well, keep everyone clear, and lose almost no time from cardiopulmonary resuscitation (CPR).</p>{{fig:aedopen}}''',
 "anyone may use an AED in an emergency",
 '''<ul>
 <li>Applying electricity for defibrillation is a <strong>controlled act</strong> (O. Reg. 107/96, s. 1). The emergency exception in section 29 (1) (a) of the <em>Regulated Health Professions Act, 1991</em> covers first aid. Registered nurses (RNs), registered practical nurses (RPNs), students and the public may all use an AED in an emergency.</li>
@@ -10,7 +10,6 @@ AED = skill_open('''<p>An <strong>automated external defibrillator</strong> (AED
 </ul>''',
 ["AED with a charged battery, and pads that have not expired", "Spare pads, and child pads or a child key", "Towel, razor and scissors (often in a small pouch on the case)", "Gloves"]) + '''
 <h2 id="{ID}-steps">Steps</h2>
-{{fig:aedopen}}
 ''' + steps("Table 19.11 Using an AED on an adult (★ critical step)", [
  (False, "Keep CPR going. Put the AED beside the client's head, and <strong>turn it on first</strong> (<a href=\"#fig-aedopen\">{{ref:aedopen}}</a>).", "The voice leads you. One person compresses while the other runs the AED.", "Canadian Red Cross (2017); device instructions"),
  (False, "Bare the chest. Dry it if it is wet. With gloves on, peel off any medication patch you can see, and wipe the skin.", "Pads do not stick to wet skin. A patch blocks the current, and the medication can pass into your own skin.", "Canadian Red Cross (2017)"),
@@ -56,7 +55,8 @@ AED = skill_open('''<p>An <strong>automated external defibrillator</strong> (AED
 <h2 id="{ID}-doc">Documentation example</h2>
 ''' + doc("1032 Went limp in dialysis chair. No response, no normal breathing, no pulse. Chair laid flat. Code called, CPR started 1032. 1034 AED on. Nitroglycerin patch removed from L chest, skin wiped. Pads R upper chest and L side of chest. 1035 shock advised, all clear, 1 shock given, CPR resumed at once. 1037 moving L arm, RR 14, P 92 regular. Recovery position, pads left on. Oxygen 15 L/min by non-rebreather, SpO₂ 97%. 1038 code team arrived, care handed over. Skin under pads intact. AED removed from service for download and new pads. ——— W. Fontaine, RPN")
 
-CHOKE = skill_open('''<p><strong>Choking</strong> is a foreign body, most often food, that blocks the airway. A partly blocked airway lets air past, and the person coughs. A fully blocked airway is silent, and the person can lose consciousness within minutes. The skill is to tell the two apart, then to push air up from below the object with back blows and thrusts. If the person goes limp, the treatment becomes cardiopulmonary resuscitation (CPR).</p>''',
+CHOKE = skill_open('''<p><strong>Choking</strong> is a foreign body, most often food, that blocks the airway. A partly blocked airway lets air past, and the person coughs. A fully blocked airway is silent, and the person can lose consciousness within minutes. The skill is to tell the two apart, then to push air up from below the object with back blows and thrusts. If the person goes limp, the treatment becomes cardiopulmonary resuscitation (CPR).</p>
+{{fig:backblow}}''',
 "act at once, no order needed",
 '''<ul>
 <li>Back blows, thrusts and CPR are <strong>not controlled acts</strong>. Registered nurses (RNs), registered practical nurses (RPNs), students and the public all do them.</li>
@@ -66,8 +66,8 @@ CHOKE = skill_open('''<p><strong>Choking</strong> is a foreign body, most often 
 </ul>''',
 ["Your hands", "Phone or code button", "Gloves", "At the bedside of a client at risk: suction with a Yankauer tip, and oxygen", "Bag-valve-mask and automated external defibrillator (AED), if the person goes limp"]) + '''
 <h2 id="{ID}-steps">Steps</h2>
-{{tab:choke}}
 {{fig:chokesign}}
+{{tab:choke}}
 ''' + steps("Table 19.15 Choking in an adult, awake and then unresponsive (★ critical step)", [
  (False, "Ask: \"Are you choking? Can you speak?\" Listen. A <strong>strong cough or speech</strong>: tell them to keep coughing, stay close, and keep watching. Do nothing else: no back blows, and no water.", "A strong cough works better than anything you can do.", "Heart and Stroke Foundation of Canada [HSFC] (2025a)"),
  (False, "<strong>Weak or silent cough, no speech, a high-pitched noise or none, hands at the throat (<a href=\"#fig-chokesign\">{{ref:chokesign}}</a>), blue or grey lips, or confusion:</strong> the blockage is severe. Call for help now, or send someone: the code line, or 911.", "It can turn into cardiac arrest very fast.", "HSFC (2025a, 2025d)"),
@@ -85,7 +85,6 @@ CHOKE = skill_open('''<p><strong>Choking</strong> is a foreign body, most often 
  (False, "Once it is clear, give oxygen if the SpO₂ is low. Have a physician or nurse practitioner assess everyone who had a severe blockage or any thrusts.", "Thrusts can injure organs inside the belly or chest, and part of the object may still be there.", "Canadian Red Cross (2017)"),
  (False, "Stop the meal. Hold food, fluids and oral medications until swallowing has been assessed. Save the object. Report and document.", "The next bite may do the same.", "Agency policy; Section 8.2"),
 ]) + '''
-{{fig:backblow}}
 {{fig:thrust}}
 <p><strong>If you choke and you are alone:</strong> call 911 and leave the line open, go where people can see you, and thrust your own belly against a firm edge such as a chair back or a counter (Canadian Red Cross, 2025).</p>
 ''' + box("canada", "three answers to one question", '''<p>Canadian sources do not say exactly the same thing in December 2026.</p>

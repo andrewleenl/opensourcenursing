@@ -4,7 +4,7 @@ EPA, WA = "Houghton et al. (2010)", "WA Country Health Service (2026)"
 CW = "Cleland &amp; Wasiak (2007)"
 STD = "Standard nursing practice"
 
-HEAT = skill_open('''<p>Superficial heat warms the skin and the tissue just under it. It relaxes muscle and can ease aches. The best evidence is for back pain that has lasted less than 3 months: heat gives a small benefit for a short time (French et al., 2006). For most other uses the evidence is thin, so the risk of a burn has to stay very low.</p>''',
+HEAT = skill_open('''<p>Superficial heat warms the skin and the tissue just under it. It relaxes muscle and can ease aches. The best evidence is for back pain that has lasted less than 3 months: heat gives a small benefit for a short time (French et al., 2006). For most other uses the evidence is thin, so the risk of a burn has to stay very low.</p>{{fig:heat_pad}}''',
  "heat", '''<p>A simple warm pack is not a controlled act, and RNs and RPNs can both apply one. Many agencies still want an order, a care plan entry or a physiotherapist's advice, and some do not allow hot packs at all. Check your policy. If an unregulated care provider applies the pack, the nurse still does the screening, and makes sure that the skin is checked.</p>''',
  ["Warm pack and the agency's warming device, or another approved heat product", "Dry cover or towel, every time", "Two small items for a sensation test, for example one cool and one comfortably warm", "Timer", "Call bell", "Wipes to clean the pack afterward"]) + '''
 <h2 id="{ID}-who">Who should not have heat</h2>
@@ -36,9 +36,8 @@ HEAT = skill_open('''<p>Superficial heat warms the skin and the tissue just unde
   (False, "Reassess the pain with the same scale.", "You need to know whether it is worth repeating.", "Section 7.1"),
   (False, "Complete your after-care routine (Section 1.1). Clean the pack, return it to the device, and document.", "Packs are shared between clients.", WA + "; CNO ({y:documentation})"),
  ]) + '''<p class="small">Source note: No Ontario or Canadian source was found in December 2026 for testing the pack on your own inner wrist (step 7). A hospital procedure from Western Australia and a U.S. patient safety case are cited instead.</p>
-{{fig:heat_pad}}
-{{fig:water_cover}}
 <p>You may still see hot water bottles and electric pads (<a href="#fig-heat_pad">{{ref:heat_pad}}</a>) brought from home. Burn specialists advise against devices whose temperature cannot be measured (Cleland &amp; Wasiak, 2007), and many agencies do not allow them. Follow your policy. When you visit a client at home, teach safe use.</p>
+{{fig:water_cover}}
 ''' + box("teach", "using heat at home", '''<ul>
 <li>Use heat for 15 to 20 minutes at a time, with a cloth between it and the skin (Cleland &amp; Wasiak, 2007). Set a timer, and do not use it in bed at night.</li>
 <li>Do not lie on it. Do not put it over a medication patch (ISMP Canada, 2012).</li>
@@ -58,11 +57,11 @@ HEAT = skill_open('''<p>Superficial heat warms the skin and the tissue just unde
 <h2 id="{ID}-doc">Documentation example</h2>
 ''' + doc("2026-11-18 1350 Low back pain 5/10, dull ache, no leg pain or numbness. Tells warm from cool at site. Skin intact. Covered warm pack to lower back 1350 to 1410 per care plan. Skin slightly pink at 1355 and 1410, usual colour at 1430. Pain 3/10 at 1430, able to sit up in chair. ——— M. Baraka, RPN")
 
-COLD = skill_open('''<p>Cold narrows the blood vessels, slows the nerves and dulls pain. It is often used for a new sprain or after joint surgery. The evidence is weaker than many people think. After knee replacement, cold may lower pain slightly at 48 hours, but the certainty is low (Aggarwal et al., 2025). For back pain, there is too little research to say (French et al., 2006). Some clients still find it helpful, so offer it, time it and check it.</p>''',
+COLD = skill_open('''<p>Cold narrows the blood vessels, slows the nerves and dulls pain. It is often used for a new sprain or after joint surgery. The evidence is weaker than many people think. After knee replacement, cold may lower pain slightly at 48 hours, but the certainty is low (Aggarwal et al., 2025). For back pain, there is too little research to say (French et al., 2006). Some clients still find it helpful, so offer it, time it and check it.</p>{{fig:gel_pack}}''',
  "cold", '''<p>A simple cold pack is not a controlled act, and RNs and RPNs can both apply one. Check whether your agency needs an order, above all after surgery. Sources differ here. A Canadian review supports short sessions of cold after surgery (Houghton et al., 2010). One hospital policy does not allow packs on surgical incisions during the hospital stay (WA Country Health Service, 2026). Follow the surgeon's order and your policy.</p>''',
  ["Cold gel pack (<a href=\"#fig-gel_pack\">{{ref:gel_pack}}</a>), or a sealed bag of ice with a little water and the air squeezed out, or a single-use instant pack (<a href=\"#fig-cold_instant\">{{ref:cold_instant}}</a>)", "Dry cloth or cover", "Waterproof pad", "Timer", "Call bell"]) + '''
 {{fig:cold_instant}}
-{{fig:gel_pack}}
+{{fig:ice_packs}}
 <h2 id="{ID}-who">Who should not have cold</h2>
 ''' + table("Table 7.10 Cold: when not to use it, and when to take care", ["Client or site", "What to do, and why"], [
   ("Cold allergy (cold urticaria)", "Do not use. It causes hives, and can lead to a whole-body reaction."),
@@ -89,7 +88,6 @@ COLD = skill_open('''<p>Cold narrows the blood vessels, slows the nerves and dul
   (False, "Complete your after-care routine (Section 1.1). Clean or discard the pack, and document.", "The record should show time on, time off and the skin.", "CNO ({y:documentation})"),
  ]) + '''
 {{tab:cold}}
-{{fig:ice_packs}}
 <p>You may still see ice ordered or left on "continuously". A simple pack should come off at 20 minutes. Cooling machines with a pump and a pad are different. Follow the surgeon's order and the manufacturer's directions, and check the skin under the pad.</p>
 ''' + box("life", "cold", '''<ul>
 <li><strong>Infants and young children</strong> cool quickly and cannot report numbness. Use cold only if it is ordered, for short times, and stay with them.</li>

@@ -2,12 +2,19 @@
  {
   "slug": "gauges",
   "commons_title": "IV Catheters 14.jpg",
-  "file": "cns14_gauges.jpg",
+  "file": "cns14_gauges_trim.jpg",
   "width": 1600,
-  "height": 1067,
+  "height": 851,
   "licence": "CC BY-SA 4.0",
   "licence_url": "https://creativecommons.org/licenses/by-sa/4.0",
   "author": "Intropin (Mark Oniffrey)",
+  "change": "Cropped.",
+  "crop": [
+   0.04,
+   0.255,
+   0.93,
+   0.965
+  ],
   "alt": "Photograph of five peripheral intravenous catheters in a row, from a wide needle with a grey hub on the left to a thin needle with a yellow hub on the right. The hubs are grey, green, pink, blue and yellow.",
   "caption": "Five catheters, from left to right: 16 gauge (grey hub), 18 (green), 20 (pink), 22 (blue) and 24 (yellow). The larger the number, the thinner the catheter. Read the number on the package; do not rely on colour."
  },
@@ -22,6 +29,25 @@
   "author": "OpenStax College",
   "alt": "Labelled drawing of the veins of the shoulder, arm and hand. The cephalic vein runs up the thumb side, the basilic vein up the little finger side, and the median cubital vein joins them at the bend of the elbow.",
   "caption": "Veins of the arm. The cephalic, basilic and median antebrachial veins of the forearm suit an IV. The median cubital vein at the elbow suits a blood sample."
+ },
+ {
+  "slug": "fistula",
+  "commons_title": null,
+  "file": "cns14_fistula_photo.jpg",
+  "width": 1142,
+  "height": 765,
+  "licence": "CC BY 4.0",
+  "author": "Ricardo Peralta and colleagues",
+  "source": {
+   "kind": "Photos",
+   "title": "Brachio-cephalic arteriovenous fistula at left upper arm (Figure 1)",
+   "author": "Ricardo Peralta and colleagues",
+   "place": "Hemodialysis International, volume 26, issue 1",
+   "url": "https://doi.org/10.1111/hdi.12962",
+   "licence": "CC BY 4.0",
+   "licence_url": "https://creativecommons.org/licenses/by/4.0/"
+  },
+  "change": "Two of three photos, cropped and renumbered."
  },
  {
   "slug": "sites",
@@ -189,16 +215,24 @@
   "caption": "A dial flow regulator. The numbers are only a guide. Count the drops, because height, position and the vein all change the flow."
  },
  {
-  "slug": "two_bags",
-  "commons_title": "IV Bags (32518603596).jpg",
-  "file": "cns14_two_bags.jpg",
-  "width": 1600,
-  "height": 1501,
+  "slug": "bag_level",
+  "commons_title": null,
+  "file": "cns14_bag_level_photo.jpg",
+  "width": 864,
+  "height": 570,
   "licence": "CC BY 2.0",
-  "licence_url": "https://creativecommons.org/licenses/by/2.0",
   "author": "NIAID",
-  "alt": "Photograph of two hanging IV bags. The bag on the left is about half full of clear fluid. The bag on the right is almost empty, with a little yellow fluid at the bottom.",
-  "caption": "The bag on the right is almost empty. Have the next bag ready before this point, so that the line does not run dry."
+  "source": {
+   "kind": "Photo",
+   "title": "IV Bags (32518603596)",
+   "author": "NIAID",
+   "prep": "via",
+   "place": "Wikimedia Commons",
+   "url": "https://commons.wikimedia.org/wiki/File:IV_Bags_(32518603596).jpg",
+   "licence": "CC BY 2.0",
+   "licence_url": "https://creativecommons.org/licenses/by/2.0/"
+  },
+  "change": "Cropped."
  },
  {
   "slug": "stopcock",
@@ -296,12 +330,19 @@
  {
   "slug": "picc_drawing",
   "commons_title": "Blausen 0193 Catheter PICC.png",
-  "file": "cns14_picc_drawing.png",
-  "width": 1024,
-  "height": 768,
+  "file": "cns14_picc_drawing_trim.jpg",
+  "width": 778,
+  "height": 737,
   "licence": "CC BY 3.0",
   "licence_url": "https://creativecommons.org/licenses/by/3.0",
   "author": "Blausen Medical Communications, Inc.",
+  "change": "Cropped.",
+  "crop": [
+   0.08,
+   0.04,
+   0.84,
+   1.0
+  ],
   "alt": "Labelled drawing of a chest and arm. A PICC enters the upper arm, follows the vein past the shoulder, and ends in the large vein just above the heart. The tail with a cap hangs outside the arm.",
   "caption": "A PICC goes in through an arm vein, but its tip is just above the heart. That is why it gets the same care as any central line."
  },
@@ -320,12 +361,19 @@
  {
   "slug": "port",
   "commons_title": "Venous Access Port Catheter.png",
-  "file": "cns14_port.png",
+  "file": "cns14_port_cut.jpg",
   "width": 1024,
-  "height": 768,
+  "height": 571,
   "licence": "CC BY-SA 4.0",
   "licence_url": "https://creativecommons.org/licenses/by-sa/4.0",
   "author": "BruceBlaus",
+  "change": "Cropped.",
+  "crop": [
+   0,
+   0,
+   1,
+   0.743
+  ],
   "alt": "Drawing of an implanted port under the skin of the upper chest. Labels show the port, the place where the catheter enters a vein below the collarbone, and the end of the catheter near the heart.",
   "caption": "An implanted port sits fully under the skin. A trained nurse reaches it through the skin with a special non-coring needle."
  },
@@ -344,12 +392,19 @@
  {
   "slug": "blood_bag",
   "commons_title": "Blausen 0086 Blood Bag.png",
-  "file": "cns14_blood_bag.png",
+  "file": "cns14_blood_bag_cut.jpg",
   "width": 1500,
-  "height": 1500,
+  "height": 1332,
   "licence": "CC BY 3.0",
   "licence_url": "https://creativecommons.org/licenses/by/3.0",
   "author": "Blausen Medical Communications, Inc.",
+  "change": "Cropped.",
+  "crop": [
+   0,
+   0,
+   1,
+   0.888
+  ],
   "alt": "Drawing of a bag of red blood cells. The label shows the collection date, unit number, expiry date, bar codes and the blood group B, Rh positive.",
   "caption": "The label of a blood bag. The unit number, the blood group and the expiry date must each match the papers."
  },
@@ -406,9 +461,9 @@
  {
   "slug": "tubing_label",
   "commons_title": null,
-  "file": "cns14_tubing_label_photo.jpg",
-  "width": 722,
-  "height": 1400,
+  "file": "cns14_tubing_label_close_photo.jpg",
+  "width": 1339,
+  "height": 900,
   "licence": "CC BY 4.0",
   "author": "Glynda Rees Doyle and Jodie Anita McCutcheon",
   "source": {

@@ -14,12 +14,19 @@
  {
   "slug": "heat_pad",
   "commons_title": "Electric heating pad.jpg",
-  "file": "cns07_heat_pad.jpg",
-  "width": 1067,
+  "file": "cns07_heat_pad_close.jpg",
+  "width": 1495,
   "height": 1600,
   "licence": "CC BY-SA 3.0",
   "licence_url": "https://creativecommons.org/licenses/by-sa/3.0",
   "author": "Jen",
+  "change": "Cropped.",
+  "crop": [
+   0.04,
+   0.155,
+   0.93,
+   0.79
+  ],
   "alt": "Photograph of an electric heating pad in a pale cloth cover, with its cord, plug and hand control, on a wooden floor.",
   "caption": "An electric heating pad for home use. It stays hot for as long as it is on, so falling asleep with one is a common way to get burned."
  },
@@ -62,12 +69,19 @@
  {
   "slug": "gel_pack",
   "commons_title": "熱さま やわらか アイス枕 (639561342).jpg",
-  "file": "cns07_gel_pack.jpg",
-  "width": 1200,
+  "file": "cns07_gel_pack_close.jpg",
+  "width": 1550,
   "height": 1600,
   "licence": "CC BY 2.0",
   "licence_url": "https://creativecommons.org/licenses/by/2.0",
   "author": "yamada kazuyuki from Higashi-betsuin, Japan",
+  "change": "Cropped.",
+  "crop": [
+   0.0,
+   0.15,
+   0.93,
+   0.87
+  ],
   "alt": "Photo of a soft, flat, blue gel pack lying on a dark wooden floor. The gel inside its clear plastic cover is lumpy, and printing on the cover is in Japanese.",
   "caption": "A soft cold gel pack. Put a dry cloth between the pack and the skin, every time."
  },
@@ -86,12 +100,19 @@
  {
   "slug": "sleep_pos",
   "commons_title": "Sleeping Positions for Back Pain.png",
-  "file": "cns07_sleep_pos.png",
+  "file": "cns07_sleep_pos_cut.jpg",
   "width": 1500,
-  "height": 750,
+  "height": 588,
   "licence": "CC BY-SA 4.0",
   "licence_url": "https://creativecommons.org/licenses/by-sa/4.0",
   "author": "BruceBlaus",
+  "change": "Cropped.",
+  "crop": [
+   0,
+   0,
+   1,
+   0.784
+  ],
   "alt": "Drawing of three people lying in bed with a pillow: on the back with a pillow under the knees, on the side with a pillow between the knees, and on the front with a pillow under the abdomen.",
   "caption": "Three ways to support a sore back with a pillow: under the knees, between the knees, or under the abdomen. Let the client choose, unless there are movement limits."
  },
@@ -110,12 +131,19 @@
  {
   "slug": "foot",
   "commons_title": "Foot Care Foot Massage.png",
-  "file": "cns07_foot.png",
+  "file": "cns07_foot_cut.jpg",
   "width": 1024,
-  "height": 768,
+  "height": 668,
   "licence": "CC BY-SA 4.0",
   "licence_url": "https://creativecommons.org/licenses/by-sa/4.0",
   "author": "BruceBlaus",
+  "change": "Cropped.",
+  "crop": [
+   0,
+   0,
+   1,
+   0.87
+  ],
   "alt": "Four drawings of two hands massaging a foot: pressing the sole with both thumbs, holding the toes, stroking the top of the foot, and supporting the heel.",
   "caption": "Ways to hold and stroke the foot. Check the skin and the circulation first, and do not massage a leg or foot that may have a blood clot."
  },
@@ -214,7 +242,7 @@
   "licence": "CC BY-SA 4.0",
   "licence_url": "https://creativecommons.org/licenses/by-sa/4.0",
   "author": "James Heilman, MD",
-  "alt": "Photograph of an open take-home naloxone kit. It holds a labelled bottle for the naloxone ampoules, three wrapped syringes with needles, alcohol pads, gloves, a face shield for rescue breathing, and a card with the steps to follow.",
+  "alt": "Photograph of an open take-home naloxone kit. It holds a labelled bottle for the naloxone ampules, three wrapped syringes with needles, alcohol pads, gloves, a face shield for rescue breathing, and a card with the steps to follow.",
   "caption": "A take-home naloxone kit from British Columbia. Contents differ, and some kits have a nasal spray in place of syringes. Section 19.6 teaches how to use one."
  }
 ]

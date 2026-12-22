@@ -19,6 +19,7 @@ ROUTINE = skill_open(
 {{fig:room}}
 {{fig:hh_station}}
 {{fig:curtain}}
+{{fig:bed_manual_electric}}
 <h2 id="{ID}-after">Steps: after care</h2>
 ''' + steps("Table 1.3 The after-care routine (★ critical step)", [
  (False, "Make the client comfortable, and ask, \"Is there anything else you need before I go?\"", "Meeting needs now (pain, position, toilet, belongings) means the client is less likely to get up without help.", "Boushon et al. (2008); Mitchell et al. (2014)"),
@@ -28,17 +29,16 @@ ROUTINE = skill_open(
  (True, "Clean your hands after removing gloves, and as you leave the client's space.", "These are Moments 3 and 4. They protect you, the next client and the rest of the unit.", "PIDAC (2014)"),
  (False, "Document the care as soon as you can (Section 1.5), and report anything that needs action (Section 1.6).", "The next person relies on the record.", "CNO ({y:documentation})"),
 ]) + '''
-{{fig:bed_manual_electric}}
 {{fig:bed_panel}}
 {{fig:call_button}}
 <p>The four moments when hands must be cleaned are: before first contact with the client or the client's environment, before an aseptic procedure, after a risk of exposure to body fluid, and after contact with the client or the client's environment (PIDAC, 2014). Chapter 2 teaches how to clean them.</p>
+{{fig:call_pad}}
 ''' + box("safety", "\"I will just be a second\"", '''<p>The routine is most often skipped for the smallest tasks: silencing a pump, handing over a drink, moving a pillow. Each of these touches the client or their environment, so hands are cleaned before and after. And each is a chance to see that the bed has been left high or the call bell has slipped to the floor.</p>''') + box("life", "Adapting the routine", '''<ul>
 <li><strong>Children:</strong> get down to the child's eye level, speak to the child as well as the parent, offer real choices ("Which arm?") and never leave a child alone with a crib rail or bed rail down.</li>
 <li><strong>Older adults:</strong> check that glasses and hearing aids are on before you explain. Face the client, reduce noise, and allow time to answer.</li>
 <li><strong>Clients who cannot press a button:</strong> ask for an adapted call device, such as a soft pad that works with light pressure from a hand, elbow or cheek (<a href="#fig-call_pad">{{ref:call_pad}}</a>).</li>
 <li><strong>Home and community:</strong> you are a guest. Ask where to clean your hands and set up, carry hand rub with you, and adapt to the space.</li>
 </ul>''') + '''
-{{fig:call_pad}}
 <h2 id="{ID}-report">What to report</h2>
 <p>The routine is also your chance to notice. Tell the right person, at the right time:</p>
 <ul>
@@ -52,7 +52,7 @@ ROUTINE = skill_open(
 ''' + doc("2026-01-12 0915. Found bed at working height with call bell on floor on entering room. Bed lowered, brakes on, call bell clipped to gown within reach of R hand. Client showed correct use of bell. States will call before getting up. ——— A. Student, PN student")
 
 IDENT = skill_open(
- '<p>Identifying the client means matching the person in front of you to the care that is meant for them, using at least two pieces of information that belong only to that person. Errors in identification can lead to medication errors, allergic reactions, mislabelled specimens, breaches of privacy and procedures done on the wrong person (Accreditation Canada, 2020; Health PEI, 2025).</p>',
+ '<p>Identifying the client means matching the person in front of you to the care that is meant for them, using at least two pieces of information that belong only to that person. Errors in identification can lead to medication errors, allergic reactions, mislabelled specimens, breaches of privacy and procedures done on the wrong person (Accreditation Canada, 2020; Health PEI, 2025).</p>{{fig:id_band}}',
  "Who does this, and when", '<p>Identifying the client is not a controlled act and needs no order. Whoever gives the care does the check, immediately before the care, every time. You cannot rely on someone else\'s check, or on one you did earlier in the shift. Follow your agency\'s policy on which identifiers to use.</p>',
  ["The order, medication administration record (MAR), requisition or specimen label you will match the client to", "The client's identification band, or your agency's alternative", "A barcode scanner, where the agency uses one"]) + '''
 ''' + table("Table 1.4 What counts as an identifier", ["Use these", "Why", "Do not use these", "Why not"], [
@@ -62,7 +62,6 @@ IDENT = skill_open(
  ["Home address, confirmed by the client or family", "Useful in community care", "A client simply answering \"yes\" to a name", "People say yes when they have misheard, are confused or want to be polite"],
  ["An accurate photo. In long-term care, a face that the staff know well can be <strong>one</strong> of the two", "Residents may not wear bands", "", ""]],
  "Sources: Accreditation Canada (2020); Health PEI (2025), a summary of the 2024 handbook. Both identifiers may come from one source, such as the band. Your agency decides which ones to use.") + '''
-{{fig:id_band}}
 <h2 id="{ID}-steps">Steps</h2>
 ''' + steps("Table 1.5 Identifying the client with two identifiers (★ critical step)", [
  (False, "Take the document you are matching to (MAR, order, requisition or label) to the bedside.", "You are comparing two things. Memory is not one of them.", "WHO (2007)"),
@@ -105,11 +104,12 @@ CONSENT = skill_open(
  ["Material risks and side effects", "\"It stings for a moment. You may get a bruise. Sometimes the fluid leaks into the skin or the vein gets sore. Tell me if it hurts, and I will take it out.\""],
  ["Alternatives", "\"We could try small, frequent drinks first and see how you feel in an hour.\""],
  ["What is likely to happen without it", "\"You could get more dehydrated, and that could make you feel worse and strain your kidneys.\""]]) + '''
+{{fig:explain}}
 <p>A person is <strong>capable</strong> when they can understand the information that matters to the decision <em>and</em> appreciate what is likely to happen if they decide one way or the other, or do not decide. Presume that every client is capable unless you have reasonable grounds to think otherwise. Capacity belongs to a decision, not to a person: a client may be capable of deciding about a blood test but not about surgery, and capable in the morning but not in the evening (CNO, {y:consent}). A diagnosis of dementia, a mental illness, old age or a decision you disagree with does not make a person incapable.</p>
 <p>Consent can be <strong>express</strong> (spoken or written) or <strong>implied</strong> (the client rolls up a sleeve when you say that you would like to take a blood pressure). A client can withdraw consent at any time, even halfway through (<em>Health Care Consent Act, 1996</em>). A signed form records the conversation. It does not replace it.</p>
 <h2 id="{ID}-steps">Steps</h2>
 ''' + steps("Table 1.7 Explaining a procedure and obtaining consent (★ critical step)", [
- (False, "Choose the moment. Make the space private, sit down if you can, and check that the client is comfortable and is wearing their glasses or hearing aids.", "Pain, noise and feeling rushed all make it harder to understand.", "CNO ({y:conduct})"),
+ (False, "Choose the moment. Make the space private, sit down if you can (<a href=\"#fig-explain\">{{ref:explain}}</a>), and check that the client is comfortable and is wearing their glasses or hearing aids.", "Pain, noise and feeling rushed all make it harder to understand.", "CNO ({y:conduct})"),
  (False, "Ask what language the client prefers. If it is not one you share, use a professional interpreter, in person or by phone or video. Do not rely on family members for consent, and never on a child or teenager.", "Care is better with a professional interpreter than with an untrained one. Untrained interpreters, family included, leave out, add and change words. The role can also harm a young person.", "Hui (2024), for the Canadian Paediatric Society; Karliner et al. (2007)"),
  (False, "Ask first: \"What have you been told about this?\"", "Builds on what the client already knows, and shows you what they have misunderstood.", "CNO ({y:consent})"),
  (True, "Explain the five points in Table 1.6, in plain language and small pieces. Tell the truth about pain.", "Without this information, consent is not informed.", "<em>Health Care Consent Act, 1996</em>, s. 11; CNO ({y:consent})"),

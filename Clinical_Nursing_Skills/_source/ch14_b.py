@@ -12,7 +12,7 @@ KCL = "Baxter Corporation (2018b)"
 MIVI = "Pinkney et al. (2014)"
 ORN = "Ernstmeyer &amp; Christman (2023)"
 
-PIV = skill_open('''<p>A peripheral intravenous (IV) catheter is a short, soft tube that a nurse slides into an arm vein over a needle. It gives a path for fluids, drugs and blood. It suits treatment that is expected to last up to about a week (Zingg et al., 2023). Longer treatment, or a drug that harms small veins, needs another device (Section 14.11).</p>''',
+PIV = skill_open('''<p>A peripheral intravenous (IV) catheter is a short, soft tube that a nurse slides into an arm vein over a needle. It gives a path for fluids, drugs and blood. It suits treatment that is expected to last up to about a week (Zingg et al., 2023). Longer treatment, or a drug that harms small veins, needs another device (Section 14.11).</p>{{fig:sites}}''',
  "starting a peripheral IV", '''<p>This is a controlled act. In a hospital you need an order or directive. Outside a hospital, a competent RN or RPN may initiate it for one purpose only (Table 14.2). Most employers certify nurses before they insert IVs on their own. If the client is hard to access, ask for the IV team or a nurse who is trained to use ultrasound.</p>''',
  ["Peripheral catheters with a safety device, in two sizes", "Short extension set with a needleless cap", "10 mL of 0.9% sodium chloride in a prefilled flush syringe", "Chlorhexidine in 70% alcohol swabstick", "Single-use tourniquet", "Clear dressing, securement device and tape", "Clean gloves, gauze, waterproof pad", "Sharps container within arm's reach", "Numbing cream or lidocaine, if ordered"]) + '''
 {{fig:gauges}}
@@ -22,11 +22,11 @@ PIV = skill_open('''<p>A peripheral intravenous (IV) catheter is a short, soft t
  ("24", "Infants, older adults, fragile veins", "Slow flow. Blood can be given, but more slowly."),
 ], "Choose the smallest and shortest catheter that will do the job (HSE, 2026). <a href=\"#fig-gauges\">{{ref:gauges}}</a> shows five sizes. Sources for use: Berta (2020); Ernstmeyer &amp; Christman (2023); Ontario Regional Blood Coordinating Network [ORBCoN] (2026).") + '''
 <h2 id="{ID}-vein">Choosing the vein</h2>
-{{fig:sites}}
 {{fig:arm_veins}}
 <p>Look for a vein that is soft, straight and bouncy, on the arm that the client uses less. Start low on the forearm, above the wrist, so that you can move up if you need a new site (<a href="#fig-arm_veins">{{ref:arm_veins}}</a>). Experts do not all agree: most recent guidance puts the forearm first (Gorski, 2024; Pittiruti et al., 2023), and one expert panel prefers the hand (Zingg et al., 2023). Hang the arm down or use a warm pack for a few minutes to fill the veins. Do not slap them. Keep the bend of the elbow for emergencies and blood samples (<a href="#fig-sites">{{ref:sites}}</a>). Use the other arm if this one is swollen or has lymphedema, an infection, a burn, a fresh wound or a fracture, if it is weak after a stroke, or if it has a PICC. Four points need more care:</p>
+{{fig:fistula}}
 <ul>
-<li><strong>Dialysis fistula or graft: never use that arm.</strong> Not for an IV, not for blood, not for a blood pressure (Canadian Association of Nephrology Nurses and Technologists [CANNT], 2023; Kidney Foundation of Canada, 2020).</li>
+<li><strong>Dialysis fistula or graft: never use that arm.</strong> Not for an IV, not for blood, not for a blood pressure (Canadian Association of Nephrology Nurses and Technologists [CANNT], 2023; Kidney Foundation of Canada, 2020). Ask, and look at the bare arm for a scar, a thick vein or needle marks in a row (<a href="#fig-fistula">{{ref:fistula}}</a>). A working fistula also has a <strong>thrill</strong>: a vibration that you can feel over it (Kidney Foundation of Canada, 2020).</li>
 <li><strong>Kidney disease, with no fistula yet.</strong> The forearm is the wrong first choice here. Each needle in those veins can spoil a future fistula. Canadian kidney nurses ask you to use the back of the hand for blood samples, and to keep IVs and blood pressure cuffs off the arm that is planned for the fistula (CANNT, 2023). Ask the client, look for a vein-saving armband, and call the kidney team.</li>
 <li><strong>Past breast surgery with lymph nodes removed.</strong> If the arm is swollen, use the other arm. If it is not, use the other arm if you can, and respect the client's wishes. The evidence for a lifelong ban is weak: in a large study, blood draws and injections were not linked to swelling (Ferguson et al., 2016). Western Australia's guideline no longer lists it as a reason to avoid the arm. If only that arm is available, follow agency policy.</li>
 <li><strong>The wrist.</strong> The radial nerve is close to the skin on the thumb side, and the median nerve on the palm side. Nerve injury can be permanent (Gorski, 2024).</li>
@@ -72,7 +72,7 @@ PIV = skill_open('''<p>A peripheral intravenous (IV) catheter is a short, soft t
 <h2 id="{ID}-document">Documentation example</h2>
 ''' + doc("1015 IV ordered for antibiotic. Consent given. L hand avoided, client L-handed. 22 G catheter to R mid-forearm, 1st attempt. Skin prepped with chlorhexidine 2%/alcohol 70%. Blood return present, flushed with 5 mL 0.9% NaCl, no pain or swelling. Clear dressing, dated. Taught to report pain, wetness or swelling. ——— Ifeoma Obi, BScN student")
 
-VENI = skill_open('''<p>Venipuncture is putting a needle into a vein to take blood. (For a drop of blood from the finger, see Section 11.1.) The needle is in the arm for about a minute, but the result can decide the client's treatment for days. Most errors happen before the tube reaches the laboratory: the wrong name, the wrong tube, or cells that broke on the way out.</p>''',
+VENI = skill_open('''<p>Venipuncture is putting a needle into a vein to take blood. (For a drop of blood from the finger, see Section 11.1.) The needle is in the arm for about a minute, but the result can decide the client's treatment for days. Most errors happen before the tube reaches the laboratory: the wrong name, the wrong tube, or cells that broke on the way out.</p>{{fig:veni_draw}}''',
  "taking blood", '''<p>Blood sampling is a controlled act that always needs an order or directive, in every setting. It is not on the list that nurses may initiate (O. Reg. 275/94, ss. 15, 15.1). In many hospitals laboratory staff draw the blood. Nurses do it in critical care, emergency, clinics and homes, after training.</p>''',
  ["Order and printed labels", "Tubes in the right colours, not expired (<a href=\"#fig-tubes\">{{ref:tubes}}</a>)", "Safety needle or butterfly set, and a tube holder (<a href=\"#fig-butterfly\">{{ref:butterfly}}</a>)", "Single-use tourniquet", "70% alcohol wipes", "Clean gloves, gauze and tape", "Sharps container within arm's reach", "Transport bag"]) + '''
 {{fig:butterfly}}
@@ -114,7 +114,6 @@ VENI = skill_open('''<p>Venipuncture is putting a needle into a vein to take blo
  (True, "<strong>Label every tube at the bedside, before you leave the client.</strong> Check each label with the client or the armband again.", "An unlabelled tube that leaves the room belongs to nobody.", EFLM + "; Berta (2020)"),
  (False, "Complete your after-care routine (Section 1.1). Send the tubes within the time that the laboratory gives. Chart the time, site and tests.", "Some tests spoil within minutes.", EFLM + "; CNO ({y:documentation})"),
 ]) + '''
-{{fig:veni_draw}}
 ''' + box("safety", "Blood bank samples", '''<p>A group and crossmatch sample decides which blood the client will get. Label it at the bedside, with the armband in front of you, and sign it as your blood bank asks. Never print or stick on labels in advance for this tube. A label cannot be corrected after you have walked away (Alberta Health Services [AHS], 2017). Mislabelled samples are a known cause of the most serious transfusion reaction (Berta, 2020). If any letter or number does not match, start again.</p>''') + box("life", "blood samples", '''<ul>
 <li><strong>Children:</strong> take the smallest volume that the laboratory accepts, and keep track of the total. Use numbing cream and comfort holds.</li>
 <li><strong>Older adults:</strong> a butterfly and a light tourniquet bruise less. Press longer.</li>
@@ -126,11 +125,10 @@ VENI = skill_open('''<p>Venipuncture is putting a needle into a vein to take blo
 <h2 id="{ID}-document">Documentation example</h2>
 ''' + doc("0640 CBC, electrolytes and INR drawn from R median cubital vein with 21 G butterfly, 1 attempt. Discard tube used. Tourniquet on less than 1 min. 3 tubes labelled at bedside with client and armband. On warfarin: pressure x 8 min, no bleeding or swelling. Sent to lab 0650. ——— Keanu Stonefish, RPN")
 
-PRIME = skill_open('''<p>Priming means filling the tubing with fluid to push out the air. Then you connect it and start the primary infusion: the main fluid that runs all the time.</p>''',
+PRIME = skill_open('''<p>Priming means filling the tubing with fluid to push out the air. Then you connect it and start the primary infusion: the main fluid that runs all the time.</p>{{fig:set_photo}}''',
  "IV fluids", '''<p>IV fluid is a medication. You need an order with the fluid, the rate or time, and any additive. "TKVO" (to keep the vein open) does not mean the same thing everywhere. Fraser Health (2023b) accepts it as any rate from 1 to 50 mL/h. If your policy does not define it, ask for a number. Priming is not a controlled act, but giving the fluid is (CNO, {y:scope}, {y:medication}).</p>''',
  ["Ordered IV bag", "Primary IV set (pump set if you will use a pump; see <a href=\"#fig-set_photo\">{{ref:set_photo}}</a>)", "IV pole, and pump if needed", "Alcohol wipes", "Flush syringe with 0.9% sodium chloride", "Labels for the bag and the tubing", "Clean gloves"]) + '''
 {{fig:set_parts}}
-{{fig:set_photo}}
 <h2 id="{ID}-steps">Steps</h2>
 ''' + steps("Table 14.7 Priming a set and starting a primary infusion (★ critical step)", [
  (False, "Complete your before-care routine (Section 1.1).", "Sets up safe care.", "Section 1.1"),

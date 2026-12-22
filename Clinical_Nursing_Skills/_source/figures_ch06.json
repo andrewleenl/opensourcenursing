@@ -109,12 +109,19 @@
  {
   "slug": "heart_location",
   "commons_title": "Blausen 0467 HeartLocation.png",
-  "file": "cns06_heart_location.png",
+  "file": "cns06_heart_location_cut.jpg",
   "width": 1600,
-  "height": 1600,
+  "height": 1466,
   "licence": "CC BY 3.0",
   "licence_url": "https://creativecommons.org/licenses/by/3.0",
   "author": "BruceBlaus (Blausen.com staff, 2014)",
+  "change": "Cropped.",
+  "crop": [
+   0,
+   0,
+   1,
+   0.916
+  ],
   "alt": "Drawing of the heart behind the ribs, with the ribs numbered. The wide base of the heart is at the top, near the second rib, and the apex points down to the client's left.",
   "caption": "The heart lies behind and to the left of the sternum. Its base is at the top, and its apex points down and to the client's left."
  },
@@ -160,24 +167,38 @@
  {
   "slug": "valves_s1",
   "commons_title": "Blausen 0459 Heart VentriclesContract.png",
-  "file": "cns06_valves_s1.png",
+  "file": "cns06_valves_s1_cut.jpg",
   "width": 1600,
-  "height": 1333,
+  "height": 1139,
   "licence": "CC BY 3.0",
   "licence_url": "https://creativecommons.org/licenses/by/3.0",
   "author": "BruceBlaus (Blausen.com staff, 2014)",
+  "change": "Cropped.",
+  "crop": [
+   0,
+   0,
+   1,
+   0.854
+  ],
   "alt": "Drawing of the heart valves while the ventricles contract. The mitral and tricuspid valves are closed. The aortic and pulmonary valves are open.",
   "caption": "Systole. The mitral and tricuspid valves have just closed, which makes the first heart sound, S1 (\"lub\"). Blood leaves through the open aortic and pulmonary valves."
  },
  {
   "slug": "valves_s2",
   "commons_title": "Blausen 0460 Heart VentriclesRelaxed.png",
-  "file": "cns06_valves_s2.png",
+  "file": "cns06_valves_s2_cut.jpg",
   "width": 1600,
-  "height": 1333,
+  "height": 1139,
   "licence": "CC BY 3.0",
   "licence_url": "https://creativecommons.org/licenses/by/3.0",
   "author": "BruceBlaus (Blausen.com staff, 2014)",
+  "change": "Cropped.",
+  "crop": [
+   0,
+   0,
+   1,
+   0.854
+  ],
   "alt": "Drawing of the heart valves while the ventricles relax. The aortic and pulmonary valves are closed. The mitral and tricuspid valves are open.",
   "caption": "Diastole. The aortic and pulmonary valves have just closed, which makes the second heart sound, S2 (\"dub\"). The ventricles fill through the open mitral and tricuspid valves."
  },
@@ -196,19 +217,26 @@
  {
   "slug": "quadrants",
   "commons_title": "Blausen 0005 AbdominopelvicQuadrants.png",
-  "file": "cns06_quadrants.png",
-  "width": 1067,
+  "file": "cns06_quadrants_cut.jpg",
+  "width": 1315,
   "height": 1600,
   "licence": "CC BY 3.0",
   "licence_url": "https://creativecommons.org/licenses/by/3.0",
   "author": "BruceBlaus (Blausen.com staff, 2014)",
+  "change": "Cropped.",
+  "crop": [
+   0,
+   0,
+   1,
+   0.811
+  ],
   "alt": "Front of a torso divided by two yellow lines that cross at the navel. The four quadrants are labelled right upper, left upper, right lower and left lower. The client's right is on the viewer's left.",
   "caption": "The four quadrants meet at the umbilicus. Right and left are always the client's right and left."
  },
  {
   "slug": "organs",
   "commons_title": "Abdominal Organs Anatomy.png",
-  "file": "cns06_organs.png",
+  "file": "cns06_organs.jpg",
   "width": 750,
   "height": 1500,
   "licence": "CC BY-SA 4.0",
@@ -220,9 +248,9 @@
  {
   "slug": "motor",
   "commons_title": null,
-  "file": "cns06_motor_photo.jpg",
-  "width": 965,
-  "height": 940,
+  "file": "cns06_motor_margin_photo.jpg",
+  "width": 1023,
+  "height": 998,
   "licence": "CC BY-NC-SA 4.0",
   "author": "OpenStax",
   "source": {
@@ -233,7 +261,8 @@
    "place": "Medical-Surgical Nursing (OpenStax)",
    "licence": "CC BY-NC-SA 4.0",
    "licence_url": "https://creativecommons.org/licenses/by-nc-sa/4.0/"
-  }
+  },
+  "change": "White margin added."
  },
  {
   "slug": "arm_strength",
@@ -420,27 +449,62 @@
  },
  {
   "slug": "pitting",
-  "commons_title": "Combinpedal.jpg",
-  "file": "cns06_pitting.jpg",
-  "width": 1600,
-  "height": 1570,
-  "licence": "CC BY-SA 3.0",
-  "licence_url": "https://creativecommons.org/licenses/by-sa/3.0",
-  "author": "James Heilman, MD",
-  "alt": "Two photographs of the same swollen lower leg. In the first, a thumb presses the skin over the shin. In the second, a pit stays in the skin.",
-  "caption": "Pitting edema. The pit stays after the thumb is lifted."
+  "commons_title": null,
+  "file": "cns06_pitting_set_photo.jpg",
+  "width": 1892,
+  "height": 726,
+  "licence": "CC BY-SA 3.0; CC BY 4.0",
+  "author": "James Heilman, MD; Manas Pustake and others (2022)",
+  "source": [
+   {
+    "kind": "Photos",
+    "title": "Combinpedal",
+    "author": "James Heilman, MD",
+    "prep": "via",
+    "place": "Wikimedia Commons",
+    "url": "https://commons.wikimedia.org/wiki/File:Combinpedal.jpg",
+    "licence": "CC BY-SA 3.0",
+    "licence_url": "https://creativecommons.org/licenses/by-sa/3.0"
+   },
+   {
+    "title": "Pitting phenomenon (Figure 1B)",
+    "author": "Manas Pustake and others (2022)",
+    "place": "Cureus, 14(8), e27588",
+    "url": "https://doi.org/10.7759/cureus.27588",
+    "licence": "CC BY 4.0",
+    "licence_url": "https://creativecommons.org/licenses/by/4.0/"
+   }
+  ],
+  "change": "Cropped, numbered and placed side by side."
  },
  {
   "slug": "dvt",
-  "commons_title": "Deep vein thrombosis of the right leg.jpg",
-  "file": "cns06_dvt.jpg",
-  "width": 1001,
-  "height": 1600,
-  "licence": "CC BY-SA 3.0",
-  "licence_url": "https://creativecommons.org/licenses/by-sa/3.0",
-  "author": "James Heilman, MD",
-  "alt": "Photograph of two lower legs from the front. The client's right leg, marked with an arrow, is wider and redder than the left.",
-  "caption": "A deep vein thrombosis in the client's right leg. One leg that is more swollen than the other needs to be reported right away."
+  "commons_title": null,
+  "file": "cns06_clots_photo.jpg",
+  "width": 1536,
+  "height": 1180,
+  "licence": "CC BY-SA 3.0; Public domain",
+  "author": "James Heilman, MD; Dr. Sellers, Emory University",
+  "source": [
+   {
+    "kind": "Photos",
+    "title": "Deep vein thrombosis of the right leg",
+    "author": "James Heilman, MD",
+    "place": "Wikimedia Commons",
+    "url": "https://commons.wikimedia.org/wiki/File:Deep_vein_thrombosis_of_the_right_leg.jpg",
+    "licence": "CC BY-SA 3.0",
+    "licence_url": "https://creativecommons.org/licenses/by-sa/3.0/"
+   },
+   {
+    "title": "PHIL image 1345",
+    "author": "Dr. Sellers, Emory University",
+    "place": "CDC Public Health Image Library",
+    "url": "https://wwwn.cdc.gov/phil/Details.aspx?pid=1345",
+    "licence": "Public domain",
+    "licence_url": "https://creativecommons.org/publicdomain/mark/1.0/"
+   }
+  ],
+  "change": "Trimmed, turned (2), numbered and placed side by side."
  },
  {
   "slug": "ischemia",
@@ -453,6 +517,24 @@
   "author": "James Heilman, MD",
   "alt": "Photograph of the soles of two feet. The client's right foot is dusky purple, and the left foot is pink.",
   "caption": "A blocked artery in the client's right leg. The foot is dusky. This is an emergency."
+ },
+ {
+  "slug": "commboard",
+  "commons_title": null,
+  "file": "cns06_commboard_photo.jpg",
+  "width": 1303,
+  "height": 1043,
+  "licence": "CC BY-NC-SA 4.0",
+  "author": "OpenStax",
+  "source": {
+   "kind": "Illustration",
+   "title": "Communication board (Figure 8.7)",
+   "author": "OpenStax",
+   "place": "Fundamentals of Nursing (OpenStax)",
+   "url": "https://openstax.org/books/fundamentals-nursing/pages/8-1-patient-admission",
+   "licence": "CC BY-NC-SA 4.0",
+   "licence_url": "https://creativecommons.org/licenses/by-nc-sa/4.0/"
+  }
  },
  {
   "slug": "swallow_steps",
@@ -475,13 +557,39 @@
  {
   "slug": "throat",
   "commons_title": "Blausen 0861 Tonsils&Throat Anatomy2.png",
-  "file": "cns06_throat.png",
+  "file": "cns06_throat_cut.jpg",
   "width": 1600,
-  "height": 1600,
+  "height": 1390,
   "licence": "CC BY 3.0",
   "licence_url": "https://creativecommons.org/licenses/by/3.0",
   "author": "BruceBlaus (Blausen.com staff, 2014)",
+  "change": "Cropped.",
+  "crop": [
+   0,
+   0,
+   1,
+   0.869
+  ],
   "alt": "Labelled side view of the mouth and throat, showing the palate, tongue, oropharynx and laryngopharynx, with the airway in front of the food passage.",
   "caption": "Food and air share the throat. In a safe swallow, the airway closes while food passes behind it."
+ },
+ {
+  "slug": "first_talk",
+  "commons_title": null,
+  "file": "cns06_first_talk_photo.jpg",
+  "width": 1500,
+  "height": 800,
+  "licence": "Public domain",
+  "author": "R.J. Oriez, U.S. Air Force",
+  "source": {
+   "kind": "Photo",
+   "title": "Day in the Life: Labor and Delivery Nurse (Figure 1.1)",
+   "author": "R.J. Oriez, U.S. Air Force",
+   "url": "https://openstax.org/books/clinical-nursing-skills/pages/1-introduction",
+   "place": "Clinical Nursing Skills (OpenStax)",
+   "licence": "Public domain",
+   "licence_url": "https://creativecommons.org/publicdomain/mark/1.0/"
+  },
+  "change": "Cropped."
  }
 ]

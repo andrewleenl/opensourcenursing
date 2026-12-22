@@ -9,7 +9,7 @@ The credit for each picture is under source= in figures_ch16.py. Then run resolv
 """
 import os, sys
 from PIL import Image, ImageDraw, ImageFont
-from photo_figures import photo, sheet, save, number, GAP
+from photo_figures import photo, sheet, save, number, GAP, HERE
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 OUT = "cns16/cns16_{}_photo.jpg"
@@ -49,17 +49,21 @@ def chambers():
 
 
 def devices():
-    """The middle row of the drawing, with the name of each device on a white strip below it (Andrew, December 21, 2026)."""
+    """The middle row of the drawing, three people across and two down, with the name of each device on a white strip below it."""
     im = Image.open(os.path.join(HERE, "photos", "ch16_devices_pack.png")).convert("RGBA")
     im = Image.alpha_composite(Image.new("RGBA", im.size, "white"), im).convert("RGB")
-    row = im.crop((0, round(.355 * im.height), im.width, round(.627 * im.height)))
-    row = row.resize((2400, round(2400 * row.height / row.width)), Image.LANCZOS)
-    s = Image.new("RGB", (2400, row.height + 136), "white"); s.paste(row, (0, 0))
-    d = ImageDraw.Draw(s); f = ImageFont.truetype("segoeuib.ttf", 45)
-    names = ("Nasal\nprongs", "Simple\nmask", "Mask with\nreservoir bag", "Venturi\nmask", "High-flow\nnasal prongs", "Non-invasive\nventilation mask")
-    for x, name in zip((.087, .2525, .4175, .579, .745, .909), names):       # the middle of each person
-        d.multiline_text((x * 2400, row.height + 8), name, font=f, fill="#1a1a1a", anchor="ma", align="center", spacing=6)
-    save("cns16/cns16_devices_row_photo.jpg", s)
+    mid = (.087, .2525, .4175, .579, .745, .909)                            # the middle of each person
+    names = ("Nasal prongs", "Simple mask", "Mask with reservoir bag", "Venturi mask", "High-flow nasal prongs", "Non-invasive ventilation mask")
+    w = round(.165 * im.width); strip = 66; f = ImageFont.truetype("segoeuib.ttf", 36)
+    rows = [(round(.362 * im.height), round(.600 * im.height)), (round(.362 * im.height), round(.632 * im.height))]
+    s = Image.new("RGB", (3 * w, sum(b - t for t, b in rows) + 2 * strip + 26), "white"); d = ImageDraw.Draw(s); y = 0
+    for r, (t, b) in enumerate(rows):
+        for c in range(3):
+            k = 3 * r + c; x = round(mid[k] * im.width - w / 2)
+            s.paste(im.crop((max(0, x), t, x + w, b)), (c * w + max(0, -x), y))
+            d.text((c * w + w // 2, y + b - t + 8), names[k], font=f, fill="#1a1a1a", anchor="ma")
+        y += b - t + strip + 26
+    save("cns16/cns16_devices_grid_photo.jpg", s)
 
 
 def wall_suction():
@@ -85,7 +89,34 @@ def suction_catheter():
     im = Image.open(os.path.join(HERE, "photos", "ch16_suction_catheter.jpg")).convert("RGB")
     im = im.crop((0, 0, int(im.width * .55), int(im.height * .62))); save(OUT.format("suction_catheter"), im)
 
-FIGS = dict(suction_catheter=suction_catheter, wall_suction=wall_suction, suction_port=suction_port, trach_care=trach_care, trach_kit=trach_kit, devices=devices, flowmeter=flowmeter, cylinder=cylinder, yank_where=yank_where, trach_in=trach_in,
+def sputum():
+    """Three sputum jars and the colour scale, from Figure 2 of Sandhaus et al. (2020), without the shelf above."""
+    im = Image.open(os.path.join(HERE, "photos", "ch16_sputum.jpg")).convert("RGB"); w, h = im.size
+    im = im.crop((0, round(.4 * h), round(.95 * w), h)); save("cns16/cns16_sputum_photo.jpg", im.resize((1600, round(im.height * 1600 / im.width)), Image.LANCZOS))
+
+def dressing():
+    """The two panels of the OpenStax drawing side by side (they came one above the other), with their labels."""
+    im = Image.open(os.path.join(HERE, "photos", "ch16_openstax_dressing.jpg")).convert("RGB")
+    a, b = im.crop((100, 18, 735, 366)), im.crop((88, 389, 534, 737))
+    out = Image.new("RGB", (a.width + b.width + 45, a.height + 16), "white")
+    out.paste(a, (12, 8)); out.paste(b, (a.width + 33, 8))
+    save(OUT.format("dressing_pair"), out.resize((1600, round(out.height * 1600 / out.width)), Image.LANCZOS))
+
+def zones():
+    """The OpenStax drawing: the meter enlarged, beside the head and hand of the person who uses it."""
+    im = Image.open(os.path.join(HERE, "photos", "ch16_openstax_zones.jpg")).convert("RGB")
+    a, b = im.crop((0, 322, 530, 945)), im.crop((632, 0, 1160, 640))
+    a = a.resize((round(a.width * 1.4), round(a.height * 1.4)), Image.LANCZOS)
+    out = Image.new("RGB", (a.width + b.width + 24, a.height + 20), "white")
+    out.paste(b, (a.width + 24, out.height - b.height)); out.paste(a, (8, 10))
+    save(OUT.format("zones_large"), out)
+
+def is_types():
+    """Incentive spirometers: 1 volume type, 2 flow type."""
+    sheet("cns16/cns16_is_types_photo.jpg", [photo("ch16_is_volume", 792, 660, (.12, .06, 1, 1), mid=(0, .5)), photo("ch16_is_flow", 792, 660, (.17, 0, .84, 1))], 2)
+
+
+FIGS = dict(is_types=is_types, dressing=dressing, zones=zones, sputum=sputum, suction_catheter=suction_catheter, wall_suction=wall_suction, suction_port=suction_port, trach_care=trach_care, trach_kit=trach_kit, devices=devices, flowmeter=flowmeter, cylinder=cylinder, yank_where=yank_where, trach_in=trach_in,
             ties=ties, chambers=chambers)
 
 if __name__ == "__main__":

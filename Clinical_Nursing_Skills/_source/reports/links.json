@@ -53,7 +53,7 @@
 "kind": "doi",
 "link": "10.1186/s12913-021-06374-8",
 "state": "ok",
-"note": "registered outside Crossref"
+"note": ""
 },
 {
 "ch": 1,
@@ -718,7 +718,7 @@
 "kind": "doi",
 "link": "10.1097/01.NAJ.0000282296.18688.b1",
 "state": "ok",
-"note": ""
+"note": "registered outside Crossref"
 },
 {
 "ch": 3,
@@ -1444,6 +1444,34 @@
 {
 "ch": 4,
 "kind": "url",
+"link": "https://myhealth.alberta.ca/Health/aftercareinformation/pages/conditions.aspx?hwid=uh3303",
+"state": "ok",
+"note": ""
+},
+{
+"ch": 4,
+"kind": "url",
+"link": "https://myhealth.alberta.ca/Health/aftercareinformation/pages/conditions.aspx?hwid=uh5234",
+"state": "ok",
+"note": ""
+},
+{
+"ch": 4,
+"kind": "url",
+"link": "https://myhealth.alberta.ca/Health/pages/conditions.aspx?Hwid=abq1819",
+"state": "ok",
+"note": ""
+},
+{
+"ch": 4,
+"kind": "url",
+"link": "https://myhealth.alberta.ca/Health/pages/conditions.aspx?hwid=earwx",
+"state": "ok",
+"note": ""
+},
+{
+"ch": 4,
+"kind": "url",
 "link": "https://opentextbc.ca/hcalabtheoryandpractice/",
 "state": "ok",
 "note": ""
@@ -1674,34 +1702,6 @@
 },
 {
 "ch": 4,
-"kind": "url",
-"link": "https://myhealth.alberta.ca/Health/aftercareinformation/pages/conditions.aspx?hwid=uh3303",
-"state": "refused",
-"note": "ConnectionResetError: [WinError 10054] An existing connection was forcibly closed by the remote host"
-},
-{
-"ch": 4,
-"kind": "url",
-"link": "https://myhealth.alberta.ca/Health/aftercareinformation/pages/conditions.aspx?hwid=uh5234",
-"state": "refused",
-"note": "ConnectionResetError: [WinError 10054] An existing connection was forcibly closed by the remote host"
-},
-{
-"ch": 4,
-"kind": "url",
-"link": "https://myhealth.alberta.ca/Health/pages/conditions.aspx?Hwid=abq1819",
-"state": "refused",
-"note": "ConnectionResetError: [WinError 10054] An existing connection was forcibly closed by the remote host"
-},
-{
-"ch": 4,
-"kind": "url",
-"link": "https://myhealth.alberta.ca/Health/pages/conditions.aspx?hwid=earwx",
-"state": "refused",
-"note": "ConnectionResetError: [WinError 10054] An existing connection was forcibly closed by the remote host"
-},
-{
-"ch": 4,
 "kind": "year",
 "link": "Canadian Dental Association. (n.d.). Fluoride FAQs. Retrieved December 19, 2026, from https://www.cda-adc.ca/for-the-public/faqs/fluoride-fa",
 "state": "undated",
@@ -1796,7 +1796,7 @@
 "kind": "doi",
 "link": "10.1007/s10286-011-0119-5",
 "state": "ok",
-"note": ""
+"note": "registered outside Crossref"
 },
 {
 "ch": 5,
@@ -1957,7 +1957,7 @@
 "kind": "doi",
 "link": "10.4187/respcare.10399",
 "state": "ok",
-"note": ""
+"note": "registered outside Crossref"
 },
 {
 "ch": 5,
@@ -2152,8 +2152,8 @@
 "ch": 5,
 "kind": "url",
 "link": "https://www23.statcan.gc.ca/imdb-bmdi/instrument/5071_Q2_V5-eng.pdf",
-"state": "refused",
-"note": "TimeoutError: The read operation timed out"
+"state": "ok",
+"note": ""
 },
 {
 "ch": 5,
@@ -2279,7 +2279,7 @@
 "kind": "doi",
 "link": "10.1097/NCQ.0b013e31827993bc",
 "state": "ok",
-"note": ""
+"note": "registered outside Crossref"
 },
 {
 "ch": 6,
@@ -2403,13 +2403,6 @@
 {
 "ch": 6,
 "kind": "url",
-"link": "https://aci.health.nsw.gov.au/__data/assets/pdf_file/0004/458185/ACI-MSK-Neurovascular-assessment.pdf",
-"state": "ok",
-"note": ""
-},
-{
-"ch": 6,
-"kind": "url",
 "link": "https://baycrest.echoontario.ca/wp-content/uploads/2021/03/National-Guidelines-for-Seniors-Mental-Health_Delirium-2006.pdf",
 "state": "ok",
 "note": ""
@@ -2474,6 +2467,13 @@
 "ch": 6,
 "kind": "url",
 "link": "https://library.nshealth.ca/Clinical-Practice-Nursing/Radial-Compression",
+"state": "ok",
+"note": ""
+},
+{
+"ch": 6,
+"kind": "url",
+"link": "https://myhealth.alberta.ca/speech-language-hearing/adult-speech-and-language/aphasia",
 "state": "ok",
 "note": ""
 },
@@ -2669,9 +2669,9 @@
 {
 "ch": 6,
 "kind": "url",
-"link": "https://myhealth.alberta.ca/speech-language-hearing/adult-speech-and-language/aphasia",
+"link": "https://aci.health.nsw.gov.au/__data/assets/pdf_file/0004/458185/ACI-MSK-Neurovascular-assessment.pdf",
 "state": "refused",
-"note": "ConnectionResetError: [WinError 10054] An existing connection was forcibly closed by the remote host"
+"note": "HTTP 403"
 },
 {
 "ch": 6,
@@ -4400,7 +4400,7 @@
 "kind": "doi",
 "link": "10.1093/cid/ciy1121",
 "state": "ok",
-"note": "registered outside Crossref"
+"note": ""
 },
 {
 "ch": 11,
@@ -4532,6 +4532,13 @@
 "ch": 11,
 "kind": "url",
 "link": "https://lmp.utoronto.ca/db-resource/biochemistry-and-haematology-critical-values-policies-across-gta",
+"state": "ok",
+"note": ""
+},
+{
+"ch": 11,
+"kind": "url",
+"link": "https://myhealth.alberta.ca/alberta/Pages/blood-glucose-hospital.aspx",
 "state": "ok",
 "note": ""
 },
@@ -4730,13 +4737,6 @@
 "link": "https://www.publichealthontario.ca/fr/Laboratory-Services/Kit-Test-Ordering-Instructions/Parasitology-Kit",
 "state": "ok",
 "note": ""
-},
-{
-"ch": 11,
-"kind": "url",
-"link": "https://myhealth.alberta.ca/alberta/Pages/blood-glucose-hospital.aspx",
-"state": "refused",
-"note": "ConnectionResetError: [WinError 10054] An existing connection was forcibly closed by the remote host"
 },
 {
 "ch": 11,
@@ -5008,6 +5008,48 @@
 "ch": 12,
 "kind": "url",
 "link": "https://mssa-training.ismp-canada.org/data/cdn-diversion/diversion-reference-guide.pdf",
+"state": "ok",
+"note": ""
+},
+{
+"ch": 12,
+"kind": "url",
+"link": "https://myhealth.alberta.ca/Health/Pages/conditions.aspx?hwid=tw9187",
+"state": "ok",
+"note": ""
+},
+{
+"ch": 12,
+"kind": "url",
+"link": "https://myhealth.alberta.ca/Health/aftercareinformation/pages/conditions.aspx?hwid=ud2113",
+"state": "ok",
+"note": ""
+},
+{
+"ch": 12,
+"kind": "url",
+"link": "https://myhealth.alberta.ca/Health/pages/conditions.aspx?hwid=hw85228spec",
+"state": "ok",
+"note": ""
+},
+{
+"ch": 12,
+"kind": "url",
+"link": "https://myhealth.alberta.ca/Health/pages/conditions.aspx?hwid=zm6165",
+"state": "ok",
+"note": ""
+},
+{
+"ch": 12,
+"kind": "url",
+"link": "https://myhealth.alberta.ca/Health/pages/conditions.aspx?hwid=zp4125",
+"state": "ok",
+"note": ""
+},
+{
+"ch": 12,
+"kind": "url",
+"link": "https://myhealth.alberta.ca/health/Pages/conditions.aspx?hwid=za1098",
 "state": "ok",
 "note": ""
 },
@@ -5518,48 +5560,6 @@
 {
 "ch": 12,
 "kind": "url",
-"link": "https://myhealth.alberta.ca/Health/Pages/conditions.aspx?hwid=tw9187",
-"state": "refused",
-"note": "ConnectionResetError: [WinError 10054] An existing connection was forcibly closed by the remote host"
-},
-{
-"ch": 12,
-"kind": "url",
-"link": "https://myhealth.alberta.ca/Health/aftercareinformation/pages/conditions.aspx?hwid=ud2113",
-"state": "refused",
-"note": "ConnectionResetError: [WinError 10054] An existing connection was forcibly closed by the remote host"
-},
-{
-"ch": 12,
-"kind": "url",
-"link": "https://myhealth.alberta.ca/Health/pages/conditions.aspx?hwid=hw85228spec",
-"state": "refused",
-"note": "ConnectionResetError: [WinError 10054] An existing connection was forcibly closed by the remote host"
-},
-{
-"ch": 12,
-"kind": "url",
-"link": "https://myhealth.alberta.ca/Health/pages/conditions.aspx?hwid=zm6165",
-"state": "refused",
-"note": "ConnectionResetError: [WinError 10054] An existing connection was forcibly closed by the remote host"
-},
-{
-"ch": 12,
-"kind": "url",
-"link": "https://myhealth.alberta.ca/Health/pages/conditions.aspx?hwid=zp4125",
-"state": "refused",
-"note": "ConnectionResetError: [WinError 10054] An existing connection was forcibly closed by the remote host"
-},
-{
-"ch": 12,
-"kind": "url",
-"link": "https://myhealth.alberta.ca/health/Pages/conditions.aspx?hwid=za1098",
-"state": "refused",
-"note": "ConnectionResetError: [WinError 10054] An existing connection was forcibly closed by the remote host"
-},
-{
-"ch": 12,
-"kind": "url",
 "link": "https://pubmed.ncbi.nlm.nih.gov/18712695/",
 "state": "refused",
 "note": "HTTP 203"
@@ -5722,6 +5722,13 @@
 "ch": 13,
 "kind": "url",
 "link": "https://ismpcanada.ca/wp-content/uploads/ISMPCSB2023-i12-Pre-Pouring.pdf",
+"state": "ok",
+"note": ""
+},
+{
+"ch": 13,
+"kind": "url",
+"link": "https://myhealth.alberta.ca/Health/aftercareinformation/pages/conditions.aspx?hwid=acm0421",
 "state": "ok",
 "note": ""
 },
@@ -5929,13 +5936,6 @@
 "note": "https://www.jnjlabels.com/ca/content/labelling/INVEGA_SUSTENNA/invega_sustenna_cpm.pdf"
 },
 {
-"ch": 13,
-"kind": "url",
-"link": "https://myhealth.alberta.ca/Health/aftercareinformation/pages/conditions.aspx?hwid=acm0421",
-"state": "refused",
-"note": "ConnectionResetError: [WinError 10054] An existing connection was forcibly closed by the remote host"
-},
-{
 "ch": 14,
 "kind": "url",
 "link": "https://professionaleducation.blood.ca/en/transfusion/clinical-guide/blood-administration",
@@ -6113,13 +6113,6 @@
 {
 "ch": 14,
 "kind": "url",
-"link": "https://ambulance.qld.gov.au/__data/assets/pdf_file/0022/219235/cpp_priming-alaris-giving-set.pdf",
-"state": "ok",
-"note": ""
-},
-{
-"ch": 14,
-"kind": "url",
 "link": "https://cdn.ymaws.com/cannt-acitn.ca/resource/resmgr/standards/cannt-va-guidelines-2023-end.pdf",
 "state": "ok",
 "note": ""
@@ -6198,6 +6191,13 @@
 "ch": 14,
 "kind": "url",
 "link": "https://louis.pressbooks.pub/intravenoustherapy/chapter/initiating/",
+"state": "ok",
+"note": ""
+},
+{
+"ch": 14,
+"kind": "url",
+"link": "https://myhealth.alberta.ca/health/AfterCareInformation/pages/conditions.aspx?HwId=ug6122",
 "state": "ok",
 "note": ""
 },
@@ -6533,9 +6533,9 @@
 {
 "ch": 14,
 "kind": "url",
-"link": "https://myhealth.alberta.ca/health/AfterCareInformation/pages/conditions.aspx?HwId=ug6122",
+"link": "https://ambulance.qld.gov.au/__data/assets/pdf_file/0022/219235/cpp_priming-alaris-giving-set.pdf",
 "state": "refused",
-"note": "ConnectionResetError: [WinError 10054] An existing connection was forcibly closed by the remote host"
+"note": "HTTP 403"
 },
 {
 "ch": 14,
@@ -6750,6 +6750,13 @@
 {
 "ch": 15,
 "kind": "url",
+"link": "https://myhealth.alberta.ca/Health/aftercareinformation/pages/conditions.aspx?HwId=ug6099",
+"state": "ok",
+"note": ""
+},
+{
+"ch": 15,
+"kind": "url",
 "link": "https://ontariohealthathome.ca/wp-content/uploads/2022/09/NE-negative-pressure-clinical-guidelines.pdf",
 "state": "ok",
 "note": ""
@@ -6942,13 +6949,6 @@
 "link": "https://tehn.ca/documents/patient-education/care-my-jackson-pratt-jp-drain-home",
 "state": "redirect",
 "note": "https://www.tehn.ca/sites/default/files/file-browser/pods_jpdrainhandoutlogo_final.pdf"
-},
-{
-"ch": 15,
-"kind": "url",
-"link": "https://myhealth.alberta.ca/Health/aftercareinformation/pages/conditions.aspx?HwId=ug6099",
-"state": "refused",
-"note": "ConnectionResetError: [WinError 10054] An existing connection was forcibly closed by the remote host"
 },
 {
 "ch": 15,
@@ -7191,6 +7191,34 @@
 {
 "ch": 16,
 "kind": "url",
+"link": "https://myhealth.alberta.ca/Alberta/Pages/deep-breathing-coughing-after-surgery.aspx",
+"state": "ok",
+"note": ""
+},
+{
+"ch": 16,
+"kind": "url",
+"link": "https://myhealth.alberta.ca/Health/aftercareinformation/pages/conditions.aspx?hwid=abk9577",
+"state": "ok",
+"note": ""
+},
+{
+"ch": 16,
+"kind": "url",
+"link": "https://myhealth.alberta.ca/Health/pages/conditions.aspx?hwid=aa6664",
+"state": "ok",
+"note": ""
+},
+{
+"ch": 16,
+"kind": "url",
+"link": "https://myhealth.alberta.ca/Health/pages/conditions.aspx?hwid=hw5693",
+"state": "ok",
+"note": ""
+},
+{
+"ch": 16,
+"kind": "url",
 "link": "https://ohri.ca/en/aging-innovation-perioperative-medicine-and-surgery-aims/aging-innovation-perioperative-medicine",
 "state": "ok",
 "note": ""
@@ -7379,34 +7407,6 @@
 },
 {
 "ch": 16,
-"kind": "url",
-"link": "https://myhealth.alberta.ca/Alberta/Pages/deep-breathing-coughing-after-surgery.aspx",
-"state": "refused",
-"note": "ConnectionResetError: [WinError 10054] An existing connection was forcibly closed by the remote host"
-},
-{
-"ch": 16,
-"kind": "url",
-"link": "https://myhealth.alberta.ca/Health/aftercareinformation/pages/conditions.aspx?hwid=abk9577",
-"state": "refused",
-"note": "ConnectionResetError: [WinError 10054] An existing connection was forcibly closed by the remote host"
-},
-{
-"ch": 16,
-"kind": "url",
-"link": "https://myhealth.alberta.ca/Health/pages/conditions.aspx?hwid=aa6664",
-"state": "refused",
-"note": "ConnectionResetError: [WinError 10054] An existing connection was forcibly closed by the remote host"
-},
-{
-"ch": 16,
-"kind": "url",
-"link": "https://myhealth.alberta.ca/Health/pages/conditions.aspx?hwid=hw5693",
-"state": "refused",
-"note": "ConnectionResetError: [WinError 10054] An existing connection was forcibly closed by the remote host"
-},
-{
-"ch": 16,
 "kind": "year",
 "link": "Asthma Canada. (n.d.). Asthma action plan. Retrieved December 19, 2026, from https://asthma.ca/get-help/living-with-asthma/asthma-action-pla",
 "state": "undated",
@@ -7522,7 +7522,7 @@
 "kind": "doi",
 "link": "10.1007/s10286-011-0119-5",
 "state": "ok",
-"note": ""
+"note": "registered outside Crossref"
 },
 {
 "ch": 17,
@@ -7767,7 +7767,7 @@
 "kind": "doi",
 "link": "10.4187/respcare.10399",
 "state": "ok",
-"note": ""
+"note": "registered outside Crossref"
 },
 {
 "ch": 17,
@@ -7857,6 +7857,13 @@
 "ch": 17,
 "kind": "url",
 "link": "https://dhpp.hpfb-dgpsa.ca/review-documents/resource/SSR1773942015728",
+"state": "ok",
+"note": ""
+},
+{
+"ch": 17,
+"kind": "url",
+"link": "https://myhealth.alberta.ca/Alberta/Pages/deep-breathing-coughing-after-abdominal-surgery.aspx",
 "state": "ok",
 "note": ""
 },
@@ -8107,13 +8114,6 @@
 },
 {
 "ch": 17,
-"kind": "url",
-"link": "https://myhealth.alberta.ca/Alberta/Pages/deep-breathing-coughing-after-abdominal-surgery.aspx",
-"state": "refused",
-"note": "ConnectionResetError: [WinError 10054] An existing connection was forcibly closed by the remote host"
-},
-{
-"ch": 17,
 "kind": "year",
 "link": "Health Canada. (n.d.). Summary safety review: Glucagon-like peptide 1 receptor agonists: Pulmonary aspiration. Government of Canada. Retriev",
 "state": "undated",
@@ -8292,7 +8292,7 @@
 "kind": "doi",
 "link": "10.1177/0025802420988370",
 "state": "ok",
-"note": ""
+"note": "registered outside Crossref"
 },
 {
 "ch": 18,
@@ -8403,13 +8403,6 @@
 "ch": 18,
 "kind": "url",
 "link": "https://cdn.shopify.com/s/files/1/1046/1086/files/TIDI-Posey-Limb-Holders-2631-Application-Instructions.pdf",
-"state": "ok",
-"note": ""
-},
-{
-"ch": 18,
-"kind": "url",
-"link": "https://cec.health.nsw.gov.au/__data/assets/pdf_file/0003/258465/Post-Falls-Management-Guide.pdf",
 "state": "ok",
 "note": ""
 },
@@ -8762,6 +8755,13 @@
 "link": "https://www.ontario.ca/page/get-help-if-you-are-experiencing-violence",
 "state": "redirect",
 "note": "https://www.ontario.ca/page/connect-supports-survivors-violence?redirect_id=page%2Fget-help-if-you-are-experiencing-violence&redirect_year=2025"
+},
+{
+"ch": 18,
+"kind": "url",
+"link": "https://cec.health.nsw.gov.au/__data/assets/pdf_file/0003/258465/Post-Falls-Management-Guide.pdf",
+"state": "refused",
+"note": "HTTP 403"
 },
 {
 "ch": 18,
@@ -9480,14 +9480,14 @@
 {
 "ch": 20,
 "kind": "url",
-"link": "https://aci.health.nsw.gov.au/networks/urology/resources/bladder-irrigation/manual",
+"link": "https://aci.health.nsw.gov.au/networks/urology/resources/bladder-irrigation/continuous",
 "state": "ok",
 "note": ""
 },
 {
 "ch": 20,
 "kind": "url",
-"link": "https://aci.health.nsw.gov.au/networks/urology/resources/bladder-irrigation/overview",
+"link": "https://aci.health.nsw.gov.au/networks/urology/resources/bladder-irrigation/manual",
 "state": "ok",
 "note": ""
 },
@@ -9823,6 +9823,13 @@
 {
 "ch": 20,
 "kind": "url",
+"link": "https://www.dietitians.ca/DietitiansOfCanada/media/Documents/WHO%20Growth%20Charts/2014-A-Health-Professionals-Guide-to-Using-the-Charts.pdf",
+"state": "ok",
+"note": ""
+},
+{
+"ch": 20,
+"kind": "url",
 "link": "https://www.giftoflife.on.ca/resources/pdf/Routine_Notification_Worksheet_English.pdf",
 "state": "ok",
 "note": ""
@@ -9956,16 +9963,9 @@
 {
 "ch": 20,
 "kind": "url",
-"link": "https://aci.health.nsw.gov.au/networks/urology/resources/bladder-irrigation/continuous",
+"link": "https://aci.health.nsw.gov.au/networks/urology/resources/bladder-irrigation/overview",
 "state": "refused",
 "note": "HTTP 403"
-},
-{
-"ch": 20,
-"kind": "url",
-"link": "https://www.dietitians.ca/DietitiansOfCanada/media/Documents/WHO%20Growth%20Charts/2014-A-Health-Professionals-Guide-to-Using-the-Charts.pdf",
-"state": "refused",
-"note": "TimeoutError: [WinError 10060] A connection attempt failed because the connected party did not"
 },
 {
 "ch": 20,

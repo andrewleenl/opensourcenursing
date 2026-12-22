@@ -28,8 +28,9 @@ NG = skill_open(
 </ul>
 <p>These clients may need a tube through the mouth, or one that is placed by a specialist who can see where it goes.</p>''') + '''
 <h2 id="{ID}-measure">How long should the tube be?</h2>
-<p>Nurses were taught to measure from the tip of the <strong>n</strong>ose to the <strong>e</strong>arlobe to the <strong>x</strong>iphoid. This is the <strong>NEX</strong> method (<a href="#fig-tube_length">{{ref:tube_length}}</a>). It is the method in many older books, and it is often too short. In a 2023 review it was correct in no more than 72% of cases, and the authors said that it should no longer be used (Boeykens et al., 2023). A tube that is too short can end in the esophagus, where feed easily comes back up.</p>
+<p>Nurses were taught to measure from the tip of the <strong>n</strong>ose to the <strong>e</strong>arlobe to the <strong>x</strong>iphoid. This is the <strong>NEX</strong> method (<a href="#fig-tube_length">{{ref:tube_length}}</a>). It is the method in many older books, and it is often too short. In a 2023 review it was correct in no more than 72% of cases, and the authors said that it should no longer be used (Boeykens et al., 2023). A tube that is too short can end in the esophagus, where feed easily comes back up (<a href="#fig-tube_holes">{{ref:tube_holes}}</a>).</p>
 {{fig:tube_length}}
+{{fig:tube_holes}}
 <ul>
 <li><strong>NEX plus 10 cm, or XEN plus 10 cm</strong> (the same path, measured from the xiphoid up). Few tubes are too short, and up to 97% were in the right place in one review (Torsy et al., 2022). In a recent study of 108 clients in a neuro-intensive care unit, though, NEX plus 10 cm was too long in 91% (Deng et al., 2026).</li>
 <li><strong>Corrected NEX (CoNEX):</strong> (NEX × 0.38696) + 30.37 + 6 cm. In a review it reached the right place in up to 99% of cases (Torsy et al., 2022), and in a study of 358 adults, all the tubes were well placed (De Lange et al., 2024). In the neuro-intensive care study, its results were between those of NEX and NEX plus 10 cm.</li>
@@ -73,7 +74,7 @@ NG = skill_open(
 ''' + doc("2026-08-14 1040 Size 8 Fr small-bore NG tube inserted via left nostril, with consent, on first attempt; CoNEX length 56 cm. SpO2 97 to 98% on room air throughout. No coughing. No fluid or medication given through tube. Chest/upper abdominal X-ray done 1105. 1140 Placement in stomach confirmed by Dr. S. Szalai; report in chart. Stylet removed per policy. Tube marked at nostril: 56 cm. Secured to nose and gown; nostril skin intact. — T. Student, RN student, with M. Brandvold, RN")
 
 VERIFY = skill_open(
- '<p>Formula in a lung can kill. That is why you check a feeding tube every time, even if it worked an hour ago. There are two separate questions. <strong>Was it ever confirmed?</strong> A new tube needs an X-ray. <strong>Is it still there?</strong> A tube that was confirmed can move when the client coughs, vomits or pulls on it (Table 8.13).</p>',
+ '<p>Formula in a lung can kill. That is why you check a feeding tube every time, even if it worked an hour ago. There are two separate questions. <strong>Was it ever confirmed?</strong> A new tube needs an X-ray. <strong>Is it still there?</strong> A tube that was confirmed can move when the client coughs, vomits or pulls on it (Table 8.13).</p>{{fig:xray}}',
  "Everyone who uses the tube checks the tube", '''<p>Checking placement is an assessment. RNs and RPNs both do it, and whoever gives the next feed or medication is responsible for the check. An X-ray needs an order. A nurse does not decide placement from an X-ray alone, unless the agency has trained and authorized nurses to do so. Wait for the written result from a physician, radiologist or other authorized person.</p>''',
  ["The chart: the X-ray result, the tube size and the centimetre mark", "Penlight", "Measuring tape, if the tube has no marks", "60 mL enteral syringe", "pH strips made for gastric fluid, with clear steps between 5 and 6, in date (<a href=\"#fig-ph_strips\">{{ref:ph_strips}}</a>)", "Gloves"]) + '''
 {{tab:placement_path}}
@@ -87,7 +88,6 @@ VERIFY = skill_open(
  ["Air and a stethoscope (\"whoosh test\")", "Nothing reliable. The sound carries from the lung or the esophagus", "<strong>No. Never</strong>"],
  ["End of the tube in water, to look for bubbles", "Nothing reliable", "<strong>No. Never</strong>"]],
  "Based on American Association of Critical-Care Nurses (AACN, 2016), Boeykens et al. (2023), McGill University Health Centre (2016) and National Institute for Health and Care Excellence (NICE, 2017).") + '''
-{{fig:xray}}
 <h2 id="{ID}-steps">Steps</h2>
 ''' + steps("Table 8.15 Checking a feeding tube before each use (★ critical step)", [
  (True, "Find the X-ray result in the chart. It must say that <strong>this</strong> tube is in the right place for feeding. If it is not there, do not use the tube.", "A new or replaced tube starts again: it needs its own X-ray.", "AACN (2016); NSW Health (2023a)"),
@@ -129,7 +129,7 @@ VERIFY = skill_open(
 ''' + doc("2026-08-17 1600 Before feed: small-bore NG tube, left nostril, mark at 56 cm (same as X-ray confirmation 2026-08-14 1140). Not coiled in mouth. Aspirate 5 mL, pale green, pH 4.5. Respirations 16, SpO2 97% on room air, no cough. Nostril skin intact. Tube used. — T. Student, RN student")
 
 FEED = skill_open(
- '<p><strong>Enteral feeding</strong> gives formula through a tube into the stomach or small bowel. It is used when the gut works but the client cannot eat enough safely. It can be given as a few larger feeds each day or slowly by pump.</p>',
+ '<p><strong>Enteral feeding</strong> gives formula through a tube into the stomach or small bowel. It is used when the gut works but the client cannot eat enough safely. It can be given as a few larger feeds each day or slowly by pump.</p>{{fig:pump}}',
  "An order for the formula, the route and the rate", '''<p>A feed needs an order that names the client, the formula, the tube, the method, the volume or rate, and the water flushes. RNs and RPNs both give enteral feeds. Giving a feed through a tube that goes past the nasal passages or into an artificial opening in the body is part of a <strong>controlled act</strong> (College of Nurses of Ontario [CNO], {y:scope}). ''' + INITIATE_SHORT + ''' A dietitian often plans the feed. Family members can be taught to give feeds at home.</p>''',
  ["Order and the chart record of placement", "Formula, in date and at room temperature (<a href=\"#fig-formula\">{{ref:formula}}</a>)", "Feeding set or 60 mL enteral syringe, and an enteral feeding pump if ordered (<a href=\"#fig-pump\">{{ref:pump}}</a>)", "Label: name, formula, rate, date and time hung, your initials", "Water for flushes: drinking water, or sterile water if policy or the client's condition calls for it", "Equipment to check placement (Section 8.5)", "Gloves and a towel"]) + '''
 {{fig:formula}}
@@ -147,7 +147,6 @@ FEED = skill_open(
  ["Formula mixed from powder, or with something added", "4 hours"],
  ["Home-made blended food", "2 hours"]],
  "Based on American Society for Parenteral and Enteral Nutrition (ASPEN, 2024) and Alberta Health Services (AHS, n.d.-b). The AHS times are for children. Newborns, babies born early and clients with weak immune systems need shorter times. Never top up old formula with new.") + '''
-{{fig:pump}}
 <h2 id="{ID}-steps">Steps</h2>
 ''' + steps("Table 8.18 Giving an enteral feed (★ critical step)", [
  (False, "Do the routine in Section 1.1.", "Sets up safe care.", "Section 1.1"),

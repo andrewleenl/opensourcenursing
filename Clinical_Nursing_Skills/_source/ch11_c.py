@@ -12,7 +12,7 @@ SIN = "Sinai Health (n.d.)"
 HGH = "Hawkesbury and District General Hospital (2021)"
 
 MIDSTREAM = skill_open('''<p>Urine in the bladder is usually close to free of germs. The skin and the end of the urethra are not. A <strong>midstream</strong> specimen lets the first part of the urine wash the urethra, and then catches the middle part. The laboratory grows what is in it (a <strong>culture</strong>; see <a href="#fig-urine_culture">{{ref:urine_culture}}</a>), and tests which antibiotics work (<strong>sensitivity</strong>). The order often says "C&amp;S".</p>
-<p>The quality of this specimen depends on the client, who does most of it. So this is mainly a teaching skill.</p>''',
+<p>The quality of this specimen depends on the client, who does most of it. So this is mainly a teaching skill.</p>{{fig:cup}}''',
  "midstream urine", '''<p>This is not a controlled act. RNs and RPNs collect urine, and teach clients to collect their own. Care providers who have been taught may help. The <strong>test</strong> still needs an order or a directive. If your unit has a directive that lets nurses send a culture, it will list the symptoms that the client must have. Follow that list.</p>''',
  ["Sterile, leak-proof container with a lid", "Cleansing wipes from the kit, or soap, water and a clean cloth", "Gloves, if you are helping", "Label and requisition", "Biohazard bag", "Bedpan, commode or urinal, clean, for a client who cannot use the toilet", "A written or picture guide in the client's language"]) + '''
 <h2 id="{ID}-should">Should this be sent?</h2>
@@ -44,7 +44,6 @@ MIDSTREAM = skill_open('''<p>Urine in the bladder is usually close to free of ge
   (False, "Complete your after-care routine (Section 1.1). Chart the symptoms, the method, the time and how the urine looked.", "Without the symptoms, nobody can judge the result.", "CNO ({y:documentation})"),
  ]) + '''<p class="small">CNO = College of Nurses of Ontario; PHO = Public Health Ontario; PIDAC = Provincial Infectious Diseases Advisory Committee.</p>
 ''' + '''
-{{fig:cup}}
 {{fig:urine_culture}}
 <h2 id="{ID}-cannot">When the client cannot do it alone</h2>
 <ul>
@@ -66,11 +65,12 @@ MIDSTREAM = skill_open('''<p>Urine in the bladder is usually close to free of ge
 <h2 id="{ID}-doc">Documentation example</h2>
 ''' + doc("1015 C/o burning and frequency since last night. T 37.4 °C, no flank pain. Midstream urine for C&S collected by client after teaching; steps repeated back correctly. 60 mL cloudy yellow. Labelled at bedside, in specimen fridge 1022, to lab with 1100 pick-up. No antibiotics taken. ——— D. Whitecloud, PN student, Practical Nursing Program")
 
-CATHURINE = skill_open('''<p>A client with an indwelling catheter cannot give a midstream specimen. The right place to take urine is the <strong>sampling port</strong> on the drainage tubing. It gives fresh urine, and the system stays closed.</p>
+CATHURINE = skill_open('''<p>A client with an indwelling catheter cannot give a midstream specimen. The right place to take urine is the <strong>sampling port</strong> on the drainage tubing (<a href="#fig-port">{{ref:port}}</a>). It gives fresh urine, and the system stays closed.</p>
 <p>The wrong place is the drainage bag. Urine in the bag may be hours old, and bacteria have been growing in it all that time.</p>''',
  "urine from a catheter port", '''<p>Taking urine from the port is not a controlled act, because nothing is put into the body. RNs and RPNs both do it. The <strong>test</strong> needs an order or a directive.</p>
 <p><strong>Changing</strong> a catheter is a controlled act (Sections 9.5 and 9.6). If the catheter has been in for more than 14 days and a culture is needed, the nurse asks for an order to change it first. Never put in a catheter only to get a specimen from a client who can pass urine.</p>''',
  ["Sterile syringe, 10 mL or the size that your laboratory needs, with a needle-free tip that fits the port", "Alcohol swabs, at least two", "Sterile container with a lid, or the laboratory's transport tube", "Clean gloves", "Clamp, or the clamp on the tubing", "Label, requisition and biohazard bag"]) + '''
+{{fig:port}}
 <h2 id="{ID}-should">First: is this specimen needed?</h2>
 <p>Almost everyone who has had a catheter for a long time has bacteria in their urine. That is expected, and it is not an infection. Do not test because the urine is cloudy or smells, or because the catheter is being changed.</p>
 <p>In a resident with a catheter, <strong>one</strong> of these, once other causes have been ruled out, is enough to send a culture: fever, pain in the side, shaking chills, or new delirium (Choosing Wisely Canada, n.d.). This differs from clients without a catheter, for whom confusion alone does not count.</p>
@@ -121,8 +121,9 @@ DAY24 = skill_open('''<p>The kidneys let out different amounts of protein, hormo
  ["Container from the laboratory, the right one for this test. It may already hold a preservative", "A clean pan (\"hat\"), urinal or jug to pass urine into", "Gloves, and eye protection if you pour", "A basin of ice, or a place in a specimen fridge (never a food or medication fridge)", "Signs for the door, the bathroom and over the bed", "Label and requisition, with height and weight if the test needs them"]) + '''
 {{tab:day}}
 <h2 id="{ID}-before">Before you start</h2>
+{{fig:jug24}}
 <ul>
-<li><strong>Call the laboratory or read the test directory.</strong> Ask about the container, the preservative, cold or not, light or not, and any food or drug limits.</li>
+<li><strong>Call the laboratory or read the test directory.</strong> Ask about the container (<a href="#fig-jug24">{{ref:jug24}}</a>), the preservative, cold or not, light or not, and any food or drug limits.</li>
 <li><strong>Preservative.</strong> Some containers hold a liquid, powder or pouch that can burn skin and eyes. Leave it in. Warn the client. If it splashes, rinse with water for 15 minutes and get help (Alberta Precision Laboratories, 2025).</li>
 <li><strong>Food and drugs.</strong> Most tests have no limits. Some hormone tests do. One Toronto laboratory asks clients to avoid caffeine, nicotine and alcohol for 24 hours before a metanephrine test, and some foods for 4 days before a 5-HIAA test (Sinai Health, n.d.). Never stop a medication without the prescriber's order.</li>
 <li><strong>Timing.</strong> Wait until a menstrual period has finished. Wait at least 2 days after an X-ray dye injection or a nuclear medicine scan (Sinai Health, n.d.). If creatinine clearance is being measured, a blood sample is needed within 48 hours of the start or the end (Alberta Precision Laboratories, 2025).</li></ul>

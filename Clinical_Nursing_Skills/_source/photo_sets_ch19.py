@@ -18,7 +18,20 @@ def fit(name, w, h, crop=None):
     c = Image.new("RGB", (w, h), im.getpixel((4, 4))); c.paste(im, ((w - im.width) // 2, (h - im.height) // 2))
     return c
 
+def hives():
+    """The upper two photos of Figure 1 in Carter et al. (2026): hives on the leg."""
+    im = Image.open(os.path.join(HERE, "photos", "ch19_hives_brown.jpg")).convert("RGB")
+    save("cns19/cns19_hives_brown_photo.jpg", im.crop((6, 8, 1494, 562)))
+
 FIGS = dict(
+    # The same crash cart, closed (1) and with the top drawer open (2).
+    cart=lambda: sheet("cns19/cns19_cart_open_photo.jpg", [photo("ch19_cart", 792, 594), photo("ch19_drawer", 792, 594)], 2),
+    hives=hives,
+    # The lower two photos of Figure 1 in Staerk et al. (2017): the rescuer kneels at the manikin's left side, seen from each side.
+    aedpads=lambda: sheet("cns19/cns19_aedpads_photo.jpg", [
+        photo("ch19_aedpads", 640, 580, (.02, .51, .4, 1)), photo("ch19_aedpads", 640, 580, (.62, .51, 1, 1))], 2),
+    # An epinephrine auto-injector: 1, cap off (a trainer); 2, tip pressed against the outer thigh.
+    injector=lambda: sheet("cns19/cns19_injector_photo.jpg", [photo("ch19_trainer", 792, 720, mid=(.5, .4)), photo("ch19_pen", 792, 720, mid=(.5, .2))], 2),
     # 1, glucose tablets (CDC PHIL 13555); 2, a cup of apple juice; 3, sugar packets; 4, honey.
     fifteen=lambda: sheet("cns19/cns19_fifteen_photo.jpg", [
         fit("ch19_glucose", 720, 720, (0, .17, 1, .96)),
