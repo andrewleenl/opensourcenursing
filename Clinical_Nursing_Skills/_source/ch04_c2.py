@@ -10,13 +10,14 @@ EYES = skill_open(
  ["Two or more clean washcloths or soft pads", "Warm water, with no soap for the eyes", "Towel", "Clean gloves, if there is drainage", "Lens cleaner or mild soap, and a soft lens cloth", "Labelled glasses case", "For hearing aids: soft dry cloth, the small brush and wax loop that came with them, spare batteries or charger, labelled case", "For an artificial eye: mild soap or baby shampoo, small bowl, towel, suction cup if the client uses one"]) + '''
 <h2 id="{ID}-steps">Steps: eyes, glasses and an artificial eye</h2>
 ''' + steps("Table 4.15 Caring for the eyes (★ critical step)", [
- (False, "Complete the before-care routine (Section 1.1). Ask about contact lenses, glasses, an artificial eye, eye drops and recent eye surgery.", "After eye surgery, follow the surgeon's instructions. Pressure can cause harm.", "Standard nursing practice"),
+ (False, "Complete the before-care routine (Section 1.1).", "Sets up safe care.", "Section 1.1"),
+ (False, "Ask about contact lenses, glasses, an artificial eye, eye drops and recent eye surgery.", "After eye surgery, follow the surgeon's instructions. Pressure can cause harm.", "Standard nursing practice"),
  (False, "Look at the lids, lashes and eyes for redness, swelling and drainage. Put on gloves if there is drainage.", "Some eye infections spread easily on hands and cloths.", "PIDAC (2025b)"),
  (False, "Wet a cloth with warm water only. Wipe once from the inner corner to the outer corner with light pressure.", "Soap stings. This direction carries drainage away from the tear duct and the other eye.", "AHS (2024c)"),
  (True, "Use a clean part of the cloth for each stroke, and a separate part for the other eye. If one eye looks infected, clean it last, with its own cloth.", "Stops spread from one eye to the other.", "AHS (2024c); Canadian Paediatric Society (2019)"),
  (False, "Soften dried crusts with a warm, wet cloth over the closed eye for a few minutes. Do not scrub or pick.", "Pulling crusts off removes lashes and damages skin.", HCA),
- (False, "<strong>Glasses:</strong> rinse the lenses, clean them with lens cleaner or mild soap, and dry with a soft cloth. Do not use paper towel. Put them on the client, or in the labelled case within reach.", "Grit and paper scratch lenses. A client in bed cannot use glasses that are in a drawer.", "Standard nursing practice"),
- (False, "<strong>Artificial eye, only if it needs cleaning:</strong> ask how the client does it. Work over a towel or bowl. Pull the lower lid down, and lift out the lower edge, or use a suction cup.", "The eye can break or chip if it falls. It is not taken out every day unless the client does so.", "Memorial Sloan Kettering Cancer Center (2025)"),
+ (False, "<strong>Glasses:</strong> rinse the lenses, clean them with lens cleaner or mild soap, and dry with a soft cloth (<a href=\"#fig-glasses\">{{ref:glasses}}</a>). Do not use paper towel. Put them on the client, or in the labelled case within reach.", "Grit and paper scratch lenses. A client in bed cannot use glasses that are in a drawer.", "Standard nursing practice"),
+ (False, "<strong>Artificial eye (<a href=\"#fig-eye_prosthesis\">{{ref:eye_prosthesis}}</a>), only if it needs cleaning:</strong> ask how the client does it. Work over a towel or bowl. Pull the lower lid down, and lift out the lower edge, or use a suction cup.", "The eye can break or chip if it falls. It is not taken out every day unless the client does so.", "Memorial Sloan Kettering Cancer Center (2025)"),
  (False, "Wash it with mild soap or baby shampoo, and rinse it well. <strong>Never use alcohol.</strong> Slide the top under the upper lid, and then pull the lower lid down and over the edge.", "Alcohol damages the surface. Soap left on it irritates the socket.", "Memorial Sloan Kettering Cancer Center (2025)"),
  (False, "Complete the after-care routine (Section 1.1), with glasses and call bell within reach.", "Prevents falls.", "Standard nursing practice"),
 ]) + '''
@@ -26,12 +27,12 @@ EYES = skill_open(
 ''' + steps("Table 4.16 Caring for the ears and hearing aids (★ critical step)", [
  (False, "Ask which ear the client hears best with, and whether they wear hearing aids. Speak facing them, in good light. If hearing aids are missing, look for them now.", "Lip-reading and face-to-face speech help. A lost hearing aid can take weeks to replace.", "Standard nursing practice"),
  (False, "Wash the outer ear and the skin behind it with a damp cloth over your finger. Dry it. Look behind the ear for sores from tubing, masks or glasses.", "Skin behind the ear often breaks down under medical devices.", HCA + "; " + NPI),
- (True, "<strong>Put nothing into the ear canal:</strong> no cotton swab, hairpin or corner of a cloth. Wipe away only the wax that you can see outside the opening.", "Swabs push wax deeper, and can injure the canal or eardrum.", "Schwartz et al. (2017); AHS (2024a)"),
+ (True, "<strong>Put nothing into the ear canal (<a href=\"#fig-ear_anatomy\">{{ref:ear_anatomy}}</a>):</strong> no cotton swab, hairpin or corner of a cloth. Wipe away only the wax that you can see outside the opening.", "Swabs push wax deeper, and can injure the canal or eardrum.", "Schwartz et al. (2017); AHS (2024a)"),
  (False, "Wash and dry your hands. Turn the hearing aid off. Hold it over a soft towel.", "Moisture harms it. A dropped aid lands safely.", "AHS (2024b)"),
  (False, "Wipe it with a soft <strong>dry</strong> cloth. Clear wax from the opening with the brush or wax loop. Never use water, alcohol or a pin on the aid.", "Water ruins the electronics.", "AHS (2024b); standard nursing practice"),
- (False, "Check the battery or charge: turn the aid on and cup your hand around it. It should whistle.", "A weak or silent aid may only need a battery, a charge or cleaning.", "AHS (2024b)"),
+ (False, "Check the battery or charge (<a href=\"#fig-hearing_aid\">{{ref:hearing_aid}}</a>): turn the aid on and cup your hand around it. It should whistle.", "A weak or silent aid may only need a battery, a charge or cleaning.", "AHS (2024b)"),
  (False, "Turn the volume down, and check left from right (often blue for left, red for right). Put it in gently, turn it on, and adjust the sound with the client.", "Putting in a loud aid hurts. An aid in the wrong ear does not fit.", "Standard nursing practice"),
- (False, "Keep hearing aids out of water, hair spray and perfume. Take them out before a bath. When they are out, put them in the labelled case or charger, never in a tissue or a pocket.", "Prevents damage and loss.", "AHS (2024b)"),
+ (False, "Keep hearing aids out of water, hair spray and perfume. Take them out before a bath. When they are out, put them in the labelled case or charger (<a href=\"#fig-hearing_charger\">{{ref:hearing_charger}}</a>), never in a tissue or a pocket.", "Prevents damage and loss.", "AHS (2024b)"),
  (True, "Store and throw out batteries where no child or confused client can reach them. If one may have been swallowed, send the person to the nearest emergency department <strong>at once</strong>.", "A button battery can burn through tissue in as little as 2 hours.", "Health Canada (2024)"),
  (False, "Complete the after-care routine (Section 1.1). Chart which aids the client has.", "Proves what was there if one goes missing.", "Standard nursing practice"),
 ]) + '''
@@ -39,7 +40,7 @@ EYES = skill_open(
 {{fig:hearing_aid}}
 {{fig:hearing_charger}}
 {{fig:ear_wax}}
-''' + box("judge", "Is it confusion, or can't they hear you?", '''<p>A client who answers the wrong question, nods at everything or seems withdrawn may simply not hear you. Before you chart confusion, check that the hearing aids are in, switched on and charged, and that the glasses are on and clean. Reduce background noise. If hearing has become worse, ask for someone trained to look in the ears for wax.</p>''') + box("life", "Adapting the skill", '''<ul>
+''' + box("judge", "Is it confusion, or can't they hear you?", '''<p>A client who answers the wrong question, nods at everything or seems withdrawn may simply not hear you. Before you chart confusion, check that the hearing aids are in, switched on and charged, and that the glasses are on and clean. Reduce background noise. If hearing has become worse, ask for someone trained to look in the ears for wax (<a href="#fig-ear_wax">{{ref:ear_wax}}</a>).</p>''') + box("life", "Adapting the skill", '''<ul>
 <li><strong>Infants:</strong> clean the eyes with plain warm water. Report sticky or swollen eyes in a newborn the same day. Never put a swab in the ear.</li>
 <li><strong>Children:</strong> hearing aids have small parts and batteries. Check that the battery door locks.</li>
 <li><strong>Older adults:</strong> drier, harder wax and hearing aids both make blocked ears more likely.</li>
@@ -65,33 +66,35 @@ BED = skill_open(
 </ul>
 <h2 id="{ID}-steps">Steps: unoccupied bed</h2>
 ''' + steps("Table 4.17 Making an unoccupied bed (★ critical step)", [
- (False, "Complete the before-care routine (Section 1.1). Help the client to a chair, with the call bell.", "Frees the bed, and gets the client up.", "Standard nursing practice"),
+ (False, "Complete the before-care routine (Section 1.1).", "Sets up safe care.", "Section 1.1"),
+ (False, "Help the client to a chair, with the call bell.", "Frees the bed, and gets the client up.", "Standard nursing practice"),
  (False, "Clean your hands. Stack clean linen on a clean surface. Hold it away from your uniform. Take only what you need.", "Linen brought into a room and not used has to be washed again.", HCA),
  (False, "Lock the brakes. Raise the bed to waist height. Lower the rail on your side.", "Prevents back injury and a rolling bed.", HCA),
  (True, "Put on gloves, and a gown if linen is wet or soiled. Check for glasses, hearing aids, dentures, phones and sharps.", "Personal items are often lost in the laundry. Sharps can injure you and laundry staff.", "PIDAC (2025a, 2025b)"),
  (False, "Loosen the linen and roll it up, soiled side in. Put it straight into the bag. Take off your gloves, and clean your hands.", "Keeps microorganisms off you, the room and the clean linen.", "PIDAC (2025a); " + HCA),
  (False, "Look at the mattress. Wipe off any soil with disinfectant, and let it dry. Take a mattress with a tear, crack or stain out of use.", "Fluid that gets inside a mattress cannot be cleaned out.", "PIDAC (2025a)"),
- (False, "Working on one side first, centre the bottom sheet and tuck it in. Use mitred corners if it is flat. Add a slider sheet and one pad if needed.", "Saves steps. A sheet that stays in place does not wrinkle.", HCA),
- (False, "Pull every layer smooth. Use as few layers as possible on a pressure-redistribution mattress.", "Wrinkles irritate the skin. Extra layers can stop the mattress from working.", NPI),
+ (False, "Working on one side first, centre the bottom sheet and tuck it in. Use mitred corners (<a href=\"#fig-mitred_corner\">{{ref:mitred_corner}}</a>) if it is flat. Add a slider sheet and one pad if needed.", "Saves steps. A sheet that stays in place does not wrinkle.", HCA),
+ (False, "Pull every layer smooth (<a href=\"#fig-made_bed\">{{ref:made_bed}}</a>). Use as few layers as possible on a pressure-redistribution mattress.", "Wrinkles irritate the skin. Extra layers can stop the mattress from working.", NPI),
  (False, "Place the top sheet and blanket. Make a toe pleat, or loosen the foot end.", "Tight covers push the feet down and press on the toes.", HCA),
  (False, "Put on the pillowcases without holding the pillow under your chin. Fold back the top covers.", "Your face and uniform are not clean.", "Standard nursing practice"),
- (True, "Lower the bed to its lowest height, check the brakes, and put the call bell in reach. Complete the after-care routine (Section 1.1).", "A low, locked bed with the bell in reach is a basic fall precaution for every client.", "Accreditation Canada (2021)"),
+ (True, "Lower the bed to its lowest height, check the brakes, and put the call bell in reach. Complete the after-care routine (Section 1.1).", "A low, locked bed with the bell in reach is a basic fall precaution for every client.", "Accreditation Canada (2020)"),
 ]) + '''
 {{fig:mitred_corner}}
 {{fig:made_bed}}
 <h2 id="{ID}-occupied">Steps: occupied bed</h2>
 ''' + steps("Table 4.18 Making an occupied bed (★ critical step)", [
- (False, "Complete the before-care routine (Section 1.1). Check limits on turning and lying flat. Decide how many people you need. Give pain medication in time for it to work.", "Turning can hurt, and lying flat can make it hard to breathe.", "Standard nursing practice"),
+ (False, "Complete the before-care routine (Section 1.1).", "Sets up safe care.", "Section 1.1"),
+ (False, "Check limits on turning and lying flat. Decide how many people you need. Give pain medication in time for it to work.", "Turning can hurt, and lying flat can make it hard to breathe.", "Standard nursing practice"),
  (False, "Lock the brakes and raise the bed to waist height. Lower the head as far as the client can stand. Cover the client with a bath blanket, and take the top linen out from under it.", "Protects your back, and the client's privacy and warmth.", HCA),
  (True, "Raise the rail on the far side, or have a partner stand there. Help the client to roll toward it, with a pillow under the head. Check tubes and lines first.", "A client can fall when they are rolled on a raised bed.", "WorkSafeNB (n.d.); Vancouver Island Health Authority (n.d.)"),
- (False, "Wearing gloves, roll the used linen toward the client with the soiled side in, and tuck it against their back. Cover it with a dry pad if it is wet.", "Keeps soil inside the roll and off the skin.", HCA),
+ (False, "Wearing gloves, roll the used linen toward the client with the soiled side in, and tuck it against their back (see <a href=\"#fig-occupied_roll\">{{ref:occupied_roll}}</a>). Cover it with a dry pad if it is wet.", "Keeps soil inside the roll and off the skin.", HCA),
  (False, "Now look at the skin on the back, the buttocks and the heels. Clean and dry the skin if needed.", "This is your best view of the areas at risk.", NPI),
  (False, "Take off your gloves and clean your hands before you touch clean linen. Put on new gloves if needed.", "Moving from used to clean linen with the same gloves spreads microorganisms.", "PIDAC (2025b)"),
  (False, "Lay the clean bottom sheet and pad on your side, with the far half rolled up beside the used linen. Tuck in your side, and smooth it.", "The clean roll will be pulled through from the other side.", HCA),
  (True, "Tell the client that there will be a bump. Raise your rail <em>before</em> they roll back toward it, over the linen.", "Warns the client, and prevents a fall.", "WorkSafeNB (n.d.); Vancouver Island Health Authority (n.d.)"),
  (False, "Go to the other side and lower that rail. Pull out the used linen, bag it, change your gloves, and pull the clean linen through. Smooth and tuck it in.", "Finishes the bed without crossing clean and used linen.", HCA),
  (False, "Help the client into a tilted or other comfortable position. Put on a clean top sheet, and pull the bath blanket out from under it. Make a toe pleat. Change the pillowcase.", "Keeps the client covered all the way through.", HCA),
- (True, "Lower the bed, set the rails as the care plan directs, and put the call bell in reach. Check tubes and lines. Complete the after-care routine (Section 1.1).", "Prevents falls and pulled lines.", "Accreditation Canada (2021)"),
+ (True, "Lower the bed, set the rails as the care plan directs, and put the call bell in reach. Check tubes and lines. Complete the after-care routine (Section 1.1).", "Prevents falls and pulled lines.", "Accreditation Canada (2020)"),
 ]) + '''
 {{fig:occupied_roll}}
 ''' + box("safety", "Bed rails are not always safer", '''<p>You raise the rail on the far side <em>while you turn</em> the client. Leaving all rails up afterwards can be a restraint, and confused clients have been trapped in rails, or have fallen while climbing over them. Follow the care plan (Chapter 3).</p>''') + box("life", "Adapting the skill", '''<ul>
@@ -134,19 +137,21 @@ SKIN = skill_open(
  "Based on NPIAP et al. (2026).") + '''
 <h2 id="{ID}-steps">Steps</h2>
 ''' + steps("Table 4.22 Skin assessment and pressure injury prevention (★ critical step)", [
- (False, "Complete the before-care routine (Section 1.1). Assess risk and skin as soon as possible after admission, then on the schedule in your policy, and again with any change in condition, transfer, or after a long procedure.", "Finds risk before damage starts.", NPI),
+ (False, "Complete the before-care routine (Section 1.1).", "Sets up safe care.", "Section 1.1"),
+ (False, "Assess risk and skin as soon as possible after admission, then on the schedule in your policy, and again with any change in condition, transfer, or after a long procedure.", "Finds risk before damage starts.", NPI),
  (False, "Get consent, close the door, and uncover one area at a time.", "Protects dignity and warmth.", "Schachter et al. (2009)"),
- (True, "Look at and feel all the pressure points from head to toe: back of the head, ears, shoulders, elbows, spine, sacrum, sitting bones, hips, knees, ankles and heels. Check the skin folds. Use Table 4.21.", "The heel is one of the most common sites.", NPI),
+ (True, "Look at and feel all the pressure points from head to toe (<a href=\"#fig-pressure_points\">{{ref:pressure_points}}</a>): back of the head, ears, shoulders, elbows, spine, sacrum, sitting bones, hips, knees, ankles and heels. Check the skin folds. Use Table 4.21.", "The heel is one of the most common sites.", NPI),
  (True, "Check under and around every device: oxygen tubing, masks, catheters, splints, stockings, and the collar.", "Devices cause pressure injuries that have the shape of the device.", NPI),
  (False, "Score each part of the risk scale. Ask what each low part means for <em>this</em> client.", "The parts tell you what to do. The total does not.", NPI),
- (True, "Set a turning plan for the person. For most clients at risk, on a good pressure-redistribution mattress, turn every <strong>2 to 3 hours</strong>. Do not routinely stretch it to 4 hours or more. <strong>In an Ontario long-term care home, the law sets 2 hours as the longest gap</strong> for a resident who depends on staff to turn.", "Trials found no clear difference between 2 and 3 hours. Longer gaps may mean more injuries.", NPI + "; O. Reg. 246/22, s. 55"),
+ (True, "Set a turning plan for the person. For most clients at risk, on a good pressure-redistribution mattress (<a href=\"#fig-air_mattress\">{{ref:air_mattress}}</a>), turn every <strong>2 to 3 hours</strong>. Do not routinely stretch it to 4 hours or more.", "Trials found no clear difference between 2 and 3 hours. Longer gaps may mean more injuries.", NPI),
+ (True, "<strong>In an Ontario long-term care home, the law sets 2 hours as the longest gap</strong> for a resident who depends on staff to turn.", "A resident who cannot turn depends on staff.", "O. Reg. 246/22, s. 55"),
  (False, "Use a tilt of about <strong>30°</strong> to the side, supported by a wedge or pillow. Slide your hand under the client to check that the sacrum is clear.", "Keeps weight off the sacrum and the hip bone.", NPI),
- (False, "Keep the head of the bed at <strong>30° or lower</strong>, unless the client needs it higher, for example to breathe, eat or prevent aspiration. Raise the knees first.", "Sitting up in bed makes the client slide, which shears the tissue.", NPI + "; " + WC),
- (True, "<strong>Float the heels:</strong> put a pillow lengthwise under the calf, with the knee slightly bent and the heel touching nothing.", "The heel has little padding. Pressure on the Achilles tendon also causes injury.", NPI),
+ (False, "Keep the head of the bed at <strong>30° or lower</strong>, unless the client needs it higher, for example to breathe, eat or prevent aspiration. Raise the knees first.", "Sitting up in bed makes the client slide, which shears the tissue (<a href=\"#fig-shear\">{{ref:shear}}</a>).", NPI + "; " + WC),
+ (True, "<strong>Float the heels:</strong> put a pillow lengthwise under the calf, with the knee slightly bent and the heel touching nothing (see <a href=\"#fig-float_heels\">{{ref:float_heels}}</a> for a heel boot).", "The heel has little padding. Pressure on the Achilles tendon also causes injury.", NPI),
  (False, "Lift, do not drag. Use a slider sheet and enough people.", "Dragging causes friction and shear.", NPI),
  (True, "<strong>Do not massage or rub over bony areas. Do not use donut cushions, or gloves or bags filled with fluid.</strong>", "Rubbing may damage tissue that is already injured. Rings and bags put new pressure on the skin.", "NICE (2014); " + WC + "; " + NPI),
  (False, "Protect the skin: change wet products promptly, clean with a product close to the skin's own pH (4.5 to 5.5), and use moisturizer and a barrier product.", "Wet or very dry skin breaks down more easily.", NPI),
- (False, "In a chair, support the feet, use a cushion, and teach the client to shift their weight every 15 minutes. Help those who cannot.", "Sitting puts high pressure on the sitting bones.", WC),
+ (False, "In a chair, support the feet, use a cushion (<a href=\"#fig-chair_cushion\">{{ref:chair_cushion}}</a>), and teach the client to shift their weight every 15 minutes. Help those who cannot.", "Sitting puts high pressure on the sitting bones.", WC),
  (True, "If you find damage, take all pressure off it. Measure, stage and chart it, and tell the team the same shift. Plan when you will look again.", "More pressure on damaged skin makes the injury worse.", NPI + "; " + WC),
  (False, "Ask for a dietitian, physiotherapist, occupational therapist or wound care nurse as the risks suggest. Complete the after-care routine (Section 1.1).", "Nutrition, seating and surfaces need a team.", WC),
 ]) + '''

@@ -21,7 +21,9 @@ VIAL = skill_open(
 {{fig:vial_insulin}}
 <h2 id="{ID}-steps">Steps</h2>
 ''' + steps("Table 13.3 Drawing up medication from a vial (★ critical step)", [
- (True, "Complete your before-care routine (Section 1.1). <strong>Compare the vial with the order and the MAR:</strong> medication, concentration, route and expiry date. Look at the fluid. For a multi-dose vial, check the name and the date opened.", "Vials look alike. Once the drug is in a syringe, no one can tell what it is.", CIG + "; " + PHO),
+ (False, "Complete your before-care routine (Section 1.1).", "Sets up safe care.", "Section 1.1"),
+ (True, "<strong>Compare the vial with the order and the MAR:</strong> medication, concentration, route and expiry date.", "Vials look alike. Once the drug is in a syringe, no one can tell what it is.", CIG + "; " + PHO),
+ (True, "Look at the fluid. For a multi-dose vial, check the name and the date opened.", "A change in the look, or a vial opened too long ago, means that you do not use it.", CIG + "; " + PHO),
  (False, "Work out the volume: dose ordered ÷ concentration on the label. Get a second check for a high-alert medication.", "A second nurse who does the sum alone can catch your error.", "ISMP Canada (2005)"),
  (False, "Clean your hands. Take the cap off a new vial. <strong>Scrub the stopper</strong> with an alcohol swab, and let it dry.", "The cap keeps dust off, but the stopper under it is not sterile.", PHO + "; " + CIG),
  (False, "Attach the needle. Pull back the plunger to draw in air equal to the dose.", "Equal air keeps the pressure in the vial even.", LILLY),
@@ -54,16 +56,18 @@ AMPULE = skill_open(
 {{fig:ampule}}
 <h2 id="{ID}-steps">Steps</h2>
 ''' + steps("Table 13.4 Drawing up medication from an ampule (★ critical step)", [
- (True, "Complete your before-care routine (Section 1.1). <strong>Compare the ampule with the order and the MAR:</strong> medication, concentration, route and expiry date. Work out the volume.", "The print is small and curves around the glass. The same drug can come in two strengths.", CIG + "; " + MED),
+ (False, "Complete your before-care routine (Section 1.1).", "Sets up safe care.", "Section 1.1"),
+ (True, "<strong>Compare the ampule with the order and the MAR:</strong> medication, concentration, route and expiry date. Work out the volume.", "The print is small and curves around the glass. The same drug can come in two strengths.", CIG + "; " + MED),
  (False, "Tap the top, or swirl the ampule, until all the fluid is below the neck.", "Fluid left in the top is lost when you snap it.", "Novartis Pharmaceuticals Canada (2026)"),
  (False, "Wipe the neck with an alcohol swab. Let it dry.", "Germs sit where the glass will break.", STD),
  (False, "Wrap the neck in gauze, or use an opener. Snap the top <strong>away from you</strong> and from others.", "This protects your fingers and everyone's eyes.", STD),
- (True, "<strong>Draw up with a filter needle.</strong> Tilt the ampule. Keep the needle off the rim. Do not add air.", "Without a filter, glass was found in 22% to 56% of ampules in one study. With a filter, there was none.", "Preston &amp; Hegadoren (2004)"),
+ (True, "<strong>Draw up with a filter needle.</strong>", "Without a filter, glass was found in 22% to 56% of ampules in one study. With a filter, there was none.", "Preston &amp; Hegadoren (2004)"),
+ (False, "Tilt the ampule. Keep the needle off the rim. Do not add air.", "Keeps the needle clean and the fluid in the ampule.", "Preston &amp; Hegadoren (2004)"),
  (True, "<strong>Take off the filter needle. Attach the needle that you will inject with.</strong>", "The glass is now in the filter. If you inject through it, you push the glass into the client.", "Preston &amp; Hegadoren (2004); " + DM),
  (False, "Push out the bubbles. Check the dose at eye level.", "Some fluid stayed in the filter needle, so the volume has changed.", "Novartis Pharmaceuticals Canada (2026); " + DM + ", for the change in volume"),
  (False, "Put the ampule, the glass top and what is left of the drug in the sharps container, as agency policy says.", "Broken glass is a sharp. An ampule is used once.", PIDAC),
  (False, "Give the dose right away. Then complete your after-care routine (Section 1.1), and chart.", "An open ampule and a waiting syringe are not sterile for long.", "National Association of Pharmacy Regulatory Authorities (2016); Institute for Safe Medication Practices Canada (ISMP Canada, 2023)")]) + '''
-<p class="small">Source note: no Ontario or Canadian nursing guideline that asks for a filter needle for every ampule (steps 5 and 6) was found in December 2026. These steps rest on a laboratory study of glass in ampules (Preston &amp; Hegadoren, 2004). Follow your agency's policy.</p>
+<p class="small">Source note: no Ontario or Canadian nursing guideline that asks for a filter needle for every ampule (steps 6 to 8) was found in December 2026. These steps rest on a laboratory study of glass in ampules (Preston &amp; Hegadoren, 2004). Follow your agency's policy.</p>
 {{fig:filter_needle}}
 ''' + box("safety", "one needle in, a different needle out", '''<p>Learn the order: <strong>filter needle to draw up, then change to the injection needle.</strong> Two mistakes undo it. One is to draw up with a plain needle and inject through the filter needle. The other is to use one filter needle for both. In each case the glass can reach the client.</p>''') + box("deeper", "how good is the evidence for filter needles?", '''<p>It is mixed. Two studies found glass or other bits in many ampules, and fewer or none with a filter (Erkoc Hut &amp; Yazici, 2021; Preston &amp; Hegadoren, 2004). A 2025 study compared filter needles and plain needles. It found no clear difference, and both met the drug quality standard (van den Berg et al., 2025). It is not clear how much a few bits of glass matter in a muscle (Preston &amp; Hegadoren, 2004). The filter is cheap and does no harm, so this book keeps it.</p>
 <p>There is one exception. <strong>Do not use a filter needle for a vaccine</strong>, because it can take out part of the vaccine (PHAC, 2026b). Some other drugs are also caught by filters. Read the monograph.</p>''') + box("life", "children and older adults", '''<ul>
@@ -89,8 +93,9 @@ RECON = skill_open(
  "Source: Fresenius Kabi Canada (2022). This shows why the route and the volume matter. Other brands can differ, so read the label in your hand.") + '''
 <h2 id="{ID}-steps">Steps</h2>
 ''' + steps("Table 13.6 Reconstituting a powdered medication (★ critical step)", [
- (True, "Complete your before-care routine (Section 1.1). Check the vial against the order. <strong>Read the label or monograph for this route:</strong> the diluent, the volume, the concentration, how to mix, and how long it lasts.", "The same vial can need a different liquid for IM and for IV. Ceftriaxone mixed with lidocaine for a muscle must never go into a vein.", CEF),
- (False, "Check the name, volume and expiry date of the diluent. Scrub both stoppers with alcohol, and let them dry.", "Small bottles of sterile water, saline and lidocaine look alike.", CIG + "; " + PHO),
+ (False, "Complete your before-care routine (Section 1.1).", "Sets up safe care.", "Section 1.1"),
+ (True, "Check the vial against the order. <strong>Read the label or monograph for this route:</strong> the diluent, the volume, the concentration, how to mix, and how long it lasts.", "The same vial can need a different liquid for IM and for IV. Ceftriaxone mixed with lidocaine for a muscle must never go into a vein.", CEF),
+ (False, "Check the name, volume and expiry date of the diluent (<a href=\"#fig-diluent\">{{ref:diluent}}</a>). Scrub both stoppers with alcohol, and let them dry.", "Small bottles of sterile water, saline and lidocaine look alike.", CIG + "; " + PHO),
  (True, "Draw up <strong>exactly the volume of diluent on the label</strong>.", "The concentration on the label is true only for that volume. Every dose from this vial depends on it.", CEF),
  (False, "Push the diluent into the powder vial, down the side of the glass. Let air come back into the syringe.", "This prevents foam, and pressure in the vial.", CIG + "; " + DM),
  (False, "Roll or swirl the vial until the powder is gone. Shake it only if the label says to.", "Shaking can foam or harm some drugs. Others, such as ceftriaxone, must be shaken well.", CIG + "; " + CEF),
@@ -118,19 +123,23 @@ RECON = skill_open(
 MIX = skill_open(
  '<p>Some clients need a fast insulin and a longer insulin at the same time. Mixing them in one syringe saves one needle. Only some insulins can be mixed. Regular insulin, and most rapid-acting insulins, can be mixed with <strong>NPH</strong>, the cloudy one (Nova Scotia Health Pharmacy &amp; IWK Drug Information Service, 2024). Long-acting insulin, such as glargine, must never be mixed with another insulin or thinned, because it may not work as it should (Sanofi-aventis Canada, 2021a).</p><p>Pens and premixed insulins have made mixing less common. Nurses still do it in some hospitals, and teach it to some clients at home.</p>',
  "a high-alert medication", '''<p>RNs and RPNs both mix and give insulin. Most agencies want an independent double check of the types and the dose (ISMP Canada, 2005). Consult the RN or the prescriber when the client's glucose, intake or condition is changing fast.</p>''',
- ["Order and MAR, with the current blood glucose and the meal plan", "Vial of clear insulin (regular or rapid-acting)", "Vial of cloudy insulin (NPH)", "Insulin syringe, marked in units, large enough for the total dose. In hospital, use one with a safety device", "Alcohol swabs", "Sharps container"]) + '''
+ ["Order and MAR, with the current blood glucose and the meal plan", "Vial of clear insulin (regular or rapid-acting)", "Vial of cloudy insulin (NPH; <a href=\"#fig-nph_vial\">{{ref:nph_vial}}</a>)", "Insulin syringe, marked in units, large enough for the total dose. In hospital, use one with a safety device", "Alcohol swabs", "Sharps container"]) + '''
 {{fig:nph_vial}}
 <h2 id="{ID}-steps">Steps</h2>
 <p>The order in this example is regular insulin 6 units and NPH insulin 14 units. The total is 20 units. <a href="#fig-mixing">{{ref:mixing}}</a> shows the same four steps with other doses.</p>
 ''' + steps("Table 13.7 Mixing two insulins in one syringe (★ critical step)", [
- (True, "Complete your before-care routine (Section 1.1). <strong>Read both labels. Check that these two can be mixed.</strong> Check the expiry date, the date opened, and the look: regular is clear, and NPH is cloudy.", "Many insulins look alike, and mix-ups have been reported. Glargine, detemir, degludec and the rapid insulin Fiasp are not mixed with NPH.", "Sanofi-aventis Canada (2021a); " + NSH),
+ (False, "Complete your before-care routine (Section 1.1).", "Sets up safe care.", "Section 1.1"),
+ (True, "<strong>Read both labels. Check that these two can be mixed.</strong>", "Many insulins look alike, and mix-ups have been reported. Glargine, detemir, degludec and the rapid insulin Fiasp are not mixed with NPH.", "Sanofi-aventis Canada (2021a); " + NSH),
+ (True, "Check the expiry date, the date opened, and the look: regular is clear, and NPH is cloudy.", "Insulin that is old or looks wrong may not work.", "Sanofi-aventis Canada (2021a); " + NSH),
  (True, "<strong>Check the blood glucose, and find out when the client will eat.</strong> Regular insulin needs a meal within 30 minutes.", "Mealtime insulin with no meal causes low blood glucose.", NOVO),
  (False, "Roll the NPH vial between your palms, and tip it, until it is evenly milky. Do not shake it hard (<a href='#fig-roll_bottle'>{{ref:roll_bottle}}</a>). Do not use it if clumps stay.", "NPH settles. If it is not mixed, the dose will be too weak or too strong.", FIT + "; " + LILLY),
  (False, "Scrub both stoppers with alcohol. Let them dry.", "This keeps germs out of both vials.", FIT),
  (False, "<strong>Air into cloudy.</strong> Draw up 14 units of air. Push it into the NPH vial, with the needle above the insulin. Take the needle out. Draw up no insulin yet.", "The vial will need this air later. The needle must not touch the NPH now.", HLBC),
  (False, "<strong>Air into clear.</strong> Draw up 6 units of air, and push it into the regular vial. Leave the needle in.", "This evens the pressure in the clear vial.", HLBC),
  (True, "<strong>Draw up clear first.</strong> Turn the regular vial upside down, and draw up exactly 6 units. Push out bubbles, and check again.", "Clear before cloudy. If NPH gets into the clear vial, every later dose from that vial is changed.", NSH + "; " + LILLY),
- (True, "<strong>Then cloudy.</strong> Put the needle into the NPH vial, and turn it upside down. Pull back slowly until the syringe reads <strong>exactly 20 units</strong>. Never push insulin back into the vial.", "The syringe already holds regular insulin. Once the two are mixed, no one can take out only the extra.", NSH + "; " + LILLY),
+ (False, "<strong>Then cloudy.</strong> Put the needle into the NPH vial, and turn it upside down.", "The syringe already holds regular insulin.", NSH + "; " + LILLY),
+ (True, "Pull back slowly until the syringe reads <strong>exactly 20 units</strong>.", "Once the two are mixed, no one can take out only the extra.", NSH + "; " + LILLY),
+ (True, "Never push insulin back into the vial.", "The syringe now holds a mixture.", NSH + "; " + LILLY),
  (False, "<strong>If the total is wrong, throw the syringe into the sharps container and start again.</strong>", "You cannot fix a mixed dose.", HLBC + "; " + STD),
  (False, "Have a second nurse check both vials and the syringe, as agency policy says.", "A nurse who starts fresh can see a wrong type or dose that you missed.", "ISMP Canada (2005)"),
  (False, "Give the dose under the skin right away (Section 13.7). Complete your after-care routine (Section 1.1), and chart.", "A Canadian drug information chart says to inject as soon as it is mixed.", NSH)]) + '''

@@ -22,7 +22,8 @@ HEAT = skill_open('''<p>Superficial heat warms the skin and the tissue just unde
 {{tab:heat}}
 <h2 id="{ID}-steps">Steps</h2>
 ''' + steps("Table 7.9 Applying heat (★ critical step)", [
-  (False, "Complete your before-care routine (Section 1.1). Check the order or policy, the site and the length of treatment. Explain what it should feel like, and get consent.", "The client needs to know that it should feel comfortably warm, never hot.", "Agency policy; " + EPA),
+  (False, "Complete your before-care routine (Section 1.1).", "Sets up safe care.", "Section 1.1"),
+ (False, "Check the order or policy, the site and the length of treatment. Explain what it should feel like, and get consent.", "The client needs to know that it should feel comfortably warm, never hot.", "Agency policy; " + EPA),
   (True, "<strong>Screen the client with Table 7.7.</strong> If any row applies, do not use heat. Offer another comfort measure.", "These clients can be harmed even when the pack is used correctly.", EPA),
   (True, "<strong>Test sensation at the site.</strong> Ask the client, with eyes closed, to tell warm from cool, or sharp from dull. Make sure that they can use the call bell and move the pack.", "Light touch is carried by different nerves, so a light touch test alone is not enough.", EPA + "; " + WA),
   (False, "Look at the skin. Take off jewellery. Wash off liniment or cream, and dry the skin.", "Some creams widen the blood vessels, and heat on top can burn.", EPA),
@@ -34,7 +35,7 @@ HEAT = skill_open('''<p>Superficial heat warms the skin and the tissue just unde
   (False, "Look at the skin again. Recheck it 20 minutes later. If it is still red, report it and complete an incident report.", "Redness that stays may be a burn.", WA),
   (False, "Reassess the pain with the same scale.", "You need to know whether it is worth repeating.", "Section 7.1"),
   (False, "Complete your after-care routine (Section 1.1). Clean the pack, return it to the device, and document.", "Packs are shared between clients.", WA + "; CNO ({y:documentation})"),
- ]) + '''<p class="small">Source note: No Ontario or Canadian source was found in December 2026 for testing the pack on your own inner wrist (step 6). A hospital procedure from Western Australia and a U.S. patient safety case are cited instead.</p>
+ ]) + '''<p class="small">Source note: No Ontario or Canadian source was found in December 2026 for testing the pack on your own inner wrist (step 7). A hospital procedure from Western Australia and a U.S. patient safety case are cited instead.</p>
 {{fig:heat_pad}}
 {{fig:water_cover}}
 <p>You may still see hot water bottles and electric pads (<a href="#fig-heat_pad">{{ref:heat_pad}}</a>) brought from home. Burn specialists advise against devices whose temperature cannot be measured (Cleland &amp; Wasiak, 2007), and many agencies do not allow them. Follow your policy. When you visit a client at home, teach safe use.</p>
@@ -59,7 +60,7 @@ HEAT = skill_open('''<p>Superficial heat warms the skin and the tissue just unde
 
 COLD = skill_open('''<p>Cold narrows the blood vessels, slows the nerves and dulls pain. It is often used for a new sprain or after joint surgery. The evidence is weaker than many people think. After knee replacement, cold may lower pain slightly at 48 hours, but the certainty is low (Aggarwal et al., 2025). For back pain, there is too little research to say (French et al., 2006). Some clients still find it helpful, so offer it, time it and check it.</p>''',
  "cold", '''<p>A simple cold pack is not a controlled act, and RNs and RPNs can both apply one. Check whether your agency needs an order, above all after surgery. Sources differ here. A Canadian review supports short sessions of cold after surgery (Houghton et al., 2010). One hospital policy does not allow packs on surgical incisions during the hospital stay (WA Country Health Service, 2026). Follow the surgeon's order and your policy.</p>''',
- ["Cold gel pack, or a sealed bag of ice with a little water and the air squeezed out, or a single-use instant pack (<a href=\"#fig-cold_instant\">{{ref:cold_instant}}</a>)", "Dry cloth or cover", "Waterproof pad", "Timer", "Call bell"]) + '''
+ ["Cold gel pack (<a href=\"#fig-gel_pack\">{{ref:gel_pack}}</a>), or a sealed bag of ice with a little water and the air squeezed out, or a single-use instant pack (<a href=\"#fig-cold_instant\">{{ref:cold_instant}}</a>)", "Dry cloth or cover", "Waterproof pad", "Timer", "Call bell"]) + '''
 {{fig:cold_instant}}
 {{fig:gel_pack}}
 <h2 id="{ID}-who">Who should not have cold</h2>
@@ -75,7 +76,8 @@ COLD = skill_open('''<p>Cold narrows the blood vessels, slows the nerves and dul
  ], "Source: Houghton et al. (2010). Unlike heat, cold can be used on an injury that is freshly swollen.") + '''
 <h2 id="{ID}-steps">Steps</h2>
 ''' + steps("Table 7.11 Applying cold (★ critical step)", [
-  (False, "Complete your before-care routine (Section 1.1). Check the order or policy, the site and the timing. Explain, and get consent.", "The client should expect the area to feel cold, and then numb.", "Agency policy"),
+  (False, "Complete your before-care routine (Section 1.1).", "Sets up safe care.", "Section 1.1"),
+ (False, "Check the order or policy, the site and the timing. Explain, and get consent.", "The client should expect the area to feel cold, and then numb.", "Agency policy"),
   (True, "<strong>Screen the client with Table 7.10.</strong> Ask, \"Has cold ever given you hives, or turned your fingers white?\"", "A reaction to cold can be serious, and clients may not think to mention it.", EPA),
   (False, "Before you start, check the colour, warmth, movement and feeling of the area and below it (Section 6.7).", "You need a starting point, so that you can see a change.", STD),
   (True, "<strong>Put a dry cloth between the pack and the skin, every time.</strong>", "A gel pack from the freezer is colder than 0 °C, and can freeze skin (<a href=\"#fig-ice_packs\">{{ref:ice_packs}}</a>). A layer is always needed over staples or a new incision.", EPA + "; " + WA),

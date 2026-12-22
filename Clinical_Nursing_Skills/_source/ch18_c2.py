@@ -6,7 +6,7 @@ AES, NSE = "Glauser et al. (2016)", "NICE (2022)"
 BETA = "Richmond et al. (2012)"
 
 SEIZURE = skill_open(
- '<p>A <strong>seizure</strong> is a burst of abnormal electrical activity in the brain. It may cause shaking, stiffness, staring, or a change in feeling or behaviour. Most seizures stop on their own within a few minutes. Your job is to prevent injury, keep the airway clear, watch closely, and act when a seizure does not stop. <strong>Seizure precautions</strong> are what you set up beforehand.</p>',
+ '<p>A <strong>seizure</strong> is a burst of abnormal electrical activity in the brain (<a href="#fig-eeg">{{ref:eeg}}</a>). It may cause shaking, stiffness, staring, or a change in feeling or behaviour. Most seizures stop on their own within a few minutes. Your job is to prevent injury, keep the airway clear, watch closely, and act when a seizure does not stop. <strong>Seizure precautions</strong> are what you set up beforehand.</p>',
  "Who does this", '<p>First aid for a seizure needs no order. RNs and RPNs both do it, and either can call the code or rapid response team. Giving a <strong>benzodiazepine</strong>, which is the drug that stops a long seizure, needs an order, a directive or the client\'s own emergency plan. Use the 10 rights (Chapter 12), even in a hurry. Injecting a medication is a controlled act. A long seizure is an unstable situation. The RN leads, or comes at once, and the RPN stays and keeps working as part of the team.</p>',
  ["A clock or watch", "Suction, checked and ready, with a rigid tip (Section 16.4)", "Oxygen, tubing and a mask (Section 16.2)", "Pulse oximeter, glucose meter and vital signs equipment", "Something soft and flat for under the head", "Gloves", "The ordered rescue medication, with its route and dose on the plan"]) + '''
 <h2 id="{ID}-types">What you may see</h2>
@@ -18,7 +18,7 @@ SEIZURE = skill_open(
   ("Generalized absence", "A blank stare for a few seconds, most often in a child", "Petit mal"),
  ], "Source: Beniczky et al. (2025), simplified. The other two groups are \"unknown\" and \"unclassified\". If you are not sure, do not name it. Describe what you saw.") + '''
 <h2 id="{ID}-before">Before: set up seizure precautions</h2>
-<p>Use them for a client with recent seizures, a new brain injury, stroke or brain surgery, withdrawal from alcohol or a sedative, eclampsia risk, or a change in antiseizure medication. An expert panel on epilepsy units advises a plan for each client (Shafer et al., 2012).</p>
+<p>Use them for a client with recent seizures, a new brain injury, stroke or brain surgery, withdrawal from alcohol or a sedative, eclampsia risk, or a change in antiseizure medication. An expert panel on epilepsy units advises a plan for each client (Shafer et al., 2012). <a href="#fig-sensor">{{ref:sensor}}</a> shows a wrist sensor that some clients bring to hospital.</p>
 <ul>
 <li><strong>Know the plan.</strong> Ask: What do your seizures look like? How long do they last? What sets them off? What helps? Find the rescue medication order <em>now</em>. If there is none, ask for one.</li>
 <li><strong>Test the suction and the oxygen</strong> at the start of each shift.</li>
@@ -32,14 +32,16 @@ SEIZURE = skill_open(
  (False, "Protect the head with something soft and flat. If the client is standing or sitting, guide them down. Move hard objects. Take off glasses. Loosen tight clothing at the neck.", "Most injuries come from the fall and from hitting things.", EO + "; Canadian Red Cross (2025)"),
  (False, "<strong>Do not hold the client down.</strong> Do not move them, unless they are in danger where they are.", "Holding does not stop a seizure. It can break bones and tear muscles.", EO + "; Canadian Red Cross (2025); London Health Sciences Centre (n.d.)"),
  (True, "<strong>Put nothing in the mouth.</strong> No spoon, fingers, airway, pills or drink.", "You can break teeth, block the airway or be bitten. A person cannot swallow their tongue.", "Canadian Red Cross (2017); " + EO),
- (True, "Turn the client onto their side as soon as you can do it without force. Keep the mouth pointing down.", "Saliva and vomit run out, and not into the lungs.", "Canadian Red Cross (2025); " + EO),
+ (True, "Turn the client onto their side as soon as you can do it without force (<a href=\"#fig-recovery\">{{ref:recovery}}</a>). Keep the mouth pointing down.", "Saliva and vomit run out, and not into the lungs.", "Canadian Red Cross (2025); " + EO),
  (False, "Give oxygen by mask if saturation is low, or as your order or directive says. Suction only what is in the cheek and easy to reach. Do not force the teeth.", "Breathing is poor while the chest is stiff. It usually returns when the stiff part ends.", "Montreal Children's Hospital (n.d.); " + CPS),
  (False, "Check the glucose as soon as you safely can, and treat a low result (Section 19.7).", "Low glucose causes seizures, and it is easy to fix.", NSE + "; " + CPS),
  (False, "Watch and remember: how it started, which side, head and eye position, colour, whether they answer, and what changed.", "Your description may be the best clue to the cause.", STD),
  (True, "<strong>At 5 minutes, it is an emergency.</strong> Call the code or rapid response team, or 911. Give the ordered benzodiazepine, by the ordered route, now.", "After 5 minutes, a convulsive seizure is unlikely to stop by itself.", AES + "; " + NSE + "; Trinka et al. (2015)"),
  (True, "After the drug, watch breathing, saturation and blood pressure without a break. If the seizure goes on for 5 to 10 minutes after the dose, a second dose is usual, if ordered.", "Benzodiazepines can slow the breathing. So can a seizure that is not treated.", NSE + "; " + AES),
- (True, "When it stops, note the time. Keep the client on the side. Check airway, breathing, pulse, saturation, glucose and GCS. If they do not respond and do not breathe normally, start CPR.", "Sleep after a seizure is normal. Not breathing is not.", EO),
- (False, "Look for injury: tongue, head, shoulders, back and hips. Clean and cover the client, and protect their privacy. Tell them what happened, as many times as they need.", "Many people wake up confused, wet, sore and ashamed.", EO + "; " + STD.lower()),
+ (False, "When it stops, note the time.", "The team will ask how long it lasted.", EO),
+ (True, "Keep the client on the side.", "Fluid can run out of the mouth, and not into the airway.", EO),
+ (True, "Check airway, breathing, pulse, saturation, glucose and GCS. If they do not respond and do not breathe normally, start CPR.", "Sleep after a seizure is normal. Not breathing is not.", EO),
+ (False, "Look for injury: tongue (<a href=\"#fig-tongue\">{{ref:tongue}}</a>), head, shoulders, back and hips. Clean and cover the client, and protect their privacy. Tell them what happened, as many times as they need.", "Many people wake up confused, wet, sore and ashamed.", EO + "; " + STD.lower()),
  (False, "Give nothing by mouth until the client is fully awake and can swallow safely. Stay until they are back to normal. Report, chart, and complete the after-care routine.", "A sleepy client can choke.", EO),
 ]) + '''
 {{tab:seizurecare}}
@@ -108,7 +110,9 @@ DEESC = skill_open(
  (False, "Listen, and say back what you hear. Find something true that you can agree with. Do not argue, order, threaten or say \"calm down\".", "\"You have waited six hours in pain. I would be angry too.\"", BETA),
  (False, "Ask what they want, and offer real choices: \"Would you like to sit here, or in the quiet room?\" Offer food, a drink or a blanket. Never promise what you cannot do.", "Choice gives back some control. One lie ends the trust.", BETA),
  (False, "Set clear limits with respect. Name the behaviour, not the person: \"I want to help. I can't do that while you throw things.\"", "Limits work best when they are fair, calm and explained.", BETA),
- (True, "<strong>Leave, and call for help</strong>, if there is a threat, a weapon, or a feeling that you are not safe. Use your alarm. Follow the agency's code (often <strong>code white</strong> for a violent person). Do not try to take a weapon or block the door.", "You cannot help anyone if you are hurt. Trust your gut.", BETA + "; <em>Occupational Health and Safety Act</em>, s. 32.0.2; Health PEI (2025)"),
+ (True, "<strong>Leave, and call for help</strong>, if there is a threat, a weapon, or a feeling that you are not safe. Use your alarm (<a href=\"#fig-alarm\">{{ref:alarm}}</a>).", "You cannot help anyone if you are hurt.", BETA + "; <em>Occupational Health and Safety Act</em>, s. 32.0.2; Health PEI (2025)"),
+ (False, "Follow the agency's code (often <strong>code white</strong> for a violent person).", "The code brings the people who are trained for this.", BETA + "; <em>Occupational Health and Safety Act</em>, s. 32.0.2; Health PEI (2025)"),
+ (True, "Do not try to take a weapon or block the door.", "Trust your gut.", BETA + "; <em>Occupational Health and Safety Act</em>, s. 32.0.2; Health PEI (2025)"),
  (False, "Afterward, check everyone for injury. Debrief with the client: what happened, what helped, what we should do next time. Debrief with staff. Update the plan.", "This prevents the next one.", BETA + "; NICE (2015)"),
  (False, "Report every incident and every threat, even without injury. Tell your supervisor, complete the report, and chart the facts. Complete the after-care routine.", "What is not reported is not fixed. You also protect the next nurse, and your right to benefits.", "<em>Occupational Health and Safety Act</em>, s. 28; " + AP.lower()),
 ]) + '''

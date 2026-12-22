@@ -16,7 +16,7 @@ IW = "IWII (2022)"
 STOOL = skill_open('''<p>A stool specimen can find an infection, parasites or hidden blood. Each test needs a different container. The wrong one is thrown away, and the client has to start again. The other common problem is urine or toilet water mixed in with the stool.</p>''',
  "stool specimens", '''<p>Collecting stool that has been passed is not a controlled act. RNs and RPNs do it, and teach clients to collect their own. Taking a specimen from inside the rectum with a finger or swab is a controlled act, because it goes beyond the anal verge (Section 10.4).</p>
 <p>Many hospitals have a directive that lets nurses send a <em>Clostridioides difficile</em> (<em>C. difficile</em>) test when a client has new diarrhea. <strong>Starting contact precautions does not need to wait for an order or a result</strong> (PIDAC, 2013b).</p>''',
- ["The right container for the test (Table 11.14), in date", "Clean, dry pan, commode insert or \"hat\"", "Wooden stick, or the spoon in the lid", "Gloves, and a gown if the client has diarrhea", "Label, requisition and biohazard bag", "What the client needs to wash, and a clean brief or pad"]) + '''
+ ["The right container for the test (Table 11.14), in date", "Clean, dry pan, commode insert or \"hat\"", "Wooden stick, or the spoon in the lid (<a href=\"#fig-stool\">{{ref:stool}}</a>)", "Gloves, and a gown if the client has diarrhea", "Label, requisition and biohazard bag", "What the client needs to wash, and a clean brief or pad"]) + '''
 ''' + table("Table 11.14 Which stool test needs which container", ["Test", "Container and amount", "Know this"], [
   ("<em>C. difficile</em>", "Empty, sterile, dry. <strong>No transport liquid.</strong> At least 10 mL.", "Loose stool only. One specimen. Keep it at 2 to 8 °C."),
   ("Bacteria and protozoa (such as <em>Salmonella</em>, <em>E. coli</em>, <em>Giardia</em>)", "Vial with Cary-Blair transport liquid, to the fill line", "Refrigerate. Cannot be used for <em>C. difficile</em>."),
@@ -27,7 +27,8 @@ STOOL = skill_open('''<p>A stool specimen can find an infection, parasites or hi
 {{fig:stool}}
 <h2 id="{ID}-steps">Steps</h2>
 ''' + steps("Table 11.15 Collecting a stool specimen (★ critical step)", [
-  (True, "Complete your before-care routine (Section 1.1), with two identifiers. <strong>If the client has new diarrhea, start contact precautions now</strong> (Section 2.7).", "Waiting for the result gives the infection time to spread.", "PIDAC (2013b)"),
+  (False, "Complete your before-care routine (Section 1.1), with two identifiers.", "Sets up safe care.", "Section 1.1"),
+ (True, "<strong>If the client has new diarrhea, start contact precautions now</strong> (Section 2.7).", "Waiting for the result gives the infection time to spread.", "PIDAC (2013b)"),
   (False, "<strong>For <em>C. difficile</em>, check that the stool is loose</strong> (it takes the shape of the container), that the client has had three or more in 24 hours, and has not just had a laxative.", "The test finds the germ in people who only carry it. Formed stool is rejected.", PHOA + "; Choosing Wisely Canada (2021)"),
   (False, "<strong>Check the container against the test.</strong> Look at the expiry date.", "Transport liquid makes the specimen useless for <em>C. difficile</em>.", PHOA),
   (False, "Ask the client to pass urine first. Then place a clean, dry pan or hat under the seat.", "Urine and toilet water damage the specimen.", PHOP),
@@ -48,7 +49,7 @@ STOOL = skill_open('''<p>A stool specimen can find an infection, parasites or hi
 <ol>
 <li>Check that the name and date of birth on the tube are yours. Write today's date on it.</li>
 <li>Pass urine first, and flush. Put the collection paper in the toilet.</li>
-<li>After the bowel movement, open the tube, and drag the stick across the stool until the <strong>grooves are covered, and no more</strong>.</li>
+<li>After the bowel movement, open the tube, and drag the stick across the stool until the <strong>grooves are covered, and no more</strong> (<a href="#fig-fit">{{ref:fit}}</a>).</li>
 <li>Put the stick back, twist the tube closed, and shake it.</li>
 <li>Mail it or drop it off as soon as you can, <strong>ideally within 2 days</strong>.</li></ol>
 <p>The client needs only one sample, and does not need to change food or medications (Government of Ontario, 2026). If you were taught three samples and no red meat, that was an older test.</p>
@@ -82,15 +83,16 @@ SWABS = skill_open('''<p>The <strong>nasopharynx</strong> is the space behind th
 <p>Follow your kit and your agency. Both give the same main sign: <strong>a soft stop, along the floor of the nose</strong>. If you stop at half and feel nothing, you are probably still in the nose. And if you meet firm resistance early, do not push. The nose may be crooked or blocked. Try the other side.</p>''') + '''
 <h2 id="{ID}-np">Steps: nasopharyngeal swab</h2>
 ''' + steps("Table 11.16 Collecting a nasopharyngeal swab (★ critical step)", [
-  (True, "Complete your before-care routine (Section 1.1), with two identifiers. Check the order and the kit. <strong>Ask about nose or face surgery, injury, nosebleeds and blood thinners.</strong>", "After an injury or surgery, or in a nose that bleeds easily, the swab can do harm. Call the prescriber first.", PHOV + "; Sullivan et al. (2020)"),
+  (False, "Complete your before-care routine (Section 1.1), with two identifiers.", "Sets up safe care.", "Section 1.1"),
+ (True, "Check the order and the kit. <strong>Ask about nose or face surgery, injury, nosebleeds and blood thinners.</strong>", "After an injury or surgery, or in a nose that bleeds easily, the swab can do harm. Call the prescriber first.", PHOV + "; Sullivan et al. (2020)"),
   (True, "Clean your hands. <strong>Put on a gown, gloves, mask and eye protection.</strong>", "You will be directly in front of a cough or a sneeze.", PHON),
   (False, "Explain: \"This goes to the back of your nose. It feels strange and may make your eyes water. It takes about 10 seconds. Raise your hand if you need me to stop.\"", "People cope better when they know how long it lasts.", STD),
   (False, "Ask the client to blow their nose gently, if they can. Seat them with the head supported, and tilt it back slightly.", "Mucus blocks the way. Kit sheets say \"70 degrees\". That is measured from lying flat, so it is only a slight tilt. The support stops the head from jerking.", HIE + "; " + PHON),
   (False, "Open the swab without touching the tip. Estimate the distance from the nostril to the front of the ear.", "Gives you a target before you start.", HIE),
-  (False, "<strong>Insert the swab straight back, along the floor of the nose, parallel to the palate. Aim for the ear, not upward.</strong>", "Upward is painful, causes bleeding and misses the nasopharynx.", PHON + "; " + HIE),
+  (False, "<strong>Insert the swab straight back, along the floor of the nose, parallel to the palate (<a href=\"#fig-np\">{{ref:np}}</a>). Aim for the ear, not upward.</strong>", "Upward is painful, causes bleeding and misses the nasopharynx.", PHON + "; " + HIE),
   (True, "<strong>Go on until you feel a soft stop. Never force it.</strong> If it is blocked early, take it out and try the other side.", "Force causes nosebleeds and injury. Stopping too early gives a false negative.", PHON + "; " + HIE),
   (False, "Gently rub and roll the swab. Leave it in place for several seconds.", "The tip needs time to take up cells and fluid.", PHON),
-  (False, "Turn it as you slowly take it out. Put it straight into the transport medium. Break the shaft at the line, and close the lid tightly.", "A shaft that is bent and not broken can push the lid off.", PHON + "; " + PHOT),
+  (False, "Turn it as you slowly take it out. Put it straight into the transport medium (<a href=\"#fig-vtm\">{{ref:vtm}}</a>). Break the shaft at the line, and close the lid tightly.", "A shaft that is bent and not broken can push the lid off.", PHON + "; " + PHOT),
   (True, "<strong>Check the label against the client.</strong> Full name, date, and second identifier, in front of them. Bag the specimen.", "In an outbreak you may collect 30 of these in a morning. A swap sends the wrong client into isolation.", EH + "; " + PHON),
   (False, "Offer a tissue and a new mask. Watch for bleeding. Remove your PPE in order, and clean your hands (Sections 2.4 and 2.5).", "A small nosebleed is the most common problem.", "Callesen et al. (2021)"),
   (False, "Keep it at 2 to 8 °C. Complete your after-care routine (Section 1.1). Chart, and keep the client on precautions.", "The client is treated as infectious until the laboratory result is known.", PHON + "; PIDAC (2025a)"),
@@ -101,13 +103,16 @@ SWABS = skill_open('''<p>The <strong>nasopharynx</strong> is the space behind th
 <p>Do not eat, drink, chew gum, smoke or vape for 30 minutes before either swab (PHO, 2025a, 2026b). If the test is urgent, ask before you delay it for this.</p>
 {{fig:throat}}
 ''' + steps("Table 11.17 Collecting a throat swab (★ critical step)", [
-  (True, "Complete your before-care routine (Section 1.1), with two identifiers. <strong>Look for drooling, stridor or trouble swallowing.</strong> If you see any, stop and get help.", "The airway comes before the swab.", "Indigenous Services Canada (2017); Cheng (2026)"),
+  (False, "Complete your before-care routine (Section 1.1), with two identifiers.", "Sets up safe care.", "Section 1.1"),
+ (True, "<strong>Look for drooling, stridor or trouble swallowing.</strong> If you see any, stop and get help.", "The airway comes before the swab.", "Indigenous Services Canada (2017); Cheng (2026)"),
   (False, "Clean your hands, and put on gloves, a mask and eye protection. Add a gown if your risk assessment calls for it.", "Gagging and coughing are common.", MER + "; " + PHOT),
   (False, "Seat the client with the head tilted back a little. Use a good light. Ask them to say \"aaah\", with the tongue <strong>in</strong>.", "Sticking the tongue out makes it stiff and blocks the view.", MER),
   (False, "Press the front half of the tongue down with the depressor.", "Pressing further back sets off the gag reflex.", MER + "; " + STD),
-  (False, "<strong>Rub the swab over one tonsil, the back wall and the other tonsil,</strong> and over any white or red patches.", "Missing one of the three sites is a common error.", "Indigenous Services Canada (2017); " + MER),
+  (False, "<strong>Rub the swab over one tonsil, the back wall and the other tonsil (<a href=\"#fig-throat\">{{ref:throat}}</a>),</strong> and over any white or red patches.", "Missing one of the three sites is a common error.", "Indigenous Services Canada (2017); " + MER),
   (False, "<strong>Do not touch the tongue, cheeks, teeth or uvula.</strong> If you do, use a new swab.", "Mouth germs hide the one you are looking for.", "Indigenous Services Canada (2017); " + MER),
-  (True, "Put the swab into the medium. Close the lid. <strong>Label it now, in front of the client.</strong> Bag and send it.", "Once it leaves the bedside, nobody can tell whose swab it is.", EH + "; " + PHOS),
+  (False, "Put the swab into the medium. Close the lid.", "Keeps the specimen usable.", EH + "; " + PHOS),
+ (True, "<strong>Label it now, in front of the client.</strong>", "Once it leaves the bedside, nobody can tell whose swab it is.", EH + "; " + PHOS),
+ (False, "Bag and send it.", "The specimen is ready for the laboratory.", EH + "; " + PHOS),
   (False, "Remove your PPE, clean your hands, and complete your after-care routine (Section 1.1).", "Protects the next person.", PIP),
  ]) + '''<p class="small">PHO = Public Health Ontario; PIDAC = Provincial Infectious Diseases Advisory Committee.</p>
 ''' + '''
@@ -135,7 +140,7 @@ SWABS = skill_open('''<p>The <strong>nasopharynx</strong> is the space behind th
 WOUND = skill_open('''<p>Every open wound has bacteria on it. A swab cannot tell you <em>whether</em> a wound is infected. You decide that by looking at the wound and the client. A swab helps the prescriber to choose the right antibiotic <em>after</em> that decision (International Wound Infection Institute [IWII], 2022).</p>''',
  "wound swabs", '''<p>Wiping the surface of an open wound is part of wound care. If the swab goes below the dermis, it is a controlled act, and you need an order, a directive or the authority to initiate wound care. In some settings outside hospitals, competent RNs and RPNs may initiate cleansing, irrigating, probing, debriding, packing and dressing (O. Reg. 275/94, ss. 15, 15.1). Taking a specimen is not named on that list, so check your agency's policy.</p>
 <p>The <strong>culture</strong> needs an order or a directive. In hospital, nurses always need an order or directive for controlled acts (CNO, {y:scope}).</p>''',
- ["Swab kit with transport medium, in date. Some laboratories ask for two swabs", "Sterile normal saline (0.9%), at room or body temperature, and what you need to irrigate (Section 15.5)", "Sterile gauze and a new dressing", "Clean gloves, sterile gloves if your policy asks for them, and eye protection for irrigation", "Pain relief, given early enough to work", "Ruler or measuring guide", "Label, requisition and biohazard bag"]) + '''
+ ["Swab kit with transport medium, in date (<a href=\"#fig-transport_swab\">{{ref:transport_swab}}</a>). Some laboratories ask for two swabs", "Sterile normal saline (0.9%), at room or body temperature, and what you need to irrigate (Section 15.5)", "Sterile gauze and a new dressing", "Clean gloves, sterile gloves if your policy asks for them, and eye protection for irrigation", "Pain relief, given early enough to work", "Ruler or measuring guide", "Label, requisition and biohazard bag"]) + '''
 {{fig:transport_swab}}
 <h2 id="{ID}-should">Should this wound be swabbed?</h2>
 ''' + table("Table 11.18 When to swab a wound, and when not to", ["Swab", "Do not swab"], [
@@ -149,14 +154,15 @@ WOUND = skill_open('''<p>Every open wound has bacteria on it. A swab cannot tell
 <p>In a study of 83 chronic wounds, the Levine technique was the most accurate of three swab methods. It scored 0.80 on a scale where 1.0 is perfect (Gardner et al., 2006). In a later study, swabs found everything that the tissue sample found in 73% of wounds (Haalboom et al., 2018). The sources disagree on what this means. The Haalboom study concluded that a biopsy is not usually needed. International consensus still prefers a biopsy, and warns that a swab mostly shows the surface (IWII, 2022). Either way, a swab is useful but not perfect. If the client gets worse while the swab says "no growth", believe the client.</p>
 <h2 id="{ID}-steps">Steps</h2>
 ''' + steps("Table 11.19 Collecting a wound swab with the Levine technique (★ critical step)", [
-  (True, "Complete your before-care routine (Section 1.1), with two identifiers. <strong>Check that there are signs of infection,</strong> and whether antibiotics have started.", "All wounds grow something. Without signs of infection, the result leads to treatment that is not needed.", IW + "; Choosing Wisely Canada (2021)"),
+  (False, "Complete your before-care routine (Section 1.1), with two identifiers.", "Sets up safe care.", "Section 1.1"),
+ (True, "<strong>Check that there are signs of infection,</strong> and whether antibiotics have started.", "All wounds grow something. Without signs of infection, the result leads to treatment that is not needed.", IW + "; Choosing Wisely Canada (2021)"),
   (False, "Give pain relief, and wait for it to work. Tell the client that you will press, and that it may hurt.", "Pressing is what makes the test work.", IW),
   (False, "Clean your hands, put on clean gloves, and take off the old dressing. Assess and measure the wound (Section 15.3). Change gloves, and clean your hands between.", "The old dressing is soiled.", PIP),
   (False, "<strong>Clean the wound with sterile normal saline.</strong> Do not use an antiseptic.", "This washes away surface germs, pus and old drainage. An antiseptic could kill the germs that you want to find.", IW),
   (False, "If there is loose dead tissue, it is removed first by someone who is competent and authorized. Clean again.", "Dead tissue is full of germs that are not causing the infection.", IW),
   (False, "Open the swab. Moisten the tip with sterile saline.", "A wet tip picks up more, and hurts less.", IW),
   (True, "<strong>Choose the cleanest part of the wound bed, where the tissue is red. Not pus, not yellow slough, not black eschar, and not the skin around the wound.</strong>", "The antibiotic is chosen from what grows. Pus and dead tissue can point to the wrong germ.", IW),
-  (False, "<strong>Press firmly, and turn the swab over an area of 1 cm²,</strong> hard enough to bring up a little fluid.", "The fluid comes from below the surface, where the infection is.", IW + "; Gardner et al. (2006)"),
+  (False, "<strong>Press firmly, and turn the swab over an area of 1 cm² (<a href=\"#fig-levine\">{{ref:levine}}</a>),</strong> hard enough to bring up a little fluid.", "The fluid comes from below the surface, where the infection is.", IW + "; Gardner et al. (2006)"),
   (False, "Put the swab straight into the transport medium without touching anything else. Repeat with a second swab if your laboratory asks for two.", "One is for the Gram stain, and one for the culture.", IW),
   (True, "<strong>Label it now, in front of the client, with the exact site:</strong> \"left heel, outer edge\", not \"foot\".", "A client may have four wounds. The antibiotic depends on which one this is.", IW),
   (False, "Complete the requisition: how long the wound has been there, how deep it is, signs of infection, antibiotics, and diabetes or steroid use.", "The laboratory decides what to look for from what you write.", IW),

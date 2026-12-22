@@ -3,7 +3,7 @@ from lib import box
 
 OUTCOMES = outcomes(2)      # the outcomes and their competency numbers are in competencies.json
 
-INTRO = '''<p>Most microorganisms in health care travel on hands. They move from a client to a bed rail, from the bed rail to a nurse, and from the nurse to the next client. No one sees it happen. This chapter teaches the eight skills that break that chain: cleaning your hands in two ways, deciding what protection you need, putting it on, taking it off, checking an N95 respirator, setting up precautions, and staying safe around sharps.</p>
+INTRO = '''<p>Most microorganisms in health care travel on hands (<a href="#fig-handprint">{{ref:handprint}}</a>). They move from a client to a bed rail, from the bed rail to a nurse, and from the nurse to the next client. No one sees it happen. This chapter teaches the eight skills that break that chain: cleaning your hands in two ways, deciding what protection you need, putting it on, taking it off, checking an N95 respirator, setting up precautions, and staying safe around sharps.</p>
 <p>These skills protect three people at once: the client in front of you, the next client, and you. Later chapters do not repeat them. When a steps table says "Clean your hands" or "Put on PPE", it means the steps taught here.</p>
 {{fig:handprint}}
 ''' + box("canada", "Whose rules are these?", '''<ul>

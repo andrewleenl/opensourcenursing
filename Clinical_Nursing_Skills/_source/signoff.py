@@ -4,11 +4,12 @@
     python signoff.py refresh    after a build of the whole PDF: update page numbers, step counts and the summary table
 
 Only Andrew or the reviewer fills in the sheets. The book prints a name only when the sheet is complete: reviewer, date
-(2027-01-15), build, one outcome ticked, and every row ticked or with a change written in it. A sheet that somebody has started is
+(2027-01-15), build, the part reviewed and one outcome ticked, and every row ticked or with a change written in it. A sheet that somebody has started is
 never changed by "refresh", because its page numbers belong to the build that they read.
 """
 import os, re, sys
 HERE = os.path.dirname(os.path.abspath(__file__)); FILE = os.path.join(HERE, "REVIEWER_SIGNOFF.md")
+PARTS = ("Whole chapter", "Critical steps only")
 OUT = ("Signed off with the changes listed", "Not signed off", "Signed off")
 
 def sheets(text=None):
@@ -18,22 +19,28 @@ def sheets(text=None):
         n = int(re.match(r"## Chapter (\d+)", part).group(1))
         field = lambda k: (re.search(r"^- \*\*" + k + r":\*\*[ \t]*(.*)$", part, re.M) or ["", ""])[1].strip()
         ticked = [o.strip() for o in re.findall(r"\[[xX]\]\s*([^\[]+)", field("Outcome"))]
+        scope = [o.strip() for o in re.findall(r"\[[xX]\]\s*([^\[]+)", field("Part reviewed"))]
         rows = [[c.strip() for c in l.strip().strip("|").split("|")] for l in part.splitlines() if re.match(r"\| \d+\.\d+ ", l)]
         boxes = re.findall(r"^- \[([ xX])\] (.+)$", part, re.M)
-        r = {"name": field("Reviewer name and credentials"), "date": field("Date reviewed"), "build": field("Build reviewed"), "outcome": ticked[0] if len(ticked) == 1 else "", "rows": rows}
-        miss = [k for k, v in (("reviewer", r["name"]), ("date", re.fullmatch(r"20\d\d-\d\d-\d\d", r["date"])), ("build", r["build"]), ("one outcome", r["outcome"] in OUT)) if not v]
+        r = {"name": field("Reviewer name and credentials"), "date": field("Date reviewed"), "build": field("Build reviewed"), "scope": scope[0] if len(scope) == 1 else "", "q_name": field("Questions reviewed by"), "q_date": field("Date questions reviewed"), "outcome": ticked[0] if len(ticked) == 1 else "", "rows": rows}
+        miss = [k for k, v in (("reviewer", r["name"]), ("date", re.fullmatch(r"20\d\d-\d\d-\d\d", r["date"])), ("build", r["build"]), ("the part reviewed", r["scope"] in PARTS), ("one outcome", r["outcome"] in OUT)) if not v]
         left = [x[1] for x in rows if not re.search(r"\[[xX]\]", x[5]) and not (len(x) > 6 and x[6])]
         if left: miss.append(f"{len(left)} of {len(rows)} steps tables")
-        if any(b == " " for b, _ in boxes): miss.append(f"{sum(b == ' ' for b, _ in boxes)} of the whole-chapter checks")
-        r["started"] = bool(r["name"] or r["date"] or r["build"] or ticked or len(left) < len(rows) or any(b != " " for b, _ in boxes)); r["missing"] = miss; R[n] = r
+        if r["scope"] != PARTS[1] and any(b == " " for b, _ in boxes): miss.append(f"{sum(b == ' ' for b, _ in boxes)} of the whole-chapter checks")
+        r["started"] = bool(r["name"] or r["date"] or r["build"] or r["q_name"] or r["q_date"] or scope or ticked or len(left) < len(rows) or any(b != " " for b, _ in boxes)); r["missing"] = miss; R[n] = r
     return R
 
 def signed():
     """{chapter: sheet} for complete sheets that say the chapter is signed off."""
     return {n: r for n, r in sheets().items() if not r["missing"] and r["outcome"].startswith("Signed off")}
 
+def signed_questions():
+    """{chapter: {name, date}} where somebody has signed off on the questions and rationales alone."""
+    return {n: {"name": r["q_name"], "date": r["q_date"]} for n, r in sheets().items() if r["q_name"] and re.fullmatch(r"20\d\d-\d\d-\d\d", r["q_date"])}
+
 def problems():
     S = sheets(); bad = [f"REVIEWER_SIGNOFF.md has no sheet for chapter {n}" for n in range(1, 21) if n not in S]
+    bad += [f"REVIEWER_SIGNOFF.md, chapter {n}: the questions need a reviewer and a date (2027-01-15)" for n, r in S.items() if bool(r["q_name"]) != bool(re.fullmatch(r"20\d\d-\d\d-\d\d", r["q_date"]))]
     return bad + [f"REVIEWER_SIGNOFF.md, chapter {n}: started, but still missing " + ", ".join(r["missing"]) for n, r in S.items() if r["outcome"] and r["missing"]]
 
 def refresh():

@@ -20,8 +20,8 @@ RUB = skill_open(
 ''' + steps("Table 2.4 Hand hygiene with alcohol-based hand rub (★ critical step)", [
  (True, "Look at both hands. Use hand rub only if you see no dirt, blood or body fluid, and your hands are dry. If they are soiled, wash them (Section 2.2).", "Alcohol does not clean off soil. Water left on your hands dilutes the alcohol.", "PIDAC (2014)"),
  (False, "Remove hand and arm jewellery, and push your sleeves and watch above your wrists.", "The rub must reach all the skin.", "PIDAC (2014)"),
- (False, "Put one to two full pumps into one palm. Use enough to keep your hands wet for at least 15 seconds of rubbing.", "If your hands dry sooner, you did not use enough.", "PIDAC (2014)"),
- (False, "Rub your palms together, then spread the product over both hands.", "Covers the largest surfaces first.", "PIDAC (2014)"),
+ (False, "Put one to two full pumps into one palm (<a href=\"#fig-pump\">{{ref:pump}}</a>). Use enough to keep your hands wet for at least 15 seconds of rubbing.", "If your hands dry sooner, you did not use enough.", "PIDAC (2014)"),
+ (False, "Rub your palms together, then spread the product over both hands (<a href=\"#fig-rubsteps\">{{ref:rubsteps}}</a>).", "Covers the largest surfaces first.", "PIDAC (2014)"),
  (False, "Rub the fingertips and nails of each hand in the other palm.", "Fingertips touch the most, and are among the areas most often missed.", "PIDAC (2014)"),
  (False, "Rub the base of each thumb, and the whole thumb, with the other hand.", "Thumbs are often missed.", "PIDAC (2014)"),
  (False, "Rub the back of each hand, and between the fingers.", "These are also often missed.", "PIDAC (2014)"),
@@ -33,7 +33,7 @@ RUB = skill_open(
 {{fig:pump}}
 {{tab:missed}}
 {{fig:rubsteps}}
-<p>You will see different times on different posters. Some charts from other countries ask for 30 seconds or more. Ontario's number is a <em>minimum</em> of 15 seconds, and the real end point is dry hands (PIDAC, 2014). Nobody needs a stopwatch. Use enough product, cover everything, and rub until dry.</p>
+<p>You will see different times on different posters. Some charts from other countries ask for 30 seconds or more. Ontario's number is a <em>minimum</em> of 15 seconds, and the real end point is dry hands (PIDAC, 2014). Nobody needs a stopwatch. Use enough product, cover everything, and rub until dry. <a href="#fig-agar">{{ref:agar}}</a> shows a culture plate touched by unwashed, washed and disinfected hands.</p>
 {{fig:agar}}
 ''' + box("safety", "Gloves do not replace clean hands", '''<p>Clean your hands <strong>before</strong> you put gloves on for an aseptic task, and <strong>every time</strong> you take gloves off. Never wash gloves or use them again (PIDAC, 2014, 2025b). Wearing the same gloves from one task to the next spreads microorganisms just as bare hands do, and it feels safe, which makes it worse.</p>''') + box("deeper", "Three common worries about hand rub", '''<ul>
 <li><strong>"It stings, so I must be allergic."</strong> Stinging usually means that the skin is already damaged, often by too much soap and water. Hand rub is less irritating than washing. Moisturize, and see occupational health if it goes on (PIDAC, 2014).</li>
@@ -70,7 +70,7 @@ WASH = skill_open(
 {{fig:sink}}
 <h2 id="{ID}-steps">Steps</h2>
 ''' + steps("Table 2.7 Hand washing with soap and water (★ critical step)", [
- (True, "Decide that washing is needed, and go to a staff hand washing sink. Do not use the client's sink or a sink where equipment or fluids are emptied.", "A contaminated sink puts microorganisms back on your hands.", "PIDAC (2013, 2026)"),
+ (True, "Decide that washing is needed, and go to a staff hand washing sink (<a href=\"#fig-sink\">{{ref:sink}}</a>). Do not use the client's sink or a sink where equipment or fluids are emptied.", "A contaminated sink puts microorganisms back on your hands.", "PIDAC (2013, 2026)"),
  (False, "Remove hand and arm jewellery, and push your sleeves and watch above your wrists. Keep your uniform away from the sink.", "Wet sleeves and uniforms carry microorganisms.", "PIDAC (2014); Standard nursing practice"),
  (False, "Wet your hands with warm water, not hot or cold.", "Hot and cold water dry the skin.", "PIDAC (2014)"),
  (False, "Apply liquid or foam soap. Do not use bar soap, except a bar that belongs to one client for their own use.", "Shared, wet bar soap can carry microorganisms.", "PIDAC (2014)"),
@@ -109,10 +109,11 @@ PCRA = skill_open(
 {{tab:pcra}}
 <h2 id="{ID}-steps">Steps</h2>
 ''' + steps("Table 2.9 Point-of-care risk assessment and routine practices (★ critical step)", [
- (False, "Complete the before-care routine (Section 1.1). Read the health record, the handover and any sign on the door.", "Known infections and test results tell you part of the risk, but not all of it.", "PIDAC (2025b)"),
+ (False, "Complete the before-care routine (Section 1.1).", "Sets up safe care.", "Section 1.1"),
+ (False, "Read the health record, the handover and any sign on the door.", "Known infections and test results tell you part of the risk, but not all of it.", "PIDAC (2025b)"),
  (False, "Before each contact, think through the task. How much contact will there be with blood, body fluids, secretions, excretions, mucous membranes or broken skin?", "The task decides the exposure. The same client may need nothing for one task and a full set for the next.", "PIDAC (2025b)"),
  (False, "Look at and listen to the client. Is there a new cough, fever, diarrhea, vomiting, rash or draining wound? Can the client follow directions and cover a cough?", "Symptoms are your warning when there is no diagnosis yet.", "PIDAC (2025b)"),
- (True, "Hands at risk? Plan for gloves.", "Gloves are for contact with blood, body fluids, secretions, excretions, mucous membranes, broken skin and contaminated items.", "PIDAC (2025b)"),
+ (True, "Hands at risk? Plan for gloves (<a href=\"#fig-glovetypes\">{{ref:glovetypes}}</a>).", "Gloves are for contact with blood, body fluids, secretions, excretions, mucous membranes, broken skin and contaminated items.", "PIDAC (2025b)"),
  (True, "Eyes, nose or mouth at risk, or within 2 metres of a coughing client? Plan for a mask <strong>and</strong> eye protection.", "The mucous membranes of the face are a way in. Your own glasses do not count as eye protection.", "PIDAC (2025b)"),
  (False, "Skin or clothing at risk? Plan for a long-sleeved gown.", "Keeps your arms and uniform clean.", "PIDAC (2025b)"),
  (True, "Symptoms that could mean an infection? Start additional precautions now (Section 2.7).", "Waiting for a laboratory result gives the infection time to spread.", "PIDAC (2025b)"),

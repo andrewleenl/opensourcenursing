@@ -6,11 +6,12 @@ WALK = skill_open(
  ["Transfer belt", "Shoes that enclose the foot, or non-slip footwear", "The client's own walking aid, checked (Section 3.10)", "A chair along the route, or a second person who follows with a wheelchair", "A second gown or a housecoat, for dignity", "A pole with wheels for an intravenous bag, if there is one"]) + '''
 <h2 id="{ID}-steps">Steps</h2>
 ''' + steps("Table 3.19 Helping a client to walk (★ critical step)", [
- (True, "Complete the before-care routine (Section 1.1) and the CARE check (Table 3.2). Dangle the client and check readiness to stand (Section 3.5).", "A client who cannot stand steadily or step on the spot is not ready to walk.", "Public Services Health and Safety Association (PSHSA) (2008); Boynton et al. (2020)"),
+ (False, "Complete the before-care routine (Section 1.1).", "Sets up safe care.", "Section 1.1"),
+ (True, "Do the CARE check (Table 3.2). Dangle the client and check readiness to stand (Section 3.5).", "A client who cannot stand steadily or step on the spot is not ready to walk.", "Public Services Health and Safety Association (PSHSA) (2008); Boynton et al. (2020)"),
  (False, "Agree on a goal, such as \"to the window and back\". Plan where the client can sit.", "A short walk done three times is safer than one long walk.", "Standard nursing practice"),
  (False, "Clear the path. Secure tubes, drains and the urinary drainage bag below the bladder.", "Tubes trip people, and a dropped bag can pull or let urine flow back.", "Standard nursing practice"),
- (False, "Put on shoes and the transfer belt. Help the client to stand (Section 3.6). Pause for a minute, and ask about dizziness.", "Most falls in blood pressure on standing show within the first minute.", "Boynton et al. (2020)"),
- (False, "Stand beside the client and slightly behind. Hold the back of the belt with one hand. Do not put your hand through a loop, and do not hold the client's arm or clothing.", "You can steer the hips, where the body's weight is centred. A sleeve or an arm gives no control. A hand caught in a loop is injured if the client falls.", "Provincial Workplace Safety and Health Working Group [PWSHWG] (2026a); Reuter-Sandquist (2022); Wintersgill (2019)"),
+ (False, "Put on shoes and the transfer belt (in <a href=\"#fig-barefoot\">{{ref:barefoot}}</a>, the client's feet are still bare). Help the client to stand (Section 3.6). Pause for a minute, and ask about dizziness.", "Most falls in blood pressure on standing show within the first minute.", "Boynton et al. (2020)"),
+ (False, "Stand beside the client and slightly behind. Hold the back of the belt with one hand (<a href=\"#fig-walking\">{{ref:walking}}</a>). Do not put your hand through a loop, and do not hold the client's arm or clothing.", "You can steer the hips, where the body's weight is centred. A sleeve or an arm gives no control. A hand caught in a loop is injured if the client falls.", "Provincial Workplace Safety and Health Working Group [PWSHWG] (2026a); Reuter-Sandquist (2022); Wintersgill (2019)"),
  (False, "Walk on the client's weaker side, unless the physiotherapist tells you otherwise.", "Clients are more likely to tip toward the weaker side. (See the note below: textbooks disagree.)", "Reuter-Sandquist (2022)"),
  (False, "Match the client's pace. Remind them to look ahead, not down, and to stand tall. Say \"left\" and \"right\" only if it helps.", "Looking down bends the body forward.", "HealthLink BC (2023a)"),
  (True, "Watch the client's face, breathing and steps. Stop if you see any reason in Table 3.11. Bring the chair to the client, not the client to the chair.", "Fatigue shows in the steps before the client says so.", "SAFEMOB Task Force (2012)"),
@@ -27,9 +28,11 @@ WALK = skill_open(
 ''' + steps("Table 3.20 When a client starts to fall (★ critical step)", [
  (False, "If a bed or chair is right behind the client, use the belt to guide them to sit on it.", "This is the shortest and softest way down.", "Health PEI (2026b)"),
  (True, "If not, step in close behind the client, with your feet apart and one foot back. Hold the belt or the hips. Do not grab an arm, and do not hold them up.", "A wide stance keeps you from falling as well. Trying to hold the client up can injure you both.", "PWSHWG (2026b); Health PEI (2026b)"),
- (True, "Bend your hips and knees, and let the client slide down your front leg to the floor. Protect the head before anything else.", "The fall becomes slower and lower. A head injury is the greatest danger.", "PWSHWG (2026b); Health PEI (2026b)"),
+ (True, "Bend your hips and knees, and let the client slide down your front leg to the floor (<a href=\"#fig-fall\">{{ref:fall}}</a>). Protect the head before anything else.", "The fall becomes slower and lower. A head injury is the greatest danger.", "PWSHWG (2026b); Health PEI (2026b)"),
  (True, "Stay with the client, and call for help. Check for injury before anyone moves them: alertness, head, neck, hips, pain and vital signs.", "Moving a person with a broken hip or neck can make the injury worse.", "O. Reg. 246/22, s. 54(2); Fraser Health (2021)"),
- (True, "Do not lift the client by hand. If the nurse finds no serious injury and they can get up alone, give them a chair to lean on. If not, use a mechanical lift with at least two staff. If a hip, the pelvis or the spine may be broken, do not use a sling lift. Wait for the team.", "Lifting from the floor is one of the conditions that makes even 16 kg too much. A sling bends a broken hip or spine.", "Health PEI (2026b); PWSHWG (2026d); Waters (2007)"),
+ (True, "Do not lift the client by hand.", "Lifting from the floor is one of the conditions that makes even 16 kg too much.", "Health PEI (2026b); PWSHWG (2026d); Waters (2007)"),
+ (False, "If the nurse finds no serious injury and they can get up alone, give them a chair to lean on. If not, use a mechanical lift with at least two staff.", "The way up depends on what the nurse finds.", "Health PEI (2026b); PWSHWG (2026d); Waters (2007)"),
+ (True, "If a hip, the pelvis or the spine may be broken, do not use a sling lift. Wait for the team.", "A sling bends a broken hip or spine.", "Health PEI (2026b); PWSHWG (2026d); Waters (2007)"),
  (False, "Report to the RN and the physician or nurse practitioner, tell the family as policy directs, and complete an incident report. Chapter 18 covers care after a fall.", "The cause must be found, and the plan must change.", "O. Reg. 246/22, ss. 54(2), 115(6); Fraser Health (2021); agency policy"),
 ]) + '''
 ''' + box("canada", "Policies differ on guiding a fall", '''<p>All of our sources agree that you must not catch or hold up a falling client. Health PEI (2026b), a British Columbia text (Doyle &amp; McCutcheon, 2015) and Manitoba's April 2026 procedure (PWSHWG, 2026b) all teach you to guide the client down, if you are close enough. This was not always so. Manitoba's 2016 manual allowed it only in rare cases that met set criteria (PWSHWG, 2016), and some agencies may still have a rule like that. Learn your agency's rule <em>before</em> your first walk. If the client is much larger than you, or you are too far away, clear hazards and protect the head if you can do it safely.</p>''') + box("life", "Adapting to the client", '''<ul>
@@ -53,22 +56,23 @@ AIDS = skill_open(
  ["Partial weight-bearing", "A set share of body weight, such as 25% or 50%. The client can practise on a scale", "Crutches or a walker"],
  ["Weight-bearing as tolerated", "As much as is comfortable, increasing over time", "Walker, crutches or a cane"],
  ["Full weight-bearing", "No limit", "Cane for balance, or none"],
-], "Source for the first three: Nova Scotia Health (2024). A four-wheeled walker (rollator) is not safe for a client who cannot put weight on both legs, because it rolls away (Nova Scotia Health, 2024).") + '''
+], "Source for the first three: Nova Scotia Health (2024). A four-wheeled walker (rollator), shown in <a href=\"#fig-rollator\">{{ref:rollator}}</a>, is not safe for a client who cannot put weight on both legs, because it rolls away (Nova Scotia Health, 2024).") + '''
 {{tab:fit}}
 <h2 id="{ID}-steps">Steps: checking the fit</h2>
 ''' + steps("Table 3.23 Fitting an aid and starting to walk (★ critical step)", [
- (True, "Complete the before-care routine (Section 1.1). Check the weight-bearing order. Check that the client has the strength, balance and understanding to use this aid.", "Crutches need strong arms and good balance. Many older adults are safer with a walker.", "Nova Scotia Health (2024); McCue (2026)"),
+ (False, "Complete the before-care routine (Section 1.1).", "Sets up safe care.", "Section 1.1"),
+ (True, "Check the weight-bearing order. Check that the client has the strength, balance and understanding to use this aid.", "Crutches need strong arms and good balance. Many older adults are safer with a walker.", "Nova Scotia Health (2024); McCue (2026)"),
  (False, "Inspect the aid: tips, screws, brakes and handgrips.", "A worn tip slides on a wet floor.", "HealthLink BC (2023a)"),
  (False, "Have the client stand tall in their usual shoes, with arms relaxed. Set the handgrip level with the <strong>wrist crease</strong>.", "The elbow then bends slightly (about 15 to 30° for crutches), which gives the arm power to push.", "Nova Scotia Health (2024); McCue (2026)"),
  (False, "For crutches, leave a gap of about 5 cm (2 to 3 finger widths) between the top pad and the armpit.", "Weight on the armpits can injure the nerves and cause weakness of the wrist and hand.", "Nova Scotia Health (2024); McCue (2026)"),
  (True, "Teach the client to carry weight on their <strong>hands</strong>, never on the armpits. Ask them to report tingling or numbness.", "Tingling or numbness means the wrong size or the wrong use. Weight on the armpit can press on a nerve.", "London Health Sciences Centre (2014); CHEO (2021); Nova Scotia Health (2024); McCue (2026)"),
- (False, "For a cane, put it in the hand <strong>opposite</strong> the weak or painful leg. The cane and that leg move forward together.", "The cane takes load off the painful leg, just as the arm swings in normal walking.", "HealthLink BC (2023a); Chan et al. (2005)"),
- (False, "For a walker, have the client stand inside the frame, move it a short step ahead, step in with the weaker leg, and then bring the stronger leg to meet it.", "A walker pushed too far ahead pulls the client forward.", "Nova Scotia Health (2024); HealthLink BC (2023b)"),
- (False, "For crutches, the crutches and the affected leg go forward. Then the client pushes on their hands, and steps through with the good leg. In non-weight-bearing, the affected foot stays off the floor.", "The two crutches and the good leg always form a triangle of support.", "Nova Scotia Health (2024)"),
+ (False, "For a cane (<a href=\"#fig-canetypes\">{{ref:canetypes}}</a>), put it in the hand <strong>opposite</strong> the weak or painful leg. The cane and that leg move forward together (<a href=\"#fig-caneflat\">{{ref:caneflat}}</a>).", "The cane takes load off the painful leg, just as the arm swings in normal walking.", "HealthLink BC (2023a); Chan et al. (2005)"),
+ (False, "For a walker (<a href=\"#fig-walker\">{{ref:walker}}</a>), have the client stand inside the frame, move it a short step ahead, step in with the weaker leg, and then bring the stronger leg to meet it.", "A walker pushed too far ahead pulls the client forward.", "Nova Scotia Health (2024); HealthLink BC (2023b)"),
+ (False, "For crutches, the crutches and the affected leg go forward. Then the client pushes on their hands, and steps through with the good leg. In non-weight-bearing, the affected foot stays off the floor (<a href=\"#fig-crutchwalk\">{{ref:crutchwalk}}</a>).", "The two crutches and the good leg always form a triangle of support.", "Nova Scotia Health (2024)"),
  (False, "Teach standing up and sitting down: push on the <strong>chair</strong>, not on the aid.", "A cane, walker or crutch can tip when it is pulled.", "HealthLink BC (2023a)"),
  (False, "Walk with the client, using the belt, until they can show you that they are safe. Then complete the after-care routine, and leave the aid within reach.", "A demonstration shows more than a nod.", "Standard nursing practice"),
 ]) + '''
-<p>Where should the crutch tips rest while you measure? Sources differ. McCue (2026) puts them about 5 cm out from the side of the shoe and 15 cm ahead of the toes, as in Table 3.22. Nova Scotia Health (2024) puts them 16 cm out from the sides of the feet. Whichever you use, check the gap at the armpit and the bend at the elbow.</p>
+<p>Where should the crutch tips rest while you measure? Sources differ. McCue (2026) puts them about 5 cm out from the side of the shoe and 15 cm ahead of the toes, as in Table 3.22. Nova Scotia Health (2024) puts them 16 cm out from the sides of the feet. Whichever you use, check the gap at the armpit and the bend at the elbow. <a href="#fig-forearm">{{ref:forearm}}</a> shows forearm crutches, which have a cuff and no armpit pad.</p>
 {{fig:canetypes}}
 {{fig:caneflat}}
 {{fig:walker}}
@@ -82,8 +86,8 @@ AIDS = skill_open(
  (True, "Check that the client is ready: they walk safely on the flat, and the physiotherapist or order allows stairs. Put on the belt. Most clients should not take a walker on stairs.", "Crutches on stairs need strength and good balance.", "University Health Network (2015); McCue (2026); HealthLink BC (2023b)"),
  (False, "Have the client hold the rail with one hand, and both crutches (or the cane) in the other.", "A solid rail is steadier than a crutch.", "Nova Scotia Health (2024)"),
  (True, "Stand below the client: behind when they go up, and in front when they go down. Keep one hand on the belt. While the client is learning, have a second trained person with you.", "People tend to fall down the stairs, not up. A Scottish training program says that staff should never take a client onto the stairs alone.", "University Health Network (2015); MedlinePlus (2024); NHS Education for Scotland (2012)"),
- (False, "<strong>Up:</strong> stronger leg, then weaker leg, then aid.", "The strong leg lifts the body.", "Nova Scotia Health (2024)"),
- (False, "<strong>Down:</strong> aid, then weaker leg, then stronger leg.", "The strong leg lowers the body, and the aid is ready below.", "Nova Scotia Health (2024)"),
+ (False, "<strong>Up:</strong> stronger leg, then weaker leg, then aid (<a href=\"#fig-crutchup\">{{ref:crutchup}}</a>).", "The strong leg lifts the body.", "Nova Scotia Health (2024)"),
+ (False, "<strong>Down:</strong> aid, then weaker leg, then stronger leg (<a href=\"#fig-crutchdown\">{{ref:crutchdown}}</a>).", "The strong leg lowers the body, and the aid is ready below.", "Nova Scotia Health (2024)"),
  (False, "One step at a time. Stop on each step until the client is steady. If it is too hard, the client can go up or down sitting on the stairs.", "Sitting is slow but safe.", "McCue (2026)"),
 ]) + '''
 {{fig:crutchup}}
@@ -116,12 +120,12 @@ ROM = skill_open(
 <h2 id="{ID}-joints">The movements</h2>
 ''' + table("Table 3.25 Main joints and their movements", ["Joint", "Movements"], [
  ["Neck", "Chin to chest and back to level; ear to shoulder; look left and right. <strong>Active only</strong>, unless a therapist directs you"],
- ["Shoulder", "Arm forward and up (flexion), back down (extension), out to the side (abduction), back in (adduction), turn in and out (rotation)"],
+ ["Shoulder", "Arm forward and up (flexion), back down (extension; <a href=\"#fig-flexext\">{{ref:flexext}}</a>), out to the side (abduction), back in (adduction; <a href=\"#fig-abad\">{{ref:abad}}</a>), turn in and out (rotation)"],
  ["Elbow and forearm", "Bend and straighten; palm up (supination) and palm down (pronation)"],
  ["Wrist and fingers", "Bend and straighten; side to side; make a fist; spread the fingers; thumb to each fingertip (opposition)"],
- ["Hip", "Knee toward chest (flexion), leg down (extension), out to the side and back (abduction and adduction), roll in and out (rotation)"],
+ ["Hip", "Knee toward chest (flexion), leg down (extension), out to the side and back (abduction and adduction), roll in and out (rotation; <a href=\"#fig-rotation\">{{ref:rotation}}</a>)"],
  ["Knee", "Bend and straighten"],
- ["Ankle and foot", "Toes up (dorsiflexion), toes down (plantar flexion), sole in (inversion), sole out (eversion)"],
+ ["Ankle and foot", "Toes up (dorsiflexion), toes down (plantar flexion), sole in (inversion), sole out (eversion; <a href=\"#fig-special\">{{ref:special}}</a>)"],
 ], "The typical number of degrees for each joint is not listed, because the client's own comfortable range is your limit, not a textbook number.") + '''
 {{fig:flexext}}
 {{fig:abad}}
@@ -129,10 +133,11 @@ ROM = skill_open(
 {{fig:special}}
 <h2 id="{ID}-steps">Steps</h2>
 ''' + steps("Table 3.26 Passive and active-assisted range of motion (★ critical step)", [
- (True, "Complete the before-care routine (Section 1.1). Read the plan, and check for joints that must not be moved. Ask about pain.", "Moving a fresh fracture or a new hip replacement the wrong way can cause serious harm.", "SAFEMOB Task Force (2012); Salbach et al. (2025)"),
+ (False, "Complete the before-care routine (Section 1.1).", "Sets up safe care.", "Section 1.1"),
+ (True, "Read the plan, and check for joints that must not be moved. Ask about pain.", "Moving a fresh fracture or a new hip replacement the wrong way can cause serious harm.", "SAFEMOB Task Force (2012); Salbach et al. (2025)"),
  (False, "Raise the bed to waist height. Position the client on their back, if they can tolerate it, and uncover one limb at a time.", "Protects your back and the client's privacy.", "Standard nursing practice"),
  (False, "Ask the client to do as much of each movement as they can. Help only with the rest.", "Active movement builds strength. Passive movement does not.", "Standard nursing practice"),
- (False, "Support the limb with two open hands at the joints: for example, under the knee and under the heel. Do not squeeze the muscle.", "An unsupported joint can be strained by the weight of the limb.", "Reuter-Sandquist (2022)"),
+ (False, "Support the limb with two open hands at the joints (<a href=\"#fig-rom\">{{ref:rom}}</a>): for example, under the knee and under the heel. Do not squeeze the muscle.", "An unsupported joint can be strained by the weight of the limb.", "Reuter-Sandquist (2022)"),
  (True, "Move slowly and smoothly, only to the point of slight resistance. <strong>Never force a joint.</strong> After a stroke, do not raise the weak arm above shoulder height (see below).", "Force can tear soft tissue or break a fragile bone.", "Wrightington, Wigan and Leigh Teaching Hospitals NHS Foundation Trust (2024); Salbach et al. (2025); Reuter-Sandquist (2022)"),
  (False, "Watch the client's face for pain: grimacing, clenched teeth, groaning, fast breathing. Stop at pain.", "Some clients cannot say that it hurts.", "Reuter-Sandquist (2022)"),
  (False, "If a muscle jerks or tightens (spasticity), stop, hold the limb still, and wait for it to relax. Then go on more slowly.", "Fast movement makes spasticity worse.", "Standard nursing practice"),

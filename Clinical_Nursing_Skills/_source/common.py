@@ -18,7 +18,8 @@ CNO = {
  "deathcert": ("2025", "Decision tree for registered nurses"),
 }
 # New versions that will replace the ones above. check_book.py reports a problem from the date given, until "done" is True.
-CNO_CHANGES = [{"date": "2027-03-01", "docs": ["scope", "medication"], "done": False}]
+CNO_CHANGES = [{"date": "2027-03-01", "docs": ["scope", "medication"], "done": False},
+               {"date": "2027-09-01", "docs": ["rn", "rpn"], "done": False}]      # CNO newsletter, October 2026: the revised entry-level competencies take effect in Ontario in September 2027. competencies.json then needs a new mapping
 
 def years(x, refs):
     """Put the years into text, or into every piece of text in a list or dictionary."""
@@ -84,16 +85,18 @@ INITIATE = ("In some settings outside hospitals, RNs and RPNs who have the compe
             "In a hospital, nurses always need an order or directive, because the <em>Public Hospitals Act</em> requires one, and an employer can limit what a nurse does (CNO, {y:scope}).")
 
 import signoff
-REVIEWERS = {"build": json.load(open(os.path.join(os.path.dirname(os.path.abspath(__file__)), "changelog.json"), encoding="utf-8"))["entries"][0]["date"], "chapters": signoff.signed()}      # who signed off: only from REVIEWER_SIGNOFF.md. build: the date of the newest change log entry
+REVIEWERS = {"build": json.load(open(os.path.join(os.path.dirname(os.path.abspath(__file__)), "changelog.json"), encoding="utf-8"))["entries"][0]["date"], "chapters": signoff.signed(), "questions": signoff.signed_questions()}      # who signed off: only from REVIEWER_SIGNOFF.md. build: the date of the newest change log entry
 ERRATA = "https://opensourcenursing.ca/errata.html"
 # Andrew confirmed on December 22, 2026 having reviewed all of the clinical content. An outside reviewer still comes only from REVIEWER_SIGNOFF.md.
 AUTHOR_REVIEW = "The author, Andrew Lee, RN, CCN(C), has reviewed all of the clinical content in this %s."
 
 def reviewed(ch):
-    """Who has read the chapter, in one or two sentences. The names come from REVIEWER_SIGNOFF.md, which only the author or the reviewer fills in."""
-    r = REVIEWERS["chapters"].get(int(ch))
-    if not r: return AUTHOR_REVIEW % "chapter"
-    return f"{AUTHOR_REVIEW % 'chapter'} Signed off by {_h.escape(r['name'])} on {long_date(r['date'])}{', with changes listed' if 'changes' in r['outcome'] else ''} (build reviewed: {_h.escape(r['build'])})."
+    """Who has read the chapter, in one to three sentences, for its opening page, its About page and the PDF. The names come from REVIEWER_SIGNOFF.md, which only the author or the reviewer fills in."""
+    r, q = REVIEWERS["chapters"].get(int(ch)), REVIEWERS["questions"].get(int(ch)); out = AUTHOR_REVIEW % "chapter"
+    if r: out += (f" {'Critical steps signed' if r['scope'] == 'Critical steps only' else 'Signed'} off by {_h.escape(r['name'])} on {long_date(r['date'])}"
+                  f"{', with changes listed' if 'changes' in r['outcome'] else ''} (build reviewed: {_h.escape(r['build'])}).")
+    if q: out += f" Questions and rationales signed off by {_h.escape(q['name'])} on {long_date(q['date'])}."
+    return out
 
 def long_date(d):
     y, m, day = d.split("-")
@@ -106,7 +109,7 @@ HIERARCHY = ("When sources disagree, this book uses them in this order: (1) Onta
 
 def made():
     """How the book was made and reviewed: one wording for the PDF, the chapters and the contents page."""
-    done = sorted(REVIEWERS["chapters"])
+    done = sorted(n for n, r in REVIEWERS["chapters"].items() if r["scope"] == "Whole chapter")
     state = ("No outside clinician has signed off on a chapter yet." if not done else
              f"At the time of this build, a named reviewer has signed off on {'Chapter' if len(done) == 1 else 'Chapters'} {', '.join(map(str, done[:-1])) + ' and ' * (len(done) > 1) + str(done[-1])}, and not on the others." if len(done) < 20 else
              "A named reviewer has signed off on every chapter.")

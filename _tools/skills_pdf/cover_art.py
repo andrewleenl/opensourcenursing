@@ -57,7 +57,7 @@ def cover(book, sub, blurb, author, cred, edition, px=1650):
 
 def unit_band():
     f = Fig(612, 190)
-    picture(f, 60, 0, 552, 190, .28, 1300)
+    picture(f, 60, 0, 552, 190, .28, 2000)
     # used as a background, so screen readers skip it
     return 'data:image/svg+xml;base64,' + base64.b64encode(f.svg('').encode()).decode()
 

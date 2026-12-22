@@ -26,7 +26,8 @@ ROUTINE = skill_open('''<p>A good bowel routine uses what the body already does.
 <li><strong>Is it overflow?</strong> Small amounts of liquid stool in a client who has not had a formed stool for days may be leaking past an impaction (Royal College of Nursing, 2026). Medication to stop diarrhea would make this worse. See Section 10.4.</li></ul>''') + '''
 <h2 id="{ID}-steps">Steps</h2>
 ''' + steps("Table 10.5 Supporting a bowel routine (★ critical step)", [
-  (False, "Complete your before-care routine (Section 1.1). Ask, in private: \"When did you last have a bowel movement? What was it like? What is normal for you? What helps at home?\"", "The client's own normal is your baseline.", RCN),
+  (False, "Complete your before-care routine (Section 1.1).", "Sets up safe care.", "Section 1.1"),
+ (False, "Ask, in private: \"When did you last have a bowel movement? What was it like? What is normal for you? What helps at home?\"", "The client's own normal is your baseline.", RCN),
   (True, "<strong>Look for warning signs before you treat it as constipation:</strong> vomiting, a hard or swollen abdomen, severe pain, no gas, blood, weight loss, or a new change in bowel habit in an older adult.", "These can mean obstruction, bleeding or cancer. A laxative could cause harm and lose time.", RCN + "; " + SK),
   (False, "<strong>Read the medication list.</strong> Opioids, iron, anticholinergic drugs and some antidepressants constipate. Anyone on a regular opioid needs a bowel plan from the first day. Ask the prescriber if there is none.", "The bowel does not get used to opioids, so this constipation does not go away by itself.", "BC Cancer (2018)"),
   (False, "Plan the time: 15 to 30 minutes after a meal, most often breakfast. Offer a warm drink.", "Food and a warm drink start movement in the colon.", RCN + "; " + SK),
@@ -38,12 +39,12 @@ ROUTINE = skill_open('''<p>A good bowel routine uses what the body already does.
   (False, "Help the client to clean their hands. Look at the stool before you discard it.", "You cannot assess what you have flushed.", STD),
   (False, "<strong>Review the record every day.</strong> If there has been no stool for 2 to 3 days, or by the limit in your bowel protocol, act: assess the abdomen (Section 6.5), then take the next step in the plan.", "Waiting until day 6 turns a drink and a laxative into an impaction.", "BC Cancer (2018); agency policy"),
   (False, "Complete your after-care routine (Section 1.1). Chart, and teach what worked.", "The next shift can repeat what helped.", "CNO ({y:documentation})"),
- ]) + '''<p class="small">Source note: No Ontario or Canadian source was found in December 2026 for staying within reach of a client on the toilet who may fall (step 7). Guidance from the state of Victoria, Australia, is cited instead.</p>
+ ]) + '''<p class="small">Source note: No Ontario or Canadian source was found in December 2026 for staying within reach of a client on the toilet who may fall (step 8). Guidance from the state of Victoria, Australia, is cited instead.</p>
 {{tab:footstool}}
 <h2 id="{ID}-food">Fluids, fibre, movement and laxatives</h2>
 <ul>
 <li><strong>Fluid:</strong> about 1.5 to 2 L a day suits most adults (Royal College of Nursing, 2026). Check for fluid limits first, as in heart or kidney failure.</li>
-<li><strong>Fibre:</strong> build up slowly, by about 5 g a week, toward 20 to 30 g a day (Schuster et al., 2015). <strong>Fibre without fluid can cause an impaction.</strong> Do not push fibre or bulk laxatives in clients who drink little, stay in bed, have trouble swallowing, take opioids, or may be impacted or obstructed.</li>
+<li><strong>Fibre:</strong> build up slowly, by about 5 g a week, toward 20 to 30 g a day (Schuster et al., 2015). <a href="#fig-fibre_foods">{{ref:fibre_foods}}</a> shows some foods that add fibre. <strong>Fibre without fluid can cause an impaction.</strong> Do not push fibre or bulk laxatives in clients who drink little, stay in bed, have trouble swallowing, take opioids, or may be impacted or obstructed.</li>
 <li><strong>Movement:</strong> a walk, or sitting up in a chair, is worth trying for general health. The evidence that it treats constipation is weak (Schuster et al., 2015).</li>
 <li><strong>Laxatives for constipation from opioids:</strong> an osmotic laxative (one that holds water in the stool, such as polyethylene glycol 3350) together with a stimulant (such as senna) is the usual advice. Bulk-forming laxatives are avoided (Royal College of Nursing, 2026). Docusate alone is not recommended (Choosing Wisely Canada, 2024). If you see it as the only laxative for a client on opioids, ask for a review.</li>
 <li><strong>Thickened fluids:</strong> polyethylene glycol 3350 can turn a starch-thickened drink thin and unsafe. Ask the pharmacist first (Section 8.2).</li></ul>
@@ -66,13 +67,13 @@ ROUTINE = skill_open('''<p>A good bowel routine uses what the body already does.
 <h2 id="{ID}-doc">Documentation example</h2>
 ''' + doc("0840 Assisted to toilet with walker 20 min after breakfast. Feet on footstool. Stayed within reach. Large, formed, brown stool, Bristol type 3, passed with mild straining. No blood. Cleaned self, hands washed. \"Best I've felt since I got here.\" Abdomen soft. Usual pattern at home is once daily after coffee; added to care plan. ——— F. Nazari, RPN")
 
-SUPP = skill_open('''<p>A rectal suppository is a small, solid dose that melts or dissolves in the rectum. This section covers suppositories that empty the bowel. Suppositories that carry a drug to the rest of the body, such as acetaminophen, use the same hand skills. Their medication checks are in Section 12.10.</p>''',
+SUPP = skill_open('''<p>A rectal suppository is a small, solid dose that melts or dissolves in the rectum (<a href="#fig-supp_size">{{ref:supp_size}}</a>). This section covers suppositories that empty the bowel. Suppositories that carry a drug to the rest of the body, such as acetaminophen, use the same hand skills. Their medication checks are in Section 12.10.</p>''',
  "rectal suppositories", f'''<p>Putting a finger beyond the anal verge is a controlled act (CNO, {{y:scope}}). {INITIATE}</p>
 <p>A suppository is also a medication. Use your medication checks, and have an order if the drug needs a prescription or your agency requires one (CNO, {{y:medication}}). Know your agency's rules about which suppositories nurses may give under a bowel protocol. Students do this under supervision.</p>''',
  ["Ordered suppository, checked against the medication administration record (MAR)", "Gloves, ideally nitrile", "Water-based lubricant, never petroleum jelly", "Waterproof pad, drape and tissues", "Commode, bedpan or a clear path to the toilet", "Call bell"]) + '''
 {{fig:supp_size}}
 ''' + table("Table 10.7 Common suppositories that empty the bowel", ["Type", "How it works", "Time to act", "Good to know"], [
-  ("Glycerin", "Draws water in, softens and lubricates", "15 to 60 minutes", "Sources disagree on placement. One Alberta guideline for neurogenic bowel says to put it into the stool. Most others say against the wall. Follow your policy and the label."),
+  ("Glycerin (<a href=\"#fig-glycerin\">{{ref:glycerin}}</a>)", "Draws water in, softens and lubricates", "15 to 60 minutes", "Sources disagree on placement. One Alberta guideline for neurogenic bowel says to put it into the stool. Most others say against the wall. Follow your policy and the label."),
   ("Bisacodyl 10 mg", "Stimulates the bowel wall", "15 to 60 minutes", "It <strong>must touch the rectal wall</strong>. It does nothing inside hard stool. Can cause cramps."),
  ], "Sources: Alberta Health Services (2022). Your product's label comes first.") + '''
 {{fig:glycerin}}
@@ -80,7 +81,8 @@ SUPP = skill_open('''<p>A rectal suppository is a small, solid dose that melts o
 <p>You may be taught one firm rule. The evidence does not support one. A single study of 100 people found that suppositories inserted blunt end first were easier to keep in, and that people hardly ever needed to push a finger into the anal canal (Abd-el-Maeboud et al., 1991). A later review found no other good research and judged that one study too weak to change practice alone (Bradshaw &amp; Price, 2007). Canadian teaching material says rounded end first (Alberta Health Services, 2023). Follow the product label and your agency's policy. Then put your effort into what does matter: <strong>past the sphincter, against the wall, not in the stool</strong> (<a href="#fig-supp_place">{{ref:supp_place}}</a>).</p>
 <h2 id="{ID}-steps">Steps</h2>
 ''' + steps("Table 10.8 Inserting a rectal suppository (★ critical step)", [
-  (False, "Complete your before-care routine (Section 1.1). Check the suppository against the MAR. Read the label for storage, lubrication and which end goes first.", "Routes and products differ.", "CNO ({y:medication}); " + RCN),
+  (False, "Complete your before-care routine (Section 1.1).", "Sets up safe care.", "Section 1.1"),
+ (False, "Check the suppository against the MAR. Read the label for storage, lubrication and which end goes first.", "Routes and products differ.", "CNO ({y:medication}); " + RCN),
   (True, "<strong>Do the rectal safety screen</strong> (see the <a href=\"#rectal-screen\">Introduction</a>). If any answer is yes, do not insert. Call the prescriber.", "Even a small tear can bleed, or let bacteria into the blood, in a client with low platelets or low white cells.", "BC Cancer (2018); " + RCN),
   (False, "Ask the client to empty their bladder. Bring the commode or bedpan close, and place the call bell.", "A full bladder adds discomfort, and the urge can come quickly.", RCN),
   (True, "<strong>Position the client on their left side with hips and knees bent.</strong> Drape them, and put a pad under the hips. Never insert while they are standing or sitting.", "This follows the natural curve of the bowel. Inserting in a standing or sitting client can damage the lining.", HCA + "; " + RCN),

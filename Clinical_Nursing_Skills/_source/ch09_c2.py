@@ -15,15 +15,16 @@ CARE = skill_open(
 {{fig:closed_drain}}
 <h2 id="{ID}-steps">Steps</h2>
 ''' + steps("Table 9.17 Daily catheter care, and emptying the bag (★ critical step)", [
- (False, "Complete the before-care routine (Section 1.1). Find the <strong>reason</strong> for the catheter in the chart. If the reason has ended, start the removal process now (Section 9.8).", "Every extra day adds to the risk of infection.", PAT),
+ (False, "Complete the before-care routine (Section 1.1).", "Sets up safe care.", "Section 1.1"),
+ (False, "Find the <strong>reason</strong> for the catheter in the chart. If the reason has ended, start the removal process now (Section 9.8).", "Every extra day adds to the risk of infection.", PAT),
  (False, "Ask about pain, spasms, leaking and the urge to void. Feel above the pubic bone for a full bladder.", "A blocked catheter can feel like a full bladder.", SNP),
  (False, "Clean your hands and put on clean gloves. Look at the urethral opening and the skin: redness, sores, discharge, swelling or bleeding.", "Pressure from a catheter can injure the urethral opening. Hands carry bacteria to the system.", PAT + "; Calpe-Damians et al. (2024)"),
  (True, "Wash the area with <strong>soap and water</strong>, at least once a day and after each bowel movement. Draw back the foreskin if it moves easily, wash, rinse, dry, and <strong>return it</strong>.", "Routine washing is enough. Do not use antiseptic every day unless it is ordered. A foreskin left back can swell and cut off its blood supply.", GENG + "; " + SHAF),
  (False, "Hold the catheter still where it leaves the body. Wash the first few centimetres of the catheter, moving <strong>away</strong> from the body.", "Holding it stops the pull. Washing outward carries bacteria away.", SNP),
- (False, "Check the securement: in place, skin intact, and slack in the tubing when the client moves the leg. Change the side when you change the device.", "In a trial in intensive care, securing the catheter reduced injury to the urethral opening and infections.", "Calpe-Damians et al. (2024); " + PAT),
- (True, "Follow the tubing to the bag: no kinks, no loops that hold urine, not under the client. The bag is <strong>below the bladder</strong>, on the bed frame, <strong>not on a rail, and not on the floor</strong>.", "Urine that sits or runs back carries bacteria to the bladder. A moving rail pulls on the catheter.", PAT + "; " + SHA),
+ (False, "Check the securement: in place, skin intact, and slack in the tubing when the client moves the leg (see <a href=\"#fig-foley_place\">{{ref:foley_place}}</a> for where the balloon sits). Change the side when you change the device.", "In a trial in intensive care, securing the catheter reduced injury to the urethral opening and infections.", "Calpe-Damians et al. (2024); " + PAT),
+ (True, "Follow the tubing to the bag: no kinks, no loops that hold urine, not under the client (<a href=\"#fig-closed_drain\">{{ref:closed_drain}}</a>). The bag is <strong>below the bladder</strong>, on the bed frame, <strong>not on a rail, and not on the floor</strong> (<a href=\"#fig-closed_system\">{{ref:closed_system}}</a>).", "Urine that sits or runs back carries bacteria to the bladder. A moving rail pulls on the catheter.", PAT + "; " + SHA),
  (True, "Keep the system <strong>closed</strong>. Do not disconnect it to take a specimen, change a gown or help the client walk.", "Each opening lets bacteria in. Take specimens from the sampling port (Chapter 11).", PAT),
- (False, "Empty the bag at least every shift, <strong>before it is two-thirds full</strong>, and before the client is moved. Use clean gloves and a container for this client only. Do not let the spout touch it. Close the spout.", "A heavy bag pulls, and a full bag stops the flow. A shared container or a dirty spout carries bacteria between clients.", PAT + "; " + SHA),
+ (False, "Empty the bag at least every shift, <strong>before it is two-thirds full</strong>, and before the client is moved. Use clean gloves and a container for this client only. Do not let the spout touch it (<a href=\"#fig-empty_bag\">{{ref:empty_bag}}</a>). Close the spout.", "A heavy bag pulls, and a full bag stops the flow. A shared container or a dirty spout carries bacteria between clients.", PAT + "; " + SHA),
  (False, "Measure and look at the urine: amount, colour, clarity, blood, clots. Empty it into the toilet, and rinse and dry the container.", "Change over time tells you more than one look.", SNP),
  (True, "Take off your gloves and <strong>clean your hands between clients, every time</strong>. Complete the after-care routine (Section 1.1).", "Germs that are hard to treat spread from bag to bag on staff hands.", PAT),
 ]) + '''
@@ -70,13 +71,13 @@ CARE = skill_open(
 {{tab:dysreflexia}}
 <h2 id="{ID}-leg">Leg bags and night bags</h2>
 {{fig:leg_bag}}
-<p>A leg bag can be worn on the thigh or calf. It holds much less than a night bag, so it fills sooner: empty it before it is two-thirds full. Straps should hold, not squeeze. Straps that are too tight can stop the blood flow and damage the skin (SHA, 2025). At night, connect a larger bag to the <strong>outlet of the leg bag</strong>, so that the system stays closed. In hospital, do not wash and reuse bags. At home and in some long-term care homes, a client's own bag may be cleaned and reused for up to 7 days, if the policy allows it (Alberta Health Services, 2020).</p>
+<p>A leg bag can be worn on the thigh (<a href="#fig-leg_bag">{{ref:leg_bag}}</a>) or calf. It holds much less than a night bag, so it fills sooner: empty it before it is two-thirds full. Straps should hold, not squeeze. Straps that are too tight can stop the blood flow and damage the skin (SHA, 2025). At night, connect a larger bag to the <strong>outlet of the leg bag</strong>, so that the system stays closed. In hospital, do not wash and reuse bags. At home and in some long-term care homes, a client's own bag may be cleaned and reused for up to 7 days, if the policy allows it (Alberta Health Services, 2020).</p>
 <h2 id="{ID}-suprapubic">Suprapubic catheters</h2>
-<p>A <strong>suprapubic catheter</strong> goes through the wall of the lower abdomen into the bladder. It may be more comfortable than a urethral catheter over the long term, leaves the genitals free for sexual activity, and avoids injury to the urethra.</p>
+<p>A <strong>suprapubic catheter</strong> goes through the wall of the lower abdomen into the bladder (<a href="#fig-supra_female">{{ref:supra_female}}</a>). It may be more comfortable than a urethral catheter over the long term, leaves the genitals free for sexual activity, and avoids injury to the urethra.</p>
 {{fig:supra_female}}
 {{fig:supra_clean}}
 <ul>
-<li><strong>New site:</strong> use sterile technique, and change the dressing as ordered. <strong>Healed site:</strong> wash with warm water and mild soap. Use a dressing only if there is drainage (SHA, 2026).</li>
+<li><strong>New site:</strong> use sterile technique, and change the dressing as ordered. <strong>Healed site:</strong> wash with warm water and mild soap (<a href="#fig-supra_clean">{{ref:supra_clean}}</a>). Use a dressing only if there is drainage (SHA, 2026).</li>
 <li><strong>Secure it</strong> to the abdomen, and leave enough slack to slide 2 fingers under the tube. Raised, moist, red tissue around the tube (hypergranulation) is common. Report it.</li>
 <li><strong>The first change is done by the prescriber or urology.</strong> Sources differ on when the tract is healed: 10 days to 4 weeks (Geng et al., 2024), or about 6 weeks (SHA, 2026). Follow the order. After that, a nurse with the training and authority may change it. A suprapubic opening is an <strong>artificial opening into the body</strong>, so a change is a controlled act.</li>
 <li><strong>If it falls out, act now.</strong> The tract can close quickly. Cover the site, and call at once for someone who can replace the catheter. If the first change has not been done yet, nurses do not put it back on their own: follow the plan for calling urology. Keep two spare catheters with the client, one of the same size and one a size smaller. The smaller one can hold the tract open (SHA, 2026).</li>
@@ -94,7 +95,7 @@ CARE = skill_open(
 <li><strong>End of life:</strong> comfort comes first. A catheter that spares painful turning may be the right choice, if the client wants it.</li>
 </ul>''') + '''
 <h2 id="{ID}-report">What to report</h2>
-<p>Report at once: signs of autonomic dysreflexia, no drainage with a full bladder, heavy bleeding or clots, fever or chills, or a suprapubic catheter that has come out. Report the same day: a catheter with no reason, leaking around it, spasms, sores, or a securement device that damages the skin.</p>
+<p>Report at once: signs of autonomic dysreflexia, no drainage with a full bladder, heavy bleeding (<a href="#fig-blood_bag">{{ref:blood_bag}}</a>) or clots, fever or chills, or a suprapubic catheter that has come out. Report the same day: a catheter with no reason, leaking around it, spasms, sores, or a securement device that damages the skin.</p>
 {{fig:blood_bag}}
 ''' + sbar("\"This is Hana Yoshimoto, RPN in Rehab, about Darius Lemieux, date of birth June 21, 1996. He has autonomic dysreflexia. I need help now.\"",
  "\"He has a spinal cord injury at T4. His usual blood pressure is 100 over 60. He has an indwelling catheter.\"",
@@ -109,12 +110,13 @@ REMOVE = skill_open(
  ["Clean gloves, and eye protection", "Empty syringe, at least as large as the balloon. Check the volume in the chart and on the catheter", "Waterproof pad, and tissue or gauze", "Supplies for perineal care", "Measuring container", "Urinal, commode or collection container for the toilet", "Bladder scanner"]) + '''
 <h2 id="{ID}-steps">Steps</h2>
 ''' + steps("Table 9.20 Removing an indwelling catheter (★ critical step)", [
- (True, "Complete the before-care routine (Section 1.1). Confirm the order or directive, and that nothing on the exclusion list applies. Look up the <strong>balloon volume</strong>.", "Removing a catheter too early after urology surgery can cause serious harm. Putting it back may not be safe.", "Choosing Wisely Canada (2019); " + SHAF),
+ (False, "Complete the before-care routine (Section 1.1).", "Sets up safe care.", "Section 1.1"),
+ (True, "Confirm the order or directive, and that nothing on the exclusion list applies. Look up the <strong>balloon volume</strong>.", "Removing a catheter too early after urology surgery can cause serious harm. Putting it back may not be safe.", "Choosing Wisely Canada (2019); " + SHAF),
  (False, "Explain: \"You may feel burning or a pull for a few seconds. It is common to go often, with a little burning, at first.\" Agree on the plan for the next few hours.", "Knowing what to expect reduces fear, and helps the client to tell you about problems.", "Geng et al. (2024)"),
  (False, "Position and drape the client as for insertion. Place the pad. Put on gloves. Empty and measure the bag. Remove the securement device gently.", "Protects skin, bed and privacy. Gives an accurate total.", SNP),
- (False, "Attach the empty syringe to the <strong>balloon port</strong>. <strong>Let the water flow in by itself. Do not pull hard on the plunger.</strong>", "Strong suction can crease the balloon into a ridge, which scrapes the urethra.", SHA + "; " + GENG),
+ (False, "Attach the empty syringe to the <strong>balloon port</strong>. <strong>Let the water flow in by itself (<a href=\"#fig-deflate\">{{ref:deflate}}</a>). Do not pull hard on the plunger.</strong>", "Strong suction can crease the balloon into a ridge, which scrapes the urethra.", SHA + "; " + GENG),
  (True, "Take the syringe off, empty it, and attach it again to check that the balloon is empty. <strong>Compare the total with the charted volume.</strong> If much less has come back, the balloon is not empty.", "Water that is left in the balloon will injure the urethra. A silicone balloon may lose a little water over time.", SHA + "; " + GENG),
- (True, "Ask the client to breathe out slowly. Pull the catheter out gently and smoothly, without twisting. <strong>If it does not move easily, stop.</strong>", "Resistance means that the balloon may not be empty, or may have a ridge.", SHA + "; " + GENG),
+ (True, "Ask the client to breathe out slowly. Pull the catheter out gently and smoothly, without twisting (<a href=\"#fig-remove_steps\">{{ref:remove_steps}}</a>). <strong>If it does not move easily, stop.</strong>", "Resistance means that the balloon may not be empty, or may have a ridge.", SHA + "; " + GENG),
  (False, "Look at the catheter: whole tip, whole balloon, any crust. Wrap it in the pad.", "A missing piece may still be in the bladder. Crust tells you that the next catheter may block.", GENG),
  (True, "Clean and dry the area. <strong>Return the foreskin.</strong> Help the client to dress and sit up.", "Prevents paraphimosis. Being upright and moving helps the bladder to empty.", SHA + "; " + GENG),
  (False, "Write down the <strong>time of removal</strong>. Put the urinal, commode or call bell in reach. Ask the client to call <em>each</em> time they need to void, and to save the urine.", "The clock for the voiding check starts now. Clients often hurry after removal, and may fall.", "Choosing Wisely Canada (2019); " + SNP),
@@ -156,7 +158,7 @@ REMOVE = skill_open(
 EXTERNAL = skill_open(
  '<p>An external catheter collects urine <em>outside</em> the body. Nothing enters the urethra, so it is less likely to cause infection than an indwelling catheter. It suits a client who empties the bladder but cannot control when, and for whom toileting and pads are not enough. It is <strong>not</strong> a treatment for retention, because it does not help the bladder to empty.</p>',
  "Order, authority and assignment", '<p>Applying an external catheter is not a controlled act, because nothing goes beyond the opening of the urethra or the labia majora. Some agencies still want an order, so check your policy. RNs and RPNs choose the device, assess the skin and teach. A trained unregulated care provider may apply it to a stable client. Ask for consent each time. Do not use one just to save staff time, or on a client who is confused and likely to pull it off.</p>',
- ["<strong>Sheath (condom) catheter</strong>, the right size, with the maker's measuring guide, <strong>or</strong> an <strong>external urine device for a vulva</strong>, with tubing and low suction", "Skin barrier wipe, if the maker allows it", "Drainage or leg bag", "Supplies for perineal care, and clean gloves", "Scissors or clippers for long hair, with consent", "Waterproof pad"]) + '''
+ ["<strong>Sheath (condom) catheter</strong> (<a href=\"#fig-sheath_photo\">{{ref:sheath_photo}}</a>), the right size, with the maker's measuring guide, <strong>or</strong> an <strong>external urine device for a vulva</strong>, with tubing and low suction", "Skin barrier wipe, if the maker allows it", "Drainage or leg bag", "Supplies for perineal care, and clean gloves", "Scissors or clippers for long hair, with consent", "Waterproof pad"]) + '''
 {{fig:sheath_photo}}
 {{fig:sheath_real}}
 <h2 id="{ID}-choose">Is this the right device?</h2>
@@ -168,15 +170,20 @@ EXTERNAL = skill_open(
 ], "Sources: Saskatchewan Health Authority [SHA] (2025) for the sheath; Becton Dickinson (2024) for one brand of external device. Follow the directions for the product you have.") + '''
 <h2 id="{ID}-steps">Steps: sheath (condom) catheter</h2>
 ''' + steps("Table 9.23 Applying an external sheath catheter (★ critical step)", [
- (True, "Complete the before-care routine (Section 1.1). <strong>Check for latex and adhesive allergy. Scan the bladder</strong> if you suspect retention. Ask for consent.", "Latex allergy can be severe. A sheath on a client with retention hides the problem.", SHA + "; Chrouser et al. (2024)"),
+ (False, "Complete the before-care routine (Section 1.1).", "Sets up safe care.", "Section 1.1"),
+ (True, "<strong>Check for latex and adhesive allergy.</strong>", "Latex allergy can be severe.", SHA + "; Chrouser et al. (2024)"),
+ (True, "<strong>Scan the bladder</strong> if you suspect retention.", "A sheath on a client with retention hides the problem.", SHA + "; Chrouser et al. (2024)"),
+ (True, "Ask for consent.", "Consent is needed for each part of care.", SHA + "; Chrouser et al. (2024)"),
  (False, "<strong>Measure</strong> with the maker's guide, at the base of the soft penis. Do not guess. Between two sizes, choose the smaller.", "Too tight acts as a tourniquet. Too loose leaks and falls off.", SHA),
  (False, "With gloves on, roll off the old sheath. If it sticks, wrap a warm, wet cloth around it for a few minutes. Never pull.", "Pulling tears the skin.", SNP),
- (True, "Wash, rinse and dry the penis. <strong>Return the foreskin.</strong> Look at the skin all the way around. If it is broken, red or swollen, do not apply a sheath.", "A sheath over damaged skin makes it worse. A foreskin left back can swell.", "NSWOCC et al. (2020); European Association of Urology Nurses (2016); " + SHA),
+ (False, "Wash, rinse and dry the penis.", "Prepares the skin for the sheath.", "NSWOCC et al. (2020); European Association of Urology Nurses (2016); " + SHA),
+ (True, "<strong>Return the foreskin.</strong>", "A foreskin left back can swell.", "NSWOCC et al. (2020); European Association of Urology Nurses (2016); " + SHA),
+ (True, "Look at the skin all the way around. If it is broken, red or swollen, do not apply a sheath.", "A sheath over damaged skin makes it worse.", "NSWOCC et al. (2020); European Association of Urology Nurses (2016); " + SHA),
  (False, "Trim long hair at the base if the client agrees. Apply a skin barrier, and let it dry.", "Hair gets caught and pulls. Dry skin holds the adhesive.", SHA),
- (False, "Change your gloves. Hold the shaft, and place the rolled sheath at the tip.", "Moves from a dirty to a clean task.", SHA),
+ (False, "Change your gloves. Hold the shaft, and place the rolled sheath (<a href=\"#fig-sheath_real\">{{ref:sheath_real}}</a>) at the tip.", "Moves from a dirty to a clean task.", SHA),
  (False, "Leave a space of about <strong>3 cm</strong> (2.5 to 5 cm) between the tip of the penis and the end of the sheath. Then unroll it to the base.", "The space stops rubbing at the tip. No space can cause a sore or a twist.", SHA),
  (True, "Press gently around the shaft so that it sticks, for 10 to 20 seconds or as the maker says. If there is tape, use only the stretchy tape made for it, in a <strong>spiral</strong>. <strong>Never wrap tape in a full ring, and never use ordinary tape.</strong>", "A ring cuts off the blood supply as the penis changes size.", "European Association of Urology Nurses (2016); " + SHA),
- (False, "Connect the tubing without a twist. Secure it to the leg with slack, and hang the bag below the bladder.", "A twist makes urine collect against the skin, and the sheath comes off.", SHA),
+ (False, "Connect the tubing without a twist. Secure it to the leg with slack (<a href=\"#fig-sheath_leg\">{{ref:sheath_leg}}</a>), and hang the bag below the bladder.", "A twist makes urine collect against the skin, and the sheath comes off.", SHA),
  (True, "<strong>Check within 30 minutes</strong>, then at least every shift: colour, swelling, pain and flow. If the penis is swollen, dark, pale, cold or painful, <strong>take the sheath off at once</strong>.", "Early swelling can be reversed. Lost blood flow is an emergency.", "European Association of Urology Nurses (2016); " + SHA),
  (False, "Remove the sheath, wash, and look at the skin at each change. Complete the after-care routine (Section 1.1), and chart the time of the next change.", "Damage can hide under the sheath.", SHA),
 ]) + '''
@@ -184,7 +191,8 @@ EXTERNAL = skill_open(
 <h2 id="{ID}-female">Steps: external device for a client with a vulva</h2>
 <p>These soft, curved devices rest between the labia. Low, steady suction draws the urine away through tubing. The steps below are for a common type. Other products use a pouch with adhesive.</p>
 ''' + steps("Table 9.24 Applying an external urine device to a vulva (★ critical step)", [
- (False, "Complete the before-care routine (Section 1.1). Check that the client is <strong>not</strong> in retention. Show them the device, explain where it goes, and ask for consent.", "The device does not empty the bladder.", BD),
+ (False, "Complete the before-care routine (Section 1.1).", "Sets up safe care.", "Section 1.1"),
+ (False, "Check that the client is <strong>not</strong> in retention. Show them the device, explain where it goes, and ask for consent.", "The device does not empty the bladder.", BD),
  (False, "With gloves on, give perineal care and dry well. Look at the labia, the groin, the perineum and between the buttocks. Do not apply barrier cream where the device rests.", "Cream blocks the suction. The firm device and its suction can injure skin.", BD + "; Pryor et al. (2024)"),
  (False, "Connect the device to the suction tubing and canister. Turn on the suction to the <strong>lowest setting that works</strong>, within the maker's range.", "High suction can damage the skin.", "Pryor et al. (2024); agency policy"),
  (True, "Separate the legs, buttocks and labia. Place the <strong>soft side against the body</strong>: the lower end tucked between the buttocks, and the top level with the pubic bone. <strong>Never put it into the vagina or anus.</strong>", "Good contact prevents leaks. Placed inside, it can cause serious injury.", BD),
@@ -192,7 +200,7 @@ EXTERNAL = skill_open(
  (True, "Check the position, the suction and the skin at least every 2 to 3 hours, and after each turn. Take the device off before using a bedpan or getting up.", "It moves when the client moves. Pressure and suction can injure skin that the client may not feel.", BD + "; Pryor et al. (2024); agency policy for how often"),
  (False, "To remove it, separate the labia and lift the device <strong>straight out</strong>, with the suction still on. Do not drag it. Give perineal care, and look at the skin.", "Dragging tears the skin. Suction stops urine from running back.", BD),
  (False, "Replace it as the maker directs, and at once if it is soiled with stool or blood. Measure the urine in the canister, and complete the after-care routine (Section 1.1).", "Stool or blood blocks the device, and irritates the skin.", BD),
-]) + '''<p class="small">Source note: No Ontario or Canadian source that could be opened was found in December 2026 for placing this device (step 4). The maker's directions are cited instead.</p>
+]) + '''<p class="small">Source note: No Ontario or Canadian source that could be opened was found in December 2026 for placing this device (step 5). The maker's directions are cited instead.</p>
 <h2 id="{ID}-evidence">What is the evidence?</h2>
 <ul>
 <li><strong>Sheath:</strong> in a trial of 75 men in hospital, those without dementia who had an indwelling catheter were almost 5 times as likely to have bacteria in the urine, an infection with symptoms, or to die, as those who had a sheath. The men also found the sheath more comfortable (Saint et al., 2006).</li>

@@ -8,9 +8,44 @@
      "Clinical Skills, whole book",
      "About This Book; front matter",
      "The author, Andrew Lee, RN, CCN(C), has reviewed all of the clinical content, including the questions, tables and pictures that earlier entries list as not yet checked by a clinician. “How this book was made and reviewed” now says so, and is shorter. No clinical content changed."
+    ],
+    [
+     "Clinical Skills, whole book",
+     "Steps tables",
+     "Long steps were divided, so that each critical step is one action: 240 steps became 556. No action was added or removed, and no number, dose or limit changed. The before-care routine is now a step of its own, without a star, in every table. Many step numbers changed. The book has 2,440 steps, 770 of them critical."
+    ],
+    [
+     "Clinical Skills, whole book",
+     "Steps tables, Evidence column",
+     "Every step now shows the type of its evidence, such as law, guideline, study or usual practice. The reference page and “How to Use This Book” explain the types."
+    ],
+    [
+     "Clinical Skills, whole book",
+     "Figures",
+     "Every figure is now mentioned in the text or in a step. No figure changed."
+    ],
+    [
+     "Clinical Skills, whole book",
+     "Opening page of each chapter",
+     "The clinical review status now stands on the opening page. In the PDF, the credit of each figure is printed once, under the figure."
+    ],
+    [
+     "Clinical Skills, whole book",
+     "How to Use This Book; Appendix F; reference page",
+     "A new note says that the revised entry-level competencies for RNs and RPNs take effect in Ontario in September 2027. The mapping has not changed."
+    ],
+    [
+     "Clinical Skills, Ch. 1",
+     "Table 1.17, step 1",
+     "The source is now the Heart and Stroke Foundation of Canada, in place of the Resuscitation Council UK. The step did not change."
+    ],
+    [
+     "Clinical Skills, Ch. 1, 4, 12, 18 and 20",
+     "References",
+     "The Accreditation Canada handbook is now dated 2020, the year on the document, in every chapter. Two archived links, in Chapters 1 and 20, now give the full date of the archived copy."
     ]
    ],
-   "build": "404e39a92198c879"
+   "build": "17a42b48597d7eec"
   },
   {
    "date": "2026-12-21",

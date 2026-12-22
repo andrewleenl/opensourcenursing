@@ -1,6 +1,6 @@
 from lib import steps, box, table, doc, sbar, skill_open
 
-TRACHCARE = skill_open('''<p>A <strong>tracheostomy</strong> is an opening in the front of the neck into the trachea (windpipe). The opening is called the <strong>stoma</strong>. A tube keeps it open. People have one because they need a ventilator for a long time, because the upper airway is blocked, or because they cannot clear their own mucus.</p>
+TRACHCARE = skill_open('''<p>A <strong>tracheostomy</strong> is an opening in the front of the neck into the trachea (windpipe). The opening is called the <strong>stoma</strong>. A tube keeps it open (<a href="#fig-trach_in">{{ref:trach_in}}</a>). People have one because they need a ventilator for a long time, because the upper airway is blocked, or because they cannot clear their own mucus.</p>
 <p>Tracheostomy care has four parts: keep the tube <strong>open</strong>, keep it <strong>in</strong>, keep the skin <strong>healthy</strong>, and be <strong>ready</strong> for an emergency. A plug of mucus or a tube that slips out can kill within minutes.</p>''',
 "an instrument in an artificial opening",
 '''<ul>
@@ -9,28 +9,29 @@ TRACHCARE = skill_open('''<p>A <strong>tracheostomy</strong> is an opening in th
 <li><strong>Changing the whole tube</strong> is not a task for students or for most nurses. Staff with special training do it, and never alone for the first change.</li>
 <li><strong>A new tracheostomy</strong> (the first 7 to 10 days) is high risk. The path has not healed, and it can close. An RPN works with the RN and RRT for this client.</li>
 </ul>''',
-["<strong>At the bedside at all times:</strong> working suction and catheters, oxygen with humidity, two spare tubes (the same size and one size smaller), obturator, spare inner cannulas, 10 mL syringe, cuff manometer, lubricant, scissors, a bag-valve-mask, and a call system the client can use", "<strong>For the care:</strong> clean gloves, mask, eye protection and gown", "Sterile normal saline or sterile water, and clean containers", "Tracheostomy brush, or a new disposable inner cannula", "Clean gauze, cotton-tipped swabs, and a pre-cut tracheostomy dressing", "New ties or a soft neck band, and <strong>a second person</strong>"]) + box("safety", "the first question about any neck stoma", '''<p>Does air still pass from the mouth to the lungs? With a <strong>tracheostomy</strong>, it often does. After a <strong>laryngectomy</strong> (removal of the voice box), it never does. The neck stoma is then the <strong>only</strong> airway. Oxygen by face mask does nothing for that client. Put a clear sign above the bed, and say it at every handover (Faculty of Intensive Care Medicine [FICM] &amp; Intensive Care Society, 2020).</p>''') + '''
+["<strong>At the bedside at all times:</strong> working suction and catheters, oxygen with humidity, two spare tubes (the same size and one size smaller), obturator, spare inner cannulas, 10 mL syringe, cuff manometer, lubricant, scissors, a bag-valve-mask, and a call system the client can use", "<strong>For the care:</strong> clean gloves, mask, eye protection and gown", "Sterile normal saline or sterile water, and clean containers", "Tracheostomy brush, or a new disposable inner cannula", "Clean gauze, cotton-tipped swabs, and a pre-cut tracheostomy dressing", "New ties or a soft neck band (<a href=\"#fig-trachworn\">{{ref:trachworn}}</a>), and <strong>a second person</strong>"]) + box("safety", "the first question about any neck stoma", '''<p>Does air still pass from the mouth to the lungs? With a <strong>tracheostomy</strong>, it often does. After a <strong>laryngectomy</strong> (removal of the voice box), it never does. The neck stoma is then the <strong>only</strong> airway. Oxygen by face mask does nothing for that client. Put a clear sign above the bed, and say it at every handover (Faculty of Intensive Care Medicine [FICM] &amp; Intensive Care Society, 2020).</p>''') + '''
 {{fig:trach_in}}
 {{fig:trachparts}}
 {{fig:trachcuff}}
 {{fig:trach_kit}}
 <h2 id="{ID}-steps">Steps</h2>
 ''' + steps("Table 16.12 Tracheostomy care with an inner cannula (★ critical step)", [
- (True, "At the start of every shift, check the bedside equipment, piece by piece, and test the suction. The same bag goes with the client when they leave the unit.", "If the tube blocks or falls out, you have minutes.", "FICM &amp; Intensive Care Society (2020); National Tracheostomy Safety Project [NTSP] (2013); Doyle &amp; McCutcheon (2015)"),
- (False, "Do the before-care routine (Section 1.1), with two identifiers. Give the client a way to call and answer: a bell, a board or a nod. Put on gloves, mask, eye protection and gown.", "The client cannot call out. A cough sprays mucus.", "PIDAC (2025a)"),
+ (True, "At the start of every shift, check the bedside equipment, piece by piece (<a href=\"#fig-trach_kit\">{{ref:trach_kit}}</a>), and test the suction. The same bag goes with the client when they leave the unit.", "If the tube blocks or falls out, you have minutes.", "FICM &amp; Intensive Care Society (2020); National Tracheostomy Safety Project [NTSP] (2013); Doyle &amp; McCutcheon (2015)"),
+ (False, "Do the before-care routine (Section 1.1), with two identifiers.", "Sets up safe care.", "Section 1.1"),
+ (False, "Give the client a way to call and answer: a bell, a board or a nod. Put on gloves, mask, eye protection and gown.", "The client cannot call out. A cough sprays mucus.", "PIDAC (2025a)"),
  (False, "Assess breathing, SpO₂, mucus, the stoma and the neck. Suction first if needed (Section 16.7).", "A cough during care can push out mucus, and the tube with it.", "College of Respiratory Therapists of Ontario [CRTO] (2010); National Tracheostomy Safety Project (2013); NHS Greater Glasgow and Clyde (2022)"),
- (False, "Hold the flange still with one hand. With the other, unlock the inner cannula and slide it out along its curve.", "Any pull on the outer tube can move it out of the trachea.", "Nova Scotia Health (2026)"),
+ (False, "Hold the flange still with one hand. With the other, unlock the inner cannula and slide it out along its curve (<a href=\"#fig-trachparts\">{{ref:trachparts}}</a>).", "Any pull on the outer tube can move it out of the trachea.", "Nova Scotia Health (2026)"),
  (True, "Put the clean spare in <strong>at once</strong>, and lock it. Then clean the used one. Throw away a disposable one.", "An unlocked cannula falls out with a cough. Some outer tubes also need the inner one to connect to a breathing bag.", "McGrath et al. (2012); NTSP (2013); Nova Scotia Health (2026)"),
  (False, "Clean a reusable cannula with a brush, in the solution your agency uses. Rinse with sterile water or saline, shake dry, and check that you can see through it. Store it dry and labelled.", "Dried mucus narrows the tube.", "Nova Scotia Health (2026)"),
  (False, "Take off the old dressing. Look for redness, swelling, pus, bleeding, hard new tissue and pressure marks. Change your gloves.", "Moist skin under the flange breaks down fast.", "FICM &amp; Intensive Care Society (2020)"),
- (False, "Clean from the stoma outward with gauze or swabs wet with saline, one wipe each. Dry the skin well.", "Work from the cleanest area to the dirtiest. Wet skin breaks down.", "Doyle &amp; McCutcheon (2015); Nova Scotia Health (2026)"),
+ (False, "Clean from the stoma outward with gauze or swabs wet with saline, one wipe each (<a href=\"#fig-trach_care\">{{ref:trach_care}}</a>). Dry the skin well.", "Work from the cleanest area to the dirtiest. Wet skin breaks down.", "Doyle &amp; McCutcheon (2015); Nova Scotia Health (2026)"),
  (False, "Slide a <strong>pre-cut</strong> dressing under the flange. Never cut ordinary gauze to fit.", "Loose threads from cut gauze can be breathed in.", "NTSP (2013); NHS Greater Glasgow and Clyde (2022); Nova Scotia Health (2026); Doyle &amp; McCutcheon (2015)"),
- (True, "<strong>Change the ties with two people.</strong> A gloved helper holds the flange the whole time. Fasten the new ties before the old ones come off.", "The tube can easily come out at this moment.", "NTSP (2013); Nova Scotia Health (2026); Doyle &amp; McCutcheon (2015)"),
+ (True, "<strong>Change the ties (<a href=\"#fig-ties\">{{ref:ties}}</a>) with two people.</strong> A gloved helper holds the flange the whole time. Fasten the new ties before the old ones come off.", "The tube can easily come out at this moment.", "NTSP (2013); Nova Scotia Health (2026); Doyle &amp; McCutcheon (2015)"),
  (True, "Check the fit. One or two fingers should slide under the ties. Use the number in your agency policy.", "Too loose, and the tube can come out. Too tight, and the skin and neck veins are squeezed.", "NTSP (2013) and NHS Greater Glasgow and Clyde (2022): one finger; Nova Scotia Health (2026): two; Doyle &amp; McCutcheon (2015): one little finger"),
- (True, "If there is a cuff that should be up, measure it with a manometer, at least once a shift. Keep it as low as still makes a seal: ideally under 25 cmH₂O, and <strong>never over 30</strong>.", "High pressure cuts off blood flow to the lining of the trachea.", "FICM &amp; Intensive Care Society (2020); Seegobin &amp; van Hasselt (1984)"),
+ (True, "If there is a cuff that should be up (<a href=\"#fig-trachcuff\">{{ref:trachcuff}}</a>), measure it with a manometer, at least once a shift. Keep it as low as still makes a seal: ideally under 25 cmH₂O, and <strong>never over 30</strong>.", "High pressure cuts off blood flow to the lining of the trachea.", "FICM &amp; Intensive Care Society (2020); Seegobin &amp; van Hasselt (1984)"),
  (False, "Reconnect the humidity and oxygen. Check breathing and SpO₂. Do the after-care routine, with the call system in the client's hand. Document.", "Dry air makes plugs. The nose no longer warms and wets the air.", "FICM &amp; Intensive Care Society (2020)"),
 ]) + '''
-<p class="small">Source note: For step 12, we found no Ontario or Canadian source for the cuff pressure in December 2026. The numbers come from a British guideline and a primary study.</p>
+<p class="small">Source note: For step 13, we found no Ontario or Canadian source for the cuff pressure in December 2026. The numbers come from a British guideline and a primary study.</p>
 {{fig:trach_care}}
 {{fig:ties}}
 {{fig:trachworn}}
@@ -85,20 +86,21 @@ TRACHSUCTION = skill_open('''<p>A client with a tracheostomy cannot close the vo
 <h2 id="{ID}-steps">Steps</h2>
 ''' + steps("Table 16.15 Open suction of a tracheostomy in an adult (★ critical step)", [
  (False, "Assess the need, the breath sounds, the pulse and the SpO₂. Ask the client to cough.", "Suction without a reason does harm without a benefit.", "Blakeman et al. (2022)"),
- (False, "Do the before-care routine (Section 1.1). Agree on a signal for “stop”. Sit the client partly upright. Put on a mask, eye protection and a gown.", "Suction feels like choking. Mucus sprays from the tube.", "PIDAC (2025a)"),
+ (False, "Do the before-care routine (Section 1.1).", "Sets up safe care.", "Section 1.1"),
+ (False, "Agree on a signal for “stop”. Sit the client partly upright. Put on a mask, eye protection and a gown.", "Suction feels like choking. Mucus sprays from the tube.", "PIDAC (2025a)"),
  (True, "Choose the catheter: <strong>half the inside diameter of the tube, or less</strong>. Inside diameter in mm × 1.5 = the largest French size.", "Air must get past the catheter, or the suction empties the lungs.", "Blakeman et al. (2022)"),
  (True, "Set the suction <strong>as low as still clears the mucus</strong>: 80 to 120 mmHg for most adults.", "High suction tears the lining and lowers the oxygen level.", "Doyle &amp; McCutcheon (2015); Blakeman et al. (2022)"),
  (False, "If the inner cannula has holes (fenestrated), change it for a plain one first.", "The catheter can go through the hole and injure the trachea.", "FICM &amp; Intensive Care Society (2020)"),
  (False, "Give extra oxygen before the first pass, as ordered.", "Suction lowers the oxygen level.", "Blakeman et al. (2022)"),
  (True, "Open the supplies. Put on sterile gloves. Keep the catheter sterile, and test it in the sterile water.", "The catheter goes past the body's own filters, straight to the lungs.", "Blakeman et al. (2022); Doyle &amp; McCutcheon (2015)"),
  (True, "Port open, no suction. Pass the catheter only to <strong>the end of the tube</strong> (the measured length). Do not push on until it hits something.", "This is shallow suction. Deep suction injures the airway, and is for when shallow suction fails.", "Blakeman et al. (2022)"),
- (True, "Cover the port. Turn the catheter as you take it out. <strong>10 seconds is a safe aim, and 15 is the most.</strong>", "Short passes protect the oxygen level.", "NHS Greater Glasgow and Clyde (2022): 10; Blakeman et al. (2022): 15"),
+ (True, "Cover the port (<a href=\"#fig-suction_port\">{{ref:suction_port}}</a>). Turn the catheter as you take it out. <strong>10 seconds is a safe aim, and 15 is the most.</strong>", "Short passes protect the oxygen level.", "NHS Greater Glasgow and Clyde (2022): 10; Blakeman et al. (2022): 15"),
  (True, "Give the oxygen back at once. Watch the SpO₂, the pulse and the face. Wait until they recover before another pass.", "A slow or irregular pulse means stop.", "AARC (2004); Blakeman et al. (2022); Doyle &amp; McCutcheon (2015)"),
  (False, "Rinse the catheter. Repeat only if you still hear mucus, up to three passes.", "Each pass adds harm.", "College of Respiratory Therapists of Ontario [CRTO] (2010), to rinse and repeat; National Tracheostomy Safety Project (2013), for three passes"),
  (False, "Suction the mouth last, with a Yankauer. Never put a catheter that has been in the mouth into the tube.", "Mouth germs cause pneumonia.", "Standard nursing practice"),
  (False, "Return the oxygen to the ordered level. Listen to the chest. Put the humidity back. Do the after-care routine, throw away the catheter, and document.", "You need to know if it worked.", "College of Respiratory Therapists of Ontario [CRTO] (2010); National Tracheostomy Safety Project (2013); AARC (2004)"),
 ]) + '''
-<p class="small">Source note: For the limit of three passes (step 11) and for turning the oxygen back down (step 13), we found no Ontario or Canadian source in December 2026. A British guideline is cited instead.</p>
+<p class="small">Source note: For the limit of three passes (step 12) and for turning the oxygen back down (step 14), we found no Ontario or Canadian source in December 2026. A British guideline is cited instead.</p>
 {{tab:depth}}
 <h3>Where the sources disagree</h3>
 <ul>
@@ -109,7 +111,7 @@ TRACHSUCTION = skill_open('''<p>A client with a tracheostomy cannot close the vo
 </ul>
 {{fig:suction_port}}
 {{fig:closedsuct}}
-<p><strong>Closed suction</strong> is used mostly with a ventilator. The same rules apply: need, size, depth, time and oxygen. Pull the catheter all the way back into its sleeve when you finish. A catheter left in the tube blocks the air.</p>
+<p><strong>Closed suction</strong> (<a href="#fig-closedsuct">{{ref:closedsuct}}</a>) is used mostly with a ventilator. The same rules apply: need, size, depth, time and oxygen. Pull the catheter all the way back into its sleeve when you finish. A catheter left in the tube blocks the air.</p>
 ''' + box("life", "tracheostomy suction at every age", '''<ul>
 <li><strong>Infants and children:</strong> keep the pressure under 120 mmHg (Blakeman et al., 2022). Pre-measure the depth for every child, and post it at the bedside. The heart slows easily.</li>
 <li><strong>Older adults and people with heart disease:</strong> low oxygen can set off an irregular heartbeat. Give more rest between passes.</li>

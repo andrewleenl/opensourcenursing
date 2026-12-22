@@ -10,7 +10,8 @@ MEALS = skill_open(
 {{tab:feeding_position}}
 <h2 id="{ID}-steps">Steps</h2>
 ''' + steps("Table 8.4 Assisting a client with a meal (★ critical step)", [
- (True, "Do the routine in Section 1.1. Check the diet order, allergies and any dysphagia plan. Match the tray to the client with two identifiers.", "The wrong tray can cause an allergic reaction or choking.", "Heart and Stroke Foundation of Canada (2021); O. Reg. 246/22, s. 79 (long-term care)"),
+ (False, "Do the routine in Section 1.1.", "Sets up safe care.", "Section 1.1"),
+ (True, "Check the diet order, allergies and any dysphagia plan. Match the tray to the client with two identifiers.", "The wrong tray can cause an allergic reaction or choking.", "Heart and Stroke Foundation of Canada (2021); O. Reg. 246/22, s. 79 (long-term care)"),
  (True, "Check that the client is awake, alert and able to swallow their own saliva. If they are drowsy or drooling, or if their voice sounds wet, do not give food or fluid. Report it.", "A person needs to be alert to swallow safely.", "Heart and Stroke Foundation of Canada (2021)"),
  (False, "Offer the toilet. Help the client to clean their hands and mouth, and to put in dentures, glasses and hearing aids. Clear away anything unpleasant.", "A clean mouth, sight and comfort all help a person to eat.", "Heart and Stroke Foundation of Canada (2021); Standard nursing practice"),
  (True, "Help the client to sit upright, in a chair if possible. In bed, raise the head as close to 90° as is safe, and use pillows for support. Keep the head in the middle and tipped slightly forward.", "Sitting up helps food to go down the right way. A head that is tipped back opens the path to the airway.", "Heart and Stroke Foundation of Canada (2021)"),
@@ -75,7 +76,8 @@ DYS = skill_open(
 {{fig:minced_mash}}
 <h2 id="{ID}-steps">Steps</h2>
 ''' + steps("Table 8.6 Giving food and fluids with dysphagia precautions (★ critical step)", [
- (True, "Do the routine in Section 1.1. Read the current plan. Check that the food texture and the drink thickness on the tray match it. If they do not, do not serve it.", "The wrong texture can block the airway or be aspirated.", "Heart and Stroke Foundation of Canada (2021)"),
+ (False, "Do the routine in Section 1.1.", "Sets up safe care.", "Section 1.1"),
+ (True, "Read the current plan. Check that the food texture and the drink thickness on the tray match it. If they do not, do not serve it.", "The wrong texture can block the airway or be aspirated.", "Heart and Stroke Foundation of Canada (2021)"),
  (True, "Check alertness, voice and breathing. Do not start if the client is drowsy, short of breath or has a wet voice.", "Swallowing is less safe when a client is tired or unwell. It can change from one meal to the next.", "Heart and Stroke Foundation of Canada (2021)"),
  (False, "Give mouth care before the meal.", "It removes germs that could go into the lungs, and it moistens the mouth.", "Heart and Stroke Foundation of Canada (2021)"),
  (False, "Position the client upright, as close to 90° as is safe, with the head in the middle and slightly forward. Use other positions, such as a chin tuck or a head turn, only if they are in the plan.", "Head positions help some clients and harm others.", "Heart and Stroke Foundation of Canada (2021); Standard nursing practice"),
@@ -129,7 +131,8 @@ IO = skill_open(
 <p>Sweat and the water lost in breathing cannot be measured. These are called <strong>insensible losses</strong>. Do not make up a number, but do report heavy sweating, fever or fast breathing.</p>
 <h2 id="{ID}-steps">Steps</h2>
 ''' + steps("Table 8.9 Measuring intake and output (★ critical step)", [
- (False, "Do the routine in Section 1.1. Explain why you are measuring, and ask the client and family to help. Put a sign up if your agency uses one.", "Drinks and toilet visits that nobody mentions are the most common gaps.", "Northern Care Alliance NHS Foundation Trust (2024)"),
+ (False, "Do the routine in Section 1.1.", "Sets up safe care.", "Section 1.1"),
+ (False, "Explain why you are measuring, and ask the client and family to help. Put a sign up if your agency uses one.", "Drinks and toilet visits that nobody mentions are the most common gaps.", "Northern Care Alliance NHS Foundation Trust (2024)"),
  (False, "Measure in millilitres (mL). Look up what each cup and bowl holds. Record what the client <strong>drank</strong>, not what was served.", "A 250 mL cup that is half full when it comes back means 125 mL of intake.", "Northern Care Alliance NHS Foundation Trust (2024)"),
  (False, "Do not work out intake from what is missing from the water jug.", "The water may have been spilled, or a visitor may have had some.", "Northern Care Alliance NHS Foundation Trust (2024)"),
  (False, "Record ice chips as half of their volume.", "Ice takes up more space than the water it becomes, with air between the chips.", "Bowen (2024)"),

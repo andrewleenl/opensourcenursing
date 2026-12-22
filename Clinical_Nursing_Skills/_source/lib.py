@@ -1,11 +1,21 @@
 """Helpers for writing a Clinical Nursing Skills chapter."""
 
+import re
+import evidence
+
+def tagged(caption, ev):
+    """The evidence cell, with the kind of evidence under the sources (evidence_types.json). A step that points to another section of the book has no tag."""
+    kinds, new = evidence.types(re.search(r"\d+", caption).group(0), ev)
+    if new: raise ValueError(f"{caption[:40]}: give {new} a type in evidence_types.json")
+    return ev + ('<span class="vh">. Type: </span><span class="evt">' + ", ".join(k if i == 0 else k[0].lower() + k[1:] for i, k in enumerate(kinds)) + "</span>" if kinds else "")
+
 def steps(caption, rows):
     """rows: (critical, action, reason, evidence). Critical steps carry a star and hidden text.
     The roles keep the table readable by screen readers when phones show each step as a stacked card (styles in build.py)."""
     h = ['<div class="tbl"><table class="steps" role="table">', f'<caption>{caption}</caption>',
          '<thead role="rowgroup"><tr role="row"><th scope="col" role="columnheader">Step</th><th scope="col" role="columnheader">Action</th><th scope="col" role="columnheader">Reason</th><th scope="col" role="columnheader">Evidence</th></tr></thead><tbody role="rowgroup">']
     for i, (crit, act, why, ev) in enumerate(rows, 1):
+        ev = tagged(caption, ev)
         if crit:
             num = f'<span class="star" aria-hidden="true">★</span> {i}<span class="vh"> (critical step)</span>'
             h.append(f'<tr class="crit" role="row"><th scope="row" role="rowheader">{num}</th><td role="cell">{act}</td><td role="cell">{why}</td><td role="cell">{ev}</td></tr>')

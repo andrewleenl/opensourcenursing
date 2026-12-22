@@ -22,7 +22,8 @@ ALT = skill_open(
  ], "Sources: Canadian Coalition for Seniors' Mental Health (CCSMH, 2024); Nova Scotia Health (2026a); standard nursing practice.") + '''
 <h2 id="{ID}-steps">Steps</h2>
 ''' + steps("Table 18.10 Finding an alternative to a restraint (★ critical step)", [
- (False, "Make the moment safe. Stay with the client, keep calm, and call for another person if you need one. Complete the before-care routine (Section 1.1).", "Your presence is the first alternative.", STD),
+ (False, "Make the moment safe. Stay with the client, keep calm, and call for another person if you need one.", "Your presence is the first alternative.", STD),
+ (False, "Complete the before-care routine (Section 1.1).", "Sets up safe care.", "Section 1.1"),
  (True, "<strong>Look for a medical cause now:</strong> delirium, low oxygen, low or high glucose, infection, pain, a full bladder, constipation, a new drug, or withdrawal from alcohol or drugs.", "Restraining a client who is short of oxygen hides the emergency, and makes it worse.", "Ontario Health (2021); CCSMH (2024); Nova Scotia Health (2026a), for glucose, a full bladder and withdrawal"),
  (False, "Describe the behaviour in plain facts: what, when, where, who was there, what came before, and what helped.", "\"Pulls at IV when left alone after 1900\" can be solved. \"Agitated\" cannot.", "CCSMH (2024); " + STD.lower()),
  (False, "Ask the client. Ask the family what calms them, what upsets them, and what a usual day is like.", "Families often know the answer already.", "CNO (n.d.)"),
@@ -30,15 +31,15 @@ ALT = skill_open(
  (False, "Meet the basic needs: toilet, pain, food, drink, warmth, movement, company.", "These are the usual reasons.", "Nova Scotia Health (2026a)"),
  (False, "Ask the prescriber if each tube, line, drain and catheter can come out today. Protect those that must stay.", "The tube that is gone cannot be pulled.", "Nova Scotia Health (2026a)"),
  (True, "Keep full side rails down, unless an assessment shows that this client is safer with them up.", "People climb over them, and fall from higher up. They can also be trapped (see below).", "Health Canada (2008); Nova Scotia Health (2026a)"),
- (False, "Choose one or two measures that fit the reason: a low bed for a client who may roll out, a seat near the desk, a family member, a sitter, a walk every hour, an activity.", "A measure that does not fit the reason becomes one more thing to fight.", STD),
+ (False, "Choose one or two measures that fit the reason: a low bed for a client who may roll out (<a href=\"#fig-lowbed\">{{ref:lowbed}}</a>), a seat near the desk, a family member, a sitter, a walk every hour, an activity.", "A measure that does not fit the reason becomes one more thing to fight.", STD),
  (False, "If you use an alarm, test it, and decide who will answer it. Tell the client and family what it is for.", "An alarm does not stop a fall. It only calls a person. If nobody comes, it does nothing.", "Pu et al. (2026); Shorr et al. (2012)"),
  (False, "Write what you tried and what happened. Change the plan if it is not working. Tell the next shift. Complete the after-care routine.", "The law asks for proof that alternatives were considered, and tomorrow's team needs to know what worked.", FLTC + ", s. 35; " + STD.lower()),
 ]) + '''
 {{fig:lowbed}}
 <h2 id="{ID}-rails">Side rails: help, restraint or trap?</h2>
-<p>A short rail near the head can help a client to turn and sit up. That is an aid. Full rails that keep in a client who wants to get out are a restraint. The reason decides, not the rail. A rail that is up while a client is drowsy after surgery, or on a stretcher, is there to stop them from rolling out by accident. Check your agency's policy, because some count every full set of rails as a restraint.</p>
+<p>A short rail near the head can help a client to turn and sit up (<a href="#fig-rails">{{ref:rails}}</a>). That is an aid. Full rails that keep in a client who wants to get out are a restraint. The reason decides, not the rail. A rail that is up while a client is drowsy after surgery, or on a stretcher, is there to stop them from rolling out by accident. Check your agency's policy, because some count every full set of rails as a restraint.</p>
 {{fig:rails}}
-<p>Rails also trap people. Health Canada (2008) lists seven places where a head, neck or chest can be caught. For the first three zones, the gap should be <strong>less than 120 mm</strong> (4¾ inches), about the width of a small head. Clients who are small, frail, confused or restless are at the highest risk.</p>
+<p>Rails also trap people. Health Canada (2008) lists seven places where a head, neck or chest can be caught (<a href="#fig-zones">{{ref:zones}}</a>). For the first three zones, the gap should be <strong>less than 120 mm</strong> (4¾ inches), about the width of a small head. Clients who are small, frail, confused or restless are at the highest risk.</p>
 {{fig:zones}}
 ''' + box("safety", "Before you raise a rail, ask", '''<ul>
 <li>What is it for: to help the client to move, or to keep them in?</li>

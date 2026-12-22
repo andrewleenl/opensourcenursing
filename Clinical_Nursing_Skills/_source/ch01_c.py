@@ -79,14 +79,14 @@ DOCUMENT = skill_open(
 ''' + steps("Table 1.14 Documenting in the electronic health record (★ critical step)", [
  (False, "Log in with your own credentials. Turn the screen away from others.", "The record shows who looked and who wrote. Your login identifies you.", "CNO ({y:documentation})"),
  (True, "Open the right client's record and check two identifiers against the banner on the screen.", "Charting on the wrong client harms two people: one has a false record, and the other has a gap. It happens often. In one study of four hospitals, about 5,200 electronic orders went to the wrong client in a year. Making people confirm the client lowered the risk.", "Adelman et al. (2013)"),
- (True, "Document at the time of the care or as soon as possible after it, and <strong>never before</strong> it.", "Memory fades. And if the plan changes, a record made in advance is false.", "CNO ({y:documentation})"),
- (False, "Enter the date and time of the care, in the 24-hour clock if your agency uses it (as most do). Keep entries in order.", "The sequence of events often explains a change in the client.", "CNO ({y:documentation})"),
+ (True, "Document at the time of the care or as soon as possible after it (<a href=\"#fig-bedside_charting\">{{ref:bedside_charting}}</a>), and <strong>never before</strong> it.", "Memory fades. And if the plan changes, a record made in advance is false.", "CNO ({y:documentation})"),
+ (False, "Enter the date and time of the care, in the 24-hour clock (<a href=\"#fig-clock24\">{{ref:clock24}}</a>) if your agency uses it (as most do). Keep entries in order.", "The sequence of events often explains a change in the client.", "CNO ({y:documentation})"),
  (False, "Record what you found, what you did, how the client responded, and what you told to whom (name, title, how, and the outcome).", "Shows your thinking and gives the next person a full picture.", "CNO ({y:documentation})"),
  (True, "Use only approved abbreviations. Never use those on the Do Not Use list (Table 1.15).", "Misread abbreviations have been involved in harmful medication errors.", "Institute for Safe Medication Practices Canada [ISMP Canada] (2006)"),
  (False, "If you copy forward, use a template or have a note drafted by artificial intelligence (AI), read every line and correct it before you sign. Use AI tools only as your agency's policy allows and with the client's informed consent.", "Copied text can spread old errors and can land in the wrong chart. You are accountable for what you sign.", "CNO ({y:documentation}); Tsou et al. (2017)"),
  (False, "To correct an error, use the system's correction function, so that the original can still be retrieved. On paper, draw one line through it and add the date, time and your initials. Never erase or delete.", "Hiding an original entry looks like, and may be, falsifying the record.", "CNO ({y:documentation})"),
  (False, "For a late entry, label it \"late entry\", and give both the time you are writing and the time that the care happened.", "An honest late entry is far better than a gap.", "CNO ({y:documentation})"),
- (False, "Sign with your name and title, and <strong>log out or lock the screen</strong> every time you step away.", "Protects the client's privacy, and stops others from charting under your name.", "CNO ({y:documentation}); PHIPA"),
+ (False, "Sign with your name and title, and <strong>log out or lock the screen</strong> every time you step away (<a href=\"#fig-nurses_station\">{{ref:nurses_station}}</a>).", "Protects the client's privacy, and stops others from charting under your name.", "CNO ({y:documentation}); PHIPA"),
 ]) + '''
 {{fig:bedside_charting}}
 {{fig:clock24}}
@@ -129,7 +129,7 @@ SBAR = skill_open(
 <p>Some agencies use <strong>ISBAR</strong> or <strong>ISBARR</strong>, which add Identify (yourself and the client) at the start, and Repeat or Read-back at the end.</p>
 <h2 id="{ID}-steps">Steps: calling about a concern</h2>
 ''' + steps("Table 1.17 Reporting a change with SBAR (★ critical step)", [
- (True, "If the client is in immediate danger (for example, unresponsive, not breathing normally or choking), call the emergency team now. Do not stop to prepare an SBAR.", "Minutes matter (Chapter 19). A person who does not respond and is not breathing normally is treated as a cardiac arrest.", "Resuscitation Council UK (2025)"),
+ (True, "If the client is in immediate danger (for example, unresponsive, not breathing normally or choking), call the emergency team now. Do not stop to prepare an SBAR.", "Minutes matter (Chapter 19). A person who does not respond and is not breathing normally is treated as a cardiac arrest.", "Heart and Stroke Foundation of Canada (n.d.)"),
  (False, "Assess the client yourself and take a full set of vital signs just before you call.", "The first question will be, \"What are the vital signs?\" Old numbers hide a change.", "Standard nursing practice"),
  (False, "Open the record, and jot down the four parts.", "A few seconds of preparation makes a short, clear call.", "Müller et al. (2018)"),
  (False, "Say who and where you are, then the client's full name and a second identifier.", "It is as easy to discuss the wrong client as it is to treat the wrong client.", "WHO (2007)"),
@@ -144,10 +144,10 @@ SBAR = skill_open(
 <p><strong>Clear:</strong></p>
 ''' + sbar("Dr. Mehta, this is Tessa Osei, RPN on 4 West. I'm calling about Harpreet Gill, born April 2, 1945. Her blood pressure is 88/52, and she has become drowsy in the last hour.", "She is 2 days after repair of a hip fracture. She had hydromorphone 1 mg by mouth at 1300. Her blood pressure this morning was 132/76.", "Heart rate 118, respirations 24, temperature 38.4 °C, SpO₂ 91% on room air. She opens her eyes to voice, and she was fully alert this morning. I'm concerned about sepsis or bleeding.", "I need you to come and see her now. The RN is with her. What would you like us to start while you are on your way?") + '''
 <h2 id="{ID}-handover">Handing over care</h2>
-<p>Care is handed over at shift change, at breaks, when a client goes for a test and when a client moves to another unit. Each time, information can be lost. Accreditation Canada (2021) asks organizations to decide what must be shared at each handover, and to use standard tools for it, such as SBAR, checklists and read-back. In a study at nine hospitals, a structured handover program for resident physicians, with a memory aid, training and coaching, was followed by 23% fewer medical errors and 30% fewer preventable adverse events (Starmer et al., 2014). A good handover:</p>
+<p>Care is handed over at shift change, at breaks, when a client goes for a test and when a client moves to another unit. Each time, information can be lost. Accreditation Canada (2020) asks organizations to decide what must be shared at each handover, and to use standard tools for it, such as SBAR, checklists and read-back. In a study at nine hospitals, a structured handover program for resident physicians, with a memory aid, training and coaching, was followed by 23% fewer medical errors and 30% fewer preventable adverse events (Starmer et al., 2014). A good handover:</p>
 <ul>
 <li>happens <strong>at the bedside</strong> when possible, and includes the client. Ask the client's permission first, and share private details where others cannot hear;</li>
-<li>follows the same order every time, with the record open;</li>
+<li>follows the same order every time, with the record open (<a href="#fig-handover_desk">{{ref:handover_desk}}</a>);</li>
 <li>covers who the client is, why they are here, what has changed, what is due next, <strong>what you are worried about</strong>, and what to do if it happens;</li>
 <li>includes a safety check together: identification band, IV site and pump rate, drains, oxygen, alarms, bed and call bell;</li>
 <li>gives the incoming nurse time to ask questions and repeat back the main points;</li>

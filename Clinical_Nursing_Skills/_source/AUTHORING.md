@@ -45,6 +45,8 @@ step only when none of these covers it. Where a starred step rests on a source f
 - **Critical steps need a strong source.** Every ★ step cites a guideline, standard, law, product monograph or primary study. A general
   textbook (Doyle & McCutcheon, Open RN, Lapum), a patient handout, or "Agency policy" may stand beside one of these, never alone.
   `check_chapter.py` reports any that does. Look first at the RNAO best practice guidelines (rnao.ca/bpg, current edition), then other Ontario and Canadian guidance.
+- **Type of evidence:** `steps()` prints it under the sources, from `evidence_types.json` (one type for each source and year, by chapter). A new source needs a type there, or the build stops.
+  Choose it from what the document is, not from how well it fits the step. `python evidence.py` counts them; `python evidence.py lists` rewrites `reviews/EVIDENCE_LISTS.md`.
 - Legal and scope facts: `common.INITIATE` is the standard wording for initiation. RNs and RPNs have the **same** initiation list (O. Reg. 275/94, ss. 15 and 15.1).
 - **College documents:** never type their years. Write `CNO, {y:scope}` or `CNO ({y:scope})`, and `ref("scope")` in REFS. `common.CNO` holds the year of each
   (`rn`, `rpn`, `scope`, `conduct`, `council`, `consent`, `directives`, `documentation`, `medication`, `deathcert`), and the builder adds letters. In an f-string write `{{y:scope}}`.
@@ -56,9 +58,14 @@ step only when none of these covers it. Where a starred step rests on a source f
 - Plain language: short sentences, common words, active voice. Canadian spelling. SI units. "Client", not "patient" (except in quotations, titles and image names).
 - Written fresh: never copy sentences from a source.
 - Explain an abbreviation the first time on each skill page: "nasogastric (NG) tube".
-- Steps: one action each, 8 to 14 per table. **★ marks a critical step: skip it or do it wrongly, and this step on its own could injure the client or you, and no later
+- Steps: one action each. **★ marks a critical step: skip it or do it wrongly, and this step on its own could injure the client or you, and no later
   step would catch the mistake.** Good practice, comfort, efficiency and documentation are not starred. Expect about a third of the steps; be ready to defend each one
-  to a student who failed on it. The routine from Section 1.1 is summed up in the first step, and the closing routine in the last.
+  to a student who failed on it. Decided by Andrew, December 22, 2026: **a starred step is one action that a teacher can watch and score**, never four or more sentences,
+  even when the table grows past 14 steps. Supporting detail goes in the Reason column or in the next step, without a star.
+- The routine from Section 1.1 is a step of its own, without a star and with nothing beside it ("Complete your before-care routine (Section 1.1).", "Sets up safe care.", "Section 1.1").
+  It is step 1, unless something urgent or a check before the visit comes first. The closing routine is the last step. `step_rules.py` holds these rules and `check_chapter.py` runs them.
+- When you add or split a step, correct every mention of a step number in that table: source notes, questions, other sections.
+- Every figure is mentioned where the reader needs it: `(<a href="#fig-slug">{{ref:slug}}</a>)`. `check_chapter.py` reports a figure that is not.
 - Fictional people only, with varied backgrounds. Use "they" when a person's pronouns are not given. Students sign as "PN student" or "BScN student", never "RPN student" or "SN" ("RPN" is a protected title).
 - Vary the dates in documentation examples. Write "subcut" in orders and charting and "subcutaneous" in text, never "SC"; write "mmHg".
 - No em dashes in prose (the signature rule in `doc()` is the exception). No brand names unless students need them.

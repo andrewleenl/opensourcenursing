@@ -218,7 +218,7 @@ AHSU = "https://www.albertahealthservices.ca/assets/info/seniors/if-sen-med-assi
 IS = 'Institute for Safe Medication Practices Canada. '
 REFS = [
  'AA Pharma. (2023). <em>AA-Ipravent (ipratropium bromide inhalation solution)</em> [Product monograph]. ' + link("https://pdf.hres.ca/dpd_pm/00072339.PDF"),
- 'Accreditation Canada. (2020). <em>Required organizational practices: 2021 handbook</em>. ' + link("https://vitalitenb.ca/images/files/documents/medecins/2021_rop_handbook.pdf"),
+ 'Accreditation Canada. (2020). <em>Required organizational practices: 2021 handbook</em>. Vitalité Health Network. ' + link("https://vitalitenb.ca/images/files/documents/medecins/2021_rop_handbook.pdf"),
  'Alberta Health Services. (2018). <em>Requirements for medication orders</em>. ' + link("https://www.albertahealthservices.ca/assets/info/hp/gen/if-hp-gen-medication-orders-requirements.pdf"),
  'Alberta Health Services. (2021). <em>Opioid patch handling</em>. Calgary Zone Long Term Care Formulary. ' + link("https://www.albertahealthservices.ca/Assets/info/hp/ltc/if-hp-ltc-e-06a-opioid-patch-handling.pdf"),
  'Alberta Health Services. (2022). <em>Medication assistance activity sheet: Eye medication</em>. ' + link(AHSU + "eye.pdf"),

@@ -26,6 +26,16 @@ def part(job):
             links.append((n + 1, t, l["page"] + 1))
     return pages, links
 
+def soft(path):
+    """Pictures in the print copy that print at under 200 pixels an inch: (figure numbers on the page, page, pixels an inch, width and height in pixels)."""
+    out = []
+    with pymupdf.open(path) as d:
+        for p in d:
+            for m in p.get_image_info():
+                wide = (m["bbox"][2] - m["bbox"][0]) / 72
+                if wide > 1 and m["width"] > 200 and m["width"] / wide < 200: out.append((", ".join(re.findall(r"Figure (\d+\.\d+) ", p.get_text())), p.number + 1, round(m["width"] / wide), m["width"], m["height"]))
+    return out
+
 def read(path, jobs=8):
     with pymupdf.open(path) as d: total, toc = len(d), d.get_toc()
     step = -(-total // (jobs * 2)); pages, links = {}, []
@@ -34,8 +44,12 @@ def read(path, jobs=8):
     return pages, links, {t: p for _, t, p in toc}
 
 def check(pages, links, toc):
-    bad, n = [], {"links": 0, "answers": 0, "sections": 0, "index entries": 0}
+    bad, n = [], {"opening pages": 0, "links": 0, "answers": 0, "sections": 0, "index entries": 0}
     flat = {k: re.sub(r"\s+", " ", v) for k, v in pages.items()}
+    for t, p in toc.items():
+        if re.match(r"Chapter \d+ ", t):
+            n["opening pages"] += 1
+            if "References" not in flat[p]: bad.append(f"page {p}: the list of contents of {t} runs on to the next page")
     for at, text, to in links:
         if flat[at].strip().startswith("Part ") or re.fullmatch(r"\d+\.\d+", text): continue      # chapter and section numbers, not pages
         m = re.search(r"(?<![\d.])(\d{1,4}),?$", text)
@@ -64,4 +78,5 @@ if __name__ == "__main__":
     sys.stdout.reconfigure(encoding="utf-8"); a = sys.argv[1:]
     bad, n = check(*read(PRINT if a == ["print"] else a[0] if a else WEB))
     for x in bad: print("PROBLEM:", x)
+    if a == ["print"]: [print(f"Under 200 pixels an inch: figure {f}, page {p}: {k} ({w} x {h} pixels)") for f, p, k, w, h in soft(PRINT)]
     print(", ".join(f"{v} {k}" for k, v in n.items()) + f"; {len(bad)} problems"); sys.exit(1 if bad else 0)

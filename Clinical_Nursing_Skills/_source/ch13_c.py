@@ -21,10 +21,14 @@ PEN = skill_open(
 {{fig:pen_labelled}}
 <h2 id="{ID}-steps">Steps</h2>
 ''' + steps("Table 13.8 Giving insulin with a pen (★ critical step)", [
- (True, "Complete your before-care routine (Section 1.1). Check the order, the glucose, and when the meal will come. <strong>Check that the pen has this client's name and holds the insulin ordered.</strong> Check the expiry date, the date first used, and the look.", "Fast and long-acting insulins are both clear, and mix-ups have been reported. Most open insulin is thrown out after 28 days. Some products last up to 56.", FIT + "; " + LAN),
- (False, "For cloudy insulin, roll the pen 10 times and tip it 10 times, until it is evenly milky (<a href='#fig-mix_pen'>{{ref:mix_pen}}</a>). Do not shake it.", "Settled insulin gives the wrong dose.", FIT),
+ (False, "Complete your before-care routine (Section 1.1).", "Sets up safe care.", "Section 1.1"),
+ (True, "Check the order, the glucose, and when the meal will come.", "Insulin without a meal can make the glucose fall too low.", FIT + "; " + LAN),
+ (True, "<strong>Check that the pen has this client's name and holds the insulin ordered.</strong>", "Fast and long-acting insulins are both clear, and mix-ups have been reported.", FIT + "; " + LAN),
+ (True, "Check the expiry date, the date first used, and the look.", "Most open insulin is thrown out after 28 days. Some products last up to 56.", FIT + "; " + LAN),
+ (False, "For cloudy insulin (<a href=\"#fig-mixed_unmixed\">{{ref:mixed_unmixed}}</a>), roll the pen 10 times and tip it 10 times, until it is evenly milky (<a href='#fig-mix_pen'>{{ref:mix_pen}}</a>). Do not shake it.", "Settled insulin gives the wrong dose.", FIT),
  (False, "Wipe the rubber seal with alcohol. Let it dry. Attach a <strong>new</strong> pen needle, and take off its caps.", "A used needle is blunt and not sterile.", FIT),
- (True, "<strong>Prime the pen.</strong> Dial 2 units, or the amount in the pen's instructions. Hold it needle up, tap it, and press the button. Repeat until insulin flows from the tip.", "Priming clears the air, and proves that the pen works. If you skip it, the client may get air and no insulin.", FIT),
+ (True, "<strong>Prime the pen.</strong> Dial 2 units, or the amount in the pen's instructions. Hold it needle up, tap it, and press the button.", "Priming clears the air, and proves that the pen works.", FIT),
+ (True, "Repeat until insulin flows from the tip.", "If you skip it, the client may get air and no insulin.", FIT),
  (True, "<strong>Dial the ordered dose, and read it in the dose window.</strong> Get an independent double check if agency policy asks for one.", "No one can check the dose after the button is pressed.", "ISMP Canada (2005); " + FIT),
  (False, "Choose a site in the area that is due. Look at it and feel it. Stay away from lumps, scars and bruises, and 2 to 3 cm from the navel. Do not inject through clothes.", "Lumps from repeated injections (<strong>lipohypertrophy</strong>) take up insulin in an uneven way.", FIT),
  (False, "Push the needle straight in, at 90°. With a 4 mm needle, most people need no skin lift. Lift the skin for a child aged 2 to 6, and for a very lean adult.", "A short needle reaches the fat layer in almost everyone. In a muscle, insulin acts in an uneven way, and can cause severe low blood glucose.", FIT),
@@ -67,13 +71,14 @@ TST = skill_open(
  ["Order or directive", "Tuberculin (Tubersol, 5 tuberculin units in 0.1 mL)", "1 mL tuberculin syringe, with a 26 or 27 gauge needle, 0.6 to 1.3 cm long", "Alcohol swab", "Gauze", "For reading: a caliper or ruler marked in millimetres, and a ballpoint pen", "Sharps container", "Epinephrine and the anaphylaxis kit nearby"]) + '''
 <h2 id="{ID}-steps">Steps: placing the test</h2>
 ''' + steps("Table 13.9 Placing a tuberculin skin test (★ critical step)", [
- (True, "Complete your before-care routine (Section 1.1). <strong>Ask about reasons not to give a TST:</strong> a past severe reaction with blisters, TB disease or full TB treatment in the past, large burns or eczema at the site, a major viral infection now, or a live vaccine in the past 4 weeks.", "The test can injure the skin of a person who blistered before. The other reasons can give a false result. Pregnancy, a cold, a past BCG vaccine and non-live vaccines are <em>not</em> reasons to wait.", TB),
+ (False, "Complete your before-care routine (Section 1.1).", "Sets up safe care.", "Section 1.1"),
+ (True, "<strong>Ask about reasons not to give a TST:</strong> a past severe reaction with blisters, TB disease or full TB treatment in the past, large burns or eczema at the site, a major viral infection now, or a live vaccine in the past 4 weeks.", "The test can injure the skin of a person who blistered before. The other reasons can give a false result. Pregnancy, a cold, a past BCG vaccine and non-live vaccines are <em>not</em> reasons to wait.", TB),
  (False, "Make sure that the client can come back in 48 to 72 hours.", "A test that no one reads is wasted. If the client may not return, ask about a blood test for TB instead.", TB),
  (False, "Check the tuberculin: the strength, the expiry date, and the date opened. It is good for <strong>one month</strong> after opening, kept cold and dark.", "Old tuberculin is weaker.", TB),
  (False, "Draw up a little more than 0.1 mL, just before you use it. Push out the air and one drop. Check that <strong>exactly 0.1 mL</strong> is left.", "The test is standard only at this dose.", TB),
  (False, "Choose the inner forearm, about 10 cm below the elbow. Use the arm that the client uses less. Avoid veins, scrapes, swelling and scars (<a href='#fig-tst_drawing'>{{ref:tst_drawing}}</a>).", "A clear site is easy to read.", TB),
  (False, "Clean the skin with alcohol, and let it dry. Do not use a numbing cream.", "Numbing cream can cause swelling that looks like a reaction.", TB),
- (False, "Stretch the skin. With the <strong>bevel up</strong>, slide the needle in at 5° to 15°, until the bevel is just covered. Inject slowly. Do not aspirate.", "A steeper angle puts the fluid too deep.", TB + "; " + CIG),
+ (False, "Stretch the skin. With the <strong>bevel up</strong>, slide the needle in at 5° to 15° (see <a href=\"#fig-id_injection\">{{ref:id_injection}}</a>), until the bevel is just covered. Inject slowly. Do not aspirate.", "A steeper angle puts the fluid too deep.", TB + "; " + CIG),
  (True, "<strong>Look for a pale wheal, 6 to 10 mm wide</strong> (<a href='#fig-tst_placing'>{{ref:tst_placing}}</a>). If there is none, do the test again right away, on the other arm or at least 5 cm away.", "No wheal means that the dose leaked or went too deep. A person with TB infection could be told that they are clear.", TB),
  (False, "Set off the safety device, and discard the syringe. Dab a drop of blood with gauze. Do not cover or rub the site.", "Rubbing and bandages can irritate the skin.", TB + "; " + NEEDLE),
  (False, "Ask the client to stay for at least 15 minutes. Tell them not to scratch, and that a shower is fine. Book the reading. Complete your after-care routine (Section 1.1), and chart the lot number.", "Anaphylaxis is very rare, less than 1 in a million, but it can happen.", TB)]) + '''
@@ -86,7 +91,9 @@ TST = skill_open(
  (False, "Rest the forearm on a firm surface, with the elbow slightly bent. Use good light.", "A relaxed arm makes the edge easier to feel.", TB),
  (False, "Feel for a firm, raised area with your fingertips. Move a ballpoint pen toward it at 45° from each side. Stop where the pen stops. This leaves a mark at each edge.", "The pen catches on the edge of the firm area.", TB),
  (True, "<strong>Measure only the firm area, straight across the forearm,</strong> in millimetres (<a href='#fig-tst_reading'>{{ref:tst_reading}}</a>). Do not measure along the arm. Do not measure the redness.", "Redness is not a reaction to TB. Measuring it can lead to months of treatment that the client does not need.", TB),
- (True, "<strong>Chart the number of millimetres.</strong> If nothing is firm, write \"0 mm\". Do not write only \"positive\" or \"negative\". Do not round to 5 or 10. Between two marks, use the smaller number. Note any blisters.", "The same number can be positive for one person and negative for another. The prescriber needs the number.", TB),
+ (True, "<strong>Chart the number of millimetres.</strong> If nothing is firm, write \"0 mm\". Do not write only \"positive\" or \"negative\".", "The same number can be positive for one person and negative for another. The prescriber needs the number.", TB),
+ (True, "Do not round to 5 or 10. Between two marks, use the smaller number.", "The exact number decides how the result is read.", TB),
+ (False, "Note any blisters.", "A client who blisters should not have the test again.", TB),
  (False, "Give the client a written copy of the result. Send the result to the prescriber or public health, as agency policy says.", "A clear record can save the client from a repeat test.", TB)]) + '''
 {{fig:tst_followup}}
 {{fig:tst_reading}}
@@ -120,9 +127,9 @@ TST = skill_open(
 SC = skill_open(
  '<p>A <strong>subcutaneous injection</strong> puts medication into the fat under the skin. It is absorbed slowly and steadily. Nurses use it for insulin (Sections 13.4 and 13.5), for blood thinners such as heparin and the low molecular weight heparins (LMWHs) enoxaparin and dalteparin, for some vaccines, and for many other drugs. Volumes are small, usually 1 mL or less (Doyle &amp; McCutcheon, 2015).</p>',
  "subcutaneous injections", '''<p>RNs and RPNs both give subcutaneous injections with an order. Blood thinners and insulin are high-alert medications, so check your agency's rule on double checks. Consult the RN or the prescriber if the client is bleeding, or if a lab result is outside the range in the order.</p>''',
- ["Order and MAR, with recent lab results for a blood thinner", "Medication: a prefilled syringe, or a vial and syringe", "Needle: as supplied on a prefilled syringe, 4 to 6 mm for insulin, or 25 gauge and 1.6 cm (5/8 inch) for vaccines", "Alcohol swab and gauze", "Sharps container"]) + '''
+ ["Order and MAR, with recent lab results for a blood thinner", "Medication: a prefilled syringe (<a href=\"#fig-lmwh\">{{ref:lmwh}}</a>), or a vial and syringe", "Needle: as supplied on a prefilled syringe, 4 to 6 mm for insulin, or 25 gauge and 1.6 cm (5/8 inch) for vaccines", "Alcohol swab and gauze", "Sharps container"]) + '''
 <h2 id="{ID}-sites">Sites and angles</h2>
-<p>You can use the abdomen, the front and outer thighs, the back of the upper arms, and the upper buttocks (<a href="#fig-sc_sites">{{ref:sc_sites}}</a>). Each drug has its own best sites:</p>
+<p>You can use the abdomen, the front and outer thighs, the back of the upper arms (<a href="#fig-sc_posterior">{{ref:sc_posterior}}</a>), and the upper buttocks (<a href="#fig-sc_sites">{{ref:sc_sites}}</a>). Each drug has its own best sites:</p>
 <ul>
 <li><strong>Insulin:</strong> the abdomen absorbs it fastest and is easy to reach. Move around within one area. Stay 2 to 3 cm from the navel (Berard et al., 2020).</li>
 <li><strong>LMWH:</strong> use the lower abdomen, toward the sides, at least 5 cm from the navel. Change sides each time (Sanofi-aventis Canada, 2021b).</li>
@@ -136,12 +143,15 @@ SC = skill_open(
 {{fig:pinch}}
 <h2 id="{ID}-steps">Steps</h2>
 ''' + steps("Table 13.11 Giving a subcutaneous injection (★ critical step)", [
- (True, "Complete your before-care routine (Section 1.1). For a blood thinner, <strong>look for bleeding first</strong>: gums, urine, stool, bruises, wounds and drains. Check the platelet count and the kidney function. Ask if the client has ever reacted to heparin.", "A dose given to a client who is bleeding can be fatal. Weak kidneys let the drug build up.", LOV),
+ (False, "Complete your before-care routine (Section 1.1).", "Sets up safe care.", "Section 1.1"),
+ (True, "For a blood thinner, <strong>look for bleeding first</strong>: gums, urine, stool, bruises, wounds and drains.", "A dose given to a client who is bleeding can be fatal.", LOV),
+ (True, "Check the platelet count and the kidney function.", "Weak kidneys let the drug build up.", LOV),
+ (True, "Ask if the client has ever reacted to heparin.", "A past reaction to heparin can come back.", LOV),
  (False, "Choose a site, and look at it. Avoid bruises, lumps, scars, rashes and broken skin. Use the next site in the rotation.", "Damaged skin absorbs unevenly, and it hurts.", FIT),
  (False, "Help the client to sit or lie down, with the site bare and relaxed.", "Relaxed skin is easier to lift.", LOV),
  (False, "Clean the site with alcohol, and let it dry. Do not rub hard.", "Wet alcohol stings.", CIG + "; " + LOV),
  (False, "<strong>Prefilled enoxaparin, 30 or 40 mg: leave the air bubble in.</strong> With a larger, marked syringe, push out the bubble and the extra drug only when you need to adjust the dose.", "If you push out the bubble, you lose drug too.", LOV),
- (True, "For an LMWH, <strong>lift a fold of skin and fat, and hold it until the injection is done</strong>. Put the whole needle in, at 90°. For other drugs, choose the angle and the lift by the needle and the client.", "The needle must end in fat. Enoxaparin must never go into a muscle.", LOV),
+ (True, "For an LMWH, <strong>lift a fold of skin and fat, and hold it until the injection is done</strong>. Put the whole needle in, at 90°. For other drugs, choose the angle and the lift by the needle and the client (<a href=\"#fig-sc_bcit\">{{ref:sc_bcit}}</a>).", "The needle must end in fat. Enoxaparin must never go into a muscle.", LOV),
  (False, "Push the plunger slowly, all the way down. Do not aspirate. Keep the syringe still.", "A needle that moves tears small vessels, and leaves a bruise.", LOV + "; " + DM),
  (False, "Take the needle out at the same angle. Let go of the fold. Press lightly with gauze for several seconds. <strong>Do not rub.</strong>", "Rubbing can make a bruise larger.", LOV + "; " + DM),
  (True, "Point the needle away from everyone. <strong>Set off the safety device, and put the syringe in the sharps container at once.</strong> Never recap.", "A used needle can infect you or a colleague.", NEEDLE + "; " + PIDAC),
@@ -208,7 +218,9 @@ IM = skill_open(
 {{fig:z_track}}
 <h2 id="{ID}-steps">Steps</h2>
 ''' + steps("Table 13.13 Giving an intramuscular injection (★ critical step)", [
- (True, "Complete your before-care routine (Section 1.1). <strong>Ask about allergies, blood thinners and bleeding problems.</strong> Feel the muscle and the fat. Choose the site and the needle (Table 13.12).", "You cannot take a drug back out of a muscle. A muscle can bleed, and the skin may not show it.", CIG + "; PHAC (2026a)"),
+ (False, "Complete your before-care routine (Section 1.1).", "Sets up safe care.", "Section 1.1"),
+ (True, "<strong>Ask about allergies, blood thinners and bleeding problems.</strong>", "You cannot take a drug back out of a muscle. A muscle can bleed, and the skin may not show it.", CIG + "; PHAC (2026a)"),
+ (True, "Feel the muscle and the fat. Choose the site and the needle (Table 13.12).", "The drug has to reach the muscle.", CIG + "; PHAC (2026a)"),
  (False, "Position the client so that the muscle is loose. Bend the knee for the hip site. Let the arm hang for the deltoid.", "A tight muscle hurts more.", "Public Health Ontario (PHO, 2021), for the deltoid; Manitoba Health, Seniors and Long-Term Care (2026), for the bent knee"),
  (True, "Bare the whole area. <strong>Find the site by its landmarks every time.</strong>", "A guess can put the needle into a nerve, the shoulder joint or bone.", "Small (2004); " + CIG),
  (False, "Clean the site with alcohol, and let it dry. Press firmly on it with your thumb for a few seconds, if the client agrees.", "Firm pressure just before the needle lowers pain.", CIG + "; Ayinde et al. (2021)"),
@@ -221,7 +233,7 @@ IM = skill_open(
  (True, "<strong>Set off the safety device, and put the needle in the sharps container at once.</strong> Never recap.", "A used needle can infect you or a colleague.", NEEDLE + "; " + PIDAC),
  (False, "Keep the client in view. After a vaccine, this is for at least 15 minutes. After other drugs, follow the order or agency policy.", "Most severe reactions start soon after the injection. Some people faint.", CIG),
  (False, "Ask about numbness, tingling and pain. Look at the site. Complete your after-care routine (Section 1.1), and chart the site.", "Early signs of nerve injury or bleeding are easy to miss.", MED + "; " + DM)]) + '''
-<p class="small">Source note: no Ontario or Canadian guideline was found in December 2026 for the rate of 10 seconds for each mL (step 9), or for letting go of the skin after a Z-track injection (step 10). The rate rests on one study, in which 5 and 10 seconds for each mL hurt about the same (Tuğrul &amp; Khorshıd, 2014), and on an open textbook. The Z-track detail rests on the textbook.</p>
+<p class="small">Source note: no Ontario or Canadian guideline was found in December 2026 for the rate of 10 seconds for each mL (step 11), or for letting go of the skin after a Z-track injection (step 12). The rate rests on one study, in which 5 and 10 seconds for each mL hurt about the same (Tuğrul &amp; Khorshıd, 2014), and on an open textbook. The Z-track detail rests on the textbook.</p>
 ''' + box("rn", "the client who bleeds easily", '''<p>A blood thinner does not rule out every IM injection. The answer depends on the drug, the dose, the platelet count, and whether another route will do. The RN and the prescriber decide this together, before the needle is opened.</p>
 <ul>
 <li><strong>Ask for another route first.</strong> Some drugs, such as vitamin B12, also come as a tablet. Many vaccines have no other route.</li>

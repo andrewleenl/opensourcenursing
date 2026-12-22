@@ -9,7 +9,7 @@ TEMP = skill_open(
  '<p>Body temperature shows the balance between the heat the body makes and the heat it loses. Nurses measure it to find fever, an early sign of infection, and hypothermia, which can also be a sign of severe infection. What we want to know is the <strong>core temperature</strong>, deep in the body. Every bedside route is an estimate of it, and some estimate it better than others.</p>',
  "Four routes are open to you; the rectal route is a controlled act", '''<p>Oral, axillary (armpit), tympanic (ear) and temporal (forehead) temperatures are not controlled acts. RNs and RPNs take them without an order.</p>
 <p>A <strong>rectal temperature</strong> means putting an instrument beyond the anal verge, which is a controlled act (O. Reg. 275/94). ''' + INITIATE + ''' If you have no order, use another route.</p>''',
- ["Electronic thermometer with the probe for the route: by convention, blue for oral and axillary, red for rectal", "Or a tympanic or temporal artery thermometer", "Single-use probe covers made for the device", "For a rectal temperature: gloves, water-based lubricant, tissues and a pad", "Disinfectant wipes"]) + '''
+ ["Electronic thermometer with the probe for the route: by convention, blue for oral and axillary, red for rectal (<a href=\"#fig-temp_probes\">{{ref:temp_probes}}</a>)", "Or a tympanic or temporal artery thermometer", "Single-use probe covers made for the device", "For a rectal temperature: gloves, water-based lubricant, tissues and a pad", "Disinfectant wipes"]) + '''
 {{fig:temp_probes}}
 <h2 id="{ID}-route">Choosing the route</h2>
 <p>Pick the most accurate route that is safe for this client (Table 5.3). Then keep to it, because a change of route can look like a change in the client.</p>
@@ -32,8 +32,8 @@ TEMP = skill_open(
  (True, "Ask about hot or cold food or drink, gum and smoking. Use another route, or wait at least 30 minutes after a hot or cold drink, and about 5 minutes after gum or smoking.", "Each of these warms or cools the mouth. A cold drink can hide a fever.", "Quatrara et al. (2007); Lapum et al. (2021)"),
  (False, "Take out the oral (blue) probe and push it into a new probe cover without touching the cover.", "A clean cover prevents spread of infection.", "Lapum et al. (2021)"),
  (False, "Place the tip far back under the tongue, to one side of the midline, in the heat pocket beside the base of the tongue.", "Arteries close to the surface warm this pocket. The front of the mouth is cooler.", "Erickson (1980); Lapum et al. (2021)"),
- (False, "Ask the client to close the lips, not the teeth, around the probe. Hold the probe if the client cannot.", "Open lips let cool air in.", "Lapum et al. (2021)"),
- (False, "Leave the probe in place until the device signals, then read the number.", "The device needs steady contact to calculate the temperature.", "Lapum et al. (2021)"),
+ (False, "Ask the client to close the lips, not the teeth, around the probe (<a href=\"#fig-temp_oral\">{{ref:temp_oral}}</a>). Hold the probe if the client cannot.", "Open lips let cool air in.", "Lapum et al. (2021)"),
+ (False, "Leave the probe in place until the device signals, then read the number (see <a href=\"#fig-temp_digital\">{{ref:temp_digital}}</a> for a digital stick thermometer).", "The device needs steady contact to calculate the temperature.", "Lapum et al. (2021)"),
  (False, "Eject the cover into the waste without touching it. Disinfect the device.", "The cover carries saliva. Shared equipment spreads infection.", CLEAN),
  (True, "Compare the reading with the client's baseline and how they look. Repeat by another route if it does not fit.", "Peripheral readings miss about one fever in three.", "Niven et al. (2015)"),
  (False, END + ". Record the temperature <em>and the route</em>.", "A number without a route cannot be compared with the next one.", "Ernstmeyer &amp; Christman (2023); CNO ({y:documentation})"),
@@ -43,8 +43,8 @@ TEMP = skill_open(
 <h2 id="{ID}-other">Tympanic, axillary and temporal technique</h2>
 <p>The opening and closing steps are the same as for the oral route. Only the technique changes.</p>
 <ul>
-<li><strong>Tympanic.</strong> Look at the ear first. Use a new probe cover. For an adult or older child, pull the top of the ear gently up and back to straighten the canal. For a child under 3, pull the lobe down. Place the tip just inside the canal, aimed at the eardrum, and never push (<a href="#fig-temp_ear">{{ref:temp_ear}}</a>). Press the button and hold still until it signals (Lapum et al., 2021).</li>
-<li><strong>Axillary.</strong> Dry the armpit if it is damp. Place the covered tip high in the armpit, against bare skin, and bring the arm down across it until the device signals (Lapum et al., 2021). Clothing caught in the fold gives a false reading.</li>
+<li><strong>Tympanic.</strong> Look at the ear first. Use a new probe cover. For an adult or older child, pull the top of the ear gently up and back (<a href="#fig-temp_tympanic">{{ref:temp_tympanic}}</a>) to straighten the canal. For a child under 3, pull the lobe down. Place the tip just inside the canal, aimed at the eardrum, and never push (<a href="#fig-temp_ear">{{ref:temp_ear}}</a>). Press the button and hold still until it signals (Lapum et al., 2021).</li>
+<li><strong>Axillary.</strong> Dry the armpit if it is damp. Place the covered tip high in the armpit, against bare skin (<a href="#fig-temp_axillary">{{ref:temp_axillary}}</a>), and bring the arm down across it until the device signals (Lapum et al., 2021). Clothing caught in the fold gives a false reading.</li>
 <li><strong>Temporal.</strong> Uncover and dry the forehead. Put the sensor flat in the centre of the forehead, press and hold the button, and slide it slowly to the hairline without lifting it. Some devices also need a touch behind the ear: follow the instructions for yours (Ernstmeyer &amp; Christman, 2023).</li>
 </ul>
 {{fig:temp_ear}}
@@ -52,7 +52,8 @@ TEMP = skill_open(
 {{fig:temp_axillary}}
 <h2 id="{ID}-rectal">Steps: rectal temperature (controlled act)</h2>
 ''' + steps("Table 5.6 Measuring a rectal temperature in an adult (★ critical step)", [
- (True, START + ". Confirm the order, or your authority to initiate.", "It is a controlled act, and the client must agree to an intimate procedure.", "CNO ({y:scope}); O. Reg. 275/94"),
+ (False, "Complete the before-care routine (Section 1.1).", "Sets up safe care.", "Section 1.1"),
+ (True, "Confirm the order, or your authority to initiate.", "It is a controlled act, and the client must agree to an intimate procedure.", "CNO ({y:scope}); O. Reg. 275/94"),
  (True, "Check for a reason not to go ahead: rectal surgery, bleeding, severe diarrhea, or very low platelets or white cells. If there is one, stop and ask.", "The probe could cause bleeding or damage. Infection guidelines advise against this route when white cells are very low.", "Olchowski et al. (2023); standard nursing practice"),
  (False, "Help the client onto their side with the upper knee bent. Uncover only the area you need. Put on gloves.", "The position shows the anus clearly and protects dignity.", "Lapum et al. (2021)"),
  (True, "Use the red rectal probe with a new cover. Coat the tip with water-based lubricant.", "Keeping probes separate stops bowel microorganisms from reaching another client. Rectal probe handles have spread resistant bacteria between clients. Lubricant prevents injury.", "Livornese et al. (1992); Lapum et al. (2021)"),
@@ -79,9 +80,10 @@ RADIAL = skill_open(
 {{fig:pulse_sites}}
 <h2 id="{ID}-steps">Steps</h2>
 ''' + steps("Table 5.7 Measuring the radial pulse (★ critical step)", [
- (False, START + ". Ask about activity, pain, caffeine, smoking and heart medications.", "All of these change the rate.", "Section 1.1; Lapum et al. (2021)"),
+ (False, "Complete the before-care routine (Section 1.1).", "Sets up safe care.", "Section 1.1"),
+ (False, "Ask about activity, pain, caffeine, smoking and heart medications.", "All of these change the rate.", "Section 1.1; Lapum et al. (2021)"),
  (False, "Have the client sit or lie at rest, with the forearm supported and the wrist relaxed.", "Tension makes the pulse harder to feel.", "Standard nursing practice"),
- (False, "Put the pads of your first two or three fingers in the groove on the thumb side of the wrist, just below the base of the thumb. Do not use your own thumb.", "Fingertips are sensitive. The thumb has a pulse of its own, and you may count it by mistake.", "Lapum et al. (2021)"),
+ (False, "Put the pads of your first two or three fingers in the groove on the thumb side of the wrist, just below the base of the thumb (<a href=\"#fig-radial\">{{ref:radial}}</a>). Do not use your own thumb.", "Fingertips are sensitive. The thumb has a pulse of its own, and you may count it by mistake.", "Lapum et al. (2021)"),
  (False, "Press down until you feel the pulse clearly, then ease off a little.", "Too much pressure closes the artery. Too little misses weak beats.", "Lapum et al. (2021)"),
  (True, "Feel the rhythm before you count. Is the space between beats even?", "The rhythm decides how you count. An irregular pulse may be atrial fibrillation that nobody has found yet, and it raises the risk of stroke.", "BC Guidelines (2023); Lapum et al. (2021)"),
  (False, "Count for a full 60 seconds. If the pulse is regular and your agency allows it, you may count for 30 seconds and multiply by 2.", "Counting longer gives a truer rate, above all when the beats are uneven.", "Ernstmeyer &amp; Christman (2023); Lapum et al. (2021); Sneed &amp; Hollerbach (1992)"),
@@ -110,10 +112,11 @@ APICAL = skill_open(
 {{fig:apical_landmarks}}
 <h2 id="{ID}-steps">Steps</h2>
 ''' + steps("Table 5.8 Measuring the apical pulse (★ critical step)", [
- (False, START + ". Close the curtain, and explain that you need to listen on the skin of the left chest.", "This is a private area. An explanation prevents distress.", "Section 1.1"),
+ (False, "Complete the before-care routine (Section 1.1).", "Sets up safe care.", "Section 1.1"),
+ (False, "Close the curtain, and explain that you need to listen on the skin of the left chest.", "This is a private area. An explanation prevents distress.", "Section 1.1"),
  (False, "Disinfect the stethoscope. Have the client sit, or lie with the head raised. Uncover only the left side of the chest.", "Stethoscopes carry microorganisms. Sitting up brings the heart closer to the chest wall.", "PIDAC (2026)"),
- (False, "Find the site: feel the sternal angle, the ridge below the notch of the neck. Slide to the client's left into the second space, and count down to the fifth. Move out to the midclavicular line (<a href=\"#fig-apical_site\">{{ref:apical_site}}</a>).", "The fifth intercostal space at the left midclavicular line is where an adult's apical beat is heard best.", "Lapum et al. (2021)"),
- (False, "If breast tissue covers the site, ask the client to move it, or lift it with the side of your hand after asking.", "You need the chest wall, and the client's permission.", "Lapum et al. (2021)"),
+ (False, "Find the site: feel the sternal angle, the ridge below the notch of the neck. Slide to the client's left into the second space, and count down to the fifth (<a href=\"#fig-apical_landmarks\">{{ref:apical_landmarks}}</a>). Move out to the midclavicular line (<a href=\"#fig-apical_site\">{{ref:apical_site}}</a>).", "The fifth intercostal space at the left midclavicular line is where an adult's apical beat is heard best.", "Lapum et al. (2021)"),
+ (False, "If breast tissue covers the site, ask the client to move it (<a href=\"#fig-apical_listen\">{{ref:apical_listen}}</a>), or lift it with the side of your hand after asking.", "You need the chest wall, and the client's permission.", "Lapum et al. (2021)"),
  (False, "Warm the diaphragm in your hand, and place it firmly on bare skin.", "Clothing rubs and hides the sounds.", "Lapum et al. (2021)"),
  (False, "Listen for \"lub-dub\". Each pair is one beat. Decide whether the rhythm is regular before you start to count.", "Counting both sounds doubles the rate.", "Lapum et al. (2021)"),
  (True, "Count for a full 60 seconds.", "A shorter count can miss pauses and extra beats.", "Sneed &amp; Hollerbach (1992); Lapum et al. (2021)"),
@@ -143,7 +146,8 @@ DEFICIT = skill_open(
 {{tab:deficit}}
 <h2 id="{ID}-steps">Steps</h2>
 ''' + steps("Table 5.10 Measuring an apical–radial pulse deficit with two nurses (★ critical step)", [
- (False, START + ". Explain why there are two of you.", "Two nurses and a stethoscope can be alarming.", "Section 1.1"),
+ (False, "Complete the before-care routine (Section 1.1).", "Sets up safe care.", "Section 1.1"),
+ (False, "Explain why there are two of you.", "Two nurses and a stethoscope can be alarming.", "Section 1.1"),
  (False, "Have the client rest, sitting or lying. Agree on who listens and who feels.", "A clear plan avoids a second try.", "Standard nursing practice"),
  (False, "Nurse A finds the apical site (Section 5.3). Nurse B finds the radial pulse (Section 5.2).", "Both need a steady signal before counting starts.", "Standard nursing practice"),
  (False, "Use one watch, placed where both can see it. Nurse A says \"start\" and \"stop\".", "Two watches, or two start times, can create a deficit that is not there.", "Standard nursing practice"),
@@ -152,7 +156,7 @@ DEFICIT = skill_open(
  (False, "If the radial rate comes out higher than the apical rate, count again.", "That is not possible. One of you miscounted.", "Standard nursing practice"),
  (True, "If there is a new deficit, take the blood pressure and SpO₂. Ask about dizziness, chest pain, shortness of breath and palpitations.", "You are looking for signs that the heart is not pumping enough blood.", "BC Guidelines (2023)"),
  (False, END + ". Record both rates, the deficit and who counted.", "The trend shows whether treatment is working.", "CNO ({y:documentation})"),
-]) + '''<p class="small">Source note: No Ontario or Canadian source was found in December 2026 for two nurses counting together for 60 seconds (step 5). A U.S. study of counting in atrial fibrillation (Sneed &amp; Hollerbach, 1992) is cited instead.</p>
+]) + '''<p class="small">Source note: No Ontario or Canadian source was found in December 2026 for two nurses counting together for 60 seconds (step 6). A U.S. study of counting in atrial fibrillation (Sneed &amp; Hollerbach, 1992) is cited instead.</p>
 ''' + box("judge", "Alone? Be honest about it", '''<p>If no second person is free, you can count the apical pulse for 60 seconds, then the radial pulse for the next 60. The two minutes are different, so the result is only a rough check. Write that the counts were one after the other. Two other clues also point to a deficit: the pulse rate on the oximeter is much lower than the rate on the heart monitor, or you feel fewer beats at the wrist than you hear while your hand and stethoscope are both in place.</p>''') + box("life", "Who may have a deficit", '''<ul>
 <li><strong>Older adults</strong> have AF more often, and may feel only tired or dizzy. Check for a deficit whenever the pulse is irregular.</li>
 <li><strong>Clients with extra (premature) beats</strong> can have a deficit that comes and goes.</li>
@@ -169,12 +173,13 @@ RESP = skill_open(
  ["A watch or clock that shows seconds", "Good light, and a clear view of the chest or abdomen"]) + '''
 <h2 id="{ID}-steps">Steps</h2>
 ''' + steps("Table 5.11 Counting respirations (★ critical step)", [
- (False, START + ". Include respirations when you explain that you are taking a set of vital signs.", "The client has agreed to the assessment. You do not need to announce the moment you start to count.", "Section 1.1"),
+ (False, "Complete the before-care routine (Section 1.1).", "Sets up safe care.", "Section 1.1"),
+ (False, "Include respirations when you explain that you are taking a set of vital signs.", "The client has agreed to the assessment. You do not need to announce the moment you start to count.", "Section 1.1"),
  (False, "Wait until the client is at rest and is not talking, eating or just back from walking.", "Activity and talking change the rate.", "Lapum et al. (2021)"),
  (False, "When you finish counting the pulse, keep your fingers on the wrist and begin to count breaths without saying so.", "People who know they are being watched breathe more slowly, by about 2 breaths a minute in one study.", "Hill et al. (2018)"),
  (False, "Watch the chest or upper abdomen rise and fall. If you cannot see it, rest the client's arm across their chest, with your hand still on the wrist.", "Thick clothing and blankets hide shallow breaths.", "Lapum et al. (2021)"),
  (True, "Count for a full 60 seconds. One rise and one fall is one breath.", "Counts of 15 or 30 seconds come out too low, and the error is multiplied. With 30 seconds, up to 40% of early warning scores could be wrong.", "Hill et al. (2018); Drummond et al. (2020)"),
- (False, "Note the rhythm, depth and effort: use of neck muscles, skin pulling in between the ribs, flared nostrils, noisy breathing, or leaning forward to breathe.", "A client who is working hard can be in danger even when the rate looks normal.", "Lapum et al. (2021)"),
+ (False, "Note the rhythm, depth and effort (see <a href=\"#fig-breaths\">{{ref:breaths}}</a> for patterns): use of neck muscles, skin pulling in between the ribs, flared nostrils, noisy breathing, or leaning forward to breathe.", "A client who is working hard can be in danger even when the rate looks normal.", "Lapum et al. (2021)"),
  (False, "Look at the lips, inside of the mouth, palms and nail beds for a blue or grey colour, in good light.", "In dark skin, the colour change is easiest to see in the mouth, palms and nail beds.", "Standard nursing practice"),
  (True, "If the rate is below 12 or above 20, or breathing looks difficult, check SpO₂ and the other vital signs now. Stay with the client.", "The rate alone does not tell you how much oxygen is in the blood.", "RCP (2017)"),
  (False, END + ". Record the number you counted, not an estimate.", "A chart full of \"16\" or \"18\" hides the change that matters.", "CNO ({y:documentation})"),

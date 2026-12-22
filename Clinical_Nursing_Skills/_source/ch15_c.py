@@ -29,7 +29,7 @@ DRY = skill_open('''<p>A simple dry dressing protects a closed wound, or a shall
 <li><strong>Most closed incisions do not need to be cleaned.</strong> Hard rubbing can open the edge and push germs in (Tecson et al., 2025). Clean only to remove dried blood or drainage.</li></ul>
 {{fig:clean}}
 ''' + table("Table 15.11 What a closed incision should look like", ["Days after surgery", "Expected", "Report"], [
-  ("1 to 4", "Edges touch. A thin pink or slightly darker line. Mild swelling. Drainage slows, and changes from red to pink to clear", "Soaked dressing, or drainage that starts again. Severe or growing pain. Gap in the line"),
+  ("1 to 4", "Edges touch. A thin pink or slightly darker line (<a href=\"#fig-incision\">{{ref:incision}}</a>). Mild swelling. Drainage slows, and changes from red to pink to clear", "Soaked dressing, or drainage that starts again. Severe or growing pain. Gap in the line"),
   ("5 to 9", "Surface closed. No drainage by about day 5. You can feel a firm <strong>healing ridge</strong> along the line", "Any new drainage. No ridge. Edges that pull apart. Heat, pus or smell"),
   ("10 and later", "Closed, flat and less tender. The colour slowly fades", "Any opening, or any drainage at all"),
  ], "Source: Tecson et al. (2025). An incision most often opens 5 to 8 days after surgery. On dark skin, the line may look purple or darker than the skin, and not pink.") + '''
@@ -38,16 +38,17 @@ DRY = skill_open('''<p>A simple dry dressing protects a closed wound, or a shall
 <h2 id="{ID}-steps">Steps</h2>
 ''' + steps("Table 15.12 Changing a simple dry dressing (★ critical step)", [
   (False, "Check the order: which dressing, how often, and <strong>whether you may remove the first one</strong>. Look up the operation date, any drain, and allergies to tape or latex.", "Some surgeons need to see the wound first.", "Agency policy; " + WC9),
-  (False, "Complete your before-care routine (Section 1.1), with two identifiers. Ask about pain. <strong>Give pain relief early enough to work.</strong>", "A client in pain tenses and moves.", WC4 + "; " + IW25),
+  (False, "Complete your before-care routine (Section 1.1), with two identifiers.", "Sets up safe care.", "Section 1.1"),
+ (False, "Ask about pain. <strong>Give pain relief early enough to work.</strong>", "A client in pain tenses and moves.", WC4 + "; " + IW25),
   (False, "Raise the bed, light the area, and uncover only what you need. Set up your supplies on a clean surface.", "You protect your back, and the client's dignity.", SNP),
-  (False, "Clean your hands, and put on clean gloves. Loosen the tape toward the wound, low and slow. Hold the skin down with your other hand.", "Pulling away from the wound can open it. Lifting tape straight up tears skin.", SNP),
+  (False, "Clean your hands, and put on clean gloves. Loosen the tape toward the wound, low and slow. Hold the skin down with your other hand (<a href=\"#fig-old_dressing\">{{ref:old_dressing}}</a>).", "Pulling away from the wound can open it. Lifting tape straight up tears skin.", SNP),
   (True, "Lift the dressing off. <strong>If it sticks, wet it with saline and wait.</strong> If there is a drain, look for the tube before you pull.", "Ripping takes off new skin. A drain that is pulled out can leave blood trapped under the wound.", WC4 + "; " + RCH),
   (False, "Look at the old dressing: how much, what colour, any smell. Throw it out.", "It shows what the wound has been doing.", BC + "; " + IW25),
   (True, "<strong>Take off the gloves, and clean your hands.</strong>", "These gloves have just touched the dirtiest part.", IW25 + "; " + PIP),
   (True, "<strong>Assess before you cover:</strong> edges, closures, drainage, colour, heat, swelling and pain. Compare with the last note.", "Signs of infection, or of a wound that is opening, are easy to miss. You may be the only person to see it today.", WC9),
-  (False, "Put on new gloves. If cleaning is needed, wet the gauze with sterile saline. Clean along the incision first, then beside it. Use <strong>a new gauze for each stroke</strong>. Clean a drain site in circles, from the drain outward.", "You move from the cleanest part to the dirtiest, and never back.", SNP),
+  (False, "Put on new gloves. If cleaning is needed, wet the gauze with sterile saline. Clean along the incision first, then beside it (<a href=\"#fig-clean\">{{ref:clean}}</a>). Use <strong>a new gauze for each stroke</strong>. Clean a drain site in circles, from the drain outward.", "You move from the cleanest part to the dirtiest, and never back.", SNP),
   (False, "Pat the skin around it dry.", "Tape does not hold on wet skin, and damp skin breaks down.", SNP),
-  (True, "Hold the new dressing by its edges. <strong>Do not touch the side that goes on the wound.</strong> Lay it down once, and do not slide it.", "The part that touches the wound stays sterile.", NICE + "; Rowley &amp; Clare (2019)"),
+  (True, "Hold the new dressing by its edges. <strong>Do not touch the side that goes on the wound.</strong> Lay it down once, and do not slide it (<a href=\"#fig-new_dressing\">{{ref:new_dressing}}</a>).", "The part that touches the wound stays sterile.", NICE + "; Rowley &amp; Clare (2019)"),
   (False, "Tape the edges without stretching the tape or the skin. Write the date, time and your initials on it.", "Stretched tape pulls, and raises blisters.", "Standard nursing practice"),
   (False, "Take off your gloves, clean your hands, and complete your after-care routine (Section 1.1). Chart it.", "The next nurse needs today's picture.", PIP),
  ]) + box("safety", "Blood coming through a new surgical dressing", '''<p>Do not just take it off. Put on gloves, and press if there is active bleeding. Add more dressing on top, mark the edge of the stain with the time, and check the vital signs. Call the surgeon if it keeps spreading or soaks through, or if the pulse climbs or the blood pressure drops (Chapter 17).</p>''') + box("life", "dressings at every age", '''<ul>
@@ -93,16 +94,17 @@ IRRIG = skill_open('''<p><strong>Irrigation</strong> washes a wound with a gentl
 <h2 id="{ID}-steps">Steps</h2>
 ''' + steps("Table 15.15 Irrigating and packing a wound (★ critical step)", [
   (False, "Check the order or your authority to initiate. Read the last note: size, tunnels, and <strong>how many pieces of packing went in</strong>.", "You must take out the same number.", BC + "; CNO ({y:scope})"),
-  (False, "Complete your before-care routine (Section 1.1), with two identifiers. <strong>Give pain relief, and wait until it works.</strong>", "This hurts more than most dressing changes.", WC4 + "; " + IW25),
+  (False, "Complete your before-care routine (Section 1.1), with two identifiers.", "Sets up safe care.", "Section 1.1"),
+ (False, "<strong>Give pain relief, and wait until it works.</strong>", "This hurts more than most dressing changes.", WC4 + "; " + IW25),
   (False, "Choose clean or sterile technique by risk (introduction). Set up your supplies. Draw up the solution, at room or body temperature.", "Cold fluid hurts, and cools the wound.", IW25 + "; " + WC4),
   (True, "Put on <strong>gloves, a gown, and protection for your eyes and face</strong>.", "Irrigation splashes.", IW25 + "; " + WR),
-  (True, "Take off the old dressing and the packing. Wet it if it sticks. <strong>Count the pieces against the last note.</strong>", "A piece left behind causes infection, and keeps the wound open.", BC + "; " + WC9),
+  (True, "Take off the old dressing and the packing (<a href=\"#fig-pack_change\">{{ref:pack_change}}</a>). Wet it if it sticks. <strong>Count the pieces against the last note.</strong>", "A piece left behind causes infection, and keeps the wound open.", BC + "; " + WC9),
   (False, "Change your gloves, and clean your hands between pairs. Position the client so that fluid runs out, with the basin and pad below.", "Gravity does the work.", IW25 + "; standard nursing practice"),
   (True, "<strong>Look for the base, and check for tunnels.</strong> If you cannot find the end, do not irrigate. Ask.", "All of the fluid that goes in must be able to come out.", BC + "; " + WR),
   (True, "Hold the tip <strong>about 10 to 15 cm above the wound</strong>, and press steadily. Never push the tip into the tissue, and never force the fluid. Work from clean to dirty.", "Force can drive germs deeper, and can open tissue layers.", BC + "; " + WR),
   (False, "Continue until the fluid runs clear. Help the client to turn, and press gently over any undermined edge, so that the fluid comes out. Look at how much came back.", "Trapped fluid feeds infection.", WC9),
   (False, "Pat the skin around it dry. Protect it with barrier film. Assess and measure (Section 15.3).", "A clean wound shows you the truth.", IW25),
-  (True, "Moisten or prepare the packing as ordered. With forceps or a swab, <strong>lay it in loosely, so that it touches every wall.</strong> Do not cover healthy skin with it.", "Too tight cuts off blood flow, hurts and slows healing. A gap holds fluid.", WC9 + "; " + BC),
+  (True, "Moisten or prepare the packing as ordered. With forceps or a swab, <strong>lay it in loosely, so that it touches every wall (<a href=\"#fig-packing_photo\">{{ref:packing_photo}}</a>).</strong> Do not cover healthy skin with it.", "Too tight cuts off blood flow, hurts and slows healing. A gap holds fluid.", WC9 + "; " + BC),
   (False, "<strong>Use one piece if you can. Leave a tail that you can see, and fasten it to the skin.</strong>", "The next nurse must be able to find it.", WC9 + "; " + BC),
   (False, "Apply the cover dressing. Write on it the date, your initials and <strong>the number of pieces inside</strong>.", "The count has to travel with the client.", "Standard nursing practice"),
   (True, "Take off your protective equipment, and clean your hands. Complete your after-care routine (Section 1.1). <strong>Chart the pieces out and the pieces in.</strong>", "A count that is not written down does not exist.", BC + "; " + WC9),
@@ -134,10 +136,10 @@ MOIST = skill_open('''<p>New skin cells need water to move. A <strong>moisture-r
 {{tab:moisture}}
 ''' + table("Table 15.17 Seven dressing families", ["Family", "Good for", "Do not use, or take care"], [
   ("Clear film", "Shallow wounds with no drainage. Holding another dressing in place", "Draining, deep or infected wounds. Can tear fragile skin"),
-  ("Hydrocolloid", "Shallow wounds with a little or moderate drainage", "Infected wounds, heavy drainage, narrow tunnels. Can tear fragile skin"),
-  ("Hydrogel", "Dry wounds. Adds water. Soothes", "Moderate or heavy drainage. Dry black tissue with poor blood flow"),
-  ("Foam", "Moderate to heavy drainage. Cushions. Kind to fragile skin with a silicone border", "Dry wounds. Does not take pressure off a heel or a foot"),
-  ("Alginate", "Moderate to heavy drainage. Fills space. Helps to stop small bleeding", "Dry wounds, narrow tunnels, heavy bleeding. Needs a cover. Count the pieces"),
+  ("Hydrocolloid", "Shallow wounds with a little or moderate drainage (<a href=\"#fig-hydrocolloid\">{{ref:hydrocolloid}}</a>)", "Infected wounds, heavy drainage, narrow tunnels. Can tear fragile skin"),
+  ("Hydrogel", "Dry wounds. Adds water (<a href=\"#fig-hydrogel\">{{ref:hydrogel}}</a>). Soothes", "Moderate or heavy drainage. Dry black tissue with poor blood flow"),
+  ("Foam", "Moderate to heavy drainage. Cushions (<a href=\"#fig-foam\">{{ref:foam}}</a>). Kind to fragile skin with a silicone border", "Dry wounds. Does not take pressure off a heel or a foot"),
+  ("Alginate", "Moderate to heavy drainage. Fills space. Helps to stop small bleeding (<a href=\"#fig-alginate\">{{ref:alginate}}</a>)", "Dry wounds, narrow tunnels, heavy bleeding. Needs a cover. Count the pieces"),
   ("Gelling fibre (hydrofibre)", "Moderate to heavy drainage. Fills space and holds together as a gel", "Dry wounds, narrow tunnels. Needs a cover"),
   ("Antimicrobial: silver, iodine, medical honey, PHMB", "Local infection, or high risk of it. Review at 2 weeks", "Never mix two. Take silver off for an MRI or radiation. Iodine: ask about thyroid or kidney disease, pregnancy, breastfeeding, lithium and thyroid scans"),
  ], "Sources: Canadian Association of Wound Care (2018); Institut national d'excellence en santé et en services sociaux [INESSS] (2024); Orsted et al. (2025). PHMB is polyhexamethylene biguanide, an antiseptic. <strong>Gauze</strong> is cheap and easy to find, but it dries out, sticks, and needs changing often.") + '''
@@ -154,12 +156,14 @@ MOIST = skill_open('''<p>New skin cells need water to move. A <strong>moisture-r
 <h2 id="{ID}-steps">Steps</h2>
 ''' + steps("Table 15.18 Applying a moisture-retentive dressing (★ critical step)", [
   (True, "Check the order and the last note. Ask about <strong>allergies</strong> to adhesive, silver, iodine or honey.", "Dressings are treatments, and can cause reactions.", INE),
-  (False, "Complete your before-care routine (Section 1.1), with two identifiers. Give pain relief early enough to work.", "Adhesive and cleaning both hurt.", WC4),
+  (False, "Complete your before-care routine (Section 1.1), with two identifiers.", "Sets up safe care.", "Section 1.1"),
+ (False, "Give pain relief early enough to work.", "Adhesive and cleaning both hurt.", WC4),
   (False, "Put on clean gloves. Loosen one corner. Stretch film and hydrocolloid <strong>sideways, along the skin</strong>. Do not lift straight up.", "Stretching breaks the seal, and protects the skin.", INE),
   (True, "If it sticks, wet it with saline. Take out all of the filler, and <strong>count the pieces</strong>.", "Alginate breaks up, and can leave bits behind. Anything left in the wound can cause infection.", INE + "; " + BC),
-  (False, "Change your gloves, with hand hygiene between. <strong>Clean the wound, and then judge it</strong> (Section 15.5).", "The gel under a hydrocolloid looks and smells like pus. Clean it off first.", INE + "; " + WC4),
+  (False, "Change your gloves, with hand hygiene between. <strong>Clean the wound, and then judge it</strong> (Section 15.5).", "The gel under a hydrocolloid looks and smells like pus (<a href=\"#fig-bubble\">{{ref:bubble}}</a>). Clean it off first.", INE + "; " + WC4),
   (False, "Assess and measure. <strong>Does this dressing still fit the wound?</strong> Look at the drainage, and at the skin around it.", "The wound changes. White, soggy skin means too wet. A stuck dressing means too dry.", WC4 + "; " + INE),
-  (True, "<strong>Check for dry, stable eschar and poor blood flow.</strong> If you find either, stop. Do not add moisture. Ask.", "Softening it opens the way for infection, in a limb that may not have the blood flow to heal.", BC + "; Norton et al. (2025)"),
+  (True, "<strong>Check for dry, stable eschar and poor blood flow.</strong> If you find either, stop.", "Softening it opens the way for infection, in a limb that may not have the blood flow to heal.", BC + "; Norton et al. (2025)"),
+ (True, "Do not add moisture. Ask.", "The plan may be to keep the wound dry.", BC + "; Norton et al. (2025)"),
   (False, "Dry the skin around the wound. Apply barrier film, and let it dry.", "Adhesive holds better, and drainage does less harm.", INE),
   (False, "Fill deep space loosely with the ordered filler. Keep alginate and fibre off healthy skin. Spread gel about 5 mm thick, on the wound only.", "Wet filler on healthy skin makes it soggy.", INE),
   (False, "Choose a dressing that goes <strong>at least 2.5 cm past the edge</strong> of the wound. Smooth it from the centre outward. Hold your warm hand on a hydrocolloid for a minute or so.", "A good seal keeps moisture in, and germs out.", INE + "; standard nursing practice"),

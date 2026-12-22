@@ -21,6 +21,7 @@ EXTRA_CSS = """
 .steps td{vertical-align:top}
 .steps td:last-child{font-size:.85rem;color:var(--muted)}
 .steps tr.crit th[scope=row],.steps tr.crit td:nth-child(2){font-weight:700}
+.steps .evt{display:block;margin-top:.2rem;font-size:.78rem;font-weight:700;line-height:1.25;color:var(--ink)}
 .steps .star{color:var(--terracotta-text,#B3261E)}
 @media(max-width:600px){.tbl table.steps,.tbl table.steps caption,.tbl table.steps tbody{display:block}
 .tbl table.steps thead{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
@@ -88,7 +89,7 @@ def main(ch, shell_path=SHELL, out_path=None):
     refs_used = set(re.findall(r"\{\{ref:(\w+)\}\}", "".join(p[3] for p in PAGES) + "".join(str(q) for q in Q)))
     assert refs_used <= set(nums), refs_used - set(nums)
 
-    star = '<p class="legend-star">In the steps tables, <span aria-hidden="true">★</span> marks a <strong>critical step</strong>: skip it or do it wrongly, and it could injure the client or you, with no later step to catch the mistake. Critical steps are the ones checked in lab and clinical evaluations.</p>'
+    star = '<p class="legend-star">In the steps tables, <span aria-hidden="true">★</span> marks a <strong>critical step</strong>: skip it or do it wrongly, and it could injure the client or you, with no later step to catch the mistake. Critical steps are the ones checked in lab and clinical evaluations. Under the sources, in bold, is the <a href="reference.html#evidence-types">type of evidence</a>.</p>'
     credits = "".join(f'<li>Figure {n_ch}.{nums[s]}. {m.FIGS[s]["credit"]}</li>' for s in sorted(nums, key=nums.get))
     RAW = list(m.REFS); m.REFS = [common.years(r, RAW) for r in RAW]
     refs_html = ('<div class="refs">' + "".join(f"<p>{r}</p>" for r in sorted(m.REFS, key=lambda r: re.sub(r"<[^>]+>|&amp;", "", r).lower())) + "</div>" +
@@ -171,7 +172,7 @@ def main(ch, shell_path=SHELL, out_path=None):
     # site tidy: opening page for this chapter
     def cfg(m):
         c = json.loads(m.group(1))
-        c["deck"] = ""; c["intro"] = [INTRO_LINE]; c["note"] = ""
+        c["deck"] = ""; c["intro"] = [INTRO_LINE]; c["note"] = "<strong>Clinical review:</strong> " + common.reviewed(ch)      # from REVIEWER_SIGNOFF.md
         return "var CFG = " + json.dumps(c, ensure_ascii=False) + ";"
     s = re.sub(r"var CFG = (\{.*?\});", cfg, s, count=1)
     s = s.replace("<li>Work through the sections in order: each one builds on the normal physiology in the Introduction.</li>",

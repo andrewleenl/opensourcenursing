@@ -13,8 +13,8 @@ ANA = skill_open('''<p><strong>Anaphylaxis</strong> is a sudden, severe allergic
 <h2 id="{ID}-recognize">Is it anaphylaxis?</h2>
 <p>Think of anaphylaxis when signs start suddenly, get worse over minutes, and involve <strong>two or more body systems</strong> (Public Health Agency of Canada [PHAC], 2026a). If the client has just met something that they are known to be allergic to, do not wait for a second system when the airway tightens or the blood pressure falls.</p>
 <ul>
-<li><strong>Skin:</strong> hives, itching, flushing, swollen lips or eyes. Present in 80 to 90% of cases. So <strong>1 in 10 to 1 in 5 people has no skin signs</strong>.</li>
-<li><strong>Breathing:</strong> hoarse voice, tight throat, swollen tongue, stridor, wheeze, repeated cough.</li>
+<li><strong>Skin:</strong> hives (<a href="#fig-hives_dark">{{ref:hives_dark}}</a>), itching, flushing, swollen lips or eyes (<a href="#fig-eyeswell">{{ref:eyeswell}}</a>). Present in 80 to 90% of cases. So <strong>1 in 10 to 1 in 5 people has no skin signs</strong>.</li>
+<li><strong>Breathing:</strong> hoarse voice, tight throat, swollen tongue (<a href="#fig-tongueswell">{{ref:tongueswell}}</a>), stridor, wheeze, repeated cough.</li>
 <li><strong>Circulation:</strong> fast pulse, low blood pressure, dizziness, collapse.</li>
 <li><strong>Gut:</strong> vomiting, cramps, diarrhea.</li>
 <li><strong>Mind:</strong> a sense that something terrible is about to happen. Believe it.</li>
@@ -25,7 +25,7 @@ ANA = skill_open('''<p><strong>Anaphylaxis</strong> is a sudden, severe allergic
 {{fig:tongueswell}}
 ''' + table("Table 19.16 Anaphylaxis or a faint?", ["Look at", "Anaphylaxis", "Faint (vasovagal)"], [
  ("Start after an injection", "Minutes, and up to 4 hours", "During it, or within minutes"),
- ("Skin", "Hives, itching, swelling, redness", "Pale, cold and clammy. No hives, no itch"),
+ ("Skin", "Hives, itching, swelling, redness (<a href=\"#fig-hives_light\">{{ref:hives_light}}</a>)", "Pale, cold and clammy. No hives, no itch"),
  ("Breathing", "Cough, wheeze, stridor, distress", "Normal, or shallow. Not laboured"),
  ("Pulse", "Fast", "Slow"),
  ("Lying down", "Does not fix it", "Better within a minute or two"),
@@ -36,11 +36,13 @@ ANA = skill_open('''<p><strong>Anaphylaxis</strong> is a sudden, severe allergic
  (False, "<strong>Lay the client flat and raise the legs.</strong> Hard to breathe: sit them up with the legs out straight. Vomiting or unresponsive: on the side. Pregnant: on the left side.", "The blood vessels have opened wide. Flat keeps blood in the heart.", "PHAC (2026a); Resuscitation Council UK [RCUK] (2025c)"),
  (True, "<strong>Never let them stand or sit up suddenly</strong>, not even to go to a stretcher, and not even if they feel better. Wait until the team says that they are stable.", "The heart can empty, and death can follow within seconds.", "PHAC (2026a); Abrams et al. (2024)"),
  (True, "<strong>Give epinephrine 1 mg/mL, 0.01 mg for each kilogram, up to 0.5 mg, IM into the middle of the outer thigh.</strong> Go through clothing if you must. An adult over 45 kg gets 0.5 mg (0.5 mL).", "The thigh muscle takes it up faster than the arm does. It is never too early in anaphylaxis.", "PHAC (2026a)"),
- (True, "<strong>With an ampule or vial, read the label aloud with a second person</strong>: \"1 milligram in 1 millilitre, 0.5 millilitres, IM.\"", "The box on the crash cart (0.1 mg/mL) is for IV use in cardiac arrest. In a Canadian review, epinephrine given into a vein by mistake was the most common cause of harm.", "ISMP Canada (2017)"),
- (False, "<strong>Or use the auto-injector:</strong> fist around it, blue cap off, orange tip against the outer thigh at a right angle. Push hard until it pops, and <strong>hold for 3 seconds</strong>. Keep your thumb off both ends.", "It works through clothes and in shaking hands. A thumb over the wrong end gets the dose.", "Viatris Specialty (2026)"),
+ (True, "<strong>With an ampule or vial (<a href=\"#fig-ampoule\">{{ref:ampoule}}</a>), read the label aloud with a second person</strong>: \"1 milligram in 1 millilitre, 0.5 millilitres, IM.\"", "The box on the crash cart (0.1 mg/mL) is for IV use in cardiac arrest. In a Canadian review, epinephrine given into a vein by mistake was the most common cause of harm.", "ISMP Canada (2017)"),
+ (False, "<strong>Or use the auto-injector:</strong> fist around it, blue cap off (<a href=\"#fig-trainer\">{{ref:trainer}}</a>), orange tip against the outer thigh at a right angle (<a href=\"#fig-pen\">{{ref:pen}}</a>). Push hard until it pops, and <strong>hold for 3 seconds</strong>. Keep your thumb off both ends.", "It works through clothes and in shaking hands. A thumb over the wrong end gets the dose.", "Viatris Specialty (2026)"),
  (False, "Say the time aloud and write it down.", "The next dose is counted from it.", "PHAC (2026a)"),
  (False, "Check the airway, breathing, pulse, blood pressure and SpO₂ now, and every few minutes. Give oxygen by mask if they are blue, short of breath, or need a second dose. If they stop breathing normally, start CPR.", "Signs can change from one minute to the next.", "PHAC (2026a); Section 19.2"),
- (True, "<strong>Not better after 5 minutes? Give a second dose.</strong> Use the other thigh if you can. Repeat every 5 minutes while signs last.", "Most people improve after 1 or 2 doses. Some sources say every 5 to 15 minutes: in a client who is getting worse, use 5.", "PHAC (2026a); RCUK (2025c); Abrams et al. (2024)"),
+ (True, "<strong>Not better after 5 minutes? Give a second dose.</strong>", "Most people improve after 1 or 2 doses.", "PHAC (2026a); RCUK (2025c); Abrams et al. (2024)"),
+ (False, "Use the other thigh if you can.", "It spares the first site.", "PHAC (2026a); RCUK (2025c); Abrams et al. (2024)"),
+ (True, "Repeat every 5 minutes while signs last.", "Some sources say every 5 to 15 minutes: in a client who is getting worse, use 5.", "PHAC (2026a); RCUK (2025c); Abrams et al. (2024)"),
  (False, "<strong>Do not give an antihistamine, a puffer or a steroid first.</strong> They may come later, and only beside epinephrine.", "An antihistamine eases itching. It does not open a throat or raise a blood pressure. Steroids do not prevent a second wave.", "Abrams et al. (2024)"),
  (False, "Still in shock after 1 or 2 doses: expect a rapid IV fluid bolus, and transfer to critical care.", "Fluid leaks out of the blood vessels within minutes.", "Abrams et al. (2024)"),
  (False, "<strong>Send every client to hospital, or call the physician to the bedside</strong>, even if they look well. Send the used device and the times with them.", "The epinephrine wears off, and the reaction can come back.", "PHAC (2026a)"),
@@ -109,11 +111,12 @@ OPI = skill_open('''<p>Opioids slow the breathing. Too much, or an opioid mixed 
  (False, "<strong>Open the airway.</strong> Look for normal breathing and feel for a carotid pulse together, for no more than 10 seconds.", "Sometimes the tongue is the whole problem.", "Section 19.2"),
  (True, "<strong>Definite pulse, but not breathing normally: breathe for them now.</strong> Give 1 breath every 6 seconds with a bag-valve-mask and oxygen. The chest must rise.", "Breaths work in seconds. Naloxone takes minutes.", "Heart and Stroke Foundation of Canada [HSFC] (2025a); Canadian Red Cross (2012)"),
  (True, "<strong>No pulse, or not sure: start CPR with breaths, 30:2, and use the AED.</strong> Give naloxone only if it does not interrupt CPR.", "Naloxone does not restart a heart. Compressions and breaths do the work.", "HSFC (2025a)"),
- (True, "<strong>Give naloxone while the breaths go on.</strong> Spray: 4 mg, the whole device into one nostril. Injection: 0.4 mg IM into the outer thigh or the upper arm. Note the time.", "It reverses the opioid only. It does no harm if you guessed wrong about the cause.", "Emergent Operations Ireland (2026); Government of Ontario (2026)"),
+ (True, "<strong>Give naloxone while the breaths go on.</strong> Spray: 4 mg, the whole device into one nostril (<a href=\"#fig-nasal\">{{ref:nasal}}</a>). Injection: 0.4 mg IM into the outer thigh or the upper arm.", "It reverses the opioid only. It does no harm if you guessed wrong about the cause.", "Emergent Operations Ireland (2026); Government of Ontario (2026)"),
+ (False, "Note the time.", "The next dose depends on the time.", "Emergent Operations Ireland (2026); Government of Ontario (2026)"),
  (False, "<strong>Not breathing well after 2 to 3 minutes: give another dose</strong>, with a new device in the other nostril. Keep breathing for them in between.", "Strong opioids such as fentanyl may need more than one dose.", "Emergent Operations Ireland (2026)"),
  (False, "<strong>Aim for good breathing, not for a wide-awake person.</strong> Breathing well but still asleep? Stop giving naloxone, and keep watching.", "Other sedatives keep people asleep. Extra naloxone only brings on withdrawal.", "CCSA (2026)"),
  (False, "In hospital: stop the PCA pump or infusion. Take off every opioid patch, and look at the back, the arms and under dressings.", "The source is still running in.", "Sections 7.5 and 12.5"),
- (False, "Breathing well alone: put them in the recovery position. Stay. Keep checking the breathing, colour and alertness.", "It keeps the airway open and lets vomit drain.", "Djärv et al. (2025)"),
+ (False, "Breathing well alone: put them in the recovery position (<a href=\"#fig-recovery\">{{ref:recovery}}</a>). Stay. Keep checking the breathing, colour and alertness.", "It keeps the airway open and lets vomit drain.", "Djärv et al. (2025)"),
  (True, "<strong>Do not leave, and do not let them leave alone.</strong> Tell them that the opioid can come back when naloxone wears off.", "Most opioids last longer than naloxone.", "Government of Ontario (2026); Emergent Operations Ireland (2026), the Health Canada monograph"),
  (False, "Be kind and plain: \"You stopped breathing. We gave you naloxone. You are safe.\" Expect nausea, shaking, sweating, pain and sometimes anger.", "Withdrawal and shame arrive together. Respect keeps people in care.", "Emergent Operations Ireland (2026)"),
  (False, "Offer a take-home kit, and document.", "The days after an overdose are dangerous. A kit only helps if it is in the room.", "HSFC (2025a); agency policy"),
@@ -141,7 +144,7 @@ OPI = skill_open('''<p>Opioids slow the breathing. Too much, or an opioid mixed 
 <li><strong>Pregnancy:</strong> breathe for her and give naloxone, at the lowest dose that brings good breathing back. Sudden withdrawal can start labour or harm the baby, but no oxygen harms both (Emergent Operations Ireland, 2026). Call the obstetric team.</li>
 <li><strong>Older adults:</strong> kidney disease, sleep apnea and a benzodiazepine or gabapentin together with an opioid raise the risk. Their breathing can slow at a usual dose.</li>
 </ul>''') + box("teach", "naloxone kits and the law", '''<ul>
-<li>Kits are <strong>free</strong> at many Ontario pharmacies and community programs. No health card is needed, and a person may take up to two kits a day (Government of Ontario, 2026). Offer one to anyone who takes opioids, and to their family.</li>
+<li>Kits are <strong>free</strong> at many Ontario pharmacies and community programs (<a href="#fig-kit">{{ref:kit}}</a>). No health card is needed, and a person may take up to two kits a day (Government of Ontario, 2026). Offer one to anyone who takes opioids, and to their family.</li>
 <li>Call 911 every time. The <em>Good Samaritan Drug Overdose Act</em> protects the person and everyone at the scene from a charge of simple possession. It does not cover outstanding warrants or selling drugs (Health Canada, 2026).</li>
 <li>Try not to use alone. Go slowly with a new supply. Tell someone where the kit is.</li>
 <li>Check the date on the kit. Take an expired one back to a pharmacy.</li>

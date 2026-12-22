@@ -1,5 +1,7 @@
 # What to get through the college library
 
+> The step numbers here are from before December 22, 2026. `STEP_CHANGES.html` shows the new numbers.
+
 Made December 20, 2026, for item H-02 of the third review. These are the sources that an AI tool cannot read: they are sold, or the site refuses automated reading. A second search on December 20, 2026 found no better open source for the notes in part 2.
 
 **How to use it.** Open the source, find the step, and write down the edition, the page and what it says in your own words. Then ask Claude to update the evidence cell from your notes. Check the licence before you give a whole document to any AI tool.

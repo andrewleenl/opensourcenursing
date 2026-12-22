@@ -24,7 +24,7 @@ INTRO = '''<p>Nurses give injections every day. An injection puts a medication p
 <ul>
 <li><strong>Syringe size.</strong> Use the smallest syringe that holds the dose. Its scale is easier to read. Use a 1 mL syringe for a dose under 1 mL, and a 3 mL syringe for 1 to 3 mL. Measure insulin only in an insulin syringe, which is marked in units, or in a pen. Never use a syringe marked in millilitres for insulin (<a href="#fig-insulin_vs_tb">{{ref:insulin_vs_tb}}</a>).</li>
 <li><strong>Gauge.</strong> The gauge is the width of the needle. The higher the number, the finer the needle. For vaccines, use 22 to 25 gauge for intramuscular, 25 gauge for subcutaneous, and 26 or 27 gauge for intradermal injections (PHAC, 2026b). Thick or oily drugs need a wider needle, 18 to 21 gauge (Doyle &amp; McCutcheon, 2015).</li>
-<li><strong>Length.</strong> The length decides which layer the medication reaches. Choose it for the route, the site and the client's body size (Table 13.2).</li>
+<li><strong>Length.</strong> The length decides which layer the medication reaches. Choose it for the route, the site and the client's body size (Table 13.2 and <a href="#fig-angles">{{ref:angles}}</a>).</li>
 </ul>
 {{fig:syringe_parts}}
 {{fig:needle_cap}}
@@ -46,7 +46,7 @@ INTRO = '''<p>Nurses give injections every day. An injection puts a medication p
 <li><strong>Multi-dose vials</strong> are for one client whenever possible. Write the client's name and the date you first opened it. Discard it after 28 days, or when the manufacturer says, whichever comes first. Discard any open vial that has no date.</li>
 <li><strong>Insulin pens</strong> are for one client only, even with a new needle (Berard et al., 2020).</li>
 </ul>
-<p>Never recap, bend or break a used needle (PIDAC, 2026). Set off the safety device, and drop the needle into a sharps container right where you are (<a href="#fig-sharps_wall">{{ref:sharps_wall}}</a>). Before you start, check that you can see the container, reach it, and that it has room (Berard et al., 2020). If you are stuck by a needle, act at once: follow Section 2.8.</p>
+<p>Never recap, bend or break a used needle (PIDAC, 2026). Set off the safety device (<a href="#fig-safety_needles">{{ref:safety_needles}}</a>), and drop the needle into a sharps container right where you are (<a href="#fig-sharps_wall">{{ref:sharps_wall}}</a>). Before you start, check that you can see the container, reach it, and that it has room (Berard et al., 2020). If you are stuck by a needle, act at once: follow Section 2.8.</p>
 {{fig:sharps_wall}}
 {{fig:safety_needles}}
 

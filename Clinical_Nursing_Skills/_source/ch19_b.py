@@ -26,14 +26,15 @@ RRT = skill_open('''<p>A <strong>rapid response team</strong> (RRT) brings criti
 <p>A trigger list says when to call <strong>the team</strong>. Call the physician or nurse practitioner earlier. After a head injury, for example, a drop of 1 point on the Glasgow Coma Scale that lasts 30 minutes is already a reason to call (Section 6.6).</p>
 <h2 id="{ID}-steps">Steps</h2>
 ''' + steps("Table 19.6 Recognizing decline and calling the rapid response team (★ critical step)", [
- (True, "Look at the client first. Are they awake? Are they breathing normally? If not, this is a code blue: go to Section 19.2.", "The team is for a client who is getting worse. The code is for one whose heart or breathing has stopped.", "Canadian Red Cross (2018)"),
+ (True, "Look at the client first. Are they awake? Are they breathing normally?", "The answers tell you which team to call.", "Canadian Red Cross (2018)"),
+ (True, "If not, this is a code blue: go to Section 19.2.", "The team is for a client who is getting worse. The code is for one whose heart or breathing has stopped.", "Canadian Red Cross (2018)"),
  (False, "Work through airway, breathing, circulation, disability and exposure (<strong>ABCDE</strong>). Fix each problem as you find it: sit them up, suction, press on bleeding.", "The order puts the fastest killers first.", "Ontario Ministry of Health (2023); Resuscitation Council UK [RCUK] (2025c), for the ABCDE order"),
  (False, "Take a full set of vital signs yourself, now. Count the breathing for 60 seconds. Check for drowsiness and new confusion.", "The breathing rate often changes early, and it is the sign that people guess.", "Section 5.5; Royal College of Physicians [RCP] (2017)"),
  (False, "Test the blood sugar of any client who is confused, drowsy or having a seizure.", "Low sugar can look like a stroke, alcohol or sepsis. It takes minutes to find and to fix.", "Section 19.7; Lega et al. (2023)"),
  (False, "Work out the score. Then look at the <strong>trend</strong> over the last 24 hours, not only at the number now.", "A slow drift is easy to miss when each nurse sees one point of it.", "RCP (2017)"),
  (False, "Ask aloud: \"Could this be sepsis?\" Look for infection, shivering, mottled skin and little urine.", "Sepsis was behind about 1 in 4 rapid response calls in a 2026 review.", "Soh et al. (2026); Prescott et al. (2026)"),
  (True, "<strong>Call.</strong> Use the team number if there is a trigger, a high score, or strong worry. If the first person does not act and you are still worried, call the next.", "A team can only help if somebody calls. A call that turns out to be nothing is still a good call.", "Heart and Stroke Foundation of Canada [HSFC] (2025a); agency policy"),
- (False, "Stay with the client. Send someone else for the cart, the chart and the RN.", "A client who meets a trigger can stop breathing in the minute you are away.", "Agency policy"),
+ (False, "Stay with the client. Send someone else for the cart (<a href=\"#fig-cart\">{{ref:cart}}</a>), the chart and the RN. <a href=\"#fig-drawer\">{{ref:drawer}}</a> shows airway and oxygen supplies in an open drawer.", "A client who meets a trigger can stop breathing in the minute you are away.", "Agency policy"),
  (False, "Start what your directives let you start: oxygen to the target, a better position, IV access. Repeat the vital signs every few minutes.", "The team can work at once if the basics are done.", "Agency policy"),
  (False, "When the team arrives, say the code status aloud, and hand over with SBAR in under a minute. Then stay.", "You know this client, and the team does not. Your story helps them more than your tasks.", "Section 1.6"),
  (False, "Before the team leaves, agree on a plan: who watches, how often, and what to call back for.", "A client can get worse again after the first call.", "Agency policy"),
@@ -88,7 +89,7 @@ CPR = skill_open('''<p><strong>Cardiopulmonary resuscitation</strong> (CPR) does
 <li>Advanced steps, such as intubation, cardiac medications and manual defibrillation, belong to the code team.</li>
 <li>Section 25 of the <em>Health Care Consent Act, 1996</em> lets you treat without consent in an emergency like this one.</li>
 </ul>''',
-["Code button or phone", "Gloves, gown, eye protection, and an N95 respirator or mask", "AED or defibrillator", "Bag-valve-mask with a filter, in the right size, and oxygen", "Oral airway and suction", "Firm surface: the bed's CPR setting, and a board if your agency uses one", "Step stool", "Clock or timer, and the resuscitation record"]) + '''
+["Code button or phone", "Gloves, gown, eye protection, and an N95 respirator or mask", "AED or defibrillator", "Bag-valve-mask (<a href=\"#fig-bvm\">{{ref:bvm}}</a>) with a filter, in the right size, and oxygen", "Oral airway (<a href=\"#fig-airways\">{{ref:airways}}</a>) and suction", "Firm surface: the bed's CPR setting, and a board if your agency uses one", "Step stool", "Clock or timer, and the resuscitation record"]) + '''
 <h2 id="{ID}-steps">Steps</h2>
 {{tab:bls}}
 ''' + steps("Table 19.9 Basic life support for an adult (★ critical step)", [
@@ -97,17 +98,19 @@ CPR = skill_open('''<p><strong>Cardiopulmonary resuscitation</strong> (CPR) does
  (True, "Check for <strong>normal breathing</strong> and a <strong>carotid pulse</strong> together, for <strong>no more than 10 seconds</strong>. Gasping is not normal breathing.", "Fingers are unreliable here. In a study with children, only 39% of staff decided within 10 seconds.", "Canadian Red Cross (2018); Scholefield et al. (2025)"),
  (True, "<strong>No pulse, or you are not sure: start compressions now.</strong> A definite pulse but no normal breathing: give 1 breath every 6 seconds, and check the pulse about every 2 minutes.", "CPR on a beating heart rarely does serious harm. Waiting does.", "HSFC (2025a); Canadian Red Cross (2012, 2018); Resuscitation Council UK [RCUK] (2025b), for the low risk of harm"),
  (False, "Lay the client flat. <strong>Leave a hospital client in the bed.</strong> Press the CPR release to firm up the mattress. Set the bed height, or use a stool, so that the chest is at about the level of your knees.", "Moving to the floor costs time. A soft mattress hides poor depth. A high bed wastes your body weight.", "HSFC (2025a); Bray et al. (2025), for staying in the bed"),
- (True, "Bare the chest. Put the heel of one hand on the <strong>lower half of the breastbone</strong>, and the other hand on top. Lace and lift the fingers. Shoulders over hands, elbows straight.", "The pressure goes on the bone and not on the ribs.", "Canadian Red Cross (2017); Bray et al. (2025); RCUK (2025b), for the fingers and arms"),
+ (False, "Bare the chest.", "You need to see where to put your hands.", "Canadian Red Cross (2017)"),
+ (True, "Put the heel of one hand on the <strong>lower half of the breastbone</strong>, and the other hand on top (<a href=\"#fig-hands\">{{ref:hands}}</a>).", "The pressure goes on the bone and not on the ribs.", "Canadian Red Cross (2017); Bray et al. (2025)"),
+ (True, "Lace and lift the fingers (not yet lifted in <a href=\"#fig-manikin\">{{ref:manikin}}</a>). Shoulders over hands, elbows straight (<a href=\"#fig-compress\">{{ref:compress}}</a>).", "Your weight goes straight down, and your fingers stay off the ribs.", "RCUK (2025b)"),
  (True, "Push hard and fast: <strong>at least 5 cm and not more than 6 cm deep, 100 to 120 a minute</strong>. Let the chest come <strong>all the way up</strong> each time. Count aloud.", "The push moves blood out. The release lets the heart fill.", "Canadian Red Cross (2017); British Columbia Emergency Health Services [BCEHS] (n.d.), for why the chest must come up"),
- (False, "After <strong>30 compressions, give 2 breaths</strong>. Tilt the head and lift the chin. Give each breath over 1 second, just until the chest rises.", "Too much air fills the stomach and slows the blood coming back. Too little does nothing.", "HSFC (2025a); Canadian Red Cross (2017)"),
+ (False, "After <strong>30 compressions, give 2 breaths</strong>. Tilt the head and lift the chin (<a href=\"#fig-tilt\">{{ref:tilt}}</a>). Give each breath over 1 second, just until the chest rises.", "Too much air fills the stomach and slows the blood coming back. Too little does nothing.", "HSFC (2025a); Canadian Red Cross (2017)"),
  (False, "Keep <strong>every pause under 10 seconds</strong>. If the chest does not rise, tilt the head again for the second breath, then go back to compressions.", "Blood flow to the heart and brain stops when you stop.", "BCEHS (n.d.), for the 10 seconds; Canadian Red Cross (2025), for the second breath"),
- (True, "Use the AED as soon as it arrives (Section 19.3). Compress while someone else puts on the pads.", "With a shockable rhythm, each minute without a shock lowers the chance of success.", "HSFC (2025a); Canadian Red Cross (2017, 2018)"),
+ (True, "Use the AED as soon as it arrives (Section 19.3). Compress while someone else puts on the pads (<a href=\"#fig-codeteam\">{{ref:codeteam}}</a>).", "With a shockable rhythm, each minute without a shock lowers the chance of success.", "HSFC (2025a); Canadian Red Cross (2017, 2018)"),
  (False, "<strong>Change compressors every 2 minutes</strong>, while the AED checks the rhythm. Change sooner if the depth fades.", "Tired people push less deeply, often before they notice it.", "Canadian Red Cross (2018)"),
  (False, "Once an advanced airway is in place, stop counting 30 to 2. Compress without stopping, and give 1 breath every 6 seconds.", "The tube keeps the air in the lungs, so the two no longer compete.", "HSFC (2025c)"),
  (False, "Go on until the client moves or breathes normally, a team takes over, a physician stops the code, or you cannot continue.", "Good CPR buys time to find the cause.", "Canadian Red Cross (2017)"),
  (False, "Hand over the times: found, CPR started, shocks, medications. Care for the family. Restock, debrief and document.", "The times are the backbone of the record.", "HSFC (2025a); agency policy"),
 ]) + '''
-<p class="small">Source note: For the low risk of harm from CPR (step 4) and the position of the fingers and arms (step 6), we found no Canadian or ILCOR source that we could open in December 2026. Guidance from the United Kingdom is cited for those two details only.</p>
+<p class="small">Source note: For the low risk of harm from CPR (step 4) and the position of the fingers and arms (step 8), we found no Canadian or ILCOR source that we could open in December 2026. Guidance from the United Kingdom is cited for those two details only.</p>
 {{fig:hands}}
 {{fig:compress}}
 {{fig:manikin}}
@@ -136,7 +139,7 @@ CPR = skill_open('''<p><strong>Cardiopulmonary resuscitation</strong> (CPR) does
 <li><strong>Children:</strong> many arrests start with a breathing problem, so the breaths matter even more. Alone with no phone, give 1 minute of CPR before you leave to call (RCUK, 2025d).</li>
 <li><strong>Older adults:</strong> ribs may crack. It is unpleasant, and you go on. Check the hand position and the depth.</li>
 <li><strong>A large body:</strong> same place, same depth, same rate (HSFC, 2025a).</li>
-<li><strong>Possible neck injury:</strong> use a jaw thrust first. If the airway does not open, tilt the head. The airway comes before the neck (HSFC, 2025a).</li>
+<li><strong>Possible neck injury:</strong> use a jaw thrust first (<a href="#fig-jaw">{{ref:jaw}}</a>). If the airway does not open, tilt the head. The airway comes before the neck (HSFC, 2025a).</li>
 </ul>''') + '''
 <h2 id="{ID}-report">What to report</h2>
 <p>Tell the team leader, in this order: what you saw, when the client was last well, when CPR began, how many shocks, what was given, allergies, and code status. Name a possible cause if you can think of one: an opioid, low sugar, bleeding, a new medication, or a clot.</p>

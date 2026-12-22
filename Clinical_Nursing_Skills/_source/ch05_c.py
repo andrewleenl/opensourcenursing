@@ -9,7 +9,7 @@ MANUAL = skill_open(
  '<p>Blood pressure (BP) is the force of blood against the artery walls. The <strong>systolic</strong> pressure is the peak, when the heart contracts. The <strong>diastolic</strong> pressure is the lowest point, when the heart rests. In a manual BP, you hear these two points yourself through a stethoscope. The sounds are called <strong>Korotkoff sounds</strong>. The <strong>two-step method</strong> in this section first finds out how high to pump the cuff, so that you do not miss the true systolic pressure.</p>',
  "Who does this", '''<p>Measuring BP is not a controlled act and needs no order. RNs, RPNs and students under supervision do it.</p>
 <p>For most adults, a validated automated device is now the first choice (Section 5.7). The manual method is preferred when the client has a lasting irregular rhythm such as atrial fibrillation (AF), and in children and pregnancy, because many automated devices have not been proven accurate for them (Goupil et al., 2025). It is also how you check an automated reading that does not fit.</p>''',
- ["Aneroid sphygmomanometer (cuff, bulb and round gauge) that has been calibrated recently", "Cuffs in several sizes, and a tape measure", "Stethoscope", "Chair with a back, and a table or pillow to support the arm", "Disinfectant wipes"]) + '''
+ ["Aneroid sphygmomanometer (cuff, bulb and round gauge; <a href=\"#fig-bp_cuff\">{{ref:bp_cuff}}</a>) that has been calibrated recently", "Cuffs in several sizes, and a tape measure", "Stethoscope", "Chair with a back, and a table or pillow to support the arm", "Disinfectant wipes"]) + '''
 {{fig:bp_cuff}}
 <h2 id="{ID}-cuff">Choose the cuff and the arm</h2>
 <p>The wrong cuff is one of the most common errors, and one of the largest. The inflatable part of the cuff is called the <strong>bladder</strong>. Its width should be close to 40% of the arm's circumference, and its length should cover 80% to 100% of it (Rabi et al., 2020). In practice, measure the arm halfway between the shoulder and the elbow, and pick the cuff whose printed range includes that number (<a href="#fig-cuff_fit">{{ref:cuff_fit}}</a>).</p>
@@ -27,13 +27,15 @@ MANUAL = skill_open(
 {{fig:bp_position}}
 <h2 id="{ID}-steps">Steps</h2>
 ''' + steps("Table 5.14 Measuring blood pressure by hand with the two-step method (★ critical step)", [
- (True, START + ". Ask about a fistula, lymphedema, breast surgery and which arm is usually used. Ask about caffeine, tobacco and exercise in the last 30 minutes, and offer the toilet.", "Pressure on a fistula arm can clot the access. Caffeine, nicotine, exercise and a full bladder all raise the reading.", "London Health Sciences Centre (n.d.); Kidney Foundation of Canada (2020); " + G + "; Kallioinen et al. (2017)"),
+ (False, "Complete the before-care routine (Section 1.1).", "Sets up safe care.", "Section 1.1"),
+ (True, "Ask about a fistula, lymphedema, breast surgery and which arm is usually used. Ask about caffeine, tobacco and exercise in the last 30 minutes, and offer the toilet.", "Pressure on a fistula arm can clot the access. Caffeine, nicotine, exercise and a full bladder all raise the reading.", "London Health Sciences Centre (n.d.); Kidney Foundation of Canada (2020); " + G + "; Kallioinen et al. (2017)"),
  (False, "Seat the client with the back supported, legs uncrossed and feet flat. Let them rest for 5 minutes in a quiet room (at least 1 minute if time is short). Ask them not to talk. You stay quiet too.", "Skipping the rest, crossing the legs and talking each raise the systolic pressure.", G + "; " + HC + "; Kallioinen et al. (2017)"),
  (True, "Choose a cuff that fits the measured arm.", "A cuff that is too small reads too high. One that is too large reads too low.", "Ishigami et al. (2023); " + HC),
  (True, "Bare the arm and rest it on a support, so that the middle of the cuff is level with the heart.", "An arm hanging at the side read 6.5 mmHg too high, and an arm in the lap 3.9 mmHg too high (systolic).", "Liu et al. (2024); " + G),
  (False, "Feel the brachial pulse on the inner side of the elbow crease. Wrap the empty cuff snugly, with the centre of the bladder over the artery and the lower edge 3 cm above the crease.", "The bladder must press evenly on the artery. The gap leaves room for the stethoscope.", HC),
  (False, "Place the gauge at your eye level.", "Reading from an angle gives a false number.", HC),
- (True, "<strong>Step 1: feel.</strong> Find the radial pulse. Inflate quickly until the pulse disappears, and note the number. Add 30 mmHg: this is your <strong>peak</strong>.", "Pumping 30 mmHg higher takes you above any silent gap (Table 5.15). It also avoids pumping painfully high.", HC),
+ (False, "<strong>Step 1: feel.</strong> Find the radial pulse. Inflate quickly until the pulse disappears, and note the number.", "This shows roughly where the systolic pressure is.", HC),
+ (True, "Add 30 mmHg: this is your <strong>peak</strong>.", "Pumping 30 mmHg higher takes you above any silent gap (Table 5.15). It also avoids pumping painfully high.", HC),
  (False, "Let the cuff down completely and wait at least 1 minute.", "The trapped blood needs to leave the arm before you measure.", HC),
  (False, "Put the bell or diaphragm lightly on the skin over the brachial artery, not under the cuff.", "Heavy pressure, or a stethoscope pushed under the cuff, makes the diastolic reading too low.", HC + "; Kallioinen et al. (2017)"),
  (False, "<strong>Step 2: listen.</strong> Inflate quickly to the peak. Open the valve and let the pressure fall by about 2 mmHg per heartbeat.", "Letting it down fast makes the systolic reading too low and the diastolic too high.", HC + "; Kallioinen et al. (2017)"),
@@ -83,11 +85,12 @@ AUTO = skill_open(
 {{fig:bp_auto_seated}}
 <h2 id="{ID}-steps">Steps</h2>
 ''' + steps("Table 5.17 Measuring blood pressure with an automated device (★ critical step)", [
- (True, START + ". Choose the arm: never an arm with a fistula or graft (Table 5.13).", "The cuff can clot the access.", "London Health Sciences Centre (n.d.); Kidney Foundation of Canada (2020)"),
+ (False, "Complete the before-care routine (Section 1.1).", "Sets up safe care.", "Section 1.1"),
+ (True, "Choose the arm: never an arm with a fistula or graft (Table 5.13).", "The cuff can clot the access.", "London Health Sciences Centre (n.d.); Kidney Foundation of Canada (2020)"),
  (True, "Feel the radial pulse. If it is irregular or very fast, or the client is shaking or shivering, plan a manual BP.", "Automated devices need a steady pulse and a still arm. They can be wrong with irregular rhythms.", G + "; Lapum et al. (2021)"),
  (False, "Prepare and position the client as for a manual BP: rest, back supported, feet flat, legs uncrossed, bare arm supported with the cuff at heart level (<a href=\"#fig-bp_position\">{{ref:bp_position}}</a>).", "The device cannot correct for a poor position.", G),
  (True, "Choose the cuff size by measuring the arm and following the manufacturer's range. Use only cuffs made for the device.", "A regular cuff on a large arm can read almost 20 mmHg too high.", "Ishigami et al. (2023); " + HC),
- (False, "Put the artery mark over the brachial artery, with the lower edge 3 cm above the elbow crease. Check that the tube is not bent.", "Poor placement gives error messages and false readings.", HC),
+ (False, "Put the artery mark over the brachial artery, with the lower edge 3 cm above the elbow crease (see the cuff in <a href=\"#fig-bp_auto\">{{ref:bp_auto}}</a>). Check that the tube is not bent (<a href=\"#fig-bp_auto_seated\">{{ref:bp_auto_seated}}</a>).", "Poor placement gives error messages and false readings.", HC),
  (False, "Ask the client to stay still and quiet. Press start, and do not talk to the client.", "Movement and talking disturb the signal and raise the pressure.", G),
  (True, "Read the result. If the systolic is 90 or lower, or the reading is unexpected or an error appears, look at the client first. Then repeat it, or take it by hand.", "A device that struggles to read may be telling you that the pressure is very low. A systolic of 90 or lower scores the full 3 points on NEWS2.", "Royal College of Physicians [RCP] (2017); Lapum et al. (2021)"),
  (False, "To diagnose or monitor hypertension, take 3 readings, 1 minute apart. Average and record all three.", "The average of several readings is closer to the true pressure.", G),
@@ -119,7 +122,8 @@ ORTHO = skill_open(
 {{tab:ortho}}
 <h2 id="{ID}-steps">Steps</h2>
 ''' + steps("Table 5.19 Measuring orthostatic vital signs (★ critical step)", [
- (True, START + ". Check that it is safe for the client to stand (Section 3.5). Decide whether you need a second person.", "You are testing for something that makes people fall.", "Royal College of Physicians [RCP] (2025)"),
+ (False, "Complete the before-care routine (Section 1.1).", "Sets up safe care.", "Section 1.1"),
+ (True, "Check that it is safe for the client to stand (Section 3.5). Decide whether you need a second person.", "You are testing for something that makes people fall.", "Royal College of Physicians [RCP] (2025)"),
  (False, "Tell the client what you will do. Ask them to say at once if they feel dizzy, faint, sick or unwell, or see spots.", "Symptoms matter as much as the numbers, and early warning gives you time.", "Standard nursing practice"),
  (False, "Have the client lie flat for at least 5 minutes.", "Blood pressure needs time to settle. Measuring from sitting finds fewer cases.", "Juraschek et al. (2024); Montero-Odasso et al. (2022)"),
  (False, "Measure BP and pulse lying down. Leave the cuff on.", "This is the baseline that everything else is compared with.", "Juraschek et al. (2024)"),

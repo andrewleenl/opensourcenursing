@@ -8,7 +8,7 @@ INTRO = '''<p>This book teaches 167 skills. This chapter teaches the six that go
 ''' + box("canada", "Rules that apply to every skill in this book", '''<ul>
 <li>The College of Nurses of Ontario (CNO) sets the practice standards that all Ontario nurses must meet. Its <em>Documentation</em> standard was rewritten and has been in effect since February 1, 2026 (CNO, {y:documentation}).</li>
 <li>Consent to treatment is set by Ontario law, the <em>Health Care Consent Act, 1996</em>. There is <strong>no minimum age</strong> of consent: what matters is whether the person is capable of making this decision (CNO, {y:consent}).</li>
-<li>Accredited health organizations must use <strong>at least two person-specific identifiers</strong>. This is Accreditation Canada's <strong>Client Identification</strong> practice, one of its Required Organizational Practices (ROPs). The current standard must be bought (Health Standards Organization [HSO], 2025). Students can read what it asks for, free, in a summary by Health PEI (2025) and in an older handbook (Accreditation Canada, 2021).</li>
+<li>Accredited health organizations must use <strong>at least two person-specific identifiers</strong>. This is Accreditation Canada's <strong>Client Identification</strong> practice, one of its Required Organizational Practices (ROPs). The current standard must be bought (Health Standards Organization [HSO], 2025). Students can read what it asks for, free, in a summary by Health PEI (2025) and in an older handbook (Accreditation Canada, 2020).</li>
 <li>Personal health information is protected by Ontario's <em>Personal Health Information Protection Act, 2004</em> (PHIPA).</li>
 </ul>''') + '''
 

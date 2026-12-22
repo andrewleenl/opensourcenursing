@@ -13,13 +13,14 @@ BREATHING = skill_open('''<p>After surgery, pain, opioids and lying still make p
 <p>So: teach early, treat pain, get the client up, and have them breathe deeply every hour while awake, as Canadian hospitals teach (Centre hospitalier de l'Université de Montréal, 2025). Use the spirometer as a reminder, not as the treatment.</p>
 <h2 id="{ID}-steps">Steps</h2>
 ''' + steps("Table 16.3 Deep breathing, coughing and incentive spirometry (★ critical step)", [
- (False, "Do the before-care routine (Section 1.1): hand hygiene, two identifiers, explain, consent and privacy. If you can, teach this <strong>before</strong> surgery.", "People learn better before they are in pain and sleepy.", "Boden et al. (2018)"),
+ (False, "Do the before-care routine (Section 1.1): hand hygiene, two identifiers, explain, consent and privacy.", "Sets up safe care.", "Section 1.1"),
+ (False, "If you can, teach this <strong>before</strong> surgery.", "People learn better before they are in pain and sleepy.", "Boden et al. (2018)"),
  (False, "Check the order or care plan for limits on coughing. If it says nothing after brain, eye or hernia surgery, ask before you go on.", "A hard cough raises pressure in the head, the eye and the abdomen.", "Chen et al. (2020)"),
  (False, "Ask about pain, and give pain medication early enough to work before the exercises. Count the respirations before an opioid (Section 7.5).", "A client in pain takes small breaths. Opioids also slow breathing.", "Restrepo et al. (2011); Centre hospitalier de l'Université de Montréal (2025)"),
  (False, "Sit the client up, in a chair or on the edge of the bed if they can. Otherwise raise the head of the bed.", "The lungs have more room to open.", "MyHealth.Alberta.ca (2026)"),
  (False, "Ask for a slow, deep breath in through the nose. The belly and lower ribs should move out. Hold for about 3 seconds.", "A slow breath reaches the bottom of the lungs. The hold keeps the air sacs open.", "Centre hospitalier de l'Université de Montréal (2025)"),
  (False, "Ask for a slow breath out through pursed lips, without force. Do 10 breaths, every hour while awake.", "Small air sacs close again if the breaths are not repeated.", "MyHealth.Alberta.ca (2026)"),
- (False, "With a spirometer: hold it level and upright. Breathe out normally, seal the lips around the mouthpiece, and breathe <strong>in</strong> slowly. Hold at the top for 2 to 5 seconds, then take the mouthpiece out and breathe out.", "Many people blow into it by mistake. The marker rises only on a breath in.", "Restrepo et al. (2011); MyHealth.Alberta.ca (2024b)"),
+ (False, "With a spirometer: hold it level and upright. Breathe out normally, seal the lips around the mouthpiece, and breathe <strong>in</strong> slowly (<a href=\"#fig-is_use\">{{ref:is_use}}</a>). Hold at the top for 2 to 5 seconds, then take the mouthpiece out and breathe out.", "Many people blow into it by mistake. The marker rises only on a breath in.", "Restrepo et al. (2011); MyHealth.Alberta.ca (2024b)"),
  (True, "If the client feels dizzy or light-headed, stop and let them rest.", "Too many deep breaths in a row lower carbon dioxide. The client could faint and fall.", "Restrepo et al. (2011); MyHealth.Alberta.ca (2024b, 2026)"),
  (False, "Support the incision: press a pillow firmly over it with both hands.", "It eases the pain, so the cough is stronger. It also protects the incision.", "MyHealth.Alberta.ca (2026); Centre hospitalier de l'Université de Montréal (2025)"),
  (False, "Ask for a deep breath, then two or three firm coughs in a row. Repeat until the chest feels clear, with rests.", "The first cough loosens mucus. The next ones move it up.", "Centre hospitalier de l'Université de Montréal (2025): two coughs; Ottawa Hospital Research Institute (n.d.): three"),
@@ -31,7 +32,7 @@ BREATHING = skill_open('''<p>After surgery, pain, opioids and lying still make p
 {{fig:is_use}}
 {{fig:is_volume}}
 {{fig:is_flow}}
-<p>The wording on these devices varies. The number on a volume spirometer is in millilitres. Set the goal marker with the physiotherapist or respiratory therapist, and praise the trend, not one number. Supporting an incision is also covered in Section 17.5.</p>
+<p>The wording on these devices varies. The number on a volume spirometer is in millilitres (<a href="#fig-is_volume">{{ref:is_volume}}</a>). Set the goal marker with the physiotherapist or respiratory therapist, and praise the trend, not one number. <a href="#fig-is_flow">{{ref:is_flow}}</a> shows a flow type, with three coloured balls. Supporting an incision is also covered in Section 17.5.</p>
 ''' + box("life", "breathing exercises at every age", '''<ul>
 <li><strong>Children:</strong> blow bubbles, a pinwheel or a paper tissue across the table. A long breath out is followed by a deep breath in. A teddy bear makes a good splint.</li>
 <li><strong>Older adults:</strong> the cough is weaker, and chest walls are stiffer. Plan shorter sets, more often. Someone with dementia may copy you better than they follow words.</li>
@@ -84,14 +85,22 @@ OXYGEN = skill_open('''<p>Oxygen therapy treats <strong>hypoxemia</strong>, whic
 {{fig:nrb}}
 <h2 id="{ID}-steps">Steps</h2>
 ''' + steps("Table 16.7 Starting and titrating oxygen (★ critical step)", [
- (False, "Do the before-care routine (Section 1.1), with two identifiers. If the client is in distress, start oxygen and call for help first.", "Routine must not delay oxygen in an emergency.", "O'Driscoll et al. (2017)"),
+ (False, "Do the before-care routine (Section 1.1), with two identifiers.", "Sets up safe care.", "Section 1.1"),
+ (False, "If the client is in distress, start oxygen and call for help first.", "Routine must not delay oxygen in an emergency.", "O'Driscoll et al. (2017)"),
  (False, "Assess first: breathing rate and effort, speech, skin and lip colour, alertness, breath sounds and SpO₂ (Sections 5.5, 5.9 and 6.3). Sit the client up.", "You need a starting point. Never act on the SpO₂ alone.", "CRTO (2022)"),
- (True, "Read the order or directive. Find the <strong>target range</strong>. Ask about COPD, home oxygen and past high carbon dioxide. No target? Ask the prescriber.", "Too little and too much oxygen both do harm. The range is different for clients at risk of carbon dioxide retention.", "CNO ({y:scope}); O'Driscoll et al. (2017)"),
- (True, "Check that the flow meter and the outlet both say <strong>oxygen</strong>. Remove a medical air meter that is not in use.", "Clients have been harmed when tubing was connected to air instead of oxygen.", "O'Driscoll et al. (2017)"),
- (False, "Choose the device (Table 16.6), connect it, and set the flow with the <strong>middle of the ball</strong> on the line. Feel the flow. Trace the tubing from the outlet to the device.", "A kinked or loose tube delivers nothing.", "Standard nursing practice"),
- (True, "Fit the device. <strong>Prongs:</strong> curve down, tubing over the ears, snug under the chin. <strong>Simple mask:</strong> never under 5 L/min. <strong>Venturi:</strong> flow as printed. <strong>Non-rebreather:</strong> fill the bag first, then keep it from collapsing on a breath in.", "Each device has its own way to fail. A flat bag or a low flow means the client breathes in their own carbon dioxide.", "Alberta Health Services (2026)"),
+ (True, "Read the order or directive. Find the <strong>target range</strong>.", "Too little and too much oxygen both do harm.", "CNO ({y:scope}); O'Driscoll et al. (2017)"),
+ (True, "Ask about COPD, home oxygen and past high carbon dioxide.", "The range is different for clients at risk of carbon dioxide retention.", "CNO ({y:scope}); O'Driscoll et al. (2017)"),
+ (True, "No target? Ask the prescriber.", "Without a target, you cannot tell too little from too much.", "CNO ({y:scope}); O'Driscoll et al. (2017)"),
+ (True, "Check that the flow meter and the outlet both say <strong>oxygen</strong> (<a href=\"#fig-flowwall\">{{ref:flowwall}}</a>). Remove a medical air meter that is not in use.", "Clients have been harmed when tubing was connected to air instead of oxygen.", "O'Driscoll et al. (2017)"),
+ (False, "Choose the device (Table 16.6 and <a href=\"#fig-devices\">{{ref:devices}}</a>), connect it, and set the flow with the <strong>middle of the ball</strong> on the line (<a href=\"#fig-flowmeter\">{{ref:flowmeter}}</a>). Feel the flow. Trace the tubing from the outlet to the device.", "A kinked or loose tube delivers nothing.", "Standard nursing practice"),
+ (False, "Fit the device. <strong>Prongs:</strong> curve down (<a href=\"#fig-prongs\">{{ref:prongs}}</a>), tubing over the ears, snug under the chin.", "Each device has its own way to fail.", "Alberta Health Services (2026)"),
+ (True, "<strong>Simple mask:</strong> never under 5 L/min.", "A low flow means the client breathes in their own carbon dioxide.", "Alberta Health Services (2026)"),
+ (True, "<strong>Venturi:</strong> flow as printed (<a href=\"#fig-venturi\">{{ref:venturi}}</a>).", "The flow and the colour or number on the device go together.", "Alberta Health Services (2026)"),
+ (True, "<strong>Non-rebreather:</strong> fill the bag first (<a href=\"#fig-nrb\">{{ref:nrb}}</a>), then keep it from collapsing on a breath in.", "A flat bag means the client breathes in their own carbon dioxide.", "Alberta Health Services (2026)"),
  (False, "Stay and watch the SpO₂ for <strong>at least 5 minutes</strong> after you start or change oxygen. Look at the client as well.", "It takes a few minutes for the saturation to settle.", "O'Driscoll et al. (2017)"),
- (True, "<strong>Below the range?</strong> Check the device, the tubing and the position. Then go up one step. If the need keeps rising, call the RN, the RRT or the rapid response team.", "A rising oxygen need is a warning sign, even if the SpO₂ looks fine.", "Alberta Health Services (2026)"),
+ (True, "<strong>Below the range?</strong> Check the device, the tubing and the position.", "The cause may be simple.", "Alberta Health Services (2026)"),
+ (False, "Then go up one step.", "Small steps show how much the client needs.", "Alberta Health Services (2026)"),
+ (True, "If the need keeps rising, call the RN, the RRT or the rapid response team.", "A rising oxygen need is a warning sign, even if the SpO₂ looks fine.", "Alberta Health Services (2026)"),
  (True, "<strong>Above the range, or at the top of it for 4 to 8 hours, and stable?</strong> Go down one step. Watch for 5 minutes again.", "Extra oxygen adds risk and hides a client who is getting worse.", "O'Driscoll et al. (2017); Alberta Health Services (2026)"),
  (False, "<strong>Stopping:</strong> step down to 1 to 2 L/min first. Stop when the SpO₂ is in range on two checks in a row. Watch for 5 minutes on room air, and check again at 1 hour.", "Most people who will need oxygen again show it early.", "O'Driscoll et al. (2017)"),
  (False, "Protect the skin: look at the ears, cheeks and nose every shift. Pad the tubing. Use water-based products on dry lips and nose. Offer mouth care (Section 4.3).", "Tubing causes pressure injuries. Oxygen is dry.", "Agency policy; Bauters et al. (2016)"),
@@ -103,7 +112,7 @@ OXYGEN = skill_open('''<p>Oxygen therapy treats <strong>hypoxemia</strong>, whic
 <h3>Is a humidifier needed?</h3>
 <p>Not at low flow. The CRTO (2022) does not call for humidity below 4 L/min, and the BTS does not require it for low-flow oxygen or for short-term high flow (O'Driscoll et al., 2017). The American guideline says to consider it above 4 L/min (Piraino et al., 2022), and some Ontario hospitals add a bubble bottle at that point. Do not put one on a reservoir mask. A client with a tracheostomy is different: they <strong>always</strong> need humidity (Section 16.6).</p>
 <h3>Moving a client on oxygen</h3>
-<p>Check the gauge on the cylinder before you leave. Work out how long it will last, add time for delays, and change it when it is low. Alberta Health Services (2026) changes cylinders at 500 pounds per square inch (psi). A small (E) cylinder at 500 psi holds only about 140 litres:</p>
+<p>Check the gauge on the cylinder before you leave (<a href="#fig-cylinder">{{ref:cylinder}}</a>). Work out how long it will last, add time for delays, and change it when it is low. Alberta Health Services (2026) changes cylinders at 500 pounds per square inch (psi). A small (E) cylinder at 500 psi holds only about 140 litres:</p>
 <ul>
 <li>500 psi × 0.28 = 140 L (0.28 is the factor for an E cylinder; CRTO, 2022)</li>
 <li>140 L ÷ 4 L/min = 35 minutes at 4 L/min</li>
@@ -140,10 +149,11 @@ PEAK = skill_open('''<p><strong>Peak expiratory flow (PEF)</strong>, or peak flo
 <li>Giving or changing an inhaler needs an order, or an action plan signed by the prescriber (Section 12.9).</li>
 <li><strong>Do not test a client in severe distress.</strong> Someone who cannot finish a sentence needs treatment and help now, not a number.</li>
 </ul>''',
-["Peak flow meter in the right range (low range for small children)", "Clean or single-use mouthpiece, one per client", "The client's own best result and action plan", "Chart or diary, and a pen"]) + '''
+["Peak flow meter in the right range (low range for small children; <a href=\"#fig-pfmeters\">{{ref:pfmeters}}</a>)", "Clean or single-use mouthpiece, one per client", "The client's own best result and action plan", "Chart or diary, and a pen"]) + '''
 <h2 id="{ID}-steps">Steps</h2>
 ''' + steps("Table 16.8 Measuring peak flow (★ critical step)", [
- (False, "Do the before-care routine (Section 1.1), with two identifiers. Ask when the client last used a reliever inhaler.", "The result after an inhaler is higher. The time must be on the record.", "MyHealth.Alberta.ca (2024a)"),
+ (False, "Do the before-care routine (Section 1.1), with two identifiers.", "Sets up safe care.", "Section 1.1"),
+ (False, "Ask when the client last used a reliever inhaler.", "The result after an inhaler is higher. The time must be on the record.", "MyHealth.Alberta.ca (2024a)"),
  (True, "Check that the client is not in severe distress.", "Severe asthma needs a reliever, oxygen and a transfer at once. A test delays them.", "Global Initiative for Asthma [GINA] (2026)"),
  (False, "Have the client stand, or sit up straight. Use the same position each time. Take out gum or food.", "Posture changes the result.", "MyHealth.Alberta.ca (2024a)"),
  (False, "Put on a clean mouthpiece. Slide the marker to the bottom of the scale. Hold the meter level, with the fingers away from the marker and the vents.", "A marker that starts high, or is blocked, gives a false result.", "MyHealth.Alberta.ca (2024a)"),
@@ -157,7 +167,7 @@ PEAK = skill_open('''<p><strong>Peak expiratory flow (PEF)</strong>, or peak flo
 ]) + '''
 {{fig:pfmeters}}
 <h2 id="{ID}-zones">Personal best and the zones</h2>
-<p>A client's <strong>personal best</strong> is the highest peak flow they reach over two to three weeks when the asthma is under control (MedlinePlus, 2026). The action plan turns it into three zones, like a traffic light. Canadian plans from Asthma Canada (n.d.) and the Canadian Lung Association (n.d.) use <strong>80% and 60%</strong>. Other plans, and many textbooks, use 80% and <strong>50%</strong>. GINA (2026) counts a peak flow below 50% of best as a sign of a severe attack. Use the numbers written on the client's own plan.</p>
+<p>A client's <strong>personal best</strong> is the highest peak flow they reach over two to three weeks when the asthma is under control (MedlinePlus, 2026). The action plan turns it into three zones, like a traffic light (<a href="#fig-zones">{{ref:zones}}</a>). Canadian plans from Asthma Canada (n.d.) and the Canadian Lung Association (n.d.) use <strong>80% and 60%</strong>. Other plans, and many textbooks, use 80% and <strong>50%</strong>. GINA (2026) counts a peak flow below 50% of best as a sign of a severe attack. Use the numbers written on the client's own plan. <a href="#fig-pfchart">{{ref:pfchart}}</a> shows normal peak flow by age, sex and height.</p>
 {{fig:zones}}
 {{tab:zones}}
 {{fig:pfchart}}

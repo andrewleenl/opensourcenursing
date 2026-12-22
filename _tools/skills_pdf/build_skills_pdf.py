@@ -57,6 +57,7 @@ FOLDER = os.path.join(ROOT, 'Clinical_Nursing_Skills')
 OUT = os.path.join(HERE, 'print', 'Clinical_Nursing_Skills_print.pdf') if PRINT else os.path.join(FOLDER, 'Clinical_Nursing_Skills.pdf')
 sys.path.insert(0, os.path.join(FOLDER, '_source'))
 import backmatter  # noqa: E402
+import evidence  # noqa: E402
 import qtypes  # noqa: E402
 book.CACHE = os.path.join(ROOT, '_tools', 'medsurg_pdf', 'cache')          # git already ignores this folder
 BOOK, SUB = 'Clinical Nursing Skills', 'A Canadian Open Text'
@@ -172,11 +173,11 @@ def straight_arrows(path):
 
 
 def sharp(src):
-    """A picture for the print copy: up to 2025 x 1125 px, which is 300 dpi at the largest size that a figure prints."""
+    """A picture for the print copy: up to 2025 px each way, which is 300 dpi at the largest size that a figure prints."""
     import hashlib
     path = os.path.join(ROOT, src)
     folder = os.path.join(book.CACHE, 'print')
-    out = os.path.join(folder, hashlib.sha1(open(path, 'rb').read()).hexdigest()[:16])
+    out = os.path.join(folder, hashlib.sha1(open(path, 'rb').read() + b'2025').hexdigest()[:16])
     for ext in ('.png', '.jpg'):
         if os.path.exists(out + ext):
             return out + ext
@@ -188,7 +189,7 @@ def sharp(src):
         back.paste(im, mask=im.split()[-1])
         im = back
     im = im.convert('RGB')
-    k = min(1, 2025 / im.width, 1125 / im.height)
+    k = min(1, 2025 / im.width, 2025 / im.height)
     if k < 1:
         im = im.resize((round(im.width * k), round(im.height * k)), REAL.LANCZOS)
     few = im.getcolors(4096)
@@ -299,7 +300,15 @@ class Chapter(book.Chapter):
                      % (self.p, q['id'], self.p, q['id'], self.qnum(q), qtypes.answer(q), self.clean(q['rat'], base=4)))
         return '\n'.join(h + ['</section>'])
 
+    def build(self):
+        """The review status, from REVIEWER_SIGNOFF.md, stands under the lead of the opening page."""
+        note = '<p class="revstat"><strong>Clinical review:</strong> %s</p><nav class="inthis"' % backmatter.common.reviewed(self.n)
+        return super().build().replace('<nav class="inthis"', note, 1)
+
     def text_page(self, pg, html):
+        if pg['id'] == 'references':                    # each figure has its credit under it: the list at the end is for the website
+            html, _, credits = html.partition('<h2 id="figure-credits">')
+            assert credits, 'chapter %d: no figure credits found' % self.n
         soup = self.clean(html)
         if pg['id'] not in ('references', 'outcomes', 'summary'):
             INDEX.mark(soup, self.p + pg['id'], pg['title'])
@@ -499,6 +508,7 @@ def back_matter(chs):
     places = lambda L: ', '.join('<a href="#c%d-outcomes">%d.%d</a>' % (c, c, i) for c, i in L)
     table = lambda cap, rows: ('<div class="tbl"><table class="cross"><caption>%s</caption><colgroup><col style="width:24%%"><col style="width:76%%"></colgroup><thead><tr><th scope="col">Competency</th><th scope="col">Learning outcomes</th></tr></thead><tbody>%s</tbody></table></div>' % (cap, rows))
     out.append(appendix('F', 'Competency Crosswalk', 'Which learning outcomes meet each College of Nurses of Ontario entry-to-practice competency. Each number on the right is a learning outcome: 5.2 is outcome 2 of Chapter 5. The competency numbers come from the two documents cited in Chapter 1: the 2019 list for RNs and the 2023 list for RPNs.',
+                        '<p><strong>A revision is coming.</strong> %s</p>' % backmatter.REVISION +
                         table('RN competencies', ''.join('<tr><th scope="row">%s %s</th><td>%s</td></tr>' % (role, c, places(L)) for (role, c), L in x['rn'])) +
                         table('RPN competencies', ''.join('<tr><th scope="row">%s</th><td>%s</td></tr>' % (c, places(L)) for c, L in x['rpn'])) +
                         '<h2 id="not-addressed">Not Addressed in This Book</h2><p>%s</p>' % backmatter.NOT_HERE +
@@ -593,7 +603,10 @@ def front(chs):
  <p><strong>Find something fast.</strong> The back of the whole book has the answers and rationales (Appendix A), every skill from A to Z (B), a glossary (C), abbreviations (D), usual values (E), the competency crosswalk (F) and an index. Printable checklists with the steps only are at opensourcenursing.ca.</p>
  <p><strong>The steps tables.</strong> Each step gives the action, the reason and the evidence behind it. A star <span class="star">★</span> marks a <strong>critical step</strong>: skip it or do it wrongly, and it could injure the client or you, with no later step to catch the mistake. The other steps matter too. The star shows where an error does harm by itself. Where the evidence has moved on from traditional teaching, the text says so.</p>
  <p><strong>Where the evidence comes from.</strong> {backmatter.common.HIERARCHY}</p>
+ <p><strong>Types of evidence.</strong> {evidence.LEAD}</p>
+ <dl class="evl">{''.join('<div><dt><strong>%s:</strong></dt> <dd>%s</dd></div>' % x for x in evidence.legend())}</dl>
  <p><strong>RPN and RN students.</strong> The skills, the steps and the critical steps are the same for both. RN students also need the RN Focus boxes and the questions marked RN, which deal with clients who are complex, less predictable or at higher risk, and with assigning care. RPN students are welcome to use them too.</p>
+ <p><strong>New competencies in 2027.</strong> {backmatter.REVISION}</p>
  <p><strong>An Ontario book.</strong> The laws, the scope of practice and the competencies in this book are Ontario's. If you study or work somewhere else in Canada, the steps and the evidence still apply, but check your own regulator's rules wherever you see a Scope in Practice box.</p>
  <p><strong>What is not here.</strong> This book covers the core skills of a practical nursing or nursing program. It does not teach 12-lead electrocardiograms and telemetry, implanted port access, parenteral nutrition, subcutaneous infusions (hypodermoclysis), eye and ear irrigation, casts, splints and bandaging, or mental status and suicide risk screening. It also has no section on admission, transfer and discharge as a process. Learn these from your program, your agency's policy and a qualified teacher.</p>
  <p><strong>Your agency comes first.</strong> Policies, products and orders differ between agencies. When this book and your agency's policy differ, follow the policy, and ask why.</p>
@@ -615,11 +628,15 @@ table.steps, table.lo { table-layout: fixed }
 table.steps tbody th { white-space: nowrap }
 table.steps tr.crit td:nth-child(2) { font-weight: 700 }
 table.steps td:last-child { font-size: 7.9pt; color: #55616f; overflow-wrap: break-word }
+table.steps .evt { display: block; margin-top: 1.5pt; font-size: 7.4pt; font-weight: 700; line-height: 1.2; color: #1d2733 }
 .docnote { font-family: "Atkinson Mono", "Consolas", monospace; font-size: 8.5pt; line-height: 1.45; background: #f4f6f9; border-left: 4pt solid #1e3a5f; padding: 7pt 10pt; margin: 8pt 0 12pt; overflow-wrap: anywhere; clear: both; break-inside: avoid-page }
 dl.sbar { break-inside: avoid-page }
 dl.sbar dt { width: 16pt; height: 14pt; margin: 0 0 -14pt }     /* not a float: WeasyPrint sometimes set the text a line too low */
 dl.sbar dd { margin: 0 0 4pt 18pt }
 .legend-star { font-size: 9pt; color: #55616f }
+.inthis li { font-size: 9.4pt; line-height: 1.3 } .inthis a { padding: 2.3pt 0 } .tight .inthis li { font-size: 9pt; line-height: 1.25 } .tight .inthis a { padding: 1.3pt 0 }      /* the list stays on the opening page: check_pdf.py */
+.revstat { font-size: 9pt; line-height: 1.35; margin: -8pt 0 12pt; color: #1d2733 } .tight .revstat { font-size: 8.6pt; margin: -10pt 0 9pt }
+.evl { columns: 2; column-gap: 14pt; margin: 3pt 0 6pt } .evl div { break-inside: avoid; margin: 0 0 2.5pt } .evl dt, .evl dd { display: inline; margin: 0 }
 ul.small { font-size: 7.6pt; line-height: 1.32; padding-left: 12pt }
 ul.small li { margin-bottom: 1.5pt }
 h3.stage { margin-top: 18pt }

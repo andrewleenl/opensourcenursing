@@ -9,7 +9,7 @@ check_book.py adds the checks that need the whole book.
 Prints PROBLEM lines and exits with 1 if there are any. Standard library only.
 """
 import collections, html, importlib, json, os, re, sys
-import qtypes
+import evidence, qtypes, step_rules
 
 def txt_all(h): return html.unescape(re.sub(r"<[^>]+>", " ", h))
 
@@ -43,6 +43,14 @@ def main(path):
             probs.append(f"{fid}: image file not found on disk: {src}")
     for block in re.findall(r"<figure.*?</figure>", everything, re.S):
         if 'class="credit"' not in block: probs.append("figure without a credit line")
+    # every figure is named in the text, a table or a question, not only in its own caption
+    said = re.sub(r"<figure.*?</figure>", " ", " ".join(p.get("html", "") + p.get("case", "") for p in pages if p["id"] != "references") + json.dumps(D["questions"], ensure_ascii=False), flags=re.S)
+    said = {x for m_ in re.findall(r"\bFigures?\s((?:\d+\.\d+(?:, and | and |, | or )?)+)", re.sub(r"<[^>]+>", "", said)) for x in re.findall(r"\d+\.\d+", m_)} | {x for m_ in re.findall(r"\bFigures (\d+\.\d+) to (\d+\.\d+)", re.sub(r"<[^>]+>", "", said))
+            for x in [f"{m_[0].split('.')[0]}.{k}" for k in range(int(m_[0].split(".")[1]), int(m_[1].split(".")[1]) + 1)]}
+    for num in re.findall(r"<figcaption[^>]*>(?:\s|<[^>]+>)*Figure (\d+\.\d+)", everything):
+        if num not in said: probs.append(f"Figure {num} is not mentioned in the text: write (<a href=\"#fig-slug\">{{{{ref:slug}}}}</a>) where the reader needs it")
+    # steps
+    for t in re.findall(r'<table class="steps".*?</table>', body, re.S): probs += step_rules.problems(t)
     # citations
     if refs_page:
         reftxt = html.unescape(re.sub(r"<[^>]+>", " ", refs_page["html"].split('id="figure-credits"')[0]))
@@ -88,7 +96,7 @@ def main(path):
     # evidence: a starred step needs more than a general textbook or "agency policy"
     weak = re.compile(r"^(?:(?:Doyle (?:&amp;|&|and) McCutcheon|Ernstmeyer (?:&amp;|&|and) Christman|Lapum et al\.|Olinde|Cooper (?:&amp;|&|and) Gosnell|Health ?Link ?BC)[ ,(]*(?:20\d\d[a-z]?|n\.d\.)\)?|(?:agency|employer|unit) policy|standard nursing practice)$", re.I)
     for pg in pages:
-        for n, act, ev in re.findall(r'<tr class="crit".*?</span> (\d+)<.*?<td role="cell">(.*?)</td>.*?<td role="cell">([^<]*(?:<(?!/td)[^<]*)*)</td></tr>', pg.get("html", ""), re.S):
+        for n, act, ev in re.findall(r'<tr class="crit".*?</span> (\d+)<.*?<td role="cell">(.*?)</td>.*?<td role="cell">([^<]*(?:<(?!/td)[^<]*)*)</td></tr>', evidence.untagged(pg.get("html", "")), re.S):
             parts = [x.strip() for x in re.split(r";", html.unescape(re.sub(r"<[^>]+>", "", ev))) if x.strip()]
             if parts and all(weak.match(x) for x in parts): probs.append(f"{pg['title'].split()[0]} step {n}: a critical step rests only on: {'; '.join(parts)}")
     # style

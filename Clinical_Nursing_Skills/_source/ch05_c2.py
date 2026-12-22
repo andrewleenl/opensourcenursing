@@ -13,12 +13,13 @@ SPO2 = skill_open(
 {{fig:spo2_finger}}
 <h2 id="{ID}-steps">Steps</h2>
 ''' + steps("Table 5.20 Measuring oxygen saturation (★ critical step)", [
- (True, START + ". Look at the client first: colour, effort, alertness. If they are struggling to breathe, call for help before you measure.", "The number must never delay help. Seriously ill clients get oxygen right away.", "O'Driscoll et al. (2017)"),
+ (False, "Complete the before-care routine (Section 1.1).", "Sets up safe care.", "Section 1.1"),
+ (True, "Look at the client first: colour, effort, alertness. If they are struggling to breathe, call for help before you measure.", "The number must never delay help. Seriously ill clients get oxygen right away.", "O'Driscoll et al. (2017)"),
  (False, "Note whether the client is on room air or oxygen, and how much.", "SpO₂ means little unless you know what the client is breathing.", "Standard nursing practice"),
- (False, "Choose a warm site with good blood flow. Use the hand on the side away from the blood pressure (BP) cuff. Warm a cold hand, or use an earlobe sensor.", "The sensor needs a pulse to read. Cold, poor circulation and an inflated cuff all weaken the signal.", HCO + "; Lapum et al. (2021)"),
+ (False, "Choose a warm site with good blood flow. Use the hand on the side away from the blood pressure (BP) cuff. Warm a cold hand, or use an earlobe sensor (<a href=\"#fig-spo2_ear\">{{ref:spo2_ear}}</a>).", "The sensor needs a pulse to read. Cold, poor circulation and an inflated cuff all weaken the signal.", HCO + "; Lapum et al. (2021)"),
  (False, "Remove dark nail polish, or choose another finger. Artificial or very long nails may stop the sensor from fitting.", "These can block the light or hold the sensor away from the skin.", HCO + "; Aggarwal et al. (2023)"),
  (False, "Place the sensor with the light directly opposite the detector. Keep the hand still and at rest, out of bright light.", "Poor fit, movement and bright light cause false readings.", HCO),
- (False, "Wait for a steady signal. Check that the pulse rate on the screen matches the pulse you count.", "If the two pulse rates do not match, do not trust the SpO₂.", "Lapum et al. (2021)"),
+ (False, "Wait for a steady signal. Check that the pulse rate on the screen matches the pulse you count (<a href=\"#fig-spo2_finger\">{{ref:spo2_finger}}</a>).", "If the two pulse rates do not match, do not trust the SpO₂.", "Lapum et al. (2021)"),
  (False, "Compare the number with the client's target and earlier readings, and with how they look and breathe.", "A trend is more reliable than a single number.", HCO),
  (True, "If the reading and the client do not match, try another site. If you are still in doubt, act as if the oxygen is low, and ask about an arterial blood gas.", "The oximeter may read higher than the true value, most often in clients with dark skin.", HCO),
  (False, "If the sensor stays on, move it and check the skin at least as often as the manufacturer directs.", "Pressure and warmth can injure the skin.", "Manufacturer's directions"),
@@ -52,15 +53,16 @@ SPO2 = skill_open(
 HWB = skill_open(
  '<p>Weight is used to calculate medication doses, plan nutrition and track fluid. Height is needed for body mass index (BMI) and for many doses. A wrong weight can lead to a wrong dose, so measure it. Do not estimate it or copy an old value (Institute for Safe Medication Practices Canada [ISMP Canada], 2016). For many people, being weighed is also stressful. How you do it decides whether they come back.</p>',
  "Who does this", '<p>Measuring height, weight and waist is not a controlled act and needs no order. RNs, RPNs, students and, in many settings, unregulated care providers do it. The nurse interprets the result. Use a mechanical lift with a scale only if you have been trained on it (Section 3.7).</p>',
- ["Calibrated scale for this client: standing, chair, wheelchair, bed or lift scale, with enough capacity", "Wall-mounted height measure (stadiometer)", "Flexible, non-stretch tape measure", "Clean paper or a wipe for the scale platform", "A private space"]) + '''
+ ["Calibrated scale for this client: standing, chair, wheelchair (<a href=\"#fig-scale\">{{ref:scale}}</a>), bed or lift scale, with enough capacity", "Wall-mounted height measure (stadiometer)", "Flexible, non-stretch tape measure", "Clean paper or a wipe for the scale platform", "A private space"]) + '''
 <h2 id="{ID}-steps">Steps</h2>
 ''' + steps("Table 5.22 Measuring height, weight and waist (★ critical step)", [
- (False, START + ". Ask permission to measure, explain why it is needed, and do it in private. Do not say the number aloud where others can hear.", "Many people have felt shamed in health care because of their size. Asking first is a national recommendation.", "Wharton et al. (2020)"),
+ (False, "Complete the before-care routine (Section 1.1).", "Sets up safe care.", "Section 1.1"),
+ (False, "Ask permission to measure, explain why it is needed, and do it in private. Do not say the number aloud where others can hear.", "Many people have felt shamed in health care because of their size. Asking first is a national recommendation.", "Wharton et al. (2020)"),
  (False, "Check the scale's weight limit. Use a chair, bed or lift scale if the client cannot stand steadily on their own.", "Scales are small, raised and easy to fall from.", "Standard nursing practice"),
  (False, "Zero the scale. Ask the client to remove shoes, heavy clothing, and items in their pockets.", "Shoes and a coat can add more than a kilogram.", CH),
  (True, "Ask the client to stand still in the centre of the scale, not holding on. Read the weight in <strong>kilograms</strong>. Check that the display is not in pounds.", "Holding on lowers the weight. In one Canadian case, a weight in pounds was charted as kilograms. The client got about double the dose of a blood thinner, which contributed to a bleed in the brain.", "ISMP Canada (2016); " + CH),
  (False, "For height: have the client stand with the feet together and the heels, buttocks, upper back and head against the measure, looking straight ahead (Table 5.23).", "Slouching or looking up changes the height.", CH),
- (False, "Ask for a deep breath in and hold. Lower the headpiece onto the top of the head, pressing the hair flat, and read at eye level.", "A deep breath straightens the spine.", CH),
+ (False, "Ask for a deep breath in and hold. Lower the headpiece onto the top of the head, pressing the hair flat, and read at eye level (<a href=\"#fig-stadiometer\">{{ref:stadiometer}}</a>).", "A deep breath straightens the spine.", CH),
  (False, "For waist: stand beside the client. Find the lowest rib and the top of the hip bone. Put the tape level around the body halfway between them, on bare skin, snug but not pressing in.", "The usual trouser line is too low. Measuring in the same place every time makes the numbers comparable.", "Health Canada (2016)"),
  (False, "Compare the weight with the last one. If it has changed by more than 2 kg and you cannot explain it, reweigh before you record it.", "A large sudden change is either an error or an important finding.", "Standard nursing practice"),
  (False, "Calculate BMI if it is needed: weight in kilograms divided by height in metres squared.", "BMI compares weight with height.", "Health Canada (2016)"),
@@ -116,7 +118,8 @@ EWS = skill_open(
 {{tab:ews_ladder}}
 <h2 id="{ID}-steps">Steps</h2>
 ''' + steps("Table 5.27 Scoring and escalating with an early warning score (★ critical step)", [
- (False, START + ". Measure every sign yourself, now. Count the respirations for 60 seconds.", "A score built on guessed or old numbers is false, and it looks official.", RCP + "; Drummond et al. (2020)"),
+ (False, "Complete the before-care routine (Section 1.1).", "Sets up safe care.", "Section 1.1"),
+ (False, "Measure every sign yourself, now. Count the respirations for 60 seconds.", "A score built on guessed or old numbers is false, and it looks official.", RCP + "; Drummond et al. (2020)"),
  (False, "Check alertness and confusion. Ask the client, or someone who knows them, \"Are you (or they) more confused than usual?\" If you do not know, assume that confusion is new.", "New confusion scores 3 on its own. It can come from infection, low oxygen or low blood pressure.", "RCP (2017, 2020)"),
  (False, "Use SpO₂ scale 1 unless an order says scale 2.", "Using scale 2 by mistake hides low oxygen.", RCP),
  (False, "Add the points, including 2 for oxygen. Check the sum, or let the electronic record do it.", "Adding errors are common when scores are done by hand.", "Vandervliet et al. (2021)"),

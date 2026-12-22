@@ -28,6 +28,10 @@ December 19, 2026. This file tells you how to continue.
 | `_source/reviews/LIBRARY_LIST.md` | Guidelines to get through the college library, and the steps that they would support. |
 | `_source/reviews/LAB_PHOTOS.md` | Photographs that Andrew can take in the lab, with the rules and the steps for adding them. Each figure on it already has a safe picture. |
 | `_source/changelog.json`, `book_log.py` | The dated change log, which `book_log.py stamp` copies to `errata.html`. `check_book.py` fails when the chapters change and the log does not, and when a question changes without a reason under `"questions"`. `question_options.json` holds the options at the last stamp. |
+| `_source/evidence.py`, `evidence_types.json` | The type of evidence of every cited source, printed under the sources in each steps table. |
+| `_source/step_rules.py` | What a script can check in a steps table: a starred step is one action, and the routine stands alone. |
+| `_source/export_critical_steps.py`, `reviews/critical_steps.xlsx` | The review sheet: one row for each ★ step. It never overwrites a sheet that was saved in Excel. |
+| `_source/reviews/STEP_CHANGES.html`, `EVIDENCE_LISTS.md`, `DECISIONS.md` | December 22, 2026, from the punch list: the steps that were split, before and after; the steps on weaker evidence; what Andrew has to decide. Andrew reads every chapter before any outside reviewer is asked. |
 | `_source/calc_checks.json` | The sum behind every calculation question, for `check_book.py`. |
 | `chapters/` | One PDF for each chapter, made by `build_skills_pdf.py chapters`. |
 | `_source/make_reference.py`, `reference.html`, `Clinical_Nursing_Skills_Checklists.pdf` | The online reference page and the steps-only checklists, and the script that makes both. |
@@ -138,6 +142,8 @@ errors, all figures load, every `#fig-…` link resolves, and the reference cros
   asks for it in the Claude app, which has Canvas access through Chrome).
 - December 21, 2026: every figure was reviewed and every drawing made for the book is gone. Open images replaced some, 114 became tables (`_source/chart_tables.py`), and the rest were removed. The cover is a public domain photo (`cover_art.py`). The before-and-after page is `C:\Users\andre\Downloads\Open_Images_Review\review.html`. Andrew has since reviewed them (December 22, 2026). Photographs that Andrew could take are in `reviews/LAB_PHOTOS.md`.
 - December 21, 2026 (later): 97 more open images were added across the 20 chapters (543 figures now), only as `{{fig:slug}}` lines; no other text changed. Every later figure in a chapter was renumbered. Andrew's review page, with the points for him to decide and what was looked for and not found, is `C:\Users\andre\Downloads\More_Images_Review\review.html` (reports `chNN.json` beside it). `_tools/skills_pdf/figure_places.json` is keyed by figure number: after adding figures, re-key it by slug before `tune_figures.py`.
+- The review punch list of December 22, 2026 (`Clinical_Nursing_Skills_punch_list.md`) is enacted, apart from what `_source/reviews/DECISIONS.md` lists for Andrew.
+- The revised RN and RPN entry-level competencies take effect in Ontario in September 2027 (CNO newsletter, October 2026). `competencies.json` then needs a new mapping: `check_book.py` fails from September 1, 2027 until it is done.
 - All 20 chapters are written. Andrew has reviewed all of the clinical content (December 22, 2026); `common.AUTHOR_REVIEW` says so in the book. Keep the AI statement to one short sentence at the end of `common.made()`: do not remove it, and do not make it more prominent.
 
 ## Andrew's preferences

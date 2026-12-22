@@ -13,7 +13,7 @@ it was met by changing words and not questions. Do not bring it back. When a che
 The page pointers of the finished PDF are checked by _tools\\skills_pdf\\check_pdf.py.
 """
 import ast, collections, concurrent.futures, datetime, glob, importlib, json, os, re, subprocess, sys
-import backmatter, book_log, common, qtypes, signoff
+import backmatter, book_log, common, evidence, qtypes, signoff
 HERE = os.path.dirname(os.path.abspath(__file__))
 
 def pct(a, b): return 100 * a / max(1, b)
@@ -26,7 +26,7 @@ def weak_stars(chs):
     bad = []
     for d in chs:
         for p in d["pages"]:
-            for r in re.findall(r'<tr class="crit".*?</tr>', p.get("html", ""), re.S):
+            for r in re.findall(r'<tr class="crit".*?</tr>', evidence.untagged(p.get("html", "")), re.S):
                 c = [backmatter.plain(x).strip() for x in re.findall(r"<t[hd][^>]*>(.*?)</t[hd]>", r, re.S)]
                 if len(c) >= 4 and all(WEAK.match(x.strip()) for x in c[-1].split(";")): bad.append(f"{p['title'].split()[0]}, starred step {c[0].replace('★', '').strip()}: the only evidence is {c[-1]}")
     return bad
@@ -85,6 +85,27 @@ def competencies(chs):
         box = {p["title"].split()[0] for p in d["pages"] if re.match(r"\d+\.\d+ ", p["title"]) and "box-rn-focus" in p.get("html", "")}
         said = {s for r in common.COMPETENCIES["chapters"][str(d["n"])] for s in r.get("rn_focus", [])}
         bad += [f"the RN Focus box in {s} has no RN outcome" for s in sorted(box - said)] + [f"an RN outcome names an RN Focus box in {s}, and there is none" for s in sorted(said - box)]
+    return bad
+
+def grade(text):
+    """Flesch-Kincaid grade of plain text, with a simple count of syllables."""
+    S = [s for s in re.split(r"(?<=[.?!:;])\s+", text) if len(s.split()) > 2]; W = [w for s in S for w in re.findall(r"[A-Za-z][A-Za-z'’]*", s)]
+    syl = sum(max(1, len(re.findall(r"[aeiouy]+", re.sub(r"(?:[^laeiouy]es|[^laeiouy]e|(?<![td])ed)$", "", w.lower())))) for w in W)
+    return .39 * len(W) / max(1, len(S)) + 11.8 * syl / max(1, len(W)) - 15.59
+
+def standing(chs):
+    """What the December 2026 review found right, and asked to keep: licences of joined pictures, reading level, letters of the keys."""
+    bad = []; key = collections.Counter(q["ans"][0] for d in chs for q in d["questions"] if qtypes.kind(q) == "mc"); levels = {}
+    for d in chs:
+        body = " ".join(p.get("html", "") for p in d["pages"] if p["id"] != "references" and p["kind"] == "text")
+        for f in re.findall(r"<figure.*?</figure>", body, re.S):
+            c = backmatter.plain(" ".join(re.findall(r'<span class="credit">(.*?)</span>\s*</figcaption>', f, re.S)) or f); n = re.search(r"Figure \d+\.\d+", backmatter.plain(f)).group(0)
+            if re.search(r"\bBY(?:-NC)?-ND\b", c): bad.append(f"{n}: a licence that allows no derivatives")
+            if re.search(r"BY-SA", c) and re.search(r"BY-NC\b", c): bad.append(f"{n}: joins a share-alike picture (CC BY-SA) and a non-commercial one")
+        levels[d["n"]] = grade(backmatter.plain(re.sub(r"<(figure|table|h\d).*?</\1>", " ", re.sub(r"</(?:p|li|dd|dt)>", ". ", body), flags=re.S)))
+    n = sum(key.values()); bad += [f"multiple choice: {k.upper()} is the key in {pct(v, n):.0f}% of the questions (want 20 to 30%)" for k, v in sorted(key.items()) if not 20 <= pct(v, n) <= 30]
+    bad += [f"chapter {k}: reading level is grade {v:.1f} (want 9 or less)" for k, v in levels.items() if v > 9]
+    print("reading level, by chapter:", " ".join(f"{k}:{v:.1f}" for k, v in levels.items()), "| keys", dict(sorted(key.items())))
     return bad
 
 def each_chapter():
@@ -153,7 +174,7 @@ def main():
         for r in bad: probs.append(f"reference, chapter {r['ch']}: {r['state']}: {r['link']} ({r['note']})")
     else: probs.append("no link report: run tools\\linkcheck.py")
     chs = backmatter.chapters()
-    probs += calculations(chs) + cross_references(chs) + competencies(chs) + backmatter.index_gaps(chs) + backmatter.gathered_gaps(chs) + book_log.problems(chs) + weak_stars(chs) + about_pages(chs) + each_chapter()
+    probs += calculations(chs) + cross_references(chs) + competencies(chs) + backmatter.index_gaps(chs) + backmatter.gathered_gaps(chs) + book_log.problems(chs) + weak_stars(chs) + about_pages(chs) + standing(chs) + each_chapter()
     probs += [f"{d['file']}: section {p['title'].split()[0]} has the address #{p['id']}, so links to it would break" for d in chs for p in d["pages"] if re.match(r"\d+\.\d+ ", p["title"]) and p["id"] != "s%02d-%s" % (d["n"], p["title"].split()[0].split(".")[1])]
     if "--table" in sys.argv:
         os.makedirs(os.path.join(HERE, "reports"), exist_ok=True)

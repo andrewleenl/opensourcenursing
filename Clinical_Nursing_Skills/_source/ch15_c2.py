@@ -22,9 +22,9 @@ DRAINS = skill_open('''<p>After some operations, fluid collects in the space tha
 <h2 id="{ID}-types">Know your drain</h2>
 {{fig:drains_photo}}
 <ul>
-<li><strong>Jackson-Pratt (JP):</strong> a soft bulb. Squeezed flat, it pulls gently as it tries to refill.</li>
-<li><strong>Hemovac:</strong> a round container with a spring. It holds up to 500 mL (TRU, 2018). Flattened, it pulls.</li>
-<li><strong>Vacuum bottle (Redon):</strong> a bottle with the air already taken out. You change it when the vacuum is gone, as the maker describes.</li>
+<li><strong>Jackson-Pratt (JP):</strong> a soft bulb. Squeezed flat, it pulls gently as it tries to refill (<a href="#fig-jp">{{ref:jp}}</a>).</li>
+<li><strong>Hemovac:</strong> a round container with a spring (<a href="#fig-drains_photo">{{ref:drains_photo}}</a>). It holds up to 500 mL (TRU, 2018). Flattened, it pulls.</li>
+<li><strong>Vacuum bottle (Redon):</strong> a bottle with the air already taken out (<a href="#fig-redon">{{ref:redon}}</a>). You change it when the vacuum is gone, as the maker describes.</li>
 <li><strong>Penrose:</strong> a flat, soft tube with no suction. It drains onto gauze. A safety pin keeps it from sliding in. Change the dressing often, protect the skin, and describe or weigh what is on the gauze.</li></ul>
 {{fig:jp}}
 {{fig:redon}}
@@ -44,14 +44,15 @@ DRAINS = skill_open('''<p>After some operations, fluid collects in the space tha
 {{fig:jpclosed}}
 <h2 id="{ID}-steps">Steps</h2>
 ''' + steps("Table 15.20 Emptying a closed suction drain (★ critical step)", [
-  (False, "Check the care plan: which drains, how often, and what amount to report. Read the last amounts. Complete your before-care routine (Section 1.1), with two identifiers.", "You need the trend to read today's number.", TR),
+  (False, "Complete your before-care routine (Section 1.1), with two identifiers.", "Sets up safe care.", "Section 1.1"),
+ (False, "Check the care plan: which drains, how often, and what amount to report. Read the last amounts.", "You need the trend to read today's number.", TR),
   (False, "Clean your hands. Put on gloves, and eye and face protection if it may splash. Put the pad under the drain.", "Opening the plug can spray fluid.", RP + "; " + TR),
   (False, "<strong>Look before you empty:</strong> the site, the tube and its stitch, the bulb, and the colour. Follow the tube from the skin to the bulb.", "Clots, kinks and a loose stitch are easy to miss once the bulb is empty.", RCH + "; " + AHS),
   (False, "Empty it when it is <strong>one-third to one-half full, and at least once each shift</strong>.", "A full bulb has no suction left, and its weight pulls on the stitch.", TR + "; " + AHS),
   (True, "Open the plug, pointing it <strong>away from your face</strong>. Do not touch the inside of the spout or the plug.", "A splash can carry blood-borne viruses into your eyes. A clean spout protects the client from germs.", RP + "; " + TR),
-  (False, "Turn the bulb over and pour into the cup. <strong>The spout must not touch the cup.</strong>", "The cup is not sterile.", ORN),
+  (False, "Turn the bulb over and pour into the cup (<a href=\"#fig-jpempty\">{{ref:jpempty}}</a>). <strong>The spout must not touch the cup.</strong>", "The cup is not sterile.", ORN),
   (False, "Wipe the spout and the plug with an alcohol swab.", "It removes fluid in which germs can grow.", AHS + "; " + TR),
-  (True, "<strong>Squeeze all of the air out. While it is flat, put the plug in.</strong> For a Hemovac, press it flat on a firm surface.", "Flat and plugged means that the suction is on. A bulb plugged while full of air does nothing, and blood collects inside the client.", "RCH (2023); Toronto East Health Network [TEHN] (2019); AHS (2022)"),
+  (True, "<strong>Squeeze all of the air out. While it is flat, put the plug in (<a href=\"#fig-jpclosed\">{{ref:jpclosed}}</a>).</strong> For a Hemovac, press it flat on a firm surface (<a href=\"#fig-reactivate\">{{ref:reactivate}}</a>).", "Flat and plugged means that the suction is on. A bulb plugged while full of air does nothing, and blood collects inside the client.", "RCH (2023); Toronto East Health Network [TEHN] (2019); AHS (2022)"),
   (False, "<strong>Let go, and watch.</strong> It should stay flat, and refill only slowly. If it fills with air, look for an open plug, a loose join, or holes in the tube that have slipped out of the skin.", "An air leak means no suction.", RCH),
   (True, "Fasten it to the gown, <strong>below the level of the wound, with slack in the tube</strong>. Never fasten it to the bed.", "When the client stands up, a drain that is pinned to the bed comes out.", "RCH (2023); TEHN (2019); TRU (2018)"),
   (False, "Read the amount at eye level, on a flat surface. Note the colour, thickness and smell.", "A tilted cup gives a wrong number.", TR),
@@ -80,7 +81,8 @@ DRAINS = skill_open('''<p>After some operations, fluid collects in the space tha
 SUTURES = skill_open('''<p>Sutures (stitches) and staples hold the edges of a wound together until the skin can hold itself. If they come out too early, the wound can open. If they stay too long, they leave marks and can become infected. The cutting takes a minute. The judgment, <strong>is this wound ready?</strong>, is the skill.</p>''',
  "suture and staple removal", '''<p>You need an <strong>order or directive, in every setting</strong>. Suture and staple removal is not on the list of procedures that nurses may initiate (O. Reg. 275/94, ss. 15, 15.1). The order should say when, and whether to take out all of them or every second one.</p>
 <p>RPNs and RNs both do this skill. If the wound does not look ready, do not carry out the order. Call the prescriber.</p>''',
- ["Suture removal kit: fine scissors or stitch cutter, and forceps; or a staple remover", "Clean gloves; sterile supplies if policy or the wound calls for them", "Sterile saline and gauze", "Adhesive skin strips", "Dry gauze, to count the removed stitches or staples on", "Dressing, if it is needed", "Sharps container", "Good light"]) + '''
+ ["Suture removal kit: fine scissors or stitch cutter, and forceps; or a staple remover (<a href=\"#fig-remover\">{{ref:remover}}</a>)", "Clean gloves; sterile supplies if policy or the wound calls for them", "Sterile saline and gauze", "Adhesive skin strips", "Dry gauze, to count the removed stitches or staples on", "Dressing, if it is needed", "Sharps container", "Good light"]) + '''
+<p class="small">Source note: For steps 9, 11 and 13, we found no Ontario or Canadian nursing guideline that we could open in December 2026, only patient guides from hospitals in Ontario and Alberta. A nursing guideline from a hospital in Australia is cited first.</p>
 <h2 id="{ID}-evidence">When is it time?</h2>
 ''' + table("Table 15.21 Usual time before sutures come out", ["Place", "Days (U.S. family physicians)", "Days (Queen's University)"], [
   ("Face", "3 to 5", "4 to 5"),
@@ -103,22 +105,23 @@ SUTURES = skill_open('''<p>Sutures (stitches) and staples hold the edges of a wo
 <h2 id="{ID}-steps">Steps</h2>
 ''' + steps("Table 15.22 Removing interrupted sutures or staples (★ critical step)", [
   (False, "Check the order: all, or every second one? Find the operation date, and how many were put in. Ask about healing problems, and allergies to tape.", "No order, no removal.", NB + "; WA Country Health Service [WACHS] (2022)"),
-  (False, "Complete your before-care routine (Section 1.1), with two identifiers. Offer pain relief. Say that it pulls or pinches, and should not be sharp.", "People expect it to hurt more than it does.", TR),
+  (False, "Complete your before-care routine (Section 1.1), with two identifiers.", "Sets up safe care.", "Section 1.1"),
+ (False, "Offer pain relief. Say that it pulls or pinches, and should not be sharp.", "People expect it to hurt more than it does.", TR),
   (False, "Clean your hands, and put on gloves. Take off the dressing. Change your gloves, with hand hygiene between.", "The old dressing is dirty.", TR),
-  (True, "<strong>Inspect the whole line. Are the edges closed, dry and calm?</strong> If there is a gap, drainage, heat, swelling or pus, stop and call.", "A wound that is not healed can open. Once the stitches are out, you cannot put them back.", "Tecson et al. (2025), for the signs; NHS Borders (2025); WACHS (2022)"),
+  (True, "<strong>Inspect the whole line (<a href=\"#fig-staples\">{{ref:staples}}</a>). Are the edges closed, dry and calm?</strong> If there is a gap, drainage, heat, swelling or pus, stop and call.", "A wound that is not healed can open. Once the stitches are out, you cannot put them back.", "Tecson et al. (2025), for the signs; NHS Borders (2025); WACHS (2022)"),
   (False, "Clean the line with saline, if it has crusts. Let it dry.", "Crusts hide the thread, and make it stick.", TR),
-  (False, "<strong>Suture:</strong> lift the knot with forceps. Cut <strong>one side, under the knot, right at the skin</strong>.", "It leaves only clean thread to pass under the skin.", WA + "; " + TR),
+  (False, "<strong>Suture:</strong> lift the knot with forceps. Cut <strong>one side, under the knot, right at the skin</strong> (<a href=\"#fig-suture\">{{ref:suture}}</a>).", "It leaves only clean thread to pass under the skin.", WA + "; " + TR),
   (True, "Pull the knot up and across the wound line, in one smooth move. <strong>Never pull the part that was outside through the skin.</strong>", "Thread on the surface carries germs, and would drag them into the wound.", WA + "; " + TR),
-  (False, "<strong>Staple:</strong> slide both lower tips under the middle of the staple. Squeeze all the way. <strong>Do not lift while you squeeze.</strong> When both ends are out, lift it away.", "Lifting too soon tears the skin, and hurts.", WA + "; " + NB),
-  (True, "<strong>Take out every second one first. Look at the edges after each one.</strong>", "If the wound is going to open, the ones that are left will hold it.", WA + "; " + NB),
+  (False, "<strong>Staple:</strong> slide both lower tips under the middle of the staple. Squeeze all the way. <strong>Do not lift while you squeeze.</strong> When both ends are out, lift it away (<a href=\"#fig-staple\">{{ref:staple}}</a>).", "Lifting too soon tears the skin, and hurts.", WA + "; " + NB),
+  (True, "<strong>Take out every second one first. Look at the edges after each one (<a href=\"#fig-staplegloves\">{{ref:staplegloves}}</a>).</strong>", "If the wound is going to open, the ones that are left will hold it.", WA + "; " + NB),
   (True, "<strong>If the edges start to open, stop.</strong> Pull the edges together with adhesive strips, cover it, leave the rest in, and call the prescriber.", "Removing more makes the gap longer. The ones that are left are holding the wound.", WA + "; " + TR),
   (False, "Place strips across the line, with small gaps between, so that they reach at least 1.5 to 2 cm past each side.", "They take over some of the pull.", TR),
   (False, "If it stays closed, and the order is for all of them, take out the rest. Add strips.", "You have tested the wound step by step.", TR),
-  (True, "<strong>Count them, and check each one.</strong> The thread should be whole. The number out should match the number in.", "A piece left behind can cause infection.", WA + "; " + NB),
+  (True, "<strong>Count them, and check each one (<a href=\"#fig-stapleafter\">{{ref:stapleafter}}</a>).</strong> The thread should be whole. The number out should match the number in.", "A piece left behind can cause infection.", WA + "; " + NB),
   (False, "Put staples and blades in the sharps container. Complete your after-care routine (Section 1.1). Teach, and chart.", "Staples cut skin.", "PIDAC (2025)"),
  ]) + box("teach", "After the stitches are out", '''<p>The skin is closed, but it is weak for weeks. Shower, and do not soak. Pat dry. Let the strips fall off by themselves, usually in 1 to 3 weeks (TRU, 2018). Avoid lifting and straining for as long as the surgeon says. Support the incision with a pillow when you cough (Section 17.5). Call if it opens, drains, swells, or becomes hot or more painful.</p>''') + '''
 <h2 id="{ID}-open">When a wound opens</h2>
-<p><strong>Dehiscence</strong> means that the layers of a closed wound come apart. <strong>Evisceration</strong> means that an organ, usually bowel, comes out through the opening. It is rare, and it is an emergency. Most wounds that open do so 5 to 8 days after surgery (Tecson et al., 2025). Coughing, vomiting, straining, obesity, smoking, poor nutrition and infection raise the risk (Bowen et al., 2024). The client may say, "It feels like something gave way." A gush of pink fluid through a dry incision is a warning, even when the skin still looks closed.</p>
+<p><strong>Dehiscence</strong> means that the layers of a closed wound come apart. <strong>Evisceration</strong> means that an organ, usually bowel, comes out through the opening (<a href="#fig-evisceration">{{ref:evisceration}}</a>). It is rare, and it is an emergency. Most wounds that open do so 5 to 8 days after surgery (Tecson et al., 2025). Coughing, vomiting, straining, obesity, smoking, poor nutrition and infection raise the risk (Bowen et al., 2024). The client may say, "It feels like something gave way." A gush of pink fluid through a dry incision is a warning, even when the skin still looks closed.</p>
 {{fig:evisceration}}
 ''' + box("safety", "Evisceration: the first minutes", '''<ol>
 <li><strong>Call for help, and stay.</strong> Someone else calls the surgeon and the rapid response team. At home or in long-term care, call 911.</li>
@@ -138,11 +141,12 @@ SUTURES = skill_open('''<p>Sutures (stitches) and staples hold the edges of a wo
 <h2 id="{ID}-doc">Documentation example</h2>
 ''' + doc("1100 Order verified: remove alternate staples, R knee, day 12. Incision 16 cm, approximated, dry, no warmth or swelling. 13 of 26 staples removed, all whole. Edges stayed closed. 10 adhesive strips applied. 13 staples remain. Pain 2/10 during removal. Taught: shower, pat dry, leave strips on, when to call. Return in 3 days as ordered. ——— C. Nakagawa, RPN")
 
-NPWT = skill_open('''<p><strong>Negative pressure wound therapy (NPWT)</strong> uses a pump to put gentle suction on a sealed wound. It removes fluid, pulls the edges together and keeps the wound covered. You may hear it called "the VAC", after one brand.</p>
+NPWT = skill_open('''<p><strong>Negative pressure wound therapy (NPWT)</strong> uses a pump to put gentle suction on a sealed wound (<a href="#fig-npwt">{{ref:npwt}}</a>). It removes fluid, pulls the edges together and keeps the wound covered. You may hear it called "the VAC", after one brand.</p>
 <p>The wound care nurse or a trained nurse usually applies it. <strong>This skill is what every nurse on every shift must do: check that it is working, keep the client safe, and know when to turn it off.</strong></p>''',
  "negative pressure therapy", '''<p>Monitoring NPWT is not a controlled act. Starting it, choosing the pressure and stopping it for good need an order. <strong>Changing the dressing</strong> means cleansing and packing a wound below the dermis. That is a controlled act, and most agencies ask for extra education first.</p>
 <p>RPNs and RNs both monitor. An RPN consults the RN when the client takes a blood thinner, the wound is near a large blood vessel or an organ, or the client is unstable.</p>''',
  ["The order: pressure, continuous or intermittent, and how often to change the dressing", "The pump, its charger, and the maker's alarm guide", "Spare canister", "Extra clear film, to patch a leak", "Gloves, and eye protection for a canister change", "Sterile saline, gauze and a cover dressing at the bedside, in case the pump has to stop"]) + '''
+<p class="small">Source note: For steps 8, 10, 11 and 14, we found no Ontario or Canadian guideline that we could open in December 2026. A health service policy from Australia is cited instead, with one from Scotland or a Canadian textbook beside it.</p>
 <h2 id="{ID}-evidence">What the evidence says</h2>
 <ul>
 <li><strong>Closed incisions at high risk:</strong> in a Cochrane review, 8.7% became infected with NPWT, and 11.75% with standard dressings. There was no clear difference in wounds that opened. Skin blisters were more common with NPWT (Norman et al., 2022).</li>
@@ -168,12 +172,16 @@ NPWT = skill_open('''<p><strong>Negative pressure wound therapy (NPWT)</strong> 
 ''' + steps("Table 15.24 Monitoring negative pressure wound therapy (★ critical step)", [
   (False, "Read the order and the last note: pressure, mode, date of the last change, and <strong>how many pieces of foam are inside</strong>.", "The pump shows what it was set to, and not what was ordered.", KCI + "; " + ONT),
   (True, "Ask about <strong>blood thinners and bleeding problems</strong>. Check the latest blood results.", "Bleeding is the danger that kills.", "Health Canada (2015); " + KCI),
-  (False, "Complete your before-care routine (Section 1.1), with two identifiers. Ask about pain. Clean your hands.", "New pain is an early warning.", LAU),
-  (False, "<strong>Look at the foam:</strong> it should be shrunk, firm and wrinkled, with the film sealed on all sides.", "Soft, raised foam means no suction, even if the pump is running.", "Solventum (2026a); " + LAU),
+  (False, "Complete your before-care routine (Section 1.1), with two identifiers.", "Sets up safe care.", "Section 1.1"),
+ (False, "Ask about pain. Clean your hands.", "New pain is an early warning.", LAU),
+  (False, "<strong>Look at the foam:</strong> it should be shrunk, firm and wrinkled, with the film sealed on all sides (<a href=\"#fig-vacleg\">{{ref:vacleg}}</a>).", "Soft, raised foam means no suction, even if the pump is running.", "Solventum (2026a); " + LAU),
   (False, "Run your eyes and fingers along the tube: clamps open, no kinks, joins tight. <strong>The client is not lying on it.</strong>", "Hard tubing can cause a pressure injury.", "Solventum (2026b); Norton et al. (2025)"),
   (False, "Read the pump: on, at the <strong>ordered pressure</strong>. One common pump is used at 50 to 150 mmHg below zero. The order decides.", "Too little does nothing. Too much hurts, and can cut off blood flow.", ONT + "; " + KCI),
-  (False, "<strong>Look at the fluid in the tube and the canister: colour and amount.</strong> Mark the level with the time.", "It is your window on the wound.", LAU + "; " + KCI),
-  (True, "<strong>Bright red blood, bile or stool in the tube? Turn the pump off. Leave the dressing on. Call for help.</strong> If it is bleeding, press firmly over the dressing. At home or in long-term care, call 911.", "Suction makes bleeding worse. Pulling the foam out can tear a clot away.", KCI + "; Apelqvist et al. (2017)"),
+  (False, "<strong>Look at the fluid in the tube and the canister: colour and amount.</strong> Mark the level with the time (<a href=\"#fig-canister\">{{ref:canister}}</a>).", "It is your window on the wound.", LAU + "; " + KCI),
+  (True, "<strong>Bright red blood, bile or stool in the tube? Turn the pump off.</strong>", "Suction makes bleeding worse.", KCI + "; Apelqvist et al. (2017)"),
+ (True, "Leave the dressing on.", "Pulling the foam out can tear a clot away.", KCI + "; Apelqvist et al. (2017)"),
+ (True, "<strong>Call for help.</strong> At home or in long-term care, call 911.", "This is an emergency.", KCI + "; Apelqvist et al. (2017)"),
+ (True, "If it is bleeding, press firmly over the dressing.", "Pressure slows the bleeding.", KCI + "; Apelqvist et al. (2017)"),
   (False, "Check the skin around the film: blisters, soggy skin, and signs of infection.", "Blisters are more common with NPWT.", "Norman et al. (2022); " + KCI),
   (False, "Check the battery, and plug the pump in. Put the pump where nobody will trip on it, and where the alarm can be heard.", "A silent pump is a wet dressing.", LAU),
   (True, "<strong>If therapy has been off for more than 2 hours, do not just turn the pump back on.</strong> The foam comes out, the wound is irrigated, and a new dressing goes on, by a nurse who is trained to do it. Call the prescriber or the wound nurse.", "Germs grow under a seal that has no suction.", "Ontario Health atHome North East (2024), for 22 hours of therapy a day; KCI (2007); CISSS des Laurentides (2021); Solventum (2026b)"),
@@ -181,9 +189,7 @@ NPWT = skill_open('''<p><strong>Negative pressure wound therapy (NPWT)</strong> 
   (True, "When the dressing is changed, <strong>count the foam pieces out against the number that went in</strong>. Write the new number on the film and in the chart.", "Foam does not dissolve. A piece left behind becomes an infection.", KCI + "; " + ONT),
   (False, "Complete your after-care routine (Section 1.1). Chart the pressure, seal, foam, fluid, skin and pain.", "The next shift compares with you.", SNP),
  ]) + '''
-<p class="small">Source note: For what to do after 2 hours without suction (step 11), we found no Ontario or Canadian nursing guideline that we could open in December 2026. The maker's safety information is cited instead, with a patient guide from Quebec.</p>
-<p class="small">Source note: For steps 7, 9, 10 and 13, we found no Ontario or Canadian guideline that we could open in December 2026. A health service policy from Australia is cited instead, with one from Scotland or a Canadian textbook beside it.</p>
-<p class="small">Source note: For steps 8, 10 and 12, we found no Ontario or Canadian nursing guideline that we could open in December 2026, only patient guides from hospitals in Ontario and Alberta. A nursing guideline from a hospital in Australia is cited first.</p>
+<p class="small">Source note: For what to do after 2 hours without suction (step 15), we found no Ontario or Canadian nursing guideline that we could open in December 2026. The maker's safety information is cited instead, with a patient guide from Quebec.</p>
 <p><strong>Before a dressing change:</strong> give pain relief early. If the foam sticks, it can be wet with sterile water or saline until it lets go (Solventum, 2026a). Policy says how long to turn the pump off first. For foam with silver, ask before you use saline, because saline may weaken the silver (KCI, 2007).</p>
 ''' + box("life", "NPWT at every age", '''<ul>
 <li><strong>Children:</strong> use only with a specialist team. A small body loses a dangerous amount of blood sooner. The pressure is often lower.</li>

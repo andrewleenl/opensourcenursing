@@ -23,7 +23,8 @@ TOPICAL = skill_open(
  ["MAR and the product", "Gloves: clean for intact skin, sterile if policy asks for them on broken skin", "Water, a soft cloth and a towel", "Tongue depressor or cotton-tipped applicator, to take cream from a jar", "For a patch: scissors or clippers for hair, a sticker label if policy uses one, and a secure container for the used patch", "A witness for an opioid patch, if policy asks for one"]) + '''
 <h2 id="{ID}-cream">Steps: creams, ointments and lotions</h2>
 ''' + steps("Table 12.17 Applying a topical medication (★ critical step)", [
- (False, "Do the routine in Table 12.6, with three checks and two identifiers. Read how much to use: a “thin layer” is not the same as “apply generously”.", "The amount is part of the dose.", BC + "; " + TRU),
+ (False, "Do the routine in Table 12.6, with three checks and two identifiers.", "Sets up safe care.", "Section 12.1"),
+ (False, "Read how much to use: a “thin layer” is not the same as “apply generously”.", "The amount is part of the dose.", BC + "; " + TRU),
  (False, "Put on gloves. Uncover only the area that you need.", "Gloves protect the client from germs. They also protect <strong>you</strong> from the medication, which can go through your skin.", TRU),
  (True, "Look at the skin: colour, warmth, swelling, broken areas, rash. If there is something new, stop and report it.", "Broken or inflamed skin absorbs more medication, and a rash may be a reaction to it.", STER),
  (False, "Gently wash off the old layer with water and a soft cloth. Pat dry. If the skin is very dry, apply the cream while it is still slightly damp.", "Old cream blocks the new dose. Damp skin holds moisture.", TRU),
@@ -36,15 +37,16 @@ TOPICAL = skill_open(
 <p>A common and serious mistake is to add a new patch and leave the old one on. Patches can be clear, small, or hidden on the back (<a href="#fig-patch_clear">{{ref:patch_clear}}</a>). A used patch is still dangerous: 10% to 95% of the medication can be left in it (AHS, 2021).</p>
 {{fig:patch_clear}}
 ''' + steps("Table 12.18 Changing a transdermal patch (★ critical step)", [
- (True, "Do the routine in Table 12.6. For an opioid patch, first check <strong>sedation and breathing</strong> (Section 7.5), and check that the client has been taking opioids regularly.", "A fentanyl patch can stop the breathing of a person who is not used to opioids.", FENT + "; " + PATCH),
+ (False, "Do the routine in Table 12.6.", "Sets up safe care.", "Section 12.1"),
+ (True, "For an opioid patch, first check <strong>sedation and breathing</strong> (Section 7.5), and check that the client has been taking opioids regularly.", "A fentanyl patch can stop the breathing of a person who is not used to opioids.", FENT + "; " + PATCH),
  (True, "Put on gloves. <strong>Find and remove the old patch.</strong> Look where the MAR says it is, then check the rest of the skin, including folds.", "Two patches give a double dose.", PATCH + "; " + FENT),
  (True, "If the old patch is missing, look in the bed and the clothes, assess the client, and report it.", "A lost opioid patch can harm a child, a visitor or a pet, or it may have been taken.", "Institute for Safe Medication Practices Canada (ISMP Canada, 2016a)"),
  (True, "Fold the old patch in half with the <strong>sticky sides together</strong>. Put it straight into the secure container, with a witness if policy says so. Never cut it.", "The medication left in it can poison someone.", PATCH + "; " + FENT),
- (False, "Look at the old site, and report any rash. Choose a <strong>new</strong> site: flat, dry, intact, with little hair, on the chest, back, flank or upper arm. Read the product's own rules about sites.", "The same site absorbs too much and becomes sore.", PATCH),
+ (False, "Look at the old site, and report any rash (<a href=\"#fig-patch_rash\">{{ref:patch_rash}}</a>). Choose a <strong>new</strong> site: flat, dry, intact, with little hair, on the chest, back, flank or upper arm. Read the product's own rules about sites.", "The same site absorbs too much and becomes sore.", PATCH),
  (False, "Clean the skin with <strong>water only</strong> for an opioid patch, and dry it well. No soap, alcohol, oil or lotion. If there is hair, clip it.", "These products change how much medication goes through the skin. Shaving makes tiny cuts.", FENT + "; " + PATCH),
  (False, "If policy asks for a label, write the date, time and your initials on a <strong>sticker</strong> before you apply it. Do not cover the printing on the patch.", "Makers generally advise against writing on a patch, because the pen or ink can damage it.", PATCH),
  (False, "Peel off the backing without touching the sticky side.", "Medication on your fingers goes into you, not the client.", TRU),
- (False, "Place the patch and press it flat with the palm of your hand. Hold a fentanyl patch for at least <strong>30 seconds</strong>. Check that all the edges are sealed.", "A loose patch gives an uncertain dose, and it can fall off onto someone else.", FENT + "; " + PATCH),
+ (False, "Place the patch and press it flat with the palm of your hand. Hold a fentanyl patch for at least <strong>30 seconds</strong>. Check that all the edges are sealed (<a href=\"#fig-patch_apply\">{{ref:patch_apply}}</a> shows a corner that has started to lift).", "A loose patch gives an uncertain dose, and it can fall off onto someone else.", FENT + "; " + PATCH),
  (False, "Take off your gloves. After an opioid patch, rinse your hands with <strong>water only</strong>.", "Soap and alcohol can help the medication to pass through your skin.", FENT),
  (False, "Document at once: the old patch removed and discarded, and the <strong>time, strength and exact site</strong> of the new one. Set the date of the next change.", "The next nurse must be able to find it.", PATCH + "; " + CNOD),
  (False, "Check on every shift that the patch is still there and still stuck. If an edge lifts, use first aid tape or a <strong>clear</strong> film. Never hide it under a dressing that you cannot see through.", "Hidden patches are forgotten.", PATCH)]) + '''
@@ -84,14 +86,15 @@ EYE = skill_open(
 {{fig:tear_system}}
 <h2 id="{ID}-steps">Steps</h2>
 ''' + steps("Table 12.19 Giving eye drops and ointment (★ critical step)", [
- (True, "Do the routine in Table 12.6. Check that the label says it is <strong>for the eye</strong>, and check <strong>which eye</strong>. Check the expiry date and the date that it was opened.", "Eye, ear and nose drops come in bottles that look alike. An open bottle does not stay clean for long. The label for timolol drops says one month.", BC + "; " + TIM),
+ (False, "Do the routine in Table 12.6.", "Sets up safe care.", "Section 12.1"),
+ (True, "Check that the label says it is <strong>for the eye</strong>, and check <strong>which eye</strong>. Check the expiry date and the date that it was opened.", "Eye, ear and nose drops come in bottles that look alike. An open bottle does not stay clean for long. The label for timolol drops says one month.", BC + "; " + TIM),
  (False, "Ask about contact lenses. Help the client to take them out, if the label says so. With an infected eye, the client should not wear them.", "Lenses can hold germs and medication against the eye.", EYEAB),
  (False, "Clean your hands and put on gloves if needed. Wipe any discharge from the inner corner to the outer corner, with a clean piece of gauze for each wipe.", "Wiping outward keeps germs away from the tear duct.", "Section 4.8"),
  (False, "Seat the client with the head back, or lying down. Give them a tissue. If both eyes need drops, start with the <strong>less affected</strong> eye.", "This lowers the chance of carrying an infection to the better eye.", EYEAHS),
  (False, "Ask the client to look up. With one finger, pull the lower lid gently down to make a pouch.", "Looking up moves the sensitive cornea out of the way.", EYEAB),
- (True, "Hold the bottle above the pouch. <strong>Do not let the tip touch</strong> the eye, the lid, the lashes or your glove. Let <strong>one drop</strong> fall into the pouch.", "Germs on the tip get into the drops. They can cause an infection that damages the eye, and even sight. One drop fills the eye.", TIM),
+ (True, "Hold the bottle above the pouch. <strong>Do not let the tip touch</strong> the eye, the lid, the lashes or your glove. Let <strong>one drop</strong> fall into the pouch (<a href=\"#fig-eye\">{{ref:eye}}</a>).", "Germs on the tip get into the drops. They can cause an infection that damages the eye, and even sight. One drop fills the eye.", TIM),
  (False, "Ask the client to close the eye gently, not to squeeze it. Wipe away any extra.", "Squeezing pushes the medication out.", SNP),
- (True, "For drops that affect the whole body, such as beta blockers for glaucoma, <strong>press gently on the inner corner of the closed eye, or keep the eye gently closed, for at least 2 minutes</strong>.", "It stops the drop from draining into the nose and the blood, where a beta blocker can slow the heart and tighten the airways.", TIM + "; Zimmerman et al. (1984)"),
+ (True, "For drops that affect the whole body, such as beta blockers for glaucoma, <strong>press gently on the inner corner of the closed eye (<a href=\"#fig-tear_system\">{{ref:tear_system}}</a>), or keep the eye gently closed, for at least 2 minutes</strong>.", "It stops the drop from draining into the nose and the blood, where a beta blocker can slow the heart and tighten the airways.", TIM + "; Zimmerman et al. (1984)"),
  (False, "If there is a second drop, wait <strong>at least 5 minutes</strong>, or longer if the label says so. One Canadian timolol label says 10 minutes.", "A second drop washes out the first.", EYEAB + "; Sandoz Canada (2023)"),
  (False, "Give <strong>drops before ointment</strong>, at least 10 minutes apart. For ointment, put a thin line along the pouch, then ask the client to close the eye for 30 to 60 seconds.", "Ointment forms a layer that keeps drops out.", EYEAB),
  (False, "Warn the client that vision may be blurred. Keep them safe from falls, and no driving until it clears.", "Ointment and some drops blur vision.", EYEAB),
@@ -119,14 +122,15 @@ EAR = skill_open(
 {{fig:ear_photo}}
 <h2 id="{ID}-steps">Steps</h2>
 ''' + steps("Table 12.20 Giving ear drops (★ critical step)", [
- (True, "Do the routine in Table 12.6. Check that the label says <strong>for the ear</strong>, and check which ear.", "Eye, ear and nose bottles look alike. Ear drops in an eye can injure it.", "College of Respiratory Therapists of Ontario (CRTO, 2022); " + CIPRO),
+ (False, "Do the routine in Table 12.6.", "Sets up safe care.", "Section 12.1"),
+ (True, "Check that the label says <strong>for the ear</strong>, and check which ear.", "Eye, ear and nose bottles look alike. Ear drops in an eye can injure it.", "College of Respiratory Therapists of Ontario (CRTO, 2022); " + CIPRO),
  (True, "Ask about a hole in the ear drum, ear tubes, recent ear surgery, or blood or pus from the ear. If the client has any of these, <strong>do not give the drops until the prescriber confirms</strong> that the product is safe.", "Some drops, such as gentamicin, can damage hearing if they pass through the ear drum. Others are made to be safe there.", "Hui (2013); American Academy of Pediatrics (AAP, 2022)"),
  (False, "<strong>Warm the bottle</strong> in your hand for 1 to 2 minutes. Never use hot water or a microwave.", "Cold drops can cause pain and dizziness.", CIPRO + "; MyHealth.Alberta.ca (2024b)"),
  (False, "Shake the bottle if the label says so. Help the client to lie with the affected ear up.", "Gravity does the work.", EARAHS),
  (False, "Wipe the outer ear if there is drainage. Do not put anything into the canal.", "A swab pushes wax and germs deeper.", "Section 4.8"),
- (False, "<strong>Straighten the canal.</strong> In an adult, pull the top of the ear gently <strong>up and back</strong>. In a child under 3 years, pull the lobe <strong>down and back</strong>.", "A curved canal stops the drops from reaching the end.", EARAHS + "; AAP (2022)"),
- (False, "Hold the tip just above the opening, without touching the ear. Let the ordered number of drops run down the <strong>side</strong> of the canal.", "A drop that lands in the middle can trap air. A clean tip keeps the bottle clean.", EARAHS + "; AAP (2022)"),
- (False, "If the label says so, press the small flap in front of the canal (the tragus) a few times.", "It helps to push the drops down.", CIPRO),
+ (False, "<strong>Straighten the canal.</strong> In an adult, pull the top of the ear gently <strong>up and back</strong> (<a href=\"#fig-ear1\">{{ref:ear1}}</a>). In a child under 3 years, pull the lobe <strong>down and back</strong> (<a href=\"#fig-ear\">{{ref:ear}}</a>).", "A curved canal stops the drops from reaching the end.", EARAHS + "; AAP (2022)"),
+ (False, "Hold the tip just above the opening, without touching the ear (<a href=\"#fig-ear_photo\">{{ref:ear_photo}}</a>). Let the ordered number of drops run down the <strong>side</strong> of the canal.", "A drop that lands in the middle can trap air. A clean tip keeps the bottle clean.", EARAHS + "; AAP (2022)"),
+ (False, "If the label says so, press the small flap in front of the canal (the tragus) a few times (<a href=\"#fig-ear2\">{{ref:ear2}}</a>).", "It helps to push the drops down.", CIPRO),
  (False, "Ask the client to stay on their side for as long as the label says. If it does not say, 5 minutes is reasonable.", "The medication needs time to spread.", EARAHS + "; MyHealth.Alberta.ca (2024b)"),
  (False, "Use a cotton ball only if it is ordered. Place it loosely at the opening.", "Dry cotton soaks up the medication.", EARAHS),
  (False, "Repeat on the other side if ordered. Help the client to sit up slowly. Document the ear, the drops, and any drainage, pain or dizziness.", "Dizziness after ear drops is a fall risk.", CNOD)]) + '''
@@ -153,12 +157,13 @@ NOSE = skill_open(
  ["MAR, and the spray labelled for the nose", "Tissues", "Gloves, if you will touch secretions", "A clean cloth to wipe the tip", "The product's instructions for priming"]) + '''
 <h2 id="{ID}-steps">Steps</h2>
 ''' + steps("Table 12.21 Giving a nasal spray (★ critical step)", [
- (True, "Do the routine in Table 12.6. Ask about nosebleeds, and about recent surgery, injury or sores in the nose. If there are any, <strong>hold a steroid spray and call</strong>.", "A steroid slows healing. Holes in the septum have been reported.", FLON),
+ (False, "Do the routine in Table 12.6.", "Sets up safe care.", "Section 12.1"),
+ (True, "Ask about nosebleeds, and about recent surgery, injury or sores in the nose. If there are any, <strong>hold a steroid spray and call</strong>.", "A steroid slows healing. Holes in the septum have been reported.", FLON),
  (False, "Ask the client to blow their nose <strong>gently</strong>.", "Mucus blocks the medication.", "Kelleher (2016); AHS (2023b)"),
- (False, "Shake and prime the spray as the label says.", "The first spray from a new pump may be mostly air.", FLON),
+ (False, "Shake and prime the spray as the label says (<a href=\"#fig-nose_prime\">{{ref:nose_prime}}</a>).", "The first spray from a new pump may be mostly air.", FLON),
  (False, "Seat the client upright, with the head tipped <strong>slightly forward</strong> or level. Do not tip it back for a spray.", "With the head back, the medication runs down the throat.", "Kelleher (2016); AHS (2023b)"),
  (False, "Use the <strong>opposite hand</strong>: the right hand for the left nostril, and the left hand for the right nostril.", "The spray then points away from the middle wall without effort.", "Kelleher (2016)"),
- (True, "Put the tip just inside the nostril. Aim <strong>up and slightly outward, toward the eye on the same side</strong>, and away from the septum.", "The septum is thin. A spray that hits it over and over can make it dry, sore and bloody, and may help to wear a hole in it.", FLON + "; Kelleher (2016)"),
+ (True, "Put the tip just inside the nostril (<a href=\"#fig-nose_adult\">{{ref:nose_adult}}</a>). Aim <strong>up and slightly outward, toward the eye on the same side</strong>, and away from the septum.", "The septum is thin. A spray that hits it over and over can make it dry, sore and bloody, and may help to wear a hole in it.", FLON + "; Kelleher (2016)"),
  (False, "Ask the client to press the pump while they breathe in <strong>gently</strong> through the nose. No hard sniff.", "A hard sniff pulls the medication past the nose and into the throat.", "Kelleher (2016)"),
  (False, "Ask them to breathe out through the mouth. Repeat on the other side if ordered. Wait for a few minutes before they blow their nose.", "It needs time to settle on the lining.", FLON + "; " + SNP),
  (False, "Wipe the tip and put the cap on. Document the product, the nostril and the number of sprays.", "One client, one bottle: never share.", "AHS (2023b); " + CNOD)]) + '''

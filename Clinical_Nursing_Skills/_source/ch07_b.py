@@ -17,7 +17,8 @@ PAIN = skill_open('''<p>A pain assessment finds out what the client feels, what 
  ], "A behaviour score of 6 is not the same as a client saying 6. Use each scale to follow one client over time. The scales are described here in our own words. Use your agency's approved copy at the bedside.") + '''
 <h2 id="{ID}-steps">Steps</h2>
 ''' + steps("Table 7.4 Assessing pain (★ critical step)", [
-  (False, "Complete your before-care routine (Section 1.1). Read the chart: diagnosis, recent surgery, last pain score, last pain medication and its effect, and the scale used before.", "You need to know what is expected for this client, and what has changed.", "Standard nursing practice"),
+  (False, "Complete your before-care routine (Section 1.1).", "Sets up safe care.", "Section 1.1"),
+ (False, "Read the chart: diagnosis, recent surgery, last pain score, last pain medication and its effect, and the scale used before.", "You need to know what is expected for this client, and what has changed.", "Standard nursing practice"),
   (True, "<strong>Ask the client about pain first, and accept the answer.</strong> Use their words: \"sore\", \"ache\", \"pressure\". Use a trained interpreter if you need one.", "Pain is personal, and the report should be respected. Some clients say no to \"pain\" but yes to \"discomfort\".", "Raja et al. (2020); " + ASPMN),
   (False, "Choose a validated scale that fits the client's age, thinking and language. Use the same one each time.", "Scores from different scales cannot be compared.", ASPMN + "; Hjermstad et al. (2011)"),
   (False, "Score the pain at rest, and again with movement, such as a deep breath, a cough or sitting up (Table 7.5).", "Pain that is low at rest can still stop a client from coughing and walking.", "Hospital for Sick Children (2025)"),

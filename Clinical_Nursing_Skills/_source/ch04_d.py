@@ -209,7 +209,7 @@ TERMS = [
 
 REFS = [
  ref("rn"), ref("scope"), ref("rpn"), ref("consent"),
- 'Accreditation Canada. (2021). <em>Required organizational practices: 2021 handbook</em>. Vitalité Health Network. ' + link("https://vitalitenb.ca/images/files/documents/medecins/2021_rop_handbook.pdf"),
+ 'Accreditation Canada. (2020). <em>Required organizational practices: 2021 handbook</em>. Vitalité Health Network. ' + link("https://vitalitenb.ca/images/files/documents/medecins/2021_rop_handbook.pdf"),
  'Alberta Health Services. (2024a). <em>Earwax</em>. MyHealth.Alberta.ca. ' + link("https://myhealth.alberta.ca/Health/pages/conditions.aspx?hwid=earwx"),
  'Alberta Health Services. (2024b). <em>Hearing aid care and trouble shooting tips</em>. ' + link("https://albertahealthservices.ca/assets/info/hpsp/if-hpsp-ca-hearing-aid-care-and-trouble-shooting-tips.pdf"),
  'Alberta Health Services. (2024c). <em>Pink eye: Care instructions</em>. MyHealth.Alberta.ca. ' + link("https://myhealth.alberta.ca/Health/aftercareinformation/pages/conditions.aspx?hwid=uh3303"),

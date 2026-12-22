@@ -229,7 +229,7 @@ RD = "Retrieved December 19, 2026, from "
 
 REFS = [
  ref("rn"), ref("scope"), ref("rpn"), ref("consent"), ref("hcca"),
- 'Accreditation Canada. (2021). <em>Required organizational practices: 2021 handbook</em>. Vitalité Health Network. ' + link("https://vitalitenb.ca/images/files/documents/medecins/2021_rop_handbook.pdf"),
+ 'Accreditation Canada. (2020). <em>Required organizational practices: 2021 handbook</em>. Vitalité Health Network. ' + link("https://vitalitenb.ca/images/files/documents/medecins/2021_rop_handbook.pdf"),
  'Anderson, O., Boshier, P. R., &amp; Hanna, G. B. (2012). ' + coch(2012, 1, "Interventions designed to prevent healthcare bed-related injuries in patients.", "CD008931.pub3"),
  'Bellenger, E. N., Ibrahim, J. E., Lovell, J. J., &amp; Bugeja, L. (2018). The nature and extent of physical restraint–related deaths in nursing homes: A systematic review. <em>Journal of Aging and Health, 30</em>(7), 1042–1061. ' + doi("10.1177/0898264317704541"),
  'Beniczky, S., Trinka, E., Wirrell, E., Abdulla, F., Al Baradie, R., Alonso Vanegas, M., Auvin, S., Singh, M. B., Blumenfeld, H., Bogacz Fressola, A., Caraballo, R., Carreno, M., Cendes, F., Charway, A., Cook, M., Craiu, D., Ezeala-Adikaibe, B., Frauscher, B., French, J., . . . Cross, J. H. (2025). Updated classification of epileptic seizures: Position paper of the International League Against Epilepsy. <em>Epilepsia, 66</em>(6), 1804–1823. ' + doi("10.1111/epi.18338"),

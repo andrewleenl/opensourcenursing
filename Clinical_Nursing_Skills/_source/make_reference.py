@@ -8,6 +8,7 @@ page and the checklists always match the book.
 """
 import html, os, re, sys
 import backmatter as bm
+import evidence
 
 HERE = os.path.dirname(os.path.abspath(__file__)); BOOK_DIR = os.path.dirname(HERE)
 TITLE = "Reference: Clinical Nursing Skills"
@@ -30,13 +31,14 @@ def sections(chs):
     out.append(("values", "Usual values", "<p>The first tables are the same as in the chapters. The others gather values from several sections, and name each section. Ranges differ between agencies and laboratories, and a client’s own usual values matter more than any table.</p>" + v))
     out.append(("abbreviations", "Abbreviations", '<p>These abbreviations are used in this book. In orders and charting, use only the ones that your agency allows: see the ISMP Canada list of dangerous abbreviations in Chapter 1.</p><dl class="rf-ab">' +
                 "".join(f"<div><dt>{a}</dt><dd>{w}</dd></div>" for a, w in bm.abbreviations(chs)) + "</dl>"))
+    out.append(("evidence-types", "Types of evidence", f"<p>{evidence.LEAD}</p>" + '<dl class="rf-ab rf-ev">' + "".join(f"<div><dt>{a}</dt><dd>{w}</dd></div>" for a, w in evidence.legend()) + "</dl>"))
     g = []
     for t, m in bm.glossary(chs):
         g.append(f"<dt>{t}</dt>" + "".join("<dd>%s <span class=\"rf-n\">Chapter%s %s</span></dd>" % (x, "s" if len(c) > 1 else "", ", ".join(link(where(chs, k), "terms", str(k)) for k in c)) for x, c in m))
     out.append(("glossary", "Glossary", '<dl class="rf-gl">' + "".join(g) + "</dl>"))
     x = bm.crosswalk()
     def oc(L): return ", ".join(link(where(chs, c), "outcomes", f"{c}.{i}") for c, i in L)
-    out.append(("competencies", "Competency crosswalk", '<p>Each number on the right is a learning outcome: 5.2 is outcome 2 of Chapter 5. Competency numbers come from the College of Nurses of Ontario documents that Chapter 1 cites: the 2019 list for RNs and the 2023 list for RPNs.</p>'
+    out.append(("competencies", "Competency crosswalk", '<p>Each number on the right is a learning outcome: 5.2 is outcome 2 of Chapter 5. Competency numbers come from the College of Nurses of Ontario documents that Chapter 1 cites: the 2019 list for RNs and the 2023 list for RPNs.</p>' + f'<p><strong>A revision is coming.</strong> {bm.REVISION}</p>'
                 '<div class="tbl"><table><caption>RN competencies</caption><thead><tr><th scope="col">Competency</th><th scope="col">Learning outcomes</th></tr></thead><tbody>' + "".join(f'<tr><th scope="row">{r} {c}</th><td>{oc(L)}</td></tr>' for (r, c), L in x["rn"]) + "</tbody></table></div>"
                 '<div class="tbl"><table><caption>RPN competencies</caption><thead><tr><th scope="col">Competency</th><th scope="col">Learning outcomes</th></tr></thead><tbody>' + "".join(f'<tr><th scope="row">{c}</th><td>{oc(L)}</td></tr>' for c, L in x["rpn"]) + "</tbody></table></div>" +
                 f'<h3 id="not-addressed">Not addressed in this book</h3><p>{bm.NOT_HERE}</p>' +
@@ -47,9 +49,9 @@ def sections(chs):
 CSS = """<style id="cns-reference">
 .rf-nav{display:flex;flex-wrap:wrap;gap:.5rem;list-style:none;padding:0;margin:1rem 0 1.6rem}.rf-nav a{display:inline-block;padding:.5rem .85rem;border:1px solid currentColor;border-radius:6px;text-decoration:none;font-weight:700}
 .rf-sk,.rf-gl,.rf-ab{padding:0;margin:0;list-style:none}.rf-sk{columns:2;column-gap:2rem}.rf-sk li{break-inside:avoid;margin:0 0 .45rem}.rf-l{margin:1.3rem 0 .4rem}
-.rf-n,.rf-src{font-size:.88rem;opacity:1;color:var(--muted,#55616f)}.rf-ab div{display:grid;grid-template-columns:8.5rem 1fr;padding:.3rem 0;border-bottom:1px solid var(--line,#d5dbe4)}.rf-ab dt,.rf-gl dt{font-weight:700}.rf-ab dd{margin:0}
+.rf-n,.rf-src{font-size:.88rem;opacity:1;color:var(--muted,#55616f)}.rf-ab div{display:grid;grid-template-columns:8.5rem 1fr;padding:.3rem 0;border-bottom:1px solid var(--line,#d5dbe4)}.rf-ab dt,.rf-gl dt{font-weight:700}.rf-ab dd{margin:0}.rf-ev div{grid-template-columns:13rem 1fr}
 .rf-gl dt{margin-top:.8rem}.rf-gl dd{margin:.1rem 0 0}.tbl{overflow-x:auto;margin:1rem 0}.tbl table{border-collapse:collapse;width:100%}.tbl caption{text-align:left;font-weight:700;padding:.4rem 0}.tbl th,.tbl td{border:1px solid var(--line,#c9d1dc);padding:.45rem .6rem;text-align:left;vertical-align:top}
-@media(max-width:700px){.rf-sk{columns:1}.rf-ab div{grid-template-columns:6.5rem 1fr}}
+@media(max-width:700px){.rf-sk{columns:1}.rf-ab div{grid-template-columns:6.5rem 1fr}.rf-ev div{grid-template-columns:1fr}}
 </style>"""
 
 def page():

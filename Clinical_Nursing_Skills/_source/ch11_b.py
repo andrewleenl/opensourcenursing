@@ -10,7 +10,7 @@ CWL = "Choosing Wisely Canada (n.d.)"
 GLUCOSE = skill_open('''<p>A drop of blood from a finger gives a glucose result in seconds. Nurses use it to guide insulin, to find out why someone is drowsy, confused or sweating, and to catch a low or high level early. It is fast, and it is easy to get wrong. A trace of food on the skin can change the number enough to change an insulin dose.</p>''',
  "finger puncture for glucose", '''<p><strong>You need an order or a directive.</strong> The usual sources are the insulin order set, a hypoglycemia directive or a resident's care plan. Puncturing the skin for a blood sample is not on Ontario's list of acts that nurses may initiate (O. Reg. 275/94, ss. 15, 15.1). In an emergency, such as a client who cannot be roused, most agencies have a directive that lets you test at once. Learn where yours is before you need it.</p>
 <p>RNs and RPNs may perform the test itself without a laboratory licence when the meter is authorized for point-of-care use (O. Reg. 45/22, s. 27). Most hospitals also require training, a yearly check and a personal operator code. <strong>Never use another person's code.</strong></p>''',
- ["Glucose meter authorized for use with many clients, clean, with its daily quality control done", "Test strips made for that meter, in date, in their own closed container", "<strong>Single-use safety lancet</strong> that locks after one puncture", "Gloves", "Soap, warm water and a towel, or an alcohol swab if your policy says so", "Gauze", "Sharps container within reach", "Disinfectant wipe that the meter's maker approves"]) + '''
+ ["Glucose meter authorized for use with many clients, clean, with its daily quality control done", "Test strips made for that meter, in date, in their own closed container", "<strong>Single-use safety lancet</strong> (<a href=\"#fig-lancets\">{{ref:lancets}}</a>) that locks after one puncture", "Gloves", "Soap, warm water and a towel, or an alcohol swab if your policy says so", "Gauze", "Sharps container within reach", "Disinfectant wipe that the meter's maker approves"]) + '''
 {{fig:meter}}
 {{fig:lancets}}
 <h2 id="{ID}-when">When, and when not to trust it</h2>
@@ -31,12 +31,13 @@ GLUCOSE = skill_open('''<p>A drop of blood from a finger gives a glucose result 
 <p>Wash first, every time. Then follow your meter's instructions and your agency's policy on which drop to use.</p>
 <h2 id="{ID}-steps">Steps</h2>
 ''' + steps("Table 11.7 Measuring capillary blood glucose (★ critical step)", [
-  (False, "Complete your before-care routine (Section 1.1), with two identifiers. <strong>Check the order, and check the timing:</strong> when did the client last eat, and when is insulin due?", "A result taken after the meal cannot guide the insulin ordered before it.", "Malcolm et al. (2018)"),
+  (False, "Complete your before-care routine (Section 1.1), with two identifiers.", "Sets up safe care.", "Section 1.1"),
+ (False, "<strong>Check the order, and check the timing:</strong> when did the client last eat, and when is insulin due?", "A result taken after the meal cannot guide the insulin ordered before it.", "Malcolm et al. (2018)"),
   (False, "Ask about bleeding problems and blood thinners. Ask which finger they prefer.", "They may need longer pressure. People who test every day know their best fingers.", FH),
   (True, "Check the meter: quality control done in the last 24 hours, and strips in date. <strong>Enter or scan the client's ID.</strong> Close the strip container right away.", "An uncontrolled meter or a damp strip gives a wrong number. A skipped ID puts the result in no chart, or the wrong one.", FH + "; " + HC),
   (True, "<strong>Have the client wash their hands with soap and warm water, and dry them well.</strong> If they cannot, wash the finger for them. If your policy uses alcohol, let it dry completely.", "Traces of food cause false high results. Warm water brings blood to the finger. Water left on the skin dilutes the drop.", HORT + "; " + HC),
-  (False, "Choose the side of the pad of the middle or ring finger. Change fingers each time. Let the hand hang down for a few seconds if it is cold.", "The centre has more nerve endings. Skin that is punctured again and again becomes thick and sore.", FH),
-  (True, "Clean your hands and put on gloves. <strong>Use a new single-use lancet.</strong> Press it firmly against the side of the pad, and release.", "Lancets and lancing devices that are shared between clients have spread infection. A pen-type device is for one person only.", COP),
+  (False, "Choose the side of the pad of the middle or ring finger (<a href=\"#fig-finger\">{{ref:finger}}</a>). Change fingers each time. Let the hand hang down for a few seconds if it is cold.", "The centre has more nerve endings. Skin that is punctured again and again becomes thick and sore.", FH),
+  (True, "Clean your hands and put on gloves. <strong>Use a new single-use lancet.</strong> Press it firmly against the side of the pad, and release.", "Lancets and lancing devices that are shared between clients have spread infection. A pen-type device is for one person only (<a href=\"#fig-meter\">{{ref:meter}}</a> shows lancets that fit one).", COP),
   (False, "<strong>Let a drop form. Do not squeeze the fingertip hard.</strong> If you need more, press gently from the base of the finger toward the tip.", "Squeezing the finger changed results by 10% or more in 5% to 13% of people tested.", HORT),
   (False, "Wipe away the first drop if your meter or policy says to. Touch the strip to the edge of the drop, and let it fill.", "Too little blood gives an error or a false result.", FH + "; " + HC),
   (False, "Put the lancet straight into the sharps container. Press gauze on the finger until the bleeding stops.", "A lancet left on the bed finds the next hand.", COP),
@@ -62,7 +63,7 @@ GLUCOSE = skill_open('''<p>A drop of blood from a finger gives a glucose result 
 <li><strong>Dark skin:</strong> bruises and calluses on the fingertips can be harder to see. Feel for them.</li>
 <li><strong>Clients who wear a glucose sensor:</strong> do a finger test when the sensor and the symptoms do not match, and whenever your agency's policy requires one for insulin doses.</li></ul>''') + '''
 <h2 id="{ID}-report">What to report</h2>
-<ul><li><strong>Right away:</strong> below 3.9 mmol/L, or "Lo" on the screen; "Hi" on the screen; a high result in a client who is vomiting, drowsy or breathing fast and deep.</li>
+<ul><li><strong>Right away:</strong> below 3.9 mmol/L, or "Lo" on the screen (<a href="#fig-lo">{{ref:lo}}</a>); "Hi" on the screen; a high result in a client who is vomiting, drowsy or breathing fast and deep.</li>
 <li><strong>The same shift:</strong> results outside the limits in the order; two or more results above target; a client who is not eating but has insulin ordered.</li></ul>
 ''' + sbar("\"This is Gwen Talbot, RPN on 5 East, calling about Emil Strand, date of birth March 2, 1955. His glucose before lunch is 19.6, and I have confirmed it. This is new for him.\"",
  "\"He has type 2 diabetes and a flare-up of his lung disease. He started prednisone yesterday. He takes 24 units of long-acting insulin at bedtime. At breakfast he was 9.4.\"",
@@ -87,18 +88,19 @@ DIPSTICK = skill_open('''<p>A urine test strip is a plastic strip with small che
 <p>A client with fever, shaking chills or low blood pressure is a different matter. Report at once.</p>''') + '''
 <h2 id="{ID}-steps">Steps</h2>
 ''' + steps("Table 11.8 Testing urine with a strip (★ critical step)", [
-  (True, "Complete your before-care routine (Section 1.1), with two identifiers. <strong>Ask what question the test will answer,</strong> and whether a strip can answer it.", "The wrong test leads to the wrong treatment.", CWL),
+  (False, "Complete your before-care routine (Section 1.1), with two identifiers.", "Sets up safe care.", "Section 1.1"),
+ (True, "<strong>Ask what question the test will answer,</strong> and whether a strip can answer it.", "The wrong test leads to the wrong treatment.", CWL),
   (False, "Ask the client to pass urine into a clean, dry container. Ask about periods, vitamin C and new medications, such as rifampin.", "Menstrual blood, vitamin C and some drugs change the colours.", SCH),
   (False, "<strong>Test fresh urine.</strong> If you cannot test within about an hour, refrigerate it. Let it come back to room temperature before you test.", "In warm urine, bacteria grow, the pH rises and glucose falls.", SCH),
   (False, "<strong>Check the expiry date, and the date the container was opened.</strong> Take out one strip and close the lid at once. Throw away any strip that is discoloured.", "Damp air spoils the pads. Some products last only 3 months after opening.", SCH),
   (False, "Put on gloves. Stir or swirl the urine gently.", "Cells sink to the bottom.", SCH),
   (False, "Dip all of the pads, take the strip out at once, and <strong>start the timer.</strong>", "Leaving it in washes the chemicals out.", SCH),
   (False, "Drag the edge along the rim of the container. Touch the edge to a paper towel. Hold the strip flat.", "Extra urine runs from one pad to the next and mixes the chemicals.", SCH),
-  (True, "<strong>Read each pad at its own time,</strong> in good light, beside the chart from the same container. Do not let the wet strip touch the chart.", "Too early can look negative. Too late can look positive.", SCH),
+  (True, "<strong>Read each pad at its own time,</strong> in good light, beside the chart from the same container (<a href=\"#fig-strip\">{{ref:strip}}</a>). Do not let the wet strip touch the chart.", "Too early can look negative. Too late can look positive.", SCH),
   (False, "Discard the strip. Pour the urine into the toilet, or label and send it if a laboratory test is ordered. Remove gloves and clean your hands.", "Protects you and the next person.", "PIDAC (2025b)"),
   (False, "Complete your after-care routine (Section 1.1). Chart every pad that was read, and the product name if your policy asks for it. Report what is abnormal.", "\"Dip normal\" does not tell anyone what was tested.", "CNO ({y:documentation})"),
  ], ) + '''<p class="small">CNO = College of Nurses of Ontario; PIDAC = Provincial Infectious Diseases Advisory Committee.</p>
-<p class="small">Source note: no Ontario or Canadian procedure for reading a urine strip that is open to the public was found in December 2026 (steps 2 to 8). These steps rest on the manufacturer's insert for one product (Henry Schein, 2018). Follow the insert for your strips and your laboratory's procedure.</p>
+<p class="small">Source note: no Ontario or Canadian procedure for reading a urine strip that is open to the public was found in December 2026 (steps 3 to 9). These steps rest on the manufacturer's insert for one product (Henry Schein, 2018). Follow the insert for your strips and your laboratory's procedure.</p>
 ''' + '''
 {{fig:strip}}
 ''' + table("Table 11.9 What the pads may mean", ["Pad", "May point to", "What can fool it"], [

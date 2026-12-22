@@ -12,7 +12,7 @@ WC4 = "Orsted et al. (2025)"
 IW25 = "IWII (2025)"
 BC = "BCPNSWC (2015)"
 
-FIELD = skill_open('''<p>A <strong>sterile field</strong> is a small area, usually a drape or the inside of an opened kit, that has no living germs on it. You work from it so that nothing that enters the client's body has touched anything else. You need one for urinary catheters (Chapter 9), central line dressings (Section 14.11), and wound care that calls for sterile technique.</p>
+FIELD = skill_open('''<p>A <strong>sterile field</strong> is a small area, usually a drape or the inside of an opened kit, that has no living germs on it (<a href="#fig-field">{{ref:field}}</a>). You work from it so that nothing that enters the client's body has touched anything else. You need one for urinary catheters (Chapter 9), central line dressings (Section 14.11), and wound care that calls for sterile technique.</p>
 <p>Nobody can see a germ land. So a sterile field works only if everyone follows the same rules, and says so out loud when a rule is broken.</p>''',
  "sterile fields", '''<p>Setting up a sterile field is not a controlled act. What you do with it often is, such as inserting a catheter or packing a deep wound, and then you need an order, a directive or the authority to initiate (CNO, {y:scope}).</p>
 <p>RPNs and RNs both do this skill. Anyone in the room, including a student, should speak up when they see contamination.</p>''',
@@ -31,17 +31,18 @@ FIELD = skill_open('''<p>A <strong>sterile field</strong> is a small area, usual
 <p>There is no safe number of minutes in the study above. The risk simply grows. If you are called away, cover the field only if your policy describes how. If it was out of your sight, throw it out and start again.</p>
 <h2 id="{ID}-steps">Steps</h2>
 ''' + steps("Table 15.5 Setting up a sterile field (★ critical step)", [
-  (False, "Complete your before-care routine (Section 1.1), with two identifiers. Help the client to the toilet, give pain relief, and ask them not to touch or reach over the field.", "Once you open the field, you cannot leave it.", SNP),
+  (False, "Complete your before-care routine (Section 1.1), with two identifiers.", "Sets up safe care.", "Section 1.1"),
+ (False, "Help the client to the toilet, give pain relief, and ask them not to touch or reach over the field.", "Once you open the field, you cannot leave it.", SNP),
   (False, "Close the window or door, turn off the fan, and move the curtain away.", "Moving air carries dust and germs.", IW25),
   (False, "Wipe the table and let it dry. Raise it to waist height or higher.", "A wet surface soaks through the wrapper.", ORN),
   (True, "<strong>Check every package:</strong> sealed, dry, no tears, in date, and the sterilization indicator has changed colour. If anything is wrong, do not use it.", "A torn, wet or opened package is not sterile, whatever the date says.", "PIDAC (2013); " + AORN),
   (False, "Clean your hands.", "Your hands are the most likely source of germs.", PIP),
-  (False, "<strong>Open the first flap away from you,</strong> with your arm around the side and not over the top. Touch only the outside corner.", "If you opened it toward you first, you would have to reach over the open kit later.", ORN + "; " + TRU),
+  (False, "<strong>Open the first flap away from you,</strong> with your arm around the side and not over the top (<a href=\"#fig-openkit\">{{ref:openkit}}</a>). Touch only the outside corner.", "If you opened it toward you first, you would have to reach over the open kit later.", ORN + "; " + TRU),
   (False, "Open the side flaps one at a time, each with the hand on that side. Hold them so that they do not spring back.", "Your arm stays off the field.", ORN),
   (False, "Open the last flap toward you. Step back if your clothes are close.", "Your uniform is not sterile.", ORN),
   (False, "<strong>Treat the outer 2.5 cm as not sterile.</strong> Keep every item inside it.", "It is the only part that bare hands may touch.", ORN),
   (False, "Peel open pouches with both thumbs, and let each item <strong>drop onto the field from about 15 cm</strong> (6 inches). Do not let it touch the outside of the pouch. Do not toss it.", "From higher, it may roll off. From lower, your hands come too close.", ORN),
-  (False, "Pour solution last. Check the label first. Put the sterile cup near the edge, hold the bottle at the side of the field, and <strong>pour slowly, without splashing or touching the cup</strong>.", "A wet field is contaminated.", ORN + "; " + TR),
+  (False, "Pour solution last. Check the label first (<a href=\"#fig-saline_bottle\">{{ref:saline_bottle}}</a>). Put the sterile cup near the edge, hold the bottle at the side of the field, and <strong>pour slowly, without splashing or touching the cup</strong>.", "A wet field is contaminated.", ORN + "; " + TR),
   (False, "<strong>Keep it in sight, and at waist height or higher.</strong> Put on sterile gloves beside it, not over it.", "You can only vouch for what you watched.", ORN),
   (True, "<strong>If something touches it or soaks it, if it was out of your sight, or if you are not sure, say so and start again.</strong>", "Doubt means not sterile. Extra supplies cost less than an infection.", AORN),
   (False, "Do the procedure. Throw out what is left. Complete your after-care routine (Section 1.1).", "Opened supplies cannot be saved for another client.", SNP),
@@ -76,12 +77,12 @@ GLOVES = skill_open('''<p>Sterile gloves let you touch something sterile with yo
   (False, "Take off rings, bracelets and your watch. Nails short, with no artificial nails. Set up your field first, so that it is ready.", "Jewellery tears gloves and holds germs.", PIP),
   (True, "Check the package: sealed, dry, in date, and the right size. <strong>Ask about latex allergy, and change to a non-latex pair if anyone has one.</strong>", "Wet or torn means not sterile. Latex can cause a severe reaction in the client, or in you.", "PIDAC (2013); " + RP),
   (True, "<strong>Clean your hands, and let them dry completely.</strong>", "Damp skin sticks to the glove, and gloves are not a perfect barrier.", PIP + "; " + BB),
-  (False, "Peel open the outer pouch. Put the inner wrap on the clean surface, with the cuffs toward you.", "The outside of the inner wrap is not sterile.", BB),
-  (False, "Open the inner wrap by its outer edges, and fold them down so that it stays flat.", "If it springs shut, it touches the gloves.", BB),
-  (False, "<strong>First glove:</strong> with your non-dominant hand, pick up the glove for your dominant hand <strong>by the folded cuff only</strong>. You are touching the inside of the glove.", "The folded-back cuff is the side that will lie against your skin.", BB),
+  (False, "Peel open the outer pouch (<a href=\"#fig-glove1\">{{ref:glove1}}</a>). Put the inner wrap on the clean surface, with the cuffs toward you.", "The outside of the inner wrap is not sterile.", BB),
+  (False, "Open the inner wrap by its outer edges, and fold them down so that it stays flat (<a href=\"#fig-glove2\">{{ref:glove2}}</a>).", "If it springs shut, it touches the gloves.", BB),
+  (False, "<strong>First glove:</strong> with your non-dominant hand, pick up the glove for your dominant hand <strong>by the folded cuff only</strong> (<a href=\"#fig-glove3\">{{ref:glove3}}</a>). You are touching the inside of the glove.", "The folded-back cuff is the side that will lie against your skin.", BB),
   (False, "Step back, lift it clear, and slide your hand in. <strong>Leave the cuff folded.</strong> Do not fix twisted fingers yet.", "Unrolling the cuff now puts bare fingers on the sterile side.", BB),
-  (False, "<strong>Second glove:</strong> slide your gloved fingers <strong>under the cuff</strong>, so that they touch only the outside of the second glove. Hold your gloved thumb back, away from your skin.", "Sterile touches sterile. The thumb is the part that most often slips.", BB),
-  (False, "Slide your other hand in, and pull the cuff up over your wrist.", "The cuff protects your gloved fingers from your bare wrist.", BB),
+  (False, "<strong>Second glove:</strong> slide your gloved fingers <strong>under the cuff</strong>, so that they touch only the outside of the second glove (<a href=\"#fig-glove4\">{{ref:glove4}}</a>). Hold your gloved thumb back, away from your skin.", "Sterile touches sterile. The thumb is the part that most often slips.", BB),
+  (False, "Slide your other hand in (<a href=\"#fig-glove5\">{{ref:glove5}}</a>), and pull the cuff up over your wrist.", "The cuff protects your gloved fingers from your bare wrist.", BB),
   (False, "Now straighten the fingers and cuffs, glove to glove. Check for tears.", "Both outsides are sterile, so they may touch.", BB + "; " + AORN),
   (False, "<strong>Hold your hands in front of you, above your waist and below your shoulders.</strong> Touch only sterile things.", "Outside that area, you can brush against something without noticing.", BB + "; " + ORN),
   (True, "<strong>If you touch something that is not sterile, stop.</strong> Say so, take the gloves off, clean your hands, and put on a new pair.", "You cannot clean a glove back to sterile.", AORN),
@@ -113,7 +114,7 @@ ASSESS = skill_open('''<p>Wound assessment answers three questions. <strong>What
 <h2 id="{ID}-what">What to look at</h2>
 ''' + table("Table 15.7 A complete wound assessment", ["Look at", "What to record", "What it can mean"], [
   ("Where, what and how long", "Exact place and side. Cause, if known. Date it began", "Decides the whole plan"),
-  ("Size", "Length x width x depth, in centimetres", "The best sign of healing over time"),
+  ("Size", "Length x width x depth, in centimetres (<a href=\"#fig-measure\">{{ref:measure}}</a>)", "The best sign of healing over time"),
   ("Undermining and tunnels", "How deep, and where on the clock", "Hidden spaces hold fluid and infection"),
   ("Wound bed", "Tissue types, in percentages", "Red and moist: healing. Yellow or black: dead tissue"),
   ("Edges", "Attached, or rolled under", "Rolled edges stop new skin from crossing"),
@@ -132,23 +133,24 @@ ASSESS = skill_open('''<p>Wound assessment answers three questions. <strong>What
 ''' + table("Table 15.9 Stages of wound infection", ["Stage", "Signs", "What to do"], [
   ("Local, early (covert)", "Healing has stalled. More drainage. Red tissue that bleeds easily or heaps up above the skin. Pockets in the new tissue", "Report the same shift. Clean well. Review the plan"),
   ("Local, clear (overt)", "New or more pain, colour change <strong>within 2 cm</strong> of the edge, warmth, swelling, pus, new smell, wound getting bigger", "Report the same shift. Ask about an antimicrobial dressing and a swab (Section 11.8)"),
-  ("Spreading", "Colour change <strong>more than 2 cm</strong> from the edge, firm swollen skin, red streaks, crackling under the skin, wound breaking down", "Report now. Antibiotics are likely. Mark the edge with a pen, and write the time"),
+  ("Spreading", "Colour change <strong>more than 2 cm</strong> from the edge, firm swollen skin, red streaks, crackling under the skin, wound breaking down", "Report now. Antibiotics are likely. Mark the edge with a pen, and write the time (<a href=\"#fig-infection\">{{ref:infection}}</a>)"),
   ("Whole body (systemic)", "Feels unwell, no appetite, fever, fast pulse, low blood pressure, new confusion", "Emergency. Think of sepsis (Chapter 19)"),
  ], "Adapted in plain language from the IWII wound infection continuum (IWII, 2022), as used by Orsted et al. (2025). You may also meet the memory aids NERDS (surface infection) and STONEES or STONES (deep infection).") + '''
 {{fig:infection}}
 <p><strong>Dark skin.</strong> Do not look for "redness". Look for <strong>change</strong>. On brown and black skin, inflamed skin may be purple, grey or just darker than the skin around it, or the colour may hardly change. Compare with the other side of the body. Then use your hands: heat, swelling, firmness and pain are signs on every skin colour (Dhoonmoon et al., 2023). Write down the client's usual skin colour, so that the next nurse can see a change. Most teaching photographs show light skin, and the Ontario Black Nurses' Network and Trent University nursing students have built a free toolbox of pictures and tools for Black and brown skin: <a href="https://ontarioblacknursesnetwork.ca/skin-resource-toolbox">Skin and Wound Resource Toolbox</a> (Papadopoulos, 2026).</p>
 <h2 id="{ID}-steps">Steps</h2>
 ''' + steps("Table 15.10 Assessing and measuring a wound (★ critical step)", [
-  (True, "Read the last wound note first: size, depth, and <strong>how many pieces of packing are inside</strong>. Then complete your before-care routine (Section 1.1), with two identifiers.", "You cannot see change, or a lost piece of gauze, without the last record.", BC),
+  (False, "Complete your before-care routine (Section 1.1), with two identifiers.", "Sets up safe care.", "Section 1.1"),
+ (True, "Read the last wound note: size, depth, and <strong>how many pieces of packing are inside</strong>.", "You cannot see change, or a lost piece of gauze, without the last record.", BC),
   (False, "Ask about pain. <strong>Give pain relief, and wait until it works.</strong> Agree on a signal that means \"stop\".", "Pain makes the next dressing change harder for the client.", WC4 + "; " + IW25),
   (False, "Put on clean gloves. Take off the old dressing, and look at it: amount, colour and smell. Remove packing, and count the pieces.", "The dressing is part of the evidence.", BC + "; " + IW25),
   (True, "Take off the gloves, <strong>clean your hands</strong>, and put on new gloves. <strong>Clean the wound before you assess it</strong> (Section 15.5).", "You want to assess the wound, and not dressing debris. Some gels look like pus.", WC4 + "; " + IW25),
   (False, "Put the client in the same position as last time. Write the position down.", "A wound changes shape when the client moves.", "Standard nursing practice"),
   (False, "Measure length and width in centimetres, <strong>using the same method as last time</strong>. If there is no policy, use the longest line, and then the widest line at a right angle to it.", "Two methods are in use, and they give different numbers. Mixing them can hide a change.", "Sault College (n.d.)"),
-  (False, "Depth: put a moistened sterile swab straight down into the deepest point. Pinch or mark it level with the skin. Measure it on the ruler.", "A dry swab sticks and leaves fibres.", "Sault College (n.d.); standard nursing practice"),
+  (False, "Depth: put a moistened sterile swab straight down into the deepest point. Pinch or mark it level with the skin. Measure it on the ruler (<a href=\"#fig-wound_ruler\">{{ref:wound_ruler}}</a>).", "A dry swab sticks and leaves fibres.", "Sault College (n.d.); standard nursing practice"),
   (False, "Undermining and tunnels: probe <strong>gently</strong> around the edge. Record how deep, and where on the clock, with 12 toward the head. <strong>Stop if you meet resistance, or cannot feel an end.</strong>", "Forcing can tear tissue, or open a path to a deeper space.", "Sault College (n.d.); standard nursing practice"),
   (True, "<strong>If you touch something hard, like bone, stop and report it the same day.</strong> If the client has diabetes or signs of infection, report it right away.", "A wound that probes to bone may mean that the bone is infected. In a diabetic foot, it can cost the client a limb.", BC),
-  (False, "Estimate the tissue types as percentages that add up to 100.", "Less yellow and more red means progress.", WC4),
+  (False, "Estimate the tissue types as percentages that add up to 100 (<a href=\"#fig-tissue\">{{ref:tissue}}</a>).", "Less yellow and more red means progress.", WC4),
   (True, "Check the edges and the skin at least 4 cm around. <strong>Look for a change in colour, and feel for heat, swelling and firmness.</strong> Compare with the other side.", "Colour change or firmness past 2 cm means that infection is spreading. On dark skin, touch finds what the eye misses.", WC4 + "; Dhoonmoon et al. (2023)"),
   (False, "Photograph only with consent, on the agency's device, with a ruler and the date in the picture, and no face.", "A photo is a health record. Your own phone is never allowed.", "Agency policy"),
   (False, "<strong>Compare with the last measurement.</strong> Smaller, the same, or bigger?", "The number means nothing alone.", BC),

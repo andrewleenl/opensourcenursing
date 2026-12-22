@@ -4,16 +4,16 @@ from common import INITIATE
 ROUTINE = skill_open(
  '<p>The before-and-after routine is the frame around every skill. Before care, it protects the client from infection, mistaken identity and unwanted treatment. After care, it leaves the client safe and the record complete. Do it in the same order every time, so that it becomes automatic and you notice when a step is missing.</p>',
  "Who does this", '<p>The routine is not a controlled act and needs no order. RNs and RPNs at every level do it, and so do students, under the supervision of their instructor or preceptor. Introduce yourself by name and title, for example "RPN" or "nursing student". Nurses must identify themselves to clients by name, title and role (CNO, {y:conduct}).</p>',
- ["The order or care plan, and the health record", "Alcohol-based hand rub, or soap and water", "Personal protective equipment (PPE) if the point-of-care risk assessment calls for it (Chapter 2)", "The equipment for the skill, gathered before you start", "Your name badge, where the client can see it"]) + '''
+ ["The order or care plan, and the health record", "Alcohol-based hand rub (<a href=\"#fig-hh_station\">{{ref:hh_station}}</a>), or soap and water", "Personal protective equipment (PPE) if the point-of-care risk assessment calls for it (Chapter 2)", "The equipment for the skill, gathered before you start", "Your name badge, where the client can see it"]) + '''
 <h2 id="{ID}-steps">Steps: before care</h2>
 ''' + steps("Table 1.2 The before-care routine (★ critical step)", [
  (False, "Check the order or care plan and the health record: what is to be done, why, and anything that changes how you do it (allergies, precautions, mobility, recent results).", "The plan may have changed since you last looked. Finding out at the bedside is too late.", "CNO ({y:scope})"),
  (False, "Gather the equipment and check that it is clean, working and in date.", "Leaving partway through a procedure leaves the client exposed, waiting or at risk.", "PIDAC (2013); O. Reg. 67/93, s. 44; Doyle &amp; McCutcheon (2015)"),
- (True, "Clean your hands as you enter the room or bed space, before you touch the client or anything around them.", "This is Moment 1 of the 4 Moments for Hand Hygiene. It protects the client from microorganisms you carry in.", "Provincial Infectious Diseases Advisory Committee (PIDAC) (2014)"),
+ (True, "Clean your hands as you enter the room or bed space, before you touch the client or anything around them (<a href=\"#fig-room\">{{ref:room}}</a>).", "This is Moment 1 of the 4 Moments for Hand Hygiene. It protects the client from microorganisms you carry in.", "Provincial Infectious Diseases Advisory Committee (PIDAC) (2014)"),
  (False, "Introduce yourself: your name, your title and why you are there. Ask how the client would like to be addressed.", "Clients have the right to know who is caring for them. Using a person's own name and pronouns shows respect.", "CNO ({y:conduct})"),
- (True, "Identify the client with two person-specific identifiers (Section 1.2).", "Care for the wrong person can cause harm before anyone notices.", "Accreditation Canada (2021); World Health Organization [WHO] (2007)"),
+ (True, "Identify the client with two person-specific identifiers (Section 1.2).", "Care for the wrong person can cause harm before anyone notices.", "Accreditation Canada (2020); World Health Organization [WHO] (2007)"),
  (True, "Explain what you will do, check that the client understands, and obtain consent (Section 1.3).", "Nurses are accountable for obtaining consent, and the client may know something that changes the plan.", "CNO ({y:consent})"),
- (False, "Provide privacy: close the door or curtain, ask visitors whether the client would like them to stay or step out, and uncover only the area you need.", "Protects dignity, warmth and personal health information.", "CNO ({y:conduct})"),
+ (False, "Provide privacy: close the door or curtain (<a href=\"#fig-curtain\">{{ref:curtain}}</a>), ask visitors whether the client would like them to stay or step out, and uncover only the area you need.", "Protects dignity, warmth and personal health information.", "CNO ({y:conduct})"),
  (False, "Raise the bed to a safe working height, about the waist level of the shortest person helping, and check that the brakes are on. Keep the far side rail up, if rails are in use, when you work alone.", "Working at waist level protects your back. A locked bed does not roll when the client moves.", "Occupational Health Clinics for Ontario Workers (n.d.); Provincial Workplace Safety and Health Working Group (2026); Vancouver Island Health Authority (n.d.)"),
 ]) + '''
 {{fig:room}}
@@ -22,8 +22,8 @@ ROUTINE = skill_open(
 <h2 id="{ID}-after">Steps: after care</h2>
 ''' + steps("Table 1.3 The after-care routine (★ critical step)", [
  (False, "Make the client comfortable, and ask, \"Is there anything else you need before I go?\"", "Meeting needs now (pain, position, toilet, belongings) means the client is less likely to get up without help.", "Boushon et al. (2008); Mitchell et al. (2014)"),
- (True, "Return the bed to its lowest position with the brakes on. Set side rails as the care plan directs.", "A lower bed shortens the distance of a fall. Rails used to keep someone in bed are a restraint (Chapter 18).", "Accreditation Canada (2021)"),
- (False, "Put the call bell where the client can reach it, and check that they can use it.", "A client who cannot call for help may try to manage alone.", "Accreditation Canada (2021)"),
+ (True, "Return the bed to its lowest position with the brakes on (<a href=\"#fig-bed_manual_electric\">{{ref:bed_manual_electric}}</a>). Set side rails as the care plan directs.", "A lower bed shortens the distance of a fall. Rails used to keep someone in bed are a restraint (Chapter 18).", "Accreditation Canada (2020)"),
+ (False, "Put the call bell where the client can reach it (<a href=\"#fig-call_button\">{{ref:call_button}}</a>), and check that they can use it (<a href=\"#fig-bed_panel\">{{ref:bed_panel}}</a>).", "A client who cannot call for help may try to manage alone.", "Accreditation Canada (2020)"),
  (False, "Clean or discard the equipment, and leave the space tidy with a clear path to the bathroom.", "Removes sources of infection and trip hazards.", "Agency policy"),
  (True, "Clean your hands after removing gloves, and as you leave the client's space.", "These are Moments 3 and 4. They protect you, the next client and the rest of the unit.", "PIDAC (2014)"),
  (False, "Document the care as soon as you can (Section 1.5), and report anything that needs action (Section 1.6).", "The next person relies on the record.", "CNO ({y:documentation})"),
@@ -35,7 +35,7 @@ ROUTINE = skill_open(
 ''' + box("safety", "\"I will just be a second\"", '''<p>The routine is most often skipped for the smallest tasks: silencing a pump, handing over a drink, moving a pillow. Each of these touches the client or their environment, so hands are cleaned before and after. And each is a chance to see that the bed has been left high or the call bell has slipped to the floor.</p>''') + box("life", "Adapting the routine", '''<ul>
 <li><strong>Children:</strong> get down to the child's eye level, speak to the child as well as the parent, offer real choices ("Which arm?") and never leave a child alone with a crib rail or bed rail down.</li>
 <li><strong>Older adults:</strong> check that glasses and hearing aids are on before you explain. Face the client, reduce noise, and allow time to answer.</li>
-<li><strong>Clients who cannot press a button:</strong> ask for an adapted call device, such as a soft pad that works with light pressure from a hand, elbow or cheek.</li>
+<li><strong>Clients who cannot press a button:</strong> ask for an adapted call device, such as a soft pad that works with light pressure from a hand, elbow or cheek (<a href="#fig-call_pad">{{ref:call_pad}}</a>).</li>
 <li><strong>Home and community:</strong> you are a guest. Ask where to clean your hands and set up, carry hand rub with you, and adapt to the space.</li>
 </ul>''') + '''
 {{fig:call_pad}}
@@ -52,7 +52,7 @@ ROUTINE = skill_open(
 ''' + doc("2026-01-12 0915. Found bed at working height with call bell on floor on entering room. Bed lowered, brakes on, call bell clipped to gown within reach of R hand. Client showed correct use of bell. States will call before getting up. ——— A. Student, PN student")
 
 IDENT = skill_open(
- '<p>Identifying the client means matching the person in front of you to the care that is meant for them, using at least two pieces of information that belong only to that person. Errors in identification can lead to medication errors, allergic reactions, mislabelled specimens, breaches of privacy and procedures done on the wrong person (Accreditation Canada, 2021; Health PEI, 2025).</p>',
+ '<p>Identifying the client means matching the person in front of you to the care that is meant for them, using at least two pieces of information that belong only to that person. Errors in identification can lead to medication errors, allergic reactions, mislabelled specimens, breaches of privacy and procedures done on the wrong person (Accreditation Canada, 2020; Health PEI, 2025).</p>',
  "Who does this, and when", '<p>Identifying the client is not a controlled act and needs no order. Whoever gives the care does the check, immediately before the care, every time. You cannot rely on someone else\'s check, or on one you did earlier in the shift. Follow your agency\'s policy on which identifiers to use.</p>',
  ["The order, medication administration record (MAR), requisition or specimen label you will match the client to", "The client's identification band, or your agency's alternative", "A barcode scanner, where the agency uses one"]) + '''
 ''' + table("Table 1.4 What counts as an identifier", ["Use these", "Why", "Do not use these", "Why not"], [
@@ -61,21 +61,21 @@ IDENT = skill_open(
  ["Health card or medical record number", "Unique to one person", "A name on the door, whiteboard or meal tray", "Often out of date"],
  ["Home address, confirmed by the client or family", "Useful in community care", "A client simply answering \"yes\" to a name", "People say yes when they have misheard, are confused or want to be polite"],
  ["An accurate photo. In long-term care, a face that the staff know well can be <strong>one</strong> of the two", "Residents may not wear bands", "", ""]],
- "Sources: Accreditation Canada (2021); Health PEI (2025), a summary of the 2024 handbook. Both identifiers may come from one source, such as the band. Your agency decides which ones to use.") + '''
+ "Sources: Accreditation Canada (2020); Health PEI (2025), a summary of the 2024 handbook. Both identifiers may come from one source, such as the band. Your agency decides which ones to use.") + '''
 {{fig:id_band}}
 <h2 id="{ID}-steps">Steps</h2>
 ''' + steps("Table 1.5 Identifying the client with two identifiers (★ critical step)", [
  (False, "Take the document you are matching to (MAR, order, requisition or label) to the bedside.", "You are comparing two things. Memory is not one of them.", "WHO (2007)"),
  (False, "Ask an open question: \"Please tell me your full name and your date of birth.\" Do not say, \"Are you Mr. Singh?\"", "An open question makes the client supply the information. A closed question invites a yes.", "Women's College Hospital (2022)"),
- (True, "Compare what the client says with the identification band <strong>and</strong> with your document. Every letter and number must match.", "The band can be wrong, and the document can belong to someone else. A three-way match catches both.", "Accreditation Canada (2021); WHO (2007)"),
+ (True, "Compare what the client says with the identification band (<a href=\"#fig-id_band\">{{ref:id_band}}</a>) <strong>and</strong> with your document. Every letter and number must match.", "The band can be wrong, and the document can belong to someone else. A three-way match catches both.", "Accreditation Canada (2020); WHO (2007)"),
  (False, "Explain why you keep asking: \"I know you. I ask every time, so that the right care always goes to the right person.\"", "Clients who understand the check take part in it, and will speak up if you forget.", "Health PEI (2025); WHO (2007)"),
- (False, "Scan the band if your agency uses barcodes. If the scanner does not work, find out why. Do not scan a copy of the band kept somewhere else.", "A scan adds a check, but only if the band scanned is on the client.", "WHO (2007); agency policy"),
+ (False, "Scan the band if your agency uses barcodes (<a href=\"#fig-barcode\">{{ref:barcode}}</a>). If the scanner does not work, find out why. Do not scan a copy of the band kept somewhere else.", "A scan adds a check, but only if the band scanned is on the client.", "WHO (2007); agency policy"),
  (False, "Check for an alert for another client with the same or a similar name on the unit.", "Similar names raise the risk of a mix-up.", "Health PEI (2025); WHO (2007)"),
- (True, "If anything does not match, or a band is missing, <strong>stop</strong>. Sort it out and replace the band by your agency's process before you go on.", "Identity must be confirmed before care is given. A small mismatch may be a typing error, or the wrong client. You cannot tell until you check.", "Accreditation Canada (2021); WHO (2007)"),
+ (True, "If anything does not match, or a band is missing, <strong>stop</strong>. Sort it out and replace the band by your agency's process before you go on.", "Identity must be confirmed before care is given. A small mismatch may be a typing error, or the wrong client. You cannot tell until you check.", "Accreditation Canada (2020); WHO (2007)"),
  (True, "Label specimens at the bedside, in front of the client, right after you collect them.", "A tube carried away unlabelled can be given someone else's name.", "WHO (2007)"),
 ]) + '''
 {{fig:barcode}}
-''' + box("judge", "When the client cannot tell you", '''<p>For a client who is unconscious, confused, very young or speaks another language, do not skip the check. Use another source, such as the band, the health record or government identification (Accreditation Canada, 2021; WHO, 2007):</p>
+''' + box("judge", "When the client cannot tell you", '''<p>For a client who is unconscious, confused, very young or speaks another language, do not skip the check. Use another source, such as the band, the health record or government identification (Accreditation Canada, 2020; WHO, 2007):</p>
 <ul>
 <li>Match the band (two identifiers on it) to your document.</li>
 <li>Ask a family member or caregiver who knows the client to state the name and date of birth.</li>

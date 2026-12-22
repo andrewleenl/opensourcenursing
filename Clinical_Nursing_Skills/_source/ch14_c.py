@@ -11,7 +11,7 @@ HSE = "HSE (2026)"
 WHO = "WHO (2024)"
 RL = "Baxter Corporation (2018a)"
 
-GRAV = skill_open('''<p>Without a pump, gravity moves the fluid, and you control it with a roller clamp. You count drops to know how fast it runs. Gravity is still used in home care, long-term care, emergencies and power failures.</p>''',
+GRAV = skill_open('''<p>Without a pump, gravity moves the fluid, and you control it with a roller clamp. You count drops to know how fast it runs. <a href="#fig-dial">{{ref:dial}}</a> shows a dial flow regulator. Gravity is still used in home care, long-term care, emergencies and power failures.</p>''',
  "gravity infusions", '''<p>The order gives the volume and the time, or the rate in millilitres an hour (mL/h). You work out the drops. Gravity suits plain fluids and some antibiotics in stable adults. Do not use it for high-alert drugs, potassium, central lines, children, or rates below 60 mL/h. These need a pump (Doyle &amp; McCutcheon, 2015; Section 14.4).</p>''',
  ["Ordered bag on a pole", "Primed set, with its package (it shows the drop factor)", "Watch with a second hand", "Calculator and paper", "Time-tape label", "Labels for bag and tubing"]) + '''
 <h2 id="{ID}-calc">The calculation</h2>
@@ -25,11 +25,12 @@ GRAV = skill_open('''<p>Without a pump, gravity moves the fluid, and you control
 ], "Round to a whole drop. Check each answer with common sense: more than about 100 large drops a minute cannot be counted. For more practice, see <a href=\"../Survival_Math/SM11_Gravity_Drip_Rates.html\">Gravity Drip Rates</a> in <em>Survival Math</em>.") + '''
 <h2 id="{ID}-steps">Steps</h2>
 ''' + steps("Table 14.13 Setting a gravity flow rate (★ critical step)", [
- (False, "Complete your before-care routine (Section 1.1). Check the order: fluid, volume, time or rate.", "\"Slowly\" is not a rate.", "Ontario Ministry of Health (2023); Island Health (2021)"),
+ (False, "Complete your before-care routine (Section 1.1).", "Sets up safe care.", "Section 1.1"),
+ (False, "Check the order: fluid, volume, time or rate.", "\"Slowly\" is not a rate.", "Ontario Ministry of Health (2023); Island Health (2021)"),
  (False, "Read the <strong>drop factor on the package</strong>. Work out the drops per minute. Do it twice.", "The wrong drop factor can make the rate 3 to 6 times too fast or too slow.", "LHSC (n.d.-a)"),
  (False, "Check the site and the blood return. Trace the line.", "Gravity gives no alarm when fluid goes into the tissue.", HSE + "; " + MIVI),
  (False, "Hang the bag about 90 cm above the site, with the drip chamber one third to one half full.", "Height is the force that drives the flow.", "Pierce et al. (2013), for the effect of height; Doyle &amp; McCutcheon (2015), for 90 cm"),
- (False, "Hold your watch beside the drip chamber. Open the roller clamp a little at a time.", "You need to see both at once.", STD),
+ (False, "Hold your watch beside the drip chamber. Open the roller clamp a little at a time (<a href=\"#fig-roller\">{{ref:roller}}</a>).", "You need to see both at once.", STD),
  (False, "Count for 15 seconds and multiply by 4 to get close. Then <strong>count for a full minute</strong> to confirm.", "A 15-second count can be out by up to 4 drops a minute for each drop that you miss.", "LHSC (n.d.-a); Doyle &amp; McCutcheon (2015)"),
  (False, "Put a time tape on the bag: mark where the fluid should be each hour.", "You can see at a glance if it is ahead or behind. This also catches a wrong drop factor.", STD),
  (True, "<strong>Count again after 15 minutes, then every hour,</strong> and each time the client moves, gets up or has the bag changed. Compare the bag with the time tape too.", "Height and position change the flow. In one hospital study, fewer than 15% of gravity drip counts at most rates were within 10% of the target.", "Crass &amp; Vance (1985); Atanda et al. (2023)"),
@@ -37,7 +38,7 @@ GRAV = skill_open('''<p>Without a pump, gravity moves the fluid, and you control
  (False, "Teach the client not to touch the clamp, and to keep the arm below the heart.", "Raising the arm slows or stops the flow.", "Pierce et al. (2013), for the effect of height; Doyle &amp; McCutcheon (2015)"),
  (False, "Complete your after-care routine (Section 1.1). Chart the rate in mL/h and drops, and the amount that went in.", "The amount goes on the intake record.", "CNO ({y:documentation})"),
 ]) + '''
-<p class="small">Source note: For steps 4 and 10, no Ontario or Canadian guideline, standard or policy was found in December 2026. A United States laboratory study shows that height changes the flow. The 90 cm, and the advice about the arm, come from a Canadian open textbook.</p>
+<p class="small">Source note: For steps 5 and 11, no Ontario or Canadian guideline, standard or policy was found in December 2026. A United States laboratory study shows that height changes the flow. The 90 cm, and the advice about the arm, come from a Canadian open textbook.</p>
 {{fig:roller}}
 {{fig:dial}}
 ''' + box("judge", "the rate looks right and the client does not", '''<p>An older client's 1,000 mL bag was to run for 12 hours. After 5 hours, 700 mL are gone. The drops are now exactly right, because someone has just reset the clamp. The count is correct, and the client still had 280 mL more than planned. Listen to the lungs, take vital signs, look at the urine output, and report. Always compare the <strong>bag</strong> with the clock, and not only the drops.</p>''') + box("life", "gravity infusions", '''<ul>
@@ -50,7 +51,7 @@ GRAV = skill_open('''<p>Without a pump, gravity moves the fluid, and you control
 <h2 id="{ID}-document">Documentation example</h2>
 ''' + doc("0900 Ringer's lactate 1,000 mL hung to run over 10 h = 100 mL/h. Set 15 gtt/mL, 25 gtt/min, counted x 1 min. Time tape on. Site R forearm clear. 0915 25 gtt/min. 1000 100 mL infused, 25 gtt/min, no swelling. Client knows not to adjust clamp. ——— Mika Laurent, BScN student")
 
-CHANGE = skill_open('''<p>Bags run out, and tubing gets old. Each time the system is opened, germs can enter. So change things on time, and not more often than needed.</p>''',
+CHANGE = skill_open('''<p>Bags run out, and tubing gets old. Each time the system is opened, germs can enter. So change things on time, and not more often than needed. <a href="#fig-stopcock">{{ref:stopcock}}</a> shows a three-way stopcock between two lengths of tubing.</p>''',
  "bags and tubing", '''<p>A new bag needs a current order, just like the first one. Changing the tubing is part of running the infusion that was ordered. Follow your agency's times: they differ, and Table 14.14 shows why.</p>''',
  ["New bag, checked against the order", "New primary set, if it is due", "Sterile caps", "Alcohol wipes", "Flush syringe with 0.9% sodium chloride", "Labels", "Clean gloves"]) + '''
 <h2 id="{ID}-when">When to change the tubing</h2>
@@ -67,17 +68,21 @@ CHANGE = skill_open('''<p>Bags run out, and tubing gets old. Each time the syste
 {{fig:two_bags}}
 <h2 id="{ID}-steps">Steps</h2>
 ''' + steps("Table 14.15 Changing an IV bag and tubing (★ critical step)", [
- (False, "Plan ahead. Bring the new bag when about 100 mL is left.", "A bag that runs dry lets air into the line and the catheter may clot.", "Ontario Ministry of Health (2023), which says 150 mL; Doyle &amp; McCutcheon (2015), for 100 mL"),
- (True, "Complete your before-care routine (Section 1.1). <strong>Check the new bag against the order, not against the old bag.</strong>", "The old bag may be the wrong one, or the order may have changed.", "CNO ({y:medication})"),
+ (False, "Plan ahead. Bring the new bag when about 100 mL is left. <a href=\"#fig-two_bags\">{{ref:two_bags}}</a> shows a bag that is almost empty.", "A bag that runs dry lets air into the line and the catheter may clot.", "Ontario Ministry of Health (2023), which says 150 mL; Doyle &amp; McCutcheon (2015), for 100 mL"),
+ (False, "Complete your before-care routine (Section 1.1).", "Sets up safe care.", "Section 1.1"),
+ (True, "<strong>Check the new bag against the order, not against the old bag.</strong>", "The old bag may be the wrong one, or the order may have changed.", "CNO ({y:medication})"),
  (False, "Check the site. If it is sore, swollen or leaking, change the site and not only the bag.", "New fluid into a bad site does more harm.", HSE),
  (False, "<strong>Bag only:</strong> pause the pump or close the roller clamp. Take the old bag down and hold it upright.", "Fluid does not spill, and air does not enter.", "Island Health (2021); Queensland Ambulance Service (2020); Doyle &amp; McCutcheon (2015)"),
  (True, "Pull the spike out of the old bag. Put it into the new bag <strong>without touching the spike or the port.</strong> If it touches anything, use a new set.", "Spike and port are sterile, and they open into the blood.", "Baxter Corporation (2018b); Berta (2020), for blood bags; HSE (2026)"),
  (False, "Hang the new bag. Check the drip chamber and look for air. Start again at the ordered rate.", "Air often enters during the change.", "Ontario Ministry of Health (2023), for the rate; Queensland Ambulance Service (2020); Doyle &amp; McCutcheon (2015)"),
  (False, "<strong>Tubing too:</strong> prime the new set with the new bag (Section 14.3). Keep the cap on the end.", "The client is without fluid for only a few seconds.", "Island Health (2021); HSE (2026); Doyle &amp; McCutcheon (2015)"),
  (False, "Put on clean gloves. Pause the old line, and <strong>clamp the extension set</strong>. Loosen the old tubing.", "The clamp stops bleeding and keeps air out.", "LHSC (2023), for central lines; Doyle &amp; McCutcheon (2015)"),
- (True, "Take off the old tubing. <strong>Scrub the cap for 15 seconds and let it dry.</strong> Connect the new tubing with a twist. With a central line, work fast, with the client lying down.", "Germs on the cap go into the blood. An open central line can also pull in air.", HSE + "; McCarthy et al. (2016)"),
+ (False, "Take off the old tubing.", "The new set replaces all of it.", HSE + "; McCarthy et al. (2016)"),
+ (True, "<strong>Scrub the cap for 15 seconds and let it dry.</strong>", "Germs on the cap go into the blood.", HSE + "; McCarthy et al. (2016)"),
+ (False, "Connect the new tubing with a twist.", "Makes a firm connection.", HSE + "; McCarthy et al. (2016)"),
+ (True, "With a central line, work fast, with the client lying down.", "An open central line can also pull in air.", HSE + "; McCarthy et al. (2016)"),
  (True, "Open all clamps. <strong>Trace the line from the client to the bag.</strong> Start the pump, or count the drops.", "A forgotten clamp stops the flow, and a wrong join sends it to the wrong place.", MIVI),
- (False, "Label the new tubing and bag with the date and time, and the date due.", "Without a label, nobody can tell if it is old.", "Fraser Health (2023b)"),
+ (False, "Label the new tubing and bag with the date and time, and the date due (<a href=\"#fig-tubing_label\">{{ref:tubing_label}}</a>).", "Without a label, nobody can tell if it is old.", "Fraser Health (2023b)"),
  (False, "Complete your after-care routine (Section 1.1). Chart the change, the fluid that went in, and the site.", "The old bag's volume belongs on the intake record.", "CNO ({y:documentation})"),
 ]) + '''
 <p class="small">Source note: In step 1, the Ontario standard for paramedics changes the bag when about 150 mL is left. The 100 mL is from a Canadian open textbook. Follow agency policy.</p>
@@ -94,7 +99,7 @@ CHANGE = skill_open('''<p>Bags run out, and tubing gets old. Each time the syste
 <h2 id="{ID}-document">Documentation example</h2>
 ''' + doc("2210 Bag #3, 1,000 mL 0.9% NaCl, hung at 100 mL/h by pump as ordered. Primary tubing changed (day 4, per policy), labelled. Previous bag: 1,000 mL infused. Site L forearm clear, no pain. Infusing well at 2220. ——— Keanu Stonefish, RPN")
 
-FLUSH = skill_open('''<p>A peripheral IV with nothing running through it is "locked". The catheter stays full of 0.9% sodium chloride (saline) so that blood does not clot in it. <strong>Flushing</strong> cleans the catheter and shows that it works. <strong>Locking</strong> is the last part of the flush, which stays in the catheter until next time (Gorski, 2024).</p>''',
+FLUSH = skill_open('''<p>A peripheral IV with nothing running through it is "locked" (<a href="#fig-lock_photo">{{ref:lock_photo}}</a>). The catheter stays full of 0.9% sodium chloride (saline) so that blood does not clot in it. <strong>Flushing</strong> cleans the catheter and shows that it works. <strong>Locking</strong> is the last part of the flush, which stays in the catheter until next time (Gorski, 2024).</p>''',
  "flushing", '''<p>Saline that goes into a vein is a drug given by injection, so it needs an order, a directive or an approved protocol. Many agencies have a standing flush protocol. Check that it covers you. Heparin is a high-alert drug: never use it to lock a peripheral IV unless it is ordered.</p>''',
  ["Prefilled 10 mL syringe of 0.9% sodium chloride, for one client and one use", "Alcohol or chlorhexidine-alcohol wipes", "Clean gloves", "Sterile cap if needed"]) + '''
 <h2 id="{ID}-when">When and how much</h2>
@@ -107,19 +112,22 @@ FLUSH = skill_open('''<p>A peripheral IV with nothing running through it is "loc
 <li><strong>Clamp or disconnect first?</strong> It depends on the cap. With many caps, you clamp while you push the last 0.5 mL (Western Australia Department of Health, 2025). With a positive-pressure cap, you take off the syringe first and then clamp (Doyle &amp; McCutcheon, 2015). Read the package.</li></ul>''') + '''
 <h2 id="{ID}-steps">Steps</h2>
 ''' + steps("Table 14.17 Flushing and locking a peripheral IV (★ critical step)", [
- (False, "Complete your before-care routine (Section 1.1). Check the order or protocol, the reason, and how long the IV has been in.", "If the client does not need the IV, remove it and do not flush it.", HSE),
- (True, "Look at and feel the site. Ask, \"Does it hurt?\" <strong>If it is red, swollen, hard or sore, do not flush.</strong> Go to Section 14.10.", "Flushing a bad site pushes fluid into the tissue.", "Island Health (2021); Fraser Health (2023b); HSE (2026); Western Australia Department of Health (2025)"),
- (False, "Clean your hands and put on gloves. Open the syringe. Hold it upright and push out the air.", "Moving the plunger first also frees it, so that it does not jump.", "WHO (2024); Doyle &amp; McCutcheon (2015)"),
+ (False, "Complete your before-care routine (Section 1.1).", "Sets up safe care.", "Section 1.1"),
+ (False, "Check the order or protocol, the reason, and how long the IV has been in.", "If the client does not need the IV, remove it and do not flush it.", HSE),
+ (True, "Look at and feel the site. Ask, \"Does it hurt?\"", "Pain or swelling can mean that the catheter is no longer in the vein.", "Island Health (2021); Fraser Health (2023b); HSE (2026); Western Australia Department of Health (2025)"),
+ (True, "<strong>If it is red, swollen, hard or sore, do not flush.</strong> Go to Section 14.10.", "Flushing a bad site pushes fluid into the tissue.", "Island Health (2021); Fraser Health (2023b); HSE (2026); Western Australia Department of Health (2025)"),
+ (False, "Clean your hands and put on gloves. Open the syringe. Hold it upright and push out the air (<a href=\"#fig-flush_steps\">{{ref:flush_steps}}</a>).", "Moving the plunger first also frees it, so that it does not jump.", "WHO (2024); Doyle &amp; McCutcheon (2015)"),
  (True, "<strong>Scrub the cap for 15 seconds with friction. Let it dry.</strong> If it touches anything, start again.", "Germs on the cap go straight into the blood.", "LHSC (2024); Island Health (2021); HSE (2026)"),
  (False, "Connect the syringe with a twist. Open the clamp.", "A loose syringe leaks or lets in air.", "LHSC (2023), for central lines; Doyle &amp; McCutcheon (2015)"),
  (False, "Draw back gently for blood. If you see none, and the flush goes in easily with no pain or swelling, a peripheral IV may still work. Watch it closely, and do not use it for a drug that can harm tissue.", "Small catheters often give no blood. It is one sign among several.", "Standard nursing practice"),
  (False, "<strong>Flush 3 to 5 mL, 1 mL at a time, with a short stop between.</strong> Watch the skin above the site, and ask about pain.", "Early swelling shows best while you flush.", "Fraser Health (2023b); Ontario Health atHome (2025); Goossens (2015)"),
- (True, "<strong>If you feel resistance, stop.</strong> Check for a closed clamp, a kink or a bent arm. If it still will not flush, remove it. Never force it.", "Force can split the catheter or push a clot into the blood.", "Hoffmann-La Roche (2018); HSE (2026); Goossens (2015)"),
+ (True, "<strong>If you feel resistance, stop.</strong> Check for a closed clamp, a kink or a bent arm.", "The block may be outside the vein.", "Hoffmann-La Roche (2018); HSE (2026); Goossens (2015)"),
+ (True, "If it still will not flush, remove it. Never force it.", "Force can split the catheter or push a clot into the blood.", "Hoffmann-La Roche (2018); HSE (2026); Goossens (2015)"),
  (False, "Leave the last 0.5 mL in the syringe. Clamp and disconnect in the order that the cap needs.", "Pushing the plunger to the end pulls blood back into the tip.", WA + "; " + DM),
  (False, "Wipe the cap. Check the dressing. Secure the extension set.", "A catheter that moves fails sooner.", "HSE (2026); Doyle &amp; McCutcheon (2015)"),
  (False, "Complete your after-care routine (Section 1.1). Throw away the syringe, even if saline is left. Chart the site and the flush.", "A used syringe is never used again, not even for the same client.", PUSH + "; CNO ({y:documentation})"),
 ]) + '''
-<p class="small">Source note: For steps 3 and 10, no Ontario or Canadian guideline, standard or policy was found in December 2026. The World Health Organization, the Irish health service and a Canadian open textbook are cited instead.</p>
+<p class="small">Source note: For steps 5 and 13, no Ontario or Canadian guideline, standard or policy was found in December 2026. The World Health Organization, the Irish health service and a Canadian open textbook are cited instead.</p>
 {{fig:flush_steps}}
 {{fig:lock_photo}}
 ''' + box("life", "flushing", '''<ul>
@@ -141,13 +149,15 @@ PIGGY = skill_open('''<p>A secondary infusion is a small bag of medication, ofte
 {{fig:piggyback}}
 <h2 id="{ID}-steps">Steps</h2>
 ''' + steps("Table 14.18 Giving a secondary (piggyback) medication (★ critical step)", [
- (True, "Complete your before-care routine (Section 1.1) and the medication checks (Section 12.1). <strong>Ask about allergies, and what happened.</strong>", "IV drugs act at once. A severe allergy can kill within minutes.", "CNO ({y:medication}); " + RL),
+ (False, "Complete your before-care routine (Section 1.1).", "Sets up safe care.", "Section 1.1"),
+ (True, "Do the medication checks (Section 12.1).", "The checks catch a wrong drug, dose or rate.", "CNO ({y:medication}); " + RL),
+ (True, "<strong>Ask about allergies, and what happened.</strong>", "IV drugs act at once. A severe allergy can kill within minutes.", "CNO ({y:medication}); " + RL),
  (True, "<strong>Look up if the drug can mix</strong> with the primary fluid and every drug in it. No information means not compatible: use another line, or stop, flush, give, and flush.", "Some pairs form crystals. Ceftriaxone must never meet Ringer's lactate in the line, for example, because the calcium binds to it.", ISL + "; " + RL),
  (False, "Read the label: drug, dose, volume, expiry. Check the bag for leaks and bits. Find the rate in the manual.", "Some drugs, such as vancomycin, cause flushing and low blood pressure if they run too fast.", STD),
  (False, "Close the clamp on the secondary set. Spike the bag. Prime the line.", "Drug on the floor is a lost dose.", STD),
  (False, "Check the site, the blood return and the flush.", "Many antibiotics irritate tissue.", ISL),
- (True, "<strong>Trace the primary line.</strong> Find the port <strong>above the pump</strong> and below the back-check valve. Scrub it for 15 seconds, let it dry, and connect.", "Below the pump, the drug would run by gravity. Never use a line that carries insulin, heparin or blood.", MIVI + "; " + ISL),
- (False, "<strong>Hang the primary bag lower,</strong> on its hanger. The drug bag hangs higher.", "The higher bag runs first. If the gap is too small, both run together.", MIVI + "; " + ISL),
+ (True, "<strong>Trace the primary line.</strong> Find the port <strong>above the pump</strong> and below the back-check valve (<a href=\"#fig-back_check\">{{ref:back_check}}</a>). Scrub it for 15 seconds, let it dry, and connect.", "Below the pump, the drug would run by gravity. Never use a line that carries insulin, heparin or blood.", MIVI + "; " + ISL),
+ (False, "<strong>Hang the primary bag lower,</strong> on its hanger. The drug bag hangs higher (<a href=\"#fig-piggyback\">{{ref:piggyback}}</a>).", "The higher bag runs first. If the gap is too small, both run together.", MIVI + "; " + ISL),
  (False, "Program the pump for the <strong>secondary</strong> infusion: drug, rate and volume. Check that the primary rate is still right.", "The pump goes back to the primary rate when the volume is done.", "Manufacturer's instructions"),
  (True, "<strong>Open the secondary clamp all the way.</strong> Press start. <strong>Look at both drip chambers:</strong> the drug drips, and the primary is still.", "This 5-second look finds a closed clamp, the error that the pump cannot see.", MIVI),
  (False, "Stay for the first few minutes of a first dose. Come back in 15 minutes. Teach the client to call for itching, tight breathing or pain in the arm.", "Anaphylaxis usually starts early.", STD),
@@ -180,18 +190,23 @@ IVPUSH = skill_open('''<p>An IV push is a dose of medication that you inject by 
 <h2 id="{ID}-steps">Steps</h2>
 ''' + steps("Table 14.20 Giving an IV push medication (★ critical step)", [
  (True, "<strong>Look up the drug first:</strong> may it be pushed here, by you? What dose, strength, dilution, rate, and monitoring?", "\"Slowly\" means something different to everyone.", "Sandoz Canada (2026), for phenytoin; Island Health (2021); ISMP (2015)"),
- (True, "Complete your before-care routine (Section 1.1) and the medication checks (Section 12.1). Check allergies, and the vital signs or laboratory result that the drug needs. Get an independent double check for a high-alert drug.", "For example, check the breathing rate and sedation before an opioid (Section 7.5).", "CNO ({y:medication}); ISMP Canada (2024)"),
+ (False, "Complete your before-care routine (Section 1.1).", "Sets up safe care.", "Section 1.1"),
+ (True, "Do the medication checks (Section 12.1). Check allergies, and the vital signs or laboratory result that the drug needs. Get an independent double check for a high-alert drug.", "For example, check the breathing rate and sedation before an opioid (Section 7.5).", "CNO ({y:medication}); ISMP Canada (2024)"),
  (False, "Prepare one drug at a time. <strong>Label the syringe</strong> unless you give it at once without putting it down.", "Clear fluids all look the same.", PUSH),
  (False, "Work out the pace. Dose in mL ÷ minutes = mL a minute. Then split it into small parts, such as every 15 or 30 seconds.", "Small parts are easier to keep even.", "ISMP (2015); Doyle &amp; McCutcheon (2015)"),
- (True, "Look at the site. Scrub the cap for 15 seconds and let it dry. <strong>Check for a blood return, and flush with saline.</strong> Stop if there is pain, swelling or resistance.", "Some drugs destroy tissue if they leak.", "Sandoz Canada (2026), for phenytoin; Island Health (2021); ISMP (2015); HSE (2026)"),
+ (False, "Look at the site.", "A sore or swollen site is not safe for a drug.", "Sandoz Canada (2026), for phenytoin; Island Health (2021); ISMP (2015); HSE (2026)"),
+ (True, "Scrub the cap for 15 seconds and let it dry.", "Germs on the cap go into the blood.", "Sandoz Canada (2026), for phenytoin; Island Health (2021); ISMP (2015); HSE (2026)"),
+ (True, "<strong>Check for a blood return, and flush with saline.</strong> Stop if there is pain, swelling or resistance.", "Some drugs destroy tissue if they leak.", "Sandoz Canada (2026), for phenytoin; Island Health (2021); ISMP (2015); HSE (2026)"),
  (False, "If fluid is running, check that it can mix with the drug. Use the <strong>port closest to the client</strong>. If it cannot mix, stop the fluid, and flush before and after.", "From a far port, the drug arrives late, and perhaps when nobody is watching.", PUSH),
- (True, "Scrub again. Connect the drug. <strong>Inject at the rate in the manual, and watch the clock.</strong> Look at the client's face, breathing and arm.", "Without a clock, nurses push faster than they think.", "Sandoz Canada (2026), for phenytoin; ISMP (2015)"),
+ (True, "Scrub again. Connect the drug (<a href=\"#fig-iv_push\">{{ref:iv_push}}</a>).", "Germs on the cap go into the blood.", "Sandoz Canada (2026), for phenytoin; ISMP (2015)"),
+ (True, "<strong>Inject at the rate in the manual, and watch the clock.</strong>", "Without a clock, nurses push faster than they think.", "Sandoz Canada (2026), for phenytoin; ISMP (2015)"),
+ (True, "Look at the client's face, breathing and arm.", "A reaction or a leak can show there first.", "Sandoz Canada (2026), for phenytoin; ISMP (2015)"),
  (False, "<strong>Stop at once</strong> if the client has pain, flushing, chest tightness, dizziness, trouble breathing, or \"does not feel right\".", "This may be speed shock or an allergy.", "Baxter Corporation (2018a); Doyle &amp; McCutcheon (2015)"),
  (True, "Scrub, connect the saline, and give the <strong>first part of the flush at the same rate as the drug</strong>. About 1 mL of drug is still in the extension set. Then finish with push-pause.", "A fast flush pushes the rest of the drug in all at once.", "ISMP Canada (2014); ISMP (2015)"),
  (False, "Lock the line, or start the fluid again at its own rate.", "It is easy to forget to restart.", STD),
  (False, "Complete your after-care routine (Section 1.1). Check the client again when the drug should peak. Chart the dose, the time taken and the effect.", "The drug is not finished when the syringe is empty.", "CNO ({y:documentation}, {y:medication})"),
 ]) + '''
-<p class="small">Source note: For step 4, no Ontario or Canadian guideline, standard or policy was found in December 2026. A United States guideline and a Canadian open textbook are cited instead. Phenytoin is one example of a drug label that gives a top speed and a saline flush. Look up the label or manual for your own drug.</p>
+<p class="small">Source note: For step 5, no Ontario or Canadian guideline, standard or policy was found in December 2026. A United States guideline and a Canadian open textbook are cited instead. Phenytoin is one example of a drug label that gives a top speed and a saline flush. Look up the label or manual for your own drug.</p>
 <p><strong>Worked example.</strong> Order: furosemide 40 mg IV. The vial holds 10 mg/mL, so the dose is 4 mL. This example uses a manual that says "over 2 minutes": 4 mL ÷ 2 = 2 mL a minute, or 1 mL every 30 seconds. The first 1 mL of flush also takes 30 seconds. Look up the rate in your own manual. It may be slower for larger doses.</p>
 {{fig:iv_push}}
 ''' + box("safety", "Speed shock", '''<p>Speed shock is a sudden reaction to a drug that enters the blood too fast. Signs are a red face, headache, tight chest, irregular pulse, fainting and shock (Doyle &amp; McCutcheon, 2015). <strong>Stop the drug. Keep the vein open. Call for help. Take vital signs.</strong> Start resuscitation if there is no pulse (Section 19.2).</p>''') + box("life", "IV push", '''<ul>

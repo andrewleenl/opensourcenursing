@@ -6,41 +6,46 @@ SNP = "Standard nursing practice"
 VIC = "Victoria Department of Health (2026)"
 
 PAN = skill_open(
- '<p>A bedpan or urinal lets a client pass urine or stool without leaving the bed. Use one when the client cannot safely get up, even with help. If the client <em>can</em> get up, a toilet or commode is better: sitting upright is a more natural position, and moving is good for them (Section 9.2).</p>',
+ '<p>A bedpan or urinal lets a client pass urine or stool without leaving the bed (<a href="#fig-pan_types">{{ref:pan_types}}</a>). Use one when the client cannot safely get up, even with help. If the client <em>can</em> get up, a toilet or commode is better: sitting upright is a more natural position, and moving is good for them (Section 9.2).</p>',
  "Order, authority and assignment", '<p>This is not a controlled act and needs no order. RNs and RPNs give this care, and can assign it to an unregulated care provider when the client is stable. Check first for anything that limits movement: spinal precautions, a hip or pelvic injury, traction, bed rest orders, or weight limits on the pan.</p>',
  ["Regular bedpan, fracture pan or urinal, labelled for this client or single-use", "Waterproof pad", "Clean gloves, 2 pairs", "Toilet tissue, washcloths or wipes, and skin barrier product if needed", "Cloth or wipe for the client's hands", "Cover for the pan", "Measuring container if intake and output are recorded", "Gown and eye protection if splashing is likely"]) + '''
 {{fig:pan_types}}
 <h2 id="{ID}-choose">Which one?</h2>
 <ul>
 <li><strong>Regular bedpan:</strong> for a client who can lift the hips or roll.</li>
-<li><strong>Fracture (slipper) pan:</strong> flatter at one end. Use it for a client who cannot lift the hips, or after back or hip injury or surgery (Christianson &amp; Morris, 2024).</li>
+<li><strong>Fracture (slipper) pan:</strong> flatter at one end (<a href="#fig-fracture_real">{{ref:fracture_real}}</a>). Use it for a client who cannot lift the hips, or after back or hip injury or surgery (Christianson &amp; Morris, 2024).</li>
 <li><strong>Urinal:</strong> for urine only. Standing or sitting up makes voiding easier. Female urinals work best sitting on the edge of the bed, or lying with the knees bent.</li>
 </ul>
 {{tab:bedpan_place}}
 {{fig:fracture_real}}
 <h2 id="{ID}-steps">Steps: bedpan</h2>
 ''' + steps("Table 9.4 Helping a client to use a bedpan (★ critical step)", [
- (True, "Complete the before-care routine (Section 1.1). Check activity limits. Decide whether you need help to turn the client. <strong>With spinal precautions, a logroll needs at least 3 trained people</strong> (Section 3.4). Close the curtain, and ask for consent.", "A turn that breaks spinal or hip precautions can cause serious injury.", "Provincial Workplace Safety and Health Working Group (2019); " + HCA),
+ (False, "Complete the before-care routine (Section 1.1).", "Sets up safe care.", "Section 1.1"),
+ (True, "Check activity limits. Decide whether you need help to turn the client. <strong>With spinal precautions, a logroll needs at least 3 trained people</strong> (Section 3.4).", "A turn that breaks spinal or hip precautions can cause serious injury.", "Provincial Workplace Safety and Health Working Group (2019); " + HCA),
+ (True, "Close the curtain, and ask for consent.", "Privacy and consent come before you uncover the client.", "Provincial Workplace Safety and Health Working Group (2019); " + HCA),
  (False, "Raise the bed to your working height. Put on gloves. Place the waterproof pad under the hips. Warm a metal pan with warm water, and dry it.", "Protects your back, the linen and the client's comfort.", HCA),
  (False, "Lower the head of the bed as far as the client can tolerate. Fold the top linen back only as far as you need to.", "Turning and lifting are easier when the bed is flat. The client stays covered.", HCA),
  (False, "<strong>If the client can lift:</strong> have them bend their knees and raise their hips. Support the small of the back with one hand, and slide the pan into place with the other. Never push a pan against the skin.", "Pushing a pan under a client who has not lifted scrapes the skin over the sacrum.", HCA + "; " + SNP),
  (False, "<strong>If the client cannot lift:</strong> roll them away from you. Hold the pan firmly against the buttocks, and press it down into the mattress as you roll them back onto it.", "The roll does the work, with no dragging. This way also suits spinal precautions, with a logroll and enough helpers (Section 3.4).", HCA),
  (False, "Check the position. The <strong>wide</strong> end of a regular pan, or the <strong>flat</strong> end of a fracture pan, is under the buttocks.", "A pan that is the wrong way round spills, and presses on the sacrum.", HCA),
  (False, "Raise the head of the bed if it is allowed, so that the client is close to sitting. Cover them.", "Sitting up makes it easier to empty the bladder and bowel.", SNP),
- (True, "<strong>Lower the bed.</strong> Raise the rails only if the care plan says so. Put the call bell and tissue in the client's hand. Give privacy, but stay close, and come back at once when they call.", "Clients fall when they try to get off a pan alone. Time on a hard pan presses on the sacrum.", "Hamilton Health Sciences (2018); " + VIC + "; " + HCA),
+ (True, "<strong>Lower the bed.</strong> Raise the rails only if the care plan says so.", "The client may try to get up.", "Hamilton Health Sciences (2018); " + VIC + "; " + HCA),
+ (True, "Put the call bell and tissue in the client's hand. Give privacy, but stay close, and come back at once when they call.", "Clients fall when they try to get off a pan alone. Time on a hard pan presses on the sacrum.", "Hamilton Health Sciences (2018); " + VIC + "; " + HCA),
  (False, "Put on clean gloves. Lower the head of the bed. Hold the pan level while the client lifts or rolls off. Cover it, and put it down on a pad or chair, not on the overbed table.", "Holding it steady stops spills. The overbed table is used for food.", HCA),
  (False, "Clean and dry the perineal area from front to back, and look at the skin (Section 4.2).", "Wiping toward the urethra carries bowel bacteria to it. Wet skin breaks down.", HCA),
  (False, "Take off your gloves and clean your hands. Help the client to clean their hands. Lower the bed.", "Both of you may carry bacteria from stool or urine.", PID),
- (False, "With clean gloves, look at the contents, measure urine if needed, and empty the pan into a toilet or a macerator. Do not rinse it in a sink or with a spray.", "Splashing spreads microorganisms.", PID),
+ (False, "With clean gloves, look at the contents, measure urine if needed, and empty the pan into a toilet or a macerator (<a href=\"#fig-fibre_pan\">{{ref:fibre_pan}}</a> shows a fibre pan made for a macerator). Do not rinse it in a sink or with a spray.", "Splashing spreads microorganisms.", PID),
  (True, "Clean and disinfect a reusable pan by your agency's method. Use it for one client only until then. Complete the after-care routine (Section 1.1).", "Shared bedpans have spread infection.", "Public Health Agency of Canada [PHAC] (2013)"),
 ]) + '''
 {{fig:fibre_pan}}
 {{fig:urinals_real}}
 <h2 id="{ID}-urinal">Steps: urinal</h2>
 ''' + steps("Table 9.5 Helping a client to use a urinal (★ critical step)", [
- (True, "Complete the before-care routine (Section 1.1). Ask the client how they usually do this, and what help they need. <strong>Check that it is safe for them to sit or stand. Stay beside a client who needs help to stand.</strong>", "Standing up quickly can make a client dizzy. Check blood pressure and readiness first if you are unsure (Section 3.5).", "Public Services Health and Safety Association (2008); Hamilton Health Sciences (2018); " + VIC + "; " + HCA),
+ (False, "Complete the before-care routine (Section 1.1).", "Sets up safe care.", "Section 1.1"),
+ (False, "Ask the client how they usually do this, and what help they need.", "The client knows what works for them.", "Public Services Health and Safety Association (2008); Hamilton Health Sciences (2018); " + VIC + "; " + HCA),
+ (True, "<strong>Check that it is safe for them to sit or stand. Stay beside a client who needs help to stand.</strong>", "Standing up quickly can make a client dizzy. Check blood pressure and readiness first if you are unsure (Section 3.5).", "Public Services Health and Safety Association (2008); Hamilton Health Sciences (2018); " + VIC + "; " + HCA),
  (False, "Help the client to stand, sit on the edge of the bed, or sit up in bed.", "Gravity helps the bladder to empty.", HCA),
- (False, "If the client cannot hold it, put on gloves. <strong>Penis:</strong> place it fully inside the neck of the urinal, and keep the bottom of the urinal low. <strong>Vulva:</strong> hold the cupped edge firmly against the body, just below the urethra.", "A good seal and a low angle prevent spills.", HCA),
+ (False, "If the client cannot hold it, put on gloves. <strong>Penis:</strong> place it fully inside the neck of the urinal, and keep the bottom of the urinal low. <strong>Vulva:</strong> hold the cupped edge firmly against the body, just below the urethra (<a href=\"#fig-urinals_real\">{{ref:urinals_real}}</a> shows both shapes).", "A good seal and a low angle prevent spills.", HCA),
  (False, "Give privacy, with the call bell in reach. Take the urinal away as soon as the client has finished. Never leave it in place between the legs, or on the overbed table.", "The hard rim can cause a pressure injury, and urine can burn the skin.", SNP),
  (False, "Close the lid. Offer tissue, and help the client to clean their hands.", "Cleans the skin and hands.", PID),
  (False, "Measure and look at the urine, empty it in the toilet, and clean the urinal. Put it back within reach, and complete the after-care routine (Section 1.1).", "A urinal within reach helps to prevent falls.", HCA + "; agency policy"),
@@ -60,26 +65,29 @@ PAN = skill_open(
 ''' + doc("2026-08-20 1040. Assisted onto fracture pan with 3 staff, logrolled, spinal precautions kept. Voided 310 mL clear yellow urine. No stool. Perineal care given. Skin over sacrum intact, no change in colour or temperature. Hands cleaned. ——— A. Fairweather, PN student")
 
 TOILET = skill_open(
- '<p>Helping a client to the toilet or a commode keeps them moving, and helps the bladder and bowel to empty. Done on time, it also prevents <strong>incontinence</strong>, which is the loss of urine or stool that the person cannot control. Incontinence is common in older age, but it is not a normal part of aging. It is a sign that has a cause, and often the cause can be treated.</p>',
+ '<p>Helping a client to the toilet or a commode keeps them moving, and helps the bladder and bowel to empty. Done on time, it also prevents <strong>incontinence</strong>, which is the loss of urine or stool that the person cannot control (see <a href="#fig-sphincter">{{ref:sphincter}}</a> for the bladder and its muscles). Incontinence is common in older age, but it is not a normal part of aging. It is a sign that has a cause, and often the cause can be treated.</p>',
  "Order, authority and assignment", '''<p>Toileting is not a controlled act and needs no order. RNs and RPNs assess continence and make the plan. Unregulated care providers can carry out the plan. In Ontario long-term care homes, the law says that each resident who is incontinent must be assessed for the cause, type and pattern of the incontinence, and for whether function can be restored. Each must have their own plan. Pads and briefs <strong>must not be used instead of helping a person to the toilet</strong> (O. Reg. 246/22, s. 56).</p>''',
- ["Commode, or a raised toilet seat and grab bars", "Transfer belt, walker or lift, as the care plan says", "Shoes or non-slip footwear", "Clean gloves, tissue, and supplies for perineal care", "Clean, dry pad or brief if the client uses one", "Bladder diary", "Collection container if output is measured"]) + '''
+ ["Commode (<a href=\"#fig-commode\">{{ref:commode}}</a>), or a raised toilet seat (<a href=\"#fig-raised_seat\">{{ref:raised_seat}}</a>) and grab bars", "Transfer belt, walker or lift, as the care plan says", "Shoes or non-slip footwear", "Clean gloves, tissue, and supplies for perineal care", "Clean, dry pad or brief if the client uses one", "Bladder diary", "Collection container if output is measured"]) + '''
 {{fig:commode}}
 {{fig:raised_seat}}
 <h2 id="{ID}-steps">Steps</h2>
 ''' + steps("Table 9.6 Helping a client to the toilet or a commode (★ critical step)", [
- (False, "Answer the call bell right away. Complete the before-care routine (Section 1.1).", "Clients who cannot wait try to get up alone.", SNP),
+ (False, "Answer the call bell right away.", "Clients who cannot wait try to get up alone.", SNP),
+ (False, "Complete the before-care routine (Section 1.1).", "Sets up safe care.", "Section 1.1"),
  (True, "Check the care plan for how the client transfers. Look at blood pressure, dizziness, strength and confusion today. If you are not sure that the client can stand, assess first (Section 3.5).", "A client who walked yesterday may not be able to walk today.", "Public Services Health and Safety Association (2008); " + VIC),
  (True, "Place the commode beside the bed on the client's stronger side. <strong>Lock every wheel.</strong> Check that the pail and seat are in place, and that the commode is rated for the client's weight.", "A commode that rolls or tips can drop the client on the floor.", "Canadian Red Cross (2011); " + VIC),
  (False, "Put shoes or non-slip footwear on the client. Clear and dry the floor, turn on a light, and move tubes out of the way.", "Toileting falls often happen at night, when the room is dark.", VIC + "; Zou et al. (2023)"),
  (False, "Transfer the client (Sections 3.6 to 3.8). Have them feel the seat against the back of both legs before they sit. Help with clothing.", "Managing clothes while standing makes people lose their balance.", SNP),
  (False, "Help the client to sit with both feet flat on the floor or on a stool, leaning forward a little. Cover their lap.", "This position relaxes the pelvic floor and protects privacy.", SNP),
- (True, "Decide whether you can step away. <strong>Stay with a client who is confused, weak, dizzy or at high risk of falling.</strong> Explain why, and look away. Otherwise wait outside the door, with the call cord in their hand.", "Transfers, clothing and hard surfaces make the bathroom a high-risk place. Safety comes before full privacy, but you can keep both in mind.", VIC),
+ (True, "Decide whether you can step away. <strong>Stay with a client who is confused, weak, dizzy or at high risk of falling.</strong>", "Transfers, clothing and hard surfaces make the bathroom a high-risk place.", VIC),
+ (False, "Explain why, and look away.", "Safety comes before full privacy, but you can keep both in mind.", VIC),
+ (False, "Otherwise wait outside the door, with the call cord in their hand.", "You are close enough to hear a call or a fall.", VIC),
  (False, "Do not rush. If voiding is slow to start, try running water or a hand in warm water. When the client has finished, ask them to lean forward and try once more.", "Trying a second time can empty the bladder more fully.", SNP),
  (False, "With gloves on, help with wiping from front to back. Look at the urine, stool and skin. Put on a dry pad only if the client needs one.", "Finds skin damage and changes in urine early.", HCA),
  (False, "Have the client sit for a moment before they stand. Transfer them back, and lower the bed. Help them to clean their hands.", "Blood pressure can drop after emptying the bladder or bowel.", SNP),
  (False, "Empty and clean the commode. Label it for this client. Disinfect it before any other client uses it. A client with <em>C. difficile</em> needs their own commode.", "Commodes carry bowel bacteria from person to person.", "PHAC (2013); " + PID),
  (False, "Write the time and result in the bladder diary, and tell the client when you will check again. Complete the after-care routine (Section 1.1).", "A regular offer helps the client to wait without fear.", SNP),
-]) + '''<p class="small">Source note: No Ontario or Canadian source was found in December 2026 for staying with a client on the toilet who is at high risk of falling (step 7). Guidance from the state of Victoria, Australia, is cited instead.</p>
+]) + '''<p class="small">Source note: No Ontario or Canadian source was found in December 2026 for staying with a client on the toilet who is at high risk of falling (step 8). Guidance from the state of Victoria, Australia, is cited instead.</p>
 {{fig:sphincter}}
 <h2 id="{ID}-types">Find the cause before you reach for a pad</h2>
 ''' + table("Table 9.7 Types of urinary incontinence and where to start", ["Type", "What the client tells you", "Where to start"], [
@@ -102,7 +110,7 @@ TOILET = skill_open(
 <li><strong>Refer.</strong> A nurse continence advisor, a nurse specialized in wound, ostomy and continence (NSWOC), or a pelvic floor physiotherapist can help.</li>
 </ol>
 {{fig:pelvic_floor}}
-''' + box("teach", "Pelvic floor muscle exercises", '''<p>Tell the client: "Squeeze as if you are trying not to pass gas. You should feel a lift inside. Keep breathing, and keep your stomach, legs and buttocks loose. Hold for 3 seconds, then rest for 3 seconds. Work up to 10 to 15 squeezes, 3 times a day. It may take several weeks to notice a change" (Open Resources for Nursing, 2024). <strong>Do not</strong> practise by stopping the flow of urine, except once to find the muscle. Do not do these exercises with a catheter in place. <a href="#fig-female_side">{{ref:female_side}}</a> and <a href="#fig-male_side">{{ref:male_side}}</a> show where the muscles are.</p>''') + box("life", "Toileting at different ages", '''<ul>
+''' + box("teach", "Pelvic floor muscle exercises", '''<p>Tell the client: "Squeeze as if you are trying not to pass gas. You should feel a lift inside. Keep breathing, and keep your stomach, legs and buttocks loose. Hold for 3 seconds, then rest for 3 seconds. Work up to 10 to 15 squeezes, 3 times a day. It may take several weeks to notice a change" (Open Resources for Nursing, 2024). <strong>Do not</strong> practise by stopping the flow of urine, except once to find the muscle. Do not do these exercises with a catheter in place. <a href="#fig-female_side">{{ref:female_side}}</a> and <a href="#fig-male_side">{{ref:male_side}}</a> show where the muscles are, and <a href="#fig-pelvic_floor">{{ref:pelvic_floor}}</a> shows them from below.</p>''') + box("life", "Toileting at different ages", '''<ul>
 <li><strong>Young children:</strong> most are learning to use the toilet, so accidents are expected. Bring the child's own potty seat if there is one.</li>
 <li><strong>School-age children:</strong> wetting that returns can be a sign of infection, constipation, diabetes or stress.</li>
 <li><strong>Pregnancy and after birth:</strong> frequency is usual in pregnancy. After birth, check that the first void happens, because swelling and an epidural can cause retention.</li>
@@ -124,7 +132,8 @@ SCAN = skill_open(
  ["Bladder scanner, charged", "Ultrasound gel", "Tissue or a cloth", "Clean gloves", "Disinfectant wipes that the maker approves for the probe", "The order or directive, with the volumes for action"]) + '''
 <h2 id="{ID}-steps">Steps</h2>
 ''' + steps("Table 9.8 Scanning the bladder (★ critical step)", [
- (True, "Complete the before-care routine (Section 1.1). Check the abdomen for wounds, staples or dressings. Ask about pregnancy, fluid in the abdomen (ascites), and past pelvic surgery.", "Broken skin should not be scanned. Other fluid, such as ascites, can be read as urine.", "Royal Hospital for Women (2024)"),
+ (False, "Complete the before-care routine (Section 1.1).", "Sets up safe care.", "Section 1.1"),
+ (True, "Check the abdomen for wounds, staples or dressings. Ask about pregnancy, fluid in the abdomen (ascites), and past pelvic surgery.", "Broken skin should not be scanned. Other fluid, such as ascites, can be read as urine.", "Royal Hospital for Women (2024)"),
  (False, "For a post-void residual, ask the client to void first. Measure it. Scan <strong>right after</strong>, and note both times.", "The kidneys keep making urine. A late scan gives a residual that is too high.", "Open Resources for Nursing (2024); " + SNP),
  (False, "Help the client to lie on their back with the head slightly raised. Uncover only the lower abdomen.", "The reading is most accurate when the client lies still on their back.", "Agency for Healthcare Research and Quality [AHRQ] (2020)"),
  (False, "Clean your hands and put on gloves. Clean the probe. Turn on the scanner, and choose the client type on the screen. On many scanners you choose <strong>male for a client who has had a hysterectomy</strong>, because the machine is asking whether there is a uterus.", "The machine adjusts for the uterus. Explain the setting to the client. It says nothing about who they are.", "AHRQ (2020); Open Resources for Nursing (2024)"),
@@ -135,7 +144,7 @@ SCAN = skill_open(
  (False, "Wipe the gel off the client, and cover them. Tell them the result.", "Comfort, and respect for the client's right to know.", SNP),
  (True, "Ask about fullness, pain or leaking, and look at the whole picture. Does the number fit the client? Then act on the order or directive.", "The scanner is an aid. Treat the client, not the number.", "Royal Hospital for Women (2024); Chrouser et al. (2024)"),
  (True, "Clean and disinfect the probe and cable by the maker's directions. Complete the after-care routine (Section 1.1), and document the volume.", "The scanner goes from client to client, and can carry microorganisms.", "Patel et al. (2023)"),
-]) + '''<p class="small">Source note: No Ontario or Canadian source was found in December 2026 for the checks before a bladder scan (step 1). A guideline from a hospital in New South Wales, Australia, is cited instead.</p>
+]) + '''<p class="small">Source note: No Ontario or Canadian source was found in December 2026 for the checks before a bladder scan (step 2). A guideline from a hospital in New South Wales, Australia, is cited instead.</p>
 {{tab:scan_probe}}
 <h2 id="{ID}-volumes">What does the number mean?</h2>
 <p>There is no single volume that is right for everyone, and published numbers differ. Use the volumes in the client's order. Table 9.10 shows three examples.</p>
@@ -145,7 +154,7 @@ SCAN = skill_open(
  ["Infection prevention experts: acute retention (Patel et al., 2023)", "New retention suspected", "<strong>More than 300 mL</strong> with symptoms; <strong>more than 500 mL</strong> without symptoms"],
 ]) + '''
 {{tab:scan_decide}}
-<p><strong>Do not wait for a number if the client is in pain and cannot pass urine.</strong> Acute retention is painful and urgent: call now. It is also wrong to ignore a large volume because the client feels fine. A stretched bladder can lose its feeling, and can be damaged (Choosing Wisely Canada, 2019).</p>
+<p><strong>Do not wait for a number if the client is in pain and cannot pass urine.</strong> Acute retention is painful and urgent: call now. It is also wrong to ignore a large volume because the client feels fine. A stretched bladder (<a href="#fig-retention_ct">{{ref:retention_ct}}</a>) can lose its feeling, and can be damaged (Choosing Wisely Canada, 2019).</p>
 <p><strong>A low number can matter too.</strong> If the client has not voided, and the scan shows very little urine, the problem may be that the kidneys are making too little. Check fluid intake and vital signs, and call the prescriber if output is less than 0.5 mL/kg/h, or 35 mL an hour at 70 kg (Chrouser et al., 2024; LHSC, 2023).</p>
 {{fig:retention_ct}}
 ''' + box("safety", "When the scanner can be wrong", '''<ul>

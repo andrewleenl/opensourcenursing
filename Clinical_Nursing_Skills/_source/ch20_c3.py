@@ -8,7 +8,7 @@ ACIM = "Agency for Clinical Innovation (2026b)"
 ACIO = "Agency for Clinical Innovation (2026c)"
 HUK = "Hospice UK (2025)"
 
-CBI = skill_open('''<p>After prostate or bladder surgery, or with heavy bleeding in the urinary tract, blood can clot in the bladder and block the catheter. <strong>Continuous bladder irrigation (CBI)</strong> runs sterile saline into the bladder through one channel of a catheter, and drains it through another. The flow rinses the blood out before it can clot.</p>
+CBI = skill_open('''<p>After prostate or bladder surgery, or with heavy bleeding in the urinary tract, blood can clot in the bladder and block the catheter. <strong>Continuous bladder irrigation (CBI)</strong> runs sterile saline into the bladder through one channel of a catheter, and drains it through another (<a href="#fig-cbi">{{ref:cbi}}</a>). The flow rinses the blood out before it can clot.</p>
 <p>The idea is simple. The danger is also simple: <strong>if fluid keeps going in and nothing comes out, the bladder stretches, hurts, bleeds more, and can tear.</strong> Your main job is to watch the outflow.</p>''',
  "bladder irrigation", '''<p><strong>You need an order.</strong> It should name the solution, what rate or colour to aim for, and when to call. The fluid goes past the opening of the urethra, through a catheter, so this is part of a controlled act. RNs do this in most hospitals. An RPN may, if the client is stable and the employer's policy allows it (CNO, {y:scope}, {y:rpn}).</p>
 <p><strong>Inserting the three-way catheter, changing it, and irrigating by hand</strong> need an order, and extra training under most policies. After urological surgery, nurses do not change or take out the catheter unless the surgeon says so (Agency for Clinical Innovation, 2026b).</p>''',
@@ -20,7 +20,8 @@ CBI = skill_open('''<p>After prostate or bladder surgery, or with heavy bleeding
 <p><strong>Let the bag run in by gravity.</strong> An infusion pump can keep pushing when the drain is blocked. Never use one unless your agency has a pump and a policy made for bladder irrigation. <strong>Label the bag and the line “bladder irrigation”</strong>, and keep them away from the IV lines, so that nobody connects them to a vein.</p>''') + '''
 <h2 id="{ID}-steps">Steps</h2>
 ''' + steps("Table 20.25 Steps for continuous bladder irrigation (★ critical step)", [
- (False, "Do the before-care routine (Section 1.1). Check the order, allergies and the type of surgery. Explain that the bladder may feel full or crampy. Offer pain medicine.", "Wrong fluid or rate can harm. Cramps are common, and easier to prevent than to stop.", ACIC),
+ (False, "Do the before-care routine (Section 1.1).", "Sets up safe care.", "Section 1.1"),
+ (False, "Check the order, allergies and the type of surgery. Explain that the bladder may feel full or crampy. Offer pain medicine.", "Wrong fluid or rate can harm. Cramps are common, and easier to prevent than to stop.", ACIC),
  (True, "<strong>Check that the catheter is draining now.</strong> Look at colour and clots, and feel above the pubic bone. Do not start if it is not draining.", "Fluid going into a blocked bladder makes everything worse.", ACIC),
  (False, "Empty the drainage bag and write down the amount. <strong>This is your starting point at zero.</strong>", "You cannot work out the urine later without a clear start.", ACIC),
  (True, "Check the bag: sterile 0.9% saline, clear, in date. Number it, label it “bladder irrigation”, and write the time.", "Numbered bags make the total in easy to prove.", WA),
@@ -29,11 +30,11 @@ CBI = skill_open('''<p>After prostate or bladder surgery, or with heavy bleeding
  (True, "<strong>Check that the drain is open, with no kinks, and hangs below the bladder.</strong> Then open the roller clamp, and set the rate in the order.", "Out must be open before in.", ACIC + "; " + WA),
  (False, "Stay for the first minutes. Watch fluid come out. <strong>Set the rate by the colour: aim for light pink to clear</strong>, inside the limits of the order.", "The goal is thin, pale fluid with no clots. Faster than needed causes cramps and uses bags.", WA),
  (True, "Check often, every 15 minutes at first by many policies, then at least hourly: <strong>outflow, colour, clots, pain, lower belly, and how much is left in the bag.</strong>", "Most blocks happen when nobody is looking. An empty bag lets blood clot within minutes.", ACIO + "; times are agency policy"),
- (False, "Empty the drainage bag before it is three-quarters full, and write it down. Start the next saline bag before the last one is empty.", "A full bag stops the drain. At 1 L an hour, a 4 L bag is full in 4 hours.", WA + "; " + STD),
+ (False, "Empty the drainage bag before it is three-quarters full (<a href=\"#fig-cbibag\">{{ref:cbibag}}</a>), and write it down. Start the next saline bag before the last one is empty.", "A full bag stops the drain. At 1 L an hour, a 4 L bag is full in 4 hours.", WA + "; " + STD),
  (False, "<strong>Work out the true urine output</strong> when each bag ends, or every 4 hours: total emptied − saline in.", "A low or minus number means fluid is staying inside, or the client is making too little urine.", ACIO),
  (False, "Keep the catheter secured, and clean around it (Section 9.7). Help the client move in bed and, when allowed, get up. Offer fluids if permitted.", "A moving catheter causes bleeding and cramps.", ACIO),
  (False, "Do the after-care routine (Section 1.1). Chart the rate, colour, clots, bag numbers, in, out, true urine, pain and teaching.", "The next nurse continues the same count.", ACIO),
-]) + '''<p class="small">Source note: No open Ontario or Canadian procedure for continuous bladder irrigation was found in December 2026 (steps 2, 4, 7 and 9). Two Australian guides are cited instead. The Saskatchewan catheter procedure covers only irrigation by hand.</p>
+]) + '''<p class="small">Source note: No open Ontario or Canadian procedure for continuous bladder irrigation was found in December 2026 (steps 3, 5, 8 and 10). Two Australian guides are cited instead. The Saskatchewan catheter procedure covers only irrigation by hand.</p>
 {{tab:cbicolour}}
 {{fig:cbibag}}
 <h2 id="{ID}-calc">True urine output</h2>
@@ -88,12 +89,15 @@ BODY = skill_open('''<p>The care that you give after a person dies is the last n
 ''' + steps("Table 20.31 Steps for care of the body after an expected death (★ critical step)", [
  (True, "<strong>Check that death has been pronounced</strong>, and by whom. Check if the coroner or Trillium Gift of Life Network must be called. If it may be a coroner's case, stop here.", "Washing or taking out a tube can destroy facts that the law needs, or prevent a donation.", "<em>Coroners Act</em>, s. 11; Trillium Gift of Life Network (2026b)"),
  (False, "<strong>Ask the family</strong> what matters now: time alone, prayer, who may touch the body, washing, clothing, what must stay on. Offer them a part in the care.", "Only the family knows their customs. Doing this once, and well, stays with them for life.", HUK),
- (False, "Do the before-care routine (Section 1.1). Two staff. Close the door. Use the person's name, and speak to them as you work.", "Respect does not end with death. It also helps you.", HUK),
+ (False, "Do the before-care routine (Section 1.1).", "Sets up safe care.", "Section 1.1"),
+ (False, "Two staff. Close the door. Use the person's name, and speak to them as you work.", "Respect does not end with death. It also helps you.", HUK),
  (True, "Use <strong>the same precautions as in life</strong>, with gloves for all contact. Add gown and eye protection if fluids may splash.", "Germs can still spread. Moving the body can push out air and fluid.", "PHAC (2013); Government of Nunavut (n.d.); " + HUK + "; Section 2.3"),
  (False, "Within 2 to 4 hours of the death, and sooner if you can: lay the body flat, arms at the sides, limbs straight, with <strong>one pillow under the head</strong>.", "Stiffness (rigor mortis) starts in a few hours. The pillow stops blood from darkening the face.", HUK),
  (False, "Close the eyes: light pressure for 30 seconds. If they will not stay closed, leave them. No tape.", "Tape and strong pressure mark the skin, and can harm eyes that may be donated.", HUK),
  (False, "Clean the mouth. <strong>Put clean dentures in</strong> soon. Support the chin with a small rolled towel. Do not tie the jaw.", "Dentures keep the shape of the face, and are hard to fit later. A tie leaves marks.", HUK),
- (True, "If policy allows, remove tubes, lines and drains, and cover the sites with gauze and a waterproof dressing. <strong>Look for an implant.</strong> Leave it in, and write it on the form. If it is a defibrillator, have trained staff turn it off before the body is moved.", "Sites can leak for hours. A defibrillator that is still on can give a shock to the people who handle the body.", "CorHealth Ontario (2017) (for the defibrillator); " + HUK + "; " + POL),
+ (False, "If policy allows, remove tubes, lines and drains, and cover the sites with gauze and a waterproof dressing.", "Sites can leak for hours.", HUK + "; " + POL),
+ (True, "<strong>Look for an implant.</strong> Leave it in, and write it on the form.", "The people who receive the body need to know about it.", HUK + "; " + POL),
+ (True, "If it is a defibrillator, have trained staff turn it off before the body is moved.", "A defibrillator that is still on can give a shock to the people who handle the body.", "CorHealth Ontario (2017)"),
  (False, "Wash what needs washing, with the family's customs in mind. Put a clean pad under the hips. Comb the hair. <strong>Do not shave.</strong>", "The bladder and bowel may empty. Shaving a warm face leaves brown marks.", HUK),
  (False, "Jewellery and belongings: <strong>two staff list them together</strong>. Say “yellow metal ring”, not “gold ring”. Ask the family what stays on, and tape it lightly. Get a signature.", "Lost rings hurt families, and cause complaints. You cannot know that it is gold.", HUK + "; the wording is standard practice"),
  (True, "<strong>Check the ID band and put on a second one</strong>, by policy: wrist or ankle. Name, date of birth, record number, date and time of death. Write down infections and implants.", "From now on, the body depends on the label. A mix-up cannot be put right.", "Trillium Gift of Life Network (2026a) (for a tissue donor); " + HUK + "; " + POL),
@@ -101,7 +105,7 @@ BODY = skill_open('''<p>The care that you give after a person dies is the last n
  (False, "When the family is ready, cover the body fully with a sheet. Use a body bag if fluid leaks or policy requires it. Go with the body, or hand over to the next person with the form.", "The body must never be uncovered in a hallway. The handover keeps the chain of identity.", HUK),
  (False, "Do the after-care routine (Section 1.1). Chart. Tell the team, and the other clients if they ask. <strong>Take a few minutes for yourself and your colleagues.</strong>", "Grief is normal for nurses too.", "Zheng et al. (2018)"),
 ]) + '''
-<p class="small">Source note: No open Ontario or Canadian nursing procedure for care of the body was found in December 2026. A United Kingdom guide (Hospice UK, 2025) is cited for putting on a second ID band (step 11) and for removing tubes and covering the sites (step 8).</p>
+<p class="small">Source note: No open Ontario or Canadian nursing procedure for care of the body was found in December 2026. A United Kingdom guide (Hospice UK, 2025) is cited for putting on a second ID band (step 14) and for removing tubes and covering the sites (step 9).</p>
 ''' + box("safety", "Infection, radiation and cooling", '''<ul>
 <li>Precautions stay the same after death. Write them on the form, so that the morgue and funeral home know.</li>
 <li>For some rare infections, such as viral hemorrhagic fever, do not wash the body. Call infection control before you do anything.</li>
