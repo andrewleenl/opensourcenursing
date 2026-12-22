@@ -35,6 +35,7 @@ PAN = skill_open(
  (True, "Clean and disinfect a reusable pan by your agency's method. Use it for one client only until then. Complete the after-care routine (Section 1.1).", "Shared bedpans have spread infection.", "Public Health Agency of Canada [PHAC] (2013)"),
 ]) + '''
 {{fig:fibre_pan}}
+{{fig:urinals_real}}
 <h2 id="{ID}-urinal">Steps: urinal</h2>
 ''' + steps("Table 9.5 Helping a client to use a urinal (★ critical step)", [
  (True, "Complete the before-care routine (Section 1.1). Ask the client how they usually do this, and what help they need. <strong>Check that it is safe for them to sit or stand. Stay beside a client who needs help to stand.</strong>", "Standing up quickly can make a client dizzy. Check blood pressure and readiness first if you are unsure (Section 3.5).", "Public Services Health and Safety Association (2008); Hamilton Health Sciences (2018); " + VIC + "; " + HCA),
@@ -63,6 +64,7 @@ TOILET = skill_open(
  "Order, authority and assignment", '''<p>Toileting is not a controlled act and needs no order. RNs and RPNs assess continence and make the plan. Unregulated care providers can carry out the plan. In Ontario long-term care homes, the law says that each resident who is incontinent must be assessed for the cause, type and pattern of the incontinence, and for whether function can be restored. Each must have their own plan. Pads and briefs <strong>must not be used instead of helping a person to the toilet</strong> (O. Reg. 246/22, s. 56).</p>''',
  ["Commode, or a raised toilet seat and grab bars", "Transfer belt, walker or lift, as the care plan says", "Shoes or non-slip footwear", "Clean gloves, tissue, and supplies for perineal care", "Clean, dry pad or brief if the client uses one", "Bladder diary", "Collection container if output is measured"]) + '''
 {{fig:commode}}
+{{fig:raised_seat}}
 <h2 id="{ID}-steps">Steps</h2>
 ''' + steps("Table 9.6 Helping a client to the toilet or a commode (★ critical step)", [
  (False, "Answer the call bell right away. Complete the before-care routine (Section 1.1).", "Clients who cannot wait try to get up alone.", SNP),
@@ -99,6 +101,7 @@ TOILET = skill_open(
 <li><strong>Protect the skin.</strong> Change wet products promptly, clean gently, and apply a skin protectant (Forest-Lalande et al., 2025; Section 4.2).</li>
 <li><strong>Refer.</strong> A nurse continence advisor, a nurse specialized in wound, ostomy and continence (NSWOC), or a pelvic floor physiotherapist can help.</li>
 </ol>
+{{fig:pelvic_floor}}
 ''' + box("teach", "Pelvic floor muscle exercises", '''<p>Tell the client: "Squeeze as if you are trying not to pass gas. You should feel a lift inside. Keep breathing, and keep your stomach, legs and buttocks loose. Hold for 3 seconds, then rest for 3 seconds. Work up to 10 to 15 squeezes, 3 times a day. It may take several weeks to notice a change" (Open Resources for Nursing, 2024). <strong>Do not</strong> practise by stopping the flow of urine, except once to find the muscle. Do not do these exercises with a catheter in place. <a href="#fig-female_side">{{ref:female_side}}</a> and <a href="#fig-male_side">{{ref:male_side}}</a> show where the muscles are.</p>''') + box("life", "Toileting at different ages", '''<ul>
 <li><strong>Young children:</strong> most are learning to use the toilet, so accidents are expected. Bring the child's own potty seat if there is one.</li>
 <li><strong>School-age children:</strong> wetting that returns can be a sign of infection, constipation, diabetes or stress.</li>

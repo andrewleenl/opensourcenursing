@@ -18,6 +18,7 @@ FUNDUS = skill_open('''<p>After the placenta comes out, the place where it was a
 {{fig:twohand}}
 ''' + box("judge", "Do not rub a firm uterus", '''<p>For many years, nurses rubbed every uterus, every time. Research did not show that routine rubbing prevents bleeding when oxytocin has been given (Hofmeyr et al., 2013), and Ontario midwives do not recommend it as a routine (Association of Ontario Midwives, 2024). It hurts, and it can tire the muscle. <strong>Feel every time. Rub only when it is soft.</strong></p>''') + '''
 {{tab:lochia}}
+{{fig:lochiapads}}
 <h2 id="{ID}-steps">Steps</h2>
 ''' + steps("Table 20.10 Steps for assessing the fundus and lochia (★ critical step)", [
  (False, "Do the before-care routine (Section 1.1). Look at the client first: alert, pale, sweating, short of breath? Read the total blood loss so far.", "A pale, restless client needs help now, not a full assessment.", STD),
@@ -34,6 +35,7 @@ FUNDUS = skill_open('''<p>After the placenta comes out, the place where it was a
  (False, "Check breasts, legs, bowels, pain and mood. Ask how the client feels, and how feeding is going.", "The fundus is one part of the whole person.", MBP),
  (False, "Give a clean pad, front to back. Do the after-care routine (Section 1.1). Chart. Set the time of the next check. <strong>Call right away if something is not as expected.</strong>", "Bleeding is found by the trend. A check that is skipped cannot show one.", STD),
 ]) + '''
+{{fig:bladder}}
 <h2 id="{ID}-pph">When it is a hemorrhage</h2>
 ''' + box("safety", "A postpartum hemorrhage is an emergency", '''<p>The Society of Obstetricians and Gynaecologists of Canada stages it by <strong>measured</strong> loss: 500 to 1000 mL, 1000 to 1500 mL, and over 1500 mL (Robinson et al., 2022). Other groups start at 1000 mL after any birth, or at any amount with signs of shock. Teams are now advised to act after a vaginal birth from 300 mL if a vital sign is abnormal, and at 500 mL in any case (World Health Organization, 2025). <strong>Do not wait for a number if the client looks ill.</strong></p>
 <p><strong>Call the emergency team if</strong> a pad fills in 1 hour or less, the uterus will not stay firm, blood runs steadily, or the client is pale, sweaty, dizzy or confused. Stay. Rub the uterus, empty the bladder, lay the client flat, keep them warm, and give oxygen by your directive. Help with IV lines, drugs and weighing the blood. In a large trial, teams that measured the loss early and gave the whole bundle of treatment at once had far fewer severe outcomes: 1.6% compared with 4.3% (Gallos et al., 2023).</p>
@@ -60,6 +62,7 @@ FUNDUS = skill_open('''<p>After the placenta comes out, the place where it was a
 <li><strong>Ask about safety at home</strong> when the client is alone, never in front of a partner or family member.</li>
 <li><strong>Loss:</strong> a client whose baby died still needs every check in this section, and has milk and lochia too. Know before you walk in. See Section 20.8.</li>
 <li><strong>Surrogacy, adoption, trans and non-binary parents:</strong> ask who will care for the baby and which words to use. The body still needs the same care.</li></ul>''') + '''
+{{fig:peribottle}}
 <h2 id="{ID}-report">What to report</h2>
 <ul><li><strong>Right away:</strong> a soft uterus that does not become or stay firm, a pad filled within 1 hour, 500 mL or more of measured loss, a pulse over 100 with more bleeding, any sign in Table 20.11, or severe perineal pain or pressure.</li>
 <li><strong>The same shift:</strong> a uterus that is higher than yesterday, clots bigger than a loonie, no urine 6 hours after birth, foul lochia, or pain not eased by medicine.</li></ul>

@@ -47,6 +47,7 @@ NEWBORN = skill_open('''<p>In the first hours after birth, a baby has to start b
  (False, "Dress the baby or return to skin-to-skin. Show the parent what you found, and what is normal.", "Parents who know normal will notice a change early.", "PHAC (2024)"),
  (False, "Do the after-care routine (Section 1.1). Put the baby on the back in a flat, empty cot, or in safe skin-to-skin contact. Chart and report.", "Sleeping on the back, on a firm flat surface, lowers the risk of sudden infant death.", "Canadian Paediatric Society [CPS] (2021)"),
 ]) + '''
+{{fig:newborncheck}}
 {{fig:fontanelles}}
 <h2 id="{ID}-screens">Checks and treatments in the first days</h2>
 ''' + table("Table 20.4 Routine care in the first days, and the nurse's part", ["Care", "What and when", "What to know"], [
@@ -58,12 +59,14 @@ NEWBORN = skill_open('''<p>In the first hours after birth, a baby has to start b
  ("First bath", "Wait, at least 24 hours when you can", "Later bathing is linked with less cold stress and low sugar, and with more breastfeeding. The evidence is weak (Priyadarshi et al., 2022). Dry the baby, but leave the white vernix on (PHAC, 2024)"),
  ("Eye ointment", "The CPS no longer recommends it for every baby. Some provinces still have a law", "Testing in pregnancy works better (PHAC, 2024). Follow your unit's policy"),
 ], "Times differ by province. Follow your unit's directive.") + '''
+{{fig:heelcard}}
 {{tab:prepost}}
 ''' + box("judge", "Low blood sugar: who to test, and when", '''<p>A newborn's blood sugar falls in the first hours and then rises. This is normal, so healthy babies are not tested. Test these babies, even if they look well (Narvey &amp; Marks, 2019):</p>
 <ul><li>small or large for their age at birth</li><li>parent has diabetes</li><li>born before 37 weeks</li><li>short of oxygen at birth</li><li>parent took labetalol, or had steroids late in pregnancy</li></ul>
 <p><strong>When:</strong> feed early, then test at 2 hours of age, and before feeds after that, every 3 to 6 hours. <strong>Act if it is under 2.6 mmol/L</strong> in the first 72 hours. For a well baby, that means sugar gel inside the cheek if ordered, a feed, and another test in 30 minutes. <strong>Under 1.8 mmol/L, call the provider now</strong>, even if the baby looks well. The baby needs sugar by IV, and gel only helps while the IV is being started.</p>
 <p><strong>Test any baby at once</strong> who is jittery, limp, blue, hard to wake, breathing with pauses, feeding poorly, or crying in a weak or very high voice. A seizure is an emergency. A baby with signs needs the provider now, not only gel.</p>''') + '''
 {{fig:bililights}}
+{{fig:slatespots}}
 ''' + box("life", "early babies, skin tones and families", '''<ul>
 <li><strong>Born at 34 to 36 weeks:</strong> they can look like full-term babies, but they get cold, tired and yellow more easily. Check them more often, and wake them to feed.</li>
 <li><strong>Slate-grey spots</strong> on the lower back or buttocks are birthmarks. They are common in babies with darker skin (Manitoba Health, 2019a). Chart the place, size and colour on the first day, so that nobody mistakes them later for bruises.</li>

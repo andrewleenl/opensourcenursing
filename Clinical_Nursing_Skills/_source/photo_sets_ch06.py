@@ -27,6 +27,14 @@ FIGS = dict(
     pulse_sites=lambda: sheet("cns06/cns06_pulse_sites_photo.jpg", [
         photo("ch06_pedal", 792, 594, (0, .34, .72, 1), mid=(.3, .5)),
         photo("ch06_tibial", 792, 594, (.42, 0, 1, .82), mid=(.5, .5))], 2),
+    # Indirect percussion (Toronto Metropolitan University, CC BY-NC 4.0); pupil check and arm strength (Open RN, CC BY 4.0). Whole pictures, resized.
+    percussion=lambda: save("cns06/cns06_percussion_photo.jpg", whole("ch06_percussion", 1380)),
+    pupil_light=lambda: save("cns06/cns06_pupil_light_photo.jpg", whole("ch06_pupil_light", 1600)),
+    arm_strength=lambda: save("cns06/cns06_arm_strength_photo.jpg", whole("ch06_arm_strength", 1600)),
+    # Gray's Anatomy plates 812 and 814 (public domain, Commons SVG rendered on white): the hands only.
+    hand_nerves=lambda: save("cns06/cns06_hand_nerves_photo.jpg", whole("ch06_arm_nerves", 1600, (0, .585, 1, 1))),
+    # OpenStax Anatomy and Physiology 2e, Figure 23.14, whole.
+    swallow_steps=lambda: save("cns06/cns06_swallow_steps_photo.jpg", whole("ch06_deglutition", 1017)),
 )
 
 if __name__ == "__main__":

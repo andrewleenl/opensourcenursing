@@ -46,7 +46,26 @@ def measure():
     im = Image.open(os.path.join(P, "ch15_openstax_woundmeasure.jpg")).convert("RGB"); im = im.resize((im.width * 13 // 10, im.height * 13 // 10), Image.LANCZOS)
     s = Image.new("RGB", (im.width + 60, im.height + 60), "white"); s.paste(im, (30, 30)); save("cns15/cns15_measure_photo.jpg", s)
 
-FIGS = dict(measure=measure, field=field, suture=suture, tissue=tissue, infection=infection, evisceration=evisceration, npwt=npwt)
+def plain(name, out, crop=None, longest=1600):
+    """One photo, cropped (fractions) and made smaller."""
+    im = Image.open(os.path.join(P, name + ".jpg")).convert("RGB")
+    if crop: im = im.crop((int(crop[0] * im.width), int(crop[1] * im.height), int(crop[2] * im.width), int(crop[3] * im.height)))
+    im.thumbnail((longest, longest), Image.LANCZOS); save(out, im)
+
+def old_dressing():
+    """BCcampus: lifting the outer dressing with clean gloves."""
+    plain("ch15_old_dressing", "cns15/cns15_old_dressing_photo.jpg", (0, .12, 1, 1))
+
+def wound_ruler():
+    """BCcampus: a swab in the wound and a paper measuring guide beside it."""
+    plain("ch15_wound_ruler", "cns15/cns15_wound_ruler_photo.jpg")
+
+def pack_change():
+    """1, the cover dressing comes off; 2, the old packing comes out; 3, new gauze is moistened."""
+    sheet("cns15/cns15_pack_change_photo.jpg", [photo("ch15_pack_cover_off", 720, 560), photo("ch15_pack_out", 720, 560),
+                                                photo("ch15_pack_moisten", 720, 560)], 3)
+
+FIGS = dict(old_dressing=old_dressing, wound_ruler=wound_ruler, pack_change=pack_change, measure=measure, field=field, suture=suture, tissue=tissue, infection=infection, evisceration=evisceration, npwt=npwt)
 
 if __name__ == "__main__":
     for k in (sys.argv[1:] or FIGS): FIGS[k]()

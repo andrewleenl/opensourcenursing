@@ -33,7 +33,14 @@ def splint():
     # OpenStax Maternal-Newborn Nursing, Figure 21.8 (its own labels, a and b).
     save(OUT.format("splint"), photo("ch17_openstax_splint", 1306, 953))
 
-SETS = dict(applyaes=applyaes, evis=evis, scd=scd, splint=splint)
+def healing():
+    # The same stitched elbow incision 4, 9 and 15 days after surgery (three Commons photos by one author).
+    sheet(OUT.format("healing"), [photo("ch17_elbow_day4", 520, 700, (.12, .08, .95, .95), mid=(.5, .4)),
+                                  photo("ch17_elbow_day9", 520, 700, (.2, .08, 1, .95), mid=(.5, .4)),
+                                  photo("ch17_elbow_day15", 520, 700, (.12, .1, .95, .97), mid=(.5, .4))], 3)
+
+
+SETS = dict(applyaes=applyaes, evis=evis, scd=scd, splint=splint, healing=healing)
 
 if __name__ == "__main__":
     for k in sys.argv[1:] or SETS: SETS[k]()

@@ -21,6 +21,8 @@ FIGS = dict(
     # OpenStax Figure 14.12 (its own labels, a and b).
     ear=lambda: save("cns12/cns12_ear_ages_photo.jpg", photo("ch12_openstax_ear", 1600, 671)),
     # OpenStax Figure 14.23 (696 x 798), on a white margin so the page is 800 x 860.
+    # OpenStax Figure 11.7 (1301 x 1257), as it is: an eMAR entry for a made-up client.
+    emar=lambda: save("cns12/cns12_emar_photo.jpg", photo("ch12_emar", 1301, 1257)),
     vaginal=lambda: save("cns12/cns12_vaginal_photo.jpg", padded("ch12_vaginal_applicator", 800, 860)),
 )
 

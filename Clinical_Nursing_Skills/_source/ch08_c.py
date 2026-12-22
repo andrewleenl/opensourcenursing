@@ -52,6 +52,7 @@ NG = skill_open(
  (True, "<strong>Put nothing down the tube</strong>: no water, formula or medication. Get an X-ray that shows the whole tube, and wait for a qualified person to confirm it in writing. Leave a stylet in or take it out as policy says. It must be out before the tube is used, and it never goes back in.", "An X-ray is the best proof for a tube placed blindly. In one large study, about 2 in 100 narrow tubes went into the airway.", "AACN (2016, 2020); NSW Health (2023)"),
  (True, "After it is confirmed, mark the tube where it leaves the nostril. Record the mark in centimetres. Secure the tube so that it does not press on the nostril, and fasten it to the gown. Complete the closing routine.", "The mark shows whether the tube moves later. Pressure on the nostril causes injury.", "AACN (2016); NSW Health (2023); LHSC (2025)")]) + '''
 <p class="small">Source note: LHSC (2021) is the procedure of one Ontario intensive care unit. No Ontario or Canadian guideline was found in December 2026 for the direction of the tube in the nose (step 7) or for stopping after two tries (step 8). An Australian guideline, NSW Health (2023), is cited for these.</p>
+{{fig:ng_secured}}
 ''' + box("judge", "If the tube is only for drainage", '''<p>A large tube that only drains the stomach is sometimes connected to suction before an X-ray, if the fluid that comes back is clearly from the stomach and the policy allows it. The moment anyone wants to put something <strong>into</strong> that tube, the rule changes: it needs an X-ray first (AACN, 2016). Use the suction setting in the order. Suction that is too strong damages the stomach lining.</p>''') + box("life", "Children, older adults and clients who are confused", '''<ul>
 <li><strong>Infants and children:</strong> the methods and formulas on this page are for adults. Pediatric units use their own measurements, smaller tubes and their own rules for checks. Follow them.</li>
 <li><strong>Older adults:</strong> the skin of the nostril is thin. Change the tape and look at the skin every shift.</li>
@@ -94,6 +95,7 @@ VERIFY = skill_open(
  (True, "If the pH is higher than the limit, or if <strong>any</strong> check is not as expected, do not use the tube. Think about the cause (below), repeat once if policy allows, and ask for an X-ray.", "When there is doubt, an X-ray gives the answer.", "NSW Health (2023); McGill University Health Centre (2016)"),
  (True, "Never use air and a stethoscope, or bubbles in water, to settle the doubt.", "These tests have missed tubes that were in the lung, and people have died.", "AACN (2016); Boeykens et al. (2023)"),
  (False, "If everything is as expected, flush and use the tube. Record the mark, the pH if tested, and how the client is.", "The next nurse needs your numbers.", "College of Nurses of Ontario (CNO, {y:documentation})")]) + '''
+{{fig:sump_syringe}}
 {{fig:ph_strips}}
 <h2 id="{ID}-ph">Why the pH may be high in a tube that is in the right place</h2>
 <ul>

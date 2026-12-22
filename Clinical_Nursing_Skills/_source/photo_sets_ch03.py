@@ -42,7 +42,26 @@ def load():
 def rom():
     save("cns03/cns03_rom_photo.jpg", photo("ch03_rom_leg", 1600, 1200))
 
-FIGS = dict(corridor=corridor, logroll=logroll, load=load, rom=rom)
+def shift():
+    """1 weight on the front leg; 2 weight moved to the back leg (BCcampus)."""
+    sheet("cns03/cns03_shift_photo.jpg", [photo("ch03_shift1", 792, 504), photo("ch03_shift2", 792, 504)], 2)
+
+def chin():
+    save("cns03/cns03_chin_tuck_photo.jpg", photo("ch03_chin_tuck", 1024, 547))
+
+def dangle():
+    """1 sitting on the side of the bed, the nurse in front; 2 sitting without support (BCcampus)."""
+    sheet("cns03/cns03_dangle_photo.jpg", [photo("ch03_sit2", 640, 800, mid=(.5, .3)), photo("ch03_sit3", 640, 800, mid=(.5, .4))], 2)
+
+def stand():
+    """1 rocking, hands on the belt; 2 standing (BCcampus)."""
+    sheet("cns03/cns03_stand_belt_photo.jpg", [photo("ch03_stand1", 640, 800, mid=(.5, .3)), photo("ch03_stand2", 640, 800, mid=(.5, .3))], 2)
+
+def belt_apply():
+    """Open RN Nursing Assistant Figure 8.12: two BCcampus photos side by side, as downloaded."""
+    save("cns03/cns03_belt_apply_photo.jpg", photo("ch03_belt_apply", 2048, 669))
+
+FIGS = dict(corridor=corridor, logroll=logroll, load=load, rom=rom, shift=shift, chin=chin, dangle=dangle, stand=stand, belt_apply=belt_apply)
 
 if __name__ == "__main__":
     for k in (sys.argv[1:] or FIGS): FIGS[k]()

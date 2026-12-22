@@ -81,4 +81,17 @@ FIGS = {
  "kids": dict(title="Med 1106930 paediatric and neonatal pelican pouch group.jpg",
    alt="Photograph of five small beige pouches for babies and children, some with fold-up ends and some with soft drainage taps.",
    cap="Pouches for newborns and children. Small bodies need small, soft barriers, and more frequent emptying."),
+ # Added December 21, 2026 (more open images). Each was viewed, and its licence read on its own page.
+ "fibre_foods": dict(title="Foods with a High Fibre Content labelled.jpg", author="formulatehealth",
+   alt="Photograph of foods on a marble counter, each labelled in handwriting: pumpkin seeds, red lentils, sourdough bread, flax seeds, oats, chia seeds, cereal and nuts. A stone mortar and pestle stands beside them.",
+   cap="Some foods that add fibre. Build fibre up slowly, and only with enough fluid."),
+ "phosphate_label": dict(title="Laxatives- Use Caution (11825448006).jpg", author="U.S. Food and Drug Administration (Michael J. Ermarth)",
+   alt="Cartoon of a man in glasses reading a green box marked laxative. Behind him is a large Drug Facts label. Its active ingredient line reads sodium phosphate, in each 118 mL.",
+   cap="Read the active ingredient before you give an enema. This label reads sodium phosphate, the product with the limits listed in the safety box."),
+ "hemorrhoids": dict(title="Hemorrhoids.png",
+   alt="Drawing of the anal canal cut open. Swollen blue veins inside the canal are labelled internal hemorrhoid, and one at the opening is labelled external hemorrhoid.",
+   cap="Internal and external hemorrhoids. Look for hemorrhoids, bleeding and tears before you insert the tip."),
+ "anal_canal": dict(title="Diagram showing the anatomy of the anus CRUK 282.svg",
+   alt="Labelled drawing of the lower rectum and anal canal cut open. Labels read: large bowel, rectum, transitional zone, anal canal, internal sphincter, external sphincters, anal margin and anus.",
+   cap="Sphincter muscles ring the anal canal, and the rectum lies above it. Rest your finger at the anus, and wait for the muscle to tighten and then let go, before you slide in."),
 }

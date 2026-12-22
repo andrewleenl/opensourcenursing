@@ -12,6 +12,7 @@ GLUCOSE = skill_open('''<p>A drop of blood from a finger gives a glucose result 
 <p>RNs and RPNs may perform the test itself without a laboratory licence when the meter is authorized for point-of-care use (O. Reg. 45/22, s. 27). Most hospitals also require training, a yearly check and a personal operator code. <strong>Never use another person's code.</strong></p>''',
  ["Glucose meter authorized for use with many clients, clean, with its daily quality control done", "Test strips made for that meter, in date, in their own closed container", "<strong>Single-use safety lancet</strong> that locks after one puncture", "Gloves", "Soap, warm water and a towel, or an alcohol swab if your policy says so", "Gauze", "Sharps container within reach", "Disinfectant wipe that the meter's maker approves"]) + '''
 {{fig:meter}}
+{{fig:lancets}}
 <h2 id="{ID}-when">When, and when not to trust it</h2>
 <p>In hospital, test before meals and at bedtime for clients who are eating, and every 4 to 6 hours for clients who are fasting or on a continuous tube feed (Malcolm et al., 2018). For most clients who are not critically ill, the usual targets are 5.0 to 8.0 mmol/L before meals, and under 10.0 mmol/L at other times (Malcolm et al., 2018). The order may set other targets.</p>
 ''' + table("Table 11.6 When a finger result may be wrong", ["Situation", "Why", "What to do"], [

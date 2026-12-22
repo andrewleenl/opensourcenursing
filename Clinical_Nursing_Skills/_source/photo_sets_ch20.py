@@ -25,6 +25,10 @@ FIGS = dict(
     cbi=lambda: sheet("cns20/cns20_cbi_photo.jpg", [
         photo("ch20_openstax_cbi", 880, 1019),
         photo("ch20_cbi_catheter", 880, 1019, (.14, 0, .78, 1), mid=(.5, .5))], 2),
+    # OpenStax Maternal-Newborn Nursing: Fig 18.7 (pads, as is), Fig 20.2 (empty margins cropped), Fig 20.11 (as is).
+    lochiapads=lambda: save("cns20/cns20_lochiapads_photo.jpg", photo("ch20_openstax_lochiapads", 1350, 592)),
+    bladder=lambda: save("cns20/cns20_bladder_photo.jpg", photo("ch20_openstax_bladder", 1334, 600, (0, .12, 1, .854))),
+    peribottle=lambda: save("cns20/cns20_peribottle_photo.jpg", photo("ch20_openstax_peribottle", 650, 1015)),
 )
 
 if __name__ == "__main__":

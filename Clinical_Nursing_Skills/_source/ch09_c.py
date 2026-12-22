@@ -144,6 +144,7 @@ MALE = skill_open(
  ["Indwelling catheter, <strong>standard (long) length</strong>: adult male urethra, usually 14 or 16 Fr with a 10 mL balloon. Have a spare", "Coudé (curved-tip) catheter, if ordered and if you have been taught to use one", "Sterile catheter tray with the drainage bag already connected, if your agency has one", "Sterile gloves and drapes", "Sterile antiseptic for the meatus, with no alcohol in it, and at least 3 swabs", "Sterile lubricant, or 2% lidocaine jelly in an applicator if ordered", "Syringe filled with <strong>sterile water</strong>, to the volume on the package", "Securement device, waterproof pad, blanket, good light, clean gloves"]) + '''
 {{fig:male_side}}
 {{fig:male_system}}
+{{fig:bph}}
 <h2 id="{ID}-steps">Steps</h2>
 ''' + steps("Table 9.15 Inserting an indwelling catheter: male urethra (★ critical step)", [
  (True, "Complete the before-care routine (Section 1.1). Confirm the order and the <strong>reason</strong>. Check allergies. Ask about prostate problems, past catheters and surgery. Explain, agree on a stop signal, and ask for consent.", "Past trouble predicts trouble now. An accepted reason is needed for every catheter.", "CNO ({y:consent}); " + PAT),

@@ -137,6 +137,7 @@ errors, all figures load, every `#fig-…` link resolves, and the reference cros
 - Link the matching skills from the PNUR 1019 and PNUR 2024 week guides in Canvas (Andrew does this, or
   asks for it in the Claude app, which has Canvas access through Chrome).
 - December 21, 2026: every figure was reviewed and every drawing made for the book is gone. Open images replaced some, 114 became tables (`_source/chart_tables.py`), and the rest were removed. The cover is a public domain photo (`cover_art.py`). The before-and-after page is `C:\Users\andre\Downloads\Open_Images_Review\review.html`. A clinician has not looked at the new pictures and tables. Photographs that Andrew could take are in `reviews/LAB_PHOTOS.md`.
+- December 21, 2026 (later): 97 more open images were added across the 20 chapters (543 figures now), only as `{{fig:slug}}` lines; no other text changed. Every later figure in a chapter was renumbered. Andrew's review page, with the points for him to decide and what was looked for and not found, is `C:\Users\andre\Downloads\More_Images_Review\review.html` (reports `chNN.json` beside it). `_tools/skills_pdf/figure_places.json` is keyed by figure number: after adding figures, re-key it by slug before `tune_figures.py`.
 - All 20 chapters are written. Next: Andrew reviews them and deploys.
 
 ## Andrew's preferences

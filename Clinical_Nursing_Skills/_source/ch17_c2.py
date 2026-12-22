@@ -93,6 +93,8 @@ INCISION = skill_open('''<p>An <strong>incision</strong> is a cut made by a surg
 ]) + '''
 <p class="small">Source note: For a sudden gush of fluid as a sign that the deep layers have opened (step 7), we found no Ontario or Canadian guideline that we could open in December 2026. A surgery manual and a nursing journal from the United States are cited instead.</p>
 {{fig:staples}}
+{{fig:ports}}
+{{fig:healing}}
 {{fig:bruise}}
 {{fig:edges}}
 ''' + table("Table 17.23 Expected or not?", ["What you check", "Expected", "Report"], [

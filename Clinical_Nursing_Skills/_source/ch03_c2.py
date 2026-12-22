@@ -72,6 +72,7 @@ AIDS = skill_open(
 {{fig:canetypes}}
 {{fig:caneflat}}
 {{fig:walker}}
+{{fig:rollator}}
 {{fig:crutchwalk}}
 {{fig:forearm}}
 ''' + box("deeper", "How sure are we about the side of the cane?", '''<p>In a study of 14 women with knee arthritis, the load on the sore knee was lowest with the cane in the opposite hand and highest with it on the same side (Chan et al., 2005). A later study of people with the same condition found no difference between the two sides in the peak force through the leg (Fang et al., 2015). The studies are small and measured different things. Patient guides still teach the opposite hand, and so does this book. If a long-time user does well with the cane on the "wrong" side, ask the physiotherapist before you change it.</p>''') + '''

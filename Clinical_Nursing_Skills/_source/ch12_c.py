@@ -86,6 +86,7 @@ SUBL = skill_open(
  "Sublingual and buccal medications", '''<p>These routes are not controlled acts. A prescription medication still needs an order, and in a hospital every medication does (CNO, {y:medication}). Some agencies have a directive for nitroglycerin in chest pain. A directive cannot be used for a controlled substance, such as buprenorphine (CNO, {y:medication}). A client may be allowed to keep their own nitroglycerin, if there is an order and the agency allows it.</p>''',
  ["MAR and the medication in its own container", "Gloves", "Water, to wet a dry mouth <strong>before</strong> the dose", "Blood pressure cuff and watch, for nitroglycerin", "Chair or bed, so that the client can sit or lie down"]) + '''
 {{fig:sublingual}}
+{{fig:nitro_spray}}
 <h2 id="{ID}-steps">Steps</h2>
 ''' + steps("Table 12.16 Giving a sublingual or buccal medication (★ critical step)", [
  (False, "Do the routine in Table 12.6, with three checks and two identifiers.", "The checks are the same for every route.", BC),

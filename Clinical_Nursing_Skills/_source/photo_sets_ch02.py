@@ -45,7 +45,32 @@ def monitor():
     save("cns02/cns02_monitor_screen_photo.jpg", im.crop([round(c * s) for c, s in zip((.272, .492, .520, .628), im.size * 2)]))
 
 
-FIGS = dict(hamper=hamper, rub=rub, monitor=monitor)
+def doff():
+    """Three strips of drawings cut from the CDC poster "Sequence for Putting On and Removing PPE" (pages rendered at
+    300 dpi, kept whole in photos/): 1 taking off gloves (Example 1), 2 taking off eye protection (Example 2, where the
+    gown is already off), 3 taking off a mask or respirator (Example 1). Only cropped, stacked and numbered."""
+    W = 1080
+    def strip(name, box):
+        im = Image.open(os.path.join(os.path.dirname(os.path.abspath(__file__)), "photos", name + ".jpg")).convert("RGB").crop(box)
+        return im.resize((W, round(im.height * W / im.width)), Image.LANCZOS)
+    cells = [strip("ch02_cdc_ppe_p1", (1365, 489, 2436, 1035)), strip("ch02_cdc_ppe_p2", (1356, 1581, 2436, 1866)),
+             strip("ch02_cdc_ppe_p1", (1365, 2100, 2436, 2466))]
+    s = Image.new("RGB", (W, sum(c.height for c in cells) + GAP * (len(cells) - 1)), "white")
+    y = 0
+    for i, c in enumerate(cells):
+        s.paste(number(c, i + 1), (0, y)); y += c.height + GAP
+    save("cns02/cns02_doff_photo.jpg", s)
+
+
+def signs():
+    """The three CDC door signs (contact, droplet, airborne), each a whole page rendered at 200 dpi, side by side."""
+    cells = [photo("ch02_cdc_sign_" + n, 800, 1035) for n in ("contact", "droplet", "airborne")]
+    s = Image.new("RGB", (800 * 3 + GAP * 2, 1035), "white")
+    for i, c in enumerate(cells): s.paste(c, (i * (800 + GAP), 0))
+    save("cns02/cns02_signs_photo.jpg", s)
+
+
+FIGS = dict(hamper=hamper, rub=rub, monitor=monitor, doff=doff, signs=signs)
 
 if __name__ == "__main__":
     for k in (sys.argv[1:] or FIGS): FIGS[k]()

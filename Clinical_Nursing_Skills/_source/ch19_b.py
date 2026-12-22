@@ -114,6 +114,8 @@ CPR = skill_open('''<p><strong>Cardiopulmonary resuscitation</strong> (CPR) does
 {{fig:tilt}}
 {{fig:jaw}}
 {{fig:bvm}}
+{{fig:airways}}
+{{fig:codeteam}}
 <p><strong>Using the bag-valve-mask.</strong> Two people do it better than one. The first seals the mask with two hands and lifts the jaw up into it. The second squeezes the bag slowly. Watch the chest, not the bag. About 500 to 600 mL is enough for an adult, which is much less than a full squeeze (BCEHS, n.d.; HSFC, 2025c). Connect high-flow oxygen, and keep the filter on.</p>
 ''' + table("Table 19.10 CPR numbers by age", ["Age", "Compressions", "Breaths"], [
  ("Adult", "100 to 120 a minute, 5 to 6 cm deep. Two hands.", "30:2 with one or two rescuers. Pulse but no normal breathing: 1 every 6 seconds."),

@@ -88,6 +88,26 @@
   "caption": "A sharps container with its fill line marked. Check that one is within reach and has room before you start, so that you can drop the needle in at once."
  },
  {
+  "slug": "safety_needles",
+  "commons_title": null,
+  "file": "cns13_safety_needles_photo.jpg",
+  "width": 1024,
+  "height": 718,
+  "licence": "CC BY 4.0",
+  "author": "Glynda Rees Doyle and Jodie Anita McCutcheon",
+  "source": {
+   "kind": "Photo",
+   "title": "Types of needles with safety shields (Figure 7.11)",
+   "author": "Glynda Rees Doyle and Jodie Anita McCutcheon",
+   "place": "Clinical Procedures for Safer Patient Care",
+   "url": "https://opentextbc.ca/clinicalskills/chapter/safe-injection-administration-and-preparing-medication-from-ampules-and-vials/",
+   "licence": "CC BY 4.0",
+   "licence_url": "https://creativecommons.org/licenses/by/4.0/"
+  },
+  "alt": "Photograph of two hypodermic needles lying on a wooden surface. The smaller one has an orange hub and a clear plastic shield hinged beside the needle. The larger one has a black hub and a pink shield hinged beside the needle.",
+  "caption": "Two safety-engineered needles. Each has a hinged shield that covers the needle after use. Set off the safety device as soon as the injection is done, then drop the needle into a sharps container. Never recap."
+ },
+ {
   "slug": "vial_insulin",
   "commons_title": "Fiasp Vial.jpg",
   "file": "cns13_vial_aspart.jpg",
@@ -146,6 +166,46 @@
   "author": "Grook Da Oger",
   "alt": "Photograph of a French box of ceftriaxone, 1 g in 3.5 mL, beside a glass ampoule of diluent, a vial of powder with a green cap, and a wrapped syringe with a needle. A red band on the box and on the vial says, in French, do not inject by the intravenous route.",
   "caption": "A vial of dry powder, with the ampoule of diluent that comes with it. Read the whole label before you mix. This French product is for intramuscular or subcutaneous use only, and its red band says not to give it intravenously. The same 1 g makes different concentrations, so the amount of diluent for the route matters (Table 13.5). After mixing, write on the vial the concentration you made, the date and time, the time to discard it, and your initials."
+ },
+ {
+  "slug": "diluent",
+  "commons_title": "Vials with diluent.jpg",
+  "file": "cns13_diluent.jpg",
+  "width": 1600,
+  "height": 1232,
+  "licence": "Public domain",
+  "licence_url": null,
+  "author": "South Carolina National Guard",
+  "alt": "Photograph of an open box of small glass vials with green caps, still partly wrapped in clear plastic. The box reads 10 mL single-dose, 0.9% sodium chloride injection, USP, for use as a sterile diluent, with a lot number and an expiry date.",
+  "caption": "Single-dose vials of 0.9% sodium chloride, labelled for use as a sterile diluent. Read the name, the volume and the expiry date of the diluent as carefully as you read the drug. Small vials of sterile water, saline and lidocaine look alike.",
+  "crop": [
+   0.05,
+   0.1,
+   1,
+   0.935
+  ],
+  "change": "Cropped."
+ },
+ {
+  "slug": "nph_vial",
+  "commons_title": null,
+  "file": "cns13_nph_vial_photo.jpg",
+  "width": 1600,
+  "height": 1244,
+  "licence": "CC BY-NC 2.0",
+  "author": "biologycorner",
+  "source": {
+   "kind": "Photo",
+   "title": "insulin-syringe",
+   "author": "biologycorner",
+   "prep": "via",
+   "place": "Flickr",
+   "url": "https://www.flickr.com/photos/biologycorner/31950868730/",
+   "licence": "CC BY-NC 2.0",
+   "licence_url": "https://creativecommons.org/licenses/by-nc/2.0/"
+  },
+  "alt": "Photograph of a 10 mL glass vial of milky white insulin with an insulin syringe lying in front of it. The label reads Novolin N, NPH, human insulin isophane suspension, U-100, 100 units per mL. The syringe has an orange cap and is marked in units up to 50.",
+  "caption": "A vial of NPH insulin with an insulin syringe. NPH is the cloudy insulin, and the label gives its name and its strength, 100 units in each mL. Read both labels before you mix, because many insulins look alike."
  },
  {
   "slug": "roll_bottle",

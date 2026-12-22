@@ -180,5 +180,41 @@
   ],
   "alt": "Drawing of a foot with a small open wound on top. A gloved hand holds gauze beside the wound, and the tip of a swab touches the wound bed. The label reads shallow wound culture.",
   "caption": "Swabbing a shallow wound. For the Levine technique, clean the wound first, moisten the tip with sterile saline, and press it into clean, red, living tissue while you turn it over 1 cm². Pressing brings up fluid from below the surface. Do not sweep it in a zigzag, and do not swab pus, slough, eschar or the skin around the wound."
+ },
+ {
+  "slug": "lancets",
+  "commons_title": "Box of lancets.JPG",
+  "file": "cns11_lancets.jpg",
+  "width": 1600,
+  "height": 1363,
+  "licence": "CC BY-SA 3.0",
+  "licence_url": "https://creativecommons.org/licenses/by-sa/3.0",
+  "author": "BrokenSphere",
+  "alt": "Photograph of a clear plastic box that holds about fifteen single-use safety lancets. Each is a short white plastic body with a round blue cap.",
+  "caption": "Single-use safety lancets. Each one punctures once and then locks, so it cannot be used on a second client."
+ },
+ {
+  "slug": "urine_culture",
+  "commons_title": "Urine cultured on Oxoid Brilliance UTI Agar plate.jpg",
+  "file": "cns11_urine_culture.jpg",
+  "width": 1600,
+  "height": 1600,
+  "licence": "CC BY 2.0",
+  "licence_url": "https://creativecommons.org/licenses/by/2.0",
+  "author": "Nathan Reading",
+  "alt": "Photograph of a round culture plate seen from above. Streaks of dark blue colonies cover the upper half, and pink and purple colonies cover the lower half, on pale agar.",
+  "caption": "A urine culture. The laboratory spreads the urine on a plate and grows what is in it. Germs from the skin grow too, which is why the way the specimen is collected matters."
+ },
+ {
+  "slug": "transport_swab",
+  "commons_title": "Sterile charcoal transport swab.jpg",
+  "file": "cns11_transport_swab.jpg",
+  "width": 1600,
+  "height": 1094,
+  "licence": "CC BY-SA 4.0",
+  "licence_url": "https://creativecommons.org/licenses/by-sa/4.0",
+  "author": "Whispyhistory",
+  "alt": "Photograph of a swab kit on a grey surface. A long white swab with a black cap lies across a clear tube. The tube holds black transport medium at one end and has a blank label with spaces for the client's details.",
+  "caption": "A swab with its tube of transport medium. Check that the kit is in date, and label the tube at the bedside."
  }
 ]

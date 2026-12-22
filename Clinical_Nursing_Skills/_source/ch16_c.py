@@ -26,6 +26,7 @@ YANKAUER = skill_open('''<p><strong>Oropharyngeal suction</strong> clears saliva
  (False, "Do the after-care routine. Cover the tip and keep it off the bed and floor. Change the tip and canister as your agency directs. Document.", "The next person needs a clean tip within reach.", "Agency policy"),
 ]) + '''
 <p class="small">Source note: Steps 1, 7, 8, 10, 11 and 12 rest partly or fully on a standard from Western Australia, and steps 3 and 8 to 12 on a Manitoba guideline written for children. We found no Ontario or Canadian guideline on mouth suction for adults in December 2026.</p>
+{{fig:wall_suction}}
 {{fig:yankauer}}
 {{fig:yank_where}}
 <h3>Vomiting, and a client who is not awake</h3>
@@ -72,6 +73,7 @@ NPSUCTION = skill_open('''<p><strong>Nasopharyngeal suction</strong> uses a soft
  (False, "Pull the glove off over the coiled catheter. Return the oxygen to the ordered level. Assess again, give mouth and nose care, do the after-care routine, and document.", "Oxygen that was turned up for suction is often left up by mistake.", "Ernstmeyer &amp; Christman (2023b)"),
 ]) + '''
 {{fig:np_path}}
+{{fig:suction_catheter}}
 <p><strong>If a client needs this often,</strong> each pass hurts the same tissue again. Ask the RRT or prescriber about a soft nasal airway, and about the cause: pain, dry secretions, sedation, a swallowing problem, or a chest infection.</p>
 ''' + box("life", "nasopharyngeal suction at every age", '''<ul>
 <li><strong>Infants and children:</strong> the most suction pressure is lower: newborns 60 to 80 mmHg, infants 80 to 100, and children 100 to 120 (AARC, 2004). Try saline drops and gentle suction at the tip of the nose first. Deep suction swells a small nose.</li>

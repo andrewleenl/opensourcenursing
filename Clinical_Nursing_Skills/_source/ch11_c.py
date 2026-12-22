@@ -35,6 +35,7 @@ MIDSTREAM = skill_open('''<p>Urine in the bladder is usually close to free of ge
  ]) + '''<p class="small">CNO = College of Nurses of Ontario; PHO = Public Health Ontario; PIDAC = Provincial Infectious Diseases Advisory Committee.</p>
 ''' + '''
 {{fig:cup}}
+{{fig:urine_culture}}
 <h2 id="{ID}-cannot">When the client cannot do it alone</h2>
 <ul>
 <li><strong>In bed:</strong> sit the client up on a clean bedpan, or use a clean urinal, and catch the middle of the stream in the sterile container. Do not pour from a bedpan, a urinal or a collection "hat" into the container for a culture (Choosing Wisely Canada, n.d.).</li>

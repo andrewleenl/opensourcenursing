@@ -62,6 +62,7 @@ IDENT = skill_open(
  ["Home address, confirmed by the client or family", "Useful in community care", "A client simply answering \"yes\" to a name", "People say yes when they have misheard, are confused or want to be polite"],
  ["An accurate photo. In long-term care, a face that the staff know well can be <strong>one</strong> of the two", "Residents may not wear bands", "", ""]],
  "Sources: Accreditation Canada (2021); Health PEI (2025), a summary of the 2024 handbook. Both identifiers may come from one source, such as the band. Your agency decides which ones to use.") + '''
+{{fig:id_band}}
 <h2 id="{ID}-steps">Steps</h2>
 ''' + steps("Table 1.5 Identifying the client with two identifiers (★ critical step)", [
  (False, "Take the document you are matching to (MAR, order, requisition or label) to the bedside.", "You are comparing two things. Memory is not one of them.", "WHO (2007)"),

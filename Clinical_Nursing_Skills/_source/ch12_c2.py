@@ -81,6 +81,7 @@ EYE = skill_open(
  "Eye medications", '''<p>Eye medications are not controlled acts. A prescription product needs an order, and in a hospital every product does (CNO, {y:medication}). Write “left eye”, “right eye” or “both eyes” in full, never OS, OD or OU (ISMP Canada, 2025a). If you must flush a chemical out of an eye, that is an emergency: start flushing with water at once, and call for help.</p>''',
  ["MAR, and drops or ointment labelled <strong>ophthalmic</strong> or “for the eye”", "Gloves, if there is discharge, or if policy asks for them", "Tissues or gauze, and warm water or saline to clean the lids", "The client's own bottle: never share one"]) + '''
 {{fig:eye}}
+{{fig:tear_system}}
 <h2 id="{ID}-steps">Steps</h2>
 ''' + steps("Table 12.19 Giving eye drops and ointment (★ critical step)", [
  (True, "Do the routine in Table 12.6. Check that the label says it is <strong>for the eye</strong>, and check <strong>which eye</strong>. Check the expiry date and the date that it was opened.", "Eye, ear and nose drops come in bottles that look alike. An open bottle does not stay clean for long. The label for timolol drops says one month.", BC + "; " + TIM),
@@ -161,6 +162,7 @@ NOSE = skill_open(
  (False, "Ask the client to press the pump while they breathe in <strong>gently</strong> through the nose. No hard sniff.", "A hard sniff pulls the medication past the nose and into the throat.", "Kelleher (2016)"),
  (False, "Ask them to breathe out through the mouth. Repeat on the other side if ordered. Wait for a few minutes before they blow their nose.", "It needs time to settle on the lining.", FLON + "; " + SNP),
  (False, "Wipe the tip and put the cap on. Document the product, the nostril and the number of sprays.", "One client, one bottle: never share.", "AHS (2023b); " + CNOD)]) + '''
+{{fig:nose_prime}}
 {{fig:nose_adult}}
 ''' + box("deeper", "How strong is this evidence?", '''<p>Not very strong. A review of research on nasal steroid sprays found no clear proof that one technique is best (Benninger et al., 2004). But there is a clue about safety. In a small group of people whose nose bled while they used a steroid spray, 25 of 32 bleeds (78%) were on the <strong>same side as the hand</strong> that held the bottle (Benninger, 2008). That supports using the opposite hand and aiming outward.</p>
 <p>Handouts also differ. One Alberta sheet tells clients to block the other nostril while they inhale (AHS, 2023b), and many drawings show the same. Kelleher (2016) advises against blocking it, and against a strong sniff. If a product's own instructions are different, follow the label.</p>''') + box("teach", "Two kinds of spray", '''<ul>

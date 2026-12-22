@@ -10,6 +10,7 @@ TEMP = skill_open(
  "Four routes are open to you; the rectal route is a controlled act", '''<p>Oral, axillary (armpit), tympanic (ear) and temporal (forehead) temperatures are not controlled acts. RNs and RPNs take them without an order.</p>
 <p>A <strong>rectal temperature</strong> means putting an instrument beyond the anal verge, which is a controlled act (O. Reg. 275/94). ''' + INITIATE + ''' If you have no order, use another route.</p>''',
  ["Electronic thermometer with the probe for the route: by convention, blue for oral and axillary, red for rectal", "Or a tympanic or temporal artery thermometer", "Single-use probe covers made for the device", "For a rectal temperature: gloves, water-based lubricant, tissues and a pad", "Disinfectant wipes"]) + '''
+{{fig:temp_probes}}
 <h2 id="{ID}-route">Choosing the route</h2>
 <p>Pick the most accurate route that is safe for this client (Table 5.3). Then keep to it, because a change of route can look like a change in the client.</p>
 {{tab:temp_route}}
@@ -38,6 +39,7 @@ TEMP = skill_open(
  (False, END + ". Record the temperature <em>and the route</em>.", "A number without a route cannot be compared with the next one.", "Ernstmeyer &amp; Christman (2023); CNO ({y:documentation})"),
 ]) + '''
 {{fig:temp_digital}}
+{{fig:temp_oral}}
 <h2 id="{ID}-other">Tympanic, axillary and temporal technique</h2>
 <p>The opening and closing steps are the same as for the oral route. Only the technique changes.</p>
 <ul>
@@ -46,6 +48,8 @@ TEMP = skill_open(
 <li><strong>Temporal.</strong> Uncover and dry the forehead. Put the sensor flat in the centre of the forehead, press and hold the button, and slide it slowly to the hairline without lifting it. Some devices also need a touch behind the ear: follow the instructions for yours (Ernstmeyer &amp; Christman, 2023).</li>
 </ul>
 {{fig:temp_ear}}
+{{fig:temp_tympanic}}
+{{fig:temp_axillary}}
 <h2 id="{ID}-rectal">Steps: rectal temperature (controlled act)</h2>
 ''' + steps("Table 5.6 Measuring a rectal temperature in an adult (★ critical step)", [
  (True, START + ". Confirm the order, or your authority to initiate.", "It is a controlled act, and the client must agree to an intimate procedure.", "CNO ({y:scope}); O. Reg. 275/94"),
@@ -103,6 +107,7 @@ APICAL = skill_open(
  "Who does this", '<p>Listening to the apical pulse is not a controlled act and needs no order. RNs, RPNs and students under supervision do it. Chapter 6 (Section 6.4) teaches a full cardiac assessment and the heart sounds.</p>',
  ["Stethoscope with a diaphragm and a bell", "A watch or clock that shows seconds", "Disinfectant wipes for the earpieces and chest piece"]) + '''
 {{fig:apical_site}}
+{{fig:apical_landmarks}}
 <h2 id="{ID}-steps">Steps</h2>
 ''' + steps("Table 5.8 Measuring the apical pulse (★ critical step)", [
  (False, START + ". Close the curtain, and explain that you need to listen on the skin of the left chest.", "This is a private area. An explanation prevents distress.", "Section 1.1"),
@@ -116,6 +121,7 @@ APICAL = skill_open(
  (False, "If the rhythm is irregular, ask a second nurse to help you check for a pulse deficit (Section 5.4).", "Beats may be heard but not reach the arteries.", "Standard nursing practice"),
  (False, END + ". Disinfect the stethoscope. Record the rate as \"apical\", with the rhythm.", "The next count needs to be done the same way to be compared.", "PIDAC (2026); CNO ({y:documentation})"),
 ]) + '''
+{{fig:apical_listen}}
 ''' + box("teach", "If you cannot hear it", '''<p>Turn off the television and ask visitors to pause. Check that the chest piece is turned to the side you are using, and that the earpieces point forward. Ask the client to lean forward or roll a little to the left, which brings the apex closer to the chest wall. Then move the diaphragm a finger's width at a time around the site.</p>''') + box("life", "Apical pulse across the lifespan", '''<ul>
 <li><strong>Infants and young children:</strong> the site is higher, at the fourth intercostal space at the midclavicular line (Lapum et al., 2021). Use a pediatric chest piece, and listen while the child is calm. Section 20.5 gives the details.</li>
 <li><strong>Pregnancy:</strong> the uterus pushes the heart upward and to the left late in pregnancy, so the apex may be higher and farther out.</li>

@@ -62,7 +62,30 @@ def devices():
     save("cns16/cns16_devices_row_photo.jpg", s)
 
 
-FIGS = dict(devices=devices, flowmeter=flowmeter, cylinder=cylinder, yank_where=yank_where, trach_in=trach_in,
+def wall_suction():
+    """One BCcampus photo, cut in two: 1, the regulator on the wall; 2, the canister below it."""
+    sheet("cns16/cns16_wall_suction_photo.jpg", [photo("ch16_wall_suction", 760, 760, (0, 0, 1, .36)),
+                                                 photo("ch16_wall_suction", 760, 760, (0, .56, 1, 1))], 2)
+
+def suction_port():
+    """1, the thumb is off the control port; 2, the thumb covers it."""
+    sheet("cns16/cns16_suction_port_photo.jpg", [photo("ch16_port_open", 800, 600), photo("ch16_port_covered", 800, 600)], 2)
+
+def trach_care():
+    """1, the old dressing comes off; 2, cleaning beside the stoma."""
+    sheet("cns16/cns16_trach_care_photo.jpg", [photo("ch16_trach_dressing_off", 800, 600, (.1, 0, 1, 1)), photo("ch16_trach_clean", 800, 600)], 2)
+
+def trach_kit():
+    """The BCcampus photo of the emergency supplies, made smaller."""
+    im = Image.open(os.path.join(os.path.dirname(os.path.abspath(__file__)), "photos", "ch16_trach_kit.jpg")).convert("RGB")
+    im.thumbnail((1600, 1600), Image.LANCZOS); save("cns16/cns16_trach_kit_photo.jpg", im)
+
+def suction_catheter():
+    """The Commons photo at full size, cropped to the package and the connector end of the catheter (the printed label is left out)."""
+    im = Image.open(os.path.join(HERE, "photos", "ch16_suction_catheter.jpg")).convert("RGB")
+    im = im.crop((0, 0, int(im.width * .55), int(im.height * .62))); save(OUT.format("suction_catheter"), im)
+
+FIGS = dict(suction_catheter=suction_catheter, wall_suction=wall_suction, suction_port=suction_port, trach_care=trach_care, trach_kit=trach_kit, devices=devices, flowmeter=flowmeter, cylinder=cylinder, yank_where=yank_where, trach_in=trach_in,
             ties=ties, chambers=chambers)
 
 if __name__ == "__main__":

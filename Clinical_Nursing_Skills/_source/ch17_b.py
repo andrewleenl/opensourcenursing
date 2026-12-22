@@ -38,6 +38,7 @@ PREOP = skill_open('''<p>The preoperative checklist has one purpose: to find the
  (False, "<strong>Go through the checklist to the end. Sign only what you checked yourself.</strong> Give the handover to the operating room nurse, with every open question.", "A ticked box that nobody checked is more dangerous than an empty one.", "CPSI (2009); Alberta Health Services (2009)"),
  (False, "Show the family where to wait, and who will call them. Complete your after-care routine (Section 1.1). Document.", "Families worry less when they know the plan.", STD),
 ]) + '''
+{{fig:sitemark}}
 {{tab:last}}
 {{tab:checklist}}
 ''' + box("safety", "Medicines before surgery", '''<p><strong>The order decides, and not this table.</strong> Guidance changes quickly, and sources disagree. Your task is to know the last dose, and to say it out loud.</p>''') + table("Table 17.8 Medicines to ask about", ["Medicine", "What current guidance says", "What you do"], [
@@ -100,6 +101,8 @@ POSTOP = skill_open('''<p>The first hours after surgery are a time of fast chang
  (False, "Put on ordered compression devices. Bed low, call bell in hand: \"Please call before you get up.\" Complete your after-care routine (Section 1.1). Document.", "The first time up is a common time to fall.", STD),
 ]) + '''
 <p class="small">Source note: For checking more often when a result drifts (step 10), we found no Ontario or Canadian guideline that we could open in December 2026. A guideline from the United Kingdom is cited instead.</p>
+{{fig:firstlook}}
+{{fig:bulbs}}
 {{tab:first}}
 {{tab:bleeding}}
 <p><strong>Colour, on every skin tone.</strong> \"Pale\" and \"blue\" are easy to miss on brown and black skin. Look at the lips, the tongue, the inside of the lower eyelid, the palms and the nail beds. Low oxygen can make the lips and tongue look grey or white. Blood loss can make brown skin look yellow-brown, and very dark skin look ash grey (Pusey-Reid et al., 2023). A pulse oximeter can also read too high on darker skin (Health Canada, 2022), so trust your eyes, your hands and the trend as much as the number.</p>

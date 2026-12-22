@@ -34,6 +34,9 @@ FIGS = {
  "sharps_wall": ("Container for medical sharp and infectious waste.jpg", "cns13_sharps_line.jpg", "Stefan Bellini", "CC0", 1200, 1600,
    "Photograph of a yellow sharps container with its red lid open. A dashed line near the top is labelled: do not fill above this line. Below it is the word danger.",
    "A sharps container with its fill line marked. Check that one is within reach and has room before you start, so that you can drop the needle in at once."),
+ "safety_needles": (None, "cns13_safety_needles_photo.jpg", None, "PHOTO", 1024, 718,
+   "Photograph of two hypodermic needles lying on a wooden surface. The smaller one has an orange hub and a clear plastic shield hinged beside the needle. The larger one has a black hub and a pink shield hinged beside the needle.",
+   "Two safety-engineered needles. Each has a hinged shield that covers the needle after use. Set off the safety device as soon as the injection is done, then drop the needle into a sharps container. Never recap."),
  "vial_insulin": ("Fiasp Vial.jpg", "cns13_vial_aspart.jpg", "MallardTV", "CC0", 1200, 1600,
    "Photograph of a small glass vial with a silver-grey cap, standing on a brown surface. The label reads Fiasp, insulin aspart injection, 100 units per mL, U-100, for subcutaneous or intravenous use, one 10 mL multiple-dose vial.",
    "A 10 mL vial of insulin aspart, a rapid-acting insulin. Read the name, because many insulins look alike, and read the concentration every time, because strengths other than 100 units in each mL exist. This label is from the United States and writes “units”, as you must in Canada. The cap shows that nobody has opened the vial; take it off, and scrub the stopper under it. When you open a vial, write the client's name and the date on it, and throw it out after 28 days, or when the maker says, whichever comes first."),
@@ -49,6 +52,12 @@ FIGS = {
  "powder_vial": ("Ceftriaxone rocephine im.jpg", "cns13_powder_vial.jpg", "Grook Da Oger", "BYSA3", 1335, 1200,
    "Photograph of a French box of ceftriaxone, 1 g in 3.5 mL, beside a glass ampoule of diluent, a vial of powder with a green cap, and a wrapped syringe with a needle. A red band on the box and on the vial says, in French, do not inject by the intravenous route.",
    "A vial of dry powder, with the ampoule of diluent that comes with it. Read the whole label before you mix. This French product is for intramuscular or subcutaneous use only, and its red band says not to give it intravenously. The same 1 g makes different concentrations, so the amount of diluent for the route matters (Table 13.5). After mixing, write on the vial the concentration you made, the date and time, the time to discard it, and your initials."),
+ "diluent": ("Vials with diluent.jpg", "cns13_diluent.jpg", "South Carolina National Guard", "PD", 1600, 1232,
+   "Photograph of an open box of small glass vials with green caps, still partly wrapped in clear plastic. The box reads 10 mL single-dose, 0.9% sodium chloride injection, USP, for use as a sterile diluent, with a lot number and an expiry date.",
+   "Single-dose vials of 0.9% sodium chloride, labelled for use as a sterile diluent. Read the name, the volume and the expiry date of the diluent as carefully as you read the drug. Small vials of sterile water, saline and lidocaine look alike."),
+ "nph_vial": (None, "cns13_nph_vial_photo.jpg", None, "PHOTO", 1600, 1244,
+   "Photograph of a 10 mL glass vial of milky white insulin with an insulin syringe lying in front of it. The label reads Novolin N, NPH, human insulin isophane suspension, U-100, 100 units per mL. The syringe has an orange cap and is marked in units up to 50.",
+   "A vial of NPH insulin with an insulin syringe. NPH is the cloudy insulin, and the label gives its name and its strength, 100 units in each mL. Read both labels before you mix, because many insulins look alike."),
  "roll_bottle": ("Insulin Step 1 Roll Bottle.png", "cns13_roll_bottle.png", "BruceBlaus", "BYSA4", 1024, 768,
    "Drawing of a vial of insulin held between two flat palms with a circular arrow showing the vial being rolled.",
    "Roll a vial of cloudy insulin gently between your palms until it is evenly milky. Do not shake it."),
@@ -149,6 +158,10 @@ PHOTO = {
  "z_track": dict(source=dict(kind="Image", title="Z-track Method (Figure 18.38), from Z-track-process-1 and Z-track-process-3", author="British Columbia Institute of Technology",
    place="Nursing Skills (Open RN)", url="https://wtcs.pressbooks.pub/nursingskills/chapter/18-6-administering-intramuscular-medications/",
    licence="CC BY 4.0", licence_url=BY4), change="Cropped."),
+ "safety_needles": dict(source=dict(kind="Photo", title="Types of needles with safety shields (Figure 7.11)", author=BCIT, place="Clinical Procedures for Safer Patient Care",
+   url="https://opentextbc.ca/clinicalskills/chapter/safe-injection-administration-and-preparing-medication-from-ampules-and-vials/", licence="CC BY 4.0", licence_url=BY4)),
+ "nph_vial": dict(source=dict(kind="Photo", title="insulin-syringe", author="biologycorner", prep="via", place="Flickr",
+   url="https://www.flickr.com/photos/biologycorner/31950868730/", licence="CC BY-NC 2.0", licence_url="https://creativecommons.org/licenses/by-nc/2.0/")),
 }
 
 def credit(slug):
@@ -176,9 +189,9 @@ ORIG = {"syringe_parts":(1024,768),"needle_cap":(1464,600),"bevel":(4272,2848),
  "id_injection":(1024,860),"tst_placing":(2000,1312),"tst_drawing":(1500,1500),"tst_followup":(1500,1500),
  "tst_reading":(1776,1146),"sc_sites":(768,1024),"sc_posterior":(750,1500),"sc_angles":(1024,768),"pinch":(1024,768),
  "sc_bcit":(1024,634),"lmwh":(3024,1428),"vg_hand_drawing":(1024,664),"vl_drawing":(940,656),
- "vl_grid":(2075,2755),}
+ "vl_grid":(2075,2755),"diluent":(2655,2045),}
 # the part of a picture that the book uses: left, top, right, bottom, from 0 to 1 (the same numbers are in figures_ch13.json)
-CROP = {"vl_grid": (0, .178, 1, 1), "sc_posterior": (0, 0, 1, .88)}
+CROP = {"vl_grid": (0, .178, 1, 1), "sc_posterior": (0, 0, 1, .88), "diluent": (.05, .10, 1, .935)}
 MAXSIDE = 1600
 def dims(slug):
     f = FIGS[slug]

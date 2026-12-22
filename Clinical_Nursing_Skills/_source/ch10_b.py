@@ -47,6 +47,7 @@ ROUTINE = skill_open('''<p>A good bowel routine uses what the body already does.
 <li><strong>Movement:</strong> a walk, or sitting up in a chair, is worth trying for general health. The evidence that it treats constipation is weak (Schuster et al., 2015).</li>
 <li><strong>Laxatives for constipation from opioids:</strong> an osmotic laxative (one that holds water in the stool, such as polyethylene glycol 3350) together with a stimulant (such as senna) is the usual advice. Bulk-forming laxatives are avoided (Royal College of Nursing, 2026). Docusate alone is not recommended (Choosing Wisely Canada, 2024). If you see it as the only laxative for a client on opioids, ask for a review.</li>
 <li><strong>Thickened fluids:</strong> polyethylene glycol 3350 can turn a starch-thickened drink thin and unsafe. Ask the pharmacist first (Section 8.2).</li></ul>
+{{fig:fibre_foods}}
 ''' + box("life", "bowel routines at every age", '''<ul>
 <li><strong>Infants:</strong> grunting and a red face with <em>soft</em> stool is normal. Hard pellets, blood, or a baby who vomits or will not feed is not.</li>
 <li><strong>Children:</strong> holding stool in because it hurt last time is common. Feet supported, no hurry and no shame. Adult laxatives and enemas are never given without a prescriber's direction.</li>

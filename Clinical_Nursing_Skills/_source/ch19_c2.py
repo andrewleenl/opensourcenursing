@@ -37,6 +37,7 @@ HYPO = skill_open('''<p><strong>Hypoglycemia</strong> is low blood sugar. The br
 ]) + '''
 {{fig:fifteen}}
 {{fig:cubes}}
+{{fig:glucagon}}
 <p><strong>What not to reach for.</strong> Diet drinks have no sugar. Chocolate and milk are slow, because of the fat and protein. Orange juice is slower than tablets. Glucose gel raises the level by less than 1 mmol/L in 20 minutes (Lega et al., 2023). Use a slower food if it is all you have, and then test again.</p>
 ''' + table("Table 19.26 Why did it happen, and what to do about it", ["Cause", "Clue", "Next step"], [
  ("Insulin without enough food", "Tray late, sent back, or NPO for a test", "Call before the next dose. Ask for a plan on NPO days."),

@@ -42,6 +42,7 @@ PRECAUTIONS = skill_open(
 ]) + '''
 {{fig:negroom}}
 {{fig:monitor}}
+{{fig:signs}}
 <p>After a client on airborne precautions leaves, keep the door closed until the air has cleared. With 12 air changes an hour, it takes about 23 minutes to remove 99% of airborne particles, and about 35 minutes to remove 99.9% (PIDAC, 2025b). If nobody knows the number of air changes, two hours is a careful estimate (Public Health Ontario, 2026). Your agency may set one fixed time. Anyone who goes in sooner needs an N95.</p>
 ''' + box("rn", "Possible measles: the RN's first hour", '''<p>The RN in charge runs several jobs at once. Public Health Ontario (2026) sets out the main ones:</p>
 <ul>

@@ -47,6 +47,7 @@ FIELD = skill_open('''<p>A <strong>sterile field</strong> is a small area, usual
   (False, "Do the procedure. Throw out what is left. Complete your after-care routine (Section 1.1).", "Opened supplies cannot be saved for another client.", SNP),
  ]) + '''
 {{fig:openkit}}
+{{fig:saline_bottle}}
 <p>Sources disagree on how high to hold the bottle. One says about 15 cm (Ernstmeyer &amp; Christman, 2023), and another says about 5 cm above the cup (TRU, 2018). They agree on the rest: do not touch, do not splash. Single-use containers of saline are simplest. Never save an open bottle for another client. If your policy lets you keep one for the same client, write the date and time on it, and throw it out within 24 hours (BCPNSWC, 2015).</p>
 ''' + box("life", "sterile fields at every age", '''<ul>
 <li><strong>Children:</strong> a second person holds and distracts the child, and a caregiver stays close. Open the field out of reach, at the last minute.</li>
@@ -124,6 +125,7 @@ ASSESS = skill_open('''<p>Wound assessment answers three questions. <strong>What
 <p><strong>Words for drainage.</strong> Serous: clear or pale yellow, and watery. Serosanguineous: thin and pink. Sanguineous: red blood. Purulent: thick, and yellow, green or tan. For the amount, use your form's words. Say also what it did: "soaked through two 10 x 10 cm gauze in 4 hours" is clearer than "moderate".</p>
 {{fig:tissue}}
 {{fig:measure}}
+{{fig:wound_ruler}}
 {{tab:clock}}
 <h2 id="{ID}-infection">Is it infected?</h2>
 <p>All open wounds have bacteria. Infection means that the bacteria are winning. It moves in stages, from quiet to spreading to the whole body. The quiet, early signs are easy to miss, and they matter most in older adults, in people with diabetes, and in people who take steroids (IWII, 2022; Orsted et al., 2025).</p>

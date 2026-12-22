@@ -158,6 +158,18 @@
   "change": "Cropped, numbered and placed side by side."
  },
  {
+  "slug": "ng_secured",
+  "commons_title": "Man with NG feeding tube wearing a zebra baseball cap.jpg",
+  "file": "cns08_ng_secured.jpg",
+  "width": 726,
+  "height": 1043,
+  "licence": "CC BY-SA 4.0",
+  "licence_url": "https://creativecommons.org/licenses/by-sa/4.0",
+  "author": "Pagemaker787",
+  "alt": "Photo of a young man with a beard who looks at the camera. A thin yellow feeding tube comes out of his left nostril. Skin-coloured tape holds it to the nose, and the tube passes across the cheek and over the ear, then hangs down to the chest. The end of the tube has a purple port with two caps.",
+  "caption": "A small-bore feeding tube that has been secured. Tape holds it to the nose, and the tube is led across the cheek and over the ear. Formula, water and medication go in through the port at the end."
+ },
+ {
   "slug": "xray",
   "commons_title": "ETTubeandNGtubeMarked.png",
   "file": "cns08_xray.png",
@@ -168,6 +180,25 @@
   "author": "James Heilman, MD",
   "alt": "Chest X-ray with two red arrows. The upper arrow points to the tip of a breathing tube in the windpipe. The lower arrow points to the area below the left side of the diaphragm, where the stomach tube ends.",
   "caption": "Two tubes on one X-ray: a breathing tube (upper arrow) and a stomach tube below the diaphragm (lower arrow). The stomach tube is hard to see, so a trained person must read the film and record the result."
+ },
+ {
+  "slug": "sump_syringe",
+  "commons_title": null,
+  "file": "cns08_sump_syringe_photo.jpg",
+  "width": 1600,
+  "height": 1100,
+  "licence": "CC BY 4.0",
+  "author": "Glynda Rees Doyle and Jodie Anita McCutcheon",
+  "source": {
+   "kind": "Photo",
+   "title": "Irrigating a nasogastric tube",
+   "url": "https://opentextbc.ca/clinicalskills/chapter/10-2-nasogastric-tubes/",
+   "author": "Glynda Rees Doyle and Jodie Anita McCutcheon",
+   "place": "Clinical Procedures for Safer Patient Care",
+   "licence": "CC BY 4.0",
+   "licence_url": "https://creativecommons.org/licenses/by/4.0/"
+  },
+  "change": "Cropped."
  },
  {
   "slug": "ph_strips",

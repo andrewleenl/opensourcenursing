@@ -319,5 +319,77 @@
   "author": "Ashashyou",
   "alt": "Photograph of a green wall-mounted emergency eyewash station with two bottles of solution, a mirror and instructions.",
   "caption": "An emergency eyewash station in a hospital. Find the nearest one on your first day on a unit."
+ },
+ {
+  "slug": "ppe_buddy",
+  "commons_title": "Medical personnel don PPE before entering a COVID-19-positive, non-critical patient’s room. (50199060167).jpg",
+  "file": "cns02_ppe_buddy.jpg",
+  "width": 1600,
+  "height": 1143,
+  "licence": "Public domain",
+  "licence_url": null,
+  "author": "Petty Officer 3rd Class Jacob L. Greenberg, U.S. Navy",
+  "alt": "Photograph of two health care workers in a hospital hallway, each wearing a white long-sleeved gown, a blue N95 respirator and a clear face shield. One reaches behind the other to tie her gown, while the other pulls on a glove.",
+  "caption": "Putting on PPE outside the room. One ties the other's gown. Ask a colleague to look at you before you go in: ties done, wrists covered, no gaps at the face."
+ },
+ {
+  "slug": "doff",
+  "commons_title": null,
+  "file": "cns02_doff_photo.jpg",
+  "width": 1080,
+  "height": 1237,
+  "licence": "Public domain",
+  "author": "Centers for Disease Control and Prevention",
+  "source": {
+   "kind": "Illustrations",
+   "title": "Sequence for Putting On and Removing Personal Protective Equipment (PPE)",
+   "author": "Centers for Disease Control and Prevention",
+   "prep": "from",
+   "place": "CDC",
+   "url": "https://www.cdc.gov/infection-control/media/pdfs/Toolkits-PPE-Sequence-P.pdf",
+   "licence": "Public domain",
+   "licence_url": "https://creativecommons.org/publicdomain/mark/1.0/"
+  },
+  "change": "Cropped, numbered and stacked."
+ },
+ {
+  "slug": "signs",
+  "commons_title": null,
+  "file": "cns02_signs_photo.jpg",
+  "width": 2432,
+  "height": 1035,
+  "licence": "Public domain; Public domain; Public domain",
+  "author": "Centers for Disease Control and Prevention; Centers for Disease Control and Prevention; Centers for Disease Control and Prevention",
+  "source": [
+   {
+    "kind": "Signs",
+    "title": "Contact Precautions",
+    "author": "Centers for Disease Control and Prevention",
+    "prep": "from",
+    "place": "CDC",
+    "url": "https://www.cdc.gov/infection-control/media/pdfs/contact-precautions-sign-P.pdf",
+    "licence": "Public domain",
+    "licence_url": "https://creativecommons.org/publicdomain/mark/1.0/"
+   },
+   {
+    "title": "Droplet Precautions",
+    "author": "Centers for Disease Control and Prevention",
+    "prep": "from",
+    "place": "CDC",
+    "url": "https://www.cdc.gov/infection-control/media/pdfs/droplet-precautions-sign-P.pdf",
+    "licence": "Public domain",
+    "licence_url": "https://creativecommons.org/publicdomain/mark/1.0/"
+   },
+   {
+    "title": "Airborne Precautions",
+    "author": "Centers for Disease Control and Prevention",
+    "prep": "from",
+    "place": "CDC",
+    "url": "https://www.cdc.gov/infection-control/media/pdfs/airborne-precautions-sign-P.pdf",
+    "licence": "Public domain",
+    "licence_url": "https://creativecommons.org/publicdomain/mark/1.0/"
+   }
+  ],
+  "change": "Placed side by side."
  }
 ]

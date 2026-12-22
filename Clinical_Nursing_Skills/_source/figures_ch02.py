@@ -75,4 +75,19 @@ FIGS = {
  "eyewash": dict(title="Emergency eyewash station.jpg",
    alt="Photograph of a green wall-mounted emergency eyewash station with two bottles of solution, a mirror and instructions.",
    cap="An emergency eyewash station in a hospital. Find the nearest one on your first day on a unit."),
+# December 21, 2026 (more open images): ppe_buddy, doff and signs added; each was viewed and its licence checked.
+ "ppe_buddy": dict(title="Medical personnel don PPE before entering a COVID-19-positive, non-critical patient’s room. (50199060167).jpg", author="Petty Officer 3rd Class Jacob L. Greenberg, U.S. Navy",
+   alt="Photograph of two health care workers in a hospital hallway, each wearing a white long-sleeved gown, a blue N95 respirator and a clear face shield. One reaches behind the other to tie her gown, while the other pulls on a glove.",
+   cap="Putting on PPE outside the room. One ties the other's gown. Ask a colleague to look at you before you go in: ties done, wrists covered, no gaps at the face."),
+ "doff": dict(photo="cns02_doff_photo.jpg", source=dict(kind="Illustrations", title="Sequence for Putting On and Removing Personal Protective Equipment (PPE)", author="Centers for Disease Control and Prevention", prep="from", place="CDC", url="https://www.cdc.gov/infection-control/media/pdfs/Toolkits-PPE-Sequence-P.pdf", licence="Public domain", licence_url="https://creativecommons.org/publicdomain/mark/1.0/"),
+   change="Cropped, numbered and stacked.",
+   alt="Three numbered rows of line drawings. 1, a gloved hand grasps the other glove and peels it off, then a bare finger slides inside the cuff of the second glove and peels it off over the first. 2, a person wearing a mask lifts goggles, and then a face shield, away from the face by the headband with both hands. 3, a person unties a mask behind the head and holds it by the ties, and another person lifts the straps of a respirator over the head.",
+   cap="Taking off three pieces without touching a contaminated surface. 1, gloves: glove to glove, then bare fingers inside the cuff. 2, eye protection: hold only the headband or the arms. 3, mask or N95: touch only the ties, loops or straps. In the Ontario order, the gown comes off after the gloves, and you clean your hands before step 2 and after step 3 (Table 2.12)."),
+ "signs": dict(photo="cns02_signs_photo.jpg", source=[
+     dict(kind="Signs", title="Contact Precautions", author="Centers for Disease Control and Prevention", prep="from", place="CDC", url="https://www.cdc.gov/infection-control/media/pdfs/contact-precautions-sign-P.pdf", licence="Public domain", licence_url="https://creativecommons.org/publicdomain/mark/1.0/"),
+     dict(title="Droplet Precautions", author="Centers for Disease Control and Prevention", prep="from", place="CDC", url="https://www.cdc.gov/infection-control/media/pdfs/droplet-precautions-sign-P.pdf", licence="Public domain", licence_url="https://creativecommons.org/publicdomain/mark/1.0/"),
+     dict(title="Airborne Precautions", author="Centers for Disease Control and Prevention", prep="from", place="CDC", url="https://www.cdc.gov/infection-control/media/pdfs/airborne-precautions-sign-P.pdf", licence="Public domain", licence_url="https://creativecommons.org/publicdomain/mark/1.0/")],
+   change="Placed side by side.",
+   alt="Three door signs, each with two red stop signs at the top. The yellow sign, Contact Precautions, shows hand rub, gloves, a gown and a stethoscope. The green sign, Droplet Precautions, shows hand rub and two people wearing a mask with a face shield or goggles. The blue sign, Airborne Precautions, shows hand rub, an N95 respirator and a closed door.",
+   cap="Door signs for contact, droplet and airborne precautions, from the United States. A sign names the precautions, not the diagnosis. Signs differ from one agency to the next, so read the one on the door each time."),
 }

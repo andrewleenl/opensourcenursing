@@ -82,6 +82,7 @@ CHANGE = skill_open('''<p>Bags run out, and tubing gets old. Each time the syste
 ]) + '''
 <p class="small">Source note: In step 1, the Ontario standard for paramedics changes the bag when about 150 mL is left. The 100 mL is from a Canadian open textbook. Follow agency policy.</p>
 {{fig:stopcock}}
+{{fig:tubing_label}}
 ''' + box("life", "bag and tubing changes", '''<ul>
 <li><strong>Infants and children:</strong> small bags, and less time off the pump. A few minutes without glucose can matter to a newborn.</li>
 <li><strong>Clients on drugs that hold up the blood pressure:</strong> these lines must not stop, even for seconds. Only a trained RN changes them, with a second pump ready.</li>
@@ -119,6 +120,7 @@ FLUSH = skill_open('''<p>A peripheral IV with nothing running through it is "loc
  (False, "Complete your after-care routine (Section 1.1). Throw away the syringe, even if saline is left. Chart the site and the flush.", "A used syringe is never used again, not even for the same client.", PUSH + "; CNO ({y:documentation})"),
 ]) + '''
 <p class="small">Source note: For steps 3 and 10, no Ontario or Canadian guideline, standard or policy was found in December 2026. The World Health Organization, the Irish health service and a Canadian open textbook are cited instead.</p>
+{{fig:flush_steps}}
 {{fig:lock_photo}}
 ''' + box("life", "flushing", '''<ul>
 <li><strong>Newborns and small children:</strong> use the volume in your pediatric policy. Count every flush as fluid intake.</li>
@@ -191,6 +193,7 @@ IVPUSH = skill_open('''<p>An IV push is a dose of medication that you inject by 
 ]) + '''
 <p class="small">Source note: For step 4, no Ontario or Canadian guideline, standard or policy was found in December 2026. A United States guideline and a Canadian open textbook are cited instead. Phenytoin is one example of a drug label that gives a top speed and a saline flush. Look up the label or manual for your own drug.</p>
 <p><strong>Worked example.</strong> Order: furosemide 40 mg IV. The vial holds 10 mg/mL, so the dose is 4 mL. This example uses a manual that says "over 2 minutes": 4 mL ÷ 2 = 2 mL a minute, or 1 mL every 30 seconds. The first 1 mL of flush also takes 30 seconds. Look up the rate in your own manual. It may be slower for larger doses.</p>
+{{fig:iv_push}}
 ''' + box("safety", "Speed shock", '''<p>Speed shock is a sudden reaction to a drug that enters the blood too fast. Signs are a red face, headache, tight chest, irregular pulse, fainting and shock (Doyle &amp; McCutcheon, 2015). <strong>Stop the drug. Keep the vein open. Call for help. Take vital signs.</strong> Start resuscitation if there is no pulse (Section 19.2).</p>''') + box("life", "IV push", '''<ul>
 <li><strong>Children:</strong> doses are by weight, and volumes are tiny. The drug left in the cap can be a large part of the dose. Only trained nurses do this.</li>
 <li><strong>Older adults:</strong> a slower rate and a smaller dose are often ordered, above all for opioids and sedatives. Falls can follow.</li>

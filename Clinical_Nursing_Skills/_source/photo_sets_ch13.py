@@ -95,7 +95,19 @@ def angles():
         g.set_content(f"<body style='margin:0'>{s}</body>"); d = g.locator("svg").screenshot(); b.close()
     save("cns13/cns13_angles_photo.jpg", Image.open(io.BytesIO(d)).convert("RGB"))
 
-FIGS = dict(syringes=syringes, mixing=mixing, ztrack=ztrack, angles=angles)
+def plain(name, out, longest=1600):
+    """An open photo as it is, no larger than the book needs."""
+    im = Image.open(os.path.join(P, name)).convert("RGB"); im.thumbnail((longest, longest), Image.LANCZOS); save(out, im)
+
+def safety_needles():
+    """Two safety-engineered needles (BCcampus, Figure 7.11), as it is."""
+    plain("ch13_safety_needles.jpg", "cns13/cns13_safety_needles_photo.jpg")
+
+def nph_vial():
+    """A vial of NPH insulin with an insulin syringe (biologycorner on Flickr), as it is."""
+    plain("ch13_nph_vial.jpg", "cns13/cns13_nph_vial_photo.jpg")
+
+FIGS = dict(syringes=syringes, mixing=mixing, ztrack=ztrack, angles=angles, safety_needles=safety_needles, nph_vial=nph_vial)
 
 if __name__ == "__main__":
     for k in (sys.argv[1:] or FIGS): FIGS[k]()

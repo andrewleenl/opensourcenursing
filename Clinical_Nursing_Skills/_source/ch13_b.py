@@ -98,6 +98,7 @@ RECON = skill_open(
  (True, "Work out the volume: dose ordered ÷ <strong>the concentration on the label</strong>. Scrub the stopper again, and draw up the dose with a new needle and syringe.", "If you use the volume of diluent in place of the label, the dose is wrong.", CEF),
  (False, "If doses are left and the label allows it, write on the vial: client, date and time mixed, concentration, time to discard, and your initials. Store it as directed.", "The next nurse cannot see what you added, or when.", PHO + "; " + CEF),
  (False, "Give the dose right away. Then complete your after-care routine (Section 1.1), and chart.", "Many mixed drugs lose strength within hours.", CEF)]) + '''
+{{fig:diluent}}
 <p><strong>A worked example.</strong> The order is ceftriaxone 500 mg IM. You add 3.3 mL to a 1 g vial. The label says that this makes 250 mg/mL. Dose ÷ concentration is 500 ÷ 250 = <strong>2 mL</strong>. Practise more in the reconstitution topic of <a href="../Survival_Math/SM07_Reconstitution.html"><em>Survival Math</em></a>.</p>
 ''' + box("life", "children, pregnancy and older adults", '''<ul>
 <li><strong>Infants and children:</strong> doses go by weight. A small muscle holds a small volume, so a stronger mix may be ordered. Ask pharmacy which one to use. Some multi-dose products contain a preservative called benzyl alcohol, which must not be given to newborns (Sanofi-aventis Canada, 2021b). Check with pharmacy before you use any diluent that has a preservative.</li>
@@ -118,6 +119,7 @@ MIX = skill_open(
  '<p>Some clients need a fast insulin and a longer insulin at the same time. Mixing them in one syringe saves one needle. Only some insulins can be mixed. Regular insulin, and most rapid-acting insulins, can be mixed with <strong>NPH</strong>, the cloudy one (Nova Scotia Health Pharmacy &amp; IWK Drug Information Service, 2024). Long-acting insulin, such as glargine, must never be mixed with another insulin or thinned, because it may not work as it should (Sanofi-aventis Canada, 2021a).</p><p>Pens and premixed insulins have made mixing less common. Nurses still do it in some hospitals, and teach it to some clients at home.</p>',
  "a high-alert medication", '''<p>RNs and RPNs both mix and give insulin. Most agencies want an independent double check of the types and the dose (ISMP Canada, 2005). Consult the RN or the prescriber when the client's glucose, intake or condition is changing fast.</p>''',
  ["Order and MAR, with the current blood glucose and the meal plan", "Vial of clear insulin (regular or rapid-acting)", "Vial of cloudy insulin (NPH)", "Insulin syringe, marked in units, large enough for the total dose. In hospital, use one with a safety device", "Alcohol swabs", "Sharps container"]) + '''
+{{fig:nph_vial}}
 <h2 id="{ID}-steps">Steps</h2>
 <p>The order in this example is regular insulin 6 units and NPH insulin 14 units. The total is 20 units. <a href="#fig-mixing">{{ref:mixing}}</a> shows the same four steps with other doses.</p>
 ''' + steps("Table 13.7 Mixing two insulins in one syringe (★ critical step)", [

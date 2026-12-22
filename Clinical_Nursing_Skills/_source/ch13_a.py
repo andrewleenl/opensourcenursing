@@ -48,6 +48,7 @@ INTRO = '''<p>Nurses give injections every day. An injection puts a medication p
 </ul>
 <p>Never recap, bend or break a used needle (PIDAC, 2026). Set off the safety device, and drop the needle into a sharps container right where you are (<a href="#fig-sharps_wall">{{ref:sharps_wall}}</a>). Before you start, check that you can see the container, reach it, and that it has room (Berard et al., 2020). If you are stuck by a needle, act at once: follow Section 2.8.</p>
 {{fig:sharps_wall}}
+{{fig:safety_needles}}
 
 <h2 id="checks">Medication checks before every injection</h2>
 <p>Start with the medication rights and the three checks (Section 12.1). For an injection, also check:</p>

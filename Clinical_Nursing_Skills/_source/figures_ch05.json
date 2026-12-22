@@ -24,6 +24,80 @@
   "caption": "A tympanic thermometer reads infrared heat from the eardrum. The probe must point down a straight, clear canal."
  },
  {
+  "slug": "temp_probes",
+  "commons_title": null,
+  "file": "cns05_temp_probes_photo.jpg",
+  "width": 1600,
+  "height": 528,
+  "licence": "CC BY 4.0",
+  "author": "Jennifer L. Lapum, Margaret Verkuyl, Wendy Garcia, Oona St-Amant and Andy Tan",
+  "source": {
+   "kind": "Photos",
+   "title": "Oral thermometer; Rectal thermometer",
+   "author": "Jennifer L. Lapum, Margaret Verkuyl, Wendy Garcia, Oona St-Amant and Andy Tan",
+   "place": "Vital Sign Measurement Across the Lifespan, 1st Canadian ed. (Toronto Metropolitan University)",
+   "url": "https://pressbooks.library.torontomu.ca/vitalsign/chapter/oral-temperature/",
+   "licence": "CC BY 4.0",
+   "licence_url": "https://creativecommons.org/licenses/by/4.0/"
+  },
+  "change": "Cropped, numbered and placed side by side."
+ },
+ {
+  "slug": "temp_oral",
+  "commons_title": null,
+  "file": "cns05_temp_oral_photo.jpg",
+  "width": 1500,
+  "height": 1000,
+  "licence": "CC BY 4.0",
+  "author": "Jennifer L. Lapum, Margaret Verkuyl, Wendy Garcia, Oona St-Amant and Andy Tan",
+  "source": {
+   "kind": "Photo",
+   "title": "Oral temperature being taken",
+   "author": "Jennifer L. Lapum, Margaret Verkuyl, Wendy Garcia, Oona St-Amant and Andy Tan",
+   "place": "Vital Sign Measurement Across the Lifespan, 1st Canadian ed. (Toronto Metropolitan University)",
+   "url": "https://pressbooks.library.torontomu.ca/vitalsign/chapter/oral-temperature/",
+   "licence": "CC BY 4.0",
+   "licence_url": "https://creativecommons.org/licenses/by/4.0/"
+  }
+ },
+ {
+  "slug": "temp_tympanic",
+  "commons_title": null,
+  "file": "cns05_temp_tympanic_photo.jpg",
+  "width": 1600,
+  "height": 594,
+  "licence": "CC BY 4.0",
+  "author": "Jennifer L. Lapum, Margaret Verkuyl, Wendy Garcia, Oona St-Amant and Andy Tan",
+  "source": {
+   "kind": "Photos",
+   "title": "Tympanic thermometer; Tympanic temperature being taken",
+   "author": "Jennifer L. Lapum, Margaret Verkuyl, Wendy Garcia, Oona St-Amant and Andy Tan",
+   "place": "Vital Sign Measurement Across the Lifespan, 1st Canadian ed. (Toronto Metropolitan University)",
+   "url": "https://pressbooks.library.torontomu.ca/vitalsign/chapter/tympanic-temperature/",
+   "licence": "CC BY 4.0",
+   "licence_url": "https://creativecommons.org/licenses/by/4.0/"
+  },
+  "change": "Cropped, numbered and placed side by side."
+ },
+ {
+  "slug": "temp_axillary",
+  "commons_title": null,
+  "file": "cns05_temp_axillary_photo.jpg",
+  "width": 1289,
+  "height": 1000,
+  "licence": "CC BY 4.0",
+  "author": "Jennifer L. Lapum, Margaret Verkuyl, Wendy Garcia, Oona St-Amant and Andy Tan",
+  "source": {
+   "kind": "Photo",
+   "title": "Axillary temperature being taken",
+   "author": "Jennifer L. Lapum, Margaret Verkuyl, Wendy Garcia, Oona St-Amant and Andy Tan",
+   "place": "Vital Sign Measurement Across the Lifespan, 1st Canadian ed. (Toronto Metropolitan University)",
+   "url": "https://pressbooks.library.torontomu.ca/vitalsign/chapter/axillary-temperature/",
+   "licence": "CC BY 4.0",
+   "licence_url": "https://creativecommons.org/licenses/by/4.0/"
+  }
+ },
+ {
   "slug": "pulse_sites",
   "commons_title": "2110 Pulse Sites.jpg",
   "file": "cns05_pulse_sites.jpg",
@@ -58,6 +132,42 @@
   "author": "BruceBlaus (Blausen.com staff, 2014)",
   "alt": "Drawing of the front of the chest, with the ribs numbered 1 to 10 on each side and the heart behind them. The base of the heart is at the top, behind the sternum. The apex points down and to the client's left, near the fifth rib.",
   "caption": "Finding the apical site: from the sternal angle, count down to the fifth intercostal space, then move out to the left midclavicular line. The apex of the heart lies there."
+ },
+ {
+  "slug": "apical_landmarks",
+  "commons_title": null,
+  "file": "cns05_apical_landmarks_photo.jpg",
+  "width": 1400,
+  "height": 1371,
+  "licence": "CC BY 4.0",
+  "author": "Hilary Tang",
+  "source": {
+   "kind": "Drawing",
+   "title": "Apical pulse",
+   "author": "Hilary Tang",
+   "place": "Vital Sign Measurement Across the Lifespan, 1st Canadian ed. (Toronto Metropolitan University)",
+   "url": "https://pressbooks.library.torontomu.ca/vitalsign/chapter/apical-pulse/",
+   "licence": "CC BY 4.0",
+   "licence_url": "https://creativecommons.org/licenses/by/4.0/"
+  }
+ },
+ {
+  "slug": "apical_listen",
+  "commons_title": null,
+  "file": "cns05_apical_listen_photo.jpg",
+  "width": 1500,
+  "height": 997,
+  "licence": "CC BY 4.0",
+  "author": "Jennifer L. Lapum, Margaret Verkuyl, Wendy Garcia, Oona St-Amant and Andy Tan",
+  "source": {
+   "kind": "Photo",
+   "title": "Female client re-positioning her breast in order to auscultate the apical pulse",
+   "author": "Jennifer L. Lapum, Margaret Verkuyl, Wendy Garcia, Oona St-Amant and Andy Tan",
+   "place": "Vital Sign Measurement Across the Lifespan, 1st Canadian ed. (Toronto Metropolitan University)",
+   "url": "https://pressbooks.library.torontomu.ca/vitalsign/chapter/apical-pulse/",
+   "licence": "CC BY 4.0",
+   "licence_url": "https://creativecommons.org/licenses/by/4.0/"
+  }
  },
  {
   "slug": "breaths",
@@ -151,6 +261,24 @@
   "author": "Beendy234",
   "alt": "Photograph of a cuff on a bare upper arm, just above the elbow crease, with its tube running to an automated blood pressure monitor that is held in a hand. The arm is held out in the air with nothing under it.",
   "caption": "An automated monitor. The cuff is on bare skin, above the elbow crease. What is missing? The arm has no support."
+ },
+ {
+  "slug": "bp_auto_seated",
+  "commons_title": null,
+  "file": "cns05_bp_auto_seated_photo.jpg",
+  "width": 1500,
+  "height": 962,
+  "licence": "CC BY 4.0",
+  "author": "Jennifer L. Lapum, Margaret Verkuyl, Wendy Garcia, Oona St-Amant and Andy Tan",
+  "source": {
+   "kind": "Photo",
+   "title": "Automatic blood pressure cuffs",
+   "author": "Jennifer L. Lapum, Margaret Verkuyl, Wendy Garcia, Oona St-Amant and Andy Tan",
+   "place": "Vital Sign Measurement Across the Lifespan, 1st Canadian ed. (Toronto Metropolitan University)",
+   "url": "https://pressbooks.library.torontomu.ca/vitalsign/chapter/how-is-blood-pressure-measured/",
+   "licence": "CC BY 4.0",
+   "licence_url": "https://creativecommons.org/licenses/by/4.0/"
+  }
  },
  {
   "slug": "spo2_finger",

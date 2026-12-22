@@ -26,6 +26,9 @@ FIGS = {
   alt="CT scan of a head. A yellow arrow points to a crescent of blood between the skull and the brain. The middle of the brain is pushed to the other side.",
   cap="Subdural bleeding after an injury (arrow). The blood presses on the brain and pushes it across. In an older client, or one who takes a blood thinner, this can build up over hours or days."),
  # 18.3
+ "lowbed": dict(title="Krankenhausbett Puro.jpg",
+  alt="A hospital bed in a bright, empty room. The mattress platform is lowered close to the floor, and the side rails are folded down below the level of the mattress. A man walks past the foot of the bed.",
+  cap="A bed at its lowest height, with the side rails down. A low bed is one measure for a client who may roll out, and with the rails down there is nothing to climb over. Choose it only if it fits the reason for the behaviour."),
  "rails": dict(title="Hospital Bed 2011.JPG",
   alt="An empty electric hospital bed with split side rails. The rail at the head on the far side is raised. The rails on the near side are lowered.",
   cap="Split rails. One rail up near the head can help a client to turn and sit. All of the rails up, to keep in a client who wants to leave the bed, is a restraint."),
@@ -47,4 +50,7 @@ FIGS = {
   alt="Close view of a tongue held out between the lips. Near the front edge, there are two pale, healing sores with red skin around them.",
   cap="A tongue bite that is healing after a seizure. Look at the whole tongue, the sides too, once the client is awake. Most small bites heal without treatment. Putting a spoon between the teeth does not prevent them, and can break the teeth."),
  # 18.6
+ "alarm": dict(title="Personal alarm.jpg",
+  alt="A small yellow, egg-shaped personal alarm. It has a blue button marked alarm, a pink button marked light, a round green speaker, and a black cord that ends in a metal clip.",
+  cap="One kind of personal alarm, with a clip. Test yours at the start of the shift. If there is a threat, a weapon, or a feeling that you are not safe, leave, use the alarm and call for help."),
 }

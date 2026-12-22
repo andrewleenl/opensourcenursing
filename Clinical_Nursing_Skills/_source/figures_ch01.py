@@ -31,4 +31,14 @@ FIGS = {
  "nurses_station": dict(title="Fiona Stanley Hospital gnangarra-13.jpg",
    alt="Photograph of an empty ward reception desk with three computer screens behind it, open to a wide hospital corridor with handrails.",
    cap="A ward desk beside a public corridor. Anyone who walks past can read an unlocked screen or a paper left on the counter."),
+# December 21, 2026 (more open images): id_band, bedside_charting and handover_desk added; each was viewed and its licence checked.
+ "id_band": dict(title="20130306-OC-RBN-3907 (8575102545).jpg", crop=(0, .4, 1, 1), author="Bob Nichols, U.S. Department of Agriculture",
+   alt="Close-up photograph of a hand-held scanner held over a white identification band on a client's wrist. The band carries printed text and several barcodes, and the scanner throws a red light across the forearm.",
+   cap="An identification band carries the client's identifiers in print and as barcodes. Read the print and compare it with your document, and scan only a band that is on the client."),
+ "bedside_charting": dict(title="20130306-OC-RBN-3902 (8575102773).jpg", author="Bob Nichols, U.S. Department of Agriculture",
+   alt="Photograph of a nurse in a white lab coat standing at a computer on a wheeled stand beside a hospital bed, typing on its keyboard. The client lies in the bed with the head raised, looking toward the nurse.",
+   cap="A computer on a wheeled stand at the bedside. Document at the time of the care or as soon as possible after it, and turn the screen away from other people."),
+ "handover_desk": dict(title="Technology (5815873138).jpg",
+   alt="Photograph of two nurses in scrubs at a computer station. One sits and speaks, holding a pen, with a stethoscope around the neck. The other stands beside him with a hand on the mouse, looking at the screen.",
+   cap="Two nurses go over a record together. Hand over with the record open, and give the incoming nurse time to ask questions and repeat back the main points."),
 }

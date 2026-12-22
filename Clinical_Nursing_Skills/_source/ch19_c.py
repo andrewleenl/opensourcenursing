@@ -21,6 +21,8 @@ ANA = skill_open('''<p><strong>Anaphylaxis</strong> is a sudden, severe allergic
 </ul>
 {{fig:hives_dark}}
 {{fig:hives_light}}
+{{fig:eyeswell}}
+{{fig:tongueswell}}
 ''' + table("Table 19.16 Anaphylaxis or a faint?", ["Look at", "Anaphylaxis", "Faint (vasovagal)"], [
  ("Start after an injection", "Minutes, and up to 4 hours", "During it, or within minutes"),
  ("Skin", "Hives, itching, swelling, redness", "Pale, cold and clammy. No hives, no itch"),
@@ -47,6 +49,7 @@ ANA = skill_open('''<p><strong>Anaphylaxis</strong> is a sudden, severe allergic
 {{tab:position}}
 {{fig:trainer}}
 {{fig:pen}}
+{{fig:ampoule}}
 {{tab:epitime}}
 ''' + table("Table 19.20 Epinephrine for anaphylaxis by weight, IM in the thigh", ["Weight", "Measured dose of 1 mg/mL", "Auto-injector, only if you cannot measure"], [
  ("Under 5 kg", "0.01 mg/kg (0.01 mL/kg)", "Not recommended"),

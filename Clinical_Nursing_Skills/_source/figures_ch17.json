@@ -12,6 +12,18 @@
   "caption": "An electric clipper cuts the hair above the skin and leaves the skin whole. Clip only if there is an order, on the day of surgery, outside the operating room. In hospital, the cutting head is for one client only. Never use a razor."
  },
  {
+  "slug": "sitemark",
+  "commons_title": "Errors reduction correct site surgery marking Kartush.jpg",
+  "file": "cns17_sitemark.jpg",
+  "width": 1222,
+  "height": 1600,
+  "licence": "CC BY-SA 4.0",
+  "licence_url": "https://creativecommons.org/licenses/by-sa/4.0",
+  "author": "Jack M. Kartush, MD",
+  "alt": "Close view of the side of a client's head, with the hair tied back. A hand holds a black skin marker and draws a small dark mark on the skin just behind the lower part of the ear.",
+  "caption": "The surgeon marks the site of the operation on the skin while the client is awake, here behind one ear. Your part is to look for the mark and compare the side with the consent, the order and the client's own words. Do not make the mark yourself, and do not wash it off. No mark, or the wrong side: the client waits."
+ },
+ {
   "slug": "pacu",
   "commons_title": "KH St Elisabeth RV 2013 Aufwachraum 02.jpg",
   "file": "cns17_pacu.jpg",
@@ -34,6 +46,30 @@
   "author": "Ian Furst",
   "alt": "A row of empty stretchers with side rails and curtains in a small recovery room, with a nursing desk close by.",
   "caption": "The recovery room of a surgery clinic in Cambridge. Clients lie where the nurse can see every face from the desk. On a surgical unit, you lose that view, so your checks have to replace it."
+ },
+ {
+  "slug": "firstlook",
+  "commons_title": "LRMC health care professionals lauded as top on the Hilltop (6635012).jpg",
+  "file": "cns17_firstlook.jpg",
+  "width": 1600,
+  "height": 1143,
+  "licence": "Public domain",
+  "licence_url": null,
+  "author": "Marcy Sanchez",
+  "alt": "A nurse in scrubs, a jacket and a mask leans over a client who lies on a stretcher with the head raised, under a white blanket. The nurse rests one hand on the client's shoulder, holds a stethoscope in the other hand and looks at the client's face. Wall outlets and a phone are behind the stretcher.",
+  "caption": "A nurse with a client in a post-anesthesia care unit. The first assessment starts with looking and listening: is the client awake and talking, and how is the breathing? Then count the breaths for a full minute and measure the rest."
+ },
+ {
+  "slug": "bulbs",
+  "commons_title": "Post-operative Jackson-Pratt Drains.JPG",
+  "file": "cns17_bulbs.jpg",
+  "width": 1473,
+  "height": 1600,
+  "licence": "CC BY-SA 4.0",
+  "licence_url": "https://creativecommons.org/licenses/by-sa/4.0",
+  "author": "Intellec7",
+  "alt": "A client sits up in bed after surgery on the chest, with a wide elastic binder around the chest and a white band on one wrist. A thin tube comes out from under each side of the binder. Each tube ends in a soft, clear bulb that holds pink and red fluid. One bulb hangs from the lower edge of the binder, and the other lies beside the client's hip.",
+  "caption": "Two bulb drains after surgery on the chest. Trace each tube from the client to its bulb, because tubes pull out, kink or stay clamped during a move. Measure and empty drains as ordered (Section 15.7)."
  },
  {
   "slug": "kneethigh",
@@ -187,6 +223,58 @@
   "author": "Karl-Heinz Wellmann",
   "alt": "A long curved incision on the side of a hip, closed with a row of metal staples. The edges meet along the whole line. There are small red marks where the staples enter the skin.",
   "caption": "A hip incision with staples, 13 days after surgery. The edges meet along the whole line. Small marks where the staples enter are expected. On darker skin, the line and the marks may look purple or darker than the skin beside them, and not red."
+ },
+ {
+  "slug": "ports",
+  "commons_title": "Stitches post appendicitis surgery.jpg",
+  "file": "cns17_ports.jpg",
+  "width": 1600,
+  "height": 1200,
+  "licence": "Public domain",
+  "licence_url": null,
+  "author": "Lasse Havelund",
+  "alt": "A client's bare abdomen with three small incisions, each closed with one or two dark blue stitches: one at the upper left of the photo, one at the navel and one low in the middle. Faint square marks from dressings show on the skin around them.",
+  "caption": "Three small incisions after an operation for appendicitis. Each one is an incision to assess. Count the closures, check that the edges meet, and look at and feel the skin around every one."
+ },
+ {
+  "slug": "healing",
+  "commons_title": null,
+  "file": "cns17_healing_photo.jpg",
+  "width": 1592,
+  "height": 700,
+  "licence": "CC BY-SA 4.0; CC BY-SA 4.0; CC BY-SA 4.0",
+  "author": "Anònime; Anònime; Anònime",
+  "source": [
+   {
+    "kind": "Photos",
+    "title": "Surgical suture on elbow 4 days post-op",
+    "author": "Anònime",
+    "prep": "via",
+    "place": "Wikimedia Commons",
+    "url": "https://commons.wikimedia.org/wiki/File:Surgical_suture_on_elbow_4_days_post-op.jpg",
+    "licence": "CC BY-SA 4.0",
+    "licence_url": "https://creativecommons.org/licenses/by-sa/4.0/"
+   },
+   {
+    "title": "Surgical suture on elbow 9 days post-op",
+    "author": "Anònime",
+    "prep": "via",
+    "place": "Wikimedia Commons",
+    "url": "https://commons.wikimedia.org/wiki/File:Surgical_suture_on_elbow_9_days_post-op.jpg",
+    "licence": "CC BY-SA 4.0",
+    "licence_url": "https://creativecommons.org/licenses/by-sa/4.0/"
+   },
+   {
+    "title": "Surgical suture on elbow 15 days post-op",
+    "author": "Anònime",
+    "prep": "via",
+    "place": "Wikimedia Commons",
+    "url": "https://commons.wikimedia.org/wiki/File:Surgical_suture_on_elbow_15_days_post-op.jpg",
+    "licence": "CC BY-SA 4.0",
+    "licence_url": "https://creativecommons.org/licenses/by-sa/4.0/"
+   }
+  ],
+  "change": "Cropped, numbered and placed side by side."
  },
  {
   "slug": "bruise",

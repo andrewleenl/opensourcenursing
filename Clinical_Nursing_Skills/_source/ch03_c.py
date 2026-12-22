@@ -39,6 +39,7 @@ DANGLE = skill_open(
 <h2 id="{ID}-ready">Is the client ready to stand?</h2>
 <p>The Bedside Mobility Assessment Tool is a short check that nurses can do in about 2 minutes: sit, stretch, stand, step. Do it on admission, at least once each shift, and whenever the client changes (Boynton et al., 2020). Follow the form used in your agency.</p>
 {{tab:ready}}
+{{fig:dangle}}
 ''' + box("judge", "The client wants to go, but the signs say no", '''<p>Mr. Tran, 70, had bowel surgery yesterday. He wants to walk to the bathroom "like the surgeon said." Sitting on the side of the bed, he says he feels fine, but he is pale and sweating, and he keeps putting a hand down to stop himself from tipping. What do you trust?</p>
 <p>Trust what you see. He has failed the first task, sitting without support, and he shows two reasons to stop. Lay him down, stay with him, check his vital signs and his incision for bleeding, and call the RN. Then offer the urinal or a bedpan, and tell him the plan for trying again.</p>''') + box("life", "Adapting to the client", '''<ul>
 <li><strong>Children:</strong> a child's feet may not reach the floor. Use a footstool, or seat the child on a low, stable surface with an adult beside them.</li>
@@ -86,6 +87,8 @@ TRANSFER = skill_open(
  (False, "Move the hips to the back of the seat. Take the belt off or loosen it. Replace the footrests, and complete the after-care routine.", "Good posture prevents sliding and pressure.", "Standard nursing practice"),
 ]) + '''
 {{fig:belt}}
+{{fig:belt_apply}}
+{{fig:stand_belt}}
 {{fig:pivot}}
 {{fig:scoot}}
 ''' + box("safety", "One person or two?", '''<p>One person may assist only if the client is cooperative and predictable, can bear weight on both legs, and can take small steps. If not, use two people or a mechanical lift (Doyle &amp; McCutcheon, 2015). With two people, the client must still sit without support, bear weight reliably, and stand with only a little help from each of you (PWSHWG, 2026a). Two people do not double the weight that can be lifted safely. If either of you finds that you are <em>lifting</em>, sit the client down and change the plan.</p>''') + box("rn", "When the plan is wrong, fix the plan", '''<p>Any caregiver may give <em>more</em> help than the plan says, and must then ask for a new assessment. Giving <em>less</em> help needs a formal mobility assessment first (PSHSA, 2008). The RN who takes that call has more to do than change a word on the whiteboard:</p>

@@ -333,5 +333,90 @@
    "licence_url": "https://creativecommons.org/licenses/by-nc-sa/4.0/"
   },
   "change": "White margin added."
+ },
+ {
+  "slug": "barcode_scan",
+  "commons_title": "20130306-OC-RBN-3904 (8575102671).jpg",
+  "file": "cns12_barcode_scan.jpg",
+  "width": 1600,
+  "height": 1063,
+  "licence": "Public domain",
+  "licence_url": null,
+  "author": "Bob Nichols, U.S. Department of Agriculture",
+  "alt": "Photograph of a nurse in a white coat standing beside a client who lies in a hospital bed. The nurse holds the client's wrist with one hand and aims a handheld barcode scanner at the wristband with the other. A computer on a rolling stand is beside the bed.",
+  "caption": "Scanning the wristband at the bedside. The scan has to be of the band that is on the client's wrist, every time. Scanning helps, but it does not replace reading the label against the MAR."
+ },
+ {
+  "slug": "emar",
+  "commons_title": null,
+  "file": "cns12_emar_photo.jpg",
+  "width": 1301,
+  "height": 1257,
+  "licence": "CC BY-NC-SA 4.0",
+  "author": "Rice University, OpenStax",
+  "source": {
+   "kind": "Image",
+   "title": "Example of documenting medication administration in the eMAR (Figure 11.7)",
+   "author": "Rice University, OpenStax",
+   "url": "https://openstax.org/books/clinical-nursing-skills/pages/11-3-documentation-of-medication-administration",
+   "place": "Clinical Nursing Skills",
+   "licence": "CC BY-NC-SA 4.0",
+   "licence_url": "https://creativecommons.org/licenses/by-nc-sa/4.0/"
+  }
+ },
+ {
+  "slug": "adc",
+  "commons_title": "AWS-OR2.jpg",
+  "file": "cns12_adc.jpg",
+  "width": 1200,
+  "height": 1600,
+  "licence": "CC BY-SA 4.0",
+  "licence_url": "https://creativecommons.org/licenses/by-sa/4.0",
+  "author": "Sharon.mahood",
+  "alt": "Photograph of an automated dispensing cabinet on wheels. It has a column of closed grey drawers, a screen and keyboard on an arm, a small label printer on one side, and clear bins of supplies above.",
+  "caption": "An automated dispensing cabinet. In many agencies, it holds the controlled substances and keeps the record that a count sheet would keep."
+ },
+ {
+  "slug": "nitro_spray",
+  "commons_title": "Nitro.JPG",
+  "file": "cns12_nitro_spray.jpg",
+  "width": 1440,
+  "height": 1504,
+  "licence": "CC BY-SA 3.0",
+  "licence_url": "https://creativecommons.org/licenses/by-sa/3.0",
+  "author": "James Heilman, MD",
+  "change": "Cropped.",
+  "crop": [
+   0.58,
+   0.08,
+   1,
+   0.58
+  ],
+  "alt": "Photograph of a small red pump bottle with a white cap, lying on a white surface. The label reads nitroglycerin sublingual spray, 0.4 mg per metered dose.",
+  "caption": "A nitroglycerin pump spray for use under the tongue. Each press gives one measured dose, and the label gives its strength."
+ },
+ {
+  "slug": "tear_system",
+  "commons_title": "Tear system.svg",
+  "file": "cns12_tear_system.svg",
+  "width": 960,
+  "height": 811,
+  "licence": "CC BY-SA 2.5",
+  "licence_url": "https://creativecommons.org/licenses/by-sa/2.5",
+  "author": "FML and Erin Silversmith",
+  "alt": "Drawing of an eye and its tear system, with parts marked a to g. A gland (a) sits above the outer part of the eye. At the inner corner, two small openings (b and e) lead through fine channels (c and f) to a sac (d) and a duct (g) that runs down toward the nose.",
+  "caption": "The tear system. Tears from the gland (a) drain through two small openings at the inner corner (b and e), into the tear sac (d), and down the duct (g) to the nose. Pressing gently on the inner corner of the closed eye stops a drop from draining this way."
+ },
+ {
+  "slug": "nose_prime",
+  "commons_title": "Action photo of nasal spray on a black background.jpg",
+  "file": "cns12_nose_prime.jpg",
+  "width": 680,
+  "height": 1024,
+  "licence": "CC BY 2.0",
+  "licence_url": "https://creativecommons.org/licenses/by/2.0",
+  "author": "robin_24",
+  "alt": "Photograph of a hand pressing a white nasal spray pump. A fine cone of mist rises from the tip against a black background.",
+  "caption": "Priming a nasal spray. The first spray from a new pump may be mostly air, so prime it as the label says before the dose."
  }
 ]

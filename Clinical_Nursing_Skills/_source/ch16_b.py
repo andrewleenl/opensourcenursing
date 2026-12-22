@@ -29,6 +29,7 @@ BREATHING = skill_open('''<p>After surgery, pain, opioids and lying still make p
 ]) + '''
 {{tab:cough}}
 {{fig:is_use}}
+{{fig:is_volume}}
 {{fig:is_flow}}
 <p>The wording on these devices varies. The number on a volume spirometer is in millilitres. Set the goal marker with the physiotherapist or respiratory therapist, and praise the trend, not one number. Supporting an incision is also covered in Section 17.5.</p>
 ''' + box("life", "breathing exercises at every age", '''<ul>

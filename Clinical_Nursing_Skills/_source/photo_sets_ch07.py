@@ -15,6 +15,10 @@ FIGS = dict(
     pca_pump=lambda: sheet("cns07/cns07_pca_pump_photo.jpg", [
         photo("ch07_pca_iv", 760, 900, (.04, 0, 1, 1), mid=(.75, .5)),
         photo("ch07_pca_epidural", 760, 900, (0, .03, 1, .98), mid=(.5, .3))], 2),
+    # 1, a hydromorphone 2 mg/mL vial; 2, a morphine 5 mg/mL vial (both Commons, Vaprotan, CC BY-SA 3.0).
+    opioid_vials=lambda: sheet("cns07/cns07_opioid_vials_photo.jpg", [
+        photo("ch07_vial_hydromorphone", 792, 594),
+        photo("ch07_vial_morphine", 792, 594)], 2),
 )
 
 if __name__ == "__main__":

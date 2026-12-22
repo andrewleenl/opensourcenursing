@@ -25,6 +25,7 @@ TECH = skill_open(
  (True, "Complete the after-care routine (Section 1.1): bed low, call bell in reach, hands clean, stethoscope clean. Chart what you found, and report anything new or worrying now.", "Prevents falls and the spread of infection. Findings that are not shared do not help the client.", "CNO ({y:documentation})"),
 ]) + '''
 {{fig:stethoscope}}
+{{fig:percussion}}
 ''' + table("Table 6.5 Percussion sounds", ["Sound", "What it is like", "Where it is expected"], [
  ["Resonance", "Low and hollow", "Normal lungs"],
  ["Hyperresonance", "Louder and booming", "Lungs holding too much air. It can be normal in small children."],

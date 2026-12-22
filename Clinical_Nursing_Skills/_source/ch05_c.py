@@ -80,6 +80,7 @@ AUTO = skill_open(
 <p>The nurse who uses the device is responsible for checking that the result makes sense.</p>''',
  ["Validated automated BP device, with a current maintenance sticker", "Cuffs made for that device, in several sizes", "Chair with a back, and a support for the arm", "Aneroid device and stethoscope, for a manual check", "Disinfectant wipes"]) + '''
 {{fig:bp_auto}}
+{{fig:bp_auto_seated}}
 <h2 id="{ID}-steps">Steps</h2>
 ''' + steps("Table 5.17 Measuring blood pressure with an automated device (★ critical step)", [
  (True, START + ". Choose the arm: never an arm with a fistula or graft (Table 5.13).", "The cuff can clot the access.", "London Health Sciences Centre (n.d.); Kidney Foundation of Canada (2020)"),

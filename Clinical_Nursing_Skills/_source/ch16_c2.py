@@ -13,6 +13,7 @@ TRACHCARE = skill_open('''<p>A <strong>tracheostomy</strong> is an opening in th
 {{fig:trach_in}}
 {{fig:trachparts}}
 {{fig:trachcuff}}
+{{fig:trach_kit}}
 <h2 id="{ID}-steps">Steps</h2>
 ''' + steps("Table 16.12 Tracheostomy care with an inner cannula (★ critical step)", [
  (True, "At the start of every shift, check the bedside equipment, piece by piece, and test the suction. The same bag goes with the client when they leave the unit.", "If the tube blocks or falls out, you have minutes.", "FICM &amp; Intensive Care Society (2020); National Tracheostomy Safety Project [NTSP] (2013); Doyle &amp; McCutcheon (2015)"),
@@ -30,6 +31,7 @@ TRACHCARE = skill_open('''<p>A <strong>tracheostomy</strong> is an opening in th
  (False, "Reconnect the humidity and oxygen. Check breathing and SpO₂. Do the after-care routine, with the call system in the client's hand. Document.", "Dry air makes plugs. The nose no longer warms and wets the air.", "FICM &amp; Intensive Care Society (2020)"),
 ]) + '''
 <p class="small">Source note: For step 12, we found no Ontario or Canadian source for the cuff pressure in December 2026. The numbers come from a British guideline and a primary study.</p>
+{{fig:trach_care}}
 {{fig:ties}}
 {{fig:trachworn}}
 <h3>How often?</h3>
@@ -105,6 +107,7 @@ TRACHSUCTION = skill_open('''<p>A client with a tracheostomy cannot close the vo
 <li><strong>Sterile or clean:</strong> no study has compared the two for client outcomes. The guideline still chooses sterile for open suction (Blakeman et al., 2022). At home, people use clean technique (Nova Scotia Health, 2026).</li>
 <li><strong>Saline:</strong> a review of 16 studies of clients on ventilators found more harm than benefit. Saline brought up more mucus, but in several studies the oxygen level fell and took longer to recover (Chang et al., 2023). Do not use it as a routine. Thick mucus needs <strong>humidity</strong>, and fluids if they are allowed.</li>
 </ul>
+{{fig:suction_port}}
 {{fig:closedsuct}}
 <p><strong>Closed suction</strong> is used mostly with a ventilator. The same rules apply: need, size, depth, time and oxygen. Pull the catheter all the way back into its sleeve when you finish. A catheter left in the tube blocks the air.</p>
 ''' + box("life", "tracheostomy suction at every age", '''<ul>

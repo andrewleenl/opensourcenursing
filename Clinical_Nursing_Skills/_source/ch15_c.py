@@ -34,6 +34,7 @@ DRY = skill_open('''<p>A simple dry dressing protects a closed wound, or a shall
   ("10 and later", "Closed, flat and less tender. The colour slowly fades", "Any opening, or any drainage at all"),
  ], "Source: Tecson et al. (2025). An incision most often opens 5 to 8 days after surgery. On dark skin, the line may look purple or darker than the skin, and not pink.") + '''
 {{fig:incision}}
+{{fig:old_dressing}}
 <h2 id="{ID}-steps">Steps</h2>
 ''' + steps("Table 15.12 Changing a simple dry dressing (★ critical step)", [
   (False, "Check the order: which dressing, how often, and <strong>whether you may remove the first one</strong>. Look up the operation date, any drain, and allergies to tape or latex.", "Some surgeons need to see the wound first.", "Agency policy; " + WC9),
@@ -54,6 +55,7 @@ DRY = skill_open('''<p>A simple dry dressing protects a closed wound, or a shall
 <li><strong>Children:</strong> let the child help to peel the edge, or cover a doll first.</li>
 <li><strong>Older adults:</strong> use silicone tape or a soft wrap, and not strong adhesive. A skin tear from tape is a new wound, caused by care.</li>
 <li><strong>Under a fold:</strong> an incision below the abdomen or a breast stays damp. Keep it dry, and look every day.</li></ul>''') + '''
+{{fig:new_dressing}}
 <h2 id="{ID}-report">What to report</h2>
 <ul><li><strong>Right away:</strong> an incision that has opened, bleeding that does not stop with pressure, or signs of spreading infection.</li>
 <li><strong>The same shift:</strong> new drainage after it had stopped, local signs of infection, a missing staple or suture with a gap, or blisters under the tape.</li>
@@ -86,6 +88,7 @@ IRRIG = skill_open('''<p><strong>Irrigation</strong> washes a wound with a gentl
 <li><strong>A sutured or stapled incision has a small opening.</strong> Call the surgeon first. Irrigating can push germs into deeper layers (Tecson et al., 2025).</li>
 <li><strong>The wound is covered by dry, stable eschar.</strong> Leave it dry (BCPNSWC, 2015).</li>
 <li><strong>The wound is bleeding actively.</strong> Press, and call.</li></ul>''') + '''
+{{fig:pack_change}}
 {{fig:packing_photo}}
 <h2 id="{ID}-steps">Steps</h2>
 ''' + steps("Table 15.15 Irrigating and packing a wound (★ critical step)", [

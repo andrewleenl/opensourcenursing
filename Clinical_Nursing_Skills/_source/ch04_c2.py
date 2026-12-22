@@ -151,6 +151,9 @@ SKIN = skill_open(
  (False, "Ask for a dietitian, physiotherapist, occupational therapist or wound care nurse as the risks suggest. Complete the after-care routine (Section 1.1).", "Nutrition, seating and surfaces need a team.", WC),
 ]) + '''
 {{fig:float_heels}}
+{{fig:air_mattress}}
+{{fig:chair_cushion}}
+{{fig:shear}}
 <h2 id="{ID}-schedule">A sample turning schedule</h2>
 ''' + table("Table 4.23 Sample plan for a client who cannot turn alone, in hospital, on a pressure-redistribution mattress, with a 3-hourly plan", ["Time", "Position", "Check and do"], [
  ["0600", "Left side, 30° tilt", "Look at the right hip, sacrum and heels"],

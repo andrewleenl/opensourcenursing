@@ -441,5 +441,65 @@
    "licence_url": "https://creativecommons.org/licenses/by/4.0/"
   },
   "change": "Split, enlarged and numbered."
+ },
+ {
+  "slug": "wash_basin",
+  "commons_title": null,
+  "file": "cns04_wash_basin_photo.jpg",
+  "width": 1600,
+  "height": 1122,
+  "licence": "CC BY 4.0",
+  "author": "Landon Cerny",
+  "source": {
+   "kind": "Photo",
+   "title": "Wash Basin",
+   "author": "Landon Cerny",
+   "place": "Nursing Assistant (Open RN)",
+   "url": "https://wtcs.pressbooks.pub/nurseassist/chapter/5-9-checklist-partial-bath/",
+   "licence": "CC BY 4.0",
+   "licence_url": "https://creativecommons.org/licenses/by/4.0/"
+  }
+ },
+ {
+  "slug": "air_mattress",
+  "commons_title": "Betabed Alternating Pressure Pad System.JPG",
+  "file": "cns04_air_mattress.jpg",
+  "width": 1600,
+  "height": 1200,
+  "licence": "CC BY-SA 3.0",
+  "licence_url": "https://creativecommons.org/licenses/by-sa/3.0",
+  "author": "BrokenSphere",
+  "alt": "Photograph of a bed in a care home with a green air mattress on top. Two hoses run from the mattress to a white pump that hangs on the footboard. A pillow lies at the head, and one side rail is down.",
+  "caption": "A powered air mattress, one kind of pressure-redistribution surface, with its pump on the footboard. A client on a surface like this still needs a turning plan."
+ },
+ {
+  "slug": "chair_cushion",
+  "commons_title": "Antidekubituskissen2.jpg",
+  "file": "cns04_chair_cushion.jpg",
+  "width": 1580,
+  "height": 1293,
+  "licence": "Public domain",
+  "licence_url": null,
+  "author": "Xocolatl",
+  "alt": "Photograph of a square black chair cushion with its fabric cover unzipped and folded back. Under the cover are rows of soft, air-filled rubber cells. A small valve with a yellow cord is at one corner.",
+  "caption": "A pressure-redistribution cushion for a chair, with the cover folded back to show its air cells. In a chair, support the feet, use a cushion, and help the client to shift their weight every 15 minutes."
+ },
+ {
+  "slug": "shear",
+  "commons_title": null,
+  "file": "cns04_shear_photo.jpg",
+  "width": 2048,
+  "height": 789,
+  "licence": "CC BY 4.0",
+  "author": "Meredith Pomietlo at Chippewa Valley Technical College",
+  "source": {
+   "kind": "Illustrations",
+   "title": "Shear Force and Shear Force Closeup",
+   "author": "Meredith Pomietlo at Chippewa Valley Technical College",
+   "place": "Nursing Assistant (Open RN)",
+   "url": "https://wtcs.pressbooks.pub/nurseassist/chapter/8-2-moving-and-positioning-clients/",
+   "licence": "CC BY 4.0",
+   "licence_url": "https://creativecommons.org/licenses/by/4.0/"
+  }
  }
 ]

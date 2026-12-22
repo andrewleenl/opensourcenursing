@@ -35,6 +35,7 @@ ENEMA = skill_open('''<p>An enema puts fluid into the rectum and lower colon. It
 <li>Do not use it in <strong>children under 2 years</strong>.</li>
 <li>If <strong>no fluid has come out after 30 minutes, call</strong> the prescriber promptly.</li></ul>
 <p>Canadian advice for older adults is also to avoid it when there is dehydration, kidney or heart disease, or an electrolyte problem (Schuster et al., 2015). A client over 55, or one who takes a diuretic, a nonsteroidal anti-inflammatory drug (NSAID), or an angiotensin-converting enzyme (ACE) inhibitor or similar blood pressure drug, may also be at higher risk (U.S. Food and Drug Administration, 2018). Ask for another product.</p>''') + '''
+{{fig:phosphate_label}}
 {{tab:lax_caution}}
 <h2 id="{ID}-steps">Steps</h2>
 ''' + steps("Table 10.12 Giving an enema (★ critical step)", [
@@ -54,6 +55,7 @@ ENEMA = skill_open('''<p>An enema puts fluid into the rectum and lower colon. It
   (False, "Complete your after-care routine (Section 1.1). Chart the product, amount, amount returned, stool, and how the client felt.", "The time of the enema protects the client from a second dose.", "CNO ({y:documentation})"),
  ]) + '''<p class="small">Source note: No Ontario or Canadian source was found in December 2026 for calling when a phosphate enema has not worked within 30 minutes (step 13). The U.S. label rule is cited instead. Health Canada's labelling standard for laxatives does not give a time.</p>
 <p class="small">About these numbers: the 10 cm limit and the temperature are from Alberta Health Services (2023). The 7.5 cm and the bag heights come only from a teaching text (Martelli, n.d.). We found no guideline that sets them and no trial that tested them, so know your agency's numbers.</p>
+{{fig:hemorrhoids}}
 ''' + box("judge", "\"Enemas until clear\"", '''<p>You may meet an old order like this one before a test or surgery. Ask for a limit in the order: which product, how much, and how many at most. Repeated tap water enemas can upset fluid and electrolytes (Alberta Health Services, 2022), and repeated phosphate enemas are never acceptable. If the fluid still is not clear, call the prescriber.</p>''') + box("life", "enemas at every age", '''<ul>
 <li><strong>Infants and children:</strong> only with an order for this child. No phosphate under 2 years, and no tap water without expert advice, because a small body is quickly overloaded. The tip goes in less far than in an adult. Follow the product label and your pediatric policy for the depth and the amount.</li>
 <li><strong>Pregnancy:</strong> check with the prescriber before any enema.</li>
@@ -76,6 +78,7 @@ IMPACT = skill_open('''<p>A fecal impaction is a large mass of hard stool that t
 <p>Employers often add limits: which nurses may do this, whether an order is needed every time, and what training you must have. Students do it only with their instructor or preceptor beside them. If you are not competent, the client still needs the care. Find a nurse who is (Royal College of Nursing, 2026).</p>''',
  ["Gloves, nitrile if possible (you may double-glove the hand you use), and a gown", "Plenty of water-based lubricant, or lidocaine 2% gel if ordered", "Waterproof pad, drape, tissues, cleanser", "Bedpan or lined container", "Pulse oximeter or watch, and a blood pressure cuff", "Call bell, and a second staff member"]) + '''
 {{fig:impaction}}
+{{fig:anal_canal}}
 <h2 id="{ID}-steps">Steps</h2>
 ''' + steps("Table 10.13 Checking for and relieving an impaction (★ critical step)", [
   (False, "Complete your before-care routine (Section 1.1). Check the order and policy. Review the stool record. Offer a chaperone and agree on a stop signal.", "Days without formed stool, followed by leaking liquid, suggest impaction.", RCN),

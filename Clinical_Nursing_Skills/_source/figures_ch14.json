@@ -364,5 +364,148 @@
   "author": "Master Sgt. Tracy DeMarco",
   "alt": "Photograph of a hanging bag of red blood cells. A blood set with a large, filtered drip chamber leads down from the bag.",
   "caption": "A blood set has a wide drip chamber with a filter. The filter catches clots."
+ },
+ {
+  "slug": "veni_draw",
+  "commons_title": "Blood Draw 130504-A-PF724-001.jpg",
+  "file": "cns14_veni_draw.jpg",
+  "width": 1422,
+  "height": 1600,
+  "licence": "Public domain",
+  "licence_url": null,
+  "author": "Sgt. Christopher Bigelow",
+  "change": "Cropped.",
+  "crop": [
+   0,
+   0.25,
+   1,
+   1
+  ],
+  "alt": "Photograph of a laboratory technician in a white coat and blue gloves bending over a seated man's outstretched arm. A blue tourniquet is tied around his upper arm, and she holds a winged needle at the bend of his elbow. A gauze square lies ready on the armrest, and blood tubes stand in a rack in the corner.",
+  "caption": "Taking blood at the bend of the elbow. The client is seated with the arm supported, the gloves are on, the tourniquet is a hand's width above the site, and gauze and tubes are within reach. Release the tourniquet as soon as blood flows into the first tube."
+ },
+ {
+  "slug": "pump_channels",
+  "commons_title": null,
+  "file": "cns14_pump_channels_photo.jpg",
+  "width": 1220,
+  "height": 1400,
+  "licence": "CC BY 4.0",
+  "author": "Glynda Rees Doyle and Jodie Anita McCutcheon",
+  "source": {
+   "kind": "Photo",
+   "title": "Electronic infusion device (EID) (Figure 8.5)",
+   "url": "https://opentextbc.ca/clinicalskills/chapter/8-2-types-of-iv-therapy/",
+   "author": "Glynda Rees Doyle and Jodie Anita McCutcheon",
+   "place": "Clinical Procedures for Safer Patient Care",
+   "licence": "CC BY 4.0",
+   "licence_url": "https://creativecommons.org/licenses/by/4.0/"
+  },
+  "change": "Cropped."
+ },
+ {
+  "slug": "tubing_label",
+  "commons_title": null,
+  "file": "cns14_tubing_label_photo.jpg",
+  "width": 722,
+  "height": 1400,
+  "licence": "CC BY 4.0",
+  "author": "Glynda Rees Doyle and Jodie Anita McCutcheon",
+  "source": {
+   "kind": "Photo",
+   "title": "Label IV tubing",
+   "url": "https://opentextbc.ca/clinicalskills/chapter/6-11-administering-intravenous-medications-by-piggyback-mini-bags-intermittent-infusion-sets-and-mini-infusion-pumps/",
+   "author": "Glynda Rees Doyle and Jodie Anita McCutcheon",
+   "place": "Clinical Procedures for Safer Patient Care",
+   "licence": "CC BY 4.0",
+   "licence_url": "https://creativecommons.org/licenses/by/4.0/"
+  },
+  "change": "Cropped."
+ },
+ {
+  "slug": "flush_steps",
+  "commons_title": null,
+  "file": "cns14_flush_steps_photo.jpg",
+  "width": 2132,
+  "height": 700,
+  "licence": "CC BY 4.0",
+  "author": "Glynda Rees Doyle and Jodie Anita McCutcheon",
+  "source": {
+   "kind": "Photos",
+   "title": "Prepare prefilled normal saline syringe; Clean positive pressure cap with alcohol swab; Flush the saline lock",
+   "url": "https://opentextbc.ca/clinicalskills/chapter/3-3-care-of-iv-tubing-administration-sets/",
+   "author": "Glynda Rees Doyle and Jodie Anita McCutcheon",
+   "place": "Clinical Procedures for Safer Patient Care",
+   "licence": "CC BY 4.0",
+   "licence_url": "https://creativecommons.org/licenses/by/4.0/"
+  },
+  "change": "Cropped, numbered and placed side by side."
+ },
+ {
+  "slug": "iv_push",
+  "commons_title": null,
+  "file": "cns14_iv_push_photo.jpg",
+  "width": 1600,
+  "height": 1060,
+  "licence": "CC BY 4.0",
+  "author": "Glynda Rees Doyle and Jodie Anita McCutcheon",
+  "source": {
+   "kind": "Photo",
+   "title": "Flush extension tubing with NS at the same rate as medication delivery",
+   "url": "https://opentextbc.ca/clinicalskills/chapter/6-9-iv-main-and-mini-bag-medications/",
+   "author": "Glynda Rees Doyle and Jodie Anita McCutcheon",
+   "place": "Clinical Procedures for Safer Patient Care",
+   "licence": "CC BY 4.0",
+   "licence_url": "https://creativecommons.org/licenses/by/4.0/"
+  }
+ },
+ {
+  "slug": "removal",
+  "commons_title": null,
+  "file": "cns14_removal_photo.jpg",
+  "width": 2408,
+  "height": 594,
+  "licence": "CC BY 4.0",
+  "author": "Glynda Rees Doyle and Jodie Anita McCutcheon",
+  "source": {
+   "kind": "Photos",
+   "title": "Completely remove dressing from IV site; Gauze over cannula; Apply sterile gauze over IV insertion site",
+   "url": "https://opentextbc.ca/clinicalskills/chapter/8-6-iv-complications/",
+   "author": "Glynda Rees Doyle and Jodie Anita McCutcheon",
+   "place": "Clinical Procedures for Safer Patient Care",
+   "licence": "CC BY 4.0",
+   "licence_url": "https://creativecommons.org/licenses/by/4.0/"
+  },
+  "change": "Cropped, numbered and placed side by side."
+ },
+ {
+  "slug": "blood_check",
+  "commons_title": null,
+  "file": "cns14_blood_check_photo.jpg",
+  "width": 974,
+  "height": 674,
+  "licence": "CC BY 4.0",
+  "author": "Glynda Rees Doyle and Jodie Anita McCutcheon",
+  "source": {
+   "kind": "Photo",
+   "title": "Identify patient",
+   "url": "https://opentextbc.ca/clinicalskills/chapter/blood-and-blood-product-administration/",
+   "author": "Glynda Rees Doyle and Jodie Anita McCutcheon",
+   "place": "Clinical Procedures for Safer Patient Care",
+   "licence": "CC BY 4.0",
+   "licence_url": "https://creativecommons.org/licenses/by/4.0/"
+  }
+ },
+ {
+  "slug": "blood_pole",
+  "commons_title": "Blood transfusion at RVS - 54961470088.jpg",
+  "file": "cns14_blood_pole.jpg",
+  "width": 1137,
+  "height": 1600,
+  "licence": "CC0",
+  "licence_url": "http://creativecommons.org/publicdomain/zero/1.0/deed.en",
+  "author": "antefixus21",
+  "alt": "Photograph of an IV pole. Two bags of 0.9% sodium chloride hang beside a unit of dark red blood with labels and a tag. Blood tubing runs from the unit down through an infusion pump. The pump screen reads pumping, with a rate of 50 mL per hour.",
+  "caption": "A unit of red blood cells running through a pump at 50 mL/h, the rate for the first 15 minutes. Saline hangs on the same pole, ready for the flush at the end. The label stays on the bag until the transfusion is over."
  }
 ]

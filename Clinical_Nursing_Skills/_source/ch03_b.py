@@ -32,6 +32,7 @@ MECH = skill_open(
  (False, "Report pain, numbness or any near miss to your supervisor the same day.", "Early reporting leads to early treatment and to fixing the hazard.", "<em>Occupational Health and Safety Act</em>, s. 28; agency policy"),
 ]).replace('\"', '"') + '''
 <p class="small">Source note: No Ontario or Canadian source was found in December 2026 for the 16 kg (35 lb) limit in step 2. It comes from a U.S. occupational health researcher (Waters, 2007).</p>
+{{fig:shift}}
 {{fig:pushpull}}
 {{fig:corridor}}
 ''' + box("safety", "Holds and lifts that are no longer used", '''<p>You may still see clients lifted under the arms, held in a "bear hug", or carried by two people who link arms under the thighs. Do not join in. A Manitoba manual calls the underarm drag and the cradle lift "out of practice" and hazardous. It says the same of holding up a client who is falling, and of lifting from the floor with a transfer belt or a blanket (Provincial Workplace Safety and Health Working Group [PWSHWG], 2016). NHS Fife (n.d.), in Scotland, bans the underarm lift, the shoulder lift, the cradle lift, and any hold in which the client's arms are around your neck. Its reason is the high risk of injury to both staff and clients. Back belts for workers do not prevent injury either (Waters, 2007).</p>
@@ -119,6 +120,7 @@ SLIDER = skill_open(
  (False, "Check that the hips are at the bend of the bed. Raise the knees a little, and then the head.", "The client is less likely to slide down again.", "Health PEI (2026a)"),
  (False, "Complete the after-care routine (Section 1.1).", "Leaves the client safe.", "Standard nursing practice"),
 ]) + '''
+{{fig:chin_tuck}}
 {{fig:moveup}}
 ''' + box("safety", "A soaker pad is not a slider sheet", '''<p>In many units, staff still pull clients up with a soaker pad or a cotton drawsheet. These are made to absorb fluid and to protect the bed. They grip the mattress instead of sliding over it, and they can tear. They are not intended for repositioning (Health PEI, 2026a). If there are no slider sheets on your unit, say so: missing equipment is a hazard to report.</p>''') + box("teach", "What to tell the client", '''<p>"We are going to slide you up the bed. Cross your arms and tuck in your chin when I say three. We will do the work with the sheet. Please don't grab the rails or us." Tell the client that the sheet is slippery and that they should not sit up until it is out.</p>''') + box("life", "Adapting to the client", '''<ul>
 <li><strong>Children:</strong> a small child can often wriggle up in a game. Use the same sheets for a child who cannot help.</li>
@@ -136,6 +138,7 @@ LOGROLL = skill_open(
  "Who does this", '<p>Logrolling is not a controlled act, but the precautions come from an order. Check which part of the spine is protected, whether a collar must be worn, and whether turning is allowed at all. Very unstable fractures may need a different method, and the team should discuss the risk first (Royal Children\'s Hospital Melbourne, 2024). An experienced nurse or other trained clinician leads from the head. Students take the other positions until they are trained to lead.</p>',
  ["At least three trained people. Add more for a larger client, a leg cast, drains, a central line or a client who cannot stay still", "Collar or brace, if ordered", "Pillow or rolled towel to go between the legs", "Clean linen, a sling or a spine board, ready to use", "Gloves, if you may touch body fluids (Chapter 2)"]) + '''
 {{fig:logroll}}
+{{fig:collar}}
 <h2 id="{ID}-steps">Steps</h2>
 ''' + steps("Table 3.9 Logrolling with spinal precautions (★ critical step)", [
  (True, "Complete the before-care routine (Section 1.1). Read the order for spinal precautions, and check that the collar or brace is on and fits.", "The order tells you what may move and what may not.", "KITE Research Institute (2021); Royal Children's Hospital Melbourne (2024)"),

@@ -51,6 +51,7 @@ REMOVE = skill_open('''<p>Looking at an IV site takes 20 seconds. It finds probl
  (False, "Complete your after-care routine (Section 1.1). Ask the client to report pain, redness or swelling. Check the site for 2 days.", "Phlebitis can show up after the catheter is out.", HSE + "; CNO ({y:documentation})"),
 ]) + '''
 <p class="small">Source note: For steps 4 and 8, no Ontario or Canadian guideline, standard or policy was found in December 2026. The Irish health service, a medical manual and a Canadian open textbook are cited instead. LHSC presses for at least 5 minutes, but that is after a central line.</p>
+{{fig:removal}}
 {{fig:infiltrated}}
 ''' + box("safety", "Extravasation: first steps", '''<p>Extravasation is a leak of a drug that can kill tissue, such as norepinephrine, concentrated potassium or calcium, strong glucose, or some chemotherapy.</p>
 <ol><li><strong>Stop the infusion.</strong></li>
@@ -164,6 +165,8 @@ BLOOD = skill_open('''<p>A transfusion can save a life. The blood supply in Cana
  (False, "Flush the line with saline. Take the last vital signs. Keep watching for at least 30 minutes.", "Reactions can start up to 4 hours later, and breathing trouble up to 24 hours later.", BEBA + "; ORBCoN (2026)"),
  (False, "Complete your after-care routine (Section 1.1). Chart the unit number, start and end times, volume, vital signs, and how the client felt. Put the chart label in the record. Give written advice to those who go home.", "Every unit must be traceable from donor to client.", BEBA),
 ]) + '''
+{{fig:blood_check}}
+{{fig:blood_pole}}
 <h2 id="{ID}-reaction">If you suspect a reaction</h2>
 <p>A fever is a temperature of 38 °C or more <strong>and</strong> at least 1 °C above the baseline (Berta, 2020). Take any new sign seriously. Stop first, and think after.</p>
 {{tab:reaction}}

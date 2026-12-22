@@ -121,6 +121,18 @@
   "caption": "Subdural bleeding after an injury (arrow). The blood presses on the brain and pushes it across. In an older client, or one who takes a blood thinner, this can build up over hours or days."
  },
  {
+  "slug": "lowbed",
+  "commons_title": "Krankenhausbett Puro.jpg",
+  "file": "cns18_lowbed.jpg",
+  "width": 1600,
+  "height": 1303,
+  "licence": "CC BY-SA 4.0",
+  "licence_url": "https://creativecommons.org/licenses/by-sa/4.0",
+  "author": "Social.media stiegelmeyer",
+  "alt": "A hospital bed in a bright, empty room. The mattress platform is lowered close to the floor, and the side rails are folded down below the level of the mattress. A man walks past the foot of the bed.",
+  "caption": "A bed at its lowest height, with the side rails down. A low bed is one measure for a client who may roll out, and with the rails down there is nothing to climb over. Choose it only if it fits the reason for the behaviour."
+ },
+ {
   "slug": "rails",
   "commons_title": "Hospital Bed 2011.JPG",
   "file": "cns18_rails.jpg",
@@ -216,5 +228,17 @@
   "author": "James Heilman, MD",
   "alt": "Close view of a tongue held out between the lips. Near the front edge, there are two pale, healing sores with red skin around them.",
   "caption": "A tongue bite that is healing after a seizure. Look at the whole tongue, the sides too, once the client is awake. Most small bites heal without treatment. Putting a spoon between the teeth does not prevent them, and can break the teeth."
+ },
+ {
+  "slug": "alarm",
+  "commons_title": "Personal alarm.jpg",
+  "file": "cns18_alarm.jpg",
+  "width": 1600,
+  "height": 1128,
+  "licence": "CC BY-SA 3.0",
+  "licence_url": "https://creativecommons.org/licenses/by-sa/3.0",
+  "author": "tyuta0055",
+  "alt": "A small yellow, egg-shaped personal alarm. It has a blue button marked alarm, a pink button marked light, a round green speaker, and a black cord that ends in a metal clip.",
+  "caption": "One kind of personal alarm, with a clip. Test yours at the start of the shift. If there is a threat, a weapon, or a feeling that you are not safe, leave, use the alarm and call for help."
  }
 ]

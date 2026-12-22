@@ -67,6 +67,7 @@ CHOKE = skill_open('''<p><strong>Choking</strong> is a foreign body, most often 
 ["Your hands", "Phone or code button", "Gloves", "At the bedside of a client at risk: suction with a Yankauer tip, and oxygen", "Bag-valve-mask and automated external defibrillator (AED), if the person goes limp"]) + '''
 <h2 id="{ID}-steps">Steps</h2>
 {{tab:choke}}
+{{fig:chokesign}}
 ''' + steps("Table 19.15 Choking in an adult, awake and then unresponsive (★ critical step)", [
  (False, "Ask: \"Are you choking? Can you speak?\" Listen. A <strong>strong cough or speech</strong>: tell them to keep coughing, stay close, and keep watching. Do nothing else: no back blows, and no water.", "A strong cough works better than anything you can do.", "Heart and Stroke Foundation of Canada [HSFC] (2025a)"),
  (False, "<strong>Weak or silent cough, no speech, a high-pitched noise or none, hands at the throat, blue or grey lips, or confusion:</strong> the blockage is severe. Call for help now, or send someone: the code line, or 911.", "It can turn into cardiac arrest very fast.", "HSFC (2025a, 2025d)"),

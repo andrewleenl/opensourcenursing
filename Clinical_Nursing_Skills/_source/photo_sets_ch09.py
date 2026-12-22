@@ -7,6 +7,7 @@ The credit for each photo is in figures_ch09.py, under source=. After a change, 
 """
 import os, sys
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+from PIL import Image
 from photo_figures import photo, sheet, save, HERE
 
 FIGS = dict(
@@ -18,6 +19,11 @@ FIGS = dict(
     # Open RN Nursing Assistant, Landon Cerny: catheter strapped to the thigh, tubing to a bag on the bed frame.
     closed_system=lambda: save("cns09/cns09_closed_system_photo.jpg", photo("ch09_closed_system", 1300, 1382)),
     # BCcampus DSC_1773: syringe on the balloon port, water coming back into it.
+    # Commons, 26RIJNA2020 (CC0): drainage bag with blood in the urine. The photo was taken sideways: turned upright.
+    blood_bag=lambda: save("cns09/cns09_blood_bag_photo.jpg", photo("ch09_blood_bag", 1600, 1200).transpose(Image.ROTATE_90)),
+    # BCcampus DSC_1770 and DSC_1774: 1, undoing the securement device; 2, drawing the catheter out.
+    remove_steps=lambda: sheet("cns09/cns09_remove_steps_photo.jpg", [
+        photo("ch09_remove_secure", 792, 594), photo("ch09_remove_pull", 792, 594)], 2),
     deflate=lambda: save("cns09/cns09_deflate_photo.jpg", photo("ch09_deflate", 1600, 1000, (.0, .05, 1, 1), mid=(.6, .5))),
 )
 

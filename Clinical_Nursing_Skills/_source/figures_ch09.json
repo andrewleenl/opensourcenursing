@@ -361,5 +361,115 @@
   "author": "BruceBlaus",
   "alt": "Drawing of an external sheath catheter connected by tubing to a leg bag that is strapped to the thigh.",
   "caption": "The sheath drains to a leg bag by day, or to a larger bag at night."
+ },
+ {
+  "slug": "urinals_real",
+  "commons_title": "Kaczka męska i damska, 1.jpg",
+  "file": "cns09_urinals_real.jpg",
+  "width": 1600,
+  "height": 1200,
+  "licence": "CC0",
+  "licence_url": "http://creativecommons.org/publicdomain/zero/1.0/deed.en",
+  "author": "Cybularny",
+  "alt": "Photograph of two white plastic urinals lying on a red cloth. The one on the left has a narrow round neck and a lid. The one on the right has a wide, slanted, cupped opening. Both have a handle and volume marks on the side.",
+  "caption": "Two urinals. The narrow neck (left) is made for a penis, and the wide cupped opening (right) for a vulva. The marks on the side let you measure the urine."
+ },
+ {
+  "slug": "raised_seat",
+  "commons_title": "Age-friendly tools 3.jpg",
+  "file": "cns09_raised_seat.jpg",
+  "width": 1200,
+  "height": 1600,
+  "licence": "CC BY-SA 3.0",
+  "licence_url": "https://creativecommons.org/licenses/by-sa/3.0",
+  "author": "Ashashyou",
+  "alt": "Photograph of a toilet with a thick white raised seat fixed on top of the bowl. The raised seat has a padded grey armrest on each side.",
+  "caption": "A raised toilet seat with armrests. The client does not have to bend as far to sit, and has something firm to hold while sitting down and standing up."
+ },
+ {
+  "slug": "pelvic_floor",
+  "commons_title": "Pelvic Muscles (Female Inferior).png",
+  "file": "cns09_pelvic_floor.png",
+  "width": 1500,
+  "height": 1500,
+  "licence": "CC BY-SA 4.0",
+  "licence_url": "https://creativecommons.org/licenses/by-sa/4.0",
+  "author": "BruceBlaus",
+  "alt": "Labelled drawing of the female pelvis seen from below. Layers of red muscle fill the space between the pelvic bones like a sling, around the urethra and two other openings. Labels read: urethra, pubococcygeus muscle, puborectalis muscle and iliococcygeus muscle.",
+  "caption": "The pelvic floor seen from below. The muscles form a sling around the urethra, vagina and anus. These are the muscles that the client squeezes and lifts in pelvic floor muscle exercises."
+ },
+ {
+  "slug": "bph",
+  "commons_title": "Benign Prostatic Hyperplasia (BPH).png",
+  "file": "cns09_bph.png",
+  "width": 1200,
+  "height": 1200,
+  "licence": "CC BY-SA 4.0",
+  "licence_url": "https://creativecommons.org/licenses/by-sa/4.0",
+  "author": "BruceBlaus",
+  "alt": "Labelled drawing in two parts. Above, a normal prostate below the bladder, with the urethra running through its middle. Below, an enlarged prostate that squeezes the urethra, labelled narrowed urethra.",
+  "caption": "An enlarged prostate narrows the urethra where it passes through. This is why a catheter may pause or meet resistance at this point, and why you never force it."
+ },
+ {
+  "slug": "blood_bag",
+  "commons_title": null,
+  "file": "cns09_blood_bag_photo.jpg",
+  "width": 1200,
+  "height": 1600,
+  "licence": "CC0",
+  "author": "26RIJNA2020",
+  "source": {
+   "kind": "Photo",
+   "title": "The presence of blood in urine bag",
+   "author": "26RIJNA2020",
+   "prep": "via",
+   "place": "Wikimedia Commons",
+   "url": "https://commons.wikimedia.org/wiki/File:The_presence_of_blood_in_urine_bag.jpg",
+   "licence": "CC0",
+   "licence_url": "https://creativecommons.org/publicdomain/zero/1.0/"
+  },
+  "change": "Turned upright and resized."
+ },
+ {
+  "slug": "remove_steps",
+  "commons_title": null,
+  "file": "cns09_remove_steps_photo.jpg",
+  "width": 1600,
+  "height": 594,
+  "licence": "CC BY 4.0; CC BY 4.0",
+  "author": "British Columbia Institute of Technology (BCIT); British Columbia Institute of Technology (BCIT)",
+  "source": [
+   {
+    "kind": "Photos",
+    "title": "Remove catheter securement device",
+    "author": "British Columbia Institute of Technology (BCIT)",
+    "place": "Clinical Procedures for Safer Patient Care",
+    "url": "https://opentextbc.ca/clinicalskills/chapter/10-3-urinary-catheters/",
+    "licence": "CC BY 4.0",
+    "licence_url": "https://creativecommons.org/licenses/by/4.0/"
+   },
+   {
+    "kind": "Photos",
+    "title": "Pull catheter out slowly and smoothly",
+    "author": "British Columbia Institute of Technology (BCIT)",
+    "place": "Clinical Procedures for Safer Patient Care",
+    "url": "https://opentextbc.ca/clinicalskills/chapter/10-3-urinary-catheters/",
+    "licence": "CC BY 4.0",
+    "licence_url": "https://creativecommons.org/licenses/by/4.0/"
+   }
+  ],
+  "change": "Cropped, numbered and placed side by side."
+ },
+ {
+  "slug": "sheath_real",
+  "commons_title": "Kondomurinal-1.jpg",
+  "file": "cns09_sheath_real.jpg",
+  "width": 950,
+  "height": 747,
+  "licence": "CC BY-SA 3.0",
+  "licence_url": "http://creativecommons.org/licenses/by-sa/3.0/",
+  "author": "SVI-Helmut",
+  "alt": "Photograph of two sheath catheters lying on a white surface, each still partly rolled. One is cream with a yellow drainage tip. The other is clear. Each is a soft sleeve with a rolled rim that narrows to a tube.",
+  "caption": "Two sheath catheters, still rolled. The rolled rim goes at the tip of the penis and is unrolled to the base. Sheaths come in several sizes and materials, so measure, and check for latex allergy first."
  }
 ]

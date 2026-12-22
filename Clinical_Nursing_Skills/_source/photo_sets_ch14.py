@@ -28,7 +28,35 @@ def site_problems():
     """1, infiltration; 2, extravasation: two OpenStax drawings at the same height."""
     sheet("cns14/cns14_site_problems_photo.jpg", [photo("ch14_infiltration_drawing", 1200, 603), photo("ch14_extravasation_drawing", 1200, 603, mid=(.5, .5))], 1)
 
-FIGS = dict(set_parts=set_parts, piggyback=piggyback, site_problems=site_problems)
+def plain(name, out, crop=None, longest=1600):
+    """One open photo, whole or cropped (left, top, right, bottom, from 0 to 1), no larger than the book needs."""
+    im = Image.open(os.path.join(P, name)).convert("RGB")
+    if crop: im = im.crop(tuple(round(c * s) for c, s in zip(crop, im.size * 2)))
+    im.thumbnail((longest, longest), Image.LANCZOS); save(out, im)
+
+def flush_steps():
+    """1, air out of the prefilled syringe; 2, scrub the cap; 3, flush."""
+    sheet("cns14/cns14_flush_steps_photo.jpg", [photo("ch14_flush_syringe", 700, 700, mid=(.5, .2)), photo("ch14_flush_scrub", 700, 700, mid=(.45, .4)),
+                                                photo("ch14_flush_push", 700, 700, mid=(.3, .6))], 3)
+
+def iv_push():
+    plain("ch14_iv_push.jpg", "cns14/cns14_iv_push_photo.jpg")
+
+def removal():
+    """1, the dressing comes off; 2, gauze over the site as the catheter slides out; 3, pressure."""
+    sheet("cns14/cns14_removal_photo.jpg", [photo("ch14_remove_dressing", 792, 594), photo("ch14_remove_catheter", 792, 594), photo("ch14_remove_press", 792, 594)], 3)
+
+def blood_check():
+    plain("ch14_blood_check.jpg", "cns14/cns14_blood_check_photo.jpg")
+
+def pump_channels():
+    plain("ch14_pump_channels.jpg", "cns14/cns14_pump_channels_photo.jpg", (0, .04, 1, .80), 1400)
+
+def tubing_label():
+    plain("ch14_tubing_label.jpg", "cns14/cns14_tubing_label_photo.jpg", (.18, 0, .92, .95), 1400)
+
+FIGS = dict(set_parts=set_parts, piggyback=piggyback, site_problems=site_problems, flush_steps=flush_steps, iv_push=iv_push, removal=removal,
+            blood_check=blood_check, pump_channels=pump_channels, tubing_label=tubing_label)
 
 if __name__ == "__main__":
     for k in (sys.argv[1:] or FIGS): FIGS[k]()

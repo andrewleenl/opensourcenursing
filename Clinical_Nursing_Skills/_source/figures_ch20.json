@@ -31,6 +31,42 @@
   "caption": "The soft spots, or fontanelles, from above. The front one is the larger. Feel them with a light finger when the baby is calm and held upright: flat and soft is expected. Full and tight, or sunken, needs a call."
  },
  {
+  "slug": "newborncheck",
+  "commons_title": "Newborn checkup.jpg",
+  "file": "cns20_newborncheck.jpg",
+  "width": 1280,
+  "height": 960,
+  "licence": "CC BY 2.0",
+  "licence_url": "https://creativecommons.org/licenses/by/2.0",
+  "author": "roadhunter (Flickr)",
+  "alt": "A newborn lies on the back on white towels in a clear-sided cot under a warming light. A gloved hand holds a small stethoscope on the middle of the baby's chest. The baby wears a striped hat. There is a band on one wrist and one on an ankle, and a yellow clamp on the cord.",
+  "caption": "A check soon after birth. Notice the small chest piece of the stethoscope, the hat that keeps the baby warm, the ID bands on the wrist and the ankle, and the clamp on the cord. Count the heart rate for a full 60 seconds."
+ },
+ {
+  "slug": "heelcard",
+  "commons_title": "Phenylketonuria testing.jpg",
+  "file": "cns20_heelcard.jpg",
+  "width": 1600,
+  "height": 886,
+  "licence": "Public domain",
+  "licence_url": null,
+  "author": "Staff Sgt. Eric T. Sheler, U.S. Air Force",
+  "alt": "A close view of two gloved hands. One hand holds a baby's foot. The other presses a paper card with printed circles against the heel. One circle on the card is already filled with blood.",
+  "caption": "Newborn screening. A few drops of blood from the heel go on a card. Breastfeeding or skin-to-skin contact during the prick eases the pain."
+ },
+ {
+  "slug": "slatespots",
+  "commons_title": "Mongolianspotphoto.jpg",
+  "file": "cns20_slatespots.jpg",
+  "width": 1024,
+  "height": 773,
+  "licence": "CC BY 2.0",
+  "licence_url": "https://creativecommons.org/licenses/by/2.0",
+  "author": "abby lu",
+  "alt": "The lower back and buttocks of a baby, with the diaper pulled down. There is one small, dark grey-blue patch at the top of the buttocks and a larger, paler grey-blue patch on one buttock. The edges are soft and the skin is flat.",
+  "caption": "Slate-grey spots on the lower back and buttocks. They are birthmarks, not bruises. Chart the place, size and colour on the first day, so that nobody mistakes them later for bruises."
+ },
+ {
   "slug": "bililights",
   "commons_title": "Infant Under Bili Lights.png",
   "file": "cns20_bililights.png",
@@ -103,6 +139,61 @@
    "licence_url": "https://creativecommons.org/licenses/by-nc-sa/4.0/"
   },
   "change": "Enlarged."
+ },
+ {
+  "slug": "bladder",
+  "commons_title": null,
+  "file": "cns20_bladder_photo.jpg",
+  "width": 1334,
+  "height": 600,
+  "licence": "CC BY-NC-SA 4.0",
+  "author": "OpenStax",
+  "source": {
+   "kind": "Image",
+   "title": "Change in Uterine Placement (Figure 20.2)",
+   "author": "OpenStax",
+   "url": "https://openstax.org/books/maternal-newborn-nursing/pages/20-1-physiologic-changes-during-the-postpartum-period",
+   "place": "Maternal-Newborn Nursing (OpenStax)",
+   "licence": "CC BY-NC-SA 4.0",
+   "licence_url": "https://creativecommons.org/licenses/by-nc-sa/4.0/"
+  },
+  "change": "Cropped."
+ },
+ {
+  "slug": "lochiapads",
+  "commons_title": null,
+  "file": "cns20_lochiapads_photo.jpg",
+  "width": 1350,
+  "height": 592,
+  "licence": "CC BY-NC-SA 4.0",
+  "author": "OpenStax",
+  "source": {
+   "kind": "Image",
+   "title": "Monitoring Lochia for Signs of Hemorrhage (Figure 18.7)",
+   "author": "OpenStax",
+   "url": "https://openstax.org/books/maternal-newborn-nursing/pages/18-4-nursing-care-during-the-fourth-stage-of-labor",
+   "place": "Maternal-Newborn Nursing (OpenStax)",
+   "licence": "CC BY-NC-SA 4.0",
+   "licence_url": "https://creativecommons.org/licenses/by-nc-sa/4.0/"
+  }
+ },
+ {
+  "slug": "peribottle",
+  "commons_title": null,
+  "file": "cns20_peribottle_photo.jpg",
+  "width": 650,
+  "height": 1015,
+  "licence": "CC BY-NC-SA 4.0",
+  "author": "OpenStax",
+  "source": {
+   "kind": "Photo",
+   "title": "Peri-Bottle (Figure 20.11)",
+   "author": "OpenStax",
+   "url": "https://openstax.org/books/maternal-newborn-nursing/pages/20-1-physiologic-changes-during-the-postpartum-period",
+   "place": "Maternal-Newborn Nursing (OpenStax)",
+   "licence": "CC BY-NC-SA 4.0",
+   "licence_url": "https://creativecommons.org/licenses/by-nc-sa/4.0/"
+  }
  },
  {
   "slug": "twohand",

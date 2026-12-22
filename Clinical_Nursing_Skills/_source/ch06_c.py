@@ -82,12 +82,15 @@ NEURO = skill_open(
  (False, "Take the vital signs. Look at the face for drooping, and listen for slurred speech.", "The brain controls breathing, heart rate and blood pressure.", HI),
  (True, "Compare with the last check. If it is worse, ask a second trained nurse to confirm if one is free, and report it at once. Do not wait for the next check. Complete the after-care routine (Section 1.1).", "Early treatment can save brain tissue.", HI),
 ]) + '''
+{{fig:arm_strength}}
 {{fig:motor}}
 {{tab:motor}}
 <h2 id="{ID}-pupils">Looking at pupils</h2>
 {{fig:pupils}}
+{{fig:pupil_light}}
 <p>The pupils react through two nerves: the optic nerve (II) carries the light signal in, and the oculomotor nerve (III) carries the answer back to both eyes (<a href="#fig-pupil_reflex">{{ref:pupil_reflex}}</a>).</p>
 {{fig:pupil_reflex}}
+{{fig:pupil_size}}
 <p>In very dark brown eyes, the edge of the pupil is hard to see. Hold a second, weaker light at the side of the eye, and take your time. Ask about eye drops, eye surgery, an artificial eye, and whether the pupils have always been unequal. Some healthy people have a small difference. Opioids make both pupils small.</p>
 <h2 id="{ID}-often">How often, and when to call</h2>
 ''' + table("Table 6.18 Checks after a head injury: minimum frequency in the NICE guideline", ["When", "How often"], [
@@ -151,6 +154,7 @@ NV = skill_open(
  ["Peroneal", "Top of the foot, above all between the big toe and the second toe", "Pull the foot and toes up"],
  ["Tibial", "Sole of the foot", "Point the foot and toes down"]],
  "Based on ACI (2026) and Taylor et al. (2012). If the cast stops the ankle from moving, test the toes.") + '''
+{{fig:hand_nerves}}
 {{fig:cast}}
 ''' + box("safety", "If you suspect compartment syndrome", '''<p>This is a surgical emergency. Minutes count.</p>
 <ol>

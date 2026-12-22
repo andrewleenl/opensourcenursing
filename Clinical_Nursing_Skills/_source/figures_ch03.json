@@ -511,5 +511,122 @@
    "licence_url": "https://creativecommons.org/licenses/by-sa/4.0/"
   },
   "change": "Resized."
+ },
+ {
+  "slug": "shift",
+  "commons_title": null,
+  "file": "cns03_shift_photo.jpg",
+  "width": 1600,
+  "height": 504,
+  "licence": "CC BY 4.0",
+  "author": "Glynda Rees Doyle and Jodie Anita McCutcheon",
+  "source": {
+   "kind": "Photos",
+   "title": "Weight on front leg; Shift weight to back foot",
+   "url": "https://opentextbc.ca/clinicalskills/chapter/3-4-positioning-a-patient-in-bed/",
+   "author": "Glynda Rees Doyle and Jodie Anita McCutcheon",
+   "place": "Clinical Procedures for Safer Patient Care",
+   "licence": "CC BY 4.0",
+   "licence_url": "https://creativecommons.org/licenses/by/4.0/"
+  },
+  "change": "Cropped, numbered and placed side by side."
+ },
+ {
+  "slug": "chin_tuck",
+  "commons_title": null,
+  "file": "cns03_chin_tuck_photo.jpg",
+  "width": 1024,
+  "height": 547,
+  "licence": "CC BY 4.0",
+  "author": "Glynda Rees Doyle and Jodie Anita McCutcheon",
+  "source": {
+   "kind": "Photo",
+   "title": "Chin tucked in and arms across chest",
+   "url": "https://opentextbc.ca/clinicalskills/chapter/3-4-positioning-a-patient-in-bed/",
+   "author": "Glynda Rees Doyle and Jodie Anita McCutcheon",
+   "place": "Clinical Procedures for Safer Patient Care",
+   "licence": "CC BY 4.0",
+   "licence_url": "https://creativecommons.org/licenses/by/4.0/"
+  }
+ },
+ {
+  "slug": "collar",
+  "commons_title": "Cervical collar.jpg",
+  "file": "cns03_collar.jpg",
+  "width": 1124,
+  "height": 1578,
+  "licence": "CC BY-SA 4.0",
+  "licence_url": "https://creativecommons.org/licenses/by-sa/4.0",
+  "author": "Pagemaker787",
+  "alt": "Photograph, taken from above, of a young man lying on a pillow in a rigid cervical collar. The collar has a padded chin piece, a firm front with an opening at the throat, and straps at the sides. He also wears oxygen tubing in the nose.",
+  "caption": "A rigid cervical collar on a client in bed. Before a logroll, check that the collar is on and fits. During the turn, check the skin under its back edge."
+ },
+ {
+  "slug": "dangle",
+  "commons_title": null,
+  "file": "cns03_dangle_photo.jpg",
+  "width": 1296,
+  "height": 800,
+  "licence": "CC BY 4.0",
+  "author": "Glynda Rees Doyle and Jodie Anita McCutcheon",
+  "source": {
+   "kind": "Photos",
+   "title": "Assist into a sitting position; Sit unassisted on the bed",
+   "url": "https://opentextbc.ca/clinicalskills/chapter/3-5-positioning-a-patient-on-the-side-of-a-bed/",
+   "author": "Glynda Rees Doyle and Jodie Anita McCutcheon",
+   "place": "Clinical Procedures for Safer Patient Care",
+   "licence": "CC BY 4.0",
+   "licence_url": "https://creativecommons.org/licenses/by/4.0/"
+  },
+  "change": "Cropped, numbered and placed side by side."
+ },
+ {
+  "slug": "stand_belt",
+  "commons_title": null,
+  "file": "cns03_stand_belt_photo.jpg",
+  "width": 1296,
+  "height": 800,
+  "licence": "CC BY 4.0",
+  "author": "Glynda Rees Doyle and Jodie Anita McCutcheon",
+  "source": {
+   "kind": "Photos",
+   "title": "Rock back and forth to provide momentum; Pulled to a standing position",
+   "url": "https://opentextbc.ca/clinicalskills/chapter/3-5-positioning-a-patient-on-the-side-of-a-bed/",
+   "author": "Glynda Rees Doyle and Jodie Anita McCutcheon",
+   "place": "Clinical Procedures for Safer Patient Care",
+   "licence": "CC BY 4.0",
+   "licence_url": "https://creativecommons.org/licenses/by/4.0/"
+  },
+  "change": "Cropped, numbered and placed side by side."
+ },
+ {
+  "slug": "rollator",
+  "commons_title": "Rollator, to help with walking.JPG",
+  "file": "cns03_rollator.jpg",
+  "width": 1600,
+  "height": 1200,
+  "licence": "CC BY-SA 3.0",
+  "licence_url": "http://creativecommons.org/licenses/by-sa/3.0/",
+  "author": "JohannesJ",
+  "alt": "Photograph of a four-wheeled walker on a tiled walkway. It has a wheel on each of its four legs, two handles with brake levers and cables, a seat and a wire basket.",
+  "caption": "A four-wheeled walker (rollator). It is not safe for a client who cannot put weight on both legs, because it rolls away."
+ },
+ {
+  "slug": "belt_apply",
+  "commons_title": null,
+  "file": "cns03_belt_apply_photo.jpg",
+  "width": 2048,
+  "height": 669,
+  "licence": "CC BY 4.0",
+  "author": "Glynda Rees Doyle and Jodie Anita McCutcheon",
+  "source": {
+   "kind": "Photos",
+   "title": "Applying a Gait Belt (Figure 8.12)",
+   "author": "Glynda Rees Doyle and Jodie Anita McCutcheon",
+   "place": "Nursing Assistant (Open RN)",
+   "url": "https://wtcs.pressbooks.pub/nurseassist/chapter/8-4-assisting-clients-to-transfer/",
+   "licence": "CC BY 4.0",
+   "licence_url": "https://creativecommons.org/licenses/by/4.0/"
+  }
  }
 ]

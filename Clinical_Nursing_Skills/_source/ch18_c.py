@@ -34,6 +34,7 @@ ALT = skill_open(
  (False, "If you use an alarm, test it, and decide who will answer it. Tell the client and family what it is for.", "An alarm does not stop a fall. It only calls a person. If nobody comes, it does nothing.", "Pu et al. (2026); Shorr et al. (2012)"),
  (False, "Write what you tried and what happened. Change the plan if it is not working. Tell the next shift. Complete the after-care routine.", "The law asks for proof that alternatives were considered, and tomorrow's team needs to know what worked.", FLTC + ", s. 35; " + STD.lower()),
 ]) + '''
+{{fig:lowbed}}
 <h2 id="{ID}-rails">Side rails: help, restraint or trap?</h2>
 <p>A short rail near the head can help a client to turn and sit up. That is an aid. Full rails that keep in a client who wants to get out are a restraint. The reason decides, not the rail. A rail that is up while a client is drowsy after surgery, or on a stretcher, is there to stop them from rolling out by accident. Check your agency's policy, because some count every full set of rails as a restraint.</p>
 {{fig:rails}}

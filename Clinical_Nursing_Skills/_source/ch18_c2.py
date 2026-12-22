@@ -87,6 +87,7 @@ DEESC = skill_open(
  "Who does this, and your rights at work", '''<p>Everyone who works with clients needs this skill. It needs no order. Violence is <strong>not</strong> "part of the job".</p>
 <p>Under Ontario's <em>Occupational Health and Safety Act</em>, <strong>workplace violence</strong> is the use of physical force that could injure a worker, an attempt to use it, or words or actions that a worker could reasonably see as a threat (s. 1). Your employer must assess the risk, have a program, give you a way to call for help right away, and let you report. It must also tell you about a person with a history of violent behaviour if you are likely to meet them and could be hurt, but share no more personal information than is needed (ss. 32.0.2 to 32.0.5). You must report hazards to your supervisor (s. 28).</p>''',
  ["A personal alarm or phone, tested at the start of the shift", "Your agency's violence risk tool and the client's behaviour plan", "Knowledge of the exits, and of how to call the emergency code", "Closed shoes. Hair and lanyard that cannot be grabbed (breakaway only)", "Something to offer: water, a blanket, a quiet place"]) + '''
+{{fig:alarm}}
 <h2 id="{ID}-signs">See it coming</h2>
 <p>Most violence does not come "out of nowhere". Behaviour climbs, and the earlier you act, the easier it is.</p>
 ''' + table("Table 18.19 Signs that a person is becoming more upset", ["Stage", "What you may see", "What helps"], [

@@ -60,6 +60,18 @@
   "caption": "A single-use instant cold pack. Squeezing it starts the cooling. Its label warns against use by people with circulation problems unless a physician supervises."
  },
  {
+  "slug": "gel_pack",
+  "commons_title": "熱さま やわらか アイス枕 (639561342).jpg",
+  "file": "cns07_gel_pack.jpg",
+  "width": 1200,
+  "height": 1600,
+  "licence": "CC BY 2.0",
+  "licence_url": "https://creativecommons.org/licenses/by/2.0",
+  "author": "yamada kazuyuki from Higashi-betsuin, Japan",
+  "alt": "Photo of a soft, flat, blue gel pack lying on a dark wooden floor. The gel inside its clear plastic cover is lumpy, and printing on the cover is in Japanese.",
+  "caption": "A soft cold gel pack. Put a dry cloth between the pack and the skin, every time."
+ },
+ {
   "slug": "ice_packs",
   "commons_title": "Freezer ice packs.jpg",
   "file": "cns07_ice_packs.jpg",
@@ -149,6 +161,49 @@
    }
   ],
   "change": "Cropped, numbered and placed side by side."
+ },
+ {
+  "slug": "opioid_vials",
+  "commons_title": null,
+  "file": "cns07_opioid_vials_photo.jpg",
+  "width": 1600,
+  "height": 594,
+  "licence": "CC BY-SA 3.0; CC BY-SA 3.0",
+  "author": "Vaprotan; Vaprotan",
+  "source": [
+   {
+    "kind": "Photos",
+    "title": "Hydromorphone vial",
+    "author": "Vaprotan",
+    "prep": "via",
+    "place": "Wikimedia Commons",
+    "url": "https://commons.wikimedia.org/wiki/File:Hydromorphone_vial.JPG",
+    "licence": "CC BY-SA 3.0",
+    "licence_url": "https://creativecommons.org/licenses/by-sa/3.0/"
+   },
+   {
+    "title": "Morphine vial",
+    "author": "Vaprotan",
+    "prep": "via",
+    "place": "Wikimedia Commons",
+    "url": "https://commons.wikimedia.org/wiki/File:Morphine_vial.JPG",
+    "licence": "CC BY-SA 3.0",
+    "licence_url": "https://creativecommons.org/licenses/by-sa/3.0/"
+   }
+  ],
+  "change": "Cropped, numbered and placed side by side."
+ },
+ {
+  "slug": "naloxone_inj",
+  "commons_title": "Naloxone (1).JPG",
+  "file": "cns07_naloxone_inj.jpg",
+  "width": 1600,
+  "height": 1200,
+  "licence": "CC BY 3.0",
+  "licence_url": "https://creativecommons.org/licenses/by/3.0",
+  "author": "Intropin",
+  "alt": "Photo of a cardboard box printed with naloxone hydrochloride injection, USP, 1 mg per mL, 2 mg per 2 mL, in a prefilled syringe.",
+  "caption": "Naloxone for injection, here in a prefilled syringe of 2 mg in 2 mL. Naloxone is kept on the unit, with an order or protocol for its use."
  },
  {
   "slug": "nalox",

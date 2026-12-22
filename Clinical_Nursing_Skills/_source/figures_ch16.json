@@ -445,5 +445,112 @@
   "author": "Ajay Kumar Chaurasiya",
   "alt": "Photograph through a microscope of stained sputum. Many small, round, pink pus cells lie among pink strands of mucus.",
   "caption": "Sputum under the microscope. Many pus cells, as here, suggest that the sample came from the lungs. Many flat cells from the lining of the mouth would suggest saliva."
+ },
+ {
+  "slug": "is_volume",
+  "commons_title": "Incentive spirometer2.JPG",
+  "file": "cns16_is_volume.jpg",
+  "width": 1600,
+  "height": 1204,
+  "licence": "CC0",
+  "licence_url": "http://creativecommons.org/publicdomain/zero/1.0/deed.en",
+  "author": "Stefan Bellini",
+  "alt": "Photograph of a clear plastic volume incentive spirometer standing on a table. A scale on the middle column runs up to 5,000 millilitres, and a red sliding marker is set beside 2,500. A smaller column on the left holds a red float. A ribbed hose with a mouthpiece comes from the base.",
+  "caption": "A volume type, with the goal marker set. The number is in millilitres. Set the goal marker with the physiotherapist or respiratory therapist."
+ },
+ {
+  "slug": "wall_suction",
+  "commons_title": null,
+  "file": "cns16_wall_suction_photo.jpg",
+  "width": 1536,
+  "height": 760,
+  "licence": "CC BY 4.0",
+  "author": "Glynda Rees Doyle and Jodie Anita McCutcheon",
+  "source": {
+   "kind": "Photo",
+   "title": "Suction container",
+   "url": "https://opentextbc.ca/clinicalskills/chapter/5-7-oral-suctioning/",
+   "author": "Glynda Rees Doyle and Jodie Anita McCutcheon",
+   "place": "Clinical Procedures for Safer Patient Care (BCcampus)",
+   "licence": "CC BY 4.0",
+   "licence_url": "https://creativecommons.org/licenses/by/4.0/"
+  },
+  "change": "Cut into two parts, numbered and placed side by side."
+ },
+ {
+  "slug": "suction_catheter",
+  "commons_title": null,
+  "file": "cns16_suction_catheter_photo.jpg",
+  "width": 2142,
+  "height": 575,
+  "licence": "CC BY-SA 4.0",
+  "author": "PeterEasthope",
+  "source": {
+   "kind": "Photo",
+   "title": "SuctionCatheter16FrX53cm",
+   "author": "PeterEasthope",
+   "prep": "via",
+   "place": "Wikimedia Commons",
+   "url": "https://commons.wikimedia.org/wiki/File:SuctionCatheter16FrX53cm.jpg",
+   "licence": "CC BY-SA 4.0",
+   "licence_url": "https://creativecommons.org/licenses/by-sa/4.0/"
+  },
+  "change": "Cropped."
+ },
+ {
+  "slug": "trach_kit",
+  "commons_title": null,
+  "file": "cns16_trach_kit_photo.jpg",
+  "width": 1600,
+  "height": 1060,
+  "licence": "CC BY 4.0",
+  "author": "Glynda Rees Doyle and Jodie Anita McCutcheon",
+  "source": {
+   "kind": "Photo",
+   "title": "Equipment for emergency bag for tracheostomy patients (Figure 10.3)",
+   "url": "https://opentextbc.ca/clinicalskills/chapter/10-6-tracheostomies/",
+   "author": "Glynda Rees Doyle and Jodie Anita McCutcheon",
+   "place": "Clinical Procedures for Safer Patient Care (BCcampus)",
+   "licence": "CC BY 4.0",
+   "licence_url": "https://creativecommons.org/licenses/by/4.0/"
+  }
+ },
+ {
+  "slug": "trach_care",
+  "commons_title": null,
+  "file": "cns16_trach_care_photo.jpg",
+  "width": 1616,
+  "height": 600,
+  "licence": "CC BY 4.0",
+  "author": "Glynda Rees Doyle and Jodie Anita McCutcheon",
+  "source": {
+   "kind": "Photos",
+   "title": "Use forceps to remove the soiled dressing; Clean the stoma site with a gauze or cotton-tip applicator soaked in normal saline",
+   "url": "https://opentextbc.ca/clinicalskills/chapter/10-6-tracheostomies/",
+   "author": "Glynda Rees Doyle and Jodie Anita McCutcheon",
+   "place": "Clinical Procedures for Safer Patient Care (BCcampus)",
+   "licence": "CC BY 4.0",
+   "licence_url": "https://creativecommons.org/licenses/by/4.0/"
+  },
+  "change": "Cropped, numbered and placed side by side."
+ },
+ {
+  "slug": "suction_port",
+  "commons_title": null,
+  "file": "cns16_suction_port_photo.jpg",
+  "width": 1616,
+  "height": 600,
+  "licence": "CC BY 4.0",
+  "author": "Glynda Rees Doyle and Jodie Anita McCutcheon",
+  "source": {
+   "kind": "Photos",
+   "title": "Release suction to allow patient time to rest; Suction is initiated by covering the hole on the suctioning tube with your thumb",
+   "url": "https://opentextbc.ca/clinicalskills/chapter/10-6-tracheostomies/",
+   "author": "Glynda Rees Doyle and Jodie Anita McCutcheon",
+   "place": "Clinical Procedures for Safer Patient Care (BCcampus)",
+   "licence": "CC BY 4.0",
+   "licence_url": "https://creativecommons.org/licenses/by/4.0/"
+  },
+  "change": "Numbered and placed side by side."
  }
 ]

@@ -61,6 +61,7 @@ COLD = skill_open('''<p>Cold narrows the blood vessels, slows the nerves and dul
  "cold", '''<p>A simple cold pack is not a controlled act, and RNs and RPNs can both apply one. Check whether your agency needs an order, above all after surgery. Sources differ here. A Canadian review supports short sessions of cold after surgery (Houghton et al., 2010). One hospital policy does not allow packs on surgical incisions during the hospital stay (WA Country Health Service, 2026). Follow the surgeon's order and your policy.</p>''',
  ["Cold gel pack, or a sealed bag of ice with a little water and the air squeezed out, or a single-use instant pack (<a href=\"#fig-cold_instant\">{{ref:cold_instant}}</a>)", "Dry cloth or cover", "Waterproof pad", "Timer", "Call bell"]) + '''
 {{fig:cold_instant}}
+{{fig:gel_pack}}
 <h2 id="{ID}-who">Who should not have cold</h2>
 ''' + table("Table 7.10 Cold: when not to use it, and when to take care", ["Client or site", "What to do, and why"], [
   ("Cold allergy (cold urticaria)", "Do not use. It causes hives, and can lead to a whole-body reaction."),

@@ -88,6 +88,7 @@ DOCUMENT = skill_open(
  (False, "For a late entry, label it \"late entry\", and give both the time you are writing and the time that the care happened.", "An honest late entry is far better than a gap.", "CNO ({y:documentation})"),
  (False, "Sign with your name and title, and <strong>log out or lock the screen</strong> every time you step away.", "Protects the client's privacy, and stops others from charting under your name.", "CNO ({y:documentation}); PHIPA"),
 ]) + '''
+{{fig:bedside_charting}}
 {{fig:clock24}}
 {{fig:nurses_station}}
 ''' + table("Table 1.15 Some dangerous abbreviations: never use these for medications", ["Do not write", "The problem", "Write instead"], [
@@ -152,6 +153,7 @@ SBAR = skill_open(
 <li>gives the incoming nurse time to ask questions and repeat back the main points;</li>
 <li>has a clear end: "She's yours now." "I have her."</li>
 </ul>
+{{fig:handover_desk}}
 ''' + '''
 <h2 id="{ID}-report">What to report</h2>
 <p>This whole section is about reporting. The hard part is what to do <strong>when a report does not get an answer</strong>.</p>

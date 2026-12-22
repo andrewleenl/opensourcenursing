@@ -136,6 +136,7 @@ WOUND = skill_open('''<p>Every open wound has bacteria on it. A swab cannot tell
  "wound swabs", '''<p>Wiping the surface of an open wound is part of wound care. If the swab goes below the dermis, it is a controlled act, and you need an order, a directive or the authority to initiate wound care. In some settings outside hospitals, competent RNs and RPNs may initiate cleansing, irrigating, probing, debriding, packing and dressing (O. Reg. 275/94, ss. 15, 15.1). Taking a specimen is not named on that list, so check your agency's policy.</p>
 <p>The <strong>culture</strong> needs an order or a directive. In hospital, nurses always need an order or directive for controlled acts (CNO, {y:scope}).</p>''',
  ["Swab kit with transport medium, in date. Some laboratories ask for two swabs", "Sterile normal saline (0.9%), at room or body temperature, and what you need to irrigate (Section 15.5)", "Sterile gauze and a new dressing", "Clean gloves, sterile gloves if your policy asks for them, and eye protection for irrigation", "Pain relief, given early enough to work", "Ruler or measuring guide", "Label, requisition and biohazard bag"]) + '''
+{{fig:transport_swab}}
 <h2 id="{ID}-should">Should this wound be swabbed?</h2>
 ''' + table("Table 11.18 When to swab a wound, and when not to", ["Swab", "Do not swab"], [
   ("Signs that infection is <strong>spreading</strong>: redness that grows, red streaks, swollen nodes, fever, the client feels ill", "A wound that looks clean and is healing, \"just to check\""),

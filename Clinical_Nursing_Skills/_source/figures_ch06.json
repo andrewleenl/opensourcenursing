@@ -32,6 +32,24 @@
   "caption": "Cyanosis in three skin tones. One half of each baby shows central cyanosis. In dark skin it can look grey, not blue, so look at the lips, tongue and inside of the mouth."
  },
  {
+  "slug": "percussion",
+  "commons_title": null,
+  "file": "cns06_percussion_photo.jpg",
+  "width": 1380,
+  "height": 1140,
+  "licence": "CC BY-NC 4.0",
+  "author": "Jennifer L. Lapum and Michelle Hughes",
+  "source": {
+   "kind": "Photo",
+   "title": "Indirect percussion (Figure 5.6)",
+   "author": "Jennifer L. Lapum and Michelle Hughes",
+   "place": "Introduction to Health Assessment for the Nursing Professional, Part I (Toronto Metropolitan University)",
+   "url": "https://pressbooks.library.torontomu.ca/assessmentnursing/chapter/abdomen-percussion/",
+   "licence": "CC BY-NC 4.0",
+   "licence_url": "https://creativecommons.org/licenses/by-nc/4.0/"
+  }
+ },
+ {
   "slug": "lungs_back",
   "commons_title": null,
   "file": "cns06_lungs_back_photo.jpg",
@@ -198,6 +216,42 @@
   }
  },
  {
+  "slug": "arm_strength",
+  "commons_title": null,
+  "file": "cns06_arm_strength_photo.jpg",
+  "width": 1600,
+  "height": 902,
+  "licence": "CC BY 4.0",
+  "author": "Meredith Pomietlo, Chippewa Valley Technical College",
+  "source": {
+   "kind": "Photos",
+   "title": "Assessing for equal upper extremity strength",
+   "author": "Meredith Pomietlo, Chippewa Valley Technical College",
+   "place": "Nursing Skills, 2nd ed. (Open RN)",
+   "url": "https://wtcs.pressbooks.pub/nursingskills/chapter/6-7-assessing-motor-strength/",
+   "licence": "CC BY 4.0",
+   "licence_url": "https://creativecommons.org/licenses/by/4.0/"
+  }
+ },
+ {
+  "slug": "pupil_light",
+  "commons_title": null,
+  "file": "cns06_pupil_light_photo.jpg",
+  "width": 1600,
+  "height": 1200,
+  "licence": "CC BY 4.0",
+  "author": "Meredith Pomietlo, Chippewa Valley Technical College",
+  "source": {
+   "kind": "Photos",
+   "title": "Assessing pupillary reaction to light",
+   "author": "Meredith Pomietlo, Chippewa Valley Technical College",
+   "place": "Nursing Skills, 2nd ed. (Open RN)",
+   "url": "https://wtcs.pressbooks.pub/nursingskills/chapter/6-5-assessing-cranial-nerves/",
+   "licence": "CC BY 4.0",
+   "licence_url": "https://creativecommons.org/licenses/by/4.0/"
+  }
+ },
+ {
   "slug": "pupils",
   "commons_title": "Anisocoria0.jpg",
   "file": "cns06_pupils.jpg",
@@ -208,6 +262,18 @@
   "author": "Tair1978",
   "alt": "Close photograph of a person's two eyes. The pupil on the left side of the picture is wide open, and the pupil on the right side is small.",
   "caption": "Unequal pupils (anisocoria). Chart the size of each pupil in millimetres, before and after light, and use the gauge on your penlight or chart to measure. Unequal pupils that are new must be reported at once, even if the client is awake."
+ },
+ {
+  "slug": "pupil_size",
+  "commons_title": "Pupillary light reflex.jpg",
+  "file": "cns06_pupil_size.jpg",
+  "width": 1600,
+  "height": 533,
+  "licence": "CC BY-SA 4.0",
+  "licence_url": "https://creativecommons.org/licenses/by-sa/4.0",
+  "author": "Rapidreflex",
+  "alt": "Two close-up photos of the same brown eye, seen from the side. In the first, taken in bright light, the pupil is a small black dot. In the second, taken in dim light, the pupil is several times wider.",
+  "caption": "The same eye in bright light and in dim light. A normal pupil is about 2 to 4 mm wide in bright light and 4 to 8 mm in dim light."
  },
  {
   "slug": "pupil_reflex",
@@ -239,6 +305,26 @@
    "licence": "Public domain",
    "licence_url": "https://creativecommons.org/publicdomain/mark/1.0/"
   }
+ },
+ {
+  "slug": "hand_nerves",
+  "commons_title": null,
+  "file": "cns06_hand_nerves_photo.jpg",
+  "width": 1600,
+  "height": 659,
+  "licence": "Public domain",
+  "author": "Henry Vandyke Carter, for Henry Gray's Anatomy of the Human Body, 20th edition",
+  "source": {
+   "kind": "Illustration",
+   "title": "Gray812and814.svg",
+   "author": "Henry Vandyke Carter, for Henry Gray's Anatomy of the Human Body, 20th edition",
+   "prep": "via",
+   "place": "Wikimedia Commons",
+   "url": "https://commons.wikimedia.org/wiki/File:Gray812and814.svg",
+   "licence": "Public domain",
+   "licence_url": "https://creativecommons.org/publicdomain/mark/1.0/"
+  },
+  "change": "Cropped."
  },
  {
   "slug": "cast",
@@ -347,6 +433,24 @@
   "author": "James Heilman, MD",
   "alt": "Photograph of the soles of two feet. The client's right foot is dusky purple, and the left foot is pink.",
   "caption": "A blocked artery in the client's right leg. The foot is dusky. This is an emergency."
+ },
+ {
+  "slug": "swallow_steps",
+  "commons_title": null,
+  "file": "cns06_swallow_steps_photo.jpg",
+  "width": 1017,
+  "height": 575,
+  "licence": "CC BY 4.0",
+  "author": "OpenStax",
+  "source": {
+   "kind": "Illustration",
+   "title": "Deglutition (Figure 23.14)",
+   "author": "OpenStax",
+   "place": "Anatomy and Physiology 2e (OpenStax)",
+   "url": "https://openstax.org/books/anatomy-and-physiology-2e/pages/23-3-the-mouth-pharynx-and-esophagus",
+   "licence": "CC BY 4.0",
+   "licence_url": "https://creativecommons.org/licenses/by/4.0/"
+  }
  },
  {
   "slug": "throat",

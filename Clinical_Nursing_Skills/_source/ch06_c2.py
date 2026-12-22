@@ -129,6 +129,7 @@ SWAL = skill_open(
  "Agency policy decides who may screen", "<p>Screening is not a controlled act, but Canadian stroke guidelines say that it must be done by someone <strong>trained to use a validated tool</strong> (HSF, 2022). RNs and RPNs may do it if their agency allows it, and if they have finished the training for that tool. If you are not trained, your job is just as important: keep the client nothing by mouth, and find someone who is. Screening tools such as the Toronto Bedside Swallowing Screening Test (TOR-BSST) are licensed. This page does not reproduce any of them.</p>",
  ["The agency's validated screening tool", "Water and a cup or spoon, as the tool says", "Suction, set up and tested", "Penlight and gloves", "Mouth care supplies (Section 4.3)", "Pulse oximeter (Section 5.9)", "\"Nothing by mouth\" sign"]) + '''
 {{fig:throat}}
+{{fig:swallow_steps}}
 <h2 id="{ID}-rule">The rule: nothing by mouth until the screen is passed</h2>
 {{tab:swallow}}
 <p>The Canadian Stroke Best Practice Recommendations apply to <strong>every</strong> client with a stroke or a transient ischemic attack, however mild (HSF, 2022):</p>

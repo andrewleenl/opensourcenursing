@@ -95,6 +95,7 @@ CARE = skill_open(
 </ul>''') + '''
 <h2 id="{ID}-report">What to report</h2>
 <p>Report at once: signs of autonomic dysreflexia, no drainage with a full bladder, heavy bleeding or clots, fever or chills, or a suprapubic catheter that has come out. Report the same day: a catheter with no reason, leaking around it, spasms, sores, or a securement device that damages the skin.</p>
+{{fig:blood_bag}}
 ''' + sbar("\"This is Hana Yoshimoto, RPN in Rehab, about Darius Lemieux, date of birth June 21, 1996. He has autonomic dysreflexia. I need help now.\"",
  "\"He has a spinal cord injury at T4. His usual blood pressure is 100 over 60. He has an indwelling catheter.\"",
  "\"He has a pounding headache, and his face is flushed. His pressure is 168 over 94, and his pulse is 52. I have sat him up and loosened his clothes and leg bag. The catheter is not kinked, but nothing is draining, and the scan shows 450 mL.\"",
@@ -121,6 +122,7 @@ REMOVE = skill_open(
  (False, "Offer fluids as allowed, and complete the after-care routine (Section 1.1). Hand over the removal time, and the time of the next check.", "The voiding check often falls on the next shift.", SNP),
 ]) + '''
 {{fig:deflate}}
+{{fig:remove_steps}}
 <h2 id="{ID}-void">The voiding check</h2>
 {{tab:void_trial}}
 <p>Times and volumes differ between agencies. European guidance says to scan and call if there is no void in 4 to 6 hours, or if there is pain (Geng et al., 2024). Saskatchewan says 6 to 8 hours, or sooner with discomfort (SHA, 2025). Help the client first: privacy, sitting or standing, a warm shower, running water, pain relief, and treatment of constipation. If the bladder still does not empty, <strong>catheterize once and take the catheter out again</strong>. Do not put the indwelling catheter back at the first sign of retention.</p>
@@ -156,6 +158,7 @@ EXTERNAL = skill_open(
  "Order, authority and assignment", '<p>Applying an external catheter is not a controlled act, because nothing goes beyond the opening of the urethra or the labia majora. Some agencies still want an order, so check your policy. RNs and RPNs choose the device, assess the skin and teach. A trained unregulated care provider may apply it to a stable client. Ask for consent each time. Do not use one just to save staff time, or on a client who is confused and likely to pull it off.</p>',
  ["<strong>Sheath (condom) catheter</strong>, the right size, with the maker's measuring guide, <strong>or</strong> an <strong>external urine device for a vulva</strong>, with tubing and low suction", "Skin barrier wipe, if the maker allows it", "Drainage or leg bag", "Supplies for perineal care, and clean gloves", "Scissors or clippers for long hair, with consent", "Waterproof pad"]) + '''
 {{fig:sheath_photo}}
+{{fig:sheath_real}}
 <h2 id="{ID}-choose">Is this the right device?</h2>
 ''' + table("Table 9.22 Choosing an external device", ["", "Sheath (penis)", "External device (vulva)"], [
  ["Good fit", "Incontinence without retention; night use; a client who wants to avoid pads", "Incontinence without retention; painful or unsafe to get up often"],

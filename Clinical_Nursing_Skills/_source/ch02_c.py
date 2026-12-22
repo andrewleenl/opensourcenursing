@@ -22,6 +22,7 @@ DON = skill_open(
 {{fig:mask}}
 {{fig:visor}}
 {{fig:gloves}}
+{{fig:ppe_buddy}}
 ''' + box("judge", "You went in with gloves only, and now you need a gown", '''<p>In acute care, you may enter a contact precautions room with gloves and no gown if your skin and clothing will not touch the client or anything around them, for example to set down a meal tray. If plans change and the client needs to be lifted, do not pull a gown on over dirty gloves. Take the gloves off, clean your hands, put on the gown, and then put on fresh gloves (PIDAC, 2025b). In long-term care, community and clinic settings, gloves and a gown are for direct care (PIDAC, 2025b).</p>''') + box("safety", "PPE is for one person and one use", '''<ul>
 <li>Do not hang a gown on a hook to wear again. Do not wear it from one client to the next (PIDAC, 2025b).</li>
 <li>Do not let a mask hang around your neck, or put it in your pocket (PIDAC, 2026).</li>
@@ -59,6 +60,7 @@ DOFF = skill_open(
  (False, "Any time you think that your hands touched something contaminated, stop and clean them before the next piece.", "Two points for hand hygiene are the minimum.", "Interior Health (2024)"),
  (False, "Put on fresh equipment for the next client. Report any break in technique.", "Equipment is for one client. A near miss can be fixed.", "PIDAC (2025b); Agency policy"),
 ]) + '''<p class="small">Source note: No Ontario source was found in December 2026 that says to take the N95 off only after you leave the room and close the door (step 7). A U.S. national poster and a British Columbia health authority sheet are cited instead.</p>
+{{fig:doff}}
 {{fig:hamper}}
 <p>For contact precautions only, the order is gloves, gown, then clean hands (Public Health Ontario, 2024).</p>
 ''' + box("canada", "Why a poster from another country may look different", '''<p>In the Ontario order, the gown comes off <strong>second</strong>, right after the gloves, and you clean your hands before you touch your eye protection. A widely used American poster gives two other sequences. In the first, the order is gloves, <strong>goggles, gown</strong>, mask, with one hand hygiene step at the end and more if your hands become contaminated (Centers for Disease Control and Prevention [CDC], n.d.). Videos and question banks often use that version.</p>

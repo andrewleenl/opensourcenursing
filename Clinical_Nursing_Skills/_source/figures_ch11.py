@@ -50,4 +50,14 @@ FIGS = {
  "levine": dict(title="Wound Culture (Gloved).png", crop=(0, 0, .485, 1),
    alt="Drawing of a foot with a small open wound on top. A gloved hand holds gauze beside the wound, and the tip of a swab touches the wound bed. The label reads shallow wound culture.",
    cap="Swabbing a shallow wound. For the Levine technique, clean the wound first, moisten the tip with sterile saline, and press it into clean, red, living tissue while you turn it over 1 cm². Pressing brings up fluid from below the surface. Do not sweep it in a zigzag, and do not swab pus, slough, eschar or the skin around the wound."),
+ # Added December 21, 2026 (more open images). Each was viewed, and its licence read on its own page.
+ "lancets": dict(title="Box of lancets.JPG",
+   alt="Photograph of a clear plastic box that holds about fifteen single-use safety lancets. Each is a short white plastic body with a round blue cap.",
+   cap="Single-use safety lancets. Each one punctures once and then locks, so it cannot be used on a second client."),
+ "urine_culture": dict(title="Urine cultured on Oxoid Brilliance UTI Agar plate.jpg", author="Nathan Reading",
+   alt="Photograph of a round culture plate seen from above. Streaks of dark blue colonies cover the upper half, and pink and purple colonies cover the lower half, on pale agar.",
+   cap="A urine culture. The laboratory spreads the urine on a plate and grows what is in it. Germs from the skin grow too, which is why the way the specimen is collected matters."),
+ "transport_swab": dict(title="Sterile charcoal transport swab.jpg",
+   alt="Photograph of a swab kit on a grey surface. A long white swab with a black cap lies across a clear tube. The tube holds black transport medium at one end and has a blank label with spaces for the client's details.",
+   cap="A swab with its tube of transport medium. Check that the kit is in date, and label the tube at the bedside."),
 }

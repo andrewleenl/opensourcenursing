@@ -81,55 +81,55 @@ The row says what is there now.
 | [ ] | Table 3.6 | `cns03` | `tilt30` | From the foot of the bed: a manikin tilted about 30 degrees onto a wedge or pillow behind the back, hips off the mattress. No open photo exists. |
 | [ ] | none now | `cns03` | `slider` | From the side: a pair of slider sheets under a manikin, the edge of each sheet in view, in two colours. No open photo exists. |
 | [ ] | none now | `cns03` | `drawsheet` | Three photos from the foot of the bed: roll, tuck, roll back. Use slider sheets in two colours. |
-| [ ] | 3.10 | `cns03` | `logroll` | From a step stool: three people and a manikin. The hands must show on the far shoulder, hip, waist and knee. |
-| [ ] | 3.17 | `cns03` | `ceiling` | The lab's lift with a manikin in the sling, and every strap on the bar in view. |
+| [ ] | 3.12 | `cns03` | `logroll` | From a step stool: three people and a manikin. The hands must show on the far shoulder, hip, waist and knee. |
+| [ ] | 3.23 | `cns03` | `ceiling` | The lab's lift with a manikin in the sling, and every strap on the bar in view. |
 | [ ] | none now | `cns04` | `mouth_unconscious` | A manikin on its side, face tilted down, with the suction tip in the lower cheek and a basin under the chin. |
-| [ ] | 4.29 | `cns04` | `mitred_corner` | Four photos of one real corner, from the same spot. Now four open photos of a top cover. |
+| [ ] | 4.30 | `cns04` | `mitred_corner` | Four photos of one real corner, from the same spot. Now four open photos of a top cover. |
 | [ ] | none now | `cns04` | `eye_wipe` | A gloved hand wiping a closed eye of a manikin with a cloth, from the inner corner outward. No open photo exists. |
-| [ ] | 5.8 | `cns05` | `cuff_fit` | A cuff on a bare upper arm: the artery mark over the inside of the arm, the lower edge about 3 cm above the elbow crease. Then three cuffs side by side. No open photo with a known licence. |
-| [ ] | 5.9 | `cns05` | `bp_position` | Optional: a colleague seated for a blood pressure, back supported, feet flat, arm resting at heart level. Now a chart. |
-| [ ] | 5.12 | `cns05` | `spo2_ear` | The sensor clip on an earlobe. |
-| [ ] | 6.3, 6.4, 6.5 | `cns06` | `lungs_back`, `lungs_side`, `lungs_front` | A colleague's bare back, side and front, with numbered stickers where you listen. Compare with the drawings for the order. |
-| [ ] | 6.9 | `cns06` | `heart_areas` | A manikin's chest with five lettered stickers: aortic, pulmonic, Erb's point, tricuspid and mitral. |
-| [ ] | 6.19 | `cns06` | `pulse_sites` | Two gloved fingertips on the posterior tibial pulse, and on the dorsalis pedis pulse. No open photo with a known licence. |
-| [ ] | 11.2 | `cns11` | `finger` | A palm, and one fingertip close up. Marks are added afterwards. |
-| [ ] | 12.8 | `cns12` | `patch_apply` | A plain demonstration patch on an upper arm. The shoulder and the elbow are both in view. Nothing written on the patch. |
-| [ ] | 12.22 | `cns12` | `neb_mask` | The mask on a manikin or a colleague who sits upright, with the cup upright. |
-| [ ] | 17.5 | `cns17` | `applyaes` | Four photos: hand in to the heel, turned back, foot in, drawn up the leg. |
-| [ ] | 17.11 | `cns17` | `rolling` | Three photos: on the back with the knees bent, rolled to the side, pushing up with the legs over the edge. Now three open photos of a client who gets help. Yours can show the pillow and the push with the arms. |
+| [ ] | 5.14 | `cns05` | `cuff_fit` | A cuff on a bare upper arm: the artery mark over the inside of the arm, the lower edge about 3 cm above the elbow crease. Then three cuffs side by side. No open photo with a known licence. |
+| [ ] | 5.15 | `cns05` | `bp_position` | Optional: a colleague seated for a blood pressure, back supported, feet flat, arm resting at heart level. Now a chart. |
+| [ ] | 5.19 | `cns05` | `spo2_ear` | The sensor clip on an earlobe. |
+| [ ] | 6.4, 6.5, 6.6 | `cns06` | `lungs_back`, `lungs_side`, `lungs_front` | A colleague's bare back, side and front, with numbered stickers where you listen. Compare with the drawings for the order. |
+| [ ] | 6.10 | `cns06` | `heart_areas` | A manikin's chest with five lettered stickers: aortic, pulmonic, Erb's point, tricuspid and mitral. |
+| [ ] | 6.24 | `cns06` | `pulse_sites` | Two gloved fingertips on the posterior tibial pulse, and on the dorsalis pedis pulse. No open photo with a known licence. |
+| [ ] | 11.3 | `cns11` | `finger` | A palm, and one fingertip close up. Marks are added afterwards. |
+| [ ] | 12.12 | `cns12` | `patch_apply` | A plain demonstration patch on an upper arm. The shoulder and the elbow are both in view. Nothing written on the patch. |
+| [ ] | 12.28 | `cns12` | `neb_mask` | The mask on a manikin or a colleague who sits upright, with the cup upright. |
+| [ ] | 17.8 | `cns17` | `applyaes` | Four photos: hand in to the heel, turned back, foot in, drawn up the leg. |
+| [ ] | 17.14 | `cns17` | `rolling` | Three photos: on the back with the knees bent, rolled to the side, pushing up with the legs over the edge. Now three open photos of a client who gets help. Yours can show the pillow and the push with the arms. |
 | [ ] | 19.3 | `cns19` | `hands` | Compressions on a manikin in a bed, arms straight. Now an open photo on a training manikin. Yours can show a bed. |
-| [ ] | 19.12 | `cns19` | `backblow` | Two colleagues, position only. The other arm is across the chest. |
-| [ ] | 19.13 | `cns19` | `thrust` | Two colleagues, position only, with both hands in view. Keep the panel that shows where the fist goes. |
-| [ ] | 19.18 | `cns19` | `nasal` | A trainer device held with the thumb under the plunger and two fingers on the nozzle. |
-| [ ] | 20.8 | `cns20` | `twohand` | Two gloved hands on a postpartum model. |
+| [ ] | 19.15 | `cns19` | `backblow` | Two colleagues, position only. The other arm is across the chest. |
+| [ ] | 19.16 | `cns19` | `thrust` | Two colleagues, position only, with both hands in view. Keep the panel that shows where the fist goes. |
+| [ ] | 19.24 | `cns19` | `nasal` | A trainer device held with the thumb under the plunger and two fingers on the nozzle. |
+| [ ] | 20.11 | `cns20` | `twohand` | Two gloved hands on a postpartum model. |
 
 ## Useful, but less urgent
 
 | Done | Figure | Folder | Name in the source | What to show |
 |---|---|---|---|---|
 | [ ] | 2.5 | `cns02` | `sink` | A free-standing staff sink, hands-free taps, no cupboard below, hand rub not beside it. Now a checklist chart. |
-| [ ] | 2.12 | `cns02` | `hamper` | A linen hamper and a waste bin with foot pedals. English or bilingual labels. |
+| [ ] | 2.14 | `cns02` | `hamper` | A linen hamper and a waste bin with foot pedals. English or bilingual labels. |
 | [ ] | 13.6 | `cns13` | `sharps_wall` | A wall-mounted sharps container with its fill line visible. One photo does for both. Now a clear photo of a free-standing container, with English and German on its label. |
-| [ ] | 3.3 | `cns03` | `corridor` | A floor lift, a sit-to-stand lift and a wheelchair, side by side, against a plain wall. Now a chart. |
-| [ ] | 3.4 | `cns03` | `fowler` | A manikin in bed, from the side, at about 30 degrees, 45 degrees and upright, knees of the bed bent a little. Now an open illustration of the bed alone. |
-| [ ] | 3.8 | `cns03` | `pressure` | Optional: a manikin on its side and one in a chair, with the pressure sites marked afterwards. Now an open illustration of a standing body. |
-| [ ] | 3.9 | `cns03` | `moveup` | Two caregivers sliding a client up the bed with a pair of slider sheets. Hands and equipment are enough; faces are not needed. Now an open illustration (BruceBlaus). |
+| [ ] | 3.4 | `cns03` | `corridor` | A floor lift, a sit-to-stand lift and a wheelchair, side by side, against a plain wall. Now a chart. |
+| [ ] | 3.5 | `cns03` | `fowler` | A manikin in bed, from the side, at about 30 degrees, 45 degrees and upright, knees of the bed bent a little. Now an open illustration of the bed alone. |
+| [ ] | 3.9 | `cns03` | `pressure` | Optional: a manikin on its side and one in a chair, with the pressure sites marked afterwards. Now an open illustration of a standing body. |
+| [ ] | 3.11 | `cns03` | `moveup` | Two caregivers sliding a client up the bed with a pair of slider sheets. Hands and equipment are enough; faces are not needed. Now an open illustration (BruceBlaus). |
 | [ ] | 3.1 | `cns03` | `load` | A nurse lifting a box close to the body with the knees bent, and the same box held at arm's length while bending forward. Now a chart. |
-| [ ] | 3.15 | `cns03` | `floorlift` | Your own floor lift, whole, with the base legs open. Now a clear photo of a European one. |
+| [ ] | 3.21 | `cns03` | `floorlift` | Your own floor lift, whole, with the base legs open. Now a clear photo of a European one. |
 | [ ] | Table 3.16 | `cns03` | `controls` | Hanger bar, hand control, control box and emergency stop, close enough to label. |
-| [ ] | 4.16 | `cns04` | `razors` | A disposable razor and an electric shaver on a plain surface. Now two open photos. |
-| [ ] | 4.30 | `cns04` | `made_bed` | A made bed at its lowest height, brakes on. The photo there now shows the bed raised. |
+| [ ] | 4.17 | `cns04` | `razors` | A disposable razor and an electric shaver on a plain surface. Now two open photos. |
+| [ ] | 4.31 | `cns04` | `made_bed` | A made bed at its lowest height, brakes on. The photo there now shows the bed raised. |
 | [ ] | 1.5 | `cns01` | `bed_panel` | The controls on a bed rail, evenly lit, with the nurse call button in view. |
-| [ ] | 7.11 | `cns07` | `pca_pump` | A PCA pump with its button. Cover any client label. |
-| [ ] | 8.11 | `cns08` | `ph_strips` | Canadian pH strips for gastric fluid, beside their chart. |
-| [ ] | 8.15 | `cns08` | `crushers` | A tablet crusher with a pouch. |
+| [ ] | 7.12 | `cns07` | `pca_pump` | A PCA pump with its button. Cover any client label. |
+| [ ] | 8.13 | `cns08` | `ph_strips` | Canadian pH strips for gastric fluid, beside their chart. |
+| [ ] | 8.17 | `cns08` | `crushers` | A tablet crusher with a pouch. |
 | [ ] | Table 10.10 | `cns10` | `enema_bag` | A disposable enema set: bag, tubing, clamp and tip. |
 | [ ] | Table 10.11 | `cns10` | `lax_caution` | The active ingredient panel on a Canadian sodium phosphate enema box. |
-| [ ] | 11.4 | `cns11` | `strip` | A gloved hand holding a urine strip beside the chart on its own bottle. |
+| [ ] | 11.5 | `cns11` | `strip` | A gloved hand holding a urine strip beside the chart on its own bottle. |
 | [ ] | 12.1 | `cns12` | `cart` | A locked medication cart with a clear top. |
 | [ ] | 13.4 | `cns13` | `insulin_vs_tb` | 1 mL, 3 mL and insulin syringes side by side, scales readable. |
-| [ ] | 13.7 | `cns13` | `vial_insulin` | A Canadian multi-dose insulin vial marked in units per mL. |
-| [ ] | 13.9 | `cns13` | `ampule` | A 1 mL glass ampule on a plain surface. The photo there now is good; replace it only if you want a Canadian label. |
-| [ ] | 13.11 | `cns13` | `powder_vial` | A Canadian powder vial. Ceftriaxone 1 g matches Table 13.5. |
-| [ ] | 16.9 | `cns16` | `cylinder` | A portable oxygen cylinder upright in its holder, with the gauge in view. |
-| [ ] | 19.11 | `cns19` | `aedcheck` | An AED with its status light on ready, and pads that are in date. |
+| [ ] | 13.8 | `cns13` | `vial_insulin` | A Canadian multi-dose insulin vial marked in units per mL. |
+| [ ] | 13.10 | `cns13` | `ampule` | A 1 mL glass ampule on a plain surface. The photo there now is good; replace it only if you want a Canadian label. |
+| [ ] | 13.12 | `cns13` | `powder_vial` | A Canadian powder vial. Ceftriaxone 1 g matches Table 13.5. |
+| [ ] | 16.10 | `cns16` | `cylinder` | A portable oxygen cylinder upright in its holder, with the gauge in view. |
+| [ ] | 19.13 | `cns19` | `aedcheck` | An AED with its status light on ready, and pads that are in date. |

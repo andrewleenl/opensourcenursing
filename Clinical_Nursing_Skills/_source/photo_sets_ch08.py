@@ -63,6 +63,8 @@ FIGS = dict(
         photo("ch08_nex_nose_ear", 792, 640, (.05, .05, .80, .95), mid=(.5, .5)),
         photo("ch08_nex_ear_xiphoid", 792, 640, (.05, 0, .85, 1), mid=(.5, .5))], 2),
     # Silent Knight lever crusher (Commons), the box of crushing pouches behind it.
+    # A 60 mL syringe on a double-lumen (sump) NG tube (BCcampus, CC BY 4.0), cropped to the hands and the tube.
+    sump_syringe=lambda: save("cns08/cns08_sump_syringe_photo.jpg", photo("ch08_sump_syringe", 1600, 1100, (0, .03, 1, 1), mid=(.5, .5))),
     crushers=lambda: save("cns08/cns08_crushers_photo.jpg", photo("ch08_silent_knight", 1600, 720, (0, .14, 1, 1), mid=(.5, .5))),
 )
 

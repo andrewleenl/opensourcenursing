@@ -549,5 +549,92 @@
   "author": "Ibrahim Husain Meraj",
   "alt": "Photograph of a suction canister about two thirds full of brown and pink fluid. The level has been marked by hand, with a number beside each mark.",
   "caption": "A canister with the level marked by hand. Marks like these show how fast it is filling."
+ },
+ {
+  "slug": "saline_bottle",
+  "commons_title": "Baxter sodium chloride irrigation.JPG",
+  "file": "cns15_saline_bottle.jpg",
+  "width": 1200,
+  "height": 1600,
+  "licence": "CC BY-SA 3.0",
+  "licence_url": "http://creativecommons.org/licenses/by-sa/3.0/",
+  "author": "BrokenSphere",
+  "alt": "Photograph of a clear plastic 500 mL bottle of fluid with a blue screw cap, standing on a dark table. The label reads 0.9% sodium chloride irrigation, USP, and not for injection, with a lot number and an expiry date in the bottom corner.",
+  "caption": "Sterile saline for irrigation, in a pour bottle. Check the label and the expiry date, and that the bottle has not been opened. Pour it last. Never save an open bottle for another client."
+ },
+ {
+  "slug": "wound_ruler",
+  "commons_title": null,
+  "file": "cns15_wound_ruler_photo.jpg",
+  "width": 1600,
+  "height": 1060,
+  "licence": "CC BY 4.0",
+  "author": "Glynda Rees Doyle and Jodie Anita McCutcheon",
+  "source": {
+   "kind": "Photo",
+   "title": "Assess the wound",
+   "url": "https://opentextbc.ca/clinicalskills/chapter/4-5-complex-dressing-change/",
+   "author": "Glynda Rees Doyle and Jodie Anita McCutcheon",
+   "place": "Clinical Procedures for Safer Patient Care",
+   "licence": "CC BY 4.0",
+   "licence_url": "https://creativecommons.org/licenses/by/4.0/"
+  }
+ },
+ {
+  "slug": "old_dressing",
+  "commons_title": null,
+  "file": "cns15_old_dressing_photo.jpg",
+  "width": 1600,
+  "height": 933,
+  "licence": "CC BY 4.0",
+  "author": "Glynda Rees Doyle and Jodie Anita McCutcheon",
+  "source": {
+   "kind": "Photo",
+   "title": "Remove outer dressing with non-sterile gloves",
+   "url": "https://opentextbc.ca/clinicalskills/chapter/4-2-simple-dressing-change/",
+   "author": "Glynda Rees Doyle and Jodie Anita McCutcheon",
+   "place": "Clinical Procedures for Safer Patient Care",
+   "licence": "CC BY 4.0",
+   "licence_url": "https://creativecommons.org/licenses/by/4.0/"
+  },
+  "change": "Cropped."
+ },
+ {
+  "slug": "new_dressing",
+  "commons_title": "US Navy 080628-N-9689V-007 Lt. Todd Hlavac, a staff nurse assigned to the Military Sealift Command hospital ship USNS Mercy (T-AH 19), changes the dressing for a Vietnamese patient before his discharge to a local hospital.jpg",
+  "file": "cns15_new_dressing.jpg",
+  "width": 1600,
+  "height": 1042,
+  "licence": "Public domain",
+  "licence_url": null,
+  "author": "U.S. Navy photo by Mass Communication Specialist 3rd Class Joshua Valcarcel",
+  "change": "Cropped.",
+  "crop": [
+   0,
+   0.1,
+   1,
+   1
+  ],
+  "alt": "Photograph of a nurse in blue gloves, seen from behind, pressing the edges of a white dressing onto the lower back of a client who sits on the edge of a bed. A second person stands beside the client and holds his gown open and his shoulder steady.",
+  "caption": "A new dressing on the lower back. A second person supports the client in a position that the nurse can reach. Hold the dressing by its edges, lay it down once, and do not slide it."
+ },
+ {
+  "slug": "pack_change",
+  "commons_title": null,
+  "file": "cns15_pack_change_photo.jpg",
+  "width": 2192,
+  "height": 560,
+  "licence": "CC BY 4.0",
+  "author": "Glynda Rees Doyle and Jodie Anita McCutcheon",
+  "source": {
+   "kind": "Photos",
+   "title": "Remove outer dressing; Remove inner dressing; Moisten gauze",
+   "url": "https://opentextbc.ca/clinicalskills/chapter/4-5-complex-dressing-change/",
+   "author": "Glynda Rees Doyle and Jodie Anita McCutcheon",
+   "place": "Clinical Procedures for Safer Patient Care",
+   "licence": "CC BY 4.0",
+   "licence_url": "https://creativecommons.org/licenses/by/4.0/"
+  },
+  "change": "Cropped, numbered and placed side by side."
  }
 ]
