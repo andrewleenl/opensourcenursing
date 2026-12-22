@@ -29,7 +29,7 @@ def layout(b, data, css, fonts):
         low += [d['rect'].y1 for d in pdf[i].get_drawings() if 50 < d['rect'].y1 < 740]
         gap = 736 - max(low or [61])
         blocks = sorted((t for t in pdf[i + 1].get_text('blocks') if t[1] > 50), key=lambda t: t[1])
-        if gap < 45 or blocks and re.match(r'Key Terms|Case|Practice Questions|References', blocks[0][4]):
+        if gap < 45:
             continue
         total += gap
         caps = [m for m in (re.match(r'\s*Figure\s+(\d+\.\d+) ', t[4]) for t in blocks) if m]
@@ -44,7 +44,7 @@ def tune(n):
     from weasyprint.text.fonts import FontConfiguration
     data = next(d for d in b.load_chapters() if int(d['meta']['chapter']) == n)
     fonts = FontConfiguration()
-    css = CSS(string='\n'.join([b.book.font_css(), b.mono_css(), b.book.CSS, b.CSS]), base_url=b.ROOT, font_config=fonts)
+    css = CSS(string='\n'.join([b.book.font_css(), b.mono_css(), b.book.CSS, b.page_layout.CSS, b.CSS]), base_url=b.ROOT, font_config=fonts)
     b.figure_wrap.keep_whole()
     moves = b.CHANGES
     for k in [k for k in moves if k.startswith('%d.' % n)]:

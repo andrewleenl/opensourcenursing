@@ -6,6 +6,7 @@
   var M = {}; try { M = JSON.parse(document.getElementById("data").textContent).meta || {}; } catch(e){}
   var KICK = "Chapter " + M.chapter + " · " + M.title;
   var LAB = /^\s*(?:(?:Patient Education|Clinical Safety|Going Deeper|Canadian Context|Lifespan Considerations|Scope in Practice|Medications|Practice Story|Clinical Judgment)(?:\s*[·:(]?\s*RN required[,;·]?\s*PN optional\)?)?|Advanced(?:\s*[·:(—-]\s*optional for PN students\)?)?|RN only(?:\s*[·:(—-]\s*not required for PN students\)?)?)(?=\s*(?:[·:—–]|$))/i;
+  var MATH = {"clinical-safety": "Safety", "scope-in-practice": "Scope in practice", "clinical-judgment": "Clinical judgment", "canadian-context": "Canadian context", "math-tip": "Math tip"};
   document.documentElement.classList.add("bk");
   function all(s, r){ return Array.prototype.slice.call((r || main).querySelectorAll(s)); }
   function cls(e, c){ if(e && !e.classList.contains(c)) e.classList.add(c); }
@@ -30,6 +31,12 @@
     cls(box, "bk-box");
     var f = box.firstElementChild; if(!f) return;
     var t = f.textContent, m = LAB.exec(t);
+    if(!m && MATH[(box.className.match(/box-([\w-]+)/) || [])[1]] && /^Survival Math/.test(M.book || "")){      /* Survival Math: the same small label as in its PDF */
+      var l = document.createElement("span"); l.className = "bk-lab"; l.textContent = MATH[box.className.match(/box-([\w-]+)/)[1]];
+      var ti = document.createElement("span"); ti.className = "bk-boxt"; ti.append.apply(ti, Array.prototype.slice.call(f.childNodes));
+      var s = document.createElement("span"); s.className = "bk-sep"; s.textContent = ": ";
+      f.append(l, s, ti); cls(f, "bk-boxh"); return;
+    }
     if(!m){ if(/^H\d$/.test(f.tagName) || /title/.test(f.className)) cls(f, "bk-boxh"); return; }
     cls(f, "bk-boxh");
     var rest = /^\s*[·:—–]?\s*/.exec(t.slice(m[0].length))[0].length, a = m[0].length, b = a + rest;
@@ -41,17 +48,25 @@
     }
     wrap(f, b, t.length, "bk-boxt"); if(b > a) wrap(f, a, b, "bk-sep"); wrap(f, 0, a, "bk-lab");
   }
+  /* "Chapter 22: Diabetes Mellitus" as a large number above the title. The words stay as they were for a screen reader. */
+  function opener(h){
+    var m = h && !h.classList.contains("bk-chap") && /^(Chapter|Appendix)\s+(\w+):\s+(.+)$/.exec(txt(h));
+    if(!m) return;
+    var no = document.createElement("span"), b = document.createElement("b"), i = document.createElement("i");
+    no.className = "bk-chno"; b.textContent = m[2]; i.textContent = ": ";
+    no.append(m[1] + " ", b, i); h.replaceChildren(no, m[3]); cls(h, "bk-chap");
+  }
   function mark(){
     var open = main.querySelector(".osn-open");
-    if(open){ for(var o = open; o && o !== main; o = o.parentElement) cls(o, "bk-wrap"); return; }
-    all("input[type=radio],input[type=checkbox],.q button.opt").forEach(function(i){   /* Chapter 36 uses buttons; .qf is question_formats.js */
+    if(open){ for(var o = open; o && o !== main; o = o.parentElement) cls(o, "bk-wrap"); opener(open.querySelector("h1")); return; }
+    all("input[type=radio],input[type=checkbox],.q button.opt,.numrow input").forEach(function(i){   /* Chapter 36 uses buttons; .qf is question_formats.js */
       var q = i.closest(".qcard,.q,.qblock") || i.closest("fieldset"), l = i.closest("label,button");
       if(!q || i.closest(".qf")) return;
-      cls(q, "bk-q"); if(l) cls(l, "bk-opt");
+      cls(q, "bk-q"); if(l && !i.closest(".numrow")) cls(l, "bk-opt");
       for(var p = q.parentElement; p && p !== main; p = p.parentElement) cls(p, "bk-flat");
     });
-    all("aside.box").forEach(callout);
-    var hs = all("h1,h2,h3,h4,h5,h6").filter(function(h){ return !h.closest(".bk-box,.bk-q,footer,.pager,[data-osn-hid]"); });
+    all("aside.box,div.box[class*=\"box-\"]").forEach(callout);
+    var hs = all("h1,h2,h3,h4,h5,h6").filter(function(h){ return !h.closest(".bk-box,.bk-q,.sm-ex,.sm-card,.sm-card2,.sm-formula,.plug,footer,.pager,[data-osn-hid]"); });
     var t = hs.filter(function(h){ return /^H[12]$/.test(h.tagName) && h.getClientRects().length; })[0];
     if(t){
       cls(t, "bk-title");
@@ -73,6 +88,15 @@
       cls(f.filter(function(e){ return e.tagName === "BUTTON"; })[0] || f[0], "bk-flash");
     }
     all("p,div").forEach(function(e){ if(!e.children.length || e.children.length < 3) if(!e.closest(".bk-q,.bk-flash,.pager,footer") && /^(Score: )?\d+ (of|\/) \d+ correct/.test(txt(e)) && txt(e).length < 60 && !e.querySelector("button,p,div")) cls(e, "bk-score"); });
+    /* tables of four or more columns, or three with long entries: on a phone each row becomes a short labelled list (book_look.css) */
+    all(".tbl table:not(.bk-stack,.steps,.lo)").forEach(function(t){
+      var h = t.tHead && t.tHead.rows.length === 1 && t.tHead.rows[0].cells;
+      if(!h || h.length < 3 || (h.length === 3 && !all("td", t).some(function(c){ return txt(c).length > 70; })) || t.closest(".qf,.bk-q") || t.querySelector("[colspan],[rowspan]")) return;
+      cls(t, "bk-stack");
+      Array.prototype.forEach.call(t.tBodies, function(b){ Array.prototype.forEach.call(b.rows, function(r){
+        Array.prototype.forEach.call(r.cells, function(c, i){ if(i && h[i]) c.setAttribute("data-l", txt(h[i])); });
+      }); });
+    });
     all("dl").forEach(function(d){ if(d.querySelectorAll("dt").length > 8 && !d.closest(".box")) cls(d, "bk-gloss"); });
   }
   var obs = new MutationObserver(run);

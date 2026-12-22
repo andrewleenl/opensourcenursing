@@ -1023,8 +1023,20 @@ def side_menu(text):
 
 
 # ---------------------------------------------------------------- textbook look for the medical-surgical chapters
-def book_look(text):
-    """One textbook look for all 36 chapters. The style and the script are in _tools/book_look.css and book_look.js."""
+def figure_lists(text):
+    """The pictures of this page that book_flow.js must keep wide, or large, because their lettering is small."""
+    def names(*paths):
+        found = []
+        for p in paths:
+            with open(p, encoding="utf-8") as fh:
+                found += [n for n in json.load(fh) if n in text]
+        return json.dumps(sorted(set(found)))
+    return names("_tools/medsurg_pdf/wide_figures.json", "_tools/skills_pdf/wide_figures.json"), names("_tools/skills_pdf/large_figures.json")
+
+
+def book_look(text, kind):
+    """One textbook look for the chapters of all three books: _tools/book_look.css and book_look.js for the page,
+    book_flow.css and book_flow.js for the text around the figures."""
     with open("_tools/book_look.css", encoding="utf-8") as fh:
         css = fh.read()
     with open("_tools/book_look.js", encoding="utf-8") as fh:
@@ -1034,6 +1046,20 @@ def book_look(text):
     text = re.sub(r'<style id="osn-book-style">.*?</style>\r?\n?', "", text, flags=re.S)
     text = set_block(text, "osn-book-style", '<style id="osn-book-style">\n' + css + "</style>\n", "head-end")
     text = set_block(text, "osn-book", '<script id="osn-book">\n' + js + "</script>\n", "body-end")
+    # the text around the figures: after book_look.js, whose headings and boxes it measures
+    with open("_tools/book_flow.css", encoding="utf-8") as fh:
+        css = fh.read()
+    with open("_tools/book_flow.js", encoding="utf-8") as fh:
+        js = fh.read()
+    if kind != "sm":                                       # Survival Math sets its own figures (sm-wrap in its extra.css)
+        content = re.search(r'<script id="data" type="application/json">.*?</script>', text, re.S).group(0)
+        wide, large = figure_lists(content)
+        js = js.replace("/*WIDE*/[]", wide).replace("/*LARGE*/[]", large)
+        text = re.sub(r'<(style|script) id="osn-flow(?:-style)?"[^>]*>.*?</\1>\r?\n?', "", text, flags=re.S)
+        text = set_block(text, "osn-flow-style", '<style id="osn-flow-style">\n' + css + "</style>\n", "head-end")
+        text = set_block(text, "osn-flow", '<script id="osn-flow">\n' + js + "</script>\n", "body-end")
+    if kind != "med":                                      # the other two books have their own question code
+        return text
     # typed answers, put in order, matrix and bow-tie questions: after book_look.js, which marks the question cards
     with open("_tools/question_formats.css", encoding="utf-8") as fh:
         css = fh.read()
@@ -1078,8 +1104,8 @@ def site_extras(all_pages, dry):
             if new != text:
                 text = new
                 done.append("header logo")
-        if kind_of(page) == "med" and chapter_data(text):      # skills chapters get this look from the page they are built on
-            new = book_look(text)
+        if kind_of(page) in BOOKS and chapter_data(text):
+            new = book_look(text, kind_of(page))
             if new != text:
                 text = new
                 done.append("textbook look")

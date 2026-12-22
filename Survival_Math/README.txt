@@ -71,6 +71,10 @@ To rebuild after an edit (Python 3.10 or newer):
      its formula sheet from there.
   5. For the PDF (needs: pip install weasyprint), after step 4:
        python pdf.py Ch19_Hypertension.html Survival_Math.pdf
+     For a quick look at a few chapters, set ONLY first (PowerShell):
+       $env:ONLY = "4 5"     and afterwards     Remove-Item Env:ONLY
+     Worked examples never split over two pages: two in a row stand side by
+     side, and one alone has its steps in two columns.
      On Windows, WeasyPrint also needs the Pango libraries. Follow the Windows
      steps in WeasyPrint's install guide, or point WEASYPRINT_DLL_DIRECTORIES
      at a folder that holds them.

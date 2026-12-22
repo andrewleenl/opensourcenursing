@@ -36,6 +36,7 @@ import back_matter
 import book_text
 import cover_art
 import figure_wrap
+import page_layout
 import slim_pdf
 
 HERE = os.path.dirname(os.path.abspath(__file__))
@@ -90,6 +91,14 @@ BOX_LEGEND = [
 
 
 WRAPS = collections.Counter()          # how many figures have text beside them
+KEEP_WIDE = set()                      # shrunken copies of the pictures in wide_figures.json
+
+
+def small_path(address):
+    """The file behind an address made by uri()."""
+    from urllib.parse import unquote, urlparse
+    path = unquote(urlparse(address).path)
+    return path[1:] if re.match(r'/[A-Za-z]:', path) else path
 
 
 def log(*a):
@@ -362,6 +371,8 @@ class Chapter:
             if ECG.search(img.get('alt', '')[:160]):
                 SHARP.add(os.path.basename(img['src']))
             name, small = os.path.basename(img['src']), small_image(img['src'])
+            if name in figure_wrap.WIDE:
+                KEEP_WIDE.add(os.path.basename(small))
             img['src'] = uri(small)
             fig = img.find_parent('figure')
             if fig is not None and fig.parent is soup and len(fig.find_all('img')) == 1:
@@ -369,12 +380,22 @@ class Chapter:
             for k in ('loading', 'decoding', 'width', 'height'):
                 if img.has_attr(k):
                     del img[k]
+        self.set_figures(soup)
         figure_wrap.lower_headings(soup)
         for el in soup.find_all(True):
             for k in list(el.attrs):
                 if k.startswith('data-') and k not in ('data-qids', 'data-q') or k in ('onclick', 'tabindex', 'aria-expanded', 'aria-controls', 'role'):
                     del el[k]
         return soup
+
+    def set_figures(self, soup):
+        """Figures that have no text beside them: beside a box, or with the caption beside the picture."""
+        name = {}
+        def shape(fig):
+            w, h = Image.open(small_path(fig.find('img')['src'])).size
+            return w / h
+        WRAPS.update(page_layout.figures(soup, shape, lambda fig: os.path.basename(fig.find('img')['src']) not in KEEP_WIDE))
+        WRAPS['flow'] += page_layout.beside(soup, shape)
 
     # --- page bodies
     index = None                       # main() sets this to a back_matter.Index for the whole book
@@ -460,6 +481,7 @@ class Chapter:
             cls = {'text': 'pg-text', 'case': 'pg-case', 'questions': 'pg-q', 'terms': 'pg-terms'}[k]
             if pg['id'] == 'references':
                 cls += ' pg-refs'
+            body = page_layout.references(body) if pg['id'] == 'references' else page_layout.questions(body)
             out.append('<section class="%s" id="%s%s"><h2>%s</h2>%s</section>' % (cls, self.p, pg['id'], title, body))
         out.append('</section>')
         missing = [i for i in self.q if i not in self.placed]
@@ -786,7 +808,7 @@ def document(chs, whole=True, part='', index=None):
     return ('<!DOCTYPE html><html lang="en-CA"><head><meta charset="utf-8"><title>Medical-Surgical Nursing: A Canadian Open Text%s</title>'
            '<meta name="author" content="Andrew Lee"><meta name="description" content="Safe, entry-level medical-surgical practice for Canadian RN and RPN students.">'
            '<meta name="keywords" content="medical-surgical nursing, Canada, RPN, RN, open textbook">'
-           '<style>%s\n%s\n@page unit { background: #1e3a5f url(%s) no-repeat 0 608.8pt / 612pt 140pt }</style></head><body>%s</body></html>' % (part, font_css(), CSS, cover_art.unit_band(), '\n'.join(parts)))
+           '<style>%s\n%s\n@page unit { background: #1e3a5f url(%s) no-repeat 0 608.8pt / 612pt 140pt }</style></head><body>%s</body></html>' % (part, font_css(), CSS + page_layout.CSS, cover_art.unit_band(), page_layout.band('\n'.join(parts))))
 
 
 def keep_strips():

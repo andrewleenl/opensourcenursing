@@ -426,7 +426,7 @@ html[data-theme="dark"] .qf .qf-good{outline-color:#7ACB97}html[data-theme="dark
 <style id="osn-book-style">
 /* ==== Textbook look, shared by all 36 chapters (_tools/book_look.css, added by optimize_site.py). book_look.js adds the bk- names.
    ":is(main,#_)" gives these rules enough weight to apply over each chapter's own styles. ==== */
-html:root{--bg:#F3F5F8;--surface:#FFFFFF;--sand:#E6EAF0;--ink:#1F2933;--muted:#536070;--line:#D5DCE4;--line-strong:#66768A;--accent:#1E3A5F;--accent-soft:#E3EAF3;--terracotta:#B3261E;--link:#A1221B;
+html:root{--bg:#FFFFFF;--surface:#FFFFFF;--sand:#E6EAF0;--ink:#1F2933;--muted:#536070;--line:#D5DCE4;--line-strong:#66768A;--accent:#1E3A5F;--accent-soft:#E3EAF3;--terracotta:#B3261E;--link:#A1221B;
 --c-deeper:#5A4B81;--c-scope:#1F3A5F;--c-canada:#A3231C;--c-judgment:#2B547E;--c-safety:#A34A06;--c-education:#2A663B;--c-lifespan:#7D4F2A;--c-meds:#1F6173;--c-story:#4A5568}
 html:root[data-theme="dark"]{--bg:#0F1722;--surface:#16202C;--sand:#1D2836;--ink:#E3EAF3;--muted:#A9B5C4;--line:#34404F;--line-strong:#8A9BB0;--accent:#C9D8EA;--accent-soft:#1F2B3A;--terracotta:#F07B72;--link:#F28B82;
 --c-deeper:#B7A8E0;--c-scope:#9DBBE0;--c-canada:#F28B82;--c-judgment:#8DB7E3;--c-safety:#F0A955;--c-education:#86CF9C;--c-lifespan:#D9A577;--c-meds:#83C6D6;--c-story:#B4BFCE}
@@ -444,6 +444,19 @@ html.bk :is(main,#_) :is(.bk-title,.bk-h2,.bk-h3,.bk-h4)::before,html.bk :is(mai
 html.bk :is(main,#_) .bk-h2{margin:2.4rem 0 .7rem;padding:0;border:0;background:none;font-size:1.38rem;font-weight:700;line-height:1.3;letter-spacing:0;text-transform:none;color:var(--accent)}
 html.bk :is(main,#_) .bk-h3{margin:1.7rem 0 .45rem;padding:0;border:0;background:none;font-size:1.14rem;font-weight:700;line-height:1.35;letter-spacing:0;text-transform:none;color:var(--accent)}
 html.bk :is(main,#_) .bk-h4{margin:1.4rem 0 .35rem;padding:0;border:0;background:none;font-size:1.02rem;font-weight:700;line-height:1.4;letter-spacing:0;text-transform:none;color:var(--ink)}
+/* running text: lists breathe, figures in tables line up, no single word on a last line */
+html.bk :is(main,#_) :is(p,li,dd,figcaption){text-wrap:pretty}
+html.bk :is(main,#_) :is(ul,ol):not([class])>li{margin:.32rem 0}
+html.bk :is(main,#_) :is(ul,ol):not([class])>li::marker{color:var(--accent)}
+html.bk :is(main,#_) .docnote{background:color-mix(in srgb,var(--accent) 5%,var(--surface));border-left-width:4px;border-radius:0 4px 4px 0}
+html.bk :is(main,#_) dl.sbar{border:0;border-left:2px solid var(--line-strong);border-radius:0;padding:.2rem 0 .2rem 1rem}
+/* chapter opener: the number and title as they stand in the printed book */
+html.bk main .osn-open h1.osn-h1.bk-chap{display:block;margin:.3rem 0 1.1rem!important;padding:0 0 1.1rem!important;border-bottom:2px solid var(--accent)!important;font-size:clamp(1.75rem,1.2rem + 2vw,2.6rem)!important;line-height:1.16!important;text-wrap:balance}
+html.bk main .osn-open h1.osn-h1.bk-chap::after{content:none}
+html.bk main .osn-open .bk-chno{display:flex;align-items:baseline;gap:.55rem;margin:0 0 .5rem;color:var(--link);font-size:1.15rem;line-height:1}
+html.bk main .osn-open .bk-chno b{font-size:clamp(3.2rem,2.4rem + 2.6vw,4.4rem);font-weight:700;letter-spacing:-.02em}
+html.bk main .osn-open .bk-chno i{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
+html.bk main .osn-open .osn-lead{font-size:1.16rem!important;line-height:1.55!important;max-width:none!important;color:var(--accent)!important}
 html.bk :is(main,#_) a:not([class],.osn-open *,.osn-footer *,:is(h1,h2,h3,h4) *){color:var(--link)}
 html.bk :is(main,#_) .btn.secondary:not(:disabled,[aria-pressed="true"]){color:var(--accent)}
 html.bk :is(main,#_) .osn-footer{background:none;border:0;border-top:1px solid var(--line);margin:2rem 0 0;padding:1.2rem 0 0}
@@ -458,6 +471,10 @@ html.bk :is(main,#_) .box-patient-education{--c:var(--c-education)}
 html.bk :is(main,#_) .box-lifespan-considerations{--c:var(--c-lifespan)}
 html.bk :is(main,#_) .box-medications{--c:var(--c-meds)}
 html.bk :is(main,#_) .box-practice-story{--c:var(--c-story)}
+html.bk :is(main,#_) .bk-boxh>.bk-boxt{display:block}
+/* Survival Math: text as wide as its boxes */
+html.bk main .page :is(p,li){max-width:none}
+html.bk main .page .sm-ex>h3{color:var(--accent)}
 html.bk :is(main,#_) .bk-box::before,html.bk :is(main,#_) .bk-boxh::before,html.bk :is(main,#_) .bk-boxh::after{content:none}
 html.bk :is(main,#_) .bk-boxh{display:block;margin:0 0 .5rem;padding:0;border:0;background:none;font-size:1.1rem;font-weight:700;font-style:normal;line-height:1.35;letter-spacing:0;text-transform:none;color:var(--ink)}
 html.bk :is(main,#_) .bk-lab,html.bk :is(main,#_) .bk-only{display:block;margin:0 0 .2rem;padding:0;background:none;border:0;font-size:.78rem;font-weight:700;line-height:1.4;letter-spacing:.07em;text-transform:uppercase;color:var(--c)}
@@ -474,6 +491,15 @@ html.bk :is(main,#_) .tbl :is(tbody th,td){padding:.55rem .7rem;background:none;
 html.bk :is(main,#_) .tbl tbody th{text-align:left;font-weight:700}
 html.bk :is(main,#_) .tbl tbody tr{background:none}
 html.bk :is(main,#_) .tbl tbody tr:first-child>*{border-top:0}
+@media (max-width:600px){
+html.bk :is(main,#_) .tbl table.bk-stack,html.bk :is(main,#_) .tbl table.bk-stack :is(caption,tbody,tr,th,td){display:block;width:auto;min-width:0;max-width:none}
+html.bk :is(main,#_) .tbl table.bk-stack thead{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
+html.bk :is(main,#_) .tbl table.bk-stack tbody tr{padding:.75rem 0;border-top:1px solid var(--line-strong)}
+html.bk :is(main,#_) .tbl table.bk-stack tbody tr:first-child{border-top:0}
+html.bk :is(main,#_) .tbl table.bk-stack tbody tr>*{padding:0 0 .4rem;border:0;text-align:left;white-space:normal}
+html.bk :is(main,#_) .tbl table.bk-stack tbody tr>:first-child{padding-bottom:.45rem;font-size:1.02rem;font-weight:700;color:var(--accent)}
+html.bk :is(main,#_) .tbl table.bk-stack [data-l]::before{content:attr(data-l);display:block;font-size:.78rem;font-weight:700;line-height:1.4;color:var(--muted)}
+}
 /* figures: the picture on a white plate, the caption on the page */
 html.bk :is(main,#_) figure.fig{background:none;border:0;border-radius:0;box-shadow:none;padding:0;margin-top:1.8rem;margin-bottom:1.8rem}
 html.bk :is(main,#_) figure.fig img{background:#fff;border:1px solid var(--line);border-radius:4px;box-shadow:none}
@@ -498,6 +524,14 @@ html.bk :is(main,#_) button.bk-opt{width:100%;text-align:left;color:var(--ink)}
 html.bk :is(main,#_) :not(.correct,.right,.is-right,.wrong,.incorrect,.is-wrong)>.bk-opt:not(.correct,.right,.is-right,.wrong,.incorrect,.is-wrong,:hover,[aria-pressed="true"]){background:none;border-color:var(--line)}
 html.bk :is(main,#_) .bk-q :is(.chip,.tag,.pill,.badge,.lvl){display:inline-block;padding:.05rem .55rem;background:none;border:1px solid var(--line-strong);border-radius:99px;font-size:.78rem;font-weight:600;line-height:1.5;letter-spacing:0;text-transform:none;color:var(--muted);vertical-align:.08em}
 html.bk :is(main,#_) .bk-score{display:block;width:auto;margin:0 0 1.3rem;padding:.6rem .9rem;background:var(--accent-soft);border:0;border-radius:4px;font-size:1rem;font-weight:700;color:var(--accent)}
+/* Survival Math: the typed answer and its button on one line */
+@media (min-width:601px){
+html.bk :is(main,#_) .bk-q:has(>.numrow){display:flex;flex-wrap:wrap;align-items:center;gap:.7rem 1.1rem}
+html.bk :is(main,#_) .bk-q:has(>.numrow)>:is(p,.fb){flex:1 0 100%;margin:0!important}
+html.bk :is(main,#_) .bk-q:has(>.numrow)>.numrow{flex-wrap:nowrap;margin:0}
+html.bk :is(main,#_) .bk-q>.numrow>label{flex:none;width:auto;margin:0;padding:0;border:0;white-space:nowrap}
+html.bk :is(main,#_) .bk-q:has(>.numrow)>.qactions{margin:0}
+}
 /* the story of a case is plain text: only its questions are set apart */
 html.bk :is(main,#_) :is(.case,.casebox,.case-box,.case-text,.case-wrap,.case-intro,.case-epilogue,.chart,div.case-data,div.casedata,div.data,.stagehead){max-width:none;padding:0;background:none;border:0;border-radius:0;box-shadow:none}
 html.bk :is(main,#_) ul:is(.case-data,.casedata){padding:0 0 0 1.4rem;background:none;border:0}
@@ -525,6 +559,42 @@ html.bk main:is(main,#_):is(:focus,:focus-visible){outline:none}
 html.bk .osn-header.osn-header [class*="book"]{font-size:.95rem!important;font-style:normal!important;font-weight:400!important}
 html.bk body #side.osn-side #toc a>.tick:first-child{order:2;flex:none;font-size:13px!important}
 html.bk body #side.osn-side #toc a>.tick:first-child+span{flex:1 1 auto!important;font-size:inherit!important}
+</style>
+<style id="osn-flow-style">
+/* ==== Text around the figures (_tools/book_flow.css, added by optimize_site.py). book_flow.js measures the page and adds the names. ==== */
+html.bk :is(main,#_) .bk-pic{position:relative;display:block;width:fit-content;max-width:100%;margin:0 auto}
+html.bk :is(main,#_) figure.fig .bk-pic img{display:block;max-width:100%;width:auto;height:auto;margin:0;cursor:zoom-in}
+@media screen{
+html.bk :is(main,#_) figure.fig[data-fl="full"] .bk-pic img{max-height:36rem}
+}
+html.bk :is(main,#_) figure.fig.bk-side{float:right;clear:both;width:var(--fw);max-width:none;margin:.35rem 0 1.1rem 1.75rem}
+html.bk :is(main,#_) figure.fig:is(.bk-side,.bk-cap) .bk-pic,html.bk :is(main,#_) .bk-row .bk-pic{width:100%}
+html.bk :is(main,#_) figure.fig:is(.bk-side,.bk-cap) .bk-pic img,html.bk :is(main,#_) .bk-row .bk-pic img{width:100%;max-height:none}
+html.bk :is(main,#_) figure.fig:is(.bk-side,.bk-cap) figcaption,html.bk :is(main,#_) .bk-row figcaption{margin-top:.5rem;font-size:.88rem;line-height:1.45}
+html.bk :is(main,#_) figure.fig:is(.bk-side,.bk-cap) .credit,html.bk :is(main,#_) .bk-row .credit{font-size:.76rem;line-height:1.4}
+html.bk :is(main,#_) .bk-clear{clear:both}
+html.bk :is(main,#_) .bk-beside{display:flow-root}
+html.bk :is(main,#_) .bk-side~:is(ol.takeaways,ol.steps)>li{display:flow-root}
+/* the caption stands beside the picture */
+html.bk :is(main,#_) figure.fig.bk-cap{display:grid;grid-template-columns:var(--fw) minmax(0,1fr);gap:1.5rem;align-items:end;clear:both;max-width:none}
+html.bk :is(main,#_) figure.fig.bk-cap figcaption{margin:0;padding:.6rem 0 0;border-top:2px solid var(--accent)}
+/* figures in a row, all at one height */
+html.bk :is(main,#_) .bk-row{display:flex;gap:28px;align-items:flex-start;clear:both;margin:1.8rem auto}
+html.bk :is(main,#_) .bk-row figure.fig{flex:var(--fg) 1 0;min-width:0;max-width:none;margin:0}
+/* enlarge */
+html.bk :is(main,#_) .bk-zoom{position:absolute;right:.4rem;top:.4rem;min-height:0;margin:0;padding:.22rem .6rem;border:1px solid #66768A;border-radius:4px;background:rgba(255,255,255,.94);color:#1E3A5F;font:inherit;font-size:.74rem;font-weight:700;line-height:1.4;cursor:zoom-in;opacity:0;transition:opacity .15s}
+html.bk :is(main,#_) .bk-pic:hover .bk-zoom,html.bk :is(main,#_) .bk-zoom:focus-visible{opacity:1}
+@media (hover:none){html.bk :is(main,#_) .bk-zoom{opacity:1;padding:.5rem .8rem}}
+.bk-dialog{width:max-content;max-width:min(96vw,80rem);max-height:96vh;padding:1rem 1.2rem 1.2rem;border:0;border-radius:6px;background:var(--surface);color:var(--ink);box-shadow:0 10px 50px rgba(0,0,0,.4)}
+.bk-dialog::backdrop{background:rgba(10,18,30,.72)}
+.bk-dialog form{display:flex;justify-content:flex-end;margin:0 0 .6rem}
+.bk-close{min-height:40px;padding:.4rem 1rem;border:1.5px solid var(--line-strong);border-radius:6px;background:var(--surface);color:var(--accent);font:inherit;font-size:.95rem;font-weight:700;cursor:pointer}
+.bk-big img{display:block;width:auto;height:auto;min-width:min(38rem,88vw);max-width:100%;max-height:74vh;object-fit:contain;margin:0 auto;background:#fff}
+.bk-bigcap{max-width:46rem;margin:.8rem auto 0;font-size:.95rem;line-height:1.5}
+.bk-bigcap strong:first-child{color:var(--accent)}
+.bk-bigcap .credit{display:block;margin-top:.25rem;font-size:.82rem;color:var(--muted)}
+.bk-bigcap a{color:var(--link)}
+@media print{.bk-zoom,.bk-dialog{display:none!important}}
 </style>
 </head>
 <body>
@@ -1204,6 +1274,7 @@ render();
   var M = {}; try { M = JSON.parse(document.getElementById("data").textContent).meta || {}; } catch(e){}
   var KICK = "Chapter " + M.chapter + " · " + M.title;
   var LAB = /^\s*(?:(?:Patient Education|Clinical Safety|Going Deeper|Canadian Context|Lifespan Considerations|Scope in Practice|Medications|Practice Story|Clinical Judgment)(?:\s*[·:(]?\s*RN required[,;·]?\s*PN optional\)?)?|Advanced(?:\s*[·:(—-]\s*optional for PN students\)?)?|RN only(?:\s*[·:(—-]\s*not required for PN students\)?)?)(?=\s*(?:[·:—–]|$))/i;
+  var MATH = {"clinical-safety": "Safety", "scope-in-practice": "Scope in practice", "clinical-judgment": "Clinical judgment", "canadian-context": "Canadian context", "math-tip": "Math tip"};
   document.documentElement.classList.add("bk");
   function all(s, r){ return Array.prototype.slice.call((r || main).querySelectorAll(s)); }
   function cls(e, c){ if(e && !e.classList.contains(c)) e.classList.add(c); }
@@ -1228,6 +1299,12 @@ render();
     cls(box, "bk-box");
     var f = box.firstElementChild; if(!f) return;
     var t = f.textContent, m = LAB.exec(t);
+    if(!m && MATH[(box.className.match(/box-([\w-]+)/) || [])[1]] && /^Survival Math/.test(M.book || "")){      /* Survival Math: the same small label as in its PDF */
+      var l = document.createElement("span"); l.className = "bk-lab"; l.textContent = MATH[box.className.match(/box-([\w-]+)/)[1]];
+      var ti = document.createElement("span"); ti.className = "bk-boxt"; ti.append.apply(ti, Array.prototype.slice.call(f.childNodes));
+      var s = document.createElement("span"); s.className = "bk-sep"; s.textContent = ": ";
+      f.append(l, s, ti); cls(f, "bk-boxh"); return;
+    }
     if(!m){ if(/^H\d$/.test(f.tagName) || /title/.test(f.className)) cls(f, "bk-boxh"); return; }
     cls(f, "bk-boxh");
     var rest = /^\s*[·:—–]?\s*/.exec(t.slice(m[0].length))[0].length, a = m[0].length, b = a + rest;
@@ -1239,17 +1316,25 @@ render();
     }
     wrap(f, b, t.length, "bk-boxt"); if(b > a) wrap(f, a, b, "bk-sep"); wrap(f, 0, a, "bk-lab");
   }
+  /* "Chapter 22: Diabetes Mellitus" as a large number above the title. The words stay as they were for a screen reader. */
+  function opener(h){
+    var m = h && !h.classList.contains("bk-chap") && /^(Chapter|Appendix)\s+(\w+):\s+(.+)$/.exec(txt(h));
+    if(!m) return;
+    var no = document.createElement("span"), b = document.createElement("b"), i = document.createElement("i");
+    no.className = "bk-chno"; b.textContent = m[2]; i.textContent = ": ";
+    no.append(m[1] + " ", b, i); h.replaceChildren(no, m[3]); cls(h, "bk-chap");
+  }
   function mark(){
     var open = main.querySelector(".osn-open");
-    if(open){ for(var o = open; o && o !== main; o = o.parentElement) cls(o, "bk-wrap"); return; }
-    all("input[type=radio],input[type=checkbox],.q button.opt").forEach(function(i){   /* Chapter 36 uses buttons; .qf is question_formats.js */
+    if(open){ for(var o = open; o && o !== main; o = o.parentElement) cls(o, "bk-wrap"); opener(open.querySelector("h1")); return; }
+    all("input[type=radio],input[type=checkbox],.q button.opt,.numrow input").forEach(function(i){   /* Chapter 36 uses buttons; .qf is question_formats.js */
       var q = i.closest(".qcard,.q,.qblock") || i.closest("fieldset"), l = i.closest("label,button");
       if(!q || i.closest(".qf")) return;
-      cls(q, "bk-q"); if(l) cls(l, "bk-opt");
+      cls(q, "bk-q"); if(l && !i.closest(".numrow")) cls(l, "bk-opt");
       for(var p = q.parentElement; p && p !== main; p = p.parentElement) cls(p, "bk-flat");
     });
-    all("aside.box").forEach(callout);
-    var hs = all("h1,h2,h3,h4,h5,h6").filter(function(h){ return !h.closest(".bk-box,.bk-q,footer,.pager,[data-osn-hid]"); });
+    all("aside.box,div.box[class*=\"box-\"]").forEach(callout);
+    var hs = all("h1,h2,h3,h4,h5,h6").filter(function(h){ return !h.closest(".bk-box,.bk-q,.sm-ex,.sm-card,.sm-card2,.sm-formula,.plug,footer,.pager,[data-osn-hid]"); });
     var t = hs.filter(function(h){ return /^H[12]$/.test(h.tagName) && h.getClientRects().length; })[0];
     if(t){
       cls(t, "bk-title");
@@ -1271,11 +1356,206 @@ render();
       cls(f.filter(function(e){ return e.tagName === "BUTTON"; })[0] || f[0], "bk-flash");
     }
     all("p,div").forEach(function(e){ if(!e.children.length || e.children.length < 3) if(!e.closest(".bk-q,.bk-flash,.pager,footer") && /^(Score: )?\d+ (of|\/) \d+ correct/.test(txt(e)) && txt(e).length < 60 && !e.querySelector("button,p,div")) cls(e, "bk-score"); });
+    /* tables of four or more columns, or three with long entries: on a phone each row becomes a short labelled list (book_look.css) */
+    all(".tbl table:not(.bk-stack,.steps,.lo)").forEach(function(t){
+      var h = t.tHead && t.tHead.rows.length === 1 && t.tHead.rows[0].cells;
+      if(!h || h.length < 3 || (h.length === 3 && !all("td", t).some(function(c){ return txt(c).length > 70; })) || t.closest(".qf,.bk-q") || t.querySelector("[colspan],[rowspan]")) return;
+      cls(t, "bk-stack");
+      Array.prototype.forEach.call(t.tBodies, function(b){ Array.prototype.forEach.call(b.rows, function(r){
+        Array.prototype.forEach.call(r.cells, function(c, i){ if(i && h[i]) c.setAttribute("data-l", txt(h[i])); });
+      }); });
+    });
     all("dl").forEach(function(d){ if(d.querySelectorAll("dt").length > 8 && !d.closest(".box")) cls(d, "bk-gloss"); });
   }
   var obs = new MutationObserver(run);
   function run(){ obs.disconnect(); try { mark(); } catch(e){ if(window.console) console.error(e); } finally { obs.observe(main, {childList: true, subtree: true}); } }
   window.addEventListener("hashchange", function(){ setTimeout(run, 0); });
+  run();
+})();
+</script>
+<script id="osn-flow">
+/* Text around the figures (optimize_site.py, _tools/book_flow.js): the way a printed textbook sets them.
+   Each page is measured as it stands on the reader's screen, and every figure gets the best of four places:
+     side  text flows beside it, on the right of the column
+     row   two or three figures that follow each other stand in one row, at one height
+     cap   there is no text to go beside it, so its own caption does
+     full  a picture with small lettering, or a very wide one, keeps the whole column
+   A figure moves up past the paragraphs that lead to it when that puts text beside it, never out of its section and
+   never past another figure. On a phone everything is one column. "Enlarge" opens the picture at full size.
+   Names in WIDE and LARGE come from _tools/<book>_pdf/wide_figures.json and large_figures.json. No wording is changed. */
+(function(){
+  "use strict";
+  var WIDE = ["7bb1a9376109.jpg"], LARGE = [];
+  var main = document.querySelector("main"); if(!main) return;
+  var NARROW = 540, TALL = 430, GAP = 28, WIDEST = 2.6, log = [], last = 0;
+
+  function name(f){ var i = f.querySelector("img"); return i ? (i.getAttribute("src") || "").split("/").pop() : ""; }
+  function ratio(f){ var i = f.querySelector("img"), w = +i.getAttribute("width"), h = +i.getAttribute("height"); return w && h ? w / h : i.naturalWidth / i.naturalHeight || 1.4; }
+  function has(list, f){ return list.indexOf(name(f)) >= 0; }
+  function box(e){ return e.getBoundingClientRect(); }
+  function add(e, c){ if(!e.classList.contains(c)){ e.classList.add(c); log.push(function(){ e.classList.remove(c); }); } }
+  function width(f, v){ f.style.setProperty("--fw", v); log.push(function(){ f.style.removeProperty("--fw"); }); }
+  function put(f, before){            /* move a figure up, and remember where it came from */
+    var mark = document.createComment("figure"); f.parentNode.insertBefore(mark, f); f.parentNode.insertBefore(f, before);
+    log.push(function(){ if(mark.parentNode) mark.parentNode.replaceChild(f, mark); });
+  }
+  function back(to){ while(log.length > to) log.pop()(); }
+  function mode(f, m){ f.setAttribute("data-fl", m); }
+
+  function isFig(e){ return !!e && e.tagName === "FIGURE" && !!e.querySelector("img"); }
+  function isHead(e){ return /^H[1-6]$/.test(e.tagName); }
+  function isText(e){ return /^(P|UL|OL|DL|H[2-6]|BLOCKQUOTE)$/.test(e.tagName) && !/\b(formula|docnote|sbar|content-note|bk-gloss)\b/.test(e.className); }
+  function mayNarrow(e){              /* boxes, short notes and small tables may stand beside a figure, if they end with it */
+    if(e.classList.contains("tbl")){
+      var t = e.querySelector("table"), r = t && t.rows[0];
+      return !!r && r.cells.length <= 3 && !t.classList.contains("steps") && !t.classList.contains("lo");
+    }
+    return /^(ASIDE|DL|P|UL)$/.test(e.tagName) || /\b(docnote|sbar|formula)\b/.test(e.className);
+  }
+
+  /* Float a figure where it stands. Returns the blank space it leaves below the text beside it, in pixels.
+     own: only text of the section that the figure is in. */
+  function side(f, size, own){
+    var W = f.parentNode.clientWidth, r = ratio(f);
+    var w = r >= 1.15 ? .46 * W : Math.max(.29 * W, Math.min(.44 * W, TALL * r));
+    w = Math.min(.53 * W, Math.max(has(LARGE, f) ? .5 * W : 0, w * size));
+    add(f, "bk-side"); width(f, (100 * w / W).toFixed(2) + "%");
+    var F = box(f), end = F.top, e = f.nextElementSibling, seen = [], b, late;
+    while(e){
+      if(isFig(e) || e.classList.contains("fig-row") || e.classList.contains("bk-row") || e.classList.contains("pager")) { add(e, "bk-clear"); break; }
+      if(!isText(e)){
+        b = false;
+        if(mayNarrow(e)){
+          var n = log.length; add(e, "bk-beside"); b = box(e);
+          if(b.top < F.bottom - 60 && b.bottom < F.bottom + 100 && e.scrollWidth <= e.clientWidth + 1) { end = b.bottom; seen.push(e); e = e.nextElementSibling; continue; }
+          if(b.top >= F.bottom - 1){ end = F.bottom; back(n); break; }
+          back(n);
+        }
+        add(e, "bk-clear");
+        break;
+      }
+      b = box(e);
+      if(b.top >= F.bottom - 1){ end = F.bottom; break; }
+      if(isHead(e) && own){ add(e, "bk-clear"); break; }
+      if(isHead(e) && b.top > F.bottom - 84){ add(e, "bk-clear"); break; }     /* a heading with only a line of text beside the figure */
+      seen.push(e); end = b.bottom;
+      if(end >= F.bottom) break;
+      e = e.nextElementSibling;
+    }
+    if(e && e.classList.contains("bk-clear")) while(seen.length && isHead(seen[seen.length - 1])){       /* a heading stays with what it heads */
+      add(late = seen.pop(), "bk-clear"); end = seen.length ? box(seen[seen.length - 1]).bottom : F.top;
+    }
+    return seen.length ? Math.max(0, F.bottom - end) : F.height;
+  }
+  function good(f, blank){ return blank <= Math.max(60, .17 * box(f).height); }
+  var SIZES = [1, .86, 1.14];          /* the usual width first, then a little smaller or larger if that fits the text better */
+  function fits(f, own, ok){
+    var n = log.length;
+    for(var i = 0; i < SIZES.length; i++){ if(good(f, side(f, SIZES[i], own)) && (!ok || ok())) return true; back(n); }
+    return false;
+  }
+  function down(f, own){ if(!fits(f, own)) return false; mode(f, "side"); return true; }
+  function up(f){
+    var n = log.length, e = f, k;
+    for(k = 0; k < 5; k++){
+      e = e.previousElementSibling;
+      if(!e || !isText(e) || e.classList.contains("bk-clear")) break;
+      put(f, e);
+      if(fits(f, false, function(){ return Math.abs(box(f).top - box(e).top) < 60; })){ mode(f, "up"); return true; }
+      back(n);
+      if(isHead(e)) break;            /* beside the heading of its own section, but no higher */
+    }
+    return false;
+  }
+  /* text of its own section first: below it, then above it; the next section only after that */
+  function beside(f){ return down(f, true) || up(f) || down(f, false); }
+  function cap(f){
+    var W = f.parentNode.clientWidth, r = ratio(f);
+    if(r > 1.9){ mode(f, "full"); return; }
+    add(f, "bk-cap"); width(f, (100 * Math.min(.58, TALL * r / W)).toFixed(2) + "%"); mode(f, "cap");
+  }
+  function row(figs){
+    var W = figs[0].parentNode.clientWidth, d = document.createElement("div"), sum = 0, p = figs[0].parentNode;
+    var rs = figs.map(ratio), all = rs.reduce(function(a, b){ return a + b; }, 0);
+    rs = rs.map(function(r){ return Math.max(r, .56 * all / figs.length); });
+    sum = rs.reduce(function(a, b){ return a + b; }, 0);
+    d.className = "bk-row"; p.insertBefore(d, figs[0]);
+    d.style.maxWidth = Math.round(Math.min(W, 400 * sum + GAP * (figs.length - 1))) + "px";
+    figs.forEach(function(f, i){ d.appendChild(f); f.style.setProperty("--fg", rs[i].toFixed(3)); mode(f, "row"); });
+    log.push(function(){ figs.forEach(function(f){ if(d.parentNode) d.parentNode.insertBefore(f, d); f.style.removeProperty("--fg"); }); d.remove(); });
+  }
+  function rows(figs){
+    var n = figs.length, W = n && figs[0].parentNode.clientWidth;
+    if(!n) return;
+    if(n === 1){ if(!beside(figs[0])) cap(figs[0]); return; }
+    var three = n === 3 || n >= 5;
+    if(three){
+      var r3 = figs.slice(0, 3).map(ratio), s = r3[0] + r3[1] + r3[2];
+      three = s <= 4.3 && Math.min.apply(null, r3) * (W - 2 * GAP) / s >= 165;
+    }
+    var k = three ? 3 : 2;
+    row(figs.slice(0, k)); rows(figs.slice(k));
+  }
+  function solve(run){
+    var n = log.length;
+    if(run.length === 1){ rows(run); return; }
+    var a = up(run[0]), z = down(run[run.length - 1]), left = run.length - (a ? 1 : 0) - (z ? 1 : 0);
+    if(left === 1){             /* one would be left alone: keep it with a neighbour instead */
+      back(n); a = run.length > 2 && up(run[0]);
+      z = !a && run.length > 2 && down(run[run.length - 1]);
+    }
+    rows(run.slice(a ? 1 : 0, run.length - (z ? 1 : 0)));
+  }
+  function lay(){
+    var figs = Array.prototype.slice.call(main.querySelectorAll("figure.fig")).filter(isFig);
+    if(!figs.length || figs.every(function(f){ return f.hasAttribute("data-fl"); }) && main.clientWidth === last) return;
+    back(0); last = main.clientWidth;
+    figs.forEach(function(f){ enlarge(f); f.removeAttribute("data-fl"); });
+    var run = [];
+    figs.forEach(function(f, i){
+      var p = f.parentNode, plain = !p.classList.contains("fig-row") && p.clientWidth >= NARROW && !f.closest(".bk-q");
+      if(!plain){ mode(f, "as-is"); return; }
+      if(has(WIDE, f) || ratio(f) > WIDEST){ mode(f, "full"); return; }
+      run.push(f);
+      if(f.nextElementSibling === figs[i + 1] && figs[i + 1] && !has(WIDE, figs[i + 1]) && ratio(figs[i + 1]) <= WIDEST) return;
+      solve(run); run = [];
+    });
+  }
+
+  /* Enlarge */
+  var dlg;
+  function open(f){
+    var im = f.querySelector("img"), c = f.querySelector("figcaption");
+    if(!dlg){
+      dlg = document.createElement("dialog"); dlg.className = "bk-dialog";
+      dlg.innerHTML = '<form method="dialog"><button class="bk-close">Close</button></form><div class="bk-big"></div><div class="bk-bigcap"></div>';
+      document.body.appendChild(dlg);
+      dlg.addEventListener("click", function(e){ if(e.target === dlg) dlg.close(); });
+    }
+    var big = document.createElement("img"); big.src = im.src; big.alt = im.alt; big.width = im.getAttribute("width"); big.height = im.getAttribute("height");
+    dlg.children[1].replaceChildren(big);
+    dlg.children[2].innerHTML = c ? c.innerHTML : "";
+    dlg.setAttribute("aria-label", title(f)); dlg.showModal();
+  }
+  function title(f){ var m = /Figure\s+\d+\.\d+/.exec(f.textContent); return m ? m[0] : "Figure"; }
+  function enlarge(f){
+    var im = f.querySelector("img");
+    if(f.querySelector(".bk-zoom") || im.closest("button,a")) return;
+    var s = document.createElement("span"), b = document.createElement("button");
+    s.className = "bk-pic"; im.parentNode.insertBefore(s, im); s.appendChild(im);
+    b.type = "button"; b.className = "bk-zoom"; b.textContent = "Enlarge"; b.setAttribute("aria-label", "Enlarge " + title(f));
+    b.addEventListener("click", function(){ open(f); }); im.addEventListener("click", function(){ open(f); });
+    s.appendChild(b);
+  }
+
+  var obs = new MutationObserver(run), wait;
+  function run(){
+    obs.disconnect();
+    try { lay(); } catch(e){ if(window.console) console.error(e); } finally { obs.observe(main, {childList: true, subtree: true}); }
+  }
+  function again(){ if(main.clientWidth !== last || again.force){ again.force = false; last = -1; run(); } }
+  window.addEventListener("resize", function(){ clearTimeout(wait); wait = setTimeout(again, 120); });
+  if(document.fonts && document.fonts.ready) document.fonts.ready.then(function(){ again.force = true; again(); });
   run();
 })();
 </script>

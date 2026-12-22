@@ -624,6 +624,143 @@ html[data-theme="dark"] .osn-logo-title.on-light{display:none}
  "image": "https://opensourcenursing.ca/assets/og/survival-math-sm15-bb83d52e.png"
 }
 </script>
+<style id="osn-book-style">
+/* ==== Textbook look, shared by all 36 chapters (_tools/book_look.css, added by optimize_site.py). book_look.js adds the bk- names.
+   ":is(main,#_)" gives these rules enough weight to apply over each chapter's own styles. ==== */
+html:root{--bg:#FFFFFF;--surface:#FFFFFF;--sand:#E6EAF0;--ink:#1F2933;--muted:#536070;--line:#D5DCE4;--line-strong:#66768A;--accent:#1E3A5F;--accent-soft:#E3EAF3;--terracotta:#B3261E;--link:#A1221B;
+--c-deeper:#5A4B81;--c-scope:#1F3A5F;--c-canada:#A3231C;--c-judgment:#2B547E;--c-safety:#A34A06;--c-education:#2A663B;--c-lifespan:#7D4F2A;--c-meds:#1F6173;--c-story:#4A5568}
+html:root[data-theme="dark"]{--bg:#0F1722;--surface:#16202C;--sand:#1D2836;--ink:#E3EAF3;--muted:#A9B5C4;--line:#34404F;--line-strong:#8A9BB0;--accent:#C9D8EA;--accent-soft:#1F2B3A;--terracotta:#F07B72;--link:#F28B82;
+--c-deeper:#B7A8E0;--c-scope:#9DBBE0;--c-canada:#F28B82;--c-judgment:#8DB7E3;--c-safety:#F0A955;--c-education:#86CF9C;--c-lifespan:#D9A577;--c-meds:#83C6D6;--c-story:#B4BFCE}
+@media (prefers-color-scheme:dark){html:root:not([data-theme="light"]){--bg:#0F1722;--surface:#16202C;--sand:#1D2836;--ink:#E3EAF3;--muted:#A9B5C4;--line:#34404F;--line-strong:#8A9BB0;--accent:#C9D8EA;--accent-soft:#1F2B3A;--terracotta:#F07B72;--link:#F28B82;
+--c-deeper:#B7A8E0;--c-scope:#9DBBE0;--c-canada:#F28B82;--c-judgment:#8DB7E3;--c-safety:#F0A955;--c-education:#86CF9C;--c-lifespan:#D9A577;--c-meds:#83C6D6;--c-story:#B4BFCE}}
+@media screen{
+/* one text column, in the same place in every chapter */
+html.bk body main:is(main,#_){margin:0;max-width:none;width:auto;min-width:0;padding:2rem max(clamp(1rem,4vw,3rem),calc((100% - 50rem)/2)) 3rem;background:none;border:0;box-shadow:none;color:var(--ink)}
+html.bk :is(main,#_) .bk-wrap{max-width:none;width:auto;margin:0;padding:0;background:none;border:0;border-radius:0;box-shadow:none}
+html.bk :is(main,#_) .bk-flat{max-width:none;padding:0;background:none;border:0;border-radius:0;box-shadow:none}
+html.bk :is(main,#_) .bk-oldk{display:none}
+html.bk :is(main,#_) .bk-kicker{margin:0 0 .4rem;padding:0;font-size:.8rem;font-weight:700;line-height:1.3;letter-spacing:.07em;text-transform:uppercase;color:var(--link)}
+html.bk :is(main,#_) .bk-title{margin:0 0 1.5rem;padding:0 0 .8rem;border:0;border-bottom:2px solid var(--accent);background:none;font-size:clamp(1.55rem,1.2rem + 1.3vw,2.05rem);font-weight:700;line-height:1.22;letter-spacing:-.005em;text-transform:none;color:var(--accent);text-wrap:balance}
+html.bk :is(main,#_) :is(.bk-title,.bk-h2,.bk-h3,.bk-h4)::before,html.bk :is(main,#_) :is(.bk-title,.bk-h2,.bk-h3,.bk-h4)::after{content:none}
+html.bk :is(main,#_) .bk-h2{margin:2.4rem 0 .7rem;padding:0;border:0;background:none;font-size:1.38rem;font-weight:700;line-height:1.3;letter-spacing:0;text-transform:none;color:var(--accent)}
+html.bk :is(main,#_) .bk-h3{margin:1.7rem 0 .45rem;padding:0;border:0;background:none;font-size:1.14rem;font-weight:700;line-height:1.35;letter-spacing:0;text-transform:none;color:var(--accent)}
+html.bk :is(main,#_) .bk-h4{margin:1.4rem 0 .35rem;padding:0;border:0;background:none;font-size:1.02rem;font-weight:700;line-height:1.4;letter-spacing:0;text-transform:none;color:var(--ink)}
+/* running text: lists breathe, figures in tables line up, no single word on a last line */
+html.bk :is(main,#_) :is(p,li,dd,figcaption){text-wrap:pretty}
+html.bk :is(main,#_) :is(ul,ol):not([class])>li{margin:.32rem 0}
+html.bk :is(main,#_) :is(ul,ol):not([class])>li::marker{color:var(--accent)}
+html.bk :is(main,#_) .docnote{background:color-mix(in srgb,var(--accent) 5%,var(--surface));border-left-width:4px;border-radius:0 4px 4px 0}
+html.bk :is(main,#_) dl.sbar{border:0;border-left:2px solid var(--line-strong);border-radius:0;padding:.2rem 0 .2rem 1rem}
+/* chapter opener: the number and title as they stand in the printed book */
+html.bk main .osn-open h1.osn-h1.bk-chap{display:block;margin:.3rem 0 1.1rem!important;padding:0 0 1.1rem!important;border-bottom:2px solid var(--accent)!important;font-size:clamp(1.75rem,1.2rem + 2vw,2.6rem)!important;line-height:1.16!important;text-wrap:balance}
+html.bk main .osn-open h1.osn-h1.bk-chap::after{content:none}
+html.bk main .osn-open .bk-chno{display:flex;align-items:baseline;gap:.55rem;margin:0 0 .5rem;color:var(--link);font-size:1.15rem;line-height:1}
+html.bk main .osn-open .bk-chno b{font-size:clamp(3.2rem,2.4rem + 2.6vw,4.4rem);font-weight:700;letter-spacing:-.02em}
+html.bk main .osn-open .bk-chno i{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
+html.bk main .osn-open .osn-lead{font-size:1.16rem!important;line-height:1.55!important;max-width:none!important;color:var(--accent)!important}
+html.bk :is(main,#_) a:not([class],.osn-open *,.osn-footer *,:is(h1,h2,h3,h4) *){color:var(--link)}
+html.bk :is(main,#_) .btn.secondary:not(:disabled,[aria-pressed="true"]){color:var(--accent)}
+html.bk :is(main,#_) .osn-footer{background:none;border:0;border-top:1px solid var(--line);margin:2rem 0 0;padding:1.2rem 0 0}
+/* callouts: a coloured rule and label, then the title */
+html.bk :is(main,#_) .bk-box{--c:var(--c-meds);margin:1.7rem 0;padding:1rem 1.25rem 1.1rem;background:color-mix(in srgb,var(--c) 6%,var(--surface));border:0;border-left:4px solid var(--c);border-radius:0 4px 4px 0;box-shadow:none;color:var(--ink);max-width:none}
+html.bk :is(main,#_) .box-going-deeper,html.bk :is(main,#_) .box-rn-only{--c:var(--c-deeper)}
+html.bk :is(main,#_) .box-scope-in-practice{--c:var(--c-scope)}
+html.bk :is(main,#_) .box-canadian-context{--c:var(--c-canada)}
+html.bk :is(main,#_) .box-clinical-judgment{--c:var(--c-judgment)}
+html.bk :is(main,#_) .box-clinical-safety{--c:var(--c-safety)}
+html.bk :is(main,#_) .box-patient-education{--c:var(--c-education)}
+html.bk :is(main,#_) .box-lifespan-considerations{--c:var(--c-lifespan)}
+html.bk :is(main,#_) .box-medications{--c:var(--c-meds)}
+html.bk :is(main,#_) .box-practice-story{--c:var(--c-story)}
+html.bk :is(main,#_) .bk-boxh>.bk-boxt{display:block}
+/* Survival Math: text as wide as its boxes */
+html.bk main .page :is(p,li){max-width:none}
+html.bk main .page .sm-ex>h3{color:var(--accent)}
+html.bk :is(main,#_) .bk-box::before,html.bk :is(main,#_) .bk-boxh::before,html.bk :is(main,#_) .bk-boxh::after{content:none}
+html.bk :is(main,#_) .bk-boxh{display:block;margin:0 0 .5rem;padding:0;border:0;background:none;font-size:1.1rem;font-weight:700;font-style:normal;line-height:1.35;letter-spacing:0;text-transform:none;color:var(--ink)}
+html.bk :is(main,#_) .bk-lab,html.bk :is(main,#_) .bk-only{display:block;margin:0 0 .2rem;padding:0;background:none;border:0;font-size:.78rem;font-weight:700;line-height:1.4;letter-spacing:.07em;text-transform:uppercase;color:var(--c)}
+html.bk :is(main,#_) .bk-lab *{color:inherit}
+html.bk :is(main,#_) .bk-sep{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:pre}
+html.bk :is(main,#_) .bk-box>.bk-boxt{display:block;margin:0 0 .5rem;padding:0;font-size:1.1rem;font-weight:700;font-style:normal;line-height:1.35;color:var(--ink)}
+html.bk :is(main,#_) .bk-box>:last-child{margin-bottom:0}
+/* ruled tables */
+html.bk :is(main,#_) .tbl{margin:1.7rem 0;padding:0;background:none;border:0;border-radius:0;box-shadow:none}
+html.bk :is(main,#_) .tbl table{border-collapse:collapse;border-spacing:0;background:none;border:0;border-top:2px solid var(--accent);border-bottom:2px solid var(--accent);border-radius:0;font-size:.94rem;line-height:1.5}
+html.bk :is(main,#_) .tbl caption{padding:0 0 .55rem;background:none;border:0;text-align:left;font-size:1rem;font-weight:700;font-style:normal;line-height:1.4;color:var(--accent)}
+html.bk :is(main,#_) .tbl thead th{padding:.55rem .7rem;background:var(--accent-soft);border:0;border-bottom:1px solid var(--accent);text-align:left;vertical-align:bottom;font-size:inherit;font-weight:700;letter-spacing:0;text-transform:none;color:var(--accent)}
+html.bk :is(main,#_) .tbl :is(tbody th,td){padding:.55rem .7rem;background:none;border:0;border-top:1px solid var(--line);vertical-align:top;color:var(--ink)}
+html.bk :is(main,#_) .tbl tbody th{text-align:left;font-weight:700}
+html.bk :is(main,#_) .tbl tbody tr{background:none}
+html.bk :is(main,#_) .tbl tbody tr:first-child>*{border-top:0}
+@media (max-width:600px){
+html.bk :is(main,#_) .tbl table.bk-stack,html.bk :is(main,#_) .tbl table.bk-stack :is(caption,tbody,tr,th,td){display:block;width:auto;min-width:0;max-width:none}
+html.bk :is(main,#_) .tbl table.bk-stack thead{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
+html.bk :is(main,#_) .tbl table.bk-stack tbody tr{padding:.75rem 0;border-top:1px solid var(--line-strong)}
+html.bk :is(main,#_) .tbl table.bk-stack tbody tr:first-child{border-top:0}
+html.bk :is(main,#_) .tbl table.bk-stack tbody tr>*{padding:0 0 .4rem;border:0;text-align:left;white-space:normal}
+html.bk :is(main,#_) .tbl table.bk-stack tbody tr>:first-child{padding-bottom:.45rem;font-size:1.02rem;font-weight:700;color:var(--accent)}
+html.bk :is(main,#_) .tbl table.bk-stack [data-l]::before{content:attr(data-l);display:block;font-size:.78rem;font-weight:700;line-height:1.4;color:var(--muted)}
+}
+/* figures: the picture on a white plate, the caption on the page */
+html.bk :is(main,#_) figure.fig{background:none;border:0;border-radius:0;box-shadow:none;padding:0;margin-top:1.8rem;margin-bottom:1.8rem}
+html.bk :is(main,#_) figure.fig img{background:#fff;border:1px solid var(--line);border-radius:4px;box-shadow:none}
+html.bk :is(main,#_) figure.fig figcaption{margin:.65rem 0 0;padding:0;background:none;border:0;text-align:left;font-size:.94rem;font-style:normal;line-height:1.5;color:var(--ink)}
+html.bk :is(main,#_) figure.fig figcaption>strong:first-child,html.bk :is(main,#_) figure.fig figcaption>b:first-child{color:var(--accent)}
+html.bk :is(main,#_) figure.fig .credit{display:block;margin:.25rem 0 0;font-size:.82rem;line-height:1.45;color:var(--muted)}
+html.bk :is(main,#_) .fig-row figure.fig{margin:0}
+/* numbered steps and takeaways */
+html.bk :is(main,#_) ol.steps,html.bk :is(main,#_) ol.takeaways{counter-reset:bk;list-style:none;margin:1.1rem 0;padding:0;background:none;border:0}
+html.bk :is(main,#_) ol.steps>li{counter-increment:bk;display:block;position:relative;margin:.35rem 0;padding:.25rem 0 .25rem 2.5rem;background:none;border:0;border-radius:0;box-shadow:none}
+html.bk :is(main,#_) ol.takeaways>li{counter-increment:bk;display:block;position:relative;margin:0;padding:.75rem 0 .75rem 2.8rem;background:none;border:0;border-top:1px solid var(--line);border-radius:0;box-shadow:none}
+html.bk :is(main,#_) ol.takeaways>li:last-child{border-bottom:1px solid var(--line)}
+html.bk :is(main,#_) :is(ol.steps,ol.takeaways)>li::before{content:counter(bk);position:absolute;left:0;top:.3rem;display:grid;place-items:center;width:1.65rem;height:1.65rem;margin:0;padding:0;border:0;border-radius:50%;background:var(--accent);color:var(--surface);font-size:.88rem;font-weight:700;line-height:1}
+html.bk :is(main,#_) ol.takeaways>li::before{top:.75rem}
+html.bk :is(main,#_) ol.takeaways>li::after,html.bk :is(main,#_) ol.steps>li::after{content:none}
+/* questions */
+html.bk :is(main,#_) .bk-q{margin:1.5rem 0;padding:1.1rem 1.25rem 1.2rem;background:var(--surface);border:1px solid var(--line);border-top:3px solid var(--accent);border-radius:0 0 6px 6px;box-shadow:none}
+html.bk :is(main,#_) .bk-q legend,html.bk :is(main,#_) .bk-q .qstem,html.bk :is(main,#_) .bk-q .stem{font-size:1.05rem;line-height:1.55;color:var(--ink)}
+html.bk :is(main,#_) .bk-q fieldset{margin-left:0;margin-right:0;padding:0;border:0;min-width:0}
+html.bk :is(main,#_) .bk-opt{margin:.5rem 0;padding:.6rem .8rem;border-width:1px;border-radius:4px;box-shadow:none;font-size:1rem;line-height:1.5}
+html.bk :is(main,#_) button.bk-opt{width:100%;text-align:left;color:var(--ink)}
+html.bk :is(main,#_) :not(.correct,.right,.is-right,.wrong,.incorrect,.is-wrong)>.bk-opt:not(.correct,.right,.is-right,.wrong,.incorrect,.is-wrong,:hover,[aria-pressed="true"]){background:none;border-color:var(--line)}
+html.bk :is(main,#_) .bk-q :is(.chip,.tag,.pill,.badge,.lvl){display:inline-block;padding:.05rem .55rem;background:none;border:1px solid var(--line-strong);border-radius:99px;font-size:.78rem;font-weight:600;line-height:1.5;letter-spacing:0;text-transform:none;color:var(--muted);vertical-align:.08em}
+html.bk :is(main,#_) .bk-score{display:block;width:auto;margin:0 0 1.3rem;padding:.6rem .9rem;background:var(--accent-soft);border:0;border-radius:4px;font-size:1rem;font-weight:700;color:var(--accent)}
+/* Survival Math: the typed answer and its button on one line */
+@media (min-width:601px){
+html.bk :is(main,#_) .bk-q:has(>.numrow){display:flex;flex-wrap:wrap;align-items:center;gap:.7rem 1.1rem}
+html.bk :is(main,#_) .bk-q:has(>.numrow)>:is(p,.fb){flex:1 0 100%;margin:0!important}
+html.bk :is(main,#_) .bk-q:has(>.numrow)>.numrow{flex-wrap:nowrap;margin:0}
+html.bk :is(main,#_) .bk-q>.numrow>label{flex:none;width:auto;margin:0;padding:0;border:0;white-space:nowrap}
+html.bk :is(main,#_) .bk-q:has(>.numrow)>.qactions{margin:0}
+}
+/* the story of a case is plain text: only its questions are set apart */
+html.bk :is(main,#_) :is(.case,.casebox,.case-box,.case-text,.case-wrap,.case-intro,.case-epilogue,.chart,div.case-data,div.casedata,div.data,.stagehead){max-width:none;padding:0;background:none;border:0;border-radius:0;box-shadow:none}
+html.bk :is(main,#_) ul:is(.case-data,.casedata){padding:0 0 0 1.4rem;background:none;border:0}
+html.bk :is(main,#_) .chart .lbl{display:none}
+html.bk :is(main,#_) .stagehead{margin:2.4rem 0 .7rem;font-size:1.38rem;font-weight:700;line-height:1.3;color:var(--accent)}
+html.bk :is(main,#_) .chart p{padding:0;background:none;border:0;font-size:inherit}
+/* flash card */
+html.bk :is(main,#_) .bk-flash{min-height:11rem;background:var(--surface);color:var(--ink);border:1px solid var(--line-strong);border-top:3px solid var(--accent);border-radius:0 0 6px 6px;box-shadow:none;text-align:center}
+html.bk :is(main,#_) button{box-shadow:none}
+/* glossary, references, previous and next */
+html.bk :is(main,#_) dl.bk-gloss{columns:2 20rem;column-gap:2.4rem;margin:1.2rem 0 0;padding:0;background:none;border:0}
+html.bk :is(main,#_) dl.bk-gloss :is(dt,dd){float:none;padding:0;background:none;border:0}
+html.bk :is(main,#_) dl.bk-gloss dt{margin:.9rem 0 0;font-size:1rem;font-weight:700;color:var(--accent);break-after:avoid}
+html.bk :is(main,#_) dl.bk-gloss dd{margin:.1rem 0 0;font-size:.96rem;line-height:1.5;color:var(--ink);break-inside:avoid;break-before:avoid}
+html.bk :is(main,#_) .refs p{font-size:.95rem;line-height:1.5}
+html.bk :is(main,#_) .pager{display:flex;flex-wrap:wrap;justify-content:space-between;gap:1rem;margin:3rem 0 0;padding:1.1rem 0 0;border:0;border-top:1px solid var(--line);background:none}
+html.bk :is(main,#_) .pager a{flex:0 1 auto;display:block;min-height:44px;max-width:47%;width:auto;margin:0;padding:.35rem 0;background:none;border:0;border-radius:0;box-shadow:none;font-size:1rem;font-weight:700;line-height:1.4;color:var(--accent);text-decoration:none}
+html.bk :is(main,#_) .pager a:hover{text-decoration:underline;text-underline-offset:3px}
+html.bk :is(main,#_) .pager a:is(.next,[rel="next"],:last-child:not(:first-child)){margin-left:auto;text-align:right}
+html.bk :is(main,#_) .pager a :is(b,span,small){display:block;padding:0;font-size:inherit;color:inherit;letter-spacing:0;text-transform:none}
+html.bk :is(main,#_) .pager a :is(small,.lbl,.dir,span:first-child:not(:last-child)){font-size:.85rem;font-weight:400;color:var(--muted)}
+}
+/* the page area takes focus so screen readers start there; it is not a control, so it gets no ring */
+html.bk main:is(main,#_):is(:focus,:focus-visible){outline:none}
+html.bk .osn-header.osn-header [class*="book"]{font-size:.95rem!important;font-style:normal!important;font-weight:400!important}
+html.bk body #side.osn-side #toc a>.tick:first-child{order:2;flex:none;font-size:13px!important}
+html.bk body #side.osn-side #toc a>.tick:first-child+span{flex:1 1 auto!important;font-size:inherit!important}
+</style>
 </head>
 <body>
 <a class="skip" href="#main">Skip to content</a>
@@ -1526,6 +1663,114 @@ go();
     return true;
   }
   if(!start()) window.addEventListener("load", function(){ setTimeout(start, 0); });
+})();
+</script>
+<script id="osn-book">
+/* Textbook look (optimize_site.py, _tools/book_look.js): every chapter was built with its own page code, so this marks the same
+   parts (title, headings, callouts, questions, glossary) with the same names and book_look.css styles them once. It changes no wording. */
+(function(){
+  "use strict";
+  var main = document.querySelector("main"); if(!main) return;
+  var M = {}; try { M = JSON.parse(document.getElementById("data").textContent).meta || {}; } catch(e){}
+  var KICK = "Chapter " + M.chapter + " · " + M.title;
+  var LAB = /^\s*(?:(?:Patient Education|Clinical Safety|Going Deeper|Canadian Context|Lifespan Considerations|Scope in Practice|Medications|Practice Story|Clinical Judgment)(?:\s*[·:(]?\s*RN required[,;·]?\s*PN optional\)?)?|Advanced(?:\s*[·:(—-]\s*optional for PN students\)?)?|RN only(?:\s*[·:(—-]\s*not required for PN students\)?)?)(?=\s*(?:[·:—–]|$))/i;
+  var MATH = {"clinical-safety": "Safety", "scope-in-practice": "Scope in practice", "clinical-judgment": "Clinical judgment", "canadian-context": "Canadian context", "math-tip": "Math tip"};
+  document.documentElement.classList.add("bk");
+  function all(s, r){ return Array.prototype.slice.call((r || main).querySelectorAll(s)); }
+  function cls(e, c){ if(e && !e.classList.contains(c)) e.classList.add(c); }
+  function txt(e){ return (e.textContent || "").replace(/\s+/g, " ").trim(); }
+
+  /* wrap the characters from a to b of an element in a span */
+  function wrap(el, a, b, name){
+    var w = document.createTreeWalker(el, NodeFilter.SHOW_TEXT), n, at = 0, r = document.createRange(), s = false;
+    while((n = w.nextNode())){
+      var end = at + n.data.length;
+      if(!s && a >= at && a < end){ r.setStart(n, a - at); s = true; }
+      if(s && b > at && b < end){ r.setEnd(n, b - at); break; }
+      if(s && b === end){ r.setEnd(n, n.data.length); at = -1; break; }
+      at = end;
+    }
+    if(at >= 0 || b >= el.textContent.length) r.setEnd(el, el.childNodes.length);   /* to the end: take whole tags, so no empty copy is left behind */
+    var sp = document.createElement("span"); sp.className = name;
+    sp.appendChild(r.extractContents()); r.insertNode(sp);
+  }
+  function callout(box){
+    if(box.classList.contains("bk-box")) return;
+    cls(box, "bk-box");
+    var f = box.firstElementChild; if(!f) return;
+    var t = f.textContent, m = LAB.exec(t);
+    if(!m && MATH[(box.className.match(/box-([\w-]+)/) || [])[1]] && /^Survival Math/.test(M.book || "")){      /* Survival Math: the same small label as in its PDF */
+      var l = document.createElement("span"); l.className = "bk-lab"; l.textContent = MATH[box.className.match(/box-([\w-]+)/)[1]];
+      var ti = document.createElement("span"); ti.className = "bk-boxt"; ti.append.apply(ti, Array.prototype.slice.call(f.childNodes));
+      var s = document.createElement("span"); s.className = "bk-sep"; s.textContent = ": ";
+      f.append(l, s, ti); cls(f, "bk-boxh"); return;
+    }
+    if(!m){ if(/^H\d$/.test(f.tagName) || /title/.test(f.className)) cls(f, "bk-boxh"); return; }
+    cls(f, "bk-boxh");
+    var rest = /^\s*[·:—–]?\s*/.exec(t.slice(m[0].length))[0].length, a = m[0].length, b = a + rest;
+    if(b >= t.trimEnd().length){
+      cls(f, "bk-only");
+      var n = f.nextElementSibling;
+      if(n && (/^H\d$/.test(n.tagName) || /box-(sub|title)/.test(n.className))) cls(n, "bk-boxt");
+      return;
+    }
+    wrap(f, b, t.length, "bk-boxt"); if(b > a) wrap(f, a, b, "bk-sep"); wrap(f, 0, a, "bk-lab");
+  }
+  /* "Chapter 22: Diabetes Mellitus" as a large number above the title. The words stay as they were for a screen reader. */
+  function opener(h){
+    var m = h && !h.classList.contains("bk-chap") && /^(Chapter|Appendix)\s+(\w+):\s+(.+)$/.exec(txt(h));
+    if(!m) return;
+    var no = document.createElement("span"), b = document.createElement("b"), i = document.createElement("i");
+    no.className = "bk-chno"; b.textContent = m[2]; i.textContent = ": ";
+    no.append(m[1] + " ", b, i); h.replaceChildren(no, m[3]); cls(h, "bk-chap");
+  }
+  function mark(){
+    var open = main.querySelector(".osn-open");
+    if(open){ for(var o = open; o && o !== main; o = o.parentElement) cls(o, "bk-wrap"); opener(open.querySelector("h1")); return; }
+    all("input[type=radio],input[type=checkbox],.q button.opt,.numrow input").forEach(function(i){   /* Chapter 36 uses buttons; .qf is question_formats.js */
+      var q = i.closest(".qcard,.q,.qblock") || i.closest("fieldset"), l = i.closest("label,button");
+      if(!q || i.closest(".qf")) return;
+      cls(q, "bk-q"); if(l && !i.closest(".numrow")) cls(l, "bk-opt");
+      for(var p = q.parentElement; p && p !== main; p = p.parentElement) cls(p, "bk-flat");
+    });
+    all("aside.box,div.box[class*=\"box-\"]").forEach(callout);
+    var hs = all("h1,h2,h3,h4,h5,h6").filter(function(h){ return !h.closest(".bk-box,.bk-q,.sm-ex,.sm-card,.sm-card2,.sm-formula,.plug,footer,.pager,[data-osn-hid]"); });
+    var t = hs.filter(function(h){ return /^H[12]$/.test(h.tagName) && h.getClientRects().length; })[0];
+    if(t){
+      cls(t, "bk-title");
+      for(var p = t.parentElement; p && p !== main; p = p.parentElement) cls(p, "bk-wrap");
+      var k = t.previousElementSibling;
+      if(!k || !k.classList.contains("bk-kicker")){
+        if(k && /kicker|eyebrow|crumb/.test(k.className)) cls(k, "bk-oldk");
+        k = document.createElement("p"); k.className = "bk-kicker"; k.textContent = KICK; t.parentNode.insertBefore(k, t);
+      }
+      all(".kicker,.page-kicker,.eyebrow,.crumb").forEach(function(c){ if(c !== k && !c.closest(".bk-box,.bk-q") && (c.compareDocumentPosition(t) & 4)) cls(c, "bk-oldk"); });
+      var sub = hs.slice(hs.indexOf(t) + 1), top = Math.min.apply(null, sub.map(function(h){ return +h.tagName[1]; }));
+      sub.forEach(function(h){
+        var c = "bk-h" + Math.min(4, +h.tagName[1] - top + 2);
+        ["bk-h2", "bk-h3", "bk-h4"].forEach(function(x){ if(x !== c) h.classList.remove(x); }); cls(h, c);
+      });
+    }
+    if(/^#\/?terms/.test(location.hash) && !main.querySelector(".bk-flash")){
+      var f = all(".flash,.flashcard,.fc-card,.fc,.cardwrap,.card").filter(function(e){ return !e.closest(".pager,.cards") && !e.querySelector(".card-inner,.card-face"); });
+      cls(f.filter(function(e){ return e.tagName === "BUTTON"; })[0] || f[0], "bk-flash");
+    }
+    all("p,div").forEach(function(e){ if(!e.children.length || e.children.length < 3) if(!e.closest(".bk-q,.bk-flash,.pager,footer") && /^(Score: )?\d+ (of|\/) \d+ correct/.test(txt(e)) && txt(e).length < 60 && !e.querySelector("button,p,div")) cls(e, "bk-score"); });
+    /* tables of four or more columns, or three with long entries: on a phone each row becomes a short labelled list (book_look.css) */
+    all(".tbl table:not(.bk-stack,.steps,.lo)").forEach(function(t){
+      var h = t.tHead && t.tHead.rows.length === 1 && t.tHead.rows[0].cells;
+      if(!h || h.length < 3 || (h.length === 3 && !all("td", t).some(function(c){ return txt(c).length > 70; })) || t.closest(".qf,.bk-q") || t.querySelector("[colspan],[rowspan]")) return;
+      cls(t, "bk-stack");
+      Array.prototype.forEach.call(t.tBodies, function(b){ Array.prototype.forEach.call(b.rows, function(r){
+        Array.prototype.forEach.call(r.cells, function(c, i){ if(i && h[i]) c.setAttribute("data-l", txt(h[i])); });
+      }); });
+    });
+    all("dl").forEach(function(d){ if(d.querySelectorAll("dt").length > 8 && !d.closest(".box")) cls(d, "bk-gloss"); });
+  }
+  var obs = new MutationObserver(run);
+  function run(){ obs.disconnect(); try { mark(); } catch(e){ if(window.console) console.error(e); } finally { obs.observe(main, {childList: true, subtree: true}); } }
+  window.addEventListener("hashchange", function(){ setTimeout(run, 0); });
+  run();
 })();
 </script>
 </body>

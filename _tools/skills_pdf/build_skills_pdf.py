@@ -46,6 +46,7 @@ def load(name, path):
 sys.path.insert(0, os.path.join(HERE, '..', 'medsurg_pdf'))
 import build_medsurg_pdf as book  # noqa: E402
 import figure_wrap  # noqa: E402
+import page_layout
 import slim_pdf  # noqa: E402
 art = load('skills_cover_art', os.path.join(HERE, 'cover_art.py'))
 sys.path.insert(0, HERE)                                # this book's check_pdf.py, not the med-surg one (the worker processes need this too)
@@ -304,6 +305,13 @@ class Chapter(book.Chapter):
             INDEX.mark(soup, self.p + pg['id'], pg['title'])
         return str(soup)
 
+    def set_figures(self, soup):
+        """The med-surg book does this first; here the pairs come before it (see clean)."""
+
+    def shape(self, fig):
+        w, h = book.Image.open(small_path(fig.find('img')['src'])).size
+        return w / h
+
     def pair(self, soup):
         """Figures that follow each other, and that stay clear at half the width, go side by side."""
         run = []
@@ -374,7 +382,10 @@ class Chapter(book.Chapter):
             elif img is not None and large(fig) and 'wrap' not in (fig.get('class') or []):
                 img['style'] = 'width:%.0fpt;max-height:none' % LARGE_WIDE
         self.pair(soup)
+        for kind, n in page_layout.figures(soup, self.shape, half, lambda fig: LARGE_WIDE if large(fig) else 0).items():
+            book.WRAPS[kind] += n
         self.arrange(soup)
+        book.WRAPS['flow'] += page_layout.beside(soup, self.shape)
         for t in soup.find_all('table'):
             for col in t.find_all('colgroup'):
                 col.decompose()
@@ -606,7 +617,7 @@ table.steps tr.crit td:nth-child(2) { font-weight: 700 }
 table.steps td:last-child { font-size: 7.9pt; color: #55616f; overflow-wrap: break-word }
 .docnote { font-family: "Atkinson Mono", "Consolas", monospace; font-size: 8.5pt; line-height: 1.45; background: #f4f6f9; border-left: 4pt solid #1e3a5f; padding: 7pt 10pt; margin: 8pt 0 12pt; overflow-wrap: anywhere; clear: both; break-inside: avoid-page }
 dl.sbar { break-inside: avoid-page }
-dl.sbar dt { float: left; clear: none; width: 16pt; margin: 0 }
+dl.sbar dt { width: 16pt; height: 14pt; margin: 0 0 -14pt }     /* not a float: WeasyPrint sometimes set the text a line too low */
 dl.sbar dd { margin: 0 0 4pt 18pt }
 .legend-star { font-size: 9pt; color: #55616f }
 ul.small { font-size: 7.6pt; line-height: 1.32; padding-left: 12pt }
@@ -678,7 +689,7 @@ def document(only=()):
     head = ('<title>%s</title><meta name="author" content="%s"><meta name="description" content="%s">'
             '<meta name="keywords" content="clinical nursing skills, psychomotor skills, Canada, Ontario, RPN, RN, open textbook">' % (TITLE, AUTHOR, BLURB))
     return ('<!DOCTYPE html><html lang="en-CA"><head><meta charset="utf-8">%s<style>%s\n%s\n%s\n%s\n@page unit { background: #1e3a5f url(%s) no-repeat 0 558.8pt / 612pt 190pt }</style></head><body>%s</body></html>'
-            % (head, book.font_css(), mono_css(), book.CSS, CSS, art.unit_band(), '\n'.join(parts)))
+            % (head, book.font_css(), mono_css(), book.CSS, page_layout.CSS + CSS, art.unit_band(), page_layout.band('\n'.join(parts))))
 
 
 CHAPTER_PDFS = os.path.join(os.path.dirname(OUT), 'chapters')

@@ -10,3 +10,12 @@ Andrew uses Windows 11: always give the exact PowerShell command for anything he
   **Read `Clinical_Nursing_Skills/CLAUDE.md` before working on it.**
 - `ehrsim.html`, `games/`: the EHR simulator and the study games.
 - `assets/img/<chapter>/`: figures; `optimize_site.py`: the site-wide page tidy-up script.
+
+## The look of the three books
+
+- Web: `_tools/book_look.css` and `.js` (headings, boxes, questions, tables) and `_tools/book_flow.css` and `.js` (text beside
+  figures, figures in rows, the Enlarge button; the two nursing books only). Edit those files, never the copies inside the chapters,
+  then run `python optimize_site.py`, which puts them into every chapter. Run it again with `--dry-run`: it should say 0 pages.
+- PDFs: `_tools/medsurg_pdf/page_layout.py` holds what both nursing PDFs share: the navy chapter openers, questions in pairs,
+  references in two columns, captions and boxes beside figures. Survival Math has the same look in `Survival_Math/_source/pdf.py`.
+- Do not put cards that must stay whole in CSS columns in a PDF: WeasyPrint becomes many times slower. Set them in pairs.

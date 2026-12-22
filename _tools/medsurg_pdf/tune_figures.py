@@ -2,7 +2,7 @@
 
 Run it after adding or moving figures, then build the PDF. Give chapter numbers to tune only those:
     python _tools\\medsurg_pdf\\tune_figures.py 4 9
-It lays a chapter out again for every place it tries: about a minute for each chapter. Needs pymupdf as well.
+It lays a chapter out again for every place it tries: less than a minute for each chapter. Needs pymupdf as well.
 With --part NAME it writes to figure_places.NAME.json instead, so that several can run at once; --join puts those together.
 """
 import glob
@@ -13,6 +13,7 @@ import sys
 
 import build_medsurg_pdf as book
 import figure_wrap
+import page_layout
 
 HEAD = '<!DOCTYPE html><html lang="en-CA"><head><meta charset="utf-8"></head><body>%s</body></html>'
 
@@ -33,13 +34,13 @@ def layout(data):
         low = [b[3] for b in pdf[i].get_text('blocks') if 50 < b[3] < 740] + [m['bbox'][3] for m in pdf[i].get_image_info()]
         gap = 736 - max(low or [61])
         blocks = [b for b in pdf[i + 1].get_text('blocks') if b[1] > 50]
-        first = min(blocks, key=lambda b: b[1])[4] if blocks else ''
-        if gap < 45 or re.match(r'Key Terms|Case|Practice Questions|References', first):
+        if gap < 45:
             continue
         total += gap
         top = [m for m in pdf[i + 1].get_image_info() if m['bbox'][1] < 90]
         if top:
-            cap = [b[4] for b in blocks if 0 <= b[1] - top[0]['bbox'][3] < 18]
+            # its caption is under the picture or beside it
+            cap = [b[4] for b in blocks if -8 <= b[1] - top[0]['bbox'][1] and b[1] - top[0]['bbox'][3] < 18 and re.match(r'\s*Figure\s+\d+\.\d+', b[4])]
             m = re.match(r'\s*Figure\s+(\d+\.\d+)', cap[0]) if cap else None
             if m:
                 out.append((gap, i, m.group(1)))
@@ -94,7 +95,7 @@ def main():
     from weasyprint import CSS
     from weasyprint.text.fonts import FontConfiguration
     layout.fonts = FontConfiguration()
-    layout.css = CSS(string=book.font_css() + '\n' + book.CSS, base_url=book.ROOT, font_config=layout.fonts)
+    layout.css = CSS(string=book.font_css() + '\n' + book.CSS + page_layout.CSS, base_url=book.ROOT, font_config=layout.fonts)
     figure_wrap.keep_whole()
     done = []
     for data in book.load_chapters():

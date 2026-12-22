@@ -5,7 +5,7 @@ Usage: python3 pdf.py <reference_chapter.html> <out.pdf>
 Needs WeasyPrint (pip install weasyprint) and the fonts in pdf/fonts.
 """
 import base64
-import re, sys, html as H
+import os, re, sys, html as H
 from pathlib import Path
 from weasyprint import HTML
 import figures
@@ -17,6 +17,7 @@ REF, OUT = sys.argv[1], Path(sys.argv[2])
 ALL = collect(REF)
 CH = [c for c in ALL if c["n"] != "A"]
 assert [c["n"] for c in CH] == list(range(1, 16))
+ONLY = {x for x in os.environ.get("ONLY", "").split()}   # for a quick look at the layout: ONLY="4 5"
 APP = next(c for c in ALL if c["n"] == "A")
 NAME = {**{n: f"Chapter {n}" for n in TITLES}, "A": "Appendix A"}
 TITLES = {**TITLES, "A": APPX_TITLE}
@@ -131,10 +132,58 @@ def questions_page(c, pg):
         if QS[i].get("lead") or not groups:
             groups.append([QS[i].get("lead", ""), []])
         groups[-1][1].append(q_html(QS[i], n))
-    body = "".join((f'<div class="q-lead">{fix_links(clean(lead, n), n)}</div>' if lead else "") + f'<div class="qs qs2">{"".join(qq)}</div>' for lead, qq in groups)
+    body = "".join((f'<div class="q-lead">{fix_links(clean(lead, n), n)}</div>' if lead else "") + f'<div class="qs qs2">{in_pairs(qq)}</div>' for lead, qq in groups)
     if pid in ("practice", "practice-1", "practice-b1"):
         head = head.replace("<h2>", '<h2 class="q-first">')
     return head + intro + body
+
+
+def whole_div(s, at):
+    """Where the <div> that opens at this place ends."""
+    depth = 0
+    for m in re.compile(r"<(/?)div\b[^>]*>").finditer(s, at):
+        depth += -1 if m.group(1) else 1
+        if not depth:
+            return m.end()
+    raise ValueError("a <div> is not closed")
+
+
+def two_halves(m):
+    """An example that stands alone: the first steps on the left, the rest on the right, so that it stays short and whole."""
+    s, steps, at = m.group(0), [], 0
+    while (a := s.find('<div class="sm-step', at)) >= 0:
+        at = whole_div(s, a)
+        steps.append((a, at))
+        if s[at:at + 20].lstrip()[:20] and not s[at:].lstrip().startswith(('<div class="sm-step', "</section>")):
+            return s                                    # something stands between two steps: leave it as it is
+    if len(steps) < 3:
+        return s
+    high = [2 + sum(1 + len(re.sub("<[^>]+>", "", p)) // 46 for p in re.findall(r"<p\b.*?</p>", s[a:b], re.S)) + 1.4 * s[a:b].count('class="keys"') for a, b in steps]
+    cut = min(range(1, len(steps)), key=lambda i: abs(sum(high[:i]) - sum(high[i:])))
+    a, mid, b = steps[0][0], steps[cut][0], steps[-1][1]
+    return f'{s[:a]}<div class="sm-halves"><div>{s[a:mid]}</div><div>{s[mid:b]}</div></div>{s[b:]}'
+
+
+def pair_examples(s):
+    """Worked examples that follow each other stand side by side, two to a row."""
+    one = r'<section class="sm-ex"(?:(?!</section>).)*</section>'
+    beside = {m.start(1) for m in re.finditer(rf'<div class="sm-side">\s*({one})', s, re.S)}      # it already has a figure next to it
+    parts, at = [], 0
+    for m in re.finditer(rf"({one})(\s*({one}))?", s, re.S):
+        parts.append(s[at:m.start()])
+        if m.start() in beside:
+            parts.append(m.group(0))
+        elif m.group(3):
+            parts.append(f'<div class="sm-side sm-two">{m.group(1)}{m.group(3)}</div>')
+        else:
+            parts.append(re.sub(one, two_halves, m.group(1), flags=re.S))
+        at = m.end()
+    return "".join(parts) + s[at:]
+
+
+def in_pairs(qq):
+    """Questions two to a row. CSS columns would do, but WeasyPrint is many times slower at balancing them."""
+    return "".join(f'<div class="q-row">{"".join(qq[i:i + 2])}</div>' for i in range(0, len(qq), 2))
 
 
 # ------------------------------------------------------------------ part pages
@@ -165,7 +214,7 @@ def chapter_html(c):
             inner = questions_page(c, pg)
             cls.append("sec-questions")
         else:
-            inner = fix_links(clean(body, n), n)
+            inner = pair_examples(fix_links(clean(body, n), n))
         if pid == "summary":
             cls.append("sec-summary")
         secs.append(f'<section class="{" ".join(cls)}" id="{sid}">{inner}</section>')
@@ -178,9 +227,9 @@ def chapter_html(c):
     lead = "".join(f'<p class="ch-lead">{H.escape(t)}</p>' for t in c["intro"])
     return (part_page(num) if num and n == PARTS[num - 1][2][0] else "") + (
             f'<section class="chapter{first}" id="c{n}">'
-            f'<header class="ch-open"><p class="ch-kicker">{kicker}</p>'
+            f'<header class="ch-open"><div class="ch-band"><p class="ch-kicker">{kicker}</p>'
             f'<div class="ch-head"><p class="ch-num">{big_n}</p>'
-            f'<h1 class="ch-title" data-run="{NAME[n]} · {H.escape(title)}" data-bm="{NAME[n] if n == "A" else n}. {H.escape(title)}">{H.escape(title)}</h1></div>'
+            f'<h1 class="ch-title" data-run="{NAME[n]} · {H.escape(title)}" data-bm="{NAME[n] if n == "A" else n}. {H.escape(title)}">{H.escape(title)}</h1></div></div>'
             f'{lead}{fix_links(c["outcomes"], n)}</header>' + "".join(secs) + "</section>")
 
 
@@ -294,7 +343,7 @@ CSS = (HERE / "pdf" / "fonts.css").read_text(encoding="utf-8") + f"""
   @top-right {{ content: string(run); font: 600 7.5pt "Atkinson Hyperlegible Next"; color: {MUTED}; letter-spacing: .08em; text-transform: uppercase; vertical-align: bottom; padding-bottom: 14pt }}
   @bottom-right {{ content: counter(page); font: 700 9pt "Atkinson Hyperlegible Next"; color: {LAKE}; vertical-align: top; padding-top: 14pt }}
 }}
-@page :nth(1 of chapter) {{ @top-left {{ content: none }} @top-right {{ content: none }} }}
+@page :nth(1 of chapter) {{ margin-top: 0; @top-left {{ content: none }} @top-right {{ content: none }} }}
 @page :nth(1 of backm) {{ @top-left {{ content: none }} @top-right {{ content: none }} }}
 @page front {{ @top-left {{ content: none }} @top-right {{ content: none }} @bottom-left {{ content: none }} @bottom-right {{ content: none }}
   @bottom-center {{ content: counter(page, lower-roman); font: 700 9pt "Atkinson Hyperlegible Next"; color: {LAKE}; vertical-align: top; padding-top: 14pt }} }}
@@ -302,7 +351,7 @@ CSS = (HERE / "pdf" / "fonts.css").read_text(encoding="utf-8") + f"""
 @page part {{ margin: 0; background: {LAKE}; @top-left {{ content: none }} @top-right {{ content: none }} @bottom-left {{ content: none }} @bottom-right {{ content: none }} }}
 @page partfirst {{ margin: 0; background: {LAKE}; counter-reset: page 1; @top-left {{ content: none }} @top-right {{ content: none }} @bottom-left {{ content: none }} @bottom-right {{ content: none }} }}
 @page blank {{ @top-left {{ content: none }} @top-right {{ content: none }} @bottom-left {{ content: none }} @bottom-right {{ content: none }} }}
-@page :nth(1 of chfirst) {{ @top-left {{ content: none }} @top-right {{ content: none }} }}
+@page :nth(1 of chfirst) {{ margin-top: 0; @top-left {{ content: none }} @top-right {{ content: none }} }}
 
 .mu {{ font-family: "SM Micro" }}
 html {{ font-family: "Atkinson Hyperlegible Next", sans-serif; font-size: 10.5pt; line-height: 1.46; color: {INK}; }}
@@ -311,7 +360,7 @@ p {{ margin: 0 0 7pt; orphans: 3; widows: 3 }}
 a {{ color: {MAPLE}; text-decoration: none }}
 strong, b {{ font-weight: 700 }}
 h1, h2, h3, h4 {{ color: {LAKE}; line-height: 1.22; break-after: avoid; bookmark-level: none }}
-h2 {{ font-size: 15pt; margin: 20pt 0 8pt; padding-top: 6pt; border-top: 1.2pt solid {LINE}; bookmark-level: 2 }}
+h2 {{ font-size: 16pt; margin: 22pt 0 9pt; padding-bottom: 5pt; border-bottom: 1.2pt solid {LAKE}; bookmark-level: 2 }}
 .sec > h2:first-child {{ margin-top: 22pt }}
 h2 + p {{ break-after: avoid }}
 h3 {{ font-size: 11.6pt; margin: 13pt 0 5pt }}
@@ -361,10 +410,12 @@ ul.toc {{ list-style: none; padding: 0; margin: 10pt 0 0; font-size: 10.2pt }}
 .chapter {{ page: chapter; break-before: page }}
 .ch-first {{ page: chfirst }}
 .ch-open {{ margin: 0 0 4pt }} .ch-open h2 {{ bookmark-level: none }}
-.ch-kicker {{ font-size: 8.6pt; font-weight: 700; letter-spacing: .12em; text-transform: uppercase; color: {MUTED}; margin: 0 0 16pt }}
-.ch-head {{ margin: 0 0 16pt; padding-bottom: 13pt; border-bottom: 1.6pt solid {LAKE} }}
-.ch-num {{ font-size: 50pt; font-weight: 700; line-height: 1; color: {MAPLE}; margin: 0 0 6pt; break-after: avoid }}
-.ch-w {{ font-size: 14pt; letter-spacing: .02em }}
+.ch-kicker {{ font-size: 8.6pt; font-weight: 700; letter-spacing: .12em; text-transform: uppercase; color: #C9D3DF; margin: 0 0 16pt }}
+/* the opener: number and title on a navy band that runs to the edges of the page, as in the other two books */
+.ch-band {{ background: {LAKE}; margin: 0 -0.85in 20pt; padding: 0.8in 0.85in 22pt }}
+.ch-head {{ margin: 0 }}
+.ch-num {{ font-size: 50pt; font-weight: 700; line-height: 1; color: #F2B8B2; margin: 0 0 6pt; break-after: avoid }}
+.ch-w {{ font-size: 14pt; letter-spacing: .02em; color: #fff }}
 
 /* teaching figures */
 figure.sm-fig {{ margin: 0; padding: 0; width: 222pt; break-inside: avoid }}
@@ -379,16 +430,20 @@ figure.sm-fig {{ margin: 0; padding: 0; width: 222pt; break-inside: avoid }}
 .sm-side {{ display: flex; gap: 16pt; align-items: flex-start; margin: 10pt 0 14pt; break-inside: avoid; font-size: 10pt; line-height: 1.42 }}
 .sm-side > .sm-ex {{ flex: 1 1 0; min-width: 0; margin: 0; padding: 8pt 10pt 4pt }}
 .sm-side > .sm-fig {{ flex: 0 0 222pt }}
-.sm-side .sm-step {{ display: block; padding: 3pt 0 0 }}
+.sm-two {{ align-items: stretch }}
+.sm-halves {{ display: flex; gap: 18pt; align-items: flex-start; border-top: 0.6pt solid #E1E7EE; font-size: 10pt; line-height: 1.42 }}
+.sm-halves > div {{ flex: 1 1 0; min-width: 0 }} .sm-halves > div > .sm-step:first-child {{ border-top: 0 }}
+.sm-two > .sm-ex {{ flex: 0 0 auto; width: 236.8pt; box-sizing: border-box }}
+:is(.sm-side, .sm-halves) .sm-step {{ display: block; padding: 3pt 0 0 }}
 .sm-side table.pair {{ margin: 4pt 0 6pt }}
-.sm-side .keys {{ margin: 0 0 3pt; line-height: 1.85 }}
-.sm-side .sm-step > b, .sm-side .sm-step > div {{ display: block; width: auto }}
-.sm-side .sm-step > b {{ padding: 0 0 1pt }}
-.sm-side .sm-step.give {{ display: table; padding-top: 6pt }}
-.sm-side .sm-step.give > b {{ display: table-cell; width: 48pt; padding-top: 4pt }}
-.sm-side .sm-step.give > div {{ display: table-cell }}
+:is(.sm-side, .sm-halves) .keys {{ margin: 0 0 3pt; line-height: 1.85 }}
+:is(.sm-side, .sm-halves) .sm-step > b, :is(.sm-side, .sm-halves) .sm-step > div {{ display: block; width: auto }}
+:is(.sm-side, .sm-halves) .sm-step > b {{ padding: 0 0 1pt }}
+:is(.sm-side, .sm-halves) .sm-step.give {{ display: table; padding-top: 6pt }}
+:is(.sm-side, .sm-halves) .sm-step.give > b {{ display: table-cell; width: 48pt; padding-top: 4pt }}
+:is(.sm-side, .sm-halves) .sm-step.give > div {{ display: table-cell }}
 .sm-side .sm-card .what {{ font-size: 9pt }}
-.sm-side .keys kbd {{ padding: 0.5pt 4pt; min-width: 14pt; margin-right: 1.5pt }}
+:is(.sm-side, .sm-halves) .keys kbd {{ padding: 0.5pt 4pt; min-width: 14pt; margin-right: 1.5pt }}
 .sm-fig .sm-svg {{ display: block; width: 100%; height: auto; border: 0.8pt solid {LINE}; border-radius: 4pt; box-sizing: border-box }}
 .sm-fig figcaption {{ margin-top: 5pt; font-size: 9.2pt; color: {MUTED}; line-height: 1.4 }}
 .sm-fig figcaption strong {{ color: {LAKE} }}
@@ -406,7 +461,7 @@ table.pt-list tr td.pt-n, table.pt-list tr:last-child td.pt-n {{ width: 36pt; fo
 .pt-t a {{ color: #fff }}
 .pt-band {{ position: absolute; left: 0; bottom: 0.7in; width: 8.5in }}
 .pt-band .sm-svg {{ display: block; width: 8.5in; height: auto }}
-.ch-title {{ font-size: 28pt; margin: 0; string-set: run attr(data-run); bookmark-level: 1; bookmark-label: attr(data-bm) }}
+.ch-title {{ font-size: 28pt; color: #fff; margin: 0; string-set: run attr(data-run); bookmark-level: 1; bookmark-label: attr(data-bm) }}
 .ch-lead {{ font-size: 12.5pt; line-height: 1.45; color: {LAKE}; margin: 0 0 8pt }}
 .sec-summary {{ break-inside: avoid }}
 .bm-title {{ string-set: run attr(data-run) }}
@@ -476,7 +531,7 @@ table.pair td .sm-card {{ border: 0; padding: 0; background: transparent }}
 .sm-card .what small {{ display: block; font-weight: 400; color: {MUTED} }}
 
 /* worked examples */
-.sm-ex {{ margin: 14pt 0; padding: 9pt 12pt 6pt; border: 0.8pt solid {LINE}; border-top: 2.4pt solid {LAKE}; border-radius: 0 0 3pt 3pt; box-decoration-break: clone; background: #fff }}
+.sm-ex {{ margin: 14pt 0; padding: 9pt 12pt 6pt; border: 0.8pt solid {LINE}; border-top: 2.4pt solid {LAKE}; border-radius: 0 0 3pt 3pt; break-inside: avoid; background: #fff }}
 .sm-ex > h3, .sm-ex > .why, .sm-ex > table.pair, .sm-ex > .sm-one, .sm-ex > p {{ break-after: avoid }}
 .sec-questions > p {{ break-after: avoid }}
 .sm-step {{ break-inside: avoid }}
@@ -514,7 +569,9 @@ dl.terms dd {{ margin: 1pt 0 5pt; break-before: avoid }}
 
 /* practice questions */
 .qs {{ margin-top: 8pt }}
-.qs2 {{ columns: 2; column-gap: 20pt; font-size: 9.8pt; line-height: 1.4 }}
+.qs2 {{ font-size: 9.8pt; line-height: 1.4 }}
+.q-row {{ break-inside: avoid; overflow: hidden; border-bottom: 0.6pt solid #E1E7EE }}
+.q-row > .q {{ float: left; box-sizing: border-box; width: 234pt; border: 0 }} .q-row > .q + .q {{ float: right }}
 .qs2 .q-opts {{ padding-left: 40pt }}
 .q-lead {{ break-inside: avoid; break-after: avoid; margin: 12pt 0 4pt; padding-top: 6pt; border-top: 2pt solid #6A4C93 }}
 .q-lead h3 {{ margin-top: 2pt }}
@@ -561,7 +618,7 @@ doc = f"""<!doctype html><html lang="en-CA"><head><meta charset="utf-8">
 <meta name="generator" content="Survival Math build">
 <style>{CSS}</style></head><body>
 {cover}{titlepage}{copyright}{toc}
-""" + "".join(chapter_html(c) for c in CH + [APP]) + formula_sheet + answers + glossary + references + about_book + "</body></html>"
+""" + "".join(chapter_html(c) for c in CH + [APP] if not ONLY or str(c["n"]) in ONLY) + ("" if ONLY else formula_sheet + answers + glossary + references + about_book) + "</body></html>"
 
 # Screen readers: WeasyPrint gives a description to an <img>, not to an inline drawing. So each drawing goes in as an
 # <img>. A chapter figure gets its whole "Show figure text" description, the cover its label, and the part bands none.
@@ -582,7 +639,7 @@ def svg_label(svg):
 
 
 doc, n_img = re.subn(r'(<svg class="sm-svg".*?</svg>)', as_img, doc, flags=re.S)
-assert n_img == 1 + 6 + 15, f"expected the cover, 6 part bands and 15 figures, found {n_img}"
+assert ONLY or n_img == 1 + 6 + 15, f"expected the cover, 6 part bands and 15 figures, found {n_img}"
 # Atkinson has no micro sign. Without this, the "never write" rows print an empty box.
 doc = doc.replace("µ", '<span class="mu">µ</span>')
 (HERE / "pdf" / "book.html").write_text(doc, encoding="utf-8")
