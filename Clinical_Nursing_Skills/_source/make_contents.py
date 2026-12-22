@@ -64,7 +64,7 @@ def main():
         '<div class="osn-open">', '<div class="sm-title">',
         '<div class="sm-cover" aria-hidden="true"><img src="../assets/img/home/%s" width="612" height="792" alt="" style="display:block;width:100%%;height:auto"></div>' % cover,
         "<div>",
-        '<p class="osn-kicker">OpenSourceNursing.ca · First Edition, December 2026</p>',
+        '<p class="osn-kicker">OpenSourceNursing.ca · First Edition, January 2027</p>',
         '<h1 class="osn-h1">%s</h1>' % BOOK,
         '<p class="osn-by">Andrew Lee, BEd, BN, MN, RN, CCN(C) · Open Source Nursing · CC BY-NC-SA 4.0</p>',
         '<p class="osn-x-row"><a class="osn-x-btn primary" href="%s">Start with Chapter 1 →</a>%s</p>' % (chapters[1][1], button),

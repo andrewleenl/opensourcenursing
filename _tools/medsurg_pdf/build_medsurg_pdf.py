@@ -55,7 +55,7 @@ BOOK = 'Medical-Surgical Nursing'
 SUB = 'A Canadian Open Text'
 AUTHOR = 'Andrew Lee'
 CREDS = 'BEd, BN, MN, RN, CCN(C)'
-EDITION = 'First Edition, December 2026'
+EDITION = 'First Edition, October 2026'
 UNITS = [   # the same units as the chapter list on the home page
     ('I', 'Foundations of Canadian Medical-Surgical Practice', range(1, 7)),
     ('II', 'Cross-Cutting Clinical Priorities in Adult Care', range(7, 12)),

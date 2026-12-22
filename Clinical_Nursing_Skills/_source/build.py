@@ -113,7 +113,7 @@ def main(ch, shell_path=SHELL, out_path=None):
     # questions are numbered in the order in which the reader meets them, so a number can never be used twice
     questions = [qtypes.prepare(dict(q, n=placed.index(q["id"]) + 1, rat=fill(q["rat"], "q", nums, m, ch))) for q in sorted(Q, key=lambda q: placed.index(q["id"]))]
     data = {"meta": {"book": BOOK, "chapter": n_ch, "title": TITLE, "author": "Andrew Lee, BEd, BN, MN, RN, CCN(C)",
-                     "org": "Open Source Nursing", "licence": "CC BY-NC-SA 4.0", "version": "First Edition, December 2026",
+                     "org": "Open Source Nursing", "licence": "CC BY-NC-SA 4.0", "version": "First Edition, January 2027",
                      "latest": "", "store": f"cns-ch{ch}-v1"},
             "pages": pages, "questions": questions, "terms": [{"t": t, "d": d} for t, d in TERMS]}
     js = to_js(data, RAW)

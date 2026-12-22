@@ -60,7 +60,7 @@ import qtypes  # noqa: E402
 book.CACHE = os.path.join(ROOT, '_tools', 'medsurg_pdf', 'cache')          # git already ignores this folder
 BOOK, SUB = 'Clinical Nursing Skills', 'A Canadian Open Text'
 TITLE = BOOK + ': ' + SUB
-AUTHOR, CREDS, EDITION = book.AUTHOR, book.CREDS, book.EDITION
+AUTHOR, CREDS, EDITION = book.AUTHOR, book.CREDS, 'First Edition, January 2027'
 BLURB = 'Twenty chapters and 167 skills for Canadian RPN and RN students, with step-by-step tables, the reason and evidence for each step, cases and practice questions.'
 PARTS = [
     ('I', 'Foundations for Safe Care', range(1, 5)),
@@ -565,7 +565,7 @@ def front(chs):
  <h2>Accessibility</h2>
  <p>The online edition is designed to meet the Accessibility for Ontarians with Disabilities Act (AODA) and the Web Content Accessibility Guidelines (WCAG) 2.1 Level AA, with descriptive alternative text for every figure. This print edition is generated from the same source. It is a tagged PDF: headings, lists, tables, links and figure descriptions can be read by screen readers, and the bookmarks follow the chapters and sections.</p>
  <h2>How to cite this book</h2>
- <p>Lee, A. (2026). <em>Clinical nursing skills: A Canadian open text.</em> Open Source Nursing. https://opensourcenursing.ca</p>
+ <p>Lee, A. (2027). <em>Clinical nursing skills: A Canadian open text.</em> Open Source Nursing. https://opensourcenursing.ca</p>
  <h2>Contact and errata</h2>
  <p>Corrections, suggestions and accessibility feedback are welcome: andrew@opensourcenursing.ca. Corrections and changes, with their dates, are listed at opensourcenursing.ca/errata.html.</p>
  <h2>Disclaimer</h2>

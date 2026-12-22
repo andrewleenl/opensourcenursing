@@ -136,14 +136,14 @@ def about(ch, title, originals=0):
 <p>This chapter is licensed under a <a href="{"https://creativecommons.org/licenses/by-nc-sa/4.0/"}">Creative Commons Attribution-NonCommercial-ShareAlike 4.0 International (CC BY-NC-SA 4.0)</a> licence. You may share and adapt it for non-commercial purposes, with attribution, as long as you distribute your adaptations under the same licence.</p>
 <p>The figures from Wikimedia Commons are not covered by the chapter licence. Each carries its own open licence (public domain, CC0, CC BY or CC BY-SA), stated in its caption and in the Figure Credits on the References page. Reuse each figure according to its own licence.{own}</p>
 <h3>Version</h3>
-<p>Chapter {ch}, First Edition, December 2026. Recommendations reflect the Canadian sources available at the time of writing. Always check current guidelines, product monographs and your agency's policies before applying this content in practice.</p>
+<p>Chapter {ch}, First Edition, January 2027. Recommendations reflect the Canadian sources available at the time of writing. Always check current guidelines, product monographs and your agency's policies before applying this content in practice.</p>
 <h3>How this book was made and reviewed</h3>
 <p><strong>This chapter:</strong> {reviewed(ch)}</p>
 <p>{made()}</p>
 <h3>Accessibility</h3>
 <p>This chapter is designed to meet the Accessibility for Ontarians with Disabilities Act (AODA) and WCAG 2.1 Level AA. It uses semantic headings, landmarks, descriptive alternative text for every figure, keyboard-operable controls, visible focus indicators, and colour contrast that meets AA requirements in both light and dark themes. If you find an accessibility barrier, please report it.</p>
 <h3>How to cite this chapter</h3>
-<p class="cite">Lee, A. (2026). Chapter {ch}: {title}. In <em>Clinical nursing skills: A Canadian open text</em>. Open Source Nursing. <a href="https://opensourcenursing.ca">https://opensourcenursing.ca</a></p>
+<p class="cite">Lee, A. (2027). Chapter {ch}: {title}. In <em>Clinical nursing skills: A Canadian open text</em>. Open Source Nursing. <a href="https://opensourcenursing.ca">https://opensourcenursing.ca</a></p>
 <h3>Contact and errata</h3>
 <p>Please send corrections and suggestions to <a class="mail" href="mailto:andrew@opensourcenursing.ca">andrew@opensourcenursing.ca</a>. Corrections and changes are listed, with their dates, on the <a href="{ERRATA}">errata page</a>.</p>
 '''
