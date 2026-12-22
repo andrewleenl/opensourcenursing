@@ -22,10 +22,10 @@ def build(shell):
     FS = "H and Q come from the final strength."
     liquid_q(bank, "ceftriaxone 500 mg IV daily", L_CEFTRI_IV, 500, "mg", 100, "mg", 1, 5,
              f"{FS} The 9.6 mL is how much you add. It is not Q. {UP} The dose is half the vial. 1 g is 1000 mg, so the mixed vial holds about 1000 ÷ 100 = 10 mL, and 5 mL is half of that.", give_text="Draw up 5 mL. It is then added to an IV bag or given as your agency’s IV drug guide says.")
-    liquid_q(bank, "ceftriaxone 1 g IM now", L_CEFTRI_IM, 1, "g", 250, "mg", 1, 4,
-             f"After the fix, the units match. {UP} But 4 mL is more than 3 mL in one IM site. That is a red flag: Stop. Recheck. Ask. Here the math is right, so the dose may need two sites. Follow your agency’s policy.", give_text="The answer is 4 mL. Before you give it, ask pharmacy or check your agency’s policy about splitting it between two IM sites.", ask="How many mL is the dose?")
-    liquid_q(bank, "ampicillin 250 mg IM every 6 hours", L_AMP, 250, "mg", 250, "mg", 1, 1,
-             f"{FS} D is the same as H, so the answer is Q: 1 mL.")
+    liquid_q(bank, "ceftriaxone 0.9 g IM now", L_CEFTRI_IM, 0.9, "g", 250, "mg", 1, 3.6,
+             f"After the fix, the units match. {UP} But 3.6 mL is more than 3 mL in one IM site. That is a red flag: Stop. Recheck. Ask. Here the math is right, so the dose may need two sites. Follow your agency’s policy.", give_text="The answer is 3.6 mL. Before you give it, ask pharmacy or check your agency’s policy about splitting it between two IM sites.", ask="How many mL is the dose?")
+    liquid_q(bank, "ampicillin 350 mg IM every 6 hours", L_AMP, 350, "mg", 250, "mg", 1, 1.4,
+             f"{FS} {UP}")
     liquid_q(bank, "ampicillin 750 mg IM every 6 hours", L_AMP, 750, "mg", 250, "mg", 1, 3,
              f"{FS} {UP} 3 mL is the most this book allows in one IM site.")
     liquid_q(bank, "cefazolin 750 mg IM every 8 hours", L_CEFAZ, 750, "mg", 334, "mg", 1, 2.2,
@@ -40,14 +40,14 @@ def build(shell):
              f"The strength after mixing is 250 mg in 5 mL, so Q is 5 mL. {UP} Shake the bottle before you measure.")
     liquid_q(bank, "azithromycin 240 mg PO daily", "azithromycin powder for oral suspension · when mixed: 200 mg/5 mL", 240, "mg", 200, "mg", 5, 6,
              f"The strength after mixing is 200 mg in 5 mL, so Q is 5 mL. {UP} Shake the bottle before you measure.")
-    r_right, r_wrong = dhq(500, "mg", 334, "mg", 1), 500 / 1000 * 2.5
-    assert fmt(r_right["ans"]) == "1.5" and fmt(r_wrong) == "1.25"
-    bank.mc(f"Order: <strong>cefazolin 500 mg IM every 8 hours</strong>. Label: <strong>{L_CEFAZ}</strong>. A classmate uses H = 1000 mg and Q = 2.5 mL. What is wrong with that?",
+    r_right, r_wrong = dhq(700, "mg", 334, "mg", 1), 700 / 1000 * 2.5
+    assert fmt(r_right["ans"]) == "2.1" and r_right["shown"] == "2.0958…" and fmt(r_wrong) == "1.75"
+    bank.mc(f"Order: <strong>cefazolin 700 mg IM every 8 hours</strong>. Label: <strong>{L_CEFAZ}</strong>. A classmate uses H = 1000 mg and Q = 2.5 mL. What is wrong with that?",
             ["The powder adds volume, so 2.5 mL holds less than 1000 mg.",
              "D must be changed from mg into g before it is plugged in.",
              "The vial should have been mixed with 3 mL of water instead.",
              "H should be the dose ordered, and D the amount in the vial."], "a",
-            "<strong>A is correct.</strong> When the powder dissolves it takes up space. The 2.5 mL of water becomes about 3 mL of mixed drug. That is why the label prints a final strength. Use it: 500 ÷ 334 × 1 = 1.4970…, which rounds to 1.5 mL. The classmate’s way gives 1.25 mL, which is too little. <strong>B is incorrect:</strong> the order and the final strength are both in mg. <strong>C is incorrect:</strong> add exactly the 2.5 mL of water the label says. About 3 mL is the volume after mixing. <strong>D is incorrect:</strong> D is the dose ordered.")
+            "<strong>A is correct.</strong> When the powder dissolves it takes up space. The 2.5 mL of water becomes about 3 mL of mixed drug. That is why the label prints a final strength. Use it: 700 ÷ 334 × 1 = 2.0958…, which rounds to 2.1 mL. The classmate’s way gives 1.75 mL, which is too little. <strong>B is incorrect:</strong> the order and the final strength are both in mg. <strong>C is incorrect:</strong> add exactly the 2.5 mL of water the label says. About 3 mL is the volume after mixing. <strong>D is incorrect:</strong> D is the dose ordered.")
     bank.mc("You mix a multiple-dose vial and use part of it. The label and your agency allow the rest to be kept. What must you write on the vial?",
             ["The date and time only. The label already gives the strength.",
              "The patient’s room number and the dose that you gave.",
@@ -198,8 +198,8 @@ def build(shell):
         {"t": "product monograph", "d": "The manufacturer’s official document for a drug. It includes the mixing instructions."},
         {"t": "red flag", "d": "A sign that an answer may be wrong. It means: Stop. Recheck. Ask."},
         {"t": "dose ordered (D)", "d": "The amount of drug the prescriber wants the patient to get in one dose. On a simple order, it is the number and unit right after the drug name. If its unit does not match the label, change D to the label’s unit."},
-        {"t": "dose on hand (H)", "d": "The amount of drug named in the strength, such as the 250 mg in 250 mg/5 mL. For an infusion bag, H is the drug in the whole bag (Chapter 13)."},
-        {"t": "quantity (Q)", "d": "What the dose on hand comes in, such as the 5 mL in 250 mg/5 mL, or 1 tablet. For an infusion bag, Q is the mL in the whole bag (Chapter 13)."},
+        {"t": "dose on hand (H)", "d": "The amount of drug named in the strength, such as the 250 mg in 250 mg/5 mL. In heparin 25 000 units in 500 mL, H is 25 000 units."},
+        {"t": "quantity (Q)", "d": "The amount that H comes in, such as the 5 mL in 250 mg/5 mL, or 1 tablet. H and Q always come from the same strength."},
         {"t": "vial", "d": "A small glass or plastic bottle with a rubber stopper. It may hold one dose or several."},
     ]
     pages = [

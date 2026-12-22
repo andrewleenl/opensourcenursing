@@ -1,0 +1,37 @@
+/* Question formats for the medical-surgical chapters (_tools/question_formats.js, added by optimize_site.py) */
+.qf-native{display:none!important}
+.qf{clear:both;margin:.7rem 0 .2rem;color:var(--ink)}
+.qf p{margin:.2rem 0 .5rem}
+.qf .qf-hint{font-size:.94rem;color:var(--muted)}
+.qf input,.qf select{font:inherit;color:inherit;background:var(--surface);accent-color:var(--accent)}
+.qf :is(input,select):focus-visible{outline:3px solid var(--link);outline-offset:2px}
+.qf .qf-num{display:flex;flex-wrap:wrap;gap:.6rem;align-items:center;font-weight:700}
+.qf .qf-num input{width:8rem;min-height:2.75rem;padding:.3rem .6rem;border:2px solid var(--line-strong);border-radius:6px}
+.qf .qf-num span{font-weight:400}
+.qf .qf-row{display:flex;gap:.7rem;align-items:center;margin:0;padding:.5rem 0;border-top:1px solid var(--line)}
+.qf .qf-row select{flex:none;min-height:2.75rem;padding:.3rem .5rem;border:2px solid var(--line-strong);border-radius:6px}
+.qf .qf-row b,.qf .qf-pick b{flex:none;color:var(--accent)}
+.qf .qf-tab{width:100%;border-collapse:collapse}
+.qf .qf-tab th,.qf .qf-tab td{padding:.55rem .5rem;border-top:1px solid var(--line);text-align:center;vertical-align:middle}
+.qf .qf-tab thead th{border-top:2px solid var(--accent);background:var(--accent-soft);color:var(--accent);font-weight:700}
+.qf .qf-tab thead th:first-child,.qf .qf-tab tbody th{text-align:left}
+.qf .qf-tab tbody th{font-weight:400}
+.qf .qf-tab label{display:flex;align-items:center;justify-content:center;min-height:2rem;cursor:pointer}
+.qf .qf-tab input,.qf .qf-pick input{flex:none;width:1.25rem;height:1.25rem;margin:0}
+.qf .qf-tab label span{display:none}
+.qf .qf-bow{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:.9rem;align-items:start}
+html.bk main .qf .qf-bow fieldset{margin:0;padding:.7rem .8rem .8rem;border:1px solid var(--line-strong);border-radius:6px;min-width:0}
+html.bk main .qf .qf-bow legend{padding:0 .3rem;font-size:1rem;font-weight:700;color:var(--accent);float:none;width:auto}
+.qf .qf-pick{display:flex;gap:.55rem;align-items:flex-start;padding:.45rem .3rem;border-top:1px solid var(--line);cursor:pointer;line-height:1.45}
+.qf legend+.qf-pick{border-top:0}
+.qf .qf-good{outline:3px solid #2E7D4F;outline-offset:1px;border-radius:4px}
+.qf .qf-bad{outline:3px dashed #B3261E;outline-offset:1px;border-radius:4px}
+.qf .qf-say{font-size:.85rem;font-weight:700}
+.qf-msg{margin:.6rem 0 0;font-weight:700;color:var(--link)}
+.qf-msg:empty{display:none}
+@media (max-width:46rem){.qf .qf-bow{grid-template-columns:1fr}
+ .qf .qf-tab,.qf .qf-tab tbody,.qf .qf-tab tr,.qf .qf-tab tbody th,.qf .qf-tab td{display:block;text-align:left}
+ .qf .qf-tab thead{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
+ .qf .qf-tab td{border-top:0;padding:.15rem .3rem}.qf .qf-tab label{justify-content:flex-start;gap:.6rem;min-height:2.4rem}.qf .qf-tab label span{display:inline}}
+@media (prefers-color-scheme:dark){html:not([data-theme="light"]) .qf .qf-good{outline-color:#7ACB97}html:not([data-theme="light"]) .qf .qf-bad{outline-color:#F28B82}}
+html[data-theme="dark"] .qf .qf-good{outline-color:#7ACB97}html[data-theme="dark"] .qf .qf-bad{outline-color:#F28B82}

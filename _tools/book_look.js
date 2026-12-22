@@ -5,7 +5,7 @@
   var main = document.querySelector("main"); if(!main) return;
   var M = {}; try { M = JSON.parse(document.getElementById("data").textContent).meta || {}; } catch(e){}
   var KICK = "Chapter " + M.chapter + " · " + M.title;
-  var LAB = /^\s*(?:(?:Patient Education|Clinical Safety|Going Deeper|Canadian Context|Lifespan Considerations|Scope in Practice|Medications|Practice Story|Clinical Judgment)(?:\s*[·:(]?\s*RN required[,;·]?\s*PN optional\)?)?|RN only(?:\s*[·:(—-]\s*not required for PN students\)?)?)(?=\s*(?:[·:—–]|$))/i;
+  var LAB = /^\s*(?:(?:Patient Education|Clinical Safety|Going Deeper|Canadian Context|Lifespan Considerations|Scope in Practice|Medications|Practice Story|Clinical Judgment)(?:\s*[·:(]?\s*RN required[,;·]?\s*PN optional\)?)?|Advanced(?:\s*[·:(—-]\s*optional for PN students\)?)?|RN only(?:\s*[·:(—-]\s*not required for PN students\)?)?)(?=\s*(?:[·:—–]|$))/i;
   document.documentElement.classList.add("bk");
   function all(s, r){ return Array.prototype.slice.call((r || main).querySelectorAll(s)); }
   function cls(e, c){ if(e && !e.classList.contains(c)) e.classList.add(c); }
@@ -44,9 +44,9 @@
   function mark(){
     var open = main.querySelector(".osn-open");
     if(open){ for(var o = open; o && o !== main; o = o.parentElement) cls(o, "bk-wrap"); return; }
-    all("input[type=radio],input[type=checkbox],.q button.opt").forEach(function(i){   /* Chapter 36 uses buttons */
+    all("input[type=radio],input[type=checkbox],.q button.opt").forEach(function(i){   /* Chapter 36 uses buttons; .qf is question_formats.js */
       var q = i.closest(".qcard,.q,.qblock") || i.closest("fieldset"), l = i.closest("label,button");
-      if(!q) return;
+      if(!q || i.closest(".qf")) return;
       cls(q, "bk-q"); if(l) cls(l, "bk-opt");
       for(var p = q.parentElement; p && p !== main; p = p.parentElement) cls(p, "bk-flat");
     });

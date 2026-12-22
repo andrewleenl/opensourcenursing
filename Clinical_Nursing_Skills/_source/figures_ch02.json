@@ -1,0 +1,323 @@
+[
+ {
+  "slug": "handprint",
+  "commons_title": "Life on one hand.png",
+  "file": "cns02_handprint.png",
+  "width": 1080,
+  "height": 1080,
+  "licence": "CC BY-SA 4.0",
+  "licence_url": "https://creativecommons.org/licenses/by-sa/4.0",
+  "author": "StefaniaItaly",
+  "alt": "Photograph of a round culture plate on a dark background. Colonies in white, yellow and orange have grown in the outline of a whole hand.",
+  "caption": "What grew from a child's unwashed hand pressed onto a culture plate. Most of these microorganisms are harmless, but you cannot tell by looking."
+ },
+ {
+  "slug": "pump",
+  "commons_title": "US Navy 040317-N-7408M-004 Photographers Mate 2nd Class David Laviolette, of Fort Worth, Texas, stops to sanitize his hands with waterless cleanser before eating lunch.jpg",
+  "file": "cns02_pump.jpg",
+  "width": 1575,
+  "height": 1305,
+  "licence": "Public domain",
+  "licence_url": null,
+  "author": "U.S. Navy photo by Photographer's Mate Airman Justin McGarry.",
+  "change": "Cropped.",
+  "crop": [
+   0.25,
+   0.08,
+   1,
+   0.95
+  ],
+  "alt": "Photograph of a man holding one cupped, dry palm under a white wall dispenser and pressing its lever with the other hand. A pool of foam lies in the palm.",
+  "caption": "Put one or two full pumps into a dry, cupped palm. That is usually enough to keep your hands wet for at least 15 seconds of rubbing."
+ },
+ {
+  "slug": "rubsteps",
+  "commons_title": null,
+  "file": "cns02_rubsteps_photo.jpg",
+  "width": 2000,
+  "height": 1156,
+  "licence": "CC BY-SA 4.0",
+  "author": "Guido4 (hegasy.de)",
+  "source": {
+   "kind": "Drawings",
+   "title": "04 Hegasy Hand Hygiene Wiki DE CCBYSA",
+   "author": "Guido4 (hegasy.de)",
+   "url": "https://commons.wikimedia.org/wiki/File:04_Hegasy_Hand_Hygiene_Wiki_DE_CCBYSA.png",
+   "place": "Wikimedia Commons",
+   "prep": "via",
+   "licence": "CC BY-SA 4.0",
+   "licence_url": "https://creativecommons.org/licenses/by-sa/4.0/"
+  },
+  "change": "Eight drawings cut out of a poster, numbered and placed side by side, on a grey background."
+ },
+ {
+  "slug": "agar",
+  "commons_title": "Abklatsch.jpg",
+  "file": "cns02_agar.jpg",
+  "width": 1600,
+  "height": 1529,
+  "licence": "CC BY-SA 3.0",
+  "licence_url": "https://creativecommons.org/licenses/by-sa/3.0",
+  "author": "Geoman3",
+  "alt": "Photograph of a culture plate divided into three sections with labels in German. The section for an unwashed hand is crowded with colonies. The section for a washed hand has a few, and the section for a washed and disinfected hand has none.",
+  "caption": "A culture plate touched by an unwashed hand (right), a washed hand (top) and a washed and disinfected hand (left). It is a demonstration, not a study, but it shows why the method matters."
+ },
+ {
+  "slug": "sink",
+  "commons_title": "Hand washing equipment in a primary care clinical setting.jpg",
+  "file": "cns02_sink.jpg",
+  "width": 1200,
+  "height": 1600,
+  "licence": "CC BY-SA 4.0",
+  "licence_url": "https://creativecommons.org/licenses/by-sa/4.0",
+  "author": "Whispyhistory",
+  "alt": "Photograph of a staff hand washing sink in a clinic. A deep white bowl hangs on a teal wall panel with nothing stored below it. Above it is a mixer tap with a long lever handle. Higher up are an automatic soap dispenser, a hand washing poster and an automatic hand rub dispenser. A paper towel dispenser hangs on the next wall, and a clinical waste bin with a foot pedal stands beside the sink.",
+  "caption": "A staff sink for hand washing: a long lever tap you can work with an elbow, a deep bowl with no cupboard below, soap and paper towels within reach, and a waste bin with a foot pedal. Here the hand rub hangs next to the soap. Where you can, keep rub away from the sink, and read the label before you press a dispenser."
+ },
+ {
+  "slug": "washsteps",
+  "commons_title": "Hand Hygiene.png",
+  "file": "cns02_washsteps.png",
+  "width": 1500,
+  "height": 750,
+  "licence": "CC BY-SA 4.0",
+  "licence_url": "https://creativecommons.org/licenses/by-sa/4.0",
+  "author": "BruceBlaus",
+  "alt": "Drawing of three steps. Soapy hands are rubbed together over a sink, labelled 15 to 20 seconds. The hands are rinsed under running water. The hands are dried with a paper towel.",
+  "caption": "Rub, rinse, dry. Lather away from the stream, so that the water does not rinse the soap off too soon."
+ },
+ {
+  "slug": "glovetypes",
+  "commons_title": "Guanti DPI ad uso sanitario.jpg",
+  "file": "cns02_glovetypes.jpg",
+  "width": 1600,
+  "height": 684,
+  "licence": "CC BY-SA 4.0",
+  "licence_url": "https://creativecommons.org/licenses/by-sa/4.0",
+  "author": "A7N8X",
+  "alt": "Photograph of four single-use medical gloves of different materials on a black background. From left to right they are clear, white, blue and cream.",
+  "caption": "Single-use gloves come in different materials. Choose the right size, and a latex-free glove if you or the client has a latex allergy."
+ },
+ {
+  "slug": "gown",
+  "commons_title": "Gown, isolation, 939973 001.jpg",
+  "file": "cns02_gown.jpg",
+  "width": 1067,
+  "height": 1600,
+  "licence": "CC BY 4.0",
+  "licence_url": "https://creativecommons.org/licenses/by/4.0",
+  "author": "Auckland Museum",
+  "alt": "Photograph of a folded pale blue isolation gown with long ties.",
+  "caption": "An isolation gown. Look for cuffed long sleeves, and for ties at the neck and the waist."
+ },
+ {
+  "slug": "mask",
+  "commons_title": "Mask, surgical, 939976 002.jpg",
+  "file": "cns02_mask.jpg",
+  "width": 1600,
+  "height": 1067,
+  "licence": "CC BY 4.0",
+  "licence_url": "https://creativecommons.org/licenses/by/4.0",
+  "author": "Auckland Museum",
+  "alt": "Photograph of a pleated medical mask lying flat, with an elastic loop at each end.",
+  "caption": "A medical mask with ear loops. Open the pleats so that it covers your nose, mouth and chin."
+ },
+ {
+  "slug": "visor",
+  "commons_title": "Equipment, protective 939970 003.jpg",
+  "file": "cns02_visor.jpg",
+  "width": 1600,
+  "height": 1067,
+  "licence": "CC BY 4.0",
+  "licence_url": "https://creativecommons.org/licenses/by/4.0",
+  "author": "Auckland Museum",
+  "alt": "Photograph of a light eye visor with a blue frame and a clear plastic shield that wraps around the sides.",
+  "caption": "A visor with side protection. Prescription glasses leave gaps at the top and sides, and do not count as eye protection."
+ },
+ {
+  "slug": "gloves",
+  "commons_title": "Equipment, protective, 939971 001.jpg",
+  "file": "cns02_gloves.jpg",
+  "width": 1067,
+  "height": 1600,
+  "licence": "CC BY 4.0",
+  "licence_url": "https://creativecommons.org/licenses/by/4.0",
+  "author": "Auckland Museum",
+  "alt": "Photograph of a pair of blue single-use examination gloves lying flat.",
+  "caption": "Examination gloves. They go on last, with the glove cuff over the cuff of the gown."
+ },
+ {
+  "slug": "hamper",
+  "commons_title": null,
+  "file": "cns02_hamper_photo.jpg",
+  "width": 1651,
+  "height": 900,
+  "licence": "CC BY-SA 4.0; CC BY-SA 4.0",
+  "author": "DrThneed; Andy Mabbett",
+  "source": [
+   {
+    "title": "Pedal bin open",
+    "author": "DrThneed",
+    "place": "Wikimedia Commons",
+    "url": "https://commons.wikimedia.org/wiki/File:Pedal_bin_open.jpg",
+    "licence": "CC BY-SA 4.0",
+    "licence_url": "https://creativecommons.org/licenses/by-sa/4.0/"
+   },
+   {
+    "title": "Sandwell General Hospital waste bins - 2024-05-22",
+    "author": "Andy Mabbett",
+    "place": "Wikimedia Commons",
+    "url": "https://commons.wikimedia.org/wiki/File:Sandwell_General_Hospital_waste_bins_-_2024-05-22_-_Andy_Mabbett.jpg",
+    "licence": "CC BY-SA 4.0",
+    "licence_url": "https://creativecommons.org/licenses/by-sa/4.0/"
+   }
+  ],
+  "change": "Cropped, numbered and placed side by side."
+ },
+ {
+  "slug": "seal",
+  "commons_title": null,
+  "file": "cns02_seal_photo.jpg",
+  "width": 1950,
+  "height": 1306,
+  "licence": "Public domain",
+  "author": "Centers for Disease Control and Prevention",
+  "source": {
+   "kind": "Illustration",
+   "title": "Three Key Factors Required for a Respirator to be Effective (Figure 6.7)",
+   "author": "Centers for Disease Control and Prevention",
+   "url": "https://openstax.org/books/clinical-nursing-skills/pages/6-2-asepsis-and-ppe",
+   "place": "Clinical Nursing Skills (OpenStax)",
+   "licence": "Public domain",
+   "licence_url": "https://creativecommons.org/publicdomain/mark/1.0/"
+  }
+ },
+ {
+  "slug": "n95_front",
+  "commons_title": "Mask, protective, 939979 001.jpg",
+  "file": "cns02_n95_front.jpg",
+  "width": 1067,
+  "height": 1600,
+  "licence": "CC BY 4.0",
+  "licence_url": "https://creativecommons.org/licenses/by/4.0",
+  "author": "Auckland Museum",
+  "alt": "Photograph of the front of a green cup-shaped N95 respirator with a metal nose clip and two elastic straps.",
+  "caption": "A cup-shaped N95 respirator. Two straps hold it. Place one at the crown of the head and the other at the neck, as the manufacturer shows."
+ },
+ {
+  "slug": "n95_inside",
+  "commons_title": "Mask, protective, 939979 002.jpg",
+  "file": "cns02_n95_inside.jpg",
+  "width": 1067,
+  "height": 1600,
+  "licence": "CC BY 4.0",
+  "licence_url": "https://creativecommons.org/licenses/by/4.0",
+  "author": "Auckland Museum",
+  "alt": "Photograph of the inside of a white cup-shaped respirator, with a strip of foam across the nose.",
+  "caption": "The inside of the same kind of respirator. Check the nose foam, the shell and the straps before you put it on."
+ },
+ {
+  "slug": "duckbill",
+  "commons_title": "Kimberly-clark small duckbill n95 respirator.png",
+  "file": "cns02_duckbill.png",
+  "width": 838,
+  "height": 625,
+  "licence": "Public domain",
+  "licence_url": null,
+  "author": "NPPTL",
+  "alt": "Photograph of two flat-fold duckbill N95 respirators, one showing the white outside and the other showing the pink inside.",
+  "caption": "A duckbill respirator folds flat and opens into a pouch. Different shapes fit different faces, so wear only the model and size you were fit-tested for."
+ },
+ {
+  "slug": "badseal",
+  "commons_title": "3M 8511 mask on participants Journal.pone.0245688.g005.PNG",
+  "file": "cns02_badseal.png",
+  "width": 1600,
+  "height": 737,
+  "licence": "CC BY 4.0",
+  "licence_url": "https://creativecommons.org/licenses/by/4.0",
+  "author": "O’Kelly et al.",
+  "alt": "Two close-up photographs of the edge of a cup-shaped respirator under the chin and along the jaw. In each there is a visible gap between the edge and the skin.",
+  "caption": "Gaps under the chin on two people wearing the same model. Air takes the easy way in, through the gap and not the filter."
+ },
+ {
+  "slug": "negroom",
+  "commons_title": "Negative room.svg",
+  "file": "cns02_negroom.svg",
+  "width": 960,
+  "height": 617,
+  "licence": "CC0",
+  "licence_url": "http://creativecommons.org/publicdomain/zero/1.0/deed.en",
+  "author": "Jim McKeeth",
+  "alt": "Floor plan of several rooms around a hallway. One room is green. Blue arrows show air moving from the hallway into the green room, then out of the building.",
+  "caption": "In a negative pressure room (green), air flows in from the hall and out of the building, not back into the hall. This works only while the door is closed."
+ },
+ {
+  "slug": "monitor",
+  "commons_title": null,
+  "file": "cns02_monitor_screen_photo.jpg",
+  "width": 860,
+  "height": 629,
+  "licence": "CC BY-SA 4.0",
+  "author": "Orderinchaos",
+  "source": {
+   "kind": "Image",
+   "title": "Joondalup Hospital negative pressure room",
+   "author": "Orderinchaos",
+   "prep": "via",
+   "place": "Wikimedia Commons",
+   "url": "https://commons.wikimedia.org/wiki/File:Joondalup_Hospital_negative_pressure_room.jpg",
+   "licence": "CC BY-SA 4.0",
+   "licence_url": "https://creativecommons.org/licenses/by-sa/4.0"
+  },
+  "change": "Cropped."
+ },
+ {
+  "slug": "sharps_wall",
+  "commons_title": "Container for medical sharp and infectious waste.jpg",
+  "file": "cns13/cns13_sharps_line.jpg",
+  "width": 1200,
+  "height": 1600,
+  "licence": "CC0",
+  "licence_url": "http://creativecommons.org/publicdomain/zero/1.0/deed.en",
+  "author": "Stefan Bellini",
+  "alt": "Photograph of a yellow sharps container with its red lid open. A dashed line near the top is labelled: do not fill above this line. Below it is the word danger.",
+  "caption": "A sharps container with its fill line marked. Check the level before you start, and replace the container when it reaches the line."
+ },
+ {
+  "slug": "needle_open",
+  "commons_title": "Sicherheitsspritze 012.JPG",
+  "file": "cns02_needle_open.jpg",
+  "width": 1600,
+  "height": 1067,
+  "licence": "CC BY-SA 3.0",
+  "licence_url": "https://creativecommons.org/licenses/by-sa/3.0",
+  "author": "Bin im Garten",
+  "alt": "Close-up photograph of a safety syringe with the needle exposed beyond its clear spring-loaded shield.",
+  "caption": "A safety syringe before the shield is activated. The needle is exposed."
+ },
+ {
+  "slug": "needle_shut",
+  "commons_title": "Sicherheitsspritze 016.JPG",
+  "file": "cns02_needle_shut.jpg",
+  "width": 1600,
+  "height": 1067,
+  "licence": "CC BY-SA 3.0",
+  "licence_url": "https://creativecommons.org/licenses/by-sa/3.0",
+  "author": "Bin im Garten",
+  "alt": "Close-up photograph of the same safety syringe with the clear shield extended by its spring to cover the needle.",
+  "caption": "The same syringe after the shield is activated. The needle is covered, and the syringe goes straight into the sharps container."
+ },
+ {
+  "slug": "eyewash",
+  "commons_title": "Emergency eyewash station.jpg",
+  "file": "cns02_eyewash.jpg",
+  "width": 1200,
+  "height": 1600,
+  "licence": "CC BY-SA 4.0",
+  "licence_url": "https://creativecommons.org/licenses/by-sa/4.0",
+  "author": "Ashashyou",
+  "alt": "Photograph of a green wall-mounted emergency eyewash station with two bottles of solution, a mirror and instructions.",
+  "caption": "An emergency eyewash station in a hospital. Find the nearest one on your first day on a unit."
+ }
+]

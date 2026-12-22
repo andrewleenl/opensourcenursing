@@ -48,9 +48,9 @@ def build(shell):
        "The weight is in kg. A small patient gets a small dose.")
     wq("A child weighs <strong>30 kg</strong>. Order: <strong>amoxicillin 45 mg/kg/day PO in 2 divided doses</strong>. What is one dose in mg?", 30, 45, "mg", 675,
        "The order says per day, so you divide by the number of doses.", n=2)
-    wq("A child weighs <strong>15 kg</strong>. Order: <strong>cephalexin 40 mg/kg/day PO divided every 6 hours</strong>. What is one dose in mg?", 15, 40, "mg", 150,
+    wq("A child weighs <strong>17 kg</strong>. Order: <strong>cephalexin 40 mg/kg/day PO divided every 6 hours</strong>. What is one dose in mg?", 17, 40, "mg", 170,
        "The order says per day. Every 6 hours is 4 doses in a day (24 ÷ 6 = 4).", n=4)
-    wq("An adult weighs <strong>70 kg</strong>. Order: <strong>heparin 80 units/kg IV now</strong>. What is the dose in units?", 70, 80, "units", 5600,
+    wq("An adult weighs <strong>65 kg</strong>. Order: <strong>heparin 80 units/kg IV now</strong>. What is the dose in units?", 65, 80, "units", 5200,
        "The formula works the same way with units. Heparin is a high-alert medication.")
     # two formulas, one after the other
     d1 = 10 * 15
@@ -73,13 +73,13 @@ def build(shell):
              "They used the weight in pounds as if it were kg.",
              "They forgot to divide by the doses in a day."], "c",
             "<strong>C is correct.</strong> 10 × 44 = 440. The weight must be in kg first: 44 lb ÷ 2.2 = 20 kg, then 20 × 10 = 200 mg. Using pounds gives more than double the dose. <strong>A is incorrect:</strong> that would give 4.4. <strong>B is incorrect:</strong> 44 lb is exactly 20 kg. <strong>D is incorrect:</strong> the order is for each dose, not for the day.")
-    assert fmt(20 * 45) == "900" and fmt(20 * 45 / 2) == "450"
-    bank.mc("A child weighs <strong>20 kg</strong>. Order: <strong>amoxicillin 45 mg/kg/day PO in 2 divided doses</strong>. A classmate plans to give 900 mg for each dose. What went wrong?",
+    assert fmt(22 * 45) == "990" and fmt(22 * 45 / 2) == "495"
+    bank.mc("A child weighs <strong>22 kg</strong>. Order: <strong>amoxicillin 45 mg/kg/day PO in 2 divided doses</strong>. A classmate plans to give 990 mg for each dose. What went wrong?",
             ["They used the weight in pounds as if it were kg.",
              "They did not divide the daily dose by the number of doses.",
              "They multiplied by the number of doses when they should not.",
              "They changed the dose from mg into mcg by mistake."], "b",
-            "<strong>B is correct.</strong> 20 × 45 = 900 mg is the dose for the whole day. Divide by 2 doses: 900 ÷ 2 = 450 mg each dose. Giving 900 mg twice gives double the daily dose. <strong>A is incorrect:</strong> the weight is already in kg. <strong>C is incorrect:</strong> that would give 1800. <strong>D is incorrect:</strong> the units did not change.")
+            "<strong>B is correct.</strong> 22 × 45 = 990 mg is the dose for the whole day. Divide by 2 doses: 990 ÷ 2 = 495 mg each dose. Giving 990 mg twice gives double the daily dose. <strong>A is incorrect:</strong> the weight is already in kg. <strong>C is incorrect:</strong> that would give 1980. <strong>D is incorrect:</strong> the units did not change.")
 
     outcomes = f"""<h2>What You Will Be Able To Do</h2>
 <p>When you finish this chapter and its practice questions, you will be able to:</p>
@@ -103,7 +103,7 @@ def build(shell):
     ["Weight in kg", "How much the patient weighs, in kilograms.", "The chart. Use a measured weight, not a guess."],
     ["Dose per kg", "How much drug for each kilogram.", "The order. It ends in /kg."],
 ], row_head=True)}
-{box("clinical-safety", "Kilograms only", f"<p>The formula only works with kg. Pounds used as kilograms gives more than double the dose.</p><p>If the weight is in pounds, change it first: lb ÷ 2.2 = kg. Round it to one decimal place, write it down, then use that weight in the formula. See {ch_link(2)}.</p>")}"""
+{box("clinical-safety", "Kilograms only", f"<p>The formula only works with kg. Pounds used as kilograms gives more than double the dose.</p><p>If the weight is in pounds, change it first: lb ÷ 2.2 = kg. Round it to one decimal place, write it down, then use that weight in the formula. See {ch_link(2)}.</p><p>If the weight is charted in kg, do not round it. Use a baby’s weight exactly as charted: 2.85 kg, not 2.9 kg.</p>")}"""
 
     ex1 = ex("ex1", 1, "A dose for a child", "The weight is already in kg.", [
         ("Find", "<p>Weight = 20 kg</p><p>Dose per kg = 15 mg</p>"),
@@ -150,7 +150,7 @@ def build(shell):
     s83 = f"""<h2>8.3 Worked Examples</h2>
 <p>Press the keys as you read.</p>
 {ex2}{ex3}{ex4}
-{box("clinical-judgment", "Round once, at the end", "<p>When the weight formula is the first of two steps, write its answer down in full. Do not round it. Use that number as D. Round only the final answer.</p>")}"""
+{box("math-tip", "Round once, at the end", "<p>When the weight formula is the first of two steps, write its answer down in full. Do not round it. Use that number as D. Round only the final answer.</p>")}"""
 
     assert fmt(20 * 45) == "900" and fmt(20 * 45 / 2) == "450" and fmt(15 * 40 / 4) == "150"
     ex5 = ex("ex5", 5, "A dose for the whole day", "The order says /kg/day. That is the total for 24 hours.", [
@@ -182,7 +182,7 @@ def build(shell):
     s85 = f"""<h2>8.5 Survival Checks</h2>
 <p>Ask these five questions every time.</p>
 {checks([
-    ("Is the weight in kg?", ["If it is in pounds, divide by 2.2 first. The kg number is always a little less than half the lb number."]),
+    ("Is the weight in kg?", ["If it is in pounds, divide by 2.2 first. The kg number is always a little less than half the lb number.", "If it is charted in kg, use it exactly as charted. Do not round a baby’s weight."]),
     ("Is the weight real and recent?", ["Use a measured weight from the chart. Never guess a weight. For children, weights change quickly, so use the newest one."]),
     ("Is it per dose or per day?", ["If the order says /kg/day, divide by the number of doses in a day."]),
     ("Does the size make sense?", ["A heavier patient gets a bigger dose. A child’s dose should not be bigger than the usual adult dose. If you do not know the usual adult dose, look it up in your agency’s drug guide. If the child’s dose is bigger, that is a red flag: Stop. Recheck. Ask."]),
@@ -231,7 +231,7 @@ def build(shell):
 </div>
 {next_row(N)}"""
 
-    practice = """<p>Use your calculator. Change pounds to kg first, and record kg to one decimal place. Every question shows the full solution.</p>
+    practice = """<p>Use your calculator. Change pounds to kg first, and round to one decimal place. Use a weight charted in kg exactly as it is. Every question shows the full solution.</p>
 <p>Questions 9 and 10 need two formulas. Questions 12 and 13 are about catching a wrong answer.</p>"""
 
 

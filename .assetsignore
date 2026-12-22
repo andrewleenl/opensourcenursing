@@ -21,3 +21,11 @@ _tools
 Survival_Math/_source
 Survival_Math/README.txt
 Survival_Math/Survival_Math_Cover.*
+
+# Clinical Nursing Skills: build source stays off the website
+Clinical_Nursing_Skills/_source
+.claude
+
+# Python leftovers stay off the website
+__pycache__
+*.pyc

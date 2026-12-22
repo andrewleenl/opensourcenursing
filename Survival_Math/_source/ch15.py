@@ -114,7 +114,7 @@ def build(shell):
 
     # ------------------------------------------------ Part 3: Chapters 12 to 14
     assert 3.8 < ch12.LOW and ch12.correction(9.0)[0] == 2
-    bank.mc("Before lunch the blood glucose is <strong>3.8 mmol/L</strong>. Order: <strong>insulin aspart 7 units subcut with lunch, plus correction insulin by the scale</strong>. What do you do?",
+    bank.mc("Before lunch the blood glucose is <strong>3.8 mmol/L</strong>. Order: <strong>insulin aspart 7 units subcut with lunch, plus correction insulin by the scale</strong> (Table 12.2). What do you do?",
             ["Give 7 units, since the scale gives no correction dose.",
              "Give no mealtime or correction insulin now. Follow the hypoglycemia protocol.",
              "Give 7 units plus 2 units of correction insulin.",
@@ -122,7 +122,7 @@ def build(shell):
             "<strong>B is correct.</strong> 3.8 mmol/L is below 4.0 mmol/L. That is hypoglycemia. Treat it as your agency’s protocol says. Tell the prescriber. The prescriber decides about the mealtime dose. <strong>A is incorrect:</strong> any insulin now lowers a low blood glucose further. <strong>C is incorrect:</strong> 2 units is for the 8.1 to 10.0 row, and 3.8 is far below it. <strong>D is incorrect:</strong> a low blood glucose is treated now." + rev_mc(12))
     u2, label2 = ch12.correction(9.0)
     assert 7 + u2 == 9
-    add("Order: <strong>insulin aspart 7 units subcut with lunch, plus correction insulin by the scale</strong>. The blood glucose is <strong>9.0 mmol/L</strong>. How many units will you give in total?", 9, "units",
+    add("Order: <strong>insulin aspart 7 units subcut with lunch, plus correction insulin by the scale</strong> (Table 12.2). The blood glucose is <strong>9.0 mmol/L</strong>. How many units will you give in total?", 9, "units",
         f"<p>9.0 mmol/L is in the row “{label2}”, so the correction is 2 units.</p><p>7 + 2 = 9.</p><p><b>Give 9 units.</b></p>", 12)
     assert fmt(2 / 1000 * 250) == "0.5" and fmt(2 / 1000 * 250 * 60) == "30" and fmt(30 / 250 * 1000 / 60) == "2"
     add("Order: <strong>lidocaine 2 mg/min IV</strong>. Bag: <strong>lidocaine 1000 mg in 250 mL</strong>. A classmate sets the pump to <strong>0.5 mL/h</strong>. What rate should it be, in mL/h?", 30, "mL/h",
@@ -154,18 +154,18 @@ def build(shell):
 <li><strong>Look for the red flag.</strong> Some questions show a wrong answer or ask what you would do. A red flag means: Stop. Recheck. Ask.</li>
 <li><strong>Type or choose your answer, then check it.</strong> Every question shows the solution and tells you which chapter to review.</li>
 </ol>
-<p>The test has three parts (Table 15.1 and Figure 15.1).</p>
+<p>The test has two forms. Form A is questions 1 to 30 (Table 15.1 and Figure 15.1). Form B is questions 31 to 60. It has the same three parts and all new numbers. Do Form A when you finish the book. Save Form B for a week later, or for the day before your real test.</p>
 <div class="sm-wrap">
-{fig("fig_ch15_map", "Figure 15.1", "The Survival Test has three parts. Each part covers a group of chapters.",
+{fig("fig_ch15_map", "Figure 15.1", "Form A of the Survival Test. Form B has the same three parts, with questions 31 to 60.",
      "Thirty numbered boxes, one for each question, in three rows of different colours. Part 1: questions 1 to 12, chapters 1 to 7. Part 2: questions 13 to 22, chapters 8 to 11. Part 3: questions 23 to 30, chapters 12 to 14. Below: 30 questions. No new math. Find. Plug. Check.")}
-{table("Table 15.1 The three parts of the test", ["Part", "Questions", "Chapters"], [
-    ["Part 1", "1 to 12", "1 to 7: rounding, safe writing, units, labels, tablets, liquids, injections, reconstitution"],
-    ["Part 2", "13 to 22", "8 to 11: weight-based doses, safe-dose ranges, pump rates and infusion time, drip rates"],
-    ["Part 3", "23 to 30", "12 to 14: insulin, heparin and other infusions, intake and output"],
+{table("Table 15.1 The three parts of the test", ["Part", "Form A", "Form B", "Chapters"], [
+    ["Part 1", "1 to 12", "31 to 42", "1 to 7: rounding, safe writing, units, labels, tablets, liquids, injections, reconstitution"],
+    ["Part 2", "13 to 22", "43 to 52", "8 to 11: weight-based doses, safe-dose ranges, pump rates and infusion time, drip rates"],
+    ["Part 3", "23 to 30", "53 to 60", "12 to 14: insulin, heparin and other infusions, intake and output"],
 ], row_head=True)}
 {box("clinical-safety", "Why every question matters", "<p>A wrong answer here is useful. It shows you what to review before you meet a real patient. If you miss a question, study the chapter its solution names, then try again.</p>")}
 </div>
-<p class="osn-x-row"><a class="osn-x-btn primary" href="#practice-1">Start Part 1 →</a><a class="osn-x-btn" href="{SHEET_FILE}">Formula sheet</a></p>"""
+<p class="osn-x-row"><a class="osn-x-btn primary" href="#practice-1">Start Form A →</a><a class="osn-x-btn" href="{SHEET_FILE}">Formula sheet</a></p>"""
 
     p1 = """<p>Chapters 1 to 7. Twelve questions.</p>"""
     p2 = """<p>Chapters 8 to 11. Ten questions.</p>"""
@@ -175,7 +175,7 @@ def build(shell):
     after = f"""<h2>After the Test</h2>
 <p>Look at your score in the menu. It shows how many you have right in each part. Your score is saved only in this browser, on this device. It is not sent to anyone. Clearing your browser data erases it.</p>
 <ol class="steps">
-<li><strong>Every question right?</strong> Well done. Come back in a few weeks and do it again. Math skills fade without practice.</li>
+<li><strong>Every question right?</strong> Well done. Come back in a few weeks and do <a href="#practice-b1">Form B</a>. Math skills fade without practice.</li>
 <li><strong>Some wrong?</strong> Open the solution for each one. It names the chapter to review. Go back, do that chapter’s practice questions, then try the question again.</li>
 <li><strong>The same kind of mistake more than once?</strong> That is useful to know. Common repeated mistakes are a missed unit, a missed × 60, or an answer nobody checked.</li>
 </ol>
@@ -186,18 +186,18 @@ def build(shell):
 
     pages = [
         ("before", "Before You Start", "text", before),
-        ("practice-1", "Part 1: Questions 1 to 12", "questions", p1, part1),
-        ("practice-2", "Part 2: Questions 13 to 22", "questions", p2, part2),
-        ("practice-3", "Part 3: Questions 23 to 30", "questions", p3, part3),
+        ("practice-1", "Form A, Part 1: Questions 1 to 12", "questions", p1, part1),
+        ("practice-2", "Form A, Part 2: Questions 13 to 22", "questions", p2, part2),
+        ("practice-3", "Form A, Part 3: Questions 23 to 30", "questions", p3, part3),
         ("after", "After the Test", "text", after),
     ]
-    doc = shell.chapter(N, "Chapter 15 of Survival Math: A Canadian Open Text. The Survival Test: thirty mixed medication math questions covering every chapter, with full solutions.",
-                        ["This is the Survival Test: 30 questions that cover every chapter in the book.",
+    doc = shell.chapter(N, "Chapter 15 of Survival Math: A Canadian Open Text. The Survival Test: two forms of thirty mixed medication math questions covering every chapter, with full solutions.",
+                        ["This is the Survival Test: 30 questions that cover every chapter in the book. A second form, with 30 more, is ready for when you want to try again.",
                          "There is no new math. Use your calculator, round once at the end, and check every answer."],
                         pages, bank, [], tool=None, search_hint="e.g. heparin, drops",
                         flat=True,
                         how=["Read <strong>Before You Start</strong> first.",
-                             "After you finish the book, do the three parts in order. Or go directly to the part for the chapters you have done.",
+                             "After you finish the book, do the three parts of Form A in order. Or go directly to the part for the chapters you have done.",
                              "Type or choose each answer, then select <strong>Check answer</strong>. Every question shows the solution and the chapter to review.",
                              "Keep the formula sheet open in another tab if you need it."])
     return FILES[N], doc, bank

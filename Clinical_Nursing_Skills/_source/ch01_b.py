@@ -1,0 +1,158 @@
+from lib import steps, box, table, doc, sbar, skill_open
+from common import INITIATE
+
+ROUTINE = skill_open(
+ '<p>The before-and-after routine is the frame around every skill. Before care, it protects the client from infection, mistaken identity and unwanted treatment. After care, it leaves the client safe and the record complete. Do it in the same order every time, so that it becomes automatic and you notice when a step is missing.</p>',
+ "Who does this", '<p>The routine is not a controlled act and needs no order. RNs and RPNs at every level do it, and so do students, under the supervision of their instructor or preceptor. Introduce yourself by name and title, for example "RPN" or "nursing student". Nurses must identify themselves to clients by name, title and role (CNO, {y:conduct}).</p>',
+ ["The order or care plan, and the health record", "Alcohol-based hand rub, or soap and water", "Personal protective equipment (PPE) if the point-of-care risk assessment calls for it (Chapter 2)", "The equipment for the skill, gathered before you start", "Your name badge, where the client can see it"]) + '''
+<h2 id="{ID}-steps">Steps: before care</h2>
+''' + steps("Table 1.2 The before-care routine (★ critical step)", [
+ (False, "Check the order or care plan and the health record: what is to be done, why, and anything that changes how you do it (allergies, precautions, mobility, recent results).", "The plan may have changed since you last looked. Finding out at the bedside is too late.", "CNO ({y:scope})"),
+ (False, "Gather the equipment and check that it is clean, working and in date.", "Leaving partway through a procedure leaves the client exposed, waiting or at risk.", "PIDAC (2013); O. Reg. 67/93, s. 44; Doyle &amp; McCutcheon (2015)"),
+ (True, "Clean your hands as you enter the room or bed space, before you touch the client or anything around them.", "This is Moment 1 of the 4 Moments for Hand Hygiene. It protects the client from microorganisms you carry in.", "Provincial Infectious Diseases Advisory Committee (PIDAC) (2014)"),
+ (False, "Introduce yourself: your name, your title and why you are there. Ask how the client would like to be addressed.", "Clients have the right to know who is caring for them. Using a person's own name and pronouns shows respect.", "CNO ({y:conduct})"),
+ (True, "Identify the client with two person-specific identifiers (Section 1.2).", "Care for the wrong person can cause harm before anyone notices.", "Accreditation Canada (2021); World Health Organization [WHO] (2007)"),
+ (True, "Explain what you will do, check that the client understands, and obtain consent (Section 1.3).", "Nurses are accountable for obtaining consent, and the client may know something that changes the plan.", "CNO ({y:consent})"),
+ (False, "Provide privacy: close the door or curtain, ask visitors whether the client would like them to stay or step out, and uncover only the area you need.", "Protects dignity, warmth and personal health information.", "CNO ({y:conduct})"),
+ (False, "Raise the bed to a safe working height, about the waist level of the shortest person helping, and check that the brakes are on. Keep the far side rail up, if rails are in use, when you work alone.", "Working at waist level protects your back. A locked bed does not roll when the client moves.", "Occupational Health Clinics for Ontario Workers (n.d.); Provincial Workplace Safety and Health Working Group (2026); Vancouver Island Health Authority (n.d.)"),
+]) + '''
+{{fig:room}}
+{{fig:hh_station}}
+{{fig:curtain}}
+<h2 id="{ID}-after">Steps: after care</h2>
+''' + steps("Table 1.3 The after-care routine (★ critical step)", [
+ (False, "Make the client comfortable, and ask, \"Is there anything else you need before I go?\"", "Meeting needs now (pain, position, toilet, belongings) means the client is less likely to get up without help.", "Boushon et al. (2008); Mitchell et al. (2014)"),
+ (True, "Return the bed to its lowest position with the brakes on. Set side rails as the care plan directs.", "A lower bed shortens the distance of a fall. Rails used to keep someone in bed are a restraint (Chapter 18).", "Accreditation Canada (2021)"),
+ (False, "Put the call bell where the client can reach it, and check that they can use it.", "A client who cannot call for help may try to manage alone.", "Accreditation Canada (2021)"),
+ (False, "Clean or discard the equipment, and leave the space tidy with a clear path to the bathroom.", "Removes sources of infection and trip hazards.", "Agency policy"),
+ (True, "Clean your hands after removing gloves, and as you leave the client's space.", "These are Moments 3 and 4. They protect you, the next client and the rest of the unit.", "PIDAC (2014)"),
+ (False, "Document the care as soon as you can (Section 1.5), and report anything that needs action (Section 1.6).", "The next person relies on the record.", "CNO ({y:documentation})"),
+]) + '''
+{{fig:bed_manual_electric}}
+{{fig:bed_panel}}
+{{fig:call_button}}
+<p>The four moments when hands must be cleaned are: before first contact with the client or the client's environment, before an aseptic procedure, after a risk of exposure to body fluid, and after contact with the client or the client's environment (PIDAC, 2014). Chapter 2 teaches how to clean them.</p>
+''' + box("safety", "\"I will just be a second\"", '''<p>The routine is most often skipped for the smallest tasks: silencing a pump, handing over a drink, moving a pillow. Each of these touches the client or their environment, so hands are cleaned before and after. And each is a chance to see that the bed has been left high or the call bell has slipped to the floor.</p>''') + box("life", "Adapting the routine", '''<ul>
+<li><strong>Children:</strong> get down to the child's eye level, speak to the child as well as the parent, offer real choices ("Which arm?") and never leave a child alone with a crib rail or bed rail down.</li>
+<li><strong>Older adults:</strong> check that glasses and hearing aids are on before you explain. Face the client, reduce noise, and allow time to answer.</li>
+<li><strong>Clients who cannot press a button:</strong> ask for an adapted call device, such as a soft pad that works with light pressure from a hand, elbow or cheek.</li>
+<li><strong>Home and community:</strong> you are a guest. Ask where to clean your hands and set up, carry hand rub with you, and adapt to the space.</li>
+</ul>''') + '''
+{{fig:call_pad}}
+<h2 id="{ID}-report">What to report</h2>
+<p>The routine is also your chance to notice. Tell the right person, at the right time:</p>
+<ul>
+<li><strong>Right away, to your nurse or the nurse in charge:</strong> a client who is not as you expected. Examples are new confusion, trouble breathing, new pain, or a client found on the floor. Stay with the client, and call for help.</li>
+<li><strong>Before you go on, to the nurse or the prescriber:</strong> a plan that does not fit the client today, or a client who says that the plan is wrong.</li>
+<li><strong>Before you leave the room, to the nurse in charge:</strong> a call bell, brake or bed that does not work. Do not leave the client without a way to call for help.</li>
+<li><strong>The same shift:</strong> a near miss, such as a bed left high or a client who was almost given someone else's care.</li>
+</ul>
+<h2 id="{ID}-document">Documentation</h2>
+<p>You do not chart the routine itself each time. Chart what was different or what matters to the next nurse.</p>
+''' + doc("2026-01-12 0915. Found bed at working height with call bell on floor on entering room. Bed lowered, brakes on, call bell clipped to gown within reach of R hand. Client showed correct use of bell. States will call before getting up. ——— A. Student, PN student")
+
+IDENT = skill_open(
+ '<p>Identifying the client means matching the person in front of you to the care that is meant for them, using at least two pieces of information that belong only to that person. Errors in identification can lead to medication errors, allergic reactions, mislabelled specimens, breaches of privacy and procedures done on the wrong person (Accreditation Canada, 2021; Health PEI, 2025).</p>',
+ "Who does this, and when", '<p>Identifying the client is not a controlled act and needs no order. Whoever gives the care does the check, immediately before the care, every time. You cannot rely on someone else\'s check, or on one you did earlier in the shift. Follow your agency\'s policy on which identifiers to use.</p>',
+ ["The order, medication administration record (MAR), requisition or specimen label you will match the client to", "The client's identification band, or your agency's alternative", "A barcode scanner, where the agency uses one"]) + '''
+''' + table("Table 1.4 What counts as an identifier", ["Use these", "Why", "Do not use these", "Why not"], [
+ ["Full name (first and last)", "Belongs to the person; say it and see it", "Room or bed number", "Clients are moved, and others take their place"],
+ ["Date of birth", "Separates people with the same name", "\"The man with the hip fracture\"", "More than one client can match a description"],
+ ["Health card or medical record number", "Unique to one person", "A name on the door, whiteboard or meal tray", "Often out of date"],
+ ["Home address, confirmed by the client or family", "Useful in community care", "A client simply answering \"yes\" to a name", "People say yes when they have misheard, are confused or want to be polite"],
+ ["An accurate photo. In long-term care, a face that the staff know well can be <strong>one</strong> of the two", "Residents may not wear bands", "", ""]],
+ "Sources: Accreditation Canada (2021); Health PEI (2025), a summary of the 2024 handbook. Both identifiers may come from one source, such as the band. Your agency decides which ones to use.") + '''
+<h2 id="{ID}-steps">Steps</h2>
+''' + steps("Table 1.5 Identifying the client with two identifiers (★ critical step)", [
+ (False, "Take the document you are matching to (MAR, order, requisition or label) to the bedside.", "You are comparing two things. Memory is not one of them.", "WHO (2007)"),
+ (False, "Ask an open question: \"Please tell me your full name and your date of birth.\" Do not say, \"Are you Mr. Singh?\"", "An open question makes the client supply the information. A closed question invites a yes.", "Women's College Hospital (2022)"),
+ (True, "Compare what the client says with the identification band <strong>and</strong> with your document. Every letter and number must match.", "The band can be wrong, and the document can belong to someone else. A three-way match catches both.", "Accreditation Canada (2021); WHO (2007)"),
+ (False, "Explain why you keep asking: \"I know you. I ask every time, so that the right care always goes to the right person.\"", "Clients who understand the check take part in it, and will speak up if you forget.", "Health PEI (2025); WHO (2007)"),
+ (False, "Scan the band if your agency uses barcodes. If the scanner does not work, find out why. Do not scan a copy of the band kept somewhere else.", "A scan adds a check, but only if the band scanned is on the client.", "WHO (2007); agency policy"),
+ (False, "Check for an alert for another client with the same or a similar name on the unit.", "Similar names raise the risk of a mix-up.", "Health PEI (2025); WHO (2007)"),
+ (True, "If anything does not match, or a band is missing, <strong>stop</strong>. Sort it out and replace the band by your agency's process before you go on.", "Identity must be confirmed before care is given. A small mismatch may be a typing error, or the wrong client. You cannot tell until you check.", "Accreditation Canada (2021); WHO (2007)"),
+ (True, "Label specimens at the bedside, in front of the client, right after you collect them.", "A tube carried away unlabelled can be given someone else's name.", "WHO (2007)"),
+]) + '''
+{{fig:barcode}}
+''' + box("judge", "When the client cannot tell you", '''<p>For a client who is unconscious, confused, very young or speaks another language, do not skip the check. Use another source, such as the band, the health record or government identification (Accreditation Canada, 2021; WHO, 2007):</p>
+<ul>
+<li>Match the band (two identifiers on it) to your document.</li>
+<li>Ask a family member or caregiver who knows the client to state the name and date of birth.</li>
+<li>If the client speaks another language, use an interpreter or a translated card. Names are not written in the same order in every culture, and some older people never had an exact birth date recorded. Ask how the name is written on the health card, and match that.</li>
+<li>If no one can confirm who an emergency client is, follow the agency's process for an unidentified client, which assigns a temporary name and number. Use both until the client's identity is confirmed.</li>
+</ul>''') + box("life", "Identification across the lifespan", '''<ul>
+<li><strong>Newborns</strong> cannot speak for themselves and look alike. Agencies use matching bands on the baby and the parent: check them every time the baby is taken from or returned to the parent.</li>
+<li><strong>Children:</strong> ask the parent or guardian to state the name and date of birth, and check the band. Siblings and twins share a last name, and twins share a birth date.</li>
+<li><strong>Older adults</strong> with hearing loss or dementia may agree with any name. Rely on the band, a photo or a person who knows them.</li>
+</ul>''') + '''
+<h2 id="{ID}-report">What to report</h2>
+<p>Report a wrong, missing or unreadable band, two clients with similar names close together, and any care given to the wrong client, even if there was no harm. For care given to the wrong client, assess both clients first: one received something not meant for them, and the other missed it.</p>
+''' + sbar("This is Dana, the RPN on 4 West. I'm calling about two clients with nearly the same name in the same room.", "Maria Santos in bed 1 and Maria Santoso in bed 2. Both have morning insulin ordered, in different doses.", "I caught the mix-up at the bedside when the birth date did not match. No medication was given. The risk of an error is high.", "Please move one of them to another room. I have put a name alert on both records. I will also complete a near-miss report.") + '''
+<h2 id="{ID}-document">Documentation</h2>
+''' + doc("2026-01-16 0805. Identification band illegible (smudged). Client stated full name and date of birth; both match health record. Band replaced per policy, and new band checked with client. ——— D. Lavoie, RPN")
+
+CONSENT = skill_open(
+ '<p>Consent is a conversation, not a signature. Its purpose is to make sure that the client, who will live with the result, understands what you propose and freely agrees to it. Explaining well also lowers fear, improves cooperation and often brings out information that changes the plan, such as an allergy or a bad experience with the same procedure.</p>',
+ "Who obtains consent", '''<p>The health practitioner who <strong>proposes</strong> a treatment is responsible for making sure there is informed consent and for deciding whether the client is capable. One practitioner can obtain consent to a whole plan of treatment for the team. Even then, <strong>explain every procedure yourself</strong> before you do it, and do not go ahead if you doubt that the client understands or is capable (CNO, {y:consent}). When you propose the care yourself, you obtain the consent.</p>
+<p>Some activities, such as taking a history, a general assessment, helping with personal care, and treatment with little or no risk of harm, are outside the Act's definition of treatment. Common law and nursing standards still require consent for them (CNO, {y:consent}).</p>''',
+ ["The information the client needs, in words and formats they can use", "A private place, and enough time", "Glasses, hearing aids or other communication aids", "A professional interpreter, if the client needs one", "The agency's consent form, if one is required for this procedure"]) + '''
+<h2 id="{ID}-elements">What makes consent valid</h2>
+<p>Under the <em>Health Care Consent Act, 1996</em>, consent must relate to the treatment, be informed, be voluntary, and not be obtained through misrepresentation or fraud. It is <strong>informed</strong> when the client has been told the following, and has had their questions answered (CNO, {y:consent}):</p>
+''' + table("Table 1.6 The information a client needs, with an example for starting an intravenous (IV) line", ["What to explain", "Example in plain language"], [
+ ["The nature of the treatment", "\"I'd like to put a small, soft plastic tube into a vein in your arm, so that we can give you fluid.\""],
+ ["Expected benefits", "\"You are dehydrated. This works faster than drinking, and it should help the dizziness.\""],
+ ["Material risks and side effects", "\"It stings for a moment. You may get a bruise. Sometimes the fluid leaks into the skin or the vein gets sore. Tell me if it hurts, and I will take it out.\""],
+ ["Alternatives", "\"We could try small, frequent drinks first and see how you feel in an hour.\""],
+ ["What is likely to happen without it", "\"You could get more dehydrated, and that could make you feel worse and strain your kidneys.\""]]) + '''
+<p>A person is <strong>capable</strong> when they can understand the information that matters to the decision <em>and</em> appreciate what is likely to happen if they decide one way or the other, or do not decide. Presume that every client is capable unless you have reasonable grounds to think otherwise. Capacity belongs to a decision, not to a person: a client may be capable of deciding about a blood test but not about surgery, and capable in the morning but not in the evening (CNO, {y:consent}). A diagnosis of dementia, a mental illness, old age or a decision you disagree with does not make a person incapable.</p>
+<p>Consent can be <strong>express</strong> (spoken or written) or <strong>implied</strong> (the client rolls up a sleeve when you say that you would like to take a blood pressure). A client can withdraw consent at any time, even halfway through (<em>Health Care Consent Act, 1996</em>). A signed form records the conversation. It does not replace it.</p>
+<h2 id="{ID}-steps">Steps</h2>
+''' + steps("Table 1.7 Explaining a procedure and obtaining consent (★ critical step)", [
+ (False, "Choose the moment. Make the space private, sit down if you can, and check that the client is comfortable and is wearing their glasses or hearing aids.", "Pain, noise and feeling rushed all make it harder to understand.", "CNO ({y:conduct})"),
+ (False, "Ask what language the client prefers. If it is not one you share, use a professional interpreter, in person or by phone or video. Do not rely on family members for consent, and never on a child or teenager.", "Care is better with a professional interpreter than with an untrained one. Untrained interpreters, family included, leave out, add and change words. The role can also harm a young person.", "Hui (2024), for the Canadian Paediatric Society; Karliner et al. (2007)"),
+ (False, "Ask first: \"What have you been told about this?\"", "Builds on what the client already knows, and shows you what they have misunderstood.", "CNO ({y:consent})"),
+ (True, "Explain the five points in Table 1.6, in plain language and small pieces. Tell the truth about pain.", "Without this information, consent is not informed.", "<em>Health Care Consent Act, 1996</em>, s. 11; CNO ({y:consent})"),
+ (False, "Use teach-back: \"I want to be sure that I explained this well. Can you tell me in your own words what I'm going to do?\" Explain again if you need to.", "\"Do you understand?\" nearly always gets a yes. Teach-back shows what was understood, and a systematic review found it effective across many settings and populations.", "Talevski et al. (2020)"),
+ (False, "Invite questions: \"What questions do you have?\" Answer them, or find someone who can.", "Consent is informed only when the client's questions have been answered.", "CNO ({y:consent})"),
+ (True, "Ask for the decision, and wait: \"Is it all right with you if I go ahead?\" Accept no for an answer.", "Consent must be voluntary. Giving in to pressure is not consent.", "<em>Health Care Consent Act, 1996</em>, s. 11; CNO ({y:consent})"),
+ (False, "If the client refuses or seems unsure, stop. Ask why, offer alternatives, explain what may happen without the treatment, and tell the practitioner who proposed it.", "Clients have a legal right to refuse. The reason is often something you can fix.", "CNO ({y:consent})"),
+ (True, "If you doubt that the client is capable, do not go ahead. Tell the practitioner who proposed the treatment, who must assess capacity.", "Treating an incapable person on their own apparent consent is treating them without consent.", "CNO ({y:consent})"),
+ (False, "Keep checking during the procedure: \"Are you all right for me to keep going?\"", "Consent is an ongoing process and can change at any time.", "CNO ({y:consent})"),
+]) + '''
+{{tab:teachback}}
+<h2 id="{ID}-sdm">When the client is not capable</h2>
+<p>Consent comes from the <strong>substitute decision-maker</strong> who ranks highest in the Act, is available and is willing. The order is: a guardian appointed by the court; an attorney for personal care; a representative appointed by the Consent and Capacity Board; then a spouse or partner; a child (16 or older), a parent with custody or a children's aid society; a parent who has only a right of access; a brother or sister; another relative; and, last, the Public Guardian and Trustee (CNO, {y:consent}). The substitute follows the wishes the client expressed when they were capable and at least 16 years old. If those wishes are not known, the substitute decides in the client's best interests.</p>
+<p>Include the client as much as you can, even when someone else decides. Nurses do not act as substitute decision-makers for their own clients.</p>
+''' + box("rn", "You found that the client is not capable. What now?", '''<p>The nurse who proposes a treatment decides whether the client is capable of consenting to it. In wound care, foot care or a clinic, that is often the RN. A finding takes away a person's right to decide, so it comes with duties. The last four below are set out by CNO ({y:consent}):</p>
+<ul>
+<li><strong>Judge this decision only.</strong> Can the client understand the information? Can they see what may happen if they say yes, say no or do not choose? A refusal, an unusual choice or a diagnosis is not a reason.</li>
+<li><strong>Treat the cause first, if the treatment can wait.</strong> Pain, low glucose, infection, sedation or a missing hearing aid can all be fixed.</li>
+<li><strong>Tell the client</strong>, in words that fit their condition, that a substitute will make this decision.</li>
+<li><strong>Listen to the answer.</strong> If the client is unhappy with the finding or with the choice of substitute, find out why. Tell them that they can ask the Consent and Capacity Board to review the finding, or to appoint a representative of their choice. Help them to apply.</li>
+<li><strong>If someone else made the finding</strong> and the client objects, tell that practitioner, and plan the next step together.</li>
+<li><strong>Use judgment.</strong> It is not reasonable to give this advice to a young child, or to a client with advanced dementia who cannot follow it.</li>
+</ul>
+<p>Chart what you asked, what the client said, what you told them, and what you did next.</p>''') + box("safety", "Emergencies", '''<p>There is an emergency when the client seems to be in severe suffering, or is at risk of serious bodily harm if treatment is delayed. Treatment can be given without consent in two cases (<em>Health Care Consent Act, 1996</em>, s. 25; CNO, {y:consent}):</p>
+<ul>
+<li>The client is <strong>not capable</strong>, and the time needed to reach a substitute would prolong the suffering or add to the risk.</li>
+<li>The client seems <strong>capable, but you cannot communicate</strong> because of a language barrier or a disability. You have tried what is reasonable, waiting would add to the suffering or the risk, and there is no reason to believe that the client does not want the treatment.</li>
+</ul>
+<p>Keep trying to reach the substitute or an interpreter. Chart why it was an emergency.</p>
+<p>There is a limit. Do not treat when there are reasonable grounds to believe that the client, while capable and at least 16, expressed a wish to refuse this treatment. Look for a wallet card, a bracelet or an advance care plan, and tell the team what you find (<em>Health Care Consent Act, 1996</em>, s. 26).</p>''') + box("life", "Consent across the lifespan", '''<ul>
+<li><strong>Children and teens:</strong> there is no minimum age. Use your judgment about whether this young person understands and appreciates this decision. A capable 14-year-old decides for themselves, and the information about that decision is theirs to control (PHIPA, s. 23). When a child is not capable, a parent consents. Still explain, and ask the child to agree.</li>
+<li><strong>Older adults:</strong> speak to the client, not over them to the family. Being hard of hearing is not being incapable.</li>
+<li><strong>Clients with changing alertness</strong> (delirium, pain, sedation): choose the clearest time of day, and reassess.</li>
+</ul>''') + '''
+<h2 id="{ID}-report">What to report</h2>
+<p>Stop, and tell the practitioner who proposed the treatment, when:</p>
+<ul>
+<li>the client refuses, or changes their mind, even after signing. Say what the reason is</li>
+<li>the client cannot explain the treatment back to you, or has a question that you cannot answer</li>
+<li>you doubt that the client is capable</li>
+<li>family members are pressing the client to decide.</li>
+</ul>
+<p>Tell the nurse in charge right away if a treatment was started without consent, or if you cannot get an interpreter.</p>
+''' + sbar("This is S. Roy, RN, in day surgery. Mr. Ali Osman, born June 3, 1958, has signed the consent for his hernia repair, but he does not understand what will be done.", "He speaks mainly Somali. He signed in the clinic last week. I see no note about an interpreter. He is booked for 1030.", "I spoke with him through a telephone interpreter. He thinks that he is here for a scan. He is alert, and I have no reason to think that he is not capable.", "Please explain the surgery to him through the interpreter before he leaves this unit. I have told the operating room that he is not ready. When can you come?") + '''
+<h2 id="{ID}-document">Documentation</h2>
+<p>Record what you explained, how you checked understanding, the interpreter's name or number, and the decision in the client's own words, especially for a refusal.</p>
+''' + doc("2026-01-18 1020. Indwelling catheter insertion explained via telephone interpreter (Punjabi, ID 4471): purpose, steps, discomfort, infection risk, alternative of intermittent catheterization, and risk of not draining bladder. Client explained procedure back correctly. Asked how long catheter would stay in; told it is reviewed daily. Client stated, \"Yes, go ahead.\" ——— S. Roy, RN")

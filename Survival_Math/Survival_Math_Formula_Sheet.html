@@ -517,6 +517,13 @@ main.sm-sheet .osn-open p.osn-lead{font-size:9.5pt!important;line-height:1.3!imp
 @media screen and (max-width:620px){.sm-sheet .tbl td:first-child{white-space:nowrap}}
 .opt.right>span:last-child::after{content:" \2713  Correct answer"/"Correct answer"}
 .opt.wrong>span:last-child::after{content:" \2717  Your answer"/"Your answer"}
+
+/* Dec 21, 2026: math tips, and the chart, order and label shown above a case question */
+.box-math-tip{--c:var(--c-deeper)}
+.sm-lead{margin:2rem 0 1rem;padding-top:1rem;border-top:3px solid var(--c-deeper)}
+.sm-lead h3{margin-top:0}
+.sm-lead .tbl table{min-width:0}
+.sm-lead tbody th{width:38%}
 </style>
 <style id="osn-a11y-fixes">
 /* Colour contrast fixes found by axe-core (optimize_site.py) */
@@ -569,15 +576,15 @@ html[data-theme="dark"] .osn-logo-title.on-light{display:none}
 <thead><tr><th scope="col" style="width:7.5rem">Chapter</th><th scope="col" style="width:28%">Use it for</th><th scope="col">Formula</th></tr></thead>
 <tbody>
 <tr><td><a class="xref" href="SM02_Units_and_Conversions.html">2</a></td><td>Changing units</td><td class="fx">Big unit to small unit: × 1000<br>Small unit to big unit: ÷ 1000<br>lb ÷ 2.2 = kg<br>hours × 60 = minutes<br>minutes ÷ 60 = hours<br>percent = g in 100 mL<br>1:1000 = 1 mg/mL; 1:10 000 = 0.1 mg/mL (Chapter 3)</td></tr>
-<tr><td><a class="xref" href="SM04_The_One_Formula_Tablets_and_Capsules.html">4</a> to <a class="xref" href="SM07_Reconstitution.html">7</a></td><td>Tablets, capsules, oral liquids, injections and mixed powders</td><td class="fx">D ÷ H × Q = amount to give<br>D = dose ordered, H = dose on hand, Q = what H comes in<br><span class="say">Mixed powder: H and Q come from the final strength. The amount in the vial is not H. The amount of diluent is not Q.</span></td></tr>
+<tr><td><a class="xref" href="SM04_The_One_Formula_Tablets_and_Capsules.html">4</a> to <a class="xref" href="SM07_Reconstitution.html">7</a></td><td>Tablets, capsules, oral liquids, injections and mixed powders</td><td class="fx">D ÷ H × Q = amount to give<br><span class="say">D = dose ordered, H = dose on hand, Q = what H comes in. H and Q come from the same strength.</span><br><span class="say">Mixed powder: H and Q come from the final strength. The amount in the vial is not H. The amount of diluent is not Q.</span></td></tr>
 <tr><td><a class="xref" href="SM08_Weight_Based_Doses.html">8</a></td><td>A dose by weight</td><td class="fx">kg × dose per kg = dose<br>For a daily dose: kg × dose per kg ÷ doses in a day = each dose<br><span class="say">Every 12 h: 2. Every 8 h: 3. Every 6 h: 4. Every 4 h: 6.</span><br><span class="say">Need mL? The answer is D. Then D ÷ H × Q.</span></td></tr>
 <tr><td><a class="xref" href="SM09_Pediatric_Safe_Dose_Ranges.html">9</a></td><td>A safe range for a child</td><td class="fx">kg × low dose per kg = lowest safe dose<br>kg × high dose per kg = highest safe dose<br><span class="say">Is the order in between?</span><br><span class="say">Range per day? ordered dose × doses in a day = daily total. Compare that.</span><br><span class="say">The maximum always wins.</span></td></tr>
 <tr><td><a class="xref" href="SM10_IV_Pump_Rates_and_Infusion_Time.html">10</a></td><td>An IV pump, and how long a bag will last</td><td class="fx">mL ÷ hours = mL/h<br>mL ÷ minutes × 60 = mL/h<br>mL ÷ mL/h = hours<br>part of an hour × 60 = minutes<br><span class="say">Finish time: add the hours, then the minutes. 60 minutes or more: subtract 60, add 1 hour. Past 2359: subtract 2400.</span></td></tr>
 <tr><td><a class="xref" href="SM11_Gravity_Drip_Rates.html">11</a></td><td>A gravity drip</td><td class="fx">mL × drop factor ÷ minutes = drops/min<br>mL/h × drop factor ÷ 60 = drops/min<br>60-drop tubing: drops/min = mL/h</td></tr>
 <tr><td><a class="xref" href="SM12_Insulin.html">12</a></td><td>Insulin</td><td class="fx"><span class="say">No formula. Find the row on the scale.</span><br><span class="say">U-100 means 100 units in 1 mL.</span><br>mealtime dose + correction dose = total, only for the same insulin at the same time<br><span class="say">Insulin stays in units. Use an insulin syringe, never a mL syringe.</span></td></tr>
-<tr><td><a class="xref" href="SM13_Heparin_and_Other_Infusions.html">13</a></td><td>Heparin and other infusions ordered by dose</td><td class="fx">D ÷ H × Q = mL/h<br>D = dose per hour, H = drug in the bag, Q = mL in the bag<br><span class="say">By weight: kg × dose per kg first. The answer is D.</span><br>For a dose ordered for each minute: D ÷ H × Q × 60 = mL/h<br>Backwards: mL/h ÷ mL in the bag × drug in the bag = dose per hour (÷ 60 for a dose each minute)</td></tr>
+<tr><td><a class="xref" href="SM13_Heparin_and_Other_Infusions.html">13</a></td><td>Heparin and other infusions ordered by dose</td><td class="fx">D ÷ H × Q = mL/h<br><span class="say">D = dose per hour. H and Q come from the strength on the bag, such as 25 000 units in 500 mL.</span><br><span class="say">By weight: kg × dose per kg first. The answer is D.</span><br>For a dose ordered for each minute: D ÷ H × Q × 60 = mL/h<br>Backwards: mL/h ÷ mL in the bag × drug in the bag = dose per hour (÷ 60 for a dose each minute)</td></tr>
 <tr><td><a class="xref" href="SM14_Intake_and_Output.html">14</a></td><td>Intake and output</td><td class="fx">intake − output = balance<br>mL/h × hours = mL<br>ounces × 30 = mL<br>urine in mL ÷ hours = mL/h<br>fluid limit − intake so far = mL left</td></tr>
-<tr><td><a class="xref" href="SMA_Titrated_Infusions_by_Weight.html">A</a> <span class="badge rn">RN</span></td><td>A titrated infusion by weight (online appendix)</td><td class="fx">mg in the bag × 1000 ÷ mL in the bag = mcg/mL<br>kg × dose × 60 ÷ mcg/mL = mL/h<br>Backwards: mL/h × mcg/mL ÷ 60 ÷ kg = mcg/kg/min<br>Ordered in mcg/min with no weight: D ÷ H × Q × 60, as in Chapter 13</td></tr>
+<tr><td><a class="xref" href="SMA_Titrated_Infusions_by_Weight.html">A</a> <span class="badge rn">RN</span></td><td>A titrated infusion by weight, IV insulin, and a child’s maintenance fluid</td><td class="fx">mg in the bag × 1000 ÷ mL in the bag = mcg/mL<br>kg × dose × 60 ÷ mcg/mL = mL/h<br>Backwards: mL/h × mcg/mL ÷ 60 ÷ kg = mcg/kg/min<br>Ordered in mcg/min with no weight: D ÷ H × Q × 60, as in Chapter 13<br>IV insulin: units/h ÷ units in the bag × mL in the bag = mL/h<br>Child’s fluid for 24 h: 100 mL/kg for the first 10 kg, 50 mL/kg for the next 10 kg, 20 mL/kg after that. Then ÷ 24 = mL/h</td></tr>
 </tbody></table></div>
 
 <h2>Conversions</h2>
@@ -610,7 +617,8 @@ html[data-theme="dark"] .osn-logo-title.on-light{display:none}
 <tr><td>Liquid or injection, under 1 mL</td><td>Two decimal places</td><td>0.342 mL becomes 0.34 mL</td></tr>
 <tr><td>IV pump rate</td><td>Whole number</td><td>83.33 mL/h becomes 83 mL/h. Your agency may use tenths.</td></tr>
 <tr><td>Gravity drip rate</td><td>Whole number</td><td>31.25 becomes 31 drops/min</td></tr>
-<tr><td>Weight in kg</td><td>One decimal place</td><td>84.09 kg becomes 84.1 kg</td></tr>
+<tr><td>Weight changed from pounds</td><td>One decimal place</td><td>84.09 kg becomes 84.1 kg</td></tr>
+<tr><td>Weight charted in kg</td><td>Do not round</td><td>A 2.85 kg newborn stays 2.85 kg</td></tr>
 <tr><td>Minutes of infusion time</td><td>Whole number</td><td>39.6 becomes 40 minutes</td></tr>
 <tr><td>A dose in mg, mcg or units</td><td>Do not round</td><td>84.1 × 15 = 1261.5 mg. Round only the final mL.</td></tr>
 </tbody></table></div>

@@ -1,0 +1,58 @@
+{
+ "about": "Tables of Appendix E that gather values from several sections. Every row names its sections, and 'find' holds words that must stand in those sections (text or figure description): check_book.py fails if a chapter changes and the row does not. Adult laboratory ranges come from the one source in 'reference'.",
+ "reference": "Medical Council of Canada. (2020). <em>List of normal lab values</em>. Retrieved December 20, 2026, from <a href=\"https://mcc.ca/examinations-assessments/resources-to-help-with-exam-prep/normal-lab-values/\">https://mcc.ca/examinations-assessments/resources-to-help-with-exam-prep/normal-lab-values/</a>",
+ "tables": [
+  {"caption": "Children at rest: heart rate and breathing by age", "head": ["Age", "Heartbeats a minute", "Breaths a minute"],
+   "note": "The same values are in Table 20.15. For newborns, see the next table.",
+   "rows": [
+    {"c": ["1 month", "110 to 180", "25 to 60"], "s": ["20.5"], "find": ["1 month 110 to 180 25 to 60"]},
+    {"c": ["1 year", "100 to 170", "20 to 50"], "s": ["20.5"], "find": ["1 year 100 to 170 20 to 50"]},
+    {"c": ["2 years", "90 to 160", "18 to 40"], "s": ["20.5"], "find": ["2 years 90 to 160 18 to 40"]},
+    {"c": ["5 years", "70 to 140", "17 to 30"], "s": ["20.5"], "find": ["5 years 70 to 140 17 to 30"]},
+    {"c": ["10 years", "60 to 120", "14 to 25"], "s": ["20.5"], "find": ["10 years 60 to 120 14 to 25"]},
+    {"c": ["18 years", "60 to 100", "12 to 20"], "s": ["20.5"], "find": ["18 years 60 to 100 12 to 20"]}]},
+  {"caption": "Newborns in the first day", "head": ["What you check", "Expected at rest", "Call"],
+   "note": "If the baby looks ill, call first and finish the list later.",
+   "rows": [
+    {"c": ["Breathing", "30 to 60 a minute, uneven", "Over 60, grunting, flaring nostrils, skin pulling in, or a long pause"], "s": ["20.1"], "find": ["30 to 60 a minute", "Over 60\\. Grunting"]},
+    {"c": ["Heart rate", "100 to 160 a minute, higher when crying", "Over 180 at rest, or under 100 that does not rise with touch"], "s": ["20.1"], "find": ["100 to 160 a minute, higher", "Over 180 at rest"]},
+    {"c": ["Temperature in the armpit", "36.5 to 37.5 °C", "Outside this range after warming or cooling"], "s": ["20.1"], "find": ["36\\.5 to 37\\.5"]},
+    {"c": ["Oxygen saturation", "92% or higher", "Under 92%"], "s": ["20.1"], "find": ["SpO₂ under 92%"]},
+    {"c": ["Glucose, for babies at risk or with signs", "2.6 mmol/L or higher in the first 72 hours", "Under 2.6 mmol/L. Under 1.8 mmol/L is an emergency"], "s": ["20.1"], "find": ["under 2\\.6 mmol/L in the first 72 hours", "under 1\\.8 is an emergency"]}]},
+  {"caption": "Blood glucose in adults", "head": ["Value", "What it means", "Section"],
+   "note": "Many agencies treat below 4.0 mmol/L. Follow your agency's protocol.",
+   "rows": [
+    {"c": ["Below 3.9 mmol/L", "Alert value for people who take insulin, or pills that raise insulin: treat now"], "s": ["11.1", "13.4", "19.7"], "find": ["below 3\\.9 mmol/L"], "each": true},
+    {"c": ["3.0 to 3.9 mmol/L", "Level 1 hypoglycemia"], "s": ["19.7"], "find": ["Level 1 is 3\\.0 to 3\\.9"]},
+    {"c": ["Below 3.0 mmol/L", "Level 2 hypoglycemia"], "s": ["19.7"], "find": ["Level 2 is below 3\\.0"]},
+    {"c": ["Any value, when the person needs someone else's help", "Level 3 hypoglycemia"], "s": ["19.7"], "find": ["Level 3 means that the person needs someone else.s help"]},
+    {"c": ["5.0 to 8.0 mmol/L before meals; under 10.0 mmol/L at other times", "Usual targets in hospital for most clients who are not critically ill"], "s": ["11.1"], "find": ["5\\.0 to 8\\.0 mmol/L before meals, and under 10\\.0 mmol/L"]},
+    {"c": ["Above 10.0 mmol/L before surgery", "Report it"], "s": ["17.1"], "find": ["glucose above 10\\.0 mmol/L"]}]},
+  {"caption": "Urine output and bladder volume in adults", "head": ["Value", "What to do", "Section"],
+   "note": "At 70 kg, 0.5 mL/kg/h is 35 mL an hour. The order or your policy may set another limit.",
+   "rows": [
+    {"c": ["Less than 0.5 mL/kg/h", "Report low urine output"], "s": ["8.3", "9.1", "17.2"], "find": ["0\\.5 mL/kg/h"], "each": true},
+    {"c": ["No urine for 6 to 8 hours", "Report it; after surgery, scan the bladder"], "s": ["9.1", "17.2"], "find": ["6 to 8 hours"], "each": true},
+    {"c": ["300 mL or more with symptoms, or 500 mL or more without", "One published plan for when to drain a full bladder"], "s": ["9.3"], "find": ["300 mL or more with symptoms; 500 mL or more without symptoms"]},
+    {"c": ["More than 500 mL at one catheterization", "Report it, and plan a shorter time to the next one"], "s": ["9.4"], "find": ["more than 500 mL"]},
+    {"c": ["More than 200 mL an hour for 2 hours in a row, or more than 3 L in 24 hours", "Postobstructive diuresis: call the prescriber"], "s": ["9.4"], "find": ["more than 200 mL an hour for 2 hours in a row, or more than 3 L in 24 hours"]}]},
+  {"caption": "Oxygen saturation targets", "head": ["Client", "Target", "Section"],
+   "note": "The order sets the target. Guidelines differ for most adults: Table 16.5 shows who says what.",
+   "rows": [
+    {"c": ["Most adults on oxygen", "92 to 96% (Alberta Health Services), or 94 to 98% (British Thoracic Society)"], "s": ["16.2"], "find": ["92 to 96%", "94 to 98%"]},
+    {"c": ["Adults at risk of holding on to carbon dioxide", "88 to 92%"], "s": ["16.2"], "find": ["88 to 92% All four guidelines"]},
+    {"c": ["Adults after a cardiac arrest, once the reading is reliable", "90 to 98%"], "s": ["19.2"], "find": ["hold 90 to 98%"]},
+    {"c": ["Children", "Report a saturation under 92%, or under the child's target"], "s": ["20.5"], "find": ["saturation under 92% or under the child.s target"]}]},
+  {"caption": "Adult laboratory values used in the steps and questions", "head": ["Test", "Usual adult range", "In this book", "Section"], "lab": true,
+   "note": "Usual ranges: Medical Council of Canada (2020), taken mostly from Ontario laboratories. Every laboratory prints its own range beside the result: use that one.",
+   "rows": [
+    {"c": ["Potassium", "3.5 to 5.1 mmol/L", "Check it before you give potassium. By vein, in general no more than 10 mmol/h"], "s": ["14.4"], "find": ["no more than 10 mmol/h", "last potassium"]},
+    {"c": ["Phosphate", "0.81 to 1.58 mmol/L", "Falls in refeeding syndrome"], "s": ["8.6"], "find": ["phosphate"]},
+    {"c": ["Magnesium", "0.74 to 1.03 mmol/L", "Falls in refeeding syndrome; often low with a high-output ileostomy"], "s": ["8.6", "10.5"], "find": ["[Mm]agnesium"], "each": true},
+    {"c": ["Creatinine", "Women 22 to 75 µmol/L; men 49 to 93 µmol/L", "A rise means that insulin and enoxaparin last longer"], "s": ["13.7", "19.7"], "find": ["creatinine"], "each": true},
+    {"c": ["Hemoglobin", "Women 115 to 155 g/L; men 125 to 170 g/L", "A fall after surgery or an injection can mean bleeding"], "s": ["13.8", "14.12"], "find": ["hemoglobin"], "each": true},
+    {"c": ["Platelets", "130 to 380 × 10<sup>9</sup>/L", "Below 100, or falling fast, on a low molecular weight heparin: hold the dose and report"], "s": ["13.7"], "find": ["platelet count below 100"]},
+    {"c": ["INR, no blood thinner", "0.9 to 1.2", "Above 2.0, ask before you put in a nasogastric tube"], "s": ["8.4"], "find": ["INR \\(a blood clotting test\\) above 2\\.0"]},
+    {"c": ["Lactate", "0.5 to 2.5 mmol/L", "A level that does not fall in sepsis: call again"], "s": ["19.1"], "find": ["A lactate that does not fall means"]}]}
+ ]
+}

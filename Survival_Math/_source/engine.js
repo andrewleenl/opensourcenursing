@@ -180,7 +180,7 @@ function plain(x){var v=parseFloat(x.toPrecision(12));if(v!==0&&Math.abs(v)<1e-6
 function initRound(root){
   var f=root.querySelector("#roundit");if(!f)return;
   var out=f.querySelector(".out"),nIn=f.querySelector("#rN"),kIn=f.querySelector("#rK");
-  var RULE={liquid:{u:"mL"},pump:{u:"mL/h",dp:0,t:"An IV pump rate: keep a whole number. Adult fluid rates are usually set in whole mL/h."},drops:{u:"drops/min",dp:0,t:"A gravity drip rate: keep a whole number. You cannot count part of a drop."},kg:{u:"kg",dp:1,t:"A weight in kg: keep one decimal place."}};
+  var RULE={liquid:{u:"mL"},pump:{u:"mL/h",dp:0,t:"An IV pump rate: keep a whole number. Adult fluid rates are usually set in whole mL/h."},drops:{u:"drops/min",dp:0,t:"A gravity drip rate: keep a whole number. You cannot count part of a drop."},kg:{u:"kg",dp:1,t:"A weight changed from pounds: keep one decimal place."}};
   function run(){
     var s=nIn.value.trim().replace(/^\./,"0."),k=kIn.value;
     if(/^\d+(\.\d*)?$/.test(s)&&!(parseFloat(s)>0)){out.innerHTML='<p class="flag">The number must be more than zero.</p>';return;}if(!/^\d+(\.\d*)?$/.test(s)){out.innerHTML='<p class="flag">Type a number first, with no commas, spaces or units.</p>';return;}
@@ -547,7 +547,7 @@ function renderHome(box){
     '<li>Read the pages in order. Each one is short.</li>'+
     '<li>Keep your calculator beside you. Press the keys as you read each example.</li>'+
     (M.tool?'<li>Practise with the <strong>'+esc(M.tool.label)+'</strong> tool.</li>':'')+
-    '<li>Do the '+nq+' practice questions. Every question shows the full solution after you answer.</li>'+
+    '<li>Do Practice Set 1 when you finish reading. Save the other practice pages for another day. There are '+nq+' questions in all, and each one shows the full solution after you answer.</li>'+
     (nt?'<li>Study the '+nt+' key terms as flashcards.</li>':'')))+
     '<li>Your progress and answers are saved in this browser on this device only.</li></ul></details>';
   h+='<h2 class="osn-h2">In this chapter</h2><ul class="osn-toc">'+P.filter(function(p){return p.id!=="home";}).map(function(p){return '<li><a href="#'+esc(p.id)+'">'+esc(p.title)+'</a></li>';}).join("")+'</ul></div>';
@@ -588,10 +588,11 @@ function renderQuestions(box,p){
   function upd(){var done=p.qids.filter(function(id){return S.ans[id];}).length;line.textContent="Score: "+score(p)+" of "+p.qids.length+" correct ("+done+" answered)";buildToc(p.id);meter();}
   box.appendChild(line);
   var body=el("div");body.innerHTML=p.html||"";box.appendChild(body);
-  p.qids.forEach(function(id){var q=QS[id];if(q)box.appendChild(q.type==="num"?renderNum(q,upd):renderQ(q,upd));});
+  p.qids.forEach(function(id){var q=QS[id];if(!q)return;if(q.lead)box.appendChild(el("div",{class:"sm-lead"},q.lead));box.appendChild(q.type==="num"?renderNum(q,upd):renderQ(q,upd));});
+  upd();
+  var after=P[p.i+1];if(after&&(after.kind==="questions"||after.id==="after"))return;   /* more practice in this chapter: the pager leads on */
   var nx=el("p",{class:"osn-x-row"},(M.next?'<a class="osn-x-btn primary" href="'+esc(M.next.href)+'">'+esc(M.next.label)+' →</a>':'')+'<a class="osn-x-btn" href="'+esc(M.toc)+'">All chapters</a>');
   box.appendChild(nx);
-  upd();
 }
 function renderAbout(box){
   box.innerHTML='<h2>About This Book</h2>'+
@@ -600,6 +601,7 @@ function renderAbout(box){
   '<h3>Author</h3><p>'+esc(M.author)+', Professor of Nursing. '+esc(M.org)+', <a href="https://opensourcenursing.ca">opensourcenursing.ca</a>.</p>'+
   '<h3>This chapter</h3><p>'+esc(chLabel)+'. '+esc(M.version)+'.</p>'+
   (M.notes?'<h3>About the examples</h3>'+M.notes:'')+
+  (M.making||'')+
   '<h3>Licence</h3><p>This work is licensed under a <a href="https://creativecommons.org/licenses/by-nc-sa/4.0/">Creative Commons Attribution-NonCommercial-ShareAlike 4.0 International (CC BY-NC-SA 4.0)</a> licence. You may share and adapt it for non-commercial purposes, with attribution, under the same licence.</p>'+
   '<h3>Accessibility</h3><p>This chapter is designed to meet the Accessibility for Ontarians with Disabilities Act (AODA) and WCAG 2.1 Level AA: semantic headings and landmarks, keyboard operation of every control, visible focus, text alternatives, and colour contrast that meets AA in light and dark themes. If you find a barrier, please email <a href="mailto:andrew@opensourcenursing.ca">andrew@opensourcenursing.ca</a>.</p>'+
   '<h3>How to cite this book (APA 7)</h3><p class="refs" style="padding-left:2.2em;text-indent:-2.2em">Lee, A. (2026). <em>Survival math: A Canadian open text</em>. Open Source Nursing. https://opensourcenursing.ca/Survival_Math/</p>'+
@@ -638,7 +640,7 @@ var skipA=document.querySelector("a.skip");if(skipA)skipA.addEventListener("clic
 
 /* ---------- search ---------- */
 var IDX=P.map(function(p){var txt=strip(p.html);
-  if(p.qids)txt+=" "+p.qids.map(function(id){var q=QS[id];return q?strip(q.stem)+" "+(q.opts||[]).map(strip).join(" ")+" "+strip(q.rat):"";}).join(" ");
+  if(p.qids)txt+=" "+p.qids.map(function(id){var q=QS[id];return q?strip(q.lead)+" "+strip(q.stem)+" "+(q.opts||[]).map(strip).join(" ")+" "+strip(q.rat):"";}).join(" ");
   if(p.kind==="terms")txt+=" "+D.terms.map(function(t){return t.t+" "+t.d;}).join(" ");
   return {p:p,t:txt};});
 var qIn=document.getElementById("q"),res=document.getElementById("results");

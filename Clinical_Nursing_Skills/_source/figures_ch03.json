@@ -1,0 +1,515 @@
+[
+ {
+  "slug": "load",
+  "commons_title": null,
+  "file": "cns03_load_photo.jpg",
+  "width": 2091,
+  "height": 760,
+  "licence": "CC BY 4.0; CC BY 4.0",
+  "author": "Glynda Rees Doyle and Jodie Anita McCutcheon; Glynda Rees Doyle and Jodie Anita McCutcheon",
+  "source": [
+   {
+    "kind": "Drawing and photo",
+    "title": "Centre of Gravity",
+    "author": "Glynda Rees Doyle and Jodie Anita McCutcheon",
+    "place": "Clinical Procedures for Safer Patient Care (BCcampus), via Wikimedia Commons",
+    "url": "https://commons.wikimedia.org/wiki/File:Centre_of_Gravity.png",
+    "licence": "CC BY 4.0",
+    "licence_url": "https://creativecommons.org/licenses/by/4.0/"
+   },
+   {
+    "kind": "Photos",
+    "title": "Hold objects close to your centre of gravity",
+    "author": "Glynda Rees Doyle and Jodie Anita McCutcheon",
+    "place": "Clinical Procedures for Safer Patient Care (BCcampus)",
+    "url": "https://opentextbc.ca/clinicalskills/chapter/3-2-body-mechanics/",
+    "licence": "CC BY 4.0",
+    "licence_url": "https://creativecommons.org/licenses/by/4.0/"
+   }
+  ],
+  "change": "Drawing cropped to two of its three panels; numbered and placed beside the photo."
+ },
+ {
+  "slug": "pushpull",
+  "commons_title": "Home Care Carrying Pushing Pulling.png",
+  "file": "cns03_pushpull.png",
+  "width": 1024,
+  "height": 768,
+  "licence": "CC BY-SA 4.0",
+  "licence_url": "https://creativecommons.org/licenses/by-sa/4.0",
+  "author": "BruceBlaus",
+  "alt": "Drawing of a man in three postures: carrying a box close to his chest, pushing a chair with one foot ahead and the knees bent, and pulling a chair toward him.",
+  "caption": "Carry close to the body. Push with your legs, one foot ahead of the other. When you can choose, push instead of pulling."
+ },
+ {
+  "slug": "corridor",
+  "commons_title": null,
+  "file": "cns03_corridor_photo.jpg",
+  "width": 1712,
+  "height": 700,
+  "licence": "CC BY-SA 3.0; CC BY 4.0; Public domain",
+  "author": "Gripweed; Landon Cerny; Jacinta Quesada/FEMA",
+  "source": [
+   {
+    "title": "Patientenlifter",
+    "author": "Gripweed",
+    "place": "Wikimedia Commons",
+    "url": "https://commons.wikimedia.org/wiki/File:Patientenlifter.JPG",
+    "licence": "CC BY-SA 3.0",
+    "licence_url": "https://creativecommons.org/licenses/by-sa/3.0/"
+   },
+   {
+    "title": "Transferring Client Using a Sit to Stand",
+    "author": "Landon Cerny",
+    "place": "Nursing Assistant (Open RN)",
+    "url": "https://www.ncbi.nlm.nih.gov/books/NBK599384/",
+    "licence": "CC BY 4.0",
+    "licence_url": "https://creativecommons.org/licenses/by/4.0/"
+   },
+   {
+    "title": "FEMA - 38018 - Wheel chairs ready for patients in Louisiana",
+    "author": "Jacinta Quesada/FEMA",
+    "place": "Wikimedia Commons",
+    "url": "https://commons.wikimedia.org/wiki/File:FEMA_-_38018_-_Wheel_chairs_ready_for_patients_in_Louisiana.jpg",
+    "licence": "Public domain",
+    "licence_url": "https://en.wikipedia.org/wiki/Public_domain"
+   }
+  ],
+  "change": "Cropped, numbered and placed side by side."
+ },
+ {
+  "slug": "fowler",
+  "commons_title": "Home Care Hospital Bed Positions.png",
+  "file": "cns03_fowler.png",
+  "width": 1024,
+  "height": 768,
+  "licence": "CC BY-SA 4.0",
+  "licence_url": "https://creativecommons.org/licenses/by-sa/4.0",
+  "author": "BruceBlaus",
+  "alt": "Drawing of two electric hospital beds with hand controls. In the upper bed, the head section and the foot section are raised. In the lower bed, the head section is raised and the knee section is bent up.",
+  "caption": "The sections of a hospital bed. Raise the knee section a little before the head, so that the client does not slide down. Table 3.5 gives the angle for each position."
+ },
+ {
+  "slug": "supine",
+  "commons_title": "Home Care Bed Back-lying Position.png",
+  "file": "cns03_supine.png",
+  "width": 1500,
+  "height": 750,
+  "licence": "CC BY-SA 4.0",
+  "licence_url": "https://creativecommons.org/licenses/by-sa/4.0",
+  "author": "BruceBlaus",
+  "alt": "Drawing of a client lying on the back with a pillow under the head, a small pillow under the lower legs and a pillow supporting the soles of the feet.",
+  "caption": "Supine position. The small pillow under the lower legs lifts the heels off the mattress."
+ },
+ {
+  "slug": "prone",
+  "commons_title": "Home Care Bed Stomach-lying Position.png",
+  "file": "cns03_prone.png",
+  "width": 1500,
+  "height": 750,
+  "licence": "CC BY-SA 4.0",
+  "licence_url": "https://creativecommons.org/licenses/by-sa/4.0",
+  "author": "BruceBlaus",
+  "alt": "Drawing of a client lying on the stomach with the head turned to one side on a small pillow, a flat pillow under the abdomen and a pillow under the shins.",
+  "caption": "Prone position, with pillows under the abdomen and shins. Use it only when it is in the plan."
+ },
+ {
+  "slug": "sidelying",
+  "commons_title": "Home Care Bed Side-lying Position.png",
+  "file": "cns03_sidelying.png",
+  "width": 1500,
+  "height": 750,
+  "licence": "CC BY-SA 4.0",
+  "licence_url": "https://creativecommons.org/licenses/by-sa/4.0",
+  "author": "BruceBlaus",
+  "alt": "Drawing of a client lying on one side, with a pillow under the head, a pillow held against the chest under the upper arm, and a pillow between the legs.",
+  "caption": "Side-lying, with pillows under the upper arm and upper leg. To finish, add a wedge behind the back and let the client lean back onto it, so that the hips are at about 30 degrees."
+ },
+ {
+  "slug": "pressure",
+  "commons_title": "Pressure Ulcer Sites.png",
+  "file": "cns03_pressure.png",
+  "width": 750,
+  "height": 1500,
+  "licence": "CC BY-SA 4.0",
+  "licence_url": "https://creativecommons.org/licenses/by-sa/4.0",
+  "author": "BruceBlaus",
+  "alt": "Drawing of a standing person seen from the side, with the skeleton showing through. Red dots mark common sites of pressure injuries: the back of the head, the elbow, the hip, the sacrum, the buttocks, the ankle and the heel.",
+  "caption": "Common sites of pressure injuries. When the client lies on the side, check the ear, shoulder and knee as well, and when the client sits, the shoulder blades and sitting bones. Check them at every turn."
+ },
+ {
+  "slug": "moveup",
+  "commons_title": "Home Care Transfer Moving In Bed.png",
+  "file": "cns03_moveup.png",
+  "width": 1500,
+  "height": 1500,
+  "licence": "CC BY-SA 4.0",
+  "licence_url": "https://creativecommons.org/licenses/by-sa/4.0",
+  "author": "BruceBlaus",
+  "alt": "Drawing of a client lying on the back in bed, arms at the sides, on a sheet whose edges are rolled up. One caregiver stands on each side, bends at the knees, and holds the rolled edges. An arrow shows the client sliding up the bed toward a pillow that stands against the headboard.",
+  "caption": "Moving a client up in bed. One caregiver on each side holds the edges of the top sheet, and they slide the client toward the pillow at the headboard. The bottom sheet stays still."
+ },
+ {
+  "slug": "logroll",
+  "commons_title": null,
+  "file": "cns03_logroll_photo.jpg",
+  "width": 1296,
+  "height": 820,
+  "licence": "Public domain; Public domain",
+  "author": "SPC Vang Seng Thao, U.S. Army; SPC Vang Seng Thao, U.S. Army",
+  "source": [
+   {
+    "title": "U.S. Soldiers ... log roll their patient to check for further injuries during a mass casualty exercise 130512-A-WI517-031",
+    "author": "SPC Vang Seng Thao, U.S. Army",
+    "place": "Wikimedia Commons",
+    "url": "https://commons.wikimedia.org/wiki/File:U.S._Soldiers_with_Charlie_Company,_426th_Brigade_Support_Battalion,_1st_Brigade_Combat_Team,_101st_Airborne_Division_log_roll_their_patient_to_check_for_further_injuries_during_a_mass_casualty_exercise_130512-A-WI517-031.jpg",
+    "licence": "Public domain",
+    "licence_url": "https://en.wikipedia.org/wiki/Public_domain"
+   },
+   {
+    "title": "U.S. Soldiers ... log roll their patient to check for further injuries during a mass casualty exercise 130512-A-WI517-036",
+    "author": "SPC Vang Seng Thao, U.S. Army",
+    "place": "Wikimedia Commons",
+    "url": "https://commons.wikimedia.org/wiki/File:U.S._Soldiers_with_Charlie_Company,_426th_Brigade_Support_Battalion,_1st_Brigade_Combat_Team,_101st_Airborne_Division_log_roll_their_patient_to_check_for_further_injuries_during_a_mass_casualty_exercise_130512-A-WI517-036.jpg",
+    "licence": "Public domain",
+    "licence_url": "https://en.wikipedia.org/wiki/Public_domain"
+   }
+  ],
+  "change": "Cropped, numbered and placed side by side."
+ },
+ {
+  "slug": "belt",
+  "commons_title": "Ceinture de marche.jpg",
+  "file": "cns03_belt.jpg",
+  "width": 1600,
+  "height": 604,
+  "licence": "CC BY-SA 4.0",
+  "licence_url": "https://creativecommons.org/licenses/by-sa/4.0",
+  "author": "Jeangagnon",
+  "alt": "Photograph of a padded blue transfer belt with four loop handles and a plastic buckle, laid flat on a table.",
+  "caption": "A transfer belt, also called a gait belt, with a buckle and loop handles. The handles are for steadying the client, not for lifting."
+ },
+ {
+  "slug": "pivot",
+  "commons_title": "Home Care Transfer Pivot.png",
+  "file": "cns03_pivot.png",
+  "width": 1500,
+  "height": 1500,
+  "licence": "CC BY-SA 4.0",
+  "licence_url": "https://creativecommons.org/licenses/by-sa/4.0",
+  "author": "BruceBlaus",
+  "alt": "Drawing of a caregiver with bent knees helping a client to pivot between a bed and a wheelchair. The client wears a gait belt and non-slip shoes.",
+  "caption": "A pivot transfer with a belt. The caregiver stays close, with knees bent."
+ },
+ {
+  "slug": "scoot",
+  "commons_title": "Home Care Transfer Scoot.png",
+  "file": "cns03_scoot.png",
+  "width": 1500,
+  "height": 750,
+  "licence": "CC BY-SA 4.0",
+  "licence_url": "https://creativecommons.org/licenses/by-sa/4.0",
+  "author": "BruceBlaus",
+  "alt": "Drawing in two steps of a client with a gait belt who scoots sideways from the edge of a bed to a wheelchair while a caregiver supports from the front.",
+  "caption": "A scoot, or seated, transfer, for a client who can push with the arms but not stand fully. A physiotherapist or occupational therapist teaches this one."
+ },
+ {
+  "slug": "sling",
+  "commons_title": null,
+  "file": "cns03_sling_photo.jpg",
+  "width": 800,
+  "height": 585,
+  "licence": "CC BY 4.0",
+  "author": "Myra Reuter for Chippewa Valley Technical College",
+  "source": {
+   "kind": "Photos",
+   "title": "Preparing to Transfer With Crossed Sling; Suspended in a Crossed Sling",
+   "author": "Myra Reuter for Chippewa Valley Technical College",
+   "place": "Nursing Assistant (Open RN)",
+   "url": "https://www.ncbi.nlm.nih.gov/books/NBK599384/",
+   "licence": "CC BY 4.0",
+   "licence_url": "https://creativecommons.org/licenses/by/4.0/"
+  }
+ },
+ {
+  "slug": "floorlift",
+  "commons_title": "Grua para levantar personas.JPG",
+  "file": "cns03_whole_lift.jpg",
+  "width": 1600,
+  "height": 1557,
+  "licence": "CC BY-SA 3.0",
+  "licence_url": "https://creativecommons.org/licenses/by-sa/3.0",
+  "author": "Solmarsol",
+  "change": "Cropped.",
+  "crop": [
+   0.16,
+   0.04,
+   0.9,
+   1
+  ],
+  "alt": "Photograph of a whole floor lift from the side, in an empty room. A hanger bar with sling hooks hangs from the boom, a blue sling is folded over the mast, and two long base legs on wheels point forward.",
+  "caption": "A floor lift with its hanger bar, mast and base. The legs of the base open wide for stability before the client is raised."
+ },
+ {
+  "slug": "seated",
+  "commons_title": "User-Integra-lifter1.jpg",
+  "file": "cns03_seated.jpg",
+  "width": 1224,
+  "height": 1600,
+  "licence": "CC BY-SA 3.0",
+  "licence_url": "https://creativecommons.org/licenses/by-sa/3.0",
+  "author": "Integracp",
+  "alt": "Photograph of a man in a full-body sling being lowered into a wheelchair by a wall-mounted lift while a woman behind the chair guides him and holds the control.",
+  "caption": "Lowering a client into a wheelchair. The caregiver guides from behind, so that the hips reach the back of the seat. Only one caregiver is shown here. Most Canadian agencies require at least two."
+ },
+ {
+  "slug": "ceiling",
+  "commons_title": "PatientCeilingLift.jpg",
+  "file": "cns03_ceiling.jpg",
+  "width": 1200,
+  "height": 1600,
+  "licence": "CC BY-SA 4.0",
+  "licence_url": "https://creativecommons.org/licenses/by-sa/4.0",
+  "author": "Hadifn",
+  "alt": "Photograph looking up at a ceiling lift in a client's room: a white motor unit hangs from a track that runs along the ceiling, and a dark full-body sling hangs from it by its loops.",
+  "caption": "A ceiling lift runs on a track, so nobody has to push it across the floor. The sling and the checks are the same as for a floor lift: trained staff, a sound sling, a weight under the limit and a locked receiving chair."
+ },
+ {
+  "slug": "sitstand",
+  "commons_title": null,
+  "file": "cns03_sitstand_photo.jpg",
+  "width": 800,
+  "height": 651,
+  "licence": "CC BY 4.0",
+  "author": "Landon Cerny",
+  "source": {
+   "title": "Transferring Client Using a Sit to Stand",
+   "author": "Landon Cerny",
+   "place": "Nursing Assistant (Open RN)",
+   "url": "https://www.ncbi.nlm.nih.gov/books/NBK599384/",
+   "licence": "CC BY 4.0",
+   "licence_url": "https://creativecommons.org/licenses/by/4.0/"
+  }
+ },
+ {
+  "slug": "walking",
+  "commons_title": null,
+  "file": "cns03_walking_photo.jpg",
+  "width": 822,
+  "height": 949,
+  "licence": "CC BY 4.0",
+  "author": "Glynda Rees Doyle and Jodie Anita McCutcheon",
+  "source": {
+   "title": "Assisting ambulation with a gait belt",
+   "url": "https://opentextbc.ca/clinicalskills/chapter/3-5-positioning-a-patient-on-the-side-of-a-bed/",
+   "author": "Glynda Rees Doyle and Jodie Anita McCutcheon",
+   "place": "Clinical Procedures for Safer Patient Care",
+   "licence": "CC BY 4.0",
+   "licence_url": "https://creativecommons.org/licenses/by/4.0/"
+  }
+ },
+ {
+  "slug": "barefoot",
+  "commons_title": "A woman supporting herself with a walking frame.jpg",
+  "file": "cns03_barefoot.jpg",
+  "width": 1600,
+  "height": 1105,
+  "licence": "CC0",
+  "licence_url": "http://creativecommons.org/publicdomain/zero/1.0/deed.en",
+  "author": "rawpixel.com",
+  "alt": "Photograph of a client from the waist down, standing beside a bed in a hospital gown and holding a walking frame with both hands. The client's feet are bare.",
+  "caption": "What needs fixing before this client takes a step? (The feet are bare. Put on shoes or non-slip footwear first.)"
+ },
+ {
+  "slug": "fall",
+  "commons_title": null,
+  "file": "cns03_fall_photo.jpg",
+  "width": 1600,
+  "height": 792,
+  "licence": "CC BY 4.0",
+  "author": "Glynda Rees Doyle and Jodie Anita McCutcheon",
+  "source": {
+   "kind": "Photos",
+   "title": "Support patient by grabbing the hips area or gait belt; Lower patient to the floor",
+   "url": "https://opentextbc.ca/clinicalskills/chapter/3-7-fall-prevention/",
+   "author": "Glynda Rees Doyle and Jodie Anita McCutcheon",
+   "place": "Clinical Procedures for Safer Patient Care",
+   "licence": "CC BY 4.0",
+   "licence_url": "https://creativecommons.org/licenses/by/4.0/"
+  },
+  "change": "Cropped, numbered and placed side by side."
+ },
+ {
+  "slug": "canetypes",
+  "commons_title": "Home Care Cane Types.png",
+  "file": "cns03_canetypes.png",
+  "width": 1024,
+  "height": 768,
+  "licence": "CC BY-SA 4.0",
+  "licence_url": "https://creativecommons.org/licenses/by-sa/4.0",
+  "author": "BruceBlaus",
+  "alt": "Drawing of three canes: a curved-handle cane, an offset or T-handle cane, and a quad cane with four small feet.",
+  "caption": "Types of canes. A quad cane stands by itself and gives a wider base."
+ },
+ {
+  "slug": "caneflat",
+  "commons_title": "Home Care Using a Cane Flat Floors.png",
+  "file": "cns03_caneflat.png",
+  "width": 1024,
+  "height": 768,
+  "licence": "CC BY-SA 4.0",
+  "licence_url": "https://creativecommons.org/licenses/by-sa/4.0",
+  "author": "BruceBlaus",
+  "alt": "Drawing of a man walking with a cane in his right hand. Beside him, footprints in three stages show the left foot and the cane moving forward together, and then the right foot stepping ahead.",
+  "caption": "Walking with a cane on a flat floor. Here the left leg is the weaker one, so the cane is in the right hand and moves with the left foot."
+ },
+ {
+  "slug": "walker",
+  "commons_title": "Walker extended.JPG",
+  "file": "cns03_walker.jpg",
+  "width": 1200,
+  "height": 1600,
+  "licence": "CC BY-SA 3.0",
+  "licence_url": "https://creativecommons.org/licenses/by-sa/3.0",
+  "author": "BrokenSphere",
+  "alt": "Photograph of an open folding metal walker with adjustable legs, small wheels on the two front legs and covers on the two back legs.",
+  "caption": "A two-wheeled walker. The holes in the legs set the height. Make sure that it has clicked open before the client leans on it."
+ },
+ {
+  "slug": "crutchwalk",
+  "commons_title": "Home Care Crutches Walking.png",
+  "file": "cns03_crutchwalk.png",
+  "width": 750,
+  "height": 1395,
+  "licence": "CC BY-SA 4.0",
+  "licence_url": "https://creativecommons.org/licenses/by-sa/4.0",
+  "author": "BruceBlaus",
+  "change": "Cropped.",
+  "crop": [
+   0,
+   0,
+   1,
+   0.93
+  ],
+  "alt": "Drawing of a man walking with underarm crutches while he holds the injured leg off the floor.",
+  "caption": "Walking without weight on the injured leg. Weight goes through the hands."
+ },
+ {
+  "slug": "forearm",
+  "commons_title": "Forearm Crutches.jpg",
+  "file": "cns03_forearm.jpg",
+  "width": 1200,
+  "height": 1600,
+  "licence": "CC BY-SA 4.0",
+  "licence_url": "https://creativecommons.org/licenses/by-sa/4.0",
+  "author": "Jessica Fisher",
+  "alt": "Photograph of a pair of forearm crutches leaning against a wall. Each has a cuff at the top, a handgrip that points forward and holes for adjusting the height.",
+  "caption": "Forearm crutches have a cuff around the arm and no pad under the armpit. They are common for long-term use."
+ },
+ {
+  "slug": "crutchup",
+  "commons_title": "Home Care Crutches Upstairs.png",
+  "file": "cns03_crutchup.png",
+  "width": 750,
+  "height": 1500,
+  "licence": "CC BY-SA 4.0",
+  "licence_url": "https://creativecommons.org/licenses/by-sa/4.0",
+  "author": "BruceBlaus",
+  "alt": "Drawing of a man going up stairs with crutches. The strong leg is already on the next step, and the injured leg and the crutches are still below.",
+  "caption": "Going up: the strong leg is on the next step before the crutches move. When there is a rail, hold it, and put both crutches in the other hand."
+ },
+ {
+  "slug": "crutchdown",
+  "commons_title": "Home Care Crutches Downstairs.png",
+  "file": "cns03_crutchdown.png",
+  "width": 750,
+  "height": 1500,
+  "licence": "CC BY-SA 4.0",
+  "licence_url": "https://creativecommons.org/licenses/by-sa/4.0",
+  "author": "BruceBlaus",
+  "alt": "Drawing of a man going down stairs with crutches. The crutches are on the lower step, and the injured leg reaches forward.",
+  "caption": "Going down: the crutches go to the lower step first."
+ },
+ {
+  "slug": "flexext",
+  "commons_title": "Flexion and extension movements.jpg",
+  "file": "cns03_flexext.jpg",
+  "width": 1600,
+  "height": 907,
+  "licence": "CC BY-SA 3.0",
+  "licence_url": "https://creativecommons.org/licenses/by-sa/3.0",
+  "author": "Tonye Ogele CNX",
+  "alt": "Line drawings of a man. Arrows show flexion and extension of the shoulder, the knee and the neck.",
+  "caption": "Flexion bends a joint, and extension straightens it, shown at the shoulder, knee and neck."
+ },
+ {
+  "slug": "abad",
+  "commons_title": "Body Movements I (cropped AbAd).jpg",
+  "file": "cns03_abad.jpg",
+  "width": 969,
+  "height": 1340,
+  "licence": "CC BY-SA 3.0",
+  "licence_url": "https://creativecommons.org/licenses/by-sa/3.0",
+  "author": "Tonye Ogele CNX",
+  "change": "Cropped.",
+  "crop": [
+   0,
+   0,
+   1,
+   0.9
+  ],
+  "alt": "Line drawing of a man from the front. One arm moves away from the body, labelled abduction, and back, labelled adduction. The other arm makes a circle, labelled circumduction.",
+  "caption": "Abduction moves a limb away from the middle of the body. Adduction brings it back."
+ },
+ {
+  "slug": "rotation",
+  "commons_title": "Body Movements I (cropped rotation).jpg",
+  "file": "cns03_rotation.jpg",
+  "width": 800,
+  "height": 1361,
+  "licence": "CC BY-SA 3.0",
+  "licence_url": "https://creativecommons.org/licenses/by-sa/3.0",
+  "author": "Tonye Ogele CNX",
+  "change": "Cropped.",
+  "crop": [
+   0,
+   0,
+   1,
+   0.9
+  ],
+  "alt": "Line drawing of a man from the front. Arrows show the head turning from side to side, and one leg rolling outward (lateral rotation) and inward (medial rotation).",
+  "caption": "Rotation turns a part around its own long axis."
+ },
+ {
+  "slug": "special",
+  "commons_title": "Body Movements II.jpg",
+  "file": "cns03_special.jpg",
+  "width": 1482,
+  "height": 1600,
+  "licence": "CC BY 4.0",
+  "licence_url": "https://creativecommons.org/licenses/by/4.0",
+  "author": "Tonye Ogele CNX",
+  "alt": "Six line drawings: pronation and supination of the forearms, dorsiflexion and plantar flexion of the foot, inversion and eversion of the foot, protraction and retraction of the jaw, elevation and depression of the jaw, and opposition of the thumb.",
+  "caption": "Movements of the forearm, ankle, foot and thumb that belong in a range-of-motion routine. (The jaw movements do not.)"
+ },
+ {
+  "slug": "rom",
+  "commons_title": null,
+  "file": "cns03_rom_photo.jpg",
+  "width": 1600,
+  "height": 1200,
+  "licence": "CC BY-SA 4.0",
+  "author": "Kaliru",
+  "source": {
+   "kind": "Photo",
+   "title": "YS given passive movements",
+   "author": "Kaliru",
+   "url": "https://commons.wikimedia.org/wiki/File:YS_given_passive_movements.jpg",
+   "place": "Wikimedia Commons",
+   "prep": "via",
+   "licence": "CC BY-SA 4.0",
+   "licence_url": "https://creativecommons.org/licenses/by-sa/4.0/"
+  },
+  "change": "Resized."
+ }
+]

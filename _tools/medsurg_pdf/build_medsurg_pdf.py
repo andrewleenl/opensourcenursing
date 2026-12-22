@@ -7,7 +7,12 @@ The PDF is tagged (headings, paragraphs, lists, tables, figures with alt text, l
 has its language set to English (Canada), a document title, and bookmarks.
 
 Run from the site folder (PowerShell):
-    python _tools\\medsurg_pdf\\build_medsurg_pdf.py
+    python _tools\\medsurg_pdf\\build_medsurg_pdf.py            the whole book for the website
+    python _tools\\medsurg_pdf\\build_medsurg_pdf.py print      a copy for a print shop: pictures at up to 300 dpi, in _tools/medsurg_pdf/print/
+    python _tools\\medsurg_pdf\\build_medsurg_pdf.py units      one PDF for each unit, in Medical-Surgical_Units/ (add I, II ... for only some)
+    python _tools\\medsurg_pdf\\build_medsurg_pdf.py 4 9        only these chapters, for a quick look (set OUT_PDF)
+
+The index uses the page numbers of the build before: build the whole book twice after an edit. The log says when another run is needed.
 
 Needs: pip install weasyprint beautifulsoup4 pillow pikepdf
 It takes about 3 minutes on a fast computer (up to 25 on a slow one) and several GB of memory. Pictures are shrunk into
@@ -27,6 +32,8 @@ import time
 from bs4 import BeautifulSoup, NavigableString
 from PIL import Image
 
+import back_matter
+import book_text
 import cover_art
 import figure_wrap
 import slim_pdf
@@ -38,6 +45,10 @@ CACHE = os.path.join(HERE, 'cache')
 FONTS = os.path.join(HERE, 'fonts')
 SITE_FONTS = os.path.join(ROOT, 'assets', 'fonts')
 LEADS = json.load(open(os.path.join(HERE, 'leads.json'), encoding='utf-8'))
+
+PRINT = 'print' in sys.argv and os.path.basename(sys.argv[0]) == 'build_medsurg_pdf.py'
+PRINT_OUT = os.path.join(HERE, 'print', 'Medical-Surgical_Nursing_print.pdf')
+UNIT_DIR = os.path.join(ROOT, 'Medical-Surgical_Units')
 
 BOOK = 'Medical-Surgical Nursing'
 SUB = 'A Canadian Open Text'
@@ -61,7 +72,7 @@ BOX_TYPES = {
     'medications': 'Medications', 'patient-education': 'Patient Education',
     'scope-in-practice': 'Scope in Practice', 'canadian-context': 'Canadian Context',
     'lifespan-considerations': 'Lifespan Considerations', 'going-deeper': 'Going Deeper',
-    'rn-only': 'RN Only', 'practice-story': 'Practice Story',
+    'rn-only': 'Advanced', 'practice-story': 'Practice Story',
 }
 BOX_LEGEND = [
     ('clinical-safety', 'Situations where an error or a missed cue can harm a client, and what to do about them.'),
@@ -72,7 +83,7 @@ BOX_LEGEND = [
     ('canadian-context', 'Equity, cultural safety, Indigenous health and Canadian guidelines.'),
     ('lifespan-considerations', 'How a condition or its care differs in older adults and other age groups.'),
     ('going-deeper', 'Extra depth required for RN students and optional for PN students.'),
-    ('rn-only', 'Critical-care content beyond entry-level practical nursing, such as ventilator management and infusion titration. PN students are not expected to learn it.'),
+    ('rn-only', 'Critical-care content, such as ventilator management and infusion titration. Optional for PN students. The label is about depth of study, not scope of practice.'),
     ('practice-story', 'A short account from practice that shows a principle at work.'),
 ]
 
@@ -119,11 +130,21 @@ def font_css():
 
 
 # ---------------------------------------------------------------- pictures
+ECG = re.compile(r'\bECG\b.{0,30}\b(strip|print|tracing|paper|grid)|\b(12|twelve)-lead ECG|\brhythm strip', re.I)
+SHARP = set()                          # ECG strips: they keep all their pixels, because the small squares must be readable
+
+
 def small_image(src):
-    """Shrink a figure to at most 960 x 540 px; photos become JPEG, flat art stays PNG."""
+    """Shrink a figure to at most 960 x 540 px; photos become JPEG, flat art stays PNG.
+    ECG strips keep all their pixels, and the print copy keeps enough for 300 dpi."""
     path = os.path.join(ROOT, src)
+    larger = os.path.join(HERE, 'sharp', os.path.splitext(os.path.basename(src))[0] + '.png')
+    if PRINT and os.path.exists(larger):      # ECG strips redrawn at 300 dpi from the original SVG files
+        path = larger
     raw = open(path, 'rb').read()
-    key = hashlib.sha1(raw).hexdigest()[:16]
+    sharp = os.path.basename(src) in SHARP
+    most = (2050, 2300) if PRINT and path == larger else (2025, 1125) if PRINT or sharp else (960, 540)
+    key = hashlib.sha1(raw).hexdigest()[:16] + ('-sharp' if sharp else '-print' if PRINT else '')
     for ext in ('.jpg', '.png'):
         c = os.path.join(CACHE, key + ext)
         if os.path.exists(c):
@@ -138,7 +159,7 @@ def small_image(src):
     else:
         im = im.convert('RGB')
     # figures print at most 6.75 in wide and 3.75 in tall: about 145 dpi at these sizes
-    scale = min(1.0, 960 / im.width, 540 / im.height)
+    scale = min(1.0, most[0] / im.width, most[1] / im.height)
     if scale < 1:
         im = im.resize((round(im.width * scale), round(im.height * scale)), Image.LANCZOS)
     colours = im.getcolors(4096)
@@ -148,7 +169,7 @@ def small_image(src):
         im.quantize(len(colours)).save(c)
     else:
         c = os.path.join(CACHE, key + '.jpg')
-        im.save(c, quality=74, optimize=True, progressive=False)
+        im.save(c, quality=92 if PRINT else 74, optimize=True, progressive=False, **({'subsampling': 0} if PRINT else {}))
     return c
 
 
@@ -212,15 +233,32 @@ class Chapter:
     def qnum(self, q):
         return '%d.%d' % (self.n, q['n'])
 
+    def choices(self, q):
+        """The answer space, for each question format."""
+        k = book_text.kind(q)
+        letters = lambda opts: ''.join('<li><span class="ol">%s.</span> %s</li>' % (chr(65 + i), o) for i, o in enumerate(opts))
+        if k == 'calc':
+            return '<p class="blank">Answer: <span class="rule">&#160;</span> %s</p>' % q['unit']
+        if k == 'order':
+            return '<ol class="opts" type="A">%s</ol><p class="blank">Order: <span class="rule">&#160;</span></p>' % letters(q['opts'])
+        if k == 'matrix':
+            head = ''.join('<th scope="col">%s</th>' % c for c in q['cols'])
+            rows = ''.join('<tr><th scope="row">%d. %s</th>%s</tr>' % (i, r, '<td><span class="tick">&#160;</span></td>' * len(q['cols'])) for i, r in enumerate(q['rows'], 1))
+            return '<table class="qmatrix"><thead><tr><th scope="col">Row</th>%s</tr></thead><tbody>%s</tbody></table>' % (head, rows)
+        if k == 'bowtie':
+            return '<div class="bow">%s</div>' % ''.join('<div><p class="bowh">%s (choose %s)</p><ol class="opts" type="A">%s</ol></div>'
+                                                         % (g['label'], 'two' if len(g['key']) > 1 else 'one', letters(g['opts'])) for g in q['groups'])
+        return '<ol class="opts" type="A">%s</ol>' % letters(q['opts'])
+
     def question(self, qid):
         q = self.q[qid]
         self.placed.append(qid)
-        opts = ''.join('<li><span class="ol">%s.</span> %s</li>' % (chr(65 + i), o) for i, o in enumerate(q['opts']))
+        names = {k: a for a, k, _ in book_text.FORMATS}
         return ('<div class="qcard" id="%sq-%s"><p class="qhead"><span class="qno">Question %s</span>'
-                '<span class="qmeta">%s · %s</span></p><div class="stem">%s</div>'
-                '<ol class="opts" type="A">%s</ol><p class="qans"><a href="#%sa-%s">Answer and rationale, page '
+                '<span class="qmeta">%s · %s · %s</span></p><div class="stem">%s</div>'
+                '%s<p class="qans"><a href="#%sa-%s">Answer and rationale, page '
                 '<span class="pg" data-t="#%sa-%s"></span></a></p></div>'
-                % (self.p, qid, self.qnum(q), q['tag'], q['level'], self.fix_inline(q['stem']), opts,
+                % (self.p, qid, self.qnum(q), q['tag'], q['level'], names[book_text.kind(q)], self.fix_inline(q['stem']), self.choices(q),
                    self.p, qid, self.p, qid))
 
     def fix_inline(self, html):
@@ -252,8 +290,8 @@ class Chapter:
             if kind is None:
                 txt = norm(box.get_text()[:60])
                 kind = next((k for k, v in BOX_TYPES.items() if txt.startswith(norm(v))), None)
-            if kind == 'going-deeper' and re.match(r'\s*RN only\b', box.get_text()):
-                kind = 'rn-only'       # the title says it is not required for PN students, so the label must too
+            if kind == 'going-deeper' and re.match(r'\s*Advanced\b', box.get_text()):
+                kind = 'rn-only'       # the title says it is optional for PN students, so the label must too
             box['class'] = ['box'] + (['bx-' + kind] if kind else [])
             if box.has_attr('aria-label'):
                 del box['aria-label']
@@ -273,8 +311,8 @@ class Chapter:
                     if kind == 'going-deeper':
                         inner = re.sub(r'^RN required, PN optional\s*(?:[·—:–-]\s*)?', '', inner)
                     if kind == 'rn-only':
-                        inner = re.sub(r'^RN only\s*·\s*not required for PN students\s*(?:[·—:–-]\s*)?', '', inner, flags=re.I)
-                        inner = re.sub(r'^not required for PN students\s*(?:[·—:–-]\s*)?', '', inner, flags=re.I)
+                        inner = re.sub(r'^Advanced\s*·\s*optional for PN students\s*(?:[·—:–-]\s*)?', '', inner, flags=re.I)
+                        inner = re.sub(r'^optional for PN students\s*(?:[·—:–-]\s*)?', '', inner, flags=re.I)
                 new = soup.new_tag('p')
                 new['class'] = ['bx-title']
                 if inner.strip():
@@ -285,7 +323,7 @@ class Chapter:
             if label:
                 lab = soup.new_tag('p')
                 lab['class'] = ['bx-label']
-                sub = {'going-deeper': ' · RN required, PN optional', 'rn-only': ' · not required for PN students'}.get(kind, '')
+                sub = {'going-deeper': ' · RN required, PN optional', 'rn-only': ' · optional for PN students'}.get(kind, '')
                 lab.string = label + sub
                 box.insert(0, lab)
         for box in soup.find_all('aside'):
@@ -319,6 +357,8 @@ class Chapter:
                 if k not in ('href',):
                     del a[k]
         for img in soup.find_all('img'):
+            if ECG.search(img.get('alt', '')[:160]):
+                SHARP.add(os.path.basename(img['src']))
             name, small = os.path.basename(img['src']), small_image(img['src'])
             img['src'] = uri(small)
             fig = img.find_parent('figure')
@@ -335,8 +375,13 @@ class Chapter:
         return soup
 
     # --- page bodies
+    index = None                       # main() sets this to a back_matter.Index for the whole book
+
     def text_page(self, pg, html):
-        return str(self.clean(html))
+        soup = self.clean(html)
+        if self.index and re.match(r's\d|introduction', pg['id']):
+            self.index.mark(soup, self.p + pg['id'], pg['title'])
+        return str(soup)
 
     def case_page(self, pg, body):
         qids = qid_list(pg['qids'])
@@ -424,7 +469,7 @@ class Chapter:
         h = ['<section class="anschap"><h2>Chapter %d: %s</h2>' % (self.n, esc(self.title))]
         order = sorted(self.q.values(), key=lambda q: q['n'])
         for q in order:
-            letters = ', '.join(x.upper() for x in q['ans'])
+            letters = q.get('answer') or ', '.join(x.upper() for x in q['ans'])
             rat = self.clean(q['rat'], base=4)
             h.append('<div class="ans" id="%sa-%s"><p class="ahead"><a href="#%sq-%s">%s</a> <span class="akey">Answer: %s</span></p>%s</div>'
                      % (self.p, q['id'], self.p, q['id'], self.qnum(q), letters, rat))
@@ -433,7 +478,38 @@ class Chapter:
 
 
 # ---------------------------------------------------------------- front matter
-def front(chs):
+ABOUT = [('preface', 'Preface'), ('made', 'How This Book Was Made and Reviewed'), ('lens', 'Using This Book Outside Ontario'), ('how-to-use', 'How to Use This Book'), ('exams', 'The Entry-to-Practice Exams')]
+BACK = [('A', 'Answers and Rationales', 'appendix-a'), ('B', 'Competency Map', 'appendix-b'), ('C', 'Glossary', 'appendix-c'), ('D', 'Abbreviations', 'appendix-d'), ('', 'Index', 'index')]
+
+
+def back(chs, index):
+    num = lambda t: '<span class="pg" data-t="#%s"></span>' % t
+    def appendix(letter, name, lead, body):
+        t = 'Appendix %s · %s' % (letter, name)
+        return ('<section class="appendix" id="appendix-%s"><div class="opener"><p class="opnum"><span>Appendix</span> %s</p><h1 data-run="%s" data-bm="%s">%s</h1><p class="lead">%s</p></div><section class="backsec" data-sec="%s">%s</section></section>'
+                % (letter.lower(), letter, t, t, name, lead, t, body))
+    out = [appendix('B', 'Competency Map', 'The entry-to-practice competencies that each learning outcome serves.',
+                    book_text.competencies([c.d for c in chs], lambda d, name: '<a href="#c%d-start">%s</a>' % (int(d['meta']['chapter']), name)))]
+    terms = ''
+    for t, meanings in back_matter.glossary(chs):
+        terms += '<dt>%s</dt>' % t + ''.join('<dd>%s <span class="sn">(Chapter%s %s)</span></dd>' % (d, 's' if len(c) > 1 else '', ', '.join(str(x.n) for x in c)) for d, c in meanings)
+    out.append(appendix('C', 'Glossary', 'The key terms of every chapter in one list, with the chapters that define them.', '<dl class="terms gloss">%s</dl>' % terms))
+    out.append(appendix('D', 'Abbreviations', 'The short forms that this book uses. In orders and charting, use only the ones that your agency allows.',
+                        '<dl class="abbr">%s</dl>' % ''.join('<div><dt>%s</dt><dd>%s</dd></div>' % (a, esc(b)) for a, b in back_matter.abbreviations())))
+    if index:
+        h, letter = '', ''
+        for entry, places in index.entries():
+            a = back_matter.az(entry)[0].upper()
+            a = '0–9' if a.isdigit() else a
+            if a != letter:
+                h += '<p class="ixl">%s</p>' % a
+                letter = a
+            h += '<p class="ix">%s, %s</p>' % (esc(entry), ', '.join('<a href="#%s">%s</a>' % (i, num(i)) for i in places))
+        out.append('<section class="appendix" id="index"><div class="opener"><h1 data-run="Index" data-bm="Index">Index</h1><p class="lead">Key terms and medications, with the pages that say the most about each one.</p></div><section class="backsec" data-sec="Index"><div class="index">%s</div></section></section>' % h)
+    return ''.join(out)
+
+
+def front(chs, whole=True, part=''):
     rows = ''
     for num, name, has in UNITS:
         inside = [c for c in chs if c.n in has]
@@ -441,14 +517,17 @@ def front(chs):
             rows += '<li class="tu"><p><a href="#unit-%s">Unit %s: %s</a></p><ol>%s</ol></li>' % (num, num, esc(name), ''.join(
                 '<li><a href="#c%d-start"><span class="cn">%d</span><span class="t">%s</span><span class="pg" data-t="#c%d-start"></span></a></li>'
                 % (c.n, c.n, esc(c.title), c.n) for c in inside))
-    rows += '<li class="tu"><p>Appendix</p><ol><li><a href="#appendix-a"><span class="cn">A</span><span class="t">Answers and Rationales</span><span class="pg" data-t="#appendix-a"></span></a></li></ol></li>'
-    cover = cover_art.cover(BOOK, SUB, ['Thirty-six chapters on safe, entry-level medical-surgical practice', 'for Canadian RN and RPN students, with unfolding cases,', 'practice questions and rationales'],
+    line = lambda to, no, name, cls: '<li><a href="#%s"><span class="cn">%s</span><span class="t">%s</span><span class="%s" data-t="#%s"></span></a></li>' % (to, no, name, cls, to)
+    rows = '<li class="tu"><p>About this book</p><ol>%s</ol></li>' % ''.join(line(to, '', name, 'pg pgr') for to, name in ABOUT) + rows
+    rows += '<li class="tu"><p>Back of the book</p><ol>%s</ol></li>' % ''.join(line(to, no, name, 'pg') for no, name, to in BACK if to != 'index' or whole)
+    blurb = None if whole else ['%s: %s' % (part.strip(' ·'), next(n for _, n, h in UNITS if chs[0].n in h).replace('&', 'and')), 'Chapters %d to %d of the full book' % (chs[0].n, chs[-1].n)]
+    cover = cover_art.cover(BOOK, SUB, blurb or ['Thirty-six chapters on safe, entry-level medical-surgical practice', 'for Canadian RN and RPN students, with unfolding cases,', 'practice questions and rationales'],
                             AUTHOR, CREDS, EDITION)
     legend = ''.join('<div class="box bx-%s"><p class="bx-label">%s</p><p>%s</p></div>' % (k, BOX_TYPES[k], t) for k, t in BOX_LEGEND)
     return f'''
 <section class="cover" data-bm="Cover">{cover}</section>
 <section class="titlepage" data-bm="Title page">
- <h1 class="tt">{BOOK}</h1><p class="ts">{SUB}</p>
+ <h1 class="tt">{BOOK}</h1><p class="ts">{SUB}{part}</p>
  <p class="ta">{AUTHOR}, {CREDS}</p>
  <p class="tp"><strong>Open Source Nursing</strong><br>opensourcenursing.ca<br>{EDITION}</p>
 </section>
@@ -458,13 +537,13 @@ def front(chs):
  <p>The text of this book is licensed under a Creative Commons Attribution-NonCommercial-ShareAlike 4.0 International licence (CC BY-NC-SA 4.0). You may share and adapt it for non-commercial purposes, provided that you give appropriate credit and distribute any adaptations under the same licence.</p>
  <p>The figures are third-party works that carry their own open licences (public domain, CC0, CC BY or CC BY-SA). Each licence and its source are given in the figure caption. Figures are not covered by the book's licence; reuse each one under the terms of its own licence.</p>
  <h2>Original authorship</h2>
- <p>The text, tables, cases and questions were written from scratch for this book. Facts, statistics and guideline recommendations are cited to their sources in each chapter's reference list; the wording and structure are original.</p>
+ <p>The text, tables, cases and questions were written for this book, with the help of artificial intelligence (AI) tools. See "How This Book Was Made and Reviewed".</p>
  <h2>Accessibility</h2>
  <p>The online edition is designed to meet the Accessibility for Ontarians with Disabilities Act (AODA) and the Web Content Accessibility Guidelines (WCAG) 2.1 Level AA, with descriptive alternative text for every figure. This print edition is generated from the same source. It is a tagged PDF: headings, lists, tables, links and figure descriptions can be read by screen readers, and the bookmarks follow the chapters and sections.</p>
  <h2>How to cite this book</h2>
  <p>Lee, A. (2026). <em>Medical-surgical nursing: A Canadian open text.</em> Open Source Nursing. https://opensourcenursing.ca</p>
  <h2>Contact and errata</h2>
- <p>Corrections, suggestions and accessibility feedback are welcome: andrew@opensourcenursing.ca. Current errata are listed at opensourcenursing.ca.</p>
+ <p>Corrections, suggestions and accessibility feedback are welcome: andrew@opensourcenursing.ca. Corrections are listed at opensourcenursing.ca/errata.</p>
  <h2>Disclaimer</h2>
  <p>This book is an educational resource. Clinical practice must follow current guidelines, agency policies, prescriber orders and the scope of practice set by your regulatory body. Medication doses and hold parameters are examples only.</p>
 </section>
@@ -472,14 +551,21 @@ def front(chs):
  <h1 class="fh">Contents</h1>
  <ol class="toc">{rows}</ol>
 </section>
+<section class="howto" id="preface" data-bm="Preface">
+ <h1 class="fh">Preface</h1>{book_text.PREFACE}
+ <h1 class="fh next" id="made">How This Book Was Made and Reviewed</h1>{book_text.MADE}
+ <h1 class="fh next" id="lens">Using This Book Outside Ontario</h1>{book_text.LENS}
+</section>
 <section class="howto" id="how-to-use" data-bm="How to Use This Book">
  <h1 class="fh">How to Use This Book</h1>
- <p>Each chapter opens with its learning outcomes and a review of normal structure and function, then works through the conditions you are most likely to meet in Canadian acute care. Sections are numbered by chapter (19.1, 19.2 and so on), and figures and tables are numbered in the same way. Every chapter closes with a summary, key terms, two unfolding cases, two sets of practice questions and a reference list. Answers and rationales for every question are in Appendix A.</p>
+ <p>Each chapter opens with its learning outcomes and a review of normal structure and function, then works through the conditions you are most likely to meet in Canadian acute care. Sections are numbered by chapter (19.1, 19.2 and so on), and figures and tables are numbered in the same way. Every chapter closes with a summary, key terms, two unfolding cases, two sets of practice questions and a reference list. Answers and rationales for every question are in Appendix A. Appendices B to D hold the competency map, a glossary of all the key terms, and the abbreviations{", and an index follows" if whole else ""}.</p>
  <p><strong>Scope.</strong> This book covers adult medical-surgical nursing in Canadian acute care. Maternal-newborn, pediatric and mental health nursing are outside its scope and are taught in their own courses and texts. Where a chapter touches them, such as hypertension in pregnancy, substance use or delirium, it does so only as they affect the care of adults in acute care.</p>
  <p>Coloured boxes mark material with a particular purpose:</p>
  {legend}
- <p>Drug names are followed by their class in square brackets, for example furosemide [loop diuretic].</p>
- <p>Laboratory values are given in SI units with Canadian reference ranges.</p>
+</section>
+<section class="howto" id="exams" data-bm="The Entry-to-Practice Exams">
+ <h1 class="fh">The Entry-to-Practice Exams</h1>{book_text.exams([c.d for c in chs])}
+ <h1 class="fh next">Drug Names and Units</h1>{book_text.TAGS_NOTE}{book_text.UNITS_NOTE}
 </section>
 '''
 
@@ -663,43 +749,102 @@ figure.wrap { float: right; clear: both; margin: 3pt 0 9pt 16pt; }
 .ahead { font-weight: 700; color: #1e3a5f; break-after: avoid; margin: 0 0 2pt !important }
 .akey { color: #2e6b47; margin-left: 4pt }
 .ans a { color: inherit }
+.pg.pgr::after { content: target-counter(attr(data-t), page, lower-roman) }
+.howto .next { break-before: auto; margin-top: 20pt; font-size: 19pt }
+.howto .tbl { font-size: 9pt }
+.howto a, .backsec p > a { color: #a1221b; text-decoration: underline }
+.backsec { break-before: page; string-set: sec attr(data-sec) }
+.backsec h3 { bookmark-level: none; font-size: 12pt }
+.cmap { font-size: 8.2pt } .cmap td:first-child { font-weight: 700; color: #1e3a5f; width: 26pt } .cmap td:nth-child(3), .cmap td:nth-child(4) { width: 112pt }
+.gloss { columns: 3; column-gap: 16pt } .gloss dt { font-size: 8.4pt; margin-top: 5pt } .gloss dd { font-size: 7.9pt; line-height: 1.34 }
+.sn { color: #55616f; font-size: 90% }
+.abbr { columns: 2; column-gap: 22pt; margin: 0 } .abbr div { display: flex; font-size: 8.8pt; margin-bottom: 3pt; break-inside: avoid } .abbr dt { flex: none; width: 58pt; font-weight: 700; color: #1e3a5f } .abbr dd { margin: 0; flex: 1 }
+.index { columns: 3; column-gap: 16pt; font-size: 8pt; line-height: 1.36 } .ix { margin: 0 0 1.4pt; padding-left: 10pt; text-indent: -10pt; orphans: 1; widows: 1 } .ixl { font-size: 12pt; font-weight: 700; color: #b3261e; margin: 9pt 0 2pt; break-after: avoid }
+.blank { margin: 6pt 0 8pt; font-weight: 700; color: #1e3a5f } .rule { display: inline-block; width: 110pt; border-bottom: .9pt solid #55616f }
+.qmatrix { margin: 4pt 0 6pt } .qmatrix td, .qmatrix thead th:not(:first-child) { text-align: center } .qmatrix tbody th { font-weight: 400; color: inherit }
+.tick { display: inline-block; width: 8pt; height: 8pt; border: .9pt solid #55616f; border-radius: 5pt }
+.bow { display: flex; gap: 10pt; margin-bottom: 5pt } .bow > div { flex: 1; border-top: 1.2pt solid #1e3a5f; padding-top: 4pt; font-size: 9pt } .bowh { font-weight: 700; color: #1e3a5f; margin: 0 0 3pt }
 '''
 
 
-def main():
-    t0 = time.time()
-    only = [int(x) for x in sys.argv[1:] if x.isdigit()]
-    chs = [Chapter(d) for d in load_chapters()]
-    if only:
-        chs = [c for c in chs if c.n in only]
-    log('chapters', len(chs))
-    parts = [front(chs)]
+def document(chs, whole=True, part='', index=None):
+    parts = [None]
     for num, name, has in UNITS:
         inside = [c for c in chs if c.n in has]
         if inside:
             parts.append(unit_page(num, name, inside))
         parts += [c.build() for c in inside]
-    log('chapters built; figures:', dict(WRAPS))
+    parts[0] = front(chs, whole, part)
     ans = ''.join(c.answers() for c in chs)
     parts.append('<section class="appendix" id="appendix-a"><div class="opener"><p class="opnum"><span>Appendix</span> A</p>'
                  '<h1 data-run="Appendix A · Answers and Rationales" data-bm="Appendix A · Answers and Rationales">Answers and Rationales</h1>'
                  '<p class="lead">Answers and rationales for every case and practice question, grouped by chapter. Each answer links back to its question, and each question links here. Try the question first, then check your reasoning against the rationale.</p></div>'
                  '<section class="answersec"><div class="answers">%s</div></section></section>' % ans)
-    doc = ('<!DOCTYPE html><html lang="en-CA"><head><meta charset="utf-8"><title>Medical-Surgical Nursing: A Canadian Open Text</title>'
-           '<meta name="author" content="Andrew Lee"><meta name="description" content="Thirty-six chapters on safe, entry-level medical-surgical practice for Canadian RN and RPN students.">'
+    parts.append(back(chs, index))
+    return ('<!DOCTYPE html><html lang="en-CA"><head><meta charset="utf-8"><title>Medical-Surgical Nursing: A Canadian Open Text%s</title>'
+           '<meta name="author" content="Andrew Lee"><meta name="description" content="Safe, entry-level medical-surgical practice for Canadian RN and RPN students.">'
            '<meta name="keywords" content="medical-surgical nursing, Canada, RPN, RN, open textbook">'
-           '<style>%s\n%s\n@page unit { background: #1e3a5f url(%s) no-repeat 0 608.8pt / 612pt 140pt }</style></head><body>%s</body></html>' % (font_css(), CSS, cover_art.unit_band(), '\n'.join(parts)))
+           '<style>%s\n%s\n@page unit { background: #1e3a5f url(%s) no-repeat 0 608.8pt / 612pt 140pt }</style></head><body>%s</body></html>' % (part, font_css(), CSS, cover_art.unit_band(), '\n'.join(parts)))
+
+
+def keep_strips():
+    """The dpi limit below does not apply to the ECG strips."""
+    from weasyprint.images import RasterImage
+    first = RasterImage.__init__
+    def init(self, *a, **k):
+        first(self, *a, **k)
+        if self.width > 960 and not PRINT:      # small_image keeps every other picture at 960 or less
+            self._dpi = None
+    RasterImage.__init__ = init
+
+
+def write(doc, out, index=None):
+    from weasyprint import HTML
+    t0 = time.time()
+    log('html ready (%d KB); laying out pages' % (len(doc) // 1024))
     if os.environ.get('SAVE_HTML'):
         open(os.environ['SAVE_HTML'], 'w', encoding='utf-8').write(doc)
-    log('html ready (%d KB); laying out pages' % (len(doc) // 1024))
-    from weasyprint import HTML
     figure_wrap.keep_whole()
-    out = os.environ.get('OUT_PDF', OUT)
-    # pictures are resampled to 90 dpi at the size they print: Cloudflare will not publish a file over 25 MiB
-    HTML(string=doc, base_url=ROOT).write_pdf(out, pdf_tags=True, custom_metadata=True, dpi=110, jpeg_quality=68, optimize_images=True)
-    log('laid out (%.1f MB); making it smaller' % (os.path.getsize(out) / 1e6))
-    slim_pdf.slim(out, out)      # about an eighth smaller, with the same look, words and tags
-    log('wrote %s (%.1f MB) in %.0f s' % (out, os.path.getsize(out) / 1e6, time.time() - t0))
+    keep_strips()
+    os.makedirs(os.path.dirname(os.path.abspath(out)), exist_ok=True)
+    # on the website, pictures are resampled to 110 dpi at the size they print: Cloudflare will not publish a file over 25 MiB
+    look = dict(pdf_tags=True, custom_metadata=True, optimize_images=True, **(dict(dpi=300, jpeg_quality=90) if PRINT else dict(dpi=110, jpeg_quality=68)))
+    laid = HTML(string=doc, base_url=ROOT).render(**look)
+    log('%d pages laid out' % len(laid.pages))
+    laid.write_pdf(out, **look)
+    if index:
+        twice, moved = index.save(laid)
+        if twice or moved:
+            log('NOTE: run this again: the index now knows where the pages are. Listed twice: %d' % twice)
+    if not os.environ.get('NO_SLIM'):
+        slim_pdf.slim(out, out)      # about an eighth smaller, with the same look, words and tags
+    size = os.path.getsize(out)
+    log('wrote %s (%.1f MB) in %.0f s' % (out, size / 1e6, time.time() - t0))
+    if size > 25 * 1024 * 1024 and not PRINT:
+        log('WARNING: over 25 MiB, so Cloudflare will not publish it')
+
+
+def main():
+    only = [int(x) for x in sys.argv[1:] if x.isdigit()]
+    chs = [Chapter(d) for d in load_chapters()]
+    if 'units' in sys.argv:
+        wanted = [x for x in sys.argv[1:] if re.fullmatch('[IVX]+', x)]
+        for num, name, has in UNITS:
+            if not wanted or num in wanted:
+                inside = [c for c in chs if c.n in has]
+                nice = re.sub(r'[^A-Za-z]+', '_', name.replace('&', 'and')).strip('_')
+                figure_wrap.used.clear()
+                write(document(inside, False, ' · Unit %s' % num), os.path.join(UNIT_DIR, 'Unit_%d_%s.pdf' % (UNITS.index((num, name, has)) + 1, nice)))
+        return
+    if only:
+        chs = [c for c in chs if c.n in only]
+    index = None
+    if not only or os.environ.get('INDEX'):
+        os.makedirs(CACHE, exist_ok=True)
+        index = Chapter.index = back_matter.Index(chs, os.path.join(CACHE, 'index_pages%s.json' % ('_print' if PRINT else '')))
+    doc = document(chs, True, '', index)
+    log('chapters built; figures:', dict(WRAPS))
+    write(doc, os.environ.get('OUT_PDF', PRINT_OUT if PRINT else OUT), index)
 
 
 if __name__ == '__main__':

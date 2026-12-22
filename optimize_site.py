@@ -22,9 +22,9 @@ What it does:
   6. Share images. Each chapter gets its own title-card image for links shared
      in Teams, email or social media (assets/og/). New or renamed chapters need
      Pillow for this: python -m pip install pillow
-  7. Structured data. Chapters, both books and the homepage get the
+  7. Structured data. Chapters, the three books and the homepage get the
      book and chapter details that search engines read.
-  8. Search. The search index for the Search page is rebuilt from both books
+  8. Search. The search index for the Search page is rebuilt from the three books
      (assets/search/).
   9. Logo. Every chapter's header gets the maple-leaf logo and the lettered
      title in place of the old "ON" square (pictures in assets/img/logo/).
@@ -91,7 +91,7 @@ ASSET_URL_RE = re.compile(r"(?:\.\./)*assets/(?:fonts|img|og|search)/[A-Za-z0-9.
 
 def pages():
     """Every page this script looks after, as paths with forward slashes."""
-    found = sorted(glob.glob("*.html")) + sorted(glob.glob("Survival_Math/*.html")) + sorted(glob.glob("games/*.html")) + sorted(glob.glob("games/*/index.html"))
+    found = sorted(glob.glob("*.html")) + sorted(glob.glob("Survival_Math/*.html")) + sorted(glob.glob("Clinical_Nursing_Skills/*.html")) + sorted(glob.glob("games/*.html")) + sorted(glob.glob("games/*/index.html"))
     out = []
     for f in found:
         f = f.replace("\\", "/")
@@ -112,9 +112,9 @@ def slug(text):
 
 
 def page_slug(page):
-    """Ch03_Fluids... -> ch03, SM01_... -> sm01, anything else -> its own name."""
+    """Ch03_Fluids... -> ch03, SM01_... -> sm01, CNS01_... -> cns01, anything else -> its own name."""
     name = page.rsplit("/", 1)[-1].rsplit(".", 1)[0]
-    m = re.match(r"(Ch\d+|SM[0-9A-Z]+)_", name)
+    m = re.match(r"(Ch\d+|SM[0-9A-Z]+|CNS\d+)_", name)
     base = m.group(1) if m else name
     folder = page.rsplit("/", 1)[0] if "/" in page else ""
     return (slug(folder) + "-" if folder else "") + slug(base)
@@ -318,12 +318,17 @@ def switch_google_fonts(page, rules, dry):
     return "%s: Google Fonts switched to the site's own font files" % page
 
 
+# Every kind of file a page can link to in assets/, for the "no longer used" check. It includes .svg (the logo, the
+# book covers on the homepage and some figures), which ASSET_URL_RE leaves out because --embed cannot put one back in a page.
+USED_ASSET_RE = re.compile(r"(?:\.\./)*assets/(?:fonts|img|og|search)/[A-Za-z0-9._/-]+\.[A-Za-z0-9]+")
+
+
 def referenced_assets():
     used = set()
     for page in pages():
         with open(page, encoding="utf-8") as fh:
             text = fh.read()
-        for m in ASSET_URL_RE.finditer(text):
+        for m in USED_ASSET_RE.finditer(text.replace("\\/", "/")):
             used.add(m.group(0).replace("../", ""))
     return used
 
@@ -377,6 +382,9 @@ TOOLS_FONTS = "_tools/fonts"
 OG_VERSION = "og3"
 MED_BOOK = "Medical-Surgical Nursing: A Canadian Open Text"
 SM_BOOK = "Survival Math: A Canadian Open Text"
+CNS_BOOK = "Clinical Nursing Skills: A Canadian Open Text"
+BOOK_FOLDERS = ("Survival_Math/", "Clinical_Nursing_Skills/")
+BOOKS = {"med": (MED_BOOK, "/#medsurg"), "sm": (SM_BOOK, "/Survival_Math/"), "cns": (CNS_BOOK, "/Clinical_Nursing_Skills/")}
 
 THEME_EARLY = '<script id="osn-theme-early">\n/* Site-wide theme (optimize_site.py): apply the reader\'s saved Light or Dark choice before the page is drawn. */\ntry{var osnT=localStorage.getItem("osn-theme");if(osnT==="light"||osnT==="dark")document.documentElement.setAttribute("data-theme",osnT);}catch(e){}\n</script>\n'
 
@@ -428,6 +436,8 @@ def kind_of(page):
         return "med"
     if page.startswith("Survival_Math/SM"):
         return "sm"
+    if page.startswith("Clinical_Nursing_Skills/CNS"):
+        return "cns"
     return "other"
 
 
@@ -479,14 +489,14 @@ def author_obj(author):
 def jsonld_for(page, text):
     kind = kind_of(page)
     org = {"@type": "Organization", "name": "Open Source Nursing", "url": SITE + "/"}
-    if kind in ("med", "sm"):
+    if kind in BOOKS:
         D = chapter_data(text)
         if not D:
             return None
         M = D.get("meta", {})
         label = M.get("label") or ("Chapter %s" % M.get("chapter", ""))
-        book_name = M.get("book") or (MED_BOOK if kind == "med" else SM_BOOK)
-        book_url = SITE + ("/#medsurg" if kind == "med" else "/Survival_Math/")
+        book_name = M.get("book") or BOOKS[kind][0]
+        book_url = SITE + BOOKS[kind][1]
         obj = {
             "@context": "https://schema.org",
             "@type": ["Chapter", "LearningResource"],
@@ -523,10 +533,15 @@ def jsonld_for(page, text):
              "inLanguage": "en-CA", "isAccessibleForFree": True, "license": LICENCE_URL,
              "author": author_obj(None), "publisher": org,
              "description": "Medication math for nursing students, one calculator formula at a time."},
+            {"@type": "Book", "name": CNS_BOOK, "url": SITE + "/Clinical_Nursing_Skills/", "bookEdition": "First Edition",
+             "inLanguage": "en-CA", "isAccessibleForFree": True, "license": LICENCE_URL,
+             "author": author_obj(None), "publisher": org,
+             "description": "167 clinical skills for Canadian RPN and RN students, with the reason and the evidence for every step."},
         ]}
-    if page == "Survival_Math/index.html":
-        return {"@context": "https://schema.org", "@type": ["Book", "LearningResource"], "name": SM_BOOK,
-                "url": SITE + "/Survival_Math/", "bookEdition": "First Edition", "inLanguage": "en-CA",
+    if page in ("Survival_Math/index.html", "Clinical_Nursing_Skills/index.html"):
+        name, where = BOOKS["sm" if page.startswith("Survival") else "cns"]
+        return {"@context": "https://schema.org", "@type": ["Book", "LearningResource"], "name": name,
+                "url": SITE + where, "bookEdition": "First Edition", "inLanguage": "en-CA",
                 "isAccessibleForFree": True, "license": LICENCE_URL, "author": author_obj(None), "publisher": org,
                 "description": meta_content(text, "name", "description"),
                 "educationalLevel": "Practical nursing and registered nursing students"}
@@ -588,12 +603,12 @@ def draw_og(kicker, label, title, footer, fonts):
 def share_image(page, text, dry, state):
     """Give a chapter its own share image (title card). Returns a note or None."""
     kind = kind_of(page)
-    D = chapter_data(text) if kind in ("med", "sm") else None
+    D = chapter_data(text) if kind in BOOKS else None
     if not D:
         return text, None
     M = D.get("meta", {})
     label = M.get("label") or ("Chapter %s" % M.get("chapter", ""))
-    kicker = M.get("book") or (MED_BOOK if kind == "med" else SM_BOOK)
+    kicker = M.get("book") or BOOKS[kind][0]
     title = M.get("title", "")
     key = "|".join([OG_VERSION, kicker, label, title])
     name = "%s-%s.png" % (page_slug(page), hashlib.sha1(key.encode("utf-8")).hexdigest()[:8])
@@ -624,7 +639,7 @@ def share_image(page, text, dry, state):
 # ---------------------------------------------------------------- search index
 def search_entries():
     out = []
-    for page in sorted(glob.glob("Ch[0-9][0-9]_*.html")) + sorted(glob.glob("Survival_Math/S*.html")):
+    for page in sorted(glob.glob("Ch[0-9][0-9]_*.html")) + sorted(glob.glob("Survival_Math/S*.html")) + sorted(glob.glob("Clinical_Nursing_Skills/CNS*.html")):
         page = page.replace("\\", "/")
         if any(p in page for p in SKIP_PARTS):
             continue
@@ -632,7 +647,7 @@ def search_entries():
             text = fh.read()
         url = page[:-5]
         kind = kind_of(page)
-        book = "m" if kind == "med" else "s"
+        book = {"med": "m", "cns": "c"}.get(kind, "s")
         D = chapter_data(text)
         if not D:
             m = re.search(r"<main\b[^>]*>(.*?)</main>", text, re.S)
@@ -644,6 +659,8 @@ def search_entries():
             continue
         M = D.get("meta", {})
         c = ("Ch. %s" % M.get("chapter")) if kind == "med" else ("Survival Math " + (M.get("label") or "Ch. %s" % M.get("chapter")).replace("Chapter", "Ch."))
+        if kind == "cns":
+            c = "Clinical Skills Ch. %s" % M.get("chapter")
         for p in D.get("pages", []):
             k = p.get("kind")
             if k == "text":
@@ -680,6 +697,11 @@ def build_search(dry):
     if new != text:
         with open("search.html", "w", encoding="utf-8", newline="") as fh:
             fh.write(new)
+    # Each rebuild gets a new file name, so delete the older indexes: at about 6 MB each they would all be published.
+    for old in glob.glob(SEARCH_DIR + "/search-*.json"):
+        if os.path.basename(old) != name:
+            os.remove(old)
+    if new != text:
         return "search index rebuilt: %d pages (%d KB before compression)" % (len(entries), len(data) // 1024)
     return None
 
@@ -839,7 +861,7 @@ def sm_figure_text(text):
 def a11y_css(page):
     name = page.rsplit("/", 1)[-1]
     parts = [css for key, css in A11Y_CSS.items() if name.startswith(key)]
-    if page.startswith("Survival_Math/"):
+    if page.startswith("Survival_Math/") or page in ("Clinical_Nursing_Skills/index.html", "Clinical_Nursing_Skills/reference.html"):
         parts.append(SM_CSS)
     if not parts:
         return None
@@ -1008,7 +1030,14 @@ def book_look(text):
     text = re.sub(r'<(style|script) id="osn-book"[^>]*>.*?</\1>\r?\n?', "", text, flags=re.S)
     text = re.sub(r'<style id="osn-book-style">.*?</style>\r?\n?', "", text, flags=re.S)
     text = set_block(text, "osn-book-style", '<style id="osn-book-style">\n' + css + "</style>\n", "head-end")
-    return set_block(text, "osn-book", '<script id="osn-book">\n' + js + "</script>\n", "body-end")
+    text = set_block(text, "osn-book", '<script id="osn-book">\n' + js + "</script>\n", "body-end")
+    # typed answers, put in order, matrix and bow-tie questions: after book_look.js, which marks the question cards
+    with open("_tools/question_formats.css", encoding="utf-8") as fh:
+        css = fh.read()
+    with open("_tools/question_formats.js", encoding="utf-8") as fh:
+        js = fh.read()
+    text = set_block(text, "osn-formats-style", '<style id="osn-formats-style">\n' + css + "</style>\n", "head-end")
+    return set_block(text, "osn-formats", '<script id="osn-formats">\n' + js + "</script>\n", "body-end")
 
 
 # ---------------------------------------------------------------- run all the extras
@@ -1021,9 +1050,9 @@ def site_extras(all_pages, dry):
         kind = kind_of(page)
         text = set_block(text, "osn-theme-early", THEME_EARLY, "head-start")
         text = set_block(text, "osn-theme-sync", THEME_LATE, "body-end")
-        if kind in ("med", "sm") and chapter_data(text):
+        if kind in BOOKS and chapter_data(text):
             text = set_block(text, "osn-one-h1", ONE_H1, "body-end")
-        if kind in ("med", "sm") or page.startswith("Survival_Math/"):
+        if kind in BOOKS or page.startswith(BOOK_FOLDERS):
             text = set_block(text, "osn-names", NAMES, "body-end")
             auto = chapter_auto_dark(text)
             if auto:
@@ -1037,7 +1066,7 @@ def site_extras(all_pages, dry):
         fixes = a11y_css(page)
         if fixes:
             text = set_block(text, "osn-a11y-fixes", fixes, "head-end")
-        if kind_of(page) in ("med", "sm") or page.startswith("Survival_Math/"):
+        if kind_of(page) in BOOKS or page.startswith(BOOK_FOLDERS):
             new = side_menu(text)
             if new != text:
                 text = new
@@ -1046,7 +1075,7 @@ def site_extras(all_pages, dry):
             if new != text:
                 text = new
                 done.append("header logo")
-        if kind_of(page) == "med" and chapter_data(text):
+        if kind_of(page) == "med" and chapter_data(text):      # skills chapters get this look from the page they are built on
             new = book_look(text)
             if new != text:
                 text = new

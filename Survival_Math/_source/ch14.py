@@ -19,14 +19,14 @@ def add_keys(nums, unit="mL"):
 def build(shell):
     bank = Bank()
     assert 120 + 180 + 250 == 550
-    bank.num("At breakfast a patient drinks <strong>juice 120 mL, coffee 180 mL and milk 250 mL</strong>. What is the total intake in mL?", 550, "mL",
-             "<p><b>Plug:</b> 120 + 180 + 250 = 550</p><p><b>Check:</b> Everything is in mL. Each drink was counted once.</p><p><b>550 mL.</b></p>")
-    assert fmt(250 / 2) == "125"
-    bank.num("A patient drinks <strong>half</strong> of a <strong>250 mL</strong> glass of water. How many mL do you record as intake?", 125, "mL",
-             "<p><b>Plug:</b> 250 ÷ 2 = 125</p><p><b>Check:</b> Record what the patient really drank, not what was poured.</p><p><b>125 mL.</b></p>")
-    assert fmt(8 * 30) == "240"
-    bank.num("A patient drinks <strong>8 ounces</strong> of tea. How many mL is that?", 240, "mL",
-             "<p><b>Find:</b> 1 ounce = 30 mL.</p><p><b>Plug:</b> 8 × 30 = 240</p><p><b>Check:</b> mL is a smaller unit than an ounce, so the number gets bigger.</p><p><b>240 mL.</b></p>")
+    bank.num("At breakfast a patient drinks <strong>juice 175 mL, coffee 150 mL and milk 200 mL</strong>. What is the total intake in mL?", 525, "mL",
+             "<p><b>Plug:</b> 175 + 150 + 200 = 525</p><p><b>Check:</b> Everything is in mL. Each drink was counted once.</p><p><b>525 mL.</b></p>")
+    assert fmt(350 / 2) == "175"
+    bank.num("A patient drinks <strong>half</strong> of a <strong>350 mL</strong> bottle of water. How many mL do you record as intake?", 175, "mL",
+             "<p><b>Plug:</b> 350 ÷ 2 = 175</p><p><b>Check:</b> Record what the patient really drank, not what was poured.</p><p><b>175 mL.</b></p>")
+    assert fmt(10 * 30) == "300"
+    bank.num("A patient drinks <strong>10 ounces</strong> of tea. How many mL is that?", 300, "mL",
+             "<p><b>Find:</b> 1 ounce = 30 mL.</p><p><b>Plug:</b> 10 × 30 = 300</p><p><b>Check:</b> mL is a smaller unit than an ounce, so the number gets bigger.</p><p><b>300 mL.</b></p>")
     assert fmt(125 * 6) == "750"
     bank.num("An IV runs at <strong>125 mL/h for 6 hours</strong>. How many mL of IV intake is that?", 750, "mL",
              "<p><b>Find:</b> rate = 125 mL/h, time = 6 hours.</p><p><b>Plug:</b> 125 × 6 = 750</p><p><b>Check:</b> If the pump shows the volume infused, compare your answer to it.</p><p><b>750 mL.</b></p>")
@@ -59,7 +59,7 @@ def build(shell):
             ["A bowl of soup eaten at lunch.", "An IV antibiotic in a 100 mL bag.", "A sandwich eaten at lunch.", "Water used to flush a feeding tube."], "c",
             "<strong>C is correct.</strong> A sandwich is solid food, not fluid. <strong>A is incorrect:</strong> soup is liquid, so it counts. <strong>B is incorrect:</strong> every IV bag counts, even a small one. <strong>D is incorrect:</strong> flushes go into the patient, so they count.")
     assert 50 * 18 == 900 and 24 // 6 == 4 and 60 * 4 == 240 and 900 + 240 == 1140
-    bank.num("A tube feed runs at <strong>50 mL/h for 18 hours</strong>, with a <strong>60 mL water flush every 6 hours</strong>. What is the intake from the feed and flushes in 24 hours, in mL?", 1140, "mL",
+    bank.num("A tube feed runs at <strong>50 mL/h for 18 hours</strong>, with a <strong>60 mL water flush every 6 hours</strong> for the whole day. What is the intake from the feed and flushes in 24 hours, in mL?", 1140, "mL",
              "<p><b>Find:</b> feed = 50 mL/h for 18 hours. Flushes: every 6 hours is 4 in a day (24 ÷ 6 = 4). Each flush is 60 mL.</p><p><b>Plug:</b> 50 × 18 = 900 mL of feed. 60 × 4 = 240 mL of flushes. 900 + 240 = 1140</p><p><b>Check:</b> use the hours the feed really ran (18), not 24. Flushes are easy to miss. Count every one.</p><p><b>1140 mL.</b></p>")
 
     s1 = f"""<h2>14.1 What Counts</h2>
@@ -117,7 +117,7 @@ def build(shell):
     ("Answer", give("Balance: +320 mL.")),
 ]), fig("fig_ch14_balance", "Figure 14.1", "Example 2: everything that went in, everything that came out, and the difference.",
      "Two measuring cylinders drawn to the same scale. Intake, from the bottom: breakfast drinks 550 mL, other drinks 400 mL, IV fluid 800 mL, IV antibiotic 100 mL. Total 1850 mL. Output, from the bottom: urine 450 mL, urine 500 mL, urine 350 mL, emesis 150 mL, drain 80 mL. Total 1530 mL. The intake cylinder is fuller. Intake − output: 1850 − 1530 = +320 mL."))}
-{box("clinical-judgment", "Always intake first", "<p>Type intake, then −, then output. If you type output first, the sign (+ or −) flips, and the balance means the opposite.</p>")}
+{box("math-tip", "Always intake first", "<p>Type intake, then −, then output. If you type output first, the sign (+ or −) flips, and the balance means the opposite.</p>")}
 <p>For a <strong>fluid restriction</strong>, start with the daily limit, not the intake. Subtract the intake so far to find what is left. A limit of 1800 mL with 1250 mL taken: 1800 − 1250 = 550 mL.</p>"""
 
     assert fmt(160 / 8) == "20"
@@ -127,7 +127,7 @@ def build(shell):
 {ex("ex3", 3, "A low urine output", "The patient passed 160 mL of urine in 8 hours.", [
     ("Find", "<p>Urine = 160 mL</p><p>Time = 8 hours</p>"),
     ("Plug", keys(["160", "÷", "8"], "20 mL/h")),
-    ("Check", "<p>Many agencies use 30 mL/h as the lowest acceptable adult urine output. That is 0.5 mL for each kg each hour, for a 60 kg adult: 60 × 0.5 = 30. No weight is given here, so use 30 mL/h. 20 mL/h is below it.</p>"),
+    ("Check", "<p>Many agencies use 30 mL/h as the lowest acceptable adult urine output. It comes from a limit used worldwide for kidney injury: less than 0.5 mL for each kg each hour, for 6 hours (" + KDIGO + "). For a 60 kg adult: 60 × 0.5 = 30. No weight is given here, so use 30 mL/h. 20 mL/h is below it.</p>"),
     ("Answer", "<p>" + '<span class="sm-stop">Urine output: 20 mL/h. Report it.</span></p>'),
 ])}
 {box("clinical-safety", "Know what to report", "<p>The order or your agency’s policy says what urine output to report. For children the limit depends on weight. When in doubt, report it.</p>")}"""

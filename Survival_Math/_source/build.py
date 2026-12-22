@@ -83,22 +83,22 @@ contents = shell.head(f"{BOOK} · OpenSourceNursing.ca",
 <p class="osn-kicker">OpenSourceNursing.ca · First Edition, December 2026</p>
 <h1 class="osn-h1">Survival Math: A Canadian Open Text</h1>
 <p class="osn-by">{AUTHOR} · Open Source Nursing · CC BY-NC-SA 4.0</p>
-<p class="osn-x-row"><a class="osn-x-btn primary" href="{FILES[1]}">Start with Chapter 1 →</a><a class="osn-x-btn" href="{SHEET_FILE}">Formula sheet</a><a class="osn-x-btn" href="{FILES[15]}">The Survival Test</a><a class="osn-x-btn" href="{PDF_FILE}" download>Download the book (PDF, 1 MB)</a></p>
+<p class="osn-x-row"><a class="osn-x-btn primary" href="{FILES[1]}">Start with Chapter 1 →</a><a class="osn-x-btn" href="{SHEET_FILE}">Formula sheet</a><a class="osn-x-btn" href="{FILES[15]}">The Survival Test</a><a class="osn-x-btn" href="{PDF_FILE}" download>Download the book (PDF, 2 MB)</a></p>
 </div></div>
 <p class="osn-lead">You survive your training. Your patients survive because you check every calculation.</p>
-<p class="osn-lead">This book assumes you always have a calculator. Most chapters teach one formula. Every chapter has worked examples that show which keys to press. Chapters 1 to 14 also have survival checks, a practice tool, a one-screen survival card and practice questions with full solutions. Do the chapters in order, one at a time. Plan about an hour for each, with its practice questions. You are done when you have taken the Survival Test (Chapter 15) and reviewed every question you missed.</p>
+<p class="osn-lead">This book assumes you always have a calculator. Most chapters teach one formula. Every chapter has worked examples that show which keys to press. Chapters 1 to 14 also have survival checks, a practice tool, a one-screen survival card, two practice sets with full solutions, and a mixed review after each part. From Chapter 5, cases give you a chart, an order and a label. Do the chapters in order, one at a time. Plan about an hour for each, with its practice questions. You are done when you have taken the Survival Test (Chapter 15) and reviewed every question you missed.</p>
 <h2 class="osn-h2">Every chapter works the same way</h2>
 <ul class="osn-how">
 <li><strong>Find.</strong> Find the numbers on the order and the label.</li>
 <li><strong>Plug.</strong> Type them into the right formula on your calculator.</li>
 <li><strong>Check.</strong> Ask the survival questions before you give anything.</li>
 </ul>
-<p>Every chapter is for all students. Registered nursing students also have an online appendix on titrated infusions by weight.</p>
+<p>Every chapter is for all students. Registered nursing students also have Appendix A, on titrated infusions, IV insulin and maintenance fluids for children.</p>
 </div>
 <h2 style="margin-top:2.2rem">The {NCH} chapters</h2>
 
 {rows}
-<h2 class="sm-part">Online appendix for RN students</h2>
+<h2 class="sm-part">Appendix for RN students</h2>
 <ul class="sm-levels">
 {level(APPX_FILE, "A", APPX_TITLE, "mcg/mL first, then kg × dose × 60 ÷ mcg/mL = mL/h", ' <span class="badge rn">RN</span>')}</ul>
 <h2 class="sm-part">Back of the book</h2>
@@ -119,15 +119,15 @@ def L(n, text=None):
 
 FORMULAS = [
     [L(2), "Changing units", "Big unit to small unit: × 1000<br>Small unit to big unit: ÷ 1000<br>lb ÷ 2.2 = kg<br>hours × 60 = minutes<br>minutes ÷ 60 = hours<br>percent = g in 100 mL<br>1:1000 = 1 mg/mL; 1:10 000 = 0.1 mg/mL (Chapter 3)"],
-    [f"{L(4)} to {L(7)}", "Tablets, capsules, oral liquids, injections and mixed powders", "D ÷ H × Q = amount to give<br>D = dose ordered, H = dose on hand, Q = what H comes in<br>Mixed powder: H and Q come from the final strength. The amount in the vial is not H. The amount of diluent is not Q."],
+    [f"{L(4)} to {L(7)}", "Tablets, capsules, oral liquids, injections and mixed powders", "D ÷ H × Q = amount to give<br>D = dose ordered, H = dose on hand, Q = what H comes in. H and Q come from the same strength.<br>Mixed powder: H and Q come from the final strength. The amount in the vial is not H. The amount of diluent is not Q."],
     [L(8), "A dose by weight", "kg × dose per kg = dose<br>For a daily dose: kg × dose per kg ÷ doses in a day = each dose<br>Every 12 h: 2. Every 8 h: 3. Every 6 h: 4. Every 4 h: 6.<br>Need mL? The answer is D. Then D ÷ H × Q."],
     [L(9), "A safe range for a child", "kg × low dose per kg = lowest safe dose<br>kg × high dose per kg = highest safe dose<br>Is the order in between?<br>Range per day? ordered dose × doses in a day = daily total. Compare that.<br>The maximum always wins."],
     [L(10), "An IV pump, and how long a bag will last", "mL ÷ hours = mL/h<br>mL ÷ minutes × 60 = mL/h<br>mL ÷ mL/h = hours<br>part of an hour × 60 = minutes<br>Finish time: add the hours, then the minutes. 60 minutes or more: subtract 60, add 1 hour. Past 2359: subtract 2400."],
     [L(11), "A gravity drip", "mL × drop factor ÷ minutes = drops/min<br>mL/h × drop factor ÷ 60 = drops/min<br>60-drop tubing: drops/min = mL/h"],
     [L(12), "Insulin", "No formula. Find the row on the scale.<br>U-100 means 100 units in 1 mL.<br>mealtime dose + correction dose = total, only for the same insulin at the same time<br>Insulin stays in units. Use an insulin syringe, never a mL syringe."],
-    [L(13), "Heparin and other infusions ordered by dose", "D ÷ H × Q = mL/h<br>D = dose per hour, H = drug in the bag, Q = mL in the bag<br>By weight: kg × dose per kg first. The answer is D.<br>For a dose ordered for each minute: D ÷ H × Q × 60 = mL/h<br>Backwards: mL/h ÷ mL in the bag × drug in the bag = dose per hour (÷ 60 for a dose each minute)"],
+    [L(13), "Heparin and other infusions ordered by dose", "D ÷ H × Q = mL/h<br>D = dose per hour. H and Q come from the strength on the bag, such as 25 000 units in 500 mL.<br>By weight: kg × dose per kg first. The answer is D.<br>For a dose ordered for each minute: D ÷ H × Q × 60 = mL/h<br>Backwards: mL/h ÷ mL in the bag × drug in the bag = dose per hour (÷ 60 for a dose each minute)"],
     [L(14), "Intake and output", "intake − output = balance<br>mL/h × hours = mL<br>ounces × 30 = mL<br>urine in mL ÷ hours = mL/h<br>fluid limit − intake so far = mL left"],
-    [f'<a class="xref" href="{APPX_FILE}">A</a> <span class="badge rn">RN</span>', "A titrated infusion by weight (online appendix)", "mg in the bag × 1000 ÷ mL in the bag = mcg/mL<br>kg × dose × 60 ÷ mcg/mL = mL/h<br>Backwards: mL/h × mcg/mL ÷ 60 ÷ kg = mcg/kg/min<br>Ordered in mcg/min with no weight: D ÷ H × Q × 60, as in Chapter 13"],
+    [f'<a class="xref" href="{APPX_FILE}">A</a> <span class="badge rn">RN</span>', "A titrated infusion by weight, IV insulin, and a child’s maintenance fluid", "mg in the bag × 1000 ÷ mL in the bag = mcg/mL<br>kg × dose × 60 ÷ mcg/mL = mL/h<br>Backwards: mL/h × mcg/mL ÷ 60 ÷ kg = mcg/kg/min<br>Ordered in mcg/min with no weight: D ÷ H × Q × 60, as in Chapter 13<br>IV insulin: units/h ÷ units in the bag × mL in the bag = mL/h<br>Child’s fluid for 24 h: 100 mL/kg for the first 10 kg, 50 mL/kg for the next 10 kg, 20 mL/kg after that. Then ÷ 24 = mL/h"],
 ]
 def fxcell(f):
     """A line that ends as a sentence (. or ?) gets class say, so print can set it in the plain font."""
@@ -180,7 +180,8 @@ sheet = shell.head(f"Formula Sheet · {BOOK}",
     ["Liquid or injection, under 1 mL", "Two decimal places", "0.342 mL becomes 0.34 mL"],
     ["IV pump rate", "Whole number", "83.33 mL/h becomes 83 mL/h. Your agency may use tenths."],
     ["Gravity drip rate", "Whole number", "31.25 becomes 31 drops/min"],
-    ["Weight in kg", "One decimal place", "84.09 kg becomes 84.1 kg"],
+    ["Weight changed from pounds", "One decimal place", "84.09 kg becomes 84.1 kg"],
+    ["Weight charted in kg", "Do not round", "A 2.85 kg newborn stays 2.85 kg"],
     ["Minutes of infusion time", "Whole number", "39.6 becomes 40 minutes"],
     ["A dose in mg, mcg or units", "Do not round", "84.1 × 15 = 1261.5 mg. Round only the final mL."],
 ])}
@@ -243,7 +244,7 @@ glossary = shell.head(f"Glossary · {BOOK}", "The Survival Math glossary: every 
 <h1 class="osn-h1">Glossary</h1>
 <p class="osn-by">{AUTHOR} · Open Source Nursing · First Edition, December 2026 · CC BY-NC-SA 4.0</p>
 <p class="osn-x-row"><a class="osn-x-btn primary" href="{SHEET_FILE}">Formula sheet</a><a class="osn-x-btn" href="{TOC_FILE}">All chapters</a></p>
-<p class="osn-lead">Every key term in the book. The numbers after each definition are the chapters that list it as a key term. A is the online appendix for RN students.</p>
+<p class="osn-lead">Every key term in the book. The numbers after each definition are the chapters that list it as a key term. A is the appendix for RN students.</p>
 </div>
 <dl class="gloss">{gitems}</dl>
 </main>

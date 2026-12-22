@@ -1,0 +1,363 @@
+[
+ {
+  "slug": "stethoscope",
+  "commons_title": null,
+  "file": "cns06_stethoscope_photo.jpg",
+  "width": 1600,
+  "height": 594,
+  "licence": "CC0",
+  "author": "Tama998",
+  "source": {
+   "kind": "Photos",
+   "title": "Stethoscope's chestpiece diaphragm side; Stethoscope's chestpiece bell side",
+   "url": "https://commons.wikimedia.org/wiki/File:Stethoscope%27s_chestpiece_diaphragm_side.JPG",
+   "author": "Tama998",
+   "prep": "via",
+   "place": "Wikimedia Commons",
+   "licence": "CC0",
+   "licence_url": "https://creativecommons.org/publicdomain/zero/1.0/"
+  },
+  "change": "Cropped, numbered and placed side by side."
+ },
+ {
+  "slug": "cyanosis",
+  "commons_title": "Cynosis Illustration.jpg",
+  "file": "cns06_cyanosis.jpg",
+  "width": 1600,
+  "height": 1348,
+  "licence": "CC BY-SA 4.0",
+  "licence_url": "https://creativecommons.org/licenses/by-sa/4.0",
+  "author": "Chidiebere Ibe",
+  "alt": "Medical drawing of three babies with dark, light and medium brown skin. Half of each baby is shown with cyanosis. On dark skin it looks grey on the face and chest, and on lighter skin it looks blue or purple. The hands and feet show peripheral cyanosis.",
+  "caption": "Cyanosis in three skin tones. One half of each baby shows central cyanosis. In dark skin it can look grey, not blue, so look at the lips, tongue and inside of the mouth."
+ },
+ {
+  "slug": "lungs_back",
+  "commons_title": null,
+  "file": "cns06_lungs_back_photo.jpg",
+  "width": 1200,
+  "height": 1006,
+  "licence": "CC BY 4.0",
+  "author": "Meredith Pomietlo for Chippewa Valley Technical College",
+  "source": {
+   "kind": "Photos",
+   "title": "Posterior Respiratory Auscultation Pattern.png",
+   "author": "Meredith Pomietlo for Chippewa Valley Technical College",
+   "place": "Nursing Skills, 2nd ed. (Open RN)",
+   "url": "https://wtcs.pressbooks.pub/nursingskills/chapter/10-3-respiratory-assessment/",
+   "licence": "CC BY 4.0",
+   "licence_url": "https://creativecommons.org/licenses/by/4.0/"
+  },
+  "change": "Enlarged."
+ },
+ {
+  "slug": "lungs_front",
+  "commons_title": null,
+  "file": "cns06_lungs_front_photo.jpg",
+  "width": 1200,
+  "height": 1006,
+  "licence": "CC BY 4.0",
+  "author": "Meredith Pomietlo for Chippewa Valley Technical College",
+  "source": {
+   "kind": "Photos",
+   "title": "Anterior Respiratory Auscultation Pattern.png",
+   "author": "Meredith Pomietlo for Chippewa Valley Technical College",
+   "place": "Nursing Skills, 2nd ed. (Open RN)",
+   "url": "https://wtcs.pressbooks.pub/nursingskills/chapter/10-3-respiratory-assessment/",
+   "licence": "CC BY 4.0",
+   "licence_url": "https://creativecommons.org/licenses/by/4.0/"
+  },
+  "change": "Enlarged."
+ },
+ {
+  "slug": "lungs_side",
+  "commons_title": null,
+  "file": "cns06_lungs_side_photo.jpg",
+  "width": 1200,
+  "height": 1305,
+  "licence": "CC BY 4.0",
+  "author": "Meredith Pomietlo for Chippewa Valley Technical College",
+  "source": {
+   "kind": "Photos",
+   "title": "Lateral_Chest_Lines.png",
+   "author": "Meredith Pomietlo for Chippewa Valley Technical College",
+   "place": "Nursing Skills, 2nd ed. (Open RN)",
+   "url": "https://wtcs.pressbooks.pub/nursingskills/chapter/10-3-respiratory-assessment/",
+   "licence": "CC BY 4.0",
+   "licence_url": "https://creativecommons.org/licenses/by/4.0/"
+  },
+  "change": "Cropped."
+ },
+ {
+  "slug": "heart_location",
+  "commons_title": "Blausen 0467 HeartLocation.png",
+  "file": "cns06_heart_location.png",
+  "width": 1600,
+  "height": 1600,
+  "licence": "CC BY 3.0",
+  "licence_url": "https://creativecommons.org/licenses/by/3.0",
+  "author": "BruceBlaus (Blausen.com staff, 2014)",
+  "alt": "Drawing of the heart behind the ribs, with the ribs numbered. The wide base of the heart is at the top, near the second rib, and the apex points down to the client's left.",
+  "caption": "The heart lies behind and to the left of the sternum. Its base is at the top, and its apex points down and to the client's left."
+ },
+ {
+  "slug": "heart_areas",
+  "commons_title": null,
+  "file": "cns06_heart_areas_photo.jpg",
+  "width": 1400,
+  "height": 1120,
+  "licence": "CC BY 4.0",
+  "author": "Meredith Pomietlo for Chippewa Valley Technical College",
+  "source": {
+   "kind": "Photos",
+   "title": "Anteriopoterior View of Major Precordial Areas",
+   "author": "Meredith Pomietlo for Chippewa Valley Technical College",
+   "place": "Nursing Skills, 2nd ed. (Open RN)",
+   "url": "https://wtcs.pressbooks.pub/nursingskills/chapter/9-3-cardiovascular-assessment/",
+   "licence": "CC BY 4.0",
+   "licence_url": "https://creativecommons.org/licenses/by/4.0/"
+  },
+  "change": "Cropped."
+ },
+ {
+  "slug": "valves_s1",
+  "commons_title": "Blausen 0459 Heart VentriclesContract.png",
+  "file": "cns06_valves_s1.png",
+  "width": 1600,
+  "height": 1333,
+  "licence": "CC BY 3.0",
+  "licence_url": "https://creativecommons.org/licenses/by/3.0",
+  "author": "BruceBlaus (Blausen.com staff, 2014)",
+  "alt": "Drawing of the heart valves while the ventricles contract. The mitral and tricuspid valves are closed. The aortic and pulmonary valves are open.",
+  "caption": "Systole. The mitral and tricuspid valves have just closed, which makes the first heart sound, S1 (\"lub\"). Blood leaves through the open aortic and pulmonary valves."
+ },
+ {
+  "slug": "valves_s2",
+  "commons_title": "Blausen 0460 Heart VentriclesRelaxed.png",
+  "file": "cns06_valves_s2.png",
+  "width": 1600,
+  "height": 1333,
+  "licence": "CC BY 3.0",
+  "licence_url": "https://creativecommons.org/licenses/by/3.0",
+  "author": "BruceBlaus (Blausen.com staff, 2014)",
+  "alt": "Drawing of the heart valves while the ventricles relax. The aortic and pulmonary valves are closed. The mitral and tricuspid valves are open.",
+  "caption": "Diastole. The aortic and pulmonary valves have just closed, which makes the second heart sound, S2 (\"dub\"). The ventricles fill through the open mitral and tricuspid valves."
+ },
+ {
+  "slug": "jvd",
+  "commons_title": "Jugular Venous Distention (JVD).JPG",
+  "file": "cns06_jvd.jpg",
+  "width": 1600,
+  "height": 1600,
+  "licence": "CC BY-SA 3.0",
+  "licence_url": "https://creativecommons.org/licenses/by-sa/3.0",
+  "author": "Ferencga",
+  "alt": "Close-up photograph of the side of a neck. A wide, full vein stands out from under the jaw to the clavicle.",
+  "caption": "Distended jugular veins. The vein stands out from the jaw to the clavicle."
+ },
+ {
+  "slug": "quadrants",
+  "commons_title": "Blausen 0005 AbdominopelvicQuadrants.png",
+  "file": "cns06_quadrants.png",
+  "width": 1067,
+  "height": 1600,
+  "licence": "CC BY 3.0",
+  "licence_url": "https://creativecommons.org/licenses/by/3.0",
+  "author": "BruceBlaus (Blausen.com staff, 2014)",
+  "alt": "Front of a torso divided by two yellow lines that cross at the navel. The four quadrants are labelled right upper, left upper, right lower and left lower. The client's right is on the viewer's left.",
+  "caption": "The four quadrants meet at the umbilicus. Right and left are always the client's right and left."
+ },
+ {
+  "slug": "organs",
+  "commons_title": "Abdominal Organs Anatomy.png",
+  "file": "cns06_organs.png",
+  "width": 750,
+  "height": 1500,
+  "licence": "CC BY-SA 4.0",
+  "licence_url": "https://creativecommons.org/licenses/by-sa/4.0",
+  "author": "BruceBlaus",
+  "alt": "Labelled drawing of the organs in the chest and abdomen, seen from the front: lungs, heart, liver, gallbladder, stomach, spleen, pancreas and bowel.",
+  "caption": "What lies under your hand. The liver and gallbladder are in the right upper quadrant. The stomach and spleen are in the left upper quadrant."
+ },
+ {
+  "slug": "motor",
+  "commons_title": null,
+  "file": "cns06_motor_photo.jpg",
+  "width": 965,
+  "height": 940,
+  "licence": "CC BY-NC-SA 4.0",
+  "author": "OpenStax",
+  "source": {
+   "kind": "Illustration",
+   "title": "Decorticate and decerebrate posturing (Figure 35.12)",
+   "author": "OpenStax",
+   "url": "https://openstax.org/books/medical-surgical-nursing/pages/35-4-neurological-concerns",
+   "place": "Medical-Surgical Nursing (OpenStax)",
+   "licence": "CC BY-NC-SA 4.0",
+   "licence_url": "https://creativecommons.org/licenses/by-nc-sa/4.0/"
+  }
+ },
+ {
+  "slug": "pupils",
+  "commons_title": "Anisocoria0.jpg",
+  "file": "cns06_pupils.jpg",
+  "width": 1280,
+  "height": 720,
+  "licence": "CC BY-SA 4.0",
+  "licence_url": "https://creativecommons.org/licenses/by-sa/4.0",
+  "author": "Tair1978",
+  "alt": "Close photograph of a person's two eyes. The pupil on the left side of the picture is wide open, and the pupil on the right side is small.",
+  "caption": "Unequal pupils (anisocoria). Chart the size of each pupil in millimetres, before and after light, and use the gauge on your penlight or chart to measure. Unequal pupils that are new must be reported at once, even if the client is awake."
+ },
+ {
+  "slug": "pupil_reflex",
+  "commons_title": "1509 Pupillary Reflex Pathways.jpg",
+  "file": "cns06_pupil_reflex.jpg",
+  "width": 1600,
+  "height": 942,
+  "licence": "CC BY 3.0",
+  "licence_url": "https://creativecommons.org/licenses/by/3.0",
+  "author": "OpenStax College",
+  "alt": "Diagram of the light reflex. Light shines in the right eye only. Nerve signals go to both sides of the brainstem, and then back along both oculomotor nerves, so both pupils shrink.",
+  "caption": "Light in one eye makes both pupils shrink, because the signal goes to both sides of the brainstem. The return path is the oculomotor nerve, cranial nerve III."
+ },
+ {
+  "slug": "facial_droop",
+  "commons_title": null,
+  "file": "cns06_stroke_fast.png",
+  "width": 1294,
+  "height": 1600,
+  "licence": "Public domain",
+  "author": "U.S. Food and Drug Administration (vector by Fvasconcellos)",
+  "source": {
+   "kind": "Image",
+   "title": "Identify the symptoms of a stroke using the FAST method",
+   "author": "U.S. Food and Drug Administration (vector by Fvasconcellos)",
+   "prep": "via",
+   "place": "Wikimedia Commons",
+   "url": "https://commons.wikimedia.org/wiki/File:Identify_the_symptoms_of_a_stroke_using_the_FAST_method.svg",
+   "licence": "Public domain",
+   "licence_url": "https://creativecommons.org/publicdomain/mark/1.0/"
+  }
+ },
+ {
+  "slug": "cast",
+  "commons_title": "Purple fibreglass full leg cast on right leg.jpg",
+  "file": "cns06_cast.jpg",
+  "width": 1038,
+  "height": 1600,
+  "licence": "CC BY-SA 4.0",
+  "licence_url": "https://creativecommons.org/licenses/by-sa/4.0",
+  "author": "Pagemaker787",
+  "alt": "Photograph of a leg in a purple fibreglass cast from the thigh to the foot. Only the toes can be seen.",
+  "caption": "With a full leg cast, the toes are all that you can see and touch. They give you colour, warmth, refill, feeling and movement."
+ },
+ {
+  "slug": "compartment",
+  "commons_title": "Compartment Syndrome in Muscle (cleaned up) (annotated).jpg",
+  "file": "cns06_compartment.jpg",
+  "width": 1600,
+  "height": 1034,
+  "licence": "CC BY-SA 3.0",
+  "licence_url": "https://creativecommons.org/licenses/by-sa/3.0",
+  "author": "Mellowchillgpt",
+  "alt": "Drawing of a muscle attached to a bone by a tendon. At the cut end, the bundles of muscle fibres in the affected area are swollen. A label says that the swelling causes pressure on the surrounding tissue.",
+  "caption": "In compartment syndrome, swelling inside a closed space presses on the muscle, vessels and nerves. Pain comes first. Loss of the pulse comes last, or not at all."
+ },
+ {
+  "slug": "pulse_sites",
+  "commons_title": null,
+  "file": "cns06_pulse_sites_photo.jpg",
+  "width": 1600,
+  "height": 594,
+  "licence": "CC BY 4.0; CC BY 4.0",
+  "author": "British Columbia Institute of Technology (BCIT); British Columbia Institute of Technology (BCIT)",
+  "source": [
+   {
+    "kind": "Photos",
+    "title": "DSC_2314",
+    "author": "British Columbia Institute of Technology (BCIT)",
+    "place": "Clinical Procedures for Safer Patient Care",
+    "url": "https://opentextbc.ca/clinicalskills/chapter/2-5-focussed-respiratory-assessment/",
+    "licence": "CC BY 4.0",
+    "licence_url": "https://creativecommons.org/licenses/by/4.0/"
+   },
+   {
+    "title": "DSC_2315",
+    "author": "British Columbia Institute of Technology (BCIT)",
+    "place": "Clinical Procedures for Safer Patient Care",
+    "url": "https://opentextbc.ca/clinicalskills/chapter/2-5-focussed-respiratory-assessment/",
+    "licence": "CC BY 4.0",
+    "licence_url": "https://creativecommons.org/licenses/by/4.0/"
+   }
+  ],
+  "change": "Cropped, numbered and placed side by side."
+ },
+ {
+  "slug": "crt",
+  "commons_title": null,
+  "file": "cns06_crt_toe.jpg",
+  "width": 1024,
+  "height": 678,
+  "licence": "CC BY 4.0",
+  "author": "Glynda Rees Doyle and Jodie Anita McCutcheon, in Clinical Procedures for Safer Patient Care (BCcampus)",
+  "source": {
+   "kind": "Image",
+   "title": "Assess capillary refill",
+   "author": "Glynda Rees Doyle and Jodie Anita McCutcheon, in Clinical Procedures for Safer Patient Care (BCcampus)",
+   "prep": "via",
+   "place": "Wikimedia Commons",
+   "url": "https://commons.wikimedia.org/wiki/File:Assess_capillary_refill.jpg",
+   "licence": "CC BY 4.0",
+   "licence_url": "https://creativecommons.org/licenses/by/4.0/"
+  }
+ },
+ {
+  "slug": "pitting",
+  "commons_title": "Combinpedal.jpg",
+  "file": "cns06_pitting.jpg",
+  "width": 1600,
+  "height": 1570,
+  "licence": "CC BY-SA 3.0",
+  "licence_url": "https://creativecommons.org/licenses/by-sa/3.0",
+  "author": "James Heilman, MD",
+  "alt": "Two photographs of the same swollen lower leg. In the first, a thumb presses the skin over the shin. In the second, a pit stays in the skin.",
+  "caption": "Pitting edema. The pit stays after the thumb is lifted."
+ },
+ {
+  "slug": "dvt",
+  "commons_title": "Deep vein thrombosis of the right leg.jpg",
+  "file": "cns06_dvt.jpg",
+  "width": 1001,
+  "height": 1600,
+  "licence": "CC BY-SA 3.0",
+  "licence_url": "https://creativecommons.org/licenses/by-sa/3.0",
+  "author": "James Heilman, MD",
+  "alt": "Photograph of two lower legs from the front. The client's right leg, marked with an arrow, is wider and redder than the left.",
+  "caption": "A deep vein thrombosis in the client's right leg. One leg that is more swollen than the other needs to be reported right away."
+ },
+ {
+  "slug": "ischemia",
+  "commons_title": "Arterial thrombosis causing cyanosis.jpg",
+  "file": "cns06_ischemia.jpg",
+  "width": 1600,
+  "height": 1332,
+  "licence": "CC BY-SA 3.0",
+  "licence_url": "https://creativecommons.org/licenses/by-sa/3.0",
+  "author": "James Heilman, MD",
+  "alt": "Photograph of the soles of two feet. The client's right foot is dusky purple, and the left foot is pink.",
+  "caption": "A blocked artery in the client's right leg. The foot is dusky. This is an emergency."
+ },
+ {
+  "slug": "throat",
+  "commons_title": "Blausen 0861 Tonsils&Throat Anatomy2.png",
+  "file": "cns06_throat.png",
+  "width": 1600,
+  "height": 1600,
+  "licence": "CC BY 3.0",
+  "licence_url": "https://creativecommons.org/licenses/by/3.0",
+  "author": "BruceBlaus (Blausen.com staff, 2014)",
+  "alt": "Labelled side view of the mouth and throat, showing the palate, tongue, oropharynx and laryngopharynx, with the airway in front of the food passage.",
+  "caption": "Food and air share the throat. In a safe swallow, the airway closes while food passes behind it."
+ }
+]

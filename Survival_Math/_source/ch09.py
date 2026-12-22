@@ -29,10 +29,10 @@ def build(shell):
         bank.num(stem, ans, unit, rat)
 
     A = "acetaminophen: 10 to 15 mg/kg for each dose"
-    rq(f"A child weighs <strong>20 kg</strong>. Reference: <strong>{A}</strong>. What is the <strong>lowest</strong> safe dose in mg?", 20, 10, "mg", 200, "low",
+    rq(f"A child weighs <strong>24 kg</strong>. Reference: <strong>{A}</strong>. What is the <strong>lowest</strong> safe dose in mg?", 24, 10, "mg", 240, "low",
        "Use the low end of the range for the lowest safe dose.")
-    rq(f"A child weighs <strong>20 kg</strong>. Reference: <strong>{A}</strong>. What is the <strong>highest</strong> safe dose in mg?", 20, 15, "mg", 300, "high",
-       "Use the high end of the range for the highest safe dose. So the safe range for this child is 200 to 300 mg for each dose.")
+    rq(f"A child weighs <strong>24 kg</strong>. Reference: <strong>{A}</strong>. What is the <strong>highest</strong> safe dose in mg?", 24, 15, "mg", 360, "high",
+       "Use the high end of the range for the highest safe dose. So the safe range for this child is 240 to 360 mg for each dose.")
     rq("An infant weighs <strong>8.5 kg</strong>. Reference: <strong>ibuprofen: 5 to 10 mg/kg for each dose</strong>. What is the <strong>highest</strong> safe dose in mg?", 8.5, 10, "mg", 85, "high",
        "Type the decimal point carefully: 8.5, not 85.")
     rq(f"A child weighs <strong>33 lb</strong>. Reference: <strong>{A}</strong>. What is the <strong>highest</strong> safe dose in mg?", 15, 15, "mg", 225, "high",
@@ -42,9 +42,9 @@ def build(shell):
        "This range is for the whole day, so the answer is a daily total.")
     rq(f"A child weighs <strong>18 kg</strong>. Reference: <strong>{AM}</strong>. What is the <strong>highest</strong> safe amount for the whole day, in mg?", 18, 50, "mg", 900, "high",
        "This range is for the whole day. So the safe range for this child is 450 to 900 mg a day.")
-    assert fmt(250 * 3) == "750"
-    bank.num("Order: <strong>amoxicillin 250 mg PO every 8 hours</strong>. How many mg is that for the whole day?", 750, "mg",
-             "<p><b>Find:</b> each dose = 250 mg. Every 8 hours is 3 doses in a day (24 ÷ 8 = 3).</p><p><b>Plug:</b> 250 × 3 = 750</p><p><b>Check:</b> A daily total is bigger than one dose when the drug is given more than once a day.</p><p><b>750 mg for the whole day.</b></p>")
+    assert fmt(400 * 3) == "1200"
+    bank.num("Order: <strong>amoxicillin 400 mg PO every 8 hours</strong>. How many mg is that for the whole day?", 1200, "mg",
+             "<p><b>Find:</b> each dose = 400 mg. Every 8 hours is 3 doses in a day (24 ÷ 8 = 3).</p><p><b>Plug:</b> 400 × 3 = 1200</p><p><b>Check:</b> A daily total is bigger than one dose when the drug is given more than once a day.</p><p><b>1200 mg for the whole day.</b></p>")
     assert 300 * 2 + 1000 + 650 == 2250 and 4000 - 2250 == 1750
     bank.num("Reference for an adult: <strong>acetaminophen, no more than 4000 mg in 24 hours</strong>, from all products. In the last 24 hours the MAR shows <strong>1000 mg</strong>, then <strong>650 mg</strong>, then <strong>2 acetaminophen-codeine tablets with 300 mg of acetaminophen in each</strong>. How many more mg of acetaminophen may the patient have before the 24 hours are up?", 1750, "mg",
              "<p><b>Find:</b> maximum = 4000 mg. Doses so far: 1000 mg, 650 mg and 2 tablets of 300 mg.</p>"
@@ -52,20 +52,20 @@ def build(shell):
              "<p><b>Check:</b> 2250 + 1750 = 4000. Every product was counted, including the combination tablets.</p><p><b>1750 mg more.</b></p>")
     rq("A child weighs <strong>25 kg</strong>. Reference: <strong>ceftriaxone: 50 to 75 mg/kg/day, once a day</strong>. Once a day means the whole day’s amount is one dose. What is the <strong>highest</strong> safe dose in mg?", 25, 75, "mg", 1875, "high",
        "It is given once a day, so the daily amount is the dose.")
-    assert (20 * 10, 20 * 15) == (200, 300) and 120 < 200
-    bank.mc(f"A child weighs <strong>20 kg</strong>. Reference: <strong>{A}</strong>. Order: <strong>acetaminophen 120 mg PO every 6 hours as needed for fever</strong>. What do you do?",
+    assert (19 * 10, 19 * 15) == (190, 285) and 120 < 190
+    bank.mc(f"A child weighs <strong>19 kg</strong>. Reference: <strong>{A}</strong>. Order: <strong>acetaminophen 120 mg PO every 6 hours as needed for fever</strong>. What do you do?",
             ["Give it. A low dose cannot harm the child.",
-             "Give 200 mg instead, the lowest safe dose.",
+             "Give 190 mg instead, the lowest safe dose.",
              "Recheck the weight and your math. Then check with the prescriber before you give it.",
              "Give it. If the fever does not come down, then tell the prescriber."], "c",
-            "<strong>C is correct.</strong> Lowest: 20 × 10 = 200 mg. Highest: 20 × 15 = 300 mg. The order, 120 mg, is below the range. It may not work. Recheck the weight and your math, then check with the prescriber. <strong>A is incorrect:</strong> a dose that is too low may not bring the fever down. <strong>B is incorrect:</strong> never change a dose yourself. <strong>D is incorrect:</strong> check before you give it, not after. Waiting to see if it works delays the right dose.")
-    assert (12 * 5, 12 * 10) == (60, 120)
-    bank.mc("A child weighs <strong>12 kg</strong>. Reference: <strong>ibuprofen: 5 to 10 mg/kg for each dose</strong>. Order: <strong>ibuprofen 200 mg PO every 8 hours</strong>. What do you do?",
+            "<strong>C is correct.</strong> Lowest: 19 × 10 = 190 mg. Highest: 19 × 15 = 285 mg. The order, 120 mg, is below the range. It may not work. Recheck the weight and your math, then check with the prescriber. <strong>A is incorrect:</strong> a dose that is too low may not bring the fever down. <strong>B is incorrect:</strong> never change a dose yourself. <strong>D is incorrect:</strong> check before you give it, not after. Waiting to see if it works delays the right dose.")
+    assert (15 * 5, 15 * 10) == (75, 150)
+    bank.mc("A child weighs <strong>15 kg</strong>. Reference: <strong>ibuprofen: 5 to 10 mg/kg for each dose</strong>. Order: <strong>ibuprofen 250 mg PO every 8 hours</strong>. What do you do?",
             ["Do not give it. Recheck, then contact the prescriber.",
              "Give it. The prescriber has already checked the dose.",
-             "Give 120 mg instead, since that is the highest safe dose.",
+             "Give 150 mg instead, since that is the highest safe dose.",
              "Do not give it. Chart it as held and tell the next shift."], "a",
-            "<strong>A is correct.</strong> Lowest: 12 × 5 = 60 mg. Highest: 12 × 10 = 120 mg. The order, 200 mg, is above the range. Do not give it. Recheck the weight and your math, then contact the prescriber. <strong>B is incorrect:</strong> it gives a dose above the safe range. A prescriber can make a mistake too. <strong>C is incorrect:</strong> a nurse cannot change the dose. Only the prescriber can. <strong>D is incorrect:</strong> holding the dose is right. But tell the prescriber now, so the child can get a safe dose. Passing it to the next shift delays care.")
+            "<strong>A is correct.</strong> Lowest: 15 × 5 = 75 mg. Highest: 15 × 10 = 150 mg. The order, 250 mg, is above the range. Do not give it. Recheck the weight and your math, then contact the prescriber. <strong>B is incorrect:</strong> it gives a dose above the safe range. A prescriber can make a mistake too. <strong>C is incorrect:</strong> a nurse cannot change the dose. Only the prescriber can. <strong>D is incorrect:</strong> holding the dose is right. But tell the prescriber now, so the child can get a safe dose. Passing it to the next shift delays care.")
     assert (18 * 25, 18 * 50, 200 * 4, 200 * 6, 24 // 6) == (450, 900, 800, 1200, 4)
     bank.mc(f"A child weighs <strong>18 kg</strong>. Reference: <strong>{AM}</strong>. Order: <strong>cephalexin 200 mg PO every 6 hours</strong>. Is the order safe?",
             ["No. 200 mg is below the lowest safe amount of 450 mg.",
@@ -73,13 +73,13 @@ def build(shell):
              "No. 800 mg a day is above the highest safe amount.",
              "No. 1200 mg a day is above the highest safe amount."], "b",
             "<strong>B is correct.</strong> The range is for the whole day: 450 to 900 mg. So the order must be turned into a daily total: 200 × 4 = 800 mg. That is in between. <strong>A is incorrect:</strong> it compares one dose to a daily range. <strong>C is incorrect:</strong> 800 is less than 900. <strong>D is incorrect:</strong> every 6 hours is 4 doses a day (24 ÷ 6 = 4), not 6. The daily total is 800 mg, not 1200 mg.")
-    assert (72 * 10, 72 * 15) == (720, 1080)
-    bank.mc("A teenager weighs <strong>72 kg</strong>. Reference: <strong>acetaminophen: 10 to 15 mg/kg for each dose, never more than 1000 mg for each dose</strong>. Order: <strong>acetaminophen 1080 mg PO every 6 hours</strong>. Is the order safe?",
-            ["Yes. It is exactly the highest safe dose for 72 kg.",
+    assert (84 * 10, 84 * 15) == (840, 1260)
+    bank.mc("A teenager weighs <strong>84 kg</strong>. Reference: <strong>acetaminophen: 10 to 15 mg/kg for each dose, never more than 1000 mg for each dose</strong>. Order: <strong>acetaminophen 1260 mg PO every 6 hours</strong>. Is the order safe?",
+            ["Yes. It is exactly the highest safe dose for 84 kg.",
              "Yes. The 1000 mg limit is for adults, not teenagers.",
              "No. It is above the highest safe dose of 15 mg/kg.",
              "No. It is over the maximum of 1000 mg for each dose."], "d",
-            "<strong>D is correct.</strong> By weight the range is 720 to 1080 mg. But the reference also sets a maximum of 1000 mg for each dose, and 1080 mg is over it. The maximum always wins. Do not give it. Contact the prescriber. <strong>A is incorrect:</strong> it ignores the maximum. <strong>B is incorrect:</strong> the reference sets the 1000 mg limit for this teenager too. <strong>C is incorrect:</strong> 72 × 15 = 1080, so by weight it is at the top of the range, not above it.")
+            "<strong>D is correct.</strong> By weight the range is 840 to 1260 mg. But the reference also sets a maximum of 1000 mg for each dose, and 1260 mg is over it. The maximum always wins. Do not give it. Contact the prescriber. <strong>A is incorrect:</strong> it ignores the maximum. <strong>B is incorrect:</strong> the reference sets the 1000 mg limit for this teenager too. <strong>C is incorrect:</strong> 84 × 15 = 1260, so by weight it is at the top of the range, not above it.")
 
     outcomes = f"""<h2>What You Will Be Able To Do</h2>
 <p>When you finish this chapter and its practice questions, you will be able to:</p>
@@ -140,6 +140,14 @@ def build(shell):
         ("Check", "<p>By weight, the range is 720 to 1080 mg. The order is inside it.</p><p>But 1080 mg is more than the maximum of 1000 mg. The maximum always wins.</p>"),
         ("Answer", "<p>" + '<span class="sm-stop">Not safe. Do not give it. Contact the prescriber.</span></p>'),
     ], cards=trio("acetaminophen 1080 mg PO every 6 hours", "72 kg", "acetaminophen: 10 to 15 mg/kg for each dose<br>Never more than 1000 mg for each dose", who="teenager"))
+    assert (16 * 15, 16 * 75, 240 * 6, 240 * 4, 1200 // 240) == (240, 1200, 1440, 960, 5)
+    ex5 = ex("ex5", 5, "A child’s maximum for the whole day", "Each dose is safe. Are all the doses together safe?", [
+        ("Find", "<p>Weight = 16 kg</p><p>Ordered dose = 240 mg</p><p>Maximum for the day, per kg = 75 mg</p><p>Doses given in the last 24 hours = 4</p>"),
+        ("Plug", "<p>Highest safe dose:</p>" + keys(["16", "×", "15"], "240 mg") + "<p>Highest safe amount for the day:</p>" + keys(["16", "×", "75"], "1200 mg") +
+         "<p>Already given:</p>" + keys(["240", "×", "4"], "960 mg") + "<p>With the dose you plan to give now:</p>" + keys(["960", "+", "240"], "1200 mg")),
+        ("Check", "<p>One dose of 240 mg is not above the range. The total is 1200 mg, which is the maximum and not over it. It is the fifth dose, and the reference allows five.</p><p>Every 4 hours is 6 times a day: 240 × 6 = 1440 mg. That is over the maximum. So this order can be safe for one dose and still not be safe for the whole day.</p>"),
+        ("Answer", give("Give this dose. Then no more until the first dose is 24 hours old.") + "<p>Ask the prescriber to add the daily maximum to the order. Tell the family too, so nobody gives a sixth dose at home.</p>"),
+    ], cards=trio("acetaminophen 240 mg PO every 4 hours as needed for fever", "16 kg", "acetaminophen: 10 to 15 mg/kg for each dose<br>No more than 5 doses, and no more than 75 mg/kg, in 24 hours"))
     s93 = f"""<h2>9.3 Worked Examples</h2>
 <p>Press the keys as you read.</p>
 <p class="sm-next">Figure 9.1 shows Examples 1 and 2 on a number line.</p>
@@ -148,14 +156,16 @@ def build(shell):
 {ex3}{ex4}
 {box("clinical-safety", "A maximum for the whole day", "<p>Some drugs also have a maximum for the whole day, for adults too. Acetaminophen is the one you will meet most. It is also in some products that have two drugs in one, such as acetaminophen with codeine.</p>"
      "<p>Before each as-needed dose, read the medication administration record (MAR). Add every dose from the last 24 hours, from every product. Then add the dose you plan to give. The total must not be over the maximum.</p>"
-     "<p>The reference says no more than 4000 mg in 24 hours. An adult has an order for acetaminophen 1000 mg PO every 4 hours as needed for pain. It is now 2000 (8 at night). Times are on the 24-hour clock (Chapter 10 explains it).</p><p>The MAR shows three doses:</p><ul><li>0600 (6 in the morning): 1000 mg.</li><li>1200 (noon): 1000 mg.</li><li>1600 (4 in the afternoon): 2 acetaminophen-codeine tablets, with 300 mg of acetaminophen in each.</li></ul><p>Work out the tablets first (300 × 2). Then add the other doses:</p>"
+     "<p>The reference says no more than 4000 mg in 24 hours. An adult has an order for acetaminophen 1000 mg PO every 4 hours as needed for pain. If every dose were given, that order alone would allow 6 doses, or 6000 mg, a day. That is why the nurse adds up. Ask the prescriber to add a daily maximum to an order like this one. It is now 2000 (8 at night). Times are on the 24-hour clock (Chapter 10 explains it).</p><p>The MAR shows three doses:</p><ul><li>0600 (6 in the morning): 1000 mg.</li><li>1200 (noon): 1000 mg.</li><li>1600 (4 in the afternoon): 2 acetaminophen-codeine tablets, with 300 mg of acetaminophen in each.</li></ul><p>Work out the tablets first (300 × 2). Then add the other doses:</p>"
      + keys(["300", "×", "2", "+", "1000", "+", "1000"], "2600 mg") + "<p><strong>Total.</strong> Add the 1000 mg you plan to give now: 2600 + 1000 = 3600 mg. That is under 4000 mg.</p><p><strong>Time.</strong> Check the time since the last dose of any product with acetaminophen in it. It must be at least as long as the order says: here, 4 hours. The last dose was at 1600, 4 hours ago.</p><p>Both checks pass, so you may give it.</p><p><strong>What is left.</strong> Subtract the total from the maximum: 4000 − 3600 = 400 mg. That is all that may be given until 0600 tomorrow. At that time, this morning’s 0600 dose drops out of the last 24 hours.</p>")}
+{ex5}
+{box("canadian-context", "Acetaminophen limits in Canada", f"<p>Health Canada says adults, and children aged 12 and older, should not have more than 4000 mg in a day from all products ({APAP}). For children under 12, its dosing tables allow one dose every 4 to 6 hours, and no more than 5 doses in 24 hours ({APAP_KIDS}). A patient with liver disease, a low body weight or heavy alcohol use may need a lower limit. Ask the prescriber or pharmacy.</p>")}
 {box("clinical-judgment", "Too low matters too", "<p>A dose below the range is not dangerous in the same way, but it may not work. An infection may not clear. Pain may not get better.</p><p>If the order is below the range, recheck the weight and your math. Then check with the prescriber before you give it.</p>")}"""
 
     s94 = f"""<h2>9.4 Survival Checks</h2>
 <p>Ask these five questions every time you give a weight-based medication to a child.</p>
 {checks([
-    ("Is the weight in kg, and is it recent?", ["Children grow fast. Use the newest measured weight. If it is in pounds, divide by 2.2 first."]),
+    ("Is the weight in kg, and is it recent?", ["Children grow fast. Use the newest measured weight. If it is in pounds, divide by 2.2 first. If it is charted in kg, use it exactly as charted."]),
     ("Is the range per dose or per day?", ["Compare like with like. A range for each dose is compared to one dose. A range for the whole day is compared to the daily total: dose × doses in a day."]),
     ("Is the order between low and high?", ["A dose equal to the lowest or highest number is inside the range. Above the range: do not give it. Below the range: check before you give it."]),
     ("Is there a maximum?", ["The reference may give a maximum dose. The order must not be over it. This is true even when the weight formula gives a bigger dose.", "Some drugs have a maximum for the whole day. For these, add every dose from the last 24 hours, from every product. Then add the dose you plan to give. Also check the time since the last dose."]),
@@ -206,7 +216,7 @@ def build(shell):
 </div>
 {next_row(N)}"""
 
-    practice = """<p>Use your calculator. Change pounds to kg first, and record kg to one decimal place. Every question shows the full solution.</p>
+    practice = """<p>Use your calculator. Change pounds to kg first, and round to one decimal place. Use a weight charted in kg exactly as it is. Every question shows the full solution.</p>
 <p>Questions 10 to 13 ask whether an order is safe, and what to do if it is not.</p>"""
 
 

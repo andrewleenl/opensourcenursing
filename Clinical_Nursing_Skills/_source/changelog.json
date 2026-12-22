@@ -1,0 +1,485 @@
+{
+ "about": "Change log of the book, newest first. Add an entry for every build that changes a chapter, then run python book_log.py stamp. See book_log.py.",
+ "entries": [
+  {
+   "date": "2026-12-21",
+   "rows": [
+    [
+     "Clinical Skills, Ch. 2",
+     "Figure 2.19",
+     "The photo is now cropped to the lit screen of the monitor, so that the reading can be seen. The caption did not change."
+    ],
+    [
+     "Clinical Skills, Ch. 5",
+     "Figure 5.9",
+     "A drawing of a client seated at a table with the arm supported replaces the photo. The caption did not change."
+    ],
+    [
+     "Clinical Skills, Ch. 6",
+     "Figures 6.16 and 6.20",
+     "Figure 6.16 now shows the four FAST signs of stroke, and its caption names them. A photo of a capillary refill check on the toes replaces the photos in Figure 6.20, and its caption did not change."
+    ],
+    [
+     "Clinical Skills, Ch. 11",
+     "Figure 11.4",
+     "A photo of a strip held against the colour chart on its packet replaces the photo of a strip and bottle. The caption now says “bottle or packet”."
+    ],
+    [
+     "Clinical Skills, Ch. 12",
+     "Figure 12.19",
+     "A photo of a child using a spacer with a mask replaces the photo of a spacer alone. The caption did not change."
+    ],
+    [
+     "Clinical Skills, Ch. 13",
+     "Figure 13.7",
+     "A photo of a vial of insulin aspart, with a label that writes “units”, replaces the photo of a vial of regular insulin. The caption now matches it."
+    ],
+    [
+     "Clinical Skills, Ch. 16",
+     "Figure 16.3",
+     "The picture now shows one row of six oxygen devices, with the name of each below it. The caption no longer mentions two rows."
+    ],
+    [
+     "Clinical Skills, PDF",
+     "Figures 2.13, 8.10, 11.11, 13.5, 13.13, 14.8, 14.20, 15.34, 16.5, 19.3 and 19.21",
+     "These figures print larger, so that their labels can be read. The pictures and captions did not change."
+    ]
+   ],
+   "build": "4ebd510a0240dd1e"
+  },
+  {
+   "date": "2026-12-21",
+   "rows": [
+    [
+     "Clinical Skills, Ch. 1",
+     "Tables 1.8 and 1.11",
+     "2 charts and drawings made for this book are now tables. Open images made by others replace the drawing in Figure 1.9. 1 drawing was removed, because the steps already say what it showed. The other figures and tables have new numbers. The steps did not change. A clinician has not yet checked the new tables and pictures."
+    ],
+    [
+     "Clinical Skills, Ch. 2",
+     "Tables 2.2, 2.5, 2.8, 2.15 and 2.20",
+     "5 charts and drawings made for this book are now tables. Open images made by others replace the drawing in Figure 2.13. 3 drawings were removed, because the steps already say what they showed. The other figures and tables have new numbers. The steps did not change. A clinician has not yet checked the new tables and pictures."
+    ],
+    [
+     "Clinical Skills, Ch. 3",
+     "Tables 3.6, 3.12, 3.13, 3.16 and 3.22",
+     "5 charts and drawings made for this book are now tables. 3 drawings were removed, because the steps already say what they showed. The other figures and tables have new numbers. The steps did not change. A clinician has not yet checked the new tables and pictures."
+    ],
+    [
+     "Clinical Skills, Ch. 4",
+     "Tables 4.3, 4.6 and 4.20",
+     "3 charts and drawings made for this book are now tables. 4 drawings were removed, because the steps already say what they showed. The other figures and tables have new numbers. The steps did not change. A clinician has not yet checked the new tables and pictures."
+    ],
+    [
+     "Clinical Skills, Ch. 5",
+     "Tables 5.3, 5.9, 5.12, 5.15, 5.18, 5.21, 5.23 and 5.26",
+     "8 charts and drawings made for this book are now tables. Open images made by others replace the drawing in Figure 5.6. The other figures and tables have new numbers. The steps did not change. A clinician has not yet checked the new tables and pictures."
+    ],
+    [
+     "Clinical Skills, Ch. 6",
+     "Tables 6.7, 6.15, 6.17, 6.25 and 6.27",
+     "5 charts and drawings made for this book are now tables. Open images made by others replace the drawings in Figures 6.13 and 6.14. The other figures and tables have new numbers. The steps did not change. A clinician has not yet checked the new tables and pictures."
+    ],
+    [
+     "Clinical Skills, Ch. 7",
+     "Tables 7.2, 7.5, 7.8, 7.12, 7.15, 7.17 and 7.18",
+     "7 charts and drawings made for this book are now tables. The other figures and tables have new numbers. The steps did not change. A clinician has not yet checked the new tables and pictures."
+    ],
+    [
+     "Clinical Skills, Ch. 8",
+     "Tables 8.3, 8.7, 8.10, 8.13 and 8.24",
+     "5 charts and drawings made for this book are now tables. Open images made by others replace the drawing in Figure 8.11. 1 drawing was removed, because the steps already say what it showed. The other figures and tables have new numbers. The steps did not change. A clinician has not yet checked the new tables and pictures."
+    ],
+    [
+     "Clinical Skills, Ch. 9",
+     "Tables 9.3, 9.9, 9.11, 9.16, 9.19 and 9.21",
+     "6 charts and drawings made for this book are now tables. 2 drawings were removed, because the steps already say what they showed. The other figures and tables have new numbers. The steps did not change. A clinician has not yet checked the new tables and pictures."
+    ],
+    [
+     "Clinical Skills, Ch. 10",
+     "Tables 10.3, 10.6, 10.10, 10.11, 10.14 and 10.17",
+     "6 charts and drawings made for this book are now tables. 1 drawing was removed, because the steps already say what it showed. The other figures and tables have new numbers. The steps did not change. A clinician has not yet checked the new tables and pictures."
+    ],
+    [
+     "Clinical Skills, Ch. 11",
+     "Tables 11.3, 11.5 and 11.12",
+     "3 charts and drawings made for this book are now tables. Open images made by others replace the drawing in Figure 11.11. 4 drawings were removed, because the steps already say what they showed. The other figures and tables have new numbers. The steps did not change. A clinician has not yet checked the new tables and pictures."
+    ],
+    [
+     "Clinical Skills, Ch. 12",
+     "Tables 12.4, 12.5, 12.9 and 12.14",
+     "4 charts and drawings made for this book are now tables. 2 drawings were removed, because the steps already say what they showed. The other figures and tables have new numbers. The steps did not change. A clinician has not yet checked the new tables and pictures."
+    ],
+    [
+     "Clinical Skills, Ch. 13",
+     "Figures 13.7 and 13.11",
+     "Open images made by others replace the drawings in Figures 13.7 and 13.11. The steps did not change. A clinician has not yet checked the new tables and pictures."
+    ],
+    [
+     "Clinical Skills, Ch. 14",
+     "Tables 14.8, 14.11, 14.16, 14.19, 14.26, 14.28 and 14.30",
+     "7 charts and drawings made for this book are now tables. 1 drawing was removed, because the steps already say what it showed. The other figures and tables have new numbers. The steps did not change. A clinician has not yet checked the new tables and pictures."
+    ],
+    [
+     "Clinical Skills, Ch. 15",
+     "Tables 15.8, 15.14 and 15.16",
+     "3 charts and drawings made for this book are now tables. The other figures and tables have new numbers. The steps did not change. A clinician has not yet checked the new tables and pictures."
+    ],
+    [
+     "Clinical Skills, Ch. 16",
+     "Tables 16.4, 16.9, 16.14, 16.16, 16.18 and 16.20",
+     "6 charts and drawings made for this book are now tables. Open images made by others replace the drawings in Figures 16.11, 16.12, 16.15 and 16.27. 2 drawings were removed, because the steps already say what they showed. The other figures and tables have new numbers. The steps did not change. A clinician has not yet checked the new tables and pictures."
+    ],
+    [
+     "Clinical Skills, Ch. 17",
+     "Tables 17.4, 17.6, 17.7, 17.9, 17.11, 17.12, 17.16, 17.17, 17.19 and 17.21",
+     "10 charts and drawings made for this book are now tables. 1 drawing was removed, because the steps already say what it showed. The other figures and tables have new numbers. The steps did not change. A clinician has not yet checked the new tables and pictures."
+    ],
+    [
+     "Clinical Skills, Ch. 18",
+     "Tables 18.6, 18.14, 18.17, 18.18 and 18.21",
+     "5 charts and drawings made for this book are now tables. 1 drawing was removed, because the steps already say what it showed. The other figures and tables have new numbers. The steps did not change. A clinician has not yet checked the new tables and pictures."
+    ],
+    [
+     "Clinical Skills, Ch. 19",
+     "Tables 19.2, 19.4, 19.7, 19.8, 19.12, 19.14, 19.18, 19.19, 19.21 and 19.24",
+     "10 charts and drawings made for this book are now tables. Open images made by others replace the drawings in Figures 19.3 and 19.18. 1 drawing was removed, because the steps already say what it showed. The other figures and tables have new numbers. The steps did not change. A clinician has not yet checked the new tables and pictures."
+    ],
+    [
+     "Clinical Skills, Ch. 20",
+     "Tables 20.2, 20.5, 20.8, 20.9, 20.13, 20.15, 20.17, 20.20, 20.22, 20.24, 20.26, 20.27, 20.28 and 20.30",
+     "14 charts and drawings made for this book are now tables. Open images made by others replace the drawing in Figure 20.13. The other figures and tables have new numbers. The steps did not change. A clinician has not yet checked the new tables and pictures."
+    ],
+    [
+     "Clinical Skills",
+     "Cover",
+     "A public domain photograph replaces the drawing on the cover and the part pages. No picture in the book is now drawn for the book."
+    ]
+   ],
+   "build": "e2c0a15b27bbe42b"
+  },
+  {
+   "date": "2026-12-21",
+   "rows": [
+    [
+     "Clinical Skills, Ch. 1",
+     "Figures 1.5 and 1.7",
+     "Open photographs or open professional illustrations replace 2 drawings or charts, with new captions and descriptions. The steps did not change. A clinician has not yet checked the new pictures."
+    ],
+    [
+     "Clinical Skills, Ch. 2",
+     "Figures 2.3, 2.8 and 2.18",
+     "Open photographs or open professional illustrations replace 3 drawings or charts, with new captions and descriptions. The steps did not change. A clinician has not yet checked the new pictures."
+    ],
+    [
+     "Clinical Skills, Ch. 3",
+     "Figures 3.1, 3.3, 3.13 and 3.23",
+     "Open photographs or open professional illustrations replace 4 drawings or charts, with new captions and descriptions. The steps did not change. A clinician has not yet checked the new pictures."
+    ],
+    [
+     "Clinical Skills, Ch. 4",
+     "Figure 4.40",
+     "Open photographs or open professional illustrations replace 1 drawing or chart, with new captions and descriptions. The steps did not change. A clinician has not yet checked the new pictures."
+    ],
+    [
+     "Clinical Skills, Ch. 5",
+     "Figures 5.4, 5.10, 5.11 and 5.16",
+     "Open photographs or open professional illustrations replace 4 drawings or charts, with new captions and descriptions. The steps did not change. A clinician has not yet checked the new pictures."
+    ],
+    [
+     "Clinical Skills, Ch. 6",
+     "Figures 6.4, 6.5, 6.6, 6.10 and 6.21",
+     "Open photographs or open professional illustrations replace 5 drawings or charts, with new captions and descriptions. The small drawing of the dorsalis pedis pulse is gone, because Figure 6.21 now shows both foot pulses in photographs; later figures have moved up by one number. The steps did not change. A clinician has not yet checked the new pictures."
+    ],
+    [
+     "Clinical Skills, Ch. 7",
+     "Figure 7.15",
+     "Open photographs or open professional illustrations replace 1 drawing or chart, with new captions and descriptions. The steps did not change. A clinician has not yet checked the new pictures."
+    ],
+    [
+     "Clinical Skills, Ch. 8",
+     "Figures 8.4, 8.5, 8.7, 8.12, 8.18 and 8.20",
+     "Open photographs or open professional illustrations replace 6 drawings or charts, with new captions and descriptions. One sentence in Section 8.2 now says how the two textures are checked. The steps did not change. A clinician has not yet checked the new pictures."
+    ],
+    [
+     "Clinical Skills, Ch. 9",
+     "Figures 9.18, 9.24 and 9.30",
+     "Open photographs or open professional illustrations replace 3 drawings or charts, with new captions and descriptions. The steps did not change. A clinician has not yet checked the new pictures."
+    ],
+    [
+     "Clinical Skills, Ch. 10",
+     "Figures 10.6, 10.23, 10.24 and 10.27",
+     "Open photographs or open professional illustrations replace 4 drawings or charts, with new captions and descriptions. The steps did not change. A clinician has not yet checked the new pictures."
+    ],
+    [
+     "Clinical Skills, Ch. 11",
+     "Figures 11.4, 11.7, 11.14 and 11.16",
+     "Open photographs or open professional illustrations replace 4 drawings or charts, with new captions and descriptions. The steps did not change. A clinician has not yet checked the new pictures."
+    ],
+    [
+     "Clinical Skills, Ch. 12",
+     "Figures 12.1, 12.10, 12.13, 12.23, 12.28 and 12.30",
+     "Open photographs or open professional illustrations replace 6 drawings or charts, with new captions and descriptions. The steps did not change. A clinician has not yet checked the new pictures."
+    ],
+    [
+     "Clinical Skills, Ch. 13",
+     "Figures 13.4, 13.5, 13.13 and 13.36",
+     "Open photographs or open professional illustrations replace 4 drawings or charts, with new captions and descriptions. The mixing figure uses other doses than the example in the text, and the text now says so. The steps did not change. A clinician has not yet checked the new pictures."
+    ],
+    [
+     "Clinical Skills, Ch. 14",
+     "Figures 14.2, 14.4, 14.9, 14.22, 14.25 and 14.30",
+     "Open photographs or open professional illustrations replace 6 drawings or charts, with new captions and descriptions. The arms to leave alone, which were labels on the old drawing of IV sites, are now a sentence in Section 14.1. The steps did not change. A clinician has not yet checked the new pictures."
+    ],
+    [
+     "Clinical Skills, Ch. 15",
+     "Figures 15.1, 15.8, 15.9, 15.11, 15.12, 15.28, 15.34 and 15.35",
+     "Open photographs or open professional illustrations replace 8 drawings or charts, with new captions and descriptions. The drawings of packing and of three drains are gone, because the photographs beside them show the same points; later figures have moved up. The caption of Figure 15.15 now covers packing that is too tight. The steps did not change. A clinician has not yet checked the new pictures."
+    ],
+    [
+     "Clinical Skills, Ch. 16",
+     "Figures 16.10, 16.11, 16.16, 16.17, 16.18, 16.21 and 16.28",
+     "Open photographs or open professional illustrations replace 7 drawings or charts, with new captions and descriptions. The separate drawing of the upper airway is gone, because Figure 16.17 now uses it with the suction path; later figures have moved up by one number. The steps did not change. A clinician has not yet checked the new pictures."
+    ],
+    [
+     "Clinical Skills, Ch. 17",
+     "Figures 17.12, 17.16, 17.25 and 17.26",
+     "Open photographs or open professional illustrations replace 4 drawings or charts, with new captions and descriptions. The steps did not change. A clinician has not yet checked the new pictures."
+    ],
+    [
+     "Clinical Skills, Ch. 18",
+     "Figures 18.1, 18.7 and 18.11",
+     "Open photographs or open professional illustrations replace 3 drawings or charts, with new captions and descriptions. The description of the recovery position, Figure 18.18, is corrected: it is a computer picture rolled further forward than needed. The steps did not change. A clinician has not yet checked the new pictures."
+    ],
+    [
+     "Clinical Skills, Ch. 19",
+     "Figures 19.17, 19.19, 19.20, 19.25 and 19.32",
+     "Open photographs or open professional illustrations replace 5 drawings or charts, with new captions and descriptions. The caption of Figure 19.9 now matches its photograph. The steps did not change. A clinician has not yet checked the new pictures."
+    ],
+    [
+     "Clinical Skills, Ch. 20",
+     "Figures 20.7, 20.8, 20.10, 20.11, 20.21, 20.22, 20.26 and 20.28",
+     "Open photographs or open professional illustrations replace 8 drawings or charts, with new captions and descriptions. The steps did not change. A clinician has not yet checked the new pictures."
+    ],
+    [
+     "Clinical Skills, Ch. 2",
+     "Figure 2.5",
+     "An open professional illustration replaces the drawing, with a new caption and description. The steps did not change. A clinician has not yet checked the new picture."
+    ],
+    [
+     "Clinical Skills, Ch. 3",
+     "Figure 3.41",
+     "An open photograph replaces the drawing, with a new caption and description. The steps did not change. A clinician has not yet checked the new picture."
+    ],
+    [
+     "Clinical Skills, Ch. 3",
+     "Figures 3.38 and 3.39",
+     "Cropped, to take off a line of cut text below each drawing."
+    ],
+    [
+     "Clinical Skills, Ch. 7",
+     "Figure 7.15",
+     "The caption now says that the cassette in pump 2 is for an epidural only."
+    ],
+    [
+     "Clinical Skills, Ch. 12",
+     "Figure 12.17",
+     "An open professional illustration replaces the drawing, with a new caption and description. The steps did not change. A clinician has not yet checked the new picture."
+    ],
+    [
+     "Clinical Skills, Ch. 17",
+     "Figure 17.19",
+     "An open professional illustration replaces the drawing, with a new caption and description. The steps did not change. A clinician has not yet checked the new picture."
+    ],
+    [
+     "Clinical Skills, Ch. 18",
+     "Figure 18.18",
+     "Two open photographs replace the computer-made picture, with a new caption and description. A clinician has not yet checked the new pictures."
+    ],
+    [
+     "Clinical Skills, Ch. 19",
+     "Figure 19.29",
+     "Two open photographs replace the computer-made picture, with a new caption and description. A clinician has not yet checked the new pictures."
+    ]
+   ],
+   "build": "9d60cad8b7a00d47"
+  },
+  {
+   "date": "2026-12-20",
+   "rows": [
+    [
+     "Clinical Skills, Ch. 4, 5 and 6",
+     "Figures 4.2, 4.8, 4.20, 5.6, 5.7, 5.11, 5.12, 5.14, 5.18, 5.20, 6.1, 6.15, 6.16, 6.18 and 6.19",
+     "After a review of every drawing, nine drawings become clean charts with the same points, and six become open pictures: an electric shaver and a razor, the heart behind the ribs, a wheelchair scale, the two sides of a stethoscope, facial droop, and compartment syndrome. The steps did not change."
+    ],
+    [
+     "Clinical Skills, Ch. 1, 2 and 3",
+     "Figures 1.7, 2.4, 2.5, 2.8, 2.19, 3.1, 3.3, 3.4, 3.9, 3.11 and 3.28",
+     "After a review of every drawing, eight drawings become clean charts with the same points, and three become open illustrations: the sections of a hospital bed, common sites of pressure injuries, and moving a client up in bed. The steps did not change."
+    ],
+    [
+     "Clinical Skills, Ch. 12 and 15",
+     "Figures 12.18, 15.2, 15.16, 15.24, 15.28 and 15.33",
+     "Photographs of a sterile kit, a Hemovac and staple removal replace three drawings. Three more photographs are new, beside the drawings of ear drops, packing and drains. Later figures in these chapters have moved up by one or two numbers. The steps did not change. A clinician has not yet checked the new pictures."
+    ],
+    [
+     "Clinical Skills, Ch. 3, 4, 12, 17 and 19",
+     "Figures 3.19, 3.24, 3.25, 3.27, 4.34, 4.36, 12.15, 17.20 and 19.7",
+     "Real photographs replace nine drawings. Figure 19.7 keeps its diagram of where the hands go, beside the photograph. The captions and the descriptions are new. The steps did not change. A clinician has not yet checked the new pictures."
+    ],
+    [
+     "Clinical Skills, Ch. 1 to 6, 9, 11, 12, 14 and 17 to 20",
+     "Figures",
+     "38 drawings of hands-on technique are drawn again, in 40 places, with one set of people and hands. Arms, hands and grips now show clearly, each view is named, and red is used only for danger. A clinician has not yet checked them."
+    ],
+    [
+     "Clinical Skills, Ch. 12",
+     "Figure 12.6",
+     "The drawing of a client who takes a tablet is gone, because it added nothing to the steps. Figures 12.7 to 12.31 have moved up by one number."
+    ],
+    [
+     "Clinical Skills, Ch. 20",
+     "Figure 20.2",
+     "A photograph of a newborn in skin-to-skin contact replaces the drawing. The points to check, which were labels on the drawing, are now a list in the safety box."
+    ],
+    [
+     "Clinical Skills, Ch. 18 and 19",
+     "Figures 18.6 and 19.18; Tables 18.6 and 19.9",
+     "The flow charts for a fall and for choking are much shorter. The details that left the charts are in the steps below them."
+    ],
+    [
+     "Clinical Skills, Ch. 6",
+     "Figure 6.18",
+     "The drawing of facial droop now shows only the mouth. The old label \"Eyelid droops\" is gone until a clinician has looked at the question."
+    ],
+    [
+     "Clinical Skills, whole book",
+     "Figures, PDF",
+     "The lettering in every drawing is now at least 7.5 points in print."
+    ],
+    [
+     "Clinical Skills, Ch. 1 to 8, 10 to 13, 16, 19 and 20",
+     "Figures",
+     "46 figures replaced, in 47 places, and one cropped. 41 are new drawings that show the practice as this book teaches it, with Canadian labels. Five are clearer photographs. Captions no longer have to correct the picture. A clinician has not yet checked the new drawings."
+    ],
+    [
+     "Clinical Skills, Ch. 2",
+     "Section 2.2, hand rub; Figure 2.5",
+     "The chart of hand rub movements now gives Ontario's time: at least 15 seconds, and until dry. The old chart followed a European standard of 30 seconds."
+    ],
+    [
+     "Clinical Skills, Ch. 3",
+     "Figures 3.11 and 3.12",
+     "The drawings now show slider sheets. The old ones showed an ordinary sheet."
+    ],
+    [
+     "Clinical Skills, Ch. 16",
+     "Figure 16.14",
+     "The peak flow chart for one European scale is replaced by a simple chart with no numbers. Use the client's own best."
+    ],
+    [
+     "Clinical Skills, Ch. 2, 3, 8, 9, 12, 13, 15 and 17",
+     "Figures, PDF",
+     "13 small figures are larger, so that their labels can be read."
+    ],
+    [
+     "Clinical Skills, Ch. 13",
+     "Table 13.13, step 9",
+     "The step said to inject at about 10 seconds for each mL, for every drug. It now says to inject a vaccine quickly (Public Health Ontario, 2021)."
+    ],
+    [
+     "Clinical Skills, Ch. 1, 5, 9, 10, 14, 15, 17, 18, 19 and 20",
+     "Practice questions",
+     "Ten new multiple-choice questions, one in each chapter, in which the careful answer is right: to ask, wait, measure again, finish the assessment or chart. A clinician has not yet checked them."
+    ],
+    [
+     "Clinical Skills, all chapters",
+     "Practice questions and cases",
+     "44 answer options in 39 questions were reworded, and then put back to their earlier wording on the same day. The new words made some answers vaguer, and did not make the questions better. The right answers are the same."
+    ],
+    [
+     "Clinical Skills, whole book",
+     "Front matter; About This Book",
+     "The two statements about how the book was written are now one. Reviewer names now come only from complete sign-off sheets."
+    ],
+    [
+     "Clinical Skills, all chapters",
+     "Evidence column of the steps tables",
+     "Better sources for 192 steps: Ontario and Canadian guidance first, where it was found. Notes under the tables say where a critical step rests on a source from outside Canada. The steps did not change, except the one above."
+    ],
+    [
+     "Clinical Skills, all chapters",
+     "Practice questions and cases",
+     "About 90 answer options reworded, so that the wording does not give the answer away. In five ordering questions, the options have new letters. The right answers are the same."
+    ],
+    [
+     "Clinical Skills, all chapters",
+     "Learning Outcomes; Appendix F",
+     "One new outcome in each chapter for RN students, for the RN Focus boxes. Appendix F now lists the competencies that the book does not address."
+    ],
+    [
+     "Clinical Skills, whole book",
+     "Front matter; About This Book",
+     "New: how the book was made and reviewed, and the order in which it uses sources. Each chapter says whether a clinician has reviewed it."
+    ],
+    [
+     "Clinical Skills, whole book",
+     "Appendix E; Index; downloads",
+     "Appendix E adds values for children and newborns, glucose, urine output, oxygen targets and laboratory tests. The index covers every skill. Each chapter is also a separate PDF."
+    ]
+   ],
+   "build": "a04ff23956b9f116",
+   "questions": {
+    "Q1-02": "Earlier wording restored (fourth review, J-01): the rewording met a word count and did not improve the question. Rationale read again: it agrees.",
+    "Q1-05": "Earlier wording restored (fourth review, J-01): the rewording met a word count and did not improve the question. Rationale read again: it agrees.",
+    "Q1-12": "Earlier wording restored (fourth review, J-01): the rewording met a word count and did not improve the question. Rationale read again: it agrees.",
+    "Q1-14": "Earlier wording restored (fourth review, J-01): the rewording met a word count and did not improve the question. Rationale read again: it agrees.",
+    "Q2-07": "Earlier wording restored (fourth review, J-01): the rewording met a word count and did not improve the question. Rationale read again: it agrees.",
+    "Q2-08": "Earlier wording restored (fourth review, J-01): the rewording met a word count and did not improve the question. Rationale read again: it agrees.",
+    "Q3-16": "Earlier wording restored (fourth review, J-01): the rewording met a word count and did not improve the question. Rationale read again: it agrees.",
+    "Q4-01": "Earlier wording restored (fourth review, J-01): the rewording met a word count and did not improve the question. Rationale read again: it agrees.",
+    "Q4-05": "Earlier wording restored (fourth review, J-01): the rewording met a word count and did not improve the question. Rationale read again: it agrees.",
+    "Q4-07": "Earlier wording restored (fourth review, J-01): the rewording met a word count and did not improve the question. Rationale read again: it agrees.",
+    "Q4-14": "Earlier wording restored (fourth review, J-01): the rewording met a word count and did not improve the question. Rationale read again: it agrees.",
+    "Q5-01": "Earlier wording restored (fourth review, J-01): the rewording met a word count and did not improve the question. Rationale read again: it agrees.",
+    "Q5-02": "Earlier wording restored (fourth review, J-01): the rewording met a word count and did not improve the question. Rationale read again: it agrees.",
+    "Q6-13": "Earlier wording restored (fourth review, J-01): the rewording met a word count and did not improve the question. Rationale read again: it agrees.",
+    "Q7-01": "Earlier wording restored (fourth review, J-01): the rewording met a word count and did not improve the question. Rationale read again: it agrees.",
+    "Q8-05": "Earlier wording restored (fourth review, J-01): the rewording met a word count and did not improve the question. Rationale read again: it agrees.",
+    "Q8-07": "Earlier wording restored (fourth review, J-01): the rewording met a word count and did not improve the question. Rationale read again: it agrees.",
+    "Q8-12": "Earlier wording restored (fourth review, J-01): the rewording met a word count and did not improve the question. Rationale read again: it agrees.",
+    "Q8-19": "Earlier wording restored (fourth review, J-01): the rewording met a word count and did not improve the question. Rationale read again: it agrees.",
+    "Q9-04": "Earlier wording restored (fourth review, J-01): the rewording met a word count and did not improve the question. Rationale read again: it agrees.",
+    "Q9-05": "Earlier wording restored (fourth review, J-01): the rewording met a word count and did not improve the question. Rationale read again: it agrees.",
+    "Q9-07": "Earlier wording restored (fourth review, J-01): the rewording met a word count and did not improve the question. Rationale read again: it agrees.",
+    "Q10-04": "Earlier wording restored (fourth review, J-01): the rewording met a word count and did not improve the question. Rationale read again: it agrees.",
+    "Q10-13": "Earlier wording restored (fourth review, J-01): the rewording met a word count and did not improve the question. Rationale read again: it agrees.",
+    "Q10-16": "Earlier wording restored (fourth review, J-01): the rewording met a word count and did not improve the question. Rationale read again: it agrees.",
+    "Q11-14": "Earlier wording restored (fourth review, J-01): the rewording met a word count and did not improve the question. Rationale read again: it agrees.",
+    "Q11-18": "Earlier wording restored (fourth review, J-01): the rewording met a word count and did not improve the question. Rationale read again: it agrees.",
+    "Q12-11": "Earlier wording restored (fourth review, J-01): the rewording met a word count and did not improve the question. Rationale read again: it agrees.",
+    "Q12-13": "Earlier wording restored (fourth review, J-01): the rewording met a word count and did not improve the question. Rationale read again: it agrees.",
+    "Q13-12": "Earlier wording restored (fourth review, J-01): the rewording met a word count and did not improve the question. Rationale read again: it agrees.",
+    "Q14-05": "Earlier wording restored (fourth review, J-01): the rewording met a word count and did not improve the question. Rationale read again: it agrees.",
+    "Q15-05": "Earlier wording restored (fourth review, J-01): the rewording met a word count and did not improve the question. Rationale read again: it agrees.",
+    "Q15-13": "Earlier wording restored (fourth review, J-01): the rewording met a word count and did not improve the question. Rationale read again: it agrees.",
+    "Q16-03": "Earlier wording restored (fourth review, J-01): the rewording met a word count and did not improve the question. Rationale read again: it agrees.",
+    "Q17-01": "Earlier wording restored (fourth review, J-01): the rewording met a word count and did not improve the question. Rationale read again: it agrees.",
+    "Q17-02": "Earlier wording restored (fourth review, J-01): the rewording met a word count and did not improve the question. Rationale read again: it agrees.",
+    "Q18-05": "Earlier wording restored (fourth review, J-01): the rewording met a word count and did not improve the question. Rationale read again: it agrees.",
+    "Q18-15": "Earlier wording restored (fourth review, J-01): the rewording met a word count and did not improve the question. Rationale read again: it agrees.",
+    "Q20-12": "Earlier wording restored (fourth review, J-01): the rewording met a word count and did not improve the question. Rationale read again: it agrees.",
+    "Q1-19": "New question (fourth review, J-02): the careful answer is right. Rests on Section 1.3. Waiting for a clinician to agree with the key.",
+    "Q5-17": "New question (fourth review, J-02): the careful answer is right. Rests on Section 5.6. Waiting for a clinician to agree with the key.",
+    "Q9-16": "New question (fourth review, J-02): the careful answer is right. Rests on Section 9.8. Waiting for a clinician to agree with the key.",
+    "Q10-18": "New question (fourth review, J-02): the careful answer is right. Rests on Section 10.2. Waiting for a clinician to agree with the key.",
+    "Q14-18": "New question (fourth review, J-02): the careful answer is right. Rests on Section 14.4. Waiting for a clinician to agree with the key.",
+    "Q15-18": "New question (fourth review, J-02): the careful answer is right. Rests on Section 15.4. Waiting for a clinician to agree with the key.",
+    "Q17-16": "New question (fourth review, J-02): the careful answer is right. Rests on Section 17.2. Waiting for a clinician to agree with the key.",
+    "Q18-17": "New question (fourth review, J-02): the careful answer is right. Rests on Section 18.5. Waiting for a clinician to agree with the key.",
+    "Q19-18": "New question (fourth review, J-02): the careful answer is right. Rests on Section 19.7. Waiting for a clinician to agree with the key.",
+    "Q20-17": "New question (fourth review, J-02): the careful answer is right. Rests on Section 20.1. Waiting for a clinician to agree with the key."
+   }
+  }
+ ]
+}

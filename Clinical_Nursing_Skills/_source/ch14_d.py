@@ -1,0 +1,287 @@
+from common import ref, about, link
+
+SUMMARY = '''<h2 id="takeaways">Key takeaways</h2>
+<ol class="takeaways">
+<li><strong>Does this client still need the IV?</strong> Ask every shift, and take it out when the answer is no.</li>
+<li><strong>Forearm first.</strong> Never use an arm with a dialysis fistula or graft. Keep the elbow for emergencies and blood samples.</li>
+<li><strong>Clean for 30 seconds, let it dry, do not touch.</strong> Stop after two failed tries.</li>
+<li><strong>Blood samples always need an order.</strong> Tourniquet for 1 minute or less, right order of tubes, and labels at the bedside.</li>
+<li><strong>Trace the line from the client to the bag</strong> before you connect, start or change anything.</li>
+<li><strong>A pump obeys you.</strong> Work out the rate first. Read the units. A warning means stop and check.</li>
+<li><strong>mL/h × drop factor ÷ 60</strong> gives drops per minute. Count for a full minute, and never speed up to catch up.</li>
+<li><strong>Tubing:</strong> continuous sets up to 7 days, intermittent sets 24 hours, blood sets 4 units or 4 hours, as policy says.</li>
+<li><strong>Scrub the cap for 15 seconds and let it dry.</strong> Flush with saline. If it will not flush, do not force it.</li>
+<li><strong>Piggyback:</strong> drug bag higher, joined above the pump, clamp open, and look at both drip chambers.</li>
+<li><strong>IV push:</strong> by the clock, and the first part of the flush at the same rate. Never dilute in a flush syringe. Never push potassium chloride.</li>
+<li><strong>Problem at the site? Stop the infusion first.</strong> If the drug can destroy tissue, leave the catheter in and do not flush.</li>
+<li><strong>Central line:</strong> masks, sterile gloves, full dry time, 10 mL size syringe, blood return. If it opens, clamp first.</li>
+<li><strong>Blood:</strong> check at the bedside, stay for 15 minutes, finish within 4 hours. Any new sign means stop.</li>
+</ol>
+'''
+
+CASE = '''<p class="case-intro">Noor Haidari is 72. She comes to the emergency department of a community hospital with two days of black stool. She feels weak. Twelve years ago she had breast cancer surgery on the right side, with lymph nodes removed. Her right arm has never been swollen. Her daughter is with her. Daniela Moretti, RN, works with Mika Laurent, a student nurse.</p>
+
+<h3 class="stage">Stage 1 · 0915</h3>
+<p>Blood pressure 104/62, pulse 102, alert. The order is for a peripheral IV, 0.9% sodium chloride at 125 mL/h, and blood tests with a group and screen. Mrs. Haidari says, "Not the right arm, please." Daniela finds four veins that she could use.</p>
+<div class="qslot" data-qids="q1"></div>
+
+<h3 class="stage">Stage 2 · 1100</h3>
+<p>The IV works well. The doctor orders an IV medication as a secondary infusion, over 30 minutes. It can mix with 0.9% sodium chloride. Mika sets it up, and asks Daniela to look before anyone presses start.</p>
+<div class="qslot" data-qids="q2"></div>
+
+<h3 class="stage">Stage 3 · 1315</h3>
+<p>Mrs. Haidari says that her arm "feels tight". The skin above the site is cool and pale, with a soft swelling of about 4 cm. Only 0.9% sodium chloride is running. The pump shows 125 mL/h, with no alarm.</p>
+<div class="qslot" data-qids="q3"></div>
+
+<h3 class="stage">Stage 4 · 1555</h3>
+<p>A new 20 gauge IV is in the left forearm, higher up. Hemoglobin is 66 g/L. Mrs. Haidari has agreed to a transfusion after a talk with the doctor, and the consent is on the chart. One unit of red cells arrives. At the bedside, Daniela and a second RN read the labels aloud. The number and date of birth match everywhere. The armband says "Haidari, Noor". The blood label says "Haidari, Nour".</p>
+<div class="qslot" data-qids="q4"></div>
+
+<h3 class="stage">Stage 5 · 1852</h3>
+<p>The blood bank asked for a new sample, tested it, and sent a unit with the right label. It started at 1840, after a full check. Twelve minutes later, Mrs. Haidari has shaking chills, and her lower back hurts. She looks frightened.</p>
+<div class="qslot" data-qids="q5"></div>
+<p><strong>What happened next.</strong> Daniela stayed with her, and the emergency team came. The armband, label and unit number were checked again, and they matched. The bag and tubing went back to the blood bank. Tests showed no wrong blood. It was a fever reaction, and Mrs. Haidari got a different unit the next morning, slowly, with no trouble. Her ulcer was treated. On day 3 she was drinking and taking pills, and Mika took out the IV.</p>
+'''
+
+Q = [
+ dict(id="q1", tag="Core", level="Analyzing", multi=False, skill=["14.1"],
+  stem="Which vein is the best first choice for Mrs. Haidari's IV?",
+  opts=["A large, bouncy vein at the bend of the left elbow",
+        "A straight vein in the middle of the right forearm",
+        "A soft, straight vein in the middle of the left forearm",
+        "A thin vein on the palm side of the left wrist"],
+  ans=["c"],
+  rat="<strong>C is correct.</strong> The forearm has no joint, and the catheter lasts longer there (Pittiruti et al., 2023). <strong>A:</strong> a catheter in the bend of the elbow moves with the arm and fails early. Keep this vein for blood samples and emergencies. <strong>B:</strong> the evidence against using this arm is weak (Ferguson et al., 2016), so it is not forbidden. But she has asked you not to use it, and there is a good vein on the other side. <strong>D:</strong> the median nerve is close to the skin there (Gorski, 2024)."),
+ dict(id="q2", tag="Core", level="Analyzing", multi=True, skill=["14.8"],
+  stem="Daniela checks the set-up. Which findings must be fixed before the pump is started? Select all that apply.",
+  opts=["The roller clamp on the secondary set is closed",
+        "The primary rate on the pump is still the ordered 125 mL/h",
+        "The drug bag hangs at the same height as the primary bag",
+        "Both lines carry a label with the date and the fluid",
+        "The secondary set is joined to the port below the pump"],
+  ans=["a", "c", "e"],
+  rat="<strong>A, C and E are correct.</strong> <strong>A:</strong> with the clamp closed, the pump pulls the primary fluid at the drug's rate and gives no alarm (Pinkney et al., 2014). <strong>C:</strong> the higher bag runs first, so the primary bag must hang lower. <strong>E:</strong> below the pump, the drug runs by gravity, uncontrolled. <strong>B:</strong> this is right. The pump returns to this rate when the drug is finished. <strong>D:</strong> labels on both lines are good practice."),
+ dict(id="q3", tag="Core", level="Applying", multi=False, skill=["14.10"],
+  stem="What should the nurse do first?",
+  opts=["Flush the catheter with 5 mL of saline to test it",
+        "Phone the prescriber before you touch the infusion",
+        "Put a warm pack on the swelling to spread the fluid",
+        "Stop the infusion, then take the catheter out"],
+  ans=["d"],
+  rat="<strong>D is correct.</strong> Cool, pale, swollen skin means infiltration. Every minute adds fluid to the tissue, so stop it first. Plain saline does not need an antidote through the catheter, so take it out. Raise the arm, and start a new IV if she still needs one. <strong>A:</strong> a flush puts more fluid into the tissue. <strong>B:</strong> the fluid keeps going into the tissue while you wait. Stopping it needs no order. Call after that, if the IV is still needed. <strong>C:</strong> Fraser Health (2023b) uses warmth for a swelling of this size, but only after the infusion has stopped and the catheter is out. A pump often gives no alarm, because tissue takes in fluid easily."),
+ dict(id="q4", tag="Core", level="Applying", multi=False, skill=["14.12"],
+  stem="What should Daniela do about the two spellings of the first name?",
+  opts=["Do not start the unit, and call the blood bank right away",
+        "Start the unit: the number and the date of birth match",
+        "Ask the daughter for the right spelling, then start it",
+        "Correct the blood label, and have both nurses sign it"],
+  ans=["a"],
+  rat="<strong>A is correct.</strong> Every discrepancy must be solved before the transfusion starts (Berta, 2020). A small difference can mean that the sample came from another person. The 4-hour clock is running, so call right away and ask if the unit must go back. <strong>B:</strong> all the items must match, and not just most of them. <strong>C:</strong> the daughter can tell you how to spell the name, but she cannot show whose blood was tested. <strong>D:</strong> nurses never change a blood label."),
+ dict(id="q5", tag="RN", level="Applying", multi=False, skill=["14.12"],
+  stem="What should Daniela do first?",
+  opts=["Slow the blood, and take a full set of vital signs",
+        "Flush the blood in the tubing through, then run saline",
+        "Stop the blood, and keep the vein open with saline in new tubing",
+        "Call the doctor, and ask if the blood should go on"],
+  ans=["c"],
+  rat="<strong>C is correct.</strong> Shaking chills and back pain can mean wrong blood or germs in the bag. The harm grows with every millilitre, so stop first, and keep access for emergency drugs (Berta, 2020). <strong>A:</strong> slowing still gives her more of it. Vital signs come right after stopping. <strong>B:</strong> this pushes more of the same blood into her. Change the tubing. <strong>D:</strong> call at once, but after the blood has been stopped. You do not need an order to stop."),
+ dict(id="n1", type="calc", tag="Core", level="Applying", skill=["14.4"],
+  stem="An antibiotic comes in 250 mL of 0.9% sodium chloride. The order is to give it over 90 minutes by pump. What rate does the nurse enter? Round to the nearest whole number.",
+  ans=["167"], unit="mL/h", tol=0,
+  rat="<strong>167 mL/h.</strong> The pump wants millilitres in one hour. 90 minutes is 90 ÷ 60 = 1.5 hours. 250 mL ÷ 1.5 h = 166.7, so 167 mL/h. <strong>Check with common sense:</strong> in 1.5 hours, 167 mL/h gives about 250 mL. If you got 278, you divided by 0.9 and not by 1.5. If you got 375, you multiplied by 1.5. That rate would give the drug in 40 minutes."),
+ dict(id="n2", type="order", tag="Core", level="Applying", skill=["14.2"],
+  stem="A nurse will draw five containers from one venipuncture. Put them in the order of draw used in this chapter, from first to last.",
+  opts=["Lavender tube, for a complete blood count",
+        "Light blue tube, for an INR",
+        "Green tube, for urgent electrolytes",
+        "Blood culture bottles",
+        "Gold tube, for liver tests"],
+  ans=["d","b","e","c","a"],
+  rat="<strong>Cultures, light blue, gold, green, lavender</strong> (Simundic et al., 2018). Culture bottles come first, so that nothing from another tube gets into them. The light blue tube comes before any tube with a clot activator, heparin or EDTA, which would change the clotting time. Lavender comes after the tubes for electrolytes, because EDTA holds potassium and can make a potassium result look high. Your laboratory's own chart comes first if it is different."),
+ dict(id="n3", type="matrix", tag="Core", level="Analyzing", skill=["14.3","14.6","14.7"],
+  stem="A nurse starts, changes and checks several IV lines in one shift. Choose what to do about each finding.",
+  rows=["When the nurse squeezes a new bag, a drop of fluid appears on the outside",
+        "A newly primed set, not yet connected, has bubbles below the drip chamber",
+        "The spike touches the IV pole while the nurse is changing a bag",
+        "A lock flushes easily, with no pain or swelling, but gives no blood back. Plain saline is due",
+        "A lock will not flush. The clamp on the extension set is closed"],
+  cols=["Go on", "Correct it, then go on", "Do not use it. Get a new one"], ans=[2, 1, 2, 0, 1],
+  rat="<strong>1. New bag.</strong> A leak means that the fluid may not be sterile (Baxter Corporation, 2018b). <strong>2. Correct.</strong> Close the clamp and flick the bubbles up, or run more fluid through before you connect. <strong>3. New set.</strong> The spike opens into the fluid, and wiping does not make it sterile again (HSE, 2026). <strong>4. Go on, and keep watching.</strong> A small peripheral catheter often gives no blood. An easy flush with no swelling is what matters for plain saline. It would not be enough for a drug that can destroy tissue. <strong>5. Correct.</strong> Open the clamp, and flush again gently. If it still resists, stop and remove the catheter."),
+ dict(id="q6", tag="RN", level="Applying", multi=False, skill=["14.9"],
+  stem="A drug manual says to give 4 mL of a drug by IV push over 2 minutes, through a lock with an extension set. How should the nurse give the first 1 mL of the saline flush?",
+  opts=["Over about 5 seconds", "Over about 30 seconds", "Over about 2 minutes", "Over about 5 minutes"],
+  ans=["b"],
+  rat="<strong>B is correct.</strong> 4 mL in 2 minutes is 2 mL a minute, or 1 mL in 30 seconds. About 1 mL of drug is still in the extension set, so the first part of the flush runs at the rate of the drug (ISMP, 2015). <strong>A:</strong> this gives the last part of the dose almost all at once. <strong>C:</strong> match the rate, and not the total time. <strong>D:</strong> this is ten times slower than the manual says."),
+ dict(id="q7", tag="Core", level="Applying", multi=True, skill=["14.11"],
+  stem="A nurse is changing a PICC dressing and flushing the line. Which actions are correct? Select all that apply.",
+  opts=["Change to a 3 mL syringe when the line is hard to flush",
+        "Wait until the chlorhexidine is fully dry before covering the site",
+        "Compare the length outside the skin with the length at insertion",
+        "Take the blood pressure on the other arm",
+        "Push the catheter back in if it has slid out by 3 cm",
+        "Draw back for blood before flushing each lumen"],
+  ans=["b","c","d","f"],
+  rat="<strong>B, C, D and F are correct.</strong> <strong>B:</strong> wet antiseptic under a dressing can burn the skin, and it needs the time to work (LHSC, 2025b). <strong>C:</strong> a change in length can mean that the tip has moved (Fraser Health, 2023a). <strong>D:</strong> a cuff presses on the catheter and the vein. <strong>F:</strong> a blood return is one sign that the line is safe to use. <strong>A:</strong> a smaller syringe makes a higher pressure. Stop, look for the cause, and report. <strong>E:</strong> never push it in. The part outside is no longer sterile. Secure it, measure it and report it."),
+ dict(id="q8", type="calc", tag="Core", level="Applying", skill=["14.5"],
+  stem="The order is for 500 mL of 0.9% sodium chloride over 4 hours by gravity. The set gives 15 drops per mL. How many drops should the nurse count in one minute? Round to a whole drop.",
+  ans=["31"], unit="drops a minute", tol=0,
+  rat="<strong>31 drops a minute.</strong> 500 mL ÷ 4 h = 125 mL/h. Then 125 × 15 ÷ 60 = 31.25, so 31. If you got 8, you divided 125 by the drop factor. It must be multiplied. If you got 125, you gave the rate in mL/h. It equals the drops per minute only with a 60-drop set. Count for a full minute, and again after 15 minutes: in one hospital study, few gravity sets ran close to the target (Crass &amp; Vance, 1985)."),
+ dict(id="n4", tag="Core", level="Applying", multi=False, skill=["14.6"],
+  stem="At 0600 the order changed from 5% dextrose with potassium chloride 20 mmol/L to 0.9% sodium chloride. The rate stayed the same. At 0700 the old bag is almost empty. A colleague hands the nurse a new bag that matches the old one. What should the nurse do?",
+  opts=["Hang it now, and phone the prescriber to change the order",
+        "Get a bag that matches today's order, and check it",
+        "Hang it at half the rate until the other bag arrives",
+        "Close the clamp, and leave the empty bag up until noon"],
+  ans=["b"],
+  rat="<strong>B is correct.</strong> Check every new bag against the order, and not against the old bag. The old fluid was right yesterday and is wrong today. <strong>A and C:</strong> both give potassium that nobody has ordered now, and a slower rate only gives it more slowly. <strong>D:</strong> with no flow, the catheter can clot, and the client gets no fluid. Getting the right bag takes minutes. If it takes longer, ask the prescriber how to keep the vein open. Also ask when the order changed, and tell the charge nurse if the wrong fluid ran for the last hour."),
+ dict(id="n5", type="calc", tag="RN", level="Analyzing", skill=["14.4"],
+  stem="A client has a low potassium. A premixed bag holds potassium chloride 40 mmol in 1,000 mL of 0.9% sodium chloride. It is ordered at 150 mL/h by pump. How much potassium chloride will the client get each hour?",
+  ans=["6"], unit="mmol/h", tol=0,
+  rat="<strong>6 mmol/h.</strong> 40 mmol ÷ 1,000 mL = 0.04 mmol in each mL. Then 0.04 × 150 mL/h = 6 mmol/h. This is below the 10 mmol/h that the Canadian label gives as the usual limit (Baxter Corporation, 2018b). Check your hospital's own limit, the kidney function and the urine output before you start. If you got 3.75, you divided 150 by 40."),
+ dict(id="n6", type="cloze", tag="Core", level="Analyzing", skill=["14.10"],
+  stem="Calcium gluconate is running through a peripheral IV. The client says that it burns. The skin above the site is firm and pale. Choose the best word or phrase for each blank.",
+  text="The nurse should first [[1]]. The catheter should [[2]] for now. The nurse should then [[3]], and call the prescriber and pharmacy.",
+  drops=[["slow the infusion", "stop the infusion", "flush with saline"],
+         ["be pulled out", "stay in", "be flushed every minute"],
+         ["press hard on the site", "wrap the arm tightly", "draw back with a syringe"]],
+  ans=[1, 1, 2],
+  rat="<strong>Stop, leave it in, draw back.</strong> Calcium can destroy tissue, so this is extravasation. Stop the infusion first. The catheter stays in, because an antidote may have to go in through it (Tarpey et al., 2023). Disconnect the tubing, and try to draw back what you can. Do not flush: a flush pushes more of the drug into the tissue. Pressing or wrapping the arm spreads the drug and hides the swelling. With plain saline, you would take the catheter out right away."),
+ dict(id="q9", tag="RN", level="Understanding", multi=False, skill=["14.1"],
+  stem="An RN in a community clinic in Ontario finds a client who is faint and badly dehydrated. No prescriber can be reached, and waiting is likely to harm the client. The RN is competent, and the employer allows initiation. What may the RN do without an order?",
+  opts=["Give 1 L of Ringer's lactate over 1 hour through a new peripheral IV",
+        "Take blood from the vein, and check the electrolytes before giving fluid",
+        "Give an IV push medication for nausea from the clinic's own supply",
+        "Start a peripheral IV, and keep it open with 0.9% sodium chloride"],
+  ans=["d"],
+  rat="<strong>D is correct.</strong> Outside a hospital, the regulation lets a competent nurse initiate venipuncture to get peripheral IV access and keep it open, with 0.9% sodium chloride, when the person needs attention and waiting is likely to cause harm (O. Reg. 275/94, s. 15). <strong>A:</strong> the list names one fluid, and only to keep the vein open. A large volume of another fluid needs an order. <strong>B:</strong> blood sampling is not on the list. <strong>C:</strong> a drug needs an order or a directive. The RN should also call 911 for someone this unwell."),
+ dict(id="q10", tag="Core", level="Applying", multi=False, skill=["14.11"],
+  stem="A client with a PICC is sitting in a chair. The cap has come off one lumen. The client is suddenly short of breath and confused. What should the nurse do first?",
+  opts=["Clamp the open lumen of the PICC",
+        "Sit the client up and give oxygen",
+        "Take a full set of vital signs",
+        "Go to the desk and call the team"],
+  ans=["a"],
+  rat="<strong>A is correct.</strong> This may be an air embolism. Each breath can pull in more air, so close the opening first. Then call for help from the bedside, lay the client on the left side with the head down, and give oxygen (McCarthy et al., 2016). <strong>B:</strong> sitting up lets in more air. Oxygen comes after the line is sealed. <strong>C:</strong> vital signs do not stop the air. <strong>D:</strong> the team is needed now, but do not leave. Use the call bell or shout."),
+ dict(id="n7", type="bowtie", tag="RN", level="Analyzing", skill=["14.12"],
+  data="<p><strong>Client:</strong> 84 years, with heart failure and kidney disease. Second unit of red cells today, started at 1300 and running at 150 mL/h. <strong>1415:</strong> sudden trouble breathing. Blood pressure 178/96 (132/74 before the unit), pulse 108, respirations 30, SpO<sub>2</sub> 87% on room air (95% before), temperature 36.9 °C. Crackles in both lungs. Intake today is 1,400 mL more than output.</p>",
+  stem="Complete the diagram: the most likely problem, the two actions to take first, and the two findings to follow most closely.",
+  groups=[dict(label="Actions to take first", opts=["Stop the transfusion, and call for help", "Slow the transfusion to 50 mL/h", "Lay the client flat, with the legs raised", "Sit the client up, and give oxygen as ordered", "Give a 500 mL bolus of 0.9% sodium chloride"], ans=["a", "d"]),
+          dict(label="Most likely problem", opts=["Anaphylaxis", "Too much fluid (TACO)", "Lung injury (TRALI)", "Germs in the blood bag"], ans=["b"]),
+          dict(label="What to follow most closely", opts=["Size of any hives", "Blood glucose", "Oxygen saturation and breath sounds", "Pain at the IV site", "Blood pressure and urine output"], ans=["c", "e"])],
+  rat="<strong>TACO.</strong> Age, heart failure, kidney disease, a second unit and a positive fluid balance all raised the risk. High blood pressure with crackles points to too much fluid (Berta, 2020). TRALI usually brings low blood pressure. There are no hives or swelling to suggest anaphylaxis, and no fever to suggest germs in the bag. <strong>First actions:</strong> stop the blood, call for help, sit the client up and give oxygen. A slower rate still adds fluid, lying flat makes breathing harder, and a bolus makes the problem worse. <strong>Follow</strong> the oxygen saturation and breath sounds, and the blood pressure and urine output, because they show if a diuretic is working. Report the reaction to the blood bank, and do not restart the unit."),
+ dict(id="w1", tag="Core", level="Applying", multi=False, skill=["14.4"],
+  stem="A pump that is running maintenance fluid stops and shows “occlusion below the pump”. The client feels well. What should the nurse do first?",
+  opts=["Press start again, and see if the alarm comes back",
+        "Flush the catheter firmly with 10 mL of saline",
+        "Look at the site, and trace the line for a clamp or kink",
+        "Raise the pressure limit on the pump, and press start"],
+  ans=["c"],
+  rat="<strong>C is correct.</strong> The alarm means that something is blocking the flow between the pump and the vein. A closed clamp, a kink, a bent arm and an infiltrated site are the usual causes, and each has a different answer (Section 14.4). Look before you touch the pump. <strong>A</strong> is incorrect: starting again pushes against the block, and can send fluid into the tissue. <strong>B</strong> is incorrect: a firm flush can harm a vein that has already failed, or push a clot into it. <strong>D</strong> is incorrect: a higher limit only hides the warning."),
+]
+PRACTICE_QIDS = ["n2", "n1", "n3", "q6", "q7", "q8", "n4", "n5", "n6", "q9", "q10", "n7", "w1"]
+
+TERMS = [
+ ("Air embolism", "Air in the blood that blocks flow through the heart or lungs."),
+ ("Antecubital fossa", "The front of the elbow, where the arm bends."),
+ ("Back-check valve", "A one-way valve in the primary tubing. It stops a piggyback drug from running up into the primary bag."),
+ ("Back-priming", "Filling the secondary tubing backward with primary fluid, to wash it for the next dose."),
+ ("Central line", "A catheter with its tip in a large vein near the heart. Also called a central venous catheter."),
+ ("Drop factor", "The number of drops from one IV set that make 1 mL. It is printed on the package."),
+ ("Drug library", "The list of drugs, strengths and limits inside a smart pump."),
+ ("Extravasation", "A leak into the tissue of a drug that can destroy it."),
+ ("Flash", "Blood that appears in the chamber of the catheter when the needle enters the vein."),
+ ("Hemolysis", "The breaking of red blood cells, in a tube or in the body."),
+ ("Infiltration", "A leak of ordinary IV fluid into the tissue around the vein."),
+ ("IV push", "A dose that is injected by hand into a vein over a set time."),
+ ("Locking", "Leaving saline in the catheter after a flush, so that blood does not clot in it."),
+ ("Midline", "A catheter that goes in at the upper arm and ends there. It is not a central line."),
+ ("Needleless connector", "The cap on a line. You scrub it and twist a syringe or tubing on to it without a needle."),
+ ("Order of draw", "The order in which blood tubes are filled, so that additives do not spoil other tests."),
+ ("Phlebitis", "An inflamed vein: sore, warm, red, sometimes with a hard cord."),
+ ("PICC", "Peripherally inserted central catheter: a central line that goes in through a vein in the upper arm."),
+ ("Priming", "Filling tubing with fluid to push out the air."),
+ ("Push-pause flush", "A flush given in small pushes with short stops between them."),
+ ("Secondary (piggyback) infusion", "A small bag of drug that runs through a port on the primary line."),
+ ("Soft limit and hard limit", "Pump warnings. A soft limit can be passed. A hard limit cannot."),
+ ("Speed shock", "A sudden reaction to a drug that enters the blood too fast."),
+ ("TACO", "Transfusion-associated circulatory overload: too much fluid from a transfusion."),
+ ("TRALI", "Transfusion-related acute lung injury: sudden lung damage within 6 hours of a transfusion."),
+ ("Vesicant", "A drug that can blister and kill tissue if it leaks."),
+]
+
+REFS = [
+ ref("rn"), ref("scope"), ref("rpn"), ref("consent"), ref("documentation"), ref("medication"), ref("reg275"), ref("needle"), ref("bccampus"),
+ 'AboutKidsHealth. (2021). <em>CVL/PICC dressing change procedure</em>. The Hospital for Sick Children. ' + link("https://www.aboutkidshealth.ca/cvlpicc-dressing-change-procedure"),
+ 'Alberta Health Services. (2025). <em>Peripherally inserted central catheter (PICC): Care instructions</em>. MyHealth.Alberta.ca. ' + link("https://myhealth.alberta.ca/health/AfterCareInformation/pages/conditions.aspx?HwId=ug6122"),
+ 'Alberta Health Services. (2017). <em>Specimen collection for pre-transfusion type and screen or compatibility testing</em>. ' + link("https://www.albertahealthservices.ca/assets/wf/lab/ul/wf-lab-specimen-collection-for-pre-transfusion-type-and-screen-or-compatibility.pdf"),
+ 'Alberta Precision Laboratories. (2023). <em>Factors affecting blood test results</em> (PA17-02.035, Rev. 2.03). Alberta Health Services. ' + link("https://www.albertahealthservices.ca/assets/wf/lab/if-lab-tc-cal-factors-affecting-blood-test-results-pa17-02-035.pdf"),
+ 'Atanda, O., West, J., Stables, T., Johnson, C., Merrifield, R., &amp; Kinross, J. (2023). Flow rate accuracy of infusion devices within healthcare settings: A systematic review. <em>Therapeutic Advances in Drug Safety, 14</em>, Article 20420986231188602. ' + link("https://doi.org/10.1177/20420986231188602"),
+ 'Baxter Corporation. (2018a). <em>Lactated Ringer\'s injection, USP: Prescribing information</em>. ' + link("https://pdf.hres.ca/dpd_pm/00048404.PDF"),
+ 'Baxter Corporation. (2018b). <em>Potassium chloride in 0.9% sodium chloride injection, USP: Prescribing information</em>. ' + link("https://pdf.hres.ca/dpd_pm/00049126.PDF"),
+ 'Berta, D. (2020). <em>Bloody easy blood administration</em> (Version 3). Ontario Regional Blood Coordinating Network. ' + link("https://transfusionontario.org/wp-content/uploads/2021/08/Bloody-Easy-Version-3-Interactive-English-Final-Page-Spreads.pdf"),
+ 'Boeson, M. B., Hranchook, A., &amp; Stoller, J. (2000). Peripheral nerve injury from intravenous cannulation: A case report. <em>AANA Journal, 68</em>(1), 53–57. ' + link("https://pubmed.ncbi.nlm.nih.gov/10876452/"),
+ 'Buetti, N., Abbas, M., Pittet, D., de Kraker, M. E. A., Teixeira, D., Chraiti, M.-N., Sauvan, V., Sauser, J., Harbarth, S., &amp; Zingg, W. (2021). Comparison of routine replacement with clinically indicated replacement of peripheral intravenous catheters. <em>JAMA Internal Medicine, 181</em>(11), 1471–1478. ' + link("https://doi.org/10.1001/jamainternmed.2021.5345"),
+ 'Buetti, N., Marschall, J., Drees, M., Fakih, M. G., Hadaway, L., Maragakis, L. L., Monsees, E., Novosad, S., O\'Grady, N. P., Rupp, M. E., Wolf, J., Yokoe, D., &amp; Mermel, L. A. (2022). Strategies to prevent central line-associated bloodstream infections in acute-care hospitals: 2022 update. <em>Infection Control &amp; Hospital Epidemiology, 43</em>(5), 553–569. ' + link("https://doi.org/10.1017/ice.2022.87"),
+ 'Buchanan, C., Burt, A., Moureau, N., Murray, D., &amp; Nizum, N. (2024). Registered Nurses\' Association of Ontario (RNAO) best practice guideline on the assessment and management of vascular access devices. <em>Journal of Vascular Access, 25</em>(5), 1389–1402. ' + link("https://doi.org/10.1177/11297298231169468"),
+ 'Canadian Association of Nephrology Nurses and Technologists. (2023). Nursing recommendations for the management of vascular access in adult hemodialysis patients: 2023 update. <em>CANNT Journal, 33</em>(1). ' + link("https://cdn.ymaws.com/cannt-acitn.ca/resource/resmgr/standards/cannt-va-guidelines-2023-end.pdf"),
+ 'Charles, K. R., Schults, J. A., Marsh, N., Osborne, S. R., Rees, S., Mihala, G., Smith, S., &amp; Rickard, C. M. (2026). Clinically indicated removal versus routine removal of peripheral venous catheters. <em>Cochrane Database of Systematic Reviews, 2026</em>(1), Article CD007798. ' + link("https://doi.org/10.1002/14651858.CD007798.pub6"),
+ 'Controlled Acts, O. Reg. 107/96. (1996). Under <em>Regulated Health Professions Act, 1991</em>, S.O. 1991, c. 18. ' + link("https://www.ontario.ca/laws/regulation/960107"),
+ 'Crass, R. E., &amp; Vance, J. R. (1985). In vivo accuracy of gravity-flow i.v. infusion systems. <em>American Journal of Hospital Pharmacy, 42</em>(2), 328–331. ' + link("https://doi.org/10.1093/ajhp/42.2.328"),
+ 'Davare, D. L., Chaudry, Z., Sanchez, R., Lee, S. K., Kiffin, C., Rosenthal, A. A., &amp; Carrillo, E. H. (2016). A unique case of venous air embolus with survival. <em>Journal of Surgical Case Reports, 2016</em>(9), Article rjw153. ' + link("https://doi.org/10.1093/jscr/rjw153"),
+ 'Ernstmeyer, K., &amp; Christman, E. (Eds.). (2023). <em>Nursing advanced skills</em>. Open RN, WisTech Open. ' + link("https://wtcs.pressbooks.pub/nursingadvancedskills/chapter/1-3-iv-access/"),
+ 'Ferguson, C. M., Swaroop, M. N., Horick, N., Skolny, M. N., Miller, C. L., Jammallo, L. S., Brunelle, C., O\'Toole, J. A., Salama, L., Specht, M. C., &amp; Taghian, A. G. (2016). Impact of ipsilateral blood draws, injections, blood pressure measurements, and air travel on the risk of lymphedema for patients treated for breast cancer. <em>Journal of Clinical Oncology, 34</em>(7), 691–698. ' + link("https://doi.org/10.1200/JCO.2015.61.5948"),
+ 'Fraser Health. (2023a). <em>Central venous catheter maintenance record: Adult</em>. ' + link("https://www.fraserhealth.ca/-/media/Project/FraserHealth/FraserHealth/employees/clinical-resources/acute-care-orientation/CVC-Maintenance-Record--Adult-Jul-2023.pdf"),
+ 'Fraser Health. (2023b). <em>Peripheral intravenous insertion and maintenance record</em>. ' + link("https://www.fraserhealth.ca/-/media/Project/FraserHealth/FraserHealth/employees/clinical-resources/acute-care-orientation/PIV-Insertion-and-Maintenance-Record.pdf"),
+ 'Goossens, G. A. (2015). Flushing and locking of venous catheters: Available evidence and evidence deficit. <em>Nursing Research and Practice, 2015</em>, Article 985686. ' + link("https://doi.org/10.1155/2015/985686"),
+ 'Gorski, L. A. (2024). Update: The 2024 infusion therapy standards of practice. <em>Home Healthcare Now, 42</em>(4), 198–205. ' + link("https://doi.org/10.1097/NHH.0000000000001270"),
+ 'Guta, A., Perri, M., Strike, C., Gagnon, M., &amp; Carusone, S. C. (2021). "With a PICC line, you never miss": The role of peripherally inserted central catheters in hospital care for people living with HIV/HCV who use drugs. <em>International Journal of Drug Policy, 96</em>, Article 103438. ' + link("https://doi.org/10.1016/j.drugpo.2021.103438"),
+ 'Hamilton Health Sciences. (2015). <em>Going home when you first get your valved PICC</em> [Patient education handout, PD 4580]. ' + link("https://hamiltonhealthsciences.ca/wp-content/uploads/2019/08/PICCGoingHome-th.pdf"),
+ 'Health Service Executive. (2026). <em>Prevention of intravascular catheter related infections</em> (Version 2.1). ' + link("https://file.hpsc.ie/uploads/infectioncontrolandhai/guidance/1782915554.pdf"),
+ 'Hoffmann-La Roche Limited. (2018). <em>Cathflo (alteplase, recombinant): Product monograph</em>. ' + link("https://pdf.hres.ca/dpd_pm/00043027.PDF"),
+ 'Institute for Safe Medication Practices. (2015). <em>ISMP safe practice guidelines for adult IV push medications</em>. ' + link("https://www.ismp.org/sites/default/files/attachments/2017-11/ISMP97-Guidelines-071415-3.%20FINAL.pdf"),
+ 'U, D., &amp; Hyland, S. (2002). Pharmacists\' role in preventing medication errors with potassium chloride. <em>Canadian Journal of Hospital Pharmacy, 55</em>(4), 278–280. ' + link("https://www.ismp-canada.org/download/cjhp/cjhp0209.pdf"),
+ 'Colquhoun, M., &amp; Koczmara, C. (2005). Narcotic (opioid) safety: An ISMP Canada medication safety support service project. <em>Canadian Journal of Hospital Pharmacy, 58</em>(3), 162–164. ' + link("https://www.ismp-canada.org/download/cjhp/cjhp0506.pdf"),
+ 'Institute for Safe Medication Practices Canada. (2005). <em>Potassium chloride safety recommendations: Summary</em>. ' + link("https://www.ismp-canada.org/download/PotassiumChlorideSafetyRecommendations2005.pdf"),
+ 'Institute for Safe Medication Practices Canada. (2006). <em>Usability test report: Independent double check</em>. ' + link("https://www.ismp-canada.org/download/ISMP%20Canada-Usability%20Test%20Report-Independent%20Double%20Check%20%20June06.pdf"),
+ 'Institute for Safe Medication Practices Canada. (2014, December). Multiple IV infusions: Risks and recommendations. <em>Ontario Critical Incident Learning</em>, (11). ' + link("https://www.ismp-canada.org/download/ocil/ISMPCONCIL2014-11_MultipleIV-Infusions.pdf"),
+ 'Institute for Safe Medication Practices Canada. (2021). Ambulatory infusion pumps: Analysis of errors and recommendations for safe use. <em>ISMP Canada Safety Bulletin, 21</em>(9). ' + link("https://ismpcanada.ca/wp-content/uploads/2021/11/ISMPCSB2021-i9-Ambulatory-Pumps.pdf"),
+ 'Institute for Safe Medication Practices Canada. (2024). High-alert medications. <em>ISMP Canada Safety Bulletin, 24</em>(1). ' + link("https://ismpcanada.ca/wp-content/uploads/ISMPCSB2024-i1-High-Alert-Medications.pdf"),
+ 'Island Health. (2021). <em>Intravenous medication administration: Continuous and intermittent</em> (Standard 22.1.14). ' + link("https://opentextbc.ca/wp-content/uploads/sites/532/2026/10/ISLAND-HEALTH-IV-Medication-Administration-Continuous-Intermittent.pdf"),
+ 'Kidney Foundation of Canada. (2020). <em>AV fistula: Hemodialysis access</em>. ' + link("https://rein.ca/files/av-fistula.pdf"),
+ 'Liu, Y. T. (2025). How to insert a peripheral intravenous catheter. In <em>Merck manual professional version</em>. ' + link("https://www.merckmanuals.com/en-ca/professional/critical-care-medicine/how-to-do-peripheral-vascular-procedures/how-to-insert-a-peripheral-intravenous-catheter"),
+ 'London Health Sciences Centre. (n.d.-a). <em>Calculating drop factor with gravity IV infusions</em>. Critical Care Trauma Centre. ' + link("https://www.lhsc.on.ca/media/8493/download"),
+ 'London Health Sciences Centre. (n.d.-b). <em>Insertion of BD Nexiva peripheral IV</em>. Critical Care Trauma Centre. ' + link("https://lhsc.on.ca/media/2084/download"),
+ 'London Health Sciences Centre. (2023). <em>Standard of care: Central venous monitoring</em>. Critical Care Trauma Centre. ' + link("https://www.lhsc.on.ca/critical-care-trauma-centre/standard-of-care-central-venous-monitoring"),
+ 'London Health Sciences Centre. (2024). <em>Blood sampling from an indwelling line</em>. Critical Care Trauma Centre. ' + link("https://www.lhsc.on.ca/critical-care-trauma-centre/blood-sampling-from-an-indwelling-line"),
+ 'London Health Sciences Centre. (2025a). <em>Dressing change: Arterial and central venous lines</em>. Critical Care Trauma Centre. ' + link("https://www.lhsc.on.ca/media/2032/download"),
+ 'London Health Sciences Centre. (2025b). <em>Procedure: Arterial and central venous assessment, maintenance and dressing change</em>. Critical Care Trauma Centre. ' + link("https://www.lhsc.on.ca/critical-care-trauma-centre/procedure-arterial-and-central-venous-assessment-maintenance-and"),
+ 'London Health Sciences Centre. (2025c). <em>Procedure: Removal of central venous catheters (jugular, subclavian and femoral)</em>. Critical Care Trauma Centre. ' + link("https://www.lhsc.on.ca/critical-care-trauma-centre/procedure-removal-of-central-venous-catheters-jugular-subclavian-and"),
+ 'London Health Sciences Centre. (2025d). <em>Vein assessment</em>. Critical Care Trauma Centre. ' + link("https://www.lhsc.on.ca/media/3516/download"),
+ 'López-Briz, E., Ruiz Garcia, V., Cabello, J. B., Bort-Martí, S., &amp; Carbonell Sanchis, R. (2022). Heparin versus 0.9% sodium chloride locking for prevention of occlusion in central venous catheters in adults. <em>Cochrane Database of Systematic Reviews, 2022</em>(7), Article CD008462. ' + link("https://doi.org/10.1002/14651858.CD008462.pub4"),
+ 'McCarthy, C. J., Behravesh, S., Naidu, S. G., &amp; Oklu, R. (2016). Air embolism: Practical tips for prevention and treatment. <em>Journal of Clinical Medicine, 5</em>(11), Article 93. ' + link("https://doi.org/10.3390/jcm5110093"),
+ 'O\'Grady, N. P., Alexander, M., Burns, L. A., Dellinger, E. P., Garland, J., Heard, S. O., Lipsett, P. A., Masur, H., Mermel, L. A., Pearson, M. L., Raad, I. I., Randolph, A. G., Rupp, M. E., Saint, S., &amp; Healthcare Infection Control Practices Advisory Committee. (2011). Guidelines for the prevention of intravascular catheter-related infections. <em>Clinical Infectious Diseases, 52</em>(9), e162–e193. ' + link("https://doi.org/10.1093/cid/cir257"),
+ 'Olinde, A. (2025). <em>Intravenous therapy for practical nurses</em>. LOUIS Pressbooks. ' + link("https://louis.pressbooks.pub/intravenoustherapy/chapter/initiating/"),
+ 'Ontario Health atHome. (2025). <em>Community adult flushing and vascular access maintenance protocol for central venous access devices (CVAD) and peripheral intravenous catheters (PIVC)</em>. ' + link("https://www.ontariohealthathome.ca/blobohahprod4cd80afe1b/wp-content/uploads/2025/11/OHaH-Community-Adult-Flushing-Vascular-Access-Maintenance-Protocol-EN.pdf"),
+ 'Ontario Ministry of Health. (2023). <em>Basic life support patient care standards</em> (Version 3.4). ' + link("https://files.ontario.ca/moh_2/moh-standards-basic-life-support-patient-care-standards-v3-4-en-2023-03-10.pdf"),
+ 'Ontario Regional Blood Coordinating Network. (2026). <em>Transfusion practice standards: The how and why of blood administration</em> [PowerPoint slides]. ' + link("https://transfusionontario.org/wp-content/uploads/2026/06/Transfusionists-Talk-2026-Jun_final-Presentation.pdf"),
+ 'O\'Reilly, C. (2020). Blood administration. In G. Clarke &amp; S. Chargé (Eds.), <em>Clinical guide to transfusion</em>. Canadian Blood Services. ' + link("https://professionaleducation.blood.ca/en/transfusion/clinical-guide/blood-administration"),
+ 'Pierce, E. T., Kumar, V., Zheng, H., &amp; Peterfreund, R. A. (2013). Medication and volume delivery by gravity-driven micro-drip intravenous infusion: Potential variations during "wide-open" flow. <em>Anesthesia &amp; Analgesia, 116</em>(3), 614–618. ' + link("https://doi.org/10.1213/ANE.0b013e31827bc235"),
+ 'Pinkney, S., Fan, M., Chan, K., Koczmara, C., Colvin, C., Sasangohar, F., Masino, C., Easty, A., &amp; Trbovich, P. (2014). Multiple intravenous infusions phase 2b: Laboratory study. <em>Ontario Health Technology Assessment Series, 14</em>(5), 1–163. ' + link("https://pmc.ncbi.nlm.nih.gov/articles/PMC4549602/"),
+ 'Pittiruti, M., Van Boxtel, T., Scoppettuolo, G., Carr, P., Konstantinou, E., Ortiz Miluy, G., Lamperti, M., Goossens, G. A., Simcock, L., Dupont, C., Inwood, S., Bertoglio, S., Nicholson, J., Pinelli, F., &amp; Pepe, G. (2023). European recommendations on the proper indication and use of peripheral venous access devices (the ERPIUP consensus): A WoCoVA project. <em>Journal of Vascular Access, 24</em>(1), 165–182. ' + link("https://doi.org/10.1177/11297298211023274"),
+ 'Queensland Ambulance Service. (2020). <em>Clinical practice procedures: Drug administration: Priming of an Alaris (gravity flow) giving set</em> (CPP_DFA_PAG_0120). ' + link("https://ambulance.qld.gov.au/__data/assets/pdf_file/0022/219235/cpp_priming-alaris-giving-set.pdf"),
+ 'Ramirez-Arcos, S., Kou, Y., Ducas, É., &amp; Thibault, L. (2016). Changing the 30-min rule in Canada: The effect of room temperature on bacterial growth in red blood cells. <em>Transfusion Medicine and Hemotherapy, 43</em>(6), 396–399. ' + link("https://doi.org/10.1159/000445753"),
+ 'Rotin, L., &amp; Mack, J. (2025). Blood components. In A. Khandelwal &amp; T. Abe (Eds.), <em>Clinical guide to transfusion</em>. Canadian Blood Services. ' + link("https://professionaleducation.blood.ca/en/transfusion/clinical-guide/blood-components"),
+ 'Sandoz Canada Inc. (2026). <em>Phenytoin sodium injection USP: Product monograph</em>. ' + link("https://pdf.hres.ca/dpd_pm/00083246.PDF"),
+ 'Simundic, A.-M., Bölenius, K., Cadamuro, J., Church, S., Cornes, M. P., van Dongen-Lases, E. C., Eker, P., Erdeljanovic, T., Grankvist, K., Guimaraes, J. T., Hoke, R., Ibarz, M., Ivanov, H., Kovalevskaya, S., Kristensen, G. B. B., Lima-Oliveira, G., Lippi, G., von Meyer, A., Nybo, M., . . . Vermeersch, P. (2018). Joint EFLM-COLABIOCLI recommendation for venous blood sampling. <em>Clinical Chemistry and Laboratory Medicine, 56</em>(12), 2015–2038. ' + link("https://doi.org/10.1515/cclm-2018-0602"),
+ 'Sproul, A., &amp; Newman, H. (2023). Get smart, Canada: Exploring smart pump implementation, management, and compliance with standards through a nationwide survey. <em>Canadian Journal of Hospital Pharmacy, 76</em>(3), 185–195. ' + link("https://doi.org/10.4212/cjhp.3286"),
+ 'Tarpey, A., Narechania, S., &amp; Malesker, M. (2023). What is the optimal approach to infiltration and extravasation of nonchemotherapy medications? <em>Cleveland Clinic Journal of Medicine, 90</em>(5), 292–296. ' + link("https://doi.org/10.3949/ccjm.90a.22029"),
+ 'Toronto East Health Network. (n.d.). <em>Caring for your PICC line</em> [Patient handout]. Michael Garron Hospital. ' + link("https://www.tehn.ca/documents/patient-education/picc-line-care-one-pager"),
+ 'Ullman, A. J., Cooke, M. L., Gillies, D., Marsh, N., Daud, A., McGrail, M. R., O\'Riordan, E., &amp; Rickard, C. M. (2013). Optimal timing for intravascular administration set replacement. <em>Cochrane Database of Systematic Reviews, 2013</em>(9), Article CD003588. ' + link("https://doi.org/10.1002/14651858.CD003588.pub3"),
+ 'Wang, G., Zhao, Z., Zhou, G., &amp; Feng, Z. (2024). Surgical removal of a peripheral venous catheter fragment in the heart in a preterm infant. <em>Journal of Cardiothoracic Surgery, 19</em>(1), Article 306. ' + link("https://doi.org/10.1186/s13019-024-02818-4"),
+ 'Western Australia Department of Health. (2025). <em>Insertion and management of peripheral intravenous cannulae in healthcare facilities guideline</em> (Guideline 0009). ' + link("https://www.health.wa.gov.au/~/media/Corp/Policy-Frameworks/Public-Health/Insertion-and-Management-of-Peripheral-Intravenous-Cannulae-in-Healthcare-Facilities-Policy/Supporting/Insertion-and-Management-of-Peripheral-Intravenous-Cannulae-in-Healthcare-Facilities-Guideline.pdf"),
+ 'World Health Organization. (2024). <em>Guidelines for the prevention of bloodstream infections and other infections associated with the use of intravascular catheters: Part I: Peripheral catheters</em>. ' + link("https://www.who.int/publications/i/item/9789240093829"),
+ 'World Health Organization. (2026). <em>Guidelines for the prevention of bloodstream infections and other infections associated with the use of intravascular catheters: Part 2: Central venous catheters</em>. ' + link("https://www.who.int/publications/i/item/9789240121805"),
+ 'Zingg, W., Barton, A., Bitmead, J., Eggimann, P., Pujol, M., Simon, A., &amp; Tatzel, J. (2023). Best practice in the use of peripheral venous catheters: A scoping review and expert consensus. <em>Infection Prevention in Practice, 5</em>(2), Article 100271. ' + link("https://doi.org/10.1016/j.infpip.2023.100271"),
+]
+
+ABOUT = about(14, "Intravenous therapy and vascular access", 14)

@@ -8,3 +8,9 @@
 # picture cache made by _tools/medsurg_pdf/build_medsurg_pdf.py
 _tools/medsurg_pdf/cache/
 __pycache__/
+
+# the copy for a printing company (about 100 MB), made by build_skills_pdf.py print
+_tools/skills_pdf/print/
+
+# the copy of the med-surg book for a printing company, made by build_medsurg_pdf.py print
+_tools/medsurg_pdf/print/

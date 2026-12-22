@@ -32,7 +32,7 @@ FILES = {
 SHEET_FILE = "Survival_Math_Formula_Sheet.html"
 GLOSS_FILE = "Survival_Math_Glossary.html"
 APPX_FILE = "SMA_Titrated_Infusions_by_Weight.html"
-APPX_TITLE = "Titrated Infusions by Weight"
+APPX_TITLE = "Titrated Infusions, IV Insulin and Children’s Fluids"
 TITLES = {
     1: "Start Here: Find, Plug, Check",
     2: "Units and Conversions",
@@ -76,8 +76,65 @@ NOTES = [
     "This book uses 2.2 lb for 1 kg and 30 mL for 1 ounce, the rounded values common in nursing education. Container sizes and urine output limits are examples. Follow your agency’s policy.",
 ]
 NOTES_HTML = "<ul>" + "".join(f"<li>{x}</li>" for x in NOTES) + "</ul>"
-REFS_HTML = ('<div class="refs"><p>Health Canada. (n.d.). <em>Drug Product Database</em>. Government of Canada. '
-             'Retrieved December 13, 2026, from https://www.canada.ca/en/health-canada/services/drugs-health-products/drug-products/drug-product-database.html</p>' + ISMP_REF + "</div>")
+# ----------------------------------------------------------------- sources
+# One list for the web pages and the PDF, in alphabetical order. Each entry was opened and read before it was cited.
+def _cite(text):
+    return f'<a href="#about">{text}</a>'
+
+
+APAP = _cite("Health Canada, 2026a")
+APAP_KIDS = _cite("Health Canada, 2026b")
+BAX_CITE = _cite("Baxter Corporation, 2018")
+CNO_CITE = _cite("College of Nurses of Ontario, n.d.")
+CPS_CITE = _cite("Friedman &amp; Canadian Paediatric Society, 2018/2024")
+DKA_CITE = _cite("Goguen &amp; Gilbert, 2018")
+HEP_CITE = _cite("MacKinnon et al., 2008")
+IM_CITE = _cite("Doyle &amp; McCutcheon, 2015")
+KCL_CITE = _cite("Institute for Safe Medication Practices Canada, 2005")
+KDIGO = _cite("Kidney Disease: Improving Global Outcomes, 2012")
+NICE_CITE = _cite("National Institute for Health and Care Excellence, 2020")
+RN_PLAN = _cite("National Council of State Boards of Nursing, 2026")
+PN_PLAN = _cite("National Council of State Boards of Nursing, 2027")
+REFS = [
+    "Baxter Corporation. (2018). <em>Potassium chloride in 0.9% sodium chloride injection, USP: Prescribing information</em>. https://pdf.hres.ca/dpd_pm/00049126.PDF",
+    "College of Nurses of Ontario. (n.d.). <em>Entry-level competencies used to measure substantial education equivalence</em>. Retrieved December 21, 2026, from https://cno.org/become-a-nurse/registration-requirements/nursing-education/entry-level-competencies-used-to-measure-substantial-education-equivalence",
+    "Diabetes Canada Clinical Practice Guidelines Expert Working Group. (2023). Hypoglycemia in adults. <em>Canadian Journal of Diabetes, 47</em>(7), 548–559. https://doi.org/10.1016/j.jcjd.2023.08.003",
+    "Doyle, G. R., &amp; McCutcheon, J. A. (2015). <em>Clinical procedures for safer patient care</em>. BCcampus. https://opentextbc.ca/clinicalskills/",
+    "Friedman, J. N., &amp; Canadian Paediatric Society, Acute Care Committee. (2024). <em>Risk of acute hyponatremia in hospitalized children and youth receiving maintenance intravenous fluids</em>. Canadian Paediatric Society. (Original work published 2018) https://cps.ca/documents/position/acute-hyponatremia-in-hospitalized-children-and-youth",
+    "Goguen, J., &amp; Gilbert, J. (2018). Hyperglycemic emergencies in adults. <em>Canadian Journal of Diabetes, 42</em>(Suppl. 1), S109–S114. https://guidelines.diabetes.ca/cpg/chapter15",
+    "Health Canada. (n.d.). <em>Drug Product Database</em>. Government of Canada. Retrieved December 13, 2026, from https://www.canada.ca/en/health-canada/services/drugs-health-products/drug-products/drug-product-database.html",
+    "Health Canada. (2026a). <em>Acetaminophen</em>. Government of Canada. https://www.canada.ca/en/health-canada/services/drugs-medical-devices/acetaminophen.html",
+    "Health Canada. (2026b). <em>Acetaminophen and children</em>. Government of Canada. https://www.canada.ca/en/health-canada/services/drugs-medical-devices/acetaminophen-and-children.html",
+    "Institute for Safe Medication Practices Canada. (2005). <em>Potassium chloride safety recommendations: Summary</em>. https://www.ismp-canada.org/download/PotassiumChlorideSafetyRecommendations2005.pdf",
+    "Institute for Safe Medication Practices Canada. (2025). <em>Do not use: List of dangerous abbreviations, symbols, and dose designations</em> (2025 update). https://ismpcanada.ca/do-not-use-list/",
+    "Kidney Disease: Improving Global Outcomes. (2012). KDIGO clinical practice guideline for acute kidney injury. <em>Kidney International Supplements, 2</em>(1), 1–138. https://kdigo.org/wp-content/uploads/2016/10/KDIGO-2012-AKI-Guideline-English.pdf",
+    "MacKinnon, N. J., U, D., &amp; Koczmara, C. (2008). Medication incidents involving heparin in Canada: “Flushing” out the problem. <em>Canadian Journal of Hospital Pharmacy, 61</em>(5), 348–350. https://www.ismp-canada.org/download/cjhp/cjhp0810.pdf",
+    "National Council of State Boards of Nursing. (2026). <em>2026 NCLEX-RN test plan</em>. https://www.ncsbn.org/public-files/2026_RN_Test%20Plan_English-F.pdf",
+    "National Council of State Boards of Nursing. (2027). <em>2027 REx-PN test plan</em>. https://www.ncsbn.org/public-files/2027_RExPN-TestPlan.pdf",
+    "National Institute for Health and Care Excellence. (2020). <em>Intravenous fluid therapy in children and young people in hospital</em> (NICE Guideline NG29). https://www.nice.org.uk/guidance/ng29",
+]
+assert REFS == sorted(REFS, key=lambda r: re.sub("<[^>]+>|&amp;", "", r).replace("(n.d.)", "(0)").lower())
+REFS_HTML = '<div class="refs">' + "".join(f"<p>{r}</p>" for r in REFS) + "</div>"
+
+
+# How the book was made: one text for the web pages and the PDF. Add a reviewer here only when a real person has agreed to be named.
+MAKING = [
+    ("How this book was made", [
+        "Andrew Lee is the author and is responsible for the content. The text, the questions and the page code were drafted with Claude, an artificial intelligence (AI) tool made by Anthropic. "
+        "The build works out every answer in the key again and stops if one does not match. That checks the math. It is not a clinical review."]),
+    ("Review", [
+        "No outside pharmacist or faculty member has reviewed this edition yet. When one does, their name, their role and the date will be listed here. "
+        'If you teach medication math or work in pharmacy and would like to review a chapter, please email <a href="mailto:andrew@opensourcenursing.ca">andrew@opensourcenursing.ca</a>.']),
+    ("Acknowledgements", [
+        "This book relies on work that others share openly: the safety work of the Institute for Safe Medication Practices Canada, Health Canada’s drug information, and Canadian clinical guidelines. "
+        "Its typeface, Atkinson Hyperlegible, was made by the Braille Institute for readers with low vision."]),
+    ("Version history", [
+        "<strong>December 2026.</strong> First edition.",
+        "<strong>December 21, 2026.</strong> First edition, revised. A second practice set in every chapter, chart-based cases, a mixed review after each part and a second form of the Survival Test. "
+        "One rule for H and Q in every chapter. Oral syringe sizes, a daily maximum for a child, and a rule for weights charted in kg. "
+        "Appendix A now covers IV insulin and maintenance fluids for children, and is in the PDF. More sources are cited."]),
+]
+MAKING_HTML = "".join(f"<h3>{h}</h3>" + "".join(f"<p>{p}</p>" for p in ps) for h, ps in MAKING)
 
 
 # ----------------------------------------------------------------- numbers
@@ -173,7 +230,7 @@ def next_row(n):
 
 # ----------------------------------------------------------------- questions
 # Saved answers are kept per chapter. Bump a chapter's number when its questions change order or key.
-STORE_V = {15: 3, 3: 3, 4: 3, 7: 3, 8: 3, 9: 3, 10: 3, 11: 3, 12: 3, 13: 3, 14: 3}
+STORE_V = {n: 4 for n in range(1, 16)}   # raise a chapter's number when its questions change: saved answers are stored by question id
 
 
 class Bank:
@@ -270,15 +327,17 @@ class Shell:
 
     def chapter(self, n, desc, intro, pages, bank, terms, tool=None, search_hint="e.g. round, mcg", extra_data=None, how=None, flat=False, outcomes=None, extra_refs=""):
         """pages: list of (id, title, kind, html). The home, terms, practice and about pages are added here."""
+        import sets   # the second sets, cases, part reviews and Form B
+        pages = sets.extend(n, pages, bank)
         appx = n == "A"
         title = APPX_TITLE if appx else TITLES[n]
         self.glossary[n] = terms
         meta = {"book": BOOK, "chapter": str(n), "title": title, "author": AUTHOR, "org": "Open Source Nursing",
                 "licence": "CC BY-NC-SA 4.0", "version": "First Edition, December 2026",
-                "store": "survival-math-appA-v2" if appx else f"survival-math-ch{n:02d}-v{STORE_V.get(n, 2)}",
-                "label": "Online Appendix A" if appx else f"Chapter {n}",
+                "store": "survival-math-appA-v3" if appx else f"survival-math-ch{n:02d}-v{STORE_V.get(n, 2)}",
+                "label": "Appendix A" if appx else f"Chapter {n}",
                 "intro": intro, "outcomes": (outcomes or "").replace("<h2>", '<h2 class="osn-h2">'), "tool": tool, "how": how, "sheet": SHEET_FILE, "gloss": GLOSS_FILE, "flat": flat,
-                "notes": NOTES_HTML, "refs": REFS_HTML.replace('<div class="refs">', '<div class="refs">' + extra_refs, 1),
+                "notes": NOTES_HTML, "making": MAKING_HTML, "refs": REFS_HTML.replace('<div class="refs">', '<div class="refs">' + extra_refs, 1),
                 "next": (None if appx else ({"href": FILES[n + 1], "label": f"Next: Chapter {n + 1}: {TITLES[n + 1]}"} if n + 1 in FILES else None)),
                 "toc": TOC_FILE}
         P = [{"id": "home", "title": "Start here", "kind": "home", "html": ""}]
@@ -298,7 +357,7 @@ class Shell:
             for h in re.findall(r'href="#([^"]+)"', p["html"]):
                 assert h in ids, (n, p["id"], h)
         for q in bank.q:
-            for h in re.findall(r'href="#([^"]+)"', q["rat"] + q["stem"]):
+            for h in re.findall(r'href="#([^"]+)"', q["rat"] + q["stem"] + q.get("lead", "")):
                 assert h in ids, (n, q["id"], h)
         data = {"meta": meta, "pages": P, "questions": bank.q, "terms": []}
         if extra_data:

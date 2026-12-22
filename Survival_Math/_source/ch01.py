@@ -8,7 +8,7 @@ RULES = {
     "liquid0": (2, "mL", "A liquid dose under 1 mL keeps two decimal places."),
     "pump": (0, "mL/h", "An IV pump rate is a whole number."),
     "drops": (0, "drops/min", "A gravity drip rate is a whole number."),
-    "kg": (1, "kg", "A weight in kg keeps one decimal place."),
+    "kg": (1, "kg", "A weight changed from pounds keeps one decimal place."),
 }
 
 
@@ -32,14 +32,14 @@ def build(shell):
     RQ = [
         ("2.43", "liquid1", "You are drawing up a liquid dose. Your calculator shows <strong>2.43</strong> mL."),
         ("0.347", "liquid0", "You are drawing up an injection. Your calculator shows <strong>0.347</strong> mL."),
-        ("83.33", "pump", "You are setting an IV pump. Your calculator shows <strong>83.33</strong> mL/h."),
-        ("31.25", "drops", "You are counting a gravity drip. Your calculator shows <strong>31.25</strong> drops/min."),
+        ("116.67", "pump", "You are setting an IV pump. Your calculator shows <strong>116.67</strong> mL/h."),
+        ("18.75", "drops", "You are counting a gravity drip. Your calculator shows <strong>18.75</strong> drops/min."),
         ("20.83", "drops", "You are counting a gravity drip. Your calculator shows <strong>20.83</strong> drops/min."),
-        ("84.09", "kg", "You are recording a weight. Your calculator shows <strong>84.09</strong> kg."),
+        ("57.27", "kg", "You changed a weight from pounds to kg. Your calculator shows <strong>57.27</strong> kg."),
         ("1.25", "liquid1", "You are drawing up a liquid dose. Your calculator shows <strong>1.25</strong> mL."),
         ("0.666", "liquid0", "You are drawing up an injection. Your calculator shows <strong>0.666</strong> mL."),
     ]
-    expect = [2.4, 0.35, 83, 31, 21, 84.1, 1.3, 0.67]
+    expect = [2.4, 0.35, 117, 19, 21, 57.3, 1.3, 0.67]
     for (s, kind, stem), e in zip(RQ, expect):
         ans, unit, rat = round_q(s, kind)
         assert abs(ans - e) < 1e-9, (s, ans, e)
@@ -79,7 +79,7 @@ def build(shell):
     s11 = f"""<h2>1.1 What Survival Math Means</h2>
 <p>This book has two goals.</p>
 <ol class="steps">
-<li><strong>You survive.</strong> Medication math is in your labs, on your tests and on your licensing exam. This book helps you pass.</li>
+<li><strong>You survive.</strong> Medication math is in your labs, on your tests and on your licensing exam. This book helps you pass. Section <a href="#s1-7">1.7</a> shows how it fits.</li>
 <li><strong>Your patients survive.</strong> A wrong dose can hurt someone. This book teaches you to catch a wrong answer before it reaches a patient.</li>
 </ol>
 <h3>What this book assumes</h3>
@@ -94,10 +94,10 @@ def build(shell):
 <li>Usually one formula. A few chapters have none, and a few have more than one.</li>
 <li>Worked examples that show which calculator keys to press.</li>
 <li>Survival checks that catch a wrong answer.</li>
-<li>A practice tool, a one-screen survival card and practice questions with full solutions.</li>
+<li>A practice tool, a one-screen survival card, two sets of practice questions and, from Chapter 5, cases built from a chart, an order and a label.</li>
 </ul>
-<p>Boxes show what matters most. <strong>Clinical safety</strong>: where a mistake can reach a patient. <strong>Clinical judgment</strong>: when the math is right, but you still need to think. <strong>Scope in practice</strong>: where your school’s or agency’s rules decide. <strong>Canadian context</strong>: what is done differently in Canada.</p>
-{box("scope-in-practice", "For PN and RN students", "<p>Everything in this book is for all students. Registered nursing students also have an online appendix, <em>Titrated Infusions by Weight</em>, at opensourcenursing.ca.</p>")}"""
+<p>Boxes show what matters most. <strong>Clinical safety</strong>: where a mistake can reach a patient. <strong>Clinical judgment</strong>: when the math is right, but you still need to think. <strong>Math tip</strong>: a habit that keeps the math right. <strong>Scope in practice</strong>: where your school’s or agency’s rules decide. <strong>Canadian context</strong>: what is done differently in Canada.</p>
+{box("scope-in-practice", "For PN and RN students", f"<p>Chapters 1 to 15 are for all students. Registered nursing students also have <a href='{APPX_FILE}'>Appendix A</a>: titrated infusions, IV insulin and maintenance fluids for children.</p>".replace(chr(39), chr(34)))}"""
 
     assert fmt(400 / 200 * 1) == "2"
     first = ex("ex1", 1, "A first look", "You will learn this formula in Chapter 4. For now, just watch the three steps.", [
@@ -170,7 +170,8 @@ def build(shell):
     ["Liquid or injection, under 1 mL", "Two decimal places", "0.342 mL becomes 0.34 mL", "A 1 mL syringe is marked in hundredths."],
     ["IV pump rate", "Whole number", "83.33 mL/h becomes 83 mL/h", "Adult fluid rates are usually set in whole mL/h."],
     ["Gravity drip rate", "Whole number", "31.25 becomes 31 drops/min", "You cannot count part of a drop."],
-    ["Weight in kg", "One decimal place", "84.09 kg becomes 84.1 kg", "A tenth of a kilogram is close enough for the doses in this book."],
+    ["Weight changed from pounds", "One decimal place", "84.09 kg becomes 84.1 kg", "A tenth of a kilogram is close enough for an older child or an adult."],
+    ["Weight charted in kg", "Do not round", "A 2.85 kg newborn stays 2.85 kg", "A tenth of a kilogram is a lot for a baby."],
     ["Minutes of infusion time", "Whole number", "39.6 becomes 40 minutes", "A clock does not show part of a minute."],
 ], row_head=True)}
 <p>If the rounded answer is a whole number, write it without a decimal: 8 mL, not 8.0 mL. 70 kg, not 70.0 kg. Table 1.1 gives the most decimal places to keep, not a number you must fill. Never add a zero to fill a place: 0.5 mL, not 0.50 mL.</p>
@@ -203,7 +204,7 @@ def build(shell):
 <div class="row one"><label for="rN">Number on your calculator</label>
 <input id="rN" type="text" inputmode="decimal" autocomplete="off"></div>
 <div class="row one"><label for="rK">What are you measuring?</label>
-<select id="rK"><option value="liquid">Liquid or injection (mL)</option><option value="pump">IV pump rate (mL/h)</option><option value="drops">Gravity drip rate (drops/min)</option><option value="kg">Weight (kg)</option><option value="tabs">Tablets or capsules</option></select></div>
+<select id="rK"><option value="liquid">Liquid or injection (mL)</option><option value="pump">IV pump rate (mL/h)</option><option value="drops">Gravity drip rate (drops/min)</option><option value="kg">Weight changed from pounds (kg)</option><option value="tabs">Tablets or capsules</option></select></div>
 <div class="qactions"><button class="btn" type="submit">Round it</button><button class="btn alt" type="button" id="rClear">Clear</button></div>
 <div class="out" aria-live="polite"></div>
 </form>
@@ -212,9 +213,29 @@ def build(shell):
 <li>1.875 as a liquid dose.</li>
 <li>0.342 as a liquid dose. Why does it keep two decimal places?</li>
 <li>31.25 as a gravity drip rate.</li>
-<li>84.09 as a weight.</li>
+<li>84.09 as a weight changed from pounds.</li>
 <li>1.3 as tablets. What does the tool say?</li>
 </ul>"""
+
+    s17 = f"""<h2>1.7 Your Exam and Your Competencies</h2>
+<p>Medication math is on the licensing exams, and it is part of what your regulator expects on your first day of work.</p>
+<ul>
+<li>Practical nurses in Ontario and British Columbia write the <strong>REx-PN</strong>. Its test plan expects you to calculate medication doses and to work out and monitor IV flow rates ({PN_PLAN}).</li>
+<li>Registered nurses write the <strong>NCLEX-RN</strong>. Its test plan expects you to calculate doses, to use judgment about the answer and to decide if an order is right for the patient ({RN_PLAN}).</li>
+<li>Other provinces and territories may use a different practical nursing exam. Ask your regulator.</li>
+</ul>
+<p>In Ontario, the entry-level competencies say that a new nurse uses pharmacology and safe medication practice. This is competency 1.11 for registered nurses and competency 62 for registered practical nurses ({CNO_CITE}). Every chapter of this book practises it. Table 1.3 shows where the exam topics are.</p>
+{table("Table 1.3 Where this book practises the exam topics", ["Chapters", "What you practise", "REx-PN", "NCLEX-RN"], [
+    ["1 to 7", "Units, labels, tablets, liquids, injections", "Dose calculations", "Dose calculations"],
+    ["3 and 9", "Reading an order, and deciding if a dose is safe", "Checking that an order is right and accurate", "Checking that a medication order is right for the client"],
+    ["8", "Doses by weight", "Dose calculations", "Dose calculations"],
+    ["10 and 11", "Pump rates, drip rates and infusion time", "IV flow rates", "Dose calculations"],
+    ["12 and 13", "Insulin, heparin and other high-alert infusions", "Dose calculations and IV flow rates", "Dose calculations, with clinical judgment"],
+    ["14", "Intake and output", "Intake and output", "Intake and output"],
+    ["15", "Two mixed tests", "All of these", "All of these"],
+    ["Appendix A", "Titration, IV insulin and children’s fluids", "Not expected", "Titrating a dose inside the ordered range"],
+], row_head=True)}
+<p class="note">The table is this book’s own summary of the public test plans, in plain words. The exam owners did not write or approve this book. Test plans change, so read the one for the year you write.</p>"""
 
     summary = f"""<h2>Survival Card</h2>
 <p>The whole chapter on one screen. Take a screenshot.</p>
@@ -224,7 +245,7 @@ def build(shell):
 <h3>Five calculator habits</h3>
 <ol><li>Clear first.</li><li>Type left to right.</li><li>Press = once, at the end.</li><li>Read the screen.</li><li>Do it twice.</li></ol>
 <h3>Rounding</h3>
-<ul><li>Round once, at the end. 5 or more rounds up.</li><li>Tablets and capsules: do not round.</li><li>Liquids: one decimal place. Under 1 mL: two.</li><li>Weight in kg: one decimal place.</li><li>Pump rate, drip rate and minutes: whole number.</li></ul>
+<ul><li>Round once, at the end. 5 or more rounds up.</li><li>Tablets and capsules: do not round.</li><li>Liquids: one decimal place. Under 1 mL: two.</li><li>Weight changed from pounds: one decimal place. Weight charted in kg: do not round.</li><li>Pump rate, drip rate and minutes: whole number.</li></ul>
 <h3>Writing numbers</h3>
 <ul><li>Zero in front: 0.5, never .5. No zero at the end: 5, never 5.0.</li><li>Write mcg, units, mL and daily in full.</li></ul>
 <h3>Red flags</h3>
@@ -258,6 +279,7 @@ def build(shell):
         ("s1-4", "1.4 Rounding", "text", s14),
         ("s1-5", "1.5 Writing Numbers Safely", "text", s15),
         ("round-it", "1.6 Round It", "text", tool),
+        ("s1-7", "1.7 Your Exam and Your Competencies", "text", s17),
         ("summary", "Survival Card", "text", summary),
         ("practice", "Practice Questions", "questions", practice),
     ]

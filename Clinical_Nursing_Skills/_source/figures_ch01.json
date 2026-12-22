@@ -1,0 +1,129 @@
+[
+ {
+  "slug": "room",
+  "commons_title": "Patient room with hospital bed.jpg",
+  "file": "cns01_room.jpg",
+  "width": 1064,
+  "height": 1600,
+  "licence": "Public domain",
+  "licence_url": null,
+  "author": "Diane A. Reid (Photographer)",
+  "alt": "Photograph of an empty hospital room with an electric bed, its side rails up, a monitor on a ceiling-mounted arm, a window and a clear wooden floor.",
+  "caption": "The client's environment is the bed space and everything in it. Clean your hands before you touch any of it, and again when you leave."
+ },
+ {
+  "slug": "hh_station",
+  "commons_title": "HandCleaning.JPG",
+  "file": "cns01_hh_station.jpg",
+  "width": 1354,
+  "height": 1600,
+  "licence": "CC BY-SA 3.0",
+  "licence_url": "https://creativecommons.org/licenses/by-sa/3.0",
+  "author": "James Heilman, MD",
+  "alt": "Photograph of a hand-cleaning station at a hospital entrance: three hand rub dispensers under a sign that reads A Safer UHN Starts Here, Please Clean Your Hands, University Health Network.",
+  "caption": "A hand rub station at the University Health Network in Toronto. Clean your hands before and after every contact with a client or the client's environment."
+ },
+ {
+  "slug": "curtain",
+  "commons_title": "Curtain privacy.jpg",
+  "file": "cns01_curtain.jpg",
+  "width": 1200,
+  "height": 1600,
+  "licence": "CC BY-SA 2.0",
+  "licence_url": "https://creativecommons.org/licenses/by-sa/2.0",
+  "author": "With Associates",
+  "alt": "Photograph of a blue patterned privacy curtain hanging from a ceiling track around a hospital bed space, with a gap where the two panels meet.",
+  "caption": "A privacy curtain protects what others can see, not what they can hear. Close the gap, and lower your voice."
+ },
+ {
+  "slug": "bed_manual_electric",
+  "commons_title": "Home Care Hospital Bed Manual & Electric.png",
+  "file": "cns01_bed_manual_electric.png",
+  "width": 1024,
+  "height": 768,
+  "licence": "CC BY-SA 4.0",
+  "licence_url": "https://creativecommons.org/licenses/by-sa/4.0",
+  "author": "BruceBlaus",
+  "alt": "Drawing of two hospital beds. The manual bed has hand cranks at the foot end. The electric bed has a hand-held control. Both have wheels.",
+  "caption": "Manual and electric beds. Learn how to raise, lower and lock the bed before you need to."
+ },
+ {
+  "slug": "bed_panel",
+  "commons_title": "Hill-Rom hospital bed patient control panel.JPG",
+  "file": "cns01_bed_panel.jpg",
+  "width": 1600,
+  "height": 756,
+  "licence": "CC BY-SA 3.0",
+  "licence_url": "https://creativecommons.org/licenses/by-sa/3.0",
+  "author": "BrokenSphere",
+  "change": "Cropped.",
+  "crop": [
+   0,
+   0.17,
+   1,
+   0.8
+  ],
+  "alt": "Photograph of the control panel on the inside of a hospital bed rail. On a blue panel, two up arrows above and two down arrows below a picture of a person in bed raise and lower the head and the knees. Round buttons work the room light, the reading light and the television. At each end is an orange button with a white cross, labelled Nurse.",
+  "caption": "Controls on a bed rail. Show the client which buttons move the bed and which one calls the nurse. Layouts differ from bed to bed."
+ },
+ {
+  "slug": "call_button",
+  "commons_title": "Nurse Call Button at Hospital (17238701230).jpg",
+  "file": "cns01_call_button.jpg",
+  "width": 1200,
+  "height": 1600,
+  "licence": "CC BY 2.0",
+  "licence_url": "https://creativecommons.org/licenses/by/2.0",
+  "author": "Tony Webster from Minneapolis, Minnesota, United States",
+  "alt": "Photograph of a hand-held call device with a large red button that shows a nurse symbol, and smaller buttons labelled water, toilet and pain.",
+  "caption": "A hand-held call device. Put it where the client can reach it, and ask the client to show you how it works."
+ },
+ {
+  "slug": "call_pad",
+  "commons_title": "Intercall Systems pancake cord set.jpg",
+  "file": "cns01_call_pad.jpg",
+  "width": 800,
+  "height": 800,
+  "licence": "CC BY-SA 4.0",
+  "licence_url": "https://creativecommons.org/licenses/by-sa/4.0",
+  "author": "Fatcatpaperie",
+  "alt": "Photograph of a soft-touch call pad: a round, flat grey pad about the size of a palm, on a flat mounting tab with a metal grommet, joined to a grey cord.",
+  "caption": "A soft-touch (pancake) call pad needs only light pressure. Put it where the client can move: under a hand, beside the cheek on the pillow, or by an elbow. Watch the client use it before you leave."
+ },
+ {
+  "slug": "barcode",
+  "commons_title": "Patient Identification.png",
+  "file": "cns01_barcode.png",
+  "width": 1500,
+  "height": 1500,
+  "licence": "CC BY-SA 4.0",
+  "licence_url": "https://creativecommons.org/licenses/by-sa/4.0",
+  "author": "BruceBlaus",
+  "alt": "Drawing of a caregiver in green scrubs holding a scanner to the identification band on a seated client's wrist, beside a computer cart. A close-up shows the scanner over the band.",
+  "caption": "Scanning the identification band at the bedside. The scanner adds a check. It does not replace asking the client."
+ },
+ {
+  "slug": "clock24",
+  "commons_title": "Clockface graphic, without hands, with arabic numerals (1-12+13-24), white.svg",
+  "file": "cns01_clockface.svg",
+  "width": 960,
+  "height": 960,
+  "licence": "CC0",
+  "licence_url": "http://creativecommons.org/publicdomain/zero/1.0/deed.en",
+  "author": "Torr3",
+  "alt": "A clock face without hands. The outer ring shows the usual hours, 1 to 12. The inner ring shows the matching hours from 13 to 24, so 1 is beside 13, 6 is beside 18 and 12 is beside 24.",
+  "caption": "The 24-hour clock. The outer numbers are the usual clock, and the inner numbers are the hours after noon. From 1:00 a.m. to 11:59 a.m., write 0100 to 1159. Noon is 1200. From 1:00 p.m., add 12 to the hour: 2:00 p.m. is 1400. Midnight is 0000, or 2400 as your agency directs."
+ },
+ {
+  "slug": "nurses_station",
+  "commons_title": "Fiona Stanley Hospital gnangarra-13.jpg",
+  "file": "cns01_nurses_station.jpg",
+  "width": 1600,
+  "height": 1060,
+  "licence": "CC BY 2.5 au",
+  "licence_url": "https://creativecommons.org/licenses/by/2.5/au/deed.en",
+  "author": "Gnangarra",
+  "alt": "Photograph of an empty ward reception desk with three computer screens behind it, open to a wide hospital corridor with handrails.",
+  "caption": "A ward desk beside a public corridor. Anyone who walks past can read an unlocked screen or a paper left on the counter."
+ }
+]

@@ -68,14 +68,14 @@ def build(shell):
              "Give double the mealtime insulin to cover the breakfast.",
              "Give no mealtime or correction insulin now. Follow the hypoglycemia protocol.",
              "Wait for the next scheduled reading before doing anything."], "c",
-            "<strong>C is correct.</strong> 3.6 mmol/L is below 4.0 mmol/L. That is hypoglycemia. Give no mealtime or correction insulin now. Treat the low blood glucose as your agency’s protocol says. Tell the prescriber. The prescriber decides about the mealtime dose. <strong>A is incorrect:</strong> mealtime insulin now lowers a low blood glucose further. Treat the low first. The prescriber decides about the mealtime dose. <strong>B is incorrect:</strong> more insulin lowers blood glucose further. <strong>D is incorrect:</strong> a low blood glucose is treated now.")
-    assert fmt(8 / 100) == "0.08" and fmt(0.8 * 100) == "80"
-    bank.mc("You need to give <strong>8 units</strong> of U-100 insulin from a vial. What do you use?",
-            ["An insulin syringe, drawn up to the 8-unit line.",
-             "A 1 mL syringe marked in mL (a tuberculin syringe), drawn up to the 0.8 mL line.",
-             "A 3 mL syringe, drawn up to the 0.8 mL line.",
-             "A 1 mL syringe marked in mL (a tuberculin syringe), drawn up to the 0.08 mL line."], "a",
-            "<strong>A is correct.</strong> Insulin is drawn up in an insulin syringe, which is marked in units. There is nothing to convert. <strong>B and C are incorrect:</strong> 0.8 mL of U-100 insulin is 80 units, ten times the dose. <strong>D is incorrect:</strong> 0.08 mL is the right amount. But in a syringe marked in mL, the decimal point is easy to put in the wrong place. Then 8 units becomes 80. Never use one for insulin.")
+            "<strong>C is correct.</strong> 3.6 mmol/L is below 4.0 mmol/L. That is hypoglycemia. Give no mealtime or correction insulin now. Treat the low blood glucose as your agency’s protocol says. Tell the prescriber. The prescriber decides about the mealtime dose. <strong>A is incorrect:</strong> mealtime insulin now lowers a low blood glucose further. Treat the low first. <strong>B is incorrect:</strong> more insulin lowers blood glucose further. <strong>D is incorrect:</strong> a low blood glucose is treated now.")
+    assert fmt(6 / 100) == "0.06" and fmt(0.6 * 100) == "60"
+    bank.mc("You need to give <strong>6 units</strong> of U-100 insulin from a vial. What do you use?",
+            ["An insulin syringe, drawn up to the 6-unit line.",
+             "A 1 mL syringe marked in mL (a tuberculin syringe), drawn up to the 0.6 mL line.",
+             "A 3 mL syringe, drawn up to the 0.6 mL line.",
+             "A 1 mL syringe marked in mL (a tuberculin syringe), drawn up to the 0.06 mL line."], "a",
+            "<strong>A is correct.</strong> Insulin is drawn up in an insulin syringe, which is marked in units. There is nothing to convert. <strong>B and C are incorrect:</strong> 0.6 mL of U-100 insulin is 60 units, ten times the dose. <strong>D is incorrect:</strong> 0.06 mL is the right amount. But in a syringe marked in mL, the decimal point is easy to put in the wrong place. Then 6 units becomes 60. Never use one for insulin.")
     u, label = correction(21.4)
     assert (u, label) == (12, "More than 18.0") and SCALE[-1][3]
     bank.mc("Use the example scale above. Before supper, the blood glucose is <strong>21.4 mmol/L</strong>. The order is for correction insulin by the scale. What do you do?",
@@ -113,6 +113,7 @@ def build(shell):
 {box("clinical-safety", "Insulin pens", "<p>One pen, one patient. Never share a pen, even with a new needle.</p><p>Prime the pen before every dose. This means giving a small test shot into the air, often 2 units. Follow the pen’s instructions. This priming shot is not part of the dose.</p><p>After the dose, hold the needle in for as long as the pen’s instructions say, often 6 to 10 seconds.</p>")}
 </div>
 {box("clinical-safety", "Write the word units", f"<p>Never write U for units. A handwritten U looks like a zero, so 10U is read as 100 ({ISMP_CITE}).</p><p>In a dose, always write the word units.</p>")}
+{box("canadian-context", "mmol/L, not mg/dL", "<p>In Canada, blood glucose is measured in mmol/L. In the United States it is measured in mg/dL, and the numbers are about 18 times bigger: 10 mmol/L is about 180 mg/dL. Some American websites, videos and scales use mg/dL. Never use one with a Canadian meter reading.</p>")}
 {box("clinical-judgment", "Stronger insulins", "<p>Some insulins are stronger than U-100, such as U-200, U-300 and U-500. In Canada, they come in their own pens, which count the units for you. Never draw insulin out of a pen with a syringe. Never draw up a stronger insulin with a U-100 syringe.</p>")}"""
 
     s2 = f"""<h2>12.2 Reading a Correction Scale</h2>
@@ -159,7 +160,7 @@ def build(shell):
     ("Is it in units, in an insulin syringe or pen?", ["Never a mL syringe. Never the letter U."]),
     ("Has it been double checked?", ["Many agencies require an independent double check of insulin. Follow your agency’s policy. A second person checks the order, the blood glucose, the insulin and the dose in the syringe."]),
 ])}
-{box("clinical-safety", "Red flags", "<ul><li>A blood glucose below 4.0 mmol/L.</li><li>A dose that will not fit in one insulin syringe.</li><li>A dose much bigger than this patient’s usual dose.</li></ul><p>A red flag means: Stop. Recheck. Ask.</p>")}"""
+{box("clinical-safety", "Three insulin red flags", "<ul><li>A blood glucose below 4.0 mmol/L.</li><li>A dose that will not fit in one insulin syringe.</li><li>A dose much bigger than this patient’s usual dose.</li></ul><p>A red flag means: Stop. Recheck. Ask.</p>")}"""
 
     tool = """<h2>12.5 Scale It</h2>
 <p>Type a blood glucose reading. The tool finds the row on this chapter’s example scale. Add a mealtime dose if you want the total.</p>
@@ -232,6 +233,5 @@ def build(shell):
     doc = shell.chapter(N, "Chapter 12 of Survival Math: A Canadian Open Text. Insulin: units and insulin syringes, reading a correction scale in mmol/L, adding doses, and the checks a high-alert medication needs.",
                         ["Insulin has almost no math. You read a table and you add. But insulin is a high-alert medication, so every step is checked.",
                          "This chapter shows you how to read a correction scale and what to check before a dose is given."],
-                        pages, bank, terms, outcomes=outcomes, tool={"id": "scale-it", "label": "Scale It"}, search_hint="e.g. units, scale", extra_data={"scale": scale},
-                        extra_refs="<p>Diabetes Canada Clinical Practice Guidelines Expert Working Group. (2023). Hypoglycemia in adults. <em>Canadian Journal of Diabetes, 47</em>(7), 548–559. https://doi.org/10.1016/j.jcjd.2023.08.003</p>")
+                        pages, bank, terms, outcomes=outcomes, tool={"id": "scale-it", "label": "Scale It"}, search_hint="e.g. units, scale", extra_data={"scale": scale})
     return FILES[N], doc, bank

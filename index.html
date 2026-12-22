@@ -382,7 +382,7 @@ a,button,summary,[role=button]{font-family:"OSN Chevron",var(--osn-font,"Atkinso
 .pager a b,.pager a strong{font-family:inherit!important}
 </style>
 <style id="osn-home-version">
-/* ==== Homepage: set like the front matter of a textbook. Two books with their covers, then the tools, in ruled sections ==== */
+/* ==== Homepage: set like the front matter of a textbook. Three books with their covers, then the tools, in ruled sections ==== */
 .hero{grid-template-columns:1fr;gap:0;padding:44px 0 40px;margin-bottom:0}
 .hero h1{max-width:none;font-size:clamp(29px,3.2vw,42px);text-wrap:balance}
 .hero h1::after{margin-top:16px}
@@ -392,14 +392,14 @@ a,button,summary,[role=button]{font-family:"OSN Chevron",var(--osn-font,"Atkinso
 .home-h{margin:0 0 24px;padding-bottom:10px;font-size:clamp(22px,2.2vw,27px);line-height:1.25;color:var(--primary);border-bottom:2px solid var(--primary)}
 
 .hl-row{display:grid;gap:32px 40px}
-.hl-books{grid-template-columns:repeat(2,minmax(0,1fr))}
+.hl-books{grid-template-columns:repeat(3,minmax(0,1fr))}
 .hl-tools{grid-template-columns:repeat(3,minmax(0,1fr));gap:32px}
 .hl{display:flex;flex-direction:column;gap:6px;color:var(--ink)}
 .hl h3{margin:0;font-size:21px;line-height:1.25;color:var(--primary)}
 .hl p{margin:0;font-size:16px;line-height:1.55}
 .hl-kicker{font-size:13.5px;font-weight:700;color:var(--accent-ink)}
 .hl .hl-meta{margin-top:4px;font-size:14px;color:var(--muted)}
-/* A book: the cover beside its title */
+/* A book: the cover beside its title (above it on wide screens) */
 .hl-book{display:grid;grid-template-columns:184px minmax(0,1fr);gap:0 26px;align-items:center}
 .hl-book h3{font-size:24px;text-wrap:balance}
 .hl-sub{display:inline-block}
@@ -410,6 +410,8 @@ a,button,summary,[role=button]{font-family:"OSN Chevron",var(--osn-font,"Atkinso
 .hl-cover{display:block;width:100%;height:auto;border-radius:3px;box-shadow:0 0 0 1px rgba(30,58,95,.18),0 8px 22px rgba(15,23,34,.2)}
 .hl-shot{display:block;width:100%;height:auto;border-radius:6px;margin:0 0 8px}
 @media (max-width:960px){.hl-books{grid-template-columns:1fr}}
+/* three books side by side: each cover goes above its title */
+@media (min-width:961px){.hl-book{grid-template-columns:1fr;gap:20px 0;align-content:start}.hl-book .hl-cover{width:210px}.hl-book h3{font-size:22px}}
 @media (max-width:760px){.hl-tools{grid-template-columns:1fr}}
 @media (min-width:521px) and (max-width:760px){.hl-tools .hl{display:grid;grid-template-columns:232px minmax(0,1fr);grid-template-rows:auto auto 1fr;gap:4px 24px}.hl-tools .hl-shot{grid-row:1/-1;margin:0}}
 @media (max-width:480px){.hl-book{grid-template-columns:116px minmax(0,1fr);gap:0 18px;align-items:start}.hl-book h3{font-size:19px}.hl-book p{font-size:15px}}
@@ -542,6 +544,26 @@ main:focus{outline:none}
     "url": "https://opensourcenursing.ca/"
    },
    "description": "Medication math for nursing students, one calculator formula at a time."
+  },
+  {
+   "@type": "Book",
+   "name": "Clinical Nursing Skills: A Canadian Open Text",
+   "url": "https://opensourcenursing.ca/Clinical_Nursing_Skills/",
+   "bookEdition": "First Edition",
+   "inLanguage": "en-CA",
+   "isAccessibleForFree": true,
+   "license": "https://creativecommons.org/licenses/by-nc-sa/4.0/",
+   "author": {
+    "@type": "Person",
+    "name": "Andrew Lee",
+    "honorificSuffix": "BEd, BN, MN, RN, CCN(C)"
+   },
+   "publisher": {
+    "@type": "Organization",
+    "name": "Open Source Nursing",
+    "url": "https://opensourcenursing.ca/"
+   },
+   "description": "167 clinical skills for Canadian RPN and RN students, with the reason and the evidence for every step."
   }
  ]
 }
@@ -595,10 +617,37 @@ main:focus{outline:none}
   <ul>
     <li><a href="games/rosies-rounds/">Play Rosie's Rounds, flash cards for anatomy and physiology and med-surg key terms</a></li>
   </ul>
+  <h2>Clinical Nursing Skills: A Canadian Open Text</h2>
+  <ul>
+      <li><a href="Clinical_Nursing_Skills/">Clinical Nursing Skills: 167 skills with the reason and the evidence for every step</a></li>
+      <li><a href="Clinical_Nursing_Skills/Clinical_Nursing_Skills.pdf">Download Clinical Nursing Skills (PDF, 16 MB)</a></li>
+      <li><a href="Clinical_Nursing_Skills/Clinical_Nursing_Skills_Checklists.pdf">Clinical Nursing Skills: download the checklists (PDF, steps only)</a></li>
+      <li><a href="Clinical_Nursing_Skills/reference.html">Clinical Nursing Skills: skills A to Z, glossary and usual values</a></li>
+      <li><a href="Clinical_Nursing_Skills/CNS01_Foundations.html">Clinical Nursing Skills Chapter 1: Foundations: Scope, Consent, Identification and Documentation</a></li>
+      <li><a href="Clinical_Nursing_Skills/CNS02_Infection_Prevention.html">Clinical Nursing Skills Chapter 2: Infection Prevention and Control</a></li>
+      <li><a href="Clinical_Nursing_Skills/CNS03_Mobility.html">Clinical Nursing Skills Chapter 3: Safe Client Handling, Positioning and Mobility</a></li>
+      <li><a href="Clinical_Nursing_Skills/CNS04_Hygiene.html">Clinical Nursing Skills Chapter 4: Hygiene, Skin Integrity and Bedmaking</a></li>
+      <li><a href="Clinical_Nursing_Skills/CNS05_Vital_Signs.html">Clinical Nursing Skills Chapter 5: Vital Signs and Body Measurements</a></li>
+      <li><a href="Clinical_Nursing_Skills/CNS06_Physical_Assessment.html">Clinical Nursing Skills Chapter 6: Physical Assessment Techniques</a></li>
+      <li><a href="Clinical_Nursing_Skills/CNS07_Pain_Comfort.html">Clinical Nursing Skills Chapter 7: Pain Assessment and Comfort Measures</a></li>
+      <li><a href="Clinical_Nursing_Skills/CNS08_Nutrition_Enteral.html">Clinical Nursing Skills Chapter 8: Nutrition, Feeding and Enteral Tubes</a></li>
+      <li><a href="Clinical_Nursing_Skills/CNS09_Urinary.html">Clinical Nursing Skills Chapter 9: Urinary Elimination and Catheterization</a></li>
+      <li><a href="Clinical_Nursing_Skills/CNS10_Bowel_Ostomy.html">Clinical Nursing Skills Chapter 10: Bowel Elimination and Ostomy Care</a></li>
+      <li><a href="Clinical_Nursing_Skills/CNS11_Specimens_POCT.html">Clinical Nursing Skills Chapter 11: Specimen Collection and Point-of-Care Testing</a></li>
+      <li><a href="Clinical_Nursing_Skills/CNS12_Medications.html">Clinical Nursing Skills Chapter 12: Medication Administration: Principles and Non-Parenteral Routes</a></li>
+      <li><a href="Clinical_Nursing_Skills/CNS13_Injections.html">Clinical Nursing Skills Chapter 13: Injections: Intradermal, Subcutaneous and Intramuscular</a></li>
+      <li><a href="Clinical_Nursing_Skills/CNS14_IV_Therapy.html">Clinical Nursing Skills Chapter 14: Intravenous Therapy and Vascular Access</a></li>
+      <li><a href="Clinical_Nursing_Skills/CNS15_Wound_Care.html">Clinical Nursing Skills Chapter 15: Surgical Asepsis, Wound Care and Drains</a></li>
+      <li><a href="Clinical_Nursing_Skills/CNS16_Respiratory.html">Clinical Nursing Skills Chapter 16: Respiratory Care and Oxygen Therapy</a></li>
+      <li><a href="Clinical_Nursing_Skills/CNS17_Perioperative.html">Clinical Nursing Skills Chapter 17: Perioperative Care</a></li>
+      <li><a href="Clinical_Nursing_Skills/CNS18_Client_Safety.html">Clinical Nursing Skills Chapter 18: Client Safety: Falls, Restraints, Seizures and De-escalation</a></li>
+      <li><a href="Clinical_Nursing_Skills/CNS19_Emergency_Response.html">Clinical Nursing Skills Chapter 19: Emergency Response</a></li>
+      <li><a href="Clinical_Nursing_Skills/CNS20_Lifespan.html">Clinical Nursing Skills Chapter 20: Lifespan and Specialty Skills</a></li>
+  </ul>
   <h2>Survival Math: A Canadian Open Text</h2>
   <ul>
       <li><a href="Survival_Math/">Survival Math: medication math with a calculator, one formula at a time</a></li>
-      <li><a href="Survival_Math/Survival_Math.pdf">Download Survival Math (PDF, 1 MB)</a></li>
+      <li><a href="Survival_Math/Survival_Math.pdf">Download Survival Math (PDF, 2 MB)</a></li>
       <li><a href="Survival_Math/SM01_Start_Here_Find_Plug_Check.html">Survival Math Chapter 1: Start Here: Find, Plug, Check</a></li>
       <li><a href="Survival_Math/SM02_Units_and_Conversions.html">Survival Math Chapter 2: Units and Conversions</a></li>
       <li><a href="Survival_Math/SM03_Reading_the_Order_and_the_Label.html">Survival Math Chapter 3: Reading the Order and the Label</a></li>
@@ -618,7 +667,7 @@ main:focus{outline:none}
   </ul>
   <h2>Medical-Surgical Nursing: A Canadian Open Text</h2>
   <ul>
-      <li><a href="Medical-Surgical_Nursing_A_Canadian_Open_Text.pdf">Download the full textbook (PDF, 22 MB)</a></li>
+      <li><a href="Medical-Surgical_Nursing_A_Canadian_Open_Text.pdf">Download the full textbook (PDF, 25 MB)</a></li>
       <li><a href="Ch01_MedSurg_Nursing_in_Canada.html">Chapter 1: Medical-Surgical Nursing in Canada</a></li>
       <li><a href="Ch02_Equity_Cultural_Safety_Indigenous_Health.html">Chapter 2: Equity, Cultural Safety and Indigenous Health</a></li>
       <li><a href="Ch03_Fluids_Electrolytes_Acid_Base.html">Chapter 3: Fluid, Electrolyte, and Acid–Base Imbalances</a></li>
@@ -759,6 +808,23 @@ main:focus{outline:none}
     '</section>';
   }
 
+  /* One PDF for each unit, made by _tools/medsurg_pdf/build_medsurg_pdf.py units */
+  var UNIT_PDFS = [
+    ['Unit_1_Foundations_of_Canadian_Medical_Surgical_Practice.pdf', '4.1 MB'],
+    ['Unit_2_Cross_Cutting_Clinical_Priorities_in_Adult_Care.pdf', '3.1 MB'],
+    ['Unit_3_Respiratory_Nursing_Care.pdf', '2.5 MB'],
+    ['Unit_4_Cardiovascular_and_Vascular_Nursing_Care.pdf', '4.1 MB'],
+    ['Unit_5_Hematologic_Immunologic_and_Endocrine_Care.pdf', '2.9 MB'],
+    ['Unit_6_Gastrointestinal_Hepatic_Biliary_and_Pancreatic_Care.pdf', '1.7 MB'],
+    ['Unit_7_Renal_Urologic_and_Reproductive_Health_Care.pdf', '2.4 MB'],
+    ['Unit_8_Neurologic_and_Cerebrovascular_Nursing_Care.pdf', '2.2 MB'],
+    ['Unit_9_Musculoskeletal_Integumentary_and_Sensory_Care.pdf', '2.8 MB']
+  ];
+  function unitPdf(u) {
+    var p = UNIT_PDFS[UNITS.indexOf(u)];
+    return p ? '<p class="ch-topics"><a href="Medical-Surgical_Units/' + p[0] + '" download>Download ' + esc(u[1]) + ' only (PDF, ' + p[1] + ')</a></p>' : '';
+  }
+
   /* The chapter list, grouped by unit. The title opens the chapter; the button downloads its slides. */
   function chapterListHtml() {
     var term = (state.search || '').trim().toLowerCase();
@@ -771,7 +837,7 @@ main:focus{outline:none}
       });
       if (!items.length) return '';
       shown += items.length;
-      return '<h2 class="unit-title">' + esc(u[1] + ': ' + u[2]) + '</h2><ul class="ch-list">' + items.map(function (c) {
+      return '<h2 class="unit-title">' + esc(u[1] + ': ' + u[2]) + '</h2>' + unitPdf(u) + '<ul class="ch-list">' + items.map(function (c) {
         return '<li class="ch-item"><span class="ch-num"><span class="visually-hidden">Chapter </span>' + c.n + '</span>' +
           '<div><a class="ch-title" href="' + esc(c.file) + '">' + esc(c.title) + '</a>' +
           '<p class="ch-topics">' + esc(c.topics) + '</p></div>' +
@@ -794,7 +860,7 @@ main:focus{outline:none}
   /* ==== Shared helpers for the homepage versions ==== */
   function findFormHtml() {
     return '<form class="find" action="search" method="get" role="search">' +
-      '<label for="homeFind">Search both textbooks</label>' +
+      '<label for="homeFind">Search all three textbooks</label>' +
       '<div class="find-row"><input type="search" id="homeFind" name="q" placeholder="e.g. sepsis, potassium, drip rate" autocomplete="off">' +
       '<button type="submit" class="btn">Search</button></div>' +
     '</form>';
@@ -807,9 +873,10 @@ main:focus{outline:none}
     }).join('') + '</ul></div>';
   }
 
-  /* The two textbooks with their covers, then the simulator and the games. Pictures are drawn by _tools/make_home_pictures.py. */
+  /* The three textbooks with their covers, then the simulator and the games. Pictures are drawn by _tools/make_home_pictures.py. */
   var SHOTS = {
     medsurg: ['assets/img/home/medsurg-cover-4dde9c3f.svg', 'Cover of Medical-Surgical Nursing: A Canadian Open Text'],
+    skills: ['assets/img/home/clinical-skills-cover-aea09fe0.svg', 'Cover of Clinical Nursing Skills: A Canadian Open Text'],
     math: ['assets/img/home/survival-math-cover-f96c1829.svg', 'Cover of Survival Math: A Canadian Open Text'],
     sim: ['assets/img/home/ehr-simulator-0cbb3dc6.svg', 'Drawing of a medication record on a computer screen, with two doses given, one due and one for later.'],
     game: ['assets/img/home/critical-cues-304b677a.svg', 'Drawing of a bedside monitor. The low oxygen saturation, 86%, is ringed in red.'],
@@ -827,6 +894,10 @@ main:focus{outline:none}
         '<h3><a class="card-open" data-action="go-view" data-target="medsurg" href="#medsurg">Medical-Surgical Nursing: <span class="hl-sub">A Canadian Open Text</span></a></h3>' +
         '<p>' + CH_DATA.length + ' chapters for Canadian practice, each with lecture slides and REx-PN and NCLEX-RN style questions.</p>' +
         '<p class="hl-meta">' + EDITION.medsurg + '</p></div></article>' +
+      '<article class="hl hl-book">' + cover('skills') + '<div class="hl-text">' +
+        '<h3><a class="card-open" href="Clinical_Nursing_Skills/">Clinical Nursing Skills: <span class="hl-sub">A Canadian Open Text</span></a></h3>' +
+        '<p>20 chapters and 167 skills for RPN and RN students, with the reason and the evidence for every step.</p>' +
+        '<p class="hl-meta">' + EDITION.skills + '</p></div></article>' +
       '<article class="hl hl-book">' + cover('math') + '<div class="hl-text">' +
         '<h3><a class="card-open" href="Survival_Math/">Survival Math: <span class="hl-sub">A Canadian Open Text</span></a></h3>' +
         '<p>Medication math with a calculator, one formula at a time, from units and labels to IV rates.</p>' +
@@ -849,12 +920,14 @@ main:focus{outline:none}
   /* Shown under each book's description. Update when a book is revised (see the errata page). */
   var EDITION = {
     medsurg: '1st edition, December 2026',
+    skills: '1st edition, December 2026',
     math: '1st edition, December 2026'
   };
   /* Ready-to-copy credit lines (title, author, source, licence) for instructors who reuse the work */
   var CC_URL = 'https://creativecommons.org/licenses/by-nc-sa/4.0/';
   var CREDITS = [
     ['medsurg', 'Medical-Surgical Nursing: A Canadian Open Text', 'https://opensourcenursing.ca/#medsurg'],
+    ['skills', 'Clinical Nursing Skills: A Canadian Open Text', 'https://opensourcenursing.ca/Clinical_Nursing_Skills/'],
     ['math', 'Survival Math: A Canadian Open Text', 'https://opensourcenursing.ca/Survival_Math/'],
     ['sim', 'Open Clinical EHR Simulator', 'https://opensourcenursing.ca/ehrsim.html']
   ];
@@ -886,10 +959,10 @@ main:focus{outline:none}
         '<div class="sec-head">' +
           '<div>' +
             '<h1 id="homeMedSurgDirHeading" tabindex="-1">Medical-Surgical Nursing: A Canadian Open Text</h1>' +
-            '<p>Choose a chapter to read it online, or download its lecture slides.</p>' +
+            '<p>Choose a chapter to read it online, or download its lecture slides. <a href="medsurg-competency-map">About this textbook</a> covers how it was made and reviewed, using it outside Ontario, the exams and the competency map.</p>' +
           '</div>' +
           '<div class="btn-row">' +
-            '<a class="btn sm" href="Medical-Surgical_Nursing_A_Canadian_Open_Text.pdf" download>Download the full textbook (PDF, 22 MB)</a>' +
+            '<a class="btn sm" href="Medical-Surgical_Nursing_A_Canadian_Open_Text.pdf" download>Download the full textbook (PDF, 25 MB)</a>' +
             '<a class="btn outline sm" data-action="go-view" data-target="home" href="#home">&larr; Home</a>' +
           '</div>' +
         '</div>' +

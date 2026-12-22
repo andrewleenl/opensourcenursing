@@ -1,0 +1,1149 @@
+{
+ "about": "One place for every chapter's learning outcomes and the CNO entry-to-practice competencies they meet. Change a number here and rebuild: the chapter tables and the crosswalk in the back matter follow. 'rn' numbers are role and number; 'rpn' numbers are from one list. 'rn_focus' lists the sections whose RN Focus boxes an RN outcome covers; check_book.py checks that none is left out. 'not_addressed' lists, in short paraphrase, every competency that no outcome meets: each competency is in one place or the other.",
+ "versions": {
+  "rn": "2019 document (in effect 2020)",
+  "rpn": "2023 document"
+ },
+ "chapters": {
+  "1": [
+   {
+    "outcome": "Carry out the same safe before-and-after routine around every nursing skill.",
+    "rn": "Clinician 1.10, 1.27; Communicator 3.1",
+    "rpn": "45, 51"
+   },
+   {
+    "outcome": "Identify the client with at least two person-specific identifiers before any care.",
+    "rn": "Clinician 1.8",
+    "rpn": "51"
+   },
+   {
+    "outcome": "Explain a procedure in plain language, check understanding with teach-back, and obtain informed consent.",
+    "rn": "Advocate 7.7, 7.10, 7.12, 7.13",
+    "rpn": "9, 36"
+   },
+   {
+    "outcome": "Decide whether an activity is within your authority, your setting and your competence, and act safely when it is not.",
+    "rn": "Professional 2.1; Collaborator 4.4",
+    "rpn": "1, 2, 3, 5, 68"
+   },
+   {
+    "outcome": "Document care in the health record so that it is accurate, complete, timely and secure.",
+    "rn": "Professional 2.4; Communicator 3.8",
+    "rpn": "33, 35, 38"
+   },
+   {
+    "outcome": "Report a concern and hand over care with SBAR, and close the loop.",
+    "rn": "Clinician 1.9; Communicator 3.7, 3.8",
+    "rpn": "41, 64, 65, 79"
+   },
+   {
+    "outcome": "Carry out the duties that follow a finding that a client is not capable, and change the assignment when the client's needs outgrow it.",
+    "rn": "Collaborator 4.4; Coordinator 5.1, 5.3; Advocate 7.10, 7.12, 7.13",
+    "rpn": "RN outcome",
+    "rn_focus": [
+     "1.3",
+     "1.4"
+    ]
+   }
+  ],
+  "2": [
+   {
+    "outcome": "Clean your hands with alcohol-based hand rub at each of the 4 Moments, covering every surface until dry.",
+    "rn": "Clinician 1.27",
+    "rpn": "51"
+   },
+   {
+    "outcome": "Choose soap and water when it is needed, and wash without recontaminating your hands.",
+    "rn": "Clinician 1.27",
+    "rpn": "51"
+   },
+   {
+    "outcome": "Do a point-of-care risk assessment before every contact, and use routine practices with every client.",
+    "rn": "Clinician 1.7, 1.27",
+    "rpn": "42, 51, 58"
+   },
+   {
+    "outcome": "Put on personal protective equipment in the right order, so that nothing is left exposed.",
+    "rn": "Clinician 1.27",
+    "rpn": "51"
+   },
+   {
+    "outcome": "Take off personal protective equipment in the right order, without contaminating yourself.",
+    "rn": "Clinician 1.27",
+    "rpn": "51"
+   },
+   {
+    "outcome": "Inspect, put on and seal-check the N95 respirator you were fit-tested for, and act on a leak.",
+    "rn": "Clinician 1.27; Professional 2.14",
+    "rpn": "51, 58"
+   },
+   {
+    "outcome": "Recognize when contact, droplet or airborne precautions are needed, start them, and report.",
+    "rn": "Clinician 1.27; Communicator 3.8",
+    "rpn": "41, 51, 64"
+   },
+   {
+    "outcome": "Handle sharps safely, and respond to a needlestick or splash without delay.",
+    "rn": "Professional 2.14",
+    "rpn": "51, 58"
+   },
+   {
+    "outcome": "Lead the first hour after a possible airborne exposure, or after a colleague's needlestick injury.",
+    "rn": "Professional 2.14; Communicator 3.7; Coordinator 5.2, 5.3",
+    "rpn": "RN outcome",
+    "rn_focus": [
+     "2.7",
+     "2.8"
+    ]
+   }
+  ],
+  "3": [
+   {
+    "outcome": "Protect yourself and the client by assessing first, using equipment, and refusing to lift by hand.",
+    "rn": "Clinician 1.7; Professional 2.14",
+    "rpn": "51, 58"
+   },
+   {
+    "outcome": "Position a client in bed safely and comfortably, with pressure kept off the bones.",
+    "rn": "Clinician 1.13",
+    "rpn": "45"
+   },
+   {
+    "outcome": "Move a client up in bed with slider sheets, and logroll a client whose spine must stay in line.",
+    "rn": "Clinician 1.13; Professional 2.14",
+    "rpn": "45, 51"
+   },
+   {
+    "outcome": "Sit a client on the side of the bed, judge whether they are ready to stand, and recognize when to stop.",
+    "rn": "Clinician 1.7, 1.8",
+    "rpn": "41, 45, 51"
+   },
+   {
+    "outcome": "Transfer a client with a belt, a sit-to-stand lift or a total lift, and choose the right one.",
+    "rn": "Clinician 1.13; Professional 2.14",
+    "rpn": "45, 51"
+   },
+   {
+    "outcome": "Help a client to walk, and respond safely if the client starts to fall.",
+    "rn": "Clinician 1.8, 1.13",
+    "rpn": "45, 51"
+   },
+   {
+    "outcome": "Check the fit of a cane, walker or crutches, and teach the client to use it, including on stairs.",
+    "rn": "Clinician 1.13; Educator 8.1, 8.4",
+    "rpn": "47, 48, 50"
+   },
+   {
+    "outcome": "Carry out range-of-motion exercises without causing pain or injury.",
+    "rn": "Clinician 1.13",
+    "rpn": "45"
+   },
+   {
+    "outcome": "Find out why a client's ability to stand or transfer has changed, and correct the plan for the whole team.",
+    "rn": "Clinician 1.4, 1.6; Coordinator 5.1; Leader 6.2",
+    "rpn": "RN outcome",
+    "rn_focus": [
+     "3.5",
+     "3.6"
+    ]
+   }
+  ],
+  "4": [
+   {
+    "outcome": "Give a complete bed bath that is warm, private, safe and suited to the client's skin.",
+    "rn": "Clinician 1.13",
+    "rpn": "45"
+   },
+   {
+    "outcome": "Give perineal care with dignity and consent, without carrying microorganisms toward the urethra.",
+    "rn": "Clinician 1.13",
+    "rpn": "45"
+   },
+   {
+    "outcome": "Help a conscious client with mouth care, and explain why brushing matters more than rinsing.",
+    "rn": "Clinician 1.13",
+    "rpn": "45"
+   },
+   {
+    "outcome": "Clean the mouth of an unconscious client while protecting the airway.",
+    "rn": "Clinician 1.8, 1.13",
+    "rpn": "45, 51"
+   },
+   {
+    "outcome": "Clean, store and return dentures without loss or damage.",
+    "rn": "Clinician 1.13",
+    "rpn": "45"
+   },
+   {
+    "outcome": "Care for hair of any texture, and shave a client safely.",
+    "rn": "Clinician 1.13",
+    "rpn": "45"
+   },
+   {
+    "outcome": "Inspect and clean the feet and nails, and recognize when nail care needs a nurse or other professional with foot care training.",
+    "rn": "Clinician 1.7, 1.13",
+    "rpn": "45"
+   },
+   {
+    "outcome": "Clean the eyes and outer ears, and look after glasses, an artificial eye and hearing aids.",
+    "rn": "Clinician 1.13",
+    "rpn": "45"
+   },
+   {
+    "outcome": "Make an unoccupied and an occupied bed without spreading microorganisms or hurting the client or yourself.",
+    "rn": "Clinician 1.27",
+    "rpn": "51"
+   },
+   {
+    "outcome": "Assess skin of any tone, score pressure injury risk, and put a prevention and turning plan in place.",
+    "rn": "Clinician 1.2, 1.5, 1.7",
+    "rpn": "37, 44, 51"
+   },
+   {
+    "outcome": "Question an order set that the evidence no longer supports, and adapt the skin plan for a client who is too unstable to turn.",
+    "rn": "Clinician 1.5, 1.6; Leader 6.2; Advocate 7.2; Scholar 9.2",
+    "rpn": "RN outcome",
+    "rn_focus": [
+     "4.4",
+     "4.10"
+    ]
+   }
+  ],
+  "5": [
+   {
+    "outcome": "Choose a temperature route that suits the client, measure it correctly, and explain why a normal reading does not rule out fever.",
+    "rn": "Clinician 1.2",
+    "rpn": "37"
+   },
+   {
+    "outcome": "Count and describe a radial pulse: rate, rhythm, force and equality.",
+    "rn": "Clinician 1.2",
+    "rpn": "37"
+   },
+   {
+    "outcome": "Find the apical site and count the apical pulse for a full minute.",
+    "rn": "Clinician 1.2",
+    "rpn": "37"
+   },
+   {
+    "outcome": "Measure a pulse deficit with a second nurse, and report it.",
+    "rn": "Clinician 1.2, 1.4",
+    "rpn": "37"
+   },
+   {
+    "outcome": "Count respirations for a full minute without the client changing how they breathe.",
+    "rn": "Clinician 1.2",
+    "rpn": "37"
+   },
+   {
+    "outcome": "Measure blood pressure by hand with the two-step method and a cuff that fits.",
+    "rn": "Clinician 1.2",
+    "rpn": "37"
+   },
+   {
+    "outcome": "Measure blood pressure with a validated automated device, and know when to switch to a manual reading.",
+    "rn": "Clinician 1.2",
+    "rpn": "37"
+   },
+   {
+    "outcome": "Measure orthostatic vital signs safely and interpret the result.",
+    "rn": "Clinician 1.2, 1.7",
+    "rpn": "37, 51"
+   },
+   {
+    "outcome": "Measure oxygen saturation, and recognize when the number may be wrong, including in clients with dark skin.",
+    "rn": "Clinician 1.2",
+    "rpn": "37"
+   },
+   {
+    "outcome": "Measure height, weight and waist respectfully, calculate body mass index, and explain its limits.",
+    "rn": "Clinician 1.2",
+    "rpn": "37"
+   },
+   {
+    "outcome": "Use an early warning score together with clinical judgment, and escalate care in time.",
+    "rn": "Clinician 1.9",
+    "rpn": "41, 60"
+   },
+   {
+    "outcome": "Judge what a temperature or a warning score can miss in a frail or unstable client, and decide which nurse should give the care.",
+    "rn": "Clinician 1.4, 1.9; Collaborator 4.4; Coordinator 5.3; Scholar 9.1",
+    "rpn": "RN outcome",
+    "rn_focus": [
+     "5.1",
+     "5.11"
+    ]
+   }
+  ],
+  "6": [
+   {
+    "outcome": "Use inspection, palpation, percussion and auscultation correctly, with consent and clean equipment.",
+    "rn": "Clinician 1.2",
+    "rpn": "37"
+   },
+   {
+    "outcome": "Complete a head-to-toe screening assessment in a set order, and decide what needs a closer look.",
+    "rn": "Clinician 1.2, 1.4",
+    "rpn": "37, 41"
+   },
+   {
+    "outcome": "Assess breathing, listen to the lungs at the right places, and name what you hear in standard terms.",
+    "rn": "Clinician 1.2",
+    "rpn": "37"
+   },
+   {
+    "outcome": "Find the heart listening areas, identify S1 and S2, and report sounds that are not expected.",
+    "rn": "Clinician 1.2",
+    "rpn": "37"
+   },
+   {
+    "outcome": "Assess the abdomen in the correct order, and explain how little bowel sounds can tell you.",
+    "rn": "Clinician 1.2",
+    "rpn": "37"
+   },
+   {
+    "outcome": "Complete neurological checks: the Glasgow Coma Scale, pupils and limb strength.",
+    "rn": "Clinician 1.2, 1.9",
+    "rpn": "37, 60"
+   },
+   {
+    "outcome": "Assess the neurovascular status of a limb, and act on the early signs of compartment syndrome.",
+    "rn": "Clinician 1.2, 1.7",
+    "rpn": "37, 60"
+   },
+   {
+    "outcome": "Assess peripheral pulses, capillary refill and edema, and recognize a possible blocked vein or artery.",
+    "rn": "Clinician 1.2",
+    "rpn": "37"
+   },
+   {
+    "outcome": "Screen for delirium with a validated tool, and act on a positive result.",
+    "rn": "Clinician 1.2, 1.4",
+    "rpn": "37, 41"
+   },
+   {
+    "outcome": "Keep a client safe until a swallowing screen is passed, and screen with the agency's tool if trained.",
+    "rn": "Clinician 1.7",
+    "rpn": "37, 51"
+   },
+   {
+    "outcome": "Interpret neurological checks against the client's own baseline, and reassess capacity to consent as delirium comes and goes.",
+    "rn": "Clinician 1.4; Collaborator 4.4; Advocate 7.12, 7.13",
+    "rpn": "RN outcome",
+    "rn_focus": [
+     "6.6",
+     "6.9"
+    ]
+   }
+  ],
+  "7": [
+   {
+    "outcome": "Assess pain with a validated scale that fits the client, starting with the client's own report, at rest and with movement.",
+    "rn": "Clinician 1.2, 1.4, 1.12",
+    "rpn": "37, 41"
+   },
+   {
+    "outcome": "Recognize bias in pain care, in yourself and in the system, and speak up for fair treatment.",
+    "rn": "Professional 2.5; Advocate 7.4",
+    "rpn": "21, 26, 27"
+   },
+   {
+    "outcome": "Apply heat safely: screen the client, cover the pack, check the skin and stop on time.",
+    "rn": "Clinician 1.7, 1.12",
+    "rpn": "45, 51"
+   },
+   {
+    "outcome": "Apply cold safely, with enough time between treatments for the skin to warm up.",
+    "rn": "Clinician 1.7, 1.12",
+    "rpn": "45, 51"
+   },
+   {
+    "outcome": "Use positioning, relaxation, distraction, music and gentle massage to add comfort to the client's pain plan.",
+    "rn": "Clinician 1.12, 1.13",
+    "rpn": "45"
+   },
+   {
+    "outcome": "Monitor a client who is receiving an opioid or using patient-controlled analgesia, and act on sedation before breathing fails.",
+    "rn": "Clinician 1.9, 1.11, 1.12",
+    "rpn": "58, 60, 62"
+   },
+   {
+    "outcome": "Set the level of opioid monitoring from the client's risks, and ask for a safer plan before breathing is affected.",
+    "rn": "Clinician 1.6, 1.7, 1.11; Advocate 7.1; Scholar 9.1",
+    "rpn": "RN outcome",
+    "rn_focus": [
+     "7.5"
+    ]
+   }
+  ],
+  "8": [
+   {
+    "outcome": "Assist a client to eat and drink safely, with dignity, and at the client's own pace.",
+    "rn": "Clinician 1.13",
+    "rpn": "45"
+   },
+   {
+    "outcome": "Follow a dysphagia plan, prepare a thickened drink correctly, and stop a meal when it is not safe.",
+    "rn": "Clinician 1.7",
+    "rpn": "51"
+   },
+   {
+    "outcome": "Measure intake and output in millilitres, work out the balance, and report a change.",
+    "rn": "Clinician 1.2",
+    "rpn": "37"
+   },
+   {
+    "outcome": "Insert a nasogastric tube with an order, and stop at the first sign that it is in the airway.",
+    "rn": "Clinician 1.10",
+    "rpn": "45"
+   },
+   {
+    "outcome": "Confirm the position of a feeding tube with methods that work, and reject the ones that do not.",
+    "rn": "Clinician 1.8, 1.10",
+    "rpn": "51, 58"
+   },
+   {
+    "outcome": "Give an enteral feed by syringe, gravity or pump, and respond to problems.",
+    "rn": "Clinician 1.10, 1.13",
+    "rpn": "45"
+   },
+   {
+    "outcome": "Give medications through an enteral tube one at a time, with the right form, syringe and flush.",
+    "rn": "Clinician 1.11",
+    "rpn": "62"
+   },
+   {
+    "outcome": "Care for a gastrostomy site, act when a tube comes out, and remove a nasogastric tube.",
+    "rn": "Clinician 1.10",
+    "rpn": "45"
+   },
+   {
+    "outcome": "Recognize the risk of refeeding syndrome before a feed starts, question an unsafe rate, and follow the blood results.",
+    "rn": "Clinician 1.4, 1.7; Advocate 7.2",
+    "rpn": "RN outcome",
+    "rn_focus": [
+     "8.6"
+    ]
+   }
+  ],
+  "9": [
+   {
+    "outcome": "Help a client use a bedpan or urinal safely, comfortably and with dignity.",
+    "rn": "Clinician 1.13",
+    "rpn": "45"
+   },
+   {
+    "outcome": "Help a client to the toilet or a commode without a fall, and put a continence plan in place.",
+    "rn": "Clinician 1.5, 1.13",
+    "rpn": "44, 45"
+   },
+   {
+    "outcome": "Measure bladder volume with a portable scanner, and act on the result.",
+    "rn": "Clinician 1.2",
+    "rpn": "37"
+   },
+   {
+    "outcome": "Catheterize a client once, with sterile technique, and empty the bladder fully.",
+    "rn": "Clinician 1.10",
+    "rpn": "45"
+   },
+   {
+    "outcome": "Insert an indwelling catheter through a female urethra without contamination or injury.",
+    "rn": "Clinician 1.10",
+    "rpn": "45"
+   },
+   {
+    "outcome": "Insert an indwelling catheter through a male urethra, and fill the balloon only when it is in the bladder.",
+    "rn": "Clinician 1.10",
+    "rpn": "45"
+   },
+   {
+    "outcome": "Care for a urinary catheter and drainage system, recognize problems early, and ask each day if it can come out.",
+    "rn": "Clinician 1.13, 1.27",
+    "rpn": "45, 51"
+   },
+   {
+    "outcome": "Remove an indwelling catheter, and monitor the client until they are voiding well.",
+    "rn": "Clinician 1.10",
+    "rpn": "45"
+   },
+   {
+    "outcome": "Choose, apply and check an external urinary catheter.",
+    "rn": "Clinician 1.13",
+    "rpn": "45"
+   },
+   {
+    "outcome": "Lead the care of a client with heavy urine output after a blockage, or with autonomic dysreflexia, and change the plan afterward.",
+    "rn": "Clinician 1.6, 1.7, 1.9; Communicator 3.7",
+    "rpn": "RN outcome",
+    "rn_focus": [
+     "9.4",
+     "9.7"
+    ]
+   }
+  ],
+  "10": [
+   {
+    "outcome": "Help a client keep a regular bowel routine, and spot constipation, overflow and warning signs early.",
+    "rn": "Clinician 1.2, 1.4, 1.13",
+    "rpn": "37, 45"
+   },
+   {
+    "outcome": "Insert a rectal suppository safely, past the sphincter and against the rectal wall.",
+    "rn": "Clinician 1.10, 1.11",
+    "rpn": "45, 62"
+   },
+   {
+    "outcome": "Choose and give an enema safely, and refuse or question one that could cause harm.",
+    "rn": "Clinician 1.7, 1.10, 1.11; Advocate 7.2",
+    "rpn": "31, 45, 51, 62"
+   },
+   {
+    "outcome": "Check for and relieve a fecal impaction, and act on a vagal response or autonomic dysreflexia.",
+    "rn": "Clinician 1.9, 1.10",
+    "rpn": "45, 58, 60"
+   },
+   {
+    "outcome": "Empty an ostomy pouch, measure the output, and recognize dehydration and blockage.",
+    "rn": "Clinician 1.4, 1.13",
+    "rpn": "41, 45"
+   },
+   {
+    "outcome": "Change an ostomy pouch and barrier, assess the stoma and skin, and teach the client to do it.",
+    "rn": "Clinician 1.2, 1.13; Educator 8.1, 8.4",
+    "rpn": "37, 45, 48"
+   },
+   {
+    "outcome": "Find the cause of a high-output ileostomy, coordinate the fluid and medication plan, and judge the response.",
+    "rn": "Clinician 1.4, 1.6; Coordinator 5.2",
+    "rpn": "RN outcome",
+    "rn_focus": [
+     "10.5"
+    ]
+   }
+  ],
+  "11": [
+   {
+    "outcome": "Identify the client, and label, store and send every specimen so that the result belongs to the right person.",
+    "rn": "Clinician 1.1, 1.8, 1.10",
+    "rpn": "45, 51"
+   },
+   {
+    "outcome": "Explain which collections need an order in Ontario, and who may ask the laboratory for a test.",
+    "rn": "Professional 2.1; Clinician 1.10",
+    "rpn": "2, 4, 45"
+   },
+   {
+    "outcome": "Measure capillary blood glucose accurately, and act on a result that does not fit the client.",
+    "rn": "Clinician 1.2, 1.4, 1.9, 1.10",
+    "rpn": "37, 45, 46"
+   },
+   {
+    "outcome": "Use a urine test strip correctly, and explain when it should not be used.",
+    "rn": "Clinician 1.2, 1.4, 1.23",
+    "rpn": "37, 40"
+   },
+   {
+    "outcome": "Collect urine by the midstream, catheter and 24-hour methods.",
+    "rn": "Clinician 1.10, 1.27",
+    "rpn": "45, 51"
+   },
+   {
+    "outcome": "Collect stool for infection testing, and teach a client to do the home screening test for colon cancer.",
+    "rn": "Clinician 1.10, 1.25, 1.27",
+    "rpn": "45, 47"
+   },
+   {
+    "outcome": "Collect nasopharyngeal, throat and wound swabs from the right place, with the right protection.",
+    "rn": "Clinician 1.10, 1.27",
+    "rpn": "45, 51"
+   },
+   {
+    "outcome": "Interpret a urine culture report beside the client's condition, and lead the next step.",
+    "rn": "Clinician 1.4; Communicator 3.8; Scholar 9.1",
+    "rpn": "RN outcome",
+    "rn_focus": [
+     "11.4"
+    ]
+   }
+  ],
+  "12": [
+   {
+    "outcome": "Give a medication using two identifiers, the rights of medication administration, three label checks and the electronic record.",
+    "rn": "Clinician 1.11",
+    "rpn": "62"
+   },
+   {
+    "outcome": "Recognize high-alert medications, and take part in a double check that is truly independent.",
+    "rn": "Clinician 1.7, 1.11",
+    "rpn": "58, 62"
+   },
+   {
+    "outcome": "Count, sign for and waste controlled substances according to the law and agency policy.",
+    "rn": "Professional 2.1; Clinician 1.11",
+    "rpn": "62"
+   },
+   {
+    "outcome": "Decide whether a tablet or capsule can be split, crushed or opened, and give oral doses safely.",
+    "rn": "Clinician 1.11",
+    "rpn": "61, 62"
+   },
+   {
+    "outcome": "Give sublingual, buccal, topical and transdermal medications, and remove and discard a used patch safely.",
+    "rn": "Clinician 1.11",
+    "rpn": "62"
+   },
+   {
+    "outcome": "Give eye, ear and nose medications without contaminating the container or hurting the client.",
+    "rn": "Clinician 1.11",
+    "rpn": "62"
+   },
+   {
+    "outcome": "Teach a client to use an inhaler, and correct the technique that you see.",
+    "rn": "Clinician 1.11; Educator 8.1",
+    "rpn": "47, 62"
+   },
+   {
+    "outcome": "Give rectal and vaginal medications with consent, privacy and dignity.",
+    "rn": "Clinician 1.1, 1.11",
+    "rpn": "36, 62"
+   },
+   {
+    "outcome": "Act, report and tell the client when something goes wrong with a medication.",
+    "rn": "Professional 2.13",
+    "rpn": "18, 51, 58"
+   },
+   {
+    "outcome": "See several high-alert medications as one risk, and set a plan with the prescriber, the pharmacist and the team.",
+    "rn": "Clinician 1.7, 1.11; Collaborator 4.1; Coordinator 5.3",
+    "rpn": "RN outcome",
+    "rn_focus": [
+     "12.2"
+    ]
+   }
+  ],
+  "13": [
+   {
+    "outcome": "Confirm that you have the authority, the competence and a complete order before you give any injection.",
+    "rn": "Professional 2.1; Communicator 3.8",
+    "rpn": "2, 35"
+   },
+   {
+    "outcome": "Prepare an injectable medication from a vial, an ampule or a powder with aseptic technique, the right device and an exact dose.",
+    "rn": "Clinician 1.11, 1.27",
+    "rpn": "51, 62"
+   },
+   {
+    "outcome": "Prepare and give insulin by syringe and by pen as a high-alert medication, including mixing two insulins in one syringe.",
+    "rn": "Clinician 1.7, 1.11",
+    "rpn": "58, 62"
+   },
+   {
+    "outcome": "Choose the site, needle length, needle gauge and angle for intradermal, subcutaneous and intramuscular injections, based on the client's age, body size and the medication.",
+    "rn": "Clinician 1.10, 1.11",
+    "rpn": "45, 62"
+   },
+   {
+    "outcome": "Place, read and record a tuberculin skin test to the Canadian standard.",
+    "rn": "Clinician 1.2, 1.11; Communicator 3.8",
+    "rpn": "35, 37, 62"
+   },
+   {
+    "outcome": "Give injections in ways that reduce pain, and prevent needlestick injury and infection.",
+    "rn": "Clinician 1.12, 1.27; Professional 2.14",
+    "rpn": "51, 58"
+   },
+   {
+    "outcome": "Monitor the client after an injection, report concerns using SBAR, and document the injection.",
+    "rn": "Clinician 1.8; Communicator 3.8",
+    "rpn": "35, 41, 60"
+   },
+   {
+    "outcome": "Interpret a tuberculin skin test, and judge whether and how a client with a bleeding risk should have an injection.",
+    "rn": "Clinician 1.4, 1.7, 1.11",
+    "rpn": "RN outcome",
+    "rn_focus": [
+     "13.6",
+     "13.7",
+     "13.8"
+    ]
+   }
+  ],
+  "14": [
+   {
+    "outcome": "Choose a vein and a catheter, and start a peripheral IV safely.",
+    "rn": "Clinician 1.10",
+    "rpn": "45"
+   },
+   {
+    "outcome": "Take blood from a vein so that the sample is correct and belongs to the right client.",
+    "rn": "Clinician 1.10",
+    "rpn": "45"
+   },
+   {
+    "outcome": "Prime IV tubing without air, and start a primary infusion.",
+    "rn": "Clinician 1.11",
+    "rpn": "62"
+   },
+   {
+    "outcome": "Program an infusion pump, and check it against the order, the bag and the client.",
+    "rn": "Clinician 1.11",
+    "rpn": "58, 62"
+   },
+   {
+    "outcome": "Calculate, set and recheck a gravity flow rate.",
+    "rn": "Clinician 1.11",
+    "rpn": "62"
+   },
+   {
+    "outcome": "Change an IV bag and tubing at the right time with aseptic technique.",
+    "rn": "Clinician 1.11, 1.27",
+    "rpn": "62"
+   },
+   {
+    "outcome": "Flush and lock a peripheral IV.",
+    "rn": "Clinician 1.11",
+    "rpn": "62"
+   },
+   {
+    "outcome": "Give a secondary (piggyback) medication without a set-up error.",
+    "rn": "Clinician 1.11",
+    "rpn": "62"
+   },
+   {
+    "outcome": "Give an IV push medication at a safe rate, when your employer allows it.",
+    "rn": "Clinician 1.11",
+    "rpn": "58, 62"
+   },
+   {
+    "outcome": "Assess a peripheral IV, act on problems, and remove it.",
+    "rn": "Clinician 1.2, 1.10",
+    "rpn": "37, 45"
+   },
+   {
+    "outcome": "Change the dressing on a PICC or other central line, and flush it.",
+    "rn": "Clinician 1.10, 1.27",
+    "rpn": "45, 58"
+   },
+   {
+    "outcome": "Check, start and monitor a blood transfusion, and act on a reaction.",
+    "rn": "Clinician 1.11, 1.9",
+    "rpn": "58, 60"
+   },
+   {
+    "outcome": "Work out a potassium infusion in mmol per hour, and assess the risk of fluid overload before a transfusion.",
+    "rn": "Clinician 1.4, 1.7, 1.11; Advocate 7.2",
+    "rpn": "RN outcome",
+    "rn_focus": [
+     "14.4",
+     "14.12"
+    ]
+   }
+  ],
+  "15": [
+   {
+    "outcome": "Choose between sterile and clean technique for a wound, and give the reason.",
+    "rn": "Clinician 1.10, 1.27",
+    "rpn": "40, 45, 51"
+   },
+   {
+    "outcome": "Set up a sterile field and put on sterile gloves without contaminating them, and act when something is contaminated.",
+    "rn": "Clinician 1.1, 1.27",
+    "rpn": "45, 51"
+   },
+   {
+    "outcome": "Measure and describe a wound so that the next nurse can tell whether it is healing.",
+    "rn": "Clinician 1.2, 1.6, 1.10",
+    "rpn": "37, 45, 53"
+   },
+   {
+    "outcome": "Recognize local and spreading wound infection on every skin colour, and report it in time.",
+    "rn": "Clinician 1.2, 1.8, 1.9",
+    "rpn": "37, 46, 60"
+   },
+   {
+    "outcome": "Change a dressing, irrigate and pack a wound, and choose a dressing that keeps the right amount of moisture.",
+    "rn": "Clinician 1.10, 1.27",
+    "rpn": "45, 51"
+   },
+   {
+    "outcome": "Explain which wound care is a controlled act in Ontario, and when a nurse may initiate it.",
+    "rn": "Professional 2.1; Clinician 1.10",
+    "rpn": "2, 4, 45"
+   },
+   {
+    "outcome": "Empty a surgical drain, restart its suction, and act on a sudden change.",
+    "rn": "Clinician 1.2, 1.9, 1.10",
+    "rpn": "37, 45, 60"
+   },
+   {
+    "outcome": "Remove sutures and staples safely, and respond when a wound opens.",
+    "rn": "Clinician 1.8, 1.10",
+    "rpn": "45, 46, 60"
+   },
+   {
+    "outcome": "Monitor negative pressure wound therapy, and respond to a lost seal, a stopped pump or bleeding.",
+    "rn": "Clinician 1.8, 1.10",
+    "rpn": "45, 46, 60"
+   },
+   {
+    "outcome": "Work out why a wound is not healing, and decide whether negative pressure therapy is safe for the client and the setting.",
+    "rn": "Clinician 1.4, 1.5, 1.6; Collaborator 4.4; Coordinator 5.3",
+    "rpn": "RN outcome",
+    "rn_focus": [
+     "15.3",
+     "15.9"
+    ]
+   }
+  ],
+  "16": [
+   {
+    "outcome": "Help a client to breathe deeply, cough and huff after surgery, and explain what an incentive spirometer can and cannot do.",
+    "rn": "Clinician 1.13",
+    "rpn": "45"
+   },
+   {
+    "outcome": "Choose an oxygen device, set the right flow, and adjust oxygen to the target in the order.",
+    "rn": "Clinician 1.10, 1.11",
+    "rpn": "45, 62"
+   },
+   {
+    "outcome": "Explain why too much oxygen can harm, and who is at risk of holding on to carbon dioxide.",
+    "rn": "Clinician 1.11",
+    "rpn": "62"
+   },
+   {
+    "outcome": "Measure peak flow, and place the result in the zones of the client's action plan.",
+    "rn": "Clinician 1.2",
+    "rpn": "37"
+   },
+   {
+    "outcome": "Clear the mouth, the pharynx and a tracheostomy with suction, only when it is needed and with the least harm.",
+    "rn": "Clinician 1.8, 1.10",
+    "rpn": "45, 51"
+   },
+   {
+    "outcome": "Clean a tracheostomy and change its ties without losing the tube, and take the first steps when it blocks or comes out.",
+    "rn": "Clinician 1.9, 1.10",
+    "rpn": "45, 60"
+   },
+   {
+    "outcome": "Monitor a chest drainage system, and act when the drainage, the bubbling or the client changes.",
+    "rn": "Clinician 1.2, 1.9",
+    "rpn": "37, 60"
+   },
+   {
+    "outcome": "Collect a sputum specimen that the laboratory can use, with the right precautions for tuberculosis.",
+    "rn": "Clinician 1.10",
+    "rpn": "45"
+   },
+   {
+    "outcome": "Interpret a blood gas and the trends in a chest drainage system, and decide how fast to act.",
+    "rn": "Clinician 1.4, 1.9; Communicator 3.7",
+    "rpn": "RN outcome",
+    "rn_focus": [
+     "16.2",
+     "16.8"
+    ]
+   }
+  ],
+  "17": [
+   {
+    "outcome": "Prepare a client for surgery, complete the preoperative checklist, and act when something on it does not match.",
+    "rn": "Clinician 1.10",
+    "rpn": "45, 51"
+   },
+   {
+    "outcome": "Explain who obtains consent for surgery, and what the nurse does when consent is not complete.",
+    "rn": "Clinician 1.10; Advocate 7.10",
+    "rpn": "36, 51"
+   },
+   {
+    "outcome": "Assess a client who returns from surgery in the right order, and find bleeding and oversedation early.",
+    "rn": "Clinician 1.2, 1.9",
+    "rpn": "37, 60"
+   },
+   {
+    "outcome": "Measure, apply and check anti-embolism stockings, and recognize when they are unsafe.",
+    "rn": "Clinician 1.7",
+    "rpn": "51"
+   },
+   {
+    "outcome": "Apply a sequential compression device, keep it working, and prevent falls.",
+    "rn": "Clinician 1.7",
+    "rpn": "51"
+   },
+   {
+    "outcome": "Help a client to move, walk and cough safely after surgery, with support for the incision.",
+    "rn": "Clinician 1.7, 1.13",
+    "rpn": "45"
+   },
+   {
+    "outcome": "Assess an incision on any skin colour, and respond to infection, dehiscence and evisceration.",
+    "rn": "Clinician 1.2",
+    "rpn": "37"
+   },
+   {
+    "outcome": "Tell apart the causes of an early decline after surgery, and ask for the right tests.",
+    "rn": "Clinician 1.4, 1.9; Coordinator 5.3",
+    "rpn": "RN outcome",
+    "rn_focus": [
+     "17.2"
+    ]
+   }
+  ],
+  "18": [
+   {
+    "outcome": "Find the reasons that a client may fall, and match each one with an action, whatever the risk score says.",
+    "rn": "Clinician 1.2, 1.7",
+    "rpn": "37, 42, 51"
+   },
+   {
+    "outcome": "Explain which fall prevention measures have good evidence and which do not.",
+    "rn": "Clinician 1.7, 1.8",
+    "rpn": "51, 52"
+   },
+   {
+    "outcome": "Assess a client on the floor before anyone moves them, and recognize head, neck and hip injuries.",
+    "rn": "Clinician 1.2, 1.9",
+    "rpn": "37, 60"
+   },
+   {
+    "outcome": "Report, disclose and learn from a fall.",
+    "rn": "Professional 2.13; Communicator 3.8",
+    "rpn": "18, 35, 41, 52"
+   },
+   {
+    "outcome": "Find the need behind a behaviour, and use alternatives before any restraint.",
+    "rn": "Clinician 1.3, 1.8",
+    "rpn": "25, 27, 51"
+   },
+   {
+    "outcome": "State the Ontario law on restraints in hospitals and in long-term care, including consent and emergencies.",
+    "rn": "Clinician 1.8; Advocate 7.10",
+    "rpn": "27, 36, 51"
+   },
+   {
+    "outcome": "Apply a physical restraint, monitor the client, and take it off as soon as possible.",
+    "rn": "Clinician 1.8, 1.9",
+    "rpn": "45, 51, 58"
+   },
+   {
+    "outcome": "Keep a client safe during and after a seizure, and act at 5 minutes.",
+    "rn": "Clinician 1.8, 1.9",
+    "rpn": "45, 51, 60"
+   },
+   {
+    "outcome": "De-escalate an agitated person, protect yourself, and report violence at work.",
+    "rn": "Clinician 1.24; Professional 2.14; Communicator 3.4",
+    "rpn": "59, 67"
+   },
+   {
+    "outcome": "Lead the checks when a client changes after a fall, and decide at each check whether a restraint is still justified.",
+    "rn": "Clinician 1.4, 1.9; Coordinator 5.3; Advocate 7.6",
+    "rpn": "RN outcome",
+    "rn_focus": [
+     "18.2",
+     "18.4"
+    ]
+   }
+  ],
+  "19": [
+   {
+    "outcome": "Recognize a client who is getting worse, and call the rapid response team in time.",
+    "rn": "Clinician 1.9",
+    "rpn": "41, 60"
+   },
+   {
+    "outcome": "Give high-quality adult cardiopulmonary resuscitation (CPR), alone and in a team.",
+    "rn": "Clinician 1.9",
+    "rpn": "60"
+   },
+   {
+    "outcome": "Use an automated external defibrillator (AED) safely, with short pauses.",
+    "rn": "Clinician 1.9",
+    "rpn": "60"
+   },
+   {
+    "outcome": "Clear a blocked airway in a choking person who is awake, and in one who is not.",
+    "rn": "Clinician 1.8",
+    "rpn": "60"
+   },
+   {
+    "outcome": "Recognize anaphylaxis and give epinephrine into the thigh without delay.",
+    "rn": "Clinician 1.9, 1.11",
+    "rpn": "60, 62"
+   },
+   {
+    "outcome": "Support breathing and give naloxone in suspected opioid toxicity.",
+    "rn": "Clinician 1.9, 1.11",
+    "rpn": "60, 62"
+   },
+   {
+    "outcome": "Treat low blood sugar by the safest route, and find out why it happened.",
+    "rn": "Clinician 1.9, 1.11",
+    "rpn": "60, 62"
+   },
+   {
+    "outcome": "Lead the first hour of sepsis care and the first minutes after a pulse returns, and give out the jobs by name.",
+    "rn": "Clinician 1.4, 1.9; Communicator 3.7; Coordinator 5.2, 5.3",
+    "rpn": "RN outcome",
+    "rn_focus": [
+     "19.1",
+     "19.2"
+    ]
+   }
+  ],
+  "20": [
+   {
+    "outcome": "Assess a newborn in the first hours after birth, and act when breathing, colour, tone, temperature or glucose is not as expected.",
+    "rn": "Clinician 1.2",
+    "rpn": "37"
+   },
+   {
+    "outcome": "Measure weight, length or height, and head circumference in an infant or child, and read the pattern on a growth chart.",
+    "rn": "Clinician 1.2",
+    "rpn": "37"
+   },
+   {
+    "outcome": "Assess the fundus and lochia after birth, and find a postpartum hemorrhage early.",
+    "rn": "Clinician 1.2",
+    "rpn": "37"
+   },
+   {
+    "outcome": "Help a parent with latch, position and signs of enough milk, without pressure, and support every feeding choice.",
+    "rn": "Clinician 1.13; Advocate 7.7",
+    "rpn": "9, 45"
+   },
+   {
+    "outcome": "Take a child's vital signs in an order that keeps the child calm, and compare them with values for the age.",
+    "rn": "Clinician 1.2",
+    "rpn": "37"
+   },
+   {
+    "outcome": "Check a child's dose by weight, measure it in millilitres, and give it safely with an oral syringe.",
+    "rn": "Clinician 1.11",
+    "rpn": "58, 62"
+   },
+   {
+    "outcome": "Run a continuous bladder irrigation, work out the true urine output, and act on a blocked catheter.",
+    "rn": "Clinician 1.10",
+    "rpn": "45"
+   },
+   {
+    "outcome": "Care for a person's body after death with respect, and within Ontario law.",
+    "rn": "Clinician 1.13, 1.14, 1.26",
+    "rpn": "8, 45"
+   },
+   {
+    "outcome": "Stage a postpartum hemorrhage or a child's decline from the trend, and lead the first minutes until the team arrives.",
+    "rn": "Clinician 1.4, 1.9; Communicator 3.7; Coordinator 5.2",
+    "rpn": "RN outcome",
+    "rn_focus": [
+     "20.3",
+     "20.5"
+    ]
+   }
+  ]
+ },
+ "not_addressed": {
+  "rpn": {
+   "6": "Start, keep and end the therapeutic nurse-client relationship",
+   "7": "Give care without judgment",
+   "10": "Reflect on your practice and keep learning",
+   "11": "Bring evidence into your practice",
+   "12": "Take part in developing practice and policy",
+   "13": "Bring quality improvement into daily practice",
+   "14": "Show professional presence, honesty and respect",
+   "15": "Be fit to practise",
+   "16": "Keep up with trends in health care",
+   "17": "Respond to professional misconduct",
+   "19": "Tell the regulator, the associations and the unions apart",
+   "20": "Keep professional boundaries",
+   "22": "Respect the values and beliefs of others",
+   "23": "Use ethical frameworks to work through a conflict or dilemma",
+   "24": "Respond to the Truth and Reconciliation Commission's Calls to Action",
+   "28": "Meet the duty to provide care",
+   "29": "Practise by law, standards, ethics and policy",
+   "30": "Follow mandatory reporting laws",
+   "32": "Meet the duty to report",
+   "34": "Respond to a client's request for health information",
+   "39": "Research clinical data and respond to it",
+   "43": "Identify nursing diagnoses",
+   "49": "Give clients access to health education resources",
+   "54": "Review and revise the care plan",
+   "55": "Weigh the effects of your own decisions",
+   "56": "Use critical thinking and clinical judgment to decide",
+   "57": "Use technology and social media with professional judgment",
+   "63": "Engage clients in naming their needs, strengths and goals",
+   "66": "Promote good interpersonal interaction",
+   "69": "Work out your role in the team",
+   "70": "Advocate for Indigenous health knowledge and healing practices",
+   "71": "Lead, direct and supervise unregulated workers and others",
+   "72": "Take part in emergency preparedness and disaster management",
+   "73": "Help to build a healthy and respectful workplace",
+   "74": "Encourage questions and the exchange of information",
+   "75": "Start and support mentoring relationships",
+   "76": "Use the principles of team dynamics",
+   "77": "Show formal and informal leadership",
+   "78": "Organize a workload, and assign and coordinate care"
+  },
+  "rn": {
+   "1.15": "Know the law and ethics of medical assistance in dying when giving care",
+   "1.16": "Bring harm reduction into plans of care",
+   "1.17": "Use epidemiology in plans of care",
+   "1.18": "Give recovery-oriented mental health and addiction care",
+   "1.19": "Bring mental health promotion into care",
+   "1.20": "Bring suicide prevention into care",
+   "1.21": "Bring the health sciences into practice",
+   "1.22": "Bring nursing science, social sciences and research into plans of care",
+   "2.2": "Show professional presence, honesty and respect",
+   "2.3": "Use judgment with agency policy, or when there is none",
+   "2.6": "Keep professional boundaries",
+   "2.7": "Identify and work through ethical issues",
+   "2.8": "Use social media and technology with professional judgment",
+   "2.9": "Meet the requirements of self-regulation, with a learning plan",
+   "2.10": "Be fit to practise",
+   "2.11": "Meet the duty to report",
+   "2.12": "Tell the regulator, the associations and the unions apart",
+   "3.2": "Listen actively to the client's experience and goals",
+   "3.3": "Build trusting and therapeutic relationships",
+   "3.5": "Adapt communication through relational practice",
+   "3.6": "Use technology to support communication",
+   "4.2": "Start collaboration for safe transitions between settings",
+   "4.3": "Work out your role in the team",
+   "4.5": "Use group communication theory and group process",
+   "5.4": "Know the delegation process",
+   "5.5": "Take part in decisions about transfers within a facility",
+   "5.6": "Help clients to find their way through the health system",
+   "5.7": "Prepare clients for transitions in care",
+   "5.8": "Prepare clients for discharge",
+   "5.9": "Take part in emergency preparedness and disaster management",
+   "6.1": "Learn the Truth and Reconciliation Commission's Calls to Action",
+   "6.3": "Take part in new models of client-centred care",
+   "6.4": "Help to build a healthy and respectful workplace",
+   "6.5": "See how the culture of an organization affects practice, and improve it",
+   "6.6": "Use reflection and feedback to know yourself",
+   "6.7": "Act to support culturally safe workplaces",
+   "6.8": "Use resources wisely",
+   "6.9": "Give feedback that helps colleagues to grow",
+   "6.10": "Know the health care system and how it affects care",
+   "6.11": "Adapt practice as the health care system changes",
+   "7.3": "Advocate for Indigenous health knowledge and healing practices",
+   "7.5": "Support environmentally responsible practice",
+   "7.8": "Support healthy public policy and social justice",
+   "7.9": "Assess how far clients can take part in their own care",
+   "7.11": "Use population health and the determinants of health",
+   "7.14": "Use knowledge of health disparities to improve outcomes",
+   "8.2": "Use strategies that improve health literacy",
+   "8.3": "Choose teaching strategies for diverse clients",
+   "8.5": "Help clients to find and judge online health information",
+   "9.3": "Reflect, and interact with cultural humility",
+   "9.4": "Build competence in nursing informatics",
+   "9.5": "Analyze emerging evidence and technologies",
+   "9.6": "Use knowledge of community and global health issues",
+   "9.7": "Support research, and build research skills",
+   "9.8": "Keep learning through your career"
+  }
+ }
+}

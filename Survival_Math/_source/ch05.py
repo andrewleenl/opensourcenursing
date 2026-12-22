@@ -12,29 +12,29 @@ def build(shell):
              f"The units match. {SIZE_UP}")
     liquid_q(bank, "ibuprofen 150 mg PO every 6 hours as needed for pain or fever", "ibuprofen oral suspension 100 mg/5 mL", 150, "mg", 100, "mg", 5, 7.5,
              f"The units match. {SIZE_UP}")
-    liquid_q(bank, "furosemide 20 mg PO daily", "furosemide oral solution 10 mg/mL", 20, "mg", 10, "mg", 1, 2,
+    liquid_q(bank, "furosemide 25 mg PO daily", "furosemide oral solution 10 mg/mL", 25, "mg", 10, "mg", 1, 2.5,
              f"The units match. No number after the slash means Q is 1 mL. {SIZE_UP}")
     liquid_q(bank, "phenytoin 100 mg PO three times a day", "phenytoin oral suspension 125 mg/5 mL", 100, "mg", 125, "mg", 5, 4,
              f"The units match. {SIZE_DN}")
-    liquid_q(bank, "lactulose 15 g PO twice a day", "lactulose oral solution 10 g/15 mL", 15, "g", 10, "g", 15, 22.5,
-             f"The units match: g and g. Q is 15 mL this time, because the label says 10 g in 15 mL. {SIZE_UP} 22.5 mL is not on a line of the cup, so measure it in an oral syringe.")
+    liquid_q(bank, "potassium chloride 30 mmol PO daily", "potassium chloride oral solution 20 mmol/15 mL", 30, "mmol", 20, "mmol", 15, 22.5,
+             f"The units match: mmol and mmol. Q is 15 mL this time, because the label says 20 mmol in 15 mL. {SIZE_UP} 22.5 mL is not on a line of the cup, so measure it in an oral syringe. Then dilute it as the label says.")
     liquid_q(bank, "acetaminophen 100 mg PO every 6 hours as needed for pain or fever", "acetaminophen oral liquid 160 mg/5 mL", 100, "mg", 160, "mg", 5, 3.1,
              f"The units match. {SIZE_DN}")
     liquid_q(bank, "acetaminophen 40 mg PO every 6 hours as needed for pain or fever", "acetaminophen infant drops 80 mg/mL", 40, "mg", 80, "mg", 1, 0.5,
              f"The units match. {SIZE_DN} Write 0.5, never .5. Do not write 0.50. Two decimal places is the most you keep, and a zero at the end is never written. Use a 1 mL oral syringe.")
-    liquid_q(bank, "morphine 7.5 mg PO every 4 hours as needed for pain", "morphine oral solution 5 mg/mL", 7.5, "mg", 5, "mg", 1, 1.5,
+    liquid_q(bank, "morphine 8 mg PO every 4 hours as needed for pain", "morphine oral solution 5 mg/mL", 8, "mg", 5, "mg", 1, 1.6,
              f"The units match. {SIZE_UP} Morphine is a high-alert medication. Follow your agency’s double-check policy.")
     liquid_q(bank, "cephalexin 0.5 g PO four times a day", "cephalexin oral suspension 250 mg/5 mL", 0.5, "g", 250, "mg", 5, 10,
              f"After the fix, the units match. {SIZE_UP}")
     liquid_q(bank, "acetaminophen 50 mg PO every 6 hours as needed for pain or fever", "acetaminophen infant drops 80 mg/mL", 50, "mg", 80, "mg", 1, 0.63,
              f"The units match. {SIZE_DN} Use a 1 mL oral syringe.")
-    assert fmt(500 / 250 * 150) == "300" and fmt(250 / 500 * 5) == "2.5" and fmt(500 / 250 * 5) == "10"
-    bank.mc("Order: <strong>amoxicillin 500 mg PO every 8 hours</strong>. Label: <strong>amoxicillin oral suspension 250 mg/5 mL · 150 mL bottle</strong>. A classmate’s answer is 300 mL. What went wrong?",
+    assert fmt(375 / 125 * 75) == "225" and rnd(125 / 375 * 5, 1) == 1.7 and fmt(375 / 125 * 5) == "15" and fmt(750 / 125 * 5) == "30"
+    bank.mc("Order: <strong>cefprozil 375 mg PO every 12 hours</strong>. Label: <strong>cefprozil oral suspension 125 mg/5 mL · 75 mL bottle</strong>. A classmate’s answer is 225 mL. What went wrong?",
             ["They divided the dose on hand by the dose ordered.",
              "They used the total in the bottle as the quantity.",
              "They used the dose for the whole day, not one dose.",
              "They rounded the answer before the last step."], "b",
-            "<strong>B is correct.</strong> 500 ÷ 250 × 150 = 300. The 150 mL is the total in the bottle. Q is the 5 mL in the strength: 500 ÷ 250 × 5 = 10 mL. An answer bigger than the whole bottle is a warning. <strong>A is incorrect:</strong> that would give 2.5 mL. <strong>C is incorrect:</strong> 500 mg every 8 hours is 1500 mg a day, which would give 1500 ÷ 250 × 5 = 30 mL. <strong>D is incorrect:</strong> there is nothing to round.")
+            "<strong>B is correct.</strong> 375 ÷ 125 × 75 = 225. The 75 mL is the size of the bottle. Q is the 5 mL in the strength: 375 ÷ 125 × 5 = 15 mL. An answer bigger than the whole bottle is a warning. <strong>A is incorrect:</strong> that would give about 1.7 mL. <strong>C is incorrect:</strong> 375 mg every 12 hours is 750 mg a day, which would give 750 ÷ 125 × 5 = 30 mL. <strong>D is incorrect:</strong> there is nothing to round.")
     bank.mc("You need to give <strong>3.5 mL</strong> of an oral liquid to a toddler. Which is the best tool?",
             ["An oral syringe marked in mL.",
              "A kitchen teaspoon, filled most of the way.",
@@ -63,7 +63,7 @@ def build(shell):
     ["furosemide 10 mg/mL", "10 mg", "1 mL"],
 ], row_head=True)}
 <p class="sm-say">Read the slash as “in”. 250 mg/5 mL is 250 mg in 5 mL.</p>
-{box("clinical-safety", "The bottle size is not Q", "<p>A label also shows how much is in the whole bottle, such as 150 mL. That number is never used in the formula.</p>")}
+{box("clinical-safety", "The bottle size is not Q", "<p>Q is the volume that H is dissolved in. 250 mg is dissolved in 5 mL, not in the whole 150 mL bottle. The bottle size is not part of the strength, so it is not used in the formula.</p>")}
 <p>The answer is now in mL. Round it once, at the end, as in {ch_link(1)}. 1 mL or more: keep one decimal place. Under 1 mL: keep two decimal places.</p>"""
 
     ex1 = liquid_example(1, "A simple order", "The order and the label are both in mg.",
@@ -110,10 +110,21 @@ def build(shell):
     ("Does the size make sense?", ["If D is bigger than H, the answer must be more than Q. If D is smaller than H, the answer must be less than Q.",
                                    "Most oral liquid doses are 30 mL or less. More than 30 mL is a red flag."]),
     ("Did you round once, at the end?", ["1 mL or more: one decimal place. Under 1 mL: two decimal places."]),
-    ("Can you measure it?", ["Use an oral syringe or a medicine cup marked in mL. Use an oral syringe for any dose that is not on a line of the cup.", "Never use an injection syringe for an oral liquid."]),
+    ("Can you measure it?", ["Use an oral syringe or a medicine cup marked in mL. Use an oral syringe for any dose that is not on a line of the cup. Table 5.2 shows which size.", "Never use an injection syringe for an oral liquid."]),
 ])}
+<h3>Which oral syringe?</h3>
+<p>Your answer has to be measured. This book’s rounding rules fit the syringes in Table 5.2. Choose the smallest one that holds the whole dose.</p>
+{table("Table 5.2 Common oral syringes and what they can measure", ["Your answer is", "Use", "Often marked every", "Example"], [
+    ["Under 1 mL", "1 mL oral syringe", "0.01 mL", "0.75 mL is on a line."],
+    ["1 mL to 3 mL", "3 mL oral syringe", "0.1 mL", "2.5 mL is on a line."],
+    ["More than 3 mL, up to 5 mL", "5 mL oral syringe", "0.2 mL", "4.7 mL is halfway between the 4.6 and 4.8 lines."],
+    ["More than 5 mL, up to 10 mL", "10 mL oral syringe", "0.2 mL", "6.3 mL is halfway between the 6.2 and 6.4 lines."],
+    ["More than 10 mL", "A bigger oral syringe, or a medicine cup if the dose is on a line", "1 mL or more", "30 mL is on a line of the cup."],
+], row_head=True)}
+<p>Brands are marked differently. Some 5 mL oral syringes have a line every 0.1 mL, and some 10 mL ones have a line only every 0.5 mL. Look at the lines before you draw up. If you cannot measure the dose with the syringe in your hand, get a different one. Never round the dose again to fit the syringe.</p>
 {box("clinical-safety", "Oral syringes only", "<p>An oral syringe cannot be attached to an IV line. That is on purpose. It stops an oral liquid from being given into a vein by mistake.</p>")}
-{box("clinical-judgment", "Shake it first", "<p>Many oral liquids are suspensions. The drug sinks to the bottom of the bottle. Does the label say to shake it? Shake it well before you measure. If you do not, the dose will be wrong, even when your math is right.</p>")}"""
+{box("clinical-judgment", "Shake it first", "<p>Many oral liquids are suspensions. The drug sinks to the bottom of the bottle. Does the label say to shake it? Shake it well before you measure. If you do not, the dose will be wrong, even when your math is right.</p>")}
+{box("canadian-context", "Two strengths of the same drug", f"<p>In Canada, liquid acetaminophen for children is sold as a 160 mg/5 mL suspension and as 80 mg/mL infant drops ({APAP_KIDS}). 160 mg/5 mL is 32 mg in each mL, so the drops are two and a half times stronger. The same volume from the wrong bottle is the wrong dose. Read the strength, and teach families to use the syringe that came with their bottle.</p>")}"""
 
     s55 = f"""<h2>5.5 Plug It In</h2>
 <p>Try the formula with your own numbers. The tool shows the keys to press, rounds the answer and runs the first survival checks.</p>
@@ -137,7 +148,7 @@ def build(shell):
 <h3>Rounding</h3>
 <ul><li>1 mL or more: one decimal place. Under 1 mL: two.</li></ul>
 <h3>The five survival checks</h3>
-<ol><li>Do the units match?</li><li>Did H and Q come from the strength?</li><li>Does the size make sense?</li><li>Did you round once, at the end?</li><li>Can you measure it? Oral syringe or medicine cup, marked in mL.</li></ol>
+<ol><li>Do the units match?</li><li>Did H and Q come from the strength?</li><li>Does the size make sense?</li><li>Did you round once, at the end?</li><li>Can you measure it? Use the smallest oral syringe that holds the dose, or a medicine cup, marked in mL.</li></ol>
 <h3>Red flags</h3>
 <ul><li>More than 30 mL of an oral liquid for one dose.</li></ul>
 <p class="sm-say">A red flag means: Stop. Recheck. Ask.</p>
@@ -153,8 +164,8 @@ def build(shell):
         {"t": "suspension", "d": "An oral liquid in which the drug floats as tiny particles. It must be shaken before it is measured."},
         {"t": "solution", "d": "A liquid in which the drug is fully dissolved."},
         {"t": "strength", "d": "How much drug is in each tablet, capsule or set volume of liquid. It is printed on the label, for example 250 mg/5 mL. It gives you H and Q."},
-        {"t": "dose on hand (H)", "d": "The amount of drug named in the strength, such as the 250 mg in 250 mg/5 mL. For an infusion bag, H is the drug in the whole bag (Chapter 13)."},
-        {"t": "quantity (Q)", "d": "What the dose on hand comes in, such as the 5 mL in 250 mg/5 mL, or 1 tablet. For an infusion bag, Q is the mL in the whole bag (Chapter 13)."},
+        {"t": "dose on hand (H)", "d": "The amount of drug named in the strength, such as the 250 mg in 250 mg/5 mL. In heparin 25 000 units in 500 mL, H is 25 000 units."},
+        {"t": "quantity (Q)", "d": "The amount that H comes in, such as the 5 mL in 250 mg/5 mL, or 1 tablet. H and Q always come from the same strength."},
         {"t": "oral syringe", "d": "A syringe made for oral liquids. It is marked in mL and cannot be attached to an IV line."},
         {"t": "medicine cup", "d": "A small cup marked in mL, usually up to 30 mL. If the dose is not on a line of the cup, use an oral syringe."},
         {"t": "infant drops", "d": "A strong oral liquid made for babies, given in very small volumes with a 1 mL oral syringe."},

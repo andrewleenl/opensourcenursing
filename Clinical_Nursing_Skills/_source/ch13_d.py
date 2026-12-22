@@ -1,0 +1,248 @@
+from common import ref, about
+SUMMARY = '''<h2 id="takeaways">Key takeaways</h2>
+<ol class="takeaways">
+<li><strong>Authority first.</strong> An injection is a controlled act. You need an order or a directive, the competence, and a safe context.</li>
+<li><strong>The nurse who draws it up gives it.</strong> You cannot check what you did not see.</li>
+<li><strong>One needle, one syringe, one client, one time.</strong> Date a multi-dose vial when you open it. Discard it after 28 days or on the manufacturer's date, whichever is first.</li>
+<li><strong>Ampules need two needles.</strong> Draw up through a filter needle, then change it. Do not use a filter needle for a vaccine.</li>
+<li><strong>For a powder, trust the label.</strong> Use the diluent, the volume and the concentration that it gives for your route.</li>
+<li><strong>Insulin is measured in units.</strong> Use only an insulin syringe or a pen. Mix clear before cloudy. Never mix long-acting insulin. If a mixed dose is wrong, throw it out.</li>
+<li><strong>Pens:</strong> one pen for one client. Use a new needle, prime until insulin flows, and count to 10. Never draw from a pen with a syringe.</li>
+<li><strong>Read a TST in millimetres</strong> of firm swelling, across the forearm, at 48 to 72 hours.</li>
+<li><strong>Before a blood thinner, look for bleeding and check the platelets and kidneys.</strong> Leave the air bubble in a 30 or 40 mg enoxaparin syringe.</li>
+<li><strong>Choose the ventrogluteal site</strong> for most adult IM drugs, and the deltoid or thigh for vaccines. Find every site by its landmarks. Avoid the dorsogluteal site. Do not aspirate at these sites unless the monograph asks you to.</li>
+<li><strong>Never recap.</strong> Set off the safety device, and discard the sharp where you stand.</li>
+</ol>
+'''
+
+CASE = '''
+<p class="case-intro">This case follows one client through a morning on a surgical unit. Work through the stages in order, and answer each stage's questions using only what is known at that point.</p>
+<h3 class="stage">Stage 1 · Before breakfast</h3>
+<p>Margaret Okafor, 72, is 2 days after a laparoscopic bowel resection. She has type 2 diabetes. She weighs 58 kg. Her orders include:</p>
+<ul>
+<li>Regular insulin 6 units and NPH insulin 14 units subcut before breakfast, given 30 minutes before the meal</li>
+<li>Enoxaparin 40 mg subcut daily at 0900</li>
+<li>Cyanocobalamin (vitamin B12) 1000 mcg IM once today, for a low vitamin B12 level</li>
+</ul>
+<p>At 0730 her capillary glucose is 8.4 mmol/L. The kitchen confirms her breakfast tray will arrive at 0800. Insulin is on the agency's list of medications that need an independent double check.</p>
+<div class="qslot" data-qids="q1,q2"></div>
+<h3 class="stage">Stage 2 · The anticoagulant</h3>
+<p>At 0900 the nurse prepares to give enoxaparin 40 mg from a single-dose prefilled syringe. Mrs. Okafor has a small bruise at yesterday's site on the right side of her abdomen and no other signs of bleeding.</p>
+<div class="qslot" data-qids="q3"></div>
+<h3 class="stage">Stage 3 · The IM injection</h3>
+<p>At 1000 the nurse prepares cyanocobalamin 1000 mcg, 1 mL, for IM injection. Mrs. Okafor is thin, with little muscle mass in her arms. She asks for the injection "in my backside, like I used to get."</p>
+<div class="qslot" data-qids="q4,q5"></div>
+'''
+
+Q = [
+ dict(id="q1", n=1, type="order", tag="Core", level="Applying", skill=["13.4"],
+  stem="The nurse has checked both vials and scrubbed the stoppers. Put the steps for mixing Mrs. Okafor's insulin in the right order.",
+  opts=["Draw up 6 units of regular insulin",
+        "Push 14 units of air into the NPH vial",
+        "Draw up NPH insulin until the syringe reads 20 units",
+        "Roll the NPH vial until it is evenly milky",
+        "Push 6 units of air into the regular insulin vial"],
+  ans=["d", "b", "e", "a", "c"],
+  rat="<strong>The order is D, B, E, A, C.</strong> Mix the NPH first, because it settles (<strong>D</strong>). Put air into the cloudy vial (<strong>B</strong>), and then air into the clear vial (<strong>E</strong>). The needle has touched no insulin yet. Leave it in the clear vial, and draw up the regular insulin (<strong>A</strong>). Draw up the NPH last (<strong>C</strong>). Clear before cloudy keeps NPH out of the regular vial (Nova Scotia Health Pharmacy &amp; IWK Drug Information Service, 2024; HealthLink BC, 2023)."),
+ dict(id="q2", n=2, tag="Core", level="Analyzing", multi=True, skill=["13.4"],
+  stem="Which actions are right as the nurse prepares and gives this mixed dose? Select all that apply.",
+  opts=["Use a 1 mL tuberculin syringe if there is no insulin syringe on the unit",
+        "Check the date on which each vial was opened",
+        "Ask a second nurse to check the vials and the syringe alone",
+        "Make sure that the tray is coming before giving the dose",
+        "Push 2 units back into the NPH vial if the syringe reads 22 units"],
+  ans=["b", "c", "d"],
+  rat="<strong>B, C and D are correct.</strong> <strong>B:</strong> an open insulin vial is usually good for 28 days (Eli Lilly Canada, 2021). <strong>C:</strong> insulin is a high-alert medication, and this agency asks for an independent double check (ISMP Canada, 2005). <strong>D:</strong> regular insulin must be followed by a meal within 30 minutes (Novo Nordisk Canada, 2024). <strong>A:</strong> a tuberculin syringe is marked in mL. This mistake has caused a tenfold overdose (Koczmara et al., 2004). <strong>E:</strong> the syringe holds a mix of two insulins, so pushing any back spoils the NPH vial. Throw the syringe out and start again."),
+ dict(id="q3", n=3, tag="Core", level="Applying", multi=False, skill=["13.7"],
+  stem="How should the nurse give Mrs. Okafor's enoxaparin?",
+  opts=["Push out the air bubble first, then inject into the left lower abdomen",
+        "Inject into the left lower abdomen, and hold the skin fold until done",
+        "Inject into the right lower abdomen, 1 cm from yesterday's bruise",
+        "Inject into the left lower abdomen, then rub the site for a minute"],
+  ans=["b"],
+  rat="<strong>B is correct.</strong> Change sides each day. Yesterday's dose was on the right, so use the left. Hold the fold for the whole injection, to keep the needle in fat (Sanofi-aventis Canada, 2021b). <strong>A:</strong> in a 40 mg prefilled syringe, the bubble stays. If you push it out, you lose drug. <strong>C:</strong> this is the same side as yesterday, close to damaged tissue. <strong>D:</strong> rubbing can make a bruise larger."),
+ dict(id="q4", n=4, tag="Core", level="Analyzing", multi=False, skill=["13.8"],
+  stem="Mrs. Okafor asks for the vitamin B12 injection \"in my backside, like I used to get.\" Which plan should the nurse follow?",
+  opts=["Use the upper outer buttock, with a 38 mm needle and a slow push",
+        "Use the deltoid, 1 cm below the acromion, with a 25 mm needle",
+        "Explain, and use the ventrogluteal site with a 25 mm needle",
+        "Use the upper third of the outer thigh with a 16 mm needle"],
+  ans=["c"],
+  rat="<strong>C is correct.</strong> The ventrogluteal site is close to where she is used to, but away from the sciatic nerve. It causes less pain and bleeding than the buttock (Roldán-Chicano et al., 2023). She is thin, so 25 mm is long enough (Doyle &amp; McCutcheon, 2015). Tell her why. <strong>A:</strong> this site is linked with sciatic nerve injury (Small, 2004), and its fat is thick. Her wish matters, and the safer site comes close to it. <strong>B:</strong> 1 cm below the acromion is too high, near the joint. The site is 2.5 to 5 cm below, and her arm muscle is small. <strong>D:</strong> the site on the thigh is the middle third, and 16 mm may not reach muscle."),
+ dict(id="q5", n=5, tag="Core", level="Applying", multi=False, skill=["13.8"],
+  stem="The needle is in, and the nurse has begun to inject. Mrs. Okafor says, \"That went right down to my foot, like a shock!\" What should the nurse do first?",
+  opts=["Ask her to relax the leg, and inject more slowly",
+        "Pull the needle back 1 cm, and give the rest of the dose",
+        "Aspirate, and carry on if there is no blood in the syringe",
+        "Take the needle out now, and do not inject any more"],
+  ans=["d"],
+  rat="<strong>D is correct.</strong> A shock that runs down the limb means that the needle may be touching a nerve. Nerve injury from an injection often does not heal fully (Pandian et al., 2006), so stop at once. Then check feeling and strength in the leg, report it, and chart it. <strong>A:</strong> this is not muscle tension. <strong>B:</strong> the needle is still near the nerve, and more drug can add to the damage. <strong>C:</strong> aspiration looks for blood. It tells you nothing about a nerve."),
+ dict(id="q6", n=6, tag="Core", level="Applying", multi=False, skill=["13.2"],
+  stem="A nurse has used a filter needle to draw up 1 mL from a glass ampule for an IM injection. What should the nurse do next?",
+  opts=["Give the injection through the same needle without delay",
+        "Push the dose back into the ampule, and draw it up again",
+        "Take off the filter needle, and attach a new needle for the injection",
+        "Pull in 0.2 mL of air, and clear the last drops from the filter"],
+  ans=["c"],
+  rat="<strong>C is correct.</strong> The filter now holds the bits of glass. A new needle keeps them out of the client (Preston &amp; Hegadoren, 2004; Doyle &amp; McCutcheon, 2015). <strong>A:</strong> this pushes the trapped glass into the muscle. <strong>B:</strong> this washes the glass off the filter, and the ampule is no longer sterile. <strong>D:</strong> air does not remove glass. Change the needle first, and then push out any air and check the dose."),
+ dict(id="q7", n=7, tag="Core", level="Applying", multi=False, skill=["13.6"],
+  stem="A nurse reads a nursing student's TST 60 hours after it was placed. There is a firm area 8 mm wide across the forearm, and 20 mm of redness. What should the nurse chart?",
+  opts=["TST positive, 20 mm of redness",
+        "TST negative, redness only",
+        "TST 10 mm, rounded from 8 mm",
+        "TST 8 mm of induration"],
+  ans=["d"],
+  rat="<strong>D is correct.</strong> Sixty hours is inside the 48 to 72 hour window. Only the firm area counts, and it is charted in millimetres (Campbell et al., 2022). <strong>A and B:</strong> redness is not measured. The words \"positive\" and \"negative\" are not enough, because the cut-off depends on the person's risk. <strong>C:</strong> do not round. Two millimetres can change the decision."),
+ dict(id="q8", n=8, tag="Core", level="Applying", multi=False, skill=["13.6"],
+  stem="A nurse places a TST. Fluid leaks onto the skin, and no wheal forms. What should the nurse do?",
+  opts=["Do the test again now, on the other forearm",
+        "Add 0.05 mL at the same site, and watch for a wheal",
+        "Leave the site open to air, and read it in 48 to 72 hours",
+        "Rub the site gently until the fluid has gone into the skin"],
+  ans=["a"],
+  rat="<strong>A is correct.</strong> A good injection makes a pale wheal of 6 to 10 mm. With no wheal, the test cannot be trusted. Repeat it right away, on the other arm or at least 5 cm away (Campbell et al., 2022). <strong>B:</strong> no one knows how much leaked, so the total dose would be a guess. <strong>C:</strong> the result could be falsely negative. <strong>D:</strong> rubbing does not put the fluid in the dermis, and it irritates the skin."),
+ dict(id="q9", n=9, tag="Core", level="Applying", multi=True, skill=["13.5"],
+  stem="A nurse teaches a client to use an insulin pen at home. What should the nurse teach? Select all that apply.",
+  opts=["Keep the button pressed, and count to 10",
+        "Move each injection about a finger's width from the last one",
+        "Prime with 2 units, needle up, before each dose",
+        "Share the pen with your spouse if you each use a new needle",
+        "Take the needle off the pen right after each dose"],
+  ans=["a", "b", "c", "e"],
+  rat="<strong>A, B, C and E are correct</strong> (Berard et al., 2020). <strong>A:</strong> this stops insulin from leaking out. <strong>B:</strong> moving 1 to 2 cm each time helps to prevent lumps. <strong>C:</strong> this shows that insulin flows. <strong>E:</strong> a needle left on lets air in and insulin out. <strong>D:</strong> blood can flow back into the cartridge, so a new needle does not make a shared pen safe."),
+ dict(id="q10", n=10, type="calc", tag="Core", level="Applying", skill=["13.3"],
+  data='<div class="tbl"><table><caption>Label on the vial</caption><thead><tr><th scope="col">Route</th><th scope="col">Add to the 1 g vial</th><th scope="col">Concentration</th></tr></thead><tbody><tr><th scope="row">IM</th><td>3.3 mL</td><td>250 mg/mL</td></tr><tr><th scope="row">IV</th><td>9.6 mL</td><td>100 mg/mL</td></tr></tbody></table></div>',
+  stem="The order is ceftriaxone 750 mg IM. The nurse mixes the vial as the label says. How many mL should the nurse draw up?",
+  ans=["3"], unit="mL", tol=0,
+  rat="<strong>3 mL is correct.</strong> Use the IM row. Dose ÷ concentration = 750 mg ÷ 250 mg/mL = 3 mL (Fresenius Kabi Canada, 2022). <strong>About 2.5 mL</strong> comes from sharing 1 g over the 3.3 mL of diluent. It is wrong, because the powder takes up space too. <strong>7.5 mL</strong> comes from the IV row. A 3 mL volume is the most for one ventrogluteal injection in an average adult, so for a small client, ask about two sites or the stronger IM mix."),
+ dict(id="n1", n=11, type="calc", tag="Core", level="Applying", skill=["13.1", "13.7"],
+  stem="The order is morphine 2.5 mg subcut. The vial is labelled 10 mg/mL. How many mL should the nurse draw up?",
+  ans=["0.25"], unit="mL", tol=0,
+  rat="<strong>0.25 mL is correct.</strong> Dose ÷ concentration = 2.5 mg ÷ 10 mg/mL = 0.25 mL. Use a 1 mL syringe, so that you can read the line for 0.25. <strong>2.5 mL</strong> would be ten times too much. <strong>4 mL</strong> comes from dividing the wrong way. Before you draw up, ask: should the answer be more or less than 1 mL?"),
+ dict(id="n2", n=12, tag="Core", level="Analyzing", multi=True, skill=["13.1"],
+  stem="A nurse finds an opened multi-dose vial in the medication room. Which findings mean that it must be thrown out? Select all that apply.",
+  opts=["It was opened 12 days ago",
+        "It has no date of opening on it",
+        "It is only one third full",
+        "A colleague says that a used syringe went into it",
+        "It is labelled for one client"],
+  ans=["b", "d"],
+  rat="<strong>B and D are correct.</strong> <strong>B:</strong> with no date, no one can tell how old it is (Public Health Ontario [PHO], 2020). <strong>D:</strong> a used syringe can carry a client's blood into the vial, even when the needle is new. <strong>A:</strong> most vials are good for 28 days, unless the manufacturer gives a shorter time. <strong>C:</strong> the amount left does not matter. <strong>E:</strong> this is what you want: one vial for one client."),
+ dict(id="n3", n=13, type="matrix", tag="RN", level="Analyzing", skill=["13.7"],
+  stem="An RN looks at clients who take enoxaparin after surgery. For each finding, choose the right response.",
+  rows=["A 2 cm bruise at yesterday's site, the same size as last night",
+        "Platelets 240 before surgery, and 105 on day 7",
+        "Creatinine clearance down from 62 to 26 mL/min",
+        "New numbness in both legs, 6 hours after an epidural catheter came out",
+        "Stinging at the site for about a minute after the dose"],
+  cols=["Expected: give the next dose", "Hold the dose, and call now"],
+  ans=[0, 1, 1, 1, 0],
+  rat="<strong>1, expected:</strong> a small bruise that does not grow is common. Change sides. <strong>2, call:</strong> a fall of more than half, 5 to 14 days after the first dose, can be heparin-induced thrombocytopenia (Cuker et al., 2018). <strong>3, call:</strong> below 30 mL/min, the drug builds up and the dose must be changed. <strong>4, call:</strong> this can be bleeding around the spinal cord. It is an emergency, because paralysis can be permanent. <strong>5, expected:</strong> a short sting is common (Sanofi-aventis Canada, 2021b)."),
+ dict(id="n4", n=14, tag="RN", level="Analyzing", multi=False, skill=["13.6"],
+  stem="An RN in a clinic reads four TSTs today. No one has symptoms. Which client's result counts as positive, and needs follow-up?",
+  opts=["A healthy student with 9 mm of induration and 25 mm of redness",
+        "A client who will start a biologic drug for arthritis, with 6 mm",
+        "A newly hired nurse with 0 mm on step two of a two-step test",
+        "A retired teacher with no risk factors, with 7 mm of induration"],
+  ans=["b"],
+  rat="<strong>B is correct.</strong> Biologic drugs weaken the body's defence against TB. For people who will start one, 5 mm or more counts (Campbell et al., 2022). The drug may have to wait until TB disease is ruled out. <strong>A and D:</strong> for a healthy person with no risk factors, the cut-off is 10 mm. Redness does not count. <strong>C:</strong> 0 mm on step two gives this nurse a clear starting point for later tests."),
+ dict(id="n5", n=15, tag="RN", level="Applying", multi=False, skill=["13.8"],
+  stem="A client who takes warfarin for the long term comes for a flu vaccine. The vaccine is for IM use. What should the RN do?",
+  opts=["Give it in the deltoid with a 23 gauge needle, and press firmly for 2 minutes",
+        "Give it under the skin of the arm instead, with a 25 gauge needle at a 45° angle",
+        "Call the prescriber, and ask to stop the warfarin for 3 days first",
+        "Give it in the ventrogluteal site, where there is more room for bleeding"],
+  ans=["a"],
+  rat="<strong>A is correct.</strong> People on long-term blood thinners can have an IM vaccine. Use a 23 gauge needle or finer, and press firmly for at least 2 minutes (PHAC, 2026a). <strong>B:</strong> an IM vaccine given under the skin can work less well, and cause a worse local reaction. <strong>C:</strong> the client does not stop the blood thinner. Stopping it risks a clot. <strong>D:</strong> vaccines are not given in the gluteal muscles (PHAC, 2026b), and a deep bleed there is harder to see."),
+ dict(id="n6", n=16, type="cloze", tag="Core", level="Applying", skill=["13.8"],
+  stem="A nurse gives an IM vaccine to a healthy 4-month-old. Complete the sentence.",
+  text="The nurse uses the [[1]], chooses a needle that is [[2]] long, and [[3]] before injecting.",
+  drops=[["vastus lateralis", "deltoid", "ventrogluteal site"],
+         ["16 mm", "25 mm", "38 mm"],
+         ["aspirates for 5 seconds", "pulls the skin into a Z-track", "does not aspirate"]],
+  ans=[0, 1, 2],
+  rat="<strong>Vastus lateralis:</strong> this is the site under 12 months. The deltoid is too small, and vaccines are not given in the gluteal muscles. <strong>25 mm:</strong> infants from 1 to 12 months need 22 to 25 mm. A 16 mm needle is for a newborn, and 38 mm is for a large adult. <strong>Does not aspirate:</strong> aspiration hurts, and is not needed for vaccines. For a vaccine, the skin is stretched flat, not pulled into a Z (PHAC, 2026b)."),
+ dict(id="n7", n=17, tag="Core", level="Analyzing", multi=False, skill=["13.5"],
+  stem="A nurse gives insulin 10 units by pen, and counts to 10. The needle is out, and the dose window shows 3. What should the nurse do?",
+  opts=["Chart 10 units as given, because the button was pressed down",
+        "Change the cartridge or needle, and give the other 3 units, because only 7 went in",
+        "Dial 10 units again, because the first dose did not work",
+        "Give nothing more, because the window is often wrong"],
+  ans=["b"],
+  rat="<strong>B is correct.</strong> The window shows what was not given. The client got 7 units and still needs 3. The cartridge may be empty or the needle blocked, so change it, prime, and give the rest (Berard et al., 2020). Follow agency policy on charting and a second check. <strong>A:</strong> the chart would be false, and the glucose would rise for no clear reason. <strong>C:</strong> the total would be 17 units, which can cause severe low blood glucose. <strong>D:</strong> the window is how the pen tells you that the dose is complete."),
+]
+
+PRACTICE_QIDS = ["n1", "n2", "q6", "q10", "n7", "q9", "q8", "q7", "n4", "n3", "n6", "n5"]
+
+TERMS = [
+ ("ampule", "A sealed glass container with a narrow neck that is snapped open. It is used once, then discarded."),
+ ("aspiration", "Pulling back on the plunger after the needle is in, to look for blood. It is not recommended for vaccines, for subcutaneous injections, or at the ventrogluteal, deltoid and vastus lateralis sites, unless a monograph asks for it."),
+ ("bevel", "The slanted, sharp tip of a needle."),
+ ("controlled act", "An act that can cause harm if an unqualified person does it. Giving a substance by injection is one, and it needs an order."),
+ ("deltoid site", "The thickest part of the deltoid muscle, 2.5 to 5 cm below the acromion and above the level of the armpit."),
+ ("diluent", "The liquid that is added to a powdered medication to dissolve it."),
+ ("dorsogluteal site", "The upper outer buttock. It is avoided for IM injections, because of the sciatic nerve and the thick fat."),
+ ("filter needle", "A needle with a 5 micron filter in its hub. It is used to draw up from an ampule, and is replaced before the injection."),
+ ("gauge", "The width of a needle. The higher the number, the finer the needle."),
+ ("heparin-induced thrombocytopenia", "A reaction to heparin in which the platelet count falls and clots form. It usually starts 5 to 14 days after the first dose."),
+ ("high-alert medication", "A medication that can cause severe harm when there is an error, such as insulin or heparin."),
+ ("independent double check", "A check in which a second nurse verifies the order, the product and the dose alone, before the medication is given."),
+ ("induration", "A firm, raised area of skin. It is the part of a tuberculin skin test that is measured."),
+ ("intradermal injection", "An injection into the dermis, just under the surface, at 5° to 15° with the bevel up."),
+ ("intramuscular injection", "An injection into a muscle, at 90°."),
+ ("lipohypertrophy", "A firm, rubbery lump of fat where insulin has been injected many times. It absorbs insulin in an uneven way."),
+ ("multi-dose vial", "A vial that holds more than one dose. It is dated when opened, and discarded after 28 days or on the manufacturer's date, whichever is first."),
+ ("priming", "Pushing a small amount of insulin, often 2 units, through a pen needle. This clears the air and shows that the pen works. Also called an air shot."),
+ ("reconstitution", "Dissolving a powdered medication by adding a diluent."),
+ ("safety-engineered needle", "A needle with a built-in device that covers or retracts it after use. It is required in Ontario workplaces."),
+ ("skin lift", "Lifting a fold of skin and fat between the thumb and fingers, so that a needle does not reach muscle."),
+ ("subcutaneous injection", "An injection into the fat between the skin and the muscle."),
+ ("tuberculin skin test", "An intradermal injection of 0.1 mL of tuberculin, read at 48 to 72 hours, to look for tuberculosis infection. Also called the Mantoux test."),
+ ("two-step test", "A second tuberculin skin test, given once, 1 to 4 weeks after the first, for people who will be tested again and again."),
+ ("vastus lateralis site", "The outer part of the middle third of the thigh. It is the IM site for infants."),
+ ("ventrogluteal site", "An IM site on the side of the hip, found with the hand on the greater trochanter. It is the first choice for most adult IM drugs, but not for vaccines."),
+ ("wheal", "The pale, raised bump that forms when fluid is injected into the dermis."),
+ ("Z-track", "An IM technique. The skin and fat are pulled to one side before the needle goes in, and let go after it comes out. This seals the drug in the muscle."),
+]
+
+REFS = [
+ 'Bari, B., Corbeil, M.-A., Farooqui, H., Menzies, S., Pflug, B., Smith, B. K., Vasquez, A., &amp; Berard, L. (2020). Insulin injection practices in a population of Canadians with diabetes: An observational study. <em>Diabetes Therapy, 11</em>(11), 2595–2609. <a href="https://doi.org/10.1007/s13300-020-00913-y">https://doi.org/10.1007/s13300-020-00913-y</a>',
+ 'Ayinde, O., Hayward, R. S., &amp; Ross, J. D. C. (2021). The effect of intramuscular injection technique on injection associated pain; a systematic review and meta-analysis. <em>PLOS ONE, 16</em>(5), Article e0250883. <a href="https://doi.org/10.1371/journal.pone.0250883">https://doi.org/10.1371/journal.pone.0250883</a>',
+ 'Berard, L., Goulet-Delorme, C., Hagerty, D., MacNeill, G., &amp; Roscoe, R. (2020). <em>FIT Forum for Injection Technique Canada: Recommendations for best practice in injection technique</em> (4th ed.). FIT Canada. <a href="https://www.bcpharmacy.ca/system/files/assets/content/fit_recommendations_2020.pdf">https://www.bcpharmacy.ca/system/files/assets/content/fit_recommendations_2020.pdf</a>',
+ 'Campbell, J. R., Pease, C., Daley, P., Pai, M., &amp; Menzies, D. (2022). Chapter 4: Diagnosis of tuberculosis infection. In <em>Canadian tuberculosis standards</em> (8th ed.). Canadian Thoracic Society; Public Health Agency of Canada. <a href="https://www.canada.ca/en/public-health/services/diseases/tuberculosis/health-professionals/canadian-tuberculosis-standards/diagnosis-tuberculosis-infection.html">https://www.canada.ca/en/public-health/services/diseases/tuberculosis/health-professionals/canadian-tuberculosis-standards/diagnosis-tuberculosis-infection.html</a>',
+ ref("rn"), ref("scope"), ref("rpn"), ref("medication"), ref("bccampus"), ref("needle"),
+ 'Cuker, A., Arepally, G. M., Chong, B. H., Cines, D. B., Greinacher, A., Gruel, Y., Linkins, L. A., Rodner, S. B., Selleng, S., Warkentin, T. E., Wex, A., Mustafa, R. A., Morgan, R. L., &amp; Santesso, N. (2018). American Society of Hematology 2018 guidelines for management of venous thromboembolism: Heparin-induced thrombocytopenia. <em>Blood Advances, 2</em>(22), 3360–3392. <a href="https://doi.org/10.1182/bloodadvances.2018024489">https://doi.org/10.1182/bloodadvances.2018024489</a>',
+ 'Eli Lilly Canada. (2021). <em>HUMULIN (insulin, human biosynthetic)</em> [Product monograph]. <a href="https://pdf.hres.ca/dpd_pm/00060544.PDF">https://pdf.hres.ca/dpd_pm/00060544.PDF</a>',
+ 'Erkoc Hut, A., &amp; Yazici, Z. A. (2021). Glass particle contamination threat in nursing practice: A pilot study. <em>Journal of Advanced Nursing, 77</em>(7), 3189–3191. <a href="https://doi.org/10.1111/jan.14847">https://doi.org/10.1111/jan.14847</a>',
+ 'Fresenius Kabi Canada. (2022). <em>Ceftriaxone for injection USP</em> [Product monograph]. <a href="https://pdf.hres.ca/dpd_pm/00064292.PDF">https://pdf.hres.ca/dpd_pm/00064292.PDF</a>',
+ 'Gulnar, E., Ordu, Y., Biyik Bayram, S., &amp; Çalışkan, N. (2023). Gluteal muscle and subcutaneous tissue thicknesses in adults: A systematic review and meta-analysis. <em>Journal of Research in Nursing, 28</em>(3), 181–196. <a href="https://doi.org/10.1177/17449871231155769">https://doi.org/10.1177/17449871231155769</a>',
+ 'HealthLink BC. (2023). <em>How to prepare a mixed dose of insulin</em>. <a href="https://www.healthlinkbc.ca/healthwise/how-prepare-mixed-dose-insulin">https://www.healthlinkbc.ca/healthwise/how-prepare-mixed-dose-insulin</a>',
+ 'Holliday, R. M., Gupta, V., &amp; Vibhute, P. G. (2019). Body mass index: A reliable predictor of subcutaneous fat thickness and needle length for ventral gluteal intramuscular injections. <em>American Journal of Therapeutics, 26</em>(1), e72–e78. <a href="https://doi.org/10.1097/MJT.0000000000000474">https://doi.org/10.1097/MJT.0000000000000474</a>',
+ 'Institute for Safe Medication Practices Canada. (2005). Lowering the risk of medication errors: Independent double checks. <em>ISMP Canada Safety Bulletin, 5</em>(1). <a href="https://ismpcanada.ca/wp-content/uploads/ISMPCSB2005-01.pdf">https://ismpcanada.ca/wp-content/uploads/ISMPCSB2005-01.pdf</a>',
+ 'Institute for Safe Medication Practices Canada. (2023, December 19). Pre-pouring medications: A risky approach. <em>ISMP Canada Safety Bulletin, 23</em>(12). <a href="https://ismpcanada.ca/wp-content/uploads/ISMPCSB2023-i12-Pre-Pouring.pdf">https://ismpcanada.ca/wp-content/uploads/ISMPCSB2023-i12-Pre-Pouring.pdf</a>',
+ 'Kasprzak, C. (2016). Insulin medication incidents in the community: A multi-incident analysis by ISMP Canada. <em>Pharmacy Connection</em>. <a href="https://www.ismp-canada.org/download/PharmacyConnection/PC2016-InsulinMedicationIncidentsintheCommunity.pdf">https://www.ismp-canada.org/download/PharmacyConnection/PC2016-InsulinMedicationIncidentsintheCommunity.pdf</a>',
+ 'Koczmara, C., Hyland, S., &amp; Jelincic, V. (2004). High alert: Preventing insulin errors. <em>Dynamics</em> (Canadian Association of Critical Care Nurses). <a href="https://www.ismp-canada.org/download/caccn/CACCN-Spring04.pdf">https://www.ismp-canada.org/download/caccn/CACCN-Spring04.pdf</a>',
+ 'Lega, I. C., Yale, J.-F., Chadha, A., Paty, B., Roscoe, R., Snider, M., Steier, J., Bajaj, H. S., Barnes, T., Gilbert, J., Honshorst, K., Kim, J., Lewis, J., MacDonald, B., MacKay, D., Mansell, K., Senior, P., Rabi, D., &amp; Sherifali, D. (2023). Hypoglycemia in adults. <em>Canadian Journal of Diabetes, 47</em>(7), 548–559. <a href="https://doi.org/10.1016/j.jcjd.2023.08.003">https://doi.org/10.1016/j.jcjd.2023.08.003</a>',
+ 'Manitoba Health, Seniors and Long-Term Care. (2026). <em>Public health nurse administration of intramuscular immunoglobulin (Ig): Provincial population &amp; public health guideline</em>. <a href="https://www.manitoba.ca/health/publichealth/docs/staff-docs/pph-guideline-ig-administration.pdf">https://www.manitoba.ca/health/publichealth/docs/staff-docs/pph-guideline-ig-administration.pdf</a>',
+ 'Mohammady, M., Radmehr, M., &amp; Janani, L. (2021). Slow versus fast subcutaneous heparin injections for prevention of bruising and site pain intensity. <em>Cochrane Database of Systematic Reviews, 2021</em>(6), Article CD008077. <a href="https://doi.org/10.1002/14651858.CD008077.pub6">https://doi.org/10.1002/14651858.CD008077.pub6</a>',
+ 'National Association of Pharmacy Regulatory Authorities. (2016). <em>Model standards for pharmacy compounding of non-hazardous sterile preparations</em>. <a href="https://www.napra.ca/wp-content/uploads/2024/03/NAPRA-Mdl-Stnds-Pharmacy-Compounding-Non-Hazardous-Sterile-Preparations-EN-Nov-2015-Revised-Nov-2016.pdf">https://www.napra.ca/wp-content/uploads/2024/03/NAPRA-Mdl-Stnds-Pharmacy-Compounding-Non-Hazardous-Sterile-Preparations-EN-Nov-2015-Revised-Nov-2016.pdf</a>',
+ 'Nova Scotia Health Pharmacy &amp; IWK Drug Information Service. (2024). <em>Insulin products available in Canada</em>. <a href="https://www.endo-metab.ca/wp-content/uploads/2025/06/Insulin-Chart.pdf">https://www.endo-metab.ca/wp-content/uploads/2025/06/Insulin-Chart.pdf</a>',
+ 'Novartis Pharmaceuticals Canada. (2026). <em>Sandostatin and Sandostatin LAR (octreotide)</em> [Product monograph]. <a href="https://pdf.hres.ca/dpd_pm/00083516.PDF">https://pdf.hres.ca/dpd_pm/00083516.PDF</a>',
+ 'Novo Nordisk Canada. (2024). <em>Novolin ge (insulin, human biosynthetic)</em> [Product monograph]. <a href="https://pdf.hres.ca/dpd_pm/00077108.PDF">https://pdf.hres.ca/dpd_pm/00077108.PDF</a>',
+ 'Pandian, J. D., Bose, S., Daniel, V., Singh, Y., &amp; Abraham, A. P. (2006). Nerve injuries following intramuscular injections: A clinical and neurophysiological study from Northwest India. <em>Journal of the Peripheral Nervous System, 11</em>(2), 165–171. <a href="https://doi.org/10.1111/j.1085-9489.2006.00082.x">https://doi.org/10.1111/j.1085-9489.2006.00082.x</a>',
+ 'Preston, S. T., &amp; Hegadoren, K. (2004). Glass contamination in parenterally administered medication. <em>Journal of Advanced Nursing, 48</em>(3), 266–270. <a href="https://doi.org/10.1111/j.1365-2648.2004.03195.x">https://doi.org/10.1111/j.1365-2648.2004.03195.x</a>',
+ 'Provincial Infectious Diseases Advisory Committee. (2026). <em>Infection prevention and control for clinical office practice</em> (2nd rev.; content current to June 2013). Public Health Ontario. <a href="https://www.publichealthontario.ca/-/media/documents/B/2013/bp-clinical-office-practice.pdf">https://www.publichealthontario.ca/-/media/documents/B/2013/bp-clinical-office-practice.pdf</a>',
+ 'Public Health Agency of Canada. (2026a). Immunization of persons with chronic diseases. In <em>Canadian immunization guide</em>. <a href="https://www.canada.ca/en/public-health/services/publications/healthy-living/canadian-immunization-guide-part-3-vaccination-specific-populations/page-7-immunization-persons-with-chronic-diseases.html">https://www.canada.ca/en/public-health/services/publications/healthy-living/canadian-immunization-guide-part-3-vaccination-specific-populations/page-7-immunization-persons-with-chronic-diseases.html</a>',
+ 'Public Health Agency of Canada. (2026b). Vaccine administration practices. In <em>Canadian immunization guide</em>. <a href="https://www.canada.ca/en/public-health/services/publications/healthy-living/canadian-immunization-guide-part-1-key-immunization-information/page-8-vaccine-administration-practices.html">https://www.canada.ca/en/public-health/services/publications/healthy-living/canadian-immunization-guide-part-1-key-immunization-information/page-8-vaccine-administration-practices.html</a>',
+ 'Public Health Ontario. (2020). <em>Updated guidance on the use of multidose vials</em>. <a href="https://www.publichealthontario.ca/en/health-topics/infection-prevention-control/clinical-office-practice/multidose-vials">https://www.publichealthontario.ca/en/health-topics/infection-prevention-control/clinical-office-practice/multidose-vials</a>',
+ 'Public Health Ontario. (2021). <em>Immunization technique for intramuscular (IM) injections: Deltoid muscle</em> (2nd rev.). <a href="https://www.publichealthontario.ca/-/media/documents/ncov/vaccines/2021/07/immunization-technique-intramuscular-injections-deltoid.pdf">https://www.publichealthontario.ca/-/media/documents/ncov/vaccines/2021/07/immunization-technique-intramuscular-injections-deltoid.pdf</a>',
+ 'Roldán-Chicano, M. T., Rodríguez-Tello, J., Cebrián-López, R., Moore, J. R., &amp; García-López, M. M. (2023). Adverse effects of dorsogluteal intramuscular injection versus ventrogluteal intramuscular injection: A systematic review and meta-analysis. <em>Nursing Open, 10</em>(9), 5975–5988. <a href="https://doi.org/10.1002/nop2.1902">https://doi.org/10.1002/nop2.1902</a>',
+ 'Sanofi-aventis Canada. (2021a). <em>LANTUS (insulin glargine) vial: Patient medication information</em>. <a href="https://www.sanofi.com/assets/countries/canada/docs/products/prescription-products/lantus-pmi-en.pdf">https://www.sanofi.com/assets/countries/canada/docs/products/prescription-products/lantus-pmi-en.pdf</a>',
+ 'Sanofi-aventis Canada. (2021b). <em>LOVENOX (enoxaparin sodium)</em> [Product monograph]. <a href="https://www.sanofi.com/assets/countries/canada/docs/products/prescription-products/lovenox-en.pdf">https://www.sanofi.com/assets/countries/canada/docs/products/prescription-products/lovenox-en.pdf</a>',
+ 'Sisson, H. (2015). Aspirating during the intramuscular injection procedure: A systematic literature review. <em>Journal of Clinical Nursing, 24</em>(17–18), 2368–2375. <a href="https://doi.org/10.1111/jocn.12824">https://doi.org/10.1111/jocn.12824</a>',
+ 'Small, S. P. (2004). Preventing sciatic nerve injury from intramuscular injections: Literature review. <em>Journal of Advanced Nursing, 47</em>(3), 287–296. <a href="https://doi.org/10.1111/j.1365-2648.2004.03092.x">https://doi.org/10.1111/j.1365-2648.2004.03092.x</a>',
+ 'Tuğrul, E., &amp; Khorshıd, L. (2014). Effect on pain intensity of injection sites and speed of injection associated with intramuscular penicillin. <em>International Journal of Nursing Practice, 20</em>(5), 468–474. <a href="https://doi.org/10.1111/ijn.12161">https://doi.org/10.1111/ijn.12161</a>',
+ 'van den Berg, R. B., Serbée-Wijker, E., Westerman, E. M., Streefkerk, J. O., Wilms, E. B., Crul, M., &amp; Swart, E. L. (2025). Particulate contamination in parenteral fluid from glass ampoules: Compliance assessment and comparative analysis of needle types and ampoule-breaking strategies. <em>European Journal of Pharmaceutical Sciences, 212</em>, Article 107184. <a href="https://doi.org/10.1016/j.ejps.2025.107184">https://doi.org/10.1016/j.ejps.2025.107184</a>',
+]
+
+ABOUT = about(13, "Injections: Intradermal, subcutaneous and intramuscular", originals=3)

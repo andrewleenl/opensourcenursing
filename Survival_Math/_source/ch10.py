@@ -96,7 +96,7 @@ def build(shell):
     LESS = "The time is more than 1 hour, so the rate must be smaller than the volume. It is."
     MORE = "The time is less than 1 hour, so the rate must be bigger than the volume. It is."
     rq("1000 mL normal saline IV over 10 hours", 1000, 10, "h", 100, LESS)
-    rq("1000 mL Ringer’s lactate IV over 6 hours", 1000, 6, "h", 167, LESS)
+    rq("1000 mL Ringer’s lactate IV over 11 hours", 1000, 11, "h", 91, LESS)
     rq("1.5 L normal saline IV over 10 hours", 1500, 10, "h", 150, LESS, litres=1.5)
     rq("750 mL normal saline IV over 8 hours", 750, 8, "h", 94, LESS)
     rq("an antibiotic in 100 mL IV over 20 minutes", 100, 20, "min", 300, MORE)
@@ -106,20 +106,20 @@ def build(shell):
              "<p><b>Fix:</b> change the time to minutes: 2 × 60 + 30 = 150 minutes.</p><p><b>Find:</b> volume = 250 mL, time = 150 minutes.</p>"
              "<p><b>Plug:</b> the time is in minutes, so finish with × 60: 250 ÷ 150 × 60 = 100</p>"
              "<p><b>Check:</b> Check it backwards: 100 mL every hour for 2.5 hours is 250 mL. 2 hours 30 minutes is 2.5 hours, not 2.3. Using 2.3 would give 109, which is wrong.</p><p><b>Set the pump to 100 mL/h.</b></p>")
-    assert fmt(1000 / 125) == "8"
-    bank.num("A <strong>1000 mL</strong> bag is running at <strong>125 mL/h</strong>. How many hours will it last?", 8, "hours",
-             "<p><b>Find:</b> volume = 1000 mL, rate = 125 mL/h.</p><p><b>Plug:</b> 1000 ÷ 125 = 8</p><p><b>Check:</b> Check it backwards: 125 × 8 = 1000.</p><p><b>8 hours.</b></p>")
-    mq("A <strong>1000 mL</strong> bag is running at <strong>150 mL/h</strong>. It will last 6 hours and how many minutes?", 1000, 150, 40,
+    assert fmt(1000 / 200) == "5"
+    bank.num("A <strong>1000 mL</strong> bag is running at <strong>200 mL/h</strong>. How many hours will it last?", 5, "hours",
+             "<p><b>Find:</b> volume = 1000 mL, rate = 200 mL/h.</p><p><b>Plug:</b> 1000 ÷ 200 = 5</p><p><b>Check:</b> Check it backwards: 200 × 5 = 1000.</p><p><b>5 hours.</b></p>")
+    mq("A <strong>1000 mL</strong> bag is running at <strong>160 mL/h</strong>. It will last 6 hours and how many minutes?", 1000, 160, 15,
        "The part of an hour must come out as less than 60 minutes. It does.")
     mq("A bag has <strong>300 mL</strong> left in it. It is running at <strong>125 mL/h</strong>. It will last 2 hours and how many minutes?", 300, 125, 24,
        "You used what is left in the bag, not what it started with.")
-    assert shown4(100 / 30) == "3.3333…" and fmt(100 / 30 * 60) == "200"
-    bank.mc("Order: <strong>an antibiotic in 100 mL IV over 30 minutes</strong>. A classmate sets the pump to 3 mL/h. What went wrong?",
+    assert fmt(75 / 30) == "2.5" and rnd(2.5, 0) == 3 and fmt(75 / 30 * 60) == "150" and shown4(75 / 30 / 60) == "0.0416…"
+    bank.mc("Order: <strong>an antibiotic in 75 mL IV over 30 minutes</strong>. A classmate sets the pump to 3 mL/h. What went wrong?",
             ["They did not multiply by 60 for a time in minutes.",
              "They multiplied the volume by the time in minutes.",
              "They changed the volume from mL into litres first.",
              "They divided by 60 instead of multiplying by 60."], "a",
-            "<strong>A is correct.</strong> 100 ÷ 30 = 3.3333…, which rounds to 3. That treats 30 minutes as if it were 30 hours. With minutes, finish the formula: 100 ÷ 30 × 60 = 200 mL/h. At 3 mL/h the dose would take more than 30 hours. <strong>B is incorrect:</strong> that would give 3000. <strong>C is incorrect:</strong> the volume was left in mL. <strong>D is incorrect:</strong> that gives 100 ÷ 30 ÷ 60 = 0.0555…, not 3.")
+            "<strong>A is correct.</strong> 75 ÷ 30 = 2.5, which rounds to 3. That treats 30 minutes as if it were 30 hours. With minutes, finish the formula: 75 ÷ 30 × 60 = 150 mL/h. At 3 mL/h the dose would take 25 hours. <strong>B is incorrect:</strong> that would give 2250. <strong>C is incorrect:</strong> the volume was left in mL. <strong>D is incorrect:</strong> that gives 75 ÷ 30 ÷ 60 = 0.0416…, not 3.")
     assert clock_add("2215", 4, 50) == ("0305", 1)
     bank.mc("An infusion starts at <strong>2215</strong>. It will last <strong>4 hours and 50 minutes</strong>. When will it finish?",
             ["0205", "0265", "0305", "2705"], "c",
@@ -141,7 +141,7 @@ def build(shell):
     ["Time in hours", "How long it should take.", "8 hours"],
 ], row_head=True)}
 <p>Some orders already give the rate, such as “normal saline IV at 100 mL/h”. Then there is nothing to calculate. Set the pump to 100 mL/h.</p>
-{box("scope-in-practice", "Scope in practice", "<p>Who can start, change and monitor an IV infusion? Your regulator’s standards, your role, your agency and the medication decide. Know what you are authorized to do before you touch the pump.</p>")}"""
+{box("scope-in-practice", "Who may set the pump?", "<p>Who can start, change and monitor an IV infusion? Your regulator’s standards, your role, your agency and the medication decide. Know what you are authorized to do before you touch the pump.</p>")}"""
 
     ex1 = rate_ex(1, "A bag over 8 hours", "The volume is in mL and the time is in hours.", "1000 mL normal saline IV over 8 hours", 1000, 8, "h", 125,
                   "<p>The time is more than 1 hour, so the rate must be smaller than the volume. It is.</p><p>Check it backwards: 125 mL every hour for 8 hours is 1000 mL.</p>")

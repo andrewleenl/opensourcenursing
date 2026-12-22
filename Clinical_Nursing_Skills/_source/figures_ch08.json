@@ -1,0 +1,284 @@
+[
+ {
+  "slug": "cups",
+  "commons_title": "Home Care Cup Types.png",
+  "file": "cns08_cups.png",
+  "width": 1024,
+  "height": 768,
+  "licence": "CC BY-SA 4.0",
+  "licence_url": "https://creativecommons.org/licenses/by-sa/4.0",
+  "author": "BruceBlaus",
+  "alt": "Drawing of five adapted cups: one with two handles, one with a T-shaped handle, one with a V-shaped cut-out in the rim, and two with lids that have a small opening.",
+  "caption": "Adapted cups. Two handles help weak or shaky hands. A cut-out rim leaves room for the nose, so the client can drink without tipping the head back."
+ },
+ {
+  "slug": "tray",
+  "commons_title": "Chicken, penne, greens hospital food.JPG",
+  "file": "cns08_tray.jpg",
+  "width": 1600,
+  "height": 1312,
+  "licence": "CC BY-SA 3.0",
+  "licence_url": "https://creativecommons.org/licenses/by-sa/3.0",
+  "author": "BrokenSphere",
+  "alt": "Photograph of a hospital meal tray with chicken, penne and green beans on a plate, a bread roll, small covered containers, a covered mug and bowl, cutlery and a wrapped straw.",
+  "caption": "A hospital tray. Lids, wrappers and small packets can keep a client from eating. Open them, or offer to."
+ },
+ {
+  "slug": "minced_mash",
+  "commons_title": null,
+  "file": "cns08_minced_mash_photo.jpg",
+  "width": 1910,
+  "height": 832,
+  "licence": "CC BY-SA 4.0",
+  "author": "The International Dysphagia Diet Standardisation Initiative (© IDDSI 2019)",
+  "source": {
+   "kind": "Photos",
+   "title": "Fork drip and fork pressure tests, level 5 minced and moist",
+   "author": "The International Dysphagia Diet Standardisation Initiative (© IDDSI 2019)",
+   "place": "IDDSI Framework: Testing Methods",
+   "url": "https://iddsi.org/standards/framework",
+   "licence": "CC BY-SA 4.0",
+   "licence_url": "https://creativecommons.org/licenses/by-sa/4.0/legalcode"
+  },
+  "change": "Resized and placed side by side, numbered outside each picture. Each picture is whole and unaltered."
+ },
+ {
+  "slug": "puree",
+  "commons_title": null,
+  "file": "cns08_puree_photo.jpg",
+  "width": 1225,
+  "height": 1200,
+  "licence": "CC BY-SA 4.0",
+  "author": "The International Dysphagia Diet Standardisation Initiative (© IDDSI 2019)",
+  "source": {
+   "kind": "Photos",
+   "title": "Spoon tilt test, level 4 pureed",
+   "author": "The International Dysphagia Diet Standardisation Initiative (© IDDSI 2019)",
+   "place": "IDDSI Framework: Testing Methods",
+   "url": "https://iddsi.org/standards/framework",
+   "licence": "CC BY-SA 4.0",
+   "licence_url": "https://creativecommons.org/licenses/by-sa/4.0/legalcode"
+  },
+  "change": "Resized and placed side by side, numbered outside each picture. Each picture is whole and unaltered."
+ },
+ {
+  "slug": "read_volume",
+  "commons_title": null,
+  "file": "cns08_read_volume_photo.jpg",
+  "width": 1416,
+  "height": 900,
+  "licence": "CC BY 4.0; CC BY-SA 3.0",
+  "author": "Landon Cerny; Akaniji",
+  "source": [
+   {
+    "kind": "Photos",
+    "title": "Graduated Cylinder",
+    "author": "Landon Cerny",
+    "place": "Nursing Assistant (Open RN)",
+    "url": "https://wtcs.pressbooks.pub/nurseassist/chapter/5-8-assistance-with-toileting/",
+    "licence": "CC BY 4.0",
+    "licence_url": "https://creativecommons.org/licenses/by/4.0/"
+   },
+   {
+    "title": "Meniscus of water in burette",
+    "author": "Akaniji",
+    "prep": "via",
+    "place": "Wikimedia Commons",
+    "url": "https://commons.wikimedia.org/wiki/File:Meniscus_of_water_in_burette.JPG",
+    "licence": "CC BY-SA 3.0",
+    "licence_url": "https://creativecommons.org/licenses/by-sa/3.0/"
+   }
+  ],
+  "change": "Cropped, numbered and placed side by side."
+ },
+ {
+  "slug": "levin_tube",
+  "commons_title": "Kendall stomach tube Fr18.jpg",
+  "file": "cns08_levin_tube.jpg",
+  "width": 1600,
+  "height": 1200,
+  "licence": "Public domain",
+  "licence_url": null,
+  "author": "AlexNB at English Wikipedia",
+  "alt": "Photograph of a coiled clear plastic stomach tube in its package beside a ballpoint pen. Black marks are printed along the tube.",
+  "caption": "A large-bore stomach tube, size 18 French, beside a pen. Large tubes drain the stomach. They are firmer and less comfortable than feeding tubes."
+ },
+ {
+  "slug": "fine_tube",
+  "commons_title": "Enteral feeding tube stylet retracted.png",
+  "file": "cns08_fine_tube.png",
+  "width": 1600,
+  "height": 964,
+  "licence": "CC BY-SA 4.0",
+  "licence_url": "https://creativecommons.org/licenses/by-sa/4.0",
+  "author": "Tenbergen",
+  "alt": "Photograph of a long, thin, flexible yellow feeding tube in a loop, with centimetre marks. A wire stylet is partly pulled out at the connector end.",
+  "caption": "A small-bore feeding tube, size 8 French, with its wire stylet partly withdrawn. The stylet stiffens the tube for insertion. Never put it back in while the tube is in the client."
+ },
+ {
+  "slug": "ng_route",
+  "commons_title": "Nasogastric Intubation.png",
+  "file": "cns08_ng_route.png",
+  "width": 750,
+  "height": 1500,
+  "licence": "CC BY-SA 4.0",
+  "licence_url": "https://creativecommons.org/licenses/by-sa/4.0",
+  "author": "BruceBlaus",
+  "alt": "Anatomical drawing of the head and torso showing a tube that passes through the nose, down the throat and esophagus, and into the stomach.",
+  "caption": "The route of a nasogastric tube. At the back of the throat, the opening to the airway lies just in front of the esophagus, so a tube can go the wrong way."
+ },
+ {
+  "slug": "tube_length",
+  "commons_title": null,
+  "file": "cns08_tube_length_photo.jpg",
+  "width": 1600,
+  "height": 640,
+  "licence": "CC BY 4.0; CC BY 4.0",
+  "author": "British Columbia Institute of Technology (BCIT); British Columbia Institute of Technology (BCIT)",
+  "source": [
+   {
+    "kind": "Photos",
+    "title": "Measure from tip of nose to earlobe",
+    "author": "British Columbia Institute of Technology (BCIT)",
+    "place": "Clinical Procedures for Safer Patient Care",
+    "url": "https://opentextbc.ca/clinicalskills/chapter/10-2-nasogastric-tubes/",
+    "licence": "CC BY 4.0",
+    "licence_url": "https://creativecommons.org/licenses/by/4.0/"
+   },
+   {
+    "kind": "Photos",
+    "title": "Measure from earlobe to xiphoid process",
+    "author": "British Columbia Institute of Technology (BCIT)",
+    "place": "Clinical Procedures for Safer Patient Care",
+    "url": "https://opentextbc.ca/clinicalskills/chapter/10-2-nasogastric-tubes/",
+    "licence": "CC BY 4.0",
+    "licence_url": "https://creativecommons.org/licenses/by/4.0/"
+   }
+  ],
+  "change": "Cropped, numbered and placed side by side."
+ },
+ {
+  "slug": "xray",
+  "commons_title": "ETTubeandNGtubeMarked.png",
+  "file": "cns08_xray.png",
+  "width": 860,
+  "height": 931,
+  "licence": "CC BY-SA 4.0",
+  "licence_url": "https://creativecommons.org/licenses/by-sa/4.0",
+  "author": "James Heilman, MD",
+  "alt": "Chest X-ray with two red arrows. The upper arrow points to the tip of a breathing tube in the windpipe. The lower arrow points to the area below the left side of the diaphragm, where the stomach tube ends.",
+  "caption": "Two tubes on one X-ray: a breathing tube (upper arrow) and a stomach tube below the diaphragm (lower arrow). The stomach tube is hard to see, so a trained person must read the film and record the result."
+ },
+ {
+  "slug": "ph_strips",
+  "commons_title": "PH strips-different range.jpg",
+  "file": "cns08_ph_strips.jpg",
+  "width": 1600,
+  "height": 1133,
+  "licence": "CC BY-SA 3.0",
+  "licence_url": "https://creativecommons.org/licenses/by-sa/3.0",
+  "author": "Lilly_M",
+  "alt": "Photograph of three clear boxes of pH strips with colour charts on the front. The first covers pH 0 to 14 in steps of 1. The second covers pH 5 to 10 in steps of 0.5. The third covers pH 4.0 to 7.0 in smaller steps: 4.0, 4.4, 4.7, 5.0, 5.3, 5.5 and 5.8 can be read.",
+  "caption": "Three ranges of pH strip. The box on the right helps most with a feeding tube: its small steps lie where the decision is made, and the wide-range box on the left has only whole numbers. A pH of 5.5 or lower fits with the stomach; some agencies use 5.0. Use strips approved for gastric fluid (these are laboratory strips), and read the strip against the chart on its own pack."
+ },
+ {
+  "slug": "formula",
+  "commons_title": "Sondeernæring.jpg",
+  "file": "cns08_formula.jpg",
+  "width": 1201,
+  "height": 1600,
+  "licence": "CC BY-SA 4.0",
+  "licence_url": "https://creativecommons.org/licenses/by-sa/4.0",
+  "author": "KaZoria",
+  "alt": "Photograph of two 500 mL bottles of ready-to-use tube feeding formula with purple caps, beside a packaged feeding set with purple connectors.",
+  "caption": "Ready-to-hang formula and a feeding set. Purple marks enteral equipment. The connectors are made so that they do not fit an IV line."
+ },
+ {
+  "slug": "pump",
+  "commons_title": "Enteral feeding pumps.jpg",
+  "file": "cns08_pump.jpg",
+  "width": 1200,
+  "height": 1600,
+  "licence": "CC BY-SA 3.0",
+  "licence_url": "https://creativecommons.org/licenses/by-sa/3.0",
+  "author": "Ashashyou",
+  "alt": "Photograph of a small blue enteral feeding pump with a screen and buttons, lying beside feeding tubing with purple connectors.",
+  "caption": "An enteral feeding pump. Use a pump made for feeding, never an IV pump, and check the rate against the order."
+ },
+ {
+  "slug": "bed_angle",
+  "commons_title": null,
+  "file": "cns08_bed_angle_photo.jpg",
+  "width": 1500,
+  "height": 778,
+  "licence": "CC BY-SA 3.0",
+  "author": "BrokenSphere",
+  "source": {
+   "kind": "Photo",
+   "title": "Hill-Rom hospital bed upper body elevation controls",
+   "author": "BrokenSphere",
+   "prep": "via",
+   "place": "Wikimedia Commons",
+   "url": "https://commons.wikimedia.org/wiki/File:Hill-Rom_hospital_bed_upper_body_elevation_controls.JPG",
+   "licence": "CC BY-SA 3.0",
+   "licence_url": "https://creativecommons.org/licenses/by-sa/3.0/"
+  },
+  "change": "Rotated, cropped and lightened."
+ },
+ {
+  "slug": "crushers",
+  "commons_title": null,
+  "file": "cns08_crushers_photo.jpg",
+  "width": 1600,
+  "height": 720,
+  "licence": "CC BY-SA 3.0",
+  "author": "BrokenSphere",
+  "source": {
+   "kind": "Photo",
+   "title": "Silent Knight pill crusher",
+   "author": "BrokenSphere",
+   "prep": "via",
+   "place": "Wikimedia Commons",
+   "url": "https://commons.wikimedia.org/wiki/File:Silent_Knight_pill_crusher.JPG",
+   "licence": "CC BY-SA 3.0",
+   "licence_url": "https://creativecommons.org/licenses/by-sa/3.0/"
+  },
+  "change": "Cropped."
+ },
+ {
+  "slug": "gtube",
+  "commons_title": "Gastric Feeding Tube Adult.png",
+  "file": "cns08_gtube.png",
+  "width": 750,
+  "height": 1500,
+  "licence": "CC BY-SA 4.0",
+  "licence_url": "https://creativecommons.org/licenses/by-sa/4.0",
+  "author": "BruceBlaus",
+  "alt": "Anatomical drawing of a gastrostomy tube that passes through the skin, fat and muscle of the abdominal wall into the stomach. An enlarged view shows an inner bumper in the stomach and an outer disc on the skin.",
+  "caption": "A gastrostomy tube. The inner bumper or balloon holds the stomach wall against the abdominal wall. The outer disc keeps the tube from sliding in."
+ },
+ {
+  "slug": "peg_site",
+  "commons_title": "Percutaneous endoscopic gastrostomy-tube.jpg",
+  "file": "cns08_peg_site.jpg",
+  "width": 1000,
+  "height": 750,
+  "licence": "CC BY-SA 3.0",
+  "licence_url": "http://creativecommons.org/licenses/by-sa/3.0/",
+  "author": "Pflegewiki-User HoRaMi",
+  "alt": "Photograph of a gastrostomy tube coming out of the abdomen through a white plastic disc with a blue clamp. The skin around it is intact, with a little dried material near the opening and on the clamp.",
+  "caption": "A gastrostomy site. The skin is intact. Clean away dried drainage like this from the skin and the disc, and look at the skin under the disc."
+ },
+ {
+  "slug": "peg_kit",
+  "commons_title": "PEG tube kit.jpg",
+  "file": "cns08_peg_kit.jpg",
+  "width": 1600,
+  "height": 1171,
+  "licence": "CC BY-SA 3.0",
+  "licence_url": "https://creativecommons.org/licenses/by-sa/3.0",
+  "author": "Gilo1969",
+  "alt": "Photograph of parts used to insert a gastrostomy tube: a long clear tube with centimetre marks and a round inner bumper at one end, a needle device and a coil of blue thread.",
+  "caption": "A gastrostomy tube before insertion. The round bumper at the top left stays inside the stomach. The numbers along the tube let you check its position at the skin."
+ }
+]

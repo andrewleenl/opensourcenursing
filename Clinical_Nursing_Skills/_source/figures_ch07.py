@@ -1,0 +1,43 @@
+# Figures for Chapter 7. Each Commons image was viewed, and its licence and size checked, on December 19, 2026.
+FIGS = {
+ # 7.1
+ "referred": dict(title="1506 Referred Pain Chart.jpg",
+   alt="Front and back outlines of a body with coloured, labelled areas where pain from organs can be felt. Heart pain is shown on the left chest and down the left arm, and liver and gall bladder pain on the right side and right upper back.",
+   cap="Referred pain. Pain from an organ can be felt somewhere else. Notice the heart: the pain can run down the left arm."),
+ # 7.2
+ "heat_pad": dict(title="Electric heating pad.jpg",
+   alt="Photograph of an electric heating pad in a pale cloth cover, with its cord, plug and hand control, on a wooden floor.",
+   cap="An electric heating pad for home use. It stays hot for as long as it is on, so falling asleep with one is a common way to get burned."),
+ "water_cover": dict(title="Knitted hot water bottle cover.jpg",
+   alt="Photograph of a hot water bottle inside a thick blue knitted cover.",
+   cap="A hot water bottle in a thick cover. The cover keeps the rubber off the skin, but no one can tell how hot the water is."),
+ "heat_rash": dict(title="Hotbottlerash.JPG", author="James Heilman, MD",
+   alt="Photograph of a person's abdomen, with towels above and below. A net-like pattern of red-brown marks covers the lower part. There is a healed scar down the middle.",
+   cap="Erythema ab igne, from using a hot water bottle many times for long-lasting abdominal pain. It is a sign of repeated heat, and also of pain that needs a better plan."),
+ # 7.3
+ "cold_instant": dict(title="Kältekompresse IMG 1148.JPG", author="Nightflyer",
+   alt="Photograph of a sealed, single-use instant cold pack on a table. A drawing on the pack shows a hand squeezing it to start the cooling. Printed warnings appear in several languages.",
+   cap="A single-use instant cold pack. Squeezing it starts the cooling. Its label warns against use by people with circulation problems unless a physician supervises."),
+ "ice_packs": dict(title="Freezer ice packs.jpg",
+   alt="Photograph of three hard blue plastic freezer blocks in a wire basket.",
+   cap="Freezer blocks like these are made for coolers, not for skin. They are hard, do not fit the body, and come out of the freezer colder than 0 °C."),
+ # 7.4
+ "sleep_pos": dict(title="Sleeping Positions for Back Pain.png",
+   alt="Drawing of three people lying in bed with a pillow: on the back with a pillow under the knees, on the side with a pillow between the knees, and on the front with a pillow under the abdomen.",
+   cap="Three ways to support a sore back with a pillow: under the knees, between the knees, or under the abdomen. Let the client choose, unless there are movement limits."),
+ "hand1": dict(title="Massage-hand-1.jpg",
+   alt="Close photograph of one person's hand resting between the two hands of another, who is stroking the back of it with oil. The arm rests on a blue towel.",
+   cap="A gentle hand massage. The arm is supported on a towel, and the strokes are slow. Check the skin first, and stay away from an IV site."),
+ "foot": dict(title="Foot Care Foot Massage.png",
+   alt="Four drawings of two hands massaging a foot: pressing the sole with both thumbs, holding the toes, stroking the top of the foot, and supporting the heel.",
+   cap="Ways to hold and stroke the foot. Check the skin and the circulation first, and do not massage a leg or foot that may have a blood clot."),
+ "dog": dict(title="Langley therapy dog.jpg", file="cns07_bedside_dog.jpg", author="U.S. Air Force photo/Airman 1st Class Zachary Wolf",
+   alt="Photograph of an older client in a hospital gown, sitting up in bed and smiling while petting a small long-haired dog in a yellow vest.",
+   cap="A therapy dog visits a client at the bedside. Visiting animals are screened and registered, and the client must want the visit."),
+ "pca_pump": dict(photo="cns07_pca_pump_photo.jpg", source=[dict(kind="Photos", title="PCA-02", author="DiverDave", prep="via", place="Wikimedia Commons", url="https://commons.wikimedia.org/wiki/File:PCA-02.JPG", licence="CC BY-SA 3.0", licence_url="https://creativecommons.org/licenses/by-sa/3.0/"), dict(title="PCA-01", author="DiverDave", prep="via", place="Wikimedia Commons", url="https://commons.wikimedia.org/wiki/File:PCA-01.JPG", licence="CC BY-SA 3.0", licence_url="https://creativecommons.org/licenses/by-sa/3.0/")], change="Cropped, numbered and placed side by side.",
+   alt="Two photographs of patient-controlled analgesia pumps. 1, a pump with a locked cassette labelled morphine sulfate 1 mg per mL, IV use only, and a grey hand button on a cord. 2, a newer pump whose screen lists the continuous rate, the PCA dose, the lockout time and the 1-hour limit. Its white handset has a blue button, and its yellow cassette is labelled epidural use only, fentanyl with bupivacaine.",
+   cap="Two PCA pumps. The drug, strength and route are on the locked cassette (1), and the settings are on the screen (2). Compare both with the order, and check the route: pump 1 is for an IV, and the cassette in pump 2 is for an epidural only. The pump is locked, and the key stays with staff. Only the client presses the button: not family, not visitors and not the nurse."),
+ "nalox": dict(title="NaloxoneKit.jpg",
+   alt="Photograph of an open take-home naloxone kit. It holds a labelled bottle for the naloxone ampoules, three wrapped syringes with needles, alcohol pads, gloves, a face shield for rescue breathing, and a card with the steps to follow.",
+   cap="A take-home naloxone kit from British Columbia. Contents differ, and some kits have a nasal spray in place of syringes. Section 19.6 teaches how to use one."),
+}

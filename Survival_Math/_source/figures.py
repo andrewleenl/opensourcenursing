@@ -584,7 +584,7 @@ def ch13():
     f.text(x, 136, "each hour", 17, MUTED)
     f.tag(x, 158, "H = 25 000 units", size=16)
     f.tag(x, 211, "Q = 500 mL", size=16)
-    f.text(x, 246, "the whole bag", 17, MUTED)
+    f.text(x, 246, "from the strength", 17, MUTED)
     f.line(16, 414, 404, 414, LINE, 1.2)
     f.text(16, 443, "D ÷ H × Q = mL/h", 18, MUTED)
     f.text(16, 474, "1200 ÷ 25000 × 500 = 24", 22, LAKE, True)

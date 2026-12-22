@@ -1,0 +1,6531 @@
+{
+"Q1-01": [
+[
+"Ask, \"Are you Harpreet Gill?\" and wait for a clear yes",
+"With her hearing aid in, ask her name and birth date, then check the band and the MAR",
+"Compare the bed number with the assignment sheet, the whiteboard and the name on the meal tray",
+"Ask the roommate which of them is Harpreet, then check the name on the MAR"
+],
+null,
+null,
+null,
+null,
+null,
+[
+"b"
+]
+],
+"Q1-02": [
+[
+"Go ahead gently, and follow the order that is on the chart",
+"Ask her grandson to explain it, and to tell you if she agrees",
+"Call a professional Punjabi interpreter, and ask about her concern",
+"Chart that she refused, and tell the nurse practitioner"
+],
+null,
+null,
+null,
+null,
+null,
+[
+"c"
+]
+],
+"Q1-03": [
+[
+"What the catheter is and what will be done",
+"The expected benefits, and the risks and side effects that matter",
+"Other options, such as catheterizing once and removing the tube",
+"The name of every staff member who has cared for her",
+"What is likely to happen if her bladder is not drained"
+],
+null,
+null,
+null,
+null,
+null,
+[
+"a",
+"b",
+"c",
+"e"
+]
+],
+"Q1-04": [
+[
+"\"Mrs. Gill had a hip fracture repaired two days ago. She has high blood pressure and arthritis, and she has had trouble passing urine today.\"",
+"\"Sorry to bother you. Mrs. Gill in room 412 is not quite herself today, and I thought that you would want to know about it.\"",
+"\"Could I get an order for oxygen and some IV fluid for the lady with the hip? Her pressure is a bit low.\"",
+"\"This is Tessa Osei, RPN, 4 West, about Harpreet Gill, born April 2, 1945. Her pressure is 88/52, and she is hard to rouse.\""
+],
+null,
+null,
+null,
+null,
+null,
+[
+"d"
+]
+],
+"Q1-05": [
+[
+"An entry timed 1600, marked as a late entry for 1130",
+"An entry timed 1130, placed in order with the others",
+"No entry, and a fuller note about her condition now",
+"A note that asks the RN who saw the walk to chart it"
+],
+null,
+null,
+null,
+null,
+null,
+[
+"a"
+]
+],
+"Q1-06": [
+[
+"Explain the dressing change, and ask for consent",
+"Read the order and the health record",
+"Raise the bed to a safe working height",
+"Say your name and title, and check two identifiers",
+"Clean your hands as you enter the bed space"
+],
+null,
+null,
+null,
+null,
+null,
+[
+"b",
+"e",
+"d",
+"a",
+"c"
+]
+],
+"Q1-07": [
+[
+"Raise all the side rails before leaving the bedside",
+"Lower the bed all the way, and check the brakes",
+"Put the call bell where the client can reach and use it",
+"Chart the next set of vital signs ahead of time",
+"Clean hands on leaving the client's space"
+],
+null,
+null,
+null,
+null,
+null,
+[
+"b",
+"c",
+"e"
+]
+],
+"Q1-08": [
+[],
+null,
+[
+"The full name, stated by the client",
+"The room and bed number on the assignment sheet",
+"The health card number on the band",
+"The home address in the chart, not checked with the client or family",
+"An accurate photo in a long-term care record"
+],
+[
+"Counts as an identifier",
+"Does not count"
+],
+null,
+null,
+[
+0,
+1,
+0,
+1,
+0
+]
+],
+"Q1-09": [
+[
+"Wait until a parent can come in and sign the form",
+"Phone the parent, with a second nurse on the line as a witness",
+"Go ahead, and chart how the client showed capacity",
+"Treat it as an emergency, and go ahead without consent"
+],
+null,
+null,
+null,
+null,
+null,
+[
+"c"
+]
+],
+"Q1-10": [
+[
+"Ask the brother to explain the finding to the client",
+"Go ahead, and chart that the brother has agreed to it",
+"Tell the client that he can apply to the Consent and Capacity Board",
+"Make the decision for the client until he is able to decide"
+],
+null,
+null,
+null,
+null,
+null,
+[
+"c"
+]
+],
+"Q1-11": [
+[
+"Irrigate and pack it, as the regulation lets RPNs start this",
+"Call the prescriber, as care in a hospital needs an order",
+"Ask an RN to do it, as an RN may start this care in a hospital",
+"Irrigate it now, as only the packing needs an order"
+],
+null,
+null,
+null,
+null,
+null,
+[
+"b"
+]
+],
+"Q1-12": [
+[
+"The RN orders the packing, and the RPN carries it out",
+"The RN delegates the packing, with no need for a written record",
+"Both nurses wait until a physician orders the wound packing",
+"The RN orders it, and the RPN orders the next one for a co-worker"
+],
+null,
+null,
+null,
+null,
+null,
+[
+"a"
+]
+],
+"Q1-13": [
+[
+"Stable heart failure, with a daily weight and teaching before discharge",
+"Oxygen needs that have doubled since morning, with no clear cause",
+"A healing leg ulcer, with an ordered dressing change twice a week",
+"Well-controlled diabetes, with insulin due before lunch"
+],
+null,
+null,
+null,
+null,
+null,
+[
+"b"
+]
+],
+"Q1-14": [
+[
+"Open the record for a moment, and tell no one what it says",
+"Ask a nurse on that unit to look, and to pass on the news",
+"Look only at the room number, and then go and visit",
+"Stay out of the record, and text the classmate instead"
+],
+null,
+null,
+null,
+null,
+null,
+[
+"d"
+]
+],
+"Q1-15": [
+[
+"Digoxin .125 mg PO daily",
+"Levothyroxine 75 mcg PO daily",
+"Furosemide 40.0 mg PO QD",
+"Heparin 5000 U subcut every 12 hours",
+"Insulin glargine 10 units subcut at 2200"
+],
+null,
+null,
+null,
+null,
+null,
+[
+"b",
+"e"
+]
+],
+"Q1-16": [
+[],
+null,
+null,
+null,
+[
+[
+"after it is given",
+"before it is given",
+"at the end of the week"
+],
+[
+"the nurse's own name and title",
+"the name of the nurse in charge",
+"the client's initials"
+],
+[
+"deleting the entry",
+"asking a co-worker to change it",
+"using the correction function"
+]
+],
+"The nurse charts the care [[1]], signs with [[2]], and fixes a typing error by [[3]].",
+[
+0,
+0,
+2
+]
+],
+"Q1-17": [
+[],
+null,
+[
+"\"He had a hip replacement yesterday, and he takes a blood thinner.\"",
+"\"Please come now. Shall I start the IV fluid while you are on your way?\"",
+"\"Mr. Chow, born May 9, 1951, is pale and dizzy, and his dressing is soaked.\"",
+"\"Pressure 84/50, pulse 122, both worse than an hour ago. I think he is bleeding.\""
+],
+[
+"Situation",
+"Background",
+"Assessment",
+"Recommendation"
+],
+null,
+null,
+[
+1,
+3,
+0,
+2
+]
+],
+"Q1-18": [
+[
+"Thank the caller, and phone the prescriber at once",
+"Ask the caller to send the result by email to the unit as well",
+"Open the record, and wait for the result to appear there",
+"Read back the name, the test and the value, and wait for a yes"
+],
+null,
+null,
+null,
+null,
+null,
+[
+"d"
+]
+],
+"Q1-19": [
+[
+"Stop, ask what changed, and tell the practitioner who proposed the tube",
+"Insert the tube, and chart that the consent form was signed last night",
+"Ask the client's daughter to come in and sign a new consent form",
+"Take the supplies away, and chart “Client refused feeding tube”"
+],
+null,
+null,
+null,
+null,
+null,
+[
+"a"
+]
+],
+"Q2-01": [
+[
+"Send a stool specimen, and start precautions if the result is positive",
+"Wait until tomorrow, and see whether the loose stools settle",
+"Start contact precautions now, and tell infection control",
+"Call the physician to order precautions, and use only gloves until then"
+],
+null,
+null,
+null,
+null,
+null,
+[
+"c"
+]
+],
+"Q2-02": [
+[
+"Wash at the staff sink just outside the door",
+"Wash at the sink in Mr. Nguyen's bathroom",
+"Use hand rub from the wall, twice in a row",
+"Do nothing more once the gloves are in the garbage"
+],
+null,
+null,
+null,
+null,
+null,
+[
+"a"
+]
+],
+"Q2-03": [
+[
+"Gloves, then mask, then eye protection",
+"Eye protection, then gloves, then mask",
+"Mask, then gloves, with his own prescription glasses for his eyes",
+"Mask, then eye protection, then gloves"
+],
+null,
+null,
+null,
+null,
+null,
+[
+"d"
+]
+],
+"Q2-04": [
+[
+"Squeeze the thumb hard for 10 minutes, and then wash it",
+"Encourage it to bleed, and wash it with soap and running water",
+"Soak it in diluted bleach or a strong antiseptic",
+"Cover it, and report it at the end of the shift"
+],
+null,
+null,
+null,
+null,
+null,
+[
+"b"
+]
+],
+"Q2-05": [
+[
+"Tell the charge nurse and his clinical instructor now",
+"Open Mr. Nguyen's record himself to look for hepatitis and HIV results",
+"Go for medical assessment right away",
+"Tell the assessor that he may not be protected against hepatitis B",
+"Have someone else ask Mr. Nguyen for consent to testing",
+"Wait for Mr. Nguyen's test results before he goes to be assessed"
+],
+null,
+null,
+null,
+null,
+null,
+[
+"a",
+"c",
+"d",
+"e"
+]
+],
+"Q2-06": [
+[
+"The technique was good, and nothing more is needed",
+"The product contains too much alcohol",
+"Hands should be slightly wet before the product goes on",
+"Too little product was used. Clean the hands again"
+],
+null,
+null,
+null,
+null,
+null,
+[
+"d"
+]
+],
+"Q2-07": [
+[
+"Go in, keep the visit short, and stay 2 metres from the client",
+"Stay out, and try a new respirator",
+"Go in, and hold the respirator to the face with one gloved hand",
+"Tape the lower edge, and wear a medical mask over the top"
+],
+null,
+null,
+null,
+null,
+null,
+[
+"b"
+]
+],
+"Q2-08": [
+[
+"Clean hands, and then take the eye protection off by its arms",
+"Take the mask off by its loops, and then the eye protection",
+"Take the eye protection off by its front, and then the mask",
+"Leave the room, and take the rest off in the hall"
+],
+null,
+null,
+null,
+null,
+null,
+[
+"a"
+]
+],
+"Q2-09": [
+[
+"Two documented vaccine doses; will wear a medical mask, gown and gloves",
+"No vaccine or immunity; will wear an N95, eye protection, gown and gloves",
+"Two documented vaccine doses; will wear an N95, eye protection, gown and gloves",
+"Remembers having measles as a child; will wear an N95, eye protection, gown and gloves"
+],
+null,
+null,
+null,
+null,
+null,
+[
+"c"
+]
+],
+"Q2-10": [
+[
+"Emptying a urinary drainage bag",
+"Taking a blood pressure on healthy skin",
+"Cleaning a client after loose stool",
+"Helping a client with intact skin to put on a sweater",
+"Changing a dressing on an open wound"
+],
+null,
+null,
+null,
+null,
+null,
+[
+"a",
+"c",
+"e"
+]
+],
+"Q2-11": [
+[],
+null,
+[
+"There is a smear of blood on the fingers after a dressing change",
+"Hands look clean, after silencing a pump at the bedside without touching the client",
+"Hands look clean, after care for a client with <em>C. difficile</em>. The nearest staff sink is far down the hall",
+"Hands have just been washed and dried at the staff sink, and nothing has been touched since"
+],
+[
+"Soap and water",
+"Hand rub",
+"Nothing more"
+],
+null,
+null,
+[
+0,
+1,
+1,
+2
+]
+],
+"Q2-12": [
+[
+"Clean hands, and take off the eye protection",
+"Take off the gloves",
+"Leave the room, close the door, and take off the N95",
+"Take off the gown",
+"Clean hands for the second time"
+],
+null,
+null,
+null,
+null,
+null,
+[
+"b",
+"d",
+"a",
+"c",
+"e"
+]
+],
+"Q2-13": [
+[],
+null,
+null,
+null,
+[
+[
+"Monday 2300",
+"Tuesday 0900",
+"Tuesday 2100"
+],
+[
+"Wednesday 2100",
+"Thursday 2100",
+"Friday 2100"
+],
+[
+"Tuesday 0900",
+"Wednesday 2100",
+"Friday 2100"
+]
+],
+"HIV medication, if it is needed, is best started by [[1]], and is not started after [[2]]. Hepatitis B immune globulin, if it is needed, should be given by [[3]].",
+[
+0,
+1,
+1
+]
+],
+"Q2-14": [
+[],
+[
+{
+"label": "Actions to take",
+"opts": [
+"Wait for the blood test before telling public health",
+"Put a mask on the client, and move them to the isolation room",
+"Assign whichever nurse has an N95 that fits",
+"Call public health now"
+],
+"ans": [
+"b",
+"d"
+]
+},
+{
+"label": "Most likely problem",
+"opts": [
+"Measles",
+"Scabies",
+"Shingles",
+"Influenza"
+],
+"ans": [
+"a"
+]
+},
+{
+"label": "What to monitor",
+"opts": [
+"Stool pattern and fluid loss",
+"The room's pressure monitor",
+"The list of people who shared the air",
+"Wound drainage"
+],
+"ans": [
+"b",
+"c"
+]
+}
+],
+null,
+null,
+null,
+null,
+null
+],
+"Q3-01": [
+[
+"Hold the soaker pad on both sides, count to three, and lift him up the bed together",
+"Each hold him under one arm, and pull while he pushes with his right leg",
+"Get the slider sheets ready, put the bed flat just for the move, and slide him",
+"Keep the head of the bed up for his breathing, and pull him up on the slider sheets"
+],
+null,
+null,
+null,
+null,
+null,
+[
+"c"
+]
+],
+"Q3-02": [
+[
+"Lay him down, stay with him, recheck his vital signs, and tell the RN",
+"Help him to stand for a moment, and then measure his blood pressure again",
+"Keep him sitting, and have him pump his ankles for 5 minutes",
+"Keep him sitting, and phone the physician about the blood pressure"
+],
+null,
+null,
+null,
+null,
+null,
+[
+"a"
+]
+],
+"Q3-03": [
+[
+"Ask him to hold on around her neck until he has found his balance",
+"Place the wheelchair on his right side, at about 45° to the bed",
+"Hold him by the waistband of his pants and under his left arm",
+"Swing the footrests away, and lock both wheelchair brakes",
+"Pause when he is standing, and ask whether he is dizzy"
+],
+null,
+null,
+null,
+null,
+null,
+[
+"b",
+"d",
+"e"
+]
+],
+"Q3-04": [
+[
+"Wrap both arms around his chest, and hold him up until Marc comes back",
+"Step in behind him, hold the belt, and let him slide down her leg, guarding his head",
+"Take hold of his stronger arm, and pull him toward the handrail on the wall",
+"Let go of the belt, step back out of the way, and call loudly for help"
+],
+null,
+null,
+null,
+null,
+null,
+[
+"b"
+]
+],
+"Q3-05": [
+[
+"\"I hold the cane in my right hand and move it with my left leg.\"",
+"\"The top of the cane should come up to the crease of my wrist.\"",
+"\"Going up the steps, my right leg goes first.\"",
+"\"Coming down the steps, my right leg goes first.\""
+],
+null,
+null,
+null,
+null,
+null,
+[
+"d"
+]
+],
+"Q3-06": [
+[],
+null,
+null,
+null,
+null,
+null,
+[
+"18"
+]
+],
+"Q3-07": [
+[
+"On the side at 90 degrees, with a pillow between the knees",
+"Sitting up at 60 degrees, with a pillow behind the knees",
+"Flat on the back for the afternoon, on a pressure-relief mattress",
+"Tilted 30 degrees, with a wedge behind the back and the heels off the bed"
+],
+null,
+null,
+null,
+null,
+null,
+[
+"d"
+]
+],
+"Q3-08": [
+[
+"The leader counts, and everyone rolls the client together",
+"Check movement and sensation in all four limbs, for a starting point",
+"Let go from the legs up, with the hands on the head last",
+"The leader holds the head and neck in line, at the top of the bed",
+"Check movement and sensation again, and compare",
+"Two people take hold from the side, with their arms crossing"
+],
+null,
+null,
+null,
+null,
+null,
+[
+"b",
+"d",
+"f",
+"a",
+"c",
+"e"
+]
+],
+"Q3-09": [
+[
+"A client with a dry dressing on a healing shin wound",
+"A client with a cast on the left wrist",
+"A client who had open bowel surgery 4 days ago",
+"A client who has a weaker left leg after a stroke",
+"A client with a feeding tube through the wall of the abdomen"
+],
+null,
+null,
+null,
+null,
+null,
+[
+"c",
+"e"
+]
+],
+"Q3-10": [
+[],
+null,
+[
+"Sits alone, follows directions, stands on both legs, and takes small steps with a little help",
+"Follows directions, sits alone, holds on with one hand, and can put only part of the weight on the legs",
+"Can stand on both legs, but is newly confused and pushes staff away",
+"Alert and calm, with no weight-bearing allowed on either leg"
+],
+[
+"Transfer belt",
+"Sit-to-stand lift",
+"Total lift"
+],
+null,
+null,
+[
+0,
+1,
+2,
+2
+]
+],
+"Q3-11": [
+[
+"The client asks for a blanket over his legs during the lift",
+"The lift is rated for 200 kg, and the sling label says 110 kg",
+"The sling is from another company, and nobody knows if it is approved for this lift",
+"The client holds his arms crossed on his chest, inside the sling",
+"The words on the sling label have washed off",
+"The shoulder loop is blue on the left side and green on the right side"
+],
+null,
+null,
+null,
+null,
+null,
+[
+"b",
+"c",
+"e",
+"f"
+]
+],
+"Q3-12": [
+[
+"Whether she leans on the top pads with her armpits",
+"Whether she needs stronger pain medication before walking",
+"Whether the rubber tips are worn and need to be replaced",
+"Whether she would prefer to use a four-wheeled walker"
+],
+null,
+null,
+null,
+null,
+null,
+[
+"a"
+]
+],
+"Q3-13": [
+[],
+null,
+null,
+null,
+[
+[
+"wrist crease",
+"elbow",
+"waist"
+],
+[
+"0 cm",
+"5 cm",
+"15 cm"
+],
+[
+"armpits",
+"elbows",
+"hands"
+],
+[
+"crutches",
+"toes of the good leg"
+]
+],
+"Set each handgrip level with the [[1]]. Leave a gap of about [[2]] between the top pad and the armpit. The weight goes on the [[3]]. To go <em>down</em> a step, the [[4]] go first.",
+[
+0,
+1,
+2,
+0
+]
+],
+"Q3-14": [
+[
+"Hold the arm firmly at that point for 2 minutes to stretch it",
+"Stop at that point, lower the arm, and report the change",
+"Go on slowly until the arm reaches its full range",
+"Switch to faster, smaller movements to loosen the joint"
+],
+null,
+null,
+null,
+null,
+null,
+[
+"b"
+]
+],
+"Q3-15": [
+[
+"Logroll the client again, and check that the spine is straight",
+"Help the client to wiggle the feet, and reassess in 30 minutes",
+"Keep the client still, test movement and sensation, and call the physician now",
+"Raise the head of the bed to 45 degrees, and document the finding"
+],
+null,
+null,
+null,
+null,
+null,
+[
+"c"
+]
+],
+"Q3-16": [
+[
+"Use the ceiling lift, with four staff to support some of the weight",
+"Keep the client in bed, and arrange exercises until discharge",
+"Find a lift, sling and chair that are rated above 205 kg, and then go ahead",
+"Use two transfer belts, with three staff on each side of the client"
+],
+null,
+null,
+null,
+null,
+null,
+[
+"c"
+]
+],
+"Q3-17": [
+[],
+[
+{
+"label": "Actions to take first",
+"opts": [
+"Try again in 10 minutes, with a transfer belt",
+"Lay the client down, and stay",
+"Give the morning blood pressure tablet",
+"Help the client to a chair with arms",
+"Call the surgeon with the vital signs and the drain output"
+],
+"ans": [
+"b",
+"e"
+]
+},
+{
+"label": "Most likely problem",
+"opts": [
+"Weak muscles after a day in bed",
+"A nerve disorder that stops the heart from speeding up",
+"Blood loss",
+"Anxiety about getting up"
+],
+"ans": [
+"c"
+]
+},
+{
+"label": "What to follow most closely",
+"opts": [
+"Blood pressure and heart rate",
+"Bowel sounds",
+"Range of motion of the knee",
+"Drain output and urine output",
+"Appetite at the next meal"
+],
+"ans": [
+"a",
+"d"
+]
+}
+],
+null,
+null,
+null,
+null,
+null
+],
+"Q4-01": [
+[
+"The skin is healthy. There is no redness, and nothing is open",
+"This is his normal skin colour. Look again at the next bath",
+"This is early pressure damage. Keep all pressure off it now",
+"This is moisture damage. Use a thicker pad and barrier cream"
+],
+null,
+null,
+null,
+null,
+null,
+[
+"c"
+]
+],
+"Q4-02": [
+[
+"Place him on his side, with tested suction in reach",
+"Sit him upright, and have him rinse with small sips",
+"Swab his mouth with chlorhexidine in place of brushing",
+"Hold his jaw open with two gloved fingers, and brush"
+],
+null,
+null,
+null,
+null,
+null,
+[
+"a"
+]
+],
+"Q4-03": [
+[
+"Cut the locs short before checking the back of his head",
+"Shave him with an electric shaver",
+"Keep pressure off any thick or hard section of hair",
+"Soak his feet for 10 minutes before nail care",
+"Put moisturizer on the heels and soles, but not between the toes",
+"Ask for a foot care nurse or chiropodist to treat the toenails"
+],
+null,
+null,
+null,
+null,
+null,
+[
+"b",
+"c",
+"e",
+"f"
+]
+],
+"Q4-04": [
+[
+"Every 4 hours, from his back to his full side at 90 degrees",
+"Every 2 hours, from side to side at a 30-degree tilt, off the sacrum",
+"Every 2 hours, from his side to sitting up in bed on a ring cushion",
+"Every 3 hours, with a massage over the sacrum at each turn"
+],
+null,
+null,
+null,
+null,
+null,
+[
+"b"
+]
+],
+"Q4-05": [
+[
+"\"Please do the bath and the skin assessment, and update his Braden score while you are there.\"",
+"\"You have done lots of baths. Do what you normally do, and chart when you are finished.\"",
+"\"You are giving the care. You will be accountable for his skin tomorrow morning.\"",
+"\"Call me when he is on his side, and I will check his skin. Tell me at once if he has pain.\""
+],
+null,
+null,
+null,
+null,
+null,
+[
+"d"
+]
+],
+"Q4-06": [
+[
+"Let the client test the water, and use it if it feels fine",
+"Use it for the back and legs, and let it cool for the face",
+"Add cool water, and measure until it is 38 to 43 °C",
+"Add cool water until it feels right on the nurse's wrist"
+],
+null,
+null,
+null,
+null,
+null,
+[
+"c"
+]
+],
+"Q4-07": [
+[
+"Leave the foreskin back for a few minutes to dry in the air",
+"Rinse, dry gently and slide the foreskin forward",
+"Apply barrier cream, and leave the foreskin back until the next wash",
+"Wash the anal area next, with the same section of cloth"
+],
+null,
+null,
+null,
+null,
+null,
+[
+"b"
+]
+],
+"Q4-08": [
+[],
+null,
+null,
+null,
+[
+[
+"follows the care plan",
+"checks the order or policy for brushing",
+"asks the client to floss first"
+],
+[
+"a rinse with alcohol",
+"a medium brush",
+"moist gauze"
+],
+[
+"bleeding that is hard to stop",
+"a cavity",
+"bad breath"
+]
+],
+"Before mouth care the nurse [[1]]. Until that is settled, the nurse cleans the mouth with [[2]]. The harm to prevent is [[3]].",
+[
+1,
+2,
+0
+]
+],
+"Q4-09": [
+[
+"Rinse them in hot water before brushing",
+"Brush them with liquid soap or denture cleanser",
+"Wrap them in a clean tissue while the client naps",
+"Offer to leave them out overnight",
+"Put the lower denture back in first"
+],
+null,
+null,
+null,
+null,
+null,
+[
+"b",
+"d"
+]
+],
+"Q4-10": [
+[],
+[
+{
+"label": "Actions to take",
+"opts": [
+"Soak the foot, and trim the hard skin",
+"Call the prescriber, so that the client is seen today",
+"Put on corn medicine and a pad",
+"Keep the client's weight off that foot"
+],
+"ans": [
+"b",
+"d"
+]
+},
+{
+"label": "Condition",
+"opts": [
+"Athlete's foot",
+"Simple callus",
+"Infected diabetic foot ulcer"
+],
+"ans": [
+"c"
+]
+},
+{
+"label": "What to monitor",
+"opts": [
+"Spread of the redness and warmth",
+"Pain in the foot",
+"Temperature and glucose",
+"Length of the toenails"
+],
+"ans": [
+"a",
+"c"
+]
+}
+],
+null,
+null,
+null,
+null,
+null
+],
+"Q4-11": [
+[],
+null,
+[
+"Wipe each eye from the inner corner to the outer corner",
+"Clean the infected eye first, and then the other one",
+"Use a cotton swab for the wax that shows in the ear canal",
+"Cup a hand around the hearing aid, and listen for a whistle",
+"Clean the artificial eye with an alcohol wipe",
+"Take the hearing aids out before the shower"
+],
+[
+"Go ahead",
+"Stop, and change the plan"
+],
+null,
+null,
+[
+0,
+1,
+1,
+0,
+1,
+0
+]
+],
+"Q4-12": [
+[
+"Roll the linen up, soiled side in, and bag it at the bedside",
+"Shake the stool off over the garbage, and then bag the linen",
+"Rinse the sheet in the client's sink, and then bag it",
+"Hold the linen against a clean gown, and take it to the utility room"
+],
+null,
+null,
+null,
+null,
+null,
+[
+"a"
+]
+],
+"Q4-13": [
+[
+"Take off the gloves, and clean the hands",
+"Raise the near rail, and help the client to roll back over the linen",
+"Raise the far rail, and help the client to roll toward it",
+"Lay the clean sheet, with its far half rolled up",
+"Roll the used linen up against the client's back"
+],
+null,
+null,
+null,
+null,
+null,
+[
+"c",
+"e",
+"a",
+"d",
+"b"
+]
+],
+"Q4-14": [
+[
+"Record that she is not at risk, and repeat the scale when it is due",
+"Change the mobility score to 1, and record the lower total",
+"Ask the wound care nurse whether prevention is needed, and wait",
+"Start turning and lifting measures now, based on the low parts"
+],
+null,
+null,
+null,
+null,
+null,
+[
+"d"
+]
+],
+"Q4-15": [
+[
+"Give the chlorhexidine only, exactly as the order set says",
+"Stop the chlorhexidine, and brush the teeth in its place",
+"Brush the teeth each day, and ask the team to review the rinse",
+"Use foam swabs in place of both until the tube is out"
+],
+null,
+null,
+null,
+null,
+null,
+[
+"c"
+]
+],
+"Q4-16": [
+[
+"Full turns every 2 hours, with the oxygen raised before each one",
+"Small shifts often, heels floated, and a trial turn at least every 8 hours",
+"No movement until the norepinephrine has been stopped",
+"An alternating air mattress, with no turning while it is running"
+],
+null,
+null,
+null,
+null,
+null,
+[
+"b"
+]
+],
+"Q5-01": [
+[
+"Count the radial pulse again for 15 seconds, and chart the average",
+"Count the apical pulse for 60 seconds, and report the new rhythm",
+"Chart the rate of 88 as normal, and count the pulse again at noon",
+"Connect the automated monitor, and chart the rate that it shows"
+],
+null,
+null,
+null,
+null,
+null,
+[
+"b"
+]
+],
+"Q5-02": [
+[
+"Normal, because her standing pressure is still well above 90 systolic",
+"Not valid, because both the systolic and the diastolic must fall far enough",
+"Not valid, because the first standing reading belongs at 3 minutes",
+"Orthostatic hypotension, because her systolic fell by 24 mmHg"
+],
+null,
+null,
+null,
+null,
+null,
+[
+"d"
+]
+],
+"Q5-03": [
+[
+"Help her to lie down again",
+"Keep her standing for 2 more minutes to finish the 3-minute reading",
+"Offer her a glass of water, and then walk her to the bathroom",
+"Report the result and her symptoms, with a list of her blood pressure medications",
+"Start fall precautions, and ask her not to get up alone"
+],
+null,
+null,
+null,
+null,
+null,
+[
+"a",
+"d",
+"e"
+]
+],
+"Q5-04": [
+[
+"It may be falsely high, because her breathing and restlessness point to low oxygen",
+"It is accurate, because the signal is steady and the two pulse rates match",
+"It may be falsely low, because the circulation is often poor at her age",
+"It is reassuring, because it has not changed since the morning set"
+],
+null,
+null,
+null,
+null,
+null,
+[
+"a"
+]
+],
+"Q5-05": [
+[
+"7: tell the RN, and repeat the full set of vital signs in 1 hour",
+"6: ask for an urgent review, and check at least every hour until it is done",
+"9: call the critical care or rapid response team, and stay with her",
+"9: ask for an urgent review, and check at least every hour until it is done"
+],
+null,
+null,
+null,
+null,
+null,
+[
+"c"
+]
+],
+"Q5-06": [
+[],
+null,
+[
+"36.4 °C in the armpit of a client who feels well",
+"37.8 °C in the ear of a client whose temperature was 37.0 °C yesterday",
+"38.2 °C in the mouth of a client with a new cough",
+"37.3 °C in the armpit of a client who looks flushed"
+],
+[
+"Usual for the route",
+"Above usual: check and repeat",
+"Fever: report now"
+],
+null,
+null,
+[
+0,
+1,
+2,
+1
+]
+],
+"Q5-07": [
+[
+"Rectal, because it is the most accurate route and needs no order in a hospital",
+"Oral, because the mask can be lifted off safely for a minute",
+"Temporal, because scanning the forehead misses very few fevers",
+"Tympanic, because it needs little cooperation, and a face mask does not affect it"
+],
+null,
+null,
+null,
+null,
+null,
+[
+"d"
+]
+],
+"Q5-08": [
+[],
+null,
+null,
+null,
+null,
+null,
+[
+"18"
+]
+],
+"Q5-09": [
+[
+"Keep your fingers on the wrist after the pulse, and count for 60 seconds",
+"Tell the client that you are counting breaths, and count for 60 seconds",
+"Keep your fingers on the wrist after the pulse, and count for 15 seconds",
+"Watch the chest from the door before you greet the client, for 30 seconds"
+],
+null,
+null,
+null,
+null,
+null,
+[
+"a"
+]
+],
+"Q5-10": [
+[
+"Choose a cuff that fits the measured arm, and support the arm at heart level",
+"Inflate until the radial pulse disappears, and note the number",
+"Let the pressure fall by 2 mmHg per beat, and note where sounds start and stop",
+"Let the cuff down completely, and wait at least 1 minute",
+"Inflate to 30 mmHg above the number that you noted"
+],
+null,
+null,
+null,
+null,
+null,
+[
+"a",
+"b",
+"d",
+"e",
+"c"
+]
+],
+"Q5-11": [
+[
+"Let the cuff down by 2 mmHg per beat from 132, and listen for the first sound",
+"Let the cuff down, wait at least 1 minute, inflate to 162 mmHg and listen",
+"Record 132 mmHg as the systolic pressure, and listen only for the diastolic",
+"Inflate straight on to 200 mmHg, then let the cuff down slowly and listen"
+],
+null,
+null,
+null,
+null,
+null,
+[
+"b"
+]
+],
+"Q5-12": [
+[
+"The cuff is too large for the arm",
+"The client's arm hangs at the side",
+"The client chats with the nurse during the reading",
+"A regular cuff is used on an arm that needs an extra-large cuff",
+"The client sits with legs crossed at the knee"
+],
+null,
+null,
+null,
+null,
+null,
+[
+"b",
+"c",
+"d",
+"e"
+]
+],
+"Q5-13": [
+[],
+null,
+null,
+null,
+null,
+null,
+[
+"140"
+]
+],
+"Q5-14": [
+[],
+null,
+null,
+null,
+[
+[
+"0.9 kg",
+"1.6 kg",
+"2.5 kg"
+],
+[
+"chart the weight until Friday",
+"check the scale and reweigh",
+"ask for a smaller breakfast"
+],
+[
+"report the gain today",
+"wait for a full week",
+"use a bed scale tomorrow"
+]
+],
+"The client has gained [[1]] in 2 days. The nurse should first [[2]], and then [[3]].",
+[
+2,
+1,
+0
+]
+],
+"Q5-15": [
+[
+"A client with a NEWS2 score of 4 from small changes in four signs, the same as yesterday",
+"A client with a blood pressure of 162/94 and no symptoms, whose usual reading is 150/90",
+"A client with a NEWS2 score of 3, all of it from confusion that began an hour ago",
+"A client with known atrial fibrillation and a pulse deficit of 6, which was 8 yesterday"
+],
+null,
+null,
+null,
+null,
+null,
+[
+"c"
+]
+],
+"Q5-16": [
+[],
+[
+{
+"label": "Actions to take now",
+"opts": [
+"Plan the next full set of vital signs for 4 hours from now",
+"See the client now, and check the wound, the dressing and any drain",
+"Give the evening metoprolol early to slow the pulse",
+"Call the surgeon or the rapid response team now, with the trend"
+],
+"ans": [
+"b",
+"d"
+]
+},
+{
+"label": "Most likely problem",
+"opts": [
+"Anxiety about walking",
+"Too much pain medication",
+"Bleeding, with a pulse held down by the beta blocker",
+"A fever that has not shown yet"
+],
+"ans": [
+"c"
+]
+},
+{
+"label": "What to monitor",
+"opts": [
+"Blood pressure and pulse, every few minutes",
+"Daily weight",
+"Calories eaten at supper",
+"Alertness and urine output"
+],
+"ans": [
+"a",
+"d"
+]
+}
+],
+null,
+null,
+null,
+null,
+null
+],
+"Q5-17": [
+[
+"Phone the prescriber with this reading and the usual one",
+"Repeat the reading at once, and chart the lower of the two",
+"Send the client to the emergency department for treatment",
+"Let the client sit quietly for 5 minutes, and measure again"
+],
+null,
+null,
+null,
+null,
+null,
+[
+"d"
+]
+],
+"Q6-01": [
+[
+"Ankle swelling with a 2 mm pit on both sides, which she has had for years",
+"Capillary refill of 3 seconds in both hands, which are cool from the cold",
+"Tingling in her right toes, which started after the splint was put on",
+"A sore bruise on her left hip, about the size of a coin, from the fall"
+],
+null,
+null,
+null,
+null,
+null,
+[
+"c"
+]
+],
+"Q6-02": [
+[
+"Raise the leg above her heart on two pillows, and put ice on the calf",
+"Call the surgeon now, and ask for the splint and bandage to be opened",
+"Give the next dose of hydromorphone early, and check the leg in an hour",
+"Keep checking every hour while the foot stays warm and has a pulse"
+],
+null,
+null,
+null,
+null,
+null,
+[
+"b"
+]
+],
+"Q6-03": [
+[
+"Let her sleep, and look at her thinking again in the morning when she is rested",
+"Put her hearing aids in, and check that they work",
+"Screen her with the agency's delirium tool, such as the 4AT",
+"Take vital signs, oxygen saturation and blood glucose, and scan her bladder",
+"Put soft wrist restraints on her, in case she pulls at her dressing or drain",
+"Tell the physician now if the screen is positive"
+],
+null,
+null,
+null,
+null,
+null,
+[
+"b",
+"c",
+"d",
+"f"
+]
+],
+"Q6-04": [
+[
+"Start low on her back, go side to side on bare skin, and let her rest",
+"Start at the top of her back as usual, and work down without stopping",
+"Listen through the gown at the front, and let her lie still",
+"Leave the lungs for now, and wait until her oxygen level has come up"
+],
+null,
+null,
+null,
+null,
+null,
+[
+"a"
+]
+],
+"Q6-05": [
+[
+"Rub the calf gently, and offer a warm pack to ease the cramp",
+"Bend the foot up, and report the calf only if this is painful",
+"Put on a compression stocking, and measure the calf tomorrow",
+"Report it now, and tell her and the team not to rub the calf"
+],
+null,
+null,
+null,
+null,
+null,
+[
+"d"
+]
+],
+"Q6-06": [
+[
+"The lips, tongue and inside of the mouth, for a grey colour",
+"The cheeks and forehead, for a blue or purple colour",
+"The whites of the eyes, for a yellow colour near the iris",
+"The backs of the hands, for a pink or red colour"
+],
+null,
+null,
+null,
+null,
+null,
+[
+"a"
+]
+],
+"Q6-07": [
+[],
+null,
+[
+"A harsh, high sound over the neck with each breath in",
+"New fine crackles at both bases. The client speaks in full sentences, and SpO₂ is 94%",
+"Soft sounds, like a light wind, over the outer parts of both lungs",
+"A whoosh between S1 and S2 that is not in the chart. The client feels well"
+],
+[
+"Expected: chart it",
+"Report promptly",
+"Call for emergency help"
+],
+null,
+null,
+[
+2,
+1,
+0,
+1
+]
+],
+"Q6-08": [
+[
+"Second intercostal space, at the right edge of the sternum",
+"Fifth intercostal space, at the left midclavicular line",
+"Fourth intercostal space, at the left edge of the sternum",
+"Second intercostal space, at the left edge of the sternum"
+],
+null,
+null,
+null,
+null,
+null,
+[
+"b"
+]
+],
+"Q6-09": [
+[
+"\"I will ask about gas, stool and nausea, because these tell me more than the sounds do.\"",
+"\"If I hear bowel sounds, the bowel has recovered, and the client can start to eat.\"",
+"\"I need to count the sounds in each quadrant for a full minute, and chart the number.\"",
+"\"If the abdomen is hard and rigid, I will stop, keep the client nothing by mouth, and call for help.\"",
+"\"I will press on the painful area first, so that I know where to be careful after that.\""
+],
+null,
+null,
+null,
+null,
+null,
+[
+"a",
+"d"
+]
+],
+"Q6-10": [
+[
+"Check for anything that could hide a response, such as deafness or a breathing tube",
+"Speak to the client, and then shout",
+"Chart the eye, verbal and motor scores, and then the total",
+"Press on a fingertip, building up the pressure slowly",
+"Watch for eye opening, speech and movement without speaking or touching"
+],
+null,
+null,
+null,
+null,
+null,
+[
+"a",
+"e",
+"b",
+"d",
+"c"
+]
+],
+"Q6-11": [
+[
+"E2 V4 M5 = 11/15",
+"E3 V3 M4 = 10/15",
+"E3 V4 M6 = 13/15",
+"E3 V4 M5 = 12/15"
+],
+null,
+null,
+null,
+null,
+null,
+[
+"d"
+]
+],
+"Q6-12": [
+[],
+null,
+null,
+null,
+null,
+null,
+[
+"6"
+]
+],
+"Q6-13": [
+[
+"Crush the tablet, give it in applesauce, and watch for coughing",
+"Give it with a small sip of water, with the client sitting upright",
+"Hold the tablet, and ask for another route and a swallowing screen",
+"Ask the family about trouble with swallowing, and give it if there is none"
+],
+null,
+null,
+null,
+null,
+null,
+[
+"c"
+]
+],
+"Q6-14": [
+[],
+[
+{
+"label": "Actions to take now",
+"opts": [
+"Warm the foot with a heating pad",
+"Call the vascular team or the rapid response team",
+"Look for the pulse with a Doppler, and check the groin",
+"Raise the leg on two pillows"
+],
+"ans": [
+"b",
+"c"
+]
+},
+{
+"label": "Most likely problem",
+"opts": [
+"Deep vein thrombosis",
+"Normal effect of lying flat",
+"Nerve pain from diabetes",
+"Blocked artery in the leg"
+],
+"ans": [
+"d"
+]
+},
+{
+"label": "What to monitor",
+"opts": [
+"Feeling and movement in the toes",
+"Ankle size with a tape measure",
+"Pulse, warmth and pain in both feet",
+"Depth of pitting in the shin"
+],
+"ans": [
+"a",
+"c"
+]
+}
+],
+null,
+null,
+null,
+null,
+null
+],
+"Q6-15": [
+[],
+null,
+null,
+null,
+[
+[
+"the son's consent",
+"the client's refusal",
+"the order for the tube"
+],
+[
+"can change with time",
+"ends with delirium",
+"is set by age"
+],
+[
+"insert the tube",
+"wait for the son",
+"hold, and call the prescriber"
+]
+],
+"The decision that counts now is [[1]], because in Ontario capacity [[2]]. The RN should [[3]].",
+[
+1,
+0,
+2
+]
+],
+"Q7-01": [
+[
+"\"Let's repeat her vital signs in an hour, and act if they rise.\"",
+"\"Lying so still tells me that her pain is nearer to a 4.\"",
+"\"She rates it 8 and is fully awake. I will treat it now.\"",
+"\"Some people score high. I will chart it as a 5 for now.\""
+],
+null,
+null,
+null,
+null,
+null,
+[
+"c"
+]
+],
+"Q7-02": [
+[
+"Remind her to press the button 5 to 10 minutes before she coughs or gets up",
+"Show her how to hold a pillow over the incision, so that coughing hurts less",
+"Ask her to use slow breathing and music in place of the PCA from now on",
+"Offer music that she chooses while she rests",
+"Score her pain only at rest, because that score is already below her goal",
+"Raise the head of the bed and bend her knees slightly, to ease the pull on the incision"
+],
+null,
+null,
+null,
+null,
+null,
+[
+"a",
+"b",
+"d",
+"f"
+]
+],
+"Q7-03": [
+[
+"Ask the sister to press only when Ms. Owusu frowns or moans",
+"Take back the button, and check sedation and breathing",
+"Let her sleep, and look in again at the next hourly round",
+"Phone the prescriber for a longer lockout time"
+],
+null,
+null,
+null,
+null,
+null,
+[
+"b"
+]
+],
+"Q7-04": [
+[
+"Stop the PCA, stay to keep her awake, and call for help",
+"Raise the oxygen to 4 L/min, and recheck in 30 minutes",
+"Chart the saturation as normal, and let her sleep",
+"Wake her fully, and leave when the rate is above 12"
+],
+null,
+null,
+null,
+null,
+null,
+[
+"a"
+]
+],
+"Q7-05": [
+[
+"Heat it in the microwave for 1 minute, and cover it",
+"Place it under her back, with her weight holding it in place",
+"Cover it, and leave it on until it cools to room temperature",
+"Cover it, lay it on top, and look at the skin by 5 minutes"
+],
+null,
+null,
+null,
+null,
+null,
+[
+"d"
+]
+],
+"Q7-06": [
+[
+"A number from 0 to 10, chosen by his daughter",
+"The PAINAD scale, at rest and while he is turned",
+"His pulse and blood pressure, before and after turning",
+"A faces scale, with the nurse matching his face to a picture"
+],
+null,
+null,
+null,
+null,
+null,
+[
+"b"
+]
+],
+"Q7-07": [
+[],
+[
+{
+"label": "Actions to take first",
+"opts": [
+"Apply the warm pack, and recheck in 1 hour",
+"Call the surgeon or the rapid response team",
+"Help him to walk in the hall",
+"Stay with him, and give nothing by mouth until he is seen",
+"Teach slow breathing, and dim the lights"
+],
+"ans": [
+"b",
+"d"
+]
+},
+{
+"label": "Most likely problem",
+"opts": [
+"Gas pain",
+"Opioid tolerance",
+"Leak where the bowel was joined",
+"Pulled muscle"
+],
+"ans": [
+"c"
+]
+},
+{
+"label": "What to follow most closely",
+"opts": [
+"Appetite at supper",
+"Blood pressure, pulse and breathing",
+"Skin under the tape",
+"Alertness and urine output",
+"Hours of sleep"
+],
+"ans": [
+"b",
+"d"
+]
+}
+],
+null,
+null,
+null,
+null,
+null
+],
+"Q7-08": [
+[
+"A client with an ankle that was sprained this morning, and is hot and swollen",
+"A client with diabetes and cold feet, who cannot tell sharp from dull there",
+"A client with a sore shoulder, who wears a fentanyl patch on that shoulder",
+"A client with back muscle ache, normal sensation and an old hip replacement"
+],
+null,
+null,
+null,
+null,
+null,
+[
+"d"
+]
+],
+"Q7-09": [
+[],
+null,
+null,
+null,
+[
+[
+"1405",
+"1415",
+"1420"
+],
+[
+"1420",
+"1430",
+"1500"
+],
+[
+"1430",
+"1440",
+"1500"
+]
+],
+"The nurse looks at the skin by [[1]]. The pack comes off by [[2]] at the latest. If it comes off then, the next session starts no earlier than [[3]], and a start at about 1620 is better.",
+[
+0,
+0,
+2
+]
+],
+"Q7-10": [
+[
+"Remove the pack, let the skin warm, report it",
+"Finish the 20 minutes, and chart the numbness",
+"Add a second cloth, and look again in 10 minutes",
+"Swap it for a warm pack until the colour is back"
+],
+null,
+null,
+null,
+null,
+null,
+[
+"a"
+]
+],
+"Q7-11": [
+[
+"Music that she chooses",
+"Slow massage of both lower legs",
+"A warm pack on the left calf",
+"A pillow behind her back as she lies on her side",
+"Stroking the left foot with lotion"
+],
+null,
+null,
+null,
+null,
+null,
+[
+"a",
+"d"
+]
+],
+"Q7-12": [
+[
+"Ask for a pain score, at rest and with a cough",
+"Say the client's name, and score the sedation",
+"Decide if the opioid can safely continue",
+"Count the breaths for a full minute, with no touch",
+"Chart breathing, sedation, oxygen, pain and PCA totals"
+],
+null,
+null,
+null,
+null,
+null,
+[
+"d",
+"b",
+"a",
+"c",
+"e"
+]
+],
+"Q7-13": [
+[
+"Falls asleep in the middle of a sentence",
+"Sleeping, with 14 quiet, regular breaths, and wakes to their name",
+"Pauses in breathing, with loud new snoring",
+"Saturation of 97% on 3 L/min of oxygen, with 7 breaths a minute",
+"Pain of 6 out of 10 with walking, in a client who is alert"
+],
+null,
+null,
+null,
+null,
+null,
+[
+"a",
+"c",
+"d"
+]
+],
+"Q7-14": [
+[],
+null,
+null,
+null,
+null,
+null,
+[
+"2.8"
+]
+],
+"Q7-15": [
+[],
+null,
+[
+"Asleep, with 12 quiet, regular breaths a minute. Wakes to their name and stays awake",
+"Awake, but nods off in the middle of a sentence. 11 breaths a minute",
+"Opens the eyes only to a firm squeeze of the shoulder. 7 breaths a minute",
+"Alert, with 16 breaths a minute. Itchy, with mild nausea",
+"9 breaths a minute, with snoring and pauses. Wakes to voice, then drifts off. Saturation 97% on 2 L/min of oxygen"
+],
+[
+"Can continue, keep checking",
+"Stop the opioid, stay and call",
+"Emergency team now"
+],
+null,
+null,
+[
+0,
+1,
+2,
+0,
+1
+]
+],
+"Q7-16": [
+[
+"Hold the next methadone dose, and ask for a different opioid",
+"Wait for signs of withdrawal, and then call the prescriber about them",
+"Ask for pain relief as well as methadone, and query the label",
+"Offer ice and music tonight, and raise it at morning rounds"
+],
+null,
+null,
+null,
+null,
+null,
+[
+"c"
+]
+],
+"Q8-01": [
+[
+"Start with the juice, and watch closely for coughing",
+"Wake him with a cool cloth, and then offer half a teaspoon of food",
+"Hold the meal, sit him up, and check his breathing and SpO₂",
+"Add more thickener to the juice, and offer it by teaspoon"
+],
+null,
+null,
+null,
+null,
+null,
+[
+"c"
+]
+],
+"Q8-02": [
+[],
+null,
+null,
+null,
+null,
+null,
+[
+"675"
+]
+],
+"Q8-03": [
+[
+"Ask him to sip water and swallow while the tube goes down",
+"Hold the tube still until his oxygen saturation is back to 94%",
+"Move the tube forward quickly, past the back of his throat",
+"Pull the tube back right away, and stay with him"
+],
+null,
+null,
+null,
+null,
+null,
+[
+"d"
+]
+],
+"Q8-04": [
+[
+"Give nothing through the tube until the X-ray result is in the chart",
+"Flush the tube with 30 mL of water while they wait for the result",
+"Record the pH, the look of the fluid and the mark of 57 cm",
+"Push in air and listen over the stomach for a second check",
+"Ask for the X-ray to be read soon, and say that the noon doses may be late"
+],
+null,
+null,
+null,
+null,
+null,
+[
+"a",
+"c",
+"e"
+]
+],
+"Q8-05": [
+[
+"Stop the feed, assess him, and ask for an X-ray before the tube is used",
+"Pause the feed, push the tube in 8 cm, and restart when the mark is right",
+"Continue the feed, and check the mark and his breathing every hour",
+"Slow the feed to 30 mL/h, raise the head of the bed, and call the dietitian"
+],
+null,
+null,
+null,
+null,
+null,
+[
+"a"
+]
+],
+"Q8-06": [
+[],
+null,
+null,
+null,
+[
+[
+"at 45°, with the chin up",
+"near 90°, head slightly forward",
+"at 60°, head resting back"
+],
+[
+"from above the nose",
+"from the side of the face",
+"from below the mouth"
+],
+[
+"10 minutes",
+"30 minutes",
+"2 hours"
+]
+],
+"Help the client to sit [[1]]. Bring the spoon [[2]], and wait for a swallow before the next one. After the meal, keep the client upright for at least [[3]].",
+[
+1,
+2,
+1
+]
+],
+"Q8-07": [
+[
+"Stir the powder into the thickened juice, and give it right away",
+"Hold the dose, and ask the pharmacist for a safe way to give it",
+"Mix the powder with plain water, and give it in small sips",
+"Mix the powder with juice, and add twice the usual thickener"
+],
+null,
+null,
+null,
+null,
+null,
+[
+"b"
+]
+],
+"Q8-08": [
+[],
+null,
+null,
+null,
+null,
+null,
+[
+"0.3"
+]
+],
+"Q8-09": [
+[
+"Measure the client, and mark the length on the tube",
+"Get an X-ray, and wait for the written result",
+"Slide the tube along the floor of the nose to the back of the throat",
+"Record the centimetre mark at the nostril, and start the feed as ordered",
+"Ask the client to tip the head forward and swallow as the tube moves down",
+"Tape the tube for now, and do the bedside checks"
+],
+null,
+null,
+null,
+null,
+null,
+[
+"a",
+"c",
+"e",
+"f",
+"b",
+"d"
+]
+],
+"Q8-10": [
+[],
+null,
+[
+"Mark at 54 cm, the same as in the chart. X-ray result in the chart. No cough. Fluid pH 4.5",
+"Mark at 54 cm, the same as in the chart. The client vomited an hour ago, and there is a loop of tube in the mouth",
+"Tube replaced on the night shift. The only X-ray result in the chart is from three days ago",
+"Mark at 60 cm, the same as in the chart. X-ray result in the chart. Comfortable. Policy does not include pH",
+"Mark at 47 cm. The chart says 55 cm. The client feels well, and the oxygen saturation is 97%"
+],
+[
+"Use it",
+"Do not use it"
+],
+null,
+null,
+[
+0,
+1,
+1,
+0,
+1
+]
+],
+"Q8-11": [
+[],
+null,
+null,
+null,
+null,
+null,
+[
+"80"
+]
+],
+"Q8-12": [
+[
+"Return the fluid, stop the feed, and call the physician for advice",
+"Discard the fluid, and restart the feed at half of the ordered rate",
+"Return the fluid, and change to hourly checks until it is below 100 mL",
+"Return the fluid, and continue the feed at this rate"
+],
+null,
+null,
+null,
+null,
+null,
+[
+"d"
+]
+],
+"Q8-13": [
+[
+"Raise the legs, and measure the ankles and the weight each morning",
+"Call the prescriber today, and ask about the feed rate and phosphate",
+"Call the dietitian, and ask for a higher feed rate from today",
+"Repeat the blood test in 48 hours, and leave the feed as it is"
+],
+null,
+null,
+null,
+null,
+null,
+[
+"b"
+]
+],
+"Q8-14": [
+[],
+[
+{
+"label": "Actions to take first",
+"opts": [
+"Flush the tube with 30 mL of warm water",
+"Stop the feed, and sit the client up",
+"Slow the feed to 30 mL/h",
+"Suction if needed, give oxygen as ordered, and call for help",
+"Give 15 g of glucose by tube"
+],
+"ans": [
+"b",
+"d"
+]
+},
+{
+"label": "Most likely problem",
+"opts": [
+"Blocked feeding tube",
+"Hypoglycemia",
+"Refeeding syndrome",
+"Aspiration of feed"
+],
+"ans": [
+"d"
+]
+},
+{
+"label": "What to follow most closely",
+"opts": [
+"Oxygen saturation and work of breathing",
+"Number of stools",
+"Temperature and lung sounds",
+"Gastric residual volume every hour",
+"Skin at the nostril"
+],
+"ans": [
+"a",
+"c"
+]
+}
+],
+null,
+null,
+null,
+null,
+null
+],
+"Q8-15": [
+[
+"Hydromorphone controlled-release capsule, 6 mg every 12 hours, by enteral tube",
+"Acetaminophen liquid, 650 mg, when needed for pain, by enteral tube",
+"Furosemide immediate-release tablet, 40 mg daily, by enteral tube",
+"Enteric-coated ASA tablet, 81 mg daily, by enteral tube",
+"Amoxicillin liquid, 500 mg every 8 hours, by enteral tube"
+],
+null,
+null,
+null,
+null,
+null,
+[
+"a",
+"d"
+]
+],
+"Q8-16": [
+[],
+null,
+null,
+null,
+null,
+null,
+[
+"135"
+]
+],
+"Q8-17": [
+[
+"Rinse the tube, slide it back in gently, and check the pH before the next feed",
+"Insert a urinary catheter of the same size to hold the tract open",
+"Cover the opening, put nothing in it, and call the physician right now",
+"Cover the opening, and book a clinic visit for a new tube this week"
+],
+null,
+null,
+null,
+null,
+null,
+[
+"c"
+]
+],
+"Q8-18": [
+[
+"The outer disc presses a dent into the skin",
+"The site is dry, and has been left open to the air",
+"The tube is hard to move, and flushing it hurts",
+"The number at the skin is 2 cm higher than the number in the chart",
+"A thick pad has been folded under the disc",
+"Formula is leaking onto the skin"
+],
+null,
+null,
+null,
+null,
+null,
+[
+"a",
+"c",
+"d",
+"e",
+"f"
+]
+],
+"Q8-19": [
+[
+"Check the glucose now, and call the prescriber about IV dextrose",
+"Offer 120 mL of juice by mouth, and check the glucose in 15 minutes",
+"Plan to run the feed at twice the rate when the new tube is in",
+"Record the time, and check the glucose with the next routine set"
+],
+null,
+null,
+null,
+null,
+null,
+[
+"a"
+]
+],
+"Q9-01": [
+[
+"Keep it until he can walk to the bathroom alone, and review it then",
+"Change it for a new catheter, and ask for a date to review it",
+"Remove it under the directive, and plan help to the toilet or urinal",
+"Clamp it for 2 hours at a time today, and then remove it"
+],
+null,
+null,
+null,
+null,
+null,
+[
+"c"
+]
+],
+"Q9-02": [
+[
+"Reposition the syringe and the catheter, and wait longer",
+"Pull the catheter out now, with slow and steady traction",
+"Draw back firmly on the plunger to get the last 6 mL",
+"Cut the balloon port to let the water run out"
+],
+null,
+null,
+null,
+null,
+null,
+[
+"a"
+]
+],
+"Q9-03": [
+[
+"Put the indwelling catheter back until he is ready to go home",
+"Arrange one intermittent catheterization under the directive",
+"Wait for the 1800 scan before doing anything more",
+"Ask for treatment of his constipation",
+"Press firmly on his bladder to push the urine out",
+"Keep him moving, and keep helping him to stand to void"
+],
+null,
+null,
+null,
+null,
+null,
+[
+"b",
+"d",
+"f"
+]
+],
+"Q9-04": [
+[
+"\"Yes. Clamp it for 30 minutes to protect his blood pressure.\"",
+"\"Take the catheter out now. The rest will come when he voids.\"",
+"\"Ask the physician how much we are allowed to drain today.\"",
+"\"No. We let it drain fully, and watch how he feels.\""
+],
+null,
+null,
+null,
+null,
+null,
+[
+"d"
+]
+],
+"Q9-05": [
+[
+"\"You are right. I will send a urine test and ask about an antibiotic.\"",
+"\"He has no signs of infection. We will watch for fever, pain or burning.\"",
+"\"I will dip the urine first. If it is positive, he has an infection.\"",
+"\"Cloudy urine is normal at his age. There is nothing to watch for.\""
+],
+null,
+null,
+null,
+null,
+null,
+[
+"b"
+]
+],
+"Q9-06": [
+[
+"Give acetaminophen, and take the blood pressure again in 30 minutes",
+"Lay the client flat with the legs raised, and call for help",
+"Sit the client upright, and check the catheter for a blockage",
+"Give the ordered nitrate, and then look for the cause"
+],
+null,
+null,
+null,
+null,
+null,
+[
+"c"
+]
+],
+"Q9-07": [
+[
+"Take it out, wipe it with antiseptic, and try a little higher",
+"Leave it there, and use a new sterile catheter above it",
+"Fill the balloon to hold it, then wait for the urine to start",
+"Advance it further until it stops or urine appears"
+],
+null,
+null,
+null,
+null,
+null,
+[
+"b"
+]
+],
+"Q9-08": [
+[
+"Advance the catheter until the Y reaches the tip of the penis",
+"Fill the balloon with 5 mL first, and ask about pain",
+"Pull back 2 cm, and then fill the balloon slowly",
+"Fill the balloon with the full volume, then pull back until it stops"
+],
+null,
+null,
+null,
+null,
+null,
+[
+"a"
+]
+],
+"Q9-09": [
+[
+"The catheter is secured to the thigh with some slack",
+"The bag hangs from the raised bed rail",
+"A loop of tubing hangs lower than the bag, full of urine",
+"The bag lies on the floor beside a low bed",
+"One measuring jug is used to empty three clients' bags",
+"The tubing was disconnected and reconnected for a walk"
+],
+null,
+null,
+null,
+null,
+null,
+[
+"b",
+"c",
+"d",
+"e",
+"f"
+]
+],
+"Q9-10": [
+[
+"Call the prescriber, and leave the sheath on until you hear back",
+"Wrap a warm cloth around the sheath to ease the swelling",
+"Loosen the leg bag straps, empty the bag, and check again",
+"Take the sheath and any tape off right away"
+],
+null,
+null,
+null,
+null,
+null,
+[
+"d"
+]
+],
+"Q9-11": [
+[],
+null,
+[
+"Walks a few steps with one person, but gets dizzy on the long walk to the bathroom",
+"Has a new spinal injury, and is logrolled by 3 people",
+"Must stay in bed, and lifts the hips easily with no back or hip injury",
+"Is in bed on the first night after a hip repair, and cannot lift the hips"
+],
+[
+"Commode",
+"Regular bedpan",
+"Fracture pan"
+],
+null,
+null,
+[
+0,
+2,
+1,
+2
+]
+],
+"Q9-12": [
+[
+"Put the call bell in the client's hand, and come back in 5 minutes",
+"Stay with the client, and ask a co-worker to answer the other call",
+"Fasten a belt around the client and the commode",
+"Keep every wheel locked until the client is back in the chair",
+"Offer the client a brief in place of the commode"
+],
+null,
+null,
+null,
+null,
+null,
+[
+"b",
+"d"
+]
+],
+"Q9-13": [
+[
+"Compare the water in the syringe with the charted volume",
+"Ask the client to breathe out, and slide the catheter out",
+"Look up the volume of the balloon",
+"Write down the time, and plan the voiding check",
+"Attach an empty syringe, and let the water flow in by itself"
+],
+null,
+null,
+null,
+null,
+null,
+[
+"c",
+"e",
+"a",
+"b",
+"d"
+]
+],
+"Q9-14": [
+[],
+null,
+null,
+null,
+[
+[
+"catheterize once",
+"insert a Foley",
+"help to void, then rescan"
+],
+[
+"wait for 500 mL",
+"catheterize once",
+"insert a Foley"
+]
+],
+"At 1300 the client has no symptoms, and the scan shows 340 mL. The nurse should [[1]]. At 1430 the client has pain and cannot void, and the scan shows 390 mL. The nurse should now [[2]].",
+[
+2,
+1
+]
+],
+"Q9-15": [
+[],
+[
+{
+"label": "Actions to take",
+"opts": [
+"Call the prescriber now with the hourly volumes and vital signs",
+"Clamp the catheter for an hour to slow the urine",
+"Ask for orders for fluid replacement and electrolytes",
+"Ask the client to drink less until the urine slows"
+],
+"ans": [
+"a",
+"c"
+]
+},
+{
+"label": "Most likely problem",
+"opts": [
+"Catheter-associated infection",
+"Postobstructive diuresis",
+"Kidneys making too little urine",
+"Autonomic dysreflexia"
+],
+"ans": [
+"b"
+]
+},
+{
+"label": "What to monitor",
+"opts": [
+"Urine ketones",
+"Skin around the catheter",
+"Serum potassium and sodium",
+"Urine output, blood pressure and pulse"
+],
+"ans": [
+"c",
+"d"
+]
+}
+],
+null,
+null,
+null,
+null,
+null
+],
+"Q9-16": [
+[
+"Ask the prescriber for an order to put the catheter back in",
+"Offer the toilet and fluids, and reassess with a scan by 1300",
+"Catheterize once, and write down the volume that drains",
+"Report to the prescriber that the client has urinary retention"
+],
+null,
+null,
+null,
+null,
+null,
+[
+"b"
+]
+],
+"Q10-01": [
+[
+"Call the prescriber for loperamide, and offer fluids to replace the losses",
+"Assess her abdomen and stool record, and ask for a rectal check",
+"Record the stools as loose, and look for a pattern over the next 24 hours",
+"Offer a fibre supplement with breakfast and again with supper"
+],
+null,
+null,
+null,
+null,
+null,
+[
+"b"
+]
+],
+"Q10-02": [
+[
+"Give it now, as one enema in 24 hours is the limit on the label",
+"Give half of the bottle, as a smaller dose is safer for her kidneys",
+"Give it after two glasses of water, to protect her kidneys",
+"Hold it, and ask for another product, as phosphate could build up"
+],
+null,
+null,
+null,
+null,
+null,
+[
+"d"
+]
+],
+"Q10-03": [
+[
+"Take his finger out, lay her flat, check her blood pressure and call for help",
+"Take his finger out, sit her up with her legs down, and loosen her clothing",
+"Keep his finger still until her pulse comes back up, and then finish quickly",
+"Take his finger out, and help her to the commode to pass the rest of the stool"
+],
+null,
+null,
+null,
+null,
+null,
+[
+"a"
+]
+],
+"Q10-04": [
+[
+"Check the colour again at the end of the shift, and compare it with the last note",
+"Put a warm cloth over the pouch, and look at the colour again in 30 minutes",
+"Call the surgeon now, and stay to assess her and the stoma",
+"Chart the change, and ask the ostomy nurse to visit tomorrow"
+],
+null,
+null,
+null,
+null,
+null,
+[
+"c"
+]
+],
+"Q10-05": [
+[
+"Encourage her to drink more water, as she is thirsty",
+"Take her blood pressure and pulse lying and standing, to see how dry she is",
+"Change to a smaller pouch, to slow the output",
+"Tell the surgical team about her output and dizziness today",
+"Ask about an oral rehydration solution, and limits on water and tea",
+"Ask whether her diuretic should be held, as it takes away more fluid"
+],
+null,
+null,
+null,
+null,
+null,
+[
+"b",
+"d",
+"e",
+"f"
+]
+],
+"Q10-06": [
+[
+"Day 4 after a hip repair, on hydromorphone, no stool for 3 days, passing gas, soft abdomen",
+"Day 9 after an ileostomy, no output for 5 hours, with cramps and one episode of vomiting",
+"Day 6 after an ileostomy, 1000 mL of output in 24 hours, with blood pressure as usual",
+"Day 12 after a colostomy, no stool since yesterday, passing gas, eating a light diet"
+],
+null,
+null,
+null,
+null,
+null,
+[
+"b"
+]
+],
+"Q10-07": [
+[
+"Just inside the anus, close to the sphincter",
+"Deep into the centre of the soft stool",
+"Past the sphincter, against the rectal wall",
+"As far as the finger will reach, past any resistance"
+],
+null,
+null,
+null,
+null,
+null,
+[
+"c"
+]
+],
+"Q10-08": [
+[
+"No stool for 3 days, and a soft abdomen",
+"Platelets far below normal this morning, after chemotherapy",
+"Small hemorrhoids that do not hurt or bleed",
+"Surgery on the rectum 2 weeks ago",
+"A client who asks to insert it without help"
+],
+null,
+null,
+null,
+null,
+null,
+[
+"b",
+"d"
+]
+],
+"Q10-09": [
+[
+"A client on chemotherapy whose white cells are very low",
+"A client with no stool for 4 days, a soft abdomen and normal blood work",
+"A client with vomiting, a hard, swollen abdomen and no gas",
+"A client with new, severe pain in the lower right abdomen and no diagnosis",
+"A client whose phosphate enema from 6 hours ago did not work, with a second one ordered"
+],
+null,
+null,
+null,
+null,
+null,
+[
+"a",
+"c",
+"d",
+"e"
+]
+],
+"Q10-10": [
+[
+"Insert the tip gently toward the navel, as the client breathes out",
+"Help the client to the toilet, and look at what comes out",
+"Do the rectal safety screen, and ask for consent",
+"Squeeze the bottle slowly, and then take the tip out slowly",
+"Help the client onto the left side, with the hips and knees bent",
+"Ask the client to hold the fluid for as long as the label says"
+],
+null,
+null,
+null,
+null,
+null,
+[
+"c",
+"e",
+"a",
+"d",
+"f",
+"b"
+]
+],
+"Q10-11": [
+[],
+null,
+[
+"Pulse falls from 80 to 44, and the client looks pale",
+"Pounding headache in a client with a T3 spinal cord injury",
+"Blood pressure 84/50. It was 122/74 before the check",
+"Flushed, sweating face, and blood pressure 168/94 in a client whose usual is 100/60",
+"The client needs to lie flat"
+],
+[
+"Vagal response",
+"Autonomic dysreflexia"
+],
+null,
+null,
+[
+0,
+1,
+0,
+1,
+0
+]
+],
+"Q10-12": [
+[
+"Stop, and sit him up with his legs down",
+"Stop, lay him flat, and raise his legs on two pillows",
+"Finish the bowel care quickly, and then sit him up",
+"Phone the physician for an order before you change his position"
+],
+null,
+null,
+null,
+null,
+null,
+[
+"a"
+]
+],
+"Q10-13": [
+[
+"Chart that he was offered a laxative, and review the plan when the pneumonia is treated",
+"Ask his caregiver to come in every second morning, and chart the result each time",
+"Ask for polyethylene glycol, and give it until stool passes without help",
+"Ask the charge nurse today for a nurse who is competent to do his routine"
+],
+null,
+null,
+null,
+null,
+null,
+[
+"d"
+]
+],
+"Q10-14": [
+[],
+null,
+null,
+null,
+null,
+null,
+[
+"1420"
+]
+],
+"Q10-15": [
+[],
+[
+{
+"label": "Actions to take first",
+"opts": [
+"Encourage another litre of water before noon",
+"Call the surgical team now with the trend",
+"Give a fibre supplement to thicken the output",
+"Hold the 1000 medications until you have spoken with the prescriber",
+"Change to a barrier with a larger opening"
+],
+"ans": [
+"b",
+"d"
+]
+},
+{
+"label": "Most likely problem",
+"opts": [
+"Food blockage",
+"Loss of blood supply to the stoma",
+"Salt and water loss from high output",
+"Normal output for this stage"
+],
+"ans": [
+"c"
+]
+},
+{
+"label": "What to follow most closely",
+"opts": [
+"Lying and standing blood pressure",
+"Bowel sounds every hour",
+"Size of the stoma",
+"24-hour output and urine",
+"Colour of the stool"
+],
+"ans": [
+"a",
+"d"
+]
+}
+],
+null,
+null,
+null,
+null,
+null
+],
+"Q10-16": [
+[
+"Put zinc cream on the raw ring, and keep the 40 mm opening",
+"Measure the stoma again, and cut the opening to 31 or 32 mm",
+"Measure again, and cut the opening to 28 mm for a tight grip",
+"Leave the pouch off for a day, and let the skin dry in the air"
+],
+null,
+null,
+null,
+null,
+null,
+[
+"b"
+]
+],
+"Q10-17": [
+[],
+null,
+null,
+null,
+[
+[
+"baby wipes",
+"warm water",
+"an alcohol swab"
+],
+[
+"one-third full",
+"three-quarters full",
+"completely full"
+],
+[
+"tape the edges down",
+"wait for the set change day",
+"change the system now"
+]
+],
+"Wash the skin with [[1]], and pat it dry. Empty the pouch when it is [[2]]. If the skin itches or burns under the barrier, [[3]].",
+[
+1,
+0,
+2
+]
+],
+"Q10-18": [
+[
+"Leave the call bell in reach, and check on the client again in 20 minutes",
+"Give a second suppository, and place it higher than the first",
+"Ask the prescriber for an order for a cleansing enema",
+"Remove the stool by hand with a gloved, lubricated finger"
+],
+null,
+null,
+null,
+null,
+null,
+[
+"a"
+]
+],
+"Q11-01": [
+[
+"Give the correction dose of insulin that the order set allows for this result",
+"Wipe the same finger with gauze, and test the next drop of blood from it",
+"Have him wash and dry his hands, and repeat the test on a clean finger",
+"Phone the prescriber with this result, and ask for more insulin"
+],
+null,
+null,
+null,
+null,
+null,
+[
+"c"
+]
+],
+"Q11-02": [
+[
+"Clean with saline, then press and turn the swab on clean red tissue",
+"Roll the swab in the creamy pus before the wound has been cleaned",
+"Clean with an antiseptic, then press the swab into the black patch",
+"Clean with saline, then sweep the swab across the whole wound bed"
+],
+null,
+null,
+null,
+null,
+null,
+[
+"a"
+]
+],
+"Q11-03": [
+[
+"“I'm sorry about your aunt. I'll dip it now, and we will all know for sure.”",
+"“That must be a worry. A strong smell is common at his age, though.”",
+"“I understand. I'll send a culture, which is more exact than a dipstick.”",
+"“I can see why you ask. First I want to look at him, and at how he drinks.”"
+],
+null,
+null,
+null,
+null,
+null,
+[
+"d"
+]
+],
+"Q11-04": [
+[
+"Start contact precautions now, before the result",
+"Put the stool into a vial that contains transport liquid",
+"Send three specimens from today in separate containers",
+"Collect at least 10 mL of loose stool in a dry, sterile container",
+"Give him a commode that nobody else uses",
+"Plan a repeat test after treatment to prove that he is cured"
+],
+null,
+null,
+null,
+null,
+null,
+[
+"a",
+"d",
+"e"
+]
+],
+"Q11-05": [
+[
+"Label the left one for Mr. Rahmani, and collect a new one for the other client",
+"Discard both, collect new specimens from both clients, and report the event",
+"Send both to the laboratory, with a note that explains what happened",
+"Match each one to its client by comparing it with the charted stools"
+],
+null,
+null,
+null,
+null,
+null,
+[
+"b"
+]
+],
+"Q11-06": [
+[
+"Up along the bridge of the nose, until the client's eyes begin to water",
+"Straight back along the floor of the nose, until there is a soft stop",
+"Just inside the nostril, turned in a circle against the front of the nose",
+"Straight back along the floor of the nose, with a firm push past a block"
+],
+null,
+null,
+null,
+null,
+null,
+[
+"b"
+]
+],
+"Q11-07": [
+[
+"Wash the hands, and open the container",
+"Wipe from front to back, with a new wipe each time",
+"Close the lid, and hand the container to the nurse for a label",
+"Move the container into the stream",
+"Begin to pass urine into the toilet",
+"Take the container away while urine is still flowing"
+],
+null,
+null,
+null,
+null,
+null,
+[
+"a",
+"b",
+"e",
+"d",
+"f",
+"c"
+]
+],
+"Q11-08": [
+[
+"Carry on until 0900, and write the new end time on the label",
+"Estimate the amount from the other voids, and write it on the label",
+"Finish at 0700, and write on the label that one void was missed",
+"Call the laboratory, and expect to start again with a new container"
+],
+null,
+null,
+null,
+null,
+null,
+[
+"d"
+]
+],
+"Q11-09": [
+[],
+null,
+null,
+null,
+null,
+null,
+[
+"1625"
+]
+],
+"Q11-10": [
+[
+"Scrub the sampling port with alcohol, and let it dry",
+"Clamp the tubing above the port, close to the client",
+"Draw the urine from the port with a sterile syringe",
+"Take the clamp off after the urine has been drawn",
+"Replace the catheter before taking the specimen",
+"Write “catheter urine” on the label, beside the client"
+],
+null,
+null,
+null,
+null,
+null,
+[
+"a",
+"c",
+"d",
+"f"
+]
+],
+"Q11-11": [
+[],
+[
+{
+"label": "Actions to take now",
+"opts": [
+"Get urgent medical help, and say “possible sepsis”",
+"Dip urine from the bag to confirm the infection",
+"Ask for orders to replace the catheter and culture the new urine",
+"Encourage fluids, and reassess her at supper",
+"Clamp the catheter until enough urine collects"
+],
+"ans": [
+"a",
+"c"
+]
+},
+{
+"label": "Condition",
+"opts": [
+"Bacteria in the urine without infection",
+"Low blood glucose",
+"Catheter-associated infection, possible sepsis",
+"Delirium from dehydration alone"
+],
+"ans": [
+"c"
+]
+},
+{
+"label": "Monitor",
+"opts": [
+"Blood pressure, breathing and alertness",
+"Colour and smell of the urine",
+"Urine output every hour",
+"A second culture after treatment",
+"Capillary glucose before meals"
+],
+"ans": [
+"a",
+"c"
+]
+}
+],
+null,
+null,
+null,
+null,
+null
+],
+"Q11-12": [
+[
+"Using one lancing pen for all of them, with a new lancet for each",
+"Using the same finger as this morning for a resident who asks for it",
+"Using the first drop of blood after the resident's hands are washed",
+"Using one meter for all of them, and wiping it with the approved product"
+],
+null,
+null,
+null,
+null,
+null,
+[
+"a"
+]
+],
+"Q11-13": [
+[],
+null,
+[
+"Worms",
+"<em>C. difficile</em>",
+"Pinworm",
+"<em>Salmonella</em>"
+],
+[
+"Empty, dry, sterile container",
+"Vial with transport liquid (Cary-Blair)",
+"Vial with fixative (SAF)",
+"Its own separate kit"
+],
+null,
+null,
+[
+2,
+0,
+3,
+1
+]
+],
+"Q11-14": [
+[
+"Assess her for symptoms, and report the findings together with the result",
+"Call the prescriber today, and ask for an antibiotic that the report marks “S”",
+"Send a second midstream specimen, and compare the two results next week",
+"File the report, and tell the family that most people of her age have bacteria"
+],
+null,
+null,
+null,
+null,
+null,
+[
+"a"
+]
+],
+"Q11-15": [
+[
+"Have her parent hold her firmly, and take the swab as fast as possible",
+"Lay her down, and look in the throat with a penlight before deciding",
+"Keep her upright with her parent, leave the throat alone, and get help",
+"Put a mask on her, and take a nasopharyngeal swab from one side instead"
+],
+null,
+null,
+null,
+null,
+null,
+[
+"c"
+]
+],
+"Q11-16": [
+[
+"A shallow, pink ulcer that is 1 cm smaller than last week",
+"An ulcer with redness that has grown by 3 cm since yesterday, and a temperature of 38.2 °C",
+"A wound with yellow slough and some smell, no new pain, and healing edges",
+"An infected wound that is worse after 4 days of antibiotics",
+"A clean surgical wound in a client who asks for “a swab, just to be safe”"
+],
+null,
+null,
+null,
+null,
+null,
+[
+"b",
+"d"
+]
+],
+"Q11-17": [
+[],
+null,
+null,
+null,
+[
+[
+"15 g",
+"40 g",
+"5 g"
+],
+[
+"5 minutes",
+"1 hour",
+"15 minutes"
+],
+[
+"3.0 mmol/L",
+"3.9 mmol/L",
+"6.0 mmol/L"
+]
+],
+"Give [[1]] of fast sugar, and test again in [[2]]. If the result is still below [[3]], repeat the treatment.",
+[
+0,
+2,
+1
+]
+],
+"Q11-18": [
+[
+"The colleague is right, as the list covers venipuncture outside hospitals",
+"An RN may draw the blood without an order, although an RPN may not",
+"An order is needed, as that authority covers only starting an IV line",
+"The RN may draw it today, and have the requisition signed at the next visit"
+],
+null,
+null,
+null,
+null,
+null,
+[
+"c"
+]
+],
+"Q12-01": [
+[
+"Scan the spare band at the desk, and check the name on it against the screen",
+"Hold the doses, confirm two identifiers with her, and replace the band",
+"Skip the scan for each dose, and record the reason as “band damaged”",
+"Ask her to state her full name, and give the doses if it matches the MAR"
+],
+null,
+null,
+null,
+null,
+null,
+[
+"b"
+]
+],
+"Q12-02": [
+[
+"Crush it to a fine powder, and mix it with one small spoon of pudding",
+"Split it in half, and give her the two halves one at a time with water",
+"Leave it at the bedside, and come back after breakfast to see that it is gone",
+"Hold it, and ask pharmacy and the prescriber for another form"
+],
+null,
+null,
+null,
+null,
+null,
+[
+"d"
+]
+],
+"Q12-03": [
+[
+"She did not shake the inhaler",
+"She used a spacer with a corticosteroid",
+"She pressed two puffs into the spacer for one breath",
+"She breathed in so fast that the spacer whistled",
+"She planned to drink tea without rinsing and spitting"
+],
+null,
+null,
+null,
+null,
+null,
+[
+"a",
+"c",
+"d",
+"e"
+]
+],
+"Q12-04": [
+[
+"Put the new patch on her right upper back now, and record the old one as lost",
+"Record the old patch as removed at 0900, and apply the new one to a fresh site",
+"Search her skin, bed and clothes, assess her, and report that the patch is missing",
+"Wait one day before they apply a new patch, in case part of the old dose is still in her"
+],
+null,
+null,
+null,
+null,
+null,
+[
+"c"
+]
+],
+"Q12-05": [
+[
+"Assess her, and tell his instructor and her nurse what happened",
+"Give the other 5 mL now, and chart a single dose of 500 mg at 1000",
+"Fill out the incident report while the details are fresh, and then see her",
+"Add the missing 5 mL to her 1800 dose, and note the change on the MAR"
+],
+null,
+null,
+null,
+null,
+null,
+[
+"a"
+]
+],
+"Q12-06": [
+[
+"“I got 18 mL an hour from the nomogram. Could you check my math, step by step?”",
+"“I have checked this twice on my own. Could you sign here before I start it?”",
+"“The rate looks right for his weight. Could you look at the pump before your break?”",
+"“Please work out the rate from this order, and then read me the numbers on the pump.”"
+],
+null,
+null,
+null,
+null,
+null,
+[
+"d"
+]
+],
+"Q12-07": [
+[
+"Insulin glargine 10 U subcutaneously at bedtime",
+"Furosemide 40 mg PO daily",
+"Timolol 0.5% eye drops, 1 drop OU twice a day",
+"Acetaminophen 650 mg PO every 6 hours PRN for pain",
+"Warfarin 5.0 mg PO daily"
+],
+null,
+null,
+null,
+null,
+null,
+[
+"a",
+"c",
+"e"
+]
+],
+"Q12-08": [
+[],
+null,
+null,
+null,
+null,
+null,
+[
+"7.5"
+]
+],
+"Q12-09": [
+[],
+null,
+null,
+null,
+null,
+null,
+[
+"3"
+]
+],
+"Q12-10": [
+[],
+null,
+null,
+null,
+null,
+null,
+[
+"700"
+]
+],
+"Q12-11": [
+[
+"“I will warm the bottle in my hand, and pull her ear lobe gently down and back.”",
+"“I will keep the drops in the refrigerator, and give them while they are cold.”",
+"“I will pull the top of her ear up and back, the way I do for my own drops.”",
+"“If I see blood or pus, I will wipe it away first and then give the next dose.”"
+],
+null,
+null,
+null,
+null,
+null,
+[
+"a"
+]
+],
+"Q12-12": [
+[
+"Press on the inner corner of the closed eye for 2 minutes",
+"Put a thin line of ointment along the pouch of the lower lid",
+"Ask about asthma, and count the heart rate",
+"Wait 10 minutes",
+"Let one drop of timolol fall into the pouch of the lower lid"
+],
+null,
+null,
+null,
+null,
+null,
+[
+"c",
+"e",
+"a",
+"d",
+"b"
+]
+],
+"Q12-13": [
+[
+"“Yes, if you show me the empty package and the count sheet, so I can check the math.”",
+"“Yes, but I will write “late entry” beside my name to keep the record honest.”",
+"“I didn't see that, so I can't sign. Let's report it to the charge nurse now.”",
+"“I can't sign, but the student was in the room with you, so they could be the witness.”"
+],
+null,
+null,
+null,
+null,
+null,
+[
+"c"
+]
+],
+"Q12-14": [
+[],
+null,
+[
+"Plain, scored metoprolol tablet, 50 mg",
+"Enteric-coated pantoprazole tablet",
+"Slow-release morphine tablet",
+"Nitroglycerin sublingual tablet",
+"Methotrexate tablet"
+],
+[
+"Ask pharmacy whether it can be crushed",
+"Do not crush it"
+],
+null,
+null,
+[
+0,
+1,
+1,
+1,
+1
+]
+],
+"Q12-15": [
+[
+"A dose last month was followed by a mild headache",
+"He took tadalafil for erectile dysfunction yesterday evening",
+"The blood pressure is 148/86, and the heart rate is 84 and regular",
+"The pressure began about half an hour after a large breakfast"
+],
+null,
+null,
+null,
+null,
+null,
+[
+"b"
+]
+],
+"Q12-16": [
+[],
+null,
+null,
+null,
+[
+[
+"right",
+"left"
+],
+[
+"straight up the middle",
+"up and outward, toward the right eye",
+"inward, toward the septum"
+],
+[
+"sniff hard",
+"hold your breath",
+"breathe in gently through the nose"
+]
+],
+"For the right nostril, hold the bottle in the [[1]] hand. Aim the tip [[2]]. While you spray, [[3]].",
+[
+1,
+1,
+2
+]
+],
+"Q12-17": [
+[],
+[
+{
+"label": "Actions to take now",
+"opts": [
+"Remove both patches, and support his breathing",
+"Remove the older patch only, and let him sleep",
+"Give naloxone as the order or protocol allows",
+"Give glucose gel inside the cheek",
+"Warm the new patch to seal its edges"
+],
+"ans": [
+"a",
+"c"
+]
+},
+{
+"label": "Condition",
+"opts": [
+"Stroke",
+"Opioid toxicity",
+"Low blood sugar",
+"Normal sleep after pain relief"
+],
+"ans": [
+"b"
+]
+},
+{
+"label": "Monitor",
+"opts": [
+"Sedation and respirations for at least 24 hours",
+"Blood glucose every 15 minutes",
+"Return of sedation as the naloxone wears off",
+"Strength of both hands every hour",
+"Skin under the new patch every shift"
+],
+"ans": [
+"a",
+"c"
+]
+}
+],
+null,
+null,
+null,
+null,
+null
+],
+"Q12-18": [
+[
+"Accept the grandson's help, and confirm the list with both of the pharmacies",
+"Book a professional interpreter, and ask about every medicine, the healer's included",
+"Ask the client to stop the healer's medicine until pharmacy has looked up its interactions",
+"Copy the list from the provincial drug record, which shows everything dispensed"
+],
+null,
+null,
+null,
+null,
+null,
+[
+"b"
+]
+],
+"Q12-19": [
+[
+"Fill the applicator half full, and insert it only half as far as the label shows",
+"Lie her on her left side, and insert the applicator along the back wall of the vagina",
+"Ask the prescriber whether an applicator should be used during this pregnancy",
+"Show her how to use the applicator at home, standing with one foot on a chair"
+],
+null,
+null,
+null,
+null,
+null,
+[
+"c"
+]
+],
+"Q13-01": [
+[
+"Draw up 6 units of regular insulin",
+"Push 14 units of air into the NPH vial",
+"Draw up NPH insulin until the syringe reads 20 units",
+"Roll the NPH vial until it is evenly milky",
+"Push 6 units of air into the regular insulin vial"
+],
+null,
+null,
+null,
+null,
+null,
+[
+"d",
+"b",
+"e",
+"a",
+"c"
+]
+],
+"Q13-02": [
+[
+"Use a 1 mL tuberculin syringe if there is no insulin syringe on the unit",
+"Check the date on which each vial was opened",
+"Ask a second nurse to check the vials and the syringe alone",
+"Make sure that the tray is coming before giving the dose",
+"Push 2 units back into the NPH vial if the syringe reads 22 units"
+],
+null,
+null,
+null,
+null,
+null,
+[
+"b",
+"c",
+"d"
+]
+],
+"Q13-03": [
+[
+"Push out the air bubble first, then inject into the left lower abdomen",
+"Inject into the left lower abdomen, and hold the skin fold until done",
+"Inject into the right lower abdomen, 1 cm from yesterday's bruise",
+"Inject into the left lower abdomen, then rub the site for a minute"
+],
+null,
+null,
+null,
+null,
+null,
+[
+"b"
+]
+],
+"Q13-04": [
+[
+"Use the upper outer buttock, with a 38 mm needle and a slow push",
+"Use the deltoid, 1 cm below the acromion, with a 25 mm needle",
+"Explain, and use the ventrogluteal site with a 25 mm needle",
+"Use the upper third of the outer thigh with a 16 mm needle"
+],
+null,
+null,
+null,
+null,
+null,
+[
+"c"
+]
+],
+"Q13-05": [
+[
+"Ask her to relax the leg, and inject more slowly",
+"Pull the needle back 1 cm, and give the rest of the dose",
+"Aspirate, and carry on if there is no blood in the syringe",
+"Take the needle out now, and do not inject any more"
+],
+null,
+null,
+null,
+null,
+null,
+[
+"d"
+]
+],
+"Q13-06": [
+[],
+null,
+null,
+null,
+null,
+null,
+[
+"0.25"
+]
+],
+"Q13-07": [
+[
+"It was opened 12 days ago",
+"It has no date of opening on it",
+"It is only one third full",
+"A colleague says that a used syringe went into it",
+"It is labelled for one client"
+],
+null,
+null,
+null,
+null,
+null,
+[
+"b",
+"d"
+]
+],
+"Q13-08": [
+[
+"Give the injection through the same needle without delay",
+"Push the dose back into the ampule, and draw it up again",
+"Take off the filter needle, and attach a new needle for the injection",
+"Pull in 0.2 mL of air, and clear the last drops from the filter"
+],
+null,
+null,
+null,
+null,
+null,
+[
+"c"
+]
+],
+"Q13-09": [
+[],
+null,
+null,
+null,
+null,
+null,
+[
+"3"
+]
+],
+"Q13-10": [
+[
+"Chart 10 units as given, because the button was pressed down",
+"Change the cartridge or needle, and give the other 3 units, because only 7 went in",
+"Dial 10 units again, because the first dose did not work",
+"Give nothing more, because the window is often wrong"
+],
+null,
+null,
+null,
+null,
+null,
+[
+"b"
+]
+],
+"Q13-11": [
+[
+"Keep the button pressed, and count to 10",
+"Move each injection about a finger's width from the last one",
+"Prime with 2 units, needle up, before each dose",
+"Share the pen with your spouse if you each use a new needle",
+"Take the needle off the pen right after each dose"
+],
+null,
+null,
+null,
+null,
+null,
+[
+"a",
+"b",
+"c",
+"e"
+]
+],
+"Q13-12": [
+[
+"Do the test again now, on the other forearm",
+"Add 0.05 mL at the same site, and watch for a wheal",
+"Leave the site open to air, and read it in 48 to 72 hours",
+"Rub the site gently until the fluid has gone into the skin"
+],
+null,
+null,
+null,
+null,
+null,
+[
+"a"
+]
+],
+"Q13-13": [
+[
+"TST positive, 20 mm of redness",
+"TST negative, redness only",
+"TST 10 mm, rounded from 8 mm",
+"TST 8 mm of induration"
+],
+null,
+null,
+null,
+null,
+null,
+[
+"d"
+]
+],
+"Q13-14": [
+[
+"A healthy student with 9 mm of induration and 25 mm of redness",
+"A client who will start a biologic drug for arthritis, with 6 mm",
+"A newly hired nurse with 0 mm on step two of a two-step test",
+"A retired teacher with no risk factors, with 7 mm of induration"
+],
+null,
+null,
+null,
+null,
+null,
+[
+"b"
+]
+],
+"Q13-15": [
+[],
+null,
+[
+"A 2 cm bruise at yesterday's site, the same size as last night",
+"Platelets 240 before surgery, and 105 on day 7",
+"Creatinine clearance down from 62 to 26 mL/min",
+"New numbness in both legs, 6 hours after an epidural catheter came out",
+"Stinging at the site for about a minute after the dose"
+],
+[
+"Expected: give the next dose",
+"Hold the dose, and call now"
+],
+null,
+null,
+[
+0,
+1,
+1,
+1,
+0
+]
+],
+"Q13-16": [
+[],
+null,
+null,
+null,
+[
+[
+"vastus lateralis",
+"deltoid",
+"ventrogluteal site"
+],
+[
+"16 mm",
+"25 mm",
+"38 mm"
+],
+[
+"aspirates for 5 seconds",
+"pulls the skin into a Z-track",
+"does not aspirate"
+]
+],
+"The nurse uses the [[1]], chooses a needle that is [[2]] long, and [[3]] before injecting.",
+[
+0,
+1,
+2
+]
+],
+"Q13-17": [
+[
+"Give it in the deltoid with a 23 gauge needle, and press firmly for 2 minutes",
+"Give it under the skin of the arm instead, with a 25 gauge needle at a 45° angle",
+"Call the prescriber, and ask to stop the warfarin for 3 days first",
+"Give it in the ventrogluteal site, where there is more room for bleeding"
+],
+null,
+null,
+null,
+null,
+null,
+[
+"a"
+]
+],
+"Q14-01": [
+[
+"A large, bouncy vein at the bend of the left elbow",
+"A straight vein in the middle of the right forearm",
+"A soft, straight vein in the middle of the left forearm",
+"A thin vein on the palm side of the left wrist"
+],
+null,
+null,
+null,
+null,
+null,
+[
+"c"
+]
+],
+"Q14-02": [
+[
+"The roller clamp on the secondary set is closed",
+"The primary rate on the pump is still the ordered 125 mL/h",
+"The drug bag hangs at the same height as the primary bag",
+"Both lines carry a label with the date and the fluid",
+"The secondary set is joined to the port below the pump"
+],
+null,
+null,
+null,
+null,
+null,
+[
+"a",
+"c",
+"e"
+]
+],
+"Q14-03": [
+[
+"Flush the catheter with 5 mL of saline to test it",
+"Phone the prescriber before you touch the infusion",
+"Put a warm pack on the swelling to spread the fluid",
+"Stop the infusion, then take the catheter out"
+],
+null,
+null,
+null,
+null,
+null,
+[
+"d"
+]
+],
+"Q14-04": [
+[
+"Do not start the unit, and call the blood bank right away",
+"Start the unit: the number and the date of birth match",
+"Ask the daughter for the right spelling, then start it",
+"Correct the blood label, and have both nurses sign it"
+],
+null,
+null,
+null,
+null,
+null,
+[
+"a"
+]
+],
+"Q14-05": [
+[
+"Slow the blood, and take a full set of vital signs",
+"Flush the blood in the tubing through, then run saline",
+"Stop the blood, and keep the vein open with saline in new tubing",
+"Call the doctor, and ask if the blood should go on"
+],
+null,
+null,
+null,
+null,
+null,
+[
+"c"
+]
+],
+"Q14-06": [
+[
+"Lavender tube, for a complete blood count",
+"Light blue tube, for an INR",
+"Green tube, for urgent electrolytes",
+"Blood culture bottles",
+"Gold tube, for liver tests"
+],
+null,
+null,
+null,
+null,
+null,
+[
+"d",
+"b",
+"e",
+"c",
+"a"
+]
+],
+"Q14-07": [
+[],
+null,
+null,
+null,
+null,
+null,
+[
+"167"
+]
+],
+"Q14-08": [
+[],
+null,
+[
+"When the nurse squeezes a new bag, a drop of fluid appears on the outside",
+"A newly primed set, not yet connected, has bubbles below the drip chamber",
+"The spike touches the IV pole while the nurse is changing a bag",
+"A lock flushes easily, with no pain or swelling, but gives no blood back. Plain saline is due",
+"A lock will not flush. The clamp on the extension set is closed"
+],
+[
+"Go on",
+"Correct it, then go on",
+"Do not use it. Get a new one"
+],
+null,
+null,
+[
+2,
+1,
+2,
+0,
+1
+]
+],
+"Q14-09": [
+[
+"Over about 5 seconds",
+"Over about 30 seconds",
+"Over about 2 minutes",
+"Over about 5 minutes"
+],
+null,
+null,
+null,
+null,
+null,
+[
+"b"
+]
+],
+"Q14-10": [
+[
+"Change to a 3 mL syringe when the line is hard to flush",
+"Wait until the chlorhexidine is fully dry before covering the site",
+"Compare the length outside the skin with the length at insertion",
+"Take the blood pressure on the other arm",
+"Push the catheter back in if it has slid out by 3 cm",
+"Draw back for blood before flushing each lumen"
+],
+null,
+null,
+null,
+null,
+null,
+[
+"b",
+"c",
+"d",
+"f"
+]
+],
+"Q14-11": [
+[],
+null,
+null,
+null,
+null,
+null,
+[
+"31"
+]
+],
+"Q14-12": [
+[
+"Hang it now, and phone the prescriber to change the order",
+"Get a bag that matches today's order, and check it",
+"Hang it at half the rate until the other bag arrives",
+"Close the clamp, and leave the empty bag up until noon"
+],
+null,
+null,
+null,
+null,
+null,
+[
+"b"
+]
+],
+"Q14-13": [
+[],
+null,
+null,
+null,
+null,
+null,
+[
+"6"
+]
+],
+"Q14-14": [
+[],
+null,
+null,
+null,
+[
+[
+"slow the infusion",
+"stop the infusion",
+"flush with saline"
+],
+[
+"be pulled out",
+"stay in",
+"be flushed every minute"
+],
+[
+"press hard on the site",
+"wrap the arm tightly",
+"draw back with a syringe"
+]
+],
+"The nurse should first [[1]]. The catheter should [[2]] for now. The nurse should then [[3]], and call the prescriber and pharmacy.",
+[
+1,
+1,
+2
+]
+],
+"Q14-15": [
+[
+"Give 1 L of Ringer's lactate over 1 hour through a new peripheral IV",
+"Take blood from the vein, and check the electrolytes before giving fluid",
+"Give an IV push medication for nausea from the clinic's own supply",
+"Start a peripheral IV, and keep it open with 0.9% sodium chloride"
+],
+null,
+null,
+null,
+null,
+null,
+[
+"d"
+]
+],
+"Q14-16": [
+[
+"Clamp the open lumen of the PICC",
+"Sit the client up and give oxygen",
+"Take a full set of vital signs",
+"Go to the desk and call the team"
+],
+null,
+null,
+null,
+null,
+null,
+[
+"a"
+]
+],
+"Q14-17": [
+[],
+[
+{
+"label": "Actions to take first",
+"opts": [
+"Stop the transfusion, and call for help",
+"Slow the transfusion to 50 mL/h",
+"Lay the client flat, with the legs raised",
+"Sit the client up, and give oxygen as ordered",
+"Give a 500 mL bolus of 0.9% sodium chloride"
+],
+"ans": [
+"a",
+"d"
+]
+},
+{
+"label": "Most likely problem",
+"opts": [
+"Anaphylaxis",
+"Too much fluid (TACO)",
+"Lung injury (TRALI)",
+"Germs in the blood bag"
+],
+"ans": [
+"b"
+]
+},
+{
+"label": "What to follow most closely",
+"opts": [
+"Size of any hives",
+"Blood glucose",
+"Oxygen saturation and breath sounds",
+"Pain at the IV site",
+"Blood pressure and urine output"
+],
+"ans": [
+"c",
+"e"
+]
+}
+],
+null,
+null,
+null,
+null,
+null
+],
+"Q14-18": [
+[
+"Press start again, and see if the alarm comes back",
+"Flush the catheter firmly with 10 mL of saline",
+"Look at the site, and trace the line for a clamp or kink",
+"Raise the pressure limit on the pump, and press start"
+],
+null,
+null,
+null,
+null,
+null,
+[
+"c"
+]
+],
+"Q15-01": [
+[
+"Lift the gauze off with sterile forceps, and use the rest",
+"Throw out the field, and set up a new one",
+"Change to clean technique for this dressing",
+"Turn the gauze over, and use the side that faced down"
+],
+null,
+null,
+null,
+null,
+null,
+[
+"b"
+]
+],
+"Q15-02": [
+[
+"Empty the bulb, and measure it again in 1 hour",
+"Milk the tube toward the bulb to move any clot",
+"Plug the bulb while it is round, and chart the amount",
+"Stay with him, and call for urgent help"
+],
+null,
+null,
+null,
+null,
+null,
+[
+"d"
+]
+],
+"Q15-03": [
+[
+"Put on sterile gloves, and ease the bowel back through the opening",
+"Cover the bowel with a dry sterile pad, and tape it down firmly",
+"Lay him low, knees bent, with moist sterile gauze on the bowel",
+"Sit him up at 90 degrees, and press a folded pillow to the wound"
+],
+null,
+null,
+null,
+null,
+null,
+[
+"c"
+]
+],
+"Q15-04": [
+[
+"Nadia may initiate the irrigation and packing, if she decides that his condition calls for it",
+"Nadia could have initiated the same care while he was in the hospital",
+"She can irrigate, as the base of the wound is in view",
+"She should pack the gauze in firmly until the whole cavity feels tight",
+"If she finds 1 piece of gauze and cannot explain the other, she calls the prescriber today",
+"An RN must decide to start this care, and then Nadia may carry it out"
+],
+null,
+null,
+null,
+null,
+null,
+[
+"a",
+"c",
+"e"
+]
+],
+"Q15-05": [
+[
+"Remove the foam, count 2 pieces, clean the wound, and call for orders",
+"Plug in the pump, and restart it at 125 mmHg until the next planned change",
+"Restart it at 150 mmHg for the first hour, and then go back to 125 mmHg",
+"Patch the film with a second layer, and restart the pump at 125 mmHg"
+],
+null,
+null,
+null,
+null,
+null,
+[
+"a"
+]
+],
+"Q15-06": [
+[
+"With the bare hand, by the folded edge of the cuff",
+"With the gloved thumb and finger, by the top of the fold",
+"With the gloved hand, by the fingertips",
+"With the gloved fingers, from underneath the cuff"
+],
+null,
+null,
+null,
+null,
+null,
+[
+"d"
+]
+],
+"Q15-07": [
+[
+"Clean the hands, and put on new gloves",
+"Lift off the old dressing with clean gloves, and look at it",
+"Lay the new dressing down by its edges",
+"Read the order, and ask about pain",
+"Look at and feel the incision, and compare it with the last note"
+],
+null,
+null,
+null,
+null,
+null,
+[
+"d",
+"b",
+"a",
+"e",
+"c"
+]
+],
+"Q15-08": [
+[
+"The new tissue in the wound bed is red, moist and bumpy",
+"Thin, pale yellow fluid has made a 2 cm stain on the gauze",
+"The skin is hot, firm and darker for 4 cm around the wound",
+"The new skin at the edge is lighter than the skin around it"
+],
+null,
+null,
+null,
+null,
+null,
+[
+"c"
+]
+],
+"Q15-09": [
+[],
+null,
+null,
+null,
+null,
+null,
+[
+"25"
+]
+],
+"Q15-10": [
+[
+"Apply a hydrogel once a day to soften the patch",
+"Keep it dry, take all pressure off the heel, and check it every day",
+"Soak the heel in warm water twice a day, and dry it well",
+"Cover it with a hydrocolloid, and change it once a week"
+],
+null,
+null,
+null,
+null,
+null,
+[
+"b"
+]
+],
+"Q15-11": [
+[],
+null,
+null,
+null,
+[
+[
+"too much pressure",
+"too much moisture",
+"a lack of blood flow"
+],
+[
+"hydrogel under gauze",
+"clear film",
+"foam with a silicone border"
+],
+[
+"every morning",
+"when it leaks or is half soiled",
+"in 14 days"
+]
+],
+"The skin around the wound shows [[1]], so the nurse asks to change to a [[2]] and to change it next [[3]].",
+[
+1,
+2,
+1
+]
+],
+"Q15-12": [
+[
+"Wipe the spout and the plug with an alcohol swab",
+"Put the plug in first, and then squeeze the bulb flat",
+"Pin the bulb to the bottom sheet, close to the client",
+"Rest the spout on the rim of the cup while pouring",
+"Chart each drain by itself, if there is more than one"
+],
+null,
+null,
+null,
+null,
+null,
+[
+"a",
+"e"
+]
+],
+"Q15-13": [
+[
+"Stop, close the gap with adhesive strips, and call the prescriber",
+"Take out the rest, and then put strips along the whole line",
+"Go on with every second suture, and watch the gap",
+"Cover the wound with gauze, and finish the removal tomorrow"
+],
+null,
+null,
+null,
+null,
+null,
+[
+"a"
+]
+],
+"Q15-14": [
+[
+"The client says that the staples pull when she bends",
+"Pink fluid has soaked through the dressing since the morning",
+"The line is warm and swollen at the lower end",
+"The edges are apart by 3 mm between two staples",
+"The client had a wound open after surgery 2 years ago, and takes prednisone every day"
+],
+null,
+null,
+null,
+null,
+null,
+[
+"b",
+"c",
+"d",
+"e"
+]
+],
+"Q15-15": [
+[],
+null,
+[
+"The foam is shrunken, wrinkled and firm",
+"The leak alarm sounds, and one corner of the film has lifted",
+"Bright red blood is moving along the tube",
+"The blockage alarm sounds, and the client is lying on the tube",
+"Brown fluid that smells of stool is in the canister"
+],
+[
+"Expected",
+"Fix it, and go on",
+"Pump off, and call for help"
+],
+null,
+null,
+[
+0,
+1,
+2,
+1,
+2
+]
+],
+"Q15-16": [
+[],
+[
+{
+"label": "Actions to take",
+"opts": [
+"Lower the pump pressure, and check again in 15 minutes",
+"Turn the pump off, and leave the dressing on",
+"Take the foam out to find the source",
+"Press firmly over the dressing, and call the emergency team"
+],
+"ans": [
+"b",
+"d"
+]
+},
+{
+"label": "Condition",
+"opts": [
+"Bleeding from the graft or a nearby vessel",
+"Air leak under the film",
+"Expected drainage on the first day"
+],
+"ans": [
+"a"
+]
+},
+{
+"label": "What to monitor",
+"opts": [
+"Pulse and blood pressure",
+"Wound length and width",
+"Temperature",
+"Alertness and skin colour"
+],
+"ans": [
+"a",
+"d"
+]
+}
+],
+null,
+null,
+null,
+null,
+null
+],
+"Q15-17": [
+[
+"Venous leg ulcer, 10% smaller this month, and asking for a cheaper dressing",
+"Drained abscess, packing changed daily, with 1 piece found out of 1 recorded",
+"Diabetic foot ulcer, new smell since yesterday, and bone felt with the probe",
+"Surgical incision, day 12, closed and dry, with staples due to come out today"
+],
+null,
+null,
+null,
+null,
+null,
+[
+"c"
+]
+],
+"Q15-18": [
+[
+"Leave the dressing in place, and chart the stain and its size",
+"Change the dressing, and clean the incision with saline",
+"Lift one edge to see the incision, and tape it down again",
+"Call the surgeon to report the drainage on the dressing"
+],
+null,
+null,
+null,
+null,
+null,
+[
+"a"
+]
+],
+"Q16-01": [
+[
+"Let him sleep, leave the mask on at 8 L/min, and check on him again in an hour",
+"Take the mask off and leave him on room air until his SpO₂ has come down to 90%",
+"Step the oxygen down toward 88 to 92%, stay with him, and call for urgent help",
+"Change to a non-rebreather mask at 15 L/min, and call for urgent help"
+],
+null,
+null,
+null,
+null,
+null,
+[
+"c"
+]
+],
+"Q16-02": [
+[
+"Have him rinse his mouth with tap water before each TB sample",
+"Move him to an airborne infection isolation room before he coughs up a sample",
+"Collect three separate TB samples, at least 1 hour apart",
+"Pour the three TB samples together into one jar",
+"Wear a fit-tested N95 respirator in his room",
+"Put a sample in the specimen fridge if it must wait for more than 1 hour"
+],
+null,
+null,
+null,
+null,
+null,
+[
+"b",
+"c",
+"e",
+"f"
+]
+],
+"Q16-03": [
+[
+"Give the ordered pain medication, then help him to cough with a pillow",
+"Set his incentive spirometer 500 mL higher, and ask him to use it 10 times every hour",
+"Call for an order to suction him through the nose, and clear his chest for him",
+"Tell him about the risk of pneumonia, and ask him to try one hard cough now"
+],
+null,
+null,
+null,
+null,
+null,
+[
+"a"
+]
+],
+"Q16-04": [
+[
+"Squeeze and pull along the tube toward the unit to clear a clot",
+"Clamp the tube near his chest, and call for a chest X-ray",
+"Record that the lung has filled again, and plan to remove the tube",
+"Follow the tubing from his chest to the unit, and look for a kink"
+],
+null,
+null,
+null,
+null,
+null,
+[
+"d"
+]
+],
+"Q16-05": [
+[
+"Phone the physician for advice before you touch the open tube",
+"Put the open end of the chest tube 2 cm under the sterile water",
+"Clamp the chest tube, and keep it clamped until the physician arrives",
+"Pull the chest tube out, and cover the hole with a dressing taped on all sides"
+],
+null,
+null,
+null,
+null,
+null,
+[
+"b"
+]
+],
+"Q16-06": [
+[
+"Leave the mask and the flow as they are, and check the SpO₂ again at the next round",
+"Change to nasal prongs at 3 L/min, then check the SpO₂ over the next 5 minutes",
+"Add a humidifier bottle, and ask about dryness in the nose and mouth",
+"Tighten the strap, and tape over the side holes to raise the concentration"
+],
+null,
+null,
+null,
+null,
+null,
+[
+"b"
+]
+],
+"Q16-07": [
+[],
+null,
+null,
+null,
+null,
+null,
+[
+"70"
+]
+],
+"Q16-08": [
+[
+"Green zone: the three blows are close together, which shows good control",
+"Yellow zone: the average blow, 222, is more than half of the personal best",
+"No zone: the client has to repeat the test until all three blows match",
+"Red zone: the best blow, 230, is below 60% of the personal best, which is 240"
+],
+null,
+null,
+null,
+null,
+null,
+[
+"d"
+]
+],
+"Q16-09": [
+[
+"Turn the client onto their side, facing the nurse",
+"Cover the hole on the handle, and keep the tip moving for no more than 10 to 15 seconds",
+"Put the mask back on, and check the breathing and the SpO₂",
+"Set the suction, and test it with a little water",
+"Lift the mask, and slide the tip in along the cheek with the hole open"
+],
+null,
+null,
+null,
+null,
+null,
+[
+"a",
+"d",
+"e",
+"b",
+"c"
+]
+],
+"Q16-10": [
+[],
+null,
+[
+"Wet sounds in the throat, a weak cough that does not clear, and SpO₂ 90% on 2 L/min",
+"Quiet breathing and a strong cough. The last suction was 4 hours ago",
+"Sore throat, drooling, leaning forward, and a harsh noise on breathing in",
+"Wet sounds in the throat. The nose has been bleeding since a fall on the face this morning"
+],
+[
+"Suction now",
+"No suction; check again later",
+"No suction; call for advice now"
+],
+null,
+null,
+[
+0,
+1,
+2,
+2
+]
+],
+"Q16-11": [
+[
+"12 French",
+"14 French",
+"16 French",
+"Any size that slides in easily"
+],
+null,
+null,
+null,
+null,
+null,
+[
+"a"
+]
+],
+"Q16-12": [
+[
+"Push the catheter harder until it breaks through the plug",
+"Attach a breathing bag to the tube, and squeeze it firmly",
+"Deflate the cuff, then look, listen and feel for breathing",
+"Pour 10 mL of saline into the tube, and wait for it to loosen the mucus"
+],
+null,
+null,
+null,
+null,
+null,
+[
+"c"
+]
+],
+"Q16-13": [
+[
+"Cutting a gauze square to fit around the tube",
+"Having a second person hold the flange, so that the tube stays in during the tie change",
+"Taking the old ties off first, to clean the skin under them",
+"Checking that two spare tubes and the obturator are at the bedside",
+"Putting the speaking valve on while the cuff is inflated"
+],
+null,
+null,
+null,
+null,
+null,
+[
+"b",
+"d"
+]
+],
+"Q16-14": [
+[],
+[
+{
+"label": "Most likely problem",
+"opts": [
+"The bleeding has stopped, and the lung is full again",
+"The tube is blocked, and blood is pressing on the heart and lungs",
+"The pleural fluid drained too fast, and the lung is swollen",
+"The wall suction is set too high"
+],
+"ans": [
+"b"
+]
+},
+{
+"label": "Actions to take first",
+"opts": [
+"Strip the tube toward the unit",
+"Call the rapid response team and the surgeon",
+"Clamp the tube until the X-ray is done",
+"Raise the oxygen to reach the target",
+"Lift the unit to the height of the bed"
+],
+"ans": [
+"b",
+"d"
+]
+},
+{
+"label": "What to watch most closely",
+"opts": [
+"Blood pressure and pulse",
+"Peak flow",
+"Breathing effort and SpO₂",
+"Temperature"
+],
+"ans": [
+"a",
+"c"
+]
+}
+],
+null,
+null,
+null,
+null,
+null
+],
+"Q17-01": [
+[
+"Write down the times, and carry on with the rest of the checklist",
+"Tell the anesthesia team about both drugs and her stomach symptoms now",
+"Tell her that the operation is cancelled, and that she can eat breakfast",
+"Give her an antacid from the unit's stock, and check on her again in 30 minutes"
+],
+null,
+null,
+null,
+null,
+null,
+[
+"b"
+]
+],
+"Q17-02": [
+[
+"Explain why surgeons often remove both ovaries, and ask her to think about it again",
+"Cross out \"both ovaries\" on the form, write \"left ovary\", and add her own initials",
+"Send her to the operating room, where the team will sort it out at the time out",
+"Keep her on the unit, and call the surgeon to speak with her"
+],
+null,
+null,
+null,
+null,
+null,
+[
+"d"
+]
+],
+"Q17-03": [
+[
+"Give the ordered opioid for her restlessness before anything else",
+"Slide a gloved hand under her back, and look at the sheet",
+"Call for help, and report the trend since 1215",
+"Offer her a large glass of water for her thirst",
+"Check her abdomen, her urine and any drains",
+"Keep the IV open, and repeat her vital signs every few minutes"
+],
+null,
+null,
+null,
+null,
+null,
+[
+"b",
+"c",
+"e",
+"f"
+]
+],
+"Q17-04": [
+[
+"Help her to lie back down, and call Stefan",
+"Ask her to take slow breaths and stay sitting until it passes",
+"Help her to stand, and hold her up until it passes",
+"Leave to get the blood pressure machine"
+],
+null,
+null,
+null,
+null,
+null,
+[
+"a"
+]
+],
+"Q17-05": [
+[
+"Put on sterile gloves, ease the bowel back in gently, and hold the edges together",
+"Sit her upright in a chair, with a dry towel pressed firmly on the wound",
+"Lay her down with her knees bent, and cover the bowel with sterile wet gauze",
+"Give her a glass of water and her usual pain tablet, and keep her talking"
+],
+null,
+null,
+null,
+null,
+null,
+[
+"c"
+]
+],
+"Q17-06": [
+[
+"A client whose calves measure 36 cm and 38 cm",
+"A client with diabetes who cannot feel a light touch on the toes",
+"A client who will have a knee replacement tomorrow and walks well",
+"A client who was admitted yesterday with a new stroke",
+"A client who finds the stockings from an earlier operation hard to put on"
+],
+null,
+null,
+null,
+null,
+null,
+[
+"b",
+"d"
+]
+],
+"Q17-07": [
+[
+"Take the pouch off gently, and lock it away with the client's ring and watch",
+"Ask the client about the pouch, and plan with the team how to keep it safe",
+"Tell the client that the rules about metal and infection leave no choice",
+"Send the client with the pouch on, and let the operating room deal with it"
+],
+null,
+null,
+null,
+null,
+null,
+[
+"b"
+]
+],
+"Q17-08": [
+[
+"Unplug the pump, and let the client walk with the sleeves on",
+"Help the client to walk with the pump running, and carry the tubing",
+"Take the sleeves off, and leave them off until morning",
+"Take the sleeves off, walk with the client, and then put them back on"
+],
+null,
+null,
+null,
+null,
+null,
+[
+"d"
+]
+],
+"Q17-09": [
+[
+"Stand, with one person on each side",
+"Check alertness, blood pressure and the strength of both legs in bed",
+"Sit on the edge of the bed for a few minutes, with feet on the floor",
+"Check the pulse, the breathing and the dressing in the chair",
+"Roll to the side in one piece, with a pillow held on the incision"
+],
+null,
+null,
+null,
+null,
+null,
+[
+"b",
+"e",
+"c",
+"a",
+"d"
+]
+],
+"Q17-10": [
+[
+"Hold the opioid, wake the client, and call for help",
+"Give half of the dose, and come back to check in 30 minutes",
+"Give the full dose, and check the pain score again in an hour",
+"Let the client sleep, and write that the pain is now under control"
+],
+null,
+null,
+null,
+null,
+null,
+[
+"a"
+]
+],
+"Q17-11": [
+[],
+null,
+null,
+null,
+null,
+null,
+[
+"39"
+]
+],
+"Q17-12": [
+[
+"Turn the client on the left side, and check the legs again at 1600",
+"Give the ordered acetaminophen, and write down the new back pain",
+"Call anesthesia now as an emergency, and stay with the client",
+"Ask physiotherapy to see the client today"
+],
+null,
+null,
+null,
+null,
+null,
+[
+"c"
+]
+],
+"Q17-13": [
+[],
+[
+{
+"label": "Actions to take",
+"opts": [
+"Give the missed empagliflozin dose",
+"Call the surgical team now",
+"Ask for blood ketones and a blood gas",
+"Give an opioid, and look again in 4 hours"
+],
+"ans": [
+"b",
+"c"
+]
+},
+{
+"label": "Most likely condition",
+"opts": [
+"Opioid overdose",
+"Normal pain after bowel surgery",
+"Ketoacidosis with a near-normal glucose",
+"Low blood glucose"
+],
+"ans": [
+"c"
+]
+},
+{
+"label": "What to monitor",
+"opts": [
+"Breathing rate and alertness",
+"Colour of the toes",
+"Length of the incision",
+"Blood ketones and acid level over time"
+],
+"ans": [
+"a",
+"d"
+]
+}
+],
+null,
+null,
+null,
+null,
+null
+],
+"Q17-14": [
+[
+"A thin, dry line that is slightly darker than the skin on both sides",
+"A hot, firm area beside the line, with more pain than yesterday",
+"A firm ridge that can be felt under the whole line, with no drainage and little pain",
+"No redness anywhere, with staples that are all in place"
+],
+null,
+null,
+null,
+null,
+null,
+[
+"b"
+]
+],
+"Q17-15": [
+[],
+null,
+[
+"Mild swelling close to the line",
+"A sudden gush of thin pink fluid",
+"Edges that meet along the whole line",
+"Skin beside the line that is hotter and firmer than yesterday",
+"Pain that went from 3 to 6 since yesterday"
+],
+[
+"Expected",
+"Report now"
+],
+null,
+null,
+[
+0,
+1,
+0,
+1,
+1
+]
+],
+"Q17-16": [
+[
+"Call the rapid response team about a likely infection",
+"Give the ordered acetaminophen, and recheck at noon",
+"Call the surgeon for blood cultures and an antibiotic",
+"Check the incision, lungs, urine and IV site, and then report it"
+],
+null,
+null,
+null,
+null,
+null,
+[
+"d"
+]
+],
+"Q18-01": [
+[
+"Follow the low-risk plan tonight, and score her again in the morning",
+"Plan toilet help at set times, and ask for a medication review",
+"Turn on the bed alarm, and answer it as soon as it rings",
+"Ask her to use a bedpan tonight, and to stay in bed"
+],
+null,
+null,
+null,
+null,
+null,
+[
+"b"
+]
+],
+"Q18-02": [
+[
+"Help her to sit up slowly against the side of the bed",
+"Bring a mechanical lift, and move her to a commode",
+"Phone the physician for an order for a hip X-ray",
+"Ask her to keep still, call for help, and check for injuries"
+],
+null,
+null,
+null,
+null,
+null,
+[
+"d"
+]
+],
+"Q18-03": [
+[
+"Put all four side rails up for tonight, now that her son has agreed",
+"Look for a cause of the delirium, such as an infection or low oxygen",
+"Ask the prescriber if the catheter and the line can come out",
+"Ask for an \"as needed\" order for wrist restraints",
+"Cover the line with a sleeve, and ask Dario to sit with her",
+"Assess her pain, and give the ordered pain relief on time"
+],
+null,
+null,
+null,
+null,
+null,
+[
+"b",
+"c",
+"e",
+"f"
+]
+],
+"Q18-04": [
+[
+"\"Please lower your voice. The other clients need their sleep.\"",
+"\"If you keep shouting, I will have to call security.\"",
+"\"You are scared for her. Can we sit over here and talk?\"",
+"\"The law is clear. We cannot do that without an order.\""
+],
+null,
+null,
+null,
+null,
+null,
+[
+"c"
+]
+],
+"Q18-05": [
+[
+"Give the ordered lorazepam, and watch her breathing",
+"Allow 5 more minutes for the seizure to stop by itself",
+"Place a soft airway between her teeth, and then give the drug",
+"Phone the physician again, and then give the drug"
+],
+null,
+null,
+null,
+null,
+null,
+[
+"a"
+]
+],
+"Q18-06": [
+[
+"\"Yes. Alarms cut falls by about a half in older clients.\"",
+"\"Yes, if we answer it within about a minute of the sound.\"",
+"\"It works best when all four side rails are up as well.\"",
+"\"It tells us that he is up. We still need to know why he gets up.\""
+],
+null,
+null,
+null,
+null,
+null,
+[
+"d"
+]
+],
+"Q18-07": [
+[
+"Move the client with the equipment that fits the injury",
+"Check airway, breathing, circulation and alertness",
+"Hold a huddle with the team, and change the plan",
+"Check the neck, then the head, the hips and the limbs",
+"Ask the client to keep still, and call for help"
+],
+null,
+null,
+null,
+null,
+null,
+[
+"e",
+"b",
+"d",
+"a",
+"c"
+]
+],
+"Q18-08": [
+[
+"A physician renews the order every 12 hours",
+"Staff monitor the resident at least every hour",
+"The belt has a key lock that other residents cannot open",
+"The resident is released and repositioned at least every 2 hours",
+"The resident or the substitute decision-maker has given consent"
+],
+null,
+null,
+null,
+null,
+null,
+[
+"b",
+"d",
+"e"
+]
+],
+"Q18-09": [
+[],
+null,
+[
+"A lap tray that the client cannot open",
+"A locked unit that the client may not leave",
+"A sedative given because a client wanders at night",
+"A lap belt that the client can open, and knows how to open"
+],
+[
+"Physical restraint",
+"Chemical restraint",
+"Environmental restraint",
+"Not a restraint"
+],
+null,
+null,
+[
+0,
+2,
+1,
+3
+]
+],
+"Q18-10": [
+[
+"To the bed frame that moves with the client",
+"To the raised side rail, where staff can reach it fast",
+"To the fixed base, which stays still when the bed moves",
+"To the footboard, with a knot that cannot work loose"
+],
+null,
+null,
+null,
+null,
+null,
+[
+"a"
+]
+],
+"Q18-11": [
+[],
+null,
+null,
+null,
+[
+[
+"the family asks for it",
+"serious harm is about to happen",
+"two nurses agree to it"
+],
+[
+"renew it every 8 hours",
+"ask for an as-needed order",
+"get an order right away"
+]
+],
+"A nurse may apply a restraint before there is an order only if [[1]]. Then the nurse must [[2]].",
+[
+1,
+2
+]
+],
+"Q18-12": [
+[
+"Apply soft wrist restraints until he is fully awake",
+"Give his missed antiseizure tablet with a sip of water",
+"Keep him on his side, speak softly, and stay with him",
+"Give the lorazepam that is ordered for a long seizure"
+],
+null,
+null,
+null,
+null,
+null,
+[
+"c"
+]
+],
+"Q18-13": [
+[],
+null,
+null,
+null,
+null,
+null,
+[
+"2"
+]
+],
+"Q18-14": [
+[
+"Stand between him and the exit until security arrives",
+"Step back to at least 2 arm's lengths away",
+"Explain all of the triage rules before he can interrupt",
+"Say one short sentence, and then wait for him to answer",
+"Ask two colleagues to come over and talk to him with you"
+],
+null,
+null,
+null,
+null,
+null,
+[
+"b",
+"d"
+]
+],
+"Q18-15": [
+[
+"Call the physician to come and write the missing order",
+"Assess him, and remove the restraints if he is now safe",
+"Give the ordered sedative first, and then release one hand",
+"Correct the note to describe what he did"
+],
+null,
+null,
+null,
+null,
+null,
+[
+"b"
+]
+],
+"Q18-16": [
+[],
+[
+{
+"label": "Actions to take",
+"opts": [
+"Give the ordered opioid, and let the client rest",
+"Call the rapid response team, and ask for an urgent CT scan",
+"Repeat the checks in 4 hours, as scheduled",
+"Hold the next warfarin dose until it is reviewed"
+],
+"ans": [
+"b",
+"d"
+]
+},
+{
+"label": "Problem",
+"opts": [
+"Bleeding inside the skull",
+"Normal tiredness at night",
+"A stomach infection",
+"An opioid effect"
+],
+"ans": [
+"a"
+]
+},
+{
+"label": "What to monitor",
+"opts": [
+"Daily weight",
+"Urine colour",
+"GCS and pupils",
+"Breathing and vital signs"
+],
+"ans": [
+"c",
+"d"
+]
+}
+],
+null,
+null,
+null,
+null,
+null
+],
+"Q18-17": [
+[
+"Give the lorazepam now, and then watch the client's breathing",
+"Keep time, turn the client on the side, and have the drug ready",
+"Hold the client's arms and legs until the jerking stops",
+"Place a soft airway between the teeth, and give oxygen"
+],
+null,
+null,
+null,
+null,
+null,
+[
+"b"
+]
+],
+"Q19-01": [
+[
+"Give 15 g of glucose tablets, and test again in 15 minutes",
+"Call for help, stay with her, and give 20 g of glucose tablets",
+"Turn her on her side, and ask the RN to give 1 mg of glucagon IM",
+"Bring her breakfast now, and test her glucose when she has eaten"
+],
+null,
+null,
+null,
+null,
+null,
+[
+"b"
+]
+],
+"Q19-02": [
+[
+"Recheck the vital signs in an hour, and call back at once if any of them is worse",
+"Give the acetaminophen ordered for fever, and recheck her in 30 minutes",
+"Ask the charge nurse to review her within the hour",
+"Call the rapid response team now, and say that this may be sepsis"
+],
+null,
+null,
+null,
+null,
+null,
+[
+"d"
+]
+],
+"Q19-03": [
+[
+"Give IV diphenhydramine while the epinephrine is being drawn up",
+"Stop the antibiotic, and leave the IV catheter in place",
+"Give epinephrine 0.5 mg IM into the middle of the outer thigh",
+"Help her into the chair beside the bed to ease the wheeze",
+"Lay her flat with her legs raised, unless it makes her breathing worse",
+"Plan a second dose of epinephrine in 5 minutes if she is not better"
+],
+null,
+null,
+null,
+null,
+null,
+[
+"b",
+"c",
+"e",
+"f"
+]
+],
+"Q19-04": [
+[
+"Give 5 abdominal thrusts, with a fist just above the navel",
+"Give 5 more back blows before trying anything else",
+"Open her mouth and sweep out the chicken with a finger",
+"Lower her to the floor and start with 30 compressions"
+],
+null,
+null,
+null,
+null,
+null,
+[
+"a"
+]
+],
+"Q19-05": [
+[
+"Check the carotid pulse for no more than 10 seconds",
+"Leave the chest alone until the AED analyzes again",
+"Go straight back to compressions for 2 minutes",
+"Give 2 breaths, and then look for normal breathing"
+],
+null,
+null,
+null,
+null,
+null,
+[
+"c"
+]
+],
+"Q19-06": [
+[
+"Give naloxone 0.4 mg IM, and wait 3 minutes for it to work",
+"Start chest compressions at 100 to 120 a minute",
+"Give 1 breath every 6 seconds with a bag-valve-mask and oxygen",
+"Put on a mask with oxygen at 15 L/min, and watch the SpO₂"
+],
+null,
+null,
+null,
+null,
+null,
+[
+"c"
+]
+],
+"Q19-07": [
+[
+"Bare and dry the chest, and place the pads",
+"Go back to compressions",
+"Turn the AED on",
+"Look from head to toe, say \"everybody's clear\", and press the shock button",
+"Stop compressions for the analysis, and tell everyone not to touch the client"
+],
+null,
+null,
+null,
+null,
+null,
+[
+"c",
+"a",
+"e",
+"d",
+"b"
+]
+],
+"Q19-08": [
+[
+"Press the CPR release, and compress on the bed",
+"Move the client to the floor before you start",
+"Slide a board under the chest before you start",
+"Compress more slowly, and let the mattress rise"
+],
+null,
+null,
+null,
+null,
+null,
+[
+"a"
+]
+],
+"Q19-09": [
+[],
+null,
+[
+"Hoarse voice and a repeated cough",
+"Pale, cold, clammy skin and a slow pulse",
+"Vomiting, flushing and a fast pulse 20 minutes after the injection",
+"Feels well again after 2 minutes of lying down"
+],
+[
+"Anaphylaxis",
+"Faint"
+],
+null,
+null,
+[
+0,
+1,
+0,
+1
+]
+],
+"Q19-10": [
+[
+"Dry the chest if it is wet",
+"Put the second pad on the front of the chest, just left of the breastbone",
+"Peel off a nitroglycerin patch with gloves on, and wipe the skin",
+"Hold compressions while a colleague opens and sticks on the pads",
+"Move the oxygen mask at least 1 metre away before the shock"
+],
+null,
+null,
+null,
+null,
+null,
+[
+"a",
+"c",
+"e"
+]
+],
+"Q19-11": [
+[],
+null,
+null,
+null,
+null,
+null,
+[
+"0.25"
+]
+],
+"Q19-12": [
+[
+"Three packets of table sugar, stirred into half a glass of water",
+"A glass of milk, with two plain cookies",
+"Glucagon 1 mg IM, and then a snack",
+"Glucose tablets, 15 g, and a new test in 15 minutes"
+],
+null,
+null,
+null,
+null,
+null,
+[
+"d"
+]
+],
+"Q19-13": [
+[],
+null,
+null,
+null,
+[
+[
+"give more naloxone now",
+"hold naloxone and watch him",
+"start chest compressions"
+],
+[
+"a sedative, not an opioid",
+"too little naloxone",
+"a cardiac arrest"
+]
+],
+"The nurse should [[1]], because the most likely reason that he is still asleep is [[2]].",
+[
+1,
+0
+]
+],
+"Q19-14": [
+[
+"Give comfort care, and call her family to the bedside",
+"Give 5 back blows, and then 5 abdominal thrusts",
+"Give oxygen, and phone the physician for an order to treat",
+"Read the plan of treatment first, and then decide"
+],
+null,
+null,
+null,
+null,
+null,
+[
+"b"
+]
+],
+"Q19-15": [
+[
+"Let him rest on his side, and check him again in an hour",
+"Test his capillary glucose",
+"Wait for the blood alcohol result before calling the physician",
+"Take full vital signs, and look for signs of a head injury",
+"Chart \"intoxicated\" as the reason for his drowsiness"
+],
+null,
+null,
+null,
+null,
+null,
+[
+"b",
+"d"
+]
+],
+"Q19-16": [
+[],
+[
+{
+"label": "Actions to take",
+"opts": [
+"Collect blood cultures, and start the ordered antibiotic within 1 hour",
+"Hold the antibiotic until the CT scan is read",
+"Start the ordered IV crystalloid, at least 2,400 mL in the first 3 hours",
+"Give furosemide for the low urine output"
+],
+"ans": [
+"a",
+"c"
+]
+},
+{
+"label": "Condition",
+"opts": [
+"Clot in the lung",
+"Opioid toxicity",
+"Heart failure",
+"Septic shock"
+],
+"ans": [
+"d"
+]
+},
+{
+"label": "What to monitor",
+"opts": [
+"Bowel sounds",
+"Mean arterial pressure",
+"Pain score",
+"Serial lactate"
+],
+"ans": [
+"b",
+"d"
+]
+}
+],
+null,
+null,
+null,
+null,
+null
+],
+"Q19-17": [
+[
+"SpO₂ 100% on 100% oxygen",
+"Temperature 36.6 °C",
+"Blood pressure 84/46 mmHg",
+"Glucose 8.8 mmol/L"
+],
+null,
+null,
+null,
+null,
+null,
+[
+"c"
+]
+],
+"Q19-18": [
+[
+"Give 16 g more of glucose tablets, and test at 1030",
+"Give a glass of juice, and then order the lunch tray early",
+"Give glucagon 1 mg IM, and call the prescriber",
+"Stay with the client, and test the glucose again at 1025"
+],
+null,
+null,
+null,
+null,
+null,
+[
+"d"
+]
+],
+"Q20-01": [
+[
+"Take the blood pressure again in 15 minutes",
+"Rub the fundus, support it from below, and call for help",
+"Walk her to the bathroom to pass urine, and then check again",
+"Change and weigh the pad, and report the total within the hour"
+],
+null,
+null,
+null,
+null,
+null,
+[
+"b"
+]
+],
+"Q20-02": [
+[
+"Take him to the nursery for oxygen and close watching",
+"Give him a warm bath, and dress him in two layers",
+"Dry him, put on a dry hat, cover both, and recheck in 30 minutes",
+"Take a rectal temperature to confirm the number"
+],
+null,
+null,
+null,
+null,
+null,
+[
+"c"
+]
+],
+"Q20-03": [
+[
+"Slide a clean finger into the corner of Ayaan's mouth, and take him off",
+"Unwrap him, and turn his whole body to face hers",
+"Hold the back of his head, and press it firmly to the breast",
+"Wait for a wide mouth, and bring him in chin first",
+"Rest the nipples for 24 hours, with no feeding or expressing",
+"Once he is on, watch and listen for swallowing"
+],
+null,
+null,
+null,
+null,
+null,
+[
+"a",
+"b",
+"d",
+"f"
+]
+],
+"Q20-04": [
+[
+"Arrange a visit today, with a bilirubin test and feeding help",
+"Advise sunlight by the window, and visit again in 2 days",
+"Explain that a 10% loss is common, and weigh him in 3 days",
+"Advise a change from breast milk to formula from today"
+],
+null,
+null,
+null,
+null,
+null,
+[
+"a"
+]
+],
+"Q20-05": [
+[
+"120 mg, about half of the right dose for her weight",
+"240 mg, the same amount as in today's order",
+"600 mg, two and a half times the right dose",
+"1200 mg, about five times the right dose"
+],
+null,
+null,
+null,
+null,
+null,
+[
+"c"
+]
+],
+"Q20-06": [
+[
+"Take the temperature in the armpit",
+"Count breaths for 60 seconds, without touching her",
+"Put on the cuff, and take the blood pressure",
+"Look at colour and effort of breathing from the door",
+"Listen to the apical heart rate for 60 seconds",
+"Wrap the oximeter sensor around a toe"
+],
+null,
+null,
+null,
+null,
+null,
+[
+"d",
+"b",
+"e",
+"f",
+"c",
+"a"
+]
+],
+"Q20-07": [
+[],
+null,
+null,
+null,
+[
+[
+"still compensating",
+"recovering with rest",
+"decompensating"
+],
+[
+"the fluids have worked",
+"the child is resting",
+"the heart may soon stop"
+],
+[
+"recheck in 15 minutes",
+"call the emergency team",
+"offer sips of fluid"
+]
+],
+"At 1200, the child was in shock, and the body was [[1]]. The heart rate at 1300 means that [[2]]. The RN should now [[3]].",
+[
+0,
+2,
+1
+]
+],
+"Q20-08": [
+[],
+null,
+[
+"10 hours old: 54 breaths in a full minute, uneven, with one pause of 6 seconds. No grunting",
+"20 hours old: the gums look yellow when pressed. Feeding well",
+"30 hours old: heart rate 92 in deep sleep, and 134 when touched",
+"2 hours old, parent has diabetes: glucose 1.6 mmol/L. Pink, awake and sucking",
+"8 hours old: blue hands and feet. Lips, tongue and gums are pink",
+"16 hours old: one green vomit. The belly is soft"
+],
+[
+"Expected, keep checking",
+"Call the provider now"
+],
+null,
+null,
+[
+0,
+1,
+0,
+1,
+0,
+1
+]
+],
+"Q20-09": [
+[
+"State her blood pressure history, and ask for another drug",
+"Give the injection, and check the blood pressure in 5 minutes",
+"Give half of the dose now, and ask about the rest afterwards",
+"Hold all further drugs, and rub the uterus until it is firm"
+],
+null,
+null,
+null,
+null,
+null,
+[
+"a"
+]
+],
+"Q20-10": [
+[
+"Stop feeding from that breast until all the redness has gone",
+"Pump after each feed until the breast feels empty",
+"Massage the lump firmly toward the nipple, with heat",
+"Feed from both sides as usual, use cold, and be seen today"
+],
+null,
+null,
+null,
+null,
+null,
+[
+"d"
+]
+],
+"Q20-11": [
+[],
+null,
+null,
+null,
+null,
+null,
+[
+"7"
+]
+],
+"Q20-12": [
+[
+"Tell the parents that his growth has stopped",
+"Phone the growth clinic for a visit this week",
+"Plot the 6-month length again at 9 months",
+"Measure his length again, with two people"
+],
+null,
+null,
+null,
+null,
+null,
+[
+"d"
+]
+],
+"Q20-13": [
+[],
+null,
+null,
+null,
+null,
+null,
+[
+"350"
+]
+],
+"Q20-14": [
+[
+"Speed up the irrigation to push the clot out",
+"Close the clamp on the irrigation fluid",
+"Call the surgeon, and leave the fluid running",
+"Take out the catheter, and insert a new one"
+],
+null,
+null,
+null,
+null,
+null,
+[
+"b"
+]
+],
+"Q20-15": [
+[
+"Wash him, and put on a clean gown for the family",
+"Take out the intravenous line and the urinary catheter",
+"Leave all tubes in place, and cover him with a clean sheet",
+"Explain to the family why the care has to wait",
+"Call Trillium Gift of Life Network within 1 hour"
+],
+null,
+null,
+null,
+null,
+null,
+[
+"c",
+"d",
+"e"
+]
+],
+"Q20-16": [
+[
+"Ask the family who should be present, and what they need",
+"Explain that smoke is not possible anywhere in a hospital",
+"Start the unit's steps for an indoor smudge, with the fire alarm plan",
+"Wash and dress the body before the ceremony begins",
+"Put the medicine bundle in the valuables envelope for safety"
+],
+null,
+null,
+null,
+null,
+null,
+[
+"a",
+"c"
+]
+],
+"Q20-17": [
+[
+"Rub the baby's back until the breathing is regular",
+"Call the provider to report a breathing rate of 24",
+"Watch the belly, and count again for a full 60 seconds",
+"Give oxygen, and attach a saturation monitor"
+],
+null,
+null,
+null,
+null,
+null,
+[
+"c"
+]
+]
+}

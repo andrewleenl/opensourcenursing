@@ -47,11 +47,11 @@ def conv_ex(num, title, why, v, a, b, expect, extra_check=""):
 def build(shell):
     bank = Bank()
     CQ = [
-        ("The order is for 0.5 g. The label is in mg. Change <strong>0.5 g</strong> to mg.", 0.5, "g", "mg", 500),
+        ("The order is for 0.8 g. The label is in mg. Change <strong>0.8 g</strong> to mg.", 0.8, "g", "mg", 800),
         ("The order is for 250 mg. The label is in g. Change <strong>250 mg</strong> to g.", 250, "mg", "g", 0.25),
         ("The order is for 0.025 mg. The label is in mcg. Change <strong>0.025 mg</strong> to mcg.", 0.025, "mg", "mcg", 25),
-        ("The order is for 125 mcg. The label is in mg. Change <strong>125 mcg</strong> to mg.", 125, "mcg", "mg", 0.125),
-        ("An IV bag holds 1.5 L. Change <strong>1.5 L</strong> to mL.", 1.5, "L", "mL", 1500),
+        ("The order is for 75 mcg. The label is in mg. Change <strong>75 mcg</strong> to mg.", 75, "mcg", "mg", 0.075),
+        ("A patient drank 1.8 L in a day. Change <strong>1.8 L</strong> to mL.", 1.8, "L", "mL", 1800),
         ("A patient drank 750 mL. Change <strong>750 mL</strong> to L.", 750, "mL", "L", 0.75),
         ("Change <strong>0.002 g</strong> to mcg. Go one step at a time.", 0.002, "g", "mcg", 2000),
     ]
@@ -59,16 +59,16 @@ def build(shell):
         ans, rat = conv_rat(v, a, b)
         assert abs(ans - e) < 1e-9, (v, a, b, ans, e)
         bank.num(stem, ans, b, rat)
-    assert fmt(154 / 2.2) == "70"
-    bank.num("A patient weighs <strong>154 lb</strong>. What is the weight in kg?", 70, "kg",
-             "<p><b>Find:</b> 154 lb to kg. Pounds to kilograms: divide by 2.2.</p><p><b>Plug:</b> 154 ÷ 2.2 = 70</p><p><b>Check:</b> The kg number is smaller than the lb number, and a little less than half.</p><p><b>154 lb = 70 kg.</b></p>")
-    raw = 185 / 2.2
-    assert f"{raw:.4f}" == "84.0909" and rnd(raw, 1) == 84.1
-    bank.num("A patient weighs <strong>185 lb</strong>. What is the weight in kg? Round to one decimal place.", 84.1, "kg",
-             "<p><b>Find:</b> 185 lb to kg. Pounds to kilograms: divide by 2.2.</p><p><b>Plug:</b> 185 ÷ 2.2 = 84.0909…</p><p><b>Round:</b> keep one decimal place. The next digit is 9. That is 5 or more, so round up.</p><p><b>Check:</b> The kg number is smaller than the lb number, and a little less than half.</p><p><b>185 lb = 84.1 kg.</b></p>")
-    assert fmt(2.5 * 60) == "150"
-    bank.num("An infusion runs for <strong>2.5 hours</strong>. How many minutes is that?", 150, "min",
-             "<p><b>Find:</b> 2.5 h to min. Hours to minutes: multiply by 60.</p><p><b>Plug:</b> 2.5 × 60 = 150</p><p><b>Check:</b> Minutes are smaller than hours, so the number gets bigger.</p><p><b>2.5 h = 150 min.</b></p>")
+    assert fmt(110 / 2.2) == "50"
+    bank.num("A patient weighs <strong>110 lb</strong>. What is the weight in kg?", 50, "kg",
+             "<p><b>Find:</b> 110 lb to kg. Pounds to kilograms: divide by 2.2.</p><p><b>Plug:</b> 110 ÷ 2.2 = 50</p><p><b>Check:</b> The kg number is smaller than the lb number, and a little less than half.</p><p><b>110 lb = 50 kg.</b></p>")
+    raw = 171 / 2.2
+    assert f"{raw:.4f}" == "77.7273" and rnd(raw, 1) == 77.7
+    bank.num("A patient weighs <strong>171 lb</strong>. What is the weight in kg? Round to one decimal place.", 77.7, "kg",
+             "<p><b>Find:</b> 171 lb to kg. Pounds to kilograms: divide by 2.2.</p><p><b>Plug:</b> 171 ÷ 2.2 = 77.7272…</p><p><b>Round:</b> keep one decimal place. The next digit is 2. That is 4 or less, so do not change the last digit you keep.</p><p><b>Check:</b> The kg number is smaller than the lb number, and a little less than half.</p><p><b>171 lb = 77.7 kg.</b></p>")
+    assert fmt(1.25 * 60) == "75"
+    bank.num("An infusion runs for <strong>1.25 hours</strong>. How many minutes is that?", 75, "min",
+             "<p><b>Find:</b> 1.25 h to min. Hours to minutes: multiply by 60.</p><p><b>Plug:</b> 1.25 × 60 = 75</p><p><b>Check:</b> Minutes are smaller than hours, so the number gets bigger.</p><p><b>1.25 h = 75 min.</b></p>")
     assert fmt(5 / 1000) == "0.005" and fmt(5 * 1000) == "5000"
     bank.mc("A classmate changes <strong>5 mg</strong> to mcg and gets 0.005. What went wrong?",
             ["They multiplied by 100 when each step on the ladder is 1000.",
@@ -79,9 +79,9 @@ def build(shell):
     ans, rat = conv_rat(0.4, "mg", "mcg")
     assert abs(ans - 400) < 1e-9
     bank.num("The order is for 0.4 mg. The label is in mcg. Change <strong>0.4 mg</strong> to mcg.", ans, "mcg", rat)
-    ans, rat = conv_rat(2.85, "kg", "g")
-    assert abs(ans - 2850) < 1e-9
-    bank.num("A newborn weighs <strong>2.85 kg</strong>. The chart asks for grams. Change <strong>2.85 kg</strong> to g.", ans, "g", rat)
+    ans, rat = conv_rat(3.46, "kg", "g")
+    assert abs(ans - 3460) < 1e-9
+    bank.num("A newborn weighs <strong>3.46 kg</strong>. The chart asks for grams. Change <strong>3.46 kg</strong> to g.", ans, "g", rat)
     assert fmt(90 / 60) == "1.5"
     bank.num("An IV antibiotic runs over <strong>90 minutes</strong>. How many hours is that?", 1.5, "hours",
              "<p><b>Find:</b> 90 minutes to hours. Minutes to hours: divide by 60.</p><p><b>Plug:</b> 90 ÷ 60 = 1.5</p><p><b>Check:</b> hours are bigger than minutes, so the number gets smaller. 1.5 hours is 1 hour and 30 minutes. Do not write it as 1.3 hours.</p><p><b>90 minutes = 1.5 hours.</b></p>")
@@ -116,7 +116,7 @@ def build(shell):
     ["millimole", "mmol", "Amount of a substance", "Electrolytes such as potassium"],
 ], row_head=True)}
 {box("clinical-safety", "Units and mmol stand alone", "<p>Insulin and heparin are measured in units. These units cannot be changed into mg. Do not change mmol into mg either. That needs a chemistry formula. Use units and mmol exactly as they are written on the order and the label. If the order and the label use different ones, ask pharmacy.</p>")}
-{box("canadian-context", "Canadian context", "<p>In Canada, doses, volumes and weights use the metric system. You will still see pounds, because many patients know their weight in pounds.</p>")}"""
+{box("canadian-context", "Kilograms first, pounds second", "<p>In Canada, doses, volumes and weights use the metric system. You will still see pounds, because many patients know their weight in pounds.</p>")}"""
 
     s22 = f"""<h2>2.2 The One Rule</h2>
 <div class="sm-wrap">
@@ -140,7 +140,8 @@ def build(shell):
 <p>Many doses depend on body weight in kg. Some scales and charts show pounds.</p>
 <div class="sm-formula" role="group" aria-label="The rule for pounds and kilograms"><span class="lbl">Pounds and kilograms</span>
 <span class="f">lb ÷ 2.2 = kg</span></div>
-<p>Round kg to one decimal place.</p>
+<p>Round your answer to one decimal place.</p>
+<p>That rule is only for a weight you changed from pounds. If the chart already gives kg, use the weight <strong>exactly as charted</strong>. This matters most for babies. A 2.85 kg newborn is 2.85 kg, not 2.9 kg. Weigh a baby in kg or g, not in pounds.</p>
 {ex("ex6", 6, "Pounds to kilograms", "A scale shows the weight in pounds: 154 lb.", [
     ("Find", "<p>You have 154 lb. You need kg.</p>"),
     ("Plug", keys(["154", "÷", "2.2"], "70")),

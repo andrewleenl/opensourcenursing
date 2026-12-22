@@ -50,7 +50,7 @@ def build(shell):
          "The units match. The tablet is scored, so one whole tablet plus one half is fine. Follow your agency’s double-check policy for anticoagulants (drugs that slow blood clotting)."),
         ("potassium chloride 20 mmol PO daily", "potassium chloride 20 mmol extended-release tablets", 20, "mmol", 20, "mmol", "tablet", 1,
          "The units match (mmol and mmol). The formula works with any unit, as long as D and H match. This tablet is extended-release, so do not split or crush it."),
-        ("valacyclovir 1 g PO three times a day", "valacyclovir 500 mg tablets", 1, "g", 500, "mg", "tablet", 2,
+        ("cefuroxime 0.5 g PO twice a day", "cefuroxime 250 mg tablets", 0.5, "g", 250, "mg", "tablet", 2,
          "After the fix, the units match. D is bigger than H, the dose in one tablet, so more than 1 makes sense."),
         ("levothyroxine 0.075 mg PO daily", "levothyroxine 25 mcg tablets", 0.075, "mg", 25, "mcg", "tablet", 3,
          "After the fix, the units match. Without the fix, the calculator shows 0.003, which nobody can give. If an answer cannot be right, check your units."),
@@ -70,19 +70,19 @@ def build(shell):
         rat += f"<p><b>Check:</b> {check}</p><p><b>Give {fmt(ans)} {plural(ans, form)}.</b></p>"
         bank.num(f"Order: <strong>{order}</strong>. Label: <strong>{label}</strong>. How many {form}s will you give for one dose?",
                  ans, form + "(s)", rat)
-    assert abs(150 / 100 - 1.5) < 1e-9 and fmt(1 / 500) == "0.002"
+    assert abs(150 / 100 - 1.5) < 1e-9 and fmt(1.5 / 500) == "0.003"
     bank.mc("Order: <strong>gabapentin 150 mg PO at bedtime</strong>. Label: <strong>gabapentin 100 mg capsules</strong>. Your calculator shows 1.5. What should you do?",
             ["Open a second capsule and give about half of its powder along with one whole capsule.",
              "Give 2 capsules, because an answer of 1.5 is rounded up to the next whole capsule.",
              "Do not give it. Chart the dose as held, because a capsule cannot be split.",
              "Do not give it yet. Recheck your math, then contact pharmacy or the prescriber."], "d",
             "<strong>D is correct.</strong> The math is right: 150 ÷ 100 × 1 = 1.5. But a capsule cannot be split, so this answer fails the survival check “Can you really give it?”. Stop, recheck, then ask for a strength or form you can give. <strong>A is incorrect:</strong> nobody can measure half the powder of a capsule. <strong>B is incorrect:</strong> it gives 200 mg, a dose that was not ordered. <strong>C is incorrect:</strong> charting the dose as held does not get the patient the medication. Tell pharmacy or the prescriber now. They can find a strength or form you can give.")
-    bank.mc("Order: <strong>metformin 1 g PO with supper</strong>. Label: <strong>metformin 500 mg tablets</strong>. A classmate’s calculator shows 0.002. What most likely went wrong?",
+    bank.mc("Order: <strong>sulfasalazine 1.5 g PO with supper</strong>. Label: <strong>sulfasalazine 500 mg tablets</strong>. A classmate’s calculator shows 0.003. What most likely went wrong?",
             ["The classmate divided the dose on hand by the dose ordered instead of the other way.",
              "The classmate did not change D from g to mg before plugging in the numbers.",
              "The classmate left the quantity out of the formula, so the answer came out too small.",
              "The classmate rounded the answer too early, before the last step of the formula."], "b",
-            "<strong>B is correct.</strong> 1 ÷ 500 × 1 = 0.002. The order is in g and the label is in mg. Fix the units first: 1 g × 1000 = 1000 mg. Then 1000 ÷ 500 × 1 = 2 tablets. <strong>A is incorrect:</strong> 500 ÷ 1 gives 500, not 0.002. <strong>C is incorrect:</strong> Q is 1, and leaving out × 1 does not change the answer. <strong>D is incorrect:</strong> there is nothing to round here.")
+            "<strong>B is correct.</strong> 1.5 ÷ 500 × 1 = 0.003. The order is in g and the label is in mg. Fix the units first: 1.5 g × 1000 = 1500 mg. Then 1500 ÷ 500 × 1 = 3 tablets. <strong>A is incorrect:</strong> 500 ÷ 1.5 gives more than 300, not 0.003. <strong>C is incorrect:</strong> Q is 1, and leaving out × 1 does not change the answer. <strong>D is incorrect:</strong> there is nothing to round here.")
 
     outcomes = f"""<h2>What You Will Be Able To Do</h2>
 <p>When you finish this chapter and its practice questions, you will be able to:</p>
@@ -105,7 +105,7 @@ def build(shell):
     ["H", "Dose on hand", "How much drug is in one tablet or one capsule. It is the number in the strength on the label.", "The label."],
     ["Q", "Quantity", "What H comes in.", "The label. For tablets and capsules, Q is always 1."]], row_head=True)}
 <p>{ch_link(3)} shows you where to find each number on a real order and a real label.</p>
-{box("clinical-judgment", "Keep the × 1", "<p>For tablets and capsules, Q is always 1. One tablet. One capsule. Multiplying by 1 changes nothing, so some people skip it.</p><p>Do not skip it. In " + ch_link(5) + " the Q becomes millilitres, and the same formula still works.</p>")}"""
+{box("math-tip", "Keep the × 1", "<p>For tablets and capsules, Q is always 1. One tablet. One capsule. Multiplying by 1 changes nothing, so some people skip it.</p><p>Do not skip it. In " + ch_link(5) + " the Q becomes millilitres, and the same formula still works.</p>")}"""
 
     ex1 = example(1, "A simple order", "The order and the label are both in mg.",
                   "acetaminophen 650 mg PO every 6 hours as needed for pain", "acetaminophen 325 mg tablets",
@@ -160,7 +160,7 @@ def build(shell):
                                  "If your answer is 1.5 capsules, or 0.75 of a tablet, do not round it. Do not give it yet. Recheck your math. If it is right, ask pharmacy or the prescriber for a strength or form you can give."]),
     ("Is it written safely?", [f"Write 0.5, never .5: always use a leading zero. Write 2, never 2.0: never use a trailing zero. A missed decimal point can make a dose ten times too big, or more ({ISMP_CITE})."])])}
 {box("clinical-safety", "When an answer fails a check", "<ol><li>Stop. Do not give the medication.</li><li>Start again from the order and the label.</li><li>Still fails? Ask pharmacy, the prescriber or your instructor.</li></ol><p>Asking is safe practice. Guessing is not.</p>")}
-{box("scope-in-practice", "Scope in practice", "<p>Your school and your agency have rules. They say who must check a student’s calculation. They also say which medications need an independent double check. Follow them every time.</p><p>Your provincial or territorial regulator (the group that licenses nurses, often called a college) sets the limits of your practice. Your agency can narrow them, but cannot widen them.</p>")}"""
+{box("scope-in-practice", "Who checks your math?", "<p>Your school and your agency have rules. They say who must check a student’s calculation. They also say which medications need an independent double check. Follow them every time.</p><p>Your provincial or territorial regulator (the group that licenses nurses, often called a college) sets the limits of your practice. Your agency can narrow them, but cannot widen them.</p>")}"""
 
     units = "".join(f"<option>{u}</option>" for u in ["mg", "mcg", "g", "mmol", "units"])
     s45 = f"""<h2>4.5 Plug It In</h2>
@@ -204,8 +204,8 @@ def build(shell):
     terms = [
         {"t": "one formula", "d": "D ÷ H × Q = the amount to give. This book uses it for tablets, liquids and injections. Chapter 13 also uses it for infusions ordered by dose."},
         {"t": "dose ordered (D)", "d": "The amount of drug the prescriber wants the patient to get in one dose. On a simple order, it is the number and unit right after the drug name. If its unit does not match the label, change D to the label’s unit."},
-        {"t": "dose on hand (H)", "d": "The amount of drug named in the strength, such as the 250 mg in 250 mg/5 mL. For an infusion bag, H is the drug in the whole bag (Chapter 13)."},
-        {"t": "quantity (Q)", "d": "What the dose on hand comes in, such as the 5 mL in 250 mg/5 mL, or 1 tablet. For an infusion bag, Q is the mL in the whole bag (Chapter 13)."},
+        {"t": "dose on hand (H)", "d": "The amount of drug named in the strength, such as the 250 mg in 250 mg/5 mL. In heparin 25 000 units in 500 mL, H is 25 000 units."},
+        {"t": "quantity (Q)", "d": "The amount that H comes in, such as the 5 mL in 250 mg/5 mL, or 1 tablet. H and Q always come from the same strength."},
         {"t": "strength", "d": "How much drug is in each tablet, capsule or set volume of liquid. It is printed on the label, for example 250 mg/5 mL. It gives you H and Q."},
         {"t": "scored tablet", "d": "A tablet with a line pressed into it so it can be split into two equal halves."},
         {"t": "capsule", "d": "A shell filled with powder, beads or liquid. It cannot be split into part doses."},

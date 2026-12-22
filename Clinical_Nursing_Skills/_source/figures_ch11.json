@@ -1,0 +1,184 @@
+[
+ {
+  "slug": "finger",
+  "commons_title": null,
+  "file": "cns11_finger_photo.jpg",
+  "width": 976,
+  "height": 600,
+  "licence": "CC BY-NC-SA 4.0; CC BY 4.0",
+  "author": "Rice University, OpenStax; British Columbia Institute of Technology (BCIT)",
+  "source": [
+   {
+    "kind": "Images",
+    "title": "Suitable puncture sites for capillary blood testing (panel b)",
+    "author": "Rice University, OpenStax",
+    "url": "https://openstax.org/books/clinical-nursing-skills/pages/10-4-blood-sampling",
+    "place": "Clinical Nursing Skills, Figure 10.13",
+    "licence": "CC BY-NC-SA 4.0",
+    "licence_url": "https://creativecommons.org/licenses/by-nc-sa/4.0/"
+   },
+   {
+    "title": "DSC 1141",
+    "author": "British Columbia Institute of Technology (BCIT)",
+    "prep": "via",
+    "url": "https://openstax.org/books/clinical-nursing-skills/pages/10-4-blood-sampling",
+    "place": "OpenStax, Clinical Nursing Skills, Figure 10.12",
+    "licence": "CC BY 4.0",
+    "licence_url": "https://creativecommons.org/licenses/by/4.0/"
+   }
+  ],
+  "change": "Panel (b) of the drawing cut out without its label; numbered and placed side by side."
+ },
+ {
+  "slug": "meter",
+  "commons_title": "(20250417) Blood glucose meter 01.jpg",
+  "file": "cns11_meter.jpg",
+  "width": 1600,
+  "height": 1200,
+  "licence": "CC BY-SA 4.0",
+  "licence_url": "https://creativecommons.org/licenses/by-sa/4.0",
+  "author": "Roy Zuo",
+  "alt": "Photograph of a clear plastic bag full of small blue lancets, with one lancet beside it on a white table. Each has a round cap over the needle.",
+  "caption": "Lancets that fit a home lancing pen. They are for one person's own use. Where nurses test many clients, use safety lancets that lock after one puncture."
+ },
+ {
+  "slug": "lo",
+  "commons_title": "Low Blood Sugar - Glucose Monitor - 50191694906.jpg",
+  "file": "cns11_lo.jpg",
+  "width": 1600,
+  "height": 1200,
+  "licence": "CC BY 2.0",
+  "licence_url": "https://creativecommons.org/licenses/by/2.0",
+  "author": "formulatehealth",
+  "alt": "Photograph of a glucose meter with a test strip in it. The screen shows the letters Lo instead of a number.",
+  "caption": "\"Lo\" is a result, not an error. The glucose is below what the meter can measure. Treat the client first."
+ },
+ {
+  "slug": "strip",
+  "commons_title": "Visually read a urine test strip by comparing it with the color key provided by the manufacturer. Color chart from Urinox-10 urine test strips by Diagnox is shown in this image.jpg",
+  "file": "cns11_strip_packet.jpg",
+  "width": 1600,
+  "height": 1259,
+  "licence": "CC BY-SA 4.0",
+  "licence_url": "https://creativecommons.org/licenses/by-sa/4.0",
+  "author": "Hxa098020",
+  "alt": "Photograph of two bare hands holding an open packet of urine test strips. The inside of the packet is printed with a colour chart: one row of colour blocks, with a reading time, for each test. A used strip lies along the left edge of the chart, so that each pad lines up with its row.",
+  "caption": "Compare each pad with the chart on the bottle or packet that the strip came from, row by row, at the time the label gives for that pad. Do not let a wet strip touch the chart. Wear gloves."
+ },
+ {
+  "slug": "cup",
+  "commons_title": "Urine sample for Culture and Sensitivity.jpg",
+  "file": "cns11_cup.jpg",
+  "width": 1600,
+  "height": 1200,
+  "licence": "CC BY-SA 4.0",
+  "licence_url": "https://creativecommons.org/licenses/by-sa/4.0",
+  "author": "Ajay Kumar Chaurasiya",
+  "alt": "Photograph of a gloved hand holding a clear plastic specimen cup of yellow urine with a blue screw lid. There is no label on the cup that can be seen.",
+  "caption": "A urine specimen in a sterile, screw-cap container. What is missing? A label. Put it on the cup, not on the lid."
+ },
+ {
+  "slug": "stool",
+  "commons_title": "Stool specimen container.jpg",
+  "file": "cns11_stool.jpg",
+  "width": 1200,
+  "height": 1600,
+  "licence": "CC BY-SA 4.0",
+  "licence_url": "https://creativecommons.org/licenses/by-sa/4.0",
+  "author": "Whispyhistory",
+  "alt": "Photograph of a clear plastic stool specimen tube with a blank label. Its blue screw cap lies beside it, with a small spoon attached to the cap.",
+  "caption": "A stool container with a spoon built into the cap."
+ },
+ {
+  "slug": "fit",
+  "commons_title": "Faecal Immunochemical Testing.jpg",
+  "file": "cns11_fit.jpg",
+  "width": 1600,
+  "height": 903,
+  "licence": "CC BY-SA 4.0",
+  "licence_url": "https://creativecommons.org/licenses/by-sa/4.0",
+  "author": "Whispyhistory",
+  "alt": "Photograph of a fecal immunochemical test tube. The green cap has been taken off and has a thin stick with grooves at its end.",
+  "caption": "A fecal immunochemical test (FIT) tube. Only the grooves at the end of the stick need stool. The tube in your client's kit may look different."
+ },
+ {
+  "slug": "np",
+  "commons_title": null,
+  "file": "cns11_np_photo.jpg",
+  "width": 1420,
+  "height": 534,
+  "licence": "Public domain; CC BY-NC-SA 4.0",
+  "author": "Navy Medicine (U.S. Navy); Rice University, OpenStax",
+  "source": [
+   {
+    "kind": "Images",
+    "title": "Man undergoes a COVID-19 swab test D",
+    "author": "Navy Medicine (U.S. Navy)",
+    "prep": "via",
+    "url": "https://commons.wikimedia.org/wiki/File:Man_undergoes_a_COVID-19_swab_test_D.jpg",
+    "place": "Wikimedia Commons",
+    "licence": "Public domain",
+    "licence_url": "https://creativecommons.org/publicdomain/mark/1.0/"
+   },
+   {
+    "title": "Nasopharyngeal swab (Figure 10.6)",
+    "author": "Rice University, OpenStax",
+    "url": "https://openstax.org/books/clinical-nursing-skills/pages/10-3-sputum-collection",
+    "place": "Clinical Nursing Skills",
+    "licence": "CC BY-NC-SA 4.0",
+    "licence_url": "https://creativecommons.org/licenses/by-nc-sa/4.0/"
+   }
+  ],
+  "change": "Cropped, numbered and placed side by side."
+ },
+ {
+  "slug": "throat",
+  "commons_title": "Throat Culture.png",
+  "file": "cns11_throat.png",
+  "width": 1200,
+  "height": 720,
+  "licence": "CC BY-SA 4.0",
+  "licence_url": "https://creativecommons.org/licenses/by-sa/4.0",
+  "author": "BruceBlaus",
+  "change": "Cropped.",
+  "crop": [
+   0,
+   0.4,
+   1,
+   1
+  ],
+  "alt": "Medical drawing of a throat swab, seen from the front, with the face shown from the nose down. One gloved hand holds a wooden tongue depressor on the tongue. The other gloved hand touches a swab to one tonsil at the back of the open mouth. Labels: swab, tonsils, tongue depressor.",
+  "caption": "A throat swab touches both tonsils and the back wall of the throat, and nothing else: not the tongue, the cheeks or the teeth."
+ },
+ {
+  "slug": "vtm",
+  "commons_title": "Nasopharyngeal and oropharyngeal Swabs in VTM for SARS-CoV-2 Detection.jpg",
+  "file": "cns11_vtm.jpg",
+  "width": 1600,
+  "height": 900,
+  "licence": "CC BY-SA 4.0",
+  "licence_url": "https://creativecommons.org/licenses/by-sa/4.0",
+  "author": "Ajay Kumar Chaurasiya",
+  "alt": "Photograph of many small plastic tubes with white caps standing in a white rack, with two red-capped tubes in a blue rack behind them.",
+  "caption": "Swabs in tubes of transport medium, waiting to be tested. One wrong label in a rack like this could be impossible to trace."
+ },
+ {
+  "slug": "levine",
+  "commons_title": "Wound Culture (Gloved).png",
+  "file": "cns11_levine.png",
+  "width": 728,
+  "height": 1500,
+  "licence": "CC BY-SA 4.0",
+  "licence_url": "https://creativecommons.org/licenses/by-sa/4.0",
+  "author": "BruceBlaus",
+  "change": "Cropped.",
+  "crop": [
+   0,
+   0,
+   0.485,
+   1
+  ],
+  "alt": "Drawing of a foot with a small open wound on top. A gloved hand holds gauze beside the wound, and the tip of a swab touches the wound bed. The label reads shallow wound culture.",
+  "caption": "Swabbing a shallow wound. For the Levine technique, clean the wound first, moisten the tip with sterile saline, and press it into clean, red, living tissue while you turn it over 1 cm². Pressing brings up fluid from below the surface. Do not sweep it in a zigzag, and do not swab pus, slough, eschar or the skin around the wound."
+ }
+]

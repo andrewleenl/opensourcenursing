@@ -1,0 +1,317 @@
+[
+ {
+  "slug": "colon",
+  "commons_title": "Blausen 0603 LargeIntestine Anatomy.png",
+  "file": "cns10_colon.png",
+  "width": 1500,
+  "height": 1500,
+  "licence": "CC BY 3.0",
+  "licence_url": "https://creativecommons.org/licenses/by/3.0",
+  "author": "BruceBlaus (Blausen.com staff, 2014)",
+  "alt": "Labelled drawing of the abdomen showing the stomach, small intestine, and the ascending, transverse, descending and sigmoid parts of the colon, leading to the rectum and anus.",
+  "caption": "The large intestine. Follow it from the ascending colon on the client's right, across, down the left side, and through the sigmoid colon to the rectum."
+ },
+ {
+  "slug": "supp_size",
+  "commons_title": "Suppository size adults.jpg",
+  "file": "cns10_supp_size.jpg",
+  "width": 1600,
+  "height": 1200,
+  "licence": "Public domain",
+  "licence_url": null,
+  "author": "Alcibiades",
+  "alt": "Photograph of a white, bullet-shaped adult rectal suppository above a ruler. It is about 3 centimetres long, with one pointed end and one flat, blunt end.",
+  "caption": "An adult rectal suppository, about 3 cm long. One end is rounded to a point and the other is blunt."
+ },
+ {
+  "slug": "glycerin",
+  "commons_title": "Glycerin suppositories.jpg",
+  "file": "cns10_glycerin.jpg",
+  "width": 1600,
+  "height": 1221,
+  "licence": "Public domain",
+  "licence_url": null,
+  "author": "Shattonbury",
+  "alt": "Photograph of five clear, amber-coloured, bullet-shaped glycerin suppositories on a white surface.",
+  "caption": "Glycerin suppositories. They soften as they warm, so keep them cool and handle them quickly."
+ },
+ {
+  "slug": "supp_place",
+  "commons_title": null,
+  "file": "cns10_supp_place_photo.jpg",
+  "width": 880,
+  "height": 619,
+  "licence": "CC BY 4.0",
+  "author": "British Columbia Institute of Technology (BCIT)",
+  "source": {
+   "kind": "Drawing",
+   "title": "Administering medication rectally",
+   "author": "British Columbia Institute of Technology (BCIT)",
+   "prep": "via",
+   "url": "https://openstax.org/books/clinical-nursing-skills/pages/14-5-administering-other-medications",
+   "place": "OpenStax, Clinical Nursing Skills, Figure 14.26",
+   "licence": "CC BY 4.0",
+   "licence_url": "https://creativecommons.org/licenses/by/4.0/"
+  }
+ },
+ {
+  "slug": "enema_small",
+  "commons_title": "Enema prepared, disposable.jpg",
+  "file": "cns10_enema_small.jpg",
+  "width": 1600,
+  "height": 569,
+  "licence": "CC BY-SA 4.0",
+  "licence_url": "https://creativecommons.org/licenses/by-sa/4.0",
+  "author": "User:Helen4780",
+  "alt": "Photograph of a clear plastic squeeze bottle with a narrow white tip, filled with fluid. Its orange cap lies beside it.",
+  "caption": "A small-volume, ready-to-use enema. Take the cap off and check that the tip is smooth and lubricated along its whole length."
+ },
+ {
+  "slug": "impaction",
+  "commons_title": "Chronic constipation by hariadhi.svg",
+  "file": "cns10_impaction.svg",
+  "width": 960,
+  "height": 960,
+  "licence": "CC BY-SA 4.0",
+  "licence_url": "https://creativecommons.org/licenses/by-sa/4.0",
+  "author": "Hariadhi",
+  "alt": "Two drawings of the lower bowel. Normal: a small amount of stool in the rectum. Chronic constipation: a stretched rectum holds a large, hard, impacted stool, with soft stool backing up behind it.",
+  "caption": "Fecal impaction. Hard stool stretches the rectum and soft stool backs up behind it. Liquid stool can leak around the hard mass and look like diarrhea."
+ },
+ {
+  "slug": "xray",
+  "commons_title": "Constipation(lots).png",
+  "file": "cns10_xray.png",
+  "width": 868,
+  "height": 1099,
+  "licence": "CC BY-SA 4.0",
+  "licence_url": "https://creativecommons.org/licenses/by-sa/4.0",
+  "author": "James Heilman, MD",
+  "alt": "X-ray of an abdomen and pelvis. Mottled grey and white stool fills much of the colon and the rectum.",
+  "caption": "X-ray of severe constipation. The speckled areas are stool. Much of it is too high for a finger to reach, so an empty rectum does not rule out a blockage higher up."
+ },
+ {
+  "slug": "ileostomy",
+  "commons_title": "Ileostomy.png",
+  "file": "cns10_ileostomy.png",
+  "width": 1500,
+  "height": 1500,
+  "licence": "CC BY-SA 4.0",
+  "licence_url": "https://creativecommons.org/licenses/by-sa/4.0",
+  "author": "BruceBlaus",
+  "alt": "Labelled drawing of the abdomen showing the stomach, small intestine, large intestine, and a red stoma on the lower right side labelled stoma. The title is Ileostomy.",
+  "caption": "An ileostomy is usually on the lower right side. Stool has not passed through the colon, so it is liquid to pasty and hard on the skin."
+ },
+ {
+  "slug": "colostomy",
+  "commons_title": "Blausen 0247 Colostomy.png",
+  "file": "cns10_colostomy.png",
+  "width": 1500,
+  "height": 1500,
+  "licence": "CC BY 3.0",
+  "licence_url": "https://creativecommons.org/licenses/by/3.0",
+  "author": "BruceBlaus (Blausen.com staff, 2014)",
+  "alt": "Drawing titled Colostomy Types, showing red stomas at four places along the colon, labelled ascending, transverse, and descending and sigmoid colostomies.",
+  "caption": "Places for a colostomy. The further along the colon, the firmer the stool."
+ },
+ {
+  "slug": "bags",
+  "commons_title": "Ileostomy bag.jpg",
+  "file": "cns10_bags.jpg",
+  "width": 1165,
+  "height": 1425,
+  "licence": "CC BY-SA 4.0",
+  "licence_url": "https://creativecommons.org/licenses/by-sa/4.0",
+  "author": "Remedios44",
+  "alt": "Photograph of the front and back of one-piece drainable pouches, with a fold-up plastic clamp between them. The back shows a round adhesive barrier with circles to guide cutting.",
+  "caption": "A one-piece drainable pouch, front and back, with its clamp. The circles on the barrier guide you when you cut the opening."
+ },
+ {
+  "slug": "worn",
+  "commons_title": "Ileostomy 2016-09-09 4158.jpg",
+  "file": "cns10_worn.jpg",
+  "width": 1600,
+  "height": 1139,
+  "licence": "CC BY-SA 4.0",
+  "licence_url": "https://creativecommons.org/licenses/by-sa/4.0",
+  "author": "Salicyna",
+  "alt": "Photograph of a clear one-piece pouch on a person's lower right abdomen, partly tucked into jeans. The skin around it looks healthy, and there is a healed scar down the middle of the abdomen.",
+  "caption": "A pouch in daily life. It lies flat under clothing when it is emptied before it gets heavy."
+ },
+ {
+  "slug": "emptying",
+  "commons_title": "Ostomy Emptying Bag.png",
+  "file": "cns10_emptying.png",
+  "width": 1024,
+  "height": 768,
+  "licence": "CC BY-SA 4.0",
+  "licence_url": "https://creativecommons.org/licenses/by-sa/4.0",
+  "author": "BruceBlaus",
+  "alt": "Drawing in three parts. A man sits on a toilet and squeezes the contents of his pouch into the bowl between his legs. He then wipes the lower opening of the pouch, and pours in water to rinse it.",
+  "caption": "Emptying your own pouch. Wiping the opening is essential, because stool left there smells and stops it sealing. Rinsing is optional. Follow your agency's and the client's routine."
+ },
+ {
+  "slug": "stoma",
+  "commons_title": "Ileostomy 2017-02-20 5349.jpg",
+  "file": "cns10_stoma.jpg",
+  "width": 1600,
+  "height": 1275,
+  "licence": "CC BY-SA 4.0",
+  "licence_url": "https://creativecommons.org/licenses/by-sa/4.0",
+  "author": "Salicyna",
+  "alt": "Close photograph of a round, red, moist, shiny ileostomy stoma on an abdomen. The skin right beside it is slightly pink, and the rest is the client's usual colour.",
+  "caption": "A healthy ileostomy stoma: red, moist and shiny. Look at the skin too. It is a little pinker next to the stoma than elsewhere. Chart this, and check how well the barrier fits."
+ },
+ {
+  "slug": "side",
+  "commons_title": null,
+  "file": "cns10_side_photo.jpg",
+  "width": 1536,
+  "height": 760,
+  "licence": "CC BY-SA 4.0; CC BY-SA 4.0",
+  "author": "Salicyna; Salicyna",
+  "source": [
+   {
+    "kind": "Photos",
+    "title": "Ileostomy 2017-02-20 5351",
+    "author": "Salicyna",
+    "prep": "via",
+    "url": "https://commons.wikimedia.org/wiki/File:Ileostomy_2017-02-20_5351.jpg",
+    "place": "Wikimedia Commons",
+    "licence": "CC BY-SA 4.0",
+    "licence_url": "https://creativecommons.org/licenses/by-sa/4.0/"
+   },
+   {
+    "title": "Ileostomy 2017-02-20 5353",
+    "author": "Salicyna",
+    "prep": "via",
+    "url": "https://commons.wikimedia.org/wiki/File:Ileostomy_2017-02-20_5353.jpg",
+    "place": "Wikimedia Commons",
+    "licence": "CC BY-SA 4.0",
+    "licence_url": "https://creativecommons.org/licenses/by-sa/4.0/"
+   }
+  ],
+  "change": "Cropped, numbered and placed side by side."
+ },
+ {
+  "slug": "colours",
+  "commons_title": null,
+  "file": "cns10_colours_photo.jpg",
+  "width": 1496,
+  "height": 560,
+  "licence": "CC BY-SA 4.0; CC BY 4.0",
+  "author": "Salicyna; Shingo Tsujinaka and colleagues",
+  "source": [
+   {
+    "kind": "Photos",
+    "title": "Ileostomy 2017-02-20 5349",
+    "author": "Salicyna",
+    "prep": "via",
+    "url": "https://commons.wikimedia.org/wiki/File:Ileostomy_2017-02-20_5349.jpg",
+    "place": "Wikimedia Commons",
+    "licence": "CC BY-SA 4.0",
+    "licence_url": "https://creativecommons.org/licenses/by-sa/4.0/"
+   },
+   {
+    "title": "Ischemia and necrosis (Figure 3 of Diagnosis, treatment, and prevention of ileostomy complications: An updated review)",
+    "author": "Shingo Tsujinaka and colleagues",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC9883118/",
+    "place": "Cureus, volume 15, article e34289",
+    "licence": "CC BY 4.0",
+    "licence_url": "https://creativecommons.org/licenses/by/4.0/"
+   }
+  ],
+  "change": "Cropped, numbered and placed side by side."
+ },
+ {
+  "slug": "puton",
+  "commons_title": "Ostomy (Putting Bag On).png",
+  "file": "cns10_puton.png",
+  "width": 1024,
+  "height": 768,
+  "licence": "CC BY-SA 4.0",
+  "licence_url": "https://creativecommons.org/licenses/by-sa/4.0",
+  "author": "BruceBlaus",
+  "alt": "Drawing in three parts: a card with holes of different sizes is held over the stoma to measure it, a square skin barrier wafer is placed around the stoma, and a pouch is attached to the wafer.",
+  "caption": "Putting on a two-piece system: measure, apply the barrier, attach the pouch. Nurses wear gloves for this. The client caring for their own stoma does not need to."
+ },
+ {
+  "slug": "sizing",
+  "commons_title": null,
+  "file": "cns10_sizing_photo.jpg",
+  "width": 1500,
+  "height": 1000,
+  "licence": "CC BY 4.0",
+  "author": "British Columbia Institute of Technology (BCIT)",
+  "source": {
+   "kind": "Photo",
+   "title": "DSC_1284 (Once size is traced onto back of flange, cut out size to fit stoma)",
+   "author": "British Columbia Institute of Technology (BCIT)",
+   "place": "Clinical Procedures for Safer Patient Care",
+   "url": "https://opentextbc.ca/clinicalskills/chapter/10-6-ostomies/",
+   "licence": "CC BY 4.0",
+   "licence_url": "https://creativecommons.org/licenses/by/4.0/"
+  },
+  "change": "Cropped."
+ },
+ {
+  "slug": "wafer",
+  "commons_title": "OstomyWafer.jpg",
+  "file": "cns10_wafer.jpg",
+  "width": 1377,
+  "height": 1170,
+  "licence": "Public domain",
+  "licence_url": null,
+  "author": "Original uploader was DCwom at en.wikipedia",
+  "alt": "Photograph of a square skin barrier wafer with an adhesive border, a raised plastic ring, and a hole cut in the middle.",
+  "caption": "The skin barrier (also called a wafer or flange) of a two-piece system. The pouch snaps onto the raised ring."
+ },
+ {
+  "slug": "wornwafer",
+  "commons_title": "Ostomy wafer being worn by an ileostomy patient.jpg",
+  "file": "cns10_wornwafer.jpg",
+  "width": 1600,
+  "height": 900,
+  "licence": "CC BY 4.0",
+  "licence_url": "https://creativecommons.org/licenses/by/4.0",
+  "author": "Eric Polsinelli (VeganOstomy)",
+  "alt": "Photograph of a two-piece skin barrier in place on an abdomen without its pouch. A red stoma fills the opening, with a ring of barrier paste or seal around it.",
+  "caption": "A barrier in place, ready for its pouch. The stoma fills the opening, and no bare skin can be seen."
+ },
+ {
+  "slug": "hernia",
+  "commons_title": "Colostomy and parastomal hernia.JPG",
+  "file": "cns10_hernia.jpg",
+  "width": 1600,
+  "height": 1085,
+  "licence": "CC0",
+  "licence_url": "http://creativecommons.org/publicdomain/zero/1.0/deed.en",
+  "author": "Mikael Häggström",
+  "alt": "Photograph of a man lying down with a beige colostomy pouch on his abdomen. The abdomen around and beside the pouch bulges outward in a large, smooth swelling.",
+  "caption": "A large parastomal hernia: bowel has pushed through the weak spot beside the stoma. The bulge changes how the barrier fits."
+ },
+ {
+  "slug": "urostomy",
+  "commons_title": "Urostoma and flange.jpg",
+  "file": "cns10_urostomy.jpg",
+  "width": 1600,
+  "height": 1069,
+  "licence": "CC BY-SA 4.0",
+  "licence_url": "https://creativecommons.org/licenses/by-sa/4.0",
+  "author": "Gadogado123",
+  "alt": "Photograph of a bright red urostomy stoma inside a two-piece skin barrier with a white plastic ring and belt loops.",
+  "caption": "A urostomy drains urine, not stool. The stoma should look just as red and moist. Its pouch has a tap at the bottom."
+ },
+ {
+  "slug": "kids",
+  "commons_title": "Med 1106930 paediatric and neonatal pelican pouch group.jpg",
+  "file": "cns10_kids.jpg",
+  "width": 1600,
+  "height": 669,
+  "licence": "CC BY-SA 4.0",
+  "licence_url": "https://creativecommons.org/licenses/by-sa/4.0",
+  "author": "Eakinjapan",
+  "alt": "Photograph of five small beige pouches for babies and children, some with fold-up ends and some with soft drainage taps.",
+  "caption": "Pouches for newborns and children. Small bodies need small, soft barriers, and more frequent emptying."
+ }
+]

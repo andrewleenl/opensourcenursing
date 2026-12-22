@@ -1,0 +1,769 @@
+<!doctype html>
+<html lang="en-CA">
+<head>
+<meta charset="utf-8">
+<script id="osn-theme-early">
+/* Site-wide theme (optimize_site.py): apply the reader's saved Light or Dark choice before the page is drawn. */
+try{var osnT=localStorage.getItem("osn-theme");if(osnT==="light"||osnT==="dark")document.documentElement.setAttribute("data-theme",osnT);}catch(e){}
+</script>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#1E3A5F">
+<link rel="manifest" href="../manifest.json">
+<link rel="icon" type="image/svg+xml" href="../icon.svg?v=3">
+<link rel="apple-touch-icon" href="../icon-192.png?v=3">
+<title>Clinical Nursing Skills: A Canadian Open Text · OpenSourceNursing.ca</title>
+<meta name="description" content="Clinical Nursing Skills: A Canadian Open Text. 167 skills for Canadian RPN and RN students, in 20 chapters, with step-by-step tables and the reason and evidence for every step.">
+<meta name="author" content="Andrew Lee, BEd, BN, MN, RN, CCN(C)">
+<link rel="canonical" href="https://opensourcenursing.ca/Clinical_Nursing_Skills/">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="OpenSourceNursing.ca">
+<meta property="og:locale" content="en_CA">
+<meta property="og:url" content="https://opensourcenursing.ca/Clinical_Nursing_Skills/">
+<meta property="og:title" content="Clinical Nursing Skills: A Canadian Open Text · OpenSourceNursing.ca">
+<meta property="og:description" content="Clinical Nursing Skills: A Canadian Open Text. 167 skills for Canadian RPN and RN students, in 20 chapters, with step-by-step tables and the reason and evidence for every step.">
+<meta property="og:image" content="https://opensourcenursing.ca/og-image.png?v=3">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="OpenSourceNursing.ca: free Canadian nursing textbooks, lecture slides and clinical tools">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Clinical Nursing Skills: A Canadian Open Text · OpenSourceNursing.ca">
+<meta name="twitter:description" content="Clinical Nursing Skills: A Canadian Open Text. 167 skills for Canadian RPN and RN students, in 20 chapters, with step-by-step tables and the reason and evidence for every step.">
+<meta name="twitter:image" content="https://opensourcenursing.ca/og-image.png?v=3">
+<style>
+:root{
+  --bg:#F3F5F8;--surface:#FFFFFF;--sand:#E6EAF0;--ink:#1F2933;--muted:#536070;--line:#D5DCE4;--line-strong:#66768A;
+  --accent:#1E3A5F;--accent-soft:#E3EAF3;--terracotta:#B3261E;--ok:#2E6F40;--ok-soft:#E8F4EC;--bad:#A63A2B;--bad-soft:#FBECE9;
+  --c-deeper:#5A4B81;--c-scope:#1F3A3D;--c-canada:#B3261E;--c-judgment:#2B547E;--c-safety:#B45309;--c-education:#2E6F40;--c-lifespan:#8C5A32;--c-meds:#4A5568;--c-story:#3D5A6C;
+  --link:#A1221B;--mark:#FFE7A3;--focus:#B3261E;
+  --crest-bg:#1E3A5F;--crest-ink:#FFFFFF;
+  --body:var(--osn-font);
+  --head:var(--osn-font);
+  color-scheme:light;
+}
+@media (prefers-color-scheme:dark){
+  :root:not([data-theme="light"]){
+    --bg:#0F1722;--surface:#16202C;--sand:#1D2836;--ink:#E3EAF3;--muted:#A9B5C4;--line:#34404F;--line-strong:#8A9BB0;
+    --accent:#B5BCC7;--accent-soft:#1F2B3A;--terracotta:#F07B72;--ok:#86CF9C;--ok-soft:#173022;--bad:#F29A8B;--bad-soft:#3A1E1A;
+    --c-deeper:#B7A8E0;--c-scope:#9CC9C4;--c-canada:#F07B72;--c-judgment:#8DB7E3;--c-safety:#F0A955;--c-education:#86CF9C;--c-lifespan:#D9A577;--c-meds:#B4BFCE;--c-story:#9CBBCB;
+    --link:#F28B82;--mark:#6B5410;--focus:#F07B72;color-scheme:dark;
+  }
+}
+:root[data-theme="dark"]{
+  --bg:#0F1722;--surface:#16202C;--sand:#1D2836;--ink:#E3EAF3;--muted:#A9B5C4;--line:#34404F;--line-strong:#8A9BB0;
+  --accent:#B5BCC7;--accent-soft:#1F2B3A;--terracotta:#F07B72;--ok:#86CF9C;--ok-soft:#173022;--bad:#F29A8B;--bad-soft:#3A1E1A;
+  --c-deeper:#B7A8E0;--c-scope:#9CC9C4;--c-canada:#F07B72;--c-judgment:#8DB7E3;--c-safety:#F0A955;--c-education:#86CF9C;--c-lifespan:#D9A577;--c-meds:#B4BFCE;--c-story:#9CBBCB;
+  --link:#F28B82;--mark:#6B5410;--focus:#F07B72;color-scheme:dark;
+}
+*{box-sizing:border-box}
+[hidden]{display:none!important}
+html{scroll-padding-top:5rem}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:var(--body);font-size:1.0625rem;line-height:1.65}
+a{color:var(--link)}
+a:hover{color:var(--terracotta)}
+:focus-visible{outline:3px solid var(--focus);outline-offset:2px;border-radius:3px}
+.skip{position:absolute;left:-999px;top:0;background:var(--surface);color:var(--ink);padding:.5rem 1rem;z-index:100}
+.skip:focus{left:1rem;top:1rem}
+h1,h2,h3,h4{font-family:var(--head);color:var(--accent);line-height:1.25}
+h2{font-size:1.75rem;margin:0 0 1rem}
+h3{font-size:1.3rem;margin:1.8rem 0 .6rem}
+mark{background:var(--mark);color:inherit;padding:0 .1em;border-radius:2px}
+
+/* Header */
+.osn-header{position:sticky;top:0;z-index:40;display:flex;align-items:center;gap:.9rem;padding:.6rem 1.1rem;background:var(--surface);border-bottom:1px solid var(--line)}
+.crest{flex:none;display:grid;place-items:center;width:2.6rem;height:2.6rem;border-radius:6px;background:var(--crest-bg);color:var(--crest-ink);font-family:var(--head);font-weight:700;font-size:1.05rem;border-bottom:3px solid #B3261E;text-decoration:none}
+.brand{min-width:0}
+.brand .site{display:block;font-family:var(--head);font-weight:700;font-size:1.15rem;color:var(--accent);text-decoration:none}
+.brand .tag{display:block;font-size:.78rem;color:var(--muted)}
+.osn-header .booktitle{margin-left:auto;text-align:right;font-family:var(--head);font-size:.95rem;color:var(--muted);max-width:22rem}
+.menu-btn{display:none;margin-left:auto;background:var(--accent-soft);color:var(--accent);border:1px solid var(--line);border-radius:6px;padding:.4rem .75rem;font:inherit;font-size:.95rem;cursor:pointer}
+
+/* Layout */
+.wrap{display:grid;grid-template-columns:19rem minmax(0,1fr);min-height:calc(100vh - 4rem);min-height:calc(100dvh - 4rem)}
+.side{position:sticky;top:3.9rem;align-self:start;height:calc(100vh - 3.9rem);height:calc(100dvh - 3.9rem);overflow:auto;padding:1rem 1rem 2rem;background:var(--sand);border-right:1px solid var(--line);font-size:.95rem}
+.portal-nav-row{display:flex;gap:.5rem;margin-bottom:.9rem}
+.portal-nav-row a{flex:1;text-align:center;font-size:.82rem;padding:.35rem .4rem;border:1px solid var(--line-strong);border-radius:6px;text-decoration:none;color:var(--accent);background:var(--surface)}
+.side .bk{font-size:.8rem;color:var(--muted);margin:0}
+.side .ch{font-family:var(--head);font-size:1.15rem;color:var(--accent);margin:.15rem 0 .8rem;line-height:1.25}
+.meter{margin:0 0 .9rem}
+.meter .bar{height:.5rem;background:var(--surface);border:1px solid var(--line);border-radius:99px;overflow:hidden}
+.meter .fill{height:100%;width:0;background:var(--ok);transition:width .3s}
+.meter p{margin:.35rem 0 0;font-size:.8rem;color:var(--muted)}
+.search label{display:block;font-size:.8rem;color:var(--muted);margin-bottom:.2rem}
+.search input{width:100%;padding:.5rem .6rem;border:1px solid var(--line-strong);border-radius:6px;background:var(--surface);color:var(--ink);font:inherit;font-size:.95rem}
+.results{list-style:none;margin:.5rem 0 0;padding:0;max-height:16rem;overflow:auto}
+.results li{margin:0 0 .35rem}
+.results a{display:block;padding:.35rem .5rem;border-radius:5px;background:var(--surface);text-decoration:none;color:var(--ink);font-size:.85rem;border:1px solid var(--line)}
+.results a strong{display:block;color:var(--accent);font-size:.85rem}
+.toc{margin-top:1rem}
+.toc h2{font-family:var(--body);font-size:.78rem;letter-spacing:.06em;text-transform:uppercase;color:var(--muted);margin:1rem 0 .3rem}
+.toc ul{list-style:none;margin:0;padding:0}
+.toc a{display:flex;gap:.4rem;align-items:baseline;padding:.3rem .5rem;border-radius:5px;text-decoration:none;color:var(--ink);line-height:1.35}
+.toc a:hover{background:var(--accent-soft)}
+.toc a[aria-current="page"]{background:var(--accent-soft);font-weight:700;color:var(--accent);box-shadow:inset 3px 0 0 var(--terracotta)}
+.toc .st{margin-left:auto;font-size:.75rem;color:var(--ok);white-space:nowrap}
+.theme-btn{margin-top:1.2rem;width:100%;padding:.45rem;border:1px solid var(--line-strong);border-radius:6px;background:var(--surface);color:var(--ink);font:inherit;font-size:.9rem;cursor:pointer}
+
+/* Main */
+main{padding:2rem clamp(1rem,4vw,3rem) 3rem;min-width:0}
+.page{max-width:50rem;margin:0 auto}
+.page p,.page li{max-width:46rem}
+.crumb{font-size:.85rem;color:var(--muted);margin:0 0 .3rem}
+.note{font-size:.92rem;color:var(--muted)}
+.formula{font-family:var(--head);font-size:1.15rem;background:var(--accent-soft);border-radius:8px;padding:.7rem 1rem;text-align:center;max-width:none}
+ol.steps{counter-reset:s;list-style:none;padding:0}
+ol.steps>li{counter-increment:s;position:relative;padding:.6rem .8rem .6rem 3rem;margin:.5rem 0;background:var(--surface);border:1px solid var(--line);border-radius:8px}
+ol.steps>li::before{content:counter(s);position:absolute;left:.75rem;top:.6rem;width:1.6rem;height:1.6rem;border-radius:50%;background:var(--accent);color:var(--surface);display:grid;place-items:center;font-weight:700;font-size:.9rem}
+ol.takeaways>li{margin:.5rem 0}
+.stats li{margin:.4rem 0}
+
+/* Tables */
+.tbl{overflow-x:auto;margin:1.4rem 0;-webkit-overflow-scrolling:touch}
+.tbl table{border-collapse:collapse;width:100%;min-width:34rem;font-size:.93rem;background:var(--surface);border-top:2px solid var(--ink);border-bottom:2px solid var(--ink)}
+.tbl caption{caption-side:top;text-align:left;font-weight:700;font-family:var(--head);color:var(--accent);padding:0 0 .45rem;font-size:1rem}
+.tbl th{text-align:left;vertical-align:bottom;padding:.55rem .65rem;border-bottom:1px solid var(--ink);background:var(--sand)}
+.tbl td{vertical-align:top;padding:.55rem .65rem;border-top:1px solid var(--line)}
+.tbl tbody tr:first-child td{border-top:none}
+
+/* Boxes */
+.box{--c:var(--c-meds);margin:1.6rem 0;padding:1rem 1.2rem;background:var(--surface);border:1px solid var(--line);border-left:6px solid var(--c);border-radius:8px}
+.box h3{margin:0 0 .5rem;color:var(--c);font-size:1.12rem}
+.box p:last-child,.box ul:last-child,.box ol:last-child{margin-bottom:0}
+.box .tbl table{min-width:28rem}
+.box-going-deeper{--c:var(--c-deeper)}
+.box-scope-in-practice{--c:var(--c-scope)}
+.box-canadian-context{--c:var(--c-canada)}
+.box-clinical-judgment{--c:var(--c-judgment)}
+.box-clinical-safety{--c:var(--c-safety)}
+.box-patient-education{--c:var(--c-education)}
+.box-lifespan-considerations{--c:var(--c-lifespan)}
+.box-medications{--c:var(--c-meds)}
+.box-practice-story{--c:var(--c-story)}
+.sbar{background:var(--sand);border-radius:6px;padding:.4rem 1rem;margin:.6rem 0}
+.sbar p{margin:.5rem 0}
+
+/* Figures */
+figure.fig{margin:1.6rem 0;padding:.75rem;background:var(--surface);border:1px solid var(--line);border-radius:10px}
+figure.fig img{display:block;max-width:100%;height:auto;margin:0 auto;border-radius:4px;background:#fff}
+figure.fig figcaption{margin-top:.6rem;font-size:.92rem;line-height:1.5;color:var(--ink);max-width:none}
+figure.fig figcaption strong{color:var(--accent)}
+figure.fig .credit{display:block;margin-top:.3rem;font-size:.8rem;color:var(--muted)}
+.fig-row{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:1rem;margin:1.6rem 0}
+.fig-row figure.fig{margin:0}
+@media (max-width:700px){.fig-row{grid-template-columns:1fr}}
+/* References */
+.refs p{padding-left:2.2em;text-indent:-2.2em;margin:0 0 .8rem;word-break:break-word}
+
+/* Home */
+.hero{background:var(--surface);border:1px solid var(--line);border-top:5px solid var(--terracotta);border-radius:10px;padding:1.6rem 1.6rem 1.3rem;margin-bottom:1.5rem}
+.hero .eyebrow{margin:0;font-size:.85rem;letter-spacing:.06em;text-transform:uppercase;color:var(--muted)}
+.hero h1{font-size:clamp(1.8rem,4vw,2.5rem);margin:.3rem 0 .4rem}
+.hero .by{margin:0;color:var(--muted)}
+.btnrow{display:flex;flex-wrap:wrap;gap:.6rem;margin-top:1.1rem}
+.btn{display:inline-block;padding:.55rem 1rem;border-radius:7px;border:1px solid var(--accent);background:var(--accent);color:var(--surface);text-decoration:none;font:inherit;font-weight:700;cursor:pointer}
+.btn:hover{color:var(--surface);filter:brightness(1.1)}
+.btn.alt{background:var(--surface);color:var(--accent)}
+.btn.alt:hover{color:var(--terracotta)}
+.cards{display:grid;grid-template-columns:repeat(auto-fill,minmax(14rem,1fr));gap:.8rem;list-style:none;padding:0;margin:1rem 0}
+.cards a{display:block;height:100%;padding:.8rem 1rem;background:var(--surface);border:1px solid var(--line);border-radius:8px;text-decoration:none;color:var(--ink)}
+.cards a:hover{border-color:var(--line-strong)}
+.cards strong{display:block;color:var(--accent);font-family:var(--head)}
+
+/* Questions */
+.case-intro{font-style:italic;color:var(--muted)}
+.qcard{margin:1.4rem 0;padding:1rem 1.2rem;background:var(--surface);border:1px solid var(--line);border-radius:10px}
+.qcard fieldset{border:0;margin:0;padding:0;min-width:0}
+.qcard legend{padding:0;font-weight:700;margin-bottom:.6rem;max-width:46rem}
+.qn{display:inline-block;margin-right:.4rem;color:var(--terracotta)}
+.badge{display:inline-block;font-size:.7rem;font-weight:700;letter-spacing:.04em;text-transform:uppercase;padding:.1rem .45rem;border-radius:99px;border:1px solid var(--line-strong);color:var(--accent);vertical-align:middle;margin-left:.3rem}
+.badge.rn{border-color:var(--c-deeper);color:var(--c-deeper)}
+.badge.lvl{border-color:var(--c-judgment);color:var(--c-judgment)}
+.opt{display:flex;gap:.6rem;align-items:flex-start;padding:.5rem .6rem;margin:.3rem 0;border:1px solid var(--line);border-radius:7px;cursor:pointer}
+.opt:hover{background:var(--accent-soft)}
+.opt input{margin-top:.35rem;flex:none;width:1.05rem;height:1.05rem;accent-color:var(--accent)}
+.opt .lt{font-weight:700;flex:none;width:1.2rem}
+.opt.right{border-color:var(--ok);background:var(--ok-soft)}
+.opt.wrong{border-color:var(--bad);background:var(--bad-soft)}
+.qactions{display:flex;gap:.6rem;margin-top:.7rem;flex-wrap:wrap}
+.fb{margin-top:.8rem;padding:.8rem 1rem;border-radius:8px;border:1px solid var(--line)}
+.fb.ok{background:var(--ok-soft);border-color:var(--ok)}
+.fb.no{background:var(--bad-soft);border-color:var(--bad)}
+.fb .verdict{font-weight:700;margin:0 0 .4rem}
+.fb.ok .verdict{color:var(--ok)}
+.fb.no .verdict{color:var(--bad)}
+.fb p:last-child{margin-bottom:0}
+.scoreline{padding:.6rem 1rem;background:var(--accent-soft);border-radius:8px;font-weight:700;color:var(--accent)}
+
+/* Flashcards */
+.fc-filter{display:flex;gap:.5rem;margin:.5rem 0 1rem}
+.fc-filter button[aria-pressed="true"]{background:var(--accent);color:var(--surface)}
+.flash{position:relative;min-height:12rem;display:grid;place-items:center;text-align:center;padding:1.5rem;background:var(--surface);border:2px solid var(--line-strong);border-radius:12px;cursor:pointer;font:inherit;color:var(--ink);width:100%}
+.flash .side-lbl{position:absolute;top:.6rem;left:.9rem;font-size:.75rem;text-transform:uppercase;letter-spacing:.06em;color:var(--muted)}
+.flash .term{font-family:var(--head);font-size:1.6rem;color:var(--accent)}
+.flash .def{font-size:1.05rem;max-width:36rem}
+.fc-nav{display:flex;gap:.5rem;justify-content:center;flex-wrap:wrap;margin:.9rem 0}
+.fc-count{text-align:center;color:var(--muted);font-size:.9rem}
+.gloss dt{font-weight:700;color:var(--accent);margin-top:.7rem}
+.gloss dd{margin:.15rem 0 0 0}
+
+.pager{display:flex;justify-content:space-between;gap:1rem;max-width:50rem;margin:2.5rem auto 0;padding-top:1rem;border-top:1px solid var(--line)}
+.pager a{max-width:48%;text-decoration:none;padding:.5rem .8rem;border:1px solid var(--line);border-radius:7px;background:var(--surface)}
+.pager small{display:block;color:var(--muted);font-size:.78rem}
+
+.osn-footer{padding:1.4rem clamp(1rem,4vw,3rem);background:var(--sand);border-top:1px solid var(--line);font-size:.85rem;color:var(--muted);text-align:center}
+.osn-footer p{margin:.3rem auto;max-width:60rem}
+
+@media (max-width:900px){
+  .wrap{grid-template-columns:1fr}
+  .menu-btn{display:inline-block}
+  .osn-header .booktitle{display:none}
+  .brand .tag{display:none}
+  .side{display:none;position:fixed;top:3.9rem;left:0;right:0;bottom:0;height:auto;z-index:35;border-right:0;box-shadow:0 8px 24px rgba(0,0,0,.2)}
+  .side.open{display:block}
+  main{padding-top:1.4rem}
+}
+@media print{.osn-header,.side,.pager,.qactions{display:none}.wrap{display:block}}
+</style>
+<style id="osn-ehr-style">
+/* ==== Type and buttons matched to the hospital EHR simulator ==== */
+/* Atkinson Hyperlegible Next and Mono — Copyright Braille Institute of America — SIL Open Font License 1.1 */
+@font-face{font-family:"Atkinson Hyperlegible Next";font-style:normal;font-weight:400;font-display:swap;src:url(../assets/fonts/atkinson-hyperlegible-next-400-c25a9c04.woff2) format("woff2");unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD}
+@font-face{font-family:"Atkinson Hyperlegible Next";font-style:normal;font-weight:400;font-display:swap;src:url(../assets/fonts/atkinson-hyperlegible-next-400-d79d6121.woff2) format("woff2");unicode-range:U+0100-02BA,U+02BD-02C5,U+02C7-02CC,U+02CE-02D7,U+02DD-02FF,U+0304,U+0308,U+0329,U+1D00-1DBF,U+1E00-1E9F,U+1EF2-1EFF,U+2020,U+20A0-20AB,U+20AD-20C0,U+2113,U+2C60-2C7F,U+A720-A7FF}
+@font-face{font-family:"Atkinson Hyperlegible Next";font-style:normal;font-weight:600;font-display:swap;src:url(../assets/fonts/atkinson-hyperlegible-next-600-4bec7a5c.woff2) format("woff2");unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD}
+@font-face{font-family:"Atkinson Hyperlegible Next";font-style:normal;font-weight:600;font-display:swap;src:url(../assets/fonts/atkinson-hyperlegible-next-600-c03ad38c.woff2) format("woff2");unicode-range:U+0100-02BA,U+02BD-02C5,U+02C7-02CC,U+02CE-02D7,U+02DD-02FF,U+0304,U+0308,U+0329,U+1D00-1DBF,U+1E00-1E9F,U+1EF2-1EFF,U+2020,U+20A0-20AB,U+20AD-20C0,U+2113,U+2C60-2C7F,U+A720-A7FF}
+@font-face{font-family:"Atkinson Hyperlegible Next";font-style:normal;font-weight:700;font-display:swap;src:url(../assets/fonts/atkinson-hyperlegible-next-700-3fc3769e.woff2) format("woff2");unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD}
+@font-face{font-family:"Atkinson Hyperlegible Next";font-style:normal;font-weight:700;font-display:swap;src:url(../assets/fonts/atkinson-hyperlegible-next-700-e00614c5.woff2) format("woff2");unicode-range:U+0100-02BA,U+02BD-02C5,U+02C7-02CC,U+02CE-02D7,U+02DD-02FF,U+0304,U+0308,U+0329,U+1D00-1DBF,U+1E00-1E9F,U+1EF2-1EFF,U+2020,U+20A0-20AB,U+20AD-20C0,U+2113,U+2C60-2C7F,U+A720-A7FF}
+@font-face{font-family:"Atkinson Hyperlegible Next";font-style:italic;font-weight:400;font-display:swap;src:url(../assets/fonts/atkinson-hyperlegible-next-400-italic-af1fbc5d.woff2) format("woff2");unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD}
+@font-face{font-family:"Atkinson Hyperlegible Mono";font-style:normal;font-weight:400;font-display:swap;src:url(../assets/fonts/atkinson-hyperlegible-mono-400-7baf46dd.woff2) format("woff2");unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD}
+@font-face{font-family:"Atkinson Hyperlegible Mono";font-style:normal;font-weight:500;font-display:swap;src:url(../assets/fonts/atkinson-hyperlegible-mono-500-2a7ed278.woff2) format("woff2");unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD}
+@font-face{font-family:"Atkinson Hyperlegible Mono";font-style:normal;font-weight:600;font-display:swap;src:url(../assets/fonts/atkinson-hyperlegible-mono-600-fe447058.woff2) format("woff2");unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD}
+:root,[data-theme]{--osn-font:"Atkinson Hyperlegible Next",-apple-system,"Segoe UI",Roboto,sans-serif;--osn-mono:"Atkinson Hyperlegible Mono",ui-monospace,Menlo,Consolas,monospace}
+body,button,input,select,textarea{font-family:var(--osn-font)}
+
+.btn,.btn2,.qbtn,.btn-primary,.menu-btn,.theme-btn,.chipbtn,.portal-back{font-weight:700;border-radius:6px;-webkit-tap-highlight-color:transparent}
+.btn,.btn2,.qbtn,.btn-primary{border-width:1.5px;padding:.6rem 1rem;transition:background .15s,border-color .15s,transform .1s}
+.btn:hover,.btn2:hover,.qbtn:hover,.btn-primary:hover{filter:brightness(1.12)}
+.btn:active,.btn2:active,.qbtn:active,.btn-primary:active,.pager a:active{transform:translateY(2px)}
+button.btn,button.btn2,button.qbtn,button.btn-primary,.menu-btn,.theme-btn{min-height:44px}
+.pager a{border-radius:8px;border-width:1.5px;font-weight:700;box-shadow:0 2px 0 rgba(31,41,51,.12),0 3px 10px rgba(31,41,51,.06);transition:transform .1s,box-shadow .1s}
+.pager a:active{box-shadow:none}
+.seg button{font-weight:700;min-height:44px}
+
+/* ==== iPhone and iPad ==== */
+html{-webkit-text-size-adjust:100%;text-size-adjust:100%}                         /* no text inflation when an iPhone is turned sideways */
+a,button,summary,label,select,input,textarea,[role=button]{touch-action:manipulation}   /* no double-tap delay on controls */
+@media (pointer:coarse){
+  input:not([type=checkbox]):not([type=radio]):not([type=range]),select,textarea{font-size:16px!important}   /* Safari zooms the page when a field under 16px is tapped */
+}
+@media (pointer:coarse){
+  #toc a,.toc a,.toc-group a,#side nav a,#side li a{padding-top:14px;padding-bottom:14px}
+  .portal-nav-row a,.portal-back{padding-top:12px;padding-bottom:12px;font-size:13px}
+  .chipbtn,.theme,.theme-btn,.menu-btn,button.contents,button.menu{min-height:44px}
+  .eyebrow,#bookName,.book,.osn-sub,.st,#side h2{font-size:12px}
+}
+@media (hover:none){.btn:hover,.btn2:hover,.qbtn:hover,.btn-primary:hover{filter:none}}
+
+/* ==== Links in text: underlined (optimize_site.py) ==== */
+body a:not([class]):not(:where(nav,header,.toc,#toc,.side,#side,.pager,.portal-nav-row,.cards,.home-grid,.grid-list,.grid-links,.hometiles) *):not(.grid > a),body a.xref,body a.mail{font-weight:600;text-decoration:underline;text-decoration-thickness:1px;text-underline-offset:3px;overflow-wrap:anywhere}
+body a:not([class]):not(:where(nav:hover,header:hover,.toc:hover,#toc:hover,.side:hover,#side:hover,.pager:hover,.portal-nav-row:hover,.cards:hover,.home-grid:hover,.grid-list:hover,.grid-links:hover,.hometiles) *):not(.grid > a):hover,body a.xref:hover,body a.mail:hover{text-decoration-thickness:2px;background:rgba(127,127,127,.16);background:color-mix(in srgb,currentColor 14%,transparent)}
+body a:not([class]):not(:where(nav:active,header:active,.toc:active,#toc:active,.side:active,#side:active,.pager:active,.portal-nav-row:active,.cards:active,.home-grid:active,.grid-list:active,.grid-links:active,.hometiles) *):not(.grid > a):active,body a.xref:active,body a.mail:active{background:rgba(127,127,127,.28);background:color-mix(in srgb,currentColor 26%,transparent)}
+a.skip,a.btn,a.btn2,a.btn-primary,a.qbtn{text-decoration:none}
+details > summary{width:-moz-fit-content;width:fit-content;max-width:100%;border:1.5px solid currentColor;border-radius:6px;padding:.5rem .95rem;font-weight:700;cursor:pointer}
+details > summary:hover{background:rgba(127,127,127,.16);background:color-mix(in srgb,currentColor 14%,transparent)}
+@media (pointer:coarse){details > summary{min-height:44px;display:flex;align-items:center;gap:.5rem}details > summary::before{content:"\25B8";flex:none}details[open] > summary::before{content:"\25BE"}details > summary::-webkit-details-marker{display:none}}
+@media print{body a:not([class]):not(:where(nav,header,.toc,#toc,.side,#side,.pager,.portal-nav-row,.cards,.home-grid,.grid-list,.grid-links,.hometiles) *):not(.grid > a),body a.xref,body a.mail{border:0;padding:0;font-weight:inherit;text-decoration:underline}}
+
+/* ==== One arrow: left and right arrows on buttons and links are drawn as the simulator's chevron ==== */
+@font-face{font-family:"OSN Chevron";src:url(data:font/ttf;base64,AAEAAAAKAIAAAwAgT1MvMmpXZ74AAAEoAAAAYGNtYXAhpiHrAAABkAAAADxnbHlm85wkMwAAAdQAAABMaGVhZC+zZ04AAACsAAAANmhoZWEGNgFoAAAA5AAAACRobXR4AqIARgAAAYgAAAAIbG9jYQATACYAAAHMAAAACG1heHAABQAIAAABCAAAACBuYW1lmzjXrgAAAiAAAABscG9zdDkvwRoAAAKMAAAAPQABAAAAAQAAjE08UF8PPPUAAwPoAAAAAOcgEekAAAAA5yAR6QBG/+wCFgKwAAAAAwACAAAAAAAAAAEAAAPY/sQAAAJcAEYARgIWAAEAAAAAAAAAAAAAAAAAAAABAAEAAAADAAYAAQAAAAAAAgAAAAAAAAAAAAAAAAAAAAAAAwJcAZAABQAEAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAIAAAAAAAAAAAPz8/PwAAIZAhkgPY/sQAAAPYATwAAAAAAAAAAAHwApwAAAAgAAACXAAAAEYARgAAAAIAAAADAAAAFAADAAEAAAAUAAQAKAAAAAYABAABAAIhkCGS//8AACGQIZL//95x3nAAAQAAAAAAAAAAAAAAEwAmAAEARv/sAhYCsAAFAAABBxcHAQECFvPzbv6eAWICQfPzbwFiAWIAAQBG/+wCFgKwAAUAABMBASc3J7QBYv6ebvPzArD+nv6eb/PzAAAAAAQANgABAAAAAAABAAsAAAABAAAAAAACAAcACwADAAEECQABABYAEgADAAEECQACAA4AKE9TTiBDaGV2cm9uUmVndWxhcgBPAFMATgAgAEMAaABlAHYAcgBvAG4AUgBlAGcAdQBsAGEAcgACAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAMAAAECAQMJYXJyb3dsZWZ0CmFycm93cmlnaHQAAAA=) format("truetype");font-weight:100 900;font-style:normal;unicode-range:U+2190,U+2192}
+a,button,summary,[role=button]{font-family:"OSN Chevron",var(--osn-font,"Atkinson Hyperlegible Next"),-apple-system,"Segoe UI",Roboto,sans-serif!important}
+.pager a b,.pager a strong{font-family:inherit!important}
+</style>
+<style id="osn-site-look">
+/* ==== Site look: matches the homepage (white header, maple-red rule, lake-blue crest; white footer with blue rule) ==== */
+:root{--osn-hdr-bg:#FFFFFF;--osn-hdr-title:#1E3A5F;--osn-hdr-sub:#536070;--osn-hdr-crest:#1E3A5F;--osn-hdr-line:#1E3A5F;--osn-ftr-rule:#1E3A5F}
+html[data-theme="dark"]{--osn-hdr-bg:#16202C;--osn-hdr-title:#E6EBF1;--osn-hdr-sub:#A9B5C4;--osn-hdr-crest:#2C4E7A;--osn-hdr-line:#34404F;--osn-ftr-rule:#8A9BB0}
+@media (prefers-color-scheme:dark){html:not([data-theme="light"]){--osn-hdr-bg:#16202C;--osn-hdr-title:#E6EBF1;--osn-hdr-sub:#A9B5C4;--osn-hdr-crest:#2C4E7A;--osn-hdr-line:#34404F;--osn-ftr-rule:#8A9BB0}}
+.osn-header{background:var(--osn-hdr-bg)!important;color:var(--osn-hdr-title)!important;border-bottom:3px solid #B3261E!important;box-shadow:none!important}
+.osn-header-inner{background:transparent!important}
+.osn-header a,.osn-header b,.osn-header strong,.osn-header p,.osn-header span,.osn-header div:not([class*="crest"]){color:inherit!important}
+.osn-header.osn-header [class*="sub"],.osn-header.osn-header [class*="book"],.osn-header.osn-header .tag,.osn-header.osn-header .s,.osn-header.osn-header small,.osn-header.osn-header .osn-h-txt span,.osn-header.osn-header .osn-title > span,.osn-header.osn-header .brand > span:not([class]){color:var(--osn-hdr-sub)!important;opacity:1!important}
+.osn-header.osn-header.osn-header b,.osn-header.osn-header.osn-header strong,.osn-header.osn-header.osn-header [class*="title"]:not([class*="book"]):not([class*="sub"]),.osn-header.osn-header.osn-header [class*="site"]:not([class*="sub"]),.osn-header.osn-header.osn-header .t{color:var(--osn-hdr-title)!important;opacity:1!important;font-weight:700!important}
+.osn-header [class*="crest"]{background:var(--osn-hdr-crest)!important;color:#FFFFFF!important;border:0!important;border-bottom:3px solid #B3261E!important;border-radius:6px!important;font-weight:700!important;text-decoration:none!important}
+.osn-header .menu-btn,.osn-header #menuBtn,.osn-header .menu{background:transparent!important;color:var(--osn-hdr-title)!important;border:1.5px solid var(--osn-hdr-line)!important;border-radius:6px!important;box-shadow:none!important}
+.osn-header .menu-btn:hover,.osn-header #menuBtn:hover,.osn-header .menu:hover{background:var(--osn-hdr-line)!important;color:var(--osn-hdr-bg)!important;filter:none!important}
+.osn-header :focus-visible{outline-color:#B3261E!important}
+footer.osn-footer,.osn-footer{background:var(--surface,#FFFFFF)!important;color:var(--muted,#536070)!important;border-top:3px solid var(--osn-ftr-rule)!important}
+.osn-footer strong,.osn-footer b{color:var(--osn-hdr-title)!important}
+.osn-footer a{color:var(--osn-hdr-title)!important}
+</style>
+<style id="osn-site-tidy-style">
+/* ==== Site tidy: one opening-page layout and one header layout for every chapter ==== */
+.osn-header .menu-btn,.osn-header #menuBtn,.osn-header #menu-btn,.osn-header #menubtn,.osn-header #menu,.osn-header .menu{order:99;margin-left:auto}
+.osn-x-row{display:flex;flex-wrap:wrap;gap:.6rem;margin:1rem 0}
+.osn-x-btn{display:inline-flex;align-items:center;justify-content:center;gap:.4rem;min-height:44px;padding:.6rem 1rem;border-radius:6px;border:1.5px solid var(--osn-hdr-title,#1E3A5F);background:transparent;color:var(--osn-hdr-title,#1E3A5F)!important;font-weight:700;font-size:.95rem;line-height:1.2;text-decoration:none!important;cursor:pointer}
+.osn-x-btn.primary{background:var(--osn-hdr-title,#1E3A5F);color:var(--osn-hdr-bg,#FFFFFF)!important}
+.osn-x-row.on-dark .osn-x-btn{border-color:#FFFFFF;color:#FFFFFF!important}
+.osn-x-row.on-dark .osn-x-btn.primary{background:#FFFFFF;color:#1E3A5F!important}
+main a.pptx-btn{background:transparent!important;color:var(--osn-hdr-title,#1E3A5F)!important;border:1.5px solid var(--osn-hdr-title,#1E3A5F)!important}
+.osn-x-btn:hover{filter:brightness(1.12)}
+@media (hover:none){.osn-x-btn:hover{filter:none}}
+/* ---- the shared opening page (built by the site tidy script) ---- */
+main .osn-open{max-width:56rem;margin:0 0 2rem;padding:.25rem 0 0;color:inherit}
+main .osn-open p.osn-kicker{margin:0 0 .45rem!important;padding:0!important;font-size:.8rem!important;line-height:1.3!important;font-weight:700!important;letter-spacing:.08em!important;text-transform:uppercase!important;color:#A1221B!important;background:none!important;border:0!important}
+main .osn-open.osn-dark p.osn-kicker{color:#F28B82!important}
+main .osn-open h1.osn-h1{margin:0 0 .6rem!important;padding:0!important;font-size:clamp(1.6rem,1.15rem + 1.5vw,2.2rem)!important;line-height:1.2!important;font-weight:700!important;letter-spacing:-.01em!important;color:var(--osn-hdr-title,#1E3A5F)!important;background:none!important;border:0!important;text-transform:none!important}
+main .osn-open h1.osn-h1::after{content:"";display:block;width:56px;height:4px;margin-top:.8rem;border-radius:2px;background:#B3261E}
+main .osn-open.osn-dark h1.osn-h1::after{background:#E5534A}
+main .osn-open p.osn-by{margin:0!important;padding:0!important;font-size:.95rem!important;line-height:1.5!important;color:inherit!important;opacity:.8;background:none!important;border:0!important}
+main .osn-open p.osn-x-row{margin:1.1rem 0 1.5rem!important;padding:0!important;background:none!important;border:0!important}
+main .osn-open p.osn-lead{margin:0 0 1rem!important;padding:0!important;max-width:70ch;font-size:1.05rem!important;line-height:1.6!important;color:inherit!important;background:none!important;border:0!important}
+main .osn-open p.osn-note{margin:0 0 1rem!important;padding:.75rem 1rem!important;max-width:70ch;line-height:1.55!important;border:0!important;border-left:4px solid #B3261E!important;border-radius:0 6px 6px 0!important;background:color-mix(in srgb,currentColor 6%,transparent)!important;color:inherit!important}
+main .osn-open h2.osn-h2{margin:1.9rem 0 .65rem!important;padding:0!important;font-size:1.25rem!important;line-height:1.3!important;font-weight:700!important;letter-spacing:0!important;text-transform:none!important;color:var(--osn-hdr-title,#1E3A5F)!important;background:none!important;border:0!important}
+main .osn-open h2.osn-h2::before,main .osn-open h2.osn-h2::after{content:none!important}
+main .osn-open ul.osn-how{margin:0!important;padding:0 0 0 1.25rem!important;max-width:70ch;list-style:disc outside!important;background:none!important;border:0!important}
+main .osn-open ul.osn-how li{display:list-item!important;margin:0 0 .45rem!important;padding:0!important;line-height:1.55!important;background:none!important;border:0!important}
+main .osn-open ul.osn-toc{margin:0!important;padding:0!important;list-style:none!important;columns:2 17rem;column-gap:2rem;background:none!important;border:0!important;display:block!important}
+main .osn-open ul.osn-toc li{display:block!important;break-inside:avoid;margin:0!important;padding:0!important;background:none!important;border:0!important;box-shadow:none!important}
+main .osn-open ul.osn-how li::before,main .osn-open ul.osn-toc li::before,main .osn-open ul.osn-toc li::after{content:none!important}
+main .osn-open ul.osn-toc a{display:flex!important;align-items:center;min-height:44px;margin:0!important;padding:.4rem .2rem!important;border:0!important;border-bottom:1px solid color-mix(in srgb,currentColor 18%,transparent)!important;border-radius:0!important;background:none!important;box-shadow:none!important;color:var(--osn-hdr-title,#1E3A5F)!important;font-weight:600!important;line-height:1.35!important;text-decoration:none!important}
+main .osn-open ul.osn-toc a:hover{text-decoration:underline!important}
+</style>
+<style id="survival-math-style">
+/* ==== Survival Math additions (uses the site's own colour variables, light and dark) ==== */
+.sm-formula{margin:1.6rem 0;padding:1.15rem 1.2rem 1.25rem;background:var(--accent-soft);border:solid var(--accent);border-width:2px 0;text-align:center}
+.sm-formula .lbl{display:block;margin:0 0 .45rem;font-size:.8rem;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:var(--link)}
+.sm-formula .f{display:block;font-size:clamp(1.15rem,.9rem + 1.3vw,1.6rem);font-weight:700;line-height:1.5;color:var(--accent)}
+.sm-formula .short{display:block;margin-top:.35rem;font-family:var(--osn-mono);font-size:1.05rem;color:var(--ink)}
+.sm-say{font-size:1.1rem;font-weight:600;border-left:4px solid var(--terracotta);padding:.35rem 0 .35rem .9rem;margin:1.2rem 0}
+.sm-pair{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:.8rem;margin:1rem 0}
+@media (max-width:620px){.sm-pair{grid-template-columns:1fr}}
+.sm-card{padding:.75rem .95rem;background:var(--surface);border:1px solid var(--line-strong);border-radius:4px}
+.sm-card .who{display:block;margin-bottom:.25rem;font-size:.75rem;font-weight:700;letter-spacing:.07em;text-transform:uppercase;color:var(--muted)}
+.sm-card .what{display:block;font-family:var(--osn-mono);font-size:1.02rem;font-weight:600;line-height:1.45}
+.sm-ex{margin:1.8rem 0;padding:1.1rem 1.3rem 1.3rem;background:var(--surface);border:1px solid var(--line);border-top:3px solid var(--accent);border-radius:0 0 6px 6px}
+.sm-ex>h3{margin:0 0 .2rem;font-size:1.2rem}
+.sm-ex .why{margin:0 0 .6rem;color:var(--muted)}
+.sm-step{display:grid;grid-template-columns:5.2rem minmax(0,1fr);gap:.2rem .8rem;align-items:start;margin:.75rem 0 0;padding-top:.75rem;border-top:1px solid var(--line)}
+.sm-step>b{font-size:.82rem;letter-spacing:.07em;text-transform:uppercase;color:var(--link);padding-top:.15rem}
+.sm-step>div>p{margin:0 0 .4rem}
+.sm-step>div>p:last-child{margin-bottom:0}
+@media (max-width:520px){.sm-step{grid-template-columns:1fr}}
+.keys{display:flex;flex-wrap:wrap;align-items:center;gap:.35rem;margin:.2rem 0 .5rem}
+.keys kbd{display:inline-grid;place-items:center;min-width:2.3rem;min-height:2.3rem;padding:.15rem .55rem;font-family:var(--osn-mono);font-size:1rem;font-weight:600;color:var(--ink);background:var(--sand);border:1.5px solid var(--line-strong);border-bottom-width:2.5px;border-radius:5px}
+.keys kbd.op{background:var(--accent);color:var(--surface);border-color:var(--accent)}
+.keys .res{font-family:var(--osn-mono);font-size:1.15rem;font-weight:600;padding-left:.3rem}
+.keys .scr{font-family:var(--osn-mono);padding:.15rem .5rem;border:1.5px dashed var(--line-strong);border-radius:6px;color:var(--ink)}
+.sm-give{display:inline-block;margin:.2rem 0 0;padding:.4rem .85rem;background:var(--ok-soft);border:1.5px solid var(--ok);border-radius:6px;font-weight:700;color:var(--ink)}
+.sm-stop{display:inline-block;padding:.4rem .85rem;background:var(--bad-soft);border:1.5px solid var(--bad);border-radius:6px;font-weight:700;color:var(--ink)}
+/* numbered steps: a plain list, not a stack of boxes */
+ol.steps>li{margin:.3rem 0;padding:.3rem 0 .3rem 2.5rem;background:none;border:0;border-radius:0}
+ol.steps>li::before{left:0;top:.35rem}
+ol.sm-checks{counter-reset:c;list-style:none;padding:0;margin:1.2rem 0}
+ol.sm-checks>li{counter-increment:c;position:relative;margin:0;padding:1rem 0 1rem 3rem;border-top:1px solid var(--line)}
+ol.sm-checks>li:last-child{border-bottom:1px solid var(--line)}
+ol.sm-checks>li::before{content:counter(c);position:absolute;left:0;top:1rem;width:1.9rem;height:1.9rem;border-radius:50%;background:var(--accent);color:var(--surface);display:grid;place-items:center;font-weight:700}
+ol.sm-checks>li>strong:first-child{display:block;font-size:1.08rem;color:var(--accent)}
+ol.sm-checks>li p{margin:.3rem 0 0}
+.sm-card2{margin:1.4rem 0;padding:1.3rem 1.5rem 1.4rem;background:var(--surface);border:1px solid var(--line-strong);border-top:3px solid var(--terracotta);border-radius:0 0 6px 6px}
+.sm-card2 h3{margin:.9rem 0 .35rem;font-size:1.05rem}
+.sm-card2 h3:first-child{margin-top:0}
+.sm-card2 ul,.sm-card2 ol{margin:.2rem 0 0;padding-left:1.3rem}
+.sm-card2 li{margin:.25rem 0}
+/* Plug It In tool */
+.plug{margin:1.4rem 0;padding:1.1rem 1.3rem 1.3rem;background:var(--surface);border:1px solid var(--line);border-top:3px solid var(--terracotta);border-radius:0 0 6px 6px}
+.plug .row{display:grid;grid-template-columns:minmax(0,1fr) 7.5rem;gap:.5rem;margin:0 0 .85rem}
+.plug label{display:block;grid-column:1/-1;font-weight:700;color:var(--accent)}
+.plug label small{display:block;font-weight:400;color:var(--muted)}
+.plug input,.plug select,.numrow input{width:100%;min-height:44px;padding:.5rem .65rem;border:1.5px solid var(--line-strong);border-radius:6px;background:var(--surface);color:var(--ink);font:inherit;font-family:var(--osn-mono);font-size:1.05rem}
+.plug .out{margin-top:1rem}
+.plug .out p{margin:.5rem 0}
+.plug .flag{padding:.6rem .85rem;border-radius:8px;border:1.5px solid var(--bad);background:var(--bad-soft)}
+.plug .fine{padding:.6rem .85rem;border-radius:8px;border:1.5px solid var(--ok);background:var(--ok-soft)}
+/* Type-the-answer questions */
+.numrow{display:flex;flex-wrap:wrap;align-items:center;gap:.6rem;margin:.2rem 0 0}
+.numrow label{font-weight:700}
+.numrow input{width:9rem}
+.numrow .unit{color:var(--muted)}
+.fb .sol{margin:.5rem 0 0}
+.fb .sol b{color:var(--accent)}
+
+/* Contents page */
+.sm-wide{max-width:62rem;margin:0 auto;padding:2rem clamp(1rem,4vw,3rem) 3rem}
+.sm-sheet .tbl table{min-width:34rem}
+.sm-wide .tbl td.fx{font-family:var(--osn-mono);font-size:.9rem}
+@media print{.plug,.numrow{break-inside:avoid}}
+/* main only takes focus so screen readers land on the new page; it is not a control, so no focus ring around the whole page */
+#main:focus,#main:focus-visible,#page h1[tabindex="-1"]:focus,#page h2[tabindex="-1"]:focus{outline:none}
+/* tools with a one-column row, a unit label beside a field, and the Find the Numbers counter */
+.plug .row.one{grid-template-columns:1fr}
+.plug .u{align-self:center;font-family:var(--osn-mono);color:var(--muted)}
+.plug .fi-count{margin:0 0 .4rem;font-size:.85rem;font-weight:700;letter-spacing:.06em;text-transform:uppercase;color:var(--muted)}
+.sm-ladder{margin:1.2rem 0;padding:.9rem 1rem;background:var(--surface);border:1.5px solid var(--line-strong);border-radius:8px;text-align:center}
+.sm-ladder .units{display:block;font-family:var(--osn-mono);font-size:clamp(1.05rem,.9rem + 1vw,1.4rem);font-weight:600;color:var(--accent)}
+.sm-ladder .how{display:block;margin-top:.35rem;color:var(--muted)}
+:root[data-theme="dark"] .osn-header :focus-visible{outline-color:#F07B72!important}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]) .osn-header :focus-visible{outline-color:#F07B72!important}}
+@media (max-width:400px){.osn-header .brand .site{font-size:1rem;overflow-wrap:anywhere}}
+.sr-only{position:absolute!important;width:1px;height:1px;margin:-1px;padding:0;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap;border:0}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{transition:none!important;animation:none!important}.btn:active,.btn2:active,.qbtn:active,.btn-primary:active,.pager a:active{transform:none!important}}
+
+.sm-card .what small{display:block;font-size:.85rem;font-weight:400;color:var(--muted)}
+.sm-one{margin:1rem 0;max-width:34rem}
+/* formula sheet */
+.sm-wide h2{margin-top:2.2rem}
+.sm-wide button.osn-x-btn{font:inherit;font-weight:700;font-size:.95rem}
+@media print{.osn-x-row,.osn-footer{display:none!important}.sm-wide{padding:0;max-width:none}.sm-wide h2{margin-top:1.2rem}.tbl{break-inside:avoid}body{background:#fff}}
+/* glossary page */
+.sm-gloss dl.gloss{columns:2 22rem;column-gap:2.4rem;margin:1.6rem 0 0}
+.sm-gloss dl.gloss dt{font-weight:700;color:var(--accent);margin-top:.8rem;break-after:avoid}
+.sm-gloss dl.gloss dd{margin:.15rem 0 0;break-before:avoid}
+.sm-gloss .gch{color:var(--muted);font-size:.88em;white-space:nowrap}
+/* ==== contents page: the cover beside the title, then one ruled list for each part ==== */
+.sm-title{display:grid;grid-template-columns:13.5rem minmax(0,1fr);gap:2.4rem;align-items:center;margin:0 0 1.8rem}
+.sm-cover .sm-svg{display:block;width:100%;height:auto;border-radius:3px;box-shadow:0 1px 2px rgba(15,23,34,.25),0 8px 22px rgba(15,23,34,.22)}
+:root[data-theme="dark"] .sm-cover .sm-svg{outline:1px solid var(--line)}
+@media (max-width:760px){.sm-title{grid-template-columns:1fr;gap:1.4rem}.sm-cover{width:9.5rem}}
+.sm-wide .sm-part{margin:2.6rem 0 0;padding:0 0 .55rem;border-bottom:2px solid var(--accent);font-size:1.25rem}
+.sm-part small{display:block;margin-top:.15rem;font-weight:400;font-size:.95rem;color:var(--muted)}
+.sm-levels{list-style:none;margin:0;padding:0}
+.sm-lv{margin:0;max-width:none;border-bottom:1px solid var(--line)}
+.sm-lv a{display:grid;grid-template-columns:2.2rem minmax(0,1fr) minmax(0,1.15fr);gap:.2rem .9rem;align-items:baseline;padding:.8rem 0;text-decoration:none;color:var(--ink)}
+.sm-lv a:hover{background:var(--accent-soft)}
+.sm-lv a:hover .ti,.sm-lv a:focus-visible .ti{text-decoration:underline;text-underline-offset:3px}
+.sm-lv .no{font-size:1.3rem;font-weight:700;line-height:1.2;color:var(--link)}
+.sm-lv .ti{font-size:1.08rem;font-weight:700;line-height:1.35;color:var(--accent)}
+.sm-lv .ti .badge{vertical-align:.1em}
+.sm-lv .fx{font-size:.95rem;line-height:1.5;color:var(--muted)}
+@media (max-width:700px){.sm-lv a{grid-template-columns:2.2rem minmax(0,1fr)}.sm-lv .fx{grid-column:2}}
+/* teaching figures (figures.py): a white plate in both themes, so the drawing and its lettering keep their contrast */
+.sm-fig{margin:1.8rem 0;padding:0;max-width:26rem}
+/* text flows around a figure (sm-wrap), or a worked example stands next to it (sm-side). One column on a phone or tablet */
+.sm-wrap{display:flow-root}
+.sm-side{margin:1.8rem 0}
+.sm-side>.sm-ex{margin:0}
+@media screen and (min-width:760px) and (max-width:900px),screen and (min-width:1120px),print{
+.sm-wrap>.sm-fig{float:right;width:46%;max-width:23rem;margin:.4rem 0 1.2rem 1.8rem}
+.sm-wrap>.box,.sm-wrap>.tbl,.sm-wrap>.sm-formula,.sm-wrap>.sm-ladder,.sm-wrap>.sm-one{display:flow-root}
+.sm-wrap>.tbl table{min-width:0}
+.sm-wrap>.tbl th,.sm-wrap>.tbl td{padding:.5rem .5rem}
+.sm-wrap>.tbl tbody th{white-space:nowrap}
+.sm-wrap>ol.sm-checks>li,.sm-wrap>p.formula{display:flow-root}
+.sm-side{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,46%);gap:1.6rem;align-items:start}
+.sm-side>.sm-fig{margin:0}
+.sm-side .sm-step{grid-template-columns:1fr}
+.sm-side .sm-pair{grid-template-columns:1fr}
+}
+.sm-fig .sm-svg{display:block;width:100%;height:auto;background:#fff;border:1px solid var(--line-strong);border-radius:6px}
+.sm-fig figcaption{margin-top:.6rem;font-size:.95rem;color:var(--muted);line-height:1.5}
+.sm-fig figcaption strong{color:var(--accent)}
+.sm-figzoom{display:none;margin:.5rem 0 0;padding:.45rem .9rem;min-height:44px;font:inherit;font-weight:700;font-size:.92rem;color:var(--accent);background:transparent;border:1.5px solid var(--accent);border-radius:6px;cursor:pointer}
+@media (max-width:760px){
+.sm-figzoom{display:block}
+.sm-fig .sm-svg{cursor:zoom-in}
+.sm-fig.zoom{overflow-x:auto}
+.sm-fig.zoom .sm-svg{width:40rem;max-width:none;cursor:zoom-out}
+}
+@media print{.sm-fig{break-inside:avoid}.sm-figzoom{display:none}}
+
+/* formula sheet in print: two pages. main.sm-sheet is only on the formula sheet, so no chapter page changes, and none of this applies on screen */
+@media print{
+@page{margin:8mm}
+body:has(.sm-sheet) .skip,body:has(.sm-sheet) .osn-header,body:has(.sm-sheet) .osn-footer,.sm-sheet .osn-x-row,.sm-sheet button{display:none!important}
+.sm-sheet{font-size:9.3pt;line-height:1.18}
+.sm-sheet p,.sm-sheet li{font-size:inherit;line-height:inherit;margin:0 0 .2rem;max-width:none}
+.sm-sheet .osn-open{margin:0 0 .2rem;padding:0;border:0;background:none}
+main.sm-sheet .osn-open p.osn-kicker{display:none!important}
+main.sm-sheet .osn-open p.osn-by{font-size:9pt!important;line-height:1.25!important;margin:0!important}
+main.sm-sheet .osn-open h1.osn-h1{font-size:16pt!important;line-height:1.15!important;margin:.1rem 0!important}
+main.sm-sheet .osn-open h1.osn-h1::after{display:none}
+main.sm-sheet .osn-open p.osn-lead{font-size:9.5pt!important;line-height:1.3!important;margin:.15rem 0 0!important;max-width:none}
+.sm-sheet h2{font-size:11pt;line-height:1.2;margin:.45rem 0 .1rem;break-after:avoid}
+.sm-sheet ol.steps{margin:0 0 .2rem;padding:0}
+.sm-sheet ol.steps>li{margin:0 0 .1rem;padding:0 0 0 1.6rem;border:0;background:none}
+.sm-sheet ol.steps>li::before{left:0;top:0;width:1.15rem;height:1.15rem;font-size:9pt}
+.sm-sheet>ul{margin:0 0 .2rem;padding-left:1.1rem;columns:2;column-gap:1.6rem}
+.sm-sheet>ul li{margin:0 0 .1rem;font-size:9pt;line-height:1.2;break-inside:avoid}
+.sm-sheet .tbl{margin:.15rem 0 .25rem;overflow:visible;break-inside:auto}
+.sm-sheet .tbl table{min-width:0;width:100%;border-collapse:collapse}
+.sm-sheet .tbl:not([aria-label^="Every formula"]){break-inside:avoid}
+.sm-sheet caption{break-after:avoid;font-size:9pt;line-height:1.25;padding:0 0 .1rem;text-align:left}
+.sm-sheet th,.sm-sheet td{padding:.05rem .3rem;font-size:9pt;line-height:1.15;vertical-align:top}
+.sm-sheet thead{display:table-header-group}
+.sm-sheet tr{break-inside:avoid}
+.sm-sheet .tbl[aria-label^="Every formula"] th:first-child{width:3.4rem!important}
+.sm-sheet .tbl[aria-label^="Every formula"] th:nth-child(2){width:20%!important}
+.sm-sheet .tbl td.fx{font-size:9pt}
+.sm-sheet .tbl td.fx .say{font-family:"Atkinson Hyperlegible Next",-apple-system,"Segoe UI",Roboto,sans-serif}
+.sm-sheet .badge{font-size:9pt;padding:0 .2rem}
+.sm-sheet .note{font-size:9pt;margin:0 0 .2rem}
+.sm-sheet .sm-say{font-size:10pt;margin:.25rem 0;padding:.05rem 0 .05rem .5rem}
+.sm-sheet a.xref{text-decoration:none}
+}
+
+/* mobile pass, Dec 2026: tables fit phones, unit stays by the answer box, dark Menu hover readable, bigger menu taps, MC marks not by colour alone, calculator "=" stays with its result */
+@media screen and (max-width:620px){
+.tbl table,.sm-sheet .tbl table{min-width:0}
+.sm-wide .tbl th[style*="width"]{width:auto!important}
+.sm-wide .tbl th,.sm-wide .tbl td{padding:.5rem .4rem}
+}
+.tbl tbody th{vertical-align:top}
+.numrow label{flex:1 0 100%}
+:root[data-theme="dark"] .osn-header #menuBtn:hover,:root[data-theme="dark"] .osn-header .menu-btn:hover{color:var(--osn-hdr-title)!important}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]) .osn-header #menuBtn:hover,:root:not([data-theme="light"]) .osn-header .menu-btn:hover{color:var(--osn-hdr-title)!important}}
+@media (max-width:900px){#toc a{min-height:44px;align-items:center}.portal-nav-row a{min-height:44px;display:flex;align-items:center;justify-content:center}}
+.opt.right>span:last-child::after{content:" \2713  Correct answer";font-weight:700}
+.opt.wrong>span:last-child::after{content:" \2717  Your answer";font-weight:700}
+.keys .eq{display:inline-flex;align-items:center;gap:.35rem;white-space:nowrap}
+
+@media screen and (max-width:620px){.sm-sheet .tbl td:first-child{white-space:nowrap}}
+.opt.right>span:last-child::after{content:" \2713  Correct answer"/"Correct answer"}
+.opt.wrong>span:last-child::after{content:" \2717  Your answer"/"Your answer"}
+
+/* Dec 21, 2026: math tips, and the chart, order and label shown above a case question */
+.box-math-tip{--c:var(--c-deeper)}
+.sm-lead{margin:2rem 0 1rem;padding-top:1rem;border-top:3px solid var(--c-deeper)}
+.sm-lead h3{margin-top:0}
+.sm-lead .tbl table{min-width:0}
+.sm-lead tbody th{width:38%}
+</style>
+<style id="osn-a11y-fixes">
+/* Colour contrast fixes found by axe-core (optimize_site.py) */
+.sm-figtext{margin:.55rem 0 0;max-width:44rem}.sm-figtext summary{display:inline-flex;align-items:center;min-height:44px;cursor:pointer;font-weight:700;font-size:.95rem;color:var(--accent)}.sm-figtext p{margin:.3rem 0 0;font-size:1rem;line-height:1.55;color:var(--ink)}@media print{.sm-figtext{display:none}}:root[data-theme="dark"] main .osn-open p.osn-kicker{color:#F28B82!important}@media (prefers-color-scheme:dark){:root:not([data-theme="light"]) main .osn-open p.osn-kicker{color:#F28B82!important}}
+</style>
+<style id="osn-logo">
+/* Header logo (optimize_site.py), drawn by _tools/make_logo_files.py. The title has a light and a dark version. */
+html body .osn-header [class*="crest"]{display:block!important;flex:none;width:auto!important;height:auto!important;min-width:0!important;padding:0!important;background:none!important;border:0!important;border-radius:0!important;box-shadow:none!important}
+.osn-logo-mark{display:block;height:54px;width:auto;max-width:none;margin:0;border:0;border-radius:0;background:none}
+.osn-logo-title{display:block;width:304px;max-width:100%;height:auto;margin:0;border:0;border-radius:0;background:none}
+.osn-logo-title.on-dark{display:none}
+html[data-theme="dark"] .osn-logo-title.on-dark{display:block}
+html[data-theme="dark"] .osn-logo-title.on-light{display:none}
+@media (prefers-color-scheme:dark){html:not([data-theme="light"]) .osn-logo-title.on-dark{display:block}html:not([data-theme="light"]) .osn-logo-title.on-light{display:none}}
+@media (max-width:700px){.osn-logo-mark{height:42px}.osn-logo-title{width:min(228px,50vw)}}
+@media print{html .osn-logo-title.on-dark{display:none!important}html .osn-logo-title.on-light{display:block!important}}
+</style>
+<script id="osn-jsonld" type="application/ld+json">
+{
+ "@context": "https://schema.org",
+ "@type": [
+  "Book",
+  "LearningResource"
+ ],
+ "name": "Clinical Nursing Skills: A Canadian Open Text",
+ "url": "https://opensourcenursing.ca/Clinical_Nursing_Skills/",
+ "bookEdition": "First Edition",
+ "inLanguage": "en-CA",
+ "isAccessibleForFree": true,
+ "license": "https://creativecommons.org/licenses/by-nc-sa/4.0/",
+ "author": {
+  "@type": "Person",
+  "name": "Andrew Lee",
+  "honorificSuffix": "BEd, BN, MN, RN, CCN(C)"
+ },
+ "publisher": {
+  "@type": "Organization",
+  "name": "Open Source Nursing",
+  "url": "https://opensourcenursing.ca/"
+ },
+ "description": "Clinical Nursing Skills: A Canadian Open Text. 167 skills for Canadian RPN and RN students, in 20 chapters, with step-by-step tables and the reason and evidence for every step.",
+ "educationalLevel": "Practical nursing and registered nursing students"
+}
+</script>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="osn-header" role="banner">
+  <a class="crest" href="../index.html#home" aria-label="OpenSourceNursing.ca home"><img class="osn-logo-mark" src="../assets/img/logo/osn-mark-88b65076.svg" width="224" height="210" alt=""></a>
+  <div class="brand">
+    <a class="site" href="../index.html#home"><img class="osn-logo-title on-light" src="../assets/img/logo/osn-title-light-b0d1d3cc.svg" width="1056" height="102" alt="OpenSourceNursing.ca"><img class="osn-logo-title on-dark" src="../assets/img/logo/osn-title-dark-8bb4c8c0.svg" width="1056" height="102" alt="OpenSourceNursing.ca"></a>
+    <span class="tag">Canadian Open Educational Resources for Nursing Education • CC BY-NC-SA 4.0</span>
+  </div>
+  <div class="booktitle" id="hdrBook">Clinical Nursing Skills: A Canadian Open Text</div>
+  
+</header>
+<main id="main" tabindex="-1" class="sm-wide sm-toc">
+<div class="osn-open">
+<div class="sm-title">
+<div class="sm-cover" aria-hidden="true"><img src="../assets/img/home/clinical-skills-cover-aea09fe0.svg" width="612" height="792" alt="" style="display:block;width:100%;height:auto"></div>
+<div>
+<p class="osn-kicker">OpenSourceNursing.ca · First Edition, December 2026</p>
+<h1 class="osn-h1">Clinical Nursing Skills: A Canadian Open Text</h1>
+<p class="osn-by">Andrew Lee, BEd, BN, MN, RN, CCN(C) · Open Source Nursing · CC BY-NC-SA 4.0</p>
+<p class="osn-x-row"><a class="osn-x-btn primary" href="CNS01_Foundations.html">Start with Chapter 1 →</a><a class="osn-x-btn" href="Clinical_Nursing_Skills.pdf" download>Download the book (PDF, 16 MB)</a></p>
+<p class="osn-x-row"><a class="osn-x-btn" href="reference.html">Skills A to Z, glossary and usual values</a><a class="osn-x-btn" href="Clinical_Nursing_Skills_Checklists.pdf" download>Download the checklists (PDF, steps only)</a></p>
+</div></div>
+<p class="osn-lead">167 clinical skills for Canadian practical nursing and registered nursing students, with the reason and the evidence for every step.</p>
+<p class="osn-lead">The skills are mapped to the College of Nurses of Ontario entry-to-practice competencies for RPNs and RNs. Each chapter ends with a summary, key terms, an unfolding case and practice questions with full rationales.</p>
+<h2 class="osn-h2">Every skill works the same way</h2>
+<ul class="osn-how">
+<li><strong>Scope and equipment.</strong> What the skill is for, who may do it in Ontario, and what to bring.</li>
+<li><strong>Steps.</strong> Each step has its reason and its source. A star (★) marks a critical step: skip it or do it wrongly, and it could injure the client or you, with no later step to catch the mistake.</li>
+<li><strong>After.</strong> Lifespan notes, what to report, and an example of what to chart.</li>
+</ul>
+<p><strong>RPN and RN students</strong> learn the same skills and the same critical steps. RN students also need the RN Focus boxes and the questions marked RN: clients who are complex, less predictable or at higher risk, and assigning care.</p>
+<p><strong>This is an Ontario book.</strong> Its laws, scope of practice and competencies are Ontario’s. Elsewhere in Canada the steps and the evidence still apply, but check your own regulator’s rules wherever you see a Scope in Practice box.</p>
+<p><strong>What is not here:</strong> 12-lead electrocardiograms and telemetry, implanted port access, parenteral nutrition, subcutaneous infusions (hypodermoclysis), eye and ear irrigation, casts, splints and bandaging, mental status and suicide risk screening, and admission, transfer and discharge as a process.</p>
+<p>Policies and products differ between agencies. When this book and your agency’s policy differ, follow the policy, and ask why.</p>
+</div>
+<h2 style="margin-top:2.2rem">The 20 chapters</h2>
+<h2 class="sm-part">Part I: Foundations for Safe Care</h2>
+<ul class="sm-levels">
+<li class="sm-lv"><a class="sm-lva" href="CNS01_Foundations.html"><span class="no"><span class="sr-only">Chapter </span>1</span><span class="ti">Foundations: Scope, Consent, Identification and Documentation</span><span class="fx plain">The before-and-after care routine, two client identifiers, informed consent and teach-back, controlled acts and scope of practice, electronic documentation, and SBAR reporting and handover.</span></a></li>
+<li class="sm-lv"><a class="sm-lva" href="CNS02_Infection_Prevention.html"><span class="no"><span class="sr-only">Chapter </span>2</span><span class="ti">Infection Prevention and Control</span><span class="fx plain">Hand hygiene, point-of-care risk assessment, putting on and taking off PPE, N95 seal checks, contact, droplet and airborne precautions, sharps safety and needlestick response.</span></a></li>
+<li class="sm-lv"><a class="sm-lva" href="CNS03_Mobility.html"><span class="no"><span class="sr-only">Chapter </span>3</span><span class="ti">Safe Client Handling, Positioning and Mobility</span><span class="fx plain">Safe client handling, bed positions and the 30-degree tilt, slider sheets, logrolling, dangling, transfer belts, mechanical lifts, assisted walking, canes, walkers, crutches and range-of-motion exercises.</span></a></li>
+<li class="sm-lv"><a class="sm-lva" href="CNS04_Hygiene.html"><span class="no"><span class="sr-only">Chapter </span>4</span><span class="ti">Hygiene, Skin Integrity and Bedmaking</span><span class="fx plain">Bed baths, perineal care, mouth care for conscious and unconscious clients, dentures, hair care and shaving, foot and nail care, eyes, ears and hearing aids, bedmaking, the Braden Scale, and pressure injury prevention in every skin tone.</span></a></li>
+</ul>
+<h2 class="sm-part">Part II: Assessment and Comfort</h2>
+<ul class="sm-levels">
+<li class="sm-lv"><a class="sm-lva" href="CNS05_Vital_Signs.html"><span class="no"><span class="sr-only">Chapter </span>5</span><span class="ti">Vital Signs and Body Measurements</span><span class="fx plain">Temperature routes, radial and apical pulse, pulse deficit, respirations, manual and automated blood pressure, orthostatic vital signs, pulse oximetry, height, weight and BMI, and early warning scores.</span></a></li>
+<li class="sm-lv"><a class="sm-lva" href="CNS06_Physical_Assessment.html"><span class="no"><span class="sr-only">Chapter </span>6</span><span class="ti">Physical Assessment Techniques</span><span class="fx plain">Head-to-toe assessment, lung and heart sounds, abdominal assessment, the Glasgow Coma Scale and pupils, neurovascular checks and compartment syndrome, pulses, capillary refill and edema, delirium screening, and swallowing screening after a stroke.</span></a></li>
+<li class="sm-lv"><a class="sm-lva" href="CNS07_Pain_Comfort.html"><span class="no"><span class="sr-only">Chapter </span>7</span><span class="ti">Pain Assessment and Comfort Measures</span><span class="fx plain">Pain assessment with the numeric scale, FLACC and PAINAD, bias in pain care, safe heat and cold, positioning, relaxation and distraction, and monitoring sedation and breathing with opioids and PCA.</span></a></li>
+</ul>
+<h2 class="sm-part">Part III: Nutrition, Elimination and Specimens</h2>
+<ul class="sm-levels">
+<li class="sm-lv"><a class="sm-lva" href="CNS08_Nutrition_Enteral.html"><span class="no"><span class="sr-only">Chapter </span>8</span><span class="ti">Nutrition, Feeding and Enteral Tubes</span><span class="fx plain">Assisting with meals, dysphagia and thickened fluids, intake and output, inserting a nasogastric tube, checking tube placement with X-ray and pH, enteral feeding, giving medications by tube, gastrostomy care and removing a nasogastric tube.</span></a></li>
+<li class="sm-lv"><a class="sm-lva" href="CNS09_Urinary.html"><span class="no"><span class="sr-only">Chapter </span>9</span><span class="ti">Urinary Elimination and Catheterization</span><span class="fx plain">Bedpans and urinals, commodes and continence plans, bladder scanning, intermittent catheterization, female and male indwelling catheter insertion, catheter care and drainage bags, removal and voiding checks, and external catheters.</span></a></li>
+<li class="sm-lv"><a class="sm-lva" href="CNS10_Bowel_Ostomy.html"><span class="no"><span class="sr-only">Chapter </span>10</span><span class="ti">Bowel Elimination and Ostomy Care</span><span class="fx plain">Bowel routines and constipation, rectal suppositories, enemas and the risks of sodium phosphate, fecal impaction and autonomic dysreflexia, emptying an ostomy pouch, ileostomy output, and changing a pouch and skin barrier.</span></a></li>
+<li class="sm-lv"><a class="sm-lva" href="CNS11_Specimens_POCT.html"><span class="no"><span class="sr-only">Chapter </span>11</span><span class="ti">Specimen Collection and Point-of-Care Testing</span><span class="fx plain">Specimen identification and labelling at the bedside, capillary blood glucose, urine dipsticks, midstream, catheter and 24-hour urine, stool tests for C. difficile and colon cancer screening, nasopharyngeal, throat and MRSA swabs, and the Levine wound swab.</span></a></li>
+</ul>
+<h2 class="sm-part">Part IV: Medications and Intravenous Therapy</h2>
+<ul class="sm-levels">
+<li class="sm-lv"><a class="sm-lva" href="CNS12_Medications.html"><span class="no"><span class="sr-only">Chapter </span>12</span><span class="ti">Medication Administration: Principles and Non-Parenteral Routes</span><span class="fx plain">Medication rights, three checks and the eMAR, high-alert medications, independent double checks, controlled-substance counts, oral, sublingual and buccal medications, crushing, transdermal patches, eye drops, ear drops, nasal sprays, inhalers, nebulizers, and rectal and vaginal medications.</span></a></li>
+<li class="sm-lv"><a class="sm-lva" href="CNS13_Injections.html"><span class="no"><span class="sr-only">Chapter </span>13</span><span class="ti">Injections: Intradermal, Subcutaneous and Intramuscular</span><span class="fx plain">Drawing up from vials and ampules, reconstitution, mixing insulins, insulin pens, the tuberculin skin test, subcutaneous anticoagulants and intramuscular sites, landmarks and the Z-track technique.</span></a></li>
+<li class="sm-lv"><a class="sm-lva" href="CNS14_IV_Therapy.html"><span class="no"><span class="sr-only">Chapter </span>14</span><span class="ti">Intravenous Therapy and Vascular Access</span><span class="fx plain">Starting a peripheral IV, venipuncture and order of draw, priming tubing, infusion pumps, gravity drip rates, changing bags and tubing, flushing, secondary and IV push medications, site assessment and removal, PICC dressing changes, and blood transfusion.</span></a></li>
+</ul>
+<h2 class="sm-part">Part V: Wounds, Breathing and Surgery</h2>
+<ul class="sm-levels">
+<li class="sm-lv"><a class="sm-lva" href="CNS15_Wound_Care.html"><span class="no"><span class="sr-only">Chapter </span>15</span><span class="ti">Surgical Asepsis, Wound Care and Drains</span><span class="fx plain">Sterile fields and sterile gloving, choosing clean or sterile technique, measuring wounds, recognizing infection on every skin colour, dressings, irrigation and packing, surgical drains, suture and staple removal, evisceration, and negative pressure wound therapy.</span></a></li>
+<li class="sm-lv"><a class="sm-lva" href="CNS16_Respiratory.html"><span class="no"><span class="sr-only">Chapter </span>16</span><span class="ti">Respiratory Care and Oxygen Therapy</span><span class="fx plain">Deep breathing, coughing and incentive spirometry, nasal prongs, Venturi and non-rebreather masks, oxygen titration and target SpO₂, peak flow zones, Yankauer, nasopharyngeal and tracheostomy suctioning, tracheostomy care and emergencies, chest drainage systems, and sputum specimens for culture and tuberculosis.</span></a></li>
+<li class="sm-lv"><a class="sm-lva" href="CNS17_Perioperative.html"><span class="no"><span class="sr-only">Chapter </span>17</span><span class="ti">Perioperative Care</span><span class="fx plain">The preoperative checklist, consent, fasting and medicines before surgery, postoperative assessment and monitoring, anti-embolism stockings, sequential compression devices, early mobilization and splinting, and incision assessment.</span></a></li>
+</ul>
+<h2 class="sm-part">Part VI: Safety, Emergencies and the Lifespan</h2>
+<ul class="sm-levels">
+<li class="sm-lv"><a class="sm-lva" href="CNS18_Client_Safety.html"><span class="no"><span class="sr-only">Chapter </span>18</span><span class="ti">Client Safety: Falls, Restraints, Seizures and De-escalation</span><span class="fx plain">Fall risk and fall prevention, assessment after a fall, least restraint and Ontario restraint law, applying and monitoring a physical restraint, seizure precautions and first aid, and de-escalation and personal safety.</span></a></li>
+<li class="sm-lv"><a class="sm-lva" href="CNS19_Emergency_Response.html"><span class="no"><span class="sr-only">Chapter </span>19</span><span class="ti">Emergency Response</span><span class="fx plain">Recognizing deterioration and calling the rapid response team, sepsis, adult CPR under the 2025 guidelines, using an AED, choking with back blows and abdominal thrusts, anaphylaxis and epinephrine auto-injectors, opioid toxicity and naloxone, and treating hypoglycemia, with Ontario emergency law and code status.</span></a></li>
+<li class="sm-lv"><a class="sm-lva" href="CNS20_Lifespan.html"><span class="no"><span class="sr-only">Chapter </span>20</span><span class="ti">Lifespan and Specialty Skills</span><span class="fx plain">Newborn assessment and vital signs, infant and child growth measurements, postpartum fundus and lochia, breastfeeding and latch, pediatric vital signs, weight-based pediatric doses and oral syringes, continuous bladder irrigation, and care of the body after death in Ontario.</span></a></li>
+</ul>
+<h2 class="osn-h2" id="chapter-pdfs">One chapter at a time (PDF)</h2><p>Each file has the whole chapter, with its answers and references.</p><ul class="cns-pdfs"><li><a href="chapters/CNS01_Foundations.pdf" download>Chapter 1: Foundations: Scope, Consent, Identification and Documentation</a> (0.5 MB)</li><li><a href="chapters/CNS02_Infection_Prevention.pdf" download>Chapter 2: Infection Prevention and Control</a> (0.9 MB)</li><li><a href="chapters/CNS03_Mobility.pdf" download>Chapter 3: Safe Client Handling, Positioning and Mobility</a> (1.2 MB)</li><li><a href="chapters/CNS04_Hygiene.pdf" download>Chapter 4: Hygiene, Skin Integrity and Bedmaking</a> (1.1 MB)</li><li><a href="chapters/CNS05_Vital_Signs.pdf" download>Chapter 5: Vital Signs and Body Measurements</a> (0.7 MB)</li><li><a href="chapters/CNS06_Physical_Assessment.pdf" download>Chapter 6: Physical Assessment Techniques</a> (1.0 MB)</li><li><a href="chapters/CNS07_Pain_Comfort.pdf" download>Chapter 7: Pain Assessment and Comfort Measures</a> (0.6 MB)</li><li><a href="chapters/CNS08_Nutrition_Enteral.pdf" download>Chapter 8: Nutrition, Feeding and Enteral Tubes</a> (0.8 MB)</li><li><a href="chapters/CNS09_Urinary.pdf" download>Chapter 9: Urinary Elimination and Catheterization</a> (0.9 MB)</li><li><a href="chapters/CNS10_Bowel_Ostomy.pdf" download>Chapter 10: Bowel Elimination and Ostomy Care</a> (0.8 MB)</li><li><a href="chapters/CNS11_Specimens_POCT.pdf" download>Chapter 11: Specimen Collection and Point-of-Care Testing</a> (0.7 MB)</li><li><a href="chapters/CNS12_Medications.pdf" download>Chapter 12: Medication Administration: Principles and Non-Parenteral Routes</a> (0.9 MB)</li><li><a href="chapters/CNS13_Injections.pdf" download>Chapter 13: Injections: Intradermal, Subcutaneous and Intramuscular</a> (0.9 MB)</li><li><a href="chapters/CNS14_IV_Therapy.pdf" download>Chapter 14: Intravenous Therapy and Vascular Access</a> (1.0 MB)</li><li><a href="chapters/CNS15_Wound_Care.pdf" download>Chapter 15: Surgical Asepsis, Wound Care and Drains</a> (1.1 MB)</li><li><a href="chapters/CNS16_Respiratory.pdf" download>Chapter 16: Respiratory Care and Oxygen Therapy</a> (1.0 MB)</li><li><a href="chapters/CNS17_Perioperative.pdf" download>Chapter 17: Perioperative Care</a> (0.7 MB)</li><li><a href="chapters/CNS18_Client_Safety.pdf" download>Chapter 18: Client Safety: Falls, Restraints, Seizures and De-escalation</a> (0.7 MB)</li><li><a href="chapters/CNS19_Emergency_Response.pdf" download>Chapter 19: Emergency Response</a> (0.9 MB)</li><li><a href="chapters/CNS20_Lifespan.pdf" download>Chapter 20: Lifespan and Specialty Skills</a> (0.9 MB)</li></ul>
+<h2 class="osn-h2" id="link-to-a-skill">Link to one skill</h2><p>Every skill has its own address, which stays the same when a chapter is updated. Open the skill and copy the address from your browser, or copy its link from <a href="reference.html#skills">Skills A to Z</a>. For example, Section 5.6 is <a href="CNS05_Vital_Signs.html#s05-6">opensourcenursing.ca/Clinical_Nursing_Skills/CNS05_Vital_Signs.html#s05-6</a>.</p>
+<h2 class="osn-h2" id="how-made">How this book was made and reviewed</h2><p>Andrew Lee is the author and is responsible for the content. The text, tables, cases, questions and answers were written for this book, and were drafted with Claude, an artificial intelligence (AI) tool made by Anthropic. Facts, statistics and guideline recommendations are cited to their sources in each chapter's reference list. AI tools also compared the steps with the cited sources that they could open, and scripts check the links, the calculations and the answer keys. These checks are not a clinical review. At the time of this build, no chapter has been signed off by a clinician. The page “About This Book” in each online chapter names its reviewers and the dates. Every change is dated in the change log at <a href="../errata.html">opensourcenursing.ca/errata.html</a>.</p><p>When sources disagree, this book uses them in this order: (1) Ontario law, College of Nurses of Ontario standards and Ontario guidelines; (2) Canadian guidelines, and Canadian product monographs; (3) international guidelines and standards; (4) primary studies and systematic reviews; (5) the published policy of another province, country or hospital. A textbook, or “standard nursing practice”, supports a step only when none of these covers it. A table says so when a critical step rests on a source from outside Canada because no Ontario or Canadian source was found.</p>
+</main>
+<footer class="osn-footer" role="contentinfo">
+  <p>OpenSourceNursing.ca — Authored &amp; Maintained by Andrew Lee, BEd, BN, MN, RN, CCN(C) • Open Source Nursing. All textbooks, lecture presentations, and clinical tools are licensed under <a href="https://creativecommons.org/licenses/by-nc-sa/4.0/" target="_blank" rel="noopener">Creative Commons CC BY-NC-SA 4.0</a>.</p>
+  <p>Contact: <a href="mailto:andrew@opensourcenursing.ca">andrew@opensourcenursing.ca</a> • <a href="../errata">Errata &amp; Corrections</a> • <a href="../accessibility">Accessibility Statement</a></p>
+</footer>
+<script id="osn-theme-sync">
+/* Site-wide theme (optimize_site.py). One Light, Dark or Auto choice for the whole site, kept in localStorage "osn-theme".
+   Chapters keep their own Theme button and storage: this script presses that button until the chapter matches the
+   site choice, then remembers any change the reader makes. Pages without their own theme code use the footer button. */
+(function(){
+  var KEY = "osn-theme", root = document.documentElement, ORDER = ["auto", "light", "dark"];
+  function saved(){ try { var t = localStorage.getItem(KEY); return ORDER.indexOf(t) < 0 ? null : t; } catch(e){ return null; } }
+  function save(t){ try { localStorage.setItem(KEY, t); } catch(e){} }
+  function current(){ var a = root.getAttribute("data-theme"); return a === "light" || a === "dark" ? a : "auto"; }
+  function apply(t){ if(t === "auto") root.removeAttribute("data-theme"); else root.setAttribute("data-theme", t); }
+  /* any later change, from any theme button on the page, becomes the site-wide choice */
+  function watch(){ new MutationObserver(function(){ save(current()); }).observe(root, {attributes: true, attributeFilter: ["data-theme"]}); }
+  var want = saved(), chapter = !!document.getElementById("data");
+  var btn = document.getElementById("themeBtn") || document.getElementById("theme-btn") || document.getElementById("theme");
+  if(chapter && (!btn || btn.hasAttribute("data-osn-theme"))){
+    btn = null;
+    var all = document.querySelectorAll("button");
+    for(var k = 0; k < all.length && !btn; k++){ if(/^Theme\b/.test(all[k].textContent.trim())) btn = all[k]; }
+  }
+  if(chapter && (btn || document.querySelector("[data-th]"))){
+    /* a chapter: wait until its own code has finished setting up, then use its controls,
+       so its button label and its own storage stay right */
+    var sync = function(){
+      if(want && current() !== want){
+        for(var i = 0; btn && i < 3 && current() !== want; i++) btn.click();
+        var direct = document.querySelector('[data-th="' + want + '"]');
+        if(direct && current() !== want) direct.click();
+        if(current() !== want) apply(want);
+      }
+      watch();
+    };
+    if(document.readyState === "complete") setTimeout(sync, 0);
+    else window.addEventListener("load", function(){ setTimeout(sync, 0); });
+  } else {
+    if(want) apply(want);
+    if(btn){
+      var label = function(){ var t = current(); btn.textContent = "Theme: " + t.charAt(0).toUpperCase() + t.slice(1); };
+      label();
+      btn.addEventListener("click", function(){ var t = ORDER[(ORDER.indexOf(current()) + 1) % 3]; apply(t); save(t); label(); });
+    }
+    watch();
+  }
+})();
+</script>
+<script id="osn-names">
+/* Spoken names that match the words on screen (WCAG 2.5.3 Label in Name), added by optimize_site.py.
+   Voice control users say what they see ("click Theme"), so a button or link whose hidden name
+   (aria-label) leaves out its visible words cannot be reached that way. Such controls are named by their own
+   words instead, including when a chapter changes a name later (a flipped flash card, a new theme, a score). */
+(function(){
+  "use strict";
+  function words(s){ return String(s || "").toLowerCase().replace(/[^0-9a-z\u00c0-\u024f]+/g, " ").trim(); }
+  function shows(c){ var cs = getComputedStyle(c); return cs.display !== "none" && cs.visibility !== "hidden"; }
+  /* the words on screen, joined the way checkers join them */
+  function seen(el){
+    var t = "";
+    (function walk(n){
+      for(var c = n.firstChild; c; c = c.nextSibling){
+        if(c.nodeType === 3) t += c.data;
+        else if(c.nodeType === 1 && shows(c)) walk(c);
+      }
+    })(el);
+    return t.replace(/\s+/g, " ").trim();
+  }
+  function hasText(n){ return /[0-9A-Za-z\u00c0-\u024f]/.test(n.textContent || ""); }
+  /* put a space between pieces of text that sit side by side, so "Term" + "abscess" is read as two words */
+  function spaceOut(el){
+    for(var c = el.firstChild; c; c = c.nextSibling){
+      var nx = c.nextSibling;
+      if(c.nodeType === 1) spaceOut(c);
+      if(!nx || (c.nodeType !== 1 && nx.nodeType !== 1)) continue;
+      if(!(c.textContent || "").trim() || !(nx.textContent || "").trim()) continue;
+      if(/\s$/.test(c.textContent) || /^\s/.test(nx.textContent)) continue;
+      el.insertBefore(document.createTextNode(" "), nx);
+    }
+  }
+  function fix(el){
+    var label = el.getAttribute("aria-label");
+    if(label === null) return;
+    var v = seen(el);
+    if(!v || words(label).indexOf(words(v)) >= 0) return;
+    var header = el.closest("header, .osn-header");
+    /* a short logo such as "ON" that repeats a link beside it: hide the copy from assistive technology */
+    if(v.length <= 3 && header){
+      var links = header.querySelectorAll("a[href]");
+      for(var i = 0; i < links.length; i++){
+        if(links[i] !== el && links[i].getAttribute("href") === el.getAttribute("href") && seen(links[i]).length > 3){
+          el.removeAttribute("aria-label"); el.setAttribute("aria-hidden", "true"); el.setAttribute("tabindex", "-1");
+          return;
+        }
+      }
+      el.setAttribute("aria-label", v + ": " + label);
+      return;
+    }
+    /* everything else is named by its own words: hidden words that are shown on screen are read out too */
+    el.removeAttribute("aria-label");
+    var hidden = el.querySelectorAll('[aria-hidden="true"]');
+    for(var j = 0; j < hidden.length; j++){ if(hasText(hidden[j]) && shows(hidden[j])) hidden[j].removeAttribute("aria-hidden"); }
+    spaceOut(el);
+  }
+  /* only controls whose name comes from their words: links, buttons and their look-alikes */
+  var CONTROLS = 'a[href][aria-label], button[aria-label], summary[aria-label], [role="button"][aria-label], [role="link"][aria-label], [role="tab"][aria-label], [role="menuitem"][aria-label], [role="option"][aria-label]';
+  function scan(root){
+    if(root.nodeType !== 1) return;
+    var list = root.querySelectorAll(CONTROLS);
+    for(var i = 0; i < list.length; i++) fix(list[i]);
+  }
+  var queued = false;
+  function soon(){ if(queued) return; queued = true; setTimeout(function(){ queued = false; scan(document.body); }, 0); }
+  new MutationObserver(soon).observe(document.body, {subtree: true, childList: true, characterData: true, attributes: true, attributeFilter: ["aria-label"]});
+  if(document.readyState === "complete") scan(document.body); else window.addEventListener("load", function(){ scan(document.body); });
+  scan(document.body);
+})();
+</script>
+</body>
+</html>

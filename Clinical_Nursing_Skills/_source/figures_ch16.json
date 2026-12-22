@@ -1,0 +1,449 @@
+[
+ {
+  "slug": "is_use",
+  "commons_title": "Incentive Spirometer.png",
+  "file": "cns16_is_use.png",
+  "width": 1500,
+  "height": 1500,
+  "licence": "CC BY-SA 4.0",
+  "licence_url": "https://creativecommons.org/licenses/by-sa/4.0",
+  "author": "BruceBlaus",
+  "alt": "Illustration. A person sits upright in a chair and breathes in through the hose of an incentive spirometer, held level at eye height. A close-up labels the goal marker, the piston, which rises with each deep breath, and the mouthpiece.",
+  "caption": "A volume incentive spirometer. The client breathes IN. The piston should rise slowly toward the goal marker."
+ },
+ {
+  "slug": "is_flow",
+  "commons_title": "Exercise incentive spirometer 02.jpg",
+  "file": "cns16_is_flow.jpg",
+  "width": 1600,
+  "height": 900,
+  "licence": "CC BY 4.0",
+  "licence_url": "https://creativecommons.org/licenses/by/4.0",
+  "author": "Nizzan Cohen",
+  "alt": "Photograph of a three-chamber incentive spirometer. A blue, an orange and a green ball rest at the bottom of three clear columns, joined to a blue hose.",
+  "caption": "A flow type. The balls rise with the speed of the breath. Fast is not the goal: the aim is a slow breath that holds the balls up."
+ },
+ {
+  "slug": "devices",
+  "commons_title": null,
+  "file": "cns16_devices_row_photo.jpg",
+  "width": 2400,
+  "height": 574,
+  "licence": "CC BY 4.0",
+  "author": "Open Critical Care & World Health Organization",
+  "source": {
+   "kind": "Image",
+   "title": "Respiratory care devices image pack A",
+   "author": "Open Critical Care & World Health Organization",
+   "prep": "via",
+   "place": "Wikimedia Commons",
+   "url": "https://commons.wikimedia.org/wiki/File:Respiratory_care_devices_image_pack_A.png",
+   "licence": "CC BY 4.0",
+   "licence_url": "https://creativecommons.org/licenses/by/4.0"
+  },
+  "change": "Cropped to one row; labels added."
+ },
+ {
+  "slug": "prongs",
+  "commons_title": "Nasal Prongs (1).jpg",
+  "file": "cns16_prongs.jpg",
+  "width": 1600,
+  "height": 1200,
+  "licence": "CC BY-SA 4.0",
+  "licence_url": "https://creativecommons.org/licenses/by-sa/4.0",
+  "author": "ICUnurses",
+  "alt": "Close-up photograph of clear plastic nasal prongs. The two short prongs curve in the same direction.",
+  "caption": "Nasal prongs. The prongs curve. Put them in with the curve following the floor of the nose, down and back."
+ },
+ {
+  "slug": "venturi",
+  "commons_title": "Air Entrainment Device.JPG",
+  "file": "cns16_venturi.jpg",
+  "width": 1200,
+  "height": 1600,
+  "licence": "CC BY-SA 4.0",
+  "licence_url": "https://creativecommons.org/licenses/by-sa/4.0",
+  "author": "ICUnurses",
+  "alt": "Close-up photograph of an adjustable Venturi adapter. A printed scale pairs each oxygen concentration with a flow: 28 percent with 4, 30 percent with 5, 40 percent with 10 and 50 percent with 15 litres per minute.",
+  "caption": "An adjustable Venturi adapter. The maker prints the flow beside each concentration. Set both. Never cover the air windows."
+ },
+ {
+  "slug": "nrb",
+  "commons_title": "Non Rebreather Mask.JPG",
+  "file": "cns16_nrb.jpg",
+  "width": 1200,
+  "height": 1600,
+  "licence": "CC BY-SA 4.0",
+  "licence_url": "https://creativecommons.org/licenses/by-sa/4.0",
+  "author": "ICUnurses",
+  "alt": "Photograph of a clear oxygen mask with a green elastic strap. A large, flat, clear reservoir bag hangs below the mask.",
+  "caption": "A non-rebreather mask. Fill the bag before the mask goes on, and keep it full."
+ },
+ {
+  "slug": "flowwall",
+  "commons_title": "Wall-mounted oxygen regulator valve.JPG",
+  "file": "cns16_flowwall.jpg",
+  "width": 1200,
+  "height": 1600,
+  "licence": "CC BY-SA 3.0",
+  "licence_url": "http://creativecommons.org/licenses/by-sa/3.0/",
+  "author": "BrokenSphere",
+  "alt": "Photograph of a green oxygen flow meter plugged into a wall outlet that is marked with a green oxygen label. The clear tube is numbered up to 15 and the ball rests at the bottom.",
+  "caption": "A wall flow meter, turned off. The green label and the green dial mean oxygen. Read the word, not only the colour."
+ },
+ {
+  "slug": "flowmeter",
+  "commons_title": null,
+  "file": "cns16_flowmeter_photo.jpg",
+  "width": 1416,
+  "height": 1000,
+  "licence": "CC BY 4.0",
+  "author": "Deanna Hoyord, Chippewa Valley Technical College",
+  "source": {
+   "kind": "Photos",
+   "title": "Oxygen Regulator3I3A1063",
+   "author": "Deanna Hoyord, Chippewa Valley Technical College",
+   "place": "Nursing Skills, 2nd ed. (Open RN)",
+   "url": "https://wtcs.pressbooks.pub/nursingskills/chapter/11-3-oxygenation-equipment/",
+   "licence": "CC BY 4.0",
+   "licence_url": "https://creativecommons.org/licenses/by/4.0/"
+  },
+  "change": "Cropped, numbered and placed side by side."
+ },
+ {
+  "slug": "cylinder",
+  "commons_title": null,
+  "file": "cns16_cylinder_photo.jpg",
+  "width": 1416,
+  "height": 1050,
+  "licence": "CC BY-SA 3.0; CC BY-SA 3.0",
+  "author": "Daniel 1992; Daniel 1992",
+  "source": [
+   {
+    "kind": "Photos",
+    "title": "Sauerstoffflasche1",
+    "author": "Daniel 1992",
+    "prep": "via",
+    "place": "Wikimedia Commons",
+    "url": "https://commons.wikimedia.org/wiki/File:Sauerstoffflasche1.JPG",
+    "licence": "CC BY-SA 3.0",
+    "licence_url": "https://creativecommons.org/licenses/by-sa/3.0/"
+   },
+   {
+    "title": "Sauerstoffflasche3",
+    "author": "Daniel 1992",
+    "prep": "via",
+    "place": "Wikimedia Commons",
+    "url": "https://commons.wikimedia.org/wiki/File:Sauerstoffflasche3.JPG",
+    "licence": "CC BY-SA 3.0",
+    "licence_url": "https://creativecommons.org/licenses/by-sa/3.0/"
+   }
+  ],
+  "change": "Cropped, numbered and placed side by side."
+ },
+ {
+  "slug": "pfmeters",
+  "commons_title": "Peak flow meters (standard and low range).jpg",
+  "file": "cns16_pfmeters.jpg",
+  "width": 1200,
+  "height": 1600,
+  "licence": "CC BY-SA 4.0",
+  "licence_url": "https://creativecommons.org/licenses/by-sa/4.0",
+  "author": "Whispyhistory",
+  "alt": "Photograph of two peak flow meters. The larger has a red mouthpiece end and a scale from 60 to 800. The smaller has a blue mouthpiece end and a scale up to about 400. Each has a red marker on the scale.",
+  "caption": "A standard meter (left) and a low-range meter (right). Small children and people with very low readings need the low range. Use the same meter every time."
+ },
+ {
+  "slug": "pfchart",
+  "commons_title": "Normal values for peak expiratory flow - EU scale.png",
+  "file": "cns16_pfchart.png",
+  "width": 920,
+  "height": 1050,
+  "licence": "Public domain",
+  "licence_url": null,
+  "author": "Mikael Häggström",
+  "alt": "Graph of normal peak expiratory flow by age, from 15 to 85 years, in litres per minute on the EU scale. Each curve rises to a high point at about 30 to 40 years and then falls. The curves for men are higher than those for women, and within each group taller people have higher values.",
+  "caption": "Normal peak flow changes with sex, height and age. Two healthy people can have very different numbers, so compare each client with their own best, and not with one number for everyone."
+ },
+ {
+  "slug": "zones",
+  "commons_title": null,
+  "file": "cns16_zones_photo.jpg",
+  "width": 1300,
+  "height": 1040,
+  "licence": "CC BY-NC-SA 4.0",
+  "author": "OpenStax",
+  "source": {
+   "kind": "Illustration",
+   "title": "Using a peak flow meter (Figure 11.18)",
+   "author": "OpenStax",
+   "url": "https://openstax.org/books/medical-surgical-nursing/pages/11-4-disorders-of-the-lower-respiratory-system-asthma",
+   "place": "Medical-Surgical Nursing (OpenStax)",
+   "licence": "CC BY-NC-SA 4.0",
+   "licence_url": "https://creativecommons.org/licenses/by-nc-sa/4.0/"
+  }
+ },
+ {
+  "slug": "yankauer",
+  "commons_title": "Yankauer Suction Tip.jpg",
+  "file": "cns16_yankauer.jpg",
+  "width": 1600,
+  "height": 1200,
+  "licence": "CC BY-SA 3.0",
+  "licence_url": "https://creativecommons.org/licenses/by-sa/3.0",
+  "author": "Thomasrive",
+  "alt": "Photograph of a sealed clear package. Inside are a rigid, curved, blue plastic suction tip and a coil of clear connecting tubing with a blue connector at each end.",
+  "caption": "A rigid (Yankauer) suction tip and its connecting tubing, still in the package."
+ },
+ {
+  "slug": "yank_where",
+  "commons_title": null,
+  "file": "cns16_yank_where_photo.jpg",
+  "width": 1600,
+  "height": 1034,
+  "licence": "CC BY 4.0",
+  "author": "Glynda Rees Doyle and Jodie Anita McCutcheon",
+  "source": {
+   "kind": "Photo",
+   "title": "Suctioning with a yankauer",
+   "url": "https://opentextbc.ca/clinicalskills/chapter/5-7-oral-suctioning/",
+   "author": "Glynda Rees Doyle and Jodie Anita McCutcheon",
+   "place": "Clinical Procedures for Safer Patient Care (BCcampus)",
+   "licence": "CC BY 4.0",
+   "licence_url": "https://creativecommons.org/licenses/by/4.0/"
+  },
+  "change": "Cropped."
+ },
+ {
+  "slug": "np_path",
+  "commons_title": null,
+  "file": "cns16_airway_photo.jpg",
+  "width": 1800,
+  "height": 1387,
+  "licence": "CC BY 3.0",
+  "author": "BruceBlaus (Blausen.com staff, 2014)",
+  "source": {
+   "kind": "Illustration",
+   "title": "Blausen 0872 UpperRespiratorySystem",
+   "author": "BruceBlaus (Blausen.com staff, 2014)",
+   "prep": "via",
+   "place": "Wikimedia Commons",
+   "url": "https://commons.wikimedia.org/wiki/File:Blausen_0872_UpperRespiratorySystem.png",
+   "licence": "CC BY 3.0",
+   "licence_url": "https://creativecommons.org/licenses/by/3.0/"
+  },
+  "change": "Cropped."
+ },
+ {
+  "slug": "trach_in",
+  "commons_title": null,
+  "file": "cns16_trach_in_photo.jpg",
+  "width": 1600,
+  "height": 1060,
+  "licence": "CC BY 4.0",
+  "author": "Glynda Rees Doyle and Jodie Anita McCutcheon",
+  "source": {
+   "kind": "Photo",
+   "title": "Cross-section view of a tracheostomy (on a model) inserted in the trachea anterior to the esophagus",
+   "url": "https://opentextbc.ca/clinicalskills/chapter/10-6-tracheostomies/",
+   "author": "Glynda Rees Doyle and Jodie Anita McCutcheon",
+   "place": "Clinical Procedures for Safer Patient Care (BCcampus)",
+   "licence": "CC BY 4.0",
+   "licence_url": "https://creativecommons.org/licenses/by/4.0/"
+  },
+  "change": "Cropped."
+ },
+ {
+  "slug": "trachparts",
+  "commons_title": "Trachealkanüle.jpg",
+  "file": "cns16_trachparts.jpg",
+  "width": 1600,
+  "height": 1197,
+  "licence": "CC BY-SA 3.0",
+  "licence_url": "http://creativecommons.org/licenses/by-sa/3.0/",
+  "author": "KlausD.Peter",
+  "alt": "Photograph of three white and clear plastic parts. Top: a cuffed outer tube with a neck flange, a 15 mm connector and a pilot balloon. Middle: a clear curved inner cannula. Bottom: a solid curved obturator with a rounded tip.",
+  "caption": "From top to bottom: outer tube with cuff, flange and pilot balloon; inner cannula; obturator. The obturator guides the tube in. It must come out at once, because it blocks the airway."
+ },
+ {
+  "slug": "trachcuff",
+  "commons_title": "Cuffed inflated tracheotomy tube.png",
+  "file": "cns16_trachcuff.png",
+  "width": 1600,
+  "height": 1362,
+  "licence": "CC BY-SA 4.0",
+  "licence_url": "https://creativecommons.org/licenses/by-sa/4.0",
+  "author": "Tenbergen",
+  "alt": "Photograph of a cuffed tracheostomy tube on a white background. The cuff near the tip is inflated like a small balloon, and a thin line joins it to a blue pilot balloon.",
+  "caption": "An inflated cuff. The pilot balloon only shows that there is air inside. A manometer measures how much."
+ },
+ {
+  "slug": "trachworn",
+  "commons_title": "Hand-tube-pattern-banner-clothing-arm.jpg",
+  "file": "cns16_trachworn.jpg",
+  "width": 1600,
+  "height": 1067,
+  "licence": "CC0",
+  "licence_url": "http://creativecommons.org/publicdomain/zero/1.0/deed.en",
+  "author": "Unknown author",
+  "alt": "Photograph of the neck of an older person in a checked shirt and grey sweater. A soft white band around the neck holds a tracheostomy tube, which has a round beige cover on the front. The face is not shown.",
+  "caption": "A soft neck band with hook-and-loop ends holds this tube. Look at the skin under the band on every side."
+ },
+ {
+  "slug": "ties",
+  "commons_title": null,
+  "file": "cns16_ties_photo.jpg",
+  "width": 1776,
+  "height": 640,
+  "licence": "CC BY 4.0; CC BY 4.0",
+  "author": "Glynda Rees Doyle and Jodie Anita McCutcheon; Glynda Rees Doyle and Jodie Anita McCutcheon",
+  "source": [
+   {
+    "kind": "Photos",
+    "title": "Velcro ties",
+    "url": "https://opentextbc.ca/clinicalskills/chapter/10-6-tracheostomies/",
+    "author": "Glynda Rees Doyle and Jodie Anita McCutcheon",
+    "place": "Clinical Procedures for Safer Patient Care (BCcampus)",
+    "licence": "CC BY 4.0",
+    "licence_url": "https://creativecommons.org/licenses/by/4.0/"
+   },
+   {
+    "title": "Cotton twill ties",
+    "url": "https://opentextbc.ca/clinicalskills/chapter/10-6-tracheostomies/",
+    "author": "Glynda Rees Doyle and Jodie Anita McCutcheon",
+    "place": "Clinical Procedures for Safer Patient Care (BCcampus)",
+    "licence": "CC BY 4.0",
+    "licence_url": "https://creativecommons.org/licenses/by/4.0/"
+   }
+  ],
+  "change": "Cropped, numbered and placed side by side."
+ },
+ {
+  "slug": "closedsuct",
+  "commons_title": "Tracheotomy tube with integrated suction tube, suction tube extended.png",
+  "file": "cns16_closedsuct.png",
+  "width": 1600,
+  "height": 937,
+  "licence": "CC BY-SA 4.0",
+  "licence_url": "https://creativecommons.org/licenses/by-sa/4.0",
+  "author": "Tenbergen",
+  "alt": "Photograph of a tracheostomy tube joined to a closed suction system. A thin catheter in a clear plastic sleeve runs through a connector and out of the end of the tracheostomy tube. A blue control valve is at the other end.",
+  "caption": "Closed (in-line) suction. The catheter stays inside a sleeve and is used again for the same client, so the circuit stays closed. Here the catheter is pushed out past the tube to show it. In use, stop at the end of the tube."
+ },
+ {
+  "slug": "pneumo",
+  "commons_title": "Blausen 0742 Pneumothorax.png",
+  "file": "cns16_pneumo.png",
+  "width": 1500,
+  "height": 1500,
+  "licence": "CC BY 3.0",
+  "licence_url": "https://creativecommons.org/licenses/by/3.0",
+  "author": "BruceBlaus (Blausen.com staff, 2014)",
+  "alt": "Illustration of a chest. The lung on the left of the picture fills its side and is labelled normal lung. The lung on the right of the picture is shrunken, with a dark space around it, and is labelled collapsed lung.",
+  "caption": "A pneumothorax. Air in the pleural space lets the lung fall away from the chest wall."
+ },
+ {
+  "slug": "ctplace",
+  "commons_title": "Pleurodesis.png",
+  "file": "cns16_ctplace.png",
+  "width": 1500,
+  "height": 1500,
+  "licence": "CC BY-SA 4.0",
+  "licence_url": "https://creativecommons.org/licenses/by-sa/4.0",
+  "author": "BruceBlaus",
+  "alt": "Illustration of a person lying on one side with the arm raised. A tube runs from the pleural space at the base of one lung, out through the chest wall, and down into a marked drainage container that sits lower than the chest.",
+  "caption": "A chest tube in the pleural space. The container is always lower than the chest. Real units are closed plastic boxes, not open bottles."
+ },
+ {
+  "slug": "chambers",
+  "commons_title": null,
+  "file": "cns16_chambers_photo.jpg",
+  "width": 1476,
+  "height": 960,
+  "licence": "CC BY 4.0; CC BY 4.0; CC BY 4.0",
+  "author": "Glynda Rees Doyle and Jodie Anita McCutcheon; Glynda Rees Doyle and Jodie Anita McCutcheon; Glynda Rees Doyle and Jodie Anita McCutcheon",
+  "source": [
+   {
+    "kind": "Photos",
+    "title": "Drainage in collection chamber",
+    "url": "https://opentextbc.ca/clinicalskills/chapter/10-7-chest-drainage-systems/",
+    "author": "Glynda Rees Doyle and Jodie Anita McCutcheon",
+    "place": "Clinical Procedures for Safer Patient Care (BCcampus)",
+    "licence": "CC BY 4.0",
+    "licence_url": "https://creativecommons.org/licenses/by/4.0/"
+   },
+   {
+    "title": "Air leak meter",
+    "url": "https://opentextbc.ca/clinicalskills/chapter/10-7-chest-drainage-systems/",
+    "author": "Glynda Rees Doyle and Jodie Anita McCutcheon",
+    "place": "Clinical Procedures for Safer Patient Care (BCcampus)",
+    "licence": "CC BY 4.0",
+    "licence_url": "https://creativecommons.org/licenses/by/4.0/"
+   },
+   {
+    "title": "Suction pressure set at – 20 cm",
+    "url": "https://opentextbc.ca/clinicalskills/chapter/10-7-chest-drainage-systems/",
+    "author": "Glynda Rees Doyle and Jodie Anita McCutcheon",
+    "place": "Clinical Procedures for Safer Patient Care (BCcampus)",
+    "licence": "CC BY 4.0",
+    "licence_url": "https://creativecommons.org/licenses/by/4.0/"
+   }
+  ],
+  "change": "Cropped, numbered and placed together."
+ },
+ {
+  "slug": "ctunit",
+  "commons_title": "Pleur evac Sahara.jpg",
+  "file": "cns16_ctunit.jpg",
+  "width": 1600,
+  "height": 1200,
+  "licence": "CC BY-SA 4.0",
+  "licence_url": "https://creativecommons.org/licenses/by-sa/4.0",
+  "author": "Roxanne pnsrt",
+  "alt": "Photograph of a chest drainage unit standing on a floor beside a bed. The front has a red suction dial, a small indicator window, an air leak meter, and three tall collection columns numbered up to 2000 mL. The first column is marked with fluid.",
+  "caption": "A dry-suction unit, upright on the floor and below the chest. Find the dial, the indicator window, the air leak meter and the columns."
+ },
+ {
+  "slug": "ctsite",
+  "commons_title": "VATS 03.jpg",
+  "file": "cns16_ctsite.jpg",
+  "width": 1181,
+  "height": 886,
+  "licence": "CC BY 2.0",
+  "licence_url": "https://creativecommons.org/licenses/by/2.0",
+  "author": "Chih-Hao Chen, Shih-Yi Lee, Ho Chang, Hung-Chang Liu, Chao-Hung Chen and Wen-Chien Huang",
+  "alt": "Close-up photograph of a chest tube leaving the skin through a small incision with stitches around it. Numbers printed on the tube show its depth in centimetres. A paper ruler lies on the skin.",
+  "caption": "A chest tube site after surgery. Stitches hold the tube. The numbers on the tube show if it has moved."
+ },
+ {
+  "slug": "ct_emerg",
+  "commons_title": null,
+  "file": "cns16_dressing_photo.jpg",
+  "width": 820,
+  "height": 760,
+  "licence": "CC BY-NC-SA 4.0",
+  "author": "OpenStax",
+  "source": {
+   "kind": "Illustration",
+   "title": "Temporary dressing after a chest tube is dislodged (Figure 11.26)",
+   "author": "OpenStax",
+   "url": "https://openstax.org/books/medical-surgical-nursing/pages/11-6-disorders-of-the-lower-respiratory-system-pneumothorax",
+   "place": "Medical-Surgical Nursing (OpenStax)",
+   "licence": "CC BY-NC-SA 4.0",
+   "licence_url": "https://creativecommons.org/licenses/by-nc-sa/4.0/"
+  },
+  "change": "Resized page: white margin added."
+ },
+ {
+  "slug": "gram",
+  "commons_title": "Sputum in Gram stain showing plenty of pus cells.jpg",
+  "file": "cns16_gram.jpg",
+  "width": 1600,
+  "height": 900,
+  "licence": "CC BY-SA 4.0",
+  "licence_url": "https://creativecommons.org/licenses/by-sa/4.0",
+  "author": "Ajay Kumar Chaurasiya",
+  "alt": "Photograph through a microscope of stained sputum. Many small, round, pink pus cells lie among pink strands of mucus.",
+  "caption": "Sputum under the microscope. Many pus cells, as here, suggest that the sample came from the lungs. Many flat cells from the lining of the mouth would suggest saliva."
+ }
+]

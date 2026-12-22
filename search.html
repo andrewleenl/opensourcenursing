@@ -12,7 +12,7 @@ try{var osnT=localStorage.getItem("osn-theme");if(osnT==="light"||osnT==="dark")
 <link rel="icon" type="image/svg+xml" href="icon.svg?v=3">
 <link rel="apple-touch-icon" href="icon-192.png?v=3">
 <title>Search · OpenSourceNursing.ca</title>
-<meta name="description" content="Search every chapter of Medical-Surgical Nursing: A Canadian Open Text and Survival Math: A Canadian Open Text.">
+<meta name="description" content="Search every chapter of Medical-Surgical Nursing: A Canadian Open Text, Clinical Nursing Skills: A Canadian Open Text and Survival Math: A Canadian Open Text.">
 <meta name="author" content="Andrew Lee, BEd, BN, MN, RN, CCN(C)">
 <link rel="canonical" href="https://opensourcenursing.ca/search">
 <meta name="robots" content="noindex">
@@ -21,7 +21,7 @@ try{var osnT=localStorage.getItem("osn-theme");if(osnT==="light"||osnT==="dark")
 <meta property="og:locale" content="en_CA">
 <meta property="og:url" content="https://opensourcenursing.ca/search">
 <meta property="og:title" content="Search · OpenSourceNursing.ca">
-<meta property="og:description" content="Search every chapter of Medical-Surgical Nursing: A Canadian Open Text and Survival Math: A Canadian Open Text.">
+<meta property="og:description" content="Search every chapter of Medical-Surgical Nursing: A Canadian Open Text, Clinical Nursing Skills: A Canadian Open Text and Survival Math: A Canadian Open Text.">
 <meta property="og:image" content="https://opensourcenursing.ca/og-image.png?v=3">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
@@ -666,11 +666,11 @@ main:focus{outline:none}
     </a>
   </div>
 </header>
-<main class="page" id="main" tabindex="-1" data-index="assets/search/search-a90f0d384b.json">
+<main class="page" id="main" tabindex="-1" data-index="assets/search/search-0491176f40.json">
 <p class="back"><a class="btn outline sm" href="./">&larr; Home</a></p>
-<p class="kicker">Medical-Surgical Nursing &middot; Survival Math</p>
+<p class="kicker">Medical-Surgical Nursing &middot; Clinical Nursing Skills &middot; Survival Math</p>
 <h1>Search</h1>
-<p class="lead">Search every chapter of both open textbooks. Results open the chapter at the right page.</p>
+<p class="lead">Search every chapter of all three open textbooks. Results open the chapter at the right page.</p>
 <form class="search-form" id="searchForm" action="search" method="get" role="search">
   <div class="find">
     <label for="q">Search for a topic, term or drug</label>
@@ -678,8 +678,9 @@ main:focus{outline:none}
   </div>
   <fieldset>
     <legend>Books:</legend>
-    <label class="opt"><input type="radio" name="book" value="all" checked> Both</label>
+    <label class="opt"><input type="radio" name="book" value="all" checked> All</label>
     <label class="opt"><input type="radio" name="book" value="m"> Medical-Surgical Nursing</label>
+    <label class="opt"><input type="radio" name="book" value="c"> Clinical Nursing Skills</label>
     <label class="opt"><input type="radio" name="book" value="s"> Survival Math</label>
   </fieldset>
 </form>
@@ -693,7 +694,7 @@ main:focus{outline:none}
     <li>Each chapter also has its own search box, at the top of the chapter menu.</li>
   </ul>
 </div>
-<noscript><p>Search needs JavaScript. You can still browse <a href="./#medsurg">all 36 med-surg chapters</a> or <a href="Survival_Math/">Survival Math</a>.</p></noscript>
+<noscript><p>Search needs JavaScript. You can still browse <a href="./#medsurg">all 36 med-surg chapters</a>, <a href="Clinical_Nursing_Skills/">Clinical Nursing Skills</a> or <a href="Survival_Math/">Survival Math</a>.</p></noscript>
 </main>
 <footer class="site-footer">
   <div class="site-footer-inner">
@@ -706,7 +707,7 @@ main:focus{outline:none}
   </div>
 </footer>
 <script id="osn-search">
-/* Site search. The index (every page of both books as plain text) is built by optimize_site.py
+/* Site search. The index (every page of the three books as plain text) is built by optimize_site.py
    and its file name is in data-index on <main>. It is downloaded the first time someone searches. */
 (function () {
   "use strict";

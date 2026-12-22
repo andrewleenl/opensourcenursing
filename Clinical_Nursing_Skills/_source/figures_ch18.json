@@ -1,0 +1,220 @@
+[
+ {
+  "slug": "room",
+  "commons_title": null,
+  "file": "cns18_room_photo.jpg",
+  "width": 1616,
+  "height": 760,
+  "licence": "CC BY-SA 4.0; CC BY 4.0",
+  "author": "Arousta; Glynda Rees Doyle and Jodie Anita McCutcheon",
+  "source": [
+   {
+    "kind": "Photos",
+    "title": "Private patient room",
+    "author": "Arousta",
+    "prep": "via",
+    "place": "Wikimedia Commons",
+    "url": "https://commons.wikimedia.org/wiki/File:Private_patient_room.jpg",
+    "licence": "CC BY-SA 4.0",
+    "licence_url": "https://creativecommons.org/licenses/by-sa/4.0/"
+   },
+   {
+    "title": "Proper Footwear",
+    "author": "Glynda Rees Doyle and Jodie Anita McCutcheon",
+    "place": "Clinical Procedures for Safer Patient Care (BCcampus)",
+    "url": "https://opentextbc.ca/clinicalskills/chapter/3-7-fall-prevention/",
+    "licence": "CC BY 4.0",
+    "licence_url": "https://creativecommons.org/licenses/by/4.0/"
+   }
+  ],
+  "change": "Cropped, numbered and placed side by side."
+ },
+ {
+  "slug": "callbell",
+  "commons_title": "Hill-Rom hospital bed TV remote control.JPG",
+  "file": "cns18_callbell.jpg",
+  "width": 1200,
+  "height": 1600,
+  "licence": "CC BY-SA 3.0",
+  "licence_url": "https://creativecommons.org/licenses/by-sa/3.0",
+  "author": "BrokenSphere",
+  "alt": "A white hospital bed handset. It has light buttons, a dark red nurse call button with a white cross in the middle, and a blue pad of television and number buttons.",
+  "caption": "A call bell with many buttons. Show the client which one calls you, and watch them press it. A client who cannot see or press it needs another kind, such as a soft pad, or more frequent visits."
+ },
+ {
+  "slug": "grabbar",
+  "commons_title": "Grab bar.jpg",
+  "file": "cns18_grabbar.jpg",
+  "width": 1600,
+  "height": 1353,
+  "licence": "CC BY-SA 2.0",
+  "licence_url": "https://creativecommons.org/licenses/by-sa/2.0",
+  "author": "Gramody",
+  "alt": "A bathroom with a bathtub and a toilet. A thick metal grab bar is fixed to the wall behind the toilet, held by round plates.",
+  "caption": "Grab bars belong where people stand up and turn. A towel rail is not a grab bar, and it can come off the wall."
+ },
+ {
+  "slug": "socks",
+  "commons_title": "Halksockar.JPG",
+  "file": "cns18_socks.jpg",
+  "width": 1600,
+  "height": 1062,
+  "licence": "CC BY-SA 4.0",
+  "licence_url": "https://creativecommons.org/licenses/by-sa/4.0",
+  "author": "Sockiplast67",
+  "alt": "Two people standing in blue socks. One heel is lifted, and shows the small white rubber stars that cover the sole.",
+  "caption": "Grip socks. They have no strong evidence of preventing falls, and they carry whatever was on the floor into the bed. The client's own shoes come first."
+ },
+ {
+  "slug": "hipprotector",
+  "commons_title": "AHIP Protector.jpg",
+  "file": "cns18_hipprotector.jpg",
+  "width": 1600,
+  "height": 1599,
+  "licence": "CC BY-SA 3.0",
+  "licence_url": "http://creativecommons.org/licenses/by-sa/3.0/",
+  "author": "Lkshlzr at English Wikipedia",
+  "alt": "Beige underwear with an oval, firm shield sewn in over the side of the hip.",
+  "caption": "A hip protector spreads the force of a fall away from the hip bone. The shield must sit over the bony point at the side. It helps only if the client wears it."
+ },
+ {
+  "slug": "hipleg",
+  "commons_title": "Heupfractuur.jpg",
+  "file": "cns18_hipleg.jpg",
+  "width": 1433,
+  "height": 1191,
+  "licence": "CC BY-SA 3.0 de",
+  "licence_url": "https://creativecommons.org/licenses/by-sa/3.0/de/deed.en",
+  "author": "DocP at German Wikipedia",
+  "change": "Cropped.",
+  "crop": [
+   0,
+   0,
+   1,
+   0.74
+  ],
+  "alt": "Photo of a client's lower legs in tan stockings, lying on the back on a yellow ambulance stretcher, seen from the foot end. The client's right leg, on the left of the photo, is shorter, and the whole leg and foot are turned out so that the foot lies on its outer side. The left foot points up.",
+  "caption": "The classic sign of a broken hip, here on the client's right side: the leg is shorter and the foot rolls outward. Some broken hips do not look like this, so pain in the groin, hip, thigh or knee is enough to stop you from moving the client. Keep the leg still, and call."
+ },
+ {
+  "slug": "hipfx",
+  "commons_title": "Cdm hip fracture 343.jpg",
+  "file": "cns18_hipfx.jpg",
+  "width": 1600,
+  "height": 1212,
+  "licence": "CC BY-SA 3.0",
+  "licence_url": "http://creativecommons.org/licenses/by-sa/3.0/",
+  "author": "Booyabazooka",
+  "alt": "X-ray of a hip. A blue arrow points to a break through the neck of the thigh bone, just below the ball of the joint.",
+  "caption": "A fracture through the neck of the femur (arrow). Surgery is usually needed soon, so ask about nothing by mouth, and about blood thinners."
+ },
+ {
+  "slug": "subdural",
+  "commons_title": "Trauma subdural arrow.jpg",
+  "file": "cns18_subdural.jpg",
+  "width": 1159,
+  "height": 1415,
+  "licence": "Public domain",
+  "licence_url": null,
+  "author": "Glitzy queen00 at English Wikipedia",
+  "alt": "CT scan of a head. A yellow arrow points to a crescent of blood between the skull and the brain. The middle of the brain is pushed to the other side.",
+  "caption": "Subdural bleeding after an injury (arrow). The blood presses on the brain and pushes it across. In an older client, or one who takes a blood thinner, this can build up over hours or days."
+ },
+ {
+  "slug": "rails",
+  "commons_title": "Hospital Bed 2011.JPG",
+  "file": "cns18_rails.jpg",
+  "width": 1600,
+  "height": 1200,
+  "licence": "CC0",
+  "licence_url": "http://creativecommons.org/publicdomain/zero/1.0/deed.en",
+  "author": "Blogotron",
+  "alt": "An empty electric hospital bed with split side rails. The rail at the head on the far side is raised. The rails on the near side are lowered.",
+  "caption": "Split rails. One rail up near the head can help a client to turn and sit. All of the rails up, to keep in a client who wants to leave the bed, is a restraint."
+ },
+ {
+  "slug": "zones",
+  "commons_title": null,
+  "file": "cns18_zones_photo.jpg",
+  "width": 800,
+  "height": 710,
+  "licence": "Public domain",
+  "author": "U.S. Food and Drug Administration",
+  "source": {
+   "kind": "Drawing",
+   "title": "Hospital Bed System Dimensional and Assessment Guidance to Reduce Entrapment",
+   "author": "U.S. Food and Drug Administration",
+   "place": "FDA guidance (2006)",
+   "url": "https://www.fda.gov/media/71460/download",
+   "licence": "Public domain",
+   "licence_url": "https://creativecommons.org/publicdomain/mark/1.0/"
+  }
+ },
+ {
+  "slug": "sensor",
+  "commons_title": "Epilepsialarm.jpg",
+  "file": "cns18_sensor.jpg",
+  "width": 1000,
+  "height": 750,
+  "licence": "CC BY-SA 4.0",
+  "licence_url": "https://creativecommons.org/licenses/by-sa/4.0",
+  "author": "SteenEriksen",
+  "alt": "A white plastic seizure sensor on a black strap, worn on a person's wrist.",
+  "caption": "A wrist sensor that detects shaking and calls for help. Some clients bring one to hospital. It adds to your checks, and does not replace them. It can miss seizures without shaking."
+ },
+ {
+  "slug": "eeg",
+  "commons_title": "EEG Absence seizure.png",
+  "file": "cns18_eeg.png",
+  "width": 889,
+  "height": 689,
+  "licence": "CC BY-SA 4.0",
+  "licence_url": "https://creativecommons.org/licenses/by-sa/4.0",
+  "author": "Bromfield EB, Cavazos JE, Sirven JI, editors.",
+  "alt": "An electroencephalogram with many rows of white lines on black. The lines are small at first. Then nearly all of them change at once to large, regular spikes and waves.",
+  "caption": "An electroencephalogram (EEG) during an absence seizure. Nearly all of the lines change at the same moment, about 3 times each second. From the outside, the child only stares."
+ },
+ {
+  "slug": "recovery",
+  "commons_title": null,
+  "file": "cns18_recovery_photo.jpg",
+  "width": 1816,
+  "height": 640,
+  "licence": "CC BY-SA 4.0; CC BY-SA 4.0",
+  "author": "Anastasiya Lvova; Anastasiya Lvova",
+  "source": [
+   {
+    "kind": "Photos",
+    "title": "Recovery position, step 2 (title in Russian)",
+    "author": "Anastasiya Lvova",
+    "url": "https://commons.wikimedia.org/wiki/File:%D0%92%D0%BE%D1%81%D1%81%D1%82%D0%B0%D0%BD%D0%BE%D0%B2%D0%B8%D1%82%D0%B5%D0%BB%D1%8C%D0%BD%D0%B0%D1%8F_%D0%BF%D0%BE%D0%B7%D0%B0,_%D1%88%D0%B0%D0%B3_2.jpg",
+    "place": "Wikimedia Commons",
+    "prep": "via",
+    "licence": "CC BY-SA 4.0",
+    "licence_url": "https://creativecommons.org/licenses/by-sa/4.0/"
+   },
+   {
+    "title": "Recovery position, step 3 (title in Russian)",
+    "author": "Anastasiya Lvova",
+    "url": "https://commons.wikimedia.org/wiki/File:%D0%92%D0%BE%D1%81%D1%81%D1%82%D0%B0%D0%BD%D0%BE%D0%B2%D0%B8%D1%82%D0%B5%D0%BB%D1%8C%D0%BD%D0%B0%D1%8F_%D0%BF%D0%BE%D0%B7%D0%B0,_%D1%88%D0%B0%D0%B3_3.jpg",
+    "place": "Wikimedia Commons",
+    "prep": "via",
+    "licence": "CC BY-SA 4.0",
+    "licence_url": "https://creativecommons.org/licenses/by-sa/4.0/"
+   }
+  ],
+  "change": "Cropped, numbered and placed side by side."
+ },
+ {
+  "slug": "tongue",
+  "commons_title": "Bittentongue.JPG",
+  "file": "cns18_tongue.jpg",
+  "width": 1600,
+  "height": 1126,
+  "licence": "CC BY-SA 3.0",
+  "licence_url": "https://creativecommons.org/licenses/by-sa/3.0",
+  "author": "James Heilman, MD",
+  "alt": "Close view of a tongue held out between the lips. Near the front edge, there are two pale, healing sores with red skin around them.",
+  "caption": "A tongue bite that is healing after a seizure. Look at the whole tongue, the sides too, once the client is awake. Most small bites heal without treatment. Putting a spoon between the teeth does not prevent them, and can break the teeth."
+ }
+]

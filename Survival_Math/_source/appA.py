@@ -1,4 +1,4 @@
-"""Online Appendix A: Titrated Infusions by Weight (RN). Web only."""
+"""Appendix A (RN): titrated infusions, IV insulin and maintenance fluids for children. On the web and in the PDF."""
 from lib import *
 
 N = "A"
@@ -16,6 +16,11 @@ def rate(kg, dose, c):
     raw = kg * dose * 60 / c
     ans, rl = pump_round(raw)
     return raw, ans, rl
+
+
+def maint(kg):
+    """Maintenance fluid for 24 hours (mL): 100, 50 and 20 mL/kg (NICE NG29; the Holliday-Segar formula)."""
+    return round(100 * min(kg, 10) + 50 * max(0, min(kg, 20) - 10) + 20 * max(0, kg - 20), 9)
 
 
 def two(a, b):
@@ -45,8 +50,8 @@ def build(shell):
         bank.num(f"A patient weighs <strong>{wt}</strong>. Order: <strong>{order}</strong>. Bag: <strong>{bag}</strong>. What rate will you set on the pump, in mL/h?", ans, "mL/h", rat, tag="RN", raw=raw)
 
     DOPA, DOBU = "dopamine 400 mg in 250 mL (1600 mcg/mL)", "dobutamine 500 mg in 250 mL (2000 mcg/mL)"
-    cq("dopamine", 400, 250, 1600)
-    cq("dobutamine", 500, 250, 2000)
+    cq("dopamine", 800, 250, 3200)
+    cq("dobutamine", 1000, 250, 4000)
     OK = "The weight is in kg and the formula has its × 60."
     rq("dopamine 5 mcg/kg/min IV", DOPA, 80, 5, 1600, 15, OK)
     rq("dopamine 10 mcg/kg/min IV", DOPA, 65, 10, 1600, 24, OK)
@@ -58,16 +63,15 @@ def build(shell):
     back = 18 * 1600 / 60 / 80
     assert fmt(back) == "6"
     bank.num(f"A patient weighs <strong>80 kg</strong>. A dopamine infusion is running at <strong>18 mL/h</strong>. Bag: <strong>{DOPA}</strong>. What dose is the patient getting, in mcg/kg/min?", 6, "mcg/kg/min",
-             "<p><b>Find:</b> rate = 18 mL/h, concentration = 1600 mcg/mL, weight = 80 kg.</p><p><b>Plug:</b> 18 × 1600 ÷ 60 ÷ 80 = 6</p><p><b>Check:</b> This is the formula run backwards. Compare the answer to the dose range in the order.</p><p><b>6 mcg/kg/min.</b></p>", tag="RN")
+             "<p><b>Find:</b> rate = 18 mL/h, concentration = 1600 mcg/mL, weight = 80 kg.</p><p><b>Plug:</b> 18 × 1600 ÷ 60 ÷ 80 = 6</p><p><b>Check:</b> Go back the other way: 80 × 6 × 60 ÷ 1600 = 18 mL/h. That matches the pump.</p><p><b>6 mcg/kg/min.</b></p>", tag="RN")
     rq("norepinephrine 0.1 mcg/kg/min IV", "norepinephrine 4 mg in 250 mL (16 mcg/mL)", 80, 0.1, 16, 30, OK + " Type the decimal point carefully: 0.1, not 1.")
-    raw = 70 * 5 / 1600
-    assert shown4(raw) == "0.21875" and shown4(70 * 5 * 60 / 1600) == "13.125" and fmt(rnd(70 * 5 * 60 / 1600, 0)) == "13"
-    bank.mc(f"A patient weighs <strong>70 kg</strong>. Order: <strong>dopamine 5 mcg/kg/min IV</strong>. Bag: <strong>{DOPA}</strong>. A colleague’s calculator shows 0.21875, far too small to set on a pump. What went wrong?",
+    assert shown4(95 * 6 / 1600) == "0.35625" and shown4(95 * 6 * 60 / 1600) == "21.375" and fmt(rnd(95 * 6 * 60 / 1600, 0)) == "21"
+    bank.mc(f"A patient weighs <strong>95 kg</strong>. Order: <strong>dopamine 6 mcg/kg/min IV</strong>. Bag: <strong>{DOPA}</strong>. A colleague’s calculator shows 0.35625, far too small to set on a pump. What went wrong?",
             ["The × 60 was left out of the formula.",
              "The weight was left in pounds.",
              "The concentration was worked out in mg/mL.",
              "The answer was rounded to a whole number."], "a",
-            "<strong>A is correct.</strong> 70 × 5 ÷ 1600 = 0.21875. That is the mL for one minute. The pump needs mL for one hour: 70 × 5 × 60 ÷ 1600 = 13.125, which rounds to 13 mL/h. <strong>B is incorrect:</strong> the weight was given in kg. <strong>C is incorrect:</strong> with mg/mL the answer would be 1000 times bigger, not smaller. <strong>D is incorrect:</strong> 0.21875 has not been rounded at all.", tag="RN")
+            "<strong>A is correct.</strong> 95 × 6 ÷ 1600 = 0.35625. That is the mL for one minute. The pump needs mL for one hour: 95 × 6 × 60 ÷ 1600 = 21.375, which rounds to 21 mL/h. <strong>B is incorrect:</strong> the weight was given in kg. <strong>C is incorrect:</strong> with mg/mL the answer would be 1000 times bigger, not smaller. <strong>D is incorrect:</strong> 0.35625 has not been rounded at all.", tag="RN")
     b2 = 24 * 1600 / 60 / 80
     assert fmt(b2) == "8" and fmt(30 * 1600 / 60 / 80) == "10" and fmt(36 * 1600 / 60 / 80) == "12"
     bank.mc(f"A patient weighs <strong>80 kg</strong>. Order: <strong>dopamine IV, titrate between 2 and 10 mcg/kg/min to the blood pressure target</strong>. Bag: <strong>{DOPA}</strong>. The pump is running at <strong>36 mL/h</strong>. What does that mean?",
@@ -84,6 +88,8 @@ def build(shell):
 <li><strong>Plug</strong> the weight, the dose and the concentration into the formula to get mL/h.</li>
 <li><strong>Check backwards</strong> from a pump rate to the dose in mcg/kg/min.</li>
 <li>Tell whether a running dose is inside the <strong>ordered range</strong>.</li>
+<li>Find the pump rate for <strong>insulin</strong> ordered in units each hour.</li>
+<li>Check a child’s <strong>maintenance fluid</strong> rate from the weight.</li>
 </ol>
 <p>You need {ch_link(8)} for weight and {ch_link(13)} for infusions ordered by dose.</p>"""
 
@@ -93,9 +99,9 @@ def build(shell):
 <div class="sm-one">{card("The order says", "dopamine IV, start at 5 mcg/kg/min. Titrate between 2 and 10 mcg/kg/min to the blood pressure target.")}</div>
 <p class="sm-say">Read mcg/kg/min as “micrograms, for each kilogram, each minute”.</p>
 <p>Some agencies order these drugs in mcg/min, with no weight. For those, use Chapter 13, Example 7, not this appendix.</p>
-<p>Three things have to come together: the weight, the dose and the strength of the bag. So this appendix has two steps. It builds on {ch_link(8)} for weight and {ch_link(13)} for infusions ordered by dose.</p>
+<p>Three things have to come together: the weight, the dose and the strength of the bag. So titration has two steps. It builds on {ch_link(8)} for weight and {ch_link(13)} for infusions ordered by dose.</p>
 <p>Step 1 finds the concentration of the bag (A.2). Step 2 finds the pump rate (A.3).</p>
-{box("scope-in-practice", "Scope in practice", "<p>Titrating these medications is specialized practice. Who may do it depends on your provincial or territorial regulator, your agency’s policy, your unit and your education. It is usually done by registered nurses with extra critical care education. They follow an order that sets the dose range and the target. Know your role, your agency’s policy and the limits of the order.</p>")}"""
+{box("scope-in-practice", "Who may titrate?", "<p>Titrating these medications is specialized practice. Who may do it depends on your provincial or territorial regulator, your agency’s policy, your unit and your education. It is usually done by registered nurses with extra critical care education. They follow an order that sets the dose range and the target. Know your role, your agency’s policy and the limits of the order.</p>")}"""
 
     assert conc(400, 250) == 1600
     s2 = f"""<h2>A.2 Step 1: The Concentration{RN}</h2>
@@ -136,7 +142,7 @@ def build(shell):
 <ol class="steps">
 <li><strong>Find.</strong> Find the weight in kg, the dose on the order and the concentration of the bag.</li>
 <li><strong>Plug.</strong> Type kg × dose × 60 ÷ concentration = on your calculator. Round to a whole number. Many critical care pumps take one decimal place, or are set by dose. Follow your agency’s policy.</li>
-<li><strong>Check.</strong> Check it backwards (<a href="#sA-5">A.5</a> shows how). Then ask the survival questions in <a href="#sA-6">A.6</a>.</li>
+<li><strong>Check.</strong> Check it backwards (<a href="#sA-5">A.5</a> shows how). Then ask the survival questions in <a href="#sA-8">A.8</a>.</li>
 </ol>
 {ex2}"""
 
@@ -174,21 +180,57 @@ def build(shell):
 ], cards=two("dopamine IV, titrate between 2 and 10 mcg/kg/min", "dopamine 400 mg in 250 mL (1600 mcg/mL)") + "<p>The patient weighs 70 kg. The pump is running at 21 mL/h.</p>")}
 {box("clinical-safety", "The range in the order is a limit", "<p>A titration order sets a lowest and a highest dose. Do not titrate past these limits. If you cannot reach the target inside the range, tell the prescriber. If the running dose is outside the range, bring it back inside, as the order says. Tell the prescriber.</p>")}"""
 
-    s6 = f"""<h2>A.6 Survival Checks{RN}</h2>
-<p>These medications act within minutes. Ask these five questions every time.</p>
+    assert fmt(82 * 0.1) == "8.2" and fmt(8.2 / 100 * 100) == "8.2"
+    ex6 = ex("ex6", 6, "Insulin by the hour", "The order is by weight, for each hour. There is no × 60.", [
+        ("Find", "<p>Weight = 82 kg</p><p>Dose = 0.1 units/kg/h</p><p>H = 100 units</p><p>Q = 100 mL</p>"),
+        ("Plug", "<p>Work out D, the units for each hour:</p>" + keys(["82", "×", "0.1"], "8.2") + "<p>Then D ÷ H × Q:</p>" + keys(["8.2", "÷", "100", "×", "100"], "8.2")),
+        ("Check", "<p>There is 1 unit in each mL, so units each hour and mL/h are the same number. That is only true for this bag strength.</p><p>Look at the screen after you type 0.1. A missed decimal point would give ten times the insulin.</p>"),
+        ("Answer", give("Set the pump to 8.2 mL/h.")),
+    ], cards=two("insulin regular 0.1 units/kg/h IV", "insulin regular 100 units in 100 mL") + "<p>The patient weighs 82 kg.</p>")
+    s6 = f"""<h2>A.6 Insulin by IV Infusion{RN}</h2>
+<p>Insulin is given by IV infusion in an emergency such as diabetic ketoacidosis (DKA), and in critical care. Only regular insulin is used in most agencies. The formula is the one from {ch_link(13)}: D ÷ H × Q = mL/h.</p>
+<p>In DKA, Diabetes Canada recommends 0.1 units for each kilogram, each hour ({DKA_CITE}).</p>
+<p>These rates are small, so many agencies set insulin pumps to one decimal place. In this section, keep one decimal place.</p>
+{ex6}
+{box("clinical-safety", "Before you start IV insulin", f"<ol><li><strong>Look at the potassium.</strong> Insulin moves potassium into the cells. Diabetes Canada says to wait if it is below 3.3 mmol/L, until it has been replaced ({DKA_CITE}).</li><li><strong>Check the glucose.</strong> Most protocols check it every hour, and change the rate or the IV fluid as it falls.</li><li><strong>Get an independent double check</strong> of the order, the bag, the math and the pump. IV insulin is a high-alert medication.</li></ol>")}
+{box("clinical-judgment", "The glucose is normal. Is it time to stop?", "<p>Not always. In DKA the insulin is treating the acid, not only the glucose. The prescriber may add dextrose to the IV fluid and keep the insulin running. Do not stop or slow it without an order or a protocol.</p>")}"""
+
+    assert maint(26) == 1620 and 26 - 20 == 6 and rnd(1620 / 24, 0) == 68 and 4 * 10 + 2 * 10 + 1 * 6 == 66
+    ex7 = ex("ex7", 7, "Fluid for one day, then for one hour", "Split the weight into three pieces: 10, 10 and the rest.", [
+        ("Find", "<p>Weight = 26 kg</p><p>First 10 kg, next 10 kg, and 6 kg left over</p>"),
+        ("Plug", "<p>First 10 kg:</p>" + keys(["10", "×", "100"], "1000 mL") + "<p>Next 10 kg:</p>" + keys(["10", "×", "50"], "500 mL") + "<p>The other 6 kg:</p>" + keys(["6", "×", "20"], "120 mL") +
+         "<p>Add them for the day, then divide by 24:</p>" + keys(["1000", "+", "500", "+", "120"], "1620 mL") + keys(["1620", "÷", "24"], "67.5")),
+        ("Round", "<p>A pump rate is a whole number here. The next digit is 5, so round up.</p>"),
+        ("Check", "<p>The short way: 40 + 20 + 6 = 66 mL/h. The two ways are close but not the same, because 4, 2 and 1 are rounded numbers. Use the one in the order or your agency’s policy.</p>"),
+        ("Answer", give("The maintenance rate is 68 mL/h.")),
+    ], cards="<p>A child weighs 26 kg and cannot eat or drink. You want to check the ordered rate.</p>")
+    s7 = f"""<h2>A.7 Maintenance Fluids for a Child{RN}</h2>
+<p>A child who cannot drink needs IV fluid to replace what the body uses in a day. This is <strong>maintenance fluid</strong>. The amount comes from the weight (Table A.3). The prescriber orders the fluid and the rate. You check that the rate makes sense for the child.</p>
+{table("Table A.3 Maintenance fluid by weight", ["Weight", "For 24 hours", "The short way, for each hour"], [
+    ["Each kg up to 10 kg", "100 mL for each kg", "4 mL for each kg"],
+    ["Each kg from 10 to 20 kg", "50 mL for each kg", "2 mL for each kg"],
+    ["Each kg above 20 kg", "20 mL for each kg", "1 mL for each kg"],
+], row_head=True)}
+<p>The 24-hour amounts are used around the world ({NICE_CITE}). The short way is often called the 4-2-1 rule.</p>
+{ex7}
+{box("canadian-context", "Which fluid?", f"<p>The Canadian Paediatric Society recommends an isotonic fluid, such as D5W in 0.9% sodium chloride, for most children from one month to 18 years old. A fluid with less sodium can make the blood sodium fall to a dangerous level ({CPS_CITE}).</p>")}
+{box("clinical-safety", "When this formula is wrong for the child", "<ul><li><strong>Newborns.</strong> Do not use it in the first month of life. They need a different plan.</li><li><strong>Bigger children.</strong> An adult-sized teenager rarely needs more than 2 to 2.5 L a day. Question a rate above about 100 mL/h.</li><li><strong>Heart, kidney or brain illness, or dehydration.</strong> The prescriber may order less, or more.</li></ul><p>Count every IV medication and flush as part of the day’s fluid.</p>")}"""
+
+    s8 = f"""<h2>A.8 Survival Checks{RN}</h2>
+<p>These infusions act quickly, and small mistakes matter. Ask these five questions every time.</p>
 {checks([
     ("Is the weight in kg, and is it the right weight?", ["Use the weight your agency’s policy says to dose from. If it is in pounds, divide by 2.2 first."]),
     ("Is the concentration right?", ["mg × 1000 ÷ mL = mcg/mL. Compare it to the concentration printed on the bag. The same drug can be mixed in more than one strength."]),
-    ("Is the × 60 there?", ["Without it, the rate is sixty times too small."]),
+    ("Is the dose for each minute, or for each hour?", ["A dose for each minute (mcg/kg/min) needs × 60. Without it, the rate is sixty times too small. A dose for each hour (units/kg/h) does not."]),
     ("Does it check backwards?", ["mL/h × concentration ÷ 60 ÷ kg must give you the ordered dose. If you rounded the rate, it will be very close, not exact. To be sure the gap is only rounding, check the unrounded rate too. It should match exactly."]),
     ("Is the dose inside the ordered range, and double checked?", ["The order sets the limits. Follow your agency’s double-check policy. A second nurse does an independent double check of the order, the bag, the calculation and the pump."]),
 ])}
 {box("clinical-safety", "When an answer fails a check", "<ol><li>Stop. Do not start or change the infusion on that number.</li><li>Start again from the order, the weight and the bag label.</li><li>Still fails? Ask a second nurse, pharmacy or the prescriber.</li></ol>")}"""
 
-    tool = f"""<h2>A.7 Infuse It{RN}</h2>
+    tool = f"""<h2>A.9 Infuse It{RN}</h2>
 <p>Type the weight, the dose, and the drug and mL from the bag. The tool works out the concentration, the pump rate and the check backwards.</p>
 <p class="note">This is a practice tool for learning. Do not use it for patient care.</p>
-{infuse_form("titr", "A.6")}
+{infuse_form("titr", "A.8")}
 <h3>Numbers to try</h3>
 <ul>
 <li>70 kg. 5 mcg/kg/min. Bag: 400 mg in 250 mL.</li>
@@ -201,10 +243,14 @@ def build(shell):
 <p>The whole appendix on one screen. Take a screenshot.</p>
 <div class="sm-card2">
 {F_C}{F_R}{F_BACK}
+<h3>IV insulin, in units each hour</h3>
+<p>kg × units/kg/h = D. Then D ÷ H × Q = mL/h.</p>
+<h3>A child’s maintenance fluid</h3>
+<p>100 mL/kg for the first 10 kg, 50 mL/kg for the next 10 kg, 20 mL/kg after that. Then ÷ 24.</p>
 <h3>The five survival checks</h3>
-<ol><li>Is the weight in kg, and is it the right weight?</li><li>Is the concentration right?</li><li>Is the × 60 there?</li><li>Does it check backwards?</li><li>Is the dose inside the ordered range, and double checked?</li></ol>
+<ol><li>Is the weight in kg, and is it the right weight?</li><li>Is the concentration right?</li><li>Is the dose for each minute (× 60) or for each hour?</li><li>Does it check backwards?</li><li>Is the dose inside the ordered range, and double checked?</li></ol>
 <h3>Red flags</h3>
-<ul><li>A rate that does not check backwards to the ordered dose.</li><li>A dose outside the ordered range.</li></ul>
+<ul><li>A rate that does not check backwards to the ordered dose.</li><li>A dose outside the ordered range.</li><li>IV insulin with a potassium below 3.3 mmol/L.</li><li>This fluid formula used for a newborn.</li></ul>
 <p class="sm-say">A red flag means: Stop. Recheck. Ask.</p>
 </div>
 <p class="osn-x-row"><a class="osn-x-btn primary" href="{FILES[13]}">Back to Chapter 13: {TITLES[13]}</a><a class="osn-x-btn" href="{TOC_FILE}">All chapters</a></p>"""
@@ -218,14 +264,15 @@ def build(shell):
         {"t": "titration", "d": "Changing the dose of an infusion up or down to reach a target, such as a blood pressure. The dose stays inside the range in the order."},
         {"t": "mcg/kg/min", "d": "Micrograms for each kilogram of body weight, each minute."},
         {"t": "concentration", "d": "The strength of an IV bag: how much drug is in each mL. In Appendix A it is in mcg/mL."},
+        {"t": "maintenance fluid", "d": "The IV fluid a person needs in a day to replace normal losses when they cannot drink. For a child it is worked out from the weight."},
         {"t": "ordered range", "d": "The lowest and highest dose the order allows during titration."},
         {"t": "target", "d": "The result the infusion is adjusted to reach, such as a blood pressure, set by the order."},
         {"t": "vasoactive medication", "d": "A medication that changes blood pressure or how strongly the heart pumps. Some are ordered by weight (mcg/kg/min), others in mcg/min."},
         {"t": "check it backwards", "d": "Working back from your answer to the numbers you started with, such as from a pump rate to the volume or the dose. It shows whether your answer matches the order."},
         {"t": "independent double check", "d": "A second qualified person works out or checks the dose on their own, without seeing your answer. The two are compared before the medication is given."},
         {"t": "kilogram (kg)", "d": "The unit used for body weight. 1 kg is 1000 g, or about 2.2 lb."},
-        {"t": "drug in the bag", "d": "The total amount of drug in an infusion bag. It is H in the one formula. Appendix A uses it to find the concentration."},
-        {"t": "mL in the bag", "d": "The total volume of an infusion bag. It is Q in the one formula."},
+        {"t": "drug in the bag", "d": "The amount of drug in the strength on an infusion bag, such as 25 000 units in 500 mL. It is H in the one formula."},
+        {"t": "mL in the bag", "d": "The volume that the drug in the bag is dissolved in, such as 25 000 units in 500 mL. It is Q in the one formula."},
     ]
     pages = [
         ("sA-1", "A.1 What a Titrated Infusion Is", "text", s1),
@@ -233,13 +280,15 @@ def build(shell):
         ("sA-3", "A.3 Step 2: The Rate", "text", s3),
         ("sA-4", "A.4 Worked Examples", "text", s4),
         ("sA-5", "A.5 What Dose Is Running?", "text", s5),
-        ("sA-6", "A.6 Survival Checks", "text", s6),
-        ("infuse-it", "A.7 Infuse It", "text", tool),
+        ("sA-6", "A.6 Insulin by IV Infusion", "text", s6),
+        ("sA-7", "A.7 Maintenance Fluids for a Child", "text", s7),
+        ("sA-8", "A.8 Survival Checks", "text", s8),
+        ("infuse-it", "A.9 Infuse It", "text", tool),
         ("summary", "Survival Card", "text", summary),
         ("practice", "Practice Questions", "questions", practice),
     ]
-    doc = shell.chapter(N, "Online Appendix A of Survival Math: A Canadian Open Text. For registered nursing students: titrated infusions ordered in mcg/kg/min, the concentration of a bag in mcg/mL, and checking a pump rate backwards.",
-                        ["This online appendix is for registered nursing students. It covers infusions ordered in mcg/kg/min, which are adjusted to reach a target.",
-                         "There are two steps. First, find the concentration of the bag: how much drug is in each mL. Then put the weight, the dose and the concentration into a second formula."],
+    doc = shell.chapter(N, "Appendix A of Survival Math: A Canadian Open Text. For registered nursing students: titrated infusions ordered in mcg/kg/min, insulin by IV infusion in units each hour, and maintenance fluids for children.",
+                        ["This appendix is for registered nursing students. It covers infusions ordered in mcg/kg/min, insulin by IV infusion, and maintenance fluids for children.",
+                         "A titrated infusion takes two steps. First, find the concentration of the bag: how much drug is in each mL. Then put the weight, the dose and the concentration into a second formula."],
                         pages, bank, terms, outcomes=outcomes, tool={"id": "infuse-it", "label": "Infuse It"}, search_hint="e.g. concentration, titrate")
     return APPX_FILE, doc, bank

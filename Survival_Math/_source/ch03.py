@@ -14,7 +14,7 @@ def build(shell):
     bank = Bank()
     o1 = "ibuprofen 400 mg PO every 6 hours as needed for pain, for 3 days"
     l1 = "ibuprofen 200 mg tablets · 50 tablets"
-    l2 = "amoxicillin oral suspension 125 mg/5 mL · 100 mL bottle"
+    l2 = "amoxicillin oral suspension 125 mg/5 mL · 80 mL bottle"
     bank.num(f"Order: <strong>{o1}</strong>. What is the dose ordered (D)?", 400, "mg",
              "<p><b>D = 400 mg.</b> D is the number and unit right after the drug name.</p><p>The 6 is how often. The 3 is how long. Neither one is a dose.</p>")
     bank.num(f"Label: <strong>{l1}</strong>. What is the dose on hand (H)?", 200, "mg",
@@ -24,7 +24,7 @@ def build(shell):
     bank.num(f"Label: <strong>{l2}</strong>. What is the dose on hand (H)?", 125, "mg",
              "<p><b>H = 125 mg.</b> Read the slash as “in”: 125 mg in 5 mL. H is the amount of drug.</p>")
     bank.num(f"Label: <strong>{l2}</strong>. What is the quantity (Q)?", 5, "mL",
-             "<p><b>Q = 5 mL.</b> Read the slash as “in”: 125 mg in 5 mL. Q is what that drug comes in.</p><p>The 100 mL is the total in the bottle, not Q.</p>")
+             "<p><b>Q = 5 mL.</b> Read the slash as “in”: 125 mg in 5 mL. Q is what that drug comes in.</p><p>The 80 mL is the size of the bottle. It is not part of the strength.</p>")
     bank.num("Order: <strong>morphine 2.5 mg subcut every 4 hours as needed for pain</strong>. What is the dose ordered (D)?", 2.5, "mg",
              "<p><b>D = 2.5 mg.</b> D is the number and unit right after the drug name.</p><p>The 4 is how often. It is not a dose.</p>")
     bank.num("Label: <strong>ketorolac 30 mg/mL · 1 mL vial</strong>. What is the quantity (Q)?", 1, "mL",
@@ -33,9 +33,9 @@ def build(shell):
     bank.num("Label: <strong>furosemide 10 mg/mL · 4 mL vial</strong>. How many mg are in the whole vial?", 40, "mg",
              "<p><b>40 mg.</b> There are 10 mg in each mL, and the vial holds 4 mL: 10 × 4 = 40.</p><p>For the formula, H is still 10 mg and Q is still 1 mL. You could also use H = 40 mg and Q = 4 mL. It is the same strength.</p>")
     assert 1000 / 10000 == 0.1
-    bank.num("An older label reads <strong>epinephrine 1:10\u00a0000</strong>. How many mg are in each mL?", 0.1, "mg",
-             "<p><b>Find:</b> a ratio means grams in mL: 1 g in 10\u00a0000 mL. 1 g is 1000 mg.</p><p><b>Plug:</b> 1000 ÷ 10000 = 0.1</p>"
-             "<p><b>Check:</b> 1:1000 is 1 mg/mL. 1:10\u00a0000 has ten times more liquid, so it is ten times weaker. Write 0.1, never .1.</p><p><b>0.1 mg in each mL.</b></p>")
+    bank.num("An older label reads <strong>lidocaine with epinephrine 1:100\u00a0000</strong>. How many mg of epinephrine are in each mL?", 0.01, "mg",
+             "<p><b>Find:</b> a ratio means grams in mL: 1 g in 100\u00a0000 mL. 1 g is 1000 mg.</p><p><b>Plug:</b> 1000 ÷ 100000 = 0.01</p>"
+             "<p><b>Check:</b> 1:1000 is 1 mg/mL. 1:100\u00a0000 has a hundred times more liquid, so it is a hundred times weaker. Write 0.01, never .01.</p><p><b>0.01 mg in each mL.</b></p>")
     bank.mc("An order reads <strong>furosemide 40 mg daily</strong>. Which part of the order is missing?",
             ["The drug", "The dose", "The route", "The frequency"], "c",
             "<strong>C is correct.</strong> The order gives the drug (furosemide), the dose (40 mg) and the frequency (daily). It does not say how to give it. Furosemide can be given by mouth or by injection, so do not guess. Ask the prescriber. <strong>A, B and D are incorrect:</strong> the drug, the dose and the frequency are all in the order.")
@@ -51,9 +51,9 @@ def build(shell):
              "Hold this dose and chart it as held. Give the next one on time.",
              "Do not give it. Return it and get one that is in date."], "d",
             "<strong>D is correct.</strong> Do not give a medication after its expiry date. Follow your agency’s policy for returning it and get a new supply. <strong>A and B are incorrect:</strong> both give an expired medication. <strong>C is incorrect:</strong> the patient still needs this dose. An expired supply is a reason to get a new one, not to miss a dose.")
-    bank.mc("Label: <strong>amoxicillin oral suspension 250 mg/5 mL · 150 mL bottle</strong>. Which one is Q?",
-            ["250 mg", "5 mL", "150 mL", "1 bottle"], "b",
-            "<strong>B is correct.</strong> The strength is 250 mg in 5 mL, so H = 250 mg and Q = 5 mL. <strong>A is incorrect:</strong> 250 mg is H. <strong>C and D are incorrect:</strong> 150 mL is the total in the bottle. The total is not used in the formula.")
+    bank.mc("Label: <strong>azithromycin oral suspension 200 mg/5 mL · 15 mL bottle</strong>. Which one is Q?",
+            ["200 mg", "5 mL", "15 mL", "1 bottle"], "b",
+            "<strong>B is correct.</strong> The strength is 200 mg in 5 mL, so H = 200 mg and Q = 5 mL. <strong>A is incorrect:</strong> 200 mg is H. <strong>C and D are incorrect:</strong> 15 mL is the total in the bottle. It is not part of the strength, so it is not used in the formula.")
 
     outcomes = """<h2>What You Will Be Able To Do</h2>
 <p>When you finish this chapter and its practice questions, you will be able to:</p>
@@ -94,7 +94,7 @@ def build(shell):
     ["morphine 2.5 mg IV every 4 hours as needed for pain", "2.5 mg", "4 is how often."],
     ["acetaminophen 650 mg PO every 6 hours as needed for pain", "650 mg", "6 is how often."],
 ])}
-{box("clinical-judgment", "D always has a unit", "<p>D is not 500. D is 500 mg. Write the unit every time. You will need it to check that the order and the label match.</p>")}
+{box("math-tip", "D always has a unit", "<p>D is not 500. D is 500 mg. Write the unit every time. You will need it to check that the order and the label match.</p>")}
 <p>Some orders give a dose for each kilogram of body weight, such as 15 mg/kg. You will meet those in Chapter 8.</p>"""
 
     label = ('amoxicillin oral suspension<br>250 mg/5 mL<br>150 mL'
@@ -106,10 +106,10 @@ def build(shell):
     ["Drug name", "amoxicillin", "Match it to the order, letter by letter."],
     ["Strength", "250 mg/5 mL", "This gives you H and Q (see 3.4)."],
     ["Form", "oral suspension", "Match it to the route on the order."],
-    ["Total amount", "150 mL", "How much is in the bottle. It is not used in the formula."],
+    ["Total amount", "150 mL", "How much is in the bottle. It is not part of the strength, so it is not used in the formula."],
     ["DIN (Drug Identification Number)", "0XXXXXXX (each X is a digit)", "An eight-digit number that Health Canada gives to each drug product. It confirms the exact product, for example when you call pharmacy. You can look up a product by name or by DIN in Health Canada’s " + DPD + " (Health Canada, n.d.)."],
     ["Lot number", "XXXX", "Identifies the batch, in case of a recall."],
-    ["Expiry date", "YYYY-MM (year, then month)", "Do not give the medication after this date."],
+    ["Expiry date", "YYYY-MM (year, then month)", "Do not give the medication after this date. A date with only a year and a month means the last day of that month: 2027-03 is good until the end of March 2027."],
 ], row_head=True)}
 <p>Many labels show two names: a generic name and a brand name. Match the generic name to the order.</p>"""
 
@@ -122,15 +122,16 @@ def build(shell):
     ["morphine 10 mg/mL", "10 mg", "1 mL"],
     ["heparin 1000 units/mL", "1000 units", "1 mL"],
 ], row_head=True)}
-<p class="sm-say">Read the slash as “in”. 250 mg/5 mL is 250 mg in 5 mL.</p>
+<p class="sm-say">One rule: Q is the volume that H is dissolved in. H and Q always come from the same strength.</p>
+<p>Read the slash as “in”. 250 mg/5 mL is 250 mg in 5 mL. Some labels print the word “in” for you. An infusion bag may say heparin 25 000 units in 500 mL. That is its strength, so H = 25 000 units and Q = 500 mL.</p>
 <p>When there is no number after the slash, it means 1. So 10 mg/mL is 10 mg in 1 mL. For tablets and capsules, Q is always 1: 1 tablet or 1 capsule.</p>
 <p>Figure 3.1 points to each part of the amoxicillin label.</p>
 <div class="sm-wrap">
-{fig("fig_ch03_label", "Figure 3.1", "Where H and Q are on a label. The total in the bottle is not Q.",
+{fig("fig_ch03_label", "Figure 3.1", "Where H and Q are on a label. Both come from the strength. The bottle size is not part of it.",
      "Drawing of an amber medicine bottle. Its label reads: amoxicillin, oral suspension, 250 mg/5 mL, 150 mL, then a DIN, a lot number and an expiry date. Numbered lines point to four parts, explained below the bottle. One, drug name: match it to the order. Two, the strength, 250 mg/5 mL, is highlighted: H = 250 mg and Q = 5 mL. Three: 150 mL is the whole bottle. It is not Q. Four, expiry date: do not give it after this date. Read the slash as in.")}
 <h3>Four traps</h3>
 {checks([
-    ("The total is not Q.", ["A bottle of amoxicillin 250 mg/5 mL holds 150 mL. Q is 5 mL, not 150 mL.", "A bottle of metoprolol 50 mg holds 100 tablets. Q is 1 tablet, not 100."]),
+    ("Q comes from the strength, not from the size of the container.", ["A bottle of amoxicillin 250 mg/5 mL holds 150 mL. The strength says 250 mg is in 5 mL. So Q is 5 mL, not 150 mL.", "A bottle of metoprolol 50 mg holds 100 tablets. Q is 1 tablet, not 100."]),
     ("One vial, two ways to say the strength.", ["Some vials show furosemide 10 mg/mL and also 40 mg/4 mL. They are the same strength, because 40 ÷ 4 = 10.", "You can use either pair. Take H and Q from the same pair."]),
     ("One drug, more than one strength.", ["Morphine for injection comes in 2 mg/mL and in 10 mg/mL. Read the strength on the one in your hand, not the one you remember."]),
     ("Percent strength and ratio strength.", ["A percent means grams in 100 mL. D5W is 5% dextrose in water: 5 g in every 100 mL. Normal saline is 0.9% sodium chloride: 0.9 g in every 100 mL.",
@@ -148,7 +149,7 @@ def build(shell):
     ("Is it the right form for the route?", ["An order for PO needs a tablet, capsule or oral liquid. A vial for injection does not match.", "Check for words like extended-release. They change how the drug is given."]),
     ("Is it the strength you think it is?", ["Many drugs come in more than one strength. Read the number and the unit on this label."]),
     ("Do the units match?", [f"mg with mg. mcg with mcg. If the order and the label are in different units, fix that first. See {ch_link(2)}."]),
-    ("Is it in date?", ["Check the expiry date. Do not give a medication after it."]),
+    ("Is it in date?", ["Check the expiry date. Do not give a medication after it. A year and a month, such as 2027-03, means the end of that month.", "Some products expire sooner once they are opened or mixed. Check that date too."]),
 ])}
 {box("clinical-safety", "Read the label three times", "<ol><li>When you take the medication from the drawer or shelf.</li><li>When you prepare it.</li><li>Before you give it.</li></ol><p>If anything does not match the order, stop and ask.</p>")}"""
 
@@ -185,7 +186,7 @@ def build(shell):
          "whyD": "D comes right after the drug name.", "whyHQ": "The strength is 10 mg in 1 mL. The 4 mL is the total in the vial. H and Q must come from the same pair."},
         {"order": "acetaminophen 240 mg PO every 6 hours as needed for fever", "label": ["acetaminophen oral liquid", "160 mg/5 mL", "100 mL bottle"],
          "D": 240, "Du": "mg", "H": 160, "Hu": "mg", "Q": 5, "Qu": "mL",
-         "whyD": "D comes right after the drug name. 6 is how often.", "whyHQ": "Read the slash as “in”: 160 mg in 5 mL. The 100 mL is the total in the bottle."},
+         "whyD": "D comes right after the drug name. 6 is how often.", "whyHQ": "Read the slash as “in”: 160 mg in 5 mL. The 100 mL is the size of the bottle, not part of the strength."},
         {"order": "hydromorphone 1 mg subcut every 3 hours as needed for pain", "label": ["hydromorphone 2 mg/mL", "1 mL ampoule"],
          "D": 1, "Du": "mg", "H": 2, "Hu": "mg", "Q": 1, "Qu": "mL",
          "whyD": "D comes right after the drug name. 3 is how often.", "whyHQ": "No number after the slash means 1: 2 mg in 1 mL."},
@@ -205,7 +206,7 @@ def build(shell):
 <h3>The order</h3>
 <ul><li>Four parts: drug, dose, route, frequency.</li><li><strong>D</strong> is the number and unit right after the drug name.</li><li>Other numbers, such as how often and how long, are not doses.</li></ul>
 <h3>The label</h3>
-<ul><li>The strength gives you <strong>H</strong> and <strong>Q</strong>.</li><li>Read the slash as “in”: 250 mg/5 mL is 250 mg in 5 mL.</li><li>No number after the slash means 1.</li><li>Tablets and capsules: Q is 1.</li><li>The total in the bottle is not Q.</li><li>Read the label three times: when you take it out, when you prepare it, and before you give it.</li></ul>
+<ul><li>The strength gives you <strong>H</strong> and <strong>Q</strong>.</li><li>Read the slash as “in”: 250 mg/5 mL is 250 mg in 5 mL.</li><li>No number after the slash means 1.</li><li>Tablets and capsules: Q is 1.</li><li>H and Q come from the same strength. The bottle size is not part of it.</li><li>Read the label three times: when you take it out, when you prepare it, and before you give it.</li></ul>
 <h3>Match before you calculate</h3>
 <ol><li>Is it the same drug? Letter by letter.</li><li>Is it the right form for the route?</li><li>Is it the strength you think it is?</li><li>Do the units match?</li><li>Is it in date?</li></ol>
 <h3>Red flags</h3>
@@ -226,12 +227,12 @@ def build(shell):
         {"t": "as needed (PRN)", "d": "Given only when the patient needs it, such as for pain. The order gives the reason and how often. Check the MAR before each dose."},
         {"t": "dose ordered (D)", "d": "The amount of drug the prescriber wants the patient to get in one dose. On a simple order, it is the number and unit right after the drug name. If its unit does not match the label, change D to the label’s unit."},
         {"t": "strength", "d": "How much drug is in each tablet, capsule or set volume of liquid. It is printed on the label, for example 250 mg/5 mL. It gives you H and Q."},
-        {"t": "dose on hand (H)", "d": "The amount of drug named in the strength, such as the 250 mg in 250 mg/5 mL. For an infusion bag, H is the drug in the whole bag (Chapter 13)."},
-        {"t": "quantity (Q)", "d": "What the dose on hand comes in, such as the 5 mL in 250 mg/5 mL, or 1 tablet. For an infusion bag, Q is the mL in the whole bag (Chapter 13)."},
+        {"t": "dose on hand (H)", "d": "The amount of drug named in the strength, such as the 250 mg in 250 mg/5 mL. In heparin 25 000 units in 500 mL, H is 25 000 units."},
+        {"t": "quantity (Q)", "d": "The amount that H comes in, such as the 5 mL in 250 mg/5 mL, or 1 tablet. H and Q always come from the same strength."},
         {"t": "generic name", "d": "The official name of a drug, used on orders. A brand name is the name a company gives its own product."},
         {"t": "form", "d": "What the medication is made as, such as a tablet, a capsule, an oral liquid or a solution for injection."},
         {"t": "Drug Identification Number (DIN)", "d": "An eight-digit number that Health Canada gives to each drug product sold in Canada."},
-        {"t": "expiry date", "d": "The date after which a medication must not be given."},
+        {"t": "expiry date", "d": "The date after which a medication must not be given. A date with only a year and a month means the last day of that month."},
         {"t": "percent strength", "d": "A strength written as a percent: grams of drug in 100 mL. 5% is 5 g in 100 mL."},
         {"t": "ratio strength", "d": "An older way to write a strength, such as 1:1000. It means 1 g in 1000 mL, which is 1 mg/mL."},
         {"t": "D5W", "d": "An IV fluid of 5% dextrose (sugar) in water: 5 g in every 100 mL."},

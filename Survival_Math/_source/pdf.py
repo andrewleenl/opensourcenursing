@@ -9,7 +9,7 @@ import re, sys, html as H
 from pathlib import Path
 from weasyprint import HTML
 import figures
-from lib import BOOK, AUTHOR, FILES, TITLES, TOC_FILE, SHEET_FILE, GLOSS_FILE, APPX_FILE, APPX_TITLE, NOTES, fmt
+from lib import BOOK, AUTHOR, FILES, TITLES, TOC_FILE, SHEET_FILE, GLOSS_FILE, APPX_FILE, APPX_TITLE, NOTES, REFS_HTML, MAKING_HTML, fmt
 from capture import collect
 
 HERE = Path(__file__).parent
@@ -17,7 +17,10 @@ REF, OUT = sys.argv[1], Path(sys.argv[2])
 ALL = collect(REF)
 CH = [c for c in ALL if c["n"] != "A"]
 assert [c["n"] for c in CH] == list(range(1, 16))
-FILE2N = {f: n for n, f in FILES.items()}
+APP = next(c for c in ALL if c["n"] == "A")
+NAME = {**{n: f"Chapter {n}" for n in TITLES}, "A": "Appendix A"}
+TITLES = {**TITLES, "A": APPX_TITLE}
+FILE2N = {**{f: n for n, f in FILES.items()}, APPX_FILE: "A"}
 
 LAKE, MAPLE, INK, MUTED, LINE, TINT, SAND = "#1E3A5F", "#B3261E", "#1D2733", "#5B6775", "#C9D3DF", "#EEF2F7", "#F6F3EC"
 OK, OKSOFT, BADSOFT = "#2E6B47", "#E7F2EB", "#FBECEB"
@@ -34,12 +37,13 @@ PART_OF = {n: (num, name) for num, name, chs in PARTS for n in chs}
 
 # ------------------------------------------------------------------ wording that only makes sense on screen
 TRY_FIX = {
-    1: [("<li>A practice tool, a one-page survival card and practice questions with full solutions.</li>",
-         "<li>A one-page survival card and practice questions. The full solutions are at the back of the book.</li>")],
+    1: [("<li>A practice tool, a one-page survival card, two sets of practice questions and, from Chapter 5, cases built from a chart, an order and a label.</li>",
+         "<li>A one-page survival card, two sets of practice questions and, from Chapter 5, cases built from a chart, an order and a label. The full solutions are at the back of the book.</li>")],
 }
 GLOBAL_FIX = [
     ("a one-screen survival card", "a one-page survival card"),
     ("The whole chapter on one screen. Take a screenshot.", "The whole chapter on one page. Print it and keep it with your calculator."),
+    ("The whole appendix on one screen. Take a screenshot.", "The whole appendix on one page. Print it and keep it with your calculator."),
     ("<strong>Type or choose your answer, then check it.</strong> Every question shows the solution and tells you which chapter to review.",
      "<strong>Write your answer, then check it.</strong> The answer key at the back of the book gives each solution and the chapter to review."),
     ("Look at your score in the menu. It shows how many you have right in each part. Your score is saved only in this browser, on this device. It is not sent to anyone. Clearing your browser data erases it.",
@@ -83,8 +87,6 @@ def fix_links(s, n, pagerefs=True):
             new = "#contents"
         elif h == GLOSS_FILE:
             new, cls = "#glossary", ("pref" if pagerefs else "")
-        elif h == APPX_FILE:
-            return f"<span{attrs}"  # the RN appendix is online only
         else:
             return m.group(0)
         attrs = re.sub(r'\sclass="[^"]*"', "", attrs)
@@ -123,7 +125,16 @@ def questions_page(c, pg):
     intro = re.sub(r"Type the (rounded )?number, then select <strong>Check answer</strong>\.", "Write your answer on the line.", intro)
     intro = re.sub(r"Every question shows [^.]*\.", f'The answers, with full solutions, are in the <a class="pref" href="#ans-c{n}">answer key</a>.', intro)
     head = f"<h2>{H.escape(title)}</h2>" if not intro.lstrip().startswith("<h2") else ""
-    return head + intro + '<div class="qs">' + "".join(q_html(QS[i], n) for i in qids) + "</div>"
+    # questions go in two columns; the chart and cards of a case keep the full width above theirs
+    groups = []
+    for i in qids:
+        if QS[i].get("lead") or not groups:
+            groups.append([QS[i].get("lead", ""), []])
+        groups[-1][1].append(q_html(QS[i], n))
+    body = "".join((f'<div class="q-lead">{fix_links(clean(lead, n), n)}</div>' if lead else "") + f'<div class="qs qs2">{"".join(qq)}</div>' for lead, qq in groups)
+    if pid in ("practice", "practice-1", "practice-b1"):
+        head = head.replace("<h2>", '<h2 class="q-first">')
+    return head + intro + body
 
 
 # ------------------------------------------------------------------ part pages
@@ -158,14 +169,18 @@ def chapter_html(c):
         if pid == "summary":
             cls.append("sec-summary")
         secs.append(f'<section class="{" ".join(cls)}" id="{sid}">{inner}</section>')
-    num, pname = PART_OF[n]
+    if n == "A":
+        num, pname, kicker, big_n = None, None, "Appendix · For registered nursing students", '<span class="ch-w">Appendix </span>A'
+    else:
+        num, pname = PART_OF[n]
+        kicker, big_n = f"Part {num} · {H.escape(pname)}", f'<span class="ch-w">Chapter </span>{n}'
     first = " ch-first" if n == 1 else ""
     lead = "".join(f'<p class="ch-lead">{H.escape(t)}</p>' for t in c["intro"])
-    return (part_page(num) if n == PARTS[num - 1][2][0] else "") + (
+    return (part_page(num) if num and n == PARTS[num - 1][2][0] else "") + (
             f'<section class="chapter{first}" id="c{n}">'
-            f'<header class="ch-open"><p class="ch-kicker">Part {num} · {H.escape(pname)}</p>'
-            f'<div class="ch-head"><p class="ch-num"><span class="ch-w">Chapter </span>{n}</p>'
-            f'<h1 class="ch-title" data-run="Chapter {n} · {H.escape(title)}" data-bm="{n}. {H.escape(title)}">{H.escape(title)}</h1></div>'
+            f'<header class="ch-open"><p class="ch-kicker">{kicker}</p>'
+            f'<div class="ch-head"><p class="ch-num">{big_n}</p>'
+            f'<h1 class="ch-title" data-run="{NAME[n]} · {H.escape(title)}" data-bm="{NAME[n] if n == "A" else n}. {H.escape(title)}">{H.escape(title)}</h1></div>'
             f'{lead}{fix_links(c["outcomes"], n)}</header>' + "".join(secs) + "</section>")
 
 
@@ -193,7 +208,7 @@ copyright = f"""<section class="copyright fm">
 <h2 class="cp-h">About the examples</h2>
 <ul class="cp-notes">""" + "".join(f"<li>{x}</li>" for x in NOTES) + f"""</ul>
 <h2 class="cp-h">The online version</h2>
-<p>Every chapter is also published at opensourcenursing.ca, with practice tools that show the calculator keys for your own numbers and practice questions that check your answers as you go. Registered nursing students will also find an online appendix there, <em>{APPX_TITLE}</em>.</p>
+<p>Every chapter is also published at opensourcenursing.ca, with practice tools that show the calculator keys for your own numbers and practice questions that check your answers as you go.</p>
 <h2 class="cp-h">Accessibility</h2>
 <p>This PDF is set in Atkinson Hyperlegible Next and Atkinson Hyperlegible Mono (SIL Open Font License 1.1), typefaces designed for readers with low vision. It has bookmarks for every chapter and section, and every cross-reference is a link. If you find a barrier, please email <a href="mailto:andrew@opensourcenursing.ca">andrew@opensourcenursing.ca</a>.</p>
 <h2 class="cp-h">Contact and errata</h2>
@@ -205,8 +220,9 @@ for num, name, chs in PARTS:
     toc += f'<li class="t-part"><span>Part {num}: {H.escape(name)}</span></li>'
     for n in chs:
         toc += f'<li class="t-ch"><a href="#c{n}"><span class="tn">{n}</span>{H.escape(TITLES[n])}</a></li>'
+toc += f'<li class="t-part"><span>For Registered Nursing Students</span></li><li class="t-ch"><a href="#cA"><span class="tn">A</span>{H.escape(APPX_TITLE)}</a></li>'
 toc += '<li class="t-part t-back"><span>Back of the Book</span></li>'
-for bid, bt in [("formula-sheet", "Formula Sheet"), ("answers", "Answers to Practice Questions"), ("glossary", "Glossary"), ("book-references", "References")]:
+for bid, bt in [("formula-sheet", "Formula Sheet"), ("answers", "Answers to Practice Questions"), ("glossary", "Glossary"), ("book-references", "References"), ("about-book", "About This Book")]:
     toc += f'<li class="t-ch t-bm"><a href="#{bid}">{bt}</a></li>'
 toc += "</ul></section>"
 
@@ -222,16 +238,20 @@ formula_sheet = (f'<section class="backm sheet" id="formula-sheet"><h1 class="bm
 
 ans = ['<section class="backm answers" id="answers"><h1 class="bm-title" data-run="Answers to Practice Questions" data-bm="Answers to Practice Questions">Answers to Practice Questions</h1>'
        '<p class="fm-lead">Full solutions for every practice question, chapter by chapter. Cover the solution, work the question, then check.</p>']
-for c in CH:
+for c in CH + [APP]:
     n = c["n"]
-    ans.append(f'<h2 class="ans-ch" id="ans-c{n}" data-bm="Chapter {n}: {H.escape(TITLES[n])}">Chapter {n}: {H.escape(TITLES[n])}</h2>')
+    ans.append(f'<h2 class="ans-ch" id="ans-c{n}" data-bm="{NAME[n]}: {H.escape(TITLES[n])}">{NAME[n]}: {H.escape(TITLES[n])}</h2><div class="ans-cols">')
+    starts = {pg[4][0]: pg[1] for pg in c["pages"] if pg[2] == "questions"}   # a small heading for each set
     for q in c["bank"].q:
+        if q["id"] in starts:
+            ans.append(f'<h3 class="ans-sub">{H.escape(starts[q["id"]])}</h3>')
         if q.get("type") == "num":
             a = unit_txt(q["ans"], q["unit"])
         else:
             a = q["ans"][0].upper()
         ans.append(f'<div class="ans"><p class="ans-h"><span class="ans-n">{q["n"]}</span><span class="ans-a">{H.escape(a)}</span></p>'
                    f'<div class="ans-b">{fix_links(q["rat"], n)}</div></div>')
+    ans.append("</div>")
 ans.append("</section>")
 answers = "".join(ans)
 
@@ -244,19 +264,18 @@ for c in ALL:
         elif c["n"] not in gl[k]["ch"]:
             gl[k]["ch"].append(c["n"])
 glossary = ('<section class="backm glossary" id="glossary"><h1 class="bm-title" data-run="Glossary" data-bm="Glossary">Glossary</h1>'
-            '<p class="fm-lead">Every key term in the book. The numbers after each definition are the chapters that list it as a key term. A is the online appendix for RN students.</p><dl class="gloss">'
+            '<p class="fm-lead">Every key term in the book. The numbers after each definition are the chapters that list it as a key term. A is the appendix for RN students.</p><dl class="gloss">'
             + "".join(f"<dt>{H.escape(v['t'])}</dt><dd>{H.escape(v['d'])} <span class=\"gch\">({', '.join(str(x) for x in v['ch'])})</span></dd>"
                       for _, v in sorted(gl.items(), key=lambda kv: kv[0]))
             + "</dl></section>")
 
-references = """<section class="backm refs-page" id="book-references"><h1 class="bm-title" data-run="References" data-bm="References">References</h1>
-<div class="refs">
-<p>Diabetes Canada Clinical Practice Guidelines Expert Working Group. (2023). Hypoglycemia in adults. <em>Canadian Journal of Diabetes, 47</em>(7), 548–559. https://doi.org/10.1016/j.jcjd.2023.08.003</p>
-<p>Health Canada. (n.d.). <em>Drug Product Database</em>. Government of Canada. Retrieved December 13, 2026, from https://www.canada.ca/en/health-canada/services/drugs-health-products/drug-products/drug-product-database.html</p>
-<p>Institute for Safe Medication Practices Canada. (2025). <em>Do not use: List of dangerous abbreviations, symbols, and dose designations</em> (2025 update). https://ismpcanada.ca/do-not-use-list/</p>
-</div>
+references = f"""<section class="backm refs-page" id="book-references"><h1 class="bm-title" data-run="References" data-bm="References">References</h1>
+{REFS_HTML}
 <h2>A note on the examples</h2>
 <p>Every drug name, strength, dose, bag, scale and limit in this book is an example for practising the math. The notes on the copyright page say where agencies differ. Always work from the order and the label in front of you, and follow your agency’s policies.</p>
+</section>"""
+about_book = f"""<section class="backm refs-page" id="about-book"><h1 class="bm-title" data-run="About This Book" data-bm="About This Book">About This Book</h1>
+{MAKING_HTML}
 </section>"""
 
 
@@ -389,8 +408,7 @@ table.pt-list tr td.pt-n, table.pt-list tr:last-child td.pt-n {{ width: 36pt; fo
 .pt-band .sm-svg {{ display: block; width: 8.5in; height: auto }}
 .ch-title {{ font-size: 28pt; margin: 0; string-set: run attr(data-run); bookmark-level: 1; bookmark-label: attr(data-bm) }}
 .ch-lead {{ font-size: 12.5pt; line-height: 1.45; color: {LAKE}; margin: 0 0 8pt }}
-.sec-summary, .sec-questions {{ break-before: page }}
-.sec-summary > h2:first-child, .sec-questions > h2:first-child {{ margin-top: 0 }}
+.sec-summary {{ break-inside: avoid }}
 .bm-title {{ string-set: run attr(data-run) }}
 .backm {{ page: backm; break-before: page }}
 .back-anchor {{ height: 0 }}
@@ -400,7 +418,7 @@ table.pt-list tr td.pt-n, table.pt-list tr:last-child td.pt-n {{ width: 36pt; fo
 h1 .badge {{ font-size: 10pt; vertical-align: 8pt }}
 
 /* tables */
-.tbl {{ margin: 8pt 0 12pt; break-inside: avoid }}
+.tbl {{ margin: 8pt 0 12pt }} .tbl tr {{ break-inside: avoid }} .tbl caption {{ break-after: avoid }} .tbl thead {{ display: table-header-group }}
 table {{ width: 100%; border-collapse: collapse; font-size: 9.6pt; line-height: 1.38 }}
 caption {{ caption-side: top; text-align: left; font-weight: 700; color: {LAKE}; font-size: 9.6pt; padding: 0 0 5pt }}
 th, td {{ text-align: left; vertical-align: top; padding: 5pt 7pt; border-bottom: 0.6pt solid {LINE} }}
@@ -428,6 +446,8 @@ ol.sm-checks > li p {{ margin: 2pt 0 0 }}
 .box-scope-in-practice::before {{ content: "Scope in practice"; color: #4A6578 }}
 .box-canadian-context {{ border-left-color: #8C6D1F; background: #FAF6EC }}
 .box-canadian-context::before {{ content: "Canadian context"; color: #7A5E16 }}
+.box-math-tip {{ border-left-color: #6A4C93; background: #F5F2F9 }}
+.box-math-tip::before {{ content: "Math tip"; color: #6A4C93 }}
 .box-patient-education {{ border-left-color: {OK}; background: #F1F7F3 }}
 .box-patient-education::before {{ content: "Patient education"; color: {OK} }}
 .box-online {{ border-left-color: #6A4C93; background: #F5F2F9 }}
@@ -456,7 +476,13 @@ table.pair td .sm-card {{ border: 0; padding: 0; background: transparent }}
 .sm-card .what small {{ display: block; font-weight: 400; color: {MUTED} }}
 
 /* worked examples */
-.sm-ex {{ margin: 14pt 0; padding: 9pt 12pt 6pt; border: 0.8pt solid {LINE}; border-top: 2.4pt solid {LAKE}; border-radius: 0 0 3pt 3pt; break-inside: avoid; background: #fff }}
+.sm-ex {{ margin: 14pt 0; padding: 9pt 12pt 6pt; border: 0.8pt solid {LINE}; border-top: 2.4pt solid {LAKE}; border-radius: 0 0 3pt 3pt; box-decoration-break: clone; background: #fff }}
+.sm-ex > h3, .sm-ex > .why, .sm-ex > table.pair, .sm-ex > .sm-one, .sm-ex > p {{ break-after: avoid }}
+.sec-questions > p {{ break-after: avoid }}
+.sm-step {{ break-inside: avoid }}
+.sm-step:last-child {{ break-before: avoid }}
+.sec-questions .tbl {{ break-inside: avoid }}
+.tbl tbody tr:first-child {{ break-after: avoid }} .tbl tbody tr:last-child {{ break-before: avoid }}
 .sm-ex > h3 {{ margin: 0 0 1pt; font-size: 11.4pt }}
 .sm-ex .why {{ color: {MUTED}; font-size: 9.6pt; margin: 0 0 5pt }}
 .sm-step {{ display: table; width: 100%; border-top: 0.6pt solid #E1E7EE; padding: 5pt 0 2pt }}
@@ -473,6 +499,8 @@ table.pair td .sm-card {{ border: 0; padding: 0; background: transparent }}
 .sm-stop {{ background: {BADSOFT}; border: 1pt solid {MAPLE}; color: #7D1A14 }}
 
 /* survival card */
+#cA .sm-card2 .sm-formula {{ margin: 6pt 0; padding: 6pt 14pt 7pt }}
+#cA .sm-card2 .sm-formula .f {{ font-size: 11.5pt }}
 .sm-card2 {{ margin: 12pt 0 10pt; padding: 5pt 18pt 10pt; border: 0.8pt solid #8A99AB; border-top: 2.4pt solid {MAPLE}; border-radius: 0 0 3pt 3pt; background: #fff }}
 .sm-card2 h3 {{ margin: 10pt 0 3pt; font-size: 10.6pt; text-transform: uppercase; letter-spacing: .06em; color: {MAPLE} }}
 .sm-card2 ol, .sm-card2 ul {{ margin-bottom: 4pt }}
@@ -486,6 +514,13 @@ dl.terms dd {{ margin: 1pt 0 5pt; break-before: avoid }}
 
 /* practice questions */
 .qs {{ margin-top: 8pt }}
+.qs2 {{ columns: 2; column-gap: 20pt; font-size: 9.8pt; line-height: 1.4 }}
+.qs2 .q-opts {{ padding-left: 40pt }}
+.q-lead {{ break-inside: avoid; break-after: avoid; margin: 12pt 0 4pt; padding-top: 6pt; border-top: 2pt solid #6A4C93 }}
+.q-lead h3 {{ margin-top: 2pt }}
+.q-lead tbody th {{ width: 36% }}
+.q-lead th, .q-lead td {{ padding: 3pt 7pt }}
+.ans-cols {{ columns: 2; column-gap: 20pt }}
 .q {{ break-inside: avoid; padding: 7pt 0 6pt; border-bottom: 0.6pt solid #E1E7EE }}
 .q-stem {{ position: relative; padding-left: 26pt; margin: 0 0 4pt }}
 .q-n {{ position: absolute; left: 0; top: 0; font-weight: 700; color: #fff; background: {LAKE}; width: 18pt; text-align: center; border-radius: 3pt; font-size: 9.4pt }}
@@ -497,7 +532,7 @@ ol.q-opts li::marker {{ font-weight: 700; color: {LAKE} }}
 
 /* back matter */
 .ans-ch {{ bookmark-level: 2; bookmark-label: attr(data-bm); font-size: 13pt }}
-.ans-sub {{ font-size: 11pt }}
+.ans-sub {{ font-size: 10.5pt; margin: 9pt 0 2pt }}
 .ans {{ break-inside: avoid; padding: 5pt 0 3pt; border-bottom: 0.5pt solid #E1E7EE; font-size: 9.6pt; line-height: 1.42 }}
 .ans-h {{ margin: 0 0 2pt }}
 .ans-n {{ display: inline-block; width: 18pt; text-align: center; background: {LAKE}; color: #fff; font-weight: 700; border-radius: 3pt; margin-right: 8pt; font-size: 9pt }}
@@ -526,7 +561,7 @@ doc = f"""<!doctype html><html lang="en-CA"><head><meta charset="utf-8">
 <meta name="generator" content="Survival Math build">
 <style>{CSS}</style></head><body>
 {cover}{titlepage}{copyright}{toc}
-""" + "".join(chapter_html(c) for c in CH) + formula_sheet + answers + glossary + references + "</body></html>"
+""" + "".join(chapter_html(c) for c in CH + [APP]) + formula_sheet + answers + glossary + references + about_book + "</body></html>"
 
 # Screen readers: WeasyPrint gives a description to an <img>, not to an inline drawing. So each drawing goes in as an
 # <img>. A chapter figure gets its whole "Show figure text" description, the cover its label, and the part bands none.

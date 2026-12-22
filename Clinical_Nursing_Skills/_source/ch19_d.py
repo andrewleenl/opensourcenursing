@@ -1,0 +1,273 @@
+"""Chapter 19: summary, case, questions, key terms, references and About page."""
+from common import ref, about, link
+
+D = "https://doi.org/"
+HSF = "https://cpr.heartandstroke.ca/resource/"
+RC = "https://www.resus.org.uk/professional-library/2025-resuscitation-guidelines/"
+DPD = "https://pdf.hres.ca/dpd_pm/"
+
+SUMMARY = '''<h2 id="takeaways">Key takeaways</h2>
+<ol class="takeaways">
+<li><strong>Call early.</strong> One trigger, a high score, or your own worry is enough. Nobody needs permission.</li>
+<li><strong>No normal breathing and no pulse, or not sure, after 10 seconds: start CPR.</strong> Gasping is not breathing.</li>
+<li><strong>Good CPR:</strong> 100 to 120 a minute, 5 to 6 cm, all the way up, 30:2, pauses under 10 seconds, change every 2 minutes. Stay in the bed, and press the CPR release.</li>
+<li><strong>AED:</strong> on first, bare and dry chest, pad 2 under the left armpit, oxygen 1 metre away, and back to compressions at once.</li>
+<li><strong>Choking:</strong> a strong cough is left alone. Otherwise 5 back blows, then 5 abdominal thrusts. Chest thrusts in late pregnancy and for babies. Limp: CPR, and no blind finger sweep.</li>
+<li><strong>Anaphylaxis: epinephrine first</strong>, 0.01 mg/kg up to 0.5 mg, into the outer thigh. Again in 5 minutes. Lie flat, and do not stand.</li>
+<li><strong>Opioids: breathe for them first</strong>, then naloxone, again every 2 to 3 minutes. The goal is breathing, not waking.</li>
+<li><strong>Low sugar:</strong> can they swallow? 15 g, or 20 g if they are confused. Test in 15 minutes. If they cannot swallow: nothing by mouth, glucagon or IV glucose.</li>
+<li><strong>Know each client's code status</strong> at the start of the shift. DNR never means "do not treat".</li>
+<li><strong>Afterwards:</strong> times on paper, a short debrief, a full cart, and care for each other.</li>
+</ol>
+'''
+
+CASE = '''
+<p class="case-intro">This case follows one client through a hard week in hospital. Work through the stages in order, and answer each stage's question using only what is known at that point.</p>
+<h3 class="stage">Stage 1 · Monday 0910, a late breakfast</h3>
+<p>Rosalind Achterberg, 63, was admitted on Sunday with an infected leg ulcer. She has type 2 diabetes and takes insulin. She had her morning insulin at 0745, but the breakfast cart is late. Theo, a practical nursing student, finds her sweating. She calls him by her son's name. She can sit up, and she swallows a sip of water without coughing. Her glucose is 2.6 mmol/L. The unit has a hypoglycemia directive.</p>
+<div class="qslot" data-qids="q1"></div>
+<h3 class="stage">Stage 2 · Monday 1530, "check her again in an hour"</h3>
+<p>Her glucose is now 7.4 mmol/L. She is shivering and "just tired". Theo counts her respirations at 26. Her SpO₂ is 93% on room air, her blood pressure is 98/56 and her pulse is 114. Her temperature is 38.6 °C, and she is alert. At noon her NEWS2 was 2. Her RPN, Ludivine, phones the covering physician, who is busy in the emergency department and says: "Check her again in an hour."</p>
+<div class="qslot" data-qids="q2"></div>
+<h3 class="stage">Stage 3 · Monday 1612, the first dose</h3>
+<p>The team has come. Blood cultures are drawn, and the first dose of an IV antibiotic begins. Four minutes later she scratches at her neck. Her voice is hoarse, she has hives on her chest, and she is wheezing. Her blood pressure is 78/40. Her weight is 82 kg.</p>
+<div class="qslot" data-qids="q3"></div>
+<h3 class="stage">Stage 4 · Friday 1220, lunch</h3>
+<p>Mrs. Achterberg is much better. She is laughing with her sister over a plate of roast chicken when she stops talking. Both of her hands go to her throat. She makes no sound. Ludivine presses the code button, leans her forward and gives 5 hard back blows. Nothing comes out. She is still standing, and her lips are grey.</p>
+<div class="qslot" data-qids="q4"></div>
+<h3 class="stage">Stage 5 · Saturday 1040, the lobby</h3>
+<p>Mrs. Achterberg is going home. In the lobby, her brother-in-law sets down her bag and falls. He does not respond, and he gives a slow gasp every few seconds. A security guard calls the code and brings the AED. Theo starts compressions while Ludivine places the pads. The AED advises a shock, and she gives it.</p>
+<div class="qslot" data-qids="q5"></div>
+'''
+
+Q = [
+ dict(id="q1", tag="Core", level="Applying", skill=["19.7"],
+  stem="Which action should Theo take first?",
+  opts=["Give 15 g of glucose tablets, and test again in 15 minutes",
+        "Call for help, stay with her, and give 20 g of glucose tablets",
+        "Turn her on her side, and ask the RN to give 1 mg of glucagon IM",
+        "Bring her breakfast now, and test her glucose when she has eaten"],
+  ans=["b"],
+  rat="<strong>B is correct.</strong> She is confused and needs help, so this is level 3 hypoglycemia. She can swallow safely, so she gets 20 g by mouth (Lega et al., 2023), and someone stays with her. <strong>A</strong> is incorrect: 15 g is the dose for a person who can treat the low without help. <strong>C</strong> is incorrect: that is right when the client cannot swallow, and she can. <strong>D</strong> is incorrect: a mixed meal raises the sugar too slowly. It comes after the fast sugar."),
+ dict(id="q2", tag="Core", level="Analyzing", skill=["19.1"],
+  stem="What should Ludivine do now?",
+  opts=["Recheck the vital signs in an hour, and call back at once if any of them is worse",
+        "Give the acetaminophen ordered for fever, and recheck her in 30 minutes",
+        "Ask the charge nurse to review her within the hour",
+        "Call the rapid response team now, and say that this may be sepsis"],
+  ans=["d"],
+  rat="<strong>D is correct.</strong> Her NEWS2 is 10: respirations 26 = 3, SpO₂ 93% = 2, systolic 98 = 2, pulse 114 = 2, temperature 38.6 = 1. Seven or more is an emergency (Royal College of Physicians [RCP], 2017). With an infected wound, think of sepsis, where the antibiotic may be needed within 1 hour (Prescott et al., 2026). <strong>A</strong> is incorrect: the score already calls for a team. When the first person does not act, you go to the next level. <strong>B</strong> is incorrect: lowering the fever does not treat the cause, and it can hide the trend. <strong>C</strong> is incorrect: tell the charge nurse too, but an hour is too long."),
+ dict(id="q3", tag="Core", level="Applying", skill=["19.5"], multi=True,
+  stem="Which actions are correct in the first 5 minutes? Select all that apply.",
+  opts=["Give IV diphenhydramine while the epinephrine is being drawn up",
+        "Stop the antibiotic, and leave the IV catheter in place",
+        "Give epinephrine 0.5 mg IM into the middle of the outer thigh",
+        "Help her into the chair beside the bed to ease the wheeze",
+        "Lay her flat with her legs raised, unless it makes her breathing worse",
+        "Plan a second dose of epinephrine in 5 minutes if she is not better"],
+  ans=["b", "c", "e", "f"],
+  rat="<strong>B, C, E and F are correct.</strong> <strong>B:</strong> take the trigger away, and keep the vein for fluid. <strong>C:</strong> 0.01 mg/kg for 82 kg is more than the maximum, so the dose is 0.5 mg IM in the thigh (Public Health Agency of Canada [PHAC], 2026a). <strong>E:</strong> flat with the legs raised keeps blood in the heart. If it makes her breathing worse, she can sit up in bed with her legs out straight. <strong>F:</strong> the dose is repeated every 5 minutes while signs last. <strong>A</strong> is incorrect: nothing comes before epinephrine, and sedating antihistamines should be avoided (Abrams et al., 2024). <strong>D</strong> is incorrect: standing, or sitting with the legs down, can empty the heart and be fatal."),
+ dict(id="q4", tag="Core", level="Applying", skill=["19.4"],
+  stem="What should Ludivine do next?",
+  opts=["Give 5 abdominal thrusts, with a fist just above the navel",
+        "Give 5 more back blows before trying anything else",
+        "Open her mouth and sweep out the chicken with a finger",
+        "Lower her to the floor and start with 30 compressions"],
+  ans=["a"],
+  rat="<strong>A is correct.</strong> Five back blows are followed by 5 abdominal thrusts, and the two are repeated until the object comes out or she goes limp (Heart and Stroke Foundation of Canada [HSFC], 2025a). <strong>B</strong> is incorrect: change the method when one fails. <strong>C</strong> is incorrect: a blind finger sweep can push the food deeper (Djärv et al., 2025). <strong>D</strong> is incorrect: CPR starts when she becomes unresponsive. She is still standing."),
+ dict(id="q5", tag="Core", level="Applying", skill=["19.3", "19.2"],
+  stem="What should happen right after the shock?",
+  opts=["Check the carotid pulse for no more than 10 seconds",
+        "Leave the chest alone until the AED analyzes again",
+        "Go straight back to compressions for 2 minutes",
+        "Give 2 breaths, and then look for normal breathing"],
+  ans=["c"],
+  rat="<strong>C is correct.</strong> Compressions start again straight away and go on for 2 minutes, until the AED checks the rhythm again (Canadian Red Cross, 2017). Even after a shock that works, the heart needs help for a while. <strong>A</strong> is incorrect: a pulse check now is a pause without blood flow. Stop only if he moves or breathes normally. <strong>B</strong> is incorrect: the AED waits 2 minutes before it analyzes, and those 2 minutes are for CPR. <strong>D</strong> is incorrect: after a shock, the cycle starts with compressions. His slow gasps are a sign of cardiac arrest."),
+ dict(id="p1", tag="Core", level="Applying", skill=["19.6"],
+  stem="A client with a PCA pump cannot be woken. Respirations are 4 a minute, and there is a definite carotid pulse of 72. A nurse has called the code, stopped the pump and opened the airway. What comes next?",
+  opts=["Give naloxone 0.4 mg IM, and wait 3 minutes for it to work",
+        "Start chest compressions at 100 to 120 a minute",
+        "Give 1 breath every 6 seconds with a bag-valve-mask and oxygen",
+        "Put on a mask with oxygen at 15 L/min, and watch the SpO₂"],
+  ans=["c"],
+  rat="<strong>C is correct.</strong> With a pulse and no normal breathing, give 1 breath every 6 seconds (HSFC, 2025a). Naloxone follows while the breaths go on. <strong>A</strong> is incorrect: the dose is right, but 3 minutes without air is too long. <strong>B</strong> is incorrect: the pulse is definite, so the client needs breaths and not compressions. <strong>D</strong> is incorrect: a mask only helps a client who moves enough air to breathe it in."),
+ dict(id="p2", tag="Core", level="Applying", skill=["19.2"],
+  stem="A hospital client is in cardiac arrest on an air mattress. What is the best way to get good compressions?",
+  opts=["Press the CPR release, and compress on the bed",
+        "Move the client to the floor before you start",
+        "Slide a board under the chest before you start",
+        "Compress more slowly, and let the mattress rise"],
+  ans=["a"],
+  rat="<strong>A is correct.</strong> The 2025 international review suggests using the bed's CPR setting, and suggests against moving a client from the bed to the floor (Bray et al., 2025). <strong>B</strong> is incorrect: it costs time without blood flow, and it can injure people. <strong>C</strong> is incorrect: a board is optional, and it can go in later, during a pause that has to happen anyway. <strong>D</strong> is incorrect: the rate stays at 100 to 120 a minute, with full recoil."),
+ dict(id="p3", tag="Core", level="Applying", skill=["19.3"], multi=True,
+  stem="You are placing AED pads on an adult. Which actions are correct? Select all that apply.",
+  opts=["Dry the chest if it is wet",
+        "Put the second pad on the front of the chest, just left of the breastbone",
+        "Peel off a nitroglycerin patch with gloves on, and wipe the skin",
+        "Hold compressions while a colleague opens and sticks on the pads",
+        "Move the oxygen mask at least 1 metre away before the shock"],
+  ans=["a", "c", "e"],
+  rat="<strong>A, C and E are correct.</strong> <strong>A</strong> and <strong>C:</strong> pads need bare, dry skin, and a patch blocks the current (Canadian Red Cross, 2017). <strong>E:</strong> oxygen near a spark is a fire risk (Resuscitation Council UK [RCUK], 2025a). <strong>B</strong> is incorrect: the second pad goes on the left side, below the armpit, so that the current crosses the heart (HSFC, 2025d). <strong>D</strong> is incorrect: compressions go on until the AED analyzes."),
+ dict(id="p4", tag="Core", level="Applying", skill=["19.7"],
+  stem="A client takes insulin and acarbose. He is awake, shaky, and has a glucose of 3.3 mmol/L. What should you give?",
+  opts=["Three packets of table sugar, stirred into half a glass of water",
+        "A glass of milk, with two plain cookies",
+        "Glucagon 1 mg IM, and then a snack",
+        "Glucose tablets, 15 g, and a new test in 15 minutes"],
+  ans=["d"],
+  rat="<strong>D is correct.</strong> Acarbose stops the gut from splitting table sugar, so he needs glucose itself (Strides Pharma Canada, 2026). The dose is 15 g, with a new test in 15 minutes (Lega et al., 2023). <strong>A</strong> is incorrect: table sugar works for many clients, but not with acarbose. <strong>B</strong> is incorrect: milk is slow, and the sugar in the cookies is table sugar. <strong>C</strong> is incorrect: he can swallow, so he does not need glucagon."),
+ dict(id="p5", tag="Core", level="Analyzing", skill=["19.4"],
+  stem="A long-term care resident has a DNR order. At supper she starts to choke, and she cannot cough or speak. What should the nurse do?",
+  opts=["Give comfort care, and call her family to the bedside",
+        "Give 5 back blows, and then 5 abdominal thrusts",
+        "Give oxygen, and phone the physician for an order to treat",
+        "Read the plan of treatment first, and then decide"],
+  ans=["b"],
+  rat="<strong>B is correct.</strong> A DNR order is about CPR when the heart or breathing has stopped. She is awake and choking, and this can be fixed, so she is treated unless you already know that her plan says otherwise. <strong>A</strong> is incorrect: DNR does not mean \"do not treat\". <strong>C</strong> is incorrect: oxygen cannot pass a blocked airway, and back blows need no order. <strong>D</strong> is incorrect: she can lose consciousness while you read. The DNR Confirmation Form guides paramedics and firefighters about CPR (Ontario Ministry of Health, 2023). It does not change the care for choking."),
+ dict(id="n1", tag="Core", level="Applying", skill=["19.3"], type="order",
+  stem="A client is in cardiac arrest, and a colleague is giving compressions. You arrive with the AED. Put your actions in order.",
+  opts=["Bare and dry the chest, and place the pads",
+        "Go back to compressions",
+        "Turn the AED on",
+        "Look from head to toe, say \"everybody's clear\", and press the shock button",
+        "Stop compressions for the analysis, and tell everyone not to touch the client"],
+  ans=["c", "a", "e", "d", "b"],
+  rat="<strong>The order is C, A, E, D, B.</strong> <strong>C:</strong> turn it on first, because the voice leads you. <strong>A:</strong> the pads go on while your colleague keeps compressing. <strong>E:</strong> compressions stop only now, because movement can look like a rhythm. <strong>D:</strong> check that nobody is touching the client, and give the shock. <strong>B:</strong> compressions start again at once, with no pulse check (Canadian Red Cross, 2017; RCUK, 2025b)."),
+ dict(id="n2", tag="Core", level="Analyzing", skill=["19.5"], type="matrix",
+  stem="You work in a vaccine clinic. For each finding after an injection, choose what it suggests more.",
+  rows=["Hoarse voice and a repeated cough",
+        "Pale, cold, clammy skin and a slow pulse",
+        "Vomiting, flushing and a fast pulse 20 minutes after the injection",
+        "Feels well again after 2 minutes of lying down"],
+  cols=["Anaphylaxis", "Faint"], ans=[0, 1, 0, 1],
+  rat="<strong>1, Anaphylaxis:</strong> a hoarse voice and cough are airway signs. <strong>2, Faint:</strong> in a faint the skin is pale and clammy and the pulse is slow. In anaphylaxis the pulse is usually fast. <strong>3, Anaphylaxis:</strong> the gut, the skin and the circulation are involved, and it began minutes after the injection. A faint comes during the injection or very soon after it. <strong>4, Faint:</strong> lying down does not cure anaphylaxis (PHAC, 2026a). If you are not sure, treat it as anaphylaxis."),
+ dict(id="n3", tag="Core", level="Applying", skill=["19.5"], type="calc",
+  stem="A child who weighs 25 kg has anaphylaxis. The directive says: epinephrine 0.01 mg/kg IM, to a maximum of 0.5 mg. The ampule contains 1 mg/mL. How many millilitres do you draw up?",
+  ans=["0.25"], unit="mL", tol=0,
+  rat="<strong>0.25 mL.</strong> Dose: 0.01 mg/kg × 25 kg = 0.25 mg. This is below the maximum of 0.5 mg. Volume: 0.25 mg ÷ 1 mg/mL = 0.25 mL. It matches Table 19.20 (PHAC, 2026b). Read the label aloud first. The 0.1 mg/mL syringe on the crash cart is for IV use in cardiac arrest, and it is the wrong product (Institute for Safe Medication Practices Canada [ISMP Canada], 2017)."),
+ dict(id="n4", tag="Core", level="Analyzing", skill=["19.6"], type="cloze",
+  stem="A man was found in a washroom, breathing 5 a minute. He had breaths, and naloxone 4 mg into the nose. He now breathes 14 a minute, deeply and evenly. His SpO₂ is 96% and his pulse is 48. He does not wake when you rub his breastbone. Complete the sentence.",
+  text="The nurse should [[1]], because the most likely reason that he is still asleep is [[2]].",
+  drops=[["give more naloxone now", "hold naloxone and watch him", "start chest compressions"],
+         ["a sedative, not an opioid", "too little naloxone", "a cardiac arrest"]],
+  ans=[1, 0],
+  rat="<strong>Blank 1: hold naloxone and watch him. Blank 2: a sedative, not an opioid.</strong> The goal of naloxone is good breathing, and he has it. Medetomidine and similar sedatives in the street supply cause deep sleep and a slow heart, and naloxone has no effect on them (Canadian Centre on Substance Use and Addiction [CCSA], 2026; Miles et al., 2026). <strong>More naloxone</strong> would only bring on withdrawal. With <strong>too little naloxone</strong>, the breathing would still be slow. <strong>Compressions</strong> are for a client without normal breathing or a pulse, and he has both. Stay with him, because the opioid can return."),
+ dict(id="n5", tag="Core", level="Analyzing", skill=["19.1", "19.7"], multi=True,
+  stem="Paramedics bring in a 51-year-old Cree man. The handover says: \"Drunk again, let him sleep it off.\" He is sweating, his speech is slurred, and he cannot stand. He says that he has not had a drink in years. Which actions should the nurse take now? Select all that apply.",
+  opts=["Let him rest on his side, and check him again in an hour",
+        "Test his capillary glucose",
+        "Wait for the blood alcohol result before calling the physician",
+        "Take full vital signs, and look for signs of a head injury",
+        "Chart \"intoxicated\" as the reason for his drowsiness"],
+  ans=["b", "d"],
+  rat="<strong>B and D are correct.</strong> <strong>B:</strong> low sugar causes sweating, slurred speech and weakness, and it is fixed in minutes (Lega et al., 2023). <strong>D:</strong> stroke, sepsis and head injury can look the same. <strong>A</strong> is incorrect: the position is safe, but an hour without an assessment is not. <strong>C</strong> is incorrect: his state needs action now, whatever the alcohol level is. <strong>E</strong> is incorrect: chart what you see. Indigenous clients in Canada report being assumed to be drunk when they were ill, and it has delayed their care (McLane et al., 2024; Turpel-Lafond, 2020)."),
+ dict(id="n6", tag="RN", level="Analyzing", skill=["19.1"], type="bowtie",
+  data="<p><strong>Client:</strong> 70 years, 80 kg, two days after bowel surgery. Temperature 38.8 °C, pulse 122, respirations 28, blood pressure 84/45 mmHg (mean arterial pressure 58), SpO₂ 92% on room air, glucose 8.4 mmol/L. Newly confused. The abdomen is hard and painful. Lactate 4.6 mmol/L. Urine 15 mL in the last hour.</p>",
+  stem="Choose the most likely condition, the two actions that come first, and the two findings that best show whether the treatment is working.",
+  groups=[{"label": "Actions to take", "opts": ["Collect blood cultures, and start the ordered antibiotic within 1 hour", "Hold the antibiotic until the CT scan is read", "Start the ordered IV crystalloid, at least 2,400 mL in the first 3 hours", "Give furosemide for the low urine output"], "ans": ["a", "c"]},
+          {"label": "Condition", "opts": ["Clot in the lung", "Opioid toxicity", "Heart failure", "Septic shock"], "ans": ["d"]},
+          {"label": "What to monitor", "opts": ["Bowel sounds", "Mean arterial pressure", "Pain score", "Serial lactate"], "ans": ["b", "d"]}],
+  rat="<strong>Condition: D, septic shock.</strong> Fever, a hard abdomen after bowel surgery, low blood pressure, confusion, little urine and a high lactate fit together. In <strong>opioid toxicity</strong> the breathing is slow. A <strong>clot in the lung</strong> or <strong>heart failure</strong> does not explain the abdomen and the fever. <strong>Actions: A and C.</strong> In shock the antibiotic goes in within 1 hour, with cultures first if they do not delay it. The fluid is at least 30 mL/kg × 80 kg = 2,400 mL in 3 hours. <strong>B</strong> is wrong, because the scan must not hold back the antibiotic. <strong>D</strong> is wrong: the kidneys are short of blood flow, and a diuretic makes this worse. <strong>Monitor: B and D.</strong> The first target is a mean arterial pressure of about 65 mmHg (60 to 65 from age 65), and a falling lactate shows better blood flow (Prescott et al., 2026). Bowel sounds and pain matter, but they do not show whether shock is improving."),
+ dict(id="n7", tag="RN", level="Evaluating", skill=["19.2"],
+  stem="An adult's pulse has returned after 9 minutes of CPR. He is intubated and does not follow commands. Which finding should the RN act on first?",
+  opts=["SpO₂ 100% on 100% oxygen", "Temperature 36.6 °C", "Blood pressure 84/46 mmHg", "Glucose 8.8 mmol/L"],
+  ans=["c"],
+  rat="<strong>C is correct.</strong> The mean arterial pressure is (84 + 46 + 46) ÷ 3 = 59 mmHg, and the target after a cardiac arrest is at least 65 (HSFC, 2025a). He needs fluid or a vasopressor now. <strong>A</strong> is incorrect as the first action, but it is next: the target is 90 to 98%, so ask to turn the oxygen down. <strong>B</strong> is incorrect: 36.6 °C is inside the range for temperature control. <strong>D</strong> is incorrect: 8.8 mmol/L does not need urgent treatment. A level below 3.9 would."),
+ dict(id="w1", tag="Core", level="Applying", multi=False, skill=["19.7"],
+  stem="At 1010, a client with diabetes had a glucose of 3.3 mmol/L and took 16 g of glucose tablets. At 1015, the client is awake and speaks clearly, but is still shaky and asks for more. What should the nurse do?",
+  opts=["Give 16 g more of glucose tablets, and test at 1030",
+        "Give a glass of juice, and then order the lunch tray early",
+        "Give glucagon 1 mg IM, and call the prescriber",
+        "Stay with the client, and test the glucose again at 1025"],
+  ans=["d"],
+  rat="<strong>D is correct.</strong> The sugar needs about 15 minutes to work, so a test or a second dose at 5 minutes is too soon. Test at 1025, and give another 15 g if the result is still below 3.9 mmol/L (Lega et al., 2023). Stay, because the client could get worse. <strong>A</strong> and <strong>B</strong> are incorrect: more sugar before the test can swing the glucose high for hours. <strong>C</strong> is incorrect: glucagon is for a client who cannot swallow safely or will not wake."),
+]
+PRACTICE_QIDS = ["p1", "n1", "p2", "n2", "p3", "n3", "p4", "n4", "p5", "n5", "n6", "n7", "w1"]
+
+TERMS = list({
+ "Abdominal thrust": "A sharp push in and up, just above the navel, that forces air out of the lungs to move an object from the airway.",
+ "Agonal breathing": "Slow, gasping breaths after the heart stops. It is not normal breathing. Start CPR.",
+ "Anaphylaxis": "A sudden, severe allergic reaction that involves the whole body. The treatment is epinephrine into the outer thigh.",
+ "Automated external defibrillator (AED)": "A device that reads the heart rhythm and tells the user when to give a shock.",
+ "Bag-valve-mask": "A self-filling bag with a face mask, used to breathe for a person.",
+ "Biphasic reaction": "A return of the signs of anaphylaxis after they had cleared, with no new contact with the trigger.",
+ "Chain of survival": "The six linked steps that give a person in cardiac arrest the best chance, from recognition to recovery.",
+ "Closed-loop communication": "A message is said, repeated back, and confirmed when it is done.",
+ "Code status": "What a client wants, or has consented to, if the heart or breathing stops.",
+ "Debrief": "A talk with the team after an event about what went well, what was hard, and what to change.",
+ "DNR Confirmation Form": "The Ontario form with a serial number that directs paramedics and firefighters not to start CPR.",
+ "Foreign-body airway obstruction": "Choking: an object blocks the airway.",
+ "Glucagon": "A hormone that makes the liver release stored sugar. It is given as a nasal powder or by injection.",
+ "Hypoglycemia unawareness": "Low blood sugar without early warning signs.",
+ "Left uterine displacement": "Pushing the womb by hand to the client's left during CPR in pregnancy, so that blood can return to the heart.",
+ "Level 3 hypoglycemia": "Low blood sugar in a person who needs someone else's help, at any glucose number.",
+ "Medetomidine": "An animal sedative found in the street opioid supply. Naloxone does not reverse it.",
+ "Naloxone": "A medication that reverses opioids for a short time.",
+ "Opioid toxicity": "Too much opioid effect: the person cannot be woken, and breathes slowly or not at all.",
+ "Rapid response team": "A critical care team that comes to a ward to see a client who is getting worse, before the heart stops.",
+ "Recoil": "The chest coming all the way back up between compressions, so that the heart can fill.",
+ "Recovery position": "Lying on the side with the upper knee bent, for a person who is not fully awake but breathes normally.",
+ "Sepsis": "An infection that has begun to damage the body's own organs.",
+}.items())
+
+ILC = "2025 International Liaison Committee on Resuscitation consensus on science with treatment recommendations"
+REFS = [
+ 'Abrams, E. M., Alqurashi, W., Fischer, D. A., Vander Leek, T. K., &amp; Ellis, A. K. (2024). Anaphylaxis. <em>Allergy, Asthma &amp; Clinical Immunology, 20</em>(S3), Article 62. ' + link(D + "10.1186/s13223-024-00926-3"),
+ 'ALK-Abelló. (2026). <em>neffy (epinephrine nasal spray)</em> [Product monograph]. Health Canada Drug Product Database. ' + link(DPD + "00084260.PDF"),
+ 'Amphastar Pharmaceuticals. (2024). <em>Baqsimi (glucagon nasal powder)</em> [Product monograph]. Health Canada Drug Product Database. ' + link(DPD + "00074561.PDF"),
+ f'Bray, J. E., Smyth, M. A., Perkins, G. D., Cash, R. E., Chung, S. P., Considine, J., Dainty, K. N., Dassanayake, V., Debaty, G., Dewan, M., Dicker, B., Dodge, N., Folke, F., Ikeyama, T., Hansen, C. M., Johnson, N. J., Lukas, G., Lagina, A., Masterson, S., . . . Olasveengen, T. M. (2025). Basic life support: {ILC}. <em>Circulation, 152</em>(16_suppl_1), S34–S71. ' + link(D + "10.1161/cir.0000000000001364"),
+ 'British Columbia Emergency Health Services. (n.d.). <em>PR06: High performance CPR</em>. BCEHS Handbook. Retrieved December 19, 2026, from ' + link("https://handbook.bcehs.ca/clinical-practice-guidelines/pr-clinical-procedure-guide/pr06-high-performance-cpr/"),
+ 'Canadian Centre on Substance Use and Addiction. (2026). <em>Medetomidine in Canada: Emerging trends, risks and responses</em> (Substance Use Trends in Canada, Issue 8). ' + link("https://ccsa.ca/sites/default/files/2026-06/CCENDU-Issue-8-en_1.pdf"),
+ 'Canadian Red Cross. (2012). <em>Skills summaries: Using a bag-valve-mask (BVM) resuscitator for ventilations</em>. ' + link("https://cdn.redcross.ca/prodmedia/crc/documents/What-We-Do/First-Aid-and-CPR/Workplace/Online-Tools/fa_onlinetools_skills_summaries_using_a_bag_valve_mask_resusitator.pdf"),
+ 'Canadian Red Cross. (2017). <em>Comprehensive guide for first aid &amp; CPR</em>. ' + link("https://cdn.redcross.ca/prodmedia/crc/documents/Comprehensive_Guide_for_FirstAidCPR_en.pdf"),
+ 'Canadian Red Cross. (2018). <em>Basic life support field guide</em>. ' + link("https://cdn.redcross.ca/prodmedia/crc/documents/BLS_FG_D_EN_20180724.pdf"),
+ 'Canadian Red Cross. (2025). <em>First aid &amp; CPR</em> [Learner guide]. ' + link("https://cdn.redcross.ca/prodmedia/crc/azure/documents/first-aid-program-2025/fa_cpr_learner_guide_en.pdf"),
+ 'Chiefs of Ontario. (2025, October 6). <em>First Nations people in Ontario disproportionately affected by opioid crisis, new report shows</em> [News release]. ' + link("https://chiefs-of-ontario.org/first-nations-people-in-ontario-disproportionately-affected-by-opioid-crisis-new-report-shows/"),
+ ref("rn"), ref("scope"), ref("rpn"), ref("documentation"),
+ 'Controlled Acts, O. Reg. 107/96. (1996). Under <em>Regulated Health Professions Act, 1991</em>, S.O. 1991, c. 18. ' + link("https://www.ontario.ca/laws/regulation/960107"),
+ f'Djärv, T., Douma, M. J., Carlson, J. N., Singletary, E. M., Berry, D. C., Bradley, R. N., Cassan, P., Chang, W.-T., Charlton, N. P., Cimpoesu, D., Goolsby, C. A., Lim, S. H., Pek, J. H., Klaassen, B., Kule, A., Laermans, J., Macneil, F., Martinez-Mejias, A., Meyran, D., . . . Williamson, F. (2025). First aid: {ILC}. <em>Circulation, 152</em>(16_suppl_1), S250–S282. ' + link(D + "10.1161/cir.0000000000001358"),
+ 'Dunne, C. L., Cirone, J., Blanchard, I. E., Holroyd-Leduc, J., Wilson, T. A., Sauro, K., &amp; McRae, A. D. (2024). Evaluation of basic life support interventions for foreign body airway obstructions: A population-based cohort study. <em>Resuscitation, 201</em>, Article 110258. ' + link(D + "10.1016/j.resuscitation.2024.110258"),
+ 'Ellis, A. K., Hossenbaccus, L., Linton, S., Botting, H., Badawod, E., Burrows, A., &amp; Garvey, S. (2025). Biphasic anaphylaxis in a Canadian tertiary care centre: An evaluation of incidence and risk factors from electronic health records and telephone interviews. <em>Allergy, Asthma &amp; Clinical Immunology, 21</em>(1), Article 7. ' + link(D + "10.1186/s13223-024-00919-2"),
+ 'Emergent Operations Ireland. (2026). <em>Narcan nasal spray (naloxone hydrochloride nasal spray)</em> [Product monograph]. Health Canada Drug Product Database. ' + link(DPD + "00084656.PDF"),
+ 'Fernando, S. M., Fox-Robichaud, A. E., Rochwerg, B., Cardinal, P., Seely, A. J. E., Perry, J. J., McIsaac, D. I., Tran, A., Skitch, S., Tam, B., Hickey, M., Reardon, P. M., Tanuseputro, P., &amp; Kyeremanteng, K. (2019). Prognostic accuracy of the Hamilton Early Warning Score (HEWS) and the National Early Warning Score 2 (NEWS2) among hospitalized patients assessed by a rapid response team. <em>Critical Care, 23</em>(1), Article 60. ' + link(D + "10.1186/s13054-019-2355-3"),
+ 'Food and Drug Administration. (2026). <em>Update: FDA encourages the public to follow established choking rescue protocols</em> [Safety communication, updated March 4, 2026]. ' + link("https://www.fda.gov/medical-devices/safety-communications/update-fda-encourages-public-follow-established-choking-rescue-protocols-fda-safety-communication"),
+ ref("reg275"),
+ '<em>Good Samaritan Act, 2001</em>, S.O. 2001, c. 2. ' + link("https://www.ontario.ca/laws/statute/01g02"),
+ '<em>Good Samaritan Drug Overdose Act</em>, S.C. 2017, c. 4.',
+ 'Government of Ontario. (2026). <em>Ontario take-home naloxone kit programs</em>. ' + link("https://www.ontario.ca/page/ontario-take-home-naloxone-programs"),
+ 'Halperin, I. J., Wicklow, B., Amed, S., Chambers, A., Courage, C., Cummings, E., Kirkland, P., MacKay, D., Nakhla, M., Punthakee, Z., Ryan, P. M., Sawatsky, L., Senior, P. A., Sidhu, B. S., &amp; Weisman, A. (2025). Glycemic management across the lifespan for people with type 1 diabetes: A clinical practice guideline. <em>Canadian Journal of Diabetes, 49</em>(1), 5–18. ' + link(D + "10.1016/j.jcjd.2025.01.001"),
+ 'Health Canada. (2026). <em>About the Good Samaritan Drug Overdose Act</em>. Government of Canada. ' + link("https://www.canada.ca/en/health-canada/services/opioids/about-good-samaritan-drug-overdose-act.html"),
+ ref("hcca"),
+ 'Heart and Stroke Foundation of Canada. (2025a). <em>Highlights of the 2025 American Heart Association guidelines for CPR and ECC: Heart and Stroke Foundation of Canada edition</em>. ' + link(HSF + "GuidelinesHighlightsEN2025"),
+ 'Heart and Stroke Foundation of Canada. (2025b, October 22). <em>New CPR guidelines for Canada released</em> [News release]. ' + link("https://www.heartandstroke.ca/what-we-do/media-centre/news-releases/new-cpr-guidelines-for-canada-released"),
+ 'Heart and Stroke Foundation of Canada. (2025c). <em>2025 interim training materials: ACLS provider manual and ACLS for experienced providers manual and resource text changes</em>. ' + link(HSF + "Guidelines2025InterimACLSProviderManualEN"),
+ 'Heart and Stroke Foundation of Canada. (2025d). <em>2025 interim training materials: BLS provider manual changes</em>. ' + link(HSF + "Guidelines2025InterimBLSProviderManualEN"),
+ 'Heart and Stroke Foundation of Canada. (2025e). <em>2025 interim training materials: Heartsaver student workbook changes</em>. ' + link(HSF + "Guidelines2025InterimHeartsaverStudentWorkbookEN"),
+ 'Heart and Stroke Foundation of Canada. (2025f). <em>2025 interim training materials: PEARS provider manual changes</em>. ' + link(HSF + "Guidelines2025InterimPEARSProviderManualEN"),
+ 'Institute for Safe Medication Practices Canada. (2017). Epinephrine use for anaphylaxis: A multi-incident analysis. <em>ISMP Canada Safety Bulletin, 17</em>(6). ' + link("https://ismpcanada.ca/wp-content/uploads/ISMPCSB2017-06-EpinephrineAnaphylaxis.pdf"),
+ 'Lega, I. C., Yale, J.-F., Chadha, A., Paty, B., Roscoe, R., Snider, M., Steier, J., Bajaj, H. S., Barnes, T., Gilbert, J., Honshorst, K., Kim, J., Lewis, J., MacDonald, B., MacKay, D., Mansell, K., Senior, P., Rabi, D., &amp; Sherifali, D. (2023). Hypoglycemia in adults. <em>Canadian Journal of Diabetes, 47</em>(7), 548–559. ' + link(D + "10.1016/j.jcjd.2023.08.003"),
+ 'Maharaj, R., Raffaele, I., &amp; Wendon, J. (2015). Rapid response systems: A systematic review and meta-analysis. <em>Critical Care, 19</em>(1), Article 254. ' + link(D + "10.1186/s13054-015-0973-y"),
+ 'McGaughey, J., Fergusson, D. A., Van Bogaert, P., &amp; Rose, L. (2021). Early warning systems and rapid response systems for the prevention of patient deterioration on acute adult hospital wards. <em>Cochrane Database of Systematic Reviews, 2021</em>(11), Article CD005529. ' + link(D + "10.1002/14651858.CD005529.pub3"),
+ 'McLane, P., Bill, L., Healy, B., Barnabe, C., Plume, T. B., Bird, A., Colquhoun, A., Holroyd, B. R., Janvier, K., Louis, E., Rittenbach, K., Curtin, K. D., Fitzpatrick, K. M., Mackey, L., MacLean, D., &amp; Rosychuk, R. J. (2024). Leaving emergency departments without completing treatment among First Nations and non–First Nations patients in Alberta: A mixed-methods study. <em>Canadian Medical Association Journal, 196</em>(15), E510–E523. ' + link(D + "10.1503/cmaj.231019"),
+ 'Miles, I., Koh, J. J., &amp; Bach, P. (2026). Medetomidine in the unregulated drug supply. <em>Canadian Medical Association Journal, 198</em>(26), E1019–E1020. ' + link(D + "10.1503/cmaj.260399"),
+ 'Ontario Ministry of Health. (2023). <em>Basic life support patient care standards</em> (Version 3.4). ' + link("https://files.ontario.ca/moh_2/moh-standards-basic-life-support-patient-care-standards-v3-4-en-2023-03-10.pdf"),
+ 'Prescott, H. C., Antonelli, M., Alhazzani, W., Møller, M. H., Alshamsi, F., Azevedo, L. C. P., Belley-Cote, E., De Waele, J., Derde, L., Dionne, J. C., Evans, L., Gershengorn, H. B., Hodgson, C. L., Honarmand, K., Kesecioglu, J., McIntyre, L., Mer, M., Nunnally, M. E., Oczkowski, S. J. W., . . . Coopersmith, C. M. (2026). Surviving Sepsis Campaign: International guidelines for management of sepsis and septic shock 2026. <em>Critical Care Medicine, 54</em>(4), 725–812. ' + link(D + "10.1097/ccm.0000000000007075"),
+ 'Provincial Infectious Diseases Advisory Committee. (2025). <em>Best practices for the prevention of acute respiratory infection transmission in all health care settings</em> (2nd rev.). Public Health Ontario. ' + link("https://www.publichealthontario.ca/-/media/Documents/A/24/acute-respiratory-infection-transmission.pdf"),
+ 'Public Health Agency of Canada. (2026a). Anaphylaxis and other acute reactions following vaccination. In <em>Canadian immunization guide: Part 2, vaccine safety</em>. Government of Canada. ' + link("https://www.canada.ca/en/public-health/services/publications/healthy-living/canadian-immunization-guide-part-2-vaccine-safety/page-4-early-vaccine-reactions-including-anaphylaxis.html"),
+ 'Public Health Agency of Canada. (2026b). <em>Dosage of intramuscular epinephrine (1 mg/mL) solution, by age or weight</em>. Government of Canada. ' + link("https://www.canada.ca/en/public-health/services/publications/vaccines-immunization/dosage-intramuscular-epinephrine-solution-age-weight.html"),
+ '<em>Regulated Health Professions Act, 1991</em>, S.O. 1991, c. 18. ' + link("https://www.ontario.ca/laws/statute/91r18"),
+ 'Resuscitation Council UK. (2025a). <em>Adult advanced life support guidelines</em>. ' + link(RC + "adult-advanced-life-support-guidelines"),
+ 'Resuscitation Council UK. (2025b). <em>Adult basic life support guidelines</em>. ' + link(RC + "adult-basic-life-support-guidelines"),
+ 'Resuscitation Council UK. (2025c). <em>First aid guidelines</em>. ' + link(RC + "first-aid-guidelines"),
+ 'Resuscitation Council UK. (2025d). <em>Paediatric life support (basic and advanced)</em>. ' + link(RC + "paediatric-basic-life-support-guidelines"),
+ 'Resuscitation Council UK. (2025e). <em>Special circumstances guidelines</em>. ' + link(RC + "special-circumstances-guidelines"),
+ 'Royal College of Physicians. (2017). <em>National Early Warning Score (NEWS) 2: Standardising the assessment of acute-illness severity in the NHS</em> (Updated report of a working party). ' + link("https://www.rcp.ac.uk/resources/national-early-warning-score-news-2/"),
+ 'Schlesinger, S. A. (2024a). Cardiopulmonary resuscitation (CPR) in adults. In <em>MSD manual: Professional version</em>. ' + link("https://www.msdmanuals.com/professional/critical-care-medicine/cardiac-arrest-and-cardiopulmonary-resuscitation-cpr/cardiopulmonary-resuscitation-cpr-in-adults"),
+ 'Schlesinger, S. A. (2024b). Cardiopulmonary resuscitation (CPR) in infants and children. In <em>MSD manual: Professional version</em>. ' + link("https://www.msdmanuals.com/professional/critical-care-medicine/cardiac-arrest-and-cardiopulmonary-resuscitation-cpr/cardiopulmonary-resuscitation-cpr-in-infants-and-children"),
+ f'Scholefield, B. R., Acworth, J., Ng, K.-C., Tiwari, L. K., Raymond, T. T., Christoff, A., Katzenschlager, S., Escalante-Kanashiro, R., Bansal, A., Topjian, A., Kleinman, M., Kurosawa, H., Myburgh, M. C., del Castillo, J., Rossano, J., Djakow, J., Guerguerian, A.-M., Nadkarni, V. M., Bittencourt Couto, T., . . . de Caen, A. R. (2025). Pediatric life support: {ILC}. <em>Circulation, 152</em>(16_suppl_1), S116–S164. ' + link(D + "10.1161/cir.0000000000001362"),
+ 'Soh, L., Ling, R. R., Chua, W. L., Aw, J. J., Robertson, N., Saripalli, K. R., Sharp, D., Zhao, S., Jones, D., &amp; Subramaniam, A. (2026). Prevalence, treatment, and outcomes of sepsis during rapid response team calls: A systematic review and meta-analysis. <em>Critical Care and Resuscitation, 28</em>(1), Article 100172. ' + link(D + "10.1016/j.ccrj.2026.100172"),
+ 'Strides Pharma Canada. (2026). <em>Acarbose tablets</em> [Product monograph]. Health Canada Drug Product Database. ' + link(DPD + "00084907.PDF"),
+ 'Turpel-Lafond, M. E. (2020). <em>In plain sight: Addressing Indigenous-specific racism and discrimination in B.C. health care</em> [Full report]. ' + link("https://engage.gov.bc.ca/app/uploads/sites/613/2020/11/In-Plain-Sight-Full-Report-2020.pdf"),
+ 'Viatris Specialty. (2026). <em>EpiPen and EpiPen Jr (epinephrine auto-injectors)</em> [Prescribing information]. Health Canada Drug Product Database. ' + link(DPD + "00084800.PDF"),
+]
+ABOUT = about(19, "Emergency response", 14)

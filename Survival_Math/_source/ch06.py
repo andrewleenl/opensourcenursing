@@ -9,7 +9,7 @@ def build(shell):
     DN = "D is smaller than H, so the answer must be less than Q. It is."
     UP = "D is bigger than H, so the answer must be more than Q. It is."
     HA = "Opioids are high-alert."
-    liquid_q(bank, "morphine 5 mg IV every 4 hours as needed for pain", "morphine 10 mg/mL · 1 mL ampoule", 5, "mg", 10, "mg", 1, 0.5,
+    liquid_q(bank, "morphine 7 mg IV every 4 hours as needed for pain", "morphine 10 mg/mL · 1 mL ampoule", 7, "mg", 10, "mg", 1, 0.7,
              f"The units match. {DN} Under 1 mL, so use a 1 mL syringe. {HA}")
     liquid_q(bank, "hydromorphone 0.5 mg subcut every 3 hours as needed for pain", "hydromorphone 2 mg/mL · 1 mL ampoule", 0.5, "mg", 2, "mg", 1, 0.25,
              f"The units match. {DN} Under 1 mL, so use a 1 mL syringe. {HA}")
@@ -27,21 +27,21 @@ def build(shell):
              f"The units match. {DN} Under 1 mL, so use a 1 mL syringe. A strong opioid in a volume this small is easy to measure wrong. Ask pharmacy if a weaker strength is stocked. {HA}")
     liquid_q(bank, "heparin 7500 units subcut every 12 hours", "heparin 10\u00a0000 units/mL · 1 mL vial", 7500, "units", 10000, "units", 1, 0.75,
              f"Units with units. {DN} Under 1 mL, so use a 1 mL syringe. Heparin is a high-alert medication. Read the strength on the vial twice.")
-    liquid_q(bank, "tranexamic acid 1 g IV now", "tranexamic acid 100 mg/mL · 10 mL vial", 1, "g", 100, "mg", 1, 10,
-             f"After the fix, the units match. {UP} The vial holds 10 mL, which is 1000 mg, so this dose is one full vial.", give_text="Draw up 10 mL. Give it no faster than 50 mg each minute. Pushed undiluted, that is D = 50 mg: 50 ÷ 100 × 1 = 0.5 mL each minute, so this dose takes at least 20 minutes. It is often diluted in an IV bag instead. Follow your agency’s policy.")
+    liquid_q(bank, "tranexamic acid 0.6 g IV now", "tranexamic acid 100 mg/mL · 10 mL vial", 0.6, "g", 100, "mg", 1, 6,
+             f"After the fix, the units match. {UP} The vial holds 10 mL, which is 1000 mg, so one vial is enough.", give_text="Draw up 6 mL. Give it no faster than 50 mg each minute. Pushed undiluted, that is D = 50 mg: 50 ÷ 100 × 1 = 0.5 mL each minute, so this dose takes at least 12 minutes. It is often diluted in an IV bag instead. Follow your agency’s policy.")
     bank.mc("A medication is ordered <strong>subcut</strong>. Your answer is <strong>2.4 mL</strong>. What do you do?",
             ["Give it in one subcut site. The math has been done.",
              "Stop. Recheck the order, label and math. Ask.",
              "Hold it. Chart it as held and recheck at the next dose.",
              "Change the route to IM so that the volume fits."], "b",
             "<strong>B is correct.</strong> More than 1 mL for one subcut injection is a red flag in this book. It may be a calculation error, the wrong strength, or a dose that needs a different plan. Stop, recheck, then ask pharmacy or the prescriber. <strong>A is incorrect:</strong> it ignores the red flag. <strong>C is incorrect:</strong> holding is not enough. The patient still needs a safe dose, so the problem must be checked and reported now. <strong>D is incorrect:</strong> only the prescriber can change the route.")
-    assert fmt(10 / 4 * 1) == "2.5" and fmt(4 / 10 * 1) == "0.4"
-    bank.mc("Order: <strong>morphine 4 mg IV every 4 hours as needed for pain</strong>. Label: <strong>morphine 10 mg/mL · 1 mL ampoule</strong>. A classmate’s answer is 2.5 mL. What went wrong?",
-            ["They read the strength as 1 mg/mL, not 10 mg/mL.",
+    assert fmt(15 / 6 * 1) == "2.5" and fmt(6 / 15 * 1) == "0.4"
+    bank.mc("Order: <strong>morphine 6 mg IV every 4 hours as needed for pain</strong>. Label: <strong>morphine 15 mg/mL · 1 mL ampoule</strong>. A classmate’s answer is 2.5 mL. What went wrong?",
+            ["They read the strength as 1 mg/mL, not 15 mg/mL.",
              "They used the size of the ampoule as the quantity.",
              "They rounded the answer up to one decimal place.",
              "They divided the dose on hand by the dose ordered."], "d",
-            "<strong>D is correct.</strong> 10 ÷ 4 × 1 = 2.5. The right way is D ÷ H × Q: 4 ÷ 10 × 1 = 0.4 mL. The size check finds the error. D (4 mg) is smaller than H (10 mg). So the answer must be less than 1 mL. <strong>A is incorrect:</strong> that would give 4 ÷ 1 × 1 = 4 mL. <strong>B is incorrect:</strong> Q is 1 mL either way. <strong>C is incorrect:</strong> rounding does not turn 0.4 into 2.5.")
+            "<strong>D is correct.</strong> 15 ÷ 6 × 1 = 2.5. The right way is D ÷ H × Q: 6 ÷ 15 × 1 = 0.4 mL. The size check finds the error. D (6 mg) is smaller than H (15 mg). So the answer must be less than 1 mL. <strong>A is incorrect:</strong> that would give 6 ÷ 1 × 1 = 6 mL. <strong>B is incorrect:</strong> Q is 1 mL either way. <strong>C is incorrect:</strong> rounding does not turn 0.4 into 2.5.")
     assert fmt(5 / 4 * 1) == "1.25" and rnd(5 / 4 * 1, 1) == 1.3
     bank.mc("Order: <strong>dexamethasone 5 mg IM now</strong>. Label: <strong>dexamethasone 4 mg/mL · 5 mL vial</strong>. Which syringe do you use, and how much do you draw up?",
             ["A 1 mL syringe, drawn up to 1.25 mL.",
@@ -149,7 +149,7 @@ def build(shell):
     ("Does the size make sense?", ["If D is bigger than H, the answer must be more than Q. If D is smaller than H, the answer must be less than Q."]),
     ("Is it rounded for the syringe?", ["Under 1 mL: two decimal places, in a 1 mL syringe. 1 mL or more: one decimal place."]),
     ("Is the volume right for the route?", ["In this book, each of these is a red flag. More than 1 mL for one subcut injection. More than 3 mL in one IM site. A dose that needs more than one vial or ampoule.",
-                                            "Limits are lower for children and for small muscles, such as the deltoid. Follow your agency’s policy. A red flag does not always mean the answer is wrong."]),
+                                            f"These are common teaching limits for adults ({IM_CITE}). Limits are lower for children and for small muscles, such as the deltoid. Follow your agency’s policy. A red flag does not always mean the answer is wrong."]),
 ])}
 {box("clinical-safety", "High-alert medications", "<p>Opioids, insulin and heparin can cause serious harm if the dose is wrong. Most agencies require an independent double check for some or all of them. Know your agency’s list and follow it every time.</p>")}
 {box("clinical-safety", "When an answer fails a check", "<p>Stop. Do not draw it up. Then use the steps in " + ch_link(4) + ".</p>")}"""
@@ -203,8 +203,8 @@ def build(shell):
         {"t": "high-alert medication", "d": "A medication that can cause serious harm if it is given in error, such as insulin, heparin or an opioid. Follow your agency’s double-check policy."},
         {"t": "independent double check", "d": "A second qualified person works out or checks the dose on their own, without seeing your answer. The two are compared before the medication is given."},
         {"t": "dose ordered (D)", "d": "The amount of drug the prescriber wants the patient to get in one dose. On a simple order, it is the number and unit right after the drug name. If its unit does not match the label, change D to the label’s unit."},
-        {"t": "dose on hand (H)", "d": "The amount of drug named in the strength, such as the 250 mg in 250 mg/5 mL. For an infusion bag, H is the drug in the whole bag (Chapter 13)."},
-        {"t": "quantity (Q)", "d": "What the dose on hand comes in, such as the 5 mL in 250 mg/5 mL, or 1 tablet. For an infusion bag, Q is the mL in the whole bag (Chapter 13)."},
+        {"t": "dose on hand (H)", "d": "The amount of drug named in the strength, such as the 250 mg in 250 mg/5 mL. In heparin 25 000 units in 500 mL, H is 25 000 units."},
+        {"t": "quantity (Q)", "d": "The amount that H comes in, such as the 5 mL in 250 mg/5 mL, or 1 tablet. H and Q always come from the same strength."},
         {"t": "route", "d": "How a medication is given, such as by mouth (PO) or into a vein (IV)."},
     ]
     pages = [

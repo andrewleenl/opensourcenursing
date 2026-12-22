@@ -517,6 +517,13 @@ main.sm-sheet .osn-open p.osn-lead{font-size:9.5pt!important;line-height:1.3!imp
 @media screen and (max-width:620px){.sm-sheet .tbl td:first-child{white-space:nowrap}}
 .opt.right>span:last-child::after{content:" \2713  Correct answer"/"Correct answer"}
 .opt.wrong>span:last-child::after{content:" \2717  Your answer"/"Your answer"}
+
+/* Dec 21, 2026: math tips, and the chart, order and label shown above a case question */
+.box-math-tip{--c:var(--c-deeper)}
+.sm-lead{margin:2rem 0 1rem;padding-top:1rem;border-top:3px solid var(--c-deeper)}
+.sm-lead h3{margin-top:0}
+.sm-lead .tbl table{min-width:0}
+.sm-lead tbody th{width:38%}
 </style>
 <style id="osn-a11y-fixes">
 /* Colour contrast fixes found by axe-core (optimize_site.py) */
@@ -581,17 +588,17 @@ html[data-theme="dark"] .osn-logo-title.on-light{display:none}
 <p class="osn-kicker">OpenSourceNursing.ca · First Edition, December 2026</p>
 <h1 class="osn-h1">Survival Math: A Canadian Open Text</h1>
 <p class="osn-by">Andrew Lee, BEd, BN, MN, RN, CCN(C) · Open Source Nursing · CC BY-NC-SA 4.0</p>
-<p class="osn-x-row"><a class="osn-x-btn primary" href="SM01_Start_Here_Find_Plug_Check.html">Start with Chapter 1 →</a><a class="osn-x-btn" href="Survival_Math_Formula_Sheet.html">Formula sheet</a><a class="osn-x-btn" href="SM15_The_Survival_Test.html">The Survival Test</a><a class="osn-x-btn" href="Survival_Math.pdf" download>Download the book (PDF, 1 MB)</a></p>
+<p class="osn-x-row"><a class="osn-x-btn primary" href="SM01_Start_Here_Find_Plug_Check.html">Start with Chapter 1 →</a><a class="osn-x-btn" href="Survival_Math_Formula_Sheet.html">Formula sheet</a><a class="osn-x-btn" href="SM15_The_Survival_Test.html">The Survival Test</a><a class="osn-x-btn" href="Survival_Math.pdf" download>Download the book (PDF, 2 MB)</a></p>
 </div></div>
 <p class="osn-lead">You survive your training. Your patients survive because you check every calculation.</p>
-<p class="osn-lead">This book assumes you always have a calculator. Most chapters teach one formula. Every chapter has worked examples that show which keys to press. Chapters 1 to 14 also have survival checks, a practice tool, a one-screen survival card and practice questions with full solutions. Do the chapters in order, one at a time. Plan about an hour for each, with its practice questions. You are done when you have taken the Survival Test (Chapter 15) and reviewed every question you missed.</p>
+<p class="osn-lead">This book assumes you always have a calculator. Most chapters teach one formula. Every chapter has worked examples that show which keys to press. Chapters 1 to 14 also have survival checks, a practice tool, a one-screen survival card, two practice sets with full solutions, and a mixed review after each part. From Chapter 5, cases give you a chart, an order and a label. Do the chapters in order, one at a time. Plan about an hour for each, with its practice questions. You are done when you have taken the Survival Test (Chapter 15) and reviewed every question you missed.</p>
 <h2 class="osn-h2">Every chapter works the same way</h2>
 <ul class="osn-how">
 <li><strong>Find.</strong> Find the numbers on the order and the label.</li>
 <li><strong>Plug.</strong> Type them into the right formula on your calculator.</li>
 <li><strong>Check.</strong> Ask the survival questions before you give anything.</li>
 </ul>
-<p>Every chapter is for all students. Registered nursing students also have an online appendix on titrated infusions by weight.</p>
+<p>Every chapter is for all students. Registered nursing students also have Appendix A, on titrated infusions, IV insulin and maintenance fluids for children.</p>
 </div>
 <h2 style="margin-top:2.2rem">The 15 chapters</h2>
 
@@ -629,9 +636,9 @@ html[data-theme="dark"] .osn-logo-title.on-light{display:none}
 <li class="sm-lv"><a class="sm-lva" href="SM15_The_Survival_Test.html"><span class="no"><span class="sr-only">Chapter </span>15</span><span class="ti">The Survival Test</span><span class="fx plain">Mixed practice test covering every chapter.</span></a></li>
 </ul>
 
-<h2 class="sm-part">Online appendix for RN students</h2>
+<h2 class="sm-part">Appendix for RN students</h2>
 <ul class="sm-levels">
-<li class="sm-lv"><a class="sm-lva" href="SMA_Titrated_Infusions_by_Weight.html"><span class="no"><span class="sr-only">Appendix </span>A</span><span class="ti">Titrated Infusions by Weight <span class="badge rn">RN</span></span><span class="fx">mcg/mL first, then kg × dose × 60 ÷ mcg/mL = mL/h</span></a></li>
+<li class="sm-lv"><a class="sm-lva" href="SMA_Titrated_Infusions_by_Weight.html"><span class="no"><span class="sr-only">Appendix </span>A</span><span class="ti">Titrated Infusions, IV Insulin and Children’s Fluids <span class="badge rn">RN</span></span><span class="fx">mcg/mL first, then kg × dose × 60 ÷ mcg/mL = mL/h</span></a></li>
 </ul>
 <h2 class="sm-part">Back of the book</h2>
 <p>The formula sheet puts every formula in the book in one place you can print. It also has the conversion table, the rounding rules, safe ways to write a dose and the red flags. The glossary has every key term.</p>

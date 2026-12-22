@@ -1,0 +1,306 @@
+[
+ {
+  "slug": "skin2skin",
+  "commons_title": "Postpartum baby2.jpg",
+  "file": "cns20_skin2skin.jpg",
+  "width": 1495,
+  "height": 1361,
+  "licence": "CC BY-SA 2.0",
+  "licence_url": "https://creativecommons.org/licenses/by-sa/2.0",
+  "author": "Tom Adriaenssen",
+  "change": "Cropped.",
+  "crop": [
+   0.27,
+   0,
+   1,
+   1
+  ],
+  "alt": "Photograph of a newborn, minutes old, lying on a parent's bare chest. The baby's head is turned to one side, so that the whole face is in view, with nothing over the nose or mouth. A white towel covers the back, and an adult's hand rests on it.",
+  "caption": "Skin-to-skin contact keeps a baby warm and steady, as long as someone watches the face. Here the head is turned to the side, and the nose and mouth are clear. Most vital signs can be taken right here (Altit et al., 2024)."
+ },
+ {
+  "slug": "fontanelles",
+  "commons_title": "Fontanelles Infant.png",
+  "file": "cns20_fontanelles.png",
+  "width": 1600,
+  "height": 1200,
+  "licence": "CC BY-SA 4.0",
+  "licence_url": "https://creativecommons.org/licenses/by-sa/4.0",
+  "author": "BruceBlaus",
+  "alt": "A drawing of an infant's head from above, with the front at the top. Grey lines show the sutures between the skull bones. They meet at a large diamond-shaped soft spot at the front, and at a small triangle at the back.",
+  "caption": "The soft spots, or fontanelles, from above. The front one is the larger. Feel them with a light finger when the baby is calm and held upright: flat and soft is expected. Full and tight, or sunken, needs a call."
+ },
+ {
+  "slug": "bililights",
+  "commons_title": "Infant Under Bili Lights.png",
+  "file": "cns20_bililights.png",
+  "width": 1024,
+  "height": 768,
+  "licence": "CC BY-SA 4.0",
+  "licence_url": "https://creativecommons.org/licenses/by-sa/4.0",
+  "author": "BruceBlaus",
+  "alt": "A drawing of a baby lying on the back under a blue light. The baby wears a soft eye cover. The skin of the chest, arms and legs is bare.",
+  "caption": "Phototherapy for jaundice. The blue light changes bilirubin so that the body can get rid of it. The eyes are covered, and the skin is left bare. Parents should not try to treat jaundice with sunlight."
+ },
+ {
+  "slug": "scale",
+  "commons_title": "Infant scales 2023.jpg",
+  "file": "cns20_scale.jpg",
+  "width": 1600,
+  "height": 1128,
+  "licence": "CC BY-SA 4.0",
+  "licence_url": "https://creativecommons.org/licenses/by-sa/4.0",
+  "author": "Whispyhistory",
+  "alt": "A white digital infant scale on a covered table. It has a wide curved tray for the baby, and a small screen with buttons below the tray.",
+  "caption": "A digital infant scale with a curved tray. Cover the tray, set it to zero with the cover on, and keep one hand just above the baby."
+ },
+ {
+  "slug": "length",
+  "commons_title": null,
+  "file": "cns20_length_photo.jpg",
+  "width": 1800,
+  "height": 822,
+  "licence": "Public domain",
+  "author": "CDC/Dr. E.W. Brink",
+  "source": {
+   "title": "A child's length measured on a measuring board (PHIL 30507)",
+   "author": "CDC/Dr. E.W. Brink",
+   "prep": "via",
+   "place": "CDC Public Health Image Library",
+   "url": "https://wwwn.cdc.gov/phil/Details.aspx?pid=30507",
+   "licence": "Public domain",
+   "licence_url": "https://creativecommons.org/publicdomain/mark/1.0/"
+  },
+  "change": "Cropped."
+ },
+ {
+  "slug": "headtape",
+  "commons_title": "Head diameter measurement.jpg",
+  "file": "cns20_headtape.jpg",
+  "width": 1600,
+  "height": 1062,
+  "licence": "Public domain",
+  "licence_url": null,
+  "author": "Airman 1st Class Anania Tekurio, U.S. Air Force",
+  "alt": "Photograph of two hands holding a paper measuring tape around the head of an infant training doll. The tape runs across the forehead just above the eyebrows and above the ear.",
+  "caption": "The tape runs just above the eyebrows, above the ears, and around the widest part of the back of the head. Use a tape that does not stretch, read it to 0.1 cm, and keep the largest of your measurements."
+ },
+ {
+  "slug": "fundus",
+  "commons_title": null,
+  "file": "cns20_fundus_photo.jpg",
+  "width": 1560,
+  "height": 1206,
+  "licence": "CC BY-NC-SA 4.0",
+  "author": "OpenStax",
+  "source": {
+   "kind": "Image",
+   "title": "Involution of the Uterus (Figure 20.5)",
+   "author": "OpenStax",
+   "url": "https://openstax.org/books/maternal-newborn-nursing/pages/20-1-physiologic-changes-during-the-postpartum-period",
+   "place": "Maternal-Newborn Nursing (OpenStax)",
+   "licence": "CC BY-NC-SA 4.0",
+   "licence_url": "https://creativecommons.org/licenses/by-nc-sa/4.0/"
+  },
+  "change": "Enlarged."
+ },
+ {
+  "slug": "twohand",
+  "commons_title": null,
+  "file": "cns20_twohand_photo.jpg",
+  "width": 1143,
+  "height": 1203,
+  "licence": "CC BY-NC-SA 4.0",
+  "author": "OpenStax",
+  "source": {
+   "kind": "Image",
+   "title": "Fundal Massage (Figure 21.5)",
+   "author": "OpenStax",
+   "url": "https://openstax.org/books/maternal-newborn-nursing/pages/21-2-postpartum-hemorrhage",
+   "place": "Maternal-Newborn Nursing (OpenStax)",
+   "licence": "CC BY-NC-SA 4.0",
+   "licence_url": "https://creativecommons.org/licenses/by-nc-sa/4.0/"
+  },
+  "change": "Enlarged."
+ },
+ {
+  "slug": "crosscradle",
+  "commons_title": "Breastfeeding - Cross Cradle Position.png",
+  "file": "cns20_crosscradle.png",
+  "width": 1500,
+  "height": 1500,
+  "licence": "CC BY-SA 4.0",
+  "licence_url": "https://creativecommons.org/licenses/by-sa/4.0",
+  "author": "BruceBlaus",
+  "alt": "A drawing of a parent sitting up and feeding a baby at the left breast. The right arm holds the baby along the forearm, with the hand behind the baby's shoulders and neck. The left hand supports the breast. A pillow holds the baby at breast height.",
+  "caption": "Cross-cradle position: the arm on the other side holds the baby. It gives good control while a parent and baby are learning."
+ },
+ {
+  "slug": "football",
+  "commons_title": "Breastfeeding - Football Hold.png",
+  "file": "cns20_football.png",
+  "width": 768,
+  "height": 1024,
+  "licence": "CC BY-SA 4.0",
+  "licence_url": "https://creativecommons.org/licenses/by-sa/4.0",
+  "author": "BruceBlaus",
+  "alt": "A drawing of a parent with a baby tucked under the arm, along the side of the body, on a pillow. The baby's head is at the breast and the feet point behind the parent.",
+  "caption": "Football, or clutch, position keeps the baby off the incision after a Caesarean, and suits twins. Here the baby is wrapped. A baby in a diaper or light clothes latches more easily."
+ },
+ {
+  "slug": "sidelying",
+  "commons_title": "Breastfeeding - Side-Lying Position.png",
+  "file": "cns20_sidelying.png",
+  "width": 768,
+  "height": 1024,
+  "licence": "CC BY-SA 4.0",
+  "licence_url": "https://creativecommons.org/licenses/by-sa/4.0",
+  "author": "BruceBlaus",
+  "alt": "A drawing of a parent lying on one side with the head on a pillow. The baby lies on the side, facing the parent, at the breast.",
+  "caption": "Side-lying position helps a parent who is sore or tired. Stay near. If the parent may fall asleep, the baby goes back to the cot."
+ },
+ {
+  "slug": "latch",
+  "commons_title": "Breastfeeding - Incorrect vs Correct Latch-On.png",
+  "file": "cns20_latch.png",
+  "width": 1024,
+  "height": 768,
+  "licence": "CC BY-SA 4.0",
+  "licence_url": "https://creativecommons.org/licenses/by-sa/4.0",
+  "author": "BruceBlaus",
+  "alt": "Two drawings of a baby at the breast, from the side. On the left, labelled incorrect latch-on, the lower lip is tucked in. On the right, labelled correct latch-on, the mouth is wide open, the lower lip turns out, and the chin touches the breast.",
+  "caption": "Look at the lower lip and the chin. A good latch has a wide mouth, the lower lip turned out, and the chin in the breast."
+ },
+ {
+  "slug": "express",
+  "commons_title": "Breastfeeding - Expressing Milk.png",
+  "file": "cns20_express.png",
+  "width": 768,
+  "height": 1024,
+  "licence": "CC BY-SA 4.0",
+  "licence_url": "https://creativecommons.org/licenses/by-sa/4.0",
+  "author": "BruceBlaus",
+  "alt": "A drawing of a person in a nursing bra who holds the bare breast with one hand. The thumb is above the areola and the fingers are below it, in the shape of a letter C.",
+  "caption": "Hand expression. The fingers make a C at the edge of the areola. Press back toward the chest, squeeze gently, and release."
+ },
+ {
+  "slug": "diapers",
+  "commons_title": null,
+  "file": "cns20_diapers_photo.jpg",
+  "width": 1316,
+  "height": 867,
+  "licence": "CC BY 4.0; CC BY 4.0",
+  "author": "Sarah Evans; Sarah Evans",
+  "source": [
+   {
+    "kind": "Photos",
+    "title": "Meconium Stool (Figure 24.8)",
+    "author": "Sarah Evans",
+    "url": "https://openstax.org/books/maternal-newborn-nursing/pages/24-1-basic-newborn-care",
+    "place": "Maternal-Newborn Nursing (OpenStax)",
+    "licence": "CC BY 4.0",
+    "licence_url": "https://creativecommons.org/licenses/by/4.0/"
+   },
+   {
+    "title": "Newborn Stool (Figure 24.9)",
+    "author": "Sarah Evans",
+    "url": "https://openstax.org/books/maternal-newborn-nursing/pages/24-1-basic-newborn-care",
+    "place": "Maternal-Newborn Nursing (OpenStax)",
+    "licence": "CC BY 4.0",
+    "licence_url": "https://creativecommons.org/licenses/by/4.0/"
+   }
+  ],
+  "change": "Numbered and placed side by side."
+ },
+ {
+  "slug": "distress",
+  "commons_title": "Sternal retractions.JPG",
+  "file": "cns20_distress.jpg",
+  "width": 1600,
+  "height": 1200,
+  "licence": "CC BY-SA 4.0",
+  "licence_url": "https://creativecommons.org/licenses/by-sa/4.0",
+  "author": "Bobjgalindo",
+  "change": "Cropped.",
+  "crop": [
+   0,
+   0.1,
+   0.9,
+   1
+  ],
+  "alt": "Photograph of a newborn lying on the back in an incubator, wearing only a diaper, seen from the side. With the breath in, the skin sinks between the ribs and under the edge of the ribcage, so that each rib stands out.",
+  "caption": "Retractions: the skin pulls in between the ribs and under the ribcage with each breath. How a child breathes tells you more than the rate, so lift the shirt and look. Other signs of hard work: flaring nostrils, a grunt at the end of each breath, the head bobbing, the skin pulling in above the breastbone, and a belly and chest that move in opposite ways. Late and dangerous: a quiet chest, slow breaths, a sleepy child, blue or grey skin."
+ },
+ {
+  "slug": "cuff",
+  "commons_title": null,
+  "file": "cns20_cuff_photo.jpg",
+  "width": 1600,
+  "height": 594,
+  "licence": "CC BY 4.0; Public domain",
+  "author": "Jennifer L. Lapum, Margaret Verkuyl, Wendy Garcia, Oona St-Amant and Andy Tan; Montek",
+  "source": [
+   {
+    "kind": "Photos",
+    "title": "Varying blood pressure cuff sizes",
+    "author": "Jennifer L. Lapum, Margaret Verkuyl, Wendy Garcia, Oona St-Amant and Andy Tan",
+    "place": "Vital Sign Measurement Across the Lifespan, 1st Canadian ed. (Toronto Metropolitan University)",
+    "url": "https://pressbooks.library.torontomu.ca/vitalsign/chapter/how-is-blood-pressure-measured/",
+    "licence": "CC BY 4.0",
+    "licence_url": "https://creativecommons.org/licenses/by/4.0/"
+   },
+   {
+    "title": "Neonatalcuff",
+    "author": "Montek",
+    "prep": "via",
+    "place": "Wikimedia Commons",
+    "url": "https://commons.wikimedia.org/wiki/File:Neonatalcuff.jpg",
+    "licence": "Public domain",
+    "licence_url": "https://creativecommons.org/publicdomain/mark/1.0/"
+   }
+  ],
+  "change": "Cropped, numbered and placed side by side."
+ },
+ {
+  "slug": "cbi",
+  "commons_title": null,
+  "file": "cns20_cbi_photo.jpg",
+  "width": 1776,
+  "height": 1019,
+  "licence": "CC BY-NC-SA 4.0; CC0",
+  "author": "OpenStax; Saltanat ebli",
+  "source": [
+   {
+    "kind": "Image",
+    "title": "Continuous bladder irrigation (Figure 20.11)",
+    "author": "OpenStax",
+    "url": "https://openstax.org/books/medical-surgical-nursing/pages/20-4-disorders-of-the-prostate",
+    "place": "Medical-Surgical Nursing (OpenStax)",
+    "licence": "CC BY-NC-SA 4.0",
+    "licence_url": "https://creativecommons.org/licenses/by-nc-sa/4.0/"
+   },
+   {
+    "title": "Urinary catheterization 02",
+    "author": "Saltanat ebli",
+    "url": "https://commons.wikimedia.org/wiki/File:Urinary_catheterization_02.JPG",
+    "place": "Wikimedia Commons",
+    "prep": "via",
+    "licence": "CC0",
+    "licence_url": "https://creativecommons.org/publicdomain/zero/1.0/"
+   }
+  ],
+  "change": "Cropped, numbered and placed side by side."
+ },
+ {
+  "slug": "cbibag",
+  "commons_title": "Bladder irrigation 3.jpg",
+  "file": "cns20_cbibag.jpg",
+  "width": 1200,
+  "height": 1122,
+  "licence": "Public domain",
+  "licence_url": null,
+  "author": "Sarang",
+  "alt": "Photograph of a large clear drainage bag hanging on a stand, with a scale printed on it in millilitres up to 5000. It holds a small amount of pink fluid at the bottom, and has a tap at the bottom for emptying.",
+  "caption": "A 5-litre drainage bag for bladder irrigation. Empty it before it is three-quarters full, and write down the amount each time."
+ }
+]

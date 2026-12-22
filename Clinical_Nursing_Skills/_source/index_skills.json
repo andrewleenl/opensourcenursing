@@ -1,0 +1,883 @@
+{
+ "skills": {
+  "1.1": [
+   "before-care and after-care routine"
+  ],
+  "1.2": [
+   "two identifiers",
+   "identification of the client"
+  ],
+  "1.3": [
+   "informed consent",
+   "consent"
+  ],
+  "1.4": [
+   "scope of practice"
+  ],
+  "1.5": [
+   "documentation",
+   "charting in the electronic health record"
+  ],
+  "1.6": [
+   "SBAR",
+   "handover",
+   "reporting a change"
+  ],
+  "2.1": [
+   "alcohol-based hand rub",
+   "hand hygiene"
+  ],
+  "2.2": [
+   "hand hygiene",
+   "hand washing with soap and water"
+  ],
+  "2.3": [
+   "point-of-care risk assessment",
+   "routine practices"
+  ],
+  "2.4": [
+   "personal protective equipment",
+   "donning",
+   "gown, putting on and taking off"
+  ],
+  "2.5": [
+   "personal protective equipment",
+   "doffing",
+   "gown, putting on and taking off"
+  ],
+  "2.6": [
+   "N95 respirator",
+   "seal check"
+  ],
+  "2.7": [
+   "precautions, contact, droplet and airborne",
+   "additional precautions",
+   "isolation"
+  ],
+  "2.8": [
+   "needlestick injury",
+   "sharps safety"
+  ],
+  "3.1": [
+   "body mechanics",
+   "lifting safely"
+  ],
+  "3.2": [
+   "positions in bed",
+   "repositioning",
+   "turning a client"
+  ],
+  "3.3": [
+   "slider sheet",
+   "moving a client up in bed"
+  ],
+  "3.4": [
+   "logroll",
+   "spinal precautions"
+  ],
+  "3.5": [
+   "dangling",
+   "sitting on the side of the bed"
+  ],
+  "3.6": [
+   "transfer belt",
+   "transfer, bed to chair",
+   "wheelchair transfer"
+  ],
+  "3.7": [
+   "total lift",
+   "mechanical lift"
+  ],
+  "3.8": [
+   "sit-to-stand lift",
+   "mechanical lift"
+  ],
+  "3.9": [
+   "walking, help with",
+   "ambulation"
+  ],
+  "3.10": [
+   "cane",
+   "crutches",
+   "walker",
+   "stairs with crutches or a cane"
+  ],
+  "3.11": [
+   "range of motion",
+   "exercises, passive"
+  ],
+  "4.1": [
+   "bed bath",
+   "bathing"
+  ],
+  "4.2": [
+   "perineal care"
+  ],
+  "4.3": [
+   "mouth care",
+   "oral care",
+   "toothbrushing"
+  ],
+  "4.4": [
+   "mouth care",
+   "oral care",
+   "unconscious client, mouth care for"
+  ],
+  "4.5": [
+   "denture care"
+  ],
+  "4.6": [
+   "hair care",
+   "shaving"
+  ],
+  "4.7": [
+   "foot care",
+   "nail care"
+  ],
+  "4.8": [
+   "eye care",
+   "ear care",
+   "hearing aid",
+   "glasses and contact lenses"
+  ],
+  "4.9": [
+   "bed making",
+   "linen",
+   "occupied bed"
+  ],
+  "4.10": [
+   "pressure injury",
+   "skin assessment",
+   "Braden Scale"
+  ],
+  "5.1": [
+   "temperature",
+   "thermometer"
+  ],
+  "5.2": [
+   "pulse, radial",
+   "radial pulse"
+  ],
+  "5.3": [
+   "apical pulse",
+   "pulse, apical"
+  ],
+  "5.4": [
+   "pulse deficit",
+   "pulse, apical–radial"
+  ],
+  "5.5": [
+   "respirations",
+   "breathing rate"
+  ],
+  "5.6": [
+   "blood pressure, manual",
+   "two-step method"
+  ],
+  "5.7": [
+   "blood pressure, automated",
+   "oscillometric device"
+  ],
+  "5.8": [
+   "blood pressure, lying and standing",
+   "orthostatic vital signs",
+   "hypotension, orthostatic"
+  ],
+  "5.9": [
+   "pulse oximetry",
+   "oxygen saturation"
+  ],
+  "5.10": [
+   "height",
+   "weight",
+   "body mass index",
+   "waist measurement"
+  ],
+  "5.11": [
+   "early warning score",
+   "NEWS2",
+   "escalation"
+  ],
+  "6.1": [
+   "inspection",
+   "palpation",
+   "percussion",
+   "auscultation"
+  ],
+  "6.2": [
+   "head-to-toe assessment",
+   "assessment, head-to-toe"
+  ],
+  "6.3": [
+   "respiratory assessment",
+   "lung sounds",
+   "breath sounds"
+  ],
+  "6.4": [
+   "cardiac assessment",
+   "heart sounds"
+  ],
+  "6.5": [
+   "abdominal assessment",
+   "bowel sounds"
+  ],
+  "6.6": [
+   "neurological checks",
+   "Glasgow Coma Scale",
+   "pupils",
+   "limb strength"
+  ],
+  "6.7": [
+   "neurovascular assessment",
+   "acute compartment syndrome"
+  ],
+  "6.8": [
+   "capillary refill",
+   "edema",
+   "pulses, peripheral"
+  ],
+  "6.9": [
+   "delirium",
+   "4AT",
+   "confusion, acute"
+  ],
+  "6.10": [
+   "swallowing screen"
+  ],
+  "7.1": [
+   "pain",
+   "pain scales"
+  ],
+  "7.2": [
+   "heat, applying",
+   "warm pack"
+  ],
+  "7.3": [
+   "cold, applying",
+   "ice pack"
+  ],
+  "7.4": [
+   "comfort measures",
+   "massage",
+   "relaxation and distraction"
+  ],
+  "7.5": [
+   "opioids",
+   "patient-controlled analgesia",
+   "sedation, monitoring"
+  ],
+  "8.1": [
+   "feeding a client",
+   "meals, help with"
+  ],
+  "8.2": [
+   "dysphagia",
+   "thickened fluids",
+   "IDDSI framework"
+  ],
+  "8.3": [
+   "intake and output",
+   "fluid balance"
+  ],
+  "8.4": [
+   "nasogastric tube",
+   "feeding tube"
+  ],
+  "8.5": [
+   "tube placement, checking",
+   "feeding tube"
+  ],
+  "8.6": [
+   "enteral feeding",
+   "tube feeding"
+  ],
+  "8.7": [
+   "medications through a feeding tube",
+   "enteral tube, medications through"
+  ],
+  "8.8": [
+   "gastrostomy tube",
+   "PEG tube",
+   "nasogastric tube, removing"
+  ],
+  "9.1": [
+   "bedpan",
+   "urinal"
+  ],
+  "9.2": [
+   "commode",
+   "toileting",
+   "incontinence",
+   "continence promotion"
+  ],
+  "9.3": [
+   "bladder scanner",
+   "post-void residual"
+  ],
+  "9.4": [
+   "intermittent catheterization",
+   "catheter, urinary"
+  ],
+  "9.5": [
+   "indwelling catheter",
+   "catheter, urinary"
+  ],
+  "9.6": [
+   "indwelling catheter",
+   "catheter, urinary"
+  ],
+  "9.7": [
+   "catheter care",
+   "drainage bag, urinary",
+   "catheter, urinary"
+  ],
+  "9.8": [
+   "catheter removal",
+   "trial of void"
+  ],
+  "9.9": [
+   "external catheter",
+   "condom catheter"
+  ],
+  "10.1": [
+   "bowel routine",
+   "constipation"
+  ],
+  "10.2": [
+   "suppository, rectal"
+  ],
+  "10.3": [
+   "enema"
+  ],
+  "10.4": [
+   "fecal impaction",
+   "digital removal of feces"
+  ],
+  "10.5": [
+   "ostomy pouch",
+   "colostomy",
+   "ileostomy"
+  ],
+  "10.6": [
+   "ostomy pouch",
+   "stoma",
+   "skin barrier"
+  ],
+  "11.1": [
+   "glucose, blood",
+   "blood glucose testing",
+   "lancet"
+  ],
+  "11.2": [
+   "urine dipstick",
+   "urinalysis"
+  ],
+  "11.3": [
+   "midstream urine",
+   "urine specimen"
+  ],
+  "11.4": [
+   "urine specimen",
+   "urine specimen from a catheter"
+  ],
+  "11.5": [
+   "24-hour urine"
+  ],
+  "11.6": [
+   "stool specimen",
+   "fecal immunochemical test"
+  ],
+  "11.7": [
+   "nasopharyngeal swab",
+   "throat swab"
+  ],
+  "11.8": [
+   "wound swab",
+   "Levine technique"
+  ],
+  "12.1": [
+   "medication rights",
+   "electronic medication administration record",
+   "medication administration"
+  ],
+  "12.2": [
+   "high-alert medication",
+   "independent double check",
+   "controlled substance"
+  ],
+  "12.3": [
+   "oral medications",
+   "tablets and capsules",
+   "liquid medications",
+   "crushing tablets"
+  ],
+  "12.4": [
+   "sublingual",
+   "buccal",
+   "nitroglycerin"
+  ],
+  "12.5": [
+   "topical medications",
+   "transdermal patch"
+  ],
+  "12.6": [
+   "eye drops",
+   "eye ointment"
+  ],
+  "12.7": [
+   "ear drops"
+  ],
+  "12.8": [
+   "nasal spray"
+  ],
+  "12.9": [
+   "inhalers",
+   "nebulizer",
+   "metered-dose inhaler",
+   "spacer"
+  ],
+  "12.10": [
+   "rectal medications",
+   "vaginal medications"
+  ],
+  "13.1": [
+   "vial, drawing up from"
+  ],
+  "13.2": [
+   "ampule",
+   "filter needle"
+  ],
+  "13.3": [
+   "reconstitution",
+   "powdered medication"
+  ],
+  "13.4": [
+   "insulin",
+   "mixing two insulins",
+   "syringe, insulin"
+  ],
+  "13.5": [
+   "insulin",
+   "insulin pen"
+  ],
+  "13.6": [
+   "intradermal injection",
+   "tuberculin skin test"
+  ],
+  "13.7": [
+   "subcutaneous injection",
+   "low molecular weight heparin",
+   "heparin"
+  ],
+  "13.8": [
+   "intramuscular injection",
+   "Z-track",
+   "injection sites"
+  ],
+  "14.1": [
+   "peripheral IV",
+   "IV, starting",
+   "venipuncture"
+  ],
+  "14.2": [
+   "blood samples",
+   "venipuncture",
+   "order of draw"
+  ],
+  "14.3": [
+   "IV tubing",
+   "priming",
+   "primary infusion"
+  ],
+  "14.4": [
+   "infusion pump"
+  ],
+  "14.5": [
+   "gravity flow rate",
+   "drop factor"
+  ],
+  "14.6": [
+   "IV bag and tubing, changing"
+  ],
+  "14.7": [
+   "saline lock",
+   "flushing an IV"
+  ],
+  "14.8": [
+   "secondary infusion",
+   "piggyback medication"
+  ],
+  "14.9": [
+   "IV push"
+  ],
+  "14.10": [
+   "peripheral IV",
+   "infiltration and extravasation",
+   "phlebitis",
+   "IV, removing"
+  ],
+  "14.11": [
+   "central line",
+   "PICC",
+   "flushing an IV"
+  ],
+  "14.12": [
+   "blood transfusion",
+   "transfusion reaction"
+  ],
+  "15.1": [
+   "sterile field"
+  ],
+  "15.2": [
+   "sterile gloves"
+  ],
+  "15.3": [
+   "wound assessment",
+   "wound measurement"
+  ],
+  "15.4": [
+   "dressing, dry",
+   "dressing change"
+  ],
+  "15.5": [
+   "wound irrigation",
+   "packing"
+  ],
+  "15.6": [
+   "dressing, moisture-retentive",
+   "hydrocolloid"
+  ],
+  "15.7": [
+   "drain, surgical",
+   "Jackson-Pratt drain"
+  ],
+  "15.8": [
+   "sutures and staples"
+  ],
+  "15.9": [
+   "negative pressure wound therapy"
+  ],
+  "16.1": [
+   "deep breathing and coughing",
+   "incentive spirometer"
+  ],
+  "16.2": [
+   "oxygen",
+   "oxygen devices",
+   "nasal prongs",
+   "oxygen saturation targets"
+  ],
+  "16.3": [
+   "peak flow"
+  ],
+  "16.4": [
+   "suctioning",
+   "oral suctioning",
+   "Yankauer suction"
+  ],
+  "16.5": [
+   "suctioning",
+   "nasopharyngeal suction"
+  ],
+  "16.6": [
+   "tracheostomy",
+   "inner cannula"
+  ],
+  "16.7": [
+   "suctioning",
+   "tracheostomy",
+   "tracheostomy suctioning"
+  ],
+  "16.8": [
+   "chest tube",
+   "chest drainage system",
+   "water seal"
+  ],
+  "16.9": [
+   "sputum specimen"
+  ],
+  "17.1": [
+   "preoperative care",
+   "checklist, preoperative",
+   "site marking"
+  ],
+  "17.2": [
+   "postoperative care",
+   "assessment, postoperative"
+  ],
+  "17.3": [
+   "anti-embolism stocking",
+   "compression stockings"
+  ],
+  "17.4": [
+   "sequential compression device"
+  ],
+  "17.5": [
+   "early mobilization",
+   "splinting",
+   "walking after surgery"
+  ],
+  "17.6": [
+   "incision",
+   "surgical site infection",
+   "dehiscence",
+   "evisceration"
+  ],
+  "18.1": [
+   "falls",
+   "falls prevention"
+  ],
+  "18.2": [
+   "falls",
+   "fall, care after"
+  ],
+  "18.3": [
+   "least restraint",
+   "restraints"
+  ],
+  "18.4": [
+   "physical restraint",
+   "restraints"
+  ],
+  "18.5": [
+   "seizure",
+   "seizure precautions"
+  ],
+  "18.6": [
+   "de-escalation",
+   "workplace violence",
+   "personal safety"
+  ],
+  "19.1": [
+   "rapid response team",
+   "sepsis",
+   "deterioration"
+  ],
+  "19.2": [
+   "cardiopulmonary resuscitation",
+   "cardiac arrest"
+  ],
+  "19.3": [
+   "automated external defibrillator",
+   "defibrillation"
+  ],
+  "19.4": [
+   "choking",
+   "abdominal thrust"
+  ],
+  "19.5": [
+   "anaphylaxis",
+   "epinephrine",
+   "auto-injector"
+  ],
+  "19.6": [
+   "naloxone",
+   "opioid toxicity",
+   "overdose, opioid"
+  ],
+  "19.7": [
+   "hypoglycemia",
+   "glucagon"
+  ],
+  "20.1": [
+   "newborn assessment",
+   "vital signs, newborn",
+   "Apgar score"
+  ],
+  "20.2": [
+   "infant and child measurements",
+   "growth chart",
+   "head circumference"
+  ],
+  "20.3": [
+   "fundus",
+   "lochia",
+   "postpartum assessment",
+   "postpartum hemorrhage"
+  ],
+  "20.4": [
+   "breastfeeding",
+   "latch"
+  ],
+  "20.5": [
+   "vital signs, child",
+   "pediatric vital signs",
+   "blood pressure, child"
+  ],
+  "20.6": [
+   "pediatric medications",
+   "oral syringe",
+   "dose by weight"
+  ],
+  "20.7": [
+   "continuous bladder irrigation",
+   "clot retention"
+  ],
+  "20.8": [
+   "death, care after",
+   "body after death, care of the"
+  ]
+ },
+ "see": {
+  "AED": [
+   "automated external defibrillator"
+  ],
+  "AF": [
+   "atrial fibrillation"
+  ],
+  "bedsore": [
+   "pressure injury"
+  ],
+  "blood pressure": [
+   "blood pressure, manual",
+   "blood pressure, automated",
+   "blood pressure, lying and standing",
+   "blood pressure, child"
+  ],
+  "blood thinners": [
+   "anticoagulants"
+  ],
+  "BMI": [
+   "body mass index"
+  ],
+  "BP": [
+   "blood pressure, manual",
+   "blood pressure, automated"
+  ],
+  "C. difficile": [
+   "Clostridioides difficile"
+  ],
+  "CAUTI": [
+   "catheter-associated urinary tract infection"
+  ],
+  "CBI": [
+   "continuous bladder irrigation"
+  ],
+  "CPR": [
+   "cardiopulmonary resuscitation"
+  ],
+  "CSM checks": [
+   "neurovascular assessment"
+  ],
+  "DVT": [
+   "deep vein thrombosis"
+  ],
+  "eMAR": [
+   "electronic medication administration record"
+  ],
+  "fits and convulsions": [
+   "seizure"
+  ],
+  "Foley catheter": [
+   "indwelling catheter"
+  ],
+  "G-tube": [
+   "gastrostomy tube"
+  ],
+  "GCS": [
+   "Glasgow Coma Scale"
+  ],
+  "heart rate": [
+   "apical pulse"
+  ],
+  "Heimlich manoeuvre": [
+   "abdominal thrust"
+  ],
+  "HIT": [
+   "heparin-induced thrombocytopenia"
+  ],
+  "I&O": [
+   "intake and output"
+  ],
+  "ID injection": [
+   "intradermal injection"
+  ],
+  "IM injection": [
+   "intramuscular injection"
+  ],
+  "IV": [
+   "peripheral IV"
+  ],
+  "LMWH": [
+   "low molecular weight heparin"
+  ],
+  "low blood sugar": [
+   "hypoglycemia"
+  ],
+  "MAR": [
+   "electronic medication administration record"
+  ],
+  "MDI": [
+   "metered-dose inhaler"
+  ],
+  "narcotics": [
+   "opioids"
+  ],
+  "NG tube": [
+   "nasogastric tube"
+  ],
+  "NPWT": [
+   "negative pressure wound therapy"
+  ],
+  "NRS": [
+   "numeric rating scale"
+  ],
+  "PCA": [
+   "patient-controlled analgesia"
+  ],
+  "PPE": [
+   "personal protective equipment"
+  ],
+  "pulse": [
+   "pulse, radial",
+   "apical pulse",
+   "pulse deficit",
+   "pulses, peripheral"
+  ],
+  "ROM": [
+   "range of motion"
+  ],
+  "SCD": [
+   "sequential compression device"
+  ],
+  "SDM": [
+   "substitute decision-maker"
+  ],
+  "SSI": [
+   "surgical site infection"
+  ],
+  "stool test": [
+   "stool specimen"
+  ],
+  "SubQ injection": [
+   "subcutaneous injection"
+  ],
+  "TB": [
+   "tuberculosis"
+  ],
+  "TB skin test": [
+   "tuberculin skin test"
+  ],
+  "TST": [
+   "tuberculin skin test"
+  ],
+  "tube feeding, medications": [
+   "medications through a feeding tube"
+  ],
+  "UTI": [
+   "urinary tract infection"
+  ],
+  "vital signs": [
+   "temperature",
+   "pulse, radial",
+   "respirations",
+   "blood pressure, manual",
+   "pulse oximetry",
+   "vital signs, child",
+   "vital signs, newborn"
+  ],
+  "VTE": [
+   "venous thromboembolism"
+  ]
+ }
+}

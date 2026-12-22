@@ -67,17 +67,17 @@ def build(shell):
     dq("250 mL normal saline IV over 2 hours", 250, 2, "h", 15, 31, T)
     dq("100 mL D5W IV over 2 hours", 100, 2, "h", 60, 50, "With 60-drop tubing, drops a minute is the same number as mL an hour: 50 mL/h and 50 drops/min. Microdrip tubing is made for slow rates like this one.")
     dq("an antibiotic in 50 mL IV over 30 minutes", 50, 30, "min", 20, 33, "The time is already in minutes, so there is nothing to fix.")
-    dq("an antibiotic in 100 mL IV over 20 minutes", 100, 20, "min", 10, 50, "The time is already in minutes, so there is nothing to fix.")
+    dq("an antibiotic in 100 mL IV over 25 minutes", 100, 25, "min", 10, 40, "The time is already in minutes, so there is nothing to fix.")
     rq(90, 20, 30, "The order gave the rate, so the shorter formula fits: mL/h × drop factor ÷ 60.")
     rq(80, 15, 20, "The order gave the rate, so the shorter formula fits: mL/h × drop factor ÷ 60.")
     dq("1 L Ringer’s lactate IV over 12 hours", 1000, 12, "h", 15, 21, "The litres were changed to mL and the hours to minutes before they went into the formula.", litres=1)
-    assert fmt(1000 * 15 / 8) == "1875" and rnd(1000 * 15 / 480, 0) == 31
-    bank.mc("Order: <strong>1000 mL normal saline IV over 8 hours</strong>. Tubing: <strong>15 drops/mL</strong>. A classmate’s answer is 1875 drops/min. What went wrong?",
+    assert fmt(500 * 15 / 10) == "750" and rnd(500 * 15 / 600, 0) == 13
+    bank.mc("Order: <strong>500 mL normal saline IV over 10 hours</strong>. Tubing: <strong>15 drops/mL</strong>. A classmate’s answer is 750 drops/min. What went wrong?",
             ["They used a drop factor of 60 when the tubing says 15.",
              "They divided the volume by the drop factor.",
              "They rounded the answer up to a whole number.",
              "They left the time in hours when it must be in minutes."], "d",
-            "<strong>D is correct.</strong> 1000 × 15 ÷ 8 = 1875. The time must be in minutes: 8 × 60 = 480. Then 1000 × 15 ÷ 480 = 31.25, which rounds to 31 drops/min. Nobody can count 1875 drops in a minute, so the answer itself is a warning. <strong>A is incorrect:</strong> the classmate used 15. <strong>B is incorrect:</strong> that would give a much smaller number. <strong>C is incorrect:</strong> rounding cannot turn 31 into 1875.")
+            "<strong>D is correct.</strong> 500 × 15 ÷ 10 = 750. The time must be in minutes: 10 × 60 = 600. Then 500 × 15 ÷ 600 = 12.5, which rounds to 13 drops/min. Nobody can count 750 drops in a minute, so the answer itself is a warning. <strong>A is incorrect:</strong> the classmate used 15. <strong>B is incorrect:</strong> that would give a much smaller number. <strong>C is incorrect:</strong> rounding cannot turn 13 into 750.")
     assert rnd(1000 * 10 / 480, 0) == 21 and rnd(1000 * 20 / 480, 0) == 42
     bank.mc("You work out <strong>21 drops/min</strong> using a drop factor of 10. Then you read the tubing package. It says <strong>20 drops/mL</strong>. What do you do?",
             ["Keep 21 drops/min. The rate comes from the order, not the tubing.",
