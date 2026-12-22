@@ -54,9 +54,9 @@ def build(shell):
        "It is given once a day, so the daily amount is the dose.")
     assert (19 * 10, 19 * 15) == (190, 285) and 120 < 190
     bank.mc(f"A child weighs <strong>19 kg</strong>. Reference: <strong>{A}</strong>. Order: <strong>acetaminophen 120 mg PO every 6 hours as needed for fever</strong>. What do you do?",
-            ["Give it. A low dose cannot harm the child.",
-             "Give 190 mg instead, the lowest safe dose.",
-             "Recheck the weight and your math. Then check with the prescriber before you give it.",
+            ["Give it. A dose that is a little low cannot harm the child.",
+             "Give 190 mg instead, because it is the lowest safe dose.",
+             "Recheck. Then call the prescriber before you give it.",
              "Give it. If the fever does not come down, then tell the prescriber."], "c",
             "<strong>C is correct.</strong> Lowest: 19 × 10 = 190 mg. Highest: 19 × 15 = 285 mg. The order, 120 mg, is below the range. It may not work. Recheck the weight and your math, then check with the prescriber. <strong>A is incorrect:</strong> a dose that is too low may not bring the fever down. <strong>B is incorrect:</strong> never change a dose yourself. <strong>D is incorrect:</strong> check before you give it, not after. Waiting to see if it works delays the right dose.")
     assert (15 * 5, 15 * 10) == (75, 150)
@@ -141,7 +141,14 @@ def build(shell):
         ("Answer", "<p>" + '<span class="sm-stop">Not safe. Do not give it. Contact the prescriber.</span></p>'),
     ], cards=trio("acetaminophen 1080 mg PO every 6 hours", "72 kg", "acetaminophen: 10 to 15 mg/kg for each dose<br>Never more than 1000 mg for each dose", who="teenager"))
     assert (16 * 15, 16 * 75, 240 * 6, 240 * 4, 1200 // 240) == (240, 1200, 1440, 960, 5)
-    ex5 = ex("ex5", 5, "A child’s maximum for the whole day", "Each dose is safe. Are all the doses together safe?", [
+    assert (300 * 2 + 1000 + 1000, 2600 + 1000, 4000 - 3600, 6 * 1000) == (2600, 3600, 400, 6000)
+    ex5 = ex("ex5", 5, "An adult’s maximum for the whole day", "It is 2000 (8 at night). The patient has pain and asks for a dose.", [
+        ("Find", "<p>Dose you plan to give = 1000 mg</p><p>Maximum for the day = 4000 mg</p><p>The tablets: 300 mg each, 2 tablets</p>"),
+        ("Plug", "<p>Already given. Do the tablets first:</p>" + keys(["300", "×", "2", "+", "1000", "+", "1000"], "2600 mg") + "<p>With the dose you plan to give now:</p>" + keys(["2600", "+", "1000"], "3600 mg")),
+        ("Check", "<p><strong>Total:</strong> 3600 mg is under 4000 mg.</p><p><strong>Time:</strong> the last dose was at 1600. That is 4 hours ago, as the order says.</p>"),
+        ("Answer", give("Both checks pass. You may give it.") + "<p>What is left: 4000 − 3600 = 400 mg. That is all until 0600 tomorrow, when this morning’s 0600 dose is 24 hours old.</p><p>Every 4 hours could add up to 6 × 1000 = 6000 mg a day. Ask the prescriber to add a daily maximum to the order.</p>"),
+    ], cards=f'<div class="sm-pair">{card("The order says", "acetaminophen 1000 mg PO every 4 hours as needed for pain")}{card("The MAR says", "0600: acetaminophen 1000 mg<br>1200: acetaminophen 1000 mg<br>1600: 2 acetaminophen-codeine tablets (300 mg of acetaminophen in each)")}</div><p>The reference says no more than 4000 mg in 24 hours.</p>')
+    ex6 = ex("ex6", 6, "A child’s maximum for the whole day", "Each dose is safe. Are all the doses together safe?", [
         ("Find", "<p>Weight = 16 kg</p><p>Ordered dose = 240 mg</p><p>Maximum for the day, per kg = 75 mg</p><p>Doses given in the last 24 hours = 4</p>"),
         ("Plug", "<p>Highest safe dose:</p>" + keys(["16", "×", "15"], "240 mg") + "<p>Highest safe amount for the day:</p>" + keys(["16", "×", "75"], "1200 mg") +
          "<p>Already given:</p>" + keys(["240", "×", "4"], "960 mg") + "<p>With the dose you plan to give now:</p>" + keys(["960", "+", "240"], "1200 mg")),
@@ -154,12 +161,21 @@ def build(shell):
 {beside(ex2, fig("fig_ch09_range", "Figure 9.1", "Examples 1 and 2: work out the lowest and highest safe dose, then see where the order falls.",
      "Two number lines. First: a 20 kg child, reference 10 to 15 mg/kg each dose. 20 × 10 = 200 and 20 × 15 = 300, so the safe range is 200 to 300 mg, shaded green on a line from 0 to 400 mg. The order, 250 mg, is marked inside the range: safe. Second: a 12 kg child, reference 5 to 10 mg/kg each dose. 12 × 5 = 60 and 12 × 10 = 120, so the safe range is 60 to 120 mg on a line from 0 to 240 mg. The order, 200 mg, is marked above the range, in the red part: do not give it."))}
 {ex3}{ex4}
-{box("clinical-safety", "A maximum for the whole day", "<p>Some drugs also have a maximum for the whole day, for adults too. Acetaminophen is the one you will meet most. It is also in some products that have two drugs in one, such as acetaminophen with codeine.</p>"
-     "<p>Before each as-needed dose, read the medication administration record (MAR). Add every dose from the last 24 hours, from every product. Then add the dose you plan to give. The total must not be over the maximum.</p>"
-     "<p>The reference says no more than 4000 mg in 24 hours. An adult has an order for acetaminophen 1000 mg PO every 4 hours as needed for pain. If every dose were given, that order alone would allow 6 doses, or 6000 mg, a day. That is why the nurse adds up. Ask the prescriber to add a daily maximum to an order like this one. It is now 2000 (8 at night). Times are on the 24-hour clock (Chapter 10 explains it).</p><p>The MAR shows three doses:</p><ul><li>0600 (6 in the morning): 1000 mg.</li><li>1200 (noon): 1000 mg.</li><li>1600 (4 in the afternoon): 2 acetaminophen-codeine tablets, with 300 mg of acetaminophen in each.</li></ul><p>Work out the tablets first (300 × 2). Then add the other doses:</p>"
-     + keys(["300", "×", "2", "+", "1000", "+", "1000"], "2600 mg") + "<p><strong>Total.</strong> Add the 1000 mg you plan to give now: 2600 + 1000 = 3600 mg. That is under 4000 mg.</p><p><strong>Time.</strong> Check the time since the last dose of any product with acetaminophen in it. It must be at least as long as the order says: here, 4 hours. The last dose was at 1600, 4 hours ago.</p><p>Both checks pass, so you may give it.</p><p><strong>What is left.</strong> Subtract the total from the maximum: 4000 − 3600 = 400 mg. That is all that may be given until 0600 tomorrow. At that time, this morning’s 0600 dose drops out of the last 24 hours.</p>")}
+<h3>A maximum for the whole day</h3>
+<div class="sm-wrap">
+{fig("fig_ch09_day", "Figure 9.2", "Example 5: the total climbs with every dose, from every product.",
+     "A staircase of bars from 0600 to 2000. After the 0600 dose the total is 1000 mg. After 1200 it is 2000 mg. After the two tablets at 1600 it is 2600 mg. With the dose at 2000 it is 3600 mg. A red line across the top is the maximum for 24 hours, 4000 mg. 400 mg is left.")}
+<p>Some drugs also have a maximum for the whole day, for adults too. Acetaminophen is the one you will meet most. It is also in some products that have two drugs in one, such as acetaminophen with codeine.</p>
+<p>Before each as-needed dose, do two checks.</p>
+<ol class="steps">
+<li><strong>Total.</strong> Read the medication administration record (MAR). Add every dose from the last 24 hours, from every product. Then add the dose you plan to give. The total must not be over the maximum.</li>
+<li><strong>Time.</strong> Look at the last dose of any product with that drug in it. The time since then must be at least as long as the order says.</li>
+</ol>
+<p>Figure 9.2 shows the total for the patient in Example 5.</p>
+</div>
 {ex5}
 {box("canadian-context", "Acetaminophen limits in Canada", f"<p>Health Canada says adults, and children aged 12 and older, should not have more than 4000 mg in a day from all products ({APAP}). For children under 12, its dosing tables allow one dose every 4 to 6 hours, and no more than 5 doses in 24 hours ({APAP_KIDS}). A patient with liver disease, a low body weight or heavy alcohol use may need a lower limit. Ask the prescriber or pharmacy.</p>")}
+{ex6}
 {box("clinical-judgment", "Too low matters too", "<p>A dose below the range is not dangerous in the same way, but it may not work. An infection may not clear. Pain may not get better.</p><p>If the order is below the range, recheck the weight and your math. Then check with the prescriber before you give it.</p>")}"""
 
     s94 = f"""<h2>9.4 Survival Checks</h2>

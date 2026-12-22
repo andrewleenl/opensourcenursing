@@ -79,7 +79,7 @@ def build(shell):
     s11 = f"""<h2>1.1 What Survival Math Means</h2>
 <p>This book has two goals.</p>
 <ol class="steps">
-<li><strong>You survive.</strong> Medication math is in your labs, on your tests and on your licensing exam. This book helps you pass. Section <a href="#s1-7">1.7</a> shows how it fits.</li>
+<li><strong>You survive.</strong> Medication math is in your labs, on your tests and on your licensing exam. This book helps you pass. Section <a href="#s1-6">1.6</a> shows how it fits.</li>
 <li><strong>Your patients survive.</strong> A wrong dose can hurt someone. This book teaches you to catch a wrong answer before it reaches a patient.</li>
 </ol>
 <h3>What this book assumes</h3>
@@ -97,7 +97,7 @@ def build(shell):
 <li>A practice tool, a one-screen survival card, two sets of practice questions and, from Chapter 5, cases built from a chart, an order and a label.</li>
 </ul>
 <p>Boxes show what matters most. <strong>Clinical safety</strong>: where a mistake can reach a patient. <strong>Clinical judgment</strong>: when the math is right, but you still need to think. <strong>Math tip</strong>: a habit that keeps the math right. <strong>Scope in practice</strong>: where your school’s or agency’s rules decide. <strong>Canadian context</strong>: what is done differently in Canada.</p>
-{box("scope-in-practice", "For PN and RN students", f"<p>Chapters 1 to 15 are for all students. Registered nursing students also have <a href='{APPX_FILE}'>Appendix A</a>: titrated infusions, IV insulin and maintenance fluids for children.</p>".replace(chr(39), chr(34)))}"""
+{box("scope-in-practice", "For PN and RN students", f"<p>Chapters 1 to 15 are for all students. Registered nursing students also have <a href='{APPX_FILE}'>Appendix A</a>: titrated infusions, IV insulin, maintenance fluids for children and doses by body surface area.</p><p>If your school teaches dimensional analysis, or ratio and proportion, <a href='{OTHER_FILE}'>Appendix B</a> works the same doses each way.</p>".replace(chr(39), chr(34)))}"""
 
     assert fmt(400 / 200 * 1) == "2"
     first = ex("ex1", 1, "A first look", "You will learn this formula in Chapter 4. For now, just watch the three steps.", [
@@ -145,12 +145,17 @@ def build(shell):
 <p>Calculators give long answers. You cannot draw up 1.875 mL. Rounding turns the answer into an amount you can measure.</p>
 <p>Some answers have more than four decimal places. This book shows the first four, exactly as the screen shows them. Then it adds three dots. For example, 2 ÷ 3 shows as 0.6666…</p>
 <h3>How to round</h3>
+<div class="sm-wrap">
+{fig("fig_ch01_round", "Figure 1.2", "Rounding picks the closer mark. Halfway goes up.",
+     "Two number lines. The first runs from 1.8 to 1.9. A dot at 1.875 is past the halfway mark, 1.85, so it goes to 1.9. The second runs from 0.34 to 0.35. A dot at 0.342 is before the halfway mark, 0.345, so it stays at 0.34. Below: 5 or more, go up. 4 or less, stay.")}
 <ol class="steps">
 <li>Decide how many decimal places to keep. A decimal place is a digit after the decimal point. Use Table 1.1, after Example 3.</li>
 <li>Look at the next digit. It is the first digit you will drop.</li>
 <li>If it is 5 or more, round up: add 1 to the last digit you keep. If it is 4 or less, do not change the last digit you keep. Then drop every digit after it.</li>
 </ol>
 <p>To round to a whole number, keep no decimal places. For 62.47, cut at the decimal point: 62 | .47. The next digit is 4, so it becomes 62.</p>
+<p>Rounding finds the closest number that you can measure. Figure 1.2 shows Examples 2 and 3.</p>
+</div>
 {ex("ex2", 2, "Round up", "A liquid dose of 1 mL or more keeps one decimal place.", [
     ("Find", "<p>Your calculator shows 1.875 mL.</p><p>Keep one decimal place. Cut after it: 1.8 | 75</p><p>The next digit is 7.</p>"),
     ("Round", "<p>7 is 5 or more, so round up.</p>"),
@@ -168,6 +173,7 @@ def build(shell):
     ["Tablets and capsules", "Do not round", "Whole tablets, or halves of scored tablets (with a line pressed in for splitting)", "You cannot give 1.3 tablets."],
     ["Liquid or injection, 1 mL or more", "One decimal place", "1.875 mL becomes 1.9 mL", "A 3 mL syringe is marked in tenths."],
     ["Liquid or injection, under 1 mL", "Two decimal places", "0.342 mL becomes 0.34 mL", "A 1 mL syringe is marked in hundredths."],
+    ["A baby’s feed by tube", "Whole number", "42.5 mL becomes 43 mL", "Units differ. Follow your unit’s rule."],
     ["IV pump rate", "Whole number", "83.33 mL/h becomes 83 mL/h", "Adult fluid rates are usually set in whole mL/h."],
     ["Gravity drip rate", "Whole number", "31.25 becomes 31 drops/min", "You cannot count part of a drop."],
     ["Weight changed from pounds", "One decimal place", "84.09 kg becomes 84.1 kg", "A tenth of a kilogram is close enough for an older child or an adult."],
@@ -177,10 +183,10 @@ def build(shell):
 <p>If the rounded answer is a whole number, write it without a decimal: 8 mL, not 8.0 mL. 70 kg, not 70.0 kg. Table 1.1 gives the most decimal places to keep, not a number you must fill. Never add a zero to fill a place: 0.5 mL, not 0.50 mL.</p>
 {box("scope-in-practice", "Your school’s rules win", "<p>Schools, agencies and pumps do not all round the same way. If your instructor or your agency gives you a different rule, use theirs.</p>")}
 <h3>Round once, at the end</h3>
-<p>Never round in the middle of a calculation. One exception: a weight changed from pounds. Round it to one decimal place and write it down before you use it ({ch_link(2)} and {ch_link(8)}).</p><p>Here is the same calculation done two ways.</p>
+<p>Never round in the middle of a calculation. One exception: a weight changed from pounds. Round it to one decimal place and write it down before you use it ({ch_link(2)} and {ch_link(8)}).</p>
 {ex("ex4", 4, "Why early rounding is dangerous", "The formula is 75 ÷ 80 × 2. The answer is a liquid dose in mL.", [
     ("Right", keys(["75", "÷", "80", "×", "2"], "1.875") + "<p>Round at the end: <strong>1.9 mL</strong></p>"),
-    ("Wrong", keys(["75", "÷", "80"], "0.9375") + "<p>Rounded too early to one decimal place, 0.9, then:</p>" + keys(["0.9", "×", "2"], "1.8") + "<p>This gives 1.8 mL. The dose has changed.</p>"),
+    ("Wrong", keys(["75", "÷", "80"], "0.9375") + "<p>Rounded too early, to 0.9, then:</p>" + keys(["0.9", "×", "2"], "1.8") + "<p>This gives 1.8 mL. The dose has changed.</p>"),
 ])}"""
 
     s15 = f"""<h2>1.5 Writing Numbers Safely</h2>
@@ -193,11 +199,10 @@ def build(shell):
     ["mL", "cc", "It is read as U (units)."],
     ["daily", "QD or OD", "QD is read as QID (four times a day). OD is read as “right eye”."],
 ], row_head=True)}
-<p>Say these two rules out loud:</p>
 <p class="sm-say">Always a zero in front. Never a zero at the end.</p>
 {box("clinical-safety", "If you cannot read it, do not guess", "<p>If an order uses one of these short forms, or you cannot read a number, stop. Ask the prescriber what was meant. Then follow your agency’s policy for unclear orders.</p>")}"""
 
-    tool = """<h2>1.6 Round It</h2>
+    tool = """<h2>1.7 Round It</h2>
 <p>Type a number from your calculator. Pick what you are measuring. The tool shows the rule and the rounded answer.</p>
 <p class="note">This is a practice tool for learning. Do not use it for patient care.</p>
 <form class="plug" id="roundit" novalidate aria-label="Round It practice tool">
@@ -217,7 +222,7 @@ def build(shell):
 <li>1.3 as tablets. What does the tool say?</li>
 </ul>"""
 
-    s17 = f"""<h2>1.7 Your Exam and Your Competencies</h2>
+    s17 = f"""<h2>1.6 Your Exam and Your Competencies</h2>
 <p>Medication math is on the licensing exams, and it is part of what your regulator expects on your first day of work.</p>
 <ul>
 <li>Practical nurses in Ontario and British Columbia write the <strong>REx-PN</strong>. Its test plan expects you to calculate medication doses and to work out and monitor IV flow rates ({PN_PLAN}).</li>
@@ -232,8 +237,8 @@ def build(shell):
     ["10 and 11", "Pump rates, drip rates and infusion time", "IV flow rates", "Dose calculations"],
     ["12 and 13", "Insulin, heparin and other high-alert infusions", "Dose calculations and IV flow rates", "Dose calculations, with clinical judgment"],
     ["14", "Intake and output", "Intake and output", "Intake and output"],
-    ["15", "Two mixed tests", "All of these", "All of these"],
-    ["Appendix A", "Titration, IV insulin and children’s fluids", "Not expected", "Titrating a dose inside the ordered range"],
+    ["15", "Two mixed tests, and finished calculations to check", "All of these", "All of these"],
+    ["Appendix A", "Titration, IV insulin, children’s fluids and body surface area", "Not expected", "Titrating a dose inside the ordered range"],
 ], row_head=True)}
 <p class="note">The table is this book’s own summary of the public test plans, in plain words. The exam owners did not write or approve this book. Test plans change, so read the one for the year you write.</p>"""
 
@@ -278,8 +283,8 @@ def build(shell):
         ("s1-3", "1.3 Calculator Habits", "text", s13),
         ("s1-4", "1.4 Rounding", "text", s14),
         ("s1-5", "1.5 Writing Numbers Safely", "text", s15),
-        ("round-it", "1.6 Round It", "text", tool),
-        ("s1-7", "1.7 Your Exam and Your Competencies", "text", s17),
+        ("s1-6", "1.6 Your Exam and Your Competencies", "text", s17),
+        ("round-it", "1.7 Round It", "text", tool),
         ("summary", "Survival Card", "text", summary),
         ("practice", "Practice Questions", "questions", practice),
     ]

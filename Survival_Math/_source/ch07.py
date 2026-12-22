@@ -93,7 +93,7 @@ def build(shell):
 <div class="sm-wrap">
 {fig("fig_ch07_mix", "Figure 7.1", "Mix first. Only the final strength goes into the formula.",
      "Drawing in three steps. Step 1, powder: a vial labelled 1 g with powder at the bottom. That is the amount in the vial. It is not H. Step 2: a syringe adds 9.6 mL of sterile water to the vial. That is the diluent. It is not Q. Step 3, mixed: the vial is full of liquid and labelled 100 mg/mL. That is the final strength: H = 100 mg and Q = 1 mL.")}
-{box("clinical-safety", "The powder takes up space", "<p>When powder dissolves, the liquid gets bigger. This is called displacement. Add 2.5 mL to a 1 g vial of cefazolin and you get about 3 mL.</p><p>So you cannot work out the strength from the vial amount and the diluent. Always use the final strength printed on the label.</p><p>Some powders take up almost no space, so the mixed volume is about the same as the diluent. You still use the final strength.</p>")}
+{box("clinical-safety", "The powder takes up space", "<p>When powder dissolves, the liquid gets bigger. This is called displacement. Add 2.5 mL to a 1 g vial of cefazolin and you get about 3 mL (Figure 7.2, with Example 3).</p><p>So you cannot work out the strength from the vial amount and the diluent. Always use the final strength printed on the label.</p><p>Some powders take up almost no space, so the mixed volume is about the same as the diluent. You still use the final strength.</p>")}
 {box("clinical-judgment", "One vial, more than one way to mix", "<p>Some labels give different instructions for different routes. Ceftriaxone is mixed to 100 mg/mL for IV use and to a stronger 250 mg/mL for IM use.</p><p>Mix it for the route that was ordered. Then use the final strength that goes with the way you mixed it.</p>")}
 </div>"""
 
@@ -136,7 +136,8 @@ def build(shell):
                          "Give 8 mL.")
     s74 = f"""<h2>7.4 Worked Examples</h2>
 <p>Mix first. Then the same formula and the same three steps.</p>
-{ex2}{ex3}{ex4}{ex5}"""
+{ex2}{beside(ex3, fig("fig_ch07_space", "Figure 7.2", "Example 3: the powder takes up space, so the vial holds more than you added. The drug is mixed all through it.",
+     "Two containers with the same mL scale. You add 2.5 mL: the first is filled to 2.5. You get about 3 mL: the second is filled to 3, and the top 0.5 mL is marked as more than you added. The drug is mixed all through the liquid. Below, with the diluent as Q: 500 ÷ 1000 × 2.5 = 1.25 mL, which is too little drug. With the final strength, 334 mg/mL: 500 ÷ 334 × 1 = 1.4970…, which rounds to 1.5 mL. Half the drug is half of the 3 mL."))}{ex4}{ex5}"""
 
     s75 = f"""<h2>7.5 Survival Checks</h2>
 <p>Ask these five questions every time.</p>

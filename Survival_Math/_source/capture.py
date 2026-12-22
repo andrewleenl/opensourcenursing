@@ -11,7 +11,7 @@ class Capture(Shell):
 def collect(ref):
     shell = Capture(ref)
     out = []
-    for name in [f"ch{n:02d}" for n in range(1, 16)] + ["appA"]:
+    for name in [f"ch{n:02d}" for n in range(1, 16)] + ["appA", "appB"]:
         mod = importlib.import_module(name)
         _, doc, _ = mod.build(shell)
         out.append(doc)

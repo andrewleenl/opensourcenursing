@@ -90,6 +90,8 @@ def build(shell):
 <li><strong>Find</strong> the three numbers you need: the dose ordered, the dose on hand and the quantity.</li>
 <li><strong>Plug</strong> them into one formula on your calculator.</li>
 <li><strong>Check</strong> that the answer is safe and makes sense before you give anything.</li>
+<li>Work out how many tablets a whole order needs, and how long a supply will last.</li>
+<li>Use the same formula for puffs and patches.</li>
 </ol>
 {box("clinical-safety", "Why this matters", "<p>The math in this chapter is easy. The danger is a missed unit, a slipped decimal point, or an answer nobody checked. This chapter gives you a routine that catches all three.</p>")}
 <p>This chapter is for all students. Two of the examples use the unit conversions from {ch_link(2)}.</p>"""
@@ -104,7 +106,7 @@ def build(shell):
     ["D", "Dose ordered", "How much drug the prescriber wants the patient to get.", "The order, or the medication administration record (MAR)."],
     ["H", "Dose on hand", "How much drug is in one tablet or one capsule. It is the number in the strength on the label.", "The label."],
     ["Q", "Quantity", "What H comes in.", "The label. For tablets and capsules, Q is always 1."]], row_head=True)}
-<p>{ch_link(3)} shows you where to find each number on a real order and a real label.</p>
+<p>{ch_link(3)} shows you where to find each number on a real order and a real label. Does your school teach dimensional analysis, or ratio and proportion? See <a href="{OTHER_FILE}">Appendix B</a>. The numbers and the answers are the same.</p>
 {box("math-tip", "Keep the × 1", "<p>For tablets and capsules, Q is always 1. One tablet. One capsule. Multiplying by 1 changes nothing, so some people skip it.</p><p>Do not skip it. In " + ch_link(5) + " the Q becomes millilitres, and the same formula still works.</p>")}"""
 
     ex1 = example(1, "A simple order", "The order and the label are both in mg.",
@@ -153,7 +155,7 @@ def build(shell):
 <p>Your calculator does the math correctly. But it only knows what you typed. Ask these five questions every time, before you give anything.</p>
 {checks([
     ("Do the units match?", ["mg with mg. mcg with mcg. If they do not match, change D to the label’s unit first. Then plug in again."]),
-    ("Does the size make sense?", ["If D is bigger than H, the order is more than the dose in one tablet. So the answer must be more than 1. If D is smaller than H, the answer must be less than 1."]),
+    ("Does the size make sense?", ["If D is bigger than H, the order is more than the dose in one tablet. So the answer must be more than 1. If D is smaller than H, the answer must be less than 1.", f"You can guess the answer before you calculate it. {ch_link(5)} shows how."]),
     ("Is it a normal amount?", ["Most doses are between half a tablet and 3 tablets. More than 3 is a red flag. A red flag means: Stop. Recheck. Ask.",
                                 "Sometimes more than 3 is right. Prednisone 20 mg from 5 mg tablets is 4 tablets. Recheck anyway, and ask pharmacy if they have another strength."]),
     ("Can you really give it?", ["You can give whole tablets. You can give half a tablet only if the tablet is scored. You cannot split a capsule. Do not split or crush an extended-release or enteric-coated tablet unless pharmacy says you can.",
@@ -162,8 +164,72 @@ def build(shell):
 {box("clinical-safety", "When an answer fails a check", "<ol><li>Stop. Do not give the medication.</li><li>Start again from the order and the label.</li><li>Still fails? Ask pharmacy, the prescriber or your instructor.</li></ol><p>Asking is safe practice. Guessing is not.</p>")}
 {box("scope-in-practice", "Who checks your math?", "<p>Your school and your agency have rules. They say who must check a student’s calculation. They also say which medications need an independent double check. Follow them every time.</p><p>Your provincial or territorial regulator (the group that licenses nurses, often called a college) sets the limits of your practice. Your agency can narrow them, but cannot widen them.</p>")}"""
 
+    assert 600 / 300 == 2 and 2 * 2 * 10 == 40
+    assert (6 / 2, 4 / 2, 2 / 2) == (3, 2, 1) and (3 * 4, 2 * 3, 1 * 2) == (12, 6, 2) and 12 + 6 + 2 == 20
+    assert fmt(25 / 3)[:4] == "8.33" and 8 * 3 == 24
+    ex5 = ex("ex5", 5, "Enough for the whole order", "The order has an end date.", [
+        ("One dose", keys(["600", "÷", "300", "×", "1"], "2") + "<p>One dose is 2 tablets.</p>"),
+        ("All doses", "<p>2 tablets, 2 times a day, for 10 days:</p>" + keys(["2", "×", "2", "×", "10"], "40")),
+        ("Check", "<p>2 tablets, 2 times a day, is 4 tablets a day. 10 days of 4 is 40. It matches.</p><p>The 40 is the supply. It is not the dose. The patient still takes 2 tablets each time.</p>"),
+        ("Answer", give("The patient needs 40 tablets."))],
+        cards=pair("penicillin V 600 mg PO twice a day for 10 days", "penicillin V 300 mg tablets"))
+    ex6 = ex("ex6", 6, "A dose that steps down", "The dose changes every few days.", [
+        ("Each step", "<p>6 mg is 6 ÷ 2 × 1 = 3 tablets. 3 × 4 days = 12</p><p>4 mg is 4 ÷ 2 × 1 = 2 tablets. 2 × 3 days = 6</p><p>2 mg is 2 ÷ 2 × 1 = 1 tablet. 1 × 2 days = 2</p>"),
+        ("Add them", keys(["12", "+", "6", "+", "2"], "20")),
+        ("Check", "<p>There are three steps in the order and three numbers in the sum.</p><p>4 + 3 + 2 is 9 days. Figure 4.2 has 9 days.</p>"),
+        ("Answer", give("The patient needs 20 tablets."))],
+        cards=pair("dexamethasone 6 mg PO daily for 4 days, then 4 mg daily for 3 days, then 2 mg daily for 2 days, then stop", "dexamethasone 2 mg tablets"))
+    ex7 = ex("ex7", 7, "When will they run out?", "A patient has 25 tablets left. They take 1 tablet three times a day.", [
+        ("Plug", "<p>tablets left ÷ tablets each day</p>" + keys(["25", "÷", "3"], "8.3333…")),
+        ("Round", "<p>Count only full days. Drop the part day. Do not round up, even for 8.9.</p>"),
+        ("Check", "<p>8 days × 3 = 24 tablets. That leaves 1 tablet, which is not enough for day 9.</p>"),
+        ("Answer", give("Enough for 8 full days."))])
+    s_supply = f"""<h2>4.5 How Many for the Whole Order?</h2>
+<p>Sometimes the question is not “how many for one dose?”. A family asks if they have enough tablets. A patient is going home for a week. First find one dose, as always. Then multiply.</p>
+<div class="sm-formula" role="group" aria-label="The supply formula"><span class="lbl">For the whole order</span>
+<span class="f">Tablets in one dose × Doses in a day × Days = Tablets needed</span></div>
+{ex5}
+<h3>When the dose changes</h3>
+<p>Some orders step down a little at a time. This is called a <strong>taper</strong>. Work out each step on its own. Then add the steps.</p>
+{beside(ex6, fig("fig_ch04_taper", "Figure 4.2", "Example 6: each column is one day. Count the tablets.",
+     "Nine columns, one for each day. Days 1 to 4 have 3 tablets each, for 6 mg: 12 tablets. Days 5 to 7 have 2 tablets each, for 4 mg: 6 tablets. Days 8 and 9 have 1 tablet each, for 2 mg: 2 tablets. In all, 20 tablets."))}
+{box("clinical-safety", "Do not skip a step", "<p>The steps are there for a reason. Some drugs can make a patient very sick if they stop all at once. Steroids taken for weeks are one example.</p><p>Teach the patient to follow the days in order. Write the days on a calendar with them. Is the order unclear? Ask the prescriber or pharmacy.</p>")}
+<h3>How long will it last?</h3>
+{ex7}
+{box("scope-in-practice", "When the count must match", "<p>Many agencies count opioids and some other drugs at every shift change. The math is a subtraction: tablets at the start − tablets signed out = tablets left. If pharmacy brought more, add those first.</p><p>If the count does not match, do not change the number to make it fit. Count again with a second nurse. Still wrong? Tell the nurse in charge right away and follow your agency’s policy.</p>")}"""
+
+    assert 400 / 200 == 2 and 120 / (2 * 2) == 30 and 50 + 25 == 75 and 72 / 24 == 3 and 30 / 3 == 10 and 10 * 2 == 20
+    ex8 = ex("ex8", 8, "Puffs from an inhaler", "The strength is the dose in 1 puff.", [
+        ("Find", "<p>D = 400 mcg</p><p>H = 200 mcg</p><p>Q = 1 puff</p>"),
+        ("Plug", keys(["400", "÷", "200", "×", "1"], "2")),
+        ("How long", "<p>2 puffs, 2 times a day, is 4 puffs a day.</p>" + keys(["120", "÷", "4"], "30")),
+        ("Check", "<p>The units match: mcg and mcg.</p><p>D is bigger than H, so more than 1 puff makes sense.</p>"),
+        ("Give", give("Give 2 puffs. The inhaler lasts 30 days."))],
+        cards=pair("ciclesonide 400 mcg inhaled twice a day", "ciclesonide 200 mcg in each puff<small>120 puffs</small>"))
+    ex9 = ex("ex9", 9, "Patches that add up", "The dose needs two patches at the same time.", [
+        ("Find", "<p>D = 75 mcg/h</p><p>The unit has 50 mcg/h and 25 mcg/h patches.</p>"),
+        ("Add", "<p>Use the fewest patches that add up to D:</p>" + keys(["50", "+", "25"], "75")),
+        ("For 30 days", "<p>72 hours ÷ 24 = 3 days for each change.</p><p>30 ÷ 3 = 10 changes. Each change is 2 patches.</p>" + keys(["10", "×", "2"], "20")),
+        ("Check", "<p>One of each: 50 + 25 = 75 mcg/h, as ordered.</p><p>Half of the 20 patches are 50 mcg/h and half are 25 mcg/h.</p>"),
+        ("Give", give("Put on one 50 mcg/h patch and one 25 mcg/h patch."))],
+        cards=pair("fentanyl patch 75 mcg/h, change every 72 hours", "fentanyl 50 mcg/h patches<br>fentanyl 25 mcg/h patches"))
+    s_puff = f"""<h2>4.6 Puffs and Patches</h2>
+<p>The formula does not care what the drug comes in. If the label gives the dose in <strong>one</strong> of something, Q is 1 (Table 4.3).</p>
+{table("Table 4.3 When Q is 1 of something else", ["The drug comes as", "A strength on a label", "Q"], [
+    ["Inhaler", "200 mcg in each puff. The label may say “actuation” or “dose”.", "1 puff"],
+    ["Patch", "25 mcg/h. This patch lets out 25 mcg every hour.", "1 patch"],
+    ["Suppository", "650 mg", "1 suppository"]], row_head=True)}
+{ex8}
+<p>Many inhalers have a counter. Read it before you do the math. It tells you how many puffs are really left.</p>
+<h3>Patches</h3>
+<p>Some patches are named by how much drug they let out each hour. The order and the label then both say mcg/h, so the units match.</p>
+{box("clinical-safety", "Patch safety", f"<ul><li><strong>Take the old patch off first.</strong> Look for it on the whole body. Two sets of patches is a double dose.</li><li><strong>Do not cut a patch</strong> unless pharmacy says you can. Cutting some patches lets the drug out all at once.</li><li><strong>A used patch still holds drug.</strong> Follow your agency’s policy to discard it. For an opioid patch, that often needs a witness.</li><li><strong>Fentanyl patches are not for a first opioid.</strong> They are only for patients who already take enough opioid every day: at least 60 mg of morphine by mouth each day, or the same amount of another opioid ({FENT_CITE}). Not sure? Do not put it on. Ask.</li><li><strong>Keep heat off a fentanyl patch.</strong> No heating pad and no hot tub. Heat lets the drug in faster.</li></ul>")}
+{beside(ex9, fig("fig_ch04_patch", "Figure 4.3", "Example 9: change the patches every 3 days. 30 days is 10 changes.",
+     "A calendar of 30 squares in rows of six. Days 1, 4, 7, 10, 13, 16, 19, 22, 25 and 28 are dark: these are the 10 days when the patches are changed. Below: 30 ÷ 3 = 10 changes, and 10 × 2 = 20 patches."))}
+<p>The answer is not a whole number? You cannot give half a puff, and you do not cut a patch to make half. Stop, recheck, and ask pharmacy for another strength.</p>"""
+
     units = "".join(f"<option>{u}</option>" for u in ["mg", "mcg", "g", "mmol", "units"])
-    s45 = f"""<h2>4.5 Plug It In</h2>
+    s45 = f"""<h2>4.7 Plug It In</h2>
 <p>Try the formula with your own numbers. The tool shows the keys to press and runs the first survival checks.</p>
 <p class="note">This is a practice tool for learning. Do not use it for patient care.</p>
 <form class="plug" id="plug" novalidate aria-label="Plug It In practice tool">
@@ -191,6 +257,8 @@ def build(shell):
 {FORMULA}
 <h3>The five survival checks</h3>
 <ol><li>Do the units match? If not, change D to the label’s unit.</li><li>Does the size make sense? D bigger than H, more than 1. D smaller than H, less than 1.</li><li>Is it a normal amount?</li><li>Can you really give it?</li><li>Is it written safely? 0.5, never .5. And 2, never 2.0.</li></ol>
+<h3>For the whole order</h3>
+<p>Tablets in one dose × doses in a day × days. If the dose changes, do each step and add.</p>
 <h3>Red flags</h3>
 <ul><li>More than 3 tablets or capsules for one dose.</li><li>An answer that is not a whole tablet or half of a scored tablet.</li></ul>
 <p class="sm-say">A red flag means: Stop. Recheck. Ask.</p>
@@ -205,7 +273,7 @@ def build(shell):
         {"t": "one formula", "d": "D ÷ H × Q = the amount to give. This book uses it for tablets, liquids and injections. Chapter 13 also uses it for infusions ordered by dose."},
         {"t": "dose ordered (D)", "d": "The amount of drug the prescriber wants the patient to get in one dose. On a simple order, it is the number and unit right after the drug name. If its unit does not match the label, change D to the label’s unit."},
         {"t": "dose on hand (H)", "d": "The amount of drug named in the strength, such as the 250 mg in 250 mg/5 mL. In heparin 25 000 units in 500 mL, H is 25 000 units."},
-        {"t": "quantity (Q)", "d": "The amount that H comes in, such as the 5 mL in 250 mg/5 mL, or 1 tablet. H and Q always come from the same strength."},
+        {"t": "quantity (Q)", "d": "The amount that H comes in, such as the 5 mL in 250 mg/5 mL, or 1 tablet or 1 puff. H and Q always come from the same strength."},
         {"t": "strength", "d": "How much drug is in each tablet, capsule or set volume of liquid. It is printed on the label, for example 250 mg/5 mL. It gives you H and Q."},
         {"t": "scored tablet", "d": "A tablet with a line pressed into it so it can be split into two equal halves."},
         {"t": "capsule", "d": "A shell filled with powder, beads or liquid. It cannot be split into part doses."},
@@ -215,6 +283,8 @@ def build(shell):
         {"t": "trailing zero", "d": "A zero written at the end of a number after the decimal point, as in 5.0. Never use one."},
         {"t": "medication administration record (MAR)", "d": "The record that lists each ordered medication, its dose and the times it is due."},
         {"t": "red flag", "d": "A sign that an answer may be wrong. It means: Stop. Recheck. Ask."},
+        {"t": "taper", "d": "An order that lowers the dose in steps over days or weeks, instead of stopping it all at once. To count the tablets, work out each step, then add."},
+        {"t": "patch", "d": "A drug on a sticky square that goes through the skin over hours or days. The label may give the dose for each hour, such as 25 mcg/h. Take the old one off first."},
         {"t": "conversion", "d": "Changing a number from one unit to another without changing the amount."},
     ]
     pages = [
@@ -222,7 +292,9 @@ def build(shell):
         ("s4-2", "4.2 Find, Plug, Check", "text", s42),
         ("s4-3", "4.3 Worked Examples", "text", s43),
         ("s4-4", "4.4 Survival Checks", "text", s44),
-        ("plug-it-in", "4.5 Plug It In", "text", s45),
+        ("s4-5", "4.5 How Many for the Whole Order?", "text", s_supply),
+        ("s4-6", "4.6 Puffs and Patches", "text", s_puff),
+        ("plug-it-in", "4.7 Plug It In", "text", s45),
         ("summary", "Survival Card", "text", summary),
         ("practice", "Practice Questions", "questions", practice),
     ]

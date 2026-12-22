@@ -8,15 +8,20 @@ THE BOOK (web)
                                            the book's address is /Survival_Math/
   SM01 ... SM15 .html                      the 15 chapters
   SMA_Titrated_Infusions_by_Weight.html    Appendix A, for RN students
+  SMB_Other_Ways_to_Do_the_Math.html       Appendix B: dimensional analysis, and
+                                           ratio and proportion, beside this book's way
   Survival_Math_Formula_Sheet.html         formulas, conversions, rounding, red flags
   Survival_Math_Glossary.html              every key term, with the chapters that use it
+  Survival_Math_Index.html                 topics and drugs, with links to the sections
+  Survival_Math_For_Instructors.html       a 12-week plan, what wrong answers mean, and
+                                           a count of every question (online only)
 Keep all the .html files in one folder. They link to each other by file name.
 The folder sits inside the website folder: links to the site's home page,
 errata and accessibility pages go one level up (SITE in _source/lib.py).
 Each file is self-contained (styles, fonts and scripts are inside it).
 
 THE BOOK (print)
-  Survival_Math.pdf                        the print version, with Appendix A. The
+  Survival_Math.pdf                        the print version, with the appendices. The
                                            practice tools are online only.
 
 THE SOURCE (_source folder)
@@ -24,7 +29,7 @@ The chapters are generated, so that every worked example and answer key is
 computed and checked by the build, not typed by hand. The web pages and the
 PDF are built from the same chapter files, so they always match.
   build.py          builds every chapter, the appendix, the contents page,
-                    the formula sheet and the glossary
+                    the formula sheet, the glossary and the index
   pdf.py            builds the PDF from the same chapter files
   capture.py        used by pdf.py to read the chapters
   lib.py            shared page shell, number formatting, question builders,
@@ -34,17 +39,30 @@ PDF are built from the same chapter files, so they always match.
                     role and the date to "Review" in MAKING.
   ch01.py-ch15.py   one file per chapter: the text, examples and questions
   appA.py           Appendix A, for RN students
+  appB.py           Appendix B, other methods. chain() in lib.py multiplies its
+                    fractions and checks that the units cancel.
   sets.py           the second practice set for every chapter, the cases built
                     from a chart, an order and a label, the mixed reviews and
                     Form B of the Survival Test. build.py adds them to the
                     chapters, after each chapter's own questions.
   check_fresh.py    stops with an error if a practice question reuses the
                     numbers of a worked example or of another question
+  drill.py          Endless Practice (Chapter 15, online only): the drugs, labels
+                    and numbers it picks from, and the answer to every one
+  slips.py          reads each solution, makes the common mistakes on purpose, and
+                    gives the page one sentence for each wrong number
+  teach.py          the page for instructors. It counts the questions itself.
+  find.js           the "Find a topic" box on the index and glossary pages
+  bookindex.py      the index: a list of topics and drugs. The build stops if a topic is
+                    not in the section that the list gives. pdf.py finds the page
+                    numbers itself. If a page moved, it builds the PDF twice.
+  check_drill.py    asks the finished page every Endless Practice question and
+                    compares its answers with drill.py
   engine.js         the in-page engine: navigation, questions, practice tools
   extra.css         Survival Math styles added on top of the site styles
   pdf/fonts         the fonts the PDF uses (Atkinson Hyperlegible, SIL OFL).
                     SMMicro holds one letter, the micro sign, which Atkinson lacks.
-  figures.py        draws the 15 teaching figures, one for each chapter, and the
+  figures.py        draws the teaching figures, at least one a chapter, and the
                     cover. They are vector drawings (SVG), so they stay sharp at
                     any size. The web pages and the PDF use the same drawings.
                     They are narrow so that text fits beside them: in a
@@ -69,12 +87,14 @@ To rebuild after an edit (Python 3.10 or newer):
        python check_fresh.py Ch19_Hypertension.html
   4. Copy the new pages from out to the Survival_Math folder. The PDF takes
      its formula sheet from there.
+     If you changed drill.py or engine.js (needs: pip install playwright):
+       python check_drill.py ..\SM15_The_Survival_Test.html
   5. For the PDF (needs: pip install weasyprint), after step 4:
        python pdf.py Ch19_Hypertension.html Survival_Math.pdf
      For a quick look at a few chapters, set ONLY first (PowerShell):
        $env:ONLY = "4 5"     and afterwards     Remove-Item Env:ONLY
-     Worked examples never split over two pages: two in a row stand side by
-     side, and one alone has its steps in two columns.
+     Worked examples never split over two pages. Each one has its steps in two
+     columns, so that it stays short.
      On Windows, WeasyPrint also needs the Pango libraries. Follow the Windows
      steps in WeasyPrint's install guide, or point WEASYPRINT_DLL_DIRECTORIES
      at a folder that holds them.

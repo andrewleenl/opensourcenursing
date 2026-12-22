@@ -8,20 +8,21 @@ import base64
 import os, re, sys, html as H
 from pathlib import Path
 from weasyprint import HTML
+import bookindex
 import figures
-from lib import BOOK, AUTHOR, FILES, TITLES, TOC_FILE, SHEET_FILE, GLOSS_FILE, APPX_FILE, APPX_TITLE, NOTES, REFS_HTML, MAKING_HTML, fmt
+from lib import BOOK, AUTHOR, FILES, TITLES, TOC_FILE, SHEET_FILE, GLOSS_FILE, APPS, NOTES, REFS_HTML, MAKING_HTML, fmt, glue
 from capture import collect
 
 HERE = Path(__file__).parent
 REF, OUT = sys.argv[1], Path(sys.argv[2])
 ALL = collect(REF)
-CH = [c for c in ALL if c["n"] != "A"]
+CH = [c for c in ALL if c["n"] not in APPS]
 assert [c["n"] for c in CH] == list(range(1, 16))
 ONLY = {x for x in os.environ.get("ONLY", "").split()}   # for a quick look at the layout: ONLY="4 5"
-APP = next(c for c in ALL if c["n"] == "A")
-NAME = {**{n: f"Chapter {n}" for n in TITLES}, "A": "Appendix A"}
-TITLES = {**TITLES, "A": APPX_TITLE}
-FILE2N = {**{f: n for n, f in FILES.items()}, APPX_FILE: "A"}
+APP = [c for c in ALL if c["n"] in APPS]
+NAME = {**{n: f"Chapter {n}" for n in TITLES}, **{k: f"Appendix {k}" for k in APPS}}
+TITLES = {**TITLES, **{k: t for k, (f, t) in APPS.items()}}
+FILE2N = {**{f: n for n, f in FILES.items()}, **{f: k for k, (f, t) in APPS.items()}}
 
 LAKE, MAPLE, INK, MUTED, LINE, TINT, SAND = "#1E3A5F", "#B3261E", "#1D2733", "#5B6775", "#C9D3DF", "#EEF2F7", "#F6F3EC"
 OK, OKSOFT, BADSOFT = "#2E6B47", "#E7F2EB", "#FBECEB"
@@ -58,6 +59,8 @@ TOOL_IDS = {c["n"]: {pg[0] for pg in c["pages"] if "<form" in pg[3]} for c in CH
 
 def unit_txt(ans, unit):
     v = fmt(ans)
+    if re.fullmatch(r"\d{5,}", v):
+        v = f"{int(v):,}".replace(",", "\u00a0")                         # 13 755, as everywhere else in the book
     if unit.endswith("(s)"):
         base = unit[:-3]
         return f"{v} {base if ans <= 1 + 1e-9 else base + 's'}"
@@ -80,6 +83,8 @@ def fix_links(s, n, pagerefs=True):
                 cls = "pref" if pagerefs else ""
         elif h.endswith("#about") and h.split("#")[0] in FILE2N:
             new = "#book-references"
+        elif "#" in h and h.split("#")[0] in FILE2N:
+            new, cls = f"#c{FILE2N[h.split('#')[0]]}-{h.split('#')[1]}", ("pref" if pagerefs else "")
         elif h in FILE2N:
             new, cls = f"#c{FILE2N[h]}", ("pref" if pagerefs else "")
         elif h == SHEET_FILE:
@@ -126,6 +131,17 @@ def questions_page(c, pg):
     intro = re.sub(r"Type the (rounded )?number, then select <strong>Check answer</strong>\.", "Write your answer on the line.", intro)
     intro = re.sub(r"Every question shows [^.]*\.", f'The answers, with full solutions, are in the <a class="pref" href="#ans-c{n}">answer key</a>.', intro)
     head = f"<h2>{H.escape(title)}</h2>" if not intro.lstrip().startswith("<h2") else ""
+    if pid == "practice-check":                         # the same four choices every time: list them once, and set the checks two to a row
+        intro = intro.replace("Only then, open the first", "Only then, look at the first")
+        items = []
+        for i in qids:
+            q = QS[i]
+            title_, cards = re.search(r"<h3>(.*?)</h3>", q["lead"]).group(1), re.findall(r'class="who">(.*?)</span><span class="what">(.*?)</span>', q["lead"])
+            assert len(cards) == 2 and q["opts"] == QS[qids[0]]["opts"]
+            items.append(f'<div class="q chk"><p class="q-stem"><span class="q-n">{q["n"]}</span><strong>{title_}</strong></p>'
+                         + "".join(f'<p class="chk-c"><b>{a}:</b> {b}</p>' for a, b in cards)
+                         + clean(re.search(r"<table>.*?</table>", q["lead"], re.S).group(0), n) + '<p class="q-line">Where is the mistake? <span class="blank"></span></p></div>')
+        return head + intro + '<p><strong>Write A, B, C or D on each line.</strong></p><ol class="q-opts chk-o">' + "".join(f"<li>{o}</li>" for o in QS[qids[0]]["opts"]) + f'</ol><div class="qs qs2">{in_pairs(items)}</div>'
     # questions go in two columns; the chart and cards of a case keep the full width above theirs
     groups = []
     for i in qids:
@@ -135,6 +151,14 @@ def questions_page(c, pg):
     body = "".join((f'<div class="q-lead">{fix_links(clean(lead, n), n)}</div>' if lead else "") + f'<div class="qs qs2">{in_pairs(qq)}</div>' for lead, qq in groups)
     if pid in ("practice", "practice-1", "practice-b1"):
         head = head.replace("<h2>", '<h2 class="q-first">')
+    if not groups[0][0]:
+        # keep the heading with the first row of questions, in one block. (A chain of "do not break after this" rules
+        # made WeasyPrint send all of the questions to the next page and leave this one empty.)
+        qq = groups[0][1]
+        rest = "".join(f'<div class="qs qs2 q-rest">{in_pairs(qq[i:i + 2])}</div>' for i in range(2, len(qq), 2))
+        first = f'<div class="qs qs2">{in_pairs(qq)}</div>'
+        assert body.startswith(first)
+        return f'<div class="q-top">{head}{intro}<div class="qs qs2">{in_pairs(qq[:2])}</div></div>{rest}{body[len(first):]}'
     return head + intro + body
 
 
@@ -164,19 +188,18 @@ def two_halves(m):
     return f'{s[:a]}<div class="sm-halves"><div>{s[a:mid]}</div><div>{s[mid:b]}</div></div>{s[b:]}'
 
 
-def pair_examples(s):
-    """Worked examples that follow each other stand side by side, two to a row."""
+def set_examples(s):
+    """Each worked example at full width with its steps in two columns, so a page can end between any two of them.
+    (Two side by side made one block of half a page or more, which left the page before it half empty.)"""
     one = r'<section class="sm-ex"(?:(?!</section>).)*</section>'
     beside = {m.start(1) for m in re.finditer(rf'<div class="sm-side">\s*({one})', s, re.S)}      # it already has a figure next to it
     parts, at = [], 0
-    for m in re.finditer(rf"({one})(\s*({one}))?", s, re.S):
+    for m in re.finditer(one, s, re.S):
         parts.append(s[at:m.start()])
         if m.start() in beside:
             parts.append(m.group(0))
-        elif m.group(3):
-            parts.append(f'<div class="sm-side sm-two">{m.group(1)}{m.group(3)}</div>')
         else:
-            parts.append(re.sub(one, two_halves, m.group(1), flags=re.S))
+            parts.append(two_halves(m))
         at = m.end()
     return "".join(parts) + s[at:]
 
@@ -199,6 +222,53 @@ def part_page(num):
 
 
 # ------------------------------------------------------------------ chapters
+INDEX = bookindex.entries({c["n"]: {p[0]: (p[1], p[3]) for p in c["pages"] if p[2] == "text"} for c in ALL})
+MARKS = {}                                                              # (chapter, page id) -> the index marks that belong in it
+for _i, _e in enumerate(INDEX):
+    for _k, _s in enumerate(_e[3]):
+        MARKS.setdefault(bookindex.where(_s), []).append((f"ix{_i}-{_k}", _e[2]))
+
+
+def index_marks(s, n, pid):
+    """Put an empty anchor where each index topic is first named, so that the index gives the page and not only the section."""
+    for mark, words in MARKS.get((n, pid), []):
+        pos, deep, at = 0, 0, None
+        for t in re.split(r"(<[^>]+>)", s):
+            if t.startswith("<"):
+                if re.match(r"<(svg|details|h2)\b", t):
+                    deep += 1
+                elif re.match(r"</(svg|details|h2)>", t):
+                    deep -= 1
+            elif not deep:
+                k = H.unescape(t).lower().find(words.lower()) if "&" not in t else t.lower().find(words.lower())
+                if k >= 0:
+                    at = pos + k
+                    break
+            pos += len(t)
+        if at is None:                                                   # only in the heading, or split by a tag: the start of the section
+            at = s.index("</h2>") if "</h2>" in s else 0
+        s = s[:at] + f'<a id="{mark}"></a>' + s[at:]
+    return s
+
+
+def index_html(pages):
+    """The index. pages: {mark: page number}. On the first try there are none yet."""
+    num = {id(e): i for i, e in enumerate(INDEX)}
+
+    def loc(e, sec):
+        m = f"ix{num[id(e)]}-{e[3].index(sec)}"
+        return f'<a href="#{m}">{pages.get(m, 0)}</a>'
+    s = bookindex.render(INDEX, loc)
+
+    def tidy(m):                                                         # in order, and each page once
+        a = {int(re.search(r">(\d+)<", x).group(1)): x for x in reversed(m.group(1).split(", "))}
+        return f'<span class="ix-r">{", ".join(a[k] for k in sorted(a))}</span>'
+    s = re.sub(r'<span class="ix-r">(.*?)</span>', tidy, s)
+    return ('<section class="backm index-page" id="book-index"><h1 class="bm-title" data-run="Index" data-bm="Index">Index</h1>'
+            '<p class="fm-lead">Each number is the page where a section starts to talk about the topic or the drug. Practice questions are not in this list. For what a word means, see the <a href="#glossary">Glossary</a>.</p>'
+            f'<div class="ix-cols">{s}</div></section>')
+
+
 def chapter_html(c):
     n = c["n"]
     title = TITLES[n]
@@ -214,12 +284,13 @@ def chapter_html(c):
             inner = questions_page(c, pg)
             cls.append("sec-questions")
         else:
-            inner = pair_examples(fix_links(clean(body, n), n))
+            inner = set_examples(fix_links(clean(body, n), n))
         if pid == "summary":
             cls.append("sec-summary")
+        inner = index_marks(inner, n, pid)
         secs.append(f'<section class="{" ".join(cls)}" id="{sid}">{inner}</section>')
-    if n == "A":
-        num, pname, kicker, big_n = None, None, "Appendix · For registered nursing students", '<span class="ch-w">Appendix </span>A'
+    if n in APPS:
+        num, pname, kicker, big_n = None, None, {"A": "Appendix · For registered nursing students", "B": "Appendix · For all students"}[n], f'<span class="ch-w">Appendix </span>{n}'
     else:
         num, pname = PART_OF[n]
         kicker, big_n = f"Part {num} · {H.escape(pname)}", f'<span class="ch-w">Chapter </span>{n}'
@@ -229,7 +300,7 @@ def chapter_html(c):
             f'<section class="chapter{first}" id="c{n}">'
             f'<header class="ch-open"><div class="ch-band"><p class="ch-kicker">{kicker}</p>'
             f'<div class="ch-head"><p class="ch-num">{big_n}</p>'
-            f'<h1 class="ch-title" data-run="{NAME[n]} · {H.escape(title)}" data-bm="{NAME[n] if n == "A" else n}. {H.escape(title)}">{H.escape(title)}</h1></div></div>'
+            f'<h1 class="ch-title" data-run="{NAME[n]} · {H.escape(title)}" data-bm="{NAME[n] if n in APPS else n}. {H.escape(title)}">{H.escape(title)}</h1></div></div>'
             f'{lead}{fix_links(c["outcomes"], n)}</header>' + "".join(secs) + "</section>")
 
 
@@ -269,9 +340,9 @@ for num, name, chs in PARTS:
     toc += f'<li class="t-part"><span>Part {num}: {H.escape(name)}</span></li>'
     for n in chs:
         toc += f'<li class="t-ch"><a href="#c{n}"><span class="tn">{n}</span>{H.escape(TITLES[n])}</a></li>'
-toc += f'<li class="t-part"><span>For Registered Nursing Students</span></li><li class="t-ch"><a href="#cA"><span class="tn">A</span>{H.escape(APPX_TITLE)}</a></li>'
+toc += f'<li class="t-part"><span>Appendices</span></li>' + "".join(f'<li class="t-ch"><a href="#c{k}"><span class="tn">{k}</span>{H.escape(t)}{" (RN)" if k == "A" else ""}</a></li>' for k, (f, t) in APPS.items())
 toc += '<li class="t-part t-back"><span>Back of the Book</span></li>'
-for bid, bt in [("formula-sheet", "Formula Sheet"), ("answers", "Answers to Practice Questions"), ("glossary", "Glossary"), ("book-references", "References"), ("about-book", "About This Book")]:
+for bid, bt in [("formula-sheet", "Formula Sheet"), ("answers", "Answers to Practice Questions"), ("glossary", "Glossary"), ("book-references", "References"), ("about-book", "About This Book"), ("book-index", "Index")]:
     toc += f'<li class="t-ch t-bm"><a href="#{bid}">{bt}</a></li>'
 toc += "</ul></section>"
 
@@ -287,7 +358,7 @@ formula_sheet = (f'<section class="backm sheet" id="formula-sheet"><h1 class="bm
 
 ans = ['<section class="backm answers" id="answers"><h1 class="bm-title" data-run="Answers to Practice Questions" data-bm="Answers to Practice Questions">Answers to Practice Questions</h1>'
        '<p class="fm-lead">Full solutions for every practice question, chapter by chapter. Cover the solution, work the question, then check.</p>']
-for c in CH + [APP]:
+for c in CH + APP:
     n = c["n"]
     ans.append(f'<h2 class="ans-ch" id="ans-c{n}" data-bm="{NAME[n]}: {H.escape(TITLES[n])}">{NAME[n]}: {H.escape(TITLES[n])}</h2><div class="ans-cols">')
     starts = {pg[4][0]: pg[1] for pg in c["pages"] if pg[2] == "questions"}   # a small heading for each set
@@ -313,7 +384,7 @@ for c in ALL:
         elif c["n"] not in gl[k]["ch"]:
             gl[k]["ch"].append(c["n"])
 glossary = ('<section class="backm glossary" id="glossary"><h1 class="bm-title" data-run="Glossary" data-bm="Glossary">Glossary</h1>'
-            '<p class="fm-lead">Every key term in the book. The numbers after each definition are the chapters that list it as a key term. A is the appendix for RN students.</p><dl class="gloss">'
+            '<p class="fm-lead">Every key term in the book. The numbers after each definition are the chapters that list it as a key term. A is the appendix for RN students. B is the appendix on other methods.</p><dl class="gloss">'
             + "".join(f"<dt>{H.escape(v['t'])}</dt><dd>{H.escape(v['d'])} <span class=\"gch\">({', '.join(str(x) for x in v['ch'])})</span></dd>"
                       for _, v in sorted(gl.items(), key=lambda kv: kv[0]))
             + "</dl></section>")
@@ -430,20 +501,17 @@ figure.sm-fig {{ margin: 0; padding: 0; width: 222pt; break-inside: avoid }}
 .sm-side {{ display: flex; gap: 16pt; align-items: flex-start; margin: 10pt 0 14pt; break-inside: avoid; font-size: 10pt; line-height: 1.42 }}
 .sm-side > .sm-ex {{ flex: 1 1 0; min-width: 0; margin: 0; padding: 8pt 10pt 4pt }}
 .sm-side > .sm-fig {{ flex: 0 0 222pt }}
-.sm-two {{ align-items: stretch }}
 .sm-halves {{ display: flex; gap: 18pt; align-items: flex-start; border-top: 0.6pt solid #E1E7EE; font-size: 10pt; line-height: 1.42 }}
 .sm-halves > div {{ flex: 1 1 0; min-width: 0 }} .sm-halves > div > .sm-step:first-child {{ border-top: 0 }}
-.sm-two > .sm-ex {{ flex: 0 0 auto; width: 236.8pt; box-sizing: border-box }}
 :is(.sm-side, .sm-halves) .sm-step {{ display: block; padding: 3pt 0 0 }}
 .sm-side table.pair {{ margin: 4pt 0 6pt }}
 :is(.sm-side, .sm-halves) .keys {{ margin: 0 0 3pt; line-height: 1.85 }}
 :is(.sm-side, .sm-halves) .sm-step > b, :is(.sm-side, .sm-halves) .sm-step > div {{ display: block; width: auto }}
 :is(.sm-side, .sm-halves) .sm-step > b {{ padding: 0 0 1pt }}
-:is(.sm-side, .sm-halves) .sm-step.give {{ display: table; padding-top: 6pt }}
-:is(.sm-side, .sm-halves) .sm-step.give > b {{ display: table-cell; width: 48pt; padding-top: 4pt }}
-:is(.sm-side, .sm-halves) .sm-step.give > div {{ display: table-cell }}
+:is(.sm-side, .sm-halves) .sm-step.give > b {{ padding-bottom: 3pt }}
 .sm-side .sm-card .what {{ font-size: 9pt }}
 :is(.sm-side, .sm-halves) .keys kbd {{ padding: 0.5pt 4pt; min-width: 14pt; margin-right: 1.5pt }}
+.keys .scr {{ display: inline-block; font-family: "Atkinson Hyperlegible Mono"; font-size: 9pt; padding: 1.5pt 5pt; margin-right: 4pt; border: 0.8pt dashed {MUTED}; border-radius: 3pt }}
 .sm-fig .sm-svg {{ display: block; width: 100%; height: auto; border: 0.8pt solid {LINE}; border-radius: 4pt; box-sizing: border-box }}
 .sm-fig figcaption {{ margin-top: 5pt; font-size: 9.2pt; color: {MUTED}; line-height: 1.4 }}
 .sm-fig figcaption strong {{ color: {LAKE} }}
@@ -480,6 +548,7 @@ th, td {{ text-align: left; vertical-align: top; padding: 5pt 7pt; border-bottom
 thead th {{ background: {TINT}; color: {LAKE}; font-weight: 700; border-bottom: 1.2pt solid {LAKE}; border-top: 1.2pt solid {LAKE} }}
 tbody th {{ font-weight: 700; color: {LAKE}; background: #F7F9FB }}
 tbody tr:last-child td, tbody tr:last-child th {{ border-bottom: 1.2pt solid {LAKE} }}
+td.fx .ln {{ display: block; padding-left: 1em; text-indent: -1em }}
 td.fx {{ font-family: "Atkinson Hyperlegible Mono"; font-size: 9pt }}
 
 /* numbered steps and survival checks */
@@ -553,9 +622,20 @@ table.pair td .sm-card {{ border: 0; padding: 0; background: transparent }}
 .sm-give {{ background: {OKSOFT}; border: 1pt solid {OK}; color: #1F4D33 }}
 .sm-stop {{ background: {BADSOFT}; border: 1pt solid {MAPLE}; color: #7D1A14 }}
 
+/* fractions that cancel (Appendix B) */
+.chain {{ margin: 3pt 0 7pt; line-height: 1 }}
+.keys.one {{ display: inline }}
+.rt {{ width: 8pt; height: 8pt; vertical-align: -1pt }}
+.nb, .chain .is {{ white-space: nowrap }}
+.chain .x {{ margin: 0 5pt; font-weight: 700; color: {LAKE} }}
+.frac {{ display: inline-block; vertical-align: middle; text-align: center; font-family: "Atkinson Hyperlegible Mono"; font-size: 9.4pt; font-weight: 600 }}
+.frac > span {{ display: block; padding: 2pt 4pt; line-height: 1.25 }}
+.frac > span:first-child {{ border-bottom: 1pt solid {INK} }}
+.frac s {{ color: {MUTED}; text-decoration: line-through; text-decoration-color: {MAPLE}; text-decoration-thickness: 1.3pt }}
+
 /* survival card */
-#cA .sm-card2 .sm-formula {{ margin: 6pt 0; padding: 6pt 14pt 7pt }}
-#cA .sm-card2 .sm-formula .f {{ font-size: 11.5pt }}
+:is(#cA, #c10, #c12, #c13) .sm-card2 .sm-formula {{ margin: 6pt 0; padding: 6pt 14pt 7pt }}
+:is(#cA, #c10, #c12, #c13) .sm-card2 .sm-formula .f {{ font-size: 11.5pt }}
 .sm-card2 {{ margin: 12pt 0 10pt; padding: 5pt 18pt 10pt; border: 0.8pt solid #8A99AB; border-top: 2.4pt solid {MAPLE}; border-radius: 0 0 3pt 3pt; background: #fff }}
 .sm-card2 h3 {{ margin: 10pt 0 3pt; font-size: 10.6pt; text-transform: uppercase; letter-spacing: .06em; color: {MAPLE} }}
 .sm-card2 ol, .sm-card2 ul {{ margin-bottom: 4pt }}
@@ -568,11 +648,15 @@ dl.terms dt:first-child {{ border-top: 0 }}
 dl.terms dd {{ margin: 1pt 0 5pt; break-before: avoid }}
 
 /* practice questions */
-.qs {{ margin-top: 8pt }}
+.q-top {{ break-inside: avoid }} .q-top > p {{ break-after: auto }}
+.qs {{ margin-top: 8pt }} .q-rest {{ margin-top: 0 }}
 .qs2 {{ font-size: 9.8pt; line-height: 1.4 }}
 .q-row {{ break-inside: avoid; overflow: hidden; border-bottom: 0.6pt solid #E1E7EE }}
 .q-row > .q {{ float: left; box-sizing: border-box; width: 234pt; border: 0 }} .q-row > .q + .q {{ float: right }}
 .qs2 .q-opts {{ padding-left: 40pt }}
+.chk .q-stem {{ margin-bottom: 3pt }} .chk-c {{ margin: 0 0 2pt 26pt; font-size: 9.4pt }}
+.chk table {{ margin: 5pt 0 4pt 26pt; width: 208pt; font-size: 9.2pt }} .chk caption {{ font-size: 8.6pt }} .chk th {{ width: 40pt }} .chk th, .chk td {{ padding: 2pt 5pt }}
+.chk .blank {{ width: .6in }} .chk-o {{ margin-bottom: 8pt }}
 .q-lead {{ break-inside: avoid; break-after: avoid; margin: 12pt 0 4pt; padding-top: 6pt; border-top: 2pt solid #6A4C93 }}
 .q-lead h3 {{ margin-top: 2pt }}
 .q-lead tbody th {{ width: 36% }}
@@ -601,12 +685,22 @@ ol.q-opts li::marker {{ font-weight: 700; color: {LAKE} }}
 dl.gloss {{ columns: 2; column-gap: 24pt; margin-top: 10pt; font-size: 9.4pt; line-height: 1.4 }}
 dl.gloss dt {{ font-weight: 700; color: {LAKE}; break-after: avoid; margin-top: 5pt }}
 dl.gloss dd {{ margin: 0 0 3pt; break-before: avoid }}
+.ix-cols {{ columns: 3; column-gap: 18pt; font-size: 9pt; line-height: 1.38; margin-top: 8pt }}
+.ix-l h2 {{ bookmark-level: none; font-size: 11pt; margin: 9pt 0 2pt; padding: 0; border: 0; break-after: avoid; break-before: auto; color: {MAPLE} }}
+.ix-l:first-child h2 {{ margin-top: 0 }}
+ul.ix {{ list-style: none; margin: 0; padding: 0 }}
+ul.ix li {{ margin: 0 0 1.5pt; padding-left: 12pt; text-indent: -12pt; break-inside: avoid }}
+ul.ix li.ix-s {{ padding-left: 22pt }}
+.ix-r {{ color: {MUTED} }}
+.ix-r a {{ color: {LAKE}; text-decoration: none }}
 .gch {{ color: {MUTED}; font-size: 8.5pt; white-space: nowrap }}
 .refs-page h2 {{ bookmark-level: none }}
 .refs p {{ padding-left: 2.2em; text-indent: -2.2em; margin-bottom: 7pt }}
 .sheet .sh-h {{ bookmark-level: none }}
 .sheet .tbl[aria-label^="Every formula"] {{ break-inside: auto }}
 .sheet table {{ font-size: 9.2pt }}
+.sheet .tbl[aria-label^="Every formula"] th:first-child {{ width: 11% !important }}
+.sheet .tbl[aria-label^="Every formula"] th:nth-child(2) {{ width: 22% !important }}
 .sheet td a {{ font-weight: 700 }}
 """
 
@@ -618,7 +712,10 @@ doc = f"""<!doctype html><html lang="en-CA"><head><meta charset="utf-8">
 <meta name="generator" content="Survival Math build">
 <style>{CSS}</style></head><body>
 {cover}{titlepage}{copyright}{toc}
-""" + "".join(chapter_html(c) for c in CH + [APP] if not ONLY or str(c["n"]) in ONLY) + ("" if ONLY else formula_sheet + answers + glossary + references + about_book) + "</body></html>"
+""" + "".join(chapter_html(c) for c in CH + APP if not ONLY or str(c["n"]) in ONLY) + ("" if ONLY else formula_sheet + answers + glossary + references + about_book + "<!--INDEX-->") + "</body></html>"
+
+_at = doc.index("<body>")
+doc = doc[:_at] + glue(doc[_at:])
 
 # Screen readers: WeasyPrint gives a description to an <img>, not to an inline drawing. So each drawing goes in as an
 # <img>. A chapter figure gets its whole "Show figure text" description, the cover its label, and the part bands none.
@@ -639,9 +736,18 @@ def svg_label(svg):
 
 
 doc, n_img = re.subn(r'(<svg class="sm-svg".*?</svg>)', as_img, doc, flags=re.S)
-assert ONLY or n_img == 1 + 6 + 15, f"expected the cover, 6 part bands and 15 figures, found {n_img}"
+assert ONLY or n_img == 1 + 6 + len(figures.FIGS), f"expected the cover, 6 part bands and {len(figures.FIGS)} figures, found {n_img}"
+# WeasyPrint may start a new line after a slash, which would split a strength: "250 mg/" and then "5 mL". Browsers do not.
+# This comes after the drawings are in, because it must not touch their descriptions.
+_RATE = re.compile(r"(?:\d[\d.\u00a0]*)?(?:mL|mg|mcg|g|units?|mmol|drops?|kg)(?:/(?:\d[\d.]*\u00a0)?(?:mL|L|kg|min|h|day)\b)+")
+_at = doc.index("<body>")
+doc = doc[:_at] + "".join(t if t.startswith("<") else _RATE.sub(lambda m: f'<span class="nb">{m.group(0)}</span>', t) for t in re.split(r"(<[^>]*>)", doc[_at:]))
+# Atkinson has no square root sign either, so the key on the calculator is drawn.
+doc = doc.replace("√</kbd>", '<svg class="rt" viewBox="0 0 12 12" width="12" height="12"><path d="M1 7 L3 6 L5 11 L8 1.5 H11.5" fill="none" stroke="#FFFFFF" stroke-width="1.5" stroke-linejoin="round" stroke-linecap="round"/></svg></kbd>')
+assert "√" not in re.sub(r"<[^>]*>", "", doc), "√ has no letter in the book's font"
 # Atkinson has no micro sign. Without this, the "never write" rows print an empty box.
 doc = doc.replace("µ", '<span class="mu">µ</span>')
+assert "base64" not in re.sub(r"<[^>]*>", "", doc[doc.index("<body>"):]) and doc.count("<img class=\"sm-svg\"") == n_img, "a figure is broken"
 (HERE / "pdf" / "book.html").write_text(doc, encoding="utf-8")
 
 
@@ -658,5 +764,24 @@ def keep_figures_whole():
 
 
 keep_figures_whole()
-HTML(string=doc, base_url=str(HERE / "pdf") + "/").write_pdf(str(OUT), pdf_tags=True)
+# The index needs page numbers, and they are known only after the pages are made. It starts with the numbers of the last
+# run. If a page has moved since then, the book is made a second time.
+import json
+seen = HERE / "pdf" / "index_pages.json"
+nums = json.loads(seen.read_text()) if seen.exists() else {}
+for attempt in (1, 2, 3):
+    book = HTML(string=doc.replace("<!--INDEX-->", glue(index_html(nums))), base_url=str(HERE / "pdf") + "/").render(pdf_tags=True)
+    if ONLY:
+        break
+    at = {a: i for i, p in reversed(list(enumerate(book.pages))) for a in p.anchors}      # a chapter is on many pages: keep the first
+    now = {a: i - at["c1"] + 2 for a, i in at.items() if re.fullmatch(r"ix\d+-\d+", a)}      # Chapter 1 opens on page 2, after the part page
+    assert len(now) == sum(len(e[3]) for e in INDEX), "an index mark is missing"
+    if now == nums:
+        break
+    nums = now
+else:
+    raise SystemExit("the index does not settle")
+seen.write_text(json.dumps(nums))
+print(f"index: {len(INDEX)} lines, pages settled on try {attempt}")
+book.write_pdf(str(OUT))
 print(OUT, f"{OUT.stat().st_size:,} bytes")

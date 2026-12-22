@@ -149,7 +149,7 @@ def build(shell):
 <ol class="steps">
 <li><strong>Find.</strong> Find the volume in mL and the time in hours.</li>
 <li><strong>Plug.</strong> Type mL ÷ hours = on your calculator. Round to a whole number.</li>
-<li><strong>Check.</strong> Ask the five survival questions in <a href="#s10-6">10.6</a>.</li>
+<li><strong>Check.</strong> Ask the five survival questions in <a href="#s10-8">10.8</a>.</li>
 </ol>
 <p class="sm-next">Figure 10.1 shows Example 1 on the pump.</p>
 {beside(ex1, fig("fig_ch10_pump", "Figure 10.1", "Example 1 on the pump: 1000 mL over 8 hours is 125 mL/h.",
@@ -198,8 +198,12 @@ def build(shell):
 {box("clinical-safety", "6.5 hours is not 6 hours 50 minutes", "<p>An hour has 60 minutes, not 100. Half an hour is 30 minutes. Always change the decimal part with × 60.</p>")}
 <h3>The finish time</h3>
 <p>Hospitals use the 24-hour clock. Every time has four digits and no a.m. or p.m. The first two digits are the hour, from 00 to 23. The last two are the minutes. Before noon, read it like a usual clock: 0930 is 9:30 in the morning. From 1300 on, take away 1200: 1530 is 3:30 in the afternoon. Noon is 1200. Midnight is 0000.</p>
+<div class="sm-wrap">
 <p>To find the finish time, work on paper. A calculator turns 0930 + 6 into 936.</p>
-<ol class="steps"><li>Add the hours to the first two digits of the start time.</li><li>Add the minutes to the last two digits.</li><li>Are the minutes 60 or more? Subtract 60 and add 1 hour.</li><li>Is the time past 2359? Subtract 2400. The bag finishes the next day.</li></ol><p>For example, 2200 plus 4 hours: 22 + 4 = 26, so 2600. Then 2600 − 2400 = 0200 the next day.</p>
+{fig("fig_ch10_midnight", "Figure 10.2", "Past midnight, the clock starts again at 0000.",
+     "Drawing of a time line. The bag starts at 2200 and lasts 4 hours. Four jumps of 1 hour go from 2200 to 2300, 0000, 0100 and 0200. The line changes colour at 0000: before it is today, after it is the next day. On paper, 2200 plus 4 hours is 2600. That is past 2359, so 2600 minus 2400 is 0200 the next day.")}
+<ol class="steps"><li>Add the hours to the first two digits of the start time.</li><li>Add the minutes to the last two digits.</li><li>Are the minutes 60 or more? Subtract 60 and add 1 hour.</li><li>Is the time past 2359? Subtract 2400. The bag finishes the next day.</li></ol><p>For example, 2200 plus 4 hours: 22 + 4 = 26, so 2600. Then 2600 − 2400 = 0200 the next day (Figure 10.2).</p>
+</div>
 {ex("ex7", 7, "When the minutes go past 60", "Start at 0930. The bag will last 6 hours and 40 minutes.", [
     ("Hours", "<p>The hours are 09. 09 plus 6 is 15. So 0930 plus 6 hours is 1530.</p>"),
     ("Minutes", "<p>30 minutes plus 40 minutes is 70 minutes.</p><p>70 is more than 60. Take 60 off and add 1 hour. The minutes become 10. The hours go from 15 to 16.</p>"),
@@ -207,18 +211,73 @@ def build(shell):
     ("Answer", give("It will finish at 1610.")),
 ])}"""
 
-    s6 = f"""<h2>10.6 Survival Checks</h2>
+    assert 5 / 5 == 1 and 1 / 4 == .25 and .25 * 4 * 5 == 5 and 3 / 10 == .3
+    exP = ex("ex9", 9, "A push over 5 minutes", "The IV drug guide says how fast. You work out how much each minute.", [
+        ("Find", "<p>The label says 10 mg/mL. So the dose is 3 ÷ 10 × 1 = 0.3 mL of morphine.</p><p>Add 4.7 mL of normal saline. Now the syringe holds 5 mL.</p><p>Time = 5 minutes</p>"),
+        ("Plug", "<p>mL in the syringe ÷ minutes</p>" + keys(["5", "÷", "5"], "1 mL") + "<p>A minute has four 15-second blocks. Divide by 4.</p>" + keys(["1", "÷", "4"], "0.25 mL")),
+        ("Check", "<p>5 minutes has 20 blocks of 15 seconds. 0.25 × 20 = 5 mL. That is the whole syringe.</p><p>Use all 5 mL, not the 0.3 mL of morphine.</p>"),
+        ("Answer", give("Push 0.25 mL every 15 seconds.")),
+    ], cards=f'<div class="sm-pair">{card("The order says", "morphine 3 mg IV now")}{card("The drug guide says", "Dilute to 5 mL with normal saline. Give over 5 minutes.")}</div>')
+    assert 100 + 10 == 110 and 110 / 40 * 60 == 165 and 100 / 40 * 60 == 150 and 110 / 150 * 60 == 44
+    exV = ex("ex8", 8, "The drug adds volume to the bag", "The pump must empty the whole bag in the time ordered.", [
+        ("Find", "<p>Bag = 100 mL. Drug = 10 mL.</p><p>Total: 100 + 10 = 110 mL</p><p>Time = 40 minutes</p>"),
+        ("Plug", keys(["110", "÷", "40", "×", "60"], "165")),
+        ("Check", "<p>Check it backwards: 165 ÷ 60 × 40 = 110 mL. That is the whole bag.</p><p>If you forget the 10 mL, you get 150 mL/h. The bag would then take 44 minutes.</p>"),
+        ("Answer", give("Set the pump to 165 mL/h.")),
+    ], cards=f'<div class="sm-pair">{card("The order says", "an antibiotic in 100 mL IV over 40 minutes")}{card("You add to the bag", "10 mL of mixed drug")}</div>')
+    assert 20 / 100 * 60 == 12
+    s6 = f"""<h2>10.6 Added Volume, Pushes and Flushes</h2>
+<p>Small volumes need care too. The math is short.</p>
+<h3>Added volume</h3>
+<p>When you add a drug to a bag, the bag holds more. Use the total.</p>
+{exV}
+<p>Some agencies tell you to ignore a small added volume. Follow your agency’s policy.</p>
+<h3>An IV push</h3>
+<p>Some drugs go from a syringe straight into the IV line. Your IV drug guide gives the time. Pushed too fast, the same dose can do harm.</p>
+{sform("IV push", ["mL in the syringe ÷ minutes = mL each minute", "mL each minute ÷ 4 = mL every 15 seconds"])}
+{exP}
+<p>Dilute a drug only when the order, the label or your guide says to.</p>
+<div class="sm-wrap">
+<h3>What is left in the tubing</h3>
+<p>The bag is empty and the pump alarms. Is the dose finished? Not yet. The last of the drug is still in the tubing (Figure 10.3).</p>
+{sform("The part of the dose left behind", ["mL in the tubing ÷ Total mL in the bag × 100 = %"])}
+<p>For a 50 mL bag and tubing that holds 15 mL, that is 15 ÷ 50 × 100 = 30. If you take the tubing down now, the patient misses 30% of the dose. Did you add drug volume to the bag? Count it in the total.</p>
+{fig("fig_ch10_tubing", "Figure 10.3", "The bag is empty, but the tubing is still full of the drug.",
+     "Drawing of an empty 50 mL bag. The long tubing from the bag to the patient is still full. A tag says: still in the tubing, 15 mL. Below, a bar shows where the 50 mL is: 35 mL is in the patient and 15 mL is in the tubing. 15 divided by 50 times 100 equals 30. That is 30% of the dose.")}
+<p>One hospital worked this out for 39 IV antimicrobial drugs. Without a flush, the loss was from 2% to 33% of the dose ({TUBE_CITE}). The smaller the bag, the bigger the part left behind.</p>
+<p>So flush the line with a compatible fluid, as your agency’s policy says. The flush must be at least as much as the tubing holds. The tubing package gives that number, as the priming volume. If the bag runs as a secondary, the main IV clears only the part of the tubing that they share.</p>
+<p>The flush pushes the last of the drug into the patient. So it runs at the same rate as the drug, unless your policy says something else. A 20 mL flush at 100 mL/h takes 20 ÷ 100 × 60 = 12 minutes. Count the flush as intake ({ch_link(14)}).</p>
+</div>"""
+
+    assert 50 * 15 / 60 == 12.5 and 290 - 12.5 == 277.5 and 3 * 60 - 15 == 165 and pump_round(277.5 / 165 * 60)[0] == 101
+    exB = ex("ex10", 10, "A unit of blood", "It starts slowly. Then the rate goes up.", [
+        ("First part", "<p>50 mL/h for 15 minutes:</p>" + keys(["50", "×", "15", "÷", "60"], "12.5 mL")),
+        ("What is left", "<p>Volume:</p>" + keys(["290", "−", "12.5"], "277.5 mL") + "<p>Time: 3 hours is 180 minutes.</p>" + keys(["180", "−", "15"], "165 minutes")),
+        ("Plug", keys(["277.5", "÷", "165", "×", "60"], shown4(277.5 / 165 * 60))),
+        ("Round", "<p>A pump rate is a whole number. The next digit is 9. That is 5 or more, so round up.</p>"),
+        ("Check", "<p>The whole unit over 3 hours would be 290 ÷ 3, about 97 mL/h. The first part was slower, so the second part must be a little faster. It is.</p>"),
+        ("Answer", give("50 mL/h for 15 minutes. Then 101 mL/h."))],
+        cards=pair("red blood cells, 1 unit IV over 3 hours in all<br>50 mL/h for the first 15 minutes", "red blood cells<br>290 mL"))
+    srate = f"""<h2>10.7 When the Rate Changes</h2>
+<p>Some infusions start slowly. Then the rate goes up. Blood is the one you will see most. If a patient is going to react badly, it often starts early, when only a little has gone in.</p>
+<p>One Canadian guide says to start at 50 mL/h for the first 15 minutes, if possible, for a patient over 25 kg. After that, use the rate that was ordered ({AHS_CITE}).</p>
+{box("clinical-safety", "Before you turn it up", f"<ul><li>Before you start, check the patient and the unit at the bedside, as your agency’s policy says. The wrong blood can kill.</li><li>The whole unit must finish within <strong>4 hours of leaving the blood fridge</strong>. Do not count from when you started ({AHS_CITE}). Write down the time it left.</li><li>Stay with the patient at the start. Check the vital signs before you start, and again at 15 minutes, before you turn the rate up.</li><li>Fever, chills, a rash, back pain or trouble breathing? Stop the blood and get help right away.</li></ul><p>Some patients cannot take this much fluid this fast. The prescriber orders the rate. Your agency’s policy says who may give blood.</p>")}
+<p>Do the math in two parts. How much went in? Then: how much is left, and how much time is left?</p>
+{beside(exB, fig("fig_ch10_blood", "Figure 10.4", "Example 10: two rates, one unit of blood, 3 hours.",
+     "A bar that stands for 3 hours. The first small part is 15 minutes at 50 mL/h: 12.5 mL. The rest is 165 minutes at 101 mL/h: 277.5 mL. Below: 12.5 + 277.5 = 290 mL, and 15 + 165 = 180 minutes."))}
+<p>Other infusions change too. The order may say one rate for the first hour and another for the rest. Do each part on its own, then check that the parts add up to the whole bag.</p>"""
+
+    s7 = f"""<h2>10.8 Survival Checks</h2>
 <p>Ask these five questions every time.</p>
 {checks([
     ("Is the volume in mL?", ["If the order says litres, multiply by 1000 first. For the time left, use what is really left in the bag."]),
     ("Is the time in the right unit?", ["Hours go straight into the pump formula. Minutes need the × 60 at the end."]),
     ("Does it check backwards?", ["Rate × hours should give you the volume.", "For a time, the part of an hour × 60 gives the minutes, and the minutes must be less than 60."]),
     ("Is it rounded for the pump?", ["A whole number in this book. Use your pump’s rule if it is different."]),
-    ("Does the pump screen match the order?", ["Before you press start, read the rate and the volume to be infused on the screen. Compare both to the order and to your answer. The pump may show tenths, such as 43.2 mL/h. Rounded to a whole number, it should match.", "Most pumps have a drug library. Choose the drug from the library. Do not bypass it."]),
-])}
-{box("clinical-safety", "High-alert infusions", f"<p>Some IV medications, such as heparin, insulin and opioids, need an independent double check of the pump before they start. Follow your agency’s policy every time. See {ch_link(13)}.</p>")}"""
+    ("Does the pump screen match the order?", ["Before you press start, read the rate and the volume to be infused on the screen. Compare both to the order and to your answer. The pump may show tenths, such as 43.2 mL/h. Rounded to a whole number, it should match.", "Most pumps have a drug library. Choose the drug from the library. Do not bypass it.", f"<strong>High-alert drugs</strong>, such as heparin, insulin and opioids, need an independent double check of the pump before they start. Follow your agency’s policy every time. See {ch_link(13)}."]),
+])}"""
 
-    tool1 = """<h2>10.7 Rate It</h2>
+    tool1 = """<h2>10.9 Rate It</h2>
 <p>Type the volume and the time. The tool shows the keys to press and the rate to set.</p>
 <p class="note">This is a practice tool for learning. Do not use it for patient care.</p>
 <form class="plug" id="rateit" novalidate aria-label="Rate It practice tool">
@@ -237,7 +296,7 @@ def build(shell):
 <li>100 mL over 30 minutes.</li>
 </ul>"""
 
-    tool2 = """<h2>10.8 Time It</h2>
+    tool2 = """<h2>10.10 Time It</h2>
 <p>Type the volume and the rate. Add a start time if you want the finish time. The tool shows the keys to press.</p>
 <p class="note">This is a practice tool for learning. Do not use it for patient care.</p>
 <form class="plug" id="timeit" novalidate aria-label="Time It practice tool">
@@ -264,7 +323,7 @@ def build(shell):
 {F_H}
 {F_M}
 {F_T}
-<ul><li>Part of an hour × 60 = minutes. 0.5 is 30 minutes.</li><li>Finish time: add the hours, then the minutes. 60 minutes or more: subtract 60, add 1 hour. Past 2359: subtract 2400.</li></ul>
+<ul><li>Part of an hour × 60 = minutes. 0.5 is 30 minutes.</li><li>Finish time: 60 minutes or more, subtract 60 and add 1 hour. Past 2359, subtract 2400.</li><li>IV push: mL in the syringe ÷ minutes = mL each minute. ÷ 4 = every 15 seconds.</li><li>The rate changes: mL left ÷ minutes left × 60 = the new mL/h.</li><li>Drug added to a bag: use the total mL. Bag empty? Flush the tubing, as your policy says.</li></ul>
 <h3>The five survival checks</h3>
 <ol><li>Is the volume in mL?</li><li>Is the time in the right unit? Minutes need × 60.</li><li>Does it check backwards?</li><li>Is it rounded for the pump?</li><li>Does the pump screen match the order?</li></ol>
 <h3>Red flags</h3>
@@ -277,6 +336,7 @@ def build(shell):
 <p>Questions 8 to 10 are about how long a bag will last. Question 12 is about the finish time. Questions 11 and 13 are about catching a wrong answer.</p>"""
 
     terms = [
+        {"t": "red blood cells", "d": "A part of donated blood, given IV. It starts slowly, then the rate goes up. The whole unit must finish within 4 hours of leaving the blood fridge."},
         {"t": "drug library", "d": "A list of drugs and safe limits stored in an IV pump. Choose the drug from the library. Never go around it."},
         {"t": "infusion", "d": "Fluid or medication given slowly into a vein over a period of time."},
         {"t": "IV pump", "d": "A machine that delivers an infusion at a set rate in mL/h."},
@@ -287,6 +347,8 @@ def build(shell):
         {"t": "Ringer’s lactate", "d": "A common IV fluid that contains sodium, potassium, calcium, chloride and lactate."},
         {"t": "infusion time", "d": "How long an infusion will take to finish at its current rate."},
         {"t": "decimal hours", "d": "Time written with a decimal point, such as 6.5 hours. The part after the point is part of an hour, not minutes."},
+        {"t": "IV push", "d": "Giving a drug from a syringe into an IV line, slowly, over the minutes your IV drug guide says."},
+        {"t": "priming volume", "d": "How many mL of fluid it takes to fill the IV tubing. It is also what stays in the tubing when the bag is empty."},
         {"t": "24-hour clock", "d": "The way hospitals write time, from 0000 to 2359. 2000 is 8 at night."},
         {"t": "independent double check", "d": "A second qualified person works out or checks the dose on their own, without seeing your answer. The two are compared before the medication is given."},
         {"t": "check it backwards", "d": "Working back from your answer to the numbers you started with, such as from a pump rate to the volume or the dose. It shows whether your answer matches the order."},
@@ -297,9 +359,11 @@ def build(shell):
         ("s10-3", "10.3 Worked Examples", "text", s3),
         ("s10-4", "10.4 When the Time Is in Minutes", "text", s4),
         ("s10-5", "10.5 How Long a Bag Will Last", "text", s5),
-        ("s10-6", "10.6 Survival Checks", "text", s6),
-        ("rate-it", "10.7 Rate It", "text", tool1),
-        ("time-it", "10.8 Time It", "text", tool2),
+        ("s10-6", "10.6 Added Volume, Pushes and Flushes", "text", s6),
+        ("s10-7", "10.7 When the Rate Changes", "text", srate),
+        ("s10-8", "10.8 Survival Checks", "text", s7),
+        ("rate-it", "10.9 Rate It", "text", tool1),
+        ("time-it", "10.10 Time It", "text", tool2),
         ("summary", "Survival Card", "text", summary),
         ("practice", "Practice Questions", "questions", practice),
     ]
@@ -309,11 +373,13 @@ def build(shell):
 <li>Work out a pump rate in mL/h from a volume and a time in hours or minutes.</li>
 <li>Work out how long a bag will last, in hours and minutes.</li>
 <li>Work out when it will finish on the 24-hour clock.</li>
+<li>Work out how fast to give an IV push, and how much drug is left in the tubing of a small bag.</li>
+<li>Work out the second rate when an infusion starts slowly, such as a unit of blood.</li>
 <li><strong>Check</strong> a rate backwards and against the pump screen.</li>
 </ol>"""
 
     doc = shell.chapter(N, "Chapter 10 of Survival Math: A Canadian Open Text. IV pump rates: volume ÷ time = mL/h, short infusions timed in minutes, and how long a bag will last.",
                         ["An IV pump needs one number from you: the rate in mL/h. This chapter gives you the formula for it, including small bags that run for less than an hour.",
-                         "It also turns the formula around, to find how long a bag will last and when it will finish."],
+                         "It also turns the formula around, to find how long a bag will last and when it will finish. Then it covers IV pushes, flushes and a unit of blood."],
                         pages, bank, terms, outcomes=outcomes, tool={"id": "rate-it", "label": "Rate It"}, search_hint="e.g. minutes, finish")
     return FILES[N], doc, bank

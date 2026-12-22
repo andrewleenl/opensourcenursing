@@ -23,6 +23,16 @@ def maint(kg):
     return round(100 * min(kg, 10) + 50 * max(0, min(kg, 20) - 10) + 20 * max(0, kg - 20), 9)
 
 
+F_BSA = sform("Body surface area (BSA)", ["square root of (Height in cm × Weight in kg ÷ 3600) = BSA\u00a0in\u00a0m²"])
+F_M2 = sform("The dose", ["BSA in m² × Dose for each m² = Dose"], "m² × mg/m² = mg")
+
+
+def bsa(cm, kg):
+    """Body surface area by the Mosteller formula, to two decimal places (BC Cancer, 2025). Returns (inside the root, the root, rounded)."""
+    inside = cm * kg / 3600
+    return inside, inside ** .5, rnd(inside ** .5, 2)
+
+
 def two(a, b):
     return f'<div class="sm-pair">{card("The order says", a)}{card("The bag says", b)}</div>'
 
@@ -90,6 +100,7 @@ def build(shell):
 <li>Tell whether a running dose is inside the <strong>ordered range</strong>.</li>
 <li>Find the pump rate for <strong>insulin</strong> ordered in units each hour.</li>
 <li>Check a child’s <strong>maintenance fluid</strong> rate from the weight.</li>
+<li>Find a dose ordered by <strong>body surface area</strong>, in mg/m².</li>
 </ol>
 <p>You need {ch_link(8)} for weight and {ch_link(13)} for infusions ordered by dose.</p>"""
 
@@ -98,7 +109,7 @@ def build(shell):
 <p>The order gives a dose for each kilogram, for each minute.</p>
 <div class="sm-one">{card("The order says", "dopamine IV, start at 5 mcg/kg/min. Titrate between 2 and 10 mcg/kg/min to the blood pressure target.")}</div>
 <p class="sm-say">Read mcg/kg/min as “micrograms, for each kilogram, each minute”.</p>
-<p>Some agencies order these drugs in mcg/min, with no weight. For those, use Chapter 13, Example 7, not this appendix.</p>
+<p>Some agencies order these drugs in mcg/min, with no weight. For those, use Chapter 13, Example 8, not this appendix.</p>
 <p>Three things have to come together: the weight, the dose and the strength of the bag. So titration has two steps. It builds on {ch_link(8)} for weight and {ch_link(13)} for infusions ordered by dose.</p>
 <p>Step 1 finds the concentration of the bag (A.2). Step 2 finds the pump rate (A.3).</p>
 {box("scope-in-practice", "Who may titrate?", "<p>Titrating these medications is specialized practice. Who may do it depends on your provincial or territorial regulator, your agency’s policy, your unit and your education. It is usually done by registered nurses with extra critical care education. They follow an order that sets the dose range and the target. Know your role, your agency’s policy and the limits of the order.</p>")}"""
@@ -133,6 +144,10 @@ def build(shell):
     ], cards=two("dopamine 5 mcg/kg/min IV", "dopamine 400 mg in 250 mL (1600 mcg/mL)") + "<p>The patient weighs 70 kg.</p>")
     s3 = f"""<h2>A.3 Step 2: The Rate{RN}</h2>
 {F_R}
+<div class="sm-wrap">
+{fig("fig_appa_steps", "Figure A.1", "Examples 1 and 2: the bag first, then the pump.",
+     "Drawing in two steps. Step 1, how strong is the bag? A bag holds 400 mg in 250 mL. 400 times 1000 divided by 250 equals 1600, so 1 mL holds 1600 mcg. Step 2, how fast must it run? The patient weighs 70 kg and the dose is 5 mcg for each kg each minute. That is 350 mcg each minute. Times 60 is 21 000 mcg each hour. Divided by 1600 is 13.125 mL each hour. Rounded, the pump is set to 13 mL/h.")}
+<p>Think about what the patient needs, one step at a time (Figure A.1). How many micrograms each minute? How many each hour? How many mL of this bag is that?</p>
 <p>Each part of the formula does one job (Table A.2).</p>
 {table("Table A.2 What each part of the formula does", ["Part", "What it does"], [
     ["kg × dose", "Gives the micrograms this patient needs each minute."],
@@ -142,8 +157,9 @@ def build(shell):
 <ol class="steps">
 <li><strong>Find.</strong> Find the weight in kg, the dose on the order and the concentration of the bag.</li>
 <li><strong>Plug.</strong> Type kg × dose × 60 ÷ concentration = on your calculator. Round to a whole number. Many critical care pumps take one decimal place, or are set by dose. Follow your agency’s policy.</li>
-<li><strong>Check.</strong> Check it backwards (<a href="#sA-5">A.5</a> shows how). Then ask the survival questions in <a href="#sA-8">A.8</a>.</li>
+<li><strong>Check.</strong> Check it backwards (<a href="#sA-5">A.5</a> shows how). Then ask the survival questions in <a href="#sA-9">A.9</a>.</li>
 </ol>
+</div>
 {ex2}"""
 
     raw3, a3, rl3 = rate(80, 5, 2000)
@@ -200,7 +216,7 @@ def build(shell):
         ("Find", "<p>Weight = 26 kg</p><p>First 10 kg, next 10 kg, and 6 kg left over</p>"),
         ("Plug", "<p>First 10 kg:</p>" + keys(["10", "×", "100"], "1000 mL") + "<p>Next 10 kg:</p>" + keys(["10", "×", "50"], "500 mL") + "<p>The other 6 kg:</p>" + keys(["6", "×", "20"], "120 mL") +
          "<p>Add them for the day, then divide by 24:</p>" + keys(["1000", "+", "500", "+", "120"], "1620 mL") + keys(["1620", "÷", "24"], "67.5")),
-        ("Round", "<p>A pump rate is a whole number here. The next digit is 5, so round up.</p>"),
+        ("Round", "<p>A pump rate is a whole number here. The next digit is 5, so round up.</p><p>67.5 rounds to 68 mL/h.</p>"),
         ("Check", "<p>The short way: 40 + 20 + 6 = 66 mL/h. The two ways are close but not the same, because 4, 2 and 1 are rounded numbers. Use the one in the order or your agency’s policy.</p>"),
         ("Answer", give("The maintenance rate is 68 mL/h.")),
     ], cards="<p>A child weighs 26 kg and cannot eat or drink. You want to check the ordered rate.</p>")
@@ -216,7 +232,36 @@ def build(shell):
 {box("canadian-context", "Which fluid?", f"<p>The Canadian Paediatric Society recommends an isotonic fluid, such as D5W in 0.9% sodium chloride, for most children from one month to 18 years old. A fluid with less sodium can make the blood sodium fall to a dangerous level ({CPS_CITE}).</p>")}
 {box("clinical-safety", "When this formula is wrong for the child", "<ul><li><strong>Newborns.</strong> Do not use it in the first month of life. They need a different plan.</li><li><strong>Bigger children.</strong> An adult-sized teenager rarely needs more than 2 to 2.5 L a day. Question a rate above about 100 mL/h.</li><li><strong>Heart, kidney or brain illness, or dehydration.</strong> The prescriber may order less, or more.</li></ul><p>Count every IV medication and flush as part of the day’s fluid.</p>")}"""
 
-    s8 = f"""<h2>A.8 Survival Checks{RN}</h2>
+    i8, r8, b8 = bsa(110, 19)
+    assert b8 == .76 and rnd(b8 * 50, 6) == 38 and rnd(38 / 50, 6) == .76
+    ex8 = ex("ex8", 8, "A child’s dose by body surface area", "Find the BSA first. Then it works like a dose by weight.", [
+        ("BSA", "<p>Height = 110 cm. Weight = 19 kg.</p>" + keys(["110", "×", "19", "÷", "3600"], shown4(i8)) + "<p>Do not clear the screen. Press the square root key.</p>" + keys(["√"], shown4(r8)) + f"<p>Round to two decimal places: {b8} m².</p>"),
+        ("Dose", keys([fmt(b8), "×", "50"], "38 mg")),
+        ("Volume", "<p>D ÷ H × Q</p>" + keys(["38", "÷", "50", "×", "1"], "0.76")),
+        ("Check", "<p>0.76 m² is less than half of an average adult. That makes sense for a small child.</p><p>The dose is smaller than H, so the answer is less than 1 mL.</p>"),
+        ("Give", give("Give 0.76 mL.")),
+    ], cards=pair("hydrocortisone 50 mg/m² IV now", "hydrocortisone, after mixing: 50 mg/mL"))
+    i9, r9, b9 = bsa(170, 68)
+    assert b9 == 1.79 and rnd(b9 * 75, 6) == 134.25 and rnd((135 - 134.25) / 134.25 * 100, 1) == .6
+    ex9 = ex("ex9", 9, "Checking a chemotherapy dose", "The prescriber has already worked out the dose. You check it.", [
+        ("BSA", "<p>Height = 170 cm. Weight = 68 kg.</p>" + keys(["170", "×", "68", "÷", "3600"], shown4(i9)) + keys(["√"], shown4(r9)) + f"<p>Round to two decimal places: {b9} m².</p>"),
+        ("Dose", keys([fmt(b9), "×", "75"], "134.25 mg")),
+        ("Compare", "<p>The order says 135 mg. Your answer is 134.25 mg. The gap is 0.75 mg.</p>" + keys(["0.75", "÷", "134.25", "×", "100"], shown4(.75 / 134.25 * 100)) + "<p>That is less than 1%.</p>"),
+        ("Answer", give("The ordered dose matches the BSA.")),
+    ], cards=f'<div class="sm-pair">{card("The order says", "docetaxel 75 mg/m² IV = 135 mg")}{card("The chart says", "Height 170 cm. Weight today 68 kg.")}</div>')
+    s8 = f"""<h2>A.8 Doses by Body Surface Area{RN}</h2>
+<p>Some doses are not ordered for each kilogram. They are ordered for each square metre of <strong>body surface area</strong>, or BSA. That is the size of the skin, in square metres (m²). It uses the height and the weight.</p>
+<p>You will see mg/m² for many chemotherapy drugs, and for some children’s doses.</p>
+{F_BSA}
+{F_M2}
+<p>This is the Mosteller formula. BC Cancer uses it as its standard, with the actual body weight, and rounds the BSA to two decimal places ({BSA_CITE}). In that guide, an average adult is about 1.6 to 1.9 m².</p>
+<p>The square root key looks like a check mark with a long roof: <span class="keys one"><kbd class="op">√</kbd></span> On a phone, turn the phone sideways to find it. Some calculators want this key first, and then Ans. Try yours with 9. The answer must be 3.</p>
+{ex8}
+{box("clinical-safety", "Did you forget the square root?", "<p>Few adults are above 2.5 m². If your BSA is 3.2, press the square root key. A small adult can come out near 2 without it, and that looks normal. So look at your keys every time. If a child’s BSA is close to an adult’s, check that the weight is in kg, not in pounds.</p>")}
+{box("scope-in-practice", "Chemotherapy needs special education", f"<p>Only nurses with extra education and their agency’s approval give chemotherapy. Two staff members check the height and the weight. Each one checks alone, without seeing the other’s numbers first. Agencies set how far an ordered dose may be from the calculated dose. BC Cancer allows up to 5% for most drugs ({BSA_CITE}). If the gap is bigger, do not give it. Call the prescriber.</p>")}
+{ex9}"""
+
+    s9 = f"""<h2>A.9 Survival Checks{RN}</h2>
 <p>These infusions act quickly, and small mistakes matter. Ask these five questions every time.</p>
 {checks([
     ("Is the weight in kg, and is it the right weight?", ["Use the weight your agency’s policy says to dose from. If it is in pounds, divide by 2.2 first."]),
@@ -225,12 +270,12 @@ def build(shell):
     ("Does it check backwards?", ["mL/h × concentration ÷ 60 ÷ kg must give you the ordered dose. If you rounded the rate, it will be very close, not exact. To be sure the gap is only rounding, check the unrounded rate too. It should match exactly."]),
     ("Is the dose inside the ordered range, and double checked?", ["The order sets the limits. Follow your agency’s double-check policy. A second nurse does an independent double check of the order, the bag, the calculation and the pump."]),
 ])}
-{box("clinical-safety", "When an answer fails a check", "<ol><li>Stop. Do not start or change the infusion on that number.</li><li>Start again from the order, the weight and the bag label.</li><li>Still fails? Ask a second nurse, pharmacy or the prescriber.</li></ol>")}"""
+<p><strong>An answer fails a check?</strong> Stop. Do not start or change the infusion on that number. Start again from the order, the weight and the bag label. Still fails? Ask a second nurse, pharmacy or the prescriber.</p>"""
 
-    tool = f"""<h2>A.9 Infuse It{RN}</h2>
+    tool = f"""<h2>A.10 Infuse It{RN}</h2>
 <p>Type the weight, the dose, and the drug and mL from the bag. The tool works out the concentration, the pump rate and the check backwards.</p>
 <p class="note">This is a practice tool for learning. Do not use it for patient care.</p>
-{infuse_form("titr", "A.8")}
+{infuse_form("titr", "A.9")}
 <h3>Numbers to try</h3>
 <ul>
 <li>70 kg. 5 mcg/kg/min. Bag: 400 mg in 250 mL.</li>
@@ -243,10 +288,8 @@ def build(shell):
 <p>The whole appendix on one screen. Take a screenshot.</p>
 <div class="sm-card2">
 {F_C}{F_R}{F_BACK}
-<h3>IV insulin, in units each hour</h3>
-<p>kg × units/kg/h = D. Then D ÷ H × Q = mL/h.</p>
-<h3>A child’s maintenance fluid</h3>
-<p>100 mL/kg for the first 10 kg, 50 mL/kg for the next 10 kg, 20 mL/kg after that. Then ÷ 24.</p>
+<h3>Other formulas</h3>
+<ul><li>IV insulin: kg × units/kg/h = D. Then D ÷ H × Q = mL/h.</li><li>A child’s maintenance fluid: 100 mL/kg for the first 10 kg, 50 mL/kg for the next 10 kg, 20 mL/kg after that. Then ÷ 24.</li><li>Body surface area: square root of (cm × kg ÷ 3600) = m². Then m² × dose for each m² = dose.</li></ul>
 <h3>The five survival checks</h3>
 <ol><li>Is the weight in kg, and is it the right weight?</li><li>Is the concentration right?</li><li>Is the dose for each minute (× 60) or for each hour?</li><li>Does it check backwards?</li><li>Is the dose inside the ordered range, and double checked?</li></ol>
 <h3>Red flags</h3>
@@ -265,6 +308,8 @@ def build(shell):
         {"t": "mcg/kg/min", "d": "Micrograms for each kilogram of body weight, each minute."},
         {"t": "concentration", "d": "The strength of an IV bag: how much drug is in each mL. In Appendix A it is in mcg/mL."},
         {"t": "maintenance fluid", "d": "The IV fluid a person needs in a day to replace normal losses when they cannot drink. For a child it is worked out from the weight."},
+        {"t": "body surface area (BSA)", "d": "The size of a person’s skin in square metres (m²), worked out from the height and the weight. Many chemotherapy doses use it."},
+        {"t": "mg/m²", "d": "Milligrams for each square metre of body surface area."},
         {"t": "ordered range", "d": "The lowest and highest dose the order allows during titration."},
         {"t": "target", "d": "The result the infusion is adjusted to reach, such as a blood pressure, set by the order."},
         {"t": "vasoactive medication", "d": "A medication that changes blood pressure or how strongly the heart pumps. Some are ordered by weight (mcg/kg/min), others in mcg/min."},
@@ -282,13 +327,14 @@ def build(shell):
         ("sA-5", "A.5 What Dose Is Running?", "text", s5),
         ("sA-6", "A.6 Insulin by IV Infusion", "text", s6),
         ("sA-7", "A.7 Maintenance Fluids for a Child", "text", s7),
-        ("sA-8", "A.8 Survival Checks", "text", s8),
-        ("infuse-it", "A.9 Infuse It", "text", tool),
+        ("sA-8", "A.8 Doses by Body Surface Area", "text", s8),
+        ("sA-9", "A.9 Survival Checks", "text", s9),
+        ("infuse-it", "A.10 Infuse It", "text", tool),
         ("summary", "Survival Card", "text", summary),
         ("practice", "Practice Questions", "questions", practice),
     ]
-    doc = shell.chapter(N, "Appendix A of Survival Math: A Canadian Open Text. For registered nursing students: titrated infusions ordered in mcg/kg/min, insulin by IV infusion in units each hour, and maintenance fluids for children.",
-                        ["This appendix is for registered nursing students. It covers infusions ordered in mcg/kg/min, insulin by IV infusion, and maintenance fluids for children.",
+    doc = shell.chapter(N, "Appendix A of Survival Math: A Canadian Open Text. For registered nursing students: titrated infusions ordered in mcg/kg/min, insulin by IV infusion in units each hour, maintenance fluids for children, and doses by body surface area.",
+                        ["This appendix is for registered nursing students. It covers infusions ordered in mcg/kg/min, insulin by IV infusion, maintenance fluids for children, and doses by body surface area.",
                          "A titrated infusion takes two steps. First, find the concentration of the bag: how much drug is in each mL. Then put the weight, the dose and the concentration into a second formula."],
                         pages, bank, terms, outcomes=outcomes, tool={"id": "infuse-it", "label": "Infuse It"}, search_hint="e.g. concentration, titrate")
     return APPX_FILE, doc, bank

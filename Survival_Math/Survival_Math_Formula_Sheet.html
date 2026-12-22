@@ -368,6 +368,15 @@ ol.sm-checks>li p{margin:.3rem 0 0}
 .sm-card2 h3:first-child{margin-top:0}
 .sm-card2 ul,.sm-card2 ol{margin:.2rem 0 0;padding-left:1.3rem}
 .sm-card2 li{margin:.25rem 0}
+/* fractions that cancel (Appendix B) */
+.chain{display:flex;flex-wrap:wrap;align-items:center;gap:.35rem .5rem;margin:.3rem 0 .8rem}
+.chain .x{font-weight:700;color:var(--accent)}
+.chain .is{display:inline-flex;gap:.5rem;align-items:center;white-space:nowrap}
+.chain strong{font-family:var(--osn-mono);font-size:1.1rem}
+.frac{display:inline-grid;text-align:center;font-family:var(--osn-mono);font-weight:600;line-height:1.35}
+.frac>span{padding:.15rem .45rem}
+.frac>span:first-child{border-bottom:2px solid var(--ink)}
+.frac s{color:var(--muted);text-decoration-color:var(--terracotta);text-decoration-thickness:2px}
 /* Plug It In tool */
 .plug{margin:1.4rem 0;padding:1.1rem 1.3rem 1.3rem;background:var(--surface);border:1px solid var(--line);border-top:3px solid var(--terracotta);border-radius:0 0 6px 6px}
 .plug .row{display:grid;grid-template-columns:minmax(0,1fr) 7.5rem;gap:.5rem;margin:0 0 .85rem}
@@ -379,6 +388,8 @@ ol.sm-checks>li p{margin:.3rem 0 0}
 .plug .flag{padding:.6rem .85rem;border-radius:8px;border:1.5px solid var(--bad);background:var(--bad-soft)}
 .plug .fine{padding:.6rem .85rem;border-radius:8px;border:1.5px solid var(--ok);background:var(--ok-soft)}
 /* Type-the-answer questions */
+.est{margin:.2rem 0 1rem;padding:.7rem .9rem;border-left:3px solid var(--line-strong);background:var(--surface-2,transparent)}.est p{margin:0 0 .5rem}.est .est-say{margin:.5rem 0 0;min-height:1.5em}.est .qactions{margin:0}.est [aria-pressed="true"]{outline:3px solid currentColor;outline-offset:-3px;font-weight:700}
+.plug .estbox input{width:auto;min-height:0;margin-right:.5rem;transform:scale(1.25)}
 .numrow{display:flex;flex-wrap:wrap;align-items:center;gap:.6rem;margin:.2rem 0 0}
 .numrow label{font-weight:700}
 .numrow input{width:9rem}
@@ -388,7 +399,7 @@ ol.sm-checks>li p{margin:.3rem 0 0}
 
 /* Contents page */
 .sm-wide{max-width:62rem;margin:0 auto;padding:2rem clamp(1rem,4vw,3rem) 3rem}
-.sm-sheet .tbl table{min-width:34rem}
+.sm-sheet .tbl table{min-width:34rem}.fxs .ln{display:block;padding-left:1em;text-indent:-1em}
 .sm-wide .tbl td.fx{font-family:var(--osn-mono);font-size:.9rem}
 @media print{.plug,.numrow{break-inside:avoid}}
 /* main only takes focus so screen readers land on the new page; it is not a control, so no focus ring around the whole page */
@@ -412,6 +423,18 @@ ol.sm-checks>li p{margin:.3rem 0 0}
 .sm-wide h2{margin-top:2.2rem}
 .sm-wide button.osn-x-btn{font:inherit;font-weight:700;font-size:.95rem}
 @media print{.osn-x-row,.osn-footer{display:none!important}.sm-wide{padding:0;max-width:none}.sm-wide h2{margin-top:1.2rem}.tbl{break-inside:avoid}body{background:#fff}}
+/* index page */
+.sm-index .ix-nav{display:flex;flex-wrap:wrap;gap:.4rem;margin:1.6rem 0 1.2rem}
+.sm-index .ix-nav a{display:inline-flex;align-items:center;justify-content:center;min-width:2.75rem;min-height:2.75rem;padding:0 .6rem;border:1px solid var(--line-strong);border-radius:4px;font-weight:700;color:var(--accent);text-decoration:none}
+.sm-index .ix-nav a:hover{background:var(--accent);color:var(--surface)}
+.sm-index .ix-cols{columns:3 17rem;column-gap:2.2rem}
+.sm-index .ix-l h2{margin:1.2rem 0 .3rem;padding:0;border:0;font-size:1.25rem;color:var(--link);break-after:avoid;scroll-margin-top:6rem}
+.sm-index .ix-l:first-child h2{margin-top:0}
+.sm-index ul.ix{list-style:none;margin:0;padding:0}
+.sm-index ul.ix li{margin:0;padding:.22rem 0 .22rem 1rem;text-indent:-1rem;break-inside:avoid;line-height:1.45}
+.sm-index ul.ix li.ix-s{padding-left:2.1rem}
+.sm-index .ix-r a{padding:.1rem .15rem}
+
 /* glossary page */
 .sm-gloss dl.gloss{columns:2 22rem;column-gap:2.4rem;margin:1.6rem 0 0}
 .sm-gloss dl.gloss dt{font-weight:700;color:var(--accent);margin-top:.8rem;break-after:avoid}
@@ -482,6 +505,8 @@ main.sm-sheet .osn-open p.osn-lead{font-size:9.5pt!important;line-height:1.3!imp
 .sm-sheet ol.steps>li::before{left:0;top:0;width:1.15rem;height:1.15rem;font-size:9pt}
 .sm-sheet>ul{margin:0 0 .2rem;padding-left:1.1rem;columns:2;column-gap:1.6rem}
 .sm-sheet>ul li{margin:0 0 .1rem;font-size:9pt;line-height:1.2;break-inside:avoid}
+.sm-sheet .fxs{columns:2;column-gap:.9rem}.sm-sheet .fxs .ln{break-inside:avoid;padding-left:.6em;text-indent:-.6em}
+.sm-two{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.15fr);column-gap:1rem;align-items:start}
 .sm-sheet .tbl{margin:.15rem 0 .25rem;overflow:visible;break-inside:auto}
 .sm-sheet .tbl table{min-width:0;width:100%;border-collapse:collapse}
 .sm-sheet .tbl:not([aria-label^="Every formula"]){break-inside:avoid}
@@ -489,9 +514,9 @@ main.sm-sheet .osn-open p.osn-lead{font-size:9.5pt!important;line-height:1.3!imp
 .sm-sheet th,.sm-sheet td{padding:.05rem .3rem;font-size:9pt;line-height:1.15;vertical-align:top}
 .sm-sheet thead{display:table-header-group}
 .sm-sheet tr{break-inside:avoid}
-.sm-sheet .tbl[aria-label^="Every formula"] th:first-child{width:3.4rem!important}
-.sm-sheet .tbl[aria-label^="Every formula"] th:nth-child(2){width:20%!important}
-.sm-sheet .tbl td.fx{font-size:9pt}
+.sm-sheet .tbl[aria-label^="Every formula"] th:first-child{width:3.1rem!important}
+.sm-sheet .tbl[aria-label^="Every formula"] th:nth-child(2){width:15%!important}
+.sm-sheet .tbl td.fx{font-size:8.6pt}
 .sm-sheet .tbl td.fx .say{font-family:"Atkinson Hyperlegible Next",-apple-system,"Segoe UI",Roboto,sans-serif}
 .sm-sheet .badge{font-size:9pt;padding:0 .2rem}
 .sm-sheet .note{font-size:9pt;margin:0 0 .2rem}
@@ -524,6 +549,58 @@ main.sm-sheet .osn-open p.osn-lead{font-size:9.5pt!important;line-height:1.3!imp
 .sm-lead h3{margin-top:0}
 .sm-lead .tbl table{min-width:0}
 .sm-lead tbody th{width:38%}
+.keys.one{display:inline-flex;margin:0;vertical-align:middle}
+.refs{overflow-wrap:anywhere}
+.report{margin:0 0 1.6rem;padding:.4rem 1.3rem 1rem;background:var(--surface);border:1px solid var(--line);border-top:3px solid var(--accent)}
+.report h3{margin:.9rem 0 .4rem}
+.report ol{margin:.2rem 0 .4rem}
+@media print{.report{break-inside:avoid}}
+.sm-work{margin:.9rem 0 1.1rem}
+.sm-work summary{display:inline-block;padding:.55rem .95rem;border:1px solid var(--accent);border-radius:5px;font-weight:700;color:var(--accent);cursor:pointer}
+.sm-work[open] summary{margin-bottom:.9rem}
+.sm-work tbody th{width:22%}
+@media print{.sm-work summary{display:none}}
+
+/* a printed worksheet from Endless Practice: shown in the page as a preview, and copied to #sm-print, the only thing on the paper */
+#sm-print{display:none}
+#wsOut .fine:focus{outline:none}
+.ws-see{margin:.8rem 0;border:1px solid var(--line);border-radius:6px;padding:.6rem .9rem}
+.ws-see summary{cursor:pointer;font-weight:700;color:var(--accent);min-height:1.6rem}
+.ws h4{margin:.8rem 0 .2rem;font-size:1.15rem}
+.ws .ws-id{color:var(--muted);margin:0 0 .6rem}
+.ws ol{padding-left:1.9rem;margin:.6rem 0}
+.ws li{margin:0 0 1rem;break-inside:avoid}
+.ws li p{margin:0 0 .3rem}
+.ws .ws-name{display:none}
+.ws .ws-a span{display:inline-block;width:7rem;border-bottom:1px solid currentColor}
+.ws .ws-foot{color:var(--muted);font-size:.85rem}
+@media print{
+body.sm-ws>*:not(#sm-print){display:none!important}
+body.sm-ws #sm-print{display:block;color:#000;background:#fff;font-size:10.5pt;line-height:1.4}
+body.sm-ws{background:#fff!important}
+#sm-print *{color:#000!important}
+#sm-print .ws h4{font-size:16pt;margin:0}
+#sm-print .ws p{max-width:none;font-size:inherit}
+#sm-print .ws .ws-name{display:flex;gap:1.2rem;margin:.6rem 0}
+#sm-print .ws .ws-name span{flex:2;border-bottom:1px solid #000;padding-top:.9rem}
+#sm-print .ws .ws-name span+span{flex:1}
+#sm-print .ws-q li{padding-bottom:.15cm}
+#sm-print .ws-q li p:first-child{margin-bottom:1.25cm}
+#sm-print .ws-q li .ws-a{text-align:right}
+#sm-print .ws-k ol{columns:2;column-gap:1cm}
+#sm-print .ws-k li{font-size:9.5pt;margin-bottom:.6rem;padding-bottom:.4rem;border-bottom:1px solid #bbb}
+#sm-print .keys{margin:.15rem 0 .3rem;padding:0;background:none;border:0;gap:.2rem}
+#sm-print .keys kbd{background:none!important;border:0;box-shadow:none;padding:0 .05rem;min-width:0;min-height:0;font-size:9.5pt;line-height:1.3}
+#sm-print .keys .res{font-size:10pt}
+#sm-print .ws-foot{font-size:8.5pt;border-top:1px solid #000;padding-top:.3rem}
+}
+/* the "Find a topic" box on the index and the glossary */
+.sm-find{margin:1.6rem 0 0;max-width:28rem}
+.sm-find label{display:block;margin:0 0 .35rem;font-weight:700;color:var(--accent)}
+.sm-find input{width:100%;min-height:44px;padding:.5rem .7rem;border:1.5px solid var(--line-strong);border-radius:6px;background:var(--surface);color:var(--ink);font:inherit;font-size:1.05rem}
+.sm-find p{min-height:1.5em;margin:.4rem 0 0;color:var(--muted)}
+.sm-index [hidden],.sm-gloss [hidden]{display:none!important}
+@media print{.sm-find{display:none}}
 </style>
 <style id="osn-a11y-fixes">
 /* Colour contrast fixes found by axe-core (optimize_site.py) */
@@ -562,6 +639,7 @@ html[data-theme="dark"] .osn-logo-title.on-light{display:none}
 <p class="osn-lead">Every formula in the book in one place. Every formula is typed left to right, in the order it is written.</p>
 </div>
 
+<div class="sm-two"><section>
 <h2>The three steps</h2>
 <ol class="steps">
 <li><strong>Find</strong> the numbers on the order and the label. Write them down with their units.</li>
@@ -569,43 +647,72 @@ html[data-theme="dark"] .osn-logo-title.on-light{display:none}
 <li><strong>Check</strong> that the answer makes sense and is safe, before you give anything.</li>
 </ol>
 <p>Two small steps are part of them. <strong>Fix</strong>: when you Find, read each unit. If a unit is not the one you need, change it before you Plug. <strong>Round</strong>: after you Plug, round once, at the end.</p>
+</section><section>
+<h2>Which formula?</h2>
+<div class="tbl" role="region" tabindex="0" aria-label="Start with the unit the answer needs"><table>
+<caption>Start with the unit the answer needs</caption>
+<thead><tr><th scope="col">The answer needs</th><th scope="col">Use</th><th scope="col">Then look for</th></tr></thead>
+<tbody>
+<tr><td>tablets, capsules or mL</td><td>D ÷ H × Q</td><td>“/kg”: do the weight first. The answer is D.</td></tr>
+<tr><td>mL/h, and the order gives mL and time</td><td>mL ÷ hours</td><td>Minutes: mL ÷ minutes × 60</td></tr>
+<tr><td>mL/h, and the order gives a drug dose</td><td>D ÷ H × Q</td><td>A dose for each minute: × 60</td></tr>
+<tr><td>drops/min</td><td>mL × drop factor ÷ minutes</td><td>Hours: change them to minutes first</td></tr>
+<tr><td>hours</td><td>mL ÷ mL/h</td><td>Part of an hour × 60 = minutes</td></tr>
+<tr><td>mg, mcg or units, by weight</td><td>kg × dose per kg</td><td>“/day”: divide by the doses in a day</td></tr>
+</tbody></table></div>
+</section></div>
 
 <h2>The formulas</h2>
 <div class="tbl" role="region" tabindex="0" aria-label="Every formula in Survival Math"><table>
 <caption>Every formula in Survival Math</caption>
 <thead><tr><th scope="col" style="width:7.5rem">Chapter</th><th scope="col" style="width:28%">Use it for</th><th scope="col">Formula</th></tr></thead>
 <tbody>
-<tr><td><a class="xref" href="SM02_Units_and_Conversions.html">2</a></td><td>Changing units</td><td class="fx">Big unit to small unit: × 1000<br>Small unit to big unit: ÷ 1000<br>lb ÷ 2.2 = kg<br>hours × 60 = minutes<br>minutes ÷ 60 = hours<br>percent = g in 100 mL<br>1:1000 = 1 mg/mL; 1:10 000 = 0.1 mg/mL (Chapter 3)</td></tr>
-<tr><td><a class="xref" href="SM04_The_One_Formula_Tablets_and_Capsules.html">4</a> to <a class="xref" href="SM07_Reconstitution.html">7</a></td><td>Tablets, capsules, oral liquids, injections and mixed powders</td><td class="fx">D ÷ H × Q = amount to give<br><span class="say">D = dose ordered, H = dose on hand, Q = what H comes in. H and Q come from the same strength.</span><br><span class="say">Mixed powder: H and Q come from the final strength. The amount in the vial is not H. The amount of diluent is not Q.</span></td></tr>
-<tr><td><a class="xref" href="SM08_Weight_Based_Doses.html">8</a></td><td>A dose by weight</td><td class="fx">kg × dose per kg = dose<br>For a daily dose: kg × dose per kg ÷ doses in a day = each dose<br><span class="say">Every 12 h: 2. Every 8 h: 3. Every 6 h: 4. Every 4 h: 6.</span><br><span class="say">Need mL? The answer is D. Then D ÷ H × Q.</span></td></tr>
-<tr><td><a class="xref" href="SM09_Pediatric_Safe_Dose_Ranges.html">9</a></td><td>A safe range for a child</td><td class="fx">kg × low dose per kg = lowest safe dose<br>kg × high dose per kg = highest safe dose<br><span class="say">Is the order in between?</span><br><span class="say">Range per day? ordered dose × doses in a day = daily total. Compare that.</span><br><span class="say">The maximum always wins.</span></td></tr>
-<tr><td><a class="xref" href="SM10_IV_Pump_Rates_and_Infusion_Time.html">10</a></td><td>An IV pump, and how long a bag will last</td><td class="fx">mL ÷ hours = mL/h<br>mL ÷ minutes × 60 = mL/h<br>mL ÷ mL/h = hours<br>part of an hour × 60 = minutes<br><span class="say">Finish time: add the hours, then the minutes. 60 minutes or more: subtract 60, add 1 hour. Past 2359: subtract 2400.</span></td></tr>
-<tr><td><a class="xref" href="SM11_Gravity_Drip_Rates.html">11</a></td><td>A gravity drip</td><td class="fx">mL × drop factor ÷ minutes = drops/min<br>mL/h × drop factor ÷ 60 = drops/min<br>60-drop tubing: drops/min = mL/h</td></tr>
-<tr><td><a class="xref" href="SM12_Insulin.html">12</a></td><td>Insulin</td><td class="fx"><span class="say">No formula. Find the row on the scale.</span><br><span class="say">U-100 means 100 units in 1 mL.</span><br>mealtime dose + correction dose = total, only for the same insulin at the same time<br><span class="say">Insulin stays in units. Use an insulin syringe, never a mL syringe.</span></td></tr>
-<tr><td><a class="xref" href="SM13_Heparin_and_Other_Infusions.html">13</a></td><td>Heparin and other infusions ordered by dose</td><td class="fx">D ÷ H × Q = mL/h<br><span class="say">D = dose per hour. H and Q come from the strength on the bag, such as 25 000 units in 500 mL.</span><br><span class="say">By weight: kg × dose per kg first. The answer is D.</span><br>For a dose ordered for each minute: D ÷ H × Q × 60 = mL/h<br>Backwards: mL/h ÷ mL in the bag × drug in the bag = dose per hour (÷ 60 for a dose each minute)</td></tr>
-<tr><td><a class="xref" href="SM14_Intake_and_Output.html">14</a></td><td>Intake and output</td><td class="fx">intake − output = balance<br>mL/h × hours = mL<br>ounces × 30 = mL<br>urine in mL ÷ hours = mL/h<br>fluid limit − intake so far = mL left</td></tr>
-<tr><td><a class="xref" href="SMA_Titrated_Infusions_by_Weight.html">A</a> <span class="badge rn">RN</span></td><td>A titrated infusion by weight, IV insulin, and a child’s maintenance fluid</td><td class="fx">mg in the bag × 1000 ÷ mL in the bag = mcg/mL<br>kg × dose × 60 ÷ mcg/mL = mL/h<br>Backwards: mL/h × mcg/mL ÷ 60 ÷ kg = mcg/kg/min<br>Ordered in mcg/min with no weight: D ÷ H × Q × 60, as in Chapter 13<br>IV insulin: units/h ÷ units in the bag × mL in the bag = mL/h<br>Child’s fluid for 24 h: 100 mL/kg for the first 10 kg, 50 mL/kg for the next 10 kg, 20 mL/kg after that. Then ÷ 24 = mL/h</td></tr>
+<tr><td><a class="xref" href="SM02_Units_and_Conversions.html">2</a></td><td>Changing units</td><td class="fx"><div class="fxs"><span class="ln">Big unit to small unit: × 1000</span><span class="ln">Small unit to big unit: ÷ 1000</span><span class="ln">lb ÷ 2.2 = kg</span><span class="ln">hours × 60 = minutes</span><span class="ln">minutes ÷ 60 = hours</span><span class="ln">percent = g in 100 mL</span><span class="ln">1:1000 = 1 mg/mL; 1:10 000 = 0.1 mg/mL (Chapter 3)</span></div></td></tr>
+<tr><td><a class="xref" href="SM04_The_One_Formula_Tablets_and_Capsules.html">4</a> to <a class="xref" href="SM07_Reconstitution.html">7</a></td><td>Tablets, capsules, puffs, patches, oral liquids, injections and mixed powders</td><td class="fx"><div class="fxs"><span class="ln">D ÷ H × Q = amount to give</span><span class="ln say">D = dose ordered, H = dose on hand, Q = what H comes in. H and Q come from the same strength.</span><span class="ln">Backwards: mL ÷ Q × H = dose given</span><span class="ln">Supply: one dose × doses in a day × days</span><span class="ln">Waste: vial amount − amount you give</span><span class="ln say">Mixed powder: H and Q come from the final strength. The amount of diluent is not Q.</span></div></td></tr>
+<tr><td><a class="xref" href="SM08_Weight_Based_Doses.html">8</a></td><td>A dose by weight</td><td class="fx"><div class="fxs"><span class="ln">kg × dose per kg = dose</span><span class="ln">For a daily dose: kg × dose per kg ÷ doses in a day = each dose</span><span class="ln">A baby’s feed: kg × mL per kg ÷ feeds in a day = each feed (total fluid: take away the IV first)</span><span class="ln say">Every 12 h: 2. Every 8 h: 3. Every 6 h: 4. Every 4 h: 6. Every 3 h: 8.</span><span class="ln say">Need mL? The answer is D. Then D ÷ H × Q.</span></div></td></tr>
+<tr><td><a class="xref" href="SM09_Pediatric_Safe_Dose_Ranges.html">9</a></td><td>A safe range for a child</td><td class="fx"><div class="fxs"><span class="ln">kg × low dose per kg = lowest safe dose</span><span class="ln">kg × high dose per kg = highest safe dose</span><span class="ln say">Is the order in between?</span><span class="ln say">Range per day? ordered dose × doses in a day = daily total. Compare that.</span><span class="ln say">The maximum always wins.</span></div></td></tr>
+<tr><td><a class="xref" href="SM10_IV_Pump_Rates_and_Infusion_Time.html">10</a></td><td>An IV pump, and how long a bag will last</td><td class="fx"><div class="fxs"><span class="ln">mL ÷ hours = mL/h</span><span class="ln">mL ÷ minutes × 60 = mL/h</span><span class="ln">mL ÷ mL/h = hours</span><span class="ln">part of an hour × 60 = minutes</span><span class="ln">The rate changes: mL left ÷ minutes left × 60 = new mL/h</span><span class="ln">IV push: mL in the syringe ÷ minutes = mL each minute</span><span class="ln">mL each minute ÷ 4 = mL every 15 seconds</span><span class="ln">mL in the tubing ÷ total mL in the bag × 100 = % of the dose left behind</span><span class="ln say">Finish time: add the hours, then the minutes. 60 minutes or more: subtract 60, add 1 hour. Past 2359: subtract 2400.</span></div></td></tr>
+<tr><td><a class="xref" href="SM11_Gravity_Drip_Rates.html">11</a></td><td>A gravity drip</td><td class="fx"><div class="fxs"><span class="ln">mL × drop factor ÷ minutes = drops/min</span><span class="ln">mL/h × drop factor ÷ 60 = drops/min</span><span class="ln">60-drop tubing: drops/min = mL/h</span></div></td></tr>
+<tr><td><a class="xref" href="SM12_Insulin.html">12</a></td><td>Insulin</td><td class="fx"><div class="fxs"><span class="ln say">Find the row on the scale.</span><span class="ln say">U-100 means 100 units in 1 mL.</span><span class="ln">mealtime dose + correction dose = total, only for the same insulin at the same time</span><span class="ln">grams of carbohydrate ÷ carbohydrate ratio = units for the food</span><span class="ln">(blood glucose − target) ÷ correction factor = units for a high</span><span class="ln say">Insulin stays in units. Use an insulin syringe, never a mL syringe.</span></div></td></tr>
+<tr><td><a class="xref" href="SM13_Heparin_and_Other_Infusions.html">13</a></td><td>Heparin and other infusions ordered by dose</td><td class="fx"><div class="fxs"><span class="ln">D ÷ H × Q = mL/h</span><span class="ln say">D = dose per hour. H and Q come from the strength on the bag, such as 25 000 units in 500 mL.</span><span class="ln say">By weight: kg × dose per kg first. That is D, up to the maximum.</span><span class="ln">Dose each minute: D ÷ H × Q × 60 = mL/h</span><span class="ln">Backwards: mL/h ÷ mL in the bag × drug in the bag = dose per hour</span><span class="ln">PCA: 60 ÷ lockout in minutes (round up) × dose = the most in 1 hour</span></div></td></tr>
+<tr><td><a class="xref" href="SM14_Intake_and_Output.html">14</a></td><td>Intake and output</td><td class="fx"><div class="fxs"><span class="ln">intake − output = balance</span><span class="ln">mL/h × hours = mL</span><span class="ln">ounces × 30 = mL</span><span class="ln">diaper: wet g − dry g = mL</span><span class="ln">bladder irrigation: total drained − irrigation = urine</span><span class="ln">urine in mL ÷ hours = mL/h</span><span class="ln">fluid limit − intake so far = mL left</span></div></td></tr>
+<tr><td><a class="xref" href="SMA_Titrated_Infusions_by_Weight.html">A</a> <span class="badge rn">RN</span></td><td>A titrated infusion by weight, IV insulin, a child’s maintenance fluid, and a dose by body surface area</td><td class="fx"><div class="fxs"><span class="ln">mg in the bag × 1000 ÷ mL in the bag = mcg/mL</span><span class="ln">kg × dose × 60 ÷ mcg/mL = mL/h</span><span class="ln">Backwards: mL/h × mcg/mL ÷ 60 ÷ kg = mcg/kg/min</span><span class="ln">Body surface area in m²: square root of (cm × kg ÷ 3600)</span><span class="ln">m² × dose per m² = dose</span><span class="ln">No weight in the order: see Chapter 13</span><span class="ln">IV insulin: units/h ÷ units in the bag × mL in the bag = mL/h</span><span class="ln">Child’s fluid for 24 h: 100 mL/kg for the first 10 kg, 50 mL/kg for the next 10 kg, 20 mL/kg after that. Then ÷ 24 = mL/h</span></div></td></tr>
 </tbody></table></div>
 
+<div class="sm-two"><section>
 <h2>Conversions</h2>
 <div class="tbl" role="region" tabindex="0" aria-label="Changing one unit into another"><table>
 <caption>Changing one unit into another</caption>
 <thead><tr><th scope="col">To change</th><th scope="col">Do this</th><th scope="col">Example</th></tr></thead>
 <tbody>
-<tr><td>kg to g</td><td>× 1000</td><td>3.5 kg = 3500 g</td></tr>
-<tr><td>g to mg</td><td>× 1000</td><td>0.5 g = 500 mg</td></tr>
-<tr><td>mg to mcg</td><td>× 1000</td><td>0.1 mg = 100 mcg</td></tr>
-<tr><td>mcg to mg</td><td>÷ 1000</td><td>125 mcg = 0.125 mg</td></tr>
-<tr><td>mg to g</td><td>÷ 1000</td><td>250 mg = 0.25 g</td></tr>
-<tr><td>L to mL</td><td>× 1000</td><td>1.5 L = 1500 mL</td></tr>
-<tr><td>mL to L</td><td>÷ 1000</td><td>750 mL = 0.75 L</td></tr>
-<tr><td>lb to kg</td><td>÷ 2.2</td><td>154 lb = 70 kg</td></tr>
+<tr><td>kg to g</td><td>× 1000</td><td>3.5 kg = 3500 g</td></tr>
+<tr><td>g to mg</td><td>× 1000</td><td>0.5 g = 500 mg</td></tr>
+<tr><td>mg to mcg</td><td>× 1000</td><td>0.1 mg = 100 mcg</td></tr>
+<tr><td>mcg to mg</td><td>÷ 1000</td><td>125 mcg = 0.125 mg</td></tr>
+<tr><td>mg to g</td><td>÷ 1000</td><td>250 mg = 0.25 g</td></tr>
+<tr><td>L to mL</td><td>× 1000</td><td>1.5 L = 1500 mL</td></tr>
+<tr><td>mL to L</td><td>÷ 1000</td><td>750 mL = 0.75 L</td></tr>
+<tr><td>lb to kg</td><td>÷ 2.2</td><td>154 lb = 70 kg</td></tr>
 <tr><td>hours to minutes</td><td>× 60</td><td>1.5 h = 90 min</td></tr>
 <tr><td>minutes to hours</td><td>÷ 60</td><td>45 min = 0.75 h</td></tr>
-<tr><td>ounces to mL</td><td>× 30</td><td>8 oz = 240 mL</td></tr>
+<tr><td>ounces to mL</td><td>× 30</td><td>8 oz = 240 mL</td></tr>
 </tbody></table></div>
 <p>Do not change insulin or heparin units, or mmol, into mg. Use them exactly as they are written.</p>
 
+<h2>Writing a dose safely</h2>
+<div class="tbl" role="region" tabindex="0" aria-label="Safe and unsafe ways to write a dose"><table>
+<caption>Safe and unsafe ways to write a dose</caption>
+<thead><tr><th scope="col">Write this</th><th scope="col">Never this</th><th scope="col">What can go wrong</th></tr></thead>
+<tbody>
+<tr><td>0.5 mg</td><td>.5 mg</td><td>It is read as 5 mg.</td></tr>
+<tr><td>5 mg</td><td>5.0 mg</td><td>It is read as 50 mg.</td></tr>
+<tr><td>mcg</td><td>µg</td><td>It is read as mg.</td></tr>
+<tr><td>units</td><td>U or IU</td><td>U is read as a zero or a 4. IU is read as IV or as 10.</td></tr>
+<tr><td>mL</td><td>cc</td><td>It is read as U (units).</td></tr>
+<tr><td>daily</td><td>QD or OD</td><td>QD is read as QID. OD is read as “right eye”.</td></tr>
+</tbody></table></div>
+<p class="note">From the ISMP Canada Do Not Use list (Institute for Safe Medication Practices Canada, 2025). The full reference is under References on the <a class="xref" href="SM01_Start_Here_Find_Plug_Check.html#about">About This Book</a> page of every chapter.</p>
+</section><section>
 <h2>Rounding</h2>
 <p>Round once, at the end. If the next digit is 5 or more, round up. If it is 4 or less, do not change the last digit you keep. One exception: a weight changed from pounds is rounded to one decimal place and written down first. If your school’s or agency’s rules are different, use theirs.</p>
 <div class="tbl" role="region" tabindex="0" aria-label="The rounding rules used in this book"><table>
@@ -613,29 +720,16 @@ html[data-theme="dark"] .osn-logo-title.on-light{display:none}
 <thead><tr><th scope="col">What you are measuring</th><th scope="col">Keep</th><th scope="col">Example</th></tr></thead>
 <tbody>
 <tr><td>Tablets and capsules</td><td>Do not round</td><td>Whole tablets, or halves of scored tablets</td></tr>
-<tr><td>Liquid or injection, 1 mL or more</td><td>One decimal place</td><td>1.875 mL becomes 1.9 mL</td></tr>
-<tr><td>Liquid or injection, under 1 mL</td><td>Two decimal places</td><td>0.342 mL becomes 0.34 mL</td></tr>
-<tr><td>IV pump rate</td><td>Whole number</td><td>83.33 mL/h becomes 83 mL/h. Your agency may use tenths.</td></tr>
-<tr><td>Gravity drip rate</td><td>Whole number</td><td>31.25 becomes 31 drops/min</td></tr>
-<tr><td>Weight changed from pounds</td><td>One decimal place</td><td>84.09 kg becomes 84.1 kg</td></tr>
-<tr><td>Weight charted in kg</td><td>Do not round</td><td>A 2.85 kg newborn stays 2.85 kg</td></tr>
+<tr><td>Liquid or injection, 1 mL or more</td><td>One decimal place</td><td>1.875 mL becomes 1.9 mL</td></tr>
+<tr><td>Liquid or injection, under 1 mL</td><td>Two decimal places</td><td>0.342 mL becomes 0.34 mL</td></tr>
+<tr><td>IV pump rate</td><td>Whole number</td><td>83.33 mL/h becomes 83 mL/h. Your agency may use tenths.</td></tr>
+<tr><td>Gravity drip rate</td><td>Whole number</td><td>31.25 becomes 31 drops/min</td></tr>
+<tr><td>Weight changed from pounds</td><td>One decimal place</td><td>84.09 kg becomes 84.1 kg</td></tr>
+<tr><td>Weight charted in kg</td><td>Do not round</td><td>A 2.85 kg newborn stays 2.85 kg</td></tr>
 <tr><td>Minutes of infusion time</td><td>Whole number</td><td>39.6 becomes 40 minutes</td></tr>
-<tr><td>A dose in mg, mcg or units</td><td>Do not round</td><td>84.1 × 15 = 1261.5 mg. Round only the final mL.</td></tr>
+<tr><td>A dose in mg, mcg or units</td><td>Do not round</td><td>84.1 × 15 = 1261.5 mg. Round only the final mL.</td></tr>
 </tbody></table></div>
-
-<h2>Writing a dose safely</h2>
-<div class="tbl" role="region" tabindex="0" aria-label="Safe and unsafe ways to write a dose"><table>
-<caption>Safe and unsafe ways to write a dose</caption>
-<thead><tr><th scope="col">Write this</th><th scope="col">Never this</th><th scope="col">What can go wrong</th></tr></thead>
-<tbody>
-<tr><td>0.5 mg</td><td>.5 mg</td><td>It is read as 5 mg.</td></tr>
-<tr><td>5 mg</td><td>5.0 mg</td><td>It is read as 50 mg.</td></tr>
-<tr><td>mcg</td><td>µg</td><td>It is read as mg.</td></tr>
-<tr><td>units</td><td>U or IU</td><td>U is read as a zero or a 4. IU is read as IV or as 10.</td></tr>
-<tr><td>mL</td><td>cc</td><td>It is read as U (units).</td></tr>
-<tr><td>daily</td><td>QD or OD</td><td>QD is read as QID. OD is read as “right eye”.</td></tr>
-</tbody></table></div>
-<p class="note">From the ISMP Canada Do Not Use list (Institute for Safe Medication Practices Canada, 2025). The full reference is under References on the <a class="xref" href="SM01_Start_Here_Find_Plug_Check.html#about">About This Book</a> page of every chapter.</p>
+</section></div>
 
 <h2>Red flags used in this book</h2>
 <ul>
@@ -643,19 +737,19 @@ html[data-theme="dark"] .osn-logo-title.on-light{display:none}
 <li>An answer that looks wrong, such as 10 or 1000 times too big or too small.</li>
 <li>More than 3 tablets or capsules for one dose.</li>
 <li>An answer that is not a whole tablet or half of a scored tablet.</li>
-<li>More than 30 mL of an oral liquid for one dose.</li>
-<li>More than 1 mL for one subcut injection, or more than 3 mL in one IM site. Limits are lower for the deltoid and for children.</li>
+<li>More than 30 mL of an oral liquid for one dose.</li>
+<li>More than 1 mL for one subcut injection, or more than 3 mL in one IM site. Limits are lower for the deltoid and for children.</li>
 <li>A dose that needs more than one vial or ampoule.</li>
 <li>A child’s dose outside the safe range. A child’s dose bigger than the usual adult dose.</li><li>For any patient, a dose or a 24-hour total from every product over the maximum.</li>
-<li>A blood glucose below 4.0 mmol/L. Give no mealtime or correction insulin. Follow the hypoglycemia protocol right away.</li>
+<li>A blood glucose below 4.0 mmol/L. Give no mealtime or correction insulin. Follow the hypoglycemia protocol right away.</li>
 <li>An insulin dose that will not fit in one insulin syringe, or is much bigger than the patient’s usual dose.</li>
 <li>A pump rate or screen that does not match the order, or does not check backwards. A drug not chosen from the pump’s drug library. A titrated dose outside the ordered range.</li>
 <li>A gravity drip much faster than one drop a second.</li>
-<li>Potassium chloride by IV push or IM. IV potassium chloride that is not from a premixed bag, or not on a pump. IV potassium chloride faster than your agency’s limit (often 10 mmol each hour).</li>
-<li>For an adult, urine output below 30 mL/h. A large positive or negative fluid balance.</li>
+<li>Potassium chloride by IV push or IM. IV potassium chloride that is not from a premixed bag, or not on a pump. IV potassium chloride faster than your agency’s limit (often 10 mmol each hour).</li>
+<li>For an adult, urine output below 30 mL/h, or below 0.5 mL for each kg each hour. A large positive or negative fluid balance. Bladder irrigation: less out than in.</li>
 </ul>
 <p class="sm-say">A red flag means: Stop. Recheck. Ask.</p>
-<p class="note">These are teaching limits used so that the book is consistent. They are not a drug reference. Follow the order, the label and your agency’s policy.</p>
+<p class="note">These limits are for learning. They are not a drug reference. Follow the order, the label and your agency’s policy.</p>
 </main>
 <footer class="osn-footer" role="contentinfo">
   <p>OpenSourceNursing.ca — Authored &amp; Maintained by Andrew Lee, BEd, BN, MN, RN, CCN(C) • Open Source Nursing. All textbooks, lecture presentations, and clinical tools are licensed under <a href="https://creativecommons.org/licenses/by-nc-sa/4.0/" target="_blank" rel="noopener">Creative Commons CC BY-NC-SA 4.0</a>.</p>

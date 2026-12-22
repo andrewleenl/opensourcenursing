@@ -1,6 +1,7 @@
 """Chapter 15: The Survival Test. Thirty mixed questions covering every chapter."""
 from lib import *
 import ch12
+import drill
 
 N = 15
 
@@ -116,9 +117,9 @@ def build(shell):
     assert 3.8 < ch12.LOW and ch12.correction(9.0)[0] == 2
     bank.mc("Before lunch the blood glucose is <strong>3.8 mmol/L</strong>. Order: <strong>insulin aspart 7 units subcut with lunch, plus correction insulin by the scale</strong> (Table 12.2). What do you do?",
             ["Give 7 units, since the scale gives no correction dose.",
-             "Give no mealtime or correction insulin now. Follow the hypoglycemia protocol.",
-             "Give 7 units plus 2 units of correction insulin.",
-             "Wait for the next scheduled reading, then decide."], "b",
+             "Give no insulin now. Follow the hypoglycemia protocol.",
+             "Give 7 units plus 2 units of correction insulin, 9 in all.",
+             "Give nothing. Wait for the next scheduled reading, then decide."], "b",
             "<strong>B is correct.</strong> 3.8 mmol/L is below 4.0 mmol/L. That is hypoglycemia. Treat it as your agency’s protocol says. Tell the prescriber. The prescriber decides about the mealtime dose. <strong>A is incorrect:</strong> any insulin now lowers a low blood glucose further. <strong>C is incorrect:</strong> 2 units is for the 8.1 to 10.0 row, and 3.8 is far below it. <strong>D is incorrect:</strong> a low blood glucose is treated now." + rev_mc(12))
     u2, label2 = ch12.correction(9.0)
     assert 7 + u2 == 9
@@ -149,12 +150,14 @@ def build(shell):
 <p>This is the last chapter. It tests what you learned in Chapters 1 to 14.</p>
 <ol class="steps">
 <li><strong>Use your calculator.</strong> Use the one you will use in your real tests.</li>
-<li><strong>Find, Plug, Check.</strong> The same three steps, every time.</li>
+<li><strong>Find, Plug, Check.</strong> The same three steps, every time. Guess the answer before you plug ({ch_link(5)}).</li>
 <li><strong>Round once, at the end.</strong> The rounding rules are in {ch_link(1)}.</li>
 <li><strong>Look for the red flag.</strong> Some questions show a wrong answer or ask what you would do. A red flag means: Stop. Recheck. Ask.</li>
 <li><strong>Type or choose your answer, then check it.</strong> Every question shows the solution and tells you which chapter to review.</li>
 </ol>
-<p>The test has two forms. Form A is questions 1 to 30 (Table 15.1 and Figure 15.1). Form B is questions 31 to 60. It has the same three parts and all new numbers. Do Form A when you finish the book. Save Form B for a week later, or for the day before your real test.</p>
+<p>The test has two forms. Form A is questions 1 to 30 (Table 15.1 and Figure 15.1). Form B is questions 31 to 60. It has the same three parts and all new numbers. Do Form A when you finish the book. Save Form B for a week later, or for two days before your real test.</p>
+<p>Is your real test coming soon? <a class="xref" href="#test-day">Your Next Math Test</a> has a plan for the week and for the day.</p>
+<p>Not sure how to choose a formula? Read <a class="xref" href="#which">Which Formula?</a> first.</p>
 <div class="sm-wrap">
 {fig("fig_ch15_map", "Figure 15.1", "Form A of the Survival Test. Form B has the same three parts, with questions 31 to 60.",
      "Thirty numbered boxes, one for each question, in three rows of different colours. Part 1: questions 1 to 12, chapters 1 to 7. Part 2: questions 13 to 22, chapters 8 to 11. Part 3: questions 23 to 30, chapters 12 to 14. Below: 30 questions. No new math. Find. Plug. Check.")}
@@ -167,37 +170,106 @@ def build(shell):
 </div>
 <p class="osn-x-row"><a class="osn-x-btn primary" href="#practice-1">Start Form A →</a><a class="osn-x-btn" href="{SHEET_FILE}">Formula sheet</a></p>"""
 
+    # the answers under Table 15.3, worked out here
+    a = [dhq(0.25, "g", 250, "mg", 1)["ans"], 800 / 10, dhq(0.8, "mg", 2, "mg", 1)["ans"], rnd(500 * 20 / 300, 0), 950 / 25000 * 500, 300 / 75,
+         dhq(21.5 * 10, "mg", 100, "mg", 5)["ans"], 26 * 45 / 2]
+    assert [round(x, 6) for x in a] == [1, 80, .4, 33, 19, 4, 10.8, 585], a
+    which = f"""<h2>Which Formula?</h2>
+<p>In each chapter, you knew which formula to use. On a test, and at work, nobody tells you. Here is how to choose.</p>
+<div class="sm-wrap">
+{fig("fig_ch15_which", "Figure 15.2", "The unit of the answer tells you the formula.",
+     "What unit does the answer need? Tablets or capsules: D divided by H times Q. mL: D divided by H times Q. mL per hour, when the order gives only mL and time: mL divided by hours. If the time is in minutes: mL divided by minutes, times 60. mL per hour, when the order gives a drug dose for each hour: D divided by H times Q. Drops per minute: mL times drop factor divided by minutes. Hours: mL divided by mL per hour. mg, mcg or units: kg times the dose for each kg. Then three checks. 1: Do you see per kg? Do the weight first. 2: Do you see per minute, for a pump? Times 60. 3: Do the units match? Fix them first.")}
+<ol class="steps">
+<li><strong>Read the last line first.</strong> What does it ask for? Write down the unit of the answer.</li>
+<li><strong>Find that unit</strong> in Figure 15.2. The formula is beside it.</li>
+<li><strong>Look for “/kg”.</strong> If you see it, find the dose by weight first. That answer is your D.</li>
+<li><strong>Look for “/min”.</strong> If a drug is ordered for each minute and the pump runs in mL/h, multiply by 60.</li>
+<li><strong>Match the units.</strong> Then plug.</li>
+</ol>
+<h3>Three things that fool people</h3>
+<ul>
+<li><strong>mL/h can come from more than one formula.</strong> Look at the order. If it gives only mL and time, use mL ÷ hours. Is the time in minutes? Use mL ÷ minutes × 60. If it gives a drug dose, such as units/h, use D ÷ H × Q.</li>
+<li><strong>Some numbers do not go in the formula.</strong> Age, bottle size, room number and expiry date are in the question because they are on real charts and labels. Plug in only the numbers your formula asks for. You still check the age and the expiry date for safety.</li>
+<li><strong>“For each dose” or “for each day”.</strong> If the order is for a whole day, divide by the doses in a day.</li>
+</ul>
+</div>
+<h3>Try it: choose, then plug</h3>
+<p>Cover the two columns on the right in Table 15.2. Read each line and choose. Then work out the answers.</p>
+{table("Table 15.2 Eight questions, and how to choose", ["", "The question", "The answer needs", "So use"], [
+    ["1", "cefuroxime 0.25 g PO. Label: 250 mg tablets. How many tablets?", "tablets", "Fix the units. Then D ÷ H × Q."],
+    ["2", "800 mL of normal saline over 10 hours, on a pump. What rate?", "mL/h, from mL and time", "mL ÷ hours"],
+    ["3", "hydromorphone 0.8 mg subcut. Label: 2 mg/mL. How many mL?", "mL", "D ÷ H × Q"],
+    ["4", "500 mL of Ringer’s lactate over 5 hours, by gravity, 20 drops/mL. What drip rate?", "drops/min", "mL × drop factor ÷ minutes"],
+    ["5", "heparin 950 units/h. Bag: 25\u00a0000 units in 500 mL. What rate?", "mL/h, from a drug dose", "D ÷ H × Q"],
+    ["6", "300 mL left in the bag. The pump runs at 75 mL/h. How long will it last?", "hours", "mL ÷ mL/h"],
+    ["7", "A child weighs 21.5 kg. ibuprofen 10 mg/kg PO. Label: 100 mg/5 mL. How many mL?", "mL, and there is a “/kg”", "Weight first: kg × dose for each kg. Then D ÷ H × Q."],
+    ["8", "A child weighs 26 kg. amoxicillin 45 mg/kg/day in 2 divided doses. How many mg in each dose?", "mg for each dose", "kg × dose for each kg ÷ doses in a day"],
+])}
+<p><strong>Answers:</strong> (1) {fmt(a[0])} tablet; (2) {fmt(a[1])} mL/h; (3) {fmt(a[2])} mL; (4) {fmt(a[3])} drops/min; (5) {fmt(a[4])} mL/h; (6) {fmt(a[5])} hours; (7) {fmt(a[6])} mL; (8) {fmt(a[7])} mg.</p>
+<p class="osn-x-row"><a class="osn-x-btn primary" href="#practice-1">Start Form A →</a><a class="osn-x-btn" href="{SHEET_FILE}">Formula sheet</a></p>"""
+
     p1 = """<p>Chapters 1 to 7. Twelve questions.</p>"""
     p2 = """<p>Chapters 8 to 11. Ten questions.</p>"""
     p3 = f"""<p>Chapters 12 to 14. Eight questions. Questions 23 and 24 use this example scale (Table 12.2).</p>
 {ch12.scale_table("Table 12.2 (repeated) An example correction scale")}"""
 
     after = f"""<h2>After the Test</h2>
-<p>Look at your score in the menu. It shows how many you have right in each part. Your score is saved only in this browser, on this device. It is not sent to anyone. Clearing your browser data erases it.</p>
+<div id="testReport"></div>
+<p>On the website, this page lists the chapters to review, from the questions you missed. The menu shows how many you have right in each part. Your score is saved only in this browser, on this device. It is not sent to anyone. Clearing your browser data erases it.</p>
 <ol class="steps">
-<li><strong>Every question right?</strong> Well done. Come back in a few weeks and do <a href="#practice-b1">Form B</a>. Math skills fade without practice.</li>
-<li><strong>Some wrong?</strong> Open the solution for each one. It names the chapter to review. Go back, do that chapter’s practice questions, then try the question again.</li>
-<li><strong>The same kind of mistake more than once?</strong> That is useful to know. Common repeated mistakes are a missed unit, a missed × 60, or an answer nobody checked.</li>
+<li><strong>Every question right?</strong> Well done. Come back in a few weeks and do the other form. <a href="#practice-b1">Form B</a> has all new numbers. Math skills fade without practice.</li>
+<li><strong>Some wrong?</strong> Find each one in Table 15.4 to see its chapter. Start with the chapter you missed the most. Go back, do that chapter’s practice questions, then try the question again.</li>
+<li><strong>The same kind of mistake more than once?</strong> That is useful to know. Common repeated mistakes are a missed unit, a missed × 60, an answer nobody checked, or the wrong formula. For that one, read <a class="xref" href="#which">Which Formula?</a> again.</li>
+<li><strong>Ready to check someone else’s math?</strong> Do <a href="#practice-check">The Second Check</a>. Twelve calculations are finished. You find the mistake, if there is one.</li>
+<li><strong>Want more?</strong> <a href="#endless">Endless Practice</a>, on the website, makes new questions for as long as you like. It keeps track of the kinds of math you miss.</li>
 </ol>
+<!--which chapter-->
 {box("scope-in-practice", "Your school’s tests", "<p>Your school sets the pass mark and the rules for its own medication math tests. These rules include which calculator you may use and how to round. If they are different from this book, use theirs.</p>")}
 <p class="sm-say">Find. Plug. Check. Every time, for every patient.</p>
 {next_row(N)}"""
 
 
+    plan = f"""<h2>Your Next Math Test</h2>
+<p>Most nursing schools have a medication math test, and some ask for a very high mark. Here is a plan for the week before. It uses two things that help most: spread the practice over several days, and test yourself instead of reading again ({DON_CITE}).</p>
+{table("Table 15.3 One week, about half an hour on most days", ["Days left", "What to do"], [
+    ["7", "Do <a href='#practice-1'>Form A</a>, even if you did it before. No notes. This day and the Form B day take longer. Then use <a href='#after'>After the Test</a> to list the chapters to review."],
+    ["6", "The chapter you missed most. Read its Survival Card. Then do Practice Set 1 again."],
+    ["5", "The next chapter on your list. Do the same."],
+    ["4", "<a href='#which'>Which Formula?</a> Cover the columns on the right and choose. Then ten mixed questions from <a href='#endless'>Endless Practice</a>, on the website."],
+    ["3", "Every question you missed on Form A. Do it again on paper, with no solution in front of you."],
+    ["2", "<a href='#practice-b1'>Form B</a>, like the real test: your school’s time limit, your school’s calculator, no phone."],
+    ["1", "Only the questions you missed on Form B. Read your school’s rounding rules. Pack your calculator. Then stop, and sleep."],
+], row_head=True)}
+<p>Only two days left? Do Form A today. Tomorrow, do only the questions you missed.</p>
+<h3>In the test</h3>
+<ol class="steps">
+<li><strong>Read the last line first.</strong> Write down the unit of the answer.</li>
+<li><strong>Write before you type.</strong> Write D, H and Q with their units. Fix the units on paper.</li>
+<li><strong>Guess, then plug.</strong> If the answer is far from your guess, look at the order and the label again.</li>
+<li><strong>Stuck? Mark it and move on.</strong> Come back at the end. An easier question can remind you how.</li>
+<li><strong>Keep the last five minutes to check.</strong> Look at each answer: the unit, the rounding, the zero before the point. Change an answer only if you find the mistake.</li>
+</ol>
+{box("math-tip", "If your mind goes blank", "<p>This happens to many good students. It does not mean you cannot do the math.</p><ol><li>Put the pencil down. Breathe out slowly, two times.</li><li>Write the formula for this question.</li><li>Find one number, and write it under its place. For D ÷ H × Q, start with the strength on the label, such as 250 mg. That is H.</li><li>Find the next number.</li></ol><p>You do not have to see the whole answer. You only have to do the next step.</p>")}
+{box("scope-in-practice", "Ask for help early", "<p>Do math tests make you feel ill, or stop you from sleeping? Tell your instructor before the test, not after. Most schools have a learning centre and an accessibility office. You may be able to get a tutor, more time or a quiet room.</p><p>The same goes for a failed test. Ask to see it. Find out which step went wrong. It is often one habit, and one habit can be fixed.</p>")}"""
+
     pages = [
         ("before", "Before You Start", "text", before),
+        ("which", "Which Formula?", "text", which),
+        ("test-day", "Your Next Math Test", "text", plan),
         ("practice-1", "Form A, Part 1: Questions 1 to 12", "questions", p1, part1),
         ("practice-2", "Form A, Part 2: Questions 13 to 22", "questions", p2, part2),
         ("practice-3", "Form A, Part 3: Questions 23 to 30", "questions", p3, part3),
         ("after", "After the Test", "text", after),
+        ("endless", "Endless Practice", "text", drill.PAGE),
     ]
     doc = shell.chapter(N, "Chapter 15 of Survival Math: A Canadian Open Text. The Survival Test: two forms of thirty mixed medication math questions covering every chapter, with full solutions.",
                         ["This is the Survival Test: 30 questions that cover every chapter in the book. A second form, with 30 more, is ready for when you want to try again.",
                          "There is no new math. Use your calculator, round once at the end, and check every answer."],
-                        pages, bank, [], tool=None, search_hint="e.g. heparin, drops",
+                        pages, bank, [], tool={"id": "endless", "label": "Endless Practice"}, extra_data={"drill": drill.DATA, "chapters": {c: {"f": FILES[c], "t": TITLES[c]} for c in range(1, 15)}}, search_hint="e.g. heparin, drops",
                         flat=True,
                         how=["Read <strong>Before You Start</strong> first.",
                              "After you finish the book, do the three parts of Form A in order. Or go directly to the part for the chapters you have done.",
                              "Type or choose each answer, then select <strong>Check answer</strong>. Every question shows the solution and the chapter to review.",
+                             "Use <strong>Endless Practice</strong> any time, for one kind of math or a mix.",
                              "Keep the formula sheet open in another tab if you need it."])
     return FILES[N], doc, bank

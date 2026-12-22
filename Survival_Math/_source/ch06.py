@@ -62,6 +62,9 @@ def build(shell):
 <li><strong>Plug</strong> them into the one formula.</li>
 <li><strong>Round</strong> the answer to fit the syringe.</li>
 <li><strong>Check</strong> that the volume is safe for the route.</li>
+<li>Work out the smallest and largest volume when an order gives a dose range.</li>
+<li>Work out how much of a vial to waste.</li>
+<li>Work out how much of a prefilled syringe to keep, and how much to push out.</li>
 <li>Work out how much to push every 15 seconds when an IV drug is given over a set number of minutes.</li>
 </ol>
 <p>This is the same math as {ch_link(5)}. What changes is the syringe and the stakes. An injection cannot be taken back.</p>"""
@@ -102,13 +105,13 @@ def build(shell):
                          "morphine 4 mg IV every 4 hours as needed for pain", "morphine 10 mg/mL · 1 mL ampoule",
                          4, "mg", 10, "mg", 1, 0.4,
                          "<p>The units match: mg and mg.</p><p>D is smaller than H, so the answer must be less than 1 mL. It is.</p><p>Under 1 mL, so use a 1 mL syringe. Write 0.4, never .4.</p><p>Morphine is a high-alert medication. Follow your agency’s double-check policy.</p>",
-                         "Give 0.4 mL.")
+                         "Give 0.4 mL. The ampoule still holds 0.6 mL. Discard it with a witness, as your agency’s policy on opioids says.")
     s63 = f"""<h2>6.3 Find, Plug, Check</h2>
 <p>The three steps are the same as always.</p>
 <ol class="steps">
 <li><strong>Find.</strong> Find D on the order. Find H and Q in the strength on the vial or ampoule.</li>
 <li><strong>Plug.</strong> Type D ÷ H × Q = on your calculator. Round at the end to fit the syringe.</li>
-<li><strong>Check.</strong> Ask the five survival questions in <a href="#s6-5">6.5</a>. Do this before you draw up anything.</li>
+<li><strong>Check.</strong> Ask the five survival questions in <a href="#s6-8">6.8</a>. Do this before you draw up anything.</li>
 </ol>
 {ex1}"""
 
@@ -137,11 +140,76 @@ def build(shell):
 <p>Same formula. Same three steps. Press the keys as you read.</p>
 {ex2}{ex3}{ex4}{ex5}
 {box("clinical-safety", "IV doses: the math gives the amount, not the speed", "<p>For an IV drug, your answer is the amount to draw up. Your agency’s IV drug guide tells you how to give it: pushed, diluted or in a bag. It also tells you how fast. Some drugs, such as calcium and potassium, can cause serious harm if they are given too fast.</p>")}
-{box("clinical-judgment", "Pushing an IV dose over time", "<p>The guide may say to push a drug over a set number of minutes. If so, find how much to give each minute: divide the mL in the syringe by the minutes. If the guide says to dilute the drug first, use the total mL in the syringe after you dilute.</p><p>Look back at Example 2: furosemide 40 mg is 4 mL. Suppose the guide says to push it over 2 minutes: 4 ÷ 2 = 2 mL each minute. A minute has four 15-second blocks, so 2 ÷ 4 = 0.5 mL every 15 seconds. Check: 2 minutes has eight 15-second blocks, and 0.5 × 8 = 4 mL.</p><p>Watch a clock with a second hand as you push. If you get ahead of the clock, pause, then go on at the right speed.</p>")}
+{box("clinical-judgment", "Pushing an IV dose over time", "<p>The guide may say to push a drug over a set number of minutes. If so, find how much to give each minute: divide the mL in the syringe by the minutes. If the guide says to dilute the drug first, use the total mL in the syringe after you dilute.</p><p>Look back at Example 2: furosemide 40 mg is 4 mL. Suppose the guide says to push it over 2 minutes: 4 ÷ 2 = 2 mL each minute. A minute has four 15-second blocks, so 2 ÷ 4 = 0.5 mL every 15 seconds. Check: 2 minutes has eight 15-second blocks, and 0.5 × 8 = 4 mL.</p><p>Watch a clock with a second hand as you push. If you get ahead of the clock, pause, then go on at the right speed.</p><p>" + ch_link(10) + " has more on pushes, and on what is left in the tubing.</p>")}
 {ex6}
 {box("clinical-safety", "Heparin: ten times the dose", "<p>Heparin vials come in 1000 units/mL and in 10 000 units/mL, and they look alike. The same volume from the stronger vial is ten times the dose.</p><p>Read the strength on the label every time, before you draw up. Heparin is a high-alert medication: follow your agency’s double-check policy.</p>")}"""
 
-    s65 = f"""<h2>6.5 Survival Checks</h2>
+    lo, hi = dhq(2.5, "mg", 10, "mg", 1), dhq(5, "mg", 10, "mg", 1)
+    assert (lo["ans"], hi["ans"]) == (0.25, 0.5) and 24 / 4 * 5 == 30
+    ex7 = ex("ex7", 7, "A dose range", "Two doses in one order, so do the math twice.", [
+        ("Find", "<p>Low D = 2.5 mg</p><p>High D = 5 mg</p><p>H = 10 mg</p><p>Q = 1 mL</p>"),
+        ("Plug", "<p>The low dose:</p>" + keys(["2.5", "÷", "10", "×", "1"], "0.25") + "<p>The high dose:</p>" + keys(["5", "÷", "10", "×", "1"], "0.5")),
+        ("Check", "<p>The units match: mg and mg.</p><p>5 mg is double 2.5 mg, and 0.5 mL is double 0.25 mL.</p><p>Look at the chart. When was the last dose, and how much was it? If it was less than 4 hours ago, follow your agency’s policy (see below).</p>"),
+        ("Give", give("Give 0.25 mL to 0.5 mL. Assess the patient, then choose.")),
+    ], cards=pair("morphine 2.5 to 5 mg subcut every 4 hours as needed for pain", "morphine 10 mg/mL · 1 mL ampoule"))
+    s6r = f"""<h2>6.5 Orders with a Dose Range</h2>
+<p>Some orders give two doses, such as “morphine 2.5 to 5 mg”. This is a range order. It is common for pain medication. The nurse chooses a dose inside the range.</p>
+{ex7}
+<p>The math gives you the smallest and the largest volume. It does not choose the dose. You do that at the bedside, after you look at the patient (Table 6.3).</p>
+{table("Table 6.3 Look at these before you choose a dose in the range", ["Look at", "Ask"], [
+    ["Pain", "How bad is it? Can the patient move, cough and sleep?"],
+    ["Sedation and breathing", "Is the patient hard to wake? Are the respirations slow? If so, give no opioid. Get help."],
+    ["The last dose", "When was it? How much was it? Did it work?"],
+    ["The patient", "Are they older, frail or new to opioids? Do they have kidney or lung disease? Start at the low end."],
+], row_head=True)}
+<p>For a first dose, when you do not know how the patient will react, start at the low end. Then check the patient again when the drug should be working.</p>
+<h3>How much can the order add up to?</h3>
+<p>Every 4 hours is 24 ÷ 4 = 6 doses in a day. The highest dose is 5 mg, so this order allows up to 6 × 5 = 30 mg in 24 hours. If that looks like too much for the patient, ask before the first dose.</p>
+{box("clinical-safety", "Can you give the rest early?", f"<p>You give 2.5 mg at 0800. At 0900 the patient still has pain. Can you give the other 2.5 mg now, or must you wait until 1200?</p><p>Nurses read this order in different ways. ISMP Canada says each agency needs a policy, so that everyone reads it the same way ({RANGE_CITE}). Know your policy. If it does not give you a clear answer, call the prescriber. Do not guess, and do not give more until you know. Call right away, because the patient is in pain. While you wait, use comfort measures, and any other pain medication that is ordered and due.</p>")}"""
+
+    assert 1.2 / 2 * 1 == .6 and round(1 - .6, 9) == .4 and round(2 - 1.2, 9) == .8 and .4 * 2 == .8
+    ex8 = ex("ex8", 8, "Give part, waste part", "The dose is less than the ampoule.", [
+        ("Find", "<p>D = 1.2 mg</p><p>H = 2 mg</p><p>Q = 1 mL</p><p>The ampoule = 1 mL</p>"),
+        ("Give", keys(["1.2", "÷", "2", "×", "1"], "0.6 mL")),
+        ("Waste", "<p>mL in the ampoule − mL you give</p>" + keys(["1", "−", "0.6"], "0.4 mL")),
+        ("The waste by weight", "<p>Some records ask for mg:</p>" + keys(["2", "−", "1.2"], "0.8 mg")),
+        ("Check", "<p>The two parts must add up. 0.6 + 0.4 = 1 mL, and 1.2 + 0.8 = 2 mg.</p><p>0.4 mL × 2 mg in each mL = 0.8 mg. It matches.</p>"),
+        ("Answer", give("Give 0.6 mL (1.2 mg). Waste 0.4 mL (0.8 mg)."))],
+        cards=pair("hydromorphone 1.2 mg subcut now", "hydromorphone 2 mg/mL<small>1 mL ampoule</small>"))
+    swaste = f"""<h2>6.6 What Is Left in the Vial</h2>
+<p>An ampoule or a single-dose vial often holds more than you need. The part you do not give is called the <strong>waste</strong>. (A multiple-dose vial is different. The rest may be kept, if your agency allows it.) For opioids and some other drugs, you must show where every mg went. A second person, the <strong>witness</strong>, watches you discard the waste. Then you both sign.</p>
+<div class="sm-formula" role="group" aria-label="The waste formula"><span class="lbl">The waste</span>
+<span class="f">Amount in the vial − Amount you give = Waste</span></div>
+{beside(ex8, fig("fig_ch06_waste", "Figure 6.2", "Example 8: the two parts must add up to the whole ampoule.",
+     "A tall column stands for the 1 mL ampoule, which holds 2 mg. The lower part is what you give: 0.6 mL, 1.2 mg. The upper part is the waste: 0.4 mL, 0.8 mg. Below: 0.6 + 0.4 = 1 mL and 1.2 + 0.8 = 2 mg."))}
+{box("clinical-safety", "Waste it with a witness", "<ul><li>Do it right away, as your agency’s policy says. Do not put the rest in your pocket for later.</li><li>The witness must see the drug being discarded, not only hear about it.</li><li>Never sign for waste that you did not see. If someone asks you to, say no and tell the nurse in charge.</li><li>Do not keep the rest for the next dose, or for another patient. A single-dose vial is for one patient, one time.</li></ul>")}
+<p>A vial can hold a little more than its label says. Use the label for the math. If what is left does not look right, tell your witness before you discard it.</p>"""
+
+    assert round(90 / 100, 9) == .9 and round(1 - .9, 9) == .1 and round(.025 * 100, 9) == 2.5
+    ex9 = ex("ex9", 9, "Keep part, push out part", "The dose is less than the full syringe.", [
+        ("Find", "<p>D = 90 mg, H = 100 mg, Q = 1 mL</p>"),
+        ("Plug", "<p>What to keep:</p>" + keys(["90", "÷", "100", "×", "1"], "0.9 mL")),
+        ("Push out", keys(["1", "−", "0.9"], "0.1 mL") + "<p>Hold the needle up, so that the air bubble goes out first. Stop when the stopper is at the 0.9 line.</p>"),
+        ("Check", "<p>100 mg in 1 mL means 0.1 mL is 10 mg. 100 − 10 = 90 mg. It matches the order.</p>"),
+        ("Answer", give("Push out 0.1 mL. Give the 0.9 mL that is left.")),
+    ], cards=pair("enoxaparin 90 mg subcut every 12 hours", "enoxaparin 100 mg/1 mL<br>prefilled syringe"))
+    spre = f"""<h2>6.7 Prefilled Syringes</h2>
+<p>Some drugs come in a syringe that is already full. Enoxaparin, a blood thinner, is one that you will use often. The label gives the whole syringe: 80 mg/0.8 mL means 80 mg in the 0.8 mL that is in there.</p>
+<p>Ask one question first: <strong>is my dose the whole syringe?</strong></p>
+{table("Table 6.4 The whole syringe, or part of it?", ["Your dose", "What to do", "The air bubble"], [
+    ["The whole syringe", "Give all of it. There is no math.", "Leave it in. If you push it out, you lose some of the drug."],
+    ["Less than the syringe", "Use a syringe with lines on it. Push out the extra until only your dose is left.", "Push it out, with the extra drug."],
+    ["More than the syringe", "Get a syringe with more mg in it. Do not guess, and do not round down. No syringe holds the dose? Ask pharmacy.", "Follow the label on the new one."]], row_head=True)}
+<div class="sm-wrap">
+{fig("fig_ch06_prefilled", "Figure 6.3", "Example 9: before, and after.",
+     "Two prefilled syringes with lines from 0 to 1 mL. The first is full, 100 mg in 1 mL. The last 0.1 mL is highlighted: push this out. The second has the stopper at 0.9 mL, which is 90 mg. Below: 1 − 0.1 = 0.9 mL and 100 − 10 = 90 mg.")}
+<p>The bubble rule comes from the Canadian label for one brand of enoxaparin ({LOV_CITE}). Other drugs and brands can be different. Read the one you have.</p>
+<p>Not every prefilled syringe has lines. If yours has none, you cannot measure part of it. On that brand, the 60 mg, 80 mg and 100 mg syringes have a line every 0.025 mL, which is 2.5 mg. Is your dose between two lines? Ask pharmacy.</p>
+</div>
+{box("clinical-safety", "Same volume, different dose", f"<p>Enoxaparin comes in two strengths. A syringe of 80 mg/0.8 mL and a syringe of 120 mg/0.8 mL hold the same 0.8 mL. The second has 40 mg more drug in it. Match the <strong>mg</strong> to the order, never the mL.</p>")}
+{ex9}"""
+
+    s65 = f"""<h2>6.8 Survival Checks</h2>
 <p>Ask these five questions every time, before you draw up anything.</p>
 {checks([
     ("Do the units match?", [f"mg with mg. Units with units. If they do not match, change D to the label’s unit first. See {ch_link(2)}."]),
@@ -154,10 +222,10 @@ def build(shell):
 {box("clinical-safety", "High-alert medications", "<p>Opioids, insulin and heparin can cause serious harm if the dose is wrong. Most agencies require an independent double check for some or all of them. Know your agency’s list and follow it every time.</p>")}
 {box("clinical-safety", "When an answer fails a check", "<p>Stop. Do not draw it up. Then use the steps in " + ch_link(4) + ".</p>")}"""
 
-    s66 = f"""<h2>6.6 Plug It In</h2>
+    s66 = f"""<h2>6.9 Plug It In</h2>
 <p>Try the formula with your own numbers. The tool shows the keys to press, rounds the answer, picks a syringe and checks the volume for the route.</p>
 <p class="note">This is a practice tool for learning. Do not use it for patient care.</p>
-{plugml("inj", "6.5", routes=[("iv", "IV"), ("im", "IM"), ("subcut", "Subcut")])}
+{plugml("inj", "6.8", routes=[("iv", "IV"), ("im", "IM"), ("subcut", "Subcut")])}
 <h3>Numbers to try</h3>
 <ul>
 <li>Order 4 mg. Label 10 mg in 1 mL. Route IV.</li>
@@ -175,6 +243,8 @@ def build(shell):
 <ul><li>Under 1 mL: 1 mL syringe, two decimal places.</li><li>1 mL to 3 mL: 3 mL syringe, one decimal place.</li><li>More than 3 mL: 5 mL or 10 mL syringe, one decimal place.</li></ul>
 <h3>The five survival checks</h3>
 <ol><li>Do the units match?</li><li>Is this the strength in your hand?</li><li>Does the size make sense?</li><li>Is it rounded for the syringe?</li><li>Is the volume right for the route?</li></ol>
+<h3>Three special orders</h3>
+<ul><li>A dose range: do the math for the low dose and the high dose. Look at the patient before you choose.</li><li>Waste: amount in the vial − amount you give. For opioids and some other drugs, you need a witness. You both sign.</li><li>A prefilled syringe: is your dose the whole syringe? Give all of it. Is it less? D ÷ H × Q is what you keep. Is it more? Get a different syringe.</li></ul>
 <h3>Red flags</h3>
 <ul><li>More than 1 mL for one subcut injection.</li><li>More than 3 mL in one IM site.</li><li>More than one vial or ampoule for one dose.</li></ul>
 <p class="sm-say">A red flag means: Stop. Recheck. Ask.</p>
@@ -186,11 +256,14 @@ def build(shell):
 
 
     terms = [
+        {"t": "prefilled syringe", "d": "A syringe that comes with the drug already in it. The label gives the drug in the whole syringe, such as 80 mg/0.8 mL."},
+        {"t": "waste", "d": "The part of a vial or ampoule that is not given. For opioids and some other drugs, a witness watches it being discarded, and both people sign."},
         {"t": "ventrogluteal", "d": "A large muscle on the side of the hip. It is a common IM site and can take up to 3 mL."},
         {"t": "deltoid", "d": "A small muscle in the upper arm. For an IM injection it often takes 1 mL or less."},
         {"t": "opioid", "d": "A strong pain medication, such as morphine or hydromorphone. Opioids are high-alert medications."},
         {"t": "IV drug guide", "d": "Your agency’s guide that says how to give each IV drug: pushed, diluted or in a bag, and how fast."},
         {"t": "IV push", "d": "Giving a drug from a syringe into an IV line, slowly, over the minutes your IV drug guide says."},
+        {"t": "range order", "d": "An order that gives a low dose and a high dose, such as morphine 2.5 to 5 mg. The nurse assesses the patient and chooses a dose inside the range, as agency policy says."},
         {"t": "vial", "d": "A small glass or plastic bottle with a rubber stopper. It may hold one dose or several."},
         {"t": "ampoule", "d": "A small sealed glass container that is used once. The neck is snapped off to open it. Any drug left over is thrown away, as your agency’s policy says. For an opioid, most agencies need a second nurse to watch you throw the rest away and sign for it."},
         {"t": "strength", "d": "How much drug is in each tablet, capsule or set volume of liquid. It is printed on the label, for example 250 mg/5 mL. It gives you H and Q."},
@@ -212,8 +285,11 @@ def build(shell):
         ("s6-2", "6.2 Pick the Syringe", "text", s62),
         ("s6-3", "6.3 Find, Plug, Check", "text", s63),
         ("s6-4", "6.4 Worked Examples", "text", s64),
-        ("s6-5", "6.5 Survival Checks", "text", s65),
-        ("plug-it-in", "6.6 Plug It In", "text", s66),
+        ("s6-5", "6.5 Orders with a Dose Range", "text", s6r),
+        ("s6-6", "6.6 What Is Left in the Vial", "text", swaste),
+        ("s6-7", "6.7 Prefilled Syringes", "text", spre),
+        ("s6-8", "6.8 Survival Checks", "text", s65),
+        ("plug-it-in", "6.9 Plug It In", "text", s66),
         ("summary", "Survival Card", "text", summary),
         ("practice", "Practice Questions", "questions", practice),
     ]

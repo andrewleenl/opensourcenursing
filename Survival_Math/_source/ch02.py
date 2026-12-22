@@ -86,10 +86,10 @@ def build(shell):
     bank.num("An IV antibiotic runs over <strong>90 minutes</strong>. How many hours is that?", 1.5, "hours",
              "<p><b>Find:</b> 90 minutes to hours. Minutes to hours: divide by 60.</p><p><b>Plug:</b> 90 ÷ 60 = 1.5</p><p><b>Check:</b> hours are bigger than minutes, so the number gets smaller. 1.5 hours is 1 hour and 30 minutes. Do not write it as 1.3 hours.</p><p><b>90 minutes = 1.5 hours.</b></p>")
     bank.mc("A classmate wants to change <strong>heparin 5000 units</strong> into mg before using a vial labelled in units/mL. What do you tell them?",
-            ["Units cannot be changed into mg. Keep the dose in units.",
-             "Divide by 1000 to get mg.",
-             "Multiply by 1000 to get mg.",
-             "Ask pharmacy for a label in mg."], "a",
+            ["Keep units. They do not change into mg.",
+             "Divide by 1000. mg are bigger than units.",
+             "Multiply by 1000. Units are very small.",
+             "Ask pharmacy for a vial with a label in mg."], "a",
             "<strong>A is correct.</strong> Heparin and insulin are measured in units. Units cannot be changed into mg. The order and the label are both in units, so no change is needed. <strong>B and C are incorrect:</strong> × 1000 and ÷ 1000 work only between kg, g, mg and mcg, or L and mL. <strong>D is incorrect:</strong> the order and the label already match, in units. There is nothing to ask pharmacy about.")
 
     outcomes = """<h2>What You Will Be Able To Do</h2>
@@ -165,10 +165,15 @@ def build(shell):
     ["minutes to hours", "÷ 60", "30 min = 0.5 h"],
     ["minutes to hours", "÷ 60", "45 min = 0.75 h"],
 ], row_head=True)}
+<div class="sm-wrap">
+{fig("fig_ch02_clock", "Figure 2.2", "1.5 hours is not 1.3 hours.",
+     "Two pairs of clock faces. On the left, 1.5 h: one full clock and half a clock, which is 60 plus 30, or 90 minutes. On the right, 1.3 h: one full clock and three tenths of a clock, which is 60 plus 18, or 78 minutes. So 1 hour 30 minutes is 1.5 h.")}
 <p>Minutes are the smaller unit, so hours to minutes makes the number bigger:</p>
 {keys(["2.5", "×", "60"], "150")}
 <p>2.5 hours is 150 minutes.</p>
-<p>The digits after the point are part of an hour, not minutes. 1 hour and 30 minutes is 1.5 h, not 1.3 h.</p>"""
+<p>The digits after the point are part of an hour, not minutes. 1 hour and 30 minutes is 1.5 h, not 1.3 h (Figure 2.2).</p>
+<p>Not sure? Change it back: 1.3 × 60 = 78. That is 12 minutes short of 90.</p>
+</div>"""
 
     s25 = f"""<h2>2.5 Survival Checks</h2>
 <p>A conversion mistake is usually a big one: one thousand times too much, or one thousand times too little. Ask these five questions every time.</p>
@@ -176,7 +181,7 @@ def build(shell):
     ("Which way are you going?", ["To a smaller unit, the number gets bigger. To a bigger unit, the number gets smaller. If your number went the wrong way, you pressed the wrong key."]),
     ("Did you go one step at a time?", ["Each step on the ladder is 1000. g to mcg is two steps. Do them one after the other."]),
     ("Is it mg or mcg?", ["Read the unit twice. Mixing up mg and mcg is a one-thousand-times error."]),
-    ("Can these units be changed at all?", ["Do not change insulin or heparin units, or mmol, into mg.", f"mg cannot be changed into mL without a label. That is the job of the one formula ({ch_link(4)}), used for liquids in {ch_link(5)}."]),
+    ("Can these units be changed at all?", ["Do not change insulin or heparin units, or mmol, into mg.", f"mg cannot be changed into mL without a label. That is the job of the formula in {ch_link(4)}."]),
     ("Is it written safely?", [f"Write 0.25, never .25. Write mcg, never µg ({ISMP_CITE})."]),
 ])}
 {box("clinical-safety", "When a conversion looks wrong", "<ol><li>Stop.</li><li>Say the check out loud: “Smaller unit, bigger number.”</li><li>Clear the calculator and do it again.</li><li>Still unsure? Ask before you use the number.</li></ol>")}"""

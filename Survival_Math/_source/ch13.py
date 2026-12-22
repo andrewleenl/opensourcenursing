@@ -49,6 +49,16 @@ def inf_ex(num, title, why, order, bag, d, du, per, b, bu, ml, expect, check, ex
     return ex(f"ex{num}", num, title, why, steps, cards=two(order, bag) + extra_cards)
 
 
+# a real protocol from a Canadian hospital, simplified: aPTT row, extra dose, minutes stopped, change in units/h, next test
+PROTOCOL = [("Less than 60", 5000, 0, 150, "6 hours"), ("60 to 69", 0, 0, 100, "6 hours"), ("70 to 130 (target)", 0, 0, 0, "Next day"),
+            ("131 to 144", 0, 0, -50, "6 hours"), ("145 to 160", 0, 30, -100, "6 hours"), ("More than 160", 0, 60, -150, "6 hours")]
+
+
+def protocol_table(caption):
+    return table(caption, ["aPTT (seconds)", "Extra dose IV", "Stop the infusion", "Then change the dose", "Next aPTT"],
+                 [[a, f"{b} units" if b else "None", f"{s} minutes" if s else "Do not stop", f"{'Increase' if c > 0 else 'Decrease'} by {abs(c)} units/h" if c else "No change", t] for a, b, s, c, t in PROTOCOL], row_head=True)
+
+
 def build(shell):
     bank = Bank()
 
@@ -129,7 +139,7 @@ def build(shell):
 <ol class="steps">
 <li><strong>Find.</strong> Find D on the order. Find H and Q on the bag label.</li>
 <li><strong>Plug.</strong> Type D ÷ H × Q = on your calculator. Round to a whole number.</li>
-<li><strong>Check.</strong> Check it backwards, from the pump rate to the dose. The box after Example 1 shows how. Then ask the survival questions in <a href="#s13-6">13.6</a>.</li>
+<li><strong>Check.</strong> Check it backwards, from the pump rate to the dose. The box after Example 1 shows how. Then ask the survival questions in <a href="#s13-7">13.7</a>.</li>
 </ol>
 <p class="sm-next">Figure 13.1 shows Example 1 on the bag and the pump.</p>
 {beside(ex1, fig("fig_ch13_heparin", "Figure 13.1", "Example 1: D is the dose per hour. H and Q both come from the strength on the bag.",
@@ -155,6 +165,7 @@ def build(shell):
      "<p>A pump set to 200 mL/h would give 20 mmol each hour (200 ÷ 100 × 10 = 20). That is a red flag: Stop. Recheck. Ask.</p>")}"""
 
     assert fmt(70 * 80) == "5600" and fmt(70 * 18) == "1260" and fmt(1260 / 25000 * 500) == "25.2"
+    assert (135 * 80, 135 * 18) == (10800, 2430) and 2150 / 25000 * 500 == 43
     ex4 = ex("ex4", 4, "An infusion by weight", "Two formulas, one after the other.", [
         ("Work out D", f"<p>Weight = 70 kg</p><p>Dose per kg = 18 units, each hour</p>" + keys(["70", "×", "18"], "1260") + f"<p>The dose is 1260 units each hour. This is D. The weight formula is in {ch_link(8)}.</p>"),
         ("Find", "<p>D = 1260 units each hour</p><p>H = 25 000 units</p><p>Q = 500 mL</p>"),
@@ -173,26 +184,91 @@ def build(shell):
     ], cards=two("heparin protocol: increase the infusion by 150 units/h", HEP) + "<p>The infusion is running at 1200 units/h.</p>")
     s4 = f"""<h2>13.4 Heparin by Weight</h2>
 <p>Heparin is often ordered by weight: a first dose in units/kg, then an infusion in units/kg/h. Use the weight formula first. Its answer is D.</p>
-{box("clinical-safety", "Heparin comes in many strengths", f"<p>Heparin comes in 100 units/mL (used in some agencies to lock lines) and in 1000 and 10 000 units/mL. Never use the 100 units/mL lock strength for a dose. Mix-ups between these strengths have killed patients, in Canada too ({HEP_CITE}).</p><p>A first dose of 80 units/kg for 60 kg is 4800 units. With 1000 units/mL, it is 4.8 mL (4800 ÷ 1000 × 1). With 10 000 units/mL, it is only 0.48 mL (4800 ÷ 10000 × 1). Find H on the vial in your hand. Have every first dose independently double checked.</p>")}
+{box("clinical-safety", "Heparin comes in many strengths", f"<p>Heparin comes in 100 units/mL (used in some agencies to lock lines) and in 1000 and 10 000 units/mL. Never use a lock or flush vial for a dose. Never flush or lock a line with 1000 or 10 000 units/mL unless the order asks for that strength. One Canadian review found 13 reports about flushing lines. Some were mix-ups between strong and weak vials. Two of the 13 patients died ({HEP_CITE}).</p><p>A first dose of 80 units/kg for 60 kg is 4800 units. With 1000 units/mL, it is 4.8 mL (4800 ÷ 1000 × 1). With 10 000 units/mL, it is only 0.48 mL (4800 ÷ 10000 × 1). Find H on the vial in your hand. Have every heparin dose, and every pump setting, independently double checked.</p>")}
 {ex4}
+<h3>A bolus, and a maximum</h3>
+<p>The first dose has other names: a <strong>bolus</strong>, or a <strong>loading dose</strong>. It is given once, so that the drug starts to work sooner. The infusion then keeps it working. They are two orders, with two calculations and two double checks.</p>
+<p>Many protocols also set a <strong>maximum</strong>, so a heavy patient does not get too much. One Canadian order set says 80 units/kg to a maximum of 9600 units, then 18 units/kg/h to a maximum starting rate of 2150 units/h ({CAP_CITE}). For a patient who weighs 135 kg:</p>
+{table("Table 13.2 By weight, then compared with the maximum", ["Order", "By weight", "Maximum", "Give"], [
+    ["Bolus, 80 units/kg", "135 × 80 = 10 800 units", "9600 units", "<strong>9600 units</strong>"],
+    ["Infusion, 18 units/kg/h", "135 × 18 = 2430 units/h", "2150 units/h", "<strong>2150 units/h</strong>"]], row_head=True)}
+<p>Now D is 2150. With 25 000 units in 500 mL: 2150 ÷ 25000 × 500 = 43 mL/h. If your answer by weight is <strong>under</strong> the maximum, use your answer.</p>
+<p>You can do this because the maximum is written <strong>in the order</strong>. If it is only in a drug guide, do not change the dose yourself. Stop and ask ({ch_link(9)}).</p>
+<p><strong>Do not round up past a maximum.</strong> With 25 000 units in 250 mL, the answer is 21.5 mL/h. Rounded up, 22 mL/h is 2200 units/h, which is over 2150. Set 21 mL/h, or 21.5 mL/h if your pump and your policy use tenths.</p>
+{box("clinical-safety", "Before the bolus, look back", f"<p>Has the patient had another blood thinner in the last 24 hours? Look at today’s MAR, at yesterday’s, and at the emergency department record. The same order set says no bolus if a full dose of enoxaparin was given in the last 12 hours, and no infusion if it was given in the last 6 hours. Two blood thinners together can cause serious bleeding. Ask before you give it.</p>")}
 <h3>When the dose changes</h3>
 <p>Heparin infusions are adjusted after blood tests. The order or protocol tells you how much to change the dose. Work out the new dose first. Then use the formula again.</p>
 {ex5}"""
 
-    ex6 = inf_ex(6, "A dose for each minute", "The order ends in /min. The pump needs mL for each hour.", "amiodarone 1 mg/min IV", "amiodarone 450 mg in 250 mL",
+    assert 1100 - 100 == 1000 and 1100 / 25000 * 500 == 22 and 1000 / 25000 * 500 == 20 and 3 / 500 * 25000 == 150 and 3 / 250 * 25000 == 300
+    ex6 = ex("ex6", 6, "From the blood test to the pump", "The new aPTT is 152 seconds.", [
+        ("Find the row", "<p>152 is in the row 145 to 160.</p><p>Read across: no extra dose, stop for 30 minutes, then 100 units/h less.</p>"),
+        ("Work out D", keys(["1100", "−", "100"], "1000") + "<p>The new dose is 1000 units each hour. This is D.</p>"),
+        ("Plug", keys(["1000", "÷", "25000", "×", "500"], "20")),
+        ("Check", "<p>The dose went down, so the rate must go down. At 1100 units each hour it was 22 mL/h.</p><p>Check it backwards: 20 ÷ 500 × 25000 = 1000 units each hour. That matches the new dose.</p><p>Read the row a second time. Get an independent double check.</p>"),
+        ("Answer", give("Stop the infusion for 30 minutes. Start it again at 20 mL/h.") + "<p>Book the next aPTT for 6 hours after you start it again, unless your protocol says something else.</p>"),
+    ], cards=two("heparin infusion by the protocol in Table 13.3", HEP) + "<p>The infusion is running at 1100 units/h.</p>")
+    s4 += f"""
+<h3>Reading a heparin protocol</h3>
+<p>Many hospitals print the changes in a table, called a protocol or a nomogram. You read it like a correction scale ({ch_link(12)}). Find the row for the blood test result. Then read all the way across.</p>
+<p>The blood test is often the <strong>aPTT</strong>. It shows how many seconds the blood takes to clot. Heparin makes it longer. Some hospitals use a different test, called anti-Xa. Table 13.3 is an example.</p>
+{protocol_table("Table 13.3 An example heparin protocol")}
+<p class="note">Simplified from a protocol used at a Canadian hospital ({VGH_CITE}). It is here for practising. Each hospital has its own numbers, because each lab’s test is different. Use only the protocol in your patient’s orders.</p>
+<ol class="steps">
+<li><strong>Extra dose?</strong> Give it from a vial, with its own double check.</li>
+<li><strong>Stop?</strong> Write down the time you stop, and the time to start again.</li>
+<li><strong>Change?</strong> Work out the new dose. Then D ÷ H × Q.</li>
+<li><strong>Next blood test?</strong> Book it now.</li>
+</ol>
+<p>The table does not cover everything. Is the patient bleeding? Do not wait for the next blood test. Get help right away. Many protocols say to stop the infusion for serious bleeding, and then call the prescriber. Know what yours says before you start. Call too if the results stay far from the target. The protocol behind Table 13.3 says to call after three in a row below 60 or above 160.</p>
+{ex6}
+{box("clinical-safety", "A change in mL/h fits only one bag", "<p>Some protocols also print the change in mL/h, such as “increase by 3 mL/h”. That number was worked out for one strength of bag.</p><p>With 25 000 units in 500 mL, 3 mL/h is 150 units each hour (3 ÷ 500 × 25000). With 25 000 units in 250 mL, it is 300 units each hour. That is double. Use the change in units/h, and the bag in your hand.</p>")}"""
+
+    ex7 = inf_ex(7, "A dose for each minute", "The order ends in /min. The pump needs mL for each hour.", "amiodarone 1 mg/min IV", "amiodarone 450 mg in 250 mL",
                  1, "mg", "min", 450, "mg", 250, 33,
                  "<p>The units match: mg and mg.</p><p>The formula ended with × 60, because there are 60 minutes in an hour.</p><p>Check it backwards: 33 ÷ 250 × 450 ÷ 60 = 0.99 mg each minute. That is very close to the 1 mg ordered, because the rate was rounded.</p>")
-    ex7 = inf_ex(7, "A dose for each minute, in a different unit", "The order is in mcg. The bag is in mg.", "nitroglycerin 10 mcg/min IV", "nitroglycerin 50 mg in 250 mL",
+    ex8 = inf_ex(8, "A dose for each minute, in a different unit", "The order is in mcg. The bag is in mg.", "nitroglycerin 10 mcg/min IV", "nitroglycerin 50 mg in 250 mL",
                  10, "mcg", "min", 50, "mg", 250, 3,
                  "<p>The units match now: mg and mg.</p><p>The formula ended with × 60.</p><p>Count the decimal places as you type 0.01.</p><p>Check it backwards: 3 ÷ 250 × 50 ÷ 60 = 0.01 mg each minute. That is 10 mcg, as ordered.</p>")
     s5 = f"""<h2>13.5 When the Dose Is for Each Minute</h2>
-<p>Some infusions are ordered for each minute, such as mg/min or mcg/min. Add × 60 to the end of the formula.</p>
+<p>Some infusions are ordered for each minute, such as mg/min or mcg/min. Add × 60 to the end of the formula. This is because the pump runs in mL for each hour, and an hour has 60 minutes (Figure 13.2).</p>
 {F_M}
 <p>Type it left to right, in the order it is written.</p>
-{ex6}{ex7}
+{beside(ex7, fig("fig_ch13_minute", "Figure 13.2", "Example 7: one hour is 60 minutes, so the hour holds 60 of the ordered doses.",
+     "A block of 60 squares, one for each minute. The first square is 1 minute and 1 mg. All 60 squares are 60 minutes and 60 mg. Below: stop at 1 ÷ 450 × 250 = 0.5555… and it is mL each minute. × 60 makes it mL each hour: 1 ÷ 450 × 250 × 60 = 33.3333…, which rounds to 33 mL/h. The pump needs mL/h."))}{ex8}
 {box("clinical-safety", "Read the end of the order", "<p>/h and /min look alike and are sixty times apart. Read the order to the end, and say it out loud: “each hour” or “each minute”.</p>")}"""
 
-    s6 = f"""<h2>13.6 Survival Checks</h2>
+    assert 60 / 10 == 6 and round(6 * .2, 9) == 1.2 and round(19 * .2, 9) == 3.8 and round(3.8 / .4, 9) == 9.5 and round(1.2 * 8, 9) == 9.6 and round(.2 / .4, 9) == .5 and .5 / .2 == 2.5
+    ex9 = ex("ex9", 9, "Does the hourly limit fit?", "Work out the most the patient could get. Then compare it with the limit.", [
+        ("Doses", "<p>How many can the patient get in 60 minutes?</p>" + keys(["60", "÷", "10"], "6")),
+        ("The most", keys(["6", "×", "0.2"], "1.2 mg")),
+        ("Check", "<p>The order says no more than 1.2 mg in 1 hour. It is the same.</p>"),
+        ("Answer", give("The most is 1.2 mg each hour."))],
+        cards=pair("hydromorphone PCA<br>dose 0.2 mg, lockout 10 minutes, no more than 1.2 mg in 1 hour", "hydromorphone 0.4 mg/mL"))
+    ex10 = ex("ex10", 10, "How much was used?", "From 0700 to 1500 the pump shows 31 tries and 19 doses given.", [
+        ("Drug used", "<p>Use the doses <strong>given</strong>, not the tries.</p>" + keys(["19", "×", "0.2"], "3.8 mg")),
+        ("Volume used", "<p>D ÷ H × Q, with 0.4 mg/mL:</p>" + keys(["3.8", "÷", "0.4", "×", "1"], "9.5 mL")),
+        ("Check", "<p>The most in 8 hours is 8 × 1.2 = 9.6 mg. 3.8 is less. It must be.</p><p>Now look at the bag. It should hold 9.5 mL less than it did at 0700. If it does not, tell the nurse in charge.</p>"),
+        ("Answer", give("3.8 mg, which is 9.5 mL."))])
+    spca = f"""<h2>13.6 PCA Pumps</h2>
+<p>PCA means <strong>patient-controlled analgesia</strong>. The patient presses a button and the pump gives a small dose of an opioid. You do not choose each dose. You check the numbers in the pump, and you add up what was used (Table 13.4).</p>
+{table("Table 13.4 The numbers in a PCA order", ["The number", "What it means", "In this example"], [
+    ["Dose", "What the patient gets for one press", "0.2 mg"],
+    ["Lockout", "How long the pump waits after a dose. More presses in this time do nothing.", "10 minutes"],
+    ["Limit", "The most the pump will give in 1 hour, or in 4 hours", "1.2 mg in 1 hour"],
+    ["Strength", "The strength of the bag or syringe. It must match the pump screen.", "0.4 mg/mL"]], row_head=True)}
+<p>These are the numbers for hydromorphone in one Manitoba health region ({PCA_CITE}). Your agency’s may be different.</p>
+{sform("The most in 1 hour", ["60 ÷ Lockout in minutes × Dose = Most in 1 hour"])}
+<p>Is 60 ÷ the lockout not a whole number? Round it <strong>up</strong> before you multiply. With an 8-minute lockout, 60 ÷ 8 = 7.5, but the patient can get 8 doses: one at the start, then one every 8 minutes.</p>
+{beside(ex9, fig("fig_ch13_pca", "Figure 13.3", "One hour. The patient presses nine times and gets six doses.",
+     "A line from 0 to 60 minutes. Dark circles at 0, 10, 20, 30, 40 and 50 minutes are the six doses given. Small crosses at 4, 26 and 45 minutes are presses during the lockout. They give nothing. Below: 6 × 0.2 = 1.2 mg."))}
+<p>The limit can also be <strong>lower</strong> than your answer. That is what a limit is for: the pump stops when it gets there. A limit for 4 hours? Use 240 minutes in place of 60: 240 ÷ lockout × dose.</p>
+<p>This math counts only the doses from the button. Some orders also have a continuous rate, or extra doses from the nurse. Add those. Is the limit still <strong>higher</strong> than your total, or is there no limit? Ask before you start the pump.</p>
+{box("clinical-safety", "The pump believes the number you type", "<p>The pump does not know what is in the bag. For 0.2 mg from 0.4 mg/mL, it pushes 0.2 ÷ 0.4 × 1 = 0.5 mL.</p><p>Now hang a 1 mg/mL bag by mistake. The pump still pushes 0.5 mL. That is 0.5 mg, two and a half times the dose, every time the patient presses.</p><p>Read the strength on the bag, then read it on the screen. A second person does the same, alone. Do this for every new bag, and at every change of shift if your policy says so.</p>")}
+{ex10}
+{box("clinical-judgment", "Read the tries too", "<p>Many more tries than doses means something. The patient may still be in pain, or may not know how the button works. Ask, assess, and tell the prescriber if the pain is not controlled.</p><p><strong>Only the patient presses the button.</strong> Not the family, and not you. A patient who is too sleepy to press is too sleepy for another dose. That helps to keep PCA safe, but it is not enough. Check sedation and breathing as often as your policy says.</p><p><strong>Hard to wake, or breathing slowly?</strong> Stop the PCA and get help right away. Give no opioid and no sedative.</p><p><strong>Any patient with a PCA:</strong> before you give another opioid or a sedative, make sure the prescriber knows about the PCA.</p>")}"""
+
+    s6 = f"""<h2>13.7 Survival Checks</h2>
 <p>Ask these five questions every time.</p>
 {checks([
     ("Is the dose for each hour or each minute?", ["Each hour: D ÷ H × Q. Each minute: D ÷ H × Q × 60. If the order is by weight, use the weight formula first."]),
@@ -203,10 +279,10 @@ def build(shell):
 ])}
 {box("clinical-safety", "When a pump rate looks wrong", "<p>Does the pump rate not match the order? Check it backwards. This shows the dose the patient is getting. Then follow your agency’s policy: correct it, assess the patient, tell the prescriber and report it.</p>")}"""
 
-    tool = f"""<h2>13.7 Infuse It</h2>
+    tool = f"""<h2>13.8 Infuse It</h2>
 <p>Type the dose from the order, and the drug and mL from the bag. The tool shows the keys to press, the pump rate and the check backwards.</p>
 <p class="note">This is a practice tool for learning. Do not use it for patient care.</p>
-{infuse_form("dose", "13.6")}
+{infuse_form("dose", "13.7")}
 <h3>Numbers to try</h3>
 <ul>
 <li>1200 units each hour. Bag: 25 000 units in 500 mL (type 25000, with no space).</li>
@@ -218,12 +294,11 @@ def build(shell):
     summary = f"""<h2>Survival Card</h2>
 <p>The whole chapter on one screen. Take a screenshot.</p>
 <div class="sm-card2">
-<h3>A dose per hour</h3>
+<h3>The formulas</h3>
 {F_H}
-<h3>A dose for each minute</h3>
 {F_M}
-<h3>By weight</h3>
-<p>kg × dose per kg first. The answer is D.</p>
+<h3>Work out D first</h3>
+<ul><li>By weight: kg × dose per kg = D.</li><li>Heparin protocol: find the row, read all the way across. Old dose + or − the change = D.</li><li>A maximum in the order? Never go over it, even by rounding. Only in a drug guide? Ask.</li><li>PCA: 60 ÷ lockout (round up) × dose = the most in 1 hour.</li></ul>
 {F_BACK}
 <h3>The five survival checks</h3>
 <ol><li>Is the dose for each hour or each minute?</li><li>Do D and H match?</li><li>Did H and Q come from the bag in your hand?</li><li>Does it check backwards?</li><li>Has it been double checked?</li></ol>
@@ -237,11 +312,16 @@ def build(shell):
 <p>Questions 1 to 6 are about heparin. Questions 9 and 10 are ordered for each minute. Questions 11 to 13 are about catching an error.</p>"""
 
     terms = [
+        {"t": "bolus (loading dose)", "d": "A larger first dose, given once so that a drug starts to work sooner. An infusion often follows. Check if the protocol has a maximum."},
+        {"t": "patient-controlled analgesia (PCA)", "d": "A pump that gives a small dose of an opioid when the patient presses a button. Only the patient presses it."},
+        {"t": "lockout", "d": "The time a PCA pump waits after a dose before it will give another one. 60 ÷ the lockout in minutes = the most doses in 1 hour. If it is not a whole number, round up."},
         {"t": "central line", "d": "An IV line whose tip sits in a large vein near the heart. Some strong drugs, such as stronger potassium bags, are usually given only through one."},
         {"t": "lock", "d": "A small amount of saline or weak heparin left inside an IV line that is not in use. It keeps the line open and free of clots. Never use lock-strength heparin for a dose."},
         {"t": "IV push", "d": "Giving a drug from a syringe into an IV line, slowly, over the minutes your IV drug guide says."},
         {"t": "one formula", "d": "D ÷ H × Q = the amount to give. This book uses it for tablets, liquids and injections. Chapter 13 also uses it for infusions ordered by dose."},
         {"t": "heparin", "d": "An anticoagulant given by subcut injection or IV infusion. It is ordered in units and is a high-alert medication. Vials come in very different strengths: read the strength every time."},
+        {"t": "aPTT", "d": "Activated partial thromboplastin time. A blood test that shows how many seconds the blood takes to clot. Heparin makes it longer."},
+        {"t": "heparin protocol", "d": "An order with a table that says how to change a heparin infusion after each blood test. Also called a nomogram."},
         {"t": "anticoagulant", "d": "A medication that slows blood clotting."},
         {"t": "infusion ordered by dose", "d": "An infusion whose order gives an amount of drug for each hour or each minute, not a volume."},
         {"t": "dose per hour", "d": "The amount of drug to be given in one hour, such as 1200 units/h. It is D in the one formula."},
@@ -262,8 +342,9 @@ def build(shell):
         ("s13-3", "13.3 Worked Examples", "text", s3),
         ("s13-4", "13.4 Heparin by Weight", "text", s4),
         ("s13-5", "13.5 When the Dose Is for Each Minute", "text", s5),
-        ("s13-6", "13.6 Survival Checks", "text", s6),
-        ("infuse-it", "13.7 Infuse It", "text", tool),
+        ("s13-6", "13.6 PCA Pumps", "text", spca),
+        ("s13-7", "13.7 Survival Checks", "text", s6),
+        ("infuse-it", "13.8 Infuse It", "text", tool),
         ("summary", "Survival Card", "text", summary),
         ("practice", "Practice Questions", "questions", practice),
     ]
@@ -272,7 +353,8 @@ def build(shell):
 <ol class="steps">
 <li><strong>Find</strong> D on the order, and H and Q on the bag label.</li>
 <li>Work out mL/h for a dose per hour, a dose per minute and a dose by weight.</li>
-<li>Work out a new rate when the dose changes.</li>
+<li>Check a heparin bolus against its maximum, read a heparin protocol, and work out a new rate when the dose changes.</li>
+<li>Check the numbers in a PCA order, and add up how much was used.</li>
 <li><strong>Check</strong> a pump rate backwards to the dose.</li>
 </ol>"""
 

@@ -49,6 +49,8 @@ def build(shell):
 <li><strong>Plug</strong> them into the same formula you used for tablets.</li>
 <li><strong>Round</strong> the answer once, at the end.</li>
 <li><strong>Check</strong> the answer and choose the right tool to measure it.</li>
+<li>Guess the size of an answer first, so that you catch a slip.</li>
+<li>Work out what dose a family gave at home, and teach them to measure in mL.</li>
 </ol>
 <p>You need {ch_link(3)} for reading the strength and {ch_link(4)} for the formula.</p>"""
 
@@ -76,7 +78,7 @@ def build(shell):
 <ol class="steps">
 <li><strong>Find.</strong> Find D on the order. Find H and Q in the strength on the label.</li>
 <li><strong>Plug.</strong> Type D ÷ H × Q = on your calculator. Round at the end.</li>
-<li><strong>Check.</strong> Ask the five survival questions in <a href="#s5-4">5.4</a>. Do this before you give anything.</li>
+<li><strong>Check.</strong> Ask the five survival questions in <a href="#s5-6">5.6</a>. Do this before you give anything.</li>
 </ol>
 <p class="sm-next">Figure 5.1 shows Example 1 in a medicine cup.</p>
 {beside(ex1, fig("fig_ch05_cup", "Figure 5.1", "Example 1 in a medicine cup: 10 mL.",
@@ -102,7 +104,69 @@ def build(shell):
 <p>Same formula. Same three steps. Press the keys as you read.</p>
 {ex2}{ex3}{ex4}{ex5}"""
 
-    s54 = f"""<h2>5.4 Survival Checks</h2>
+    assert 200 / 125 * 5 == 8 and 75 / 125 * 5 == 3 and 750 / 125 * 5 == 30
+    ex6 = ex("ex6", 6, "The guess catches a slip", "The calculator works out what you type, right or wrong.", [
+        ("Guess", "<p>75 is less than 125, so the answer is less than 5 mL. It is a bit more than half, so it is a bit more than 2.5 mL.</p>"),
+        ("Plug", keys(["750", "÷", "125", "×", "5"], "30") + stop("Stop. 30 mL is nowhere near the guess.") + "<p>Look at the keys. The first number is 750, not 75. Clear the calculator and start again.</p>" + keys(["75", "÷", "125", "×", "5"], "3")),
+        ("Check", "<p>3 mL is less than 5 mL and a bit more than 2.5 mL. It matches the guess.</p>"),
+        ("Give", give("Give 3 mL.")),
+    ], cards=pair("phenytoin 75 mg PO twice a day", "phenytoin oral suspension 125 mg/5 mL"))
+    s54 = f"""<h2>5.4 Estimate First</h2>
+<p>To estimate is to make a rough guess. Do it before you touch the calculator. It takes a few seconds, and it catches a wrong key, a lost decimal point or a formula typed upside down.</p>
+<div class="sm-wrap">
+{fig("fig_ch05_estimate", "Figure 5.2", "The mg and the mL grow together. 200 mg is between 125 and 250, so the dose is between 5 and 10 mL.",
+     "A ruler with mg along the top and mL along the bottom, for the label clarithromycin 125 mg in 5 mL. 0 mg is above 0 mL. 125 mg is above 5 mL. 250 mg is above 10 mL. A red marker shows the order, 200 mg. It is between 125 and 250, a little past the middle. Below: my guess is between 5 and 10 mL, about 8. The calculator says 8 mL.")}
+<ol class="steps">
+<li><strong>Start with the label.</strong> 125 mg is in 5 mL.</li>
+<li><strong>Double it, or take half.</strong> 250 mg is in 10 mL. About 60 mg is in 2.5 mL.</li>
+<li><strong>Find the order between them.</strong> 200 mg is between 125 mg and 250 mg. So the dose is between 5 mL and 10 mL.</li>
+<li><strong>Say your guess.</strong> “More than 5, less than 10.” That is enough. It does not need to be exact.</li>
+<li><strong>Now plug.</strong> 200 ÷ 125 × 5 = 8. It is where you said it would be.</li>
+</ol>
+<p>Match the units first. A guess with mg and mcg mixed is no help.</p>
+</div>
+{table("Table 5.2 Guesses you can make in your head", ["If the order is", "The dose is", "For 125 mg/5 mL"], [
+    ["the same as H", "Q", "125 mg is 5 mL"],
+    ["twice H", "twice Q", "250 mg is 10 mL"],
+    ["half of H", "half of Q", "62.5 mg is 2.5 mL"],
+    ["one tenth of H", "one tenth of Q", "12.5 mg is 0.5 mL"],
+    ["between two of these", "between those two", "200 mg is between 5 mL and 10 mL"],
+], row_head=True)}
+<p>This works for tablets and injections too. With 10 mg/mL, 10 mg is 1 mL, so 4 mg must be less than 1 mL.</p>
+{box("clinical-safety", "A guess is only a check", "<p>Never measure or give a guess. Give the dose you calculated, after it matches your guess. If they do not match, start again. If they still do not match, ask.</p>")}
+{ex6}"""
+
+    assert 5 / 1 * 80 == 400 and 5 / 5 * 160 == 160 and 400 / 160 == 2.5
+    ex7 = ex("ex7", 7, "What did the child get?", "A parent says, “I gave one teaspoon.” The bottle at home is infant drops.", [
+        ("Change the spoon", "<p>1 teaspoon is 5 mL.</p>"),
+        ("Find", "<p>The label says 80 mg/mL. H = 80 mg and Q = 1 mL.</p>"),
+        ("Plug", keys(["5", "÷", "1", "×", "80"], "400 mg")),
+        ("Check", "<p>1 mL is 80 mg, so 5 mL is five times as much. It is.</p><p>The dose for this child was 160 mg.</p>" + stop("Stop. 400 mg is two and a half times the dose.")),
+        ("Answer", give("The child got about 400 mg.") + "<p>“About”, because a kitchen spoon may hold more or less than 5 mL.</p>"),
+    ], cards=pair("acetaminophen 160 mg PO every 6 hours as needed for fever", "acetaminophen infant drops 80 mg/mL"))
+    shome = f"""<h2>5.5 Dosing at Home</h2>
+<p>At home, there is no nurse to measure the dose. In one study, 2110 parents each measured nine doses. More than 8 out of 10 made at least one error. There were many more errors with a cup than with an oral syringe ({YIN_CITE}).</p>
+<p>So you have two jobs. Work out what was really given, and teach the family to measure in mL.</p>
+<h3>When a family says “a teaspoon”</h3>
+<p>Table 5.3 changes spoons to mL. Use it to understand what a person tells you. Never use it to teach a dose.</p>
+{table("Table 5.3 Spoons in mL", ["The person says", "In mL"], [
+    ["half a teaspoon", "2.5 mL"], ["1 teaspoon (tsp)", "5 mL"], ["1 tablespoon (tbsp)", "15 mL"]], row_head=True)}
+<p>Then turn the formula around. You know the mL. You want the mg.</p>
+{sform("What was given?", ["mL given ÷ Quantity × Dose on hand = Dose given"])}
+{beside(ex7, fig("fig_ch05_spoon", "Figure 5.3", "Example 7: one teaspoon from two bottles.",
+     "Two spoons, each with 5 mL. The first is filled from the 160 mg in 5 mL suspension and holds 160 mg. The second is filled from the 80 mg in 1 mL infant drops and holds 400 mg. A bar under each spoon shows the dose. The second bar is two and a half times as long."))}
+{box("clinical-safety", "If too much was given", f"<p>Do not wait for the child to look sick. In hospital, tell the prescriber right away. At home, the family calls a poison centre right away: <strong>1-844-764-7669</strong>, or <strong>1-800-463-5060</strong> in Quebec ({POISON_CITE}). If the person will not wake up, has a seizure or has trouble breathing, call 911 first.</p>")}
+<h3>Teach it in mL</h3>
+<ol class="steps">
+<li><strong>Say the dose in mL only.</strong> “Give 3 mL.” Do not say teaspoon.</li>
+<li><strong>Give the right tool.</strong> An oral syringe marked in mL. Never a kitchen spoon.</li>
+<li><strong>Show the line.</strong> Point to 3 mL on that syringe.</li>
+<li><strong>Ask them to show you.</strong> “Please draw up the dose, so I know I explained it well.”</li>
+<li><strong>Write it down.</strong> The name on the bottle, the mL, how often, and the most in one day.</li>
+</ol>
+<p>If they buy a new bottle, the strength may be different. Then the mL is different too. Tell them to check with the pharmacist first.</p>"""
+
+    s55 = f"""<h2>5.6 Survival Checks</h2>
 <p>Ask these five questions every time, before you give anything.</p>
 {checks([
     ("Do the units match?", [f"mg with mg. g with g. If they do not match, change D to the label’s unit first. See {ch_link(2)}."]),
@@ -110,11 +174,11 @@ def build(shell):
     ("Does the size make sense?", ["If D is bigger than H, the answer must be more than Q. If D is smaller than H, the answer must be less than Q.",
                                    "Most oral liquid doses are 30 mL or less. More than 30 mL is a red flag."]),
     ("Did you round once, at the end?", ["1 mL or more: one decimal place. Under 1 mL: two decimal places."]),
-    ("Can you measure it?", ["Use an oral syringe or a medicine cup marked in mL. Use an oral syringe for any dose that is not on a line of the cup. Table 5.2 shows which size.", "Never use an injection syringe for an oral liquid."]),
+    ("Can you measure it?", ["Use an oral syringe or a medicine cup marked in mL. Use an oral syringe for any dose that is not on a line of the cup. Table 5.4 shows which size.", "Never use an injection syringe for an oral liquid."]),
 ])}
 <h3>Which oral syringe?</h3>
-<p>Your answer has to be measured. This book’s rounding rules fit the syringes in Table 5.2. Choose the smallest one that holds the whole dose.</p>
-{table("Table 5.2 Common oral syringes and what they can measure", ["Your answer is", "Use", "Often marked every", "Example"], [
+<p>Your answer has to be measured. This book’s rounding rules fit the syringes in Table 5.4. Choose the smallest one that holds the whole dose.</p>
+{table("Table 5.4 Common oral syringes and what they can measure", ["Your answer is", "Use", "Often marked every", "Example"], [
     ["Under 1 mL", "1 mL oral syringe", "0.01 mL", "0.75 mL is on a line."],
     ["1 mL to 3 mL", "3 mL oral syringe", "0.1 mL", "2.5 mL is on a line."],
     ["More than 3 mL, up to 5 mL", "5 mL oral syringe", "0.2 mL", "4.7 mL is halfway between the 4.6 and 4.8 lines."],
@@ -126,10 +190,10 @@ def build(shell):
 {box("clinical-judgment", "Shake it first", "<p>Many oral liquids are suspensions. The drug sinks to the bottom of the bottle. Does the label say to shake it? Shake it well before you measure. If you do not, the dose will be wrong, even when your math is right.</p>")}
 {box("canadian-context", "Two strengths of the same drug", f"<p>In Canada, liquid acetaminophen for children is sold as a 160 mg/5 mL suspension and as 80 mg/mL infant drops ({APAP_KIDS}). 160 mg/5 mL is 32 mg in each mL, so the drops are two and a half times stronger. The same volume from the wrong bottle is the wrong dose. Read the strength, and teach families to use the syringe that came with their bottle.</p>")}"""
 
-    s55 = f"""<h2>5.5 Plug It In</h2>
+    s56 = f"""<h2>5.7 Plug It In</h2>
 <p>Try the formula with your own numbers. The tool shows the keys to press, rounds the answer and runs the first survival checks.</p>
 <p class="note">This is a practice tool for learning. Do not use it for patient care.</p>
-{plugml("oral", "5.4")}
+{plugml("oral", "5.6")}
 <h3>Numbers to try</h3>
 <ul>
 <li>Order 500 mg. Label 250 mg in 5 mL.</li>
@@ -147,6 +211,10 @@ def build(shell):
 <ul><li>Q is the mL in the strength. 250 mg/5 mL means H = 250 mg and Q = 5 mL.</li><li>No number after the slash means Q = 1 mL.</li><li>The bottle size is never Q.</li></ul>
 <h3>Rounding</h3>
 <ul><li>1 mL or more: one decimal place. Under 1 mL: two.</li></ul>
+<h3>Estimate first</h3>
+<ul><li>Double the label, or take half. Is the order between them? Say your guess, then plug.</li></ul>
+<h3>What was given at home?</h3>
+<ul><li>mL given ÷ Q × H = dose given. 1 teaspoon is 5 mL. 1 tablespoon is 15 mL.</li></ul>
 <h3>The five survival checks</h3>
 <ol><li>Do the units match?</li><li>Did H and Q come from the strength?</li><li>Does the size make sense?</li><li>Did you round once, at the end?</li><li>Can you measure it? Use the smallest oral syringe that holds the dose, or a medicine cup, marked in mL.</li></ol>
 <h3>Red flags</h3>
@@ -160,7 +228,9 @@ def build(shell):
 
 
     terms = [
+        {"t": "teaspoon and tablespoon", "d": "Home measures. 1 teaspoon is 5 mL and 1 tablespoon is 15 mL. Use them to understand what a person tells you. Always teach the dose in mL."},
         {"t": "oral liquid", "d": "A medication that is swallowed as a liquid. Solutions, suspensions and drops are all oral liquids."},
+        {"t": "estimate", "d": "A rough guess at the answer, made before you calculate. If the answer is not close to the guess, start again."},
         {"t": "suspension", "d": "An oral liquid in which the drug floats as tiny particles. It must be shaken before it is measured."},
         {"t": "solution", "d": "A liquid in which the drug is fully dissolved."},
         {"t": "strength", "d": "How much drug is in each tablet, capsule or set volume of liquid. It is printed on the label, for example 250 mg/5 mL. It gives you H and Q."},
@@ -177,13 +247,15 @@ def build(shell):
         ("s5-1", "5.1 The Same Formula", "text", s51),
         ("s5-2", "5.2 Find, Plug, Check", "text", s52),
         ("s5-3", "5.3 Worked Examples", "text", s53),
-        ("s5-4", "5.4 Survival Checks", "text", s54),
-        ("plug-it-in", "5.5 Plug It In", "text", s55),
+        ("s5-4", "5.4 Estimate First", "text", s54),
+        ("s5-5", "5.5 Dosing at Home", "text", shome),
+        ("s5-6", "5.6 Survival Checks", "text", s55),
+        ("plug-it-in", "5.7 Plug It In", "text", s56),
         ("summary", "Survival Card", "text", summary),
         ("practice", "Practice Questions", "questions", practice),
     ]
     doc = shell.chapter(N, "Chapter 5 of Survival Math: A Canadian Open Text. Oral liquid doses with the one formula: dose ordered ÷ dose on hand × quantity, where the quantity is in mL.",
                         ["Oral liquids use the same formula as tablets. The only change is Q. It is now the number of mL in the strength on the label.",
-                         "The answer is in mL, so this is also where you start rounding."],
+                         "The answer is in mL, so this is also where you start rounding. You will also learn to estimate: to guess the answer before you calculate it."],
                         pages, bank, terms, outcomes=outcomes, tool={"id": "plug-it-in", "label": "Plug It In"}, search_hint="e.g. suspension, mL")
     return FILES[N], doc, bank

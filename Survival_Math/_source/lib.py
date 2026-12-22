@@ -1,5 +1,6 @@
 """Shared pieces for building Survival Math chapters: number formatting, the page shell
 (reusing the live site's own style blocks), worked-example and question builders."""
+import slips
 import json, re, html
 from decimal import Decimal, ROUND_HALF_UP, ROUND_DOWN
 from pathlib import Path
@@ -33,6 +34,9 @@ SHEET_FILE = "Survival_Math_Formula_Sheet.html"
 GLOSS_FILE = "Survival_Math_Glossary.html"
 APPX_FILE = "SMA_Titrated_Infusions_by_Weight.html"
 APPX_TITLE = "Titrated Infusions, IV Insulin and Children’s Fluids"
+OTHER_FILE = "SMB_Other_Ways_to_Do_the_Math.html"
+OTHER_TITLE = "Other Ways to Do the Math"
+APPS = {"A": (APPX_FILE, APPX_TITLE), "B": (OTHER_FILE, OTHER_TITLE)}   # the appendices, in order
 TITLES = {
     1: "Start Here: Find, Plug, Check",
     2: "Units and Conversions",
@@ -84,34 +88,75 @@ def _cite(text):
 
 APAP = _cite("Health Canada, 2026a")
 APAP_KIDS = _cite("Health Canada, 2026b")
+POISON_CITE = _cite("Health Canada, 2023")
+YIN_CITE = _cite("Yin et al., 2016")
+FENT_CITE = _cite("Teva Canada Limited, 2022")
+PCA_CITE = _cite("Southern Health-Santé Sud, 2023b")
+LOV_CITE = _cite("sanofi-aventis Canada Inc., 2021")
+CAP_CITE = _cite("Southern Health-Santé Sud, 2023a")
+TUBE_CITE = _cite("Bolla et al., 2020")
+AHS_CITE = _cite("Alberta Health Services, 2024")
+CAHS_CITE = _cite("Child and Adolescent Health Service, 2026")
+GRAV_CITE = _cite("Bowen, 2024")
+DCG_CITE = _cite("Diabetes Canada Clinical Practice Guidelines Expert Working Group, 2023")
+EPI_CITE = _cite("Institut pour la sécurité des médicaments aux patients du Canada, 2017")
+RATIO_CITE = _cite("Institut pour la sécurité des médicaments aux patients du Canada, 2016")
 BAX_CITE = _cite("Baxter Corporation, 2018")
+BSA_CITE = _cite("BC Cancer, 2025")
 CNO_CITE = _cite("College of Nurses of Ontario, n.d.")
+DON_CITE = _cite("Donoghue &amp; Hattie, 2021")
 CPS_CITE = _cite("Friedman &amp; Canadian Paediatric Society, 2018/2024")
 DKA_CITE = _cite("Goguen &amp; Gilbert, 2018")
 HEP_CITE = _cite("MacKinnon et al., 2008")
+INS_CITE = _cite("NSH Pharmacy &amp; IWK Drug Information Service, 2024")
+MIX_CITE = _cite("HealthLink BC, 2023")
+ICR_CITE = _cite("Edmonton Zone Diabetes Resource Working Group, 2018")
+RANGE_CITE = _cite("Institute for Safe Medication Practices Canada, 2016")
 IM_CITE = _cite("Doyle &amp; McCutcheon, 2015")
 KCL_CITE = _cite("Institute for Safe Medication Practices Canada, 2005")
+RCH_CITE = _cite("Royal Children’s Hospital Melbourne, 2018")
+VGH_CITE = _cite("Tsang et al., 2009")
 KDIGO = _cite("Kidney Disease: Improving Global Outcomes, 2012")
 NICE_CITE = _cite("National Institute for Health and Care Excellence, 2020")
 RN_PLAN = _cite("National Council of State Boards of Nursing, 2026")
 PN_PLAN = _cite("National Council of State Boards of Nursing, 2027")
 REFS = [
+    "Alberta Health Services. (2024). <em>Red blood cells</em> (Document TM40-01.01.006, Rev. 3.71). https://www.albertahealthservices.ca/assets/wf/lab/if-lab-clin-tm-rbc.pdf",
     "Baxter Corporation. (2018). <em>Potassium chloride in 0.9% sodium chloride injection, USP: Prescribing information</em>. https://pdf.hres.ca/dpd_pm/00049126.PDF",
+    "BC Cancer. (2025). <em>Clinical pharmacy guide: Cancer drug order assessment</em>. Provincial Health Services Authority. https://www.bccancer.bc.ca/pharmacy-site/Documents/Clinical_Pharmacy_Guide/cpg2-checking-chemo-orders.pdf",
+    "Bolla, B., Buxani, Y., Wong, R., Jones, L., &amp; Dube, M. (2020). Understanding IV antimicrobial drug losses: The importance of flushing infusion administration sets. <em>JAC-Antimicrobial Resistance, 2</em>(3), dlaa061. https://doi.org/10.1093/jacamr/dlaa061",
+    "Bowen, C. (2024). <em>Clinical nursing skills</em>. OpenStax. https://openstax.org/books/clinical-nursing-skills/pages/13-3-intravenous-infusion",
+    "Child and Adolescent Health Service. (2026). <em>Fluid and nutrition requirements, and enteral feeding</em> [Neonatology guideline]. Government of Western Australia. https://www.cahs.health.wa.gov.au/~/media/HSPs/CAHS/Documents/Health-Professionals/Neonatology-guidelines/Fluid-and-Nutrition-Requirements-and-Enteral-Feeding.pdf",
     "College of Nurses of Ontario. (n.d.). <em>Entry-level competencies used to measure substantial education equivalence</em>. Retrieved December 21, 2026, from https://cno.org/become-a-nurse/registration-requirements/nursing-education/entry-level-competencies-used-to-measure-substantial-education-equivalence",
     "Diabetes Canada Clinical Practice Guidelines Expert Working Group. (2023). Hypoglycemia in adults. <em>Canadian Journal of Diabetes, 47</em>(7), 548–559. https://doi.org/10.1016/j.jcjd.2023.08.003",
+    'Donoghue, G. M., &amp; Hattie, J. A. C. (2021). A meta-analysis of ten learning techniques. <em>Frontiers in Education, 6</em>, Article 581216. <a href="https://doi.org/10.3389/feduc.2021.581216">https://doi.org/10.3389/feduc.2021.581216</a>',
     "Doyle, G. R., &amp; McCutcheon, J. A. (2015). <em>Clinical procedures for safer patient care</em>. BCcampus. https://opentextbc.ca/clinicalskills/",
+    "Edmonton Zone Diabetes Resource Working Group. (2018). <em>Insulin to carbohydrate ratio (ICR)</em>. Alberta Health Services. https://www.albertahealthservices.ca/assets/mha/diabetes/mha-diabetes-insulin-to-carb-ratio.pdf",
     "Friedman, J. N., &amp; Canadian Paediatric Society, Acute Care Committee. (2024). <em>Risk of acute hyponatremia in hospitalized children and youth receiving maintenance intravenous fluids</em>. Canadian Paediatric Society. (Original work published 2018) https://cps.ca/documents/position/acute-hyponatremia-in-hospitalized-children-and-youth",
     "Goguen, J., &amp; Gilbert, J. (2018). Hyperglycemic emergencies in adults. <em>Canadian Journal of Diabetes, 42</em>(Suppl. 1), S109–S114. https://guidelines.diabetes.ca/cpg/chapter15",
     "Health Canada. (n.d.). <em>Drug Product Database</em>. Government of Canada. Retrieved December 13, 2026, from https://www.canada.ca/en/health-canada/services/drugs-health-products/drug-products/drug-product-database.html",
+    "Health Canada. (2023, March 20). <em>Canada launches new toll-free 1-844 POISON-X number for poison centres</em> [News release]. Government of Canada. https://www.canada.ca/en/health-canada/news/2023/03/canada-launches-new-toll-free-1-844-poison-x-number-for-poison-centres.html",
     "Health Canada. (2026a). <em>Acetaminophen</em>. Government of Canada. https://www.canada.ca/en/health-canada/services/drugs-medical-devices/acetaminophen.html",
     "Health Canada. (2026b). <em>Acetaminophen and children</em>. Government of Canada. https://www.canada.ca/en/health-canada/services/drugs-medical-devices/acetaminophen-and-children.html",
+    "HealthLink BC. (2023). <em>How to prepare a mixed dose of insulin</em>. https://www.healthlinkbc.ca/healthwise/how-prepare-mixed-dose-insulin",
+    "Institut pour la sécurité des médicaments aux patients du Canada. (2016). <em>Modification de la façon d’écrire la teneur des médicaments : élimination des ratios pour les produits injectables à usage unique</em> [Changing how drug strengths are written: No more ratios for single-use injectable products]. Bulletin de l’ISMP Canada, 16(2). https://www.ismp-canada.org/fr/dossiers/bulletins/2016/BISMPC2016-02_teneur.pdf",
+    "Institut pour la sécurité des médicaments aux patients du Canada. (2017). <em>Utilisation d’épinéphrine pour traiter l’anaphylaxie : une analyse multi-incidents</em> [Epinephrine for anaphylaxis: A review of many incidents]. Bulletin de l’ISMP Canada, 17(6). https://www.ismp-canada.org/fr/dossiers/bulletins/2017/BISMPC2017-06-EpinephrineAnaphylaxie.pdf",
     "Institute for Safe Medication Practices Canada. (2005). <em>Potassium chloride safety recommendations: Summary</em>. https://www.ismp-canada.org/download/PotassiumChlorideSafetyRecommendations2005.pdf",
+    "Institute for Safe Medication Practices Canada. (2016). <em>Frequently asked questions: Range dose orders</em>. https://www.ismp-canada.org/download/ocil/FAQ-prescriber-orders-range-doses.pdf",
     "Institute for Safe Medication Practices Canada. (2025). <em>Do not use: List of dangerous abbreviations, symbols, and dose designations</em> (2025 update). https://ismpcanada.ca/do-not-use-list/",
     "Kidney Disease: Improving Global Outcomes. (2012). KDIGO clinical practice guideline for acute kidney injury. <em>Kidney International Supplements, 2</em>(1), 1–138. https://kdigo.org/wp-content/uploads/2016/10/KDIGO-2012-AKI-Guideline-English.pdf",
     "MacKinnon, N. J., U, D., &amp; Koczmara, C. (2008). Medication incidents involving heparin in Canada: “Flushing” out the problem. <em>Canadian Journal of Hospital Pharmacy, 61</em>(5), 348–350. https://www.ismp-canada.org/download/cjhp/cjhp0810.pdf",
     "National Council of State Boards of Nursing. (2026). <em>2026 NCLEX-RN test plan</em>. https://www.ncsbn.org/public-files/2026_RN_Test%20Plan_English-F.pdf",
     "National Council of State Boards of Nursing. (2027). <em>2027 REx-PN test plan</em>. https://www.ncsbn.org/public-files/2027_RExPN-TestPlan.pdf",
     "National Institute for Health and Care Excellence. (2020). <em>Intravenous fluid therapy in children and young people in hospital</em> (NICE Guideline NG29). https://www.nice.org.uk/guidance/ng29",
+    "NSH Pharmacy, &amp; IWK Drug Information Service. (2024). <em>Insulin products available in Canada</em>. https://www.endo-metab.ca/wp-content/uploads/2025/06/Insulin-Chart.pdf",
+    "Royal Children’s Hospital Melbourne. (2018). <em>ViCTOR 24 hour fluid management chart: Paediatrics</em>. https://www.rch.org.au/uploadedFiles/Main/Content/educationhub/180270-ViCTOR-Fluid-Chart-Paeds-web-WM.pdf",
+    "sanofi-aventis Canada Inc. (2021). <em>Lovenox: Enoxaparin sodium solution for injection</em> [Product monograph]. https://pdf.hres.ca/dpd_pm/00062844.PDF",
+    "Southern Health-Santé Sud. (2023a). <em>Heparin infusion standard orders: Venous thromboembolism (DVT/PE)</em> (Form CLI.6010.SG.004.FORM.01). https://staffnet.southernhealth.ca/wp-content/uploads/Heparin-Infusion-Standard-Orders-VTE-PE.pdf",
+    "Southern Health-Santé Sud. (2023b). <em>HYDROmorphone (PCA): Regional adult parenteral drug monograph</em>. https://staffnet.southernhealth.ca/download/1068/g-h/31044/hydromorphone-pca.pdf",
+    "Teva Canada Limited. (2022). <em>Teva-Fentanyl: Fentanyl transdermal system</em> [Product monograph]. https://pdf.hres.ca/dpd_pm/00066268.PDF",
+    "Tsang, D., Shalansky, K. F., &amp; Lum, E. (2009). Evaluation of 2 weight-based protocols for administration of heparin. <em>Canadian Journal of Hospital Pharmacy, 62</em>(6), 448–456. https://doi.org/10.4212/cjhp.v62i6.842",
+    "Yin, H. S., Parker, R. M., Sanders, L. M., Dreyer, B. P., Mendelsohn, A. L., Bailey, S., Patel, D. A., Jimenez, J. J., Kim, K. A., Jacobson, K., Hedlund, L., Smith, M. C., Maness Harris, L., McFadden, T., &amp; Wolf, M. S. (2016). Liquid medication errors and dosing tools: A randomized controlled experiment. <em>Pediatrics</em>, <em>138</em>(4), Article e20160357. https://doi.org/10.1542/peds.2016-0357",
 ]
 assert REFS == sorted(REFS, key=lambda r: re.sub("<[^>]+>|&amp;", "", r).replace("(n.d.)", "(0)").lower())
 REFS_HTML = '<div class="refs">' + "".join(f"<p>{r}</p>" for r in REFS) + "</div>"
@@ -132,9 +177,59 @@ MAKING = [
         "<strong>December 2026.</strong> First edition.",
         "<strong>December 21, 2026.</strong> First edition, revised. A second practice set in every chapter, chart-based cases, a mixed review after each part and a second form of the Survival Test. "
         "One rule for H and Q in every chapter. Oral syringe sizes, a daily maximum for a child, and a rule for weights charted in kg. "
-        "Appendix A now covers IV insulin and maintenance fluids for children, and is in the PDF. More sources are cited."]),
+        "Appendix A now covers IV insulin and maintenance fluids for children, and is in the PDF. More sources are cited.",
+        "<strong>December 22, 2026.</strong> New sections on counting a supply, tapers, puffs and patches (Chapter 4), estimating a dose (Chapter 5), orders with a dose range, and the part of a vial you waste (Chapter 6), IV pushes, flushes and a unit of blood (Chapter 10), two insulins in one syringe, and insulin for a meal, with a practice tool (Chapter 12). Prefilled syringes (Chapter 6). Feeds by weight for babies (Chapter 8). A gravity drip that runs behind (Chapter 11). Percent and ratio strengths (Chapter 3). A heparin bolus with a maximum, reading a heparin protocol, and PCA pumps (Chapter 13). Teaching a family to measure a dose at home (Chapter 5). Wet diapers and bladder irrigation (Chapter 14). A page on how to choose a formula (Chapter 15). An index of topics and drugs. "
+        "Appendix A now covers doses by body surface area. After the Survival Test, the website lists the chapters to review. The Second Check has twelve finished calculations, and the student finds the mistake (Chapter 15). New figures show why the diluent is not Q, why a dose for each minute needs × 60, a daily dose split into parts, a finish time past midnight, and the steps of a titrated infusion. Appendix B shows dimensional analysis, and ratio and proportion. The website has Endless Practice, which makes new questions, covers twenty kinds of math, asks for an estimate first, and prints worksheets with an answer key (Chapter 15). A one-week study plan, and what to do on test day (Chapter 15). When an answer is a common mistake, the website says what probably went wrong. A page for instructors has a 12-week plan. "
+        "Several multiple-choice questions were rewritten so that the length of an answer does not give it away."]),
 ]
 MAKING_HTML = "".join(f"<h3>{h}</h3>" + "".join(f"<p>{p}</p>" for p in ps) for h, ps in MAKING)
+
+
+# ----------------------------------------------------------------- a number is never parted from its unit
+_UNIT = r"(?:mL|mg|mcg|kg|g|lb|L|cm|mmol|units?|drops?)(?:/(?:mL|L|kg|min|h|day))*"
+_GLUE = re.compile(rf"(?<=\d) (?={_UNIT}(?![A-Za-z_]|/[A-Za-z])|000\b)")
+
+
+def glue(s):
+    """A no-break space between a number and its unit, and inside 25 000, so that no line ends "30" and the next begins "mg". Tags are left alone."""
+    return "".join(t if t.startswith("<") else _GLUE.sub("\u00a0", t) for t in re.split(r"(<[^>]*>)", s))
+
+
+def glue_data(x, key=""):
+    """The same for everything a chapter page shows."""
+    if isinstance(x, dict):
+        return {k: glue_data(v, k) for k, v in x.items()}
+    if isinstance(x, list):
+        return [glue_data(v, key) for v in x]
+    return glue(x) if isinstance(x, str) and key in ("html", "stem", "opts", "rat", "lead", "d", "intro", "outcomes", "notes") else x
+
+
+# ----------------------------------------------------------------- fractions that cancel (Appendix B)
+def frac(top, bottom, cancel=""):
+    """One fraction. cancel: the unit that is crossed out ("mg"), or "top bottom" for two different ones."""
+    c = cancel.split()
+
+    def side(s, k):
+        num, _, unit = s.partition(" ")
+        return f"{num} <s>{unit}</s>" if len(c) > k and c[k] and c[k] == unit else s
+    return f'<span class="frac"><span>{side(top, 0)}</span><span>{side(bottom, 1)}</span></span>'
+
+
+def chain(parts, res):
+    """Fractions multiplied in a row. parts: (top, bottom, the unit crossed out on top or -, the unit crossed out below or -).
+    The numbers are multiplied here, so a wrong set-up stops the build."""
+    v = 1.0
+    for t, b, *_ in parts:
+        v *= float(t.split(" ")[0].replace("\u00a0", "")) / float(b.split(" ")[0].replace("\u00a0", ""))
+    shown = res.split(" ")[0]
+    assert abs(v - float(shown.replace("\u00a0", ""))) < 1e-6, (parts, v, res)
+    tops = [u for t, b, u, w in parts if u != "-"]
+    lows = [w for t, b, u, w in parts if w != "-"]
+    norm = lambda x: x.rstrip("s")
+    assert sorted(map(norm, tops)) == sorted(map(norm, lows)), ("these units do not cancel", tops, lows)
+    label = " times ".join(f"{t} over {b}" for t, b, *_ in parts) + " equals " + res
+    return (f'<div class="chain" role="img" aria-label="{html.escape(label)}">' + '<span class="x">×</span>'.join(frac(t, b, f"{u} {w}") for t, b, u, w in parts)
+            + f'<span class="is"><span class="x">=</span><strong>{res}</strong></span></div>')
 
 
 # ----------------------------------------------------------------- numbers
@@ -153,7 +248,7 @@ def rnd(x, dp):
 
 # ----------------------------------------------------------------- small HTML builders
 def keys(parts, res, start=None):
-    k = "".join(f'<kbd{" class=\"op\"" if p in "÷×−+" else ""}>{p}</kbd>' for p in parts)
+    k = "".join(f'<kbd{" class=\"op\"" if p in "÷×−+=√" else ""}>{p}</kbd>' for p in parts)
     label = "Calculator keys" + (f", carrying on from {start} on the screen" if start else "") + ": " + " ".join(parts) + " equals " + res
     if start:
         k = f'<span class="scr">Screen: {start}</span>' + k
@@ -170,8 +265,10 @@ def pair(order, label):
 
 
 def step(name, body):
+    # the label prints in capitals, and a unit must never do that: MG, ML
+    assert not re.search(r"(?<![A-Za-z])(mg|mL|mcg|kg|units|mmol|g|h|min)(?![A-Za-z])", name), name
     # used by the PDF layout: short values such as D = 25 mg share a line, and the answer stands beside its label
-    values = all(" = " in p and len(p) < 40 for p in re.findall(r"<p>(.*?)</p>", body))
+    values = all(" = " in p and len(p) < 40 for p in re.findall(r"<p>(.*?)</p>", body) if "sm-stop" not in p)
     cls = " give" if name in ("Give", "Answer") else " find" if name == "Find" and values else ""
     return f'<div class="sm-step{cls}"><b>{name}</b><div>{body}</div></div>'
 
@@ -230,7 +327,7 @@ def next_row(n):
 
 # ----------------------------------------------------------------- questions
 # Saved answers are kept per chapter. Bump a chapter's number when its questions change order or key.
-STORE_V = {n: 4 for n in range(1, 16)}   # raise a chapter's number when its questions change: saved answers are stored by question id
+STORE_V = {**{n: 4 for n in range(1, 16)}, 5: 5, 6: 5, 10: 5, 12: 5, 13: 5, 14: 5}   # raise a chapter's number when its questions change: saved answers are stored by question id
 
 
 class Bank:
@@ -246,6 +343,9 @@ class Bank:
         q = {"id": f"q{n}", "n": n, "tag": tag, "type": "num", "stem": stem, "ans": ans, "unit": unit, "rat": rat}
         if raw is not None and abs(float(raw) - float(ans)) > 1e-9:
             q["raw"] = round(float(raw), 9)
+        found = slips.find(rat, float(ans))
+        if found:
+            q["slips"] = found
         self.q.append(q)
 
     def mc(self, stem, opts, ans, rat, tag="Core"):
@@ -276,6 +376,8 @@ class Shell:
                       + (HERE / "extra.css").read_text(encoding="utf-8") + "</style>")
         self.engine = (HERE / "engine.js").read_text(encoding="utf-8")
         self.glossary = {}
+        self.text = {}
+        self.sets = {}
 
     def head(self, title, desc, more="", file=""):
         """file: the page's file name, for its address on the site (the contents page is the folder itself)."""
@@ -326,16 +428,20 @@ class Shell:
 </header>"""
 
     def chapter(self, n, desc, intro, pages, bank, terms, tool=None, search_hint="e.g. round, mcg", extra_data=None, how=None, flat=False, outcomes=None, extra_refs=""):
+        for p in pages:                                                # an id such as s6-7 must be the page headed 6.7
+            m = re.fullmatch(r"s(\w+)-(\d+)", p[0])
+            assert not m or p[1].startswith(f"{m[1].upper()}.{m[2]} "), (n, p[0], p[1])
         """pages: list of (id, title, kind, html). The home, terms, practice and about pages are added here."""
         import sets   # the second sets, cases, part reviews and Form B
         pages = sets.extend(n, pages, bank)
-        appx = n == "A"
-        title = APPX_TITLE if appx else TITLES[n]
+        appx = n in APPS
+        title = APPS[n][1] if appx else TITLES[n]
         self.glossary[n] = terms
+        self.text[n] = {p[0]: (p[1], p[3]) for p in pages if p[2] == "text"}   # for the index
         meta = {"book": BOOK, "chapter": str(n), "title": title, "author": AUTHOR, "org": "Open Source Nursing",
                 "licence": "CC BY-NC-SA 4.0", "version": "First Edition, December 2026",
-                "store": "survival-math-appA-v3" if appx else f"survival-math-ch{n:02d}-v{STORE_V.get(n, 2)}",
-                "label": "Appendix A" if appx else f"Chapter {n}",
+                "store": {"A": "survival-math-appA-v3", "B": "survival-math-appB-v1"}[n] if appx else f"survival-math-ch{n:02d}-v{STORE_V.get(n, 2)}",
+                "label": f"Appendix {n}" if appx else f"Chapter {n}",
                 "intro": intro, "outcomes": (outcomes or "").replace("<h2>", '<h2 class="osn-h2">'), "tool": tool, "how": how, "sheet": SHEET_FILE, "gloss": GLOSS_FILE, "flat": flat,
                 "notes": NOTES_HTML, "making": MAKING_HTML, "refs": REFS_HTML.replace('<div class="refs">', '<div class="refs">' + extra_refs, 1),
                 "next": (None if appx else ({"href": FILES[n + 1], "label": f"Next: Chapter {n + 1}: {TITLES[n + 1]}"} if n + 1 in FILES else None)),
@@ -347,6 +453,7 @@ class Shell:
             if kind == "questions":
                 p["qids"] = list(pg[4]) if len(pg) > 4 else [q["id"] for q in bank.q]
             P.append(p)
+        self.sets[n] = {p["title"]: len(p["qids"]) for p in P if p["kind"] == "questions"}   # for the instructors’ page
         used = [i for p in P for i in p.get("qids", [])]
         assert sorted(used) == sorted(q["id"] for q in bank.q), "every question must sit on exactly one page"
         P.append({"id": "about", "title": "About This Book", "kind": "about", "html": ""})
@@ -356,6 +463,8 @@ class Shell:
         for p in P:
             for h in re.findall(r'href="#([^"]+)"', p["html"]):
                 assert h in ids, (n, p["id"], h)
+            for h, a, b in re.findall(r'href="#(s(\w+)-\d+)">([0-9AB]+\.\d+)<', p["html"]):    # and a link that names a section must go there
+                assert b == h[1:].replace("-", "."), (n, p["id"], h, b)
         for q in bank.q:
             for h in re.findall(r'href="#([^"]+)"', q["rat"] + q["stem"] + q.get("lead", "")):
                 assert h in ids, (n, q["id"], h)
@@ -363,7 +472,7 @@ class Shell:
         if extra_data:
             data.update(extra_data)
         return self.head(f"{meta['label']}: {title} · {BOOK}", desc,
-                         file=APPX_FILE if appx else FILES[n]) + f"""
+                         file=APPS[n][0] if appx else FILES[n]) + f"""
 <body>
 {self.header(True)}
 <div class="wrap">
@@ -392,7 +501,7 @@ class Shell:
   </main>
 </div>
 {FOOTER}
-<script id="data" type="application/json">{json.dumps(data, ensure_ascii=False).replace("</", "<\\/")}</script>
+<script id="data" type="application/json">{json.dumps(glue_data(data), ensure_ascii=False).replace("</", "<\\/")}</script>
 <script>{self.engine}</script>
 </body>
 </html>
@@ -507,6 +616,7 @@ def shown4(x):
 # ----------------------------------------------------------------- IV (Chapters 10 to 12)
 def sform(label, lines, short=None):
     """A formula box with one or more lines."""
+    assert not re.search(r"(?<![A-Za-z])(mg|mL|mcg|kg|mmol|g|h|min)(?![A-Za-z])", label), (label, "the label prints in capitals, so no units in it")
     return ('<div class="sm-formula" role="group" aria-label="' + html.escape(label) + '"><span class="lbl">' + label + "</span>"
             + "".join(f'<span class="f">{x}</span>' for x in lines) + (f'<span class="short">{short}</span>' if short else "") + "</div>")
 

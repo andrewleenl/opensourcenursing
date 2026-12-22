@@ -33,7 +33,7 @@ def build(shell):
     bank.num("Label: <strong>furosemide 10 mg/mL · 4 mL vial</strong>. How many mg are in the whole vial?", 40, "mg",
              "<p><b>40 mg.</b> There are 10 mg in each mL, and the vial holds 4 mL: 10 × 4 = 40.</p><p>For the formula, H is still 10 mg and Q is still 1 mL. You could also use H = 40 mg and Q = 4 mL. It is the same strength.</p>")
     assert 1000 / 10000 == 0.1
-    bank.num("An older label reads <strong>lidocaine with epinephrine 1:100\u00a0000</strong>. How many mg of epinephrine are in each mL?", 0.01, "mg",
+    bank.num("A label reads <strong>lidocaine with epinephrine 1:100\u00a0000</strong>. How many mg of epinephrine are in each mL?", 0.01, "mg",
              "<p><b>Find:</b> a ratio means grams in mL: 1 g in 100\u00a0000 mL. 1 g is 1000 mg.</p><p><b>Plug:</b> 1000 ÷ 100000 = 0.01</p>"
              "<p><b>Check:</b> 1:1000 is 1 mg/mL. 1:100\u00a0000 has a hundred times more liquid, so it is a hundred times weaker. Write 0.01, never .01.</p><p><b>0.01 mg in each mL.</b></p>")
     bank.mc("An order reads <strong>furosemide 40 mg daily</strong>. Which part of the order is missing?",
@@ -61,7 +61,7 @@ def build(shell):
 <li>Name the parts of a medication order and spot a missing part.</li>
 <li>Find the dose ordered (D) on an order.</li>
 <li>Find the dose on hand (H) and the quantity (Q) on a label.</li>
-<li>Read a percent or ratio strength.</li>
+<li>Change a percent or a ratio strength to mg/mL.</li>
 <li>Match the label to the order before you calculate.</li>
 </ol>
 <p>This chapter is the <strong>Find</strong> step. There is no formula yet. If you find the wrong numbers, the best calculator in the world gives you the wrong answer.</p>"""
@@ -87,8 +87,13 @@ def build(shell):
 {box("scope-in-practice", "Use your agency’s list", "<p>Short forms are not the same everywhere. Use only the ones on your agency’s approved list. This book writes most orders in full words.</p>")}"""
 
     s32 = f"""<h2>3.2 Finding D</h2>
+<div class="sm-wrap">
+{fig("fig_ch03_order", "Figure 3.1", "Three numbers in one order. Only one of them is D.",
+     "An order, one part on each line: cephalexin, 500 mg, PO, four times a day, for 7 days. 500 mg is highlighted, with the words: this is D. Four times a day is how often. For 7 days is how long.")}
 <p>D is the dose ordered. It is the number and the unit that come right after the drug name.</p>
-<p>An order has other numbers in it. They are not doses (Table 3.3).</p>
+<p>An order has other numbers in it. They are not doses. Figure 3.1 takes one order apart. Table 3.3 has two more.</p>
+<p>A quick way to find D: put your finger on the drug name. Move it to the right. The first number with mg, mcg, g, units or mmol is D.</p>
+</div>
 {table("Table 3.3 Finding D in an order", ["The order says", "D", "Not D"], [
     ["cephalexin 500 mg PO four times a day for 7 days", "500 mg", "Four is how often. 7 is how many days."],
     ["morphine 2.5 mg IV every 4 hours as needed for pain", "2.5 mg", "4 is how often."],
@@ -125,23 +130,62 @@ def build(shell):
 <p class="sm-say">One rule: Q is the volume that H is dissolved in. H and Q always come from the same strength.</p>
 <p>Read the slash as “in”. 250 mg/5 mL is 250 mg in 5 mL. Some labels print the word “in” for you. An infusion bag may say heparin 25 000 units in 500 mL. That is its strength, so H = 25 000 units and Q = 500 mL.</p>
 <p>When there is no number after the slash, it means 1. So 10 mg/mL is 10 mg in 1 mL. For tablets and capsules, Q is always 1: 1 tablet or 1 capsule.</p>
-<p>Figure 3.1 points to each part of the amoxicillin label.</p>
+<p>Figure 3.2 points to each part of the amoxicillin label.</p>
 <div class="sm-wrap">
-{fig("fig_ch03_label", "Figure 3.1", "Where H and Q are on a label. Both come from the strength. The bottle size is not part of it.",
+{fig("fig_ch03_label", "Figure 3.2", "Where H and Q are on a label. Both come from the strength. The bottle size is not part of it.",
      "Drawing of an amber medicine bottle. Its label reads: amoxicillin, oral suspension, 250 mg/5 mL, 150 mL, then a DIN, a lot number and an expiry date. Numbered lines point to four parts, explained below the bottle. One, drug name: match it to the order. Two, the strength, 250 mg/5 mL, is highlighted: H = 250 mg and Q = 5 mL. Three: 150 mL is the whole bottle. It is not Q. Four, expiry date: do not give it after this date. Read the slash as in.")}
 <h3>Four traps</h3>
 {checks([
     ("Q comes from the strength, not from the size of the container.", ["A bottle of amoxicillin 250 mg/5 mL holds 150 mL. The strength says 250 mg is in 5 mL. So Q is 5 mL, not 150 mL.", "A bottle of metoprolol 50 mg holds 100 tablets. Q is 1 tablet, not 100."]),
     ("One vial, two ways to say the strength.", ["Some vials show furosemide 10 mg/mL and also 40 mg/4 mL. They are the same strength, because 40 ÷ 4 = 10.", "You can use either pair. Take H and Q from the same pair."]),
     ("One drug, more than one strength.", ["Morphine for injection comes in 2 mg/mL and in 10 mg/mL. Read the strength on the one in your hand, not the one you remember."]),
-    ("Percent strength and ratio strength.", ["A percent means grams in 100 mL. D5W is 5% dextrose in water: 5 g in every 100 mL. Normal saline is 0.9% sodium chloride: 0.9 g in every 100 mL.",
-        "This is the hardest part of this chapter. Read it slowly. It is fine to come back to it later. Older labels and references may write a ratio, such as 1:1000. That means 1 g in 1000 mL. 1 g is 1000 mg, so it is 1000 mg in 1000 mL: 1 mg/mL. For D ÷ H × Q (Chapter 4), use the mg/mL on the label, not the ratio. Epinephrine 1 mg/mL (1:1000) gives H = 1 mg and Q = 1 mL.",
-        "Epinephrine also comes as 1:10 000. That is 1 g, or 1000 mg, in 10 000 mL. On your calculator: 1000 ÷ 10000 = 0.1 mg in each mL. That is ten times weaker than 1:1000. Read which one you hold.",
-        "This book writes large numbers with a space, such as 10 000. On your calculator, type 10000 with no space."]),
+    ("Some labels use a percent or a ratio.", ["Lidocaine 2% and epinephrine 1:1000 are strengths too, written another way. Change them to mg/mL first. <a href=\"#s3-5\">3.5</a> shows how."]),
 ])}
 </div>"""
 
-    s35 = f"""<h2>3.5 Match Before You Calculate</h2>
+    assert 2 * 10 == 20 and 20 * 5 == 100 and fmt(50 / 100 * 50) == "25" and fmt(1000 / 10000) == "0.1"
+    ex1 = ex("ex1", 1, "How much is in the syringe?", "The label gives a percent. You want grams.", [
+        ("Find", "<p>50% means 50 g in 100 mL.</p><p>The syringe holds 50 mL.</p>"),
+        ("Plug", keys(["50", "÷", "100", "×", "50"], "25 g")),
+        ("Check", "<p>50 mL is half of 100 mL, so it holds half of 50 g.</p>"),
+        ("Answer", give("There are 25 g of dextrose in the syringe.")),
+    ], cards=card("The label says", "dextrose 50% in water (D50W)<br>50 mL syringe"))
+    ex2 = ex("ex2", 2, "From a percent to mg/mL", "D ÷ H × Q needs mg in mL, not a percent.", [
+        ("Find", "<p>2% means 2 g in 100 mL.</p>"),
+        ("Plug", keys(["2", "×", "10"], "20 mg/mL")),
+        ("Check", "<p>The long way: 2 g is 2000 mg. 2000 ÷ 100 mL = 20 mg in each mL. It is the same.</p>"),
+        ("Answer", give("H = 20 mg and Q = 1 mL.")),
+    ], cards=card("The label says", "lidocaine 2%<br>5 mL vial"))
+    spr = f"""<h2>3.5 Percent and Ratio Strengths</h2>
+<p>Most labels give the strength in mg/mL. Some still use a percent or a ratio. These are the hardest strengths to read, so take your time. The plan is always the same: <strong>change it to mg/mL first.</strong></p>
+<h3>Percent: grams in 100 mL</h3>
+<p>On a liquid, a percent means <strong>grams in 100 mL</strong>. D5W is 5% dextrose in water: 5 g in every 100 mL. Normal saline is 0.9% sodium chloride: 0.9 g in every 100 mL.</p>
+{sform("Changing a percent", ["Percent × 10 = mg/mL"])}
+{ex1}
+{ex2}
+<p>Dextrose 50% treats a very low blood glucose. For an adult who is unconscious and has an IV, the Canadian guideline is 10 to 25 g, which is 20 to 50 mL of D50W, over 1 to 3 minutes ({DCG_CITE}).</p>
+<h3>Ratio: 1 gram in so many mL</h3>
+<div class="sm-wrap">
+{fig("fig_ch03_ratio", "Figure 3.3", "The same 1 mg, in 1 mL and in 10 mL.",
+     "Two containers of epinephrine, drawn side by side. On the left, a small ampoule: 1 mg/mL, once written 1:1000. It holds 1 mL, which is 1 mg. On the right, a large syringe: 0.1 mg/mL, once written 1:10 000. It holds 10 mL, which is also 1 mg. Below: 1 mL from the ampoule is 1 mg. 1 mL from the syringe is 0.1 mg. Mix them up and the dose is ten times too big, or ten times too small.")}
+<p>A ratio such as 1:1000 means <strong>1 g in 1000 mL</strong>. 1 g is 1000 mg, so that is 1 mg in each mL.</p>
+{sform("Changing a ratio", ["1000 ÷ Second number = mg/mL"])}
+<p>1:1000 is 1000 ÷ 1000 = <strong>1 mg/mL</strong>.</p>
+<p>1:10 000 is 1000 ÷ 10000 = <strong>0.1 mg/mL</strong>. That is ten times weaker.</p>
+<p>The bigger the second number, the weaker the drug. This book writes large numbers with a space, such as 10 000. On your calculator, type 10000 with no space.</p>
+</div>
+{box("clinical-safety", "A ratio is not a mixing instruction", f"<p>In the United States, a teenager died after a doctor read 1:1000 on a label and thought that it was already diluted. It was not. The dose was 4 mL, or 4 mg, of epinephrine ({RATIO_CITE}). Since then, labels have been changing to mg/mL. You may still see both.</p><p>Read the mg/mL. If you see only a ratio, change it to mg/mL and ask someone to check it.</p>")}
+{box("clinical-safety", "Each strength has its own route", f"<p>1 mg/mL is for an <strong>IM</strong> injection in anaphylaxis, a severe allergic reaction. 0.1 mg/mL is made for <strong>IV</strong> use in an emergency. Never push 1 mg/mL into a vein undiluted. In one Canadian review of mistakes, the most common harm came from epinephrine given IV ({EPI_CITE}).</p>")}
+{table("Table 3.6 Percents and ratios as mg/mL", ["The label says", "It means", "In mg/mL"], [
+    ["sodium chloride 0.9%", "0.9 g in 100 mL", "9 mg/mL"],
+    ["lidocaine 2%", "2 g in 100 mL", "20 mg/mL"],
+    ["dextrose 5% (D5W)", "5 g in 100 mL", "50 mg/mL"],
+    ["dextrose 50% (D50W)", "50 g in 100 mL", "500 mg/mL"],
+    ["epinephrine 1:1000", "1 g in 1000 mL", "1 mg/mL"],
+    ["epinephrine 1:10 000", "1 g in 10 000 mL", "0.1 mg/mL"],
+], row_head=True)}"""
+
+    s35 = f"""<h2>3.6 Match Before You Calculate</h2>
 <p>Before you plug in anything, hold the order beside the label. Ask these five questions.</p>
 {checks([
     ("Is it the same drug?", ["Read the name letter by letter. Look-alike names cause errors: hydroxyzine and hydralazine are different drugs.",
@@ -153,7 +197,7 @@ def build(shell):
 ])}
 {box("clinical-safety", "Read the label three times", "<ol><li>When you take the medication from the drawer or shelf.</li><li>When you prepare it.</li><li>Before you give it.</li></ol><p>If anything does not match the order, stop and ask.</p>")}"""
 
-    tool = """<h2>3.6 Find the Numbers</h2>
+    tool = """<h2>3.7 Find the Numbers</h2>
 <p>Read the order and the label. Type D, H and Q. There are other numbers in there to tempt you.</p>
 <p class="note">This is a practice tool for learning. The orders and labels are examples.</p>
 <form class="plug" id="findit" novalidate aria-label="Find the Numbers practice tool">
@@ -206,7 +250,7 @@ def build(shell):
 <h3>The order</h3>
 <ul><li>Four parts: drug, dose, route, frequency.</li><li><strong>D</strong> is the number and unit right after the drug name.</li><li>Other numbers, such as how often and how long, are not doses.</li></ul>
 <h3>The label</h3>
-<ul><li>The strength gives you <strong>H</strong> and <strong>Q</strong>.</li><li>Read the slash as “in”: 250 mg/5 mL is 250 mg in 5 mL.</li><li>No number after the slash means 1.</li><li>Tablets and capsules: Q is 1.</li><li>H and Q come from the same strength. The bottle size is not part of it.</li><li>Read the label three times: when you take it out, when you prepare it, and before you give it.</li></ul>
+<ul><li>The strength gives you <strong>H</strong> and <strong>Q</strong>.</li><li>Read the slash as “in”: 250 mg/5 mL is 250 mg in 5 mL.</li><li>No number after the slash means 1.</li><li>Tablets and capsules: Q is 1.</li><li>H and Q come from the same strength. The bottle size is not part of it.</li><li>Percent × 10 = mg/mL. 1000 ÷ the second number of a ratio = mg/mL.</li><li>Read the label three times: when you take it out, when you prepare it, and before you give it.</li></ul>
 <h3>Match before you calculate</h3>
 <ol><li>Is it the same drug? Letter by letter.</li><li>Is it the right form for the route?</li><li>Is it the strength you think it is?</li><li>Do the units match?</li><li>Is it in date?</li></ol>
 <h3>Red flags</h3>
@@ -242,8 +286,9 @@ def build(shell):
         ("s3-2", "3.2 Finding D", "text", s32),
         ("s3-3", "3.3 The Parts of a Label", "text", s33),
         ("s3-4", "3.4 Finding H and Q", "text", s34),
-        ("s3-5", "3.5 Match Before You Calculate", "text", s35),
-        ("find-it", "3.6 Find the Numbers", "text", tool),
+        ("s3-5", "3.5 Percent and Ratio Strengths", "text", spr),
+        ("s3-6", "3.6 Match Before You Calculate", "text", s35),
+        ("find-it", "3.7 Find the Numbers", "text", tool),
         ("summary", "Survival Card", "text", summary),
         ("practice", "Practice Questions", "questions", practice),
     ]

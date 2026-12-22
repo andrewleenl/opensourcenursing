@@ -4,6 +4,8 @@ from lib import *
 N = 14
 F_BAL = sform("The balance formula", ["Total intake − Total output = Balance"], "intake − output = balance")
 F_IV = sform("IV intake", ["Rate in mL/h × Hours = mL"], "mL/h × hours = mL")
+F_DIA = sform("Urine in a diaper", ["Wet weight in g − Dry weight in g = Urine in mL"], "wet g − dry g = mL")
+F_IRR = sform("Urine during bladder irrigation", ["Total drained − Irrigation that ran in = Urine"], "drained − irrigation = urine")
 F_UO = sform("Urine output each hour", ["Urine in mL ÷ Hours = mL/h"], "mL ÷ hours = mL/h")
 
 
@@ -67,9 +69,10 @@ def build(shell):
 {table("Table 14.1 What to count", ["What to count", "Intake or output"], [
     ["Drinks: water, juice, milk, tea, coffee", "Intake"],
     ["Foods that are liquid at room temperature: soup, gelatin dessert, ice cream", "Intake"],
-    ["IV fluids, IV medications and IV flushes", "Intake"],
+    ["Ice chips: count half the volume, unless your agency’s list says something else", "Intake"],
+    ["IV fluids, blood products, IV medications and IV flushes", "Intake"],
     ["Tube feeds and the water used to flush the tube", "Intake"],
-    ["Urine", "Output"],
+    ["Urine, and the urine in a diaper or a pad (14.4)", "Output"],
     ["Emesis (vomit)", "Output"],
     ["Liquid stool", "Output"],
     ["Drainage from tubes and drains", "Output"],
@@ -121,16 +124,41 @@ def build(shell):
 <p>For a <strong>fluid restriction</strong>, start with the daily limit, not the intake. Subtract the intake so far to find what is left. A limit of 1800 mL with 1250 mL taken: 1800 − 1250 = 550 mL.</p>"""
 
     assert fmt(160 / 8) == "20"
-    s4 = f"""<h2>14.4 Urine Output Each Hour</h2>
+    wet, dry = [75, 82, 61], 30
+    assert [w - dry for w in wet] == [45, 52, 31] and sum(wet) - 3 * dry == 128 and 128 / 8 == 16 and 16 / 10 == 1.6
+    assert 1400 + 1250 + 950 == 3600 and 3600 - 3000 == 600 and 600 / 8 == 75
+    s4 = f"""<h2>14.4 Urine Output</h2>
 <p>Urine output is often reported as mL for each hour.</p>
 {F_UO}
 {ex("ex3", 3, "A low urine output", "The patient passed 160 mL of urine in 8 hours.", [
     ("Find", "<p>Urine = 160 mL</p><p>Time = 8 hours</p>"),
     ("Plug", keys(["160", "÷", "8"], "20 mL/h")),
-    ("Check", "<p>Many agencies use 30 mL/h as the lowest acceptable adult urine output. It comes from a limit used worldwide for kidney injury: less than 0.5 mL for each kg each hour, for 6 hours (" + KDIGO + "). For a 60 kg adult: 60 × 0.5 = 30. No weight is given here, so use 30 mL/h. 20 mL/h is below it.</p>"),
+    ("Check", "<p>Many agencies use 30 mL/h as the lowest acceptable adult urine output. It comes from a limit used worldwide for kidney injury: less than 0.5 mL for each kg each hour, for 6 hours (" + KDIGO + "). For a 60 kg adult: 60 × 0.5 = 30. A heavier adult needs more: for 100 kg, 100 × 0.5 = 50. No weight is given here, so use 30 mL/h. 20 mL/h is below it.</p>"),
     ("Answer", "<p>" + '<span class="sm-stop">Urine output: 20 mL/h. Report it.</span></p>'),
 ])}
-{box("clinical-safety", "Know what to report", "<p>The order or your agency’s policy says what urine output to report. For children the limit depends on weight. When in doubt, report it.</p>")}"""
+{box("clinical-safety", "Know what to report", "<p>The order or your agency’s policy says what urine output to report. For children the limit depends on weight. When in doubt, report it.</p>")}
+<h3>Urine in a diaper</h3>
+<p>You cannot pour a diaper into a jug. Weigh it instead. One gram of urine is counted as 1 mL.</p>
+{F_DIA}
+<p>Weigh a dry diaper of the same kind first. Weigh the wet one soon after you take it off, on the same scale. This works for an adult’s brief or pad too. If there is stool in it, chart it the way your agency’s policy says.</p>
+{beside(ex("ex4", 4, "Three wet diapers", "A baby weighs 10 kg. A dry diaper weighs 30 g. In 8 hours, the wet diapers weigh 75 g, 82 g and 61 g.", [
+    ("Urine", "<p>Take the dry weight off each one:</p>" + keys(["75", "−", "30"], "45 mL") + keys(["82", "−", "30"], "52 mL") + keys(["61", "−", "30"], "31 mL") + "<p>Add them:</p>" + add_keys([45, 52, 31])),
+    ("Each hour", keys(["128", "÷", "8"], "16 mL/h")),
+    ("By weight", "<p>For a child, divide by the weight in kg too:</p>" + keys(["16", "÷", "10"], "1.6")),
+    ("Check", "<p>Three diapers, so the dry weight came off three times.</p><p>One children’s hospital chart calls a senior clinician when urine output is below 1 mL for each kg each hour (" + RCH_CITE + "). 1.6 is above that. Use your agency’s number.</p>"),
+    ("Answer", give("Urine: 128 mL. That is 1.6 mL for each kg each hour.")),
+]), fig("fig_ch14_diaper", "Figure 14.2", "Example 4, the first diaper: the extra weight is the urine.",
+     "Two kitchen-style scales, side by side. On the first is a wet diaper, and the screen shows 75 g. On the second is a dry diaper of the same kind, and the screen shows 30 g. Below: 75 − 30 = 45 g, and 45 g of urine is counted as 45 mL."))}
+<h3>Urine during bladder irrigation</h3>
+<p>After some surgery on the prostate or bladder, fluid runs into the bladder through a catheter to wash out blood. This is <strong>continuous bladder irrigation</strong>. It drains into the same bag as the urine. So take the irrigation away to find the urine.</p>
+{F_IRR}
+{ex("ex5", 5, "Take the irrigation away", "In 8 hours, 3000 mL of irrigation ran in. The drainage bag was emptied three times: 1400 mL, 1250 mL and 950 mL.", [
+    ("Find", "<p>Total drained:</p>" + add_keys([1400, 1250, 950]) + "<p>Irrigation = 3000 mL</p>"),
+    ("Plug", keys(["3600", "−", "3000"], "600 mL") + keys(["600", "÷", "8"], "75 mL/h")),
+    ("Check", "<p>More came out than went in. It must, because the patient makes urine too.</p><p>Count the 600 mL as output. Do not count the 3000 mL as intake as well. You have already taken it away.</p>"),
+    ("Answer", give("Urine: 600 mL, or 75 mL/h.")),
+])}
+{box("clinical-safety", "Less out than in?", "<p>The catheter may be blocked, often by a clot. The bladder keeps filling, and that hurts. Stop the irrigation and get help right away. Then follow your agency’s policy.</p><p>Do not wait for the end of the shift to find this. Compare what ran in with what drained every time you empty the bag.</p>")}"""
 
     s5 = f"""<h2>14.5 Survival Checks</h2>
 <p>Ask these five questions every time you total intake and output.</p>
@@ -166,11 +194,11 @@ def build(shell):
 {F_BAL}
 <ul><li>Positive: more went in. Negative: more came out.</li><li>Always intake first, then −, then output.</li></ul>
 <h3>Other formulas</h3>
-<ul><li>IV intake: mL/h × hours = mL.</li><li>Ounces × 30 = mL.</li><li>Fluid left: limit − intake so far.</li><li>Urine output: mL ÷ hours = mL/h.</li></ul>
+<ul><li>IV intake: mL/h × hours = mL.</li><li>Ounces × 30 = mL.</li><li>Fluid left: limit − intake so far.</li><li>Urine output: mL ÷ hours = mL/h.</li><li>Diaper: wet g − dry g = mL.</li><li>Bladder irrigation: total drained − irrigation = urine.</li></ul>
 <h3>The five survival checks</h3>
 <ol><li>Is everything in mL?</li><li>Did you count everything, once?</li><li>Is it the right time period?</li><li>Is the sign right?</li><li>Does it need reporting?</li></ol>
 <h3>Red flags</h3>
-<ul><li>For an adult, urine output below 30 mL/h.</li><li>A large positive or negative fluid balance.</li></ul>
+<ul><li>For an adult, urine output below 30 mL/h, or below 0.5 mL for each kg each hour.</li><li>A large positive or negative fluid balance.</li><li>Bladder irrigation: less out than in.</li></ul>
 <p class="sm-say">A red flag means: Stop. Recheck. Ask.</p>
 </div>
 {next_row(N)}"""
@@ -187,6 +215,7 @@ def build(shell):
         {"t": "emesis", "d": "Vomit. It is measured and recorded as output."},
         {"t": "fluid restriction", "d": "An ordered limit on how much fluid a patient may have in a day."},
         {"t": "urine output", "d": "The amount of urine passed. Often reported as mL for each hour."},
+        {"t": "continuous bladder irrigation", "d": "Fluid that runs into the bladder through a catheter to wash out blood, and drains out again with the urine."},
         {"t": "volume infused", "d": "The amount of IV fluid a pump has delivered, shown on the pump screen."},
         {"t": "tube feed", "d": "Liquid food given through a tube into the stomach or bowel. It counts as intake."},
         {"t": "flush", "d": "Water, saline or another fluid pushed through a tube or IV line to keep it clear. It counts as intake."},
@@ -195,7 +224,7 @@ def build(shell):
         ("s14-1", "14.1 What Counts", "text", s1),
         ("s14-2", "14.2 Adding Up Intake", "text", s2),
         ("s14-3", "14.3 The Balance", "text", s3),
-        ("s14-4", "14.4 Urine Output Each Hour", "text", s4),
+        ("s14-4", "14.4 Urine Output", "text", s4),
         ("s14-5", "14.5 Survival Checks", "text", s5),
         ("balance-it", "14.6 Balance It", "text", tool),
         ("summary", "Survival Card", "text", summary),
@@ -206,7 +235,7 @@ def build(shell):
 <ol class="steps">
 <li>Add up intake and output in mL, including IV fluids, tube feeds and flushes.</li>
 <li>Work out the balance and say what its sign means.</li>
-<li>Work out urine output per hour and what is left of a fluid limit.</li>
+<li>Work out urine output per hour, from a jug, a diaper or a bladder irrigation, and what is left of a fluid limit.</li>
 <li>Decide what needs reporting.</li>
 </ol>"""
 

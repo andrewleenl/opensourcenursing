@@ -3,7 +3,7 @@ from lib import *
 
 N = 11
 F_D = sform("The drip formula", ["Volume in mL × Drop factor ÷ Time in minutes = Drops per minute"], "mL × drop factor ÷ minutes = drops/min")
-F_R = sform("If you already have mL/h", ["Rate in mL/h × Drop factor ÷ 60 = Drops per minute"], "mL/h × drop factor ÷ 60 = drops/min")
+F_R = sform("If you already have the hourly rate", ["Rate in mL/h × Drop factor ÷ 60 = Drops per minute"], "mL/h × drop factor ÷ 60 = drops/min")
 
 
 def cards2(order, tubing):
@@ -92,6 +92,7 @@ def build(shell):
 <li><strong>Find</strong> the drop factor on the tubing package.</li>
 <li><strong>Plug</strong> the volume, the drop factor and the time into the drip formula.</li>
 <li>Work out a drip rate from a rate in mL/h.</li>
+<li>Tell whether a bag is on time, and work out a new rate for what is left.</li>
 <li><strong>Check</strong> the rate and count it at the drip chamber.</li>
 </ol>
 <p>You need hours to minutes from {ch_link(2)} and pump rates from {ch_link(10)}.</p>"""
@@ -124,10 +125,12 @@ def build(shell):
 <ol class="steps">
 <li><strong>Find.</strong> Find the volume in mL, the drop factor on the package and the time in minutes.</li>
 <li><strong>Plug.</strong> Type mL × drop factor ÷ minutes = on your calculator. Round to a whole number.</li>
-<li><strong>Check.</strong> Ask the five survival questions in <a href="#s11-5">11.5</a>.</li>
+<li><strong>Check.</strong> Ask the five survival questions in <a href="#s11-6">11.6</a>.</li>
 </ol>
 <p>The time must be in minutes. If the order gives hours, change them first, as a separate step. In Example 1 below, 1000 mL runs over 8 hours with 15 drops/mL tubing. First, 8 × 60 = 480 minutes. Then type 1000 × 15 ÷ 480.</p><p>Do not type 1000 × 15 ÷ 8 × 60. The calculator divides by 8, then multiplies by 60. That gives 112 500, not 31. So change the hours to minutes first. Write the minutes down. Then type the drip formula.</p>
-{ex1}"""
+{beside(ex1, fig("fig_ch11_count", "Figure 11.2", "Example 1 at the drip chamber: about 8 drops in 15 seconds.",
+     "Three lines, each 15 seconds long, with a dot for each drop. Too slow: 5 drops in 15 seconds is 20 drops a minute. Right: 8 drops in 15 seconds is 32 drops a minute, which is close to 31. Too fast: 12 drops in 15 seconds is 48 drops a minute. Below: 31 divided by 4 is 7.75, so look for about 8."))}
+<p>To check quickly, count for 15 seconds and multiply by 4 (Figure 11.2). When it is close, count for a full minute.</p>"""
 
     ex2 = drip_ex(2, "A different drop factor", "Same formula. The package says 20 drops/mL.", "500 mL normal saline IV over 4 hours", 500, 4, "h", 20, 42,
                   "<p>The time is in minutes.</p><p>42 drops a minute is a little less than one drop a second. That can be counted.</p>")
@@ -147,13 +150,50 @@ def build(shell):
     s4 = f"""<h2>11.4 Worked Examples</h2>
 <p>Press the keys as you read.</p>
 {ex2}{ex3}{ex4}
-<h3>If you already have mL/h</h3>
+<h3>If you already have the hourly rate</h3>
 <p>Some orders give the rate, not a volume and a time. There is a shorter formula for that.</p>
 {F_R}
 {ex5}
-{box("clinical-judgment", "Counting the drops", "<ol><li>Hold a watch beside the drip chamber.</li><li>Count the drops for one full minute.</li><li>Turn the roller clamp a little, then count again.</li><li>Repeat until the count matches your answer.</li></ol><p>To check quickly, count for 15 seconds and multiply by 4.</p>")}"""
+{box("clinical-judgment", "Counting the drops", "<ol><li>Hold a watch beside the drip chamber.</li><li>Count the drops for one full minute.</li><li>Turn the roller clamp a little, then count again.</li><li>Repeat until the count matches your answer.</li></ol>")}"""
 
-    s5 = f"""<h2>11.5 Survival Checks</h2>
+    assert 1000 / 8 == 125 and 125 * 4 == 500 and 1000 - 600 == 400 and 500 - 400 == 100
+    ex6 = ex("ex6", 6, "Is the bag on time?", "It is 1200. The IV started at 0800, and it is ordered at 125 mL/h.", [
+        ("What should be in", "<p>4 hours have gone by.</p>" + keys(["125", "×", "4"], "500 mL")),
+        ("What is in", "<p>The bag held 1000 mL. 600 mL is left.</p>" + keys(["1000", "−", "600"], "400 mL")),
+        ("Compare", keys(["500", "−", "400"], "100 mL")),
+        ("Check", "<p>Less went in than the order says, so the drip is too slow.</p>"),
+        ("Answer", give("The IV is 100 mL behind.")),
+    ], cards=cards2("normal saline 1000 mL IV over 8 hours, by gravity", "15 drops/mL"))
+    assert 600 * 15 / 240 == 37.5 and rnd(37.5, 0) == 38 and 600 / 4 == 150 and (150 - 125) / 125 * 100 == 20
+    ex7 = ex("ex7", 7, "A new order for what is left", "You call the prescriber. The new order: give the 600 mL that is left by 1600.", [
+        ("Find", "<p>Volume left = 600 mL</p><p>Drop factor = 15 drops/mL</p><p>1200 to 1600 is 4 hours: 4 × 60 = 240 minutes</p>"),
+        ("Plug", keys(["600", "×", "15", "÷", "240"], "37.5")),
+        ("Round", round_txt(37.5, 38)),
+        ("Check", "<p>The old drip was 31 drops/min. There is more to give in each hour now, so the new one must be faster. It is.</p>"),
+        ("Answer", give("Set the drip to 38 drops/min.")),
+    ], cards=cards2("normal saline: give the 600 mL that is left over 4 hours", "15 drops/mL"))
+    s5b = f"""<h2>11.5 When the Drip Runs Behind</h2>
+<p>A pump keeps its rate. A gravity drip does not. The patient bends an arm, or walks to the bathroom, and the drops slow down. One open textbook says to check a gravity drip every one to two hours, and any time that the tubing is bumped or the patient comes back from another department ({GRAV_CITE}).</p>
+<div class="sm-wrap">
+{fig("fig_ch11_tape", "Figure 11.3", "Example 6: a strip of tape on the bag shows where the fluid should be.",
+     "An IV bag of 1000 mL with a strip of tape down the side. The tape has a time at each level: 0800 at 1000 mL, 1000 at 750 mL, 1200 at 500 mL, 1400 at 250 mL and 1600 at 0. It is 1200. The fluid should be at the 500 mL mark. It is at 600 mL. The part between the two is highlighted: 100 mL behind.")}
+<p>At each check, compare two numbers: what <strong>should</strong> be in, and what <strong>is</strong> in.</p>
+{sform("What should be in", ["Rate in mL/h × Hours so far = mL"])}
+{sform("What is in", ["mL at the start − mL left in the bag = mL"])}
+<p>Some nurses put a strip of tape on the bag and write the times on it (Figure 11.3). Then you can see at once if it is late. Write on the tape, not on the bag.</p>
+</div>
+{ex6}
+{box("clinical-safety", "Do not open the clamp to catch up", "<p>A lot of fluid in a short time can harm the patient, above all an older adult, a child, or a person with heart or kidney disease.</p><ol><li><strong>Find out why.</strong> Is the tubing bent, or under the patient? Is the clamp partly closed? Is the bag too low?</li><li><strong>Look at the IV site.</strong> Is it swollen, cool, red or sore? Stop the IV. It needs a new site.</li><li><strong>Is the site fine?</strong> Fix the cause. Set the drip back to the rate that was ordered.</li><li><strong>Call the prescriber</strong> if the IV is far behind. Say how many mL, and for how long. A faster rate needs an order, unless your agency’s policy allows a small change.</li></ol>")}
+<h3>If you get a new order</h3>
+<p>Start again with what is left: the mL left in the bag, and the minutes left.</p>
+{ex7}
+<p>How much faster is that? 600 mL over 4 hours is 150 mL/h. The old rate was 125 mL/h. Some policies and some tests ask for the change in percent (%):</p>
+{keys(["150", "−", "125"], "25")}
+{keys(["÷", "125", "×", "100"], "20", start="25")}
+<p>The new rate is 20% faster.</p>
+{box("nursing-alert", "Too fast is worse", "<p>Is <strong>more</strong> in than there should be? Slow the drip to the ordered rate first. Then look at the patient. Are they short of breath? Is there a new cough, or swelling? Check the vital signs, listen to the lungs, and call the prescriber.</p><p>If the patient is <strong>short of breath</strong>, get help right away. Help them sit up, slow the drip as far as your policy allows, and stay with them.</p>")}"""
+
+    s5 = f"""<h2>11.6 Survival Checks</h2>
 <p>Ask these five questions every time.</p>
 {checks([
     ("Is it the drop factor on this package?", ["10, 15, 20 or 60. Read it. Do not assume."]),
@@ -165,7 +205,7 @@ def build(shell):
 ])}
 {box("clinical-safety", "Gravity is not for everything", "<p>Many medications must run on a pump so the rate cannot drift. Follow your agency’s policy on which infusions may run by gravity.</p>")}"""
 
-    tool = """<h2>11.6 Drip It</h2>
+    tool = """<h2>11.7 Drip It</h2>
 <p>Type the volume and the time. Pick the drop factor from the package. The tool shows the keys to press and the drip rate.</p>
 <p class="note">This is a practice tool for learning. Do not use it for patient care.</p>
 <form class="plug" id="dripit" novalidate aria-label="Drip It practice tool">
@@ -193,7 +233,7 @@ def build(shell):
 {F_D}
 {F_R}
 <h3>Remember</h3>
-<ul><li>The drop factor is on the tubing package: 10, 15, 20 or 60 drops/mL.</li><li>With 60-drop tubing, drops a minute is the same number as mL an hour.</li></ul>
+<ul><li>The drop factor is on the tubing package: 10, 15, 20 or 60 drops/mL.</li><li>With 60-drop tubing, drops a minute is the same number as mL an hour.</li><li>On time? mL/h × hours so far = what should be in. Behind? Find out why. Do not open the clamp to catch up.</li></ul>
 <h3>The five survival checks</h3>
 <ol><li>Is it the drop factor on this package?</li><li>Is the time in minutes?</li><li>Can it be counted?</li><li>Is it a whole number?</li><li>Have you counted it again?</li></ol>
 <h3>Red flags</h3>
@@ -213,6 +253,7 @@ def build(shell):
         {"t": "drop factor", "d": "The number of drops that make 1 mL for a given tubing. It is printed on the tubing package."},
         {"t": "macrodrip tubing", "d": "Tubing with big drops: 10, 15 or 20 drops/mL. Used for most adult infusions."},
         {"t": "microdrip tubing", "d": "Tubing with tiny drops: 60 drops/mL. Used for slow rates and small volumes."},
+        {"t": "time tape", "d": "A strip of tape on an IV bag, marked with the times. It shows where the fluid should be at each hour."},
         {"t": "drops per minute", "d": "The rate of a gravity infusion. Also written gtt/min."},
         {"t": "gtt", "d": "A short form for drops."},
         {"t": "normal saline", "d": "A common IV fluid: 0.9% sodium chloride in water."},
@@ -222,13 +263,14 @@ def build(shell):
         ("s11-2", "11.2 The Drop Factor", "text", s2),
         ("s11-3", "11.3 Find, Plug, Check", "text", s3),
         ("s11-4", "11.4 Worked Examples", "text", s4),
-        ("s11-5", "11.5 Survival Checks", "text", s5),
-        ("drip-it", "11.6 Drip It", "text", tool),
+        ("s11-5", "11.5 When the Drip Runs Behind", "text", s5b),
+        ("s11-6", "11.6 Survival Checks", "text", s5),
+        ("drip-it", "11.7 Drip It", "text", tool),
         ("summary", "Survival Card", "text", summary),
         ("practice", "Practice Questions", "questions", practice),
     ]
     doc = shell.chapter(N, "Chapter 11 of Survival Math: A Canadian Open Text. Gravity drip rates: volume in mL × drop factor ÷ time in minutes = drops per minute.",
                         ["When an IV runs by gravity, there is no pump to set. You count drops.",
-                         "This chapter gives you the formula for drops per minute, and a shorter one for when you already have mL/h."],
+                         "This chapter gives you the formula for drops per minute, and a shorter one for when you already have mL/h. It also shows you what to do when a drip runs behind."],
                         pages, bank, terms, outcomes=outcomes, tool={"id": "drip-it", "label": "Drip It"}, search_hint="e.g. drop factor, microdrip")
     return FILES[N], doc, bank

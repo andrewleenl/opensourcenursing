@@ -100,30 +100,33 @@ function parseNum(t,u){
   m=t.match(new RegExp("^\\+?(\\d*\\.?\\d+)"+tail));if(m)return parseFloat(m[1]);
   return null;
 }
+function signed(q){return (q.neg?(q.ans<0?"−":"+"):"")+wr(tidyNum(Math.abs(q.ans)));}   /* a fluid balance shows its sign */
 function renderNum(q,onChange){
+  function num(t){var m=q.neg&&String(t||"").trim().match(/^[-−–]\s*(.*)$/),v=parseNum(m?m[1]:t,q.unit);return m&&v!==null?-v:v;}
   var card=el("div",{class:"qcard",id:"q-"+q.id});
   var lg=el("p",{id:"lg-"+q.id,style:"font-weight:700;margin:0 0 .6rem"});lg.innerHTML=qLegend(q);card.appendChild(lg);
   var row=el("div",{class:"numrow"});
   var lab=el("label",{for:"in-"+q.id},"Your answer to Q"+q.n+":");
-  var inp=el("input",{type:"text",inputmode:"decimal",autocomplete:"off",id:"in-"+q.id,"aria-describedby":"lg-"+q.id+" u-"+q.id});
+  var inp=el("input",{type:"text",inputmode:q.neg?"text":"decimal",autocomplete:"off",id:"in-"+q.id,"aria-describedby":"lg-"+q.id+" u-"+q.id});
   var unit=el("span",{class:"unit",id:"u-"+q.id},esc(q.unit));
   row.appendChild(lab);row.appendChild(inp);row.appendChild(unit);card.appendChild(row);
   var act=el("div",{class:"qactions"});var chk=el("button",{type:"button",class:"btn"},"Check answer");var rst=el("button",{type:"button",class:"btn alt"},"Try again");rst.hidden=true;
   act.appendChild(chk);act.appendChild(rst);card.appendChild(act);
   var fb=el("div",{class:"fb",tabindex:"-1"});fb.hidden=true;card.appendChild(fb);
   function show(text){
-    var v=parseNum(text,q.unit),ok=v!==null&&Math.abs(v-q.ans)<1e-6;
+    var v=num(text),ok=v!==null&&Math.abs(v-q.ans)<1e-6;
     inp.value=text;inp.disabled=true;
     var note="",tok=(text.trim().replace(/^(\d*),(\d{1,2})(?!\d)/,"$1.$2").match(/^[\d.]+/)||[""])[0];
     if(ok&&/^\./.test(tok))note='<p>One fix: write <strong>'+tidyNum(q.ans)+'</strong>, not <strong>'+esc(tok)+'</strong>. Always put a zero in front of the decimal point.</p>';
     else if(ok&&/\..*0$/.test(tok))note='<p>One fix: write <strong>'+tidyNum(q.ans)+'</strong>, not <strong>'+esc(tok)+'</strong>. Never leave a zero at the end after a decimal point.</p>';
     else if(!ok&&v!==null&&q.raw!=null){var adp=(tidyNum(q.ans).split(".")[1]||"").length;if((tok.split(".")[1]||"").length>adp&&Math.abs(v-q.raw)<0.5*Math.pow(10,-adp)+1e-9)note='<p>Your math is right. Now round it, as the solution below shows.</p>';}
+    if(!ok&&!note&&v){var why=slipOf(q,v,(tok.split(".")[1]||"").length);if(why)note='<p><strong>What probably went wrong:</strong> '+why+'</p>';}
     fb.className="fb "+(ok?"ok":"no");fb.hidden=false;
-    fb.innerHTML='<p class="verdict">'+(ok?"Correct.":"Not quite.")+' Answer: '+tidyNum(q.ans)+' '+esc(q.unit)+'</p>'+note+'<div class="sol">'+q.rat+'</div>';
+    fb.innerHTML='<p class="verdict">'+(ok?"Correct.":"Not quite.")+' Answer: '+signed(q)+' '+esc(q.unit)+'</p>'+note+'<div class="sol">'+q.rat+'</div>';
     chk.hidden=true;rst.hidden=false;
   }
-  function check(){var t=inp.value;if(parseNum(t,q.unit)===null){fb.className="fb";fb.hidden=false;fb.innerHTML="<p>This answer is in <strong>"+esc(q.unit)+"</strong>. Type just the number, such as 2 or 0.5. No commas, and no other unit.</p>";inp.setAttribute("aria-invalid","true");fb.focus();return;}inp.removeAttribute("aria-invalid");
-    S.ans[q.id]={sel:[t],ok:Math.abs(parseNum(t,q.unit)-q.ans)<1e-6};save();show(t);if(onChange)onChange();fb.focus();}
+  function check(){var t=inp.value;if(num(t)===null){fb.className="fb";fb.hidden=false;fb.innerHTML="<p>This answer is in <strong>"+esc(q.unit)+"</strong>. Type just the number, such as 2 or 0.5. No commas, and no other unit.</p>";inp.setAttribute("aria-invalid","true");fb.focus();return;}inp.removeAttribute("aria-invalid");
+    S.ans[q.id]={sel:[t],ok:Math.abs(num(t)-q.ans)<1e-6};save();show(t);if(onChange)onChange();fb.focus();}
   chk.addEventListener("click",check);
   inp.addEventListener("keydown",function(e){if(e.key==="Enter"){e.preventDefault();check();}});
   rst.addEventListener("click",function(){delete S.ans[q.id];save();inp.disabled=false;inp.value="";fb.hidden=true;chk.hidden=false;rst.hidden=true;if(onChange)onChange();inp.focus();});
@@ -134,7 +137,7 @@ function renderNum(q,onChange){
 /* ---------- Plug It In: the chapter formula with your own numbers ---------- */
 var MASS={mcg:1,mg:1000,g:1000000};
 function keysHtml(parts,res,start){
-  return '<div class="keys" role="img" aria-label="Calculator keys'+(start?', carrying on from '+esc(start)+' on the screen':'')+': '+esc(parts.join(" "))+' equals '+esc(res)+'">'+(start?'<span class="scr">Screen: '+esc(start)+'</span>':'')+parts.map(function(p){return '<kbd'+(/^[÷×−+]$/.test(p)?' class="op"':'')+'>'+esc(p)+'</kbd>';}).join("")+'<span class="eq"><kbd class="op">=</kbd><span class="res">'+esc(res)+'</span></span></div>';
+  return '<div class="keys" role="img" aria-label="Calculator keys'+(start?', carrying on from '+esc(start)+' on the screen':'')+': '+esc(parts.join(" "))+' equals '+esc(res)+'">'+(start?'<span class="scr">Screen: '+esc(start)+'</span>':'')+parts.map(function(p){return '<kbd'+(/^[÷×−+=]$/.test(p)?' class="op"':'')+'>'+esc(p)+'</kbd>';}).join("")+'<span class="eq"><kbd class="op">=</kbd><span class="res">'+esc(res)+'</span></span></div>';
 }
 function initPlug(root){
   var f=root.querySelector("#plug");if(!f)return;
@@ -462,6 +465,38 @@ function initScale(root){
 }
 
 /* ---------- Infuse It: dose ÷ drug in bag × mL in bag, or the weight version ---------- */
+function initMeal(root){
+  var f=root.querySelector("#mealit");if(!f)return;
+  var out=f.querySelector(".out"),ids=["mC","mR","mG","mT","mF"];function g(id){return f.querySelector("#"+id);}
+  function flag(t){return '<p class="flag">'+t+'</p>';}
+  function un(x){return plain(x)+" unit"+(Math.abs(x-1)<1e-9?"":"s");}
+  function ut(x){return shown(x)+" unit"+(Math.abs(x-1)<1e-9?"":"s");}
+  function whole(x){return Math.abs(x-Math.round(x))<1e-6;}
+  f.addEventListener("submit",function(e){e.preventDefault();
+    var v=ids.map(function(i){return /^\s*-/.test(g(i).value)?-1:parseNum(g(i).value);}),c=v[0],r=v[1],bg=v[2],t=v[3],k=v[4];
+    if(v.some(function(x){return x===null;})){out.innerHTML=flag("Type all five numbers, with no commas, spaces or units.");return;}
+    if(c<0){out.innerHTML=flag("Carbohydrate cannot be less than 0.");return;}
+    if(!(r>0)||!(k>0)){out.innerHTML=flag("The ratio and the correction factor must be more than 0. Check the order.");return;}
+    if(!(bg>0)||bg>50||t<4||t>15){out.innerHTML=flag("That is not a blood glucose or a target in mmol/L. Check the number and the unit.");return;}
+    bg=Math.round(bg*10)/10;
+    if(bg<4){out.innerHTML=flag("<strong>Stop. "+bg.toFixed(1)+" mmol/L is below 4.0 mmol/L.</strong> This is hypoglycemia. Do not give mealtime or correction insulin now. Follow your agency’s hypoglycemia protocol and tell the prescriber.");return;}
+    var food=c/r,up=clean(bg-t),cor=up>1e-9?up/k:0,sum=clean(food+cor);
+    var h="<p><b>For the food:</b></p>"+keysHtml([plain(c),"÷",plain(r)],ut(food));
+    if(cor)h+="<p><b>For the high blood glucose:</b></p>"+keysHtml([plain(bg),"−",plain(t),"=","÷",plain(k)],ut(cor));
+    else h+="<p><b>No correction.</b> "+bg.toFixed(1)+" mmol/L is not above the target of "+plain(t)+"."+(up<-1e-9?" Some orders tell you to take units off the food dose. Follow the order.":"")+"</p>";
+    if(cor)h+="<p><b>Add them:</b></p>"+keysHtml([shown(food),"+",shown(cor)],ut(sum));
+    if(cor)h+="<p><b>Check it backwards:</b> "+shown(cor)+" × "+plain(k)+" = "+plain(clean(up))+", and "+plain(bg)+" − "+plain(clean(up))+" = "+plain(t)+". That is the target.</p>";
+    if(sum<1e-9)h+="<p><strong>No insulin to give for this meal.</strong></p>";
+    else if(sum>25)h+=flag("<strong>"+shown(sum)+" units is a large mealtime dose. Stop. Recheck. Ask.</strong> Read the grams and the ratio again. A slipped decimal point can make a dose ten times too big.");
+    else if(whole(sum))h+='<p class="fine"><strong>Total to give: '+un(Math.round(sum))+'</strong>, in an insulin syringe or pen.</p>';
+    else h+=flag("<strong>"+shown(sum)+" is not a whole number of units.</strong> The order or your agency’s policy says how to round. Do not choose for yourself.");
+    var hi=0;if(D.scale)D.scale.rows.forEach(function(x,n){if(x.call&&!hi&&n)hi=D.scale.rows[n-1].max;});
+    if(hi&&bg>hi)h+=flag("<strong>"+bg.toFixed(1)+" mmol/L is very high.</strong> Follow the order and your agency’s policy, and tell the prescriber.");
+    h+="<p>Is the patient really going to eat? Was rapid-acting insulin given in the last few hours? If you are not sure, ask before you give it.</p>";
+    out.innerHTML=h;
+  });
+  g("mClear").addEventListener("click",function(){ids.forEach(function(i){g(i).value="";});out.innerHTML="";g("mC").focus();});
+}
 function initInfuse(root){
   var f=root.querySelector("#infuseit");if(!f)return;
   var out=f.querySelector(".out"),mode=f.getAttribute("data-mode"),ref=f.getAttribute("data-checks");
@@ -530,6 +565,297 @@ function initBalance(root){
 }
 
 /* ---------- page renderers ---------- */
+/* ---------- Endless Practice: the page picks a drug, a label and a number, and works out the answer ---------- */
+var STEP={"mg>mcg":["×",1000],"mcg>mg":["÷",1000],"g>mg":["×",1000],"mg>g":["÷",1000],"L>mL":["×",1000],"mL>L":["÷",1000]};
+function clean(x){return parseFloat(x.toPrecision(12));}
+function change(v,a,b){var s=STEP[a+">"+b];return clean(s[0]==="×"?v*s[1]:v/s[1]);}
+/* numbers as this book writes them: a narrow gap from 10 000 up, and a gap before the unit */
+function wr(x){var t=typeof x==="string"?x:plain(x);return /^\d{5,}$/.test(t)?t.replace(/\B(?=(\d{3})+$)/g,"\u00a0"):t;}
+function nu(x,u){return wr(x)+"\u00a0"+u;}
+function digitLine(raw,dp){var nd=+(raw.toFixed(6).split(".")[1].charAt(dp));return "The next digit is "+nd+". That is "+(nd>=5?"5 or more, so round up.":"4 or less, so do not change the last digit you keep.");}
+function roundMl(raw){var dp=raw<1-1e-12?2:1,a=half(raw,dp);return {ans:a,txt:Math.abs(raw-a)<1e-9?"":"<p><b>Round:</b> "+(dp===1?"The dose is 1 mL or more, so keep one decimal place. ":"The dose is under 1 mL, so keep two decimal places. ")+digitLine(raw,dp)+"</p>"};}
+function roundPump(raw){var a=half(raw,0);return {ans:a,txt:Math.abs(raw-a)<1e-9?"":"<p><b>Round:</b> A pump rate is a whole number. "+digitLine(raw,0)+"</p>"};}
+function matchUnits(d,du,hu){return du===hu?"":"<p><b>Match the units:</b> the order is in "+du+" and the label is in "+hu+".</p>"+keysHtml([plain(d),STEP[du+">"+hu][0],String(STEP[du+">"+hu][1])],plain(change(d,du,hu))+" "+hu);}
+function sizeLine(d,h,q,u){var one=nu(q,u);return "<p><b>Check:</b> "+(Math.abs(d-h)<1e-9?"D and H are the same, so the answer is "+one+".":d>h?"D is bigger than H, so the answer is more than "+one+". It is.":"D is smaller than H, so the answer is less than "+one+". It is.")+"</p>";}
+/* A common slip leaves its own number behind. q.slips: [the number it gives, what the student did], the most likely one first */
+function slipOf(q,v,dp){
+  var a=q.slips||[];for(var i=0;i<a.length;i++){var s=a[i][0];if(Math.abs(s-v)<1e-9||Math.abs(half(s,dp)-v)<1e-9&&Math.abs(s-v)<.11*s)return a[i][1];}
+  if(q.ans>0)for(var p=10;p<=1000;p*=10)if(Math.abs(v-q.ans*p)<1e-9*p||Math.abs(v*p-q.ans)<1e-9*p)return "The digits are right, but the decimal point is in the wrong place. Your answer is "+nu(p,"times")+" too "+(v>q.ans?"big":"small")+".";
+  return "";
+}
+/* the slips that fit D ÷ H × Q: d is in the unit of the order (du), d2 in the unit of the label */
+function slipsDHQ(d,d2,h,q,du,hu,t){
+  t=t||1;var a=[];
+  if(du!==hu){a.push([d/h*q*t,"You did not match the units. The order is in "+du+" and the label is in "+hu+". Change D first."]);
+    var w=STEP[du+">"+hu];a.push([(w[0]==="×"?d/w[1]:d*w[1])/h*q*t,"You changed the units the wrong way. To go from "+du+" to "+hu+", "+(w[0]==="×"?"multiply":"divide")+" by "+w[1]+"."]);}
+  if(t!==1)a.push([d2/h*q,"You left out × 60. The order is for each minute, and the pump needs mL for each hour."]);
+  if(q!==1)a.push([d2/h*t,"You left out Q. After D ÷ H, multiply by "+plain(q)+"."]);
+  a.push([h/d2*q*t,"You typed H ÷ D. Start with D, the dose on the order."]);
+  return a;
+}
+/* Estimate first: is the answer less than Q, the same as Q, or more than Q? */
+function estOf(d,h,hu,q,u){return {side:Math.abs(d-h)<1e-9?0:d>h?1:-1,one:nu(q,u),d:nu(d,hu),h:nu(h,hu)};}
+function estimate(E){
+  var box=el("div",{class:"est",role:"group","aria-label":"Estimate first"}),say=el("p",{class:"est-say","aria-live":"polite"});
+  box.appendChild(el("p",{},"<strong>Estimate first.</strong> Will the answer be less than "+E.one+", the same, or more?"));
+  var row=el("div",{class:"qactions"}),bs=[[-1,"Less"],[0,"The same"],[1,"More"]].map(function(c){
+    var b=el("button",{type:"button",class:"btn alt","aria-pressed":"false"},c[1]);
+    b.addEventListener("click",function(){
+      var ok=c[0]===E.side;bs.forEach(function(x){x.setAttribute("aria-pressed",x===b?"true":"false");});
+      say.innerHTML=ok?"<strong>Yes.</strong> D is "+E.d+" and H is "+E.h+". Now work it out, and see if it matches.":"<strong>Look again.</strong> D is "+E.d+" and H is "+E.h+". Is D smaller than H, the same, or bigger?";
+    });row.appendChild(b);return b;});
+  box.appendChild(row);box.appendChild(say);return box;
+}
+function drillItem(G,k,i,j){
+  var L=G[k][i],o={k:k},r,raw,d,h="";
+  function glue(s){return s.replace(/(\d) (?=[A-Za-z])/g,"$1\u00a0");}   /* a number stays with its unit */
+  function oh(order,label,say){return "Order: <strong>"+glue(order)+"</strong>. "+(say||"Label")+": <strong>"+glue(label)+"</strong>. ";}
+  if(k==="conv"){
+    var v=L[0][j],a=L[1],b=L[2];o.unit=b;
+    if(a==="lb"){raw=v/2.2;o.ans=half(raw,1);o.raw=raw;o.slips=[[v*2.2,"You multiplied. A weight in kg is a smaller number than in lb, so divide by 2.2."]];o.stem="A patient weighs <strong>"+nu(v,"lb")+"</strong>. What is the weight in kg?";
+      o.rat="<p><b>Plug:</b> 1 kg is 2.2 lb, so divide.</p>"+keysHtml([plain(v),"÷","2.2"],screen(raw))+(Math.abs(raw-o.ans)<1e-9?"":"<p><b>Round:</b> Record a weight to one decimal place. "+digitLine(raw,1)+"</p>")+"<p><b>Check:</b> the number of kg is a little less than half the number of lb. It is.</p>";}
+    else{var s=STEP[a+">"+b];o.ans=change(v,a,b);o.slips=[[s[0]==="×"?v/1000:v*1000,s[0]==="×"?"You divided. "+b+" is the smaller unit, so you need more of them. Multiply.":"You multiplied. "+b+" is the bigger unit, so you need fewer of them. Divide."]];o.stem="Change <strong>"+nu(v,a)+"</strong> to "+b+".";
+      o.rat="<p><b>Plug:</b> "+(s[0]==="×"?b+" is the smaller unit, so you need more of them. Multiply.":b+" is the bigger unit, so you need fewer of them. Divide.")+"</p>"+keysHtml([plain(v),s[0],"1000"],plain(o.ans))+"<p><b>Check:</b> the number got "+(s[0]==="×"?"bigger":"smaller")+". It should.</p>";}
+    return o;
+  }
+  if(k==="tab"||k==="liq"||k==="inj"){
+    d=L[2][j];var du=L[3],H=L[4],hu=L[5],Q=L[6],d2=du===hu?d:change(d,du,hu),tab=k==="tab",u=tab?L[7]:"mL";
+    raw=clean(d2/H*Q);o.stem=oh(L[0].replace("{D}",nu(d,du)),L[1])+"How many "+(tab?u+"s":"mL")+" will you give?";
+    o.unit=tab?u+"(s)":"mL";r=tab?{ans:raw,txt:""}:roundMl(raw);o.ans=r.ans;if(!tab)o.raw=raw;o.est=estOf(d2,H,hu,Q,tab?u:"mL");o.slips=slipsDHQ(d,d2,H,Q,du,hu);
+    o.rat=matchUnits(d,du,hu)+"<p><b>Plug:</b> D ÷ H × Q</p>"+keysHtml([plain(d2),"÷",plain(H),"×",plain(Q)],screen(raw))+r.txt+sizeLine(d2,H,Q,tab?u:"mL")+
+      (tab&&raw%1?"<p>The label says scored, so you may split it.</p>":"")+(tab&&raw===3&&u!=="puff"?"<p>Three is the most this book allows without asking. Read the order and the label again.</p>":"");
+    return o;
+  }
+  if(k==="wt"){
+    var kg=G.kg[j],per=L[2],n=L[3];d=clean(kg*per/n);raw=clean(d/L[4]*L[5]);r=roundMl(raw);o.ans=r.ans;o.raw=raw;o.unit="mL";o.est=estOf(d,L[4],"mg",L[5],"mL");
+    o.slips=(n>1?[[kg*per/L[4]*L[5],"That is the whole day in one dose. The order says "+n+" divided doses. Divide by "+n+"."],[kg*per,"That is the mg for the whole day. Divide by "+n+" for one dose, then use D ÷ H × Q to get mL."]]:[]).concat([[d,"That is the dose in mg. One more step: D ÷ H × Q to get mL."]],slipsDHQ(d,d,L[4],L[5],"mg","mg"));
+    o.stem="A child weighs <strong>"+nu(kg,"kg")+"</strong>. "+oh(L[0],L[1])+"How many mL will you give for one dose?";
+    o.rat="<p><b>The dose first:</b> weight × dose for each kg"+(n>1?" ÷ doses in a day":"")+"</p>"+keysHtml([plain(kg),"×",plain(per)].concat(n>1?["÷",String(n)]:[]),plain(d)+" mg")+
+      "<p><b>Then the mL:</b> D ÷ H × Q. Do not round the mg.</p>"+keysHtml([plain(d),"÷",plain(L[4]),"×",plain(L[5])],screen(raw))+r.txt+sizeLine(d,L[4],L[5],"mL");
+    return o;
+  }
+  if(k==="range"){
+    var w1=G.kg[j],low=L[4]==="lowest",p1=low?L[1]:L[2],p2=low?L[2]:L[1],day=L[3]==="day",other=clean(w1*p2);o.ans=clean(w1*p1);o.unit="mg";
+    o.slips=[[other,"That is the "+(low?"highest":"lowest")+" safe "+(day?"total for the day":"dose")+". The question asks for the "+L[4]+": use "+p1+" mg."],[p1/w1,"You typed the mg first and divided. Multiply: weight × mg for each kg."],[w1/p1,"You divided. Multiply: weight × mg for each kg."]];
+    o.stem="A child weighs <strong>"+nu(w1,"kg")+"</strong>. Reference: <strong>"+L[0]+": "+L[1]+" to "+nu(L[2],day?"mg/kg/day, in divided doses":"mg/kg for each dose")+"</strong>. What is the "+L[4]+" safe amount in mg "+(day?"for the whole day":"for one dose")+"?";
+    o.rat="<p><b>Plug:</b> weight × the "+L[4]+" mg for each kg</p>"+keysHtml([plain(w1),"×",plain(p1)],plain(o.ans)+" mg")+"<p><b>Check:</b> the other end is "+plain(w1)+" × "+p2+" = "+nu(other,"mg")+". The "+L[4]+" is "+(low?"smaller":"bigger")+". It should be. A safe "+(day?"total for the day":"dose")+" is between the two.</p>";
+    return o;
+  }
+  if(k==="meal"){
+    var fd=clean(L[0]/L[1]),up=clean(L[2]-L[3]),cr=clean(up/L[4]);o.ans=clean(fd+cr);o.unit="units";
+    o.slips=[[fd,"That is only the insulin for the food. Add the insulin for the high blood glucose."],[cr,"That is only the insulin for the high blood glucose. Add the insulin for the food."],[fd+L[2]/L[4],"You left out the target. Subtract the target from the blood glucose first."],[fd+L[2]-L[3]/L[4],"Press = after you subtract the target. If you do not, the calculator divides first."],[L[0]/L[1]+up,"You did not divide by the correction factor."]].filter(function(s){return Math.abs(s[0]-o.ans)>1e-9;});
+    o.stem="Order: <strong>insulin lispro subcut with meals: 1 unit for each "+nu(L[1],"g")+" of carbohydrate, plus correction to a target of "+nu(L[3],"mmol/L")+" with a correction factor of "+nu(L[4],"mmol/L")+" for each unit</strong>. The meal has <strong>"+nu(L[0],"g")+"</strong> of carbohydrate. The blood glucose is <strong>"+nu(L[2],"mmol/L")+"</strong>. How many units will you give?";
+    o.rat="<p><b>For the food:</b> grams ÷ ratio</p>"+keysHtml([plain(L[0]),"÷",plain(L[1])],plain(fd))+"<p><b>For the high blood glucose:</b> (blood glucose − target) ÷ correction factor</p>"+keysHtml([plain(L[2]),"−",plain(L[3]),"=","÷",plain(L[4])],plain(cr))+"<p><b>Add them:</b></p>"+keysHtml([plain(fd),"+",plain(cr)],plain(o.ans)+" units")+
+      "<p><b>Check:</b> backwards: "+plain(cr)+" × "+plain(L[4])+" = "+plain(up)+", and "+plain(L[2])+" − "+plain(up)+" = "+plain(L[3])+". That is the target.</p>";
+    return o;
+  }
+  if(k==="bal"){
+    var tot=function(a){return a.reduce(function(s,x){return s+x[1];},0);},lst=function(a){return a.map(function(x){return x[0]+" <strong>"+nu(x[1],"mL")+"</strong>";}).join(", ");},add=function(a){var t=[];a.forEach(function(x){if(t.length)t.push("+");t.push(plain(x[1]));});return t;},I=tot(L[0]),O=tot(L[1]);
+    o.ans=I-O;o.unit="mL";o.neg=true;o.slips=(O>I?[[O-I,"The number is right, but the sign is not. More came out than went in, so the balance is negative: −"+(O-I)+"."]]:[]).concat([[I+O,"You added. The balance is intake − output."],[I,"That is only the intake. Subtract the output."],[O,"That is only the output. The balance is intake − output."]]);
+    L.forEach(function(a,z){if(a.length>1)a.forEach(function(x){o.slips.push([z?o.ans+x[1]:o.ans-x[1],"You left out the "+x[0]+", "+nu(x[1],"mL")+"."]);});});o.slips=o.slips.filter(function(s){return s[0]>0;});
+    o.stem="In 12 hours a patient has this <strong>intake:</strong> "+lst(L[0])+". <strong>Output:</strong> "+lst(L[1])+". What is the fluid balance, in mL? If it is negative, type a minus sign first.";
+    o.rat=(L[0].length>1?"<p><b>Intake:</b></p>"+keysHtml(add(L[0]),plain(I)):"<p><b>Intake:</b> "+nu(I,"mL")+"</p>")+(L[1].length>1?"<p><b>Output:</b></p>"+keysHtml(add(L[1]),plain(O)):"<p><b>Output:</b> "+nu(O,"mL")+"</p>")+"<p><b>Plug:</b> intake − output</p>"+keysHtml([plain(I),"−",plain(O)],plain(o.ans).replace("-","−")+" mL")+"<p><b>Check:</b> "+(I>O?"more went in than came out, so the balance is positive.":"more came out than went in, so the balance is negative.")+"</p>";
+    return o;
+  }
+  if(k==="rate"){
+    var m=L[2]==="min";raw=clean(L[0]/L[1]*(m?60:1));r=roundPump(raw);o.ans=r.ans;o.raw=raw;o.unit="mL/h";
+    o.slips=(m?[[L[0]/L[1],"You left out × 60. That is the mL for each minute. The pump needs mL for each hour."]]:[[L[0]/L[1]*60,"The time is already in hours. Do not multiply by 60."],[L[0]/L[1]/60,"The time is already in hours. Do not change it to minutes."]]).concat([[L[1]/L[0]*(m?60:1),"You typed the time first. Start with the mL."],[L[0]*L[1],"You multiplied. Divide the mL by the time."]]);
+    o.stem="Order: <strong>"+nu(L[0],"mL")+" IV over "+nu(L[1],m?"minutes":"hours")+"</strong>, on a pump. What rate will you set, in mL/h?";
+    o.rat="<p><b>Plug:</b> "+(m?"mL ÷ minutes × 60. The time is in minutes, so multiply by 60.":"mL ÷ hours")+"</p>"+keysHtml([plain(L[0]),"÷",plain(L[1])].concat(m?["×","60"]:[]),screen(raw))+r.txt+
+      "<p><b>Check:</b> "+(m&&L[1]<60?"the time is less than 1 hour, so the rate is bigger than the volume.":"the time is more than 1 hour, so the rate is smaller than the volume.")+" It is.</p>";
+    return o;
+  }
+  if(k==="step"){
+    var all=L[1]*60,lf=clean(L[0]-12.5),mn=clean(all-15);raw=clean(lf/mn*60);r=roundPump(raw);o.ans=r.ans;o.raw=raw;o.unit="mL/h";
+    o.slips=[[L[0]/L[1],"You left out the slow start. Work out how much went in during the first 15 minutes, and subtract it."],[lf/L[1],"You subtracted the mL but not the 15 minutes. Less time is left too."],[L[0]/mn*60,"You subtracted the 15 minutes but not the 12.5 mL that went in."],[lf/mn,"You left out × 60. The pump needs mL for each hour."]];
+    o.stem="Order: <strong>red blood cells, 1 unit IV over "+nu(L[1],"hours")+" in all. Run the first 15 minutes at "+nu(50,"mL/h")+"</strong>. The unit is <strong>"+nu(L[0],"mL")+"</strong>. After the first 15 minutes, what rate will you set, in mL/h?";
+    o.rat="<p><b>The first 15 minutes:</b></p>"+keysHtml(["50","×","15","÷","60"],"12.5 mL")+"<p><b>What is left:</b></p>"+keysHtml([plain(L[0]),"−","12.5"],plain(lf)+" mL")+keysHtml([plain(all),"−","15"],plain(mn)+" minutes")+"<p><b>Plug:</b> mL left ÷ minutes left × 60</p>"+keysHtml([plain(lf),"÷",plain(mn),"×","60"],screen(raw))+r.txt+
+      "<p><b>Check:</b> with one rate all the way, it would be about "+plain(half(L[0]/L[1],0))+" mL/h. The first part was slower, so the second part must be a little faster. It is.</p>";
+    return o;
+  }
+  if(k==="back"){
+    var rt=L[1][j],uu=L[5].split("/"),mm=uu[1]==="min",cv=uu[0]!==L[3],ph=clean(rt/L[4]*L[2]);o.ans=clean(ph/(mm?60:1)*(cv?1000:1));o.unit=L[5];
+    o.slips=[[rt/L[2]*L[4]/(mm?60:1)*(cv?1000:1),"You typed H and Q the wrong way around. Go backwards: ÷ the mL in the bag, then × the drug in the bag."]].concat(mm?[[ph*(cv?1000:1),"That is the dose for each hour. The question asks for each minute. Divide by 60."]]:[],cv?[[ph/60,"That is in "+L[3]+". The question asks for "+uu[0]+". Multiply by 1000."]]:[]);
+    o.stem="Bag: <strong>"+glue(L[0])+"</strong>. The pump is running at <strong>"+nu(rt,"mL/h")+"</strong>. What dose is the patient getting, in "+L[5]+"?";
+    o.rat="<p><b>Plug:</b> go backwards. mL/h ÷ mL in the bag × drug in the bag</p>"+keysHtml([plain(rt),"÷",plain(L[4]),"×",plain(L[2])],plain(ph)+" "+L[3]+"/h")+(cv?"<p><b>Match the units:</b></p>"+keysHtml([plain(ph),"×","1000"],plain(clean(ph*1000))+" "+uu[0]+"/h"):"")+(mm?"<p><b>For each minute:</b></p>"+keysHtml([plain(clean(ph*(cv?1000:1))),"÷","60"],plain(o.ans)+" "+L[5]):"")+
+      "<p><b>Check:</b> compare it with the order. It should be the same, or very close. If it is not: Stop. Recheck. Ask.</p>";
+    return o;
+  }
+  if(k==="pca"){
+    var per1=60/L[3],most=clean(per1*L[1]);o.unit=L[2];
+    if(!j){
+      o.ans=most;o.slips=[[per1,"That is how many doses. Multiply by the "+L[2]+" in each dose."],[L[3]*L[1],"You multiplied by the lockout. First find how many doses fit in 1 hour: 60 ÷ the lockout."],[60*L[1],"That is one dose every minute. The pump waits "+nu(L[3],"minutes")+" between doses."]];
+      o.stem="Order: <strong>"+L[0]+" PCA, dose "+nu(L[1],L[2])+", lockout "+nu(L[3],"minutes")+"</strong>. From the dose and the lockout, what is the most the button can give in 1 hour, in "+L[2]+"?";
+      o.rat="<p><b>Plug:</b> 60 ÷ lockout × dose</p>"+keysHtml(["60","÷",plain(L[3]),"×",plain(L[1])],plain(most)+" "+L[2])+"<p><b>Check:</b> "+plain(per1)+" doses fit in 1 hour. The limit on the order should be the same or lower. If it is higher, or missing, ask.</p>";
+    }else{
+      o.ans=clean(L[6]*L[1]);o.slips=[[L[5]*L[1],"You counted the tries. The patient gets nothing for a press during the lockout. Use the doses given."],[(L[5]-L[6])*L[1],"That is for the presses that gave nothing. Use the doses given."],[L[6],"That is how many doses. Multiply by the "+L[2]+" in each dose."]];
+      o.stem="A patient has a <strong>"+L[0]+" PCA, "+nu(L[1],L[2])+" for each dose</strong>. In "+L[4]+" hours the pump shows <strong>"+L[5]+" tries and "+L[6]+" doses given</strong>. How much did the patient get, in "+L[2]+"?";
+      o.rat="<p><b>Plug:</b> doses given × dose</p>"+keysHtml([plain(L[6]),"×",plain(L[1])],plain(o.ans)+" "+L[2])+"<p><b>Check:</b> the most in "+L[4]+" hours is "+L[4]+" × "+plain(most)+" = "+nu(clean(L[4]*most),L[2])+". Your answer must be less. It is.</p>";
+    }
+    o.slips=o.slips.filter(function(s){return Math.abs(s[0]-o.ans)>1e-9;});
+    return o;
+  }
+  if(k==="given"){
+    var gv=L[4][j];o.ans=clean(gv/L[3]*L[1]);o.unit=L[2];
+    o.slips=[[gv/L[1]*L[3],"You typed H and Q the wrong way around. Go backwards: ÷ Q first, then × H."]].concat(L[3]===1?[]:[[gv*L[1],"You left out ÷ "+plain(L[3])+". The strength is for "+nu(L[3],"mL")+", not for 1 mL."],[gv/L[3],"You stopped too soon. Now multiply by the "+L[2]+" in the strength."]]).filter(function(s){return Math.abs(s[0]-o.ans)>1e-9;});
+    o.stem="A patient was given <strong>"+nu(gv,"mL")+"</strong> of <strong>"+glue(L[0])+"</strong>. What dose did the patient get, in "+L[2]+"?";
+    o.rat="<p><b>Plug:</b> go backwards. mL given ÷ Q × H</p>"+keysHtml([plain(gv),"÷",plain(L[3]),"×",plain(L[1])],plain(o.ans)+" "+L[2])+"<p><b>Check:</b> "+nu(gv,"mL")+" is "+(gv>L[3]?"more":"less")+" than "+nu(L[3],"mL")+", so the dose is "+(gv>L[3]?"more":"less")+" than "+nu(L[1],L[2])+". It is.</p>";
+    return o;
+  }
+  if(k==="pre"){
+    d=L[2][j>>1];var kp=clean(d/L[0]*L[1]),pu=clean(L[1]-kp),out=j%2;o.ans=out?pu:kp;o.unit="mL";
+    o.slips=(out?[[kp,"That is what you keep. The question asks what you push out."],[L[0]-d,"That is the extra drug in mg. The question asks for mL."]]:[[pu,"That is what you push out. The question asks what you keep."],[L[0]/d*L[1],"You typed H ÷ D. Start with D, the dose on the order."]].concat(L[1]===1?[]:[[d/L[0],"You left out Q. After D ÷ H, multiply by "+plain(L[1])+"."]])).filter(function(s){return Math.abs(s[0]-o.ans)>1e-9;});
+    o.stem="Order: <strong>enoxaparin "+nu(d,"mg")+" subcut</strong>. Label: <strong>prefilled syringe, "+nu(L[0],"mg")+"/"+nu(L[1],"mL")+"</strong>. "+(out?"How many mL will you push out before you give it?":"How many mL do you keep in the syringe?");
+    o.rat="<p><b>Plug:</b> what to keep is D ÷ H × Q</p>"+keysHtml([plain(d),"÷",plain(L[0]),"×",plain(L[1])],plain(kp)+" mL")+(out?"<p><b>Push out:</b> the whole syringe − what you keep</p>"+keysHtml([plain(L[1]),"−",plain(kp)],plain(pu)+" mL"):"")+"<p><b>Check:</b> "+nu(kp,"mL")+" to keep and "+nu(pu,"mL")+" to push out add up to the whole syringe, "+nu(L[1],"mL")+".</p>";
+    return o;
+  }
+  if(k==="pct"){
+    var pc=L[1]===":",one=clean(pc?1000/L[2]:L[2]*10),vol=j?L[4][j-1]:1,gm=j&&L[3]==="g",why=pc?"1 g in "+nu(L[2],"mL"):nu(L[2],"g")+" in 100 mL",each=pc?["1000","÷",plain(L[2])]:[plain(L[2]),"×","10"];
+    o.unit=gm?"g":"mg";o.ans=clean(gm?L[2]/100*vol:one*vol);
+    o.slips=!j?(pc?[[L[2]/1000,"You typed it the wrong way around. It is 1000 ÷ the second number."],[1/L[2],"That is in g. 1 g is 1000 mg, so start with 1000."]]:[[L[2],"That is the percent. Multiply it by 10 to get the mg in each mL."],[L[2]/10,"You divided by 10. Multiply."],[L[2]*1000,"That is the mg in 100 mL. Divide by 100."]]):
+      gm?[[L[2],"That is the grams in 100 mL. You have "+nu(vol,"mL")+"."],[L[2]*vol,"You left out ÷ 100. A percent is grams in 100 mL."],[L[2]/vol*100,"You typed it the wrong way around. It is percent ÷ 100 × mL."]]:
+      [[one,"That is the mg in 1 mL. Now multiply by "+nu(vol,"mL")+"."]].concat(pc?[[L[2]/1000*vol,"You typed the ratio the wrong way around. It is 1000 ÷ the second number."]]:[[L[2]*vol,"You left out × 10. A percent is not mg in each mL."],[L[2]/100*vol,"That is in g. The question asks for mg."]]);
+    o.slips=o.slips.filter(function(s){return Math.abs(s[0]-o.ans)>1e-9;});
+    var dr=pc?"epinephrine":L[0].split(/ \d/)[0];
+    o.stem="Label: <strong>"+glue(L[0])+"</strong>. "+(j?"How many "+o.unit+" of "+dr+" are in "+nu(vol,"mL")+"?":"How many mg of "+dr+" are in each mL?");
+    o.rat="<p><b>Find:</b> "+(pc?"1:"+wr(L[2]):plain(L[2])+"%")+" means "+why+".</p>"+(gm?"<p><b>Plug:</b> percent ÷ 100 × mL</p>"+keysHtml([plain(L[2]),"÷","100","×",plain(vol)],plain(o.ans)+" g"):"<p><b>Plug:</b> "+(pc?"1000 ÷ second number = mg/mL":"percent × 10 = mg/mL")+"</p>"+keysHtml(each,plain(one)+" mg/mL")+(j?keysHtml([plain(one),"×",plain(vol)],plain(o.ans)+" mg"):""))+
+      "<p><b>Check:</b> "+(gm?nu(vol,"mL")+" is "+(vol>100?"more":"less")+" than 100 mL, so it holds "+(vol>100?"more":"less")+" than "+nu(L[2],"g")+".":pc?(L[2]>1000?"the second number is bigger than 1000, so each mL holds less than 1 mg. It does.":"1:1000 is 1 mg/mL."):"the long way: "+nu(L[2],"g")+" is "+nu(L[2]*1000,"mg")+" in 100 mL. ÷ 100 is "+nu(one,"mg")+" in each mL.")+"</p>";
+    return o;
+  }
+  if(k==="late"){
+    var hr=L[0]/L[1],inn=hr*L[2],sh=L[0]-inn,tl=L[1]-L[2],be=L[3]-sh;
+    if(!j){
+      o.ans=be;o.unit="mL";o.slips=[[L[3],"That is what is left. Compare it with what should be left."],[sh,"That is what should be left. Subtract it from what is left."],[inn,"That is what should be in by now. The question asks how far behind it is."],[L[0]-L[3],"That is what went in. Compare it with what should be in by now."]].filter(function(s){return Math.abs(s[0]-be)>1e-9;}).filter(function(s,z,a){return a.every(function(x,y){return y>=z||Math.abs(x[0]-s[0])>1e-9;});});
+      o.stem="Order: <strong>"+nu(L[0],"mL")+" IV over "+nu(L[1],"hours")+"</strong>, by gravity. After <strong>"+nu(L[2],"hours")+"</strong>, the bag has <strong>"+nu(L[3],"mL")+"</strong> left. How many mL behind is it?";
+      o.rat="<p><b>Should be in by now:</b></p>"+keysHtml([plain(L[0]),"÷",plain(L[1]),"×",plain(L[2])],plain(inn)+" mL")+"<p><b>Should be left:</b></p>"+keysHtml([plain(L[0]),"−",plain(inn)],plain(sh)+" mL")+"<p><b>How far behind:</b></p>"+keysHtml([plain(L[3]),"−",plain(sh)],plain(be)+" mL")+"<p><b>Check:</b> more is left than there should be, so it is behind. Look at the patient, the IV site and the tubing first. Do not speed it up to catch up.</p>";
+    }else{
+      var ml=tl*60;raw=clean(L[3]*L[4]/ml);r=half(raw,0);o.ans=r;o.raw=raw;o.unit="drops/min";
+      o.slips=[[L[0]*L[4]/ml,"You used the whole bag. Only "+nu(L[3],"mL")+" is left."],[L[3]*L[4]/(L[1]*60),"You used the whole time. The new order is over "+nu(tl,"hours")+"."],[L[3]*L[4]/tl,"You left the time in hours. Change it to minutes first: × 60."],[L[3]/tl,"That is mL/h, for a pump. By gravity you need drops/min, so use the drop factor."],[L[3]/ml,"You left out the drop factor, "+plain(L[4])+"."]];
+      o.stem="A bag of "+nu(L[0],"mL")+" over "+nu(L[1],"hours")+" is running behind. The new order: <strong>give the "+nu(L[3],"mL")+" that is left over "+nu(tl,"hours")+"</strong>, by gravity. Tubing: <strong>"+nu(L[4],"drops/mL")+"</strong>. What is the new drip rate, in drops/min?";
+      o.rat="<p><b>Minutes first:</b> "+tl+" × 60 = "+ml+" minutes</p><p><b>Plug:</b> mL left × drop factor ÷ minutes</p>"+keysHtml([plain(L[3]),"×",plain(L[4]),"÷",plain(ml)],screen(raw))+(Math.abs(raw-r)<1e-9?"":"<p><b>Round:</b> You cannot count part of a drop. "+digitLine(raw,0)+"</p>")+
+        "<p><b>Check:</b> the first rate was about "+nu(half(hr*L[4]/60,0),"drops/min")+". More is left for each hour now, so the new rate must be faster. It is.</p>";
+    }
+    return o;
+  }
+  if(k==="feed"){
+    var fe=24/L[2],day=clean(L[0]*L[1]),pump=L[2]===24;raw=clean(pump?day/24:day/fe);r=half(raw,0);o.ans=r;o.raw=raw;o.unit=pump?"mL/h":"mL";
+    o.slips=[[day,"That is the milk for the whole day. "+(pump?"Divide by 24 to get mL/h.":"Divide it by the number of feeds.")]].concat(pump?[]:[[day/L[2],"You divided by "+plain(L[2])+". Every "+plain(L[2])+" hours is 24 ÷ "+plain(L[2])+" = "+plain(fe)+" feeds in a day."]],[[L[1]/(pump?24:fe),"You left out the weight. The order is for each kg."]]);
+    o.stem="A baby weighs <strong>"+nu(L[0],"kg")+"</strong>. Order: <strong>breast milk "+nu(L[1],"mL/kg/day")+" by feeding "+(pump?"pump, over "+nu(24,"hours"):"tube, divided every "+nu(L[2],"hours"))+"</strong>. "+(pump?"What rate will you set, in mL/h?":"How many mL is each feed?");
+    o.rat=(pump?"":"<p><b>Feeds in a day:</b> 24 ÷ "+plain(L[2])+" = "+plain(fe)+"</p>")+"<p><b>Plug:</b> kg × mL per kg ÷ "+(pump?"24 hours":"feeds in a day")+"</p>"+keysHtml([plain(L[0]),"×",plain(L[1]),"÷",plain(pump?24:fe)],screen(raw))+(Math.abs(raw-r)<1e-9?"":"<p><b>Round:</b> This book rounds a feed to a whole mL. "+digitLine(raw,0)+"</p>")+
+      "<p><b>Check:</b> the whole day is "+plain(L[0])+" × "+plain(L[1])+" = "+nu(day,"mL")+". "+(pump?plain(r)+" × 24":plain(fe)+" feeds of "+nu(r,"mL"))+" is "+nu(clean(r*(pump?24:fe)),"mL")+(Math.abs(raw-r)<1e-9?". It is the same.":". It is close.")+"</p>";
+    return o;
+  }
+  if(k==="time"){
+    raw=L[0]/L[1];o.ans=raw;o.unit="hours";o.slips=[[L[1]/L[0],"You typed the rate first. Start with the mL."],[raw*60,"That is in minutes. The question asks for hours."],[L[0]*L[1],"You multiplied. Divide the mL by the mL/h."]];var w=Math.floor(raw+1e-9),mi=Math.round((raw-w)*60);
+    o.stem="A bag has <strong>"+nu(L[0],"mL")+"</strong> in it. The pump is set to <strong>"+nu(L[1],"mL/h")+"</strong>. How many hours will the bag last?";
+    o.rat="<p><b>Plug:</b> mL ÷ mL/h</p>"+keysHtml([plain(L[0]),"÷",plain(L[1])],plain(raw))+(mi?"<p>That is "+nu(w,w===1?"hour":"hours")+" and "+nu(mi,"minutes")+": "+plain(clean(raw-w))+" × 60 = "+mi+".</p>":"")+"<p><b>Check:</b> backwards: "+plain(raw)+" × "+plain(L[1])+" = "+plain(clean(raw*L[1]))+" mL.</p>";
+    return o;
+  }
+  if(k==="drip"){
+    var min=L[1]*60;raw=clean(L[0]*L[2]/min);r=half(raw,0);o.ans=r;o.raw=raw;o.unit="drops/min";
+    o.slips=[[L[0]*L[2]/L[1],"You left the time in hours. Change it to minutes first: × 60."],[L[0]*L[2]/L[1]*60,"You typed × 60 at the end. The calculator then multiplies the answer by 60. Change the hours to minutes first."]].concat(L[2]===60?[]:[[L[0]/L[1],"That is mL/h, for a pump. By gravity you need drops/min, so use the drop factor."]],[[L[0]/min,"You left out the drop factor, "+plain(L[2])+"."]]);
+    o.stem="Order: <strong>"+nu(L[0],"mL")+" IV over "+nu(L[1],L[1]===1?"hour":"hours")+"</strong>, by gravity. Tubing: <strong>"+nu(L[2],"drops/mL")+"</strong>. What is the drip rate, in drops/min?";
+    o.rat="<p><b>Minutes first:</b> "+L[1]+" × 60 = "+min+" minutes</p><p><b>Plug:</b> mL × drop factor ÷ minutes</p>"+keysHtml([plain(L[0]),"×",plain(L[2]),"÷",plain(min)],screen(raw))+
+      (Math.abs(raw-r)<1e-9?"":"<p><b>Round:</b> You cannot count part of a drop. "+digitLine(raw,0)+"</p>")+"<p><b>Check:</b> "+(L[2]===60?"with 60 drops/mL tubing, drops/min is the same number as mL/h.":"about "+plain(half(r/4,0))+" drops in 15 seconds. You can count that.")+"</p>";
+    return o;
+  }
+  /* inf */
+  d=L[2][j];var D2=L[3]===L[6]?d:change(d,L[3],L[6]),pm=L[4]==="min";raw=clean(D2/L[5]*L[7]*(pm?60:1));r=roundPump(raw);o.ans=r.ans;o.raw=raw;o.unit="mL/h";o.slips=slipsDHQ(d,D2,L[5],L[7],L[3],L[6],pm?60:1);
+  o.stem=oh(L[0].replace("{D}",nu(d,L[3]+"/"+L[4])),L[1],"Bag")+"What rate will you set, in mL/h?";
+  o.rat=matchUnits(d,L[3],L[6]).replace("the label is","the bag is")+"<p><b>Plug:</b> D ÷ H × Q"+(pm?" × 60. The order is for each minute, and the pump runs in mL/h.":"")+"</p>"+keysHtml([plain(D2),"÷",plain(L[5]),"×",plain(L[7])].concat(pm?["×","60"]:[]),screen(raw))+r.txt+
+    "<p><b>Check:</b> one hour of the drug is "+nu(clean(D2*(pm?60:1)),L[6])+". The whole bag holds "+nu(L[5],L[6])+", so one hour is a small part of the bag.</p>";
+  return o;
+}
+function drillCount(G,k,i){return k==="wt"||k==="range"?G.kg.length:k==="conv"?G[k][i][0].length:k==="back"?G[k][i][1].length:k==="pca"||k==="late"?2:k==="pct"?1+G[k][i][4].length:k==="given"?G[k][i][4].length:k==="pre"?2*G[k][i][2].length:/^(tab|liq|inj|inf)$/.test(k)?G[k][i][2].length:1;}
+function initDrill(root){
+  var f=root.querySelector("#drill"),G=D.drill;if(!f||!G)return;
+  var hold=root.querySelector("#drillQ"),stats=root.querySelector("#drillStats"),sel=f.querySelector("#dkT"),est=f.querySelector("#dkE"),n=0,last="";
+  est.checked=!S.noEst;est.addEventListener("change",function(){S.noEst=!est.checked;save();});
+  if(!S.drill)S.drill={};
+  function hist(k){return S.drill[k]||"";}   /* the last 10 first tries: 1 right, 0 wrong */
+  function right(h){return h.replace(/0/g,"").length;}
+  function any(a){return a[Math.floor(Math.random()*a.length)];}
+  function pickTopic(){
+    var ks=G.topics.map(function(t){return t.k;}),v=sel.value;if(v!=="mix"&&v!=="weak")return v;
+    if(v==="weak"){var miss=[];ks.forEach(function(k){var h=hist(k),w=h.length-right(h);for(var x=0;x<w;x++)miss.push(k);});if(miss.length)return any(miss);}
+    return any(ks);
+  }
+  function drawStats(){
+    var rows=G.topics.filter(function(t){return hist(t.k);});if(!rows.length){stats.innerHTML="";return;}
+    stats.innerHTML='<h3>How you are doing</h3><div class="tbl" role="region" tabindex="0" aria-label="How you are doing"><table><caption>Your last 10 questions of each kind, first try only</caption><thead><tr><th scope="col">Kind of math</th><th scope="col">Right</th><th scope="col">What to do next</th></tr></thead><tbody>'+
+      rows.map(function(t){var h=hist(t.k),r=right(h);return '<tr><th scope="row">'+esc(t.t)+'</th><td>'+r+'&nbsp;of&nbsp;'+h.length+'</td><td>'+(h.length<5?"Do a few more.":r/h.length<.8?'Review <a class="xref" href="'+esc(t.ch)+'">Chapter '+t.n+'</a>, then try again.':r===h.length?"Strong. Keep it fresh.":"Good. Read the solution for each one you missed.")+'</td></tr>';}).join("")+
+      '</tbody></table></div><p><button type="button" class="btn alt" id="drillClear">Clear these results</button></p>';
+    stats.querySelector("#drillClear").addEventListener("click",function(){S.drill={};save();drawStats();sel.focus();});
+  }
+  function ask(){
+    var k,i,j,key,t=0;do{k=pickTopic();i=Math.floor(Math.random()*G[k].length);j=Math.floor(Math.random()*drillCount(G,k,i));key=k+i+"-"+j;}while(key===last&&++t<20);last=key;
+    var q=drillItem(G,k,i,j),first=true;q.id="drill";q.n=++n;q.type="num";q.tag=G.topics.filter(function(x){return x.k===k;})[0].t;
+    delete S.ans.drill;hold.innerHTML="";
+    var card=renderNum(q,function(){
+      var a=S.ans.drill;delete S.ans.drill;save();if(!a||!first)return;first=false;
+      S.drill[k]=(hist(k)+(a.ok?"1":"0")).slice(-10);save();drawStats();
+      var nx=el("button",{type:"button",class:"btn"},"Next question");nx.addEventListener("click",ask);card.querySelector(".qactions").appendChild(nx);
+    });
+    var E=q.est&&est.checked?estimate(q.est):null;if(E)card.insertBefore(E,card.querySelector(".numrow"));
+    hold.appendChild(card);(E?E.querySelector("button"):card.querySelector("input")).focus();
+  }
+  f.addEventListener("submit",function(e){e.preventDefault();ask();});
+  drawStats();
+}
+/* ---------- After the Survival Test: the chapters to review, from the questions that are wrong now ---------- */
+function initReport(root){
+  var box=root.querySelector("#testReport");if(!box)return;
+  var h="";
+  [["Form A",1,30],["Form B",31,60]].forEach(function(F){
+    var qs=D.questions.filter(function(q){return q.n>=F[1]&&q.n<=F[2];}),done=qs.filter(function(q){return S.ans[q.id];});if(!done.length)return;
+    var bad=done.filter(function(q){return !S.ans[q.id].ok;}),left=qs.length-done.length,by={},order=[];
+    bad.forEach(function(q){var k=q.rev;if(!by[k]){by[k]={q:[]};order.push(k);}by[k].q.push(q.n);});
+    order.sort(function(a,b){return by[b].q.length-by[a].q.length||a-b;});
+    h+='<h3>'+F[0]+': '+(done.length-bad.length)+' of '+done.length+' correct'+(left?', '+left+' still to do':'')+'</h3>';
+    if(order.length)h+='<p>Review these chapters, in this order:</p><ol>'+order.map(function(k){return '<li><a class="xref" href="'+esc(D.chapters[k].f)+'">Chapter '+k+': '+esc(D.chapters[k].t)+'</a> (question'+(by[k].q.length>1?"s":"")+' '+by[k].q.join(", ")+')</li>';}).join("")+'</ol>';
+    else h+='<p>'+(left?"Nothing to review so far. Finish the rest of the form.":"Every question is right. Well done.")+'</p>';
+  });
+  box.innerHTML=h?'<div class="report">'+h+'</div>':"";
+}
+/* ---------- a printed worksheet from the same questions: the sheet number is the seed, so a sheet can be made again ---------- */
+function sheetItems(G,topic,count,seed){
+  function rnd(){seed=(seed+0x6D2B79F5)|0;var t=Math.imul(seed^(seed>>>15),1|seed);t=(t+Math.imul(t^(t>>>7),61|t))^t;return ((t^(t>>>14))>>>0)/4294967296;}
+  function mixUp(a){for(var i=a.length-1;i>0;i--){var j=Math.floor(rnd()*(i+1)),x=a[i];a[i]=a[j];a[j]=x;}return a;}
+  var piles={},ks=topic==="mix"?G.topics.map(function(t){return t.k;}):[topic],out=[];
+  ks.forEach(function(k){   /* go once around every drug before using one again */
+    var rows=mixUp(G[k].map(function(_,i){var a=[];for(var j=0;j<drillCount(G,k,i);j++)a.push([k,i,j]);return mixUp(a);})),p=[],more=true;
+    for(var n=0;more;n++){more=false;rows.forEach(function(a){if(a[n]){p.push(a[n]);more=true;}});}
+    piles[k]=p;
+  });
+  while(out.length<count){var round=mixUp(ks.slice()).filter(function(k){return piles[k].length;});if(!round.length)break;round.forEach(function(k){if(out.length<count)out.push(piles[k].shift());});}
+  return mixUp(out);
+}
+function initSheet(root){
+  var f=root.querySelector("#wsheet"),G=D.drill;if(!f||!G)return;
+  var out=root.querySelector("#wsOut");function g(id){return f.querySelector("#"+id);}
+  f.addEventListener("submit",function(e){e.preventDefault();
+    var t=g("wsS").value.trim(),no=t===""?1000+Math.floor(Math.random()*9000):/^\d{4}$/.test(t)?+t:0;
+    if(no<1000){out.innerHTML='<p class="flag">A sheet number has four digits, from 1000 to 9999. Leave it empty for a new sheet.</p>';return;}
+    var k=g("wsT").value,want=+g("wsN").value,qs=sheetItems(G,k,want,no*7919+want).map(function(a){return drillItem(G,a[0],a[1],a[2]);});
+    var name=k==="mix"?"A mix of everything":G.topics.filter(function(x){return x.k===k;})[0].t,id="Sheet "+no+" · "+name+" · "+qs.length+" questions";
+    var foot='<p class="ws-foot">Survival Math: A Canadian Open Text · opensourcenursing.ca · CC BY-NC-SA 4.0. Every order and label is an example for practice. Do not use it for patient care.</p>';
+    function unit(q){return q.unit.replace("(s)",q.ans<=1?"":"s");}
+    var Q='<section class="ws ws-q"><h4>Survival Math worksheet</h4><p class="ws-id">'+esc(id)+'</p><p class="ws-name"><span>Name</span><span>Date</span></p><p>Find, Plug, Check. Match the units first. Round once, at the end: mL of 1 or more to one decimal place, mL under 1 to two, a weight in kg to one. Pump and drip rates to a whole number.</p><ol>'+
+      qs.map(function(q){return '<li><p>'+q.stem+'</p><p class="ws-a">Answer: <span></span> '+esc(q.unit)+'</p></li>';}).join("")+'</ol>'+foot+'</section>';
+    var A='<section class="ws ws-k"><h4>Answer key</h4><p class="ws-id">'+esc(id)+'</p><ol>'+qs.map(function(q){return '<li><p><strong>'+(q.neg?signed(q):wr(q.ans))+'\u00a0'+esc(unit(q))+'</strong></p>'+q.rat+'</li>';}).join("")+'</ol>'+foot+'</section>';
+    out.innerHTML='<p class="fine" tabindex="-1"><strong>Your worksheet is ready.</strong> '+esc(id)+'.'+(qs.length<want?' That is every question of this kind.':'')+'</p><div class="qactions"><button type="button" class="btn" data-w="q">Print the questions</button><button type="button" class="btn alt" data-w="a">Print the answer key</button></div><details class="ws-see"><summary>See the questions</summary>'+Q+'</details><details class="ws-see"><summary>See the answer key</summary>'+A+'</details>';
+    out.querySelectorAll("button").forEach(function(b){b.addEventListener("click",function(){
+      var old=document.getElementById("sm-print");if(old)old.remove();
+      document.body.appendChild(el("div",{id:"sm-print"},b.getAttribute("data-w")==="q"?Q:A));document.body.classList.add("sm-ws");
+      window.addEventListener("afterprint",function(){var p=document.getElementById("sm-print");if(p)p.remove();document.body.classList.remove("sm-ws");},{once:true});
+      window.print();
+    });});
+    out.querySelector(".fine").focus();
+  });
+}
+window.SurvivalSlip=function(q,v){return slipOf(q,v,(String(v).split(".")[1]||"").length);};
+window.SurvivalDrill=D.drill?{sheet:function(t,n,s){return sheetItems(D.drill,t,n,s);},item:function(k,i,j){return drillItem(D.drill,k,i,j);},slip:function(q,v){return slipOf(q,v,(String(v).split(".")[1]||"").length);}}:null;   /* check_drill.py reads every question through this */
+
 function renderHome(box){
   var first=P[1]?P[1].id:"home",nq=D.questions.length,nt=D.terms.length;
   var h='<div class="osn-open">'+'<p class="osn-kicker">'+esc(M.book)+'</p><h1 class="osn-h1">'+esc(chLabel)+'</h1>'+
@@ -625,8 +951,10 @@ function go(){
   else if(p.kind==="about")renderAbout(box);
   else box.innerHTML=p.html;
   if(p.kind!=="home")pageBox.appendChild(crumb);
+  /* the shared look script writes "Chapter A" for an appendix, so an appendix brings its own line above the title */
+  if(/^Appendix/.test(M.label||"")&&p.kind!=="home"){var h0=box.querySelector("h1,h2");if(h0)h0.parentNode.insertBefore(el("p",{class:"bk-kicker"},esc(M.label+" · "+M.title)),h0);}
   pageBox.appendChild(box);
-  initPlug(box);initPlugMl(box);initDose(box);initRange(box);initRate(box);initDrip(box);initTime(box);initScale(box);initInfuse(box);initBalance(box);initRound(box);initConvert(box);initFind(box);
+  initPlug(box);initPlugMl(box);initDose(box);initRange(box);initRate(box);initDrip(box);initTime(box);initScale(box);initMeal(box);initInfuse(box);initBalance(box);initRound(box);initConvert(box);initFind(box);initDrill(box);initSheet(box);initReport(box);
   S.read[p.id]=1;save();
   var prev=P[p.i-1],next=P[p.i+1];pager.innerHTML=(prev?'<a href="#'+prev.id+'" rel="prev"><small>Previous</small>'+esc(prev.title)+'</a>':'<span></span>')+(next?'<a href="#'+next.id+'" rel="next"><small>Next</small>'+esc(next.title)+'</a>':'');
   buildToc(p.id);meter();closeMenu();syncDark();
@@ -657,7 +985,7 @@ qIn.addEventListener("input",function(){
   if(rc)rc.textContent=n?n+(n>1?" pages match.":" page matches."):"No matches.";
 });
 function highlight(root,term){
-  var rx=new RegExp(rxEsc(term),"ig"),rt=new RegExp(rxEsc(term),"i");var walker=document.createTreeWalker(root,NodeFilter.SHOW_TEXT,{acceptNode:function(n){if(n.parentNode&&n.parentNode.closest("svg"))return NodeFilter.FILTER_REJECT;return n.parentNode&&/^(SCRIPT|STYLE|MARK|INPUT|BUTTON)$/.test(n.parentNode.nodeName)?NodeFilter.FILTER_REJECT:(rt.test(n.nodeValue)?NodeFilter.FILTER_ACCEPT:NodeFilter.FILTER_SKIP);}});
+  var pat=rxEsc(term).replace(/\s+/g,"\\s+"),rx=new RegExp(pat,"ig"),rt=new RegExp(pat,"i");var walker=document.createTreeWalker(root,NodeFilter.SHOW_TEXT,{acceptNode:function(n){if(n.parentNode&&n.parentNode.closest("svg"))return NodeFilter.FILTER_REJECT;return n.parentNode&&/^(SCRIPT|STYLE|MARK|INPUT|BUTTON)$/.test(n.parentNode.nodeName)?NodeFilter.FILTER_REJECT:(rt.test(n.nodeValue)?NodeFilter.FILTER_ACCEPT:NodeFilter.FILTER_SKIP);}});
   var nodes=[];while(walker.nextNode())nodes.push(walker.currentNode);
   nodes.forEach(function(n){rx.lastIndex=0;var f=document.createDocumentFragment(),last=0,m,s=n.nodeValue;
     while((m=rx.exec(s))){f.appendChild(document.createTextNode(s.slice(last,m.index)));var mk=document.createElement("mark");mk.textContent=m[0];f.appendChild(mk);last=m.index+m[0].length;}

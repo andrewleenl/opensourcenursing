@@ -10,6 +10,11 @@ DAYFORM = ('<div class="sm-formula" role="group" aria-label="The formula for a d
            '<span class="short">kg × dose per kg ÷ doses in a day = each dose</span></div>')
 
 
+FEEDFORM = ('<div class="sm-formula" role="group" aria-label="The formula for a feed by weight"><span class="lbl">A feed ordered by weight</span>'
+            '<span class="f">Weight in kg × mL per kg ÷ Feeds in a day = Each feed</span>'
+            '<span class="short">kg × mL per kg ÷ feeds in a day = mL for each feed</span></div>')
+
+
 def wcard(order, weight):
     return f'<div class="sm-pair">{card("The order says", order)}{card("The patient weighs", weight)}</div>'
 
@@ -88,6 +93,7 @@ def build(shell):
 <li><strong>Plug</strong> them into the weight formula.</li>
 <li>Tell a dose for <strong>each dose</strong> from a dose for the <strong>whole day</strong>.</li>
 <li>Use the weight formula first and the one formula second, when the answer is needed in mL.</li>
+<li>Work out a baby’s feed when the order is in mL/kg/day.</li>
 </ol>
 <p>You need pounds to kilograms from {ch_link(2)}.</p>"""
 
@@ -116,7 +122,7 @@ def build(shell):
 <ol class="steps">
 <li><strong>Find.</strong> Find the weight in kg on the chart. Find the dose per kg on the order.</li>
 <li><strong>Plug.</strong> Type kg × dose per kg = on your calculator.</li>
-<li><strong>Check.</strong> Ask the five survival questions in <a href="#s8-5">8.5</a>.</li>
+<li><strong>Check.</strong> Ask the five survival questions in <a href="#s8-6">8.6</a>.</li>
 </ol>
 <p class="sm-next">Figure 8.1 shows Example 1: one lot of 15 mg for each kilogram.</p>
 {beside(ex1, fig("fig_ch08_weight", "Figure 8.1", "Example 1: the dose is 15 mg for each kilogram. Twenty kilograms, twenty lots of 15 mg.",
@@ -171,15 +177,54 @@ def build(shell):
     ["15 mg/kg every 6 hours", "15 mg for each kg, <strong>every time</strong> you give it.", "kg × dose per kg"],
     ["45 mg/kg/day in 2 divided doses", "45 mg for each kg, <strong>for the whole day</strong>, split into 2 doses.", "kg × dose per kg ÷ 2"],
 ], row_head=True)}
+<div class="sm-wrap">
+{fig("fig_ch08_day", "Figure 8.2", "Example 6: the order gives the whole day. Split it before you give it.",
+     "Drawing in three parts. The order is 40 mg/kg/day, every 6 hours, and the child weighs 15 kg. First, one long bar: 15 times 40 equals 600 mg for the whole day. Next, 24 divided by 6 is 4 doses, and 600 divided by 4 is 150. The bar is split into four blocks of 150 mg, at 0600, 1200, 1800 and 0000. Last, in red, what happens if you forget to divide: four blocks of 600 mg, which is 2400 mg in one day, four times too much.")}
+<p>An order <strong>for the day</strong> is one big amount. You give it in parts (Figure 8.2). So there is one more step: divide by the number of doses.</p>
 {DAYFORM}
-<p>Divide 24 by the hours between doses (Table 8.3).</p>
+<p>How many doses is that? Divide 24 by the hours between doses (Table 8.3).</p>
+</div>
 {table("Table 8.3 How many doses in a day", ["The order says", "Doses in a day", "Why"], [
     ["once a day (daily)", "1", "24 ÷ 24 = 1"], ["every 12 hours (twice a day)", "2", "24 ÷ 12 = 2"], ["every 8 hours", "3", "24 ÷ 8 = 3"], ["every 6 hours", "4", "24 ÷ 6 = 4"], ["every 4 hours", "6", "24 ÷ 4 = 6"],
 ], row_head=True)}
 {ex5}{ex6}
 {box("clinical-safety", "The most dangerous mix-up in this chapter", "<p>If you give a whole day’s dose every time, the patient gets two to six times too much.</p><p>Look for the word <strong>day</strong> in the order. If you are not sure whether an order is per dose or per day, ask the prescriber.</p>")}"""
 
-    s85 = f"""<h2>8.5 Survival Checks</h2>
+    assert fmt(2.4 * 150) == "360" and fmt(360 / 8) == "45" and fmt(360 / 24) == "15"
+    ex7 = ex("ex7", 7, "Milk by weight, every 3 hours", "The order says /kg/day, so 150 mL for each kg is for the whole day.", [
+        ("Find", "<p>Weight = 2.4 kg</p><p>mL per kg = 150 mL, for the whole day</p><p>Every 3 hours: 24 ÷ 3 = 8 feeds in a day</p>"),
+        ("Plug", keys(["2.4", "×", "150", "÷", "8"], "45")),
+        ("Check", "<p>2.4 × 150 = 360 mL is the whole day. Eight feeds of 45 mL add up to 360 mL.</p>"),
+        ("Answer", give("Each feed is 45 mL.")),
+    ], cards=wcard("breast milk 150 mL/kg/day by feeding tube, divided every 3 hours", "2.4 kg"))
+    assert fmt(2.2 * 120) == "264" and 6 * 24 == 144 and 264 - 144 == 120 and 120 / 8 == 15
+    ex8 = ex("ex8", 8, "The IV counts too", "The order gives one total for everything the baby gets: IV fluid and milk.", [
+        ("Work out the total", "<p>Weight = 2.2 kg</p><p>mL per kg = 120 mL, for the whole day</p>" + keys(["2.2", "×", "120"], "264")),
+        ("Work out the IV part", "<p>The IV runs at 6 mL/h all day.</p>" + keys(["6", "×", "24"], "144")),
+        ("Take the IV away", keys(["264", "−", "144"], "120") + "<p>120 mL of milk for the whole day. Every 3 hours is 8 feeds.</p>" + keys(["÷", "8"], "15", start="120")),
+        ("Check", "<p>Eight feeds of 15 mL is 120 mL. Add the IV: 120 + 144 = 264 mL. That is the total in the order.</p>"),
+        ("Answer", give("Each feed is 15 mL.")),
+    ], cards=wcard("total fluid intake 120 mL/kg/day. IV at 6 mL/h. Give the rest as breast milk by feeding tube, every 3 hours", "2.2 kg"))
+    s85 = f"""<h2>8.5 Feeds by Weight</h2>
+<p>Some babies are too small or too sick to drink. Their milk goes through a thin tube into the stomach. The amount is ordered by weight, in mL/kg/day.</p>
+<div class="sm-wrap">
+{fig("fig_ch08_feeds", "Figure 8.3", "Example 7: one day of milk, in eight feeds.",
+     "Drawing of a round clock for 24 hours. In the middle: 360 mL for the whole day. Around the edge are eight feeds of 45 mL each, at 0000, 0300, 0600, 0900, 1200, 1500, 1800 and 2100. Below, in red: every 3 hours is 8 feeds, not 3. Dividing 360 by 3 gives 120 mL, which is far too much for one feed.")}
+<p>You already know this math. It is the whole-day formula from <a href="#s8-4">8.4</a>, with mL in place of mg.</p>
+{FEEDFORM}
+<p>Babies are often weighed in grams. Change grams to kg first: 2400 g ÷ 1000 = 2.4 kg.</p>
+<p>Some babies get their milk slowly, all day, on a feeding pump. Then divide the day’s total by 24. The answer is in mL/h: 360 ÷ 24 = 15 mL/h.</p>
+<p>If the answer is not a whole number, follow your unit’s rule for rounding a feed. This book rounds to the nearest whole mL.</p>
+</div>
+{ex7}
+<h3>When the order is for all fluids</h3>
+<p>Look for the words <strong>total fluid intake</strong>, or TFI. The total covers the IV and the milk together. Take the IV away first. What is left is the milk. Units differ on whether IV drugs and flushes count too, so ask what yours includes.</p>
+{ex8}
+{box("clinical-safety", "Every 3 hours is not 3 feeds", "<p>Every 3 hours is <strong>8</strong> feeds in a day. If you divide by 3 by mistake, each feed is almost three times too big. A small stomach cannot hold it. The baby can vomit, and milk can get into the lungs.</p>")}
+{box("nursing-alert", "Which weight?", f"<p>Most babies lose some weight in the first days of life. Some units use the birth weight until the baby weighs that much again ({CAHS_CITE}). Others do not. Follow your unit’s policy, and ask which weight the order was based on.</p>")}
+{box("clinical-safety", "Before every tube feed", "<ul><li>Check that the tube is in the right place, the way your agency’s policy says.</li><li>Use a syringe made for feeding. Never use an IV syringe.</li><li>Check the name on the milk against the baby’s ID band. Breast milk is checked as carefully as a medication.</li></ul>")}"""
+
+    s86 = f"""<h2>8.6 Survival Checks</h2>
 <p>Ask these five questions every time.</p>
 {checks([
     ("Is the weight in kg?", ["If it is in pounds, divide by 2.2 first. The kg number is always a little less than half the lb number.", "If it is charted in kg, use it exactly as charted. Do not round a baby’s weight."]),
@@ -191,7 +236,7 @@ def build(shell):
 {box("clinical-safety", "When an answer fails a check", "<ol><li>Stop. Do not give the medication.</li><li>Check the weight, then start again from the order.</li><li>Still fails? Ask pharmacy, the prescriber or your instructor.</li></ol>")}"""
 
     units = "".join(f"<option>{u}</option>" for u in ["mg", "mcg", "g", "units"])
-    s86 = f"""<h2>8.6 Dose It</h2>
+    s87 = f"""<h2>8.7 Dose It</h2>
 <p>Type the weight and the dose per kg. The tool changes pounds to kilograms, shows the keys to press and works out the dose.</p>
 <p class="note">This is a practice tool for learning. Do not use it for patient care.</p>
 <form class="plug" id="doseit" novalidate aria-label="Dose It practice tool">
@@ -220,8 +265,8 @@ def build(shell):
 <h3>The formulas</h3>
 {WFORM}
 {DAYFORM}
-<ul><li>Every 12 hours: 2 doses. Every 8 hours: 3. Every 6 hours: 4. Every 4 hours: 6.</li></ul>
-<h3>If you need mL</h3>
+<ul><li>Every 12 hours: 2 doses. Every 8 hours: 3. Every 6 hours: 4. Every 4 hours: 6. Every 3 hours: 8.</li><li>A baby’s feed in mL/kg/day: the same formula, with mL. Total fluid intake (TFI)? Take away the IV mL for the day first.</li></ul>
+<h3>If you need a volume</h3>
 <p>Weight formula first. Its answer is D. Then D ÷ H × Q.</p>
 <h3>The five survival checks</h3>
 <ol><li>Is the weight in kg? lb ÷ 2.2 = kg.</li><li>Is the weight real and recent?</li><li>Is it per dose or per day?</li><li>Does the size make sense?</li><li>Did you round once, at the end?</li></ol>
@@ -240,6 +285,8 @@ def build(shell):
         {"t": "dose per kg", "d": "The amount of drug ordered for each kilogram of body weight, such as 15 mg/kg."},
         {"t": "mg/kg", "d": "Milligrams for each kilogram of body weight."},
         {"t": "mg/kg/day", "d": "Milligrams for each kilogram of body weight for the whole day. It must be divided into the number of doses."},
+        {"t": "mL/kg/day", "d": "Millilitres for each kilogram of body weight for the whole day. Used for a baby’s feeds and fluids."},
+        {"t": "total fluid intake (TFI)", "d": "One total for all the fluid a patient gets in a day, such as IV fluid and milk together."},
         {"t": "divided doses", "d": "A daily dose split into equal parts, given at evenly spaced times."},
         {"t": "kilogram (kg)", "d": "The unit used for body weight. 1 kg is 1000 g, or about 2.2 lb."},
         {"t": "measured weight", "d": "A weight taken on a scale and recorded in the chart. Doses are never based on a guessed weight."},
@@ -254,13 +301,14 @@ def build(shell):
         ("s8-2", "8.2 Find, Plug, Check", "text", s82),
         ("s8-3", "8.3 Worked Examples", "text", s83),
         ("s8-4", "8.4 Per Dose or Per Day?", "text", s84),
-        ("s8-5", "8.5 Survival Checks", "text", s85),
-        ("dose-it", "8.6 Dose It", "text", s86),
+        ("s8-5", "8.5 Feeds by Weight", "text", s85),
+        ("s8-6", "8.6 Survival Checks", "text", s86),
+        ("dose-it", "8.7 Dose It", "text", s87),
         ("summary", "Survival Card", "text", summary),
         ("practice", "Practice Questions", "questions", practice),
     ]
     doc = shell.chapter(N, "Chapter 8 of Survival Math: A Canadian Open Text. Weight-based doses: weight in kg × dose per kg, pounds to kilograms, and orders written for each dose or for the whole day.",
                         ["Some doses depend on the patient’s weight. These are weight-based doses. This chapter adds one new formula: weight in kg × dose per kg.",
-                         "You will also learn the difference between an order for each dose and an order for the whole day."],
+                         "You will also learn the difference between an order for each dose and an order for the whole day. A baby’s milk is ordered the same way, so that is here too."],
                         pages, bank, terms, outcomes=outcomes, tool={"id": "dose-it", "label": "Dose It"}, search_hint="e.g. per day, pounds")
     return FILES[N], doc, bank

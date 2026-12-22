@@ -91,6 +91,8 @@ def build(shell):
 <li>Explain why insulin is measured in <strong>units</strong> and drawn up in an insulin syringe.</li>
 <li><strong>Find</strong> the right row on a correction scale.</li>
 <li><strong>Plug</strong>: add a mealtime dose and a correction dose.</li>
+<li>Draw up NPH and a clear insulin in one syringe, in the right order.</li>
+<li>Work out a mealtime dose from the carbohydrate in the meal, and a correction dose from a correction factor.</li>
 <li><strong>Check</strong> an insulin dose before it is given.</li>
 </ol>
 <p>The danger is high, so the checking matters more than ever.</p>"""
@@ -149,9 +151,51 @@ def build(shell):
     ("Check", "<p>Both doses are insulin lispro, so they go in one injection.</p><p>Read the scale row a second time.</p><p>Follow your agency’s double-check policy.</p>"),
     ("Give", give("Give 12 units.")),
 ], cards=oc("insulin lispro 6 units subcut with supper, plus correction insulin by the scale"))}
-{box("clinical-safety", "Do not add different insulins by mistake", "<p>Only add two doses when they are the same insulin, given at the same time. A long-acting insulin is never added to another insulin to make one injection.</p><p>A daily total is different. It adds every insulin dose given in 24 hours, of every kind, long-acting included. The prescriber uses it to adjust doses. It is never given as one injection.</p>")}"""
+{box("clinical-safety", "Do not add different insulins by mistake", "<p>Only add two doses when they are the same insulin, given at the same time. A long-acting insulin, such as glargine, is never mixed with another insulin. NPH is different: see <a href='#s12-4'>12.4</a>.</p><p>A daily total is different. It adds every insulin dose given in 24 hours, of every kind, long-acting included. The prescriber uses it to adjust doses. It is never given as one injection.</p>")}"""
 
-    s4 = f"""<h2>12.4 Survival Checks</h2>
+    assert 8 + 14 == 22 and 22 < 30
+    smix = f"""<h2>12.4 Two Insulins in One Syringe</h2>
+<p>NPH is a cloudy insulin that works for most of a day. Some patients get NPH and a clear insulin at the same time, such as before breakfast. The two can often go in one syringe, so the patient gets one injection.</p>
+<div class="sm-wrap">
+{fig("fig_ch12_mixing", "Figure 12.2", "Example 4: clear before cloudy. The second line is the total.",
+     "Drawing of two upright 0.3 mL insulin syringes side by side, with the needles at the top, a line every 1 unit and a number every 5 units, up to 30. Syringe 1, clear first: regular insulin, 8 units, filled to the 8 line. Syringe 2, then cloudy: NPH, 14 units. The plunger is pulled on to the 22 line, because 8 plus 14 equals 22. The mixture is cloudy.")}
+<p class="sm-say">Clear before cloudy. Pull the clear insulin first, then the NPH.</p>
+<p>The order matters. If one insulin gets into the other’s vial, it changes every later dose from that vial ({MIX_CITE}).</p>
+<ol class="steps">
+<li>Roll the NPH vial gently until it is evenly cloudy. Do not shake it.</li>
+<li>Put air into the NPH vial, as many units as the NPH dose. Do not let the needle touch the insulin. Take the needle out.</li>
+<li>Put air into the clear vial, as many units as the clear dose. Draw up the <strong>clear</strong> dose. Remove any bubbles. Have it checked.</li>
+<li>Put the needle in the NPH vial. Do not push the plunger. Pull back to the line for the <strong>total</strong>. Have it checked again.</li>
+<li>Give it right away.</li>
+</ol>
+</div>
+<p>If you pull past the total, throw the syringe away and start again. Never push the mixture back into a vial.</p>
+{ex("ex4", 4, "NPH and regular insulin", "Two insulins, both due before breakfast.", [
+    ("Find", "<p>Clear: regular = 8 units</p><p>Cloudy: NPH = 14 units</p>"),
+    ("Plug", keys(["8", "+", "14"], "22")),
+    ("Check", "<p>Regular insulin can be mixed with NPH.</p><p>A 0.3 mL insulin syringe holds 30 units, so 22 units fits.</p><p>Follow your agency’s double-check policy for each insulin.</p>"),
+    ("Give", give("Draw up clear to 8, then cloudy to 22. Give 22 units.")),
+], cards=oc("insulin NPH 14 units and insulin regular 8 units subcut before breakfast"))}
+{box("clinical-safety", "What can be mixed with NPH?", f"<p>Only some clear insulins. Regular can. So can some brands of rapid-acting insulin, but not all ({INS_CITE}). Ask pharmacy if you are not sure.</p><p>Never mix a long-acting insulin, such as glargine, detemir or degludec, with any insulin. These are clear too, but “clear before cloudy” is not for them. Read the name. Do not go by how it looks.</p><p>Mix only from vials. Never use a syringe to take insulin out of a pen or a pen cartridge.</p>")}
+{box("clinical-judgment", "Insulin that comes mixed", "<p>Some pens and vials hold two insulins already mixed, such as 30/70. The order is for the total number of units. There is nothing to add. Mix it gently first, because it is cloudy.</p>")}"""
+
+    assert 60 / 12 == 5 and (13.5 - 6) / 2.5 == 3
+    scarb = f"""<h2>12.5 Insulin for the Meal on the Tray</h2>
+<p>Some patients do not have a set mealtime dose or a scale. Their order gives a carbohydrate ratio and a correction factor. Many people with type 1 diabetes work this way at home.</p>
+<div class="sm-formula"><span class="lbl">For the food</span><span class="f">Grams of carbohydrate ÷ Carbohydrate ratio = Units</span></div>
+<div class="sm-formula"><span class="lbl">For a high blood glucose</span><span class="f">(Blood glucose − Target) ÷ Correction factor = Units</span></div>
+<p>The <strong>carbohydrate ratio</strong> is how many grams of carbohydrate 1 unit of rapid-acting insulin covers ({ICR_CITE}). A ratio of 1 unit for 12 g is often written 1:12. The <strong>correction factor</strong> is how far 1 unit brings the blood glucose down, in mmol/L. It is also called the insulin sensitivity factor.</p>
+<p>Both numbers belong to one patient. They come from the order. Never use another patient’s numbers.</p>
+{ex("ex5", 5, "Carbohydrate ratio and correction factor", "The lunch tray has 60 g of carbohydrate. The blood glucose is 13.5 mmol/L.", [
+    ("Find", "<p>Carbohydrate = 60 g</p><p>Ratio = 12 g for each unit</p><p>Blood glucose = 13.5 mmol/L</p><p>Target = 6 mmol/L</p><p>Correction factor = 2.5 mmol/L</p>"),
+    ("Plug", "<p>For the food:</p>" + keys(["60", "÷", "12"], "5") + "<p>For the high blood glucose:</p>" + keys(["13.5", "−", "6", "=", "÷", "2.5"], "3") + "<p>Add them:</p>" + keys(["5", "+", "3"], "8")),
+    ("Check", "<p>Press = after you subtract. If you do not, many calculators divide first.</p><p>Work backwards: 3 units × 2.5 = 7.5, and 13.5 − 7.5 = 6. That is the target.</p>"),
+    ("Give", give("Give 8 units.")),
+], cards=oc("insulin lispro subcut with meals: 1 unit for each 12 g of carbohydrate, plus correction to a target of 6 mmol/L with a correction factor of 2.5 mmol/L for each unit"))}
+<p>In this book, these answers always come out to a whole number. On the unit they often do not. The order or your agency’s policy says how to round. Do not choose for yourself.</p>
+{box("clinical-safety", "Before you correct", "<ul><li><strong>Below target?</strong> Do not add a correction. Some orders tell you to take units off the food dose. Follow the order. Below 4.0 mmol/L, stop and follow the hypoglycemia protocol.</li><li><strong>Was rapid-acting insulin given in the last few hours?</strong> It may still be working. Another correction on top of it can cause a low blood glucose. Check the order for how long to wait.</li><li><strong>Will the patient eat?</strong> The food dose is for food that is really eaten. If the patient may not eat it all, ask before you give it.</li></ul>")}"""
+
+    s4 = f"""<h2>12.6 Survival Checks</h2>
 <p>Insulin is a high-alert medication. A small error can cause serious harm. Ask these five questions every time.</p>
 {checks([
     ("Is it the right insulin?", ["Insulin names look and sound alike, and they act very differently. Match the name on the order to the label, letter by letter."]),
@@ -162,9 +206,9 @@ def build(shell):
 ])}
 {box("clinical-safety", "Three insulin red flags", "<ul><li>A blood glucose below 4.0 mmol/L.</li><li>A dose that will not fit in one insulin syringe.</li><li>A dose much bigger than this patient’s usual dose.</li></ul><p>A red flag means: Stop. Recheck. Ask.</p>")}"""
 
-    tool = """<h2>12.5 Scale It</h2>
-<p>Type a blood glucose reading. The tool finds the row on this chapter’s example scale. Add a mealtime dose if you want the total.</p>
-<p class="note">This is a practice tool for learning. It uses the example scale only. Do not use it for patient care.</p>
+    tool = """<h2>12.7 Scale It</h2>
+<p>Type a blood glucose reading. The tool finds the row on this chapter’s example scale. Add a mealtime dose if you want the total. A second tool below works out insulin for a meal.</p>
+<p class="note">This is a practice tool for learning. The first tool uses the example scale only. The second uses the numbers you type. Do not use it for patient care.</p>
 <form class="plug" id="scaleit" novalidate aria-label="Scale It practice tool">
 <div class="row"><label for="sG">Blood glucose<small>From the meter</small></label>
 <input id="sG" type="text" inputmode="decimal" autocomplete="off"><span class="u">mmol/L</span></div>
@@ -180,17 +224,42 @@ def build(shell):
 <li>13.2 mmol/L with a mealtime dose of 6 units.</li>
 <li>3.6 mmol/L. What does the tool say?</li>
 <li>19.5 mmol/L.</li>
+</ul>
+<h3>Insulin for the meal</h3>
+<p>Use this one when the order gives a carbohydrate ratio and a correction factor (<a href="#s12-5">12.5</a>).</p>
+<form class="plug" id="mealit" novalidate aria-label="Insulin for the meal practice tool">
+<div class="row"><label for="mC">Carbohydrate in the meal<small>From the tray or the food label</small></label>
+<input id="mC" type="text" inputmode="decimal" autocomplete="off"><span class="u">g</span></div>
+<div class="row"><label for="mR">Carbohydrate ratio<small>From the order. 1:12 is 12</small></label>
+<input id="mR" type="text" inputmode="decimal" autocomplete="off"><span class="u">g for each unit</span></div>
+<div class="row"><label for="mG">Blood glucose<small>From the meter</small></label>
+<input id="mG" type="text" inputmode="decimal" autocomplete="off"><span class="u">mmol/L</span></div>
+<div class="row"><label for="mT">Target<small>From the order</small></label>
+<input id="mT" type="text" inputmode="decimal" autocomplete="off"><span class="u">mmol/L</span></div>
+<div class="row"><label for="mF">Correction factor<small>From the order</small></label>
+<input id="mF" type="text" inputmode="decimal" autocomplete="off"><span class="u">mmol/L for each unit</span></div>
+<div class="qactions"><button class="btn" type="submit">Work it out</button><button class="btn alt" type="button" id="mClear">Clear</button></div>
+<div class="out" aria-live="polite"></div>
+</form>
+<h3>Numbers to try</h3>
+<ul>
+<li>45 g, ratio 15. Blood glucose 12, target 6, correction factor 3.</li>
+<li>60 g, ratio 10. Blood glucose 5.2, target 6, correction factor 2. Is there a correction?</li>
+<li>50 g, ratio 12. Blood glucose 9, target 6, correction factor 2. What does the tool say about rounding?</li>
+<li>45 g, ratio 15. Blood glucose 3.4, target 6, correction factor 3.</li>
 </ul>"""
 
     summary = f"""<h2>Survival Card</h2>
 <p>The whole chapter on one screen. Take a screenshot.</p>
 <div class="sm-card2">
 <h3>Insulin basics</h3>
-<ul><li>Insulin is ordered in units. Write the word.</li><li>U-100 means 100 units in 1 mL.</li><li>Never use a mL syringe for insulin.</li></ul>
+<ul><li>Insulin is ordered in units. Write the word. U-100 means 100 units in 1 mL.</li><li>Never use a mL syringe for insulin.</li></ul>
 <h3>A correction scale</h3>
 <ol><li>Find a current blood glucose in mmol/L.</li><li>Find its row.</li><li>Read the dose.</li><li>Check the row a second time.</li></ol>
-<h3>Adding</h3>
-<p>Mealtime dose + correction dose = total, when both are the same insulin.</p>
+<h3>Adding and mixing</h3>
+<ul><li>Mealtime dose + correction dose = total, when both are the same insulin.</li><li>Mixing with NPH: clear before cloudy. Clear dose + NPH dose = the line you stop at.</li><li>Never mix a long-acting insulin.</li></ul>
+<h3>Ratio and correction factor</h3>
+<ul><li>Grams of carbohydrate ÷ ratio = units for the food.</li><li>(Blood glucose − target) ÷ correction factor = units for the high.</li></ul>
 <h3>The five survival checks</h3>
 <ol><li>Is it the right insulin?</li><li>Is the blood glucose current?</li><li>Is it the right row?</li><li>Is it in units, in an insulin syringe or pen?</li><li>Has it been double checked?</li></ol>
 <h3>Red flags</h3>
@@ -217,21 +286,26 @@ def build(shell):
         {"t": "high-alert medication", "d": "A medication that can cause serious harm if it is given in error, such as insulin, heparin or an opioid. Follow your agency’s double-check policy."},
         {"t": "independent double check", "d": "A second qualified person works out or checks the dose on their own, without seeing your answer. The two are compared before the medication is given."},
         {"t": "red flag", "d": "A sign that an answer may be wrong. It means: Stop. Recheck. Ask."},
-        {"t": "long-acting insulin", "d": "Insulin that works slowly over many hours, given once or twice a day. Do not hold it on your own: ask the prescriber."},
+        {"t": "long-acting insulin", "d": "Insulin that works slowly over many hours, given once or twice a day. Do not hold it on your own: ask the prescriber. Never mix it with another insulin."},
+        {"t": "NPH insulin", "d": "A cloudy insulin that works for most of a day. It can be mixed in one syringe with regular insulin and with some rapid-acting insulins. Draw up the clear insulin first."},
+        {"t": "carbohydrate ratio", "d": "How many grams of carbohydrate 1 unit of rapid-acting insulin covers for one patient. A ratio of 1:12 means 1 unit for 12 g."},
+        {"t": "correction factor", "d": "How far 1 unit of rapid-acting insulin brings one patient’s blood glucose down, in mmol/L. Also called the insulin sensitivity factor."},
         {"t": "protocol", "d": "A set of steps your agency has written for one situation, such as a low blood glucose. Follow it step by step."},
     ]
     pages = [
         ("s12-1", "12.1 Insulin Is Measured in Units", "text", s1),
         ("s12-2", "12.2 Reading a Correction Scale", "text", s2),
         ("s12-3", "12.3 Adding Doses", "text", s3),
-        ("s12-4", "12.4 Survival Checks", "text", s4),
-        ("scale-it", "12.5 Scale It", "text", tool),
+        ("s12-4", "12.4 Two Insulins in One Syringe", "text", smix),
+        ("s12-5", "12.5 Insulin for the Meal on the Tray", "text", scarb),
+        ("s12-6", "12.6 Survival Checks", "text", s4),
+        ("scale-it", "12.7 Scale It", "text", tool),
         ("summary", "Survival Card", "text", summary),
         ("practice", "Practice Questions", "questions", practice),
     ]
     scale = {"low": LOW, "rows": [{"max": mx, "label": label, "units": u, "call": call} for mx, label, u, call in SCALE]}
-    doc = shell.chapter(N, "Chapter 12 of Survival Math: A Canadian Open Text. Insulin: units and insulin syringes, reading a correction scale in mmol/L, adding doses, and the checks a high-alert medication needs.",
-                        ["Insulin has almost no math. You read a table and you add. But insulin is a high-alert medication, so every step is checked.",
-                         "This chapter shows you how to read a correction scale and what to check before a dose is given."],
+    doc = shell.chapter(N, "Chapter 12 of Survival Math: A Canadian Open Text. Insulin: units and insulin syringes, reading a correction scale in mmol/L, adding doses, mixing NPH, carbohydrate ratios, and the checks a high-alert medication needs.",
+                        ["Insulin needs very little math. Most of the time you read a table and you add. But insulin is a high-alert medication, so every step is checked.",
+                         "This chapter shows you how to read a correction scale, mix two insulins, dose for the food on the tray, and check a dose before it is given."],
                         pages, bank, terms, outcomes=outcomes, tool={"id": "scale-it", "label": "Scale It"}, search_hint="e.g. units, scale", extra_data={"scale": scale})
     return FILES[N], doc, bank
