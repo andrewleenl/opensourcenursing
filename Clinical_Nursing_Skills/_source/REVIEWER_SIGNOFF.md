@@ -1,6 +1,6 @@
 # Reviewer sign-off sheets: Clinical Nursing Skills, First Edition
 
-One sheet per chapter, for the clinician who reviews it. Built from the 1,310-page build of December 21, 2026; page numbers refer to that build.
+One sheet per chapter, for the clinician who reviews it. Built from the 1,236-page build of December 21, 2026; page numbers refer to that build.
 
 ## For the reviewer
 
@@ -21,26 +21,26 @@ Suggested order: highest clinical risk first.
 
 | Order | Chapter | Pages | Steps tables | Starred steps | Questions | Reviewer | Date | Outcome |
 |---|---|---|---|---|---|---|---|---|
-| 1 | 14. Intravenous Therapy and Vascular Access | 780–852 | 12 | 50 | 18 | | | |
-| 2 | 12. Medication Administration: Principles and Non-Parenteral Routes | 645–721 | 15 | 41 | 19 | | | |
-| 3 | 19. Emergency Response | 1102–1162 | 7 | 30 | 18 | | | |
-| 4 | 13. Injections: Intradermal, Subcutaneous and Intramuscular | 722–779 | 9 | 28 | 17 | | | |
-| 5 | 8. Nutrition, Feeding and Enteral Tubes | 413–471 | 9 | 34 | 19 | | | |
-| 6 | 16. Respiratory Care and Oxygen Therapy | 923–990 | 9 | 38 | 14 | | | |
-| 7 | 9. Urinary Elimination and Catheterization | 472–537 | 11 | 43 | 16 | | | |
-| 8 | 20. Lifespan and Specialty Skills | 1163–1232 | 8 | 33 | 17 | | | |
-| 9 | 15. Surgical Asepsis, Wound Care and Drains | 854–922 | 9 | 36 | 18 | | | |
-| 10 | 7. Pain Assessment and Comfort Measures | 370–411 | 5 | 19 | 16 | | | |
-| 11 | 18. Client Safety: Falls, Restraints, Seizures and De-escalation | 1048–1101 | 6 | 21 | 17 | | | |
-| 12 | 5. Vital Signs and Body Measurements | 242–302 | 12 | 35 | 17 | | | |
-| 13 | 6. Physical Assessment Techniques | 303–369 | 10 | 37 | 15 | | | |
-| 14 | 17. Perioperative Care | 991–1046 | 6 | 25 | 16 | | | |
-| 15 | 11. Specimen Collection and Point-of-Care Testing | 590–643 | 9 | 29 | 18 | | | |
-| 16 | 10. Bowel Elimination and Ostomy Care | 538–589 | 6 | 24 | 18 | | | |
-| 17 | 2. Infection Prevention and Control | 49–102 | 9 | 34 | 14 | | | |
-| 18 | 3. Safe Client Handling, Positioning and Mobility | 103–171 | 13 | 45 | 17 | | | |
-| 19 | 4. Hygiene, Skin Integrity and Bedmaking | 172–240 | 13 | 40 | 16 | | | |
-| 20 | 1. Foundations: Scope, Consent, Identification and Documentation | 7–48 | 7 | 20 | 19 | | | |
+| 1 | 14. Intravenous Therapy and Vascular Access | 730–800 | 12 | 50 | 18 | | | |
+| 2 | 12. Medication Administration: Principles and Non-Parenteral Routes | 604–674 | 15 | 41 | 19 | | | |
+| 3 | 19. Emergency Response | 1035–1093 | 7 | 30 | 18 | | | |
+| 4 | 13. Injections: Intradermal, Subcutaneous and Intramuscular | 675–729 | 9 | 28 | 17 | | | |
+| 5 | 8. Nutrition, Feeding and Enteral Tubes | 383–439 | 9 | 34 | 19 | | | |
+| 6 | 16. Respiratory Care and Oxygen Therapy | 867–930 | 9 | 38 | 14 | | | |
+| 7 | 9. Urinary Elimination and Catheterization | 440–502 | 11 | 43 | 16 | | | |
+| 8 | 20. Lifespan and Specialty Skills | 1094–1158 | 8 | 33 | 17 | | | |
+| 9 | 15. Surgical Asepsis, Wound Care and Drains | 802–866 | 9 | 36 | 18 | | | |
+| 10 | 7. Pain Assessment and Comfort Measures | 344–381 | 5 | 19 | 16 | | | |
+| 11 | 18. Client Safety: Falls, Restraints, Seizures and De-escalation | 985–1034 | 6 | 21 | 17 | | | |
+| 12 | 5. Vital Signs and Body Measurements | 222–279 | 12 | 35 | 17 | | | |
+| 13 | 6. Physical Assessment Techniques | 280–343 | 10 | 37 | 15 | | | |
+| 14 | 17. Perioperative Care | 931–983 | 6 | 25 | 16 | | | |
+| 15 | 11. Specimen Collection and Point-of-Care Testing | 552–602 | 9 | 29 | 18 | | | |
+| 16 | 10. Bowel Elimination and Ostomy Care | 503–551 | 6 | 24 | 18 | | | |
+| 17 | 2. Infection Prevention and Control | 45–93 | 9 | 34 | 14 | | | |
+| 18 | 3. Safe Client Handling, Positioning and Mobility | 94–157 | 13 | 45 | 17 | | | |
+| 19 | 4. Hygiene, Skin Integrity and Bedmaking | 158–220 | 13 | 40 | 16 | | | |
+| 20 | 1. Foundations: Scope, Consent, Identification and Documentation | 7–44 | 7 | 20 | 19 | | | |
 
 Totals: 185 steps tables, 662 starred steps, 339 questions.
 
@@ -48,7 +48,7 @@ Totals: 185 steps tables, 662 starred steps, 339 questions.
 
 ## Chapter 1: Foundations: Scope, Consent, Identification and Documentation
 
-- **Pages:** 7–48
+- **Pages:** 7–44
 - **Suggested reviewer:** Nurse educator or professional practice lead who works with the CNO standards
 - **Reviewer name and credentials:**
 - **Date reviewed:**
@@ -60,10 +60,10 @@ Totals: 185 steps tables, 662 starred steps, 339 questions.
 | 1.1 The Before-and-After Care Routine | Table 1.2 The before-care routine | 10 | 8 | 3 | [ ] | |
 | 1.1 The Before-and-After Care Routine | Table 1.3 The after-care routine | 12 | 6 | 2 | [ ] | |
 | 1.2 Identifying the Client With Two Identifiers | Table 1.5 Identifying the client with two identifiers | 16 | 8 | 3 | [ ] | |
-| 1.3 Explaining a Procedure and Obtaining Informed Consent | Table 1.7 Explaining a procedure and obtaining consent | 20 | 10 | 3 | [ ] | |
-| 1.4 Deciding Whether a Skill Is in Your Scope | Table 1.12 Deciding whether an activity is in your scope | 26 | 8 | 3 | [ ] | |
-| 1.5 Documenting Care in the Electronic Health Record | Table 1.14 Documenting in the electronic health record | 30 | 10 | 3 | [ ] | |
-| 1.6 Reporting and Handing Over With SBAR | Table 1.17 Reporting a change with SBAR | 35 | 9 | 3 | [ ] | |
+| 1.3 Explaining a Procedure and Obtaining Informed Consent | Table 1.7 Explaining a procedure and obtaining consent | 19 | 10 | 3 | [ ] | |
+| 1.4 Deciding Whether a Skill Is in Your Scope | Table 1.12 Deciding whether an activity is in your scope | 25 | 8 | 3 | [ ] | |
+| 1.5 Documenting Care in the Electronic Health Record | Table 1.14 Documenting in the electronic health record | 29 | 10 | 3 | [ ] | |
+| 1.6 Reporting and Handing Over With SBAR | Table 1.17 Reporting a change with SBAR | 33 | 9 | 3 | [ ] | |
 
 **Whole chapter**
 
@@ -81,7 +81,7 @@ Totals: 185 steps tables, 662 starred steps, 339 questions.
 
 ## Chapter 2: Infection Prevention and Control
 
-- **Pages:** 49–102
+- **Pages:** 45–93
 - **Suggested reviewer:** Infection prevention and control professional
 - **Reviewer name and credentials:**
 - **Date reviewed:**
@@ -90,15 +90,15 @@ Totals: 185 steps tables, 662 starred steps, 339 questions.
 
 | Section | Steps table | Page | Steps | Starred | Checked | Changes needed (page, what) |
 |---|---|---|---|---|---|---|
-| 2.1 Hand Hygiene With Alcohol-Based Hand Rub | Table 2.4 Hand hygiene with alcohol-based hand rub | 54 | 11 | 3 | [ ] | |
-| 2.2 Hand Hygiene With Soap and Water | Table 2.7 Hand washing with soap and water | 60 | 12 | 3 | [ ] | |
-| 2.3 Point-of-Care Risk Assessment and Routine Practices | Table 2.9 Point-of-care risk assessment and routine practices | 63 | 12 | 4 | [ ] | |
-| 2.4 Putting On Personal Protective Equipment | Table 2.11 Putting on PPE | 67 | 11 | 4 | [ ] | |
-| 2.5 Taking Off Personal Protective Equipment | Table 2.12 Taking off PPE | 72 | 11 | 4 | [ ] | |
-| 2.6 N95 Respirator Seal Check | Table 2.14 Putting on and seal-checking an N95 respirator | 75 | 12 | 5 | [ ] | |
-| 2.7 Setting Up Contact, Droplet and Airborne Precautions | Table 2.18 Setting up additional precautions | 82 | 12 | 4 | [ ] | |
-| 2.8 Sharps Safety and Needlestick Response | Table 2.19 Handling sharps safely | 86 | 8 | 3 | [ ] | |
-| 2.8 Sharps Safety and Needlestick Response | Table 2.21 First response to a blood or body fluid exposure | 88 | 10 | 4 | [ ] | |
+| 2.1 Hand Hygiene With Alcohol-Based Hand Rub | Table 2.4 Hand hygiene with alcohol-based hand rub | 50 | 11 | 3 | [ ] | |
+| 2.2 Hand Hygiene With Soap and Water | Table 2.7 Hand washing with soap and water | 54 | 12 | 3 | [ ] | |
+| 2.3 Point-of-Care Risk Assessment and Routine Practices | Table 2.9 Point-of-care risk assessment and routine practices | 57 | 12 | 4 | [ ] | |
+| 2.4 Putting On Personal Protective Equipment | Table 2.11 Putting on PPE | 61 | 11 | 4 | [ ] | |
+| 2.5 Taking Off Personal Protective Equipment | Table 2.12 Taking off PPE | 65 | 11 | 4 | [ ] | |
+| 2.6 N95 Respirator Seal Check | Table 2.14 Putting on and seal-checking an N95 respirator | 69 | 12 | 5 | [ ] | |
+| 2.7 Setting Up Contact, Droplet and Airborne Precautions | Table 2.18 Setting up additional precautions | 76 | 12 | 4 | [ ] | |
+| 2.8 Sharps Safety and Needlestick Response | Table 2.19 Handling sharps safely | 80 | 8 | 3 | [ ] | |
+| 2.8 Sharps Safety and Needlestick Response | Table 2.21 First response to a blood or body fluid exposure | 82 | 10 | 4 | [ ] | |
 
 **Whole chapter**
 
@@ -115,7 +115,7 @@ Totals: 185 steps tables, 662 starred steps, 339 questions.
 
 ## Chapter 3: Safe Client Handling, Positioning and Mobility
 
-- **Pages:** 103–171
+- **Pages:** 94–157
 - **Suggested reviewer:** Physiotherapist, occupational therapist or safe client handling lead
 - **Reviewer name and credentials:**
 - **Date reviewed:**
@@ -124,19 +124,19 @@ Totals: 185 steps tables, 662 starred steps, 339 questions.
 
 | Section | Steps table | Page | Steps | Starred | Checked | Changes needed (page, what) |
 |---|---|---|---|---|---|---|
-| 3.1 Body Mechanics for the Nurse | Table 3.4 Using your body safely | 108 | 10 | 2 | [ ] | |
-| 3.2 Positioning in Bed | Table 3.7 Turning a client to a supported 30-degree side-lying position | 114 | 12 | 4 | [ ] | |
-| 3.3 Moving a Client Up in Bed With a Slider Sheet | Table 3.8 Moving a client up in bed with slider sheets | 118 | 12 | 4 | [ ] | |
-| 3.4 Logrolling | Table 3.9 Logrolling with spinal precautions | 121 | 12 | 5 | [ ] | |
-| 3.5 Dangling and Assessing Readiness to Stand | Table 3.10 Sitting on the side of the bed | 124 | 11 | 4 | [ ] | |
-| 3.6 Bed-to-Chair Transfer With a Transfer Belt | Table 3.14 Bed to chair with a transfer belt, one person assisting | 129 | 12 | 4 | [ ] | |
-| 3.7 Using a Total Mechanical Lift | Table 3.15 Moving a client with a total lift | 134 | 13 | 5 | [ ] | |
-| 3.8 Using a Sit-to-Stand Lift | Table 3.18 Using a sit-to-stand lift | 140 | 11 | 4 | [ ] | |
-| 3.9 Assisting With Walking | Table 3.19 Helping a client to walk | 142 | 11 | 3 | [ ] | |
-| 3.9 Assisting With Walking | Table 3.20 When a client starts to fall | 145 | 6 | 4 | [ ] | |
-| 3.10 Fitting and Teaching a Cane, Walker or Crutches | Table 3.23 Fitting an aid and starting to walk | 148 | 10 | 2 | [ ] | |
-| 3.10 Fitting and Teaching a Cane, Walker or Crutches | Table 3.24 Stairs with crutches or a cane | 151 | 6 | 2 | [ ] | |
-| 3.11 Range-of-Motion Exercises | Table 3.26 Passive and active-assisted range of motion | 157 | 10 | 2 | [ ] | |
+| 3.1 Body Mechanics for the Nurse | Table 3.4 Using your body safely | 100 | 10 | 2 | [ ] | |
+| 3.2 Positioning in Bed | Table 3.7 Turning a client to a supported 30-degree side-lying position | 106 | 12 | 4 | [ ] | |
+| 3.3 Moving a Client Up in Bed With a Slider Sheet | Table 3.8 Moving a client up in bed with slider sheets | 109 | 12 | 4 | [ ] | |
+| 3.4 Logrolling | Table 3.9 Logrolling with spinal precautions | 112 | 12 | 5 | [ ] | |
+| 3.5 Dangling and Assessing Readiness to Stand | Table 3.10 Sitting on the side of the bed | 115 | 11 | 4 | [ ] | |
+| 3.6 Bed-to-Chair Transfer With a Transfer Belt | Table 3.14 Bed to chair with a transfer belt, one person assisting | 120 | 12 | 4 | [ ] | |
+| 3.7 Using a Total Mechanical Lift | Table 3.15 Moving a client with a total lift | 125 | 13 | 5 | [ ] | |
+| 3.8 Using a Sit-to-Stand Lift | Table 3.18 Using a sit-to-stand lift | 130 | 11 | 4 | [ ] | |
+| 3.9 Assisting With Walking | Table 3.19 Helping a client to walk | 132 | 11 | 3 | [ ] | |
+| 3.9 Assisting With Walking | Table 3.20 When a client starts to fall | 134 | 6 | 4 | [ ] | |
+| 3.10 Fitting and Teaching a Cane, Walker or Crutches | Table 3.23 Fitting an aid and starting to walk | 137 | 10 | 2 | [ ] | |
+| 3.10 Fitting and Teaching a Cane, Walker or Crutches | Table 3.24 Stairs with crutches or a cane | 140 | 6 | 2 | [ ] | |
+| 3.11 Range-of-Motion Exercises | Table 3.26 Passive and active-assisted range of motion | 146 | 10 | 2 | [ ] | |
 
 **Whole chapter**
 
@@ -153,7 +153,7 @@ Totals: 185 steps tables, 662 starred steps, 339 questions.
 
 ## Chapter 4: Hygiene, Skin Integrity and Bedmaking
 
-- **Pages:** 172–240
+- **Pages:** 158–220
 - **Suggested reviewer:** Nurse specialized in wound, ostomy and continence
 - **Reviewer name and credentials:**
 - **Date reviewed:**
@@ -162,19 +162,19 @@ Totals: 185 steps tables, 662 starred steps, 339 questions.
 
 | Section | Steps table | Page | Steps | Starred | Checked | Changes needed (page, what) |
 |---|---|---|---|---|---|---|
-| 4.1 Giving a Complete Bed Bath | Table 4.4 Giving a complete bed bath | 177 | 15 | 4 | [ ] | |
-| 4.2 Perineal Care | Table 4.5 Giving perineal care | 182 | 11 | 4 | [ ] | |
-| 4.3 Oral Care for a Conscious Client | Table 4.7 Mouth care for a conscious client | 186 | 12 | 3 | [ ] | |
-| 4.4 Oral Care for an Unconscious Client | Table 4.9 Mouth care for an unconscious client | 191 | 14 | 5 | [ ] | |
-| 4.5 Denture Care | Table 4.10 Removing, cleaning and replacing dentures | 195 | 12 | 1 | [ ] | |
-| 4.6 Hair Care and Shaving | Table 4.12 Caring for hair of any texture | 199 | 9 | 2 | [ ] | |
-| 4.6 Hair Care and Shaving | Table 4.13 Shaving a client's face | 201 | 10 | 3 | [ ] | |
-| 4.7 Foot and Nail Care | Table 4.14 Foot and nail care | 205 | 11 | 4 | [ ] | |
-| 4.8 Eye, Ear and Hearing Aid Care | Table 4.15 Caring for the eyes | 209 | 9 | 1 | [ ] | |
-| 4.8 Eye, Ear and Hearing Aid Care | Table 4.16 Caring for the ears and hearing aids | 210 | 10 | 2 | [ ] | |
-| 4.9 Making an Unoccupied and an Occupied Bed | Table 4.17 Making an unoccupied bed | 215 | 11 | 2 | [ ] | |
-| 4.9 Making an Unoccupied and an Occupied Bed | Table 4.18 Making an occupied bed | 217 | 11 | 3 | [ ] | |
-| 4.10 Skin Assessment and Pressure Injury Prevention | Table 4.22 Skin assessment and pressure injury prevention | 221 | 15 | 6 | [ ] | |
+| 4.1 Giving a Complete Bed Bath | Table 4.4 Giving a complete bed bath | 163 | 15 | 4 | [ ] | |
+| 4.2 Perineal Care | Table 4.5 Giving perineal care | 168 | 11 | 4 | [ ] | |
+| 4.3 Oral Care for a Conscious Client | Table 4.7 Mouth care for a conscious client | 172 | 12 | 3 | [ ] | |
+| 4.4 Oral Care for an Unconscious Client | Table 4.9 Mouth care for an unconscious client | 176 | 14 | 5 | [ ] | |
+| 4.5 Denture Care | Table 4.10 Removing, cleaning and replacing dentures | 180 | 12 | 1 | [ ] | |
+| 4.6 Hair Care and Shaving | Table 4.12 Caring for hair of any texture | 184 | 9 | 2 | [ ] | |
+| 4.6 Hair Care and Shaving | Table 4.13 Shaving a client's face | 185 | 10 | 3 | [ ] | |
+| 4.7 Foot and Nail Care | Table 4.14 Foot and nail care | 189 | 11 | 4 | [ ] | |
+| 4.8 Eye, Ear and Hearing Aid Care | Table 4.15 Caring for the eyes | 193 | 9 | 1 | [ ] | |
+| 4.8 Eye, Ear and Hearing Aid Care | Table 4.16 Caring for the ears and hearing aids | 194 | 10 | 2 | [ ] | |
+| 4.9 Making an Unoccupied and an Occupied Bed | Table 4.17 Making an unoccupied bed | 198 | 11 | 2 | [ ] | |
+| 4.9 Making an Unoccupied and an Occupied Bed | Table 4.18 Making an occupied bed | 200 | 11 | 3 | [ ] | |
+| 4.10 Skin Assessment and Pressure Injury Prevention | Table 4.22 Skin assessment and pressure injury prevention | 205 | 15 | 6 | [ ] | |
 
 **Whole chapter**
 
@@ -191,7 +191,7 @@ Totals: 185 steps tables, 662 starred steps, 339 questions.
 
 ## Chapter 5: Vital Signs and Body Measurements
 
-- **Pages:** 242–302
+- **Pages:** 222–279
 - **Suggested reviewer:** Medical-surgical nurse educator
 - **Reviewer name and credentials:**
 - **Date reviewed:**
@@ -200,18 +200,18 @@ Totals: 185 steps tables, 662 starred steps, 339 questions.
 
 | Section | Steps table | Page | Steps | Starred | Checked | Changes needed (page, what) |
 |---|---|---|---|---|---|---|
-| 5.1 Temperature: Oral, Axillary, Tympanic, Temporal and Rectal | Table 5.5 Measuring an oral temperature | 248 | 10 | 2 | [ ] | |
-| 5.1 Temperature: Oral, Axillary, Tympanic, Temporal and Rectal | Table 5.6 Measuring a rectal temperature in an adult | 251 | 8 | 4 | [ ] | |
-| 5.2 Radial Pulse | Table 5.7 Measuring the radial pulse | 254 | 10 | 2 | [ ] | |
-| 5.3 Apical Pulse | Table 5.8 Measuring the apical pulse | 257 | 10 | 2 | [ ] | |
-| 5.4 Apical–Radial Pulse Deficit | Table 5.10 Measuring an apical–radial pulse deficit with two nurses | 260 | 9 | 2 | [ ] | |
-| 5.5 Respirations | Table 5.11 Counting respirations | 262 | 9 | 2 | [ ] | |
-| 5.6 Manual Blood Pressure (Two-Step Method) | Table 5.14 Measuring blood pressure by hand with the two-step method | 267 | 14 | 5 | [ ] | |
-| 5.7 Automated Blood Pressure | Table 5.17 Measuring blood pressure with an automated device | 271 | 10 | 4 | [ ] | |
-| 5.8 Orthostatic Vital Signs | Table 5.19 Measuring orthostatic vital signs | 275 | 10 | 4 | [ ] | |
-| 5.9 Pulse Oximetry | Table 5.20 Measuring oxygen saturation | 278 | 10 | 2 | [ ] | |
-| 5.10 Height, Weight and Body Mass Index | Table 5.22 Measuring height, weight and waist | 282 | 10 | 1 | [ ] | |
-| 5.11 Early Warning Scores and When to Escalate | Table 5.27 Scoring and escalating with an early warning score | 287 | 12 | 5 | [ ] | |
+| 5.1 Temperature: Oral, Axillary, Tympanic, Temporal and Rectal | Table 5.5 Measuring an oral temperature | 228 | 10 | 2 | [ ] | |
+| 5.1 Temperature: Oral, Axillary, Tympanic, Temporal and Rectal | Table 5.6 Measuring a rectal temperature in an adult | 231 | 8 | 4 | [ ] | |
+| 5.2 Radial Pulse | Table 5.7 Measuring the radial pulse | 233 | 10 | 2 | [ ] | |
+| 5.3 Apical Pulse | Table 5.8 Measuring the apical pulse | 236 | 10 | 2 | [ ] | |
+| 5.4 Apical–Radial Pulse Deficit | Table 5.10 Measuring an apical–radial pulse deficit with two nurses | 239 | 9 | 2 | [ ] | |
+| 5.5 Respirations | Table 5.11 Counting respirations | 241 | 9 | 2 | [ ] | |
+| 5.6 Manual Blood Pressure (Two-Step Method) | Table 5.14 Measuring blood pressure by hand with the two-step method | 246 | 14 | 5 | [ ] | |
+| 5.7 Automated Blood Pressure | Table 5.17 Measuring blood pressure with an automated device | 250 | 10 | 4 | [ ] | |
+| 5.8 Orthostatic Vital Signs | Table 5.19 Measuring orthostatic vital signs | 254 | 10 | 4 | [ ] | |
+| 5.9 Pulse Oximetry | Table 5.20 Measuring oxygen saturation | 257 | 10 | 2 | [ ] | |
+| 5.10 Height, Weight and Body Mass Index | Table 5.22 Measuring height, weight and waist | 260 | 10 | 1 | [ ] | |
+| 5.11 Early Warning Scores and When to Escalate | Table 5.27 Scoring and escalating with an early warning score | 265 | 12 | 5 | [ ] | |
 
 **Whole chapter**
 
@@ -229,7 +229,7 @@ Totals: 185 steps tables, 662 starred steps, 339 questions.
 
 ## Chapter 6: Physical Assessment Techniques
 
-- **Pages:** 303–369
+- **Pages:** 280–343
 - **Suggested reviewer:** Nurse practitioner or medical-surgical nurse educator
 - **Reviewer name and credentials:**
 - **Date reviewed:**
@@ -238,16 +238,16 @@ Totals: 185 steps tables, 662 starred steps, 339 questions.
 
 | Section | Steps table | Page | Steps | Starred | Checked | Changes needed (page, what) |
 |---|---|---|---|---|---|---|
-| 6.1 Inspection, Palpation, Percussion and Auscultation | Table 6.4 Using the four techniques | 307 | 12 | 3 | [ ] | |
-| 6.2 Head-to-Toe Screening Assessment | Table 6.6 Head-to-toe screening assessment of an adult | 312 | 12 | 5 | [ ] | |
-| 6.3 Respiratory Assessment and Lung Sounds | Table 6.9 Respiratory assessment | 315 | 12 | 4 | [ ] | |
-| 6.4 Cardiac Assessment and Heart Sounds | Table 6.11 Cardiac assessment | 322 | 11 | 3 | [ ] | |
-| 6.5 Abdominal Assessment and Bowel Sounds | Table 6.13 Abdominal assessment | 325 | 13 | 3 | [ ] | |
-| 6.6 Neurological Checks: Coma Scale, Pupils and Limb Strength | Table 6.16 Neurological checks | 330 | 12 | 4 | [ ] | |
-| 6.7 Neurovascular Assessment of a Limb | Table 6.19 Neurovascular assessment of a limb | 337 | 12 | 4 | [ ] | |
-| 6.8 Pulses, Capillary Refill and Edema | Table 6.21 Peripheral vascular assessment | 342 | 12 | 2 | [ ] | |
-| 6.9 Delirium Screening | Table 6.24 Screening for delirium | 348 | 12 | 4 | [ ] | |
-| 6.10 Bedside Swallowing Screen | Table 6.28 Bedside swallowing screen | 355 | 12 | 5 | [ ] | |
+| 6.1 Inspection, Palpation, Percussion and Auscultation | Table 6.4 Using the four techniques | 284 | 12 | 3 | [ ] | |
+| 6.2 Head-to-Toe Screening Assessment | Table 6.6 Head-to-toe screening assessment of an adult | 288 | 12 | 5 | [ ] | |
+| 6.3 Respiratory Assessment and Lung Sounds | Table 6.9 Respiratory assessment | 292 | 12 | 4 | [ ] | |
+| 6.4 Cardiac Assessment and Heart Sounds | Table 6.11 Cardiac assessment | 298 | 11 | 3 | [ ] | |
+| 6.5 Abdominal Assessment and Bowel Sounds | Table 6.13 Abdominal assessment | 301 | 13 | 3 | [ ] | |
+| 6.6 Neurological Checks: Coma Scale, Pupils and Limb Strength | Table 6.16 Neurological checks | 306 | 12 | 4 | [ ] | |
+| 6.7 Neurovascular Assessment of a Limb | Table 6.19 Neurovascular assessment of a limb | 313 | 12 | 4 | [ ] | |
+| 6.8 Pulses, Capillary Refill and Edema | Table 6.21 Peripheral vascular assessment | 317 | 12 | 2 | [ ] | |
+| 6.9 Delirium Screening | Table 6.24 Screening for delirium | 324 | 12 | 4 | [ ] | |
+| 6.10 Bedside Swallowing Screen | Table 6.28 Bedside swallowing screen | 330 | 12 | 5 | [ ] | |
 
 **Whole chapter**
 
@@ -264,7 +264,7 @@ Totals: 185 steps tables, 662 starred steps, 339 questions.
 
 ## Chapter 7: Pain Assessment and Comfort Measures
 
-- **Pages:** 370–411
+- **Pages:** 344–381
 - **Suggested reviewer:** Acute pain service or palliative care nurse
 - **Reviewer name and credentials:**
 - **Date reviewed:**
@@ -273,11 +273,11 @@ Totals: 185 steps tables, 662 starred steps, 339 questions.
 
 | Section | Steps table | Page | Steps | Starred | Checked | Changes needed (page, what) |
 |---|---|---|---|---|---|---|
-| 7.1 Assessing Pain with Validated Scales | Table 7.4 Assessing pain | 374 | 12 | 3 | [ ] | |
-| 7.2 Applying Heat | Table 7.9 Applying heat | 380 | 12 | 4 | [ ] | |
-| 7.3 Applying Cold | Table 7.11 Applying cold | 385 | 10 | 4 | [ ] | |
-| 7.4 Non-Drug Comfort Measures | Table 7.14 Giving non-drug comfort | 388 | 12 | 2 | [ ] | |
-| 7.5 Monitoring Opioids and PCA | Table 7.16 Monitoring a client who is receiving an opioid | 394 | 13 | 6 | [ ] | |
+| 7.1 Assessing Pain with Validated Scales | Table 7.4 Assessing pain | 348 | 12 | 3 | [ ] | |
+| 7.2 Applying Heat | Table 7.9 Applying heat | 353 | 12 | 4 | [ ] | |
+| 7.3 Applying Cold | Table 7.11 Applying cold | 358 | 10 | 4 | [ ] | |
+| 7.4 Non-Drug Comfort Measures | Table 7.14 Giving non-drug comfort | 361 | 12 | 2 | [ ] | |
+| 7.5 Monitoring Opioids and PCA | Table 7.16 Monitoring a client who is receiving an opioid | 366 | 13 | 6 | [ ] | |
 
 **Whole chapter**
 
@@ -294,7 +294,7 @@ Totals: 185 steps tables, 662 starred steps, 339 questions.
 
 ## Chapter 8: Nutrition, Feeding and Enteral Tubes
 
-- **Pages:** 413–471
+- **Pages:** 383–439
 - **Suggested reviewer:** Registered dietitian, with a medical-surgical nurse for the tube skills
 - **Reviewer name and credentials:**
 - **Date reviewed:**
@@ -303,15 +303,15 @@ Totals: 185 steps tables, 662 starred steps, 339 questions.
 
 | Section | Steps table | Page | Steps | Starred | Checked | Changes needed (page, what) |
 |---|---|---|---|---|---|---|
-| 8.1 Assisting With Meals and Feeding | Table 8.4 Assisting a client with a meal | 417 | 13 | 4 | [ ] | |
-| 8.2 Dysphagia Precautions and Thickened Fluids | Table 8.6 Giving food and fluids with dysphagia precautions | 423 | 11 | 5 | [ ] | |
-| 8.3 Measuring Intake and Output | Table 8.9 Measuring intake and output | 428 | 12 | 2 | [ ] | |
-| 8.4 Inserting a Nasogastric Tube | Table 8.12 Inserting a nasogastric tube in an adult | 433 | 14 | 5 | [ ] | |
-| 8.5 Verifying Tube Placement | Table 8.15 Checking a feeding tube before each use | 438 | 11 | 4 | [ ] | |
-| 8.6 Enteral Feeding: Bolus, Gravity and Pump | Table 8.18 Giving an enteral feed | 444 | 13 | 5 | [ ] | |
-| 8.7 Giving Medications Through an Enteral Tube | Table 8.21 Giving medications through an enteral tube | 451 | 13 | 4 | [ ] | |
-| 8.8 Gastrostomy Care and Removing a Nasogastric Tube | Table 8.22 Caring for a gastrostomy site | 455 | 9 | 3 | [ ] | |
-| 8.8 Gastrostomy Care and Removing a Nasogastric Tube | Table 8.25 Removing a nasogastric tube | 457 | 8 | 2 | [ ] | |
+| 8.1 Assisting With Meals and Feeding | Table 8.4 Assisting a client with a meal | 387 | 13 | 4 | [ ] | |
+| 8.2 Dysphagia Precautions and Thickened Fluids | Table 8.6 Giving food and fluids with dysphagia precautions | 393 | 11 | 5 | [ ] | |
+| 8.3 Measuring Intake and Output | Table 8.9 Measuring intake and output | 397 | 12 | 2 | [ ] | |
+| 8.4 Inserting a Nasogastric Tube | Table 8.12 Inserting a nasogastric tube in an adult | 403 | 14 | 5 | [ ] | |
+| 8.5 Verifying Tube Placement | Table 8.15 Checking a feeding tube before each use | 408 | 11 | 4 | [ ] | |
+| 8.6 Enteral Feeding: Bolus, Gravity and Pump | Table 8.18 Giving an enteral feed | 413 | 13 | 5 | [ ] | |
+| 8.7 Giving Medications Through an Enteral Tube | Table 8.21 Giving medications through an enteral tube | 419 | 13 | 4 | [ ] | |
+| 8.8 Gastrostomy Care and Removing a Nasogastric Tube | Table 8.22 Caring for a gastrostomy site | 424 | 9 | 3 | [ ] | |
+| 8.8 Gastrostomy Care and Removing a Nasogastric Tube | Table 8.25 Removing a nasogastric tube | 426 | 8 | 2 | [ ] | |
 
 **Whole chapter**
 
@@ -328,7 +328,7 @@ Totals: 185 steps tables, 662 starred steps, 339 questions.
 
 ## Chapter 9: Urinary Elimination and Catheterization
 
-- **Pages:** 472–537
+- **Pages:** 440–502
 - **Suggested reviewer:** Urology nurse or nurse specialized in wound, ostomy and continence
 - **Reviewer name and credentials:**
 - **Date reviewed:**
@@ -337,17 +337,17 @@ Totals: 185 steps tables, 662 starred steps, 339 questions.
 
 | Section | Steps table | Page | Steps | Starred | Checked | Changes needed (page, what) |
 |---|---|---|---|---|---|---|
-| 9.1 Bedpan and Urinal | Table 9.4 Helping a client to use a bedpan | 478 | 13 | 3 | [ ] | |
-| 9.1 Bedpan and Urinal | Table 9.5 Helping a client to use a urinal | 480 | 6 | 1 | [ ] | |
-| 9.2 Toileting, Commode and Continence Promotion | Table 9.6 Helping a client to the toilet or a commode | 483 | 12 | 3 | [ ] | |
-| 9.3 Bladder Scanning | Table 9.8 Scanning the bladder | 487 | 11 | 3 | [ ] | |
-| 9.4 Intermittent (Straight) Catheterization | Table 9.12 Intermittent catheterization with aseptic technique | 493 | 12 | 5 | [ ] | |
-| 9.5 Indwelling Catheter Insertion: Female | Table 9.14 Inserting an indwelling catheter: female urethra | 499 | 14 | 6 | [ ] | |
-| 9.6 Indwelling Catheter Insertion: Male | Table 9.15 Inserting an indwelling catheter: male urethra | 504 | 14 | 7 | [ ] | |
-| 9.7 Catheter Care and Drainage Bag Management | Table 9.17 Daily catheter care, and emptying the bag | 508 | 11 | 4 | [ ] | |
-| 9.8 Removing an Indwelling Catheter and Monitoring Voiding | Table 9.20 Removing an indwelling catheter | 517 | 11 | 5 | [ ] | |
-| 9.9 External Catheters (Male and Female) | Table 9.23 Applying an external sheath catheter | 522 | 11 | 4 | [ ] | |
-| 9.9 External Catheters (Male and Female) | Table 9.24 Applying an external urine device to a vulva | 524 | 8 | 2 | [ ] | |
+| 9.1 Bedpan and Urinal | Table 9.4 Helping a client to use a bedpan | 446 | 13 | 3 | [ ] | |
+| 9.1 Bedpan and Urinal | Table 9.5 Helping a client to use a urinal | 447 | 6 | 1 | [ ] | |
+| 9.2 Toileting, Commode and Continence Promotion | Table 9.6 Helping a client to the toilet or a commode | 450 | 12 | 3 | [ ] | |
+| 9.3 Bladder Scanning | Table 9.8 Scanning the bladder | 454 | 11 | 3 | [ ] | |
+| 9.4 Intermittent (Straight) Catheterization | Table 9.12 Intermittent catheterization with aseptic technique | 460 | 12 | 5 | [ ] | |
+| 9.5 Indwelling Catheter Insertion: Female | Table 9.14 Inserting an indwelling catheter: female urethra | 466 | 14 | 6 | [ ] | |
+| 9.6 Indwelling Catheter Insertion: Male | Table 9.15 Inserting an indwelling catheter: male urethra | 471 | 14 | 7 | [ ] | |
+| 9.7 Catheter Care and Drainage Bag Management | Table 9.17 Daily catheter care, and emptying the bag | 475 | 11 | 4 | [ ] | |
+| 9.8 Removing an Indwelling Catheter and Monitoring Voiding | Table 9.20 Removing an indwelling catheter | 483 | 11 | 5 | [ ] | |
+| 9.9 External Catheters (Male and Female) | Table 9.23 Applying an external sheath catheter | 488 | 11 | 4 | [ ] | |
+| 9.9 External Catheters (Male and Female) | Table 9.24 Applying an external urine device to a vulva | 489 | 8 | 2 | [ ] | |
 
 **Whole chapter**
 
@@ -365,7 +365,7 @@ Totals: 185 steps tables, 662 starred steps, 339 questions.
 
 ## Chapter 10: Bowel Elimination and Ostomy Care
 
-- **Pages:** 538–589
+- **Pages:** 503–551
 - **Suggested reviewer:** Nurse specialized in wound, ostomy and continence
 - **Reviewer name and credentials:**
 - **Date reviewed:**
@@ -374,12 +374,12 @@ Totals: 185 steps tables, 662 starred steps, 339 questions.
 
 | Section | Steps table | Page | Steps | Starred | Checked | Changes needed (page, what) |
 |---|---|---|---|---|---|---|
-| 10.1 Supporting Bowel Routines | Table 10.5 Supporting a bowel routine | 544 | 12 | 3 | [ ] | |
-| 10.2 Inserting a Rectal Suppository | Table 10.8 Inserting a rectal suppository | 549 | 13 | 4 | [ ] | |
-| 10.3 Giving an Enema | Table 10.12 Giving an enema | 555 | 14 | 6 | [ ] | |
-| 10.4 Checking For and Relieving Fecal Impaction | Table 10.13 Checking for and relieving an impaction | 559 | 14 | 5 | [ ] | |
-| 10.5 Emptying an Ostomy Pouch | Table 10.16 Emptying a drainable pouch | 565 | 11 | 2 | [ ] | |
-| 10.6 Changing an Ostomy Pouch and Barrier | Table 10.19 Changing a pouch and skin barrier | 574 | 14 | 4 | [ ] | |
+| 10.1 Supporting Bowel Routines | Table 10.5 Supporting a bowel routine | 509 | 12 | 3 | [ ] | |
+| 10.2 Inserting a Rectal Suppository | Table 10.8 Inserting a rectal suppository | 514 | 13 | 4 | [ ] | |
+| 10.3 Giving an Enema | Table 10.12 Giving an enema | 519 | 14 | 6 | [ ] | |
+| 10.4 Checking For and Relieving Fecal Impaction | Table 10.13 Checking for and relieving an impaction | 523 | 14 | 5 | [ ] | |
+| 10.5 Emptying an Ostomy Pouch | Table 10.16 Emptying a drainable pouch | 529 | 11 | 2 | [ ] | |
+| 10.6 Changing an Ostomy Pouch and Barrier | Table 10.19 Changing a pouch and skin barrier | 537 | 14 | 4 | [ ] | |
 
 **Whole chapter**
 
@@ -397,7 +397,7 @@ Totals: 185 steps tables, 662 starred steps, 339 questions.
 
 ## Chapter 11: Specimen Collection and Point-of-Care Testing
 
-- **Pages:** 590–643
+- **Pages:** 552–602
 - **Suggested reviewer:** Laboratory or point-of-care testing coordinator
 - **Reviewer name and credentials:**
 - **Date reviewed:**
@@ -406,15 +406,15 @@ Totals: 185 steps tables, 662 starred steps, 339 questions.
 
 | Section | Steps table | Page | Steps | Starred | Checked | Changes needed (page, what) |
 |---|---|---|---|---|---|---|
-| 11.1 Capillary Blood Glucose Testing | Table 11.7 Measuring capillary blood glucose | 598 | 12 | 5 | [ ] | |
-| 11.2 Urine Dipstick Testing | Table 11.8 Testing urine with a strip | 603 | 10 | 2 | [ ] | |
-| 11.3 Midstream Urine Specimen | Table 11.10 Collecting a midstream urine specimen | 607 | 11 | 3 | [ ] | |
-| 11.4 Urine Specimen From an Indwelling Catheter | Table 11.11 Taking urine from a catheter sampling port | 611 | 11 | 4 | [ ] | |
-| 11.5 24-Hour Urine Collection | Table 11.13 Collecting a 24-hour urine | 615 | 12 | 3 | [ ] | |
-| 11.6 Stool Specimen | Table 11.15 Collecting a stool specimen | 619 | 12 | 3 | [ ] | |
-| 11.7 Nasopharyngeal and Throat Swabs | Table 11.16 Collecting a nasopharyngeal swab | 623 | 12 | 4 | [ ] | |
-| 11.7 Nasopharyngeal and Throat Swabs | Table 11.17 Collecting a throat swab | 626 | 8 | 2 | [ ] | |
-| 11.8 Wound Swab for Culture | Table 11.19 Collecting a wound swab with the Levine technique | 629 | 12 | 3 | [ ] | |
+| 11.1 Capillary Blood Glucose Testing | Table 11.7 Measuring capillary blood glucose | 560 | 12 | 5 | [ ] | |
+| 11.2 Urine Dipstick Testing | Table 11.8 Testing urine with a strip | 565 | 10 | 2 | [ ] | |
+| 11.3 Midstream Urine Specimen | Table 11.10 Collecting a midstream urine specimen | 569 | 11 | 3 | [ ] | |
+| 11.4 Urine Specimen From an Indwelling Catheter | Table 11.11 Taking urine from a catheter sampling port | 573 | 11 | 4 | [ ] | |
+| 11.5 24-Hour Urine Collection | Table 11.13 Collecting a 24-hour urine | 577 | 12 | 3 | [ ] | |
+| 11.6 Stool Specimen | Table 11.15 Collecting a stool specimen | 580 | 12 | 3 | [ ] | |
+| 11.7 Nasopharyngeal and Throat Swabs | Table 11.16 Collecting a nasopharyngeal swab | 585 | 12 | 4 | [ ] | |
+| 11.7 Nasopharyngeal and Throat Swabs | Table 11.17 Collecting a throat swab | 587 | 8 | 2 | [ ] | |
+| 11.8 Wound Swab for Culture | Table 11.19 Collecting a wound swab with the Levine technique | 590 | 12 | 3 | [ ] | |
 
 **Whole chapter**
 
@@ -431,7 +431,7 @@ Totals: 185 steps tables, 662 starred steps, 339 questions.
 
 ## Chapter 12: Medication Administration: Principles and Non-Parenteral Routes
 
-- **Pages:** 645–721
+- **Pages:** 604–674
 - **Suggested reviewer:** Pharmacist, with a medication safety nurse
 - **Reviewer name and credentials:**
 - **Date reviewed:**
@@ -440,21 +440,21 @@ Totals: 185 steps tables, 662 starred steps, 339 questions.
 
 | Section | Steps table | Page | Steps | Starred | Checked | Changes needed (page, what) |
 |---|---|---|---|---|---|---|
-| 12.1 Medication Rights, Three Checks and the eMAR | Table 12.6 Giving a medication: the routine for every route | 655 | 13 | 4 | [ ] | |
-| 12.2 High-Alert Medications, Double Checks and Controlled Substances | Table 12.10 Doing an independent double check | 661 | 8 | 3 | [ ] | |
-| 12.2 High-Alert Medications, Double Checks and Controlled Substances | Table 12.11 Handling a controlled substance | 662 | 9 | 3 | [ ] | |
-| 12.3 Oral Tablets, Capsules and Liquids | Table 12.13 Giving tablets and capsules | 666 | 11 | 4 | [ ] | |
-| 12.3 Oral Tablets, Capsules and Liquids | Table 12.15 Measuring and giving a liquid | 668 | 9 | 2 | [ ] | |
-| 12.4 Sublingual and Buccal Medications | Table 12.16 Giving a sublingual or buccal medication | 672 | 10 | 3 | [ ] | |
-| 12.5 Topical and Transdermal Medications | Table 12.17 Applying a topical medication | 675 | 9 | 1 | [ ] | |
-| 12.5 Topical and Transdermal Medications | Table 12.18 Changing a transdermal patch | 676 | 12 | 4 | [ ] | |
-| 12.6 Eye Drops and Ointments | Table 12.19 Giving eye drops and ointment | 682 | 12 | 3 | [ ] | |
-| 12.7 Ear Drops | Table 12.20 Giving ear drops | 687 | 11 | 2 | [ ] | |
-| 12.8 Nasal Sprays | Table 12.21 Giving a nasal spray | 690 | 9 | 2 | [ ] | |
-| 12.9 Inhalers and Nebulizers | Table 12.23 Giving an MDI with a spacer | 694 | 11 | 2 | [ ] | |
-| 12.9 Inhalers and Nebulizers | Table 12.24 Using a dry powder inhaler | 696 | 9 | 1 | [ ] | |
-| 12.9 Inhalers and Nebulizers | Table 12.25 Giving a medication by nebulizer | 697 | 11 | 4 | [ ] | |
-| 12.10 Rectal and Vaginal Medications | Table 12.27 Giving a vaginal medication | 703 | 12 | 3 | [ ] | |
+| 12.1 Medication Rights, Three Checks and the eMAR | Table 12.6 Giving a medication: the routine for every route | 615 | 13 | 4 | [ ] | |
+| 12.2 High-Alert Medications, Double Checks and Controlled Substances | Table 12.10 Doing an independent double check | 621 | 8 | 3 | [ ] | |
+| 12.2 High-Alert Medications, Double Checks and Controlled Substances | Table 12.11 Handling a controlled substance | 622 | 9 | 3 | [ ] | |
+| 12.3 Oral Tablets, Capsules and Liquids | Table 12.13 Giving tablets and capsules | 626 | 11 | 4 | [ ] | |
+| 12.3 Oral Tablets, Capsules and Liquids | Table 12.15 Measuring and giving a liquid | 627 | 9 | 2 | [ ] | |
+| 12.4 Sublingual and Buccal Medications | Table 12.16 Giving a sublingual or buccal medication | 631 | 10 | 3 | [ ] | |
+| 12.5 Topical and Transdermal Medications | Table 12.17 Applying a topical medication | 634 | 9 | 1 | [ ] | |
+| 12.5 Topical and Transdermal Medications | Table 12.18 Changing a transdermal patch | 636 | 12 | 4 | [ ] | |
+| 12.6 Eye Drops and Ointments | Table 12.19 Giving eye drops and ointment | 640 | 12 | 3 | [ ] | |
+| 12.7 Ear Drops | Table 12.20 Giving ear drops | 644 | 11 | 2 | [ ] | |
+| 12.8 Nasal Sprays | Table 12.21 Giving a nasal spray | 647 | 9 | 2 | [ ] | |
+| 12.9 Inhalers and Nebulizers | Table 12.23 Giving an MDI with a spacer | 651 | 11 | 2 | [ ] | |
+| 12.9 Inhalers and Nebulizers | Table 12.24 Using a dry powder inhaler | 653 | 9 | 1 | [ ] | |
+| 12.9 Inhalers and Nebulizers | Table 12.25 Giving a medication by nebulizer | 654 | 11 | 4 | [ ] | |
+| 12.10 Rectal and Vaginal Medications | Table 12.27 Giving a vaginal medication | 659 | 12 | 3 | [ ] | |
 
 **Whole chapter**
 
@@ -471,7 +471,7 @@ Totals: 185 steps tables, 662 starred steps, 339 questions.
 
 ## Chapter 13: Injections: Intradermal, Subcutaneous and Intramuscular
 
-- **Pages:** 722–779
+- **Pages:** 675–729
 - **Suggested reviewer:** Public health or immunization nurse, with a diabetes educator for the insulin sections
 - **Reviewer name and credentials:**
 - **Date reviewed:**
@@ -480,15 +480,15 @@ Totals: 185 steps tables, 662 starred steps, 339 questions.
 
 | Section | Steps table | Page | Steps | Starred | Checked | Changes needed (page, what) |
 |---|---|---|---|---|---|---|
-| 13.1 Drawing Up From a Vial | Table 13.3 Drawing up medication from a vial | 731 | 11 | 3 | [ ] | |
-| 13.2 Drawing Up From an Ampule | Table 13.4 Drawing up medication from an ampule | 734 | 9 | 3 | [ ] | |
-| 13.3 Reconstituting a Powdered Medication | Table 13.6 Reconstituting a powdered medication | 738 | 9 | 3 | [ ] | |
-| 13.4 Mixing Two Insulins in One Syringe | Table 13.7 Mixing two insulins in one syringe | 741 | 11 | 4 | [ ] | |
-| 13.5 Giving Insulin With a Pen | Table 13.8 Giving insulin with a pen | 746 | 11 | 4 | [ ] | |
-| 13.6 Intradermal Injection: The Tuberculin Skin Test | Table 13.9 Placing a tuberculin skin test | 750 | 10 | 2 | [ ] | |
-| 13.6 Intradermal Injection: The Tuberculin Skin Test | Table 13.10 Reading a tuberculin skin test | 752 | 6 | 2 | [ ] | |
-| 13.7 Subcutaneous Injection, Including Anticoagulants | Table 13.11 Giving a subcutaneous injection | 758 | 10 | 3 | [ ] | |
-| 13.8 Intramuscular Injection: Sites, Landmarks and Z-Track | Table 13.13 Giving an intramuscular injection | 765 | 13 | 4 | [ ] | |
+| 13.1 Drawing Up From a Vial | Table 13.3 Drawing up medication from a vial | 684 | 11 | 3 | [ ] | |
+| 13.2 Drawing Up From an Ampule | Table 13.4 Drawing up medication from an ampule | 687 | 9 | 3 | [ ] | |
+| 13.3 Reconstituting a Powdered Medication | Table 13.6 Reconstituting a powdered medication | 690 | 9 | 3 | [ ] | |
+| 13.4 Mixing Two Insulins in One Syringe | Table 13.7 Mixing two insulins in one syringe | 693 | 11 | 4 | [ ] | |
+| 13.5 Giving Insulin With a Pen | Table 13.8 Giving insulin with a pen | 698 | 11 | 4 | [ ] | |
+| 13.6 Intradermal Injection: The Tuberculin Skin Test | Table 13.9 Placing a tuberculin skin test | 702 | 10 | 2 | [ ] | |
+| 13.6 Intradermal Injection: The Tuberculin Skin Test | Table 13.10 Reading a tuberculin skin test | 703 | 6 | 2 | [ ] | |
+| 13.7 Subcutaneous Injection, Including Anticoagulants | Table 13.11 Giving a subcutaneous injection | 710 | 10 | 3 | [ ] | |
+| 13.8 Intramuscular Injection: Sites, Landmarks and Z-Track | Table 13.13 Giving an intramuscular injection | 717 | 13 | 4 | [ ] | |
 
 **Whole chapter**
 
@@ -505,7 +505,7 @@ Totals: 185 steps tables, 662 starred steps, 339 questions.
 
 ## Chapter 14: Intravenous Therapy and Vascular Access
 
-- **Pages:** 780–852
+- **Pages:** 730–800
 - **Suggested reviewer:** Vascular access nurse, with a transfusion safety officer for Section 14.12
 - **Reviewer name and credentials:**
 - **Date reviewed:**
@@ -514,18 +514,18 @@ Totals: 185 steps tables, 662 starred steps, 339 questions.
 
 | Section | Steps table | Page | Steps | Starred | Checked | Changes needed (page, what) |
 |---|---|---|---|---|---|---|
-| 14.1 Starting a Peripheral IV | Table 14.4 Starting a peripheral IV | 787 | 14 | 6 | [ ] | |
-| 14.2 Venipuncture for Blood Samples | Table 14.6 Venipuncture for blood samples | 792 | 13 | 4 | [ ] | |
-| 14.3 Priming Tubing and Starting a Primary Infusion | Table 14.7 Priming a set and starting a primary infusion | 796 | 13 | 5 | [ ] | |
-| 14.4 Programming an Infusion Pump | Table 14.9 Programming an infusion pump | 800 | 11 | 4 | [ ] | |
-| 14.5 Calculating and Setting a Gravity Flow Rate | Table 14.13 Setting a gravity flow rate | 805 | 11 | 2 | [ ] | |
-| 14.6 Changing an IV Bag and Tubing | Table 14.15 Changing an IV bag and tubing | 809 | 12 | 4 | [ ] | |
-| 14.7 Flushing a Saline Lock | Table 14.17 Flushing and locking a peripheral IV | 812 | 11 | 3 | [ ] | |
-| 14.8 Secondary (Piggyback) IV Medications | Table 14.18 Giving a secondary (piggyback) medication | 815 | 12 | 4 | [ ] | |
-| 14.9 IV Push Medications | Table 14.20 Giving an IV push medication | 819 | 11 | 5 | [ ] | |
-| 14.10 Assessing and Removing a Peripheral IV | Table 14.23 Assessing and removing a peripheral IV | 823 | 11 | 3 | [ ] | |
-| 14.11 Central Line and PICC Dressing Change and Flush | Table 14.25 Changing a PICC dressing and flushing the line | 829 | 14 | 5 | [ ] | |
-| 14.12 Blood Transfusion: Checks and Monitoring | Table 14.29 Giving a transfusion | 835 | 13 | 5 | [ ] | |
+| 14.1 Starting a Peripheral IV | Table 14.4 Starting a peripheral IV | 738 | 14 | 6 | [ ] | |
+| 14.2 Venipuncture for Blood Samples | Table 14.6 Venipuncture for blood samples | 743 | 13 | 4 | [ ] | |
+| 14.3 Priming Tubing and Starting a Primary Infusion | Table 14.7 Priming a set and starting a primary infusion | 747 | 13 | 5 | [ ] | |
+| 14.4 Programming an Infusion Pump | Table 14.9 Programming an infusion pump | 751 | 11 | 4 | [ ] | |
+| 14.5 Calculating and Setting a Gravity Flow Rate | Table 14.13 Setting a gravity flow rate | 756 | 11 | 2 | [ ] | |
+| 14.6 Changing an IV Bag and Tubing | Table 14.15 Changing an IV bag and tubing | 759 | 12 | 4 | [ ] | |
+| 14.7 Flushing a Saline Lock | Table 14.17 Flushing and locking a peripheral IV | 763 | 11 | 3 | [ ] | |
+| 14.8 Secondary (Piggyback) IV Medications | Table 14.18 Giving a secondary (piggyback) medication | 766 | 12 | 4 | [ ] | |
+| 14.9 IV Push Medications | Table 14.20 Giving an IV push medication | 769 | 11 | 5 | [ ] | |
+| 14.10 Assessing and Removing a Peripheral IV | Table 14.23 Assessing and removing a peripheral IV | 774 | 11 | 3 | [ ] | |
+| 14.11 Central Line and PICC Dressing Change and Flush | Table 14.25 Changing a PICC dressing and flushing the line | 780 | 14 | 5 | [ ] | |
+| 14.12 Blood Transfusion: Checks and Monitoring | Table 14.29 Giving a transfusion | 785 | 13 | 5 | [ ] | |
 
 **Whole chapter**
 
@@ -543,7 +543,7 @@ Totals: 185 steps tables, 662 starred steps, 339 questions.
 
 ## Chapter 15: Surgical Asepsis, Wound Care and Drains
 
-- **Pages:** 854–922
+- **Pages:** 802–866
 - **Suggested reviewer:** Nurse specialized in wound, ostomy and continence
 - **Reviewer name and credentials:**
 - **Date reviewed:**
@@ -552,15 +552,15 @@ Totals: 185 steps tables, 662 starred steps, 339 questions.
 
 | Section | Steps table | Page | Steps | Starred | Checked | Changes needed (page, what) |
 |---|---|---|---|---|---|---|
-| 15.1 Setting Up a Sterile Field | Table 15.5 Setting up a sterile field | 860 | 14 | 2 | [ ] | |
-| 15.2 Sterile Gloving | Table 15.6 Putting on sterile gloves by the open method, and taking them off | 864 | 14 | 4 | [ ] | |
-| 15.3 Wound Assessment and Measurement | Table 15.10 Assessing and measuring a wound | 871 | 14 | 4 | [ ] | |
-| 15.4 Simple Dry Dressing Change | Table 15.12 Changing a simple dry dressing | 876 | 13 | 4 | [ ] | |
-| 15.5 Wound Irrigation and Packing | Table 15.15 Irrigating and packing a wound | 881 | 14 | 6 | [ ] | |
-| 15.6 Moisture-Retentive Dressings | Table 15.18 Applying a moisture-retentive dressing | 887 | 13 | 3 | [ ] | |
-| 15.7 Emptying and Measuring Surgical Drains | Table 15.20 Emptying a closed suction drain | 894 | 14 | 4 | [ ] | |
-| 15.8 Removing Sutures and Staples | Table 15.22 Removing interrupted sutures or staples | 899 | 14 | 5 | [ ] | |
-| 15.9 Monitoring Negative Pressure Wound Therapy | Table 15.24 Monitoring negative pressure wound therapy | 906 | 14 | 4 | [ ] | |
+| 15.1 Setting Up a Sterile Field | Table 15.5 Setting up a sterile field | 808 | 14 | 2 | [ ] | |
+| 15.2 Sterile Gloving | Table 15.6 Putting on sterile gloves by the open method, and taking them off | 812 | 14 | 4 | [ ] | |
+| 15.3 Wound Assessment and Measurement | Table 15.10 Assessing and measuring a wound | 818 | 14 | 4 | [ ] | |
+| 15.4 Simple Dry Dressing Change | Table 15.12 Changing a simple dry dressing | 823 | 13 | 4 | [ ] | |
+| 15.5 Wound Irrigation and Packing | Table 15.15 Irrigating and packing a wound | 828 | 14 | 6 | [ ] | |
+| 15.6 Moisture-Retentive Dressings | Table 15.18 Applying a moisture-retentive dressing | 834 | 13 | 3 | [ ] | |
+| 15.7 Emptying and Measuring Surgical Drains | Table 15.20 Emptying a closed suction drain | 841 | 14 | 4 | [ ] | |
+| 15.8 Removing Sutures and Staples | Table 15.22 Removing interrupted sutures or staples | 846 | 14 | 5 | [ ] | |
+| 15.9 Monitoring Negative Pressure Wound Therapy | Table 15.24 Monitoring negative pressure wound therapy | 853 | 14 | 4 | [ ] | |
 
 **Whole chapter**
 
@@ -578,7 +578,7 @@ Totals: 185 steps tables, 662 starred steps, 339 questions.
 
 ## Chapter 16: Respiratory Care and Oxygen Therapy
 
-- **Pages:** 923–990
+- **Pages:** 867–930
 - **Suggested reviewer:** Registered respiratory therapist
 - **Reviewer name and credentials:**
 - **Date reviewed:**
@@ -587,15 +587,15 @@ Totals: 185 steps tables, 662 starred steps, 339 questions.
 
 | Section | Steps table | Page | Steps | Starred | Checked | Changes needed (page, what) |
 |---|---|---|---|---|---|---|
-| 16.1 Deep Breathing, Coughing and Incentive Spirometry | Table 16.3 Deep breathing, coughing and incentive spirometry | 928 | 13 | 1 | [ ] | |
-| 16.2 Oxygen Devices and Titrating to a Target SpO₂ | Table 16.7 Starting and titrating oxygen | 935 | 13 | 6 | [ ] | |
-| 16.3 Peak Flow Measurement | Table 16.8 Measuring peak flow | 940 | 11 | 2 | [ ] | |
-| 16.4 Oropharyngeal (Yankauer) Suctioning | Table 16.10 Oropharyngeal suction with a Yankauer | 945 | 13 | 4 | [ ] | |
-| 16.5 Nasopharyngeal Suctioning | Table 16.11 Nasopharyngeal suction of an adult | 949 | 13 | 5 | [ ] | |
-| 16.6 Tracheostomy Care | Table 16.12 Tracheostomy care with an inner cannula | 955 | 13 | 5 | [ ] | |
-| 16.7 Tracheostomy Suctioning | Table 16.15 Open suction of a tracheostomy in an adult | 961 | 13 | 6 | [ ] | |
-| 16.8 Monitoring a Chest Drainage System | Table 16.17 Monitoring a chest drainage system | 968 | 13 | 5 | [ ] | |
-| 16.9 Collecting a Sputum Specimen | Table 16.22 Collecting a sputum specimen by coughing | 976 | 12 | 4 | [ ] | |
+| 16.1 Deep Breathing, Coughing and Incentive Spirometry | Table 16.3 Deep breathing, coughing and incentive spirometry | 872 | 13 | 1 | [ ] | |
+| 16.2 Oxygen Devices and Titrating to a Target SpO₂ | Table 16.7 Starting and titrating oxygen | 879 | 13 | 6 | [ ] | |
+| 16.3 Peak Flow Measurement | Table 16.8 Measuring peak flow | 884 | 11 | 2 | [ ] | |
+| 16.4 Oropharyngeal (Yankauer) Suctioning | Table 16.10 Oropharyngeal suction with a Yankauer | 888 | 13 | 4 | [ ] | |
+| 16.5 Nasopharyngeal Suctioning | Table 16.11 Nasopharyngeal suction of an adult | 893 | 13 | 5 | [ ] | |
+| 16.6 Tracheostomy Care | Table 16.12 Tracheostomy care with an inner cannula | 898 | 13 | 5 | [ ] | |
+| 16.7 Tracheostomy Suctioning | Table 16.15 Open suction of a tracheostomy in an adult | 904 | 13 | 6 | [ ] | |
+| 16.8 Monitoring a Chest Drainage System | Table 16.17 Monitoring a chest drainage system | 910 | 13 | 5 | [ ] | |
+| 16.9 Collecting a Sputum Specimen | Table 16.22 Collecting a sputum specimen by coughing | 917 | 12 | 4 | [ ] | |
 
 **Whole chapter**
 
@@ -612,7 +612,7 @@ Totals: 185 steps tables, 662 starred steps, 339 questions.
 
 ## Chapter 17: Perioperative Care
 
-- **Pages:** 991–1046
+- **Pages:** 931–983
 - **Suggested reviewer:** Perioperative or post-anesthesia care nurse
 - **Reviewer name and credentials:**
 - **Date reviewed:**
@@ -621,12 +621,12 @@ Totals: 185 steps tables, 662 starred steps, 339 questions.
 
 | Section | Steps table | Page | Steps | Starred | Checked | Changes needed (page, what) |
 |---|---|---|---|---|---|---|
-| 17.1 Preoperative Checklist and Preparation | Table 17.5 Preoperative checklist and preparation | 996 | 14 | 6 | [ ] | |
-| 17.2 Postoperative Assessment and Monitoring Schedule | Table 17.10 First assessment and monitoring after surgery | 1003 | 13 | 5 | [ ] | |
-| 17.3 Applying Anti-Embolism Stockings | Table 17.14 Measuring and applying anti-embolism stockings | 1011 | 12 | 4 | [ ] | |
-| 17.4 Applying Sequential Compression Devices | Table 17.15 Applying a sequential compression device | 1017 | 12 | 3 | [ ] | |
-| 17.5 Early Mobilization and Splinting an Incision | Table 17.18 First time up after surgery, with a splinted incision | 1022 | 12 | 3 | [ ] | |
-| 17.6 Surgical Site and Incision Assessment | Table 17.22 Assessing an incision | 1026 | 12 | 4 | [ ] | |
+| 17.1 Preoperative Checklist and Preparation | Table 17.5 Preoperative checklist and preparation | 936 | 14 | 6 | [ ] | |
+| 17.2 Postoperative Assessment and Monitoring Schedule | Table 17.10 First assessment and monitoring after surgery | 943 | 13 | 5 | [ ] | |
+| 17.3 Applying Anti-Embolism Stockings | Table 17.14 Measuring and applying anti-embolism stockings | 951 | 12 | 4 | [ ] | |
+| 17.4 Applying Sequential Compression Devices | Table 17.15 Applying a sequential compression device | 957 | 12 | 3 | [ ] | |
+| 17.5 Early Mobilization and Splinting an Incision | Table 17.18 First time up after surgery, with a splinted incision | 961 | 12 | 3 | [ ] | |
+| 17.6 Surgical Site and Incision Assessment | Table 17.22 Assessing an incision | 966 | 12 | 4 | [ ] | |
 
 **Whole chapter**
 
@@ -644,7 +644,7 @@ Totals: 185 steps tables, 662 starred steps, 339 questions.
 
 ## Chapter 18: Client Safety: Falls, Restraints, Seizures and De-escalation
 
-- **Pages:** 1048–1101
+- **Pages:** 985–1034
 - **Suggested reviewer:** Mental health nurse, with a falls prevention lead
 - **Reviewer name and credentials:**
 - **Date reviewed:**
@@ -653,12 +653,12 @@ Totals: 185 steps tables, 662 starred steps, 339 questions.
 
 | Section | Steps table | Page | Steps | Starred | Checked | Changes needed (page, what) |
 |---|---|---|---|---|---|---|
-| 18.1 Falls Risk Screening and Prevention | Table 18.4 Preventing falls | 1054 | 12 | 2 | [ ] | |
-| 18.2 Assessing a Client After a Fall | Table 18.7 Care after a fall | 1058 | 13 | 5 | [ ] | |
-| 18.3 Least-Restraint Alternatives | Table 18.10 Finding an alternative to a restraint | 1064 | 11 | 2 | [ ] | |
-| 18.4 Applying and Monitoring a Physical Restraint | Table 18.12 Applying and monitoring a limb restraint | 1070 | 13 | 5 | [ ] | |
-| 18.5 Seizure Precautions and Care During a Seizure | Table 18.16 Care during and after a seizure | 1077 | 13 | 5 | [ ] | |
-| 18.6 De-escalation and Personal Safety | Table 18.20 De-escalating an agitated person | 1083 | 13 | 2 | [ ] | |
+| 18.1 Falls Risk Screening and Prevention | Table 18.4 Preventing falls | 991 | 12 | 2 | [ ] | |
+| 18.2 Assessing a Client After a Fall | Table 18.7 Care after a fall | 995 | 13 | 5 | [ ] | |
+| 18.3 Least-Restraint Alternatives | Table 18.10 Finding an alternative to a restraint | 1001 | 11 | 2 | [ ] | |
+| 18.4 Applying and Monitoring a Physical Restraint | Table 18.12 Applying and monitoring a limb restraint | 1006 | 13 | 5 | [ ] | |
+| 18.5 Seizure Precautions and Care During a Seizure | Table 18.16 Care during and after a seizure | 1013 | 13 | 5 | [ ] | |
+| 18.6 De-escalation and Personal Safety | Table 18.20 De-escalating an agitated person | 1019 | 13 | 2 | [ ] | |
 
 **Whole chapter**
 
@@ -676,7 +676,7 @@ Totals: 185 steps tables, 662 starred steps, 339 questions.
 
 ## Chapter 19: Emergency Response
 
-- **Pages:** 1102–1162
+- **Pages:** 1035–1093
 - **Suggested reviewer:** Emergency or critical care nurse who teaches basic life support
 - **Reviewer name and credentials:**
 - **Date reviewed:**
@@ -685,13 +685,13 @@ Totals: 185 steps tables, 662 starred steps, 339 questions.
 
 | Section | Steps table | Page | Steps | Starred | Checked | Changes needed (page, what) |
 |---|---|---|---|---|---|---|
-| 19.1 Recognizing Deterioration and Calling the Rapid Response Team | Table 19.6 Recognizing decline and calling the rapid response team | 1108 | 12 | 2 | [ ] | |
-| 19.2 Adult CPR: Basic Life Support | Table 19.9 Basic life support for an adult | 1114 | 14 | 6 | [ ] | |
-| 19.3 Using an Automated External Defibrillator (AED) | Table 19.11 Using an AED on an adult | 1122 | 14 | 4 | [ ] | |
-| 19.4 Choking: The Conscious and the Unconscious Adult | Table 19.15 Choking in an adult, awake and then unresponsive | 1128 | 12 | 5 | [ ] | |
-| 19.5 Anaphylaxis and the Epinephrine Auto-Injector | Table 19.17 Treating anaphylaxis | 1133 | 13 | 5 | [ ] | |
-| 19.6 Opioid Toxicity and Naloxone | Table 19.22 Responding to suspected opioid toxicity | 1140 | 13 | 4 | [ ] | |
-| 19.7 Treating Hypoglycemia | Table 19.25 Treating hypoglycemia in an adult | 1146 | 13 | 4 | [ ] | |
+| 19.1 Recognizing Deterioration and Calling the Rapid Response Team | Table 19.6 Recognizing decline and calling the rapid response team | 1041 | 12 | 2 | [ ] | |
+| 19.2 Adult CPR: Basic Life Support | Table 19.9 Basic life support for an adult | 1047 | 14 | 6 | [ ] | |
+| 19.3 Using an Automated External Defibrillator (AED) | Table 19.11 Using an AED on an adult | 1054 | 14 | 4 | [ ] | |
+| 19.4 Choking: The Conscious and the Unconscious Adult | Table 19.15 Choking in an adult, awake and then unresponsive | 1060 | 12 | 5 | [ ] | |
+| 19.5 Anaphylaxis and the Epinephrine Auto-Injector | Table 19.17 Treating anaphylaxis | 1065 | 13 | 5 | [ ] | |
+| 19.6 Opioid Toxicity and Naloxone | Table 19.22 Responding to suspected opioid toxicity | 1071 | 13 | 4 | [ ] | |
+| 19.7 Treating Hypoglycemia | Table 19.25 Treating hypoglycemia in an adult | 1078 | 13 | 4 | [ ] | |
 
 **Whole chapter**
 
@@ -709,7 +709,7 @@ Totals: 185 steps tables, 662 starred steps, 339 questions.
 
 ## Chapter 20: Lifespan and Specialty Skills
 
-- **Pages:** 1163–1232
+- **Pages:** 1094–1158
 - **Suggested reviewer:** Perinatal nurse and pediatric nurse; palliative care nurse for care after death
 - **Reviewer name and credentials:**
 - **Date reviewed:**
@@ -718,14 +718,14 @@ Totals: 185 steps tables, 662 starred steps, 339 questions.
 
 | Section | Steps table | Page | Steps | Starred | Checked | Changes needed (page, what) |
 |---|---|---|---|---|---|---|
-| 20.1 Newborn Assessment and Vital Signs | Table 20.3 Steps for newborn assessment and vital signs | 1169 | 14 | 5 | [ ] | |
-| 20.2 Infant and Child Measurements: Weight, Length and Head Circumference | Table 20.7 Steps for measuring weight, length or height, and head circumference | 1175 | 12 | 3 | [ ] | |
-| 20.3 Postpartum Fundus and Lochia Assessment | Table 20.10 Steps for assessing the fundus and lochia | 1182 | 13 | 5 | [ ] | |
-| 20.4 Supporting Breastfeeding and Latch | Table 20.12 Steps for helping with a latch | 1190 | 13 | 2 | [ ] | |
-| 20.5 Pediatric Vital Signs | Table 20.18 Steps for taking a child's vital signs | 1196 | 12 | 4 | [ ] | |
-| 20.6 Pediatric Medication Administration | Table 20.23 Steps for giving an oral medicine to a child | 1203 | 12 | 6 | [ ] | |
-| 20.7 Continuous Bladder Irrigation | Table 20.25 Steps for continuous bladder irrigation | 1208 | 13 | 4 | [ ] | |
-| 20.8 Care of the Body After Death | Table 20.31 Steps for care of the body after an expected death | 1214 | 14 | 4 | [ ] | |
+| 20.1 Newborn Assessment and Vital Signs | Table 20.3 Steps for newborn assessment and vital signs | 1099 | 14 | 5 | [ ] | |
+| 20.2 Infant and Child Measurements: Weight, Length and Head Circumference | Table 20.7 Steps for measuring weight, length or height, and head circumference | 1106 | 12 | 3 | [ ] | |
+| 20.3 Postpartum Fundus and Lochia Assessment | Table 20.10 Steps for assessing the fundus and lochia | 1112 | 13 | 5 | [ ] | |
+| 20.4 Supporting Breastfeeding and Latch | Table 20.12 Steps for helping with a latch | 1119 | 13 | 2 | [ ] | |
+| 20.5 Pediatric Vital Signs | Table 20.18 Steps for taking a child's vital signs | 1125 | 12 | 4 | [ ] | |
+| 20.6 Pediatric Medication Administration | Table 20.23 Steps for giving an oral medicine to a child | 1131 | 12 | 6 | [ ] | |
+| 20.7 Continuous Bladder Irrigation | Table 20.25 Steps for continuous bladder irrigation | 1136 | 13 | 4 | [ ] | |
+| 20.8 Care of the Body After Death | Table 20.31 Steps for care of the body after an expected death | 1142 | 14 | 4 | [ ] | |
 
 **Whole chapter**
 
