@@ -16,7 +16,7 @@ try{var osnT=localStorage.getItem("osn-theme");if(osnT==="light"||osnT==="dark")
 <link rel="icon" type="image/svg+xml" href="icon.svg?v=3">
 <link rel="apple-touch-icon" href="icon-192.png?v=3">
 <title>OpenSourceNursing.ca — Canadian Open Nursing Textbooks, Lecture PowerPoints &amp; Clinical Tools</title>
-<meta name="description" content="Free Canadian open nursing textbooks, 36 lecture PowerPoints, a browser-based EHR simulator and Critical Cues, a clinical judgment game for nursing students and instructors. Licensed CC BY-NC-SA 4.0.">
+<meta name="description" content="Three free Canadian open nursing textbooks (Medical-Surgical Nursing, Clinical Nursing Skills and Survival Math), lecture slides, an EHR simulator and study games.">
 <meta name="author" content="Andrew Lee, BEd, BN, MN, RN, CCN(C)">
 <link rel="canonical" href="https://opensourcenursing.ca/">
 <!-- Share previews (Canvas, Teams, email, social media) -->
@@ -25,7 +25,7 @@ try{var osnT=localStorage.getItem("osn-theme");if(osnT==="light"||osnT==="dark")
 <meta property="og:locale" content="en_CA">
 <meta property="og:url" content="https://opensourcenursing.ca/">
 <meta property="og:title" content="OpenSourceNursing.ca — Canadian Open Nursing Textbooks &amp; Clinical Tools">
-<meta property="og:description" content="Free Canadian open nursing textbooks, 36 lecture PowerPoints, a browser-based EHR simulator and Critical Cues, a clinical judgment game for nursing students and instructors.">
+<meta property="og:description" content="Three free Canadian open nursing textbooks (Medical-Surgical Nursing, Clinical Nursing Skills and Survival Math), lecture slides, an EHR simulator and study games.">
 <meta property="og:image" content="https://opensourcenursing.ca/og-image.png?v=3">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
@@ -389,6 +389,32 @@ a,button,summary,[role=button]{font-family:"OSN Chevron",var(--osn-font,"Atkinso
 
 /* Every section heading sits on a rule, like a unit heading in the chapter list */
 .home-sec{margin:44px 0 0}
+.keep{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:20px 36px;list-style:none;margin:0;padding:0}
+.keep p{margin:4px 0 0}
+.keep-link{font-size:18px;font-weight:700;line-height:1.35;color:var(--primary);text-decoration:underline;text-decoration-thickness:1px;text-underline-offset:4px}
+.keep-link:hover{text-decoration-thickness:2px}
+.keep .hl-meta{margin-top:6px}
+.keep-note{margin:18px 0 0;font-size:15px;color:var(--muted)}
+.keep-clear{min-height:44px;padding:0 4px;border:0;background:none;color:var(--primary);font:inherit;font-weight:600;text-decoration:underline;text-underline-offset:4px;cursor:pointer}
+@media (max-width:800px){.keep{grid-template-columns:1fr}}
+.view-back{margin:0 0 4px}
+@media print{.view-back{display:none}}
+.ch-read{display:block;margin-bottom:2px;font-weight:600;color:#2A6B45}
+:root[data-theme="dark"] .ch-read{color:#8FD3A8}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]) .ch-read{color:#8FD3A8}}
+.lab-ch{display:inline-block;min-width:24px;padding:3px 2px;text-align:center;color:var(--primary);font-weight:600;text-decoration:underline;text-decoration-thickness:1px;text-underline-offset:3px}
+.lab-ch:hover{text-decoration-thickness:2px}
+.labs tr[hidden]{display:none!important}
+table.labs td:last-child{white-space:nowrap}
+/* The lab table on paper: two pages with the title, the table and nothing else */
+@media print{
+body:has(#labTable) :is(.site-footer,.sec-head .btn,.ch-filter,.ch-count,.toast){display:none!important}
+#labTable{border:0;padding:0;box-shadow:none;overflow:visible}
+#labTable table{font-size:8.5pt;line-height:1.25}
+#labTable :is(th,td){padding:3px 6px}
+#labTable tr{break-inside:avoid}
+.lab-ch{min-width:0;padding:0;color:inherit;font-weight:400;text-decoration:none}
+}
 .home-h{margin:0 0 24px;padding-bottom:10px;font-size:clamp(22px,2.2vw,27px);line-height:1.25;color:var(--primary);border-bottom:2px solid var(--primary)}
 
 .hl-row{display:grid;gap:32px 40px}
@@ -404,6 +430,8 @@ main a:not([class]){color:var(--accent-ink)}   /* links in running text: never t
 .hl-book{display:grid;grid-template-columns:184px minmax(0,1fr);gap:0 26px;align-items:center}
 .hl-book h3{font-size:24px;text-wrap:balance}
 .hl-sub{display:inline-block}
+.nb{white-space:nowrap}
+@media (max-width:411px){.hl h3:has(.hl-sub){font-size:18px}}   /* "Medical-Surgical Nursing:" on one line at 390px */
 /* The arrow stays with the last word of the title */
 .hl .card-open:has(.hl-sub)::after{content:none}
 .hl-sub::after{content:"";display:inline-block;width:8px;height:8px;margin-left:9px;vertical-align:.12em;border-right:2.5px solid currentColor;border-top:2.5px solid currentColor;transform:rotate(45deg)}
@@ -601,7 +629,7 @@ main:focus{outline:none}
 </header>
 
 <!-- MAIN DYNAMIC VIEW CONTAINER -->
-<main class="container" id="mainContainer" tabindex="-1">
+<main class="container" id="mainContainer" tabindex="-1" data-index="assets/search/search-6dfce37826.json">
   <!-- Plain-HTML version for search engines and browsers without JavaScript. The script below replaces it on load. -->
   <h1>Free Canadian Nursing Textbooks, Lecture Slides &amp; Clinical Tools</h1>
   <p>Open educational resources for Canadian nursing education by Andrew Lee, BEd, BN, MN, RN, CCN(C). Everything is free to read and adapt under a CC BY-NC-SA 4.0 licence.</p>
@@ -648,7 +676,7 @@ main:focus{outline:none}
   <h2>Survival Math: A Canadian Open Text</h2>
   <ul>
       <li><a href="Survival_Math/">Survival Math: medication math with a calculator, one formula at a time</a></li>
-      <li><a href="Survival_Math/Survival_Math.pdf">Download Survival Math (PDF, 2 MB)</a></li>
+      <li><a href="Survival_Math/Survival_Math.pdf">Download Survival Math (PDF, 3 MB)</a></li>
       <li><a href="Survival_Math/SM01_Start_Here_Find_Plug_Check.html">Survival Math Chapter 1: Start Here: Find, Plug, Check</a></li>
       <li><a href="Survival_Math/SM02_Units_and_Conversions.html">Survival Math Chapter 2: Units and Conversions</a></li>
       <li><a href="Survival_Math/SM03_Reading_the_Order_and_the_Label.html">Survival Math Chapter 3: Reading the Order and the Label</a></li>
@@ -826,10 +854,19 @@ main:focus{outline:none}
     return p ? '<p class="ch-topics"><a href="Medical-Surgical_Nursing/units/' + p[0] + '" download>Download ' + esc(u[1]) + ' only (PDF, ' + p[1] + ')</a></p>' : '';
   }
 
+  /* "5 of 15 pages read" for a chapter this reader has started, from the same record as "Continue reading" */
+  function readHtml(file, places) {
+    var u = '/Medical-Surgical_Nursing/' + file.replace(/\.html$/, '');
+    var x = places.filter(function (p) { return p && p.u === u; })[0];
+    if (!x || !(x.n > 0) || !x.of) return '';
+    return '<span class="ch-read">' + (x.n >= x.of ? 'All ' + (+x.of) + ' pages read' : (+x.n) + ' of ' + (+x.of) + ' pages read') + '</span>';
+  }
+
   /* The chapter list, grouped by unit. The title opens the chapter; the button downloads its slides. */
   function chapterListHtml() {
     var term = (state.search || '').trim().toLowerCase();
-    var shown = 0;
+    var shown = 0, places = [];
+    try { places = JSON.parse(localStorage.getItem('osn-places')) || []; } catch (e) {}
 
     var html = UNITS.map(function (u) {
       var items = CH_DATA.filter(function (c) {
@@ -841,20 +878,25 @@ main:focus{outline:none}
       return '<h2 class="unit-title">' + esc(u[1] + ': ' + u[2]) + '</h2>' + unitPdf(u) + '<ul class="ch-list">' + items.map(function (c) {
         return '<li class="ch-item"><span class="ch-num"><span class="visually-hidden">Chapter </span>' + c.n + '</span>' +
           '<div><a class="ch-title" href="Medical-Surgical_Nursing/' + esc(c.file) + '">' + esc(c.title) + '</a>' +
-          '<p class="ch-topics">' + esc(c.topics) + '</p></div>' +
+          '<p class="ch-topics">' + readHtml(c.file, places) + esc(c.topics) + '</p></div>' +
           '<a class="ch-btn" href="Medical-Surgical_Nursing/' + esc(c.pptx) + '" download data-action="dl-pptx" data-ch="' + c.n + '" aria-label="Slides for Chapter ' + c.n + ': ' + esc(c.title) + ' (PowerPoint, ' + c.slides + ' slides, ' + esc(c.pptxSize) + ')">&#11015; Slides</a></li>';
       }).join('') + '</ul>';
     }).join('');
 
-    /* Appendix A: listed after the last chapter */
-    var appx = 'appendix a canadian si reference laboratory lab values intervals critical thresholds mmol/l analytes';
-    var appxShown = !term || appx.indexOf(term) >= 0;
-    if (appxShown) {
-      html += '<h2 class="unit-title">Appendix</h2><ul class="ch-list"><li class="ch-item"><span class="ch-num">A</span>' +
-        '<div><a class="ch-title" data-action="go-view" data-target="labs" href="#labs">Canadian Lab Values</a>' +
-        '<p class="ch-topics">' + SI_LABS.length + ' lab tests with adult normal ranges in SI units, critical values and related chapters</p></div></li></ul>';
-    }
-    var count = term ? 'Showing ' + shown + ' of ' + CH_DATA.length + ' chapters' + (appxShown ? ' and the appendix' : '') : CH_DATA.length + ' chapters and an appendix';
+    /* Appendix A and the glossary: listed after the last chapter */
+    var back = [
+      ['appendix a canadian si reference laboratory lab values intervals critical thresholds mmol/l analytes', ' and the appendix',
+        '<li class="ch-item"><span class="ch-num">A</span><div><a class="ch-title" data-action="go-view" data-target="labs" href="#labs">Appendix A: Canadian Lab Values</a>' +
+        '<p class="ch-topics">' + SI_LABS.length + ' lab tests with adult normal ranges in SI units, critical values and related chapters</p></div></li>'],
+      ['glossary key terms definitions words dictionary vocabulary', ' and the glossary',
+        '<li class="ch-item"><span class="ch-num" aria-hidden="true">A–Z</span><div><a class="ch-title" href="medsurg-glossary">Glossary</a>' +
+        '<p class="ch-topics">Every key term in the book, with the chapters that define it</p></div></li>'],
+      ['mixed practice questions quiz test exam rex-pn nclex-rn review', ' and Mixed Practice',
+        '<li class="ch-item"><span class="ch-num" aria-hidden="true">Q</span><div><a class="ch-title" href="mixed-practice?topic=b0">Mixed Practice</a>' +
+        '<p class="ch-topics">Practice questions from all the chapters, in random sets of 10, 25 or 50</p></div></li>']
+    ].filter(function (b) { return !term || b[0].indexOf(term) >= 0; });
+    if (back.length) html += '<h2 class="unit-title">Back of the Book</h2><ul class="ch-list">' + back.map(function (b) { return b[2]; }).join('') + '</ul>';
+    var count = term ? 'Showing ' + shown + ' of ' + CH_DATA.length + ' chapters' + (back.length === 1 ? back[0][1] : '') : CH_DATA.length + ' chapters, an appendix and a glossary';
     return { html: html || '<p>No chapters match. Try a shorter word, or <a href="search?q=' + encodeURIComponent(term) + '">search inside the chapters</a>.</p>', count: count };
   }
 
@@ -892,7 +934,7 @@ main:focus{outline:none}
   function booksHtml() {
     return '<div class="hl-row hl-books">' +
       '<article class="hl hl-book">' + cover('medsurg') + '<div class="hl-text">' +
-        '<h3><a class="card-open" data-action="go-view" data-target="medsurg" href="#medsurg">Medical-Surgical Nursing: <span class="hl-sub">A Canadian Open Text</span></a></h3>' +
+        '<h3><a class="card-open" data-action="go-view" data-target="medsurg" href="#medsurg"><span class="nb">Medical-Surgical</span> Nursing: <span class="hl-sub">A Canadian Open Text</span></a></h3>' +
         '<p>' + CH_DATA.length + ' chapters for Canadian practice, each with lecture slides and REx-PN and NCLEX-RN style questions.</p>' +
         '<p class="hl-meta">' + EDITION.medsurg + '</p></div></article>' +
       '<article class="hl hl-book">' + cover('skills') + '<div class="hl-text">' +
@@ -942,11 +984,31 @@ main:focus{outline:none}
   var LICENCE = 'That is why every resource on OpenSourceNursing.ca is free to read, print and adapt under a <a href="https://creativecommons.org/licenses/by-nc-sa/4.0/" target="_blank" rel="noopener">CC BY-NC-SA 4.0 licence</a>. The site is built to meet AODA and WCAG 2.1 AA accessibility standards.';
   var FACULTY_MAIL = 'mailto:andrew@opensourcenursing.ca?subject=Faculty%20Resources%20Request';
 
+  /* The last places this reader stopped, kept on this device by the chapters ("osn-place" in optimize_site.py) */
+  var PLACE_BOOKS = { 'Medical-Surgical_Nursing': 'Medical-Surgical Nursing', 'Clinical_Nursing_Skills': 'Clinical Nursing Skills', 'Survival_Math': 'Survival Math' };
+  function continueHtml() {
+    var places = [];
+    try { places = JSON.parse(localStorage.getItem('osn-places')) || []; } catch (e) {}
+    var items = places.filter(function (x) {
+      var m = x && /^\/([\w-]+)\/[\w.-]+$/.exec(x.u);
+      return m && PLACE_BOOKS[m[1]] && x.p && x.h;
+    }).slice(0, 3).map(function (x) {
+      var book = PLACE_BOOKS[x.u.split('/')[1]];
+      return '<li><a class="keep-link" href="' + esc(x.u + '#' + encodeURIComponent(x.p)) + '">' + esc(x.c + ': ' + x.t) + '</a>' +
+        '<p>' + esc(x.h) + '</p>' +
+        '<p class="hl-meta">' + esc(book) + (x.of ? ' &middot; ' + (+x.n) + ' of ' + (+x.of) + ' pages read' : '') + '</p></li>';
+    }).join('');
+    return items ? '<section class="home-sec" id="keep" aria-labelledby="keepTitle"><h2 class="home-h" id="keepTitle">Continue reading</h2>' +
+      '<ul class="keep">' + items + '</ul>' +
+      '<p class="keep-note">This list is kept on this device only. <button type="button" class="keep-clear" data-action="clear-places">Clear the list</button></p></section>' : '';
+  }
+
   function renderHomeView() {
     return '<section class="hero" aria-labelledby="heroTitle"><div>' +
         '<h1 id="heroTitle" tabindex="-1">Free Canadian nursing textbooks, lecture slides and clinical tools</h1>' +
         findFormHtml() + topicLinksHtml() +
       '</div></section>' +
+      continueHtml() +
       '<section class="home-sec" aria-labelledby="booksTitle"><h2 class="home-h" id="booksTitle">Textbooks</h2>' + booksHtml() + '</section>' +
       '<section class="home-sec" aria-labelledby="toolsTitle"><h2 class="home-h" id="toolsTitle">Simulator and games</h2>' + toolsHtml() + '</section>' +
       renderWhyHtml() +
@@ -957,14 +1019,14 @@ main:focus{outline:none}
   function renderMedSurgView() {
     var list = chapterListHtml();
     return '<section id="medsurgTableSection" aria-labelledby="homeMedSurgDirHeading">' +
+        '<p class="view-back"><a class="foot-link" data-action="go-view" data-target="home" href="#home">&larr; Home</a></p>' +
         '<div class="sec-head">' +
           '<div>' +
-            '<h1 id="homeMedSurgDirHeading" tabindex="-1">Medical-Surgical Nursing: A Canadian Open Text</h1>' +
+            '<h1 id="homeMedSurgDirHeading" tabindex="-1"><span class="nb">Medical-Surgical</span> Nursing: A Canadian Open Text</h1>' +
             '<p>Choose a chapter to read it online, or download its lecture slides. <a href="medsurg-competency-map">About this textbook</a> covers how it was made and reviewed, using it outside Ontario, the exams and the competency map.</p>' +
           '</div>' +
           '<div class="btn-row">' +
             '<a class="btn sm" href="Medical-Surgical_Nursing/Medical-Surgical_Nursing_A_Canadian_Open_Text.pdf" download>Download the full textbook (PDF, 25 MB)</a>' +
-            '<a class="btn outline sm" data-action="go-view" data-target="home" href="#home">&larr; Home</a>' +
           '</div>' +
         '</div>' +
         '<div class="ch-filter"><label for="chSearchInput">Find a chapter</label>' +
@@ -974,22 +1036,46 @@ main:focus{outline:none}
       '</section>';
   }
 
+  /* "Ch. 3, 27, 30" with each number a link to its chapter */
+  function chapterLinks(v) {
+    return esc(v).replace(/\d+/g, function (n) {
+      var c = CH_DATA[n - 1];
+      return c ? '<a class="lab-ch" href="Medical-Surgical_Nursing/' + esc(c.file) + '" aria-label="Chapter ' + n + ': ' + esc(c.title) + '">' + n + '</a>' : n;
+    });
+  }
+  /* Lower case, with K⁺ and CO₂ written as K+ and CO2, so either can be typed */
+  function plainText(s) { return (s.normalize ? s.normalize('NFKD') : s).toLowerCase(); }
+  function filterLabs() {
+    var words = plainText($('labFind').value).split(/\s+/).filter(Boolean), shown = 0;
+    [].forEach.call(document.querySelectorAll('#labTable tbody tr'), function (tr) {
+      var hay = tr.getAttribute('data-find');
+      tr.hidden = !words.every(function (w) { return hay.indexOf(w) >= 0; });
+      if (!tr.hidden) shown++;
+    });
+    $('labTable').hidden = !shown;
+    $('labCount').textContent = !words.length ? SI_LABS.length + ' lab tests' :
+      shown ? 'Showing ' + shown + ' of ' + SI_LABS.length + ' lab tests' : 'No lab tests match. Try a shorter word.';
+  }
+
   function renderLabsView() {
     /* The roles keep this a table for screen readers when phones show each test as a block */
     var heads = ['Test', 'Specimen', 'Normal range', 'Critical value', 'Chapters'];
     var rows = SI_LABS.map(function (r) {
-      return '<tr role="row">' + r.map(function (v, k) {
-        return k ? '<td role="cell" data-label="' + heads[k] + '">' + esc(v) + '</td>' : '<th role="rowheader" scope="row">' + esc(v) + '</th>';
+      return '<tr role="row" data-find="' + esc(plainText(r[0] + ' ' + r[1])) + '">' + r.map(function (v, k) {
+        return k ? '<td role="cell" data-label="' + heads[k] + '">' + (k === 4 ? '<span>' + chapterLinks(v) + '</span>' : esc(v)) + '</td>' : '<th role="rowheader" scope="row">' + esc(v) + '</th>';
       }).join('') + '</tr>';
     }).join('');
-    return '<div class="sec-head">' +
+    return '<p class="view-back"><a class="foot-link" data-action="go-view" data-target="medsurg" href="#medsurg">&larr; All Chapters</a></p>' +
+      '<div class="sec-head">' +
         '<div>' +
           '<h1 id="labsHeading" tabindex="-1">Appendix A: Canadian Lab Values</h1>' +
           '<p>Adult reference intervals in SI units for ' + SI_LABS.length + ' lab tests. Harmonized with the Canadian Society of Clinical Chemists (CSCC), Alberta Precision Laboratories and the Medical Council of Canada.</p>' +
         '</div>' +
-        '<a class="btn outline sm" data-action="go-view" data-target="medsurg" href="#medsurg">&larr; All Chapters</a>' +
       '</div>' +
-      '<div class="table-wrap">' +
+      '<div class="ch-filter"><label for="labFind">Find a lab test</label>' +
+        '<input type="search" id="labFind" placeholder="e.g. potassium, INR, creatinine" autocomplete="off"></div>' +
+      '<p class="ch-count" id="labCount" role="status">' + SI_LABS.length + ' lab tests</p>' +
+      '<div class="table-wrap" id="labTable">' +
         '<table class="booktabs labs" role="table" aria-labelledby="labsHeading">' +
           '<thead role="rowgroup"><tr role="row">' + heads.map(function (h) { return '<th role="columnheader" scope="col">' + h + '</th>'; }).join('') + '</tr></thead>' +
           '<tbody role="rowgroup">' + rows + '</tbody>' +
@@ -1023,6 +1109,7 @@ main:focus{outline:none}
     else if (state.view === 'medsurg') container.innerHTML = renderMedSurgView();
     else if (state.view === 'labs') container.innerHTML = renderLabsView();
 
+    if ($('labFind')) $('labFind').addEventListener('input', filterLabs);
     var sInput = $('chSearchInput');
     if (sInput) {
       sInput.addEventListener('input', function () {
@@ -1049,6 +1136,11 @@ main:focus{outline:none}
       try { history.pushState(null, '', '#' + state.view); } catch (err) {}
       window.scrollTo(0, 0);
       render();
+      focusHeading();
+    } else if (act === 'clear-places') {
+      try { localStorage.removeItem('osn-places'); } catch (err) {}
+      $('keep').remove();
+      showToast('The list is cleared. Quiz answers and pages read are still saved inside each chapter.');
       focusHeading();
     } else if (act === 'toggle-cite') {
       var box = $('citeBox');
@@ -1101,6 +1193,26 @@ main:focus{outline:none}
     render();
   }
   window.addEventListener('hashchange', syncFromHash);
+  /* Coming back with the Back button shows a kept copy of the page: bring "Continue reading" up to date */
+  /* Fetch the search index as soon as the reader goes to the search box, so that the results are ready sooner. Not on a data-saving connection. */
+  // "Skip to content" keeps the address (#medsurg, #labs), so a reload stays on the same view, and shows the heading below the header.
+  document.querySelector('.skip-link').addEventListener('click', function (e) {
+    e.preventDefault();
+    $('mainContainer').focus({ preventScroll: true });
+    window.scrollTo({ top: 0, behavior: 'instant' });
+  });
+  $('mainContainer').addEventListener('focusin', function early(e) {
+    if (e.target.id !== 'homeFind') return;
+    this.removeEventListener('focusin', early);
+    var net = navigator.connection;
+    if (net && net.saveData) return;
+    var link = document.createElement('link'), url = this.getAttribute('data-index');
+    if (link.relList && link.relList.supports && link.relList.supports('prefetch')) {   /* goes on after the reader leaves the page */
+      link.rel = 'prefetch'; link.as = 'fetch'; link.crossOrigin = 'anonymous'; link.href = url;
+      document.head.appendChild(link);
+    } else fetch(url).catch(function () {});
+  });
+  window.addEventListener('pageshow', function (e) { if (e.persisted && state.view !== 'labs') render(); });
   syncFromHash();
 })();
 </script>

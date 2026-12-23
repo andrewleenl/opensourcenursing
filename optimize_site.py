@@ -28,7 +28,8 @@ What it does:
      (assets/search/).
   9. Logo. Every chapter's header gets the maple-leaf logo and the lettered
      title in place of the old "ON" square (pictures in assets/img/logo/).
- 10. Sitemap. The Games page and last-updated dates are added to sitemap.xml
+ 10. Footer. The site's own pages share the homepage's footer style.
+ 11. Sitemap. The Games page and last-updated dates are added to sitemap.xml
      (the dates come from Git; without Git this step is skipped).
 
 It is safe to run again and again: pages that are already done are left alone.
@@ -323,12 +324,13 @@ def switch_google_fonts(page, rules, dry):
 
 # Every kind of file a page can link to in assets/, for the "no longer used" check. It includes .svg (the logo, the
 # book covers on the homepage and some figures), which ASSET_URL_RE leaves out because --embed cannot put one back in a page.
-USED_ASSET_RE = re.compile(r"(?:\.\./)*assets/(?:fonts|img|og|search)/[A-Za-z0-9._/-]+\.[A-Za-z0-9]+")
+USED_ASSET_RE = re.compile(r"(?:\.\./)*assets/(?:fonts|img|og|practice|search)/[A-Za-z0-9._/-]+\.[A-Za-z0-9]+")
 
 
 def referenced_assets():
     used = set()
-    for page in pages():
+    # The course backups are made by _tools/course_backup and not tidied here, but they use the same pictures
+    for page in pages() + sorted(glob.glob("pnur*/*.html")):
         with open(page, encoding="utf-8") as fh:
             text = fh.read()
         for m in USED_ASSET_RE.finditer(text.replace("\\/", "/")):
@@ -408,12 +410,45 @@ ONE_H1 = """<script id="osn-one-h1">
     h.style.cssText = "position:absolute!important;width:1px!important;height:1px!important;padding:0!important;margin:-1px!important;overflow:hidden!important;clip:rect(0,0,0,0)!important;white-space:nowrap!important;border:0!important";
     main.parentNode.insertBefore(h, main);
   }
+  var top = document.querySelector("header.osn-header");      /* inside a landmark, where every screen reader looks */
+  if(top && !top.contains(h)) top.appendChild(h);
+  Array.prototype.forEach.call(document.querySelectorAll("body>.topbar:not([role])"), function(e){ e.setAttribute("role", "region"); e.setAttribute("aria-label", "Chapter bar"); });
   function shown(e){ return !e.closest("[data-osn-hid]") && e.getClientRects().length > 0; }
   function sync(){
     /* a chapter title shown as a main heading outside the page area (for example in the chapter menu) is a label */
     Array.prototype.forEach.call(document.querySelectorAll("h1"), function(e){ if(e !== h && !main.contains(e) && !e.hasAttribute("role")) e.setAttribute("role", "none"); });
     var own = Array.prototype.some.call(main.querySelectorAll("h1"), shown);
     if(h.hidden !== own) h.hidden = own;
+    levels(own);
+    names();
+    Array.prototype.forEach.call(document.querySelectorAll("nav h3,nav h4"), function(e){ e.setAttribute("aria-level", 2); });      /* labels in the chapter menu, which some chapters redraw */
+  }
+  /* Two boxes of one kind on a page: the second is announced as "Advanced 2". An empty corner cell of a table gets the hidden word "Item". */
+  function names(){
+    var seen = {};
+    Array.prototype.forEach.call(main.querySelectorAll("aside[aria-label]"), function(e){
+      var t = e.getAttribute("data-osn-label") || e.getAttribute("aria-label");
+      seen[t] = (seen[t] || 0) + 1;
+      if(seen[t] > 1){ e.setAttribute("data-osn-label", t); e.setAttribute("aria-label", t + " " + seen[t]); }
+    });
+    Array.prototype.forEach.call(main.querySelectorAll("th:empty"), function(e){
+      var s = document.createElement("span"); s.textContent = "Item";
+      s.style.cssText = "position:absolute!important;width:1px!important;height:1px!important;overflow:hidden!important;clip:rect(0,0,0,0)!important;white-space:nowrap!important";
+      e.appendChild(s);
+    });
+  }
+  /* Screen readers move through a page by heading level, so no level may be skipped: a box title (h4) straight under the
+     page title (h1) is announced as level 2. The look does not change. */
+  function levels(own){
+    var open = [];
+    Array.prototype.forEach.call(main.querySelectorAll("h1,h2,h3,h4,h5,h6"), function(e){
+      if(!shown(e) || e.getAttribute("role") === "none") return;
+      var n = +e.tagName.charAt(1);
+      while(open.length && open[open.length - 1] >= n) open.pop();
+      open.push(n);
+      var at = n === 1 ? 1 : Math.max(2, open.length + (own ? 0 : 1));
+      if(at === n) e.removeAttribute("aria-level"); else if(e.getAttribute("aria-level") !== String(at)) e.setAttribute("aria-level", at);
+    });
   }
   new MutationObserver(sync).observe(main, {childList: true, subtree: true});
   window.addEventListener("hashchange", function(){ setTimeout(sync, 0); });
@@ -678,6 +713,23 @@ def search_entries():
                 continue
             out.append({"b": book, "f": url, "c": c, "t": M.get("title", ""), "p": p.get("id", ""),
                         "h": plain(p.get("title", "")), "x": x})
+    # The Clinical Nursing Skills reference page, one entry for each part. Skills A to Z and the crosswalk repeat the chapters.
+    ref = "Clinical_Nursing_Skills/reference.html"
+    if os.path.exists(ref):
+        with open(ref, encoding="utf-8") as fh:
+            body = re.search(r"<main\b[^>]*>(.*?)</main>", fh.read(), re.S).group(1)
+        for part in re.split(r"(?=<h2 id=)", body)[1:]:
+            pid, head = re.match(r'<h2 id="([^"]+)"[^>]*>(.*?)</h2>', part, re.S).groups()
+            if pid not in ("skills", "competencies"):
+                out.append({"b": "c", "f": ref[:-5], "c": "Clinical Skills", "t": "Reference", "p": pid, "h": plain(head),
+                            "x": plain(part[part.index("</h2>") + 5:])})
+    # Appendix A, the lab table on the homepage (index.html#labs)
+    with open("index.html", encoding="utf-8") as fh:
+        m = re.search(r"var SI_LABS = (\[.*?\]);\r?\n", fh.read())
+    if m:
+        out.append({"b": "m", "f": "./", "c": "Appendix A", "t": "Medical-Surgical Nursing", "p": "labs", "h": "Canadian Lab Values",
+                    "x": "Normal ranges and critical values, adult reference intervals in SI units. " + " ".join(
+                        "%s (%s): normal range %s, critical value %s." % tuple(r[:4]) for r in json.loads(m.group(1)))})
     return out
 
 
@@ -691,8 +743,14 @@ def build_search(dry):
     with open("search.html", encoding="utf-8", newline="") as fh:
         text = fh.read()
     new = re.sub(r'data-index="[^"]*"', 'data-index="%s"' % path, text, count=1)
+    with open("index.html", encoding="utf-8", newline="") as fh:      # the homepage starts the download early
+        home = fh.read()
+    home_new = re.sub(r'data-index="[^"]*"', 'data-index="%s"' % path, home, count=1)
     if dry:
-        return "search index: %d pages (%d KB)%s" % (len(entries), len(data) // 1024, "" if new == text else ", would update")
+        return "search index: %d pages (%d KB)%s" % (len(entries), len(data) // 1024, "" if new == text and home_new == home else ", would update")
+    if home_new != home:
+        with open("index.html", "w", encoding="utf-8", newline="") as fh:
+            fh.write(home_new)
     if not os.path.exists(path):
         os.makedirs(SEARCH_DIR, exist_ok=True)
         with open(path, "wb") as fh:
@@ -707,6 +765,96 @@ def build_search(dry):
     if new != text:
         return "search index rebuilt: %d pages (%d KB before compression)" % (len(entries), len(data) // 1024)
     return None
+
+
+# ---------------------------------------------------------------- Mixed Practice (mixed-practice.html)
+PRACTICE_PAGE = "mixed-practice.html"
+PRACTICE_DIR = ASSETS + "/practice"
+PERSON = r"(?:Mr|Mrs|Ms|Mx|Miss|Dr)\.?\s+[A-Z\u00c9][\w'\u2019\u00e9\u00e8\u00f4-]+"
+
+
+def stands_alone(q, page):
+    """True for a choice or calculation question that makes sense away from its chapter: no case, no patient met earlier, no figure."""
+    if page.get("case") or any(q.get(k) for k in ("pre", "stage", "data")) or q.get("type") not in (None, "mc", "sata", "calc") or (q.get("type") != "calc" and len(q.get("opts") or []) < 3):
+        return False
+    s = re.sub(r"\s+", " ", htmlmod.unescape(re.sub(r"<[^>]+>", " ", q["stem"]))).strip()
+    for m in re.finditer(PERSON, s):
+        if not re.search(re.escape(m.group(0)) + r"[^.?]{0,40}?,\s*(?:aged\s*)?\d{1,3}\b", s) and not re.search(r"\b\d{1,3}[- ]year[- ]old", s):
+            return False
+    if re.search(r"\b(the same (client|patient)|this (client|patient|resident)|these results|now has|the next (day|morning)|later that|"
+                 r"question \d|above|earlier|previous question|figure \d|table \d)\b", s, re.I):
+        return False
+    return not re.match(r"(?:[^.,]{0,40}, )?the (client|patient|resident) with\b", s, re.I)
+
+
+def practice_bank():
+    books, topics, chapters, questions = ["Medical-Surgical Nursing", "Clinical Nursing Skills"], [], [], []
+    where = {}
+    for b, files in enumerate((sorted(glob.glob("Medical-Surgical_Nursing/Ch[0-9][0-9]_*.html")), sorted(glob.glob("Clinical_Nursing_Skills/CNS[0-9][0-9]_*.html")))):
+        for f in files:
+            f = f.replace("\\", "/")
+            with open(f, encoding="utf-8") as fh:
+                d = chapter_data(fh.read())
+            n, c, address = int(d["meta"]["chapter"]), len(chapters), f[:-5]
+            chapters.append({"b": b, "f": address, "t": "%s, Chapter %d: %s" % (books[b], n, d["meta"]["title"])})
+            where[b, n] = c
+            page_of = {q: p for p in d["pages"] for q in p.get("qids") or []}
+
+            def link(m):      # a link inside an explanation: "#s5-1" or "Ch06_...html" belongs to the chapter
+                h = m.group(2)
+                if re.match(r"[a-z]+:|/", h):
+                    return m.group(0)
+                h = address + h if h.startswith("#") else os.path.normpath(os.path.dirname(f) + "/" + h).replace("\\", "/")
+                return m.group(1) + re.sub(r"\.html(?=$|[#?])", "", h) + m.group(3)
+            for q in d["questions"]:
+                p = page_of.get(q["id"])
+                if not p or not stands_alone(q, p):
+                    continue
+                e = {"id": "%d-%d-%s" % (b, n, q["id"]), "c": c, "p": p["id"], "s": q["stem"], "o": q["opts"], "a": q["ans"], "r": q["rat"] if q["rat"].lstrip().startswith("<p") else "<p>%s</p>" % q["rat"]}
+                e["r"], e["s"] = (re.sub(r'(<a\b[^>]*?href=")([^"]+)(")', link, e[k]) for k in ("r", "s"))
+                if q.get("type") == "calc":      # a typed number: key, unit and the room allowed for rounding
+                    e.update(o=[], a=[], k=float(q["key"][0] if isinstance(q["key"], list) else q["key"]), w=q["answer"], u=q["unit"], t=q.get("tol") or 0)
+                elif q.get("multi"):
+                    e["m"] = 1
+                if q.get("tag") == "RN":
+                    e["rn"] = 1
+                questions.append(e)
+    with open("index.html", encoding="utf-8") as fh:
+        for name, title, nums in re.findall(r'\["[IVX]+", "(Unit [IVX]+)", "([^"]+)", \[([\d, ]+)\]', fh.read()):
+            topics.append({"b": 0, "n": name + ": " + title, "c": [where[0, int(x)] for x in nums.split(",")]})
+    with open("Clinical_Nursing_Skills/index.html", encoding="utf-8") as fh:
+        for part in re.split(r'<h2 class="sm-part">', fh.read())[1:]:
+            title, rest = part.split("</h2>", 1)
+            nums = sorted({int(x) for x in re.findall(r'href="CNS(\d\d)_', rest.split("<h2", 1)[0])})
+            topics.append({"b": 1, "n": htmlmod.unescape(title), "c": [where[1, x] for x in nums]})
+    assert sorted(c for t in topics for c in t["c"]) == list(range(len(chapters))), "a chapter is in no unit or part, or in two"
+    return {"books": books, "topics": topics, "chapters": chapters, "questions": questions}
+
+
+def build_practice(dry):
+    if not os.path.exists(PRACTICE_PAGE):
+        return None
+    bank = practice_bank()
+    data = json.dumps(bank, ensure_ascii=False, separators=(",", ":")).encode("utf-8")
+    name = "practice-%s.json" % hashlib.sha1(data).hexdigest()[:10]
+    path = PRACTICE_DIR + "/" + name
+    with open(PRACTICE_PAGE, encoding="utf-8", newline="") as fh:
+        text = fh.read()
+    new = re.sub(r'data-bank="[^"]*"', 'data-bank="%s"' % path, text, count=1)
+    if new == text and os.path.exists(path):
+        return None
+    note = "mixed practice: %d questions (%d KB before compression)" % (len(bank["questions"]), len(data) // 1024)
+    if dry:
+        return note + ", would update"
+    os.makedirs(PRACTICE_DIR, exist_ok=True)
+    with open(path, "wb") as fh:
+        fh.write(data)
+    with open(PRACTICE_PAGE, "w", encoding="utf-8", newline="") as fh:
+        fh.write(new)
+    for old in glob.glob(PRACTICE_DIR + "/practice-*.json"):
+        if os.path.basename(old) != name:
+            os.remove(old)
+    return note
 
 
 # ---------------------------------------------------------------- sitemap
@@ -916,6 +1064,564 @@ def plain_links(text):
     return text.replace(">Platform Home<", ">Home<")
 
 
+FOOTER_CSS = """/* Footer, Home link and plain list links in the homepage's style (optimize_site.py) */
+.footer-links{gap:0 24px}
+.foot-link{display:inline-flex;align-items:center;min-height:44px;font-weight:600;color:var(--primary);text-decoration:underline;text-decoration-thickness:1px;text-underline-offset:4px}
+.foot-link:hover{text-decoration-thickness:2px}
+.back{margin:0 0 8px}
+main.page li>a:not([class]){color:var(--primary);font-weight:600;text-decoration-thickness:1px;text-underline-offset:3px}
+"""
+
+
+def site_footer(text):
+    """The site's own pages (search, errata, games...) get the homepage's footer words and underlined links."""
+    foot = re.search(r'<footer class="site-footer">.*?</footer>', text, re.S)
+    if not foot:
+        return text
+    new = foot.group(0).replace("</strong> &mdash; Authored &amp; Maintained by <strong>", "</strong>, written and maintained by <strong>")
+    new = new.replace("</strong> &bull; Open Source Nursing.<br>", "</strong>.<br>")
+    new = new.replace('<a class="btn outline sm"', '<a class="foot-link"')
+    text = text.replace(foot.group(0), new)
+    text = text.replace('<p class="back"><a class="btn outline sm"', '<p class="back"><a class="foot-link"')
+    return text if ".foot-link{" in text and 'id="osn-footer"' not in text else set_block(
+        text, "osn-footer", '<style id="osn-footer">\n%s</style>\n' % FOOTER_CSS, "head-end")
+
+
+# ---------------------------------------------------------------- "Continue reading" on the homepage
+PLACE = r'''<script id="osn-place">
+/* Remembers the last page opened in each chapter, on this device only, for "Continue reading" on the homepage
+   (optimize_site.py), and how much of it was read, for the chapter lists. Kept in localStorage "osn-places", newest first. */
+(function(){
+  var KEY = "osn-places", D = null;
+  if(!/^http/.test(location.protocol)) return;
+  function note(){
+    var id = decodeURIComponent(location.hash.slice(1));
+    if(!id || id === "home") return;   /* the opening page is not a place to come back to */
+    try {
+      D = D || JSON.parse(document.getElementById("data").textContent);
+      var page = D.pages.filter(function(p){ return p.id === id; })[0];
+      if(!page) return;
+      var M = D.meta, side = document.getElementById("side");
+      var n = /(\d+) of (\d+) pages/.exec(side ? side.textContent : "");
+      var path = location.pathname.replace(/\.html$/, "");
+      var box = document.createElement("div"); box.innerHTML = page.title || "";
+      var all = JSON.parse(localStorage.getItem(KEY) || "[]").filter(function(x){ return x.u !== path; });
+      all.unshift({ u: path, p: id, c: M.label || "Chapter " + M.chapter, t: M.title, h: box.textContent, n: n ? +n[1] : 0, of: n ? +n[2] : 0 });
+      localStorage.setItem(KEY, JSON.stringify(all.slice(0, 100)));
+    } catch(e){}
+  }
+  function soon(){ setTimeout(note, 60); }   /* after the chapter has drawn the page and counted it */
+  window.addEventListener("hashchange", soon);
+  window.addEventListener("pagehide", note);   /* the count may have gone up since */
+  soon();
+})();
+</script>
+'''
+
+
+# ---------------------------------------------------------------- "Questions to go over again" under the cases and practice questions
+AGAIN_CSS = r'''<style id="osn-again-css">
+.osn-again{margin:2rem 0 1.5rem;padding:1rem 0 0;border-top:2px solid var(--line-strong,var(--line,#8A94A6))}
+.osn-again h2{margin:0 0 .4rem!important;padding:0!important;border:0!important;font-size:1.2rem!important}
+.osn-again ul{margin:.4rem 0 0;padding:0;list-style:none}
+.osn-again li{margin:0;padding:.55rem 0;border-bottom:1px solid var(--line,#D5DAE3)}
+.osn-again li:last-child{border-bottom:0}
+@media print{.osn-again{display:none!important}}
+</style>
+'''
+AGAIN = r'''<script id="osn-again">
+/* Under the cases and practice questions: the questions this reader has missed in the chapter, each with a link to it
+   (optimize_site.py). The chapters save an answer as {ok} or {correct}; Chapter 15 saves only the choice, Chapter 23 has "res". */
+(function(){
+  "use strict";
+  var D, main = document.querySelector("main"), go = "";
+  try { D = JSON.parse(document.getElementById("data").textContent); } catch(e){ return; }
+  if(!main || !D.meta || !D.questions || !D.questions.length) return;
+  var pageOf = {}; D.pages.forEach(function(p){ (p.qids || []).forEach(function(q){ pageOf[q] = p; }); });
+  function right(st, q){
+    if(st.res && q.id in st.res) return st.res[q.id];
+    var a = (st.ans || st.q || {})[q.id];
+    if(!a || a.done === false || a.checked === false) return null;
+    if(typeof a.ok === "boolean") return a.ok;
+    if(typeof a.correct === "boolean") return a.correct;
+    return a.checked && a.sel && q.ans ? a.sel.slice().sort().join() === q.ans.slice().sort().join() : null;
+  }
+  function missed(){
+    var st = {}; try { st = JSON.parse(localStorage.getItem(D.meta.store)) || {}; } catch(e){}
+    return D.questions.filter(function(q){ return pageOf[q.id] && right(st, q) === false; });
+  }
+  function card(id){
+    var re = new RegExp("(^|[^a-z0-9])" + id + "$", "i");
+    return [].filter.call(main.querySelectorAll(".bk-q"), function(c){
+      var i = c.querySelector("input:not([name^=qf-]),button.opt");
+      return [c.id, c.getAttribute("data-q"), c.getAttribute("data-qid"), c.getAttribute("data-qf"), i && i.name].some(function(s){ return s && re.test(s); });
+    })[0];
+  }
+  function text(h){ var e = document.createElement("div"); e.innerHTML = h; var s = e.textContent.replace(/\s+/g, " ").trim(); return s.length > 110 ? s.slice(0, 110).replace(/\s+\S*$/, "") + "…" : s; }
+  function show(id, n){
+    var c = card(id);
+    if(!c){ if(n) setTimeout(function(){ show(id, n - 1); }, 60); return; }
+    c.style.scrollMarginTop = "90px"; c.scrollIntoView({behavior: "instant"}); c.tabIndex = -1; c.focus({preventScroll: true});
+  }
+  function draw(){
+    var here = location.hash.slice(1), p = D.pages.filter(function(p){ return p.id === here; })[0], old = main.querySelector(".osn-again");
+    var list = p && (p.qids || []).length ? missed() : [], key = here + list.map(function(q){ return q.id; });
+    if(old && old.getAttribute("data-key") === key) return;
+    if(old) old.remove();
+    if(!list.length) return;
+    var pager = main.querySelector(".pager"), last = main.querySelectorAll(".bk-q"); last = last[last.length - 1];
+    if(!pager && !last) return;
+    var s = document.createElement("section"), h = document.createElement("h2"), t = document.createElement("p"), ul = document.createElement("ul");
+    s.className = "osn-again"; s.setAttribute("data-key", key); s.setAttribute("aria-labelledby", "osn-again-h"); h.id = "osn-again-h";
+    h.textContent = "Questions to go over again";
+    t.textContent = "You missed " + (list.length === 1 ? "1 question" : list.length + " questions") + " in this chapter. Read the rationale, then try again.";
+    list.forEach(function(q){
+      var li = document.createElement("li"), a = document.createElement("a");
+      a.href = "#" + pageOf[q.id].id; a.textContent = "Question " + q.n; a.setAttribute("data-again", q.id);
+      li.appendChild(a); li.appendChild(document.createTextNode(": " + text(q.stem))); ul.appendChild(li);
+    });
+    s.append(h, t, ul);
+    if(pager) pager.parentNode.insertBefore(s, pager); else last.parentNode.appendChild(s);
+  }
+  main.addEventListener("click", function(e){
+    var a = e.target.closest && e.target.closest("a[data-again]");
+    if(!a){ setTimeout(draw, 80); return; }
+    go = a.getAttribute("data-again");
+    if(a.hash === location.hash){ e.preventDefault(); show(go, 0); go = ""; }
+  });
+  function soon(){ setTimeout(function(){ draw(); if(go){ show(go, 20); go = ""; } }, 80); }
+  window.addEventListener("hashchange", soon);
+  if(document.readyState === "complete") soon(); else window.addEventListener("load", soon);
+})();
+</script>
+'''
+
+
+# ---------------------------------------------------------------- "Start this page over" on pages with questions
+OVER_CSS = r'''<style id="osn-over-css">
+.osn-over{clear:both;display:flex;flex-wrap:wrap;align-items:center;gap:.5rem 1rem;margin:1.2rem 0}
+.osn-over span{font-weight:600}
+.osn-over button{min-height:44px;padding:.5rem 1rem;border:1.5px solid var(--line-strong,#66768A);border-radius:6px;background:var(--surface,#fff);color:var(--ink,#1F2933);font:inherit;font-weight:700;cursor:pointer}
+@media print{.osn-over{display:none!important}}
+</style>
+'''
+OVER = r'''<script id="osn-over">
+/* Clears every answer on the open page, by pressing each question's own "Try again" (optimize_site.py). When a page is
+   opened with two or more answers, the button is above the questions; while you work, it is below them. A page with
+   its own reset button is left alone. */
+(function(){
+  "use strict";
+  var main = document.querySelector("main"), top = false, busy = false;
+  if(!main || !document.getElementById("data")) return;
+  function seen(e){ return e.getClientRects().length > 0; }
+  function cards(){ return [].filter.call(main.querySelectorAll(".bk-q"), seen); }
+  /* "Try again" of each answered question. Many chapters show that button from the start, so look for the feedback too. */
+  function again(){
+    return cards().map(function(q){
+      var fb = [].some.call(q.querySelectorAll("[class*=feedback],.fb,[class*=rationale],.rat,.verdict,[role=status]"), function(e){ return seen(e) && e.textContent.trim().length > 40; });
+      return fb && [].filter.call(q.querySelectorAll("button"), function(b){ return /^\s*try (this )?again\s*$/i.test(b.textContent) && seen(b); })[0];
+    }).filter(Boolean);
+  }
+  function own(){ return [].some.call(main.querySelectorAll("button"), function(b){ return !b.closest(".osn-over,.bk-q") && /^\s*(reset|clear|start) .*(page|case|questions|over)/i.test(b.textContent); }); }
+  function draw(opened){
+    if(busy) return;
+    var old = main.querySelector(".osn-over"), c = cards(), n = again().length;
+    if(opened) top = n > 1;
+    if(n < 2 || c.length < 2 || own()){ if(old) old.remove(); return; }
+    var key = (top ? "top" : "end") + n + "/" + c.length;
+    if(old && old.getAttribute("data-key") === key) return;
+    if(old) old.remove();
+    var d = document.createElement("div"), s = document.createElement("span"), b = document.createElement("button");
+    d.className = "osn-over"; d.setAttribute("data-key", key);
+    s.textContent = "You have answered " + n + " of the " + c.length + " questions on this page.";
+    b.type = "button"; b.textContent = "Clear them and start over"; b.addEventListener("click", over);
+    d.append(s, b);
+    if(top) c[0].parentNode.insertBefore(d, c[0]); else c[c.length - 1].after(d);
+  }
+  function over(){ if(!busy){ busy = true; clear(0, 0); } }
+  function clear(n, quiet){      /* some chapters redraw the page after each click, so look again before stopping */
+    for(var b; n < 200 && (b = again()[0]); n++){ b.click(); quiet = 0; }
+    if(quiet < 3 && n < 200){ setTimeout(function(){ clear(n, quiet + 1); }, 60); return; }
+    busy = false; top = false; draw(false);
+    var f = cards()[0]; if(!f) return;
+    f.style.scrollMarginTop = "90px"; f.tabIndex = -1; f.style.outline = "none";
+    f.focus({preventScroll: true}); f.scrollIntoView({behavior: "instant"});
+  }
+  main.addEventListener("click", function(){ setTimeout(function(){ draw(false); }, 90); });
+  function soon(){ setTimeout(function(){ draw(true); }, 60); }
+  window.addEventListener("hashchange", soon);
+  soon();
+})();
+</script>
+'''
+
+
+# ---------------------------------------------------------------- "How to cite this chapter" on the About page
+CITE_CSS = r'''<style id="osn-cite-css">
+.osn-cite{display:flex;flex-wrap:wrap;align-items:center;gap:.4rem .9rem;margin:.5rem 0 1.4rem}
+.osn-cite button{min-height:44px;padding:.5rem 1rem;border:1.5px solid var(--line-strong,#66768A);border-radius:6px;background:var(--surface,#fff);color:var(--ink,#1F2933);font:inherit;font-weight:700;cursor:pointer}
+@media print{.osn-cite{display:none!important}}
+</style>
+'''
+CITE = r'''<script id="osn-cite">
+/* One APA citation for every chapter, with the chapter's own address and a Copy button (optimize_site.py).
+   Med-surg chapters wrote theirs in several ways, and two had none, so it is made here from the chapter's title.
+   Clinical Skills keeps its words and gets the address. Survival Math cites the whole book, as its About page says. */
+(function(){
+  "use strict";
+  var main = document.querySelector("main"), data = document.getElementById("data"), M;
+  if(!main || !data) return;
+  var path = location.pathname.replace(/\.html$/, ""), book = /Medical-Surgical_Nursing/.test(path) ? "m" : /Clinical_Nursing_Skills/.test(path) ? "c" : "s",
+      url = "https://opensourcenursing.ca" + path;
+  function link(){ var a = document.createElement("a"); a.href = url; a.textContent = url; a.style.overflowWrap = "anywhere"; return a; }
+  function sentence(t){      /* APA: capitals only for the first word and for names */
+    t = t.split(" ").map(function(w){ return /^(Canada|Indigenous|HIV)\b/.test(w) ? w : w.toLowerCase(); }).join(" ");
+    return t.charAt(0).toUpperCase() + t.slice(1);
+  }
+  function draw(){
+    if(!/^#about\b/.test(location.hash) || main.querySelector(".osn-cite")) return;
+    var H = [].slice.call(main.querySelectorAll("h2,h3,h4")), h = H.filter(function(e){ return /\bcite\b/i.test(e.textContent); })[0], p = h && h.nextElementSibling;
+    if(!h && book === "m"){
+      var at = H.filter(function(e){ return /contact|errata|clinical use|progress/i.test(e.textContent); })[0]; if(!at) return;
+      h = document.createElement(at.tagName); h.className = at.className; h.textContent = "How to cite this chapter"; p = document.createElement("p"); at.before(h, p);
+    }
+    if(!p) return;
+    if(book === "m"){
+      M = M || JSON.parse(data.textContent).meta;
+      var i = document.createElement("em"); i.textContent = "Medical-surgical nursing: A Canadian open text";
+      p.replaceChildren("Lee, A. (2026). Chapter " + M.chapter + ": " + sentence(M.title) + ". In ", i, ". Open Source Nursing. ", link());
+    } else if(book === "c"){ var a = p.querySelector("a"); if(a) a.replaceWith(link()); }
+    if(!navigator.clipboard) return;
+    var d = document.createElement("div"), b = document.createElement("button"), s = document.createElement("span");
+    d.className = "osn-cite"; b.type = "button"; b.textContent = "Copy citation"; s.setAttribute("role", "status"); d.append(b, s); p.after(d);
+    b.addEventListener("click", function(){
+      var text = p.textContent.replace(/\s+/g, " ").trim(), html = p.innerHTML.replace(/ (style|class|target|rel)="[^"]*"/g, "");
+      function ok(){ s.textContent = "Copied"; setTimeout(function(){ s.textContent = ""; }, 4000); }
+      function plain(){ navigator.clipboard.writeText(text).then(ok, function(){ s.textContent = "Copying is blocked in this browser. Select the citation instead."; }); }
+      try { navigator.clipboard.write([new ClipboardItem({"text/plain": new Blob([text], {type: "text/plain"}), "text/html": new Blob([html], {type: "text/html"})})]).then(ok, plain); }      /* keeps the italics in Word */
+      catch(e){ plain(); }
+    });
+  }
+  function soon(){ setTimeout(draw, 60); }
+  window.addEventListener("hashchange", soon);
+  main.addEventListener("click", function(e){ if(!e.target.closest(".osn-cite")) soon(); });
+  soon();
+})();
+</script>
+'''
+
+
+# ---------------------------------------------------------------- "Chapter PDF" on the opening page of a Clinical Skills chapter
+CHAPTER_PDF = r'''<script id="osn-pdf">
+/* The chapter's own PDF, beside "Start reading" (optimize_site.py adds this only when the file is in chapters/) */
+(function(){
+  function draw(){
+    var row = document.querySelector("main .osn-x-row"), first = row && row.querySelector("a");
+    if(!first || row.querySelector(".osn-pdf")) return;
+    var a = document.createElement("a"); a.className = "osn-x-btn osn-pdf"; a.textContent = "Chapter PDF"; a.setAttribute("download", "");
+    a.href = "chapters/" + location.pathname.split("/").pop().replace(/\.html$/, "") + ".pdf"; first.after(a);
+  }
+  draw(); window.addEventListener("hashchange", function(){ setTimeout(draw, 0); setTimeout(draw, 80); });
+})();
+</script>
+'''
+
+
+# ---------------------------------------------------------------- "Report a mistake on this page" in a chapter's footer
+REPORT = r'''<script id="osn-report">
+/* Opens the reader's own email program with the book, chapter, page and address filled in (optimize_site.py).
+   Words that are selected on the page are quoted. Nothing is sent until the reader sends it. */
+(function(){
+  var mail = document.querySelector('footer a[href^="mailto:andrew@"],[role=contentinfo] a[href^="mailto:andrew@"]'), data = document.getElementById("data"), D = null, picked = "";
+  if(!mail || !data) return;
+  var a = document.createElement("a");
+  a.textContent = "Report a mistake on this page"; if(mail.className) a.className = mail.className; if(mail.getAttribute("style")) a.setAttribute("style", mail.getAttribute("style"));
+  mail.after(" \u2022 ", a);
+  function fill(){
+    D = D || JSON.parse(data.textContent);
+    var id = decodeURIComponent(location.hash.slice(1)).split("~")[0], P = D.pages, page = P.filter(function(p){ return p.id === id; })[0] || P.filter(function(p){ return id.indexOf(p.id + "-") === 0; })[0] || P[0];
+    var book = /Medical-Surgical/.test(location.pathname) ? "Med-Surg" : /Clinical_Nursing/.test(location.pathname) ? "Clinical Skills" : "Survival Math", n = String(D.meta.chapter || "").replace(/^(chapter|appendix)\s+/i, ""),
+        where = book + (n ? (/^\d/.test(n) ? ", Ch. " : ", Appendix ") + n : "") + ", " + page.title;
+    a.href = mail.getAttribute("href").split("?")[0] + "?subject=" + encodeURIComponent("Correction: " + where) + "&body=" + encodeURIComponent(
+      "Page: " + where + "\r\nhttps://opensourcenursing.ca" + location.pathname.replace(/\.html$/, "") + "#" + page.id +
+      "\r\n\r\nWhat it says now: " + (picked ? "\u201c" + picked + "\u201d" : "") + "\r\n\r\nWhat is wrong, and a source if you have one: \r\n");
+  }
+  document.addEventListener("selectionchange", function(){      /* choosing the link clears the selection, so remember it */
+    var s = getSelection(), t = String(s).replace(/\s+/g, " ").trim();
+    if(t && s.anchorNode && document.querySelector("main").contains(s.anchorNode)) picked = t.slice(0, 300);
+  });
+  window.addEventListener("hashchange", function(){ picked = ""; fill(); });
+  a.addEventListener("pointerdown", fill); a.addEventListener("focus", fill); a.addEventListener("click", fill);
+  fill();
+})();
+</script>
+'''
+
+
+# ---------------------------------------------------------------- wide tables in the chapters, the reference page and the competency map
+REACH = r'''<script id="osn-reach">
+/* A table that scrolls sideways on a phone can be reached and scrolled with the keyboard (optimize_site.py) */
+(function(){
+  function reach(){
+    [].forEach.call(document.querySelectorAll("main .tbl"), function(t){
+      var c = t.querySelector("caption"), on = t.scrollWidth > t.clientWidth + 1;
+      if(!t.osnReach && t.hasAttribute("tabindex")) return;      /* the chapter sees to it itself */
+      if(on){ t.osnReach = 1; t.tabIndex = 0; t.setAttribute("role", "group"); t.setAttribute("aria-label", (c ? c.textContent.trim() : "Table") + ", scrolls sideways"); }
+      else if(t.osnReach){ t.osnReach = 0; t.removeAttribute("tabindex"); t.removeAttribute("role"); t.removeAttribute("aria-label"); }
+    });
+  }
+  function soon(){ setTimeout(reach, 80); }
+  reach(); window.addEventListener("resize", reach); window.addEventListener("load", reach);
+  window.addEventListener("hashchange", soon); document.addEventListener("click", soon);
+})();
+</script>
+'''
+
+
+# ---------------------------------------------------------------- "5 of 15 pages read" on a book's list of chapters
+READ_LIST = r'''<script id="osn-read-list">
+/* Beside each chapter this reader has started: how many of its pages were read, on this device (optimize_site.py) */
+(function(){
+  var places = [], css = document.createElement("style");
+  try { places = JSON.parse(localStorage.getItem("osn-places")) || []; } catch(e){}
+  css.textContent = ".osn-read{display:block;margin-top:2px;font-size:.88rem;font-weight:600;color:#2A6B45}" +
+    "html[data-theme=dark] .osn-read{color:#8FD3A8}@media (prefers-color-scheme:dark){html:not([data-theme=light]) .osn-read{color:#8FD3A8}}";
+  document.head.appendChild(css);
+  places.forEach(function(x){
+    if(!x || !(x.n > 0) || !x.of) return;
+    [].forEach.call(document.querySelectorAll("main .sm-lva"), function(a){
+      if(a.pathname.replace(/\.html$/, "") !== x.u) return;
+      var s = document.createElement("span"); s.className = "osn-read";
+      s.textContent = x.n >= x.of ? "All " + (+x.of) + " pages read" : (+x.n) + " of " + (+x.of) + " pages read";
+      (a.querySelector(".ti") || a).appendChild(s);
+    });
+  });
+})();
+</script>
+'''
+
+
+# ---------------------------------------------------------------- "Next chapter" on the last page of a chapter
+# A chapter's text is written and arranged by scripts. Without this the footer shows first and the page jumps as it fills.
+STEADY_CSS = '''<style id="osn-steady-css">
+html{scroll-behavior:auto!important}      /* a new page opens at its top at once; six chapters used to glide there */
+/* Until the page is arranged, only the header shows. If a script fails, the rest appears by itself after 2 seconds. */
+@media screen{html.osn-wait body>:not(.skip,.skip-link,.osn-header){opacity:0;animation:osn-show 0s 2s forwards}}
+@keyframes osn-show{to{opacity:1}}
+</style>
+'''
+STEADY = '''<script id="osn-steady">
+/* Show the page once it is arranged, in one step, so nothing jumps. Added by optimize_site.py. */
+(function(){
+  var h = document.documentElement, shown = false;
+  h.classList.add("osn-wait");
+  function show(){
+    if(shown) return; shown = true;
+    requestAnimationFrame(function(){ requestAnimationFrame(function(){ h.classList.remove("osn-wait"); }); });
+    setTimeout(function(){ h.classList.remove("osn-wait"); }, 150);      /* a tab in the background draws no frames */
+  }
+  document.addEventListener("DOMContentLoaded", function(){
+    setTimeout(show, 600);
+    if(document.fonts && document.fonts.ready) document.fonts.ready.then(function(){ setTimeout(show, 0); }); else show();
+  });
+})();
+</script>
+'''
+
+
+# Many chapters move the keyboard focus into the text as soon as they open, past "Skip to content", Home and the menu.
+START = r'''<script id="osn-start">
+/* Keyboard: a chapter opened from its start begins at the top, so the first Tab reaches "Skip to content". After a page
+   turn the focus is in the text. "Skip to content" goes to the text of the open page; its address, #main, used to be
+   taken for an unknown page, which opened the front page of the chapter. Added by optimize_site.py. */
+(function(){
+  var main = document.querySelector("main"), D; if(!main) return;
+  try { D = JSON.parse(document.getElementById("data").textContent); } catch(e){ return; }
+  if(!location.hash){
+    document.body.tabIndex = -1; document.body.style.outline = "none";
+    document.body.focus({preventScroll: true}); document.body.blur();
+    document.body.removeAttribute("tabindex"); document.body.style.outline = "";
+  }
+  function toText(){
+    if(!main.hasAttribute("tabindex")) main.tabIndex = -1;
+    main.style.outline = "none"; main.focus({preventScroll: true});
+  }
+  document.addEventListener("click", function(e){
+    var a = e.target.closest && e.target.closest("a.skip-link,a.skip,a[href='#main'],a[href='#content']");
+    if(!a || main.contains(a)) return;
+    e.preventDefault(); e.stopPropagation();
+    toText(); main.scrollIntoView({block: "start", behavior: "instant"});
+  }, true);
+  window.addEventListener("hashchange", function(){
+    var id = location.hash.slice(1);
+    if(!D.pages.some(function(p){ return p.id === id; })) return;
+    setTimeout(function(){
+      var a = document.activeElement;
+      if(a && a !== document.body && (main.contains(a) || !/^(A|BUTTON)$/.test(a.tagName))) return;
+      toText();
+    }, 60);
+  });
+})();
+</script>
+'''
+
+
+# A chapter draws its pages itself and starts each one at the top, so Back used to lose the reader's place.
+BACK = r'''<script id="osn-back">
+/* Back and Forward return to the line you were reading. The place is kept in the browser's own history for this tab,
+   and nowhere else. A page opened from a link still starts at the top. Added by optimize_site.py. */
+(function(){
+  if(!window.history || !history.replaceState) return;
+  var timer = 0, want = null, busy = 0;
+  function keep(){
+    clearTimeout(timer); timer = 0;
+    if(busy) return;
+    var s = history.state && typeof history.state === "object" ? history.state : {}, y = Math.round(window.scrollY);
+    if(s.osnY === y) return;
+    var t = {}; for(var k in s) t[k] = s[k];
+    t.osnY = y;
+    try { history.replaceState(t, ""); } catch(e){}
+  }
+  function stop(){ busy = 0; }
+  function go(y){
+    var n = ++busy, tries = [0, 60, 180, 400, 800];
+    tries.forEach(function(ms, i){
+      setTimeout(function(){
+        if(busy !== n) return;
+        window.scrollTo({top: y, behavior: "instant"});
+        if(i === tries.length - 1){ busy = 0; keep(); }
+      }, ms);
+    });
+  }
+  function read(s){ return s && typeof s.osnY === "number" && s.osnY > 0 ? s.osnY : null; }
+  window.addEventListener("scroll", function(){ clearTimeout(timer); timer = setTimeout(keep, 150); }, {passive: true});
+  document.addEventListener("click", keep, true);
+  window.addEventListener("pagehide", keep);
+  ["wheel", "touchstart", "keydown", "mousedown"].forEach(function(t){ window.addEventListener(t, stop, {passive: true, capture: true}); });
+  window.addEventListener("popstate", function(e){ busy = 0; want = read(e.state); });
+  window.addEventListener("hashchange", function(){ if(want !== null) go(want); want = null; });
+  var first = read(history.state); if(first !== null) go(first);
+})();
+</script>
+'''
+
+
+NEXT_JS = r'''<script id="osn-next-chapter">
+/* The last page of a chapter gets a link to the next chapter, beside "Previous" (optimize_site.py) */
+(function(){
+  var NEXT = %s;
+  function add(){
+    var pager = document.querySelector("main .pager") || document.querySelector(".pager");
+    if(!pager || pager.querySelectorAll("a").length !== 1 || location.hash.slice(1) !== NEXT.last) return;
+    var a = document.createElement("a"), s = document.createElement("small");
+    a.className = "next"; a.rel = "next"; a.href = NEXT.file;
+    s.textContent = "Next chapter"; a.appendChild(s); a.appendChild(document.createTextNode(NEXT.title));
+    pager.appendChild(a);
+  }
+  function soon(){ setTimeout(add, 0); }   /* after the chapter has drawn the page */
+  window.addEventListener("hashchange", soon);
+  if(document.readyState === "complete") soon(); else window.addEventListener("load", soon);
+})();
+</script>
+'''
+
+
+def next_chapters(all_pages):
+    """{page: the next chapter in its book}. The appendixes of Survival Math follow its last chapter."""
+    out = {}
+    for pattern in (MED_DIR + r"/Ch\d\d_", r"Survival_Math/SM[0-9AB]", r"Clinical_Nursing_Skills/CNS\d\d_"):
+        names = sorted(p for p in all_pages if re.match(pattern, p))   # SM15 sorts before SMA
+        out.update(zip(names, names[1:]))
+    return out
+
+
+def next_chapter(page, text, following):
+    nxt = following.get(page)
+    if not nxt:
+        return text
+    with open(nxt, encoding="utf-8") as fh:
+        M = (chapter_data(fh.read()) or {}).get("meta", {})
+    title = "%s: %s" % (M.get("label") or "Chapter %s" % M.get("chapter"), plain(M.get("title", "")))
+    data = {"file": nxt.rsplit("/", 1)[-1], "title": title, "last": chapter_data(text)["pages"][-1]["id"]}
+    block = NEXT_JS.replace("%s", json.dumps(data, ensure_ascii=False).replace("</", "<\\/"), 1)
+    return set_block(text, "osn-next-chapter", block, "body-end")
+
+
+# ---------------------------------------------------------------- a search result opens at the words that were found
+FOUND = r'''<script id="osn-found">
+/* The Search page adds ?find=word|other word to a chapter's address (optimize_site.py). This goes to the first place
+   the words appear on that page and highlights them all. It changes nothing in the text itself. */
+(function(){
+  var m = /[?&]find=([^&]+)/.exec(location.search), main = document.querySelector("main");
+  if(!m || !main || !document.createTreeWalker) return;
+  var words = [], moved = false, lit = window.CSS && CSS.highlights && window.Highlight;
+  try { words = decodeURIComponent(m[1].replace(/\+/g, " ")).split("|").filter(function(w){ return w.length > 1; }).slice(0, 12); } catch(e){ return; }
+  if(!words.length) return;
+  function plain(s){   /* one character out for each one in, so places in the text stay the same */
+    return s.replace(/[\s\S]/g, function(c){ var d = c.normalize ? c.normalize("NFKD").charAt(0).toLowerCase() : c.toLowerCase(); return d.length === 1 ? d : c; });
+  }
+  function isWord(c){ return !!c && /[a-z0-9]/.test(c); }
+  /* The text of each paragraph, heading, list item or cell as one piece, because PaCO<sub>2</sub> is two */
+  function pieces(){
+    var out = [], w = document.createTreeWalker(main, NodeFilter.SHOW_TEXT), n, last = null;
+    var at = document.getElementById(location.hash.slice(1));   /* a heading inside a long page */
+    var head = at && /^H[1-6]$/.test(at.tagName) ? at : [].filter.call(main.querySelectorAll("h1,h2"), function(h){ return h.offsetParent; })[0];
+    while((n = w.nextNode())){
+      var el = n.parentElement;
+      if(head && head.compareDocumentPosition(n) & 2) continue;   /* above the heading */
+      if(!el || el.closest("script,style,h1,.osn-kicker,[aria-hidden=true]") || !el.offsetParent) continue;
+      var box = el.closest("p,li,td,th,h2,h3,h4,h5,dt,dd,figcaption,summary,button,div,section") || main;
+      if(!last || last.box !== box) out.push(last = {box: box, text: "", nodes: []});
+      last.nodes.push([last.text.length, n]); last.text += n.data;
+    }
+    return out;
+  }
+  function spot(piece, at, isEnd){
+    for(var i = piece.nodes.length - 1; i > 0; i--) if(piece.nodes[i][0] < at || (!isEnd && piece.nodes[i][0] === at)) break;
+    return [piece.nodes[i][1], at - piece.nodes[i][0]];
+  }
+  function look(){
+    var out = [];
+    pieces().forEach(function(piece){
+      var hay = plain(piece.text);
+      words.forEach(function(t){
+        for(var i = hay.indexOf(t); i >= 0 && out.length < 400; i = hay.indexOf(t, i + t.length)){
+          var end = i + t.length;
+          if(isWord(t.charAt(0)) && isWord(hay.charAt(i - 1))) continue;
+          if(t.length <= 4 && isWord(t.charAt(t.length - 1)) && isWord(hay.charAt(end)) && !(hay.charAt(end) === "s" && !isWord(hay.charAt(end + 1)))) continue;
+          if(t === "ms" && hay.charAt(end) === ".") continue;
+          var r = document.createRange(), s = spot(piece, i, false), e = spot(piece, end, true);
+          r.setStart(s[0], s[1]); r.setEnd(e[0], e[1]); out.push(r);
+        }
+      });
+    });
+    return out.sort(function(x, y){ return x.compareBoundaryPoints(Range.START_TO_START, y); });
+  }
+  function show(){
+    var found = look();
+    if(!found.length) return;
+    if(lit){
+      var st = document.createElement("style");
+      st.textContent = "::highlight(osn-found){background-color:#FFE08A;color:#1F2933}";
+      document.head.appendChild(st);
+      CSS.highlights.set("osn-found", new Highlight(...found));
+    }
+    if(moved) return;
+    var y = found[0].getBoundingClientRect().top + window.pageYOffset - window.innerHeight * 0.3;
+    if(y > 60) window.scrollTo(0, y);
+  }
+  ["wheel", "touchmove", "keydown"].forEach(function(e){ window.addEventListener(e, function(){ moved = true; }, {passive: true, once: true}); });
+  function start(){ setTimeout(show, 350); }   /* after the page has set its text beside its figures */
+  if(document.readyState === "complete") start(); else window.addEventListener("load", start);
+  window.addEventListener("hashchange", function(){   /* another page of the chapter: the search is over */
+    if(lit) CSS.highlights.delete("osn-found");
+    try { history.replaceState(history.state, "", location.pathname + location.hash); } catch(e){}
+  });
+})();
+</script>
+'''
+
+
 # ---------------------------------------------------------------- one side menu, and the folded "How to use this chapter"
 SIDE_CSS = r'''/* ==== One side menu for every chapter (optimize_site.py) ==== */
 #side.osn-side{--sm-ink:#1F2933;--sm-title:#1E3A5F;--sm-mute:#536070;--sm-line:#66768A;--sm-track:#D5DCE4;--sm-cur:#E3EAF3;--sm-red:#B3261E;--sm-field:#FFFFFF;--sm-bg:#FFFFFF}
@@ -948,6 +1654,8 @@ html body #side.osn-side #toc a>span+span:not([aria-hidden]+span){flex:none;font
 html body #side.osn-side .theme:has([data-th]){display:none!important} /* chapter 2: the one Theme button below works these */
 html body #side.osn-side [data-osn-theme],html body #side.osn-side .theme-row button,html body #side.osn-side .theme button,html body #side.osn-side .side-foot button,html body #side.osn-side>button{min-height:44px!important;border:1.5px solid var(--sm-line)!important;border-radius:6px!important;font-size:14px!important;font-weight:700!important}
 html body #side.osn-side>button,html body #side.osn-side .theme-row>button:only-of-type,html body #side.osn-side .theme>button:only-of-type,html body #side.osn-side .side-foot>button:only-of-type{display:block!important;width:100%!important;background:transparent!important;color:var(--sm-title)!important}
+html body #side.osn-side .osn-s-all{display:block;margin:8px 0 0;padding:6px 0;color:var(--sm-title)!important;font-size:14px;font-weight:600;line-height:1.4;text-decoration:underline;text-underline-offset:3px;overflow-wrap:anywhere}
+html body #side.osn-side .osn-s-all[hidden]{display:none}
 /* search results under the box (chapters 5, 9 and 26) */
 .osn-hits p{margin:8px 0 0!important;font-size:13.5px!important;color:var(--sm-mute)}
 .osn-hits p:empty{display:none}
@@ -1003,6 +1711,18 @@ SIDE_JS = r'''/* One side menu for every chapter (optimize_site.py). Each chapte
     return true;
   }
   if(!start()) window.addEventListener("load", function(){ setTimeout(start, 0); });
+  /* A word that is not in this chapter may be in another: carry it over to the search of all three books */
+  var more = document.createElement("a");
+  more.className = "osn-s-all"; more.hidden = true;
+  q.insertAdjacentElement("afterend", more);
+  function offer(){
+    var v = q.value.trim();
+    more.hidden = v.length < 2;
+    more.href = "../search?q=" + encodeURIComponent(v);
+    more.textContent = "Search all three books for \u201c" + v + "\u201d";
+  }
+  q.addEventListener("input", offer);
+  window.addEventListener("pageshow", offer);
 })();
 '''
 
@@ -1078,6 +1798,7 @@ def book_look(text, kind):
 # ---------------------------------------------------------------- run all the extras
 def site_extras(all_pages, dry):
     notes, state = [], {}
+    following = next_chapters(all_pages)
     for page in all_pages:
         with open(page, encoding="utf-8", newline="") as fh:
             old = fh.read()
@@ -1087,12 +1808,36 @@ def site_extras(all_pages, dry):
         text = set_block(text, "osn-theme-sync", THEME_LATE, "body-end")
         if kind in BOOKS and chapter_data(text):
             text = set_block(text, "osn-one-h1", ONE_H1, "body-end")
+            text = set_block(text, "osn-place", PLACE, "body-end")
+            text = set_block(text, "osn-start", START, "body-end")
+            text = set_block(text, "osn-steady-css", STEADY_CSS, "head-end")
+            text = set_block(text, "osn-steady", STEADY, "head-end")
+            text = set_block(text, "osn-back", BACK, "body-end")
+            if not page.startswith("Survival_Math/"):
+                text = set_block(text, "osn-again-css", AGAIN_CSS, "head-end")
+                text = set_block(text, "osn-again", AGAIN, "body-end")
+            text = set_block(text, "osn-over-css", OVER_CSS, "head-end")
+            text = set_block(text, "osn-over", OVER, "body-end")
+            text = set_block(text, "osn-cite-css", CITE_CSS, "head-end")
+            text = set_block(text, "osn-cite", CITE, "body-end")
+            text = set_block(text, "osn-report", REPORT, "body-end")
+            if page.startswith("Clinical_Nursing_Skills/") and os.path.exists("Clinical_Nursing_Skills/chapters/" + os.path.basename(page)[:-5] + ".pdf"):
+                text = set_block(text, "osn-pdf", CHAPTER_PDF, "body-end")
+            text = set_block(text, "osn-reach", REACH, "body-end")
+            text = set_block(text, "osn-found", FOUND, "body-end")
+            text = next_chapter(page, text, following)
         if kind in BOOKS or page.startswith(BOOK_FOLDERS):
             text = set_block(text, "osn-names", NAMES, "body-end")
             auto = chapter_auto_dark(text)
             if auto:
                 text = set_block(text, "osn-chapter-auto-dark", auto, "head-end")
                 done.append("Auto theme follows a dark device")
+        if page in ("Clinical_Nursing_Skills/index.html", "Survival_Math/index.html"):
+            text = set_block(text, "osn-read-list", READ_LIST, "body-end")
+        if page == "Clinical_Nursing_Skills/reference.html":
+            text = set_block(text, "osn-found", FOUND, "body-end")
+        if page in ("Clinical_Nursing_Skills/reference.html", "medsurg-competency-map.html"):
+            text = set_block(text, "osn-reach", REACH, "body-end")
         if kind == "sm":
             new = sm_figure_text(text)
             if new != text:
@@ -1119,6 +1864,10 @@ def site_extras(all_pages, dry):
         if new != text:
             text = new
             done.append("underlined links, Home label")
+        new = site_footer(text)
+        if new != text:
+            text = new
+            done.append("site footer")
         text, note = share_image(page, text, dry, state)
         if note:
             done.append(note)
@@ -1134,7 +1883,7 @@ def site_extras(all_pages, dry):
             state["pages"] = state.get("pages", 0) + 1
     if state.get("no_pil"):
         notes.append("share images: install Pillow (python -m pip install pillow) to draw images for new or renamed chapters")
-    for step in (build_search, update_sitemap):
+    for step in (build_search, build_practice, update_sitemap):
         n = step(dry)
         if n:
             notes.append(n)

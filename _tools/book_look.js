@@ -59,10 +59,10 @@
   function mark(){
     var open = main.querySelector(".osn-open");
     if(open){ for(var o = open; o && o !== main; o = o.parentElement) cls(o, "bk-wrap"); opener(open.querySelector("h1")); return; }
-    all("input[type=radio],input[type=checkbox],.q button.opt,.numrow input").forEach(function(i){   /* Chapter 36 uses buttons; .qf is question_formats.js */
+    all("input[type=radio],input[type=checkbox],.q button.opt,.numrow input,.q select,.q input.num").forEach(function(i){   /* Chapter 36 uses buttons; .qf is question_formats.js; lists and number boxes are Clinical Skills */
       var q = i.closest(".qcard,.q,.qblock") || i.closest("fieldset"), l = i.closest("label,button");
       if(!q || i.closest(".qf")) return;
-      cls(q, "bk-q"); if(l && !i.closest(".numrow")) cls(l, "bk-opt");
+      cls(q, "bk-q"); if(l && !i.matches("select,.num") && !i.closest(".numrow")) cls(l, "bk-opt");
       for(var p = q.parentElement; p && p !== main; p = p.parentElement) cls(p, "bk-flat");
     });
     all("aside.box,div.box[class*=\"box-\"]").forEach(callout);

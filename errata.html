@@ -629,6 +629,24 @@ main:focus{outline:none}
 @media (prefers-color-scheme:dark){:root:not([data-theme="light"]) .brand-title.on-dark{display:block}:root:not([data-theme="light"]) .brand-title.on-light{display:none}}
 @media (max-width:640px){.brand-block{gap:10px}.brand-mark{height:50px}}
 </style>
+<style>
+/* Finding a correction in the log */
+.log-find{margin:0 0 18px}
+.log-find fieldset{display:flex;flex-wrap:wrap;align-items:center;gap:4px 20px;margin:10px 0 0;padding:0;border:0}
+.log-find legend{float:left;margin-right:20px;padding:0;font-weight:700;color:var(--primary)}
+.log-find fieldset label{display:inline-flex;align-items:center;gap:8px;min-height:44px}
+.log-find input[type=radio]{width:18px;height:18px;margin:0;accent-color:var(--primary)}
+.log-find p{margin:6px 0 0;color:var(--muted)}
+@media print{.log-find{display:none}}
+</style>
+<style id="osn-footer">
+/* Footer, Home link and plain list links in the homepage's style (optimize_site.py) */
+.footer-links{gap:0 24px}
+.foot-link{display:inline-flex;align-items:center;min-height:44px;font-weight:600;color:var(--primary);text-decoration:underline;text-decoration-thickness:1px;text-underline-offset:4px}
+.foot-link:hover{text-decoration-thickness:2px}
+.back{margin:0 0 8px}
+main.page li>a:not([class]){color:var(--primary);font-weight:600;text-decoration-thickness:1px;text-underline-offset:3px}
+</style>
 </head>
 <body>
 <a class="skip-link" href="#main">Skip to content</a>
@@ -645,7 +663,7 @@ main:focus{outline:none}
   </div>
 </header>
 <main class="page" id="main" tabindex="-1">
-<p class="back"><a class="btn outline sm" href="./">&larr; Home</a></p>
+<p class="back"><a class="foot-link" href="./">&larr; Home</a></p>
 <p class="kicker">Medical-Surgical Nursing &middot; Clinical Nursing Skills &middot; Survival Math</p>
 <h1>Errata &amp; Corrections</h1>
 <p class="lead">The open textbooks on this site are corrected as errors are found. This page lists every correction made after publication of the 1st edition of <em>Medical-Surgical Nursing: A Canadian Open Text</em>, <em>Clinical Nursing Skills: A Canadian Open Text</em> and <em>Survival Math: A Canadian Open Text</em>, so instructors and students can see what has changed.</p>
@@ -663,7 +681,18 @@ main:focus{outline:none}
 </div>
 
 <h2>Corrections log</h2>
-<div class="table-wrap">
+<form class="log-find" id="logFind" role="search" aria-label="Corrections log" hidden>
+  <div class="find"><label for="logQ">Find a correction</label>
+  <div class="find-row"><input type="search" id="logQ" placeholder="e.g. chapter 6, sepsis, heparin" autocomplete="off"></div></div>
+  <fieldset><legend>Book</legend>
+    <label><input type="radio" name="logBook" value="" checked> All</label>
+    <label><input type="radio" name="logBook" value="med"> Medical-Surgical Nursing</label>
+    <label><input type="radio" name="logBook" value="clinical"> Clinical Nursing Skills</label>
+    <label><input type="radio" name="logBook" value="survival"> Survival Math</label>
+  </fieldset>
+  <p id="logCount" role="status"></p>
+</form>
+<div class="table-wrap" id="logTable">
 <table class="booktabs">
   <caption>Corrections to the 1st editions of the books, newest first</caption>
   <thead><tr><th scope="col" style="width:120px">Date</th><th scope="col" style="width:130px">Book and chapter</th><th scope="col">Location</th><th scope="col">Correction</th></tr></thead>
@@ -671,6 +700,7 @@ main:focus{outline:none}
     <!-- To add a correction, copy this row to the top of the list and fill it in:
     <tr><td>2026-12-01</td><td>Med-Surg Ch. 22</td><td>Section 22.4, Table 22.2</td><td>Corrected the hypoglycemia threshold from X to Y.</td></tr>
     -->
+    <tr><td>2026-12-23</td><td>Med-Surg, Ch. 1, 2, 5, 9, 14 and 25</td><td>References; Section link in Chapter 25</td><td>Seven sources had moved, and their links now open the same documents at the new addresses. One link inside Chapter 25 was repaired. No clinical content changed.</td></tr>
     <tr><td>2026-12-22</td><td>Med-Surg, Ch. 1</td><td>Section 1.7, SBAR example</td><td>The call now says that the NEWS2 score went from 3 on admission to 15, as in Case 1. It had said “in five hours”.</td></tr>
     <tr><td>2026-12-22</td><td>Med-Surg, Ch. 11</td><td>Figure 11.7</td><td>The caption now says that the picture shows the effects of opioid use, and that cold, clammy skin is the sign of toxicity.</td></tr>
     <tr><td>2026-12-22</td><td>Med-Surg, Ch. 6 and 13</td><td>Sepsis (Sections 6.1 to 6.8 and 13.4)</td><td>Updated from the 2021 to the 2026 Surviving Sepsis Campaign guidelines, which Chapter 4 already used. The main changes in Chapter 6: a suggested first MAP target of 60 to 65 mmHg for adults aged 65 or older, source control ideally within 6 hours, and when vasopressin and epinephrine are added.</td></tr>
@@ -1010,13 +1040,43 @@ main:focus{outline:none}
 <footer class="site-footer">
   <div class="site-footer-inner">
     <div>
-      <strong style="color:var(--primary)">OpenSourceNursing.ca</strong> &mdash; Authored &amp; Maintained by <strong>Andrew Lee, BEd, BN, MN, RN, CCN(C)</strong> &bull; Open Source Nursing.<br>
+      <strong style="color:var(--primary)">OpenSourceNursing.ca</strong>, written and maintained by <strong>Andrew Lee, BEd, BN, MN, RN, CCN(C)</strong>.<br>
       All textbooks, lecture presentations, and clinical tools are licensed under <a href="https://creativecommons.org/licenses/by-nc-sa/4.0/" target="_blank" rel="noopener" style="color:var(--accent-ink)">Creative Commons CC BY-NC-SA 4.0</a>.
-      <div class="footer-links"><a class="btn outline sm" href="games/">Games</a><a class="btn outline sm" href="search">Search</a><a class="btn outline sm" href="errata">Errata &amp; Corrections</a><a class="btn outline sm" href="accessibility">Accessibility Statement</a><button type="button" class="btn outline sm" id="themeBtn" data-osn-theme>Theme: Auto</button></div>
+      <div class="footer-links"><a class="foot-link" href="games/">Games</a><a class="foot-link" href="search">Search</a><a class="foot-link" href="errata">Errata &amp; Corrections</a><a class="foot-link" href="accessibility">Accessibility Statement</a><button type="button" class="btn outline sm" id="themeBtn" data-osn-theme>Theme: Auto</button></div>
     </div>
     <div>Contact: <a href="mailto:andrew@opensourcenursing.ca" style="color:var(--primary);font-weight:700">andrew@opensourcenursing.ca</a></div>
   </div>
 </footer>
+<script>
+/* Narrow the corrections log by book and by words. "Chapter 6" looks for the number in the book and chapter column only. */
+(function () {
+  "use strict";
+  var form = document.getElementById("logFind"), q = document.getElementById("logQ"), table = document.getElementById("logTable");
+  var rows = [].map.call(table.querySelectorAll("tbody tr"), function (tr) {
+    var where = tr.cells[1].textContent.toLowerCase();
+    return { tr: tr, where: where, text: tr.textContent.toLowerCase().replace(/\bch\. /g, "chapter ") };
+  });
+  function draw() {
+    var words = q.value.toLowerCase().replace(/\bch\.? ?(?=\d|$)/g, "chapter ").split(/\s+/).filter(Boolean);
+    var book = form.querySelector("input[name=logBook]:checked").value, shown = 0;
+    rows.forEach(function (r) {
+      var ok = r.where.indexOf(book) === 0 && words.every(function (w, i) {
+        return /^\d+$/.test(w) && words[i - 1] === "chapter" ? new RegExp("\\b" + w + "\\b").test(r.where) || /whole book/.test(r.where) : r.text.indexOf(w) >= 0 || (w === "chapter" && /whole book/.test(r.where));
+      });
+      r.tr.hidden = !ok;
+      if (ok) shown++;
+    });
+    table.hidden = !shown;
+    document.getElementById("logCount").textContent = shown === rows.length ? rows.length + " corrections" :
+      shown ? "Showing " + shown + " of " + rows.length + " corrections" : "No corrections match. Try a shorter word.";
+  }
+  form.hidden = false;
+  form.addEventListener("submit", function (e) { e.preventDefault(); });
+  form.addEventListener("input", draw);
+  form.addEventListener("change", draw);
+  draw();
+})();
+</script>
 <script id="osn-theme-sync">
 /* Site-wide theme (optimize_site.py). One Light, Dark or Auto choice for the whole site, kept in localStorage "osn-theme".
    Chapters keep their own Theme button and storage: this script presses that button until the chapter matches the

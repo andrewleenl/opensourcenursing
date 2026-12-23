@@ -1,0 +1,167 @@
+<!DOCTYPE html>
+<html lang="en-CA">
+<head>
+<meta charset="utf-8">
+<script id="osn-theme-early">
+/* Site-wide theme (optimize_site.py): apply the reader's saved Light or Dark choice before the page is drawn. */
+try{var osnT=localStorage.getItem("osn-theme");if(osnT==="light"||osnT==="dark")document.documentElement.setAttribute("data-theme",osnT);}catch(e){}
+</script>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<meta name="theme-color" content="#1E3A5F">
+<title>No internet connection · OpenSourceNursing.ca</title>
+<link rel="icon" type="image/svg+xml" href="/icon.svg?v=3">
+<link rel="apple-touch-icon" href="/icon-192.png?v=3">
+<!-- Shown by sw.js when there is no internet and this device has no stored copy of the page.
+     Links start with / because this page can appear at any depth. -->
+<style>
+:root { --primary: #1E3A5F; --bg: #F3F5F8; --ink: #1B2430; --muted: #4A5566; --line: #D5DCE4; }
+* { box-sizing: border-box; }
+body {
+	margin: 0; min-height: 100vh; display: flex; flex-direction: column;
+	background: var(--bg); color: var(--ink); line-height: 1.5;
+	font-family: "Atkinson Hyperlegible Next", system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+}
+header { background: var(--primary); color: #fff; padding: 8px 20px; }
+header a { color: #fff; font-weight: 700; text-decoration: none; font-size: 18px; }
+header a:hover, header a:focus-visible { text-decoration: underline; }
+main { flex: 1; width: 100%; max-width: 640px; margin: 0 auto; padding: 48px 20px; }
+h1 { margin: 0 0 12px; font-size: 30px; line-height: 1.2; color: var(--primary); }
+h2 { margin: 28px 0 0; font-size: 20px; color: var(--primary); }
+h2 + ul { margin-top: 12px; }
+button.btn { width: 100%; font-family: inherit; cursor: pointer; }
+p { margin: 0 0 16px; font-size: 17px; }
+.addr { word-break: break-all; color: var(--muted); }
+ul { list-style: none; margin: 28px 0 0; padding: 0; display: grid; gap: 10px; }
+.btn {
+	display: flex; align-items: center; min-height: 44px; padding: 10px 18px;
+	border: 1.5px solid var(--primary); border-radius: 6px;
+	background: #fff; color: var(--primary); font-weight: 700; font-size: 16px; text-decoration: none;
+}
+.btn.main { background: var(--primary); color: #fff; }
+.btn:hover, .btn:focus-visible { background: #2B4F7D; border-color: #2B4F7D; color: #fff; }
+a:focus-visible { outline: 3px solid #E8A33D; outline-offset: 2px; }
+.fr { margin-top: 36px; padding-top: 20px; border-top: 1px solid var(--line); font-size: 16px; color: var(--muted); }
+.fr a { color: var(--primary); }
+.skip-link { position: absolute; left: 12px; top: -80px; z-index: 10; padding: 10px 16px; border-radius: 6px; background: #FFFFFF; color: #1E3A5F; font-weight: 700; text-decoration: none; }
+.skip-link:focus { top: 12px; }
+main:focus { outline: none; }
+/* Dark mode: follows the reader's device setting, or the Light or Dark choice they made on any page of the site */
+:root[data-theme="dark"] {
+	--primary: #C9D8EA; --bg: #0F1722; --ink: #E6EBF1; --muted: #A9B5C4; --line: #34404F; color-scheme: dark;
+}
+:root[data-theme="dark"] header { background: #16202C; border-bottom: 3px solid #B3261E; }
+:root[data-theme="dark"] header a { color: #E6EBF1; }
+:root[data-theme="dark"] .btn { background: transparent; }
+:root[data-theme="dark"] .btn.main { background: var(--primary); color: #0F1722; }
+:root[data-theme="dark"] .btn:hover, :root[data-theme="dark"] .btn:focus-visible { background: #1F2B3A; border-color: var(--primary); color: var(--primary); }
+:root[data-theme="dark"] a:focus-visible { outline-color: #F2AE5C; }
+@media (prefers-color-scheme: dark) {
+	:root:not([data-theme="light"]) {
+	--primary: #C9D8EA; --bg: #0F1722; --ink: #E6EBF1; --muted: #A9B5C4; --line: #34404F; color-scheme: dark;
+	}
+	:root:not([data-theme="light"]) header { background: #16202C; border-bottom: 3px solid #B3261E; }
+	:root:not([data-theme="light"]) header a { color: #E6EBF1; }
+	:root:not([data-theme="light"]) .btn { background: transparent; }
+	:root:not([data-theme="light"]) .btn.main { background: var(--primary); color: #0F1722; }
+	:root:not([data-theme="light"]) .btn:hover, :root:not([data-theme="light"]) .btn:focus-visible { background: #1F2B3A; border-color: var(--primary); color: var(--primary); }
+	:root:not([data-theme="light"]) a:focus-visible { outline-color: #F2AE5C; }
+}
+/* Header logo, drawn in Aseprite */
+header a.logo { display: inline-flex; align-items: center; gap: 12px; vertical-align: middle; }
+header a.logo img { display: block; height: auto; }
+header a.logo .logo-mark { width: 54px; }
+header a.logo .logo-title { width: min(285px, 50vw); }
+</style>
+</head>
+<body>
+<a class="skip-link" href="#main">Skip to content</a>
+<header><a class="logo" href="/"><img class="logo-mark" src="/assets/img/logo/osn-navymark-80ba763a.svg" width="224" height="210" alt=""><img class="logo-title" src="/assets/img/logo/osn-title-dark-8bb4c8c0.svg" width="1056" height="102" alt="OpenSourceNursing.ca"></a></header>
+<main id="main" tabindex="-1">
+	<h1>No internet connection</h1>
+	<p>This page is not stored on this device yet. Pages you have already opened here still work without internet.</p>
+	<p class="addr" id="addr"></p>
+	<h2 id="savedHead" hidden>Pages stored on this device</h2>
+	<ul id="saved"></ul>
+	<ul>
+		<li><button class="btn main" type="button" id="again">Try again</button></li>
+	</ul>
+	<p class="fr" lang="fr-CA">Pas de connexion Internet. Cette page n'est pas enregistrée sur cet appareil.</p>
+</main>
+<script>
+document.getElementById('addr').textContent = 'Address: ' + location.pathname;
+document.getElementById('again').addEventListener('click', function () { location.reload(); });
+window.addEventListener('online', function () { location.reload(); });
+/* List the pages this device has a copy of, by the title inside each stored page */
+(async function () {
+	if (!('caches' in window)) return;
+	var list = document.getElementById('saved'), seen = {}, found = [];
+	for (var name of await caches.keys()) {
+		if (name.indexOf('osn-pwa-') !== 0) continue;
+		var cache = await caches.open(name);
+		for (var req of await cache.keys()) {
+			var path = new URL(req.url).pathname;
+			if (seen[path] || path === '/offline' || /\.[a-z0-9]+$/i.test(path)) continue;
+			seen[path] = true;
+			var res = await cache.match(req);
+			var m = /<title>([^<]*)<\/title>/i.exec(await res.text());
+			var box = document.createElement('textarea');
+			box.innerHTML = m ? m[1] : path;
+			found.push([path, path === '/' ? 'Home page' : box.value.split(/ [·|] /)[0]]);
+		}
+	}
+	found.sort(function (a, b) { return a[0] < b[0] ? -1 : 1; });
+	found.forEach(function (f) {
+		var li = document.createElement('li'), a = document.createElement('a');
+		a.href = f[0]; a.className = 'btn'; a.textContent = f[1];
+		li.appendChild(a); list.appendChild(li);
+	});
+	document.getElementById('savedHead').hidden = !found.length;
+})();
+</script>
+<script id="osn-theme-sync">
+/* Site-wide theme (optimize_site.py). One Light, Dark or Auto choice for the whole site, kept in localStorage "osn-theme".
+   Chapters keep their own Theme button and storage: this script presses that button until the chapter matches the
+   site choice, then remembers any change the reader makes. Pages without their own theme code use the footer button. */
+(function(){
+  var KEY = "osn-theme", root = document.documentElement, ORDER = ["auto", "light", "dark"];
+  function saved(){ try { var t = localStorage.getItem(KEY); return ORDER.indexOf(t) < 0 ? null : t; } catch(e){ return null; } }
+  function save(t){ try { localStorage.setItem(KEY, t); } catch(e){} }
+  function current(){ var a = root.getAttribute("data-theme"); return a === "light" || a === "dark" ? a : "auto"; }
+  function apply(t){ if(t === "auto") root.removeAttribute("data-theme"); else root.setAttribute("data-theme", t); }
+  /* any later change, from any theme button on the page, becomes the site-wide choice */
+  function watch(){ new MutationObserver(function(){ save(current()); }).observe(root, {attributes: true, attributeFilter: ["data-theme"]}); }
+  var want = saved(), chapter = !!document.getElementById("data");
+  var btn = document.getElementById("themeBtn") || document.getElementById("theme-btn") || document.getElementById("theme");
+  if(chapter && (!btn || btn.hasAttribute("data-osn-theme"))){
+    btn = null;
+    var all = document.querySelectorAll("button");
+    for(var k = 0; k < all.length && !btn; k++){ if(/^Theme\b/.test(all[k].textContent.trim())) btn = all[k]; }
+  }
+  if(chapter && (btn || document.querySelector("[data-th]"))){
+    /* a chapter: wait until its own code has finished setting up, then use its controls,
+       so its button label and its own storage stay right */
+    var sync = function(){
+      if(want && current() !== want){
+        for(var i = 0; btn && i < 3 && current() !== want; i++) btn.click();
+        var direct = document.querySelector('[data-th="' + want + '"]');
+        if(direct && current() !== want) direct.click();
+        if(current() !== want) apply(want);
+      }
+      watch();
+    };
+    if(document.readyState === "complete") setTimeout(sync, 0);
+    else window.addEventListener("load", function(){ setTimeout(sync, 0); });
+  } else {
+    if(want) apply(want);
+    if(btn){
+      var label = function(){ var t = current(); btn.textContent = "Theme: " + t.charAt(0).toUpperCase() + t.slice(1); };
+      label();
+      btn.addEventListener("click", function(){ var t = ORDER[(ORDER.indexOf(current()) + 1) % 3]; apply(t); save(t); label(); });
+    }
+    watch();
+  }
+})();
+</script>
+</body>
+</html>

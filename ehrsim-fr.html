@@ -372,6 +372,7 @@ a.mailbtn{text-decoration:none;display:inline-flex;align-items:center;justify-co
 .toast{position:fixed;left:50%;transform:translateX(-50%);bottom:calc(20px + env(safe-area-inset-bottom,0px));background:#14273F;color:#FFFFFF;border-left:4px solid #B3261E;padding:9px 16px;border-radius:6px;font-weight:600;z-index:30;box-shadow:0 6px 20px rgba(0,0,0,.2);max-width:calc(100% - 32px)}
 .foot{font-size:13px;color:var(--muted);padding-block:14px 24px;border-top:2px solid var(--sage);margin-top:8px}
 .foot a{color:var(--brand-ink);font-weight:700}
+#app:empty~.foot{visibility:hidden} /* the page does not jump while it opens */
 @media print{.appbar,#noticeBar,.homelink,.foot,.noprint,#modalRoot,.toast,body::before{display:none!important}body{background:#fff!important}.panel{padding:0}.wrap{padding:0}.rp{border:0!important;padding:0!important;max-width:none!important}}
 .rpwrap{overflow-x:auto}
 @media (prefers-reduced-motion: reduce){*{transition:none!important}}
@@ -790,7 +791,7 @@ button,.btn,.linkbtn,tr[data-act],summary{-webkit-tap-highlight-color:transparen
 </div></header>
 <div id="noticeBar" aria-live="polite"></div>
 <main id="app"></main>
-<div class="wrap foot">Une simulation pour la formation en soins infirmiers, par Open Resource Nursing. L’Hôpital général Open Resource, ses patients et ses prescripteurs sont fictifs. Ceci n’est pas un guide clinique.</div>
+<div class="wrap foot" role="contentinfo">Une simulation pour la formation en soins infirmiers, par Open Resource Nursing. L’Hôpital général Open Resource, ses patients et ses prescripteurs sont fictifs. Ceci n’est pas un guide clinique.</div>
 <div id="modalRoot"></div>
 <div class="toast" id="toast" role="status" hidden></div>
 <script>
@@ -5359,7 +5360,7 @@ function viewChart() {
   return `
   <section class="banner"><div class="wrap bannerin">
     <button type="button" class="linkbtn bk back" data-act="census">Unité</button>
-    <div class="pname">${esc(p.name)} <span class="pref">« ${esc(p.pref)} »</span><span class="sub">${p.age} ${p.sex} · Ch. ${p.room} · N° dossier <span class="mono">${p.mrn}</span> · DDN <span class="mono">${p.dob}</span></span></div>
+    <div class="pname" role="heading" aria-level="1">${esc(p.name)} <span class="pref">« ${esc(p.pref)} »</span><span class="sub">${p.age} ${p.sex} · Ch. ${p.room} · N° dossier <span class="mono">${p.mrn}</span> · DDN <span class="mono">${p.dob}</span></span></div>
     <div class="kv"><span class="k">Objectifs de soins</span><span class="v">${gcdPill(p, true)}</span></div>
     <div class="kv wtonly"><span class="k">Poids</span><span class="v">${p.wt} kg</span></div>
     <div class="kv htwt"><span class="k">Taille / Poids / IMC</span><span class="v">${p.ht} cm · ${p.wt} kg · ${bmi}</span></div>
@@ -5712,7 +5713,7 @@ R — À faire : ${tk.map(x => x.text).join('; ') || 'rien à faire'}. Résulta
 }
 function tHandoff(p) {
   return `<div class="card"><h3>Rapport de fin de quart (SAER) <span class="note">Généré à partir du dossier — modifiez-le avant de donner le rapport</span></h3><div class="body stack">
-    <textarea class="input mono-ish" id="hoText" rows="10">${esc(p.handoff || frTypo(handoffText(p)))}</textarea>
+    <textarea class="input mono-ish" id="hoText" rows="10" aria-label="Rapport de fin de quart (SAER)">${esc(p.handoff || frTypo(handoffText(p)))}</textarea>
     <div class="row between"><button class="btn ghost sm" type="button" data-act="hoRefresh">Régénérer à partir du dossier</button><div class="row-s"><label class="small" for="hoTo">Rapport donné à</label><select class="input w-auto" id="hoTo">${(p.handoffTo || ['Infirmière du quart suivant']).map(x => `<option>${esc(x)}</option>`).join('')}</select><button class="btn" type="button" data-act="hoGive">Consigner le rapport donné</button></div></div>
     ${p.handoffs.length ? `<ul class="plain small">${p.handoffs.map(h => `<li><span class="mono">${hm(h.t)}</span> Rapport donné à <b>${esc(h.to)}</b></li>`).join('')}</ul>` : ''}
     <div class="muted small">À la fin de votre quart, ouvrez <button type="button" class="linkbtn" data-act="openReport">Mon rapport de quart</button> pour enregistrer tout ce que vous avez consigné et le remettre.</div></div></div>`;
@@ -6932,4 +6933,23 @@ document.addEventListener('visibilitychange', keepAwake); setInterval(keepAwake,
 })();
 </script>
 
+<script>
+/* Screen readers move through a screen by heading level, so no level may be skipped. This keeps the levels in order on
+   every screen. Nothing looks different. The same script is in ehrsim.html, ehrsim-fr.html and loyalist.html. */
+(function(){
+  var app = document.getElementById("app"); if(!app || !window.MutationObserver) return;
+  function levels(){
+    var open = [];
+    Array.prototype.forEach.call(app.querySelectorAll("h1,h2,h3,h4,h5,.pname[role=heading]"), function(e){
+      if(!e.getClientRects().length) return;
+      var n = e.classList.contains("pname") ? 1 : +e.tagName.charAt(1);
+      while(open.length && open[open.length - 1] >= n) open.pop();
+      open.push(n);
+      if(e.getAttribute("aria-level") !== String(open.length)) e.setAttribute("aria-level", open.length);
+    });
+  }
+  new MutationObserver(levels).observe(app, {childList: true, subtree: true});
+  levels();
+})();
+</script>
 </body></html>

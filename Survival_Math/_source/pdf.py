@@ -783,5 +783,8 @@ else:
     raise SystemExit("the index does not settle")
 seen.write_text(json.dumps(nums))
 print(f"index: {len(INDEX)} lines, pages settled on try {attempt}")
-book.write_pdf(str(OUT))
+book.write_pdf(str(OUT), pdf_tags=True)      # the tags are written here; render() alone leaves them out
+import pymupdf
+made = pymupdf.open(OUT)
+assert made.xref_get_key(made.pdf_catalog(), "MarkInfo")[0] == "dict", "the PDF has no tags, so a screen reader cannot follow it"
 print(OUT, f"{OUT.stat().st_size:,} bytes")

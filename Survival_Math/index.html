@@ -665,7 +665,7 @@ html[data-theme="dark"] .osn-logo-title.on-light{display:none}
 <p class="osn-kicker">OpenSourceNursing.ca · First Edition, December 2026</p>
 <h1 class="osn-h1">Survival Math: A Canadian Open Text</h1>
 <p class="osn-by">Andrew Lee, BEd, BN, MN, RN, CCN(C) · Open Source Nursing · CC BY-NC-SA 4.0</p>
-<p class="osn-x-row"><a class="osn-x-btn primary" href="SM01_Start_Here_Find_Plug_Check.html">Start with Chapter 1 →</a><a class="osn-x-btn" href="Survival_Math_Formula_Sheet.html">Formula sheet</a><a class="osn-x-btn" href="SM15_The_Survival_Test.html">The Survival Test</a><a class="osn-x-btn" href="SM15_The_Survival_Test.html#endless">Endless Practice</a><a class="osn-x-btn" href="Survival_Math.pdf" download>Download the book (PDF, 2 MB)</a></p>
+<p class="osn-x-row"><a class="osn-x-btn primary" href="SM01_Start_Here_Find_Plug_Check.html">Start with Chapter 1 →</a><a class="osn-x-btn" href="Survival_Math_Formula_Sheet.html">Formula sheet</a><a class="osn-x-btn" href="SM15_The_Survival_Test.html">The Survival Test</a><a class="osn-x-btn" href="SM15_The_Survival_Test.html#endless">Endless Practice</a><a class="osn-x-btn" href="Survival_Math.pdf" download>Download the book (PDF, 3 MB)</a></p>
 </div></div>
 <p class="osn-lead">You survive your training. Your patients survive because you check every calculation.</p>
 <p class="osn-lead">This book assumes you always have a calculator. Most chapters teach one formula. Every chapter has worked examples that show which keys to press. Chapters 1 to 14 also have survival checks, a practice tool, a one-screen survival card, two practice sets with full solutions, and a mixed review after each part. From Chapter 5, cases give you a chart, an order and a label. Do the chapters in order, one at a time. Plan about an hour for each, with its practice questions. You are done when you have taken the Survival Test (Chapter 15) and reviewed every question you missed. For more after that, Endless Practice makes new questions for as long as you like.</p>
@@ -841,6 +841,25 @@ html[data-theme="dark"] .osn-logo-title.on-light{display:none}
   new MutationObserver(soon).observe(document.body, {subtree: true, childList: true, characterData: true, attributes: true, attributeFilter: ["aria-label"]});
   if(document.readyState === "complete") scan(document.body); else window.addEventListener("load", function(){ scan(document.body); });
   scan(document.body);
+})();
+</script>
+<script id="osn-read-list">
+/* Beside each chapter this reader has started: how many of its pages were read, on this device (optimize_site.py) */
+(function(){
+  var places = [], css = document.createElement("style");
+  try { places = JSON.parse(localStorage.getItem("osn-places")) || []; } catch(e){}
+  css.textContent = ".osn-read{display:block;margin-top:2px;font-size:.88rem;font-weight:600;color:#2A6B45}" +
+    "html[data-theme=dark] .osn-read{color:#8FD3A8}@media (prefers-color-scheme:dark){html:not([data-theme=light]) .osn-read{color:#8FD3A8}}";
+  document.head.appendChild(css);
+  places.forEach(function(x){
+    if(!x || !(x.n > 0) || !x.of) return;
+    [].forEach.call(document.querySelectorAll("main .sm-lva"), function(a){
+      if(a.pathname.replace(/\.html$/, "") !== x.u) return;
+      var s = document.createElement("span"); s.className = "osn-read";
+      s.textContent = x.n >= x.of ? "All " + (+x.of) + " pages read" : (+x.n) + " of " + (+x.of) + " pages read";
+      (a.querySelector(".ti") || a).appendChild(s);
+    });
+  });
 })();
 </script>
 </body>

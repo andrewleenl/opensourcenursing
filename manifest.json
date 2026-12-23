@@ -1,7 +1,7 @@
 {
-  "name": "OpenSourceNursing.ca — Canadian Open Nursing OER & EHR Simulator",
+  "name": "OpenSourceNursing.ca: Canadian Open Nursing Textbooks",
   "short_name": "OpenSourceNursing",
-  "description": "Canadian Open Nursing Textbooks, 36 Lecture PowerPoints, SI Lab Reference, and Interactive Clinical EHR Simulator.",
+  "description": "Three free Canadian nursing textbooks, lecture slides, an EHR simulator and study games.",
   "start_url": "./index.html",
   "scope": "./",
   "display": "browser",
@@ -30,32 +30,70 @@
   ],
   "shortcuts": [
     {
-      "name": "Launch EHR Simulator",
-      "short_name": "EHR Sim",
-      "description": "Open the Canadian clinical EHR & eMAR simulator",
-      "url": "./ehrsim.html",
-      "icons": [{ "src": "icon-192.png?v=3", "sizes": "192x192", "type": "image/png" }]
+      "name": "Search all three textbooks",
+      "short_name": "Search",
+      "description": "Find a topic, term or drug",
+      "url": "./search",
+      "icons": [
+        {
+          "src": "icon-192.png?v=3",
+          "sizes": "192x192",
+          "type": "image/png"
+        }
+      ]
     },
     {
-      "name": "All 36 Chapters & PowerPoints",
-      "short_name": "Chapters",
-      "description": "Browse Medical-Surgical Nursing chapters and slide decks",
-      "url": "./index.html#medsurg",
-      "icons": [{ "src": "icon-192.png?v=3", "sizes": "192x192", "type": "image/png" }]
+      "name": "Medical-Surgical Nursing",
+      "short_name": "Med-Surg",
+      "description": "All 36 chapters and their lecture slides",
+      "url": "./#medsurg",
+      "icons": [
+        {
+          "src": "icon-192.png?v=3",
+          "sizes": "192x192",
+          "type": "image/png"
+        }
+      ]
+    },
+    {
+      "name": "Clinical Nursing Skills",
+      "short_name": "Skills",
+      "description": "167 skills, step by step",
+      "url": "./Clinical_Nursing_Skills/",
+      "icons": [
+        {
+          "src": "icon-192.png?v=3",
+          "sizes": "192x192",
+          "type": "image/png"
+        }
+      ]
     },
     {
       "name": "Survival Math",
-      "short_name": "Survival Math",
-      "description": "Medication math with a calculator, one formula at a time",
+      "short_name": "Math",
+      "description": "Medication math, one formula at a time",
       "url": "./Survival_Math/",
-      "icons": [{ "src": "icon-192.png?v=3", "sizes": "192x192", "type": "image/png" }]
+      "icons": [
+        {
+          "src": "icon-192.png?v=3",
+          "sizes": "192x192",
+          "type": "image/png"
+        }
+      ]
     },
     {
-      "name": "Canadian SI Lab Reference",
-      "short_name": "SI Labs",
-      "description": "Adult Canadian SI Reference Laboratory Intervals",
-      "url": "./index.html#labs",
-      "icons": [{ "src": "icon-192.png?v=3", "sizes": "192x192", "type": "image/png" }]
+      "name": "EHR Simulator",
+      "short_name": "EHR Sim",
+      "description": "A simulated Canadian hospital chart and eMAR",
+      "url": "./ehrsim",
+      "icons": [
+        {
+          "src": "icon-192.png?v=3",
+          "sizes": "192x192",
+          "type": "image/png"
+        }
+      ]
     }
-  ]
+  ],
+  "id": "/index.html"
 }

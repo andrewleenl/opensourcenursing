@@ -15,6 +15,18 @@ try{var osnT=localStorage.getItem("osn-theme");if(osnT==="light"||osnT==="dark")
 <meta name="theme-color" content="#1E3A5F">
 <title>Rosie's Rounds: Flash-Card Adventures for Nursing Students | OpenSourceNursing.ca</title>
 <meta name="description" content="Rosie's Rounds is a free flash-card game for nursing students: 840 anatomy and physiology cards and 1,555 med-surg key terms. Play in your browser.">
+<link rel="canonical" href="https://opensourcenursing.ca/games/rosies-rounds/">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="OpenSourceNursing.ca">
+<meta property="og:locale" content="en_CA">
+<meta property="og:url" content="https://opensourcenursing.ca/games/rosies-rounds/">
+<meta property="og:title" content="Rosie's Rounds: flash-card adventures for nursing students">
+<meta property="og:description" content="A free flash-card game for nursing students: 840 anatomy and physiology cards and 1,555 med-surg key terms.">
+<meta property="og:image" content="https://opensourcenursing.ca/og-image.png?v=3">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="OpenSourceNursing.ca: free Canadian nursing textbooks, lecture slides and clinical tools">
+<meta name="twitter:card" content="summary_large_image">
 <style>
 /* ==========================================================================
    OPENSOURCENURSING.CA — HOMEPAGE (lake blue & maple red)
@@ -630,6 +642,14 @@ main:focus{outline:none}
 @supports (padding:max(0px)){.site-header-inner,.page.game-page,.site-footer-inner{padding-left:max(20px,env(safe-area-inset-left));padding-right:max(20px,env(safe-area-inset-right))}}
 </style>
 <link rel="stylesheet" href="/games/fullscreen.css?v=2">
+<style id="osn-footer">
+/* Footer, Home link and plain list links in the homepage's style (optimize_site.py) */
+.footer-links{gap:0 24px}
+.foot-link{display:inline-flex;align-items:center;min-height:44px;font-weight:600;color:var(--primary);text-decoration:underline;text-decoration-thickness:1px;text-underline-offset:4px}
+.foot-link:hover{text-decoration-thickness:2px}
+.back{margin:0 0 8px}
+main.page li>a:not([class]){color:var(--primary);font-weight:600;text-decoration-thickness:1px;text-underline-offset:3px}
+</style>
 </head>
 <body>
 <a class="skip-link" href="#main">Skip to content</a>
@@ -646,7 +666,7 @@ main:focus{outline:none}
   </div>
 </header>
 <main class="page game-page" id="main" tabindex="-1">
-<p class="back"><a class="btn outline sm" href="../../">&larr; Home</a></p>
+<p class="back"><a class="foot-link" href="../../">&larr; Home</a></p>
 <p class="kicker">Games</p>
 <h1>Rosie's Rounds</h1>
 <p class="lead">Flash-card adventures for nursing students. Study key terms with Rosie, a cheerful red blood cell.</p>
@@ -677,9 +697,9 @@ main:focus{outline:none}
 <footer class="site-footer">
   <div class="site-footer-inner">
     <div>
-      <strong style="color:var(--primary)">OpenSourceNursing.ca</strong> &mdash; Authored &amp; Maintained by <strong>Andrew Lee, BEd, BN, MN, RN, CCN(C)</strong> &bull; Open Source Nursing.<br>
+      <strong style="color:var(--primary)">OpenSourceNursing.ca</strong>, written and maintained by <strong>Andrew Lee, BEd, BN, MN, RN, CCN(C)</strong>.<br>
       All textbooks, lecture presentations, and clinical tools are licensed under <a href="https://creativecommons.org/licenses/by-nc-sa/4.0/" target="_blank" rel="noopener" style="color:var(--accent-ink)">Creative Commons CC BY-NC-SA 4.0</a>.
-      <div class="footer-links"><a class="btn outline sm" href="../">Games</a><a class="btn outline sm" href="../../search">Search</a><a class="btn outline sm" href="../../errata">Errata &amp; Corrections</a><a class="btn outline sm" href="../../accessibility">Accessibility Statement</a><button type="button" class="btn outline sm" id="themeBtn" data-osn-theme>Theme: Auto</button></div>
+      <div class="footer-links"><a class="foot-link" href="../">Games</a><a class="foot-link" href="../../search">Search</a><a class="foot-link" href="../../errata">Errata &amp; Corrections</a><a class="foot-link" href="../../accessibility">Accessibility Statement</a><button type="button" class="btn outline sm" id="themeBtn" data-osn-theme>Theme: Auto</button></div>
     </div>
     <div>Contact: <a href="mailto:andrew@opensourcenursing.ca" style="color:var(--primary);font-weight:700">andrew@opensourcenursing.ca</a></div>
   </div>

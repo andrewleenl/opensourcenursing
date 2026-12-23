@@ -1,35 +1,55 @@
-const CACHE_NAME = 'osn-pwa-v3';
+/* Keeps a copy of the pages a reader has opened, so they still open without internet.
+   Cloudflare serves every page without ".html" (/ehrsim.html redirects to /ehrsim, /index.html to /).
+   A browser refuses a stored redirect as a page, so each page is stored and looked up under its one real address. */
+const CACHE_NAME = 'osn-pwa-v4';
+const OFFLINE_PAGE = '/offline';
 // Big game builds are never kept offline (each is about 10 MB or more)
 const SKIP_PREFIXES = ['/hospital/', '/games/'];
 const CORE_ASSETS = [
-  './',
-  './index.html',
-  './ehrsim.html',
-  './manifest.json',
-  './icon.svg',
-  './icon-192.png',
-  './icon-512.png'
+  '/',
+  '/ehrsim',
+  OFFLINE_PAGE,
+  '/manifest.json',
+  '/icon.svg?v=3',
+  '/icon-192.png?v=3'
 ];
+
+// The address a page is stored under: no "index.html", no ".html", no "?..." part
+function pageKey(url) {
+  return url.origin + url.pathname.replace(/\/index(\.html)?$/, '/').replace(/\.html$/, '');
+}
+
+// A copy that is no longer marked as redirected, which a browser would refuse to show as a page
+function plainCopy(res) {
+  if (!res.redirected) return Promise.resolve(res.clone());
+  return res.clone().blob().then(body => new Response(body, { status: 200, headers: res.headers }));
+}
 
 self.addEventListener('install', event => {
   event.waitUntil(
-    caches.open(CACHE_NAME).then(cache => cache.addAll(CORE_ASSETS))
+    caches.open(CACHE_NAME).then(cache => Promise.all(CORE_ASSETS.map(address =>
+      fetch(address, { cache: 'no-cache' }).then(res => {
+        if (!res.ok) throw new Error(address + ': ' + res.status);
+        return plainCopy(res).then(copy => cache.put(address, copy));
+      })
+    )))
+  );
+  // The logo on the offline page. The names come from the page itself, so a new logo needs no change here.
+  event.waitUntil(
+    fetch(OFFLINE_PAGE).then(res => res.text()).then(html => {
+      const pictures = [...new Set(html.match(/\/assets\/img\/[\w./-]+/g) || [])];
+      return caches.open(CACHE_NAME).then(cache => cache.addAll(pictures));
+    }).catch(() => {})
   );
   self.skipWaiting();
 });
 
 self.addEventListener('activate', event => {
   event.waitUntil(
-    caches.keys().then(keys =>
-      Promise.all(keys.filter(k => k !== CACHE_NAME).map(k => caches.delete(k)))
-    ).then(() => caches.open(CACHE_NAME)).then(cache =>
-      // Remove game files that an earlier version of this worker stored
-      cache.keys().then(reqs => Promise.all(reqs
-        .filter(r => SKIP_PREFIXES.some(p => new URL(r.url).pathname.startsWith(p)))
-        .map(r => cache.delete(r))))
-    )
+    caches.keys()
+      .then(keys => Promise.all(keys.filter(k => k.startsWith('osn-pwa-') && k !== CACHE_NAME).map(k => caches.delete(k))))
+      .then(() => self.clients.claim())
   );
-  self.clients.claim();
 });
 
 self.addEventListener('fetch', event => {
@@ -37,27 +57,47 @@ self.addEventListener('fetch', event => {
   if (req.method !== 'GET') return;
 
   const url = new URL(req.url);
+  if (url.origin !== location.origin) return;
 
-  // Skip caching large binary downloads (.pptx, .pdf) so student device storage isn't exhausted
-  if (url.pathname.endsWith('.pptx') || url.pathname.endsWith('.pdf')) {
+  // Large downloads (.pptx, .pdf) are left to the browser so a student's device does not fill up
+  if (url.pathname.endsWith('.pptx') || url.pathname.endsWith('.pdf')) return;
+  if (SKIP_PREFIXES.some(p => url.pathname.startsWith(p))) return;
+
+  const isPage = req.mode === 'navigate';
+  const key = isPage ? pageKey(url) : req;
+
+  // Pictures and fonts in /assets/ have a fingerprint in their name, so a stored copy is never out of date
+  if (url.pathname.startsWith('/assets/')) {
+    event.respondWith(caches.match(req).then(hit => hit || fromNetwork(event, req, key)));
     return;
   }
 
-  // Games in /hospital/ and /games/ are large; let the browser handle them without filling the offline cache
-  if (SKIP_PREFIXES.some(p => url.pathname.startsWith(p))) {
-    return;
-  }
-
-  // Network-first for HTML pages and local assets, falling back to cache when offline
+  // Everything else: the newest version from the network, or the stored copy without internet
   event.respondWith(
-    fetch(req)
-      .then(networkRes => {
-        if (networkRes && networkRes.status === 200 && url.origin === location.origin) {
-          const copy = networkRes.clone();
-          caches.open(CACHE_NAME).then(cache => cache.put(req, copy));
-        }
-        return networkRes;
-      })
-      .catch(() => caches.match(req).then(cached => cached || caches.match('./index.html')))
+    fromNetwork(event, req, key).catch(() =>
+      caches.match(key, { ignoreSearch: true }).then(hit =>
+        hit || (isPage ? caches.match(OFFLINE_PAGE) : undefined) || Response.error())
+    )
   );
 });
+
+function fromNetwork(event, req, key) {
+  return fetch(req).then(res => {
+    if (res.status === 200) {
+      const copy = plainCopy(res);
+      event.waitUntil(copy.then(c => caches.open(CACHE_NAME).then(cache => dropOldIndex(cache, key).then(() => cache.put(key, c)))).catch(() => {}));
+    }
+    return res;
+  });
+}
+
+// The search index (about 7 MB) and the Mixed Practice questions get a new name with each update. Keep only the newest of each on the device.
+function dropOldIndex(cache, key) {
+  const name = new URL(typeof key === 'string' ? key : key.url, self.location.origin).pathname;
+  const folder = ['/assets/search/', '/assets/practice/'].find(f => name.startsWith(f));
+  if (!folder) return Promise.resolve();
+  return cache.keys().then(all => Promise.all(all.filter(r => {
+    const other = new URL(r.url).pathname;
+    return other.startsWith(folder) && other !== name;
+  }).map(r => cache.delete(r))));
+}

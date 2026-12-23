@@ -372,6 +372,7 @@ a.mailbtn{text-decoration:none;display:inline-flex;align-items:center;justify-co
 .toast{position:fixed;left:50%;transform:translateX(-50%);bottom:calc(20px + env(safe-area-inset-bottom,0px));background:#14273F;color:#FFFFFF;border-left:4px solid #B3261E;padding:9px 16px;border-radius:6px;font-weight:600;z-index:30;box-shadow:0 6px 20px rgba(0,0,0,.2);max-width:calc(100% - 32px)}
 .foot{font-size:13px;color:var(--muted);padding-block:14px 24px;border-top:2px solid var(--sage);margin-top:8px}
 .foot a{color:var(--brand-ink);font-weight:700}
+#app:empty~.foot{visibility:hidden} /* the page does not jump while it opens */
 @media print{.appbar,#noticeBar,.homelink,.foot,.noprint,#modalRoot,.toast,body::before{display:none!important}body{background:#fff!important}.panel{padding:0}.wrap{padding:0}.rp{border:0!important;padding:0!important;max-width:none!important}}
 .rpwrap{overflow-x:auto}
 @media (prefers-reduced-motion: reduce){*{transition:none!important}}
@@ -790,7 +791,7 @@ button,.btn,.linkbtn,tr[data-act],summary{-webkit-tap-highlight-color:transparen
 </div></header>
 <div id="noticeBar" aria-live="polite"></div>
 <main id="app"></main>
-<div class="wrap foot">A simulation for nursing education from Open Resource Nursing. Open Resource General Hospital, its patients and prescribers are fictional. Not clinical guidance.</div>
+<div class="wrap foot" role="contentinfo">A simulation for nursing education from Open Resource Nursing. Open Resource General Hospital, its patients and prescribers are fictional. Not clinical guidance.</div>
 <div id="modalRoot"></div>
 <div class="toast" id="toast" role="status" hidden></div>
 <script>
@@ -5338,7 +5339,7 @@ function viewChart() {
   return `
   <section class="banner"><div class="wrap bannerin">
     <button type="button" class="linkbtn bk back" data-act="census">Unit</button>
-    <div class="pname">${esc(p.name)} <span class="pref">“${esc(p.pref)}”</span><span class="sub">${p.age} ${p.sex} · Rm ${p.room} · MRN <span class="mono">${p.mrn}</span> · DOB <span class="mono">${p.dob}</span></span></div>
+    <div class="pname" role="heading" aria-level="1">${esc(p.name)} <span class="pref">“${esc(p.pref)}”</span><span class="sub">${p.age} ${p.sex} · Rm ${p.room} · MRN <span class="mono">${p.mrn}</span> · DOB <span class="mono">${p.dob}</span></span></div>
     <div class="kv"><span class="k">Goals of care</span><span class="v">${gcdPill(p, true)}</span></div>
     <div class="kv wtonly"><span class="k">Weight</span><span class="v">${p.wt} kg</span></div>
     <div class="kv htwt"><span class="k">Ht / Wt / BMI</span><span class="v">${p.ht} cm · ${p.wt} kg · ${bmi}</span></div>
@@ -5691,7 +5692,7 @@ R — Outstanding: ${tk.map(x => x.text).join('; ') || 'nothing outstanding'}. P
 }
 function tHandoff(p) {
   return `<div class="card"><h3>Shift handoff (SBAR) <span class="note">Generated from the chart — edit before giving report</span></h3><div class="body stack">
-    <textarea class="input mono-ish" id="hoText" rows="10">${esc(p.handoff || handoffText(p))}</textarea>
+    <textarea class="input mono-ish" id="hoText" rows="10" aria-label="Shift handoff (SBAR)">${esc(p.handoff || handoffText(p))}</textarea>
     <div class="row between"><button class="btn ghost sm" type="button" data-act="hoRefresh">Regenerate from chart</button><div class="row-s"><label class="small" for="hoTo">Report given to</label><select class="input w-auto" id="hoTo">${(p.handoffTo || ['Oncoming nurse']).map(x => `<option>${esc(x)}</option>`).join('')}</select><button class="btn" type="button" data-act="hoGive">Record report given</button></div></div>
     ${p.handoffs.length ? `<ul class="plain small">${p.handoffs.map(h => `<li><span class="mono">${hm(h.t)}</span> Report given to <b>${esc(h.to)}</b></li>`).join('')}</ul>` : ''}
     <div class="muted small">When your shift is over, open <button type="button" class="linkbtn" data-act="openReport">My shift report</button> to save everything you charted for submission.</div></div></div>`;
@@ -6911,4 +6912,23 @@ document.addEventListener('visibilitychange', keepAwake); setInterval(keepAwake,
 })();
 </script>
 
+<script>
+/* Screen readers move through a screen by heading level, so no level may be skipped. This keeps the levels in order on
+   every screen. Nothing looks different. The same script is in ehrsim.html, ehrsim-fr.html and loyalist.html. */
+(function(){
+  var app = document.getElementById("app"); if(!app || !window.MutationObserver) return;
+  function levels(){
+    var open = [];
+    Array.prototype.forEach.call(app.querySelectorAll("h1,h2,h3,h4,h5,.pname[role=heading]"), function(e){
+      if(!e.getClientRects().length) return;
+      var n = e.classList.contains("pname") ? 1 : +e.tagName.charAt(1);
+      while(open.length && open[open.length - 1] >= n) open.pop();
+      open.push(n);
+      if(e.getAttribute("aria-level") !== String(open.length)) e.setAttribute("aria-level", open.length);
+    });
+  }
+  new MutationObserver(levels).observe(app, {childList: true, subtree: true});
+  levels();
+})();
+</script>
 </body></html>

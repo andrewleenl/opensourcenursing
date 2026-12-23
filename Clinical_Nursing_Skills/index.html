@@ -669,7 +669,7 @@ html[data-theme="dark"] .osn-logo-title.on-light{display:none}
 <p class="osn-x-row"><a class="osn-x-btn" href="reference.html">Skills A to Z, glossary and usual values</a><a class="osn-x-btn" href="Clinical_Nursing_Skills_Checklists.pdf" download>Download the checklists (PDF, steps only)</a></p>
 </div></div>
 <p class="osn-lead">167 clinical skills for Canadian practical nursing and registered nursing students, with the reason and the evidence for every step.</p>
-<p class="osn-lead">The skills are mapped to the College of Nurses of Ontario entry-to-practice competencies for RPNs and RNs. Each chapter ends with a summary, key terms, an unfolding case and practice questions with full rationales.</p>
+<p class="osn-lead">The skills are mapped to the College of Nurses of Ontario entry-to-practice competencies for RPNs and RNs. Each chapter ends with a summary, key terms, an unfolding case and practice questions with full rationales. <a href="../mixed-practice?topic=b1">Mixed Practice</a> makes random sets from all 20 chapters.</p>
 <h2 class="osn-h2">Every skill works the same way</h2>
 <ul class="osn-how">
 <li><strong>Scope and equipment.</strong> What the skill is for, who may do it in Ontario, and what to bring.</li>
@@ -840,6 +840,25 @@ html[data-theme="dark"] .osn-logo-title.on-light{display:none}
   new MutationObserver(soon).observe(document.body, {subtree: true, childList: true, characterData: true, attributes: true, attributeFilter: ["aria-label"]});
   if(document.readyState === "complete") scan(document.body); else window.addEventListener("load", function(){ scan(document.body); });
   scan(document.body);
+})();
+</script>
+<script id="osn-read-list">
+/* Beside each chapter this reader has started: how many of its pages were read, on this device (optimize_site.py) */
+(function(){
+  var places = [], css = document.createElement("style");
+  try { places = JSON.parse(localStorage.getItem("osn-places")) || []; } catch(e){}
+  css.textContent = ".osn-read{display:block;margin-top:2px;font-size:.88rem;font-weight:600;color:#2A6B45}" +
+    "html[data-theme=dark] .osn-read{color:#8FD3A8}@media (prefers-color-scheme:dark){html:not([data-theme=light]) .osn-read{color:#8FD3A8}}";
+  document.head.appendChild(css);
+  places.forEach(function(x){
+    if(!x || !(x.n > 0) || !x.of) return;
+    [].forEach.call(document.querySelectorAll("main .sm-lva"), function(a){
+      if(a.pathname.replace(/\.html$/, "") !== x.u) return;
+      var s = document.createElement("span"); s.className = "osn-read";
+      s.textContent = x.n >= x.of ? "All " + (+x.of) + " pages read" : (+x.n) + " of " + (+x.of) + " pages read";
+      (a.querySelector(".ti") || a).appendChild(s);
+    });
+  });
 })();
 </script>
 </body>

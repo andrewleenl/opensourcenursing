@@ -629,6 +629,14 @@ main:focus{outline:none}
 @media (prefers-color-scheme:dark){:root:not([data-theme="light"]) .brand-title.on-dark{display:block}:root:not([data-theme="light"]) .brand-title.on-light{display:none}}
 @media (max-width:640px){.brand-block{gap:10px}.brand-mark{height:50px}}
 </style>
+<style id="osn-footer">
+/* Footer, Home link and plain list links in the homepage's style (optimize_site.py) */
+.footer-links{gap:0 24px}
+.foot-link{display:inline-flex;align-items:center;min-height:44px;font-weight:600;color:var(--primary);text-decoration:underline;text-decoration-thickness:1px;text-underline-offset:4px}
+.foot-link:hover{text-decoration-thickness:2px}
+.back{margin:0 0 8px}
+main.page li>a:not([class]){color:var(--primary);font-weight:600;text-decoration-thickness:1px;text-underline-offset:3px}
+</style>
 </head>
 <body>
 <a class="skip-link" href="#main">Skip to content</a>
@@ -645,7 +653,7 @@ main:focus{outline:none}
   </div>
 </header>
 <main class="page" id="main" tabindex="-1">
-<p class="back"><a class="btn outline sm" href="./">&larr; Home</a></p>
+<p class="back"><a class="foot-link" href="./">&larr; Home</a></p>
 <p class="kicker">OpenSourceNursing.ca</p>
 <h1>Accessibility Statement</h1>
 <p class="lead">Open textbooks only work if every student can use them. OpenSourceNursing.ca aims to meet the Web Content Accessibility Guidelines (WCAG) 2.1 at Level AA, so that the textbooks, lecture slides and EHR simulator can be used by people with disabilities, including people who use screen readers, keyboards, magnification or voice control.</p>
@@ -660,7 +668,7 @@ main:focus{outline:none}
 <ul>
   <li>Text is set in Atkinson Hyperlegible, a typeface designed by the Braille Institute for readers with low vision.</li>
   <li>Text colours meet the WCAG minimum contrast ratio of 4.5:1 against their backgrounds in both the light and dark themes, whether the reader picks a theme or the page follows the device setting (see "How this site was tested" below).</li>
-  <li>All 456 figures in <em>Medical-Surgical Nursing</em> have text descriptions (alt text). So do all the figures in <em>Clinical Nursing Skills</em> and the 15 teaching figures in <em>Survival Math</em>.</li>
+  <li>All 456 figures in <em>Medical-Surgical Nursing</em> have text descriptions (alt text). So do all 532 figures in <em>Clinical Nursing Skills</em> and the 40 teaching figures in <em>Survival Math</em>.</li>
   <li>Every page tells screen readers which language it is in, and every page of every chapter has one main heading, so the page is announced correctly.</li>
   <li>The spoken name of each button and link includes the words shown on it, so voice control users can say what they see.</li>
   <li>The homepage, the chapters and the site pages have a "Skip to content" link for keyboard users.</li>
@@ -669,7 +677,7 @@ main:focus{outline:none}
   <li>A light or dark theme chosen on any page applies across the whole site. Auto follows the device setting.</li>
   <li>All three textbooks can be searched from the Search page, and each chapter has its own search box.</li>
   <li>Pop-up windows can be closed with the Escape key, and keyboard focus returns to where you were.</li>
-  <li>The downloadable PDF of <em>Medical-Surgical Nursing</em> is a tagged PDF. Headings, lists, tables, links and the descriptions of all 456 figures can be read by screen readers, the language is set, and bookmarks follow the chapters and sections. The <em>Survival Math</em> PDF is tagged too.</li>
+  <li>The downloadable PDF of <em>Medical-Surgical Nursing</em> is a tagged PDF. Headings, lists, tables, links and the descriptions of all 456 figures can be read by screen readers, the language is set, and bookmarks follow the chapters and sections. The <em>Clinical Nursing Skills</em> and <em>Survival Math</em> PDFs are tagged too.</li>
   <li>Every slide in the 36 lecture slide decks has a real slide title, which screen readers and PowerPoint's outline use. The title is read first, pictures have alt text, decorative shapes are marked so screen readers skip them, and the language is set to English (Canada).</li>
   <li>Each <em>Survival Math</em> teaching figure has a "Show figure text" button that opens its full text description on the page, so the words in the picture can be read at any size. On small screens an "Enlarge figure" button makes the picture itself bigger.</li>
   <li>The EHR simulator has an accessibility setting for students who cannot scan QR codes with a camera or a handheld scanner. An instructor turns it on, on the device the student uses, from the "Verify a student's report" page. It adds a Scan button beside the wristband and the medication. It is off unless turned on, and the shift report and debrief say when it was used.</li>
@@ -685,6 +693,7 @@ main:focus{outline:none}
 <p>In November 2026, the homepage, all 36 chapters and the EHR simulator were checked with the axe-core automated accessibility checker against WCAG 2.1 Level A and AA.</p>
 <p>On December 12, 2026, the whole site was checked again with axe-core 4.14 against WCAG 2.1 Level A and AA: the homepage with its chapter list and lab appendix, the Games, Search and Errata pages, this statement, the page-not-found page, every page of all 36 chapters and of <em>Survival Math</em> (about 830 pages), and the main screens of the EHR simulator in English and French, from the floor directory through a shift and its chart tabs to the debrief. The site pages and chapters were each checked in the light and dark themes, both when the reader picks a theme and when the page follows the device setting; the simulator screens were checked in its light and dark themes. The problems found (button names that did not match their words, three unnamed drop-down menus in the simulator, some text colours, and a chapter where Auto did not follow a dark device) were fixed the same day, and a repeat check found no failures.</p>
 <p>Later on December 12, 2026, the earlier limitations were fixed and checked. The textbook PDF was rebuilt as a tagged PDF and its tags were checked: language, title, bookmarks, alt text on all 456 figures, and every "Answer and rationale" page number. The 1,256 slides were updated by a script and each deck was checked again; sample decks were drawn before and after to confirm that nothing moved. The new accessible cards page, the Games page, the <em>Survival Math</em> figure text, and the simulator's new setting, Scan buttons, report and debrief were checked with axe-core in light and dark, with no failures.</p>
+<p>On December 23, 2026, the main area of every page of all 73 chapters in the three textbooks (1,234 pages) was checked with axe-core against WCAG 2.1 Level A and AA and its best-practice rules, in the light and dark themes, and three pages of each chapter were checked whole, with the header, menu and footer. No page failed Level A or AA. Skipped heading levels, boxes that shared a spoken name and empty table corners were corrected. The homepage and its chapter list and lab table, the site pages, the new Medical-Surgical glossary, and the main screens of the simulator in English and French were checked too. The simulator's hand-off text box had no spoken name; it has one now, and a repeat check found no failures. The <em>Survival Math</em> PDF had lost its tags in a rebuild on December 22, and they were put back. Every chapter page was also measured at 320 pixels wide, and none scrolls sideways. Twenty-two pages were walked through with the Tab key alone. In many chapters the "Skip to content" link had opened the front page of the chapter instead of moving to the text; it now works in all 73.</p>
 <p>Automated tools cannot catch every barrier, so feedback from people who use assistive technology is especially welcome.</p>
 
 <div class="card">
@@ -692,15 +701,15 @@ main:focus{outline:none}
   <p>If something on this site is hard to use, or you need content in another format, please get in touch. Say which page or chapter you were using, what happened, and the format that works best for you, and we will work with you to provide it.</p>
   <p><a class="btn go" href="mailto:andrew@opensourcenursing.ca?subject=Accessibility%20feedback">Email accessibility feedback</a></p>
 </div>
-<p class="meta">This statement was prepared on November 19, 2026, and updated on December 1 and December 12, 2026. It will be updated whenever the site changes in a way that affects accessibility.</p>
+<p class="meta">This statement was prepared on November 19, 2026, and updated on December 1, December 12 and December 23, 2026. It will be updated whenever the site changes in a way that affects accessibility.</p>
 
 </main>
 <footer class="site-footer">
   <div class="site-footer-inner">
     <div>
-      <strong style="color:var(--primary)">OpenSourceNursing.ca</strong> &mdash; Authored &amp; Maintained by <strong>Andrew Lee, BEd, BN, MN, RN, CCN(C)</strong> &bull; Open Source Nursing.<br>
+      <strong style="color:var(--primary)">OpenSourceNursing.ca</strong>, written and maintained by <strong>Andrew Lee, BEd, BN, MN, RN, CCN(C)</strong>.<br>
       All textbooks, lecture presentations, and clinical tools are licensed under <a href="https://creativecommons.org/licenses/by-nc-sa/4.0/" target="_blank" rel="noopener" style="color:var(--accent-ink)">Creative Commons CC BY-NC-SA 4.0</a>.
-      <div class="footer-links"><a class="btn outline sm" href="games/">Games</a><a class="btn outline sm" href="search">Search</a><a class="btn outline sm" href="errata">Errata &amp; Corrections</a><a class="btn outline sm" href="accessibility">Accessibility Statement</a><button type="button" class="btn outline sm" id="themeBtn" data-osn-theme>Theme: Auto</button></div>
+      <div class="footer-links"><a class="foot-link" href="games/">Games</a><a class="foot-link" href="search">Search</a><a class="foot-link" href="errata">Errata &amp; Corrections</a><a class="foot-link" href="accessibility">Accessibility Statement</a><button type="button" class="btn outline sm" id="themeBtn" data-osn-theme>Theme: Auto</button></div>
     </div>
     <div>Contact: <a href="mailto:andrew@opensourcenursing.ca" style="color:var(--primary);font-weight:700">andrew@opensourcenursing.ca</a></div>
   </div>

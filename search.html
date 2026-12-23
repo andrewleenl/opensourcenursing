@@ -618,12 +618,15 @@ main:focus{outline:none}
 @media (max-width:640px){.find-band{padding:20px 16px}}
 </style>
 <style id="osn-search-page">
-.search-form{display:grid;gap:12px;margin:18px 0 8px}
+.search-form{display:grid;grid-template-columns:minmax(0,1fr);gap:12px;margin:18px 0 8px}
 .search-form .find-row input{font-size:17px}
-.search-form fieldset{display:flex;flex-wrap:wrap;gap:8px 18px;margin:0;padding:0;border:0}
+.search-form fieldset{min-width:0;display:flex;flex-wrap:wrap;gap:8px 18px;margin:0;padding:0;border:0}
 .search-form legend{float:left;margin-right:10px;font-size:14px;font-weight:700;color:var(--primary)}
 .search-form label.opt{display:inline-flex;align-items:center;gap:6px;min-height:32px;font-size:15px;cursor:pointer}
 .search-form input[type=radio]{width:18px;height:18px;accent-color:var(--primary)}
+.site-tools{margin:16px 0 0;padding:10px 14px;border-left:4px solid var(--primary);background:var(--surface);line-height:1.9}
+.site-tools span{margin-right:14px}
+.site-tools a{margin-right:14px;color:var(--primary);font-weight:700;text-underline-offset:3px}
 .search-status{margin:14px 0 6px;font-size:15px;color:var(--muted);min-height:1.5em}
 .page .results{list-style:none;margin:0;padding:0}
 .results li{padding:14px 0;border-bottom:1px solid var(--line)}
@@ -651,6 +654,14 @@ main:focus{outline:none}
 @media (prefers-color-scheme:dark){:root:not([data-theme="light"]) .brand-title.on-dark{display:block}:root:not([data-theme="light"]) .brand-title.on-light{display:none}}
 @media (max-width:640px){.brand-block{gap:10px}.brand-mark{height:50px}}
 </style>
+<style id="osn-footer">
+/* Footer, Home link and plain list links in the homepage's style (optimize_site.py) */
+.footer-links{gap:0 24px}
+.foot-link{display:inline-flex;align-items:center;min-height:44px;font-weight:600;color:var(--primary);text-decoration:underline;text-decoration-thickness:1px;text-underline-offset:4px}
+.foot-link:hover{text-decoration-thickness:2px}
+.back{margin:0 0 8px}
+main.page li>a:not([class]){color:var(--primary);font-weight:600;text-decoration-thickness:1px;text-underline-offset:3px}
+</style>
 </head>
 <body>
 <a class="skip-link" href="#main">Skip to content</a>
@@ -666,8 +677,8 @@ main:focus{outline:none}
     </a>
   </div>
 </header>
-<main class="page" id="main" tabindex="-1" data-index="assets/search/search-bb61da40aa.json">
-<p class="back"><a class="btn outline sm" href="./">&larr; Home</a></p>
+<main class="page" id="main" tabindex="-1" data-index="assets/search/search-6dfce37826.json">
+<p class="back"><a class="foot-link" href="./">&larr; Home</a></p>
 <p class="kicker">Medical-Surgical Nursing &middot; Clinical Nursing Skills &middot; Survival Math</p>
 <h1>Search</h1>
 <p class="lead">Search every chapter of all three open textbooks. Results open the chapter at the right page.</p>
@@ -684,12 +695,14 @@ main:focus{outline:none}
     <label class="opt"><input type="radio" name="book" value="s"> Survival Math</label>
   </fieldset>
 </form>
+<p class="site-tools" id="siteTools" hidden></p>
 <p class="search-status" id="searchStatus" role="status" aria-live="polite"></p>
 <ol class="results" id="results"></ol>
 <div class="search-tips" id="searchTips">
   <h2>Tips</h2>
   <ul>
     <li>Every word you type has to appear on the page, so start with one or two words.</li>
+<li>Common short forms, everyday words and brand names work too, for example MI, bedsore or Tylenol.</li>
     <li>Put a phrase in quotation marks to find those words together, for example <q>fluid volume deficit</q>.</li>
     <li>Each chapter also has its own search box, at the top of the chapter menu.</li>
   </ul>
@@ -699,16 +712,16 @@ main:focus{outline:none}
 <footer class="site-footer">
   <div class="site-footer-inner">
     <div>
-      <strong style="color:var(--primary)">OpenSourceNursing.ca</strong> &mdash; Authored &amp; Maintained by <strong>Andrew Lee, BEd, BN, MN, RN, CCN(C)</strong> &bull; Open Source Nursing.<br>
+      <strong style="color:var(--primary)">OpenSourceNursing.ca</strong>, written and maintained by <strong>Andrew Lee, BEd, BN, MN, RN, CCN(C)</strong>.<br>
       All textbooks, lecture presentations, and clinical tools are licensed under <a href="https://creativecommons.org/licenses/by-nc-sa/4.0/" target="_blank" rel="noopener" style="color:var(--accent-ink)">Creative Commons CC BY-NC-SA 4.0</a>.
-      <div class="footer-links"><a class="btn outline sm" href="games/">Games</a><a class="btn outline sm" href="search">Search</a><a class="btn outline sm" href="errata">Errata &amp; Corrections</a><a class="btn outline sm" href="accessibility">Accessibility Statement</a><button type="button" class="btn outline sm" id="themeBtn" data-osn-theme>Theme: Auto</button></div>
+      <div class="footer-links"><a class="foot-link" href="games/">Games</a><a class="foot-link" href="search">Search</a><a class="foot-link" href="errata">Errata &amp; Corrections</a><a class="foot-link" href="accessibility">Accessibility Statement</a><button type="button" class="btn outline sm" id="themeBtn" data-osn-theme>Theme: Auto</button></div>
     </div>
     <div>Contact: <a href="mailto:andrew@opensourcenursing.ca" style="color:var(--primary);font-weight:700">andrew@opensourcenursing.ca</a></div>
   </div>
 </footer>
 <script id="osn-search">
 /* Site search. The index (every page of the three books as plain text) is built by optimize_site.py
-   and its file name is in data-index on <main>. It is downloaded the first time someone searches. */
+   and its file name is in data-index on <main>. It is downloaded when the reader goes to the search box, here or on the homepage. */
 (function () {
   "use strict";
   var main = document.getElementById("main"), INDEX = main.getAttribute("data-index");
@@ -732,75 +745,255 @@ main:focus{outline:none}
   function book() { var r = form.querySelector('input[name="book"]:checked'); return r ? r.value : "all"; }
 
   function load() {
+    if (!pages && input.value.trim()) statusEl.textContent = "Loading the search index. The first search takes a few seconds…";
     if (!loading) {
-      statusEl.textContent = "Loading the search index…";
       loading = fetch(INDEX).then(function (r) {
         if (!r.ok) throw new Error(r.status);
         return r.json();
       }).then(function (j) {
-        pages = j.pages.map(function (p) { p.nx = norm(p.x); p.nh = norm(p.h + " " + p.t); return p; });
+        pages = j.pages.map(function (p) { p.nx = norm(p.x); p.nh = norm(p.h); p.nt = norm(p.t); return p; });
       });
       loading.catch(function () { loading = null; });
     }
     return loading;
   }
 
+  /* Words that mean the same thing. A search for any one of a group also finds the others. */
+  var SAME = [
+    "mi, stemi, nstemi, myocardial infarction, heart attack", "chf, hf, heart failure", "htn, hypertension, high blood pressure",
+    "hypotension, low blood pressure", "copd, chronic obstructive pulmonary disease", "pe, pulmonary embolism, pulmonary embolus",
+    "dvt, vte, deep vein thrombosis, venous thromboembolism", "uti, urinary tract infection", "cauti, catheter-associated urinary tract infection",
+    "ards, acute respiratory distress syndrome", "aki, acute kidney injury", "ckd, chronic kidney disease", "cva, stroke", "tia, transient ischemic attack",
+    "tbi, traumatic brain injury", "sci, spinal cord injury", "icp, intracranial pressure", "gerd, gastroesophageal reflux, acid reflux, heartburn",
+    "afib, a-fib, atrial fibrillation", "vfib, ventricular fibrillation", "vtach, ventricular tachycardia", "acs, acute coronary syndrome",
+    "cad, coronary artery disease", "dka, diabetic ketoacidosis", "hhs, hyperosmolar hyperglycemic", "dic, disseminated intravascular coagulation",
+    "siadh, inappropriate antidiuretic hormone", "bph, benign prostatic hyperplasia", "sle, lupus", "ms, multiple sclerosis", "tb, tuberculosis",
+    "ng, nasogastric", "peg, percutaneous endoscopic gastrostomy", "tpn, parenteral nutrition", "npwt, negative pressure wound therapy, wound vac, vac dressing", "arrhythmia, dysrhythmia",
+    "cvad, cvc, central venous access device, central line", "picc, peripherally inserted central catheter", "ecg, ekg, electrocardiogram",
+    "abg, arterial blood gas", "bp, blood pressure", "i&o, intake and output", "npo, nothing by mouth", "sob, shortness of breath, dyspnea",
+    "hypokalemia, low potassium", "hyperkalemia, high potassium", "hyponatremia, low sodium", "hypernatremia, high sodium",
+    "hypocalcemia, low calcium", "hypercalcemia, high calcium", "hypoglycemia, low blood sugar, low blood glucose",
+    "hyperglycemia, high blood sugar, high blood glucose", "blood sugar, blood glucose", "bedsore, bed sore, pressure sore, pressure ulcer, pressure injury",
+    "foley, indwelling catheter, indwelling urinary catheter", "subcut, subq, subcutaneous", "drip rate, gtt/min, drops per minute",
+    "hand washing, handwashing, hand hygiene", "ppe, personal protective equipment", "loc, level of consciousness", "eol, end of life, end-of-life, palliative",
+    "crohn's, crohn’s, crohn", "water pill, diuretic", "blood thinner, anticoagulant", "blood clot, thrombus, thrombosis",
+    "itching, itchy, pruritus", "hives, urticaria", "eye drops, ophthalmic", "ear drops, otic",
+    "tylenol, acetaminophen, paracetamol", "advil, motrin, ibuprofen", "aspirin, asa, acetylsalicylic acid", "ventolin, albuterol, salbutamol",
+    "lasix, furosemide", "gravol, dimenhydrinate", "narcan, naloxone", "coumadin, warfarin", "lovenox, enoxaparin", "fragmin, dalteparin",
+    "lipitor, atorvastatin", "plavix, clopidogrel", "eliquis, apixaban", "xarelto, rivaroxaban", "ativan, lorazepam", "haldol, haloperidol",
+    "zofran, ondansetron", "dilaudid, hydromorphone", "demerol, meperidine", "flagyl, metronidazole", "norvasc, amlodipine", "altace, ramipril", "synthroid, levothyroxine",
+    "benadryl, diphenhydramine", "colace, docusate", "senokot, sennosides, senna", "pantoloc, pantoprazole", "lanoxin, digoxin",
+    "epipen, adrenaline, epinephrine", "noradrenaline, levophed, norepinephrine", "glucophage, metformin",
+    /* more brand names seen on Canadian units, only for drugs that are in the books */
+    "lopressor, betaloc, metoprolol", "tenormin, atenolol", "trandate, labetalol", "cardizem, diltiazem", "cordarone, amiodarone", "apresoline, hydralazine",
+    "cozaar, losartan", "zestril, lisinopril", "entresto, sacubitril", "aldactone, spironolactone", "hctz, hydrochlorothiazide", "crestor, rosuvastatin",
+    "brilinta, ticagrelor", "pradaxa, dabigatran", "activase, alteplase", "nitro, nitroglycerin",
+    "rocephin, ceftriaxone", "ancef, cefazolin", "keflex, cephalexin", "tazocin, zosyn, piperacillin", "cipro, ciprofloxacin", "septra, bactrim, trimethoprim",
+    "macrobid, nitrofurantoin", "diflucan, fluconazole", "valtrex, valacyclovir", "zovirax, acyclovir",
+    "percocet, oxycontin, oxycodone", "toradol, ketorolac", "naprosyn, aleve, naproxen", "celebrex, celecoxib", "suboxone, buprenorphine",
+    "neurontin, gabapentin", "lyrica, pregabalin", "keppra, levetiracetam", "dilantin, phenytoin", "valium, diazepam", "versed, midazolam",
+    "zoloft, sertraline", "sinemet, levodopa", "aricept, donepezil",
+    "solu-medrol, solumedrol, methylprednisolone", "solu-cortef, solucortef, hydrocortisone", "decadron, dexamethasone",
+    "flovent, fluticasone", "spiriva, tiotropium", "atrovent, ipratropium", "symbicort, budesonide",
+    "humalog, lispro", "novorapid, aspart", "lantus, basaglar, glargine", "jardiance, empagliflozin", "ozempic, semaglutide", "glucagen, glucagon",
+    "maxeran, reglan, metoclopramide", "imodium, loperamide", "losec, omeprazole", "restoralax, polyethylene glycol, peg 3350", "dulcolax, bisacodyl", "kayexalate, polystyrene",
+    "tapazole, methimazole", "flomax, tamsulosin", "proscar, finasteride", "fosamax, alendronate", "prolia, denosumab", "humira, adalimumab", "remicade, infliximab"
+  ].reduce(function (map, line) {
+    var group = line.split(", ").map(norm);
+    group.forEach(function (w) { map[w] = group; });
+    return map;
+  }, {});
+  function clean(w) { return w.replace(/^[^\w%+\-\/.]+|[^\w%+\-\/]+$/g, "").trim(); }
+  /* other spellings of one word: insulins/insulin, anaemia/anemia */
+  function spellings(w) {
+    var out = [w];
+    if (/[^su]s$/.test(w) && !/is$/.test(w) && w.length > 4) out.push(/ies$/.test(w) ? w.slice(0, -3) + "y" : w.slice(0, -1));
+    if (/ae|oe/.test(w) && w.length > 5) out.push(w.replace(/ae|oe/g, "e"));
+    return out;
+  }
+  /* The search as a list of terms. Each term is a list of words or phrases, and any one of them will do. */
   function terms(q) {
-    var out = [], m, re = /"([^"]+)"|(\S+)/g, nq = norm(q);
+    var out = [], re = /"([^"]+)"|([^"]+)/g, m, nq = norm(q);
     while ((m = re.exec(nq))) {
-      var t = (m[1] || m[2]).replace(/^[^\w%+\-\/.]+|[^\w%+\-\/]+$/g, "").trim();
-      if (t.length >= 2 || /\d/.test(t)) out.push(t);
+      if (m[1]) { if (clean(m[1]).length > 1) out.push([clean(m[1])]); continue; }
+      var words = m[2].split(/\s+/).map(clean).filter(function (w) { return w.length >= 2 || /\d/.test(w); });
+      for (var i = 0; i < words.length;) {
+        var group = null;
+        for (var n = Math.min(4, words.length - i); n > 0 && !group; n--) {
+          var phrase = words.slice(i, i + n).join(" ");
+          var known = spellings(phrase).filter(function (s) { return Object.prototype.hasOwnProperty.call(SAME, s); })[0];
+          if (known) { group = SAME[known].slice(); if (group.indexOf(phrase) < 0) group.unshift(phrase); else { group.splice(group.indexOf(phrase), 1); group.unshift(phrase); } i += n; }
+        }
+        if (!group) { group = spellings(words[i]); i++; }
+        out.push(group);
+      }
     }
     return out;
   }
-  function count(hay, t) { var n = 0, i = hay.indexOf(t); while (i >= 0 && n < 25) { n++; i = hay.indexOf(t, i + t.length); } return n; }
 
-  function snippet(p, ts) {
-    var at = -1;
-    for (var i = 0; i < ts.length && at < 0; i++) at = p.nx.indexOf(ts[i]);
+  function isWord(c) { return /[a-z0-9]/.test(c); }
+  /* Where the word t appears. It has to start a word, and a short one such as "MI" has to be the whole word,
+     so "MI" does not find "administer". loose = anywhere, used only when nothing else matches. */
+  function places(hay, t, max, loose) {
+    var out = [], i = hay.indexOf(t);
+    while (i >= 0 && out.length < max) {
+      var end = i + t.length, ok = loose || i === 0 || !isWord(t.charAt(0)) || !isWord(hay.charAt(i - 1));
+      if (ok && !loose && t.length <= 4 && isWord(t.charAt(t.length - 1)) && end < hay.length && isWord(hay.charAt(end)))
+        ok = hay.charAt(end) === "s" && !isWord(hay.charAt(end + 1) || " ");
+      if (t === "ms" && hay.charAt(end) === ".") ok = false;   /* "Ms. Tremblay" is not multiple sclerosis */
+      if (ok) out.push([i, end]);
+      i = hay.indexOf(t, end);
+    }
+    return out;
+  }
+
+  function snippet(p, ts, loose) {
+    var all = [], at = -1;
+    ts.forEach(function (alts) { alts.forEach(function (t) { all = all.concat(places(p.nx, t, 40, loose)); }); });
+    all.sort(function (x, y) { return x[0] - y[0] || y[1] - x[1]; });
+    /* start where the most matches sit close together */
+    for (var i = 0, best = 0; i < all.length; i++) {
+      for (var j = i, n = 0; j < all.length && all[j][0] < all[i][0] + 170; j++) n++;
+      if (n > best) { best = n; at = all[i][0]; }
+    }
     if (at < 0) at = 0;
     var a = Math.max(0, at - 90), b = Math.min(p.x.length, at + 170);
     while (a > 0 && a > at - 120 && p.x.charAt(a - 1) !== " ") a--;
     while (b < p.x.length && b < at + 200 && p.x.charAt(b) !== " ") b++;
-    var seg = p.x.slice(a, b), nseg = p.nx.slice(a, b), marks = [];
-    ts.forEach(function (t) { var j = nseg.indexOf(t); while (j >= 0) { marks.push([j, j + t.length]); j = nseg.indexOf(t, j + t.length); } });
-    marks.sort(function (x, y) { return x[0] - y[0]; });
-    var html = "", pos = 0;
-    marks.forEach(function (m) { if (m[0] < pos) return; html += esc(seg.slice(pos, m[0])) + "<mark>" + esc(seg.slice(m[0], m[1])) + "</mark>"; pos = m[1]; });
-    html += esc(seg.slice(pos));
+    var html = "", pos = a;
+    all.forEach(function (m) { if (m[0] < pos || m[1] > b) return; html += esc(p.x.slice(pos, m[0])) + "<mark>" + esc(p.x.slice(m[0], m[1])) + "</mark>"; pos = m[1]; });
+    html += esc(p.x.slice(pos, b));
     return (a > 0 ? "… " : "") + html + (b < p.x.length ? " …" : "");
   }
 
-  function search() {
-    var q = input.value.trim(), ts = terms(q), which = book();
-    list.innerHTML = "";
-    if (!q) { statusEl.textContent = ""; tips.hidden = false; return; }
-    if (!ts.length) { statusEl.textContent = "Type at least two letters."; return; }
-    var whole = norm(q.replace(/"/g, "")).trim(), hits = [];
+  function find(ts, whole, which, loose) {
+    var hits = [];
     pages.forEach(function (p) {
       if (which !== "all" && p.b !== which) return;
       var score = 0;
       for (var i = 0; i < ts.length; i++) {
-        var inText = count(p.nx, ts[i]), inTitle = p.nh.indexOf(ts[i]) >= 0;
-        if (!inText && !inTitle) return;
-        score += inText + (inTitle ? 25 : 0);
+        var inText = 0, inTitle = 0, inHead = 0;
+        for (var k = 0; k < ts[i].length; k++) {
+          inText += places(p.nx, ts[i][k], 25, loose).length;
+          if (places(p.nh, ts[i][k], 1, loose).length) inHead = 1;
+          if (places(p.nt, ts[i][k], 1, loose).length) inTitle = 1;
+        }
+        if (!inText && !inTitle && !inHead) return;
+        score += Math.min(inText, 25) + inHead * 30 + inTitle * 15;
       }
-      if (ts.length > 1 && p.nx.indexOf(whole) >= 0) score += 15;
-      if (p.nh.indexOf(whole) >= 0) score += 30;
+      if (ts.length > 1 && places(p.nx, whole, 1, loose).length) score += 15;
+      if (places(p.nh, whole, 1, loose).length) score += 20;
+      if (/^references/.test(p.nh)) score = score / 20;   /* a list of sources is rarely the page someone wants */
       hits.push([score, p]);
     });
-    hits.sort(function (x, y) { return y[0] - x[0]; });
+    return hits.sort(function (x, y) { return y[0] - x[0]; });
+  }
+
+  /* The nearest word used in the books, for a search that finds nothing ("hyperkalemai") */
+  var vocab = null;
+  function distance(a, b, max) {
+    var prev2, prev = [], cur, i, j;
+    for (j = 0; j <= b.length; j++) prev[j] = j;
+    for (i = 1; i <= a.length; i++) {
+      cur = [i]; var low = i;
+      for (j = 1; j <= b.length; j++) {
+        cur[j] = Math.min(prev[j] + 1, cur[j - 1] + 1, prev[j - 1] + (a[i - 1] === b[j - 1] ? 0 : 1));
+        if (i > 1 && j > 1 && a[i - 1] === b[j - 2] && a[i - 2] === b[j - 1]) cur[j] = Math.min(cur[j], prev2[j - 2] + 1);
+        if (cur[j] < low) low = cur[j];
+      }
+      if (low > max) return max + 1;
+      prev2 = prev; prev = cur;
+    }
+    return prev[b.length];
+  }
+  function nearest(w) {
+    if (!vocab) {
+      vocab = {};
+      pages.forEach(function (p) { (p.nx.match(/[a-z]{4,}/g) || []).forEach(function (v) { vocab[v] = (vocab[v] || 0) + 1; }); });
+    }
+    if (w.length < 5 || !/^[a-z]+$/.test(w)) return w;
+    var max = w.length > 7 ? 2 : 1, best = w, bestD = max + 2, bestN = 0;
+    for (var v in vocab) {
+      if (vocab[v] < 2 || Math.abs(v.length - w.length) > max) continue;
+      var d = distance(w, v, max); if (d > max) continue;
+      if (d && vocab[v] < 6) d++;      /* a rare word may be a misspelling itself, as in the title of a picture */
+      if (d < bestD || (d === bestD && vocab[v] > bestN)) { best = v; bestD = d; bestN = vocab[v]; }
+    }
+    return best;
+  }
+
+  /* The page, with the words that were found, so the chapter can go to them and highlight them */
+  function address(p, ts, loose) {
+    var words = [];
+    ts.forEach(function (alts) { alts.forEach(function (t) { if (t.length > 1 && !loose && places(p.nx, t, 1, false).length) words.push(t); }); });
+    return p.f + (p.p && p.p !== "labs" && words.length ? "?find=" + words.map(encodeURIComponent).join("|") : "") + (p.p ? "#" + p.p : "");
+  }
+
+  /* Parts of the site that are not book pages. Shown when the whole search is one of these words, or the start of one. */
+  var TOOLS = [
+    ["EHR Simulator", "ehrsim", "simulator|simulators|ehr|ehr simulator|ehr sim|emr|emar|electronic health record|charting simulator|simulation|simulations"],
+    ["Mixed Practice", "mixed-practice", "mixed practice|practice questions|practice test|practice quiz|practice exam|quiz|quizzes|test|exam|questions|rex-pn|rexpn|rex pn|nclex|nclex-rn"],
+    ["Games", "games/", "game|games|flashcards|flash cards"],
+    ["Critical Cues", "games/critical-cues/", "critical cues"],
+    ["Rosie\u2019s Rounds", "games/rosies-rounds/", "rosie|rosie's|rosies rounds|rosie's rounds|flashcards|flash cards"],
+    ["Anatomy and physiology cards", "games/anatomy-cards", "anatomy cards|anatomy and physiology|a&p|flashcards|flash cards"],
+    ["Medical-Surgical Glossary", "medsurg-glossary", "glossary|glossaries|definitions|key terms|medsurg glossary|med-surg glossary"],
+    ["Clinical Skills A to Z and Glossary", "Clinical_Nursing_Skills/reference", "glossary|glossaries|definitions|skills|skills list|skills a to z|usual values"],
+    ["Survival Math Glossary", "Survival_Math/Survival_Math_Glossary", "glossary|glossaries|definitions|math glossary"],
+    ["Canadian Lab Values", "./#labs", "lab values|labs|lab|normal values|lab results|reference ranges|normal ranges|appendix a"],
+    ["Survival Math Formula Sheet", "Survival_Math/Survival_Math_Formula_Sheet", "formula|formulas|formula sheet|formulae"],
+    ["Lecture slides, by chapter", "./#medsurg", "slides|lecture slides|lecture|lectures|powerpoint|powerpoints|presentation|presentations|pptx"],
+    ["Checklists (PDF)", "Clinical_Nursing_Skills/Clinical_Nursing_Skills_Checklists.pdf", "checklist|checklists|skills checklists|skills checklist"],
+    ["Competency map", "medsurg-competency-map", "competency map|competencies|competency|entry to practice|etpc"],
+    ["Medical-Surgical Nursing", "./#medsurg", "pdf|download|textbook|textbooks|medical-surgical nursing|med-surg|medsurg|med surg"],
+    ["Clinical Nursing Skills", "Clinical_Nursing_Skills/", "pdf|download|textbook|textbooks|clinical nursing skills|clinical skills"],
+    ["Survival Math", "Survival_Math/", "pdf|download|textbook|textbooks|survival math|math|dosage calculation|dosage calculations|med math"],
+    ["Errata & Corrections", "errata", "errata|corrections|correction|report an error|mistake"],
+    ["Accessibility Statement", "accessibility", "accessibility|aoda|wcag|screen reader|accessibility statement"]
+  ];
+  var toolsEl = document.getElementById("siteTools");
+  function tools(q) {
+    q = norm(q).replace(/\u2019/g, "'").replace(/^\s*the\s+/, "").replace(/\s+/g, " ").trim();
+    var found = q.length < 2 ? [] : TOOLS.filter(function (t) {
+      return norm(t[2]).split("|").some(function (w) { return w === q || (q.length > 4 && w.indexOf(q) === 0); });
+    });
+    toolsEl.innerHTML = found.length ? "<span>On this site:</span>" + found.map(function (t) { return ' <a href="' + t[1] + '">' + esc(t[0]) + "</a>"; }).join("") : "";
+    toolsEl.hidden = !found.length;
+  }
+
+  /* "keflex" finds cephalexin: say so, when the books use the other name much more than the one that was typed */
+  function otherName(ts, hits) {
+    if (ts.length !== 1 || ts[0].length < 2) return "";
+    var n = ts[0].map(function (t) { return hits.filter(function (h) { return places(h[1].nx, t, 1, false).length; }).length; }), top = n.indexOf(Math.max.apply(null, n));
+    return top > 0 && n[top] > 3 * n[0] ? " or “" + ts[0][top] + "”" : "";
+  }
+
+  function search() {
+    var q = input.value.trim(), ts = terms(q), which = book(), loose = false, fixed = "";
+    list.innerHTML = "";
+    if (!q) { statusEl.textContent = ""; tips.hidden = false; return; }
+    if (!ts.length) { statusEl.textContent = "Type at least two letters."; return; }
+    var whole = norm(q.replace(/"/g, "")).trim(), hits = find(ts, whole, which, false);
+    if (!hits.length) {
+      var words = whole.split(/\s+/), near = words.map(function (w) { return find(terms(w), w, "all", false).length ? w : nearest(w); }).join(" ");
+      if (near !== words.join(" ")) {
+        var again = terms(near), more = find(again, near, which, false);
+        if (more.length) { hits = more; ts = again; fixed = near; }
+      }
+    }
+    if (!hits.length) { loose = true; hits = find(ts, whole, which, true); }
     var shown = hits.slice(0, MAX);
     list.innerHTML = shown.map(function (h) {
       var p = h[1];
-      return '<li><a class="hit" href="' + esc(p.f + (p.p ? "#" + p.p : "")) + '">' +
+      return '<li><a class="hit" href="' + esc(address(p, ts, loose)) + '">' +
         '<span class="where">' + esc(p.c + " · " + p.t) + '</span>' +
         '<span class="what">' + esc(p.h) + '</span>' +
-        '<span class="snip">' + snippet(p, ts) + '</span></a></li>';
+        '<span class="snip">' + snippet(p, ts, loose) + '</span></a></li>';
     }).join("");
     tips.hidden = hits.length > 0;
     statusEl.textContent = hits.length
-      ? (hits.length === 1 ? "1 page matches" : hits.length + " pages match") + " “" + q + "”" + (hits.length > MAX ? ". Showing the best " + MAX + "." : ".")
+      ? (fixed ? "Nothing matches “" + q + "”. Showing “" + fixed + "” instead: " : "") +
+        (hits.length === 1 ? "1 page matches" : hits.length + " pages match") + (fixed ? "" : " “" + q + "”" + (loose ? "" : otherName(ts, hits))) + (hits.length > MAX ? ". Showing the best " + MAX + "." : ".")
       : "No pages match “" + q + "”. Check the spelling, or try fewer words.";
   }
 
@@ -811,6 +1004,7 @@ main:focus{outline:none}
       try { history.replaceState(null, "", addr); } catch (e) {}
       document.title = (q ? q + " · " : "") + "Search · OpenSourceNursing.ca";
     }
+    tools(q);
     if (!q) { search(); return; }
     load().then(search, function () { statusEl.textContent = "Search could not load. Check your connection, then try again."; });
   }
@@ -823,6 +1017,7 @@ main:focus{outline:none}
   input.value = params.get("q") || "";
   var b = params.get("book");
   if (b) { var r = form.querySelector('input[name="book"][value="' + b + '"]'); if (r) r.checked = true; }
+  input.addEventListener("focus", function () { load().catch(function () {}); });   /* have the index ready by the time the words are typed */
   if (input.value) run(true); else input.focus();
 })();
 </script>

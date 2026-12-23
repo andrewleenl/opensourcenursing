@@ -72,7 +72,7 @@ def main():
         "</div></div>",
         '<p class="osn-lead">%d clinical skills for Canadian practical nursing and registered nursing students, with the reason and the evidence for every step.</p>' % skills,
         '<p class="osn-lead">The skills are mapped to the College of Nurses of Ontario entry-to-practice competencies for RPNs and RNs. '
-        "Each chapter ends with a summary, key terms, an unfolding case and practice questions with full rationales.</p>",
+        "Each chapter ends with a summary, key terms, an unfolding case and practice questions with full rationales. <a href=\"../mixed-practice?topic=b1\">Mixed Practice</a> makes random sets from all 20 chapters.</p>",
         '<h2 class="osn-h2">Every skill works the same way</h2>',
         '<ul class="osn-how">',
         "<li><strong>Scope and equipment.</strong> What the skill is for, who may do it in Ontario, and what to bring.</li>",

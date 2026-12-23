@@ -629,6 +629,14 @@ main:focus{outline:none}
 @media (prefers-color-scheme:dark){:root:not([data-theme="light"]) .brand-title.on-dark{display:block}:root:not([data-theme="light"]) .brand-title.on-light{display:none}}
 @media (max-width:640px){.brand-block{gap:10px}.brand-mark{height:50px}}
 </style>
+<style id="osn-footer">
+/* Footer, Home link and plain list links in the homepage's style (optimize_site.py) */
+.footer-links{gap:0 24px}
+.foot-link{display:inline-flex;align-items:center;min-height:44px;font-weight:600;color:var(--primary);text-decoration:underline;text-decoration-thickness:1px;text-underline-offset:4px}
+.foot-link:hover{text-decoration-thickness:2px}
+.back{margin:0 0 8px}
+main.page li>a:not([class]){color:var(--primary);font-weight:600;text-decoration-thickness:1px;text-underline-offset:3px}
+</style>
 <style id="map-style">
 .page .tbl{overflow-x:auto;margin:1.2rem 0 1.8rem}
 .page .tbl table{width:100%;border-collapse:collapse;border-top:2px solid var(--primary);border-bottom:2px solid var(--primary);font-size:.95rem;line-height:1.5}
@@ -654,7 +662,7 @@ main:focus{outline:none}
   </div>
 </header>
 <main class="page" id="main" tabindex="-1">
-<p class="back"><a class="btn outline sm" href="./">&larr; Home</a></p>
+<p class="back"><a class="foot-link" href="./">&larr; Home</a></p>
 <p class="kicker">Medical-Surgical Nursing</p>
 <h1>About the Medical-Surgical Textbook</h1>
 <p class="lead">Who the book is for, how it was made and reviewed, how to use it outside Ontario, and how it lines up with the entry-to-practice exams and competencies.</p>
@@ -685,9 +693,9 @@ main:focus{outline:none}
 <footer class="site-footer">
   <div class="site-footer-inner">
     <div>
-      <strong style="color:var(--primary)">OpenSourceNursing.ca</strong> &mdash; Authored &amp; Maintained by <strong>Andrew Lee, BEd, BN, MN, RN, CCN(C)</strong> &bull; Open Source Nursing.<br>
+      <strong style="color:var(--primary)">OpenSourceNursing.ca</strong>, written and maintained by <strong>Andrew Lee, BEd, BN, MN, RN, CCN(C)</strong>.<br>
       All textbooks, lecture presentations, and clinical tools are licensed under <a href="https://creativecommons.org/licenses/by-nc-sa/4.0/" target="_blank" rel="noopener" style="color:var(--accent-ink)">Creative Commons CC BY-NC-SA 4.0</a>.
-      <div class="footer-links"><a class="btn outline sm" href="games/">Games</a><a class="btn outline sm" href="search">Search</a><a class="btn outline sm" href="errata">Errata &amp; Corrections</a><a class="btn outline sm" href="accessibility">Accessibility Statement</a><button type="button" class="btn outline sm" id="themeBtn" data-osn-theme>Theme: Auto</button></div>
+      <div class="footer-links"><a class="foot-link" href="games/">Games</a><a class="foot-link" href="search">Search</a><a class="foot-link" href="errata">Errata &amp; Corrections</a><a class="foot-link" href="accessibility">Accessibility Statement</a><button type="button" class="btn outline sm" id="themeBtn" data-osn-theme>Theme: Auto</button></div>
     </div>
     <div>Contact: <a href="mailto:andrew@opensourcenursing.ca" style="color:var(--primary);font-weight:700">andrew@opensourcenursing.ca</a></div>
   </div>
@@ -734,6 +742,22 @@ main:focus{outline:none}
     }
     watch();
   }
+})();
+</script>
+<script id="osn-reach">
+/* A table that scrolls sideways on a phone can be reached and scrolled with the keyboard (optimize_site.py) */
+(function(){
+  function reach(){
+    [].forEach.call(document.querySelectorAll("main .tbl"), function(t){
+      var c = t.querySelector("caption"), on = t.scrollWidth > t.clientWidth + 1;
+      if(!t.osnReach && t.hasAttribute("tabindex")) return;      /* the chapter sees to it itself */
+      if(on){ t.osnReach = 1; t.tabIndex = 0; t.setAttribute("role", "group"); t.setAttribute("aria-label", (c ? c.textContent.trim() : "Table") + ", scrolls sideways"); }
+      else if(t.osnReach){ t.osnReach = 0; t.removeAttribute("tabindex"); t.removeAttribute("role"); t.removeAttribute("aria-label"); }
+    });
+  }
+  function soon(){ setTimeout(reach, 80); }
+  reach(); window.addEventListener("resize", reach); window.addEventListener("load", reach);
+  window.addEventListener("hashchange", soon); document.addEventListener("click", soon);
 })();
 </script>
 </body>

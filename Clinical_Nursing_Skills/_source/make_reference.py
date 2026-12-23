@@ -54,6 +54,24 @@ CSS = """<style id="cns-reference">
 @media(max-width:700px){.rf-sk{columns:1}.rf-ab div{grid-template-columns:6.5rem 1fr}.rf-ev div{grid-template-columns:1fr}}
 </style>"""
 
+# A Print button beside each heading: the whole page is 69 sheets, and the usual values are about 6
+PRINT_ONE = """<style id="rf-print-css">
+.rf-h{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:.3rem 1rem}.rf-h h2{flex:1 1 auto;scroll-margin-top:110px}
+.rf-p{min-height:44px;padding:.45rem 1rem;border:1.5px solid var(--line-strong,#66768A);border-radius:6px;background:var(--surface,#fff);color:var(--ink,#1F2933);font:inherit;font-weight:700;cursor:pointer}
+@media print{.rf-p{display:none}.rf-one main>:not(.rf-pick){display:none!important}}
+</style>
+<script id="rf-print">
+[].forEach.call(document.querySelectorAll("main>section>h2"), function(h){
+  var d = document.createElement("div"), b = document.createElement("button"), s = h.parentNode, root = document.documentElement;
+  d.className = "rf-h"; h.before(d); b.type = "button"; b.className = "rf-p"; b.textContent = "Print"; b.setAttribute("aria-label", "Print " + h.textContent + " only"); d.append(h, b);
+  b.addEventListener("click", function(){
+    root.classList.add("rf-one"); s.classList.add("rf-pick");
+    window.addEventListener("afterprint", function(){ root.classList.remove("rf-one"); s.classList.remove("rf-pick"); }, {once: true});
+    window.print();
+  });
+});
+</script>"""
+
 def page():
     chs = bm.chapters(); S = sections(chs)
     s = open(os.path.join(BOOK_DIR, "index.html"), encoding="utf-8").read()      # the contents page is the shell
@@ -67,7 +85,9 @@ def page():
     s = re.sub(r"<title>.*?</title>", f"<title>{TITLE} · OpenSourceNursing.ca</title>", s)
     s = re.sub(r'(<meta (?:property="og:title"|name="twitter:title") content=")[^"]*', lambda k: k.group(1) + f"{TITLE} · OpenSourceNursing.ca", s)
     s = re.sub(r'<script id="osn-jsonld".*?</script>\s*', "", s, flags=re.S)
-    s = s.replace("</head>", CSS + "\n</head>", 1)
+    s = re.sub(r'<script id="osn-read-list">.*?</script>\s*', "", s, flags=re.S)      # for the contents page only
+    style, script = PRINT_ONE.split("\n<script", 1)
+    s = s.replace("</head>", CSS + "\n" + style + "\n</head>", 1).replace("</main>", "</main>\n<script" + script, 1)
     open(os.path.join(BOOK_DIR, "reference.html"), "w", encoding="utf-8", newline="\n").write(s); print("wrote reference.html", len(s) // 1024, "KB")
 
 PRINT = """@page{size:Letter;margin:15mm 16mm 16mm;@bottom-left{content:"Clinical Nursing Skills: A Canadian Open Text · First Edition, January 2027 · CC BY-NC-SA 4.0";font:7.5pt "Atkinson Hyperlegible Next"}@bottom-right{content:counter(page);font:8pt "Atkinson Hyperlegible Next"}}
