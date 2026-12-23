@@ -91,7 +91,16 @@ header a.logo .logo-title { width: min(285px, 50vw); }
 <script>
 document.getElementById('addr').textContent = 'Address: ' + location.pathname;
 document.getElementById('again').addEventListener('click', function () { location.reload(); });
-window.addEventListener('online', function () { location.reload(); });
+/* Open the page as soon as the site answers. A device can be on Wi-Fi without internet, and then the browser never says "online", so look every 5 seconds. */
+var asking = false;
+function look() {
+	if (asking || document.hidden || navigator.onLine === false) return;
+	asking = true;
+	fetch(location.href, { method: 'HEAD', cache: 'no-store' }).then(function (r) { if (r.status < 500) location.reload(); }).catch(function () {}).then(function () { asking = false; });
+}
+window.addEventListener('online', look);
+document.addEventListener('visibilitychange', look);
+setInterval(look, 5000);
 /* List the pages this device has a copy of, by the title inside each stored page */
 (async function () {
 	if (!('caches' in window)) return;

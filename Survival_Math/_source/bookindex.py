@@ -240,6 +240,53 @@ def entries(chapters):
     return sorted(out, key=lambda e: (key(e[0]), e[0].lower(), key(e[1]) if e[1] else ""))
 
 
+# What students also call it: brand names (the same as in search.html) and everyday words. Only the find boxes read these.
+ALSO = {
+    "acetaminophen": "tylenol paracetamol",
+    "ibuprofen": "advil motrin",
+    "furosemide": "lasix",
+    "enoxaparin": "lovenox",
+    "hydromorphone": "dilaudid",
+    "levothyroxine": "synthroid",
+    "pantoprazole": "pantoloc",
+    "digoxin": "lanoxin",
+    "epinephrine": "epipen adrenaline",
+    "norepinephrine": "levophed noradrenaline",
+    "metoprolol": "lopressor betaloc",
+    "amiodarone": "cordarone",
+    "ceftriaxone": "rocephin",
+    "cefazolin": "ancef",
+    "cephalexin": "keflex",
+    "ketorolac": "toradol",
+    "phenytoin": "dilantin",
+    "hydrocortisone": "solu-cortef solucortef",
+    "dexamethasone": "decadron",
+    "drops per minute (gtt/min)": "drip rate gravity",
+    "drop factor": "drip rate",
+    "microdrip and macrodrip tubing": "micro drip macro drip minidrip",
+    "gravity infusion": "drip rate",
+    "children": "pediatric paediatric peds",
+    "body surface area (BSA)": "bsa m2",
+    "potassium chloride": "kcl",
+    "normal saline (0.9% sodium chloride)": "ns nacl",
+    "vancomycin": "vanco",
+    "discarding a drug with a witness": "wasting narcotic",
+    "waste, controlled drugs": "wasting narcotic",
+    "opioids": "narcotic",
+    "blood glucose": "sugar bg",
+    "correction scale": "sliding scale",
+    "dimensional analysis": "factor label",
+    "kilograms": "kg",
+    "pounds": "lb lbs",
+    "reconstitution": "mixing powder",
+}
+
+
+def also(main, sub):
+    words = ALSO.get(sub, "") or ("" if sub and main not in ("children", "gravity infusion", "blood glucose") else ALSO.get(main, ""))
+    return f' data-also="{words}"' if words else ""
+
+
 def render(ents, loc):
     """The list as HTML. loc(entry, section) gives one locator: a page number in the PDF, a section link on the website."""
     o, letter, main = [], None, None
@@ -255,6 +302,6 @@ def render(ents, loc):
         refs = ", ".join(loc(e, x) for x in e[3])
         if s and m != main:
             o.append(f'<li class="ix-m">{html.escape(m)}</li>')
-        o.append(f'<li class="{"ix-s" if s else "ix-m"}" data-w="{html.escape(e[2])}">{html.escape(s or m)} <span class="ix-r">{refs}</span></li>')
+        o.append(f'<li class="{"ix-s" if s else "ix-m"}" data-w="{html.escape(e[2])}"{also(m, s)}>{html.escape(s or m)} <span class="ix-r">{refs}</span></li>')
         main = m
     return "".join(o) + "</ul></section>"

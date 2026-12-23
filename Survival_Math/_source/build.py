@@ -23,6 +23,7 @@ for mod in (ch01, ch02, ch03, ch04, ch05, ch06, ch07, ch08, ch09, ch10, ch11, ch
     print(f"{name}  {len(doc):,} bytes  questions={len(bank.q)}  answers={bank.summary()}")
 
 # ----------------------------------------------------------------- contents page
+FRONT_FIND = (Path(__file__).parent / "front_find.html").read_text(encoding="utf-8").strip()
 # sanity-check the example numbers behind the outline's formulas
 assert fmt(1200 / 25000 * 500) == "24"
 assert fmt(round(70 * 5 * 60 / (400000 / 250), 1)) == "13.1"
@@ -90,6 +91,7 @@ contents = shell.head(f"{BOOK} · OpenSourceNursing.ca",
 <p class="osn-lead">You survive your training. Your patients survive because you check every calculation.</p>
 <p class="how-link"><a class="xref" href="#how-to-use">How to use this book</a> is below the chapter list.</p>
 </div>
+{FRONT_FIND}
 <h2 style="margin-top:2.2rem">The {NCH} chapters</h2>
 
 {rows}

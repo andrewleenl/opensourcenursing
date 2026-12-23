@@ -1722,12 +1722,12 @@ def chapter_pdfs(all_pages):
 
 
 # ---------------------------------------------------------------- Back to a list that was narrowed with its find box
-KEEP_BOX = re.compile(r'id="(?:glFind|logQ|csQ|rfQ|findq|chSearchInput)"')
+KEEP_BOX = re.compile(r'id="(?:glFind|logQ|csQ|smQ|rfQ|findq|chSearchInput)"')
 KEEP = r'''<script id="osn-keep">
 /* Back to a page with a find box (optimize_site.py): the words that were typed, and the place in the list, are kept with the
    page's entry in the browser's history when a link is followed, and put back when the reader returns. */
 (function(){
-  var IDS = "#glFind,#logQ,#csQ,#rfQ,#findq,#chSearchInput,#labFind";
+  var IDS = "#glFind,#logQ,#csQ,#smQ,#rfQ,#findq,#chSearchInput,#labFind";
   function links(){ return document.querySelectorAll("main a[href]"); }
   document.addEventListener("click", function(e){
     var a = e.target.closest && e.target.closest("main a[href]"), words = {}, any = false;

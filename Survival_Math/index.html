@@ -687,6 +687,43 @@ footer.osn-footer.osn-footer .osn-foot-mail{display:inline-flex;flex-wrap:wrap;a
 <p class="osn-lead">You survive your training. Your patients survive because you check every calculation.</p>
 <p class="how-link"><a class="xref" href="#how-to-use">How to use this book</a> is below the chapter list.</p>
 </div>
+<style>.sm-ff{margin:1.8rem 0 0}.sm-ff label{display:block;margin:0 0 .4rem;font-weight:700;color:var(--osn-hdr-title,#1E3A5F)}.sm-ff input{width:100%;max-width:33rem;min-height:44px;padding:.6rem .75rem;border:1.5px solid var(--line-strong,#66768A);border-radius:6px;background:var(--surface);color:var(--ink);font:inherit}.sm-ff p{margin:.5rem 0 0;font-size:.9375rem;color:var(--muted)}.sm-ff ul{list-style:none;margin:1rem 0 0;padding:0;border-top:2px solid var(--accent)}.sm-ff ul:empty{display:none}.sm-ff li{display:flex;flex-wrap:wrap;gap:0 1rem;justify-content:space-between;align-items:center;margin:0;padding:0;border-bottom:1px solid var(--line)}.sm-ff li>span{display:flex;flex-wrap:wrap;gap:0 .4rem;padding:.3rem 0}.sm-ff li b{font-weight:600}.sm-ff li a{display:inline-flex;align-items:center;justify-content:center;min-width:2.75rem;min-height:2.75rem}@media print{.sm-ff{display:none}}</style>
+<div class="sm-ff" hidden><label for="smQ">Find a topic or a drug</label><input id="smQ" type="search" autocomplete="off" autocapitalize="none" spellcheck="false" placeholder="e.g. heparin, rounding"><p id="smN" role="status"></p><ul id="smL"></ul></div>
+<script>
+/* "Find a topic or a drug" (_source/front_find.html). The entries come from the book's index page, which is fetched when the reader goes to the box. */
+addEventListener("DOMContentLoaded", function(){
+  var PAGE = "Survival_Math_Index.html", box = document.querySelector(".sm-ff"), q = document.getElementById("smQ"), said = document.getElementById("smN"), list = document.getElementById("smL"), rows = null, asked = null, main = "";
+  function low(s){ return s.toLowerCase().normalize("NFD").replace(/[\u0300-\u036f]/g, "").replace(/[’']/g, "").replace(/[^a-z0-9.%÷×]+/g, " ").trim(); }
+  function has(t, w){ return w.every(function(x){ return (" " + t).indexOf(" " + x) >= 0; }); }
+  function plain(){ said.innerHTML = 'Or read the <a class="xref" href="' + PAGE + '">whole index</a>.'; }
+  function load(){
+    return asked = asked || fetch(PAGE).then(function(r){ if(!r.ok) throw r; return r.text(); }).then(function(t){
+      rows = [];
+      new DOMParser().parseFromString(t, "text/html").querySelectorAll("ul.ix li").forEach(function(li){
+        var r = li.querySelector(".ix-r"), name = li.cloneNode(true), n; if((n = name.querySelector(".ix-r"))) n.remove(); n = name.textContent.trim();
+        if(li.classList.contains("ix-s")) n = main + ", " + n; else main = n;
+        if(r) rows.push({name: n, t: low(n), more: low(n + " " + (li.getAttribute("data-w") || "") + " " + (li.getAttribute("data-also") || "")), links: [].map.call(r.querySelectorAll("a"), function(a){ return [a.getAttribute("href"), a.textContent]; }), see: r.querySelector("a") ? "" : r.textContent});
+      });
+    }).catch(function(e){ asked = null; throw e; });
+  }
+  function look(){
+    var w = low(q.value).split(" ").filter(Boolean).map(function(x){ return x.length > 4 ? x.replace(/s$/, "") : x; }), first, then; list.textContent = "";
+    if(!w.length){ plain(); return; }
+    if(!rows){ load().then(look, function(){ said.textContent = "The index could not load. Check your connection, then try again."; }); return; }
+    first = rows.filter(function(r){ return has(r.t, w); }); then = rows.filter(function(r){ return !has(r.t, w) && has(r.more, w); });
+    first = first.filter(function(r){ return r.t.indexOf(w[0]) === 0; }).concat(first.filter(function(r){ return r.t.indexOf(w[0]) !== 0; }), then);
+    first.forEach(function(r){
+      var li = document.createElement("li"), b = document.createElement("b"), s = document.createElement("span"); b.textContent = r.name; li.append(b);
+      r.links.forEach(function(x){ var a = document.createElement("a"); a.className = "xref"; a.href = x[0]; a.textContent = x[1]; a.setAttribute("aria-label", r.name + ", " + x[1]); s.append(a); });
+      if(!r.links.length) s.textContent = r.see; li.append(s); list.append(li);
+    });
+    said.textContent = first.length ? first.length + (first.length === 1 ? " match" : " matches") : "Nothing found. Try a shorter word, or ";
+    if(!first.length){ var a = document.createElement("a"); a.className = "xref"; a.href = "../search?book=s&q=" + encodeURIComponent(q.value.trim()); a.textContent = "search the chapters"; said.append(a, "."); }
+  }
+  box.hidden = false; q.addEventListener("focus", function(){ load().catch(function(){}); }); q.addEventListener("input", look); look();
+  addEventListener("pageshow", look);
+});
+</script>
 <h2 style="margin-top:2.2rem">The 15 chapters</h2>
 
 <h2 class="sm-part">Part 1: Before You Calculate<small>Start here. Three chapters with little or no formula. Come back to them any time.</small></h2>
@@ -884,6 +921,33 @@ footer.osn-footer.osn-footer .osn-foot-mail{display:inline-flex;flex-wrap:wrap;a
       s.textContent = x.n >= x.of ? "All " + (+x.of) + " pages read" : (+x.n) + " of " + (+x.of) + " pages read";
       (a.querySelector(".ti") || a).appendChild(s);
     });
+  });
+})();
+</script>
+<script id="osn-keep">
+/* Back to a page with a find box (optimize_site.py): the words that were typed, and the place in the list, are kept with the
+   page's entry in the browser's history when a link is followed, and put back when the reader returns. */
+(function(){
+  var IDS = "#glFind,#logQ,#csQ,#smQ,#rfQ,#findq,#chSearchInput,#labFind";
+  function links(){ return document.querySelectorAll("main a[href]"); }
+  document.addEventListener("click", function(e){
+    var a = e.target.closest && e.target.closest("main a[href]"), words = {}, any = false;
+    if(!a || a.getAttribute("href").charAt(0) === "#") return;
+    [].forEach.call(document.querySelectorAll(IDS), function(i){ if(i.value){ words[i.id] = i.value; any = true; } });
+    if(any) try{ history.replaceState({words: words, n: [].indexOf.call(links(), a), top: Math.round(a.getBoundingClientRect().top), key: !e.detail}, ""); }catch(x){}
+  });
+  var nav = performance.getEntriesByType && performance.getEntriesByType("navigation")[0], was = history.state;
+  if(!nav || nav.type !== "back_forward" || !was || !was.words) return;
+  history.scrollRestoration = "manual";
+  addEventListener("load", function(){
+    Object.keys(was.words).forEach(function(id){ var i = document.getElementById(id); if(i){ i.value = was.words[id]; i.dispatchEvent(new Event("input", {bubbles: true})); } });
+    var left = 8;
+    (function settle(){
+      var a = links()[was.n]; if(!a || !a.getClientRects().length){ if(left--) setTimeout(settle, 50); return; }
+      scrollBy({top: a.getBoundingClientRect().top - was.top, behavior: "instant"});
+      if(was.key) a.focus({preventScroll: true});
+      if(left--) setTimeout(settle, 50);
+    })();
   });
 })();
 </script>

@@ -280,3 +280,7 @@ Everything below is in the working folder only until Andrew says to publish it.
 114. **The other find boxes keep your place too.** Abbreviations, both glossaries, Skills A to Z, the Survival Math index, "Find a skill", "Find a chapter" and the corrections log: Back from a link puts back the words
      that were typed and the same place in the list (`KEEP` in `optimize_site.py`).
 115. **The anatomy cards page matches the other finders:** "Find a card" with example words, a plain count, a hint when nothing is found, and a short "Games" link at the top.
+116. **The "No internet connection" page opens the reader's page by itself once the site answers.** It used to try once, when the device reconnected, and stayed stuck if that failed or if Wi-Fi was on without internet.
+     It now looks every 5 seconds. After an edit to `offline.html`, raise the number beside `OFFLINE_PAGE` in `sw.js` so devices fetch the new copy.
+117. **Survival Math has "Find a topic or a drug" on its front page.** It reads the entries from the book's index, so there is one list to keep. The index and the new box also know brand names and everyday words
+     (Lasix, Tylenol, drip rate, sliding scale): `ALSO` in `Survival_Math/_source/bookindex.py`. The box itself is `_source/front_find.html`.

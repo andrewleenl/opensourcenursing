@@ -2,7 +2,7 @@
    Cloudflare serves every page without ".html" (/ehrsim.html redirects to /ehrsim, /index.html to /).
    A browser refuses a stored redirect as a page, so each page is stored and looked up under its one real address. */
 const CACHE_NAME = 'osn-pwa-v4';
-const OFFLINE_PAGE = '/offline';
+const OFFLINE_PAGE = '/offline'; // stored when this file changes: after an edit to offline.html, raise this number so devices fetch it again: 2
 // Big game builds are never kept offline (each is about 10 MB or more)
 const SKIP_PREFIXES = ['/hospital/', '/games/'];
 const CORE_ASSETS = [
