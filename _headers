@@ -11,6 +11,16 @@
 /loyalist*
   X-Robots-Tag: noindex, nofollow
 
+# The PNUR course backups are for those classes only: search engines are told not to list them.
+/pnur2024*
+  X-Robots-Tag: noindex, nofollow
+
+/pnur2025*
+  X-Robots-Tag: noindex, nofollow
+
+/pnur2027*
+  X-Robots-Tag: noindex, nofollow
+
 # Fonts and chapter pictures moved out of the pages by optimize_site.py. Each file name contains a
 # fingerprint of its contents, so a changed file always gets a new name and browsers can keep these for a year.
 /assets/*

@@ -1,0 +1,759 @@
+<!DOCTYPE html>
+<html lang="en-CA" data-style="clinical">
+<head>
+<meta charset="utf-8">
+<script id="osn-theme-early">
+/* Site-wide theme (optimize_site.py): apply the reader's saved Light or Dark choice before the page is drawn. */
+try{var osnT=localStorage.getItem("osn-theme");if(osnT==="light"||osnT==="dark")document.documentElement.setAttribute("data-theme",osnT);}catch(e){}
+</script>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<meta name="theme-color" content="#1E3A5F">
+<link rel="icon" type="image/svg+xml" href="../icon.svg?v=3">
+<link rel="apple-touch-icon" href="../icon-192.png?v=3">
+<title>Course Overview &middot; PNUR 2024</title>
+<meta name="description" content="Course Overview, from the student backup of PNUR 2024.">
+<!-- Made by _tools/course_backup/build_course_backups.py from the offline Canvas export: change the script, not this page. -->
+<style>
+/* ==========================================================================
+   OPENSOURCENURSING.CA — HOMEPAGE (lake blue & maple red)
+   ========================================================================== */
+:root {
+  /* Lake & maple */
+  --bg: #F3F5F8;
+  --surface: #FFFFFF;
+  --surface-alt: #E6EAF0;
+  --hero-bg: #1E3A5F;         /* deep lake blue */
+  --hero-ink: #FFFFFF;
+  --hero-sub: #D3DCE8;
+  --ink: #1F2933;
+  --muted: #536070;
+  --line: #D5DCE4;
+  --line-strong: #66768A;
+  --primary: #1E3A5F;
+  --primary-soft: #E3EAF3;
+  --accent: #B3261E;          /* maple red for rules, bars and fills */
+  --accent-ink: #A1221B;      /* maple red for text (passes WCAG AA on white) */
+  --accent-on-dark: #E5534A;  /* brighter maple for accents on the blue band */
+  --accent-soft: #FBECEA;
+  --live: #2E6F40;
+  --page-w: 1180px;
+  --radius: 10px;
+  --font-display: var(--osn-font);
+  --font-serif: var(--osn-font);
+  --font-sans: var(--osn-font);
+}
+
+*, *::before, *::after { box-sizing: border-box; }
+html { scroll-behavior: smooth; }
+html, body { overflow-x: clip; }
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+  *, *::before, *::after { transition: none !important; }
+}
+body {
+  margin: 0;
+  background: var(--bg);
+  color: var(--ink);
+  font-family: var(--font-sans);
+  font-size: 16px;
+  line-height: 1.55;
+}
+:focus-visible { outline: 3px solid var(--accent); outline-offset: 2px; }
+.visually-hidden { position: absolute; width: 1px; height: 1px; margin: -1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
+
+/* ---------- Header ---------- */
+.site-header {
+  position: sticky;
+  top: 0;
+  z-index: 90;
+  background: var(--surface);
+  border-bottom: 3px solid var(--accent);
+}
+.site-header-inner {
+  max-width: var(--page-w);
+  margin: 0 auto;
+  padding: 10px 20px;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px 24px;
+}
+.brand-block {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  cursor: pointer;
+  background: none;
+  border: none;
+  padding: 0;
+  text-align: left;
+  color: inherit;
+}
+.brand-titles .sub {
+  display: block;
+  font-size: 13px;
+  color: var(--muted);
+}
+
+/* ---------- Page container ---------- */
+.container {
+  max-width: var(--page-w);
+  margin: 0 auto;
+  padding: 28px 20px 64px;
+}
+
+/* ---------- Buttons (base; the simulator button block below refines these) ---------- */
+.btn-row { display: flex; flex-wrap: wrap; gap: 10px; }
+.btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  padding: 11px 18px;
+  font-size: 15px;
+  font-weight: 700;
+  border-radius: 6px;
+  border: 1.5px solid var(--primary);
+  background: var(--primary);
+  color: #FFFFFF;
+  cursor: pointer;
+  text-decoration: none;
+}
+.btn.outline { background: transparent; color: var(--primary); }
+.btn.sm { padding: 7px 12px; font-size: 14px; }
+
+/* ---------- Hero: full-width charcoal band ---------- */
+.hero {
+  position: relative;
+  isolation: isolate;
+  color: var(--hero-ink);
+  margin: -28px 0 48px;
+  padding: 56px 0 60px;
+  display: grid;
+  grid-template-columns: minmax(0, 1.15fr) minmax(0, 0.85fr);
+  gap: 56px;
+  align-items: start;
+}
+.hero::before {
+  content: "";
+  position: absolute;
+  z-index: -1;
+  top: 0;
+  bottom: 0;
+  left: calc(50% - 50vw);
+  right: calc(50% - 50vw);
+  background: var(--hero-bg);
+}
+.hero h1 {
+  font-size: clamp(34px, 4.4vw, 54px);
+  line-height: 1.08;
+  letter-spacing: -0.02em;
+  font-weight: 700;
+  margin: 0 0 20px;
+  max-width: 17ch;
+  color: #FFFFFF;
+}
+.hero h1::after {
+  content: "";
+  display: block;
+  width: 72px;
+  height: 5px;
+  margin-top: 22px;
+  border-radius: 3px;
+  background: var(--accent-on-dark);
+}
+.hero-lead {
+  font-size: clamp(17px, 1.45vw, 19px);
+  line-height: 1.62;
+  color: var(--hero-sub);
+  max-width: 54ch;
+  margin: 0 0 28px;
+}
+.hero-actions { display: flex; flex-wrap: wrap; gap: 12px; }
+.hero .btn.light { background: #FFFFFF; border-color: #FFFFFF; color: var(--primary); }
+.hero .btn.light:hover { background: #E3EAF3; border-color: #E3EAF3; color: var(--primary); filter: none; }
+.hero .btn.ghost { background: transparent; border-color: #8FA3BD; color: #FFFFFF; box-shadow: none; }
+.hero .btn.ghost:hover { background: rgba(255, 255, 255, 0.12); color: #FFFFFF; filter: none; }
+.hero-byline {
+  margin: 36px 0 0;
+  padding-top: 18px;
+  border-top: 1px solid rgba(255, 255, 255, 0.18);
+  font-size: 14.5px;
+  color: var(--hero-sub);
+  max-width: 54ch;
+}
+.hero-byline strong { color: #FFFFFF; }
+
+/* Table of contents card in the hero */
+.contents {
+  background: var(--surface);
+  color: var(--ink);
+  border-radius: var(--radius);
+  border-top: 5px solid var(--accent);
+  padding: 22px 20px 10px;
+  box-shadow: 0 20px 44px rgba(6, 16, 30, 0.35);
+}
+.contents h2 { font-size: 19px; line-height: 1.25; margin: 0 0 4px; color: var(--primary); }
+.contents > p { margin: 0 0 12px; font-size: 14px; color: var(--muted); }
+.contents ol { list-style: none; margin: 0; padding: 0; }
+.unit-row {
+  display: grid;
+  grid-template-columns: 2.8em minmax(0, 1fr) auto;
+  gap: 10px;
+  align-items: baseline;
+  width: 100%;
+  min-height: 44px;
+  padding: 10px 6px;
+  background: none;
+  border: 0;
+  border-top: 1px solid var(--line);
+  border-radius: 0;
+  color: var(--ink);
+  font-size: 14.5px;
+  font-weight: 600;
+  line-height: 1.35;
+  text-align: left;
+  cursor: pointer;
+  transition: background 0.12s ease;
+}
+.unit-row:hover { background: var(--primary-soft); }
+.unit-num { color: var(--accent-ink); font-weight: 700; }
+.unit-ch { color: var(--muted); font-size: 13px; font-weight: 400; white-space: nowrap; }
+
+/* ---------- Home sections ---------- */
+.home-section { margin: 0 0 60px; }
+.section-head { margin: 0 0 22px; }
+.section-head h2 {
+  font-size: clamp(24px, 2.6vw, 30px);
+  line-height: 1.2;
+  letter-spacing: -0.01em;
+  margin: 0;
+  color: var(--primary);
+}
+.section-head p { margin: 6px 0 0; color: var(--muted); max-width: 64ch; }
+
+.published { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 24px; }
+.resource {
+  background: var(--surface);
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  padding: 28px;
+  display: flex;
+  flex-direction: column;
+  gap: 18px;
+}
+.resource h3 { font-size: 23px; line-height: 1.25; margin: 0; color: var(--primary); }
+.resource .desc { margin: 0; font-size: 15.5px; max-width: 62ch; }
+.resource-actions { margin-top: auto; display: flex; flex-wrap: wrap; gap: 10px; }
+
+.status { display: inline-flex; align-items: center; gap: 8px; font-size: 14px; font-weight: 700; color: var(--live); }
+.status::before { content: ""; width: 9px; height: 9px; border-radius: 50%; background: currentColor; }
+.status.planned { color: var(--muted); }
+
+.facts {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  margin: 0;
+  border-top: 1px solid var(--line);
+  border-bottom: 1px solid var(--line);
+}
+.facts > div { display: flex; flex-direction: column-reverse; padding: 12px 10px 12px 0; }
+.facts dt { font-size: 13px; color: var(--muted); line-height: 1.3; }
+.facts dd { margin: 0; font-size: 26px; font-weight: 700; color: var(--primary); line-height: 1.2; }
+
+/* Sample chart banner (what a student sees in the simulator) */
+.chart { margin: 0; }
+.chart-frame { border: 1.5px solid var(--line-strong); border-radius: 8px; overflow: hidden; font-size: 13.5px; }
+.chart-bar { display: flex; align-items: center; flex-wrap: wrap; gap: 6px 10px; padding: 9px 12px; background: var(--primary); color: #FFFFFF; }
+.chart-h { width: 24px; height: 24px; border-radius: 4px; background: var(--accent); display: grid; place-items: center; font-weight: 700; font-size: 14px; }
+.chart-bar strong { font-size: 14.5px; }
+.chart-bar .mrn { margin-left: auto; color: var(--hero-sub); font-family: var(--osn-mono); font-size: 13px; }
+.chart-body { display: grid; gap: 6px; padding: 10px 12px; background: var(--surface); }
+.chart-allergy { color: var(--accent-ink); font-weight: 700; }
+.chart-labs { font-family: var(--osn-mono); font-size: 13px; }
+.chart-labs .low { color: var(--accent-ink); font-weight: 700; }
+.chart figcaption { margin-top: 6px; font-size: 13px; color: var(--muted); }
+
+/* In development list */
+.planned-list { list-style: none; margin: 0; padding: 0; border-top: 2px solid var(--primary); }
+.planned-item {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  gap: 10px 32px;
+  align-items: center;
+  padding: 22px 0;
+  border-bottom: 1px solid var(--line);
+}
+.planned-item h3 { margin: 0 0 4px; font-size: 19px; line-height: 1.3; color: var(--primary); }
+.planned-item p { margin: 0; font-size: 15px; max-width: 72ch; }
+
+/* Why it's open */
+.open-note {
+  display: grid;
+  grid-template-columns: minmax(0, 1.25fr) minmax(0, 1fr);
+  gap: 36px;
+  align-items: start;
+  background: var(--surface);
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  padding: 32px;
+}
+.open-note .pull {
+  margin: 0 0 16px;
+  padding-left: 20px;
+  border-left: 5px solid var(--accent);
+  font-size: clamp(20px, 2.1vw, 25px);
+  line-height: 1.4;
+  font-weight: 600;
+  color: var(--primary);
+  max-width: 34ch;
+}
+.open-note .licence { margin: 0; font-size: 15.5px; max-width: 60ch; }
+.find label { display: block; font-size: 14px; font-weight: 700; color: var(--primary); margin-bottom: 6px; }
+.find-row { display: flex; gap: 8px; }
+.find-row input { flex: 1 1 auto; min-width: 0; min-height: 44px; padding: 10px 12px; font-size: 15px; border: 1.5px solid var(--line-strong); border-radius: 6px; background: var(--bg); color: var(--ink); }
+.licence a { color: var(--accent-ink); }
+.instructors { background: var(--primary-soft); border-radius: 8px; padding: 22px; }
+.instructors h3 { margin: 0 0 6px; font-size: 19px; color: var(--primary); }
+.instructors p { margin: 0 0 16px; font-size: 15px; }
+
+/* ---------- Chapter directory & lab tables ---------- */
+.sec-head {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-end;
+  flex-wrap: wrap;
+  gap: 12px;
+  margin-bottom: 16px;
+  padding-bottom: 10px;
+  border-bottom: 2px solid var(--line-strong);
+}
+.sec-head h2 { font-size: clamp(20px, 2.4vw, 26px); color: var(--primary); margin: 0; }
+.sec-head p { margin: 3px 0 0; font-size: 14px; color: var(--muted); }
+
+.filter-bar {
+  background: var(--surface);
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  padding: 16px 18px;
+  margin-bottom: 18px;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+  align-items: center;
+  justify-content: space-between;
+}
+.search-input-wrap { flex: 1 1 280px; }
+.search-input-wrap input {
+  width: 100%;
+  padding: 10px 12px;
+  font-size: 15px;
+  border: 1.5px solid var(--line-strong);
+  border-radius: 6px;
+  background: var(--bg);
+  color: var(--ink);
+}
+.unit-filter-pills { display: flex; flex-wrap: wrap; gap: 5px; }
+.unit-pill {
+  padding: 6px 10px;
+  font-size: 13px;
+  font-weight: 700;
+  background: var(--surface-alt);
+  color: var(--ink);
+  border: 1px solid var(--line);
+  border-radius: 6px;
+  cursor: pointer;
+}
+.unit-pill[aria-pressed="true"] { background: var(--primary); color: #FFFFFF; border-color: var(--primary); }
+
+.table-wrap {
+  overflow-x: auto;
+  background: var(--surface);
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  padding: 14px 16px;
+}
+table.booktabs {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 14px;
+  border-top: 2.5px solid var(--primary);
+  border-bottom: 2.5px solid var(--primary);
+}
+table.booktabs th, table.booktabs td {
+  text-align: left;
+  padding: 10px 12px;
+  border-bottom: 1px solid var(--line);
+  vertical-align: middle;
+}
+table.booktabs thead th {
+  font-weight: 700;
+  color: var(--primary);
+  border-bottom: 1.5px solid var(--primary);
+  background: var(--surface-alt);
+}
+table.booktabs tbody tr:hover { background: var(--surface-alt); }
+.ch-btn { cursor: pointer; }
+
+/* ---------- Modal ---------- */
+.modal-backdrop {
+  position: fixed;
+  inset: 0;
+  background: rgba(14, 28, 46, 0.72);
+  z-index: 200;
+  display: grid;
+  place-items: center;
+  padding: 20px;
+}
+.modal-backdrop[hidden] { display: none; }
+.modal-card {
+  background: var(--surface);
+  color: var(--ink);
+  border-top: 5px solid var(--accent);
+  border-radius: var(--radius);
+  max-width: 720px;
+  width: 100%;
+  max-height: 88vh;
+  overflow-y: auto;
+  padding: 26px 28px;
+  box-shadow: 0 20px 50px rgba(0, 0, 0, 0.4);
+}
+.modal-top {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  gap: 12px;
+  padding-bottom: 12px;
+  border-bottom: 1px solid var(--line);
+  margin-bottom: 16px;
+}
+.modal-kicker { display: block; font-size: 13px; font-weight: 700; color: var(--accent-ink); }
+.modal-top h3 { font-size: 22px; color: var(--primary); margin: 4px 0 0; }
+.close-btn { cursor: pointer; }
+
+/* ---------- Toast ---------- */
+.toast {
+  position: fixed;
+  bottom: 20px;
+  right: 20px;
+  z-index: 250;
+  background: #14273F;
+  color: #FFFFFF;
+  border-left: 4px solid var(--accent);
+  padding: 12px 18px;
+  border-radius: 6px;
+  font-size: 14px;
+  box-shadow: 0 10px 28px rgba(0, 0, 0, 0.35);
+  max-width: 420px;
+}
+.toast[hidden] { display: none; }
+
+/* ---------- Footer ---------- */
+.site-footer {
+  background: var(--surface);
+  border-top: 3px solid var(--primary);
+  padding: 28px 20px;
+  font-size: 14px;
+  color: var(--muted);
+}
+.site-footer-inner {
+  max-width: var(--page-w);
+  margin: 0 auto;
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  gap: 16px;
+}
+
+/* ---------- Smaller screens ---------- */
+@media (max-width: 960px) {
+  .hero { grid-template-columns: 1fr; gap: 36px; padding: 40px 0 44px; }
+  .published, .open-note { grid-template-columns: 1fr; }
+}
+@media (max-width: 640px) {
+  .brand-titles .sub { display: none; }
+  .site-header-inner { padding: 8px 16px; }
+  .container { padding-left: 16px; padding-right: 16px; }
+  .facts { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .planned-item { grid-template-columns: 1fr; }
+  .resource, .open-note { padding: 22px 18px; }
+  .chart-bar .mrn { margin-left: 0; }
+}
+</style><style id="osn-ehr-style">
+/* ==== Type and buttons matched to the hospital EHR simulator ==== */
+/* Atkinson Hyperlegible Next and Mono — Copyright Braille Institute of America — SIL Open Font License 1.1 */
+@font-face{font-family:"Atkinson Hyperlegible Next";font-style:normal;font-weight:400;font-display:swap;src:url(../assets/fonts/atkinson-hyperlegible-next-400-c25a9c04.woff2) format("woff2");unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD}
+@font-face{font-family:"Atkinson Hyperlegible Next";font-style:normal;font-weight:400;font-display:swap;src:url(../assets/fonts/atkinson-hyperlegible-next-400-d79d6121.woff2) format("woff2");unicode-range:U+0100-02BA,U+02BD-02C5,U+02C7-02CC,U+02CE-02D7,U+02DD-02FF,U+0304,U+0308,U+0329,U+1D00-1DBF,U+1E00-1E9F,U+1EF2-1EFF,U+2020,U+20A0-20AB,U+20AD-20C0,U+2113,U+2C60-2C7F,U+A720-A7FF}
+@font-face{font-family:"Atkinson Hyperlegible Next";font-style:normal;font-weight:600;font-display:swap;src:url(../assets/fonts/atkinson-hyperlegible-next-600-4bec7a5c.woff2) format("woff2");unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD}
+@font-face{font-family:"Atkinson Hyperlegible Next";font-style:normal;font-weight:600;font-display:swap;src:url(../assets/fonts/atkinson-hyperlegible-next-600-c03ad38c.woff2) format("woff2");unicode-range:U+0100-02BA,U+02BD-02C5,U+02C7-02CC,U+02CE-02D7,U+02DD-02FF,U+0304,U+0308,U+0329,U+1D00-1DBF,U+1E00-1E9F,U+1EF2-1EFF,U+2020,U+20A0-20AB,U+20AD-20C0,U+2113,U+2C60-2C7F,U+A720-A7FF}
+@font-face{font-family:"Atkinson Hyperlegible Next";font-style:normal;font-weight:700;font-display:swap;src:url(../assets/fonts/atkinson-hyperlegible-next-700-3fc3769e.woff2) format("woff2");unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD}
+@font-face{font-family:"Atkinson Hyperlegible Next";font-style:normal;font-weight:700;font-display:swap;src:url(../assets/fonts/atkinson-hyperlegible-next-700-e00614c5.woff2) format("woff2");unicode-range:U+0100-02BA,U+02BD-02C5,U+02C7-02CC,U+02CE-02D7,U+02DD-02FF,U+0304,U+0308,U+0329,U+1D00-1DBF,U+1E00-1E9F,U+1EF2-1EFF,U+2020,U+20A0-20AB,U+20AD-20C0,U+2113,U+2C60-2C7F,U+A720-A7FF}
+@font-face{font-family:"Atkinson Hyperlegible Next";font-style:italic;font-weight:400;font-display:swap;src:url(../assets/fonts/atkinson-hyperlegible-next-400-italic-af1fbc5d.woff2) format("woff2");unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD}
+@font-face{font-family:"Atkinson Hyperlegible Mono";font-style:normal;font-weight:400;font-display:swap;src:url(../assets/fonts/atkinson-hyperlegible-mono-400-7baf46dd.woff2) format("woff2");unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD}
+@font-face{font-family:"Atkinson Hyperlegible Mono";font-style:normal;font-weight:500;font-display:swap;src:url(../assets/fonts/atkinson-hyperlegible-mono-500-2a7ed278.woff2) format("woff2");unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD}
+@font-face{font-family:"Atkinson Hyperlegible Mono";font-style:normal;font-weight:600;font-display:swap;src:url(../assets/fonts/atkinson-hyperlegible-mono-600-fe447058.woff2) format("woff2");unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD}
+:root,[data-theme]{--osn-font:"Atkinson Hyperlegible Next",-apple-system,"Segoe UI",Roboto,sans-serif;--osn-mono:"Atkinson Hyperlegible Mono",ui-monospace,Menlo,Consolas,monospace}
+body,button,input,select,textarea{font-family:var(--osn-font)}
+
+.btn{border-radius:6px;border:1.5px solid var(--primary);background:var(--primary);color:#FFFFFF;padding:10px 18px;min-height:44px;font-size:15px;font-weight:700;text-decoration:none;box-shadow:0 2px 0 rgba(31,41,51,.12);transition:background .15s,border-color .15s,transform .1s;-webkit-tap-highlight-color:transparent}
+.btn:hover{background:var(--primary);border-color:var(--primary);color:#FFFFFF;filter:brightness(1.12)}
+.btn:active,.ch-btn:active{transform:translateY(2px);box-shadow:none}
+.btn.accent{background:var(--primary);border-color:var(--primary);color:#FFFFFF}
+.btn.accent:hover{opacity:1}
+.btn.outline{background:transparent;color:var(--primary);border-color:var(--primary);box-shadow:none}
+.btn.outline:hover{background:var(--primary-soft);color:var(--primary);filter:none}
+.hero-banner .btn.outline{color:#FFFFFF;border-color:#8FA3BD}
+.hero-banner .btn.outline:hover{background:rgba(255,255,255,.12);color:#FFFFFF}
+.btn.sm{padding:9px 14px;font-size:14px}
+.btn.go::after,.ch-btn.go::after{content:"";flex:none;width:8px;height:8px;border-right:2.5px solid currentColor;border-top:2.5px solid currentColor;transform:rotate(45deg)}
+.ch-btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:44px;padding:8px 12px;font-size:13.5px;white-space:nowrap;font-weight:700;border-radius:6px;border:1.5px solid var(--primary);background:transparent;color:var(--primary);text-decoration:none;transition:background .15s,transform .1s;-webkit-tap-highlight-color:transparent}
+.ch-btn:hover{background:var(--primary-soft);color:var(--primary)}
+.ch-btn.go{background:var(--primary);color:#FFFFFF;box-shadow:0 2px 0 rgba(31,41,51,.12)}
+.ch-btn.go:hover{background:var(--primary);color:#FFFFFF;filter:brightness(1.12)}
+.ch-btn.pptx-dl{background:transparent;border-color:var(--primary);color:var(--primary)}
+.ch-btn.pptx-dl:hover{opacity:1;background:var(--primary-soft);color:var(--primary)}
+.close-btn{border:1.5px solid var(--primary);background:var(--surface);color:var(--primary);border-radius:6px;min-height:44px;padding:5px 14px;font-size:14px;font-weight:700}
+.close-btn:hover{background:var(--primary);color:#FFFFFF}
+
+/* ==== iPhone and iPad ==== */
+html{-webkit-text-size-adjust:100%;text-size-adjust:100%}                         /* no text inflation when an iPhone is turned sideways */
+a,button,summary,label,select,input,textarea,[role=button]{touch-action:manipulation}   /* no double-tap delay on controls */
+@media (pointer:coarse){
+  input:not([type=checkbox]):not([type=radio]):not([type=range]),select,textarea{font-size:16px!important}   /* Safari zooms the page when a field under 16px is tapped */
+}
+@media (pointer:coarse){
+  .unit-pill{min-height:44px;padding-left:14px;padding-right:14px}
+  .hero-eyebrow,.badge,.spec-chip,.ch-unit,.ch-table td span{font-size:12px}
+}
+@media (hover:none){.btn:hover,.ch-btn.go:hover{filter:none}}
+
+/* ==== Links in text: underlined (optimize_site.py) ==== */
+body a:not([class]):not(:where(nav,header,.toc,#toc,.side,#side,.pager,.portal-nav-row,.cards,.home-grid,.grid-list,.grid-links,.hometiles) *):not(.grid > a),body a.xref,body a.mail{font-weight:600;text-decoration:underline;text-decoration-thickness:1px;text-underline-offset:3px;overflow-wrap:anywhere}
+body a:not([class]):not(:where(nav:hover,header:hover,.toc:hover,#toc:hover,.side:hover,#side:hover,.pager:hover,.portal-nav-row:hover,.cards:hover,.home-grid:hover,.grid-list:hover,.grid-links:hover,.hometiles) *):not(.grid > a):hover,body a.xref:hover,body a.mail:hover{text-decoration-thickness:2px;background:rgba(127,127,127,.16);background:color-mix(in srgb,currentColor 14%,transparent)}
+body a:not([class]):not(:where(nav:active,header:active,.toc:active,#toc:active,.side:active,#side:active,.pager:active,.portal-nav-row:active,.cards:active,.home-grid:active,.grid-list:active,.grid-links:active,.hometiles) *):not(.grid > a):active,body a.xref:active,body a.mail:active{background:rgba(127,127,127,.28);background:color-mix(in srgb,currentColor 26%,transparent)}
+a.skip,a.btn,a.btn2,a.btn-primary,a.qbtn{text-decoration:none}
+details > summary{width:-moz-fit-content;width:fit-content;max-width:100%;border:1.5px solid currentColor;border-radius:6px;padding:.5rem .95rem;font-weight:700;cursor:pointer}
+details > summary:hover{background:rgba(127,127,127,.16);background:color-mix(in srgb,currentColor 14%,transparent)}
+@media (pointer:coarse){details > summary{min-height:44px;display:flex;align-items:center;gap:.5rem}details > summary::before{content:"\25B8";flex:none}details[open] > summary::before{content:"\25BE"}details > summary::-webkit-details-marker{display:none}}
+@media print{body a:not([class]):not(:where(nav,header,.toc,#toc,.side,#side,.pager,.portal-nav-row,.cards,.home-grid,.grid-list,.grid-links,.hometiles) *):not(.grid > a),body a.xref,body a.mail{border:0;padding:0;font-weight:inherit;text-decoration:underline}}
+
+/* ==== One arrow: left and right arrows on buttons and links are drawn as the simulator's chevron ==== */
+@font-face{font-family:"OSN Chevron";src:url(data:font/ttf;base64,AAEAAAAKAIAAAwAgT1MvMmpXZ74AAAEoAAAAYGNtYXAhpiHrAAABkAAAADxnbHlm85wkMwAAAdQAAABMaGVhZC+zZ04AAACsAAAANmhoZWEGNgFoAAAA5AAAACRobXR4AqIARgAAAYgAAAAIbG9jYQATACYAAAHMAAAACG1heHAABQAIAAABCAAAACBuYW1lmzjXrgAAAiAAAABscG9zdDkvwRoAAAKMAAAAPQABAAAAAQAAjE08UF8PPPUAAwPoAAAAAOcgEekAAAAA5yAR6QBG/+wCFgKwAAAAAwACAAAAAAAAAAEAAAPY/sQAAAJcAEYARgIWAAEAAAAAAAAAAAAAAAAAAAABAAEAAAADAAYAAQAAAAAAAgAAAAAAAAAAAAAAAAAAAAAAAwJcAZAABQAEAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAIAAAAAAAAAAAPz8/PwAAIZAhkgPY/sQAAAPYATwAAAAAAAAAAAHwApwAAAAgAAACXAAAAEYARgAAAAIAAAADAAAAFAADAAEAAAAUAAQAKAAAAAYABAABAAIhkCGS//8AACGQIZL//95x3nAAAQAAAAAAAAAAAAAAEwAmAAEARv/sAhYCsAAFAAABBxcHAQECFvPzbv6eAWICQfPzbwFiAWIAAQBG/+wCFgKwAAUAABMBASc3J7QBYv6ebvPzArD+nv6eb/PzAAAAAAQANgABAAAAAAABAAsAAAABAAAAAAACAAcACwADAAEECQABABYAEgADAAEECQACAA4AKE9TTiBDaGV2cm9uUmVndWxhcgBPAFMATgAgAEMAaABlAHYAcgBvAG4AUgBlAGcAdQBsAGEAcgACAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAMAAAECAQMJYXJyb3dsZWZ0CmFycm93cmlnaHQAAAA=) format("truetype");font-weight:100 900;font-style:normal;unicode-range:U+2190,U+2192}
+a,button,summary,[role=button]{font-family:"OSN Chevron",var(--osn-font,"Atkinson Hyperlegible Next"),-apple-system,"Segoe UI",Roboto,sans-serif!important}
+.pager a b,.pager a strong{font-family:inherit!important}
+</style><style>
+.page{max-width:860px;margin:0 auto;padding:28px 20px 64px}
+.page h1{font-family:var(--font-display);font-size:clamp(28px,3.6vw,38px);line-height:1.18;color:var(--primary);margin:6px 0 10px;letter-spacing:-.015em}
+.page .kicker{font-size:12px;font-weight:700;letter-spacing:.14em;text-transform:uppercase;color:#A1221B;margin:0}
+.page .lead{font-size:17.5px;line-height:1.65;color:var(--ink);margin:0 0 22px}
+.page h2{font-family:var(--font-display);font-size:23px;color:var(--primary);margin:34px 0 10px;padding-bottom:8px;border-bottom:2px solid var(--line)}
+.page h3{font-size:18px;color:var(--primary);margin:22px 0 6px}
+.page p,.page li{font-size:16.5px;line-height:1.65}
+.page ul,.page ol{padding-left:1.3em}
+.page li{margin-bottom:6px}
+.card{background:var(--surface);border:1px solid var(--line);border-top:4px solid var(--accent);border-radius:var(--radius);padding:20px 22px;margin:18px 0}
+.card p:last-child{margin-bottom:0}
+.meta{font-size:14px;color:var(--muted)}
+.back{margin:0 0 18px}
+table.booktabs caption{text-align:left;font-weight:700;color:var(--primary);padding:0 0 8px}
+.site-header a.brand-block{text-decoration:none}
+.footer-links{display:flex;flex-wrap:wrap;gap:8px;margin-top:8px}
+</style><style id="osn-auto-dark">
+/* ==== Light and dark. The page follows the reader's device setting unless they pick a theme with the Theme button
+   (in the footer here, or in any chapter): that choice is remembered for the whole site. Dark colours match the chapters. ==== */
+:root{color-scheme:light;--btn-bg:#1E3A5F;--btn-ink:#FFFFFF;--crest:#1E3A5F;--hdr-title:#1E3A5F}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#0F1722;--surface:#16202C;--surface-alt:#1D2836;--ink:#E6EBF1;--muted:#A9B5C4;--line:#34404F;--line-strong:#8A9BB0;--primary:#C9D8EA;--primary-soft:#1F2B3A;--accent:#F07B72;--accent-ink:#F28B82;--accent-soft:#3A2321;--live:#76C892;--btn-bg:#C9D8EA;--btn-ink:#0F1722;--crest:#2C4E7A;--hdr-title:#E6EBF1;color-scheme:dark}}
+:root[data-theme="dark"]{--bg:#0F1722;--surface:#16202C;--surface-alt:#1D2836;--ink:#E6EBF1;--muted:#A9B5C4;--line:#34404F;--line-strong:#8A9BB0;--primary:#C9D8EA;--primary-soft:#1F2B3A;--accent:#F07B72;--accent-ink:#F28B82;--accent-soft:#3A2321;--live:#76C892;--btn-bg:#C9D8EA;--btn-ink:#0F1722;--crest:#2C4E7A;--hdr-title:#E6EBF1;color-scheme:dark}
+/* Filled buttons take their colours from --btn-bg and --btn-ink, so their text stays readable in both modes */
+.btn,.btn:hover,.btn.accent,.ch-btn.go,.ch-btn.go:hover,.nav-tab[aria-current="page"],.unit-pill[aria-pressed="true"],.close-btn:hover{background:var(--btn-bg);border-color:var(--btn-bg);color:var(--btn-ink)}
+/* Header: same crest, title and maple-red rule as the chapter header in both modes */
+.site-header{border-bottom-color:#B3261E}
+.hero .btn.light,.hero .btn.light:hover{color:#1E3A5F}
+.page .kicker,.site-footer a[href*="creativecommons"]{color:var(--accent-ink)!important}
+:root[data-theme="dark"] .hl.hl-math,:root[data-theme="dark"] .hl-wrap .hl.hl-math{border-top-color:#F2AE5C}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]) .hl.hl-math,:root:not([data-theme="light"]) .hl-wrap .hl.hl-math{border-top-color:#F2AE5C}}
+:root[data-theme="dark"] .hl-wrap .hl{box-shadow:0 16px 36px rgba(0,0,0,.45)}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]) .hl-wrap .hl{box-shadow:0 16px 36px rgba(0,0,0,.45)}}
+:root[data-theme="dark"] .btn,:root[data-theme="dark"] .ch-btn.go{box-shadow:none}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]) .btn,:root:not([data-theme="light"]) .ch-btn.go{box-shadow:none}}
+:root[data-theme="dark"] .hl-shot{border-color:#34404F}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]) .hl-shot{border-color:#34404F}}
+</style><style id="osn-shared">
+/* ==== Shared by the homepage and the site pages: skip link, header menu on phones, theme button, screenshots, topic search ==== */
+.skip-link{position:absolute;left:12px;top:-80px;z-index:300;padding:10px 16px;border-radius:6px;background:var(--btn-bg);color:var(--btn-ink);font-weight:700;text-decoration:none}
+.skip-link:focus{top:12px}
+main:focus{outline:none}
+.site-header a.brand-block{text-decoration:none}
+.footer-links{display:flex;flex-wrap:wrap;gap:8px;margin-top:8px}
+.hl-shot{display:block;width:100%;height:auto;aspect-ratio:16/9;object-fit:cover;object-position:top;border:1px solid var(--line);border-radius:6px;background:var(--surface-alt);margin:0 0 4px}
+.find-band{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.2fr);gap:24px 40px;align-items:end;background:var(--primary-soft);border-radius:var(--radius);padding:26px 28px}
+.find label{display:block;font-size:16px;font-weight:700;color:var(--primary);margin-bottom:6px}
+.find-row{display:flex;gap:8px}
+.find-row input{flex:1 1 auto;min-width:0;min-height:44px;padding:10px 12px;font-size:16px;border:1.5px solid var(--line-strong);border-radius:6px;background:var(--surface);color:var(--ink)}
+.chips-label{display:block;font-size:14px;font-weight:700;color:var(--primary);margin-bottom:8px}
+.topic-chips{display:flex;flex-wrap:wrap;gap:8px;list-style:none;margin:0;padding:0;color:var(--primary)}
+.topic-chip{display:inline-flex;align-items:center;min-height:44px;padding:8px 16px;border-radius:6px;border:1.5px solid currentColor;background:transparent;color:inherit;font-size:15px;font-weight:700;text-decoration:none;transition:background .15s}
+.topic-chip:hover{background:rgba(127,127,127,.18)}
+@media (max-width:960px){.find-band{grid-template-columns:1fr}}
+@media (max-width:640px){.find-band{padding:20px 16px}}
+</style><style id="osn-logo">
+/* Header logo, drawn in Aseprite. The title has a light and a dark version. */
+.brand-block{gap:14px;min-width:0}
+.brand-mark{display:block;flex:none;height:70px;width:auto}
+.brand-titles{min-width:0}
+.brand-title{display:block;width:428px;max-width:100%;height:auto}
+.brand-titles .sub{margin:2px 0 0 2px;font-size:14px}
+.brand-title.on-dark{display:none}
+:root[data-theme="dark"] .brand-title.on-dark{display:block}
+:root[data-theme="dark"] .brand-title.on-light{display:none}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]) .brand-title.on-dark{display:block}:root:not([data-theme="light"]) .brand-title.on-light{display:none}}
+@media (max-width:640px){.brand-block{gap:10px}.brand-mark{height:50px}}
+</style>
+<style id="course-backup">
+.page a:not([class]){color:var(--primary)}.sched td{width:42%}.sched.four td{width:auto}
+.jump{display:flex;flex-wrap:wrap;gap:8px;list-style:none;margin:0 0 8px;padding:0!important}.jump li{margin:0}
+.page h2,.page h3,.mod{scroll-margin-top:110px}
+.mod{border-bottom:1px solid var(--line);padding:4px 0 20px}.mod h3{font-size:20px}
+.reads{list-style:none;margin:10px 0 14px;padding:0!important}
+.reads li{display:flex;justify-content:space-between;align-items:center;gap:16px;padding:8px 0;margin:0;border-top:1px solid var(--line)}
+.reads .btn{flex:none}
+.page details{margin:0 0 10px}.page h4{font-size:16.5px;margin:16px 0 4px;color:var(--primary)}
+.page td,.page th{vertical-align:top!important}.page table.booktabs{font-size:15px}.page tbody th{white-space:nowrap}
+.page .table-wrap{margin:14px 0}
+@media (max-width:640px){
+ .sched caption{display:block}
+ .sched thead{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}
+ .sched table,.sched tbody,.sched tr,.sched th,.sched td{display:block;width:auto}
+ .sched tbody th{border-bottom:0;padding-bottom:0}.sched td{border-bottom:0}.sched tr{border-bottom:1px solid var(--line);padding-bottom:8px}
+ .sched td[data-l]::before{content:attr(data-l);display:block;font-size:13px;font-weight:700;color:var(--muted)}
+ .page tbody th{white-space:normal}.page h2,.page h3,.mod{scroll-margin-top:80px}
+}
+.crit{color:var(--accent-ink)}td:has(+ td .crit){background:var(--accent-soft);font-weight:700}
+.wide-t{min-width:640px}.page table .visually-hidden{position:absolute}
+@media print{.site-header,.site-footer,.jump,.back{display:none}}
+</style>
+</head>
+<body>
+<a class="skip-link" href="#main">Skip to content</a>
+<header class="site-header">
+  <div class="site-header-inner">
+    <a class="brand-block" href="../">
+      <img class="brand-mark" src="../assets/img/logo/osn-mark-88b65076.svg" width="224" height="210" alt="">
+      <div class="brand-titles">
+        <img class="brand-title on-light" src="../assets/img/logo/osn-title-light-b0d1d3cc.svg" width="1056" height="102" alt="OpenSourceNursing.ca">
+        <img class="brand-title on-dark" src="../assets/img/logo/osn-title-dark-8bb4c8c0.svg" width="1056" height="102" alt="OpenSourceNursing.ca">
+        <span class="sub">Open educational resources for Canadian nursing</span>
+      </div>
+    </a>
+  </div>
+</header>
+<main class="page" id="main" tabindex="-1">
+<p class="back"><a class="btn outline sm" href="index.html">&larr; PNUR 2024</a></p>
+<h1>Course Overview</h1>
+<p>PNUR 2024 Nursing Skills is a <strong>hands-on skills lab</strong>: 13 three-hour labs; Week 14 is exam week, with no lab. You learn the theory before you arrive and spend lab time with your hands on equipment, working through stations and realistic patient scenarios in the electronic health record (EHR).</p>
+<h2>Your instructors</h2><div class="table-wrap"><table class="booktabs wide-t"><caption class="visually-hidden">Your instructors</caption><thead><tr><th scope="col">Name</th><th scope="col">Email</th><th scope="col">Lab groups</th><th scope="col">Best way to reach me</th></tr></thead><tbody><tr><th scope="row">Andrew Lee</th><td>alee@loyalistcollege.com</td><td>Sections 4626 and 4628</td><td>In class or by email</td></tr><tr><th scope="row">Rachel O'Sullivan</th><td>ROSullivan@loyalistcollege.com</td><td>Sections 4627 and 4629</td><td>In class or by email</td></tr></tbody></table></div>
+<h2>How each lab works</h2><div class="table-wrap"><table class="booktabs"><caption class="visually-hidden">How each lab works</caption><thead><tr><th scope="col">Step</th><th scope="col">When</th><th scope="col">What you do</th></tr></thead><tbody>
+<tr><td><strong>1. Prepare</strong></td><td>Before lab (about 60–90 minutes)</td><td>Read the assigned sections, review that week's checklists in your printed package, research the medications for the week, and complete the pre-lab quiz or calculation practice. Bring your completed preparation to lab.</td></tr>
+<tr><td><strong>2. Practise</strong></td><td>In lab</td><td>A short huddle (no more than 15 minutes), then rotating skill stations in small groups. You practise each skill several times with a peer using the skill checklist, with your instructor coaching. Use your own printed skill checklist package (copies are not provided in the lab): one person performs the skill, and the checker reads each step aloud and gives feedback before you swap.</td></tr>
+<tr><td><strong>3. Prove</strong></td><td>End of lab</td><td>A short return demonstration or scenario run. Your instructor or a peer checks you against the checklist and records it in the <a href="PNUR_2024_Skills_Checklists.pdf">Weekly Skills Sign-off</a>.</td></tr>
+<tr><td><strong>4. Reflect</strong></td><td>After lab</td><td>Complete the documentation task (eMAR entry or focus note in the EHR). Note anything you need to practise again on your sign-off sheet and work on it at the next lab.</td></tr>
+</tbody></table></div>
+<h2>How you are evaluated</h2>
+<p>Every assessment in this course is pass/fail, as set out in the <a href="PNUR_2024_Course_Outline.pdf">course outline</a>.</p>
+<div class="table-wrap"><table class="booktabs"><caption class="visually-hidden">How you are evaluated</caption><thead><tr><th scope="col">Assessment</th><th scope="col">When</th><th scope="col">To pass</th></tr></thead><tbody>
+<tr><td>Medication Calculation Test 1 (non-parenteral)</td><td>Before Lab 4, on Canvas (outside the lab)</td><td>90% or higher</td></tr>
+<tr><td>Medication Calculation Test 2 (parenteral)</td><td>Before Lab 5, on Canvas (outside the lab)</td><td>90% or higher</td></tr>
+<tr><td>Medication Administration Competency Test</td><td>Lab 7</td><td>Safe, independent medication administration with no critical errors</td></tr>
+<tr><td>Sterile Technique Competency Test</td><td>Lab 11</td><td>Sterile field, gloving and dressing change with no unrecognized breaks, plus documentation</td></tr>
+<tr><td>Midterm Lab Evaluation (formative)</td><td>Lab 8</td><td>Self-evaluation and instructor feedback</td></tr>
+<tr><td>Final Lab Evaluation (summative)</td><td>Lab 13</td><td>All five course learning outcomes met</td></tr>
+</tbody></table></div>
+<p><strong>Pre-lab quizzes</strong> are practice and do not count toward your grade. Complete each one with at least 80% before the lab it belongs to (the Lab 1 quiz, a calculation and Semester 1 review, is due before Lab 2) (90% for the Lab 9 and Lab 10 quizzes, which are part of the Sterile Technique Competency); you have unlimited attempts.</p>
+<h2>Absence from lab</h2><p>Lab hours are required practice hours. If you will miss a lab, email your instructor <strong>before</strong> the lab starts and submit the Lab Absence Form. You are responsible for completing the missed preparation and arranging make-up practice with your instructor before the next skill is tested.</p>
+<h2>Bring to every lab</h2><ul><li>Lab uniform, closed-toe shoes, hair tied back, nothing worn on the hands or wrists (no rings, bracelets or wristwatches)</li><li>Your own printed <a href="PNUR_2024_Skills_Checklists.pdf">Skills Checklists and Weekly Sign-off</a> package (PDF in Start Here). Print it yourself before Lab 1 and bring it to every lab. No copies are provided, and your weekly sign-offs are recorded on it.</li><li>This week's preparation</li><li>Basic calculator (not a phone), pen, watch with a second hand (a fob or clip-on watch), penlight and stethoscope</li><li>Your nursing drug guide in print (most recent edition; it must include nursing implications)</li><li>No phones or other personal electronic devices: keep them put away for the whole lab. The only devices used in the lab are the lab iPads, and only for the electronic health record (EHR).</li></ul>
+<h2>Safety in the lab</h2><ul><li>Injections are given only into injection pads and manikins, <strong>never</strong> into a classmate. You may landmark sites on a consenting classmate.</li><li>Sharps go straight into the sharps container. Never recap a used needle.</li><li>Practice medications are for training only and are never taken out of the lab.</li><li>Report any injury, including a needle-stick, to your instructor right away.</li></ul>
+<h2>Course texts and resources</h2><h3>Required</h3>
+<ul>
+<li>Astle, B. J., Duggleby, W., Potter, P. A., Perry, A. G., Stockert, P. A., &amp; Hall, A. (Eds.). (2023). <em>Potter and Perry's Canadian fundamentals of nursing</em> (7th ed.). Elsevier. <br/><small>Chapter numbers in this course are 7th-edition numbers (for example, Medication Administration and Management is Chapter 35; it was Chapter 34 in the 6th edition).</small></li>
+<li>Killian, T. N. (2027). <em>Morris's calculate with confidence</em> (3rd Canadian ed.). Elsevier.</li>
+<li>A nursing drug guide, most recent edition (Mosby's or Lippincott recommended). It <strong>must</strong> include nursing implications.</li>
+</ul>
+<h3>Supporting</h3>
+<ul><li>Tyerman, J., Cobbett, S., et al. (2023). <em>Lewis’s medical-surgical nursing in Canada</em> (5th ed.). Elsevier.</li>
+<li>Lee, A. (2026). <em>Medical-surgical nursing: A Canadian open text</em>. Free and openly licensed. Free online at <a href="../">opensourcenursing.ca</a> — used in several lab readings and to prepare for the Lab 13 simulations (Chapters 12, 14, 22 and 31).</li>
+<li><em>Clinical procedures for safer patient care</em>. BCcampus open textbook. Free step-by-step skills: <a href="https://opentextbc.ca/clinicalskills/" rel="noopener">opentextbc.ca/clinicalskills</a></li>
+</ul>
+<h3>Practice tools</h3>
+<ul>
+<li><strong>Loyalist Open Clinical EHR Simulator</strong> — practise eMAR medication passes with wristband and medication QR scanning: <a href="../loyalist.html">opensourcenursing.ca/loyalist</a> (in lab, use the lab iPads; outside lab, it also works on your own phone or computer).</li>
+<li>Calculate with Confidence online practice (Evolve).</li>
+<li>Survival Math: A Canadian Open Text — free medication math text with calculator steps, safety checks and a practice test: <a href="../Survival_Math/">opensourcenursing.ca/Survival_Math</a></li></ul>
+<h3>Standards and policies you will use every week</h3>
+<ul>
+<li>College of Nurses of Ontario. <a href="https://www.cno.org/Assets/CNO/Documents/Standard-and-Learning/Practice-Standards/41007_medication.pdf" rel="noopener">Medication practice standard</a></li>
+<li>College of Nurses of Ontario. <a href="https://www.cno.org/Assets/CNO/Documents/Standard-and-Learning/Practice-Standards/41001_documentation.pdf" rel="noopener">Documentation practice standard</a> </li>
+<li>College of Nurses of Ontario. Code of Conduct; Scope of Practice standard</li>
+<li>ISMP Canada <em>Do Not Use</em> list of dangerous abbreviations, symbols and dose designations</li>
+<li>Diabetes Canada Clinical Practice Guidelines (hypoglycemia and in-hospital insulin)</li>
+<li>Practical Nursing Program Manual; Quinte Health medication administration and independent double-check policies</li>
+</ul>
+<h3>Keeping current</h3><p>CNO revises its practice standards regularly, and revised standards often take effect months after they are approved. For example, revised Scope of Practice and Medication standards approved in October 2026 take effect on March 1, 2027. Before you start clinical, check cno.org for the current Scope of Practice, Medication and Documentation standards. The skills in this course map to the current RPN entry-level competencies and the REx-PN.</p>
+</main>
+<footer class="site-footer">
+  <div class="site-footer-inner">
+    <div>
+      <strong style="color:var(--primary)">OpenSourceNursing.ca</strong> &mdash; Authored &amp; Maintained by <strong>Andrew Lee, BEd, BN, MN, RN, CCN(C)</strong> &bull; Open Source Nursing.<br>
+      All textbooks, lecture presentations, and clinical tools are licensed under <a href="https://creativecommons.org/licenses/by-nc-sa/4.0/" target="_blank" rel="noopener" style="color:var(--accent-ink)">Creative Commons CC BY-NC-SA 4.0</a>.
+      <div class="footer-links"><a class="btn outline sm" href="../games/">Games</a><a class="btn outline sm" href="../search">Search</a><a class="btn outline sm" href="../errata">Errata &amp; Corrections</a><a class="btn outline sm" href="../accessibility">Accessibility Statement</a><button type="button" class="btn outline sm" id="themeBtn" data-osn-theme>Theme: Auto</button></div>
+    </div>
+    <div>Contact: <a href="mailto:andrew@opensourcenursing.ca" style="color:var(--primary);font-weight:700">andrew@opensourcenursing.ca</a></div>
+  </div>
+</footer>
+<script id="osn-theme-sync">
+/* Site-wide theme (optimize_site.py). One Light, Dark or Auto choice for the whole site, kept in localStorage "osn-theme".
+   Chapters keep their own Theme button and storage: this script presses that button until the chapter matches the
+   site choice, then remembers any change the reader makes. Pages without their own theme code use the footer button. */
+(function(){
+  var KEY = "osn-theme", root = document.documentElement, ORDER = ["auto", "light", "dark"];
+  function saved(){ try { var t = localStorage.getItem(KEY); return ORDER.indexOf(t) < 0 ? null : t; } catch(e){ return null; } }
+  function save(t){ try { localStorage.setItem(KEY, t); } catch(e){} }
+  function current(){ var a = root.getAttribute("data-theme"); return a === "light" || a === "dark" ? a : "auto"; }
+  function apply(t){ if(t === "auto") root.removeAttribute("data-theme"); else root.setAttribute("data-theme", t); }
+  /* any later change, from any theme button on the page, becomes the site-wide choice */
+  function watch(){ new MutationObserver(function(){ save(current()); }).observe(root, {attributes: true, attributeFilter: ["data-theme"]}); }
+  var want = saved(), chapter = !!document.getElementById("data");
+  var btn = document.getElementById("themeBtn") || document.getElementById("theme-btn") || document.getElementById("theme");
+  if(chapter && (!btn || btn.hasAttribute("data-osn-theme"))){
+    btn = null;
+    var all = document.querySelectorAll("button");
+    for(var k = 0; k < all.length && !btn; k++){ if(/^Theme\b/.test(all[k].textContent.trim())) btn = all[k]; }
+  }
+  if(chapter && (btn || document.querySelector("[data-th]"))){
+    /* a chapter: wait until its own code has finished setting up, then use its controls,
+       so its button label and its own storage stay right */
+    var sync = function(){
+      if(want && current() !== want){
+        for(var i = 0; btn && i < 3 && current() !== want; i++) btn.click();
+        var direct = document.querySelector('[data-th="' + want + '"]');
+        if(direct && current() !== want) direct.click();
+        if(current() !== want) apply(want);
+      }
+      watch();
+    };
+    if(document.readyState === "complete") setTimeout(sync, 0);
+    else window.addEventListener("load", function(){ setTimeout(sync, 0); });
+  } else {
+    if(want) apply(want);
+    if(btn){
+      var label = function(){ var t = current(); btn.textContent = "Theme: " + t.charAt(0).toUpperCase() + t.slice(1); };
+      label();
+      btn.addEventListener("click", function(){ var t = ORDER[(ORDER.indexOf(current()) + 1) % 3]; apply(t); save(t); label(); });
+    }
+    watch();
+  }
+})();
+</script>
+</body>
+</html>
