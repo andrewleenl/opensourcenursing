@@ -618,6 +618,13 @@ html[data-theme="dark"] .osn-logo-title.on-light{display:none}
 @media (prefers-color-scheme:dark){html:not([data-theme="light"]) .osn-logo-title.on-dark{display:block}html:not([data-theme="light"]) .osn-logo-title.on-light{display:none}}
 @media (max-width:43.75em){.osn-logo-mark{height:42px}.osn-logo-title{width:min(228px,50vw)}}
 @media print{html .osn-logo-title.on-dark{display:none!important}html .osn-logo-title.on-light{display:block!important}}
+@media (max-width:37.5em){.osn-header.osn-header :is(.osn-sub,.brand-sub,.brand .sub,.brand>span:not([class])):not(:has(img)){display:none}}      /* one line on a phone in every chapter */
+body:has(main.sm-wide){--osn-edge:max(clamp(1rem,4vw,3rem),calc(50% - 31rem + clamp(1rem,4vw,3rem)))}      /* the contents, glossary and sheet pages: header, text and footer start on one line */
+body:has(main.sm-wide) :is(.osn-header.osn-header,footer.osn-footer){padding-left:var(--osn-edge)!important;padding-right:var(--osn-edge)!important}
+body:has(main.sm-wide) footer.osn-footer{text-align:left!important}
+body:has(main.sm-wide) footer.osn-footer>*{max-width:none;margin-left:0;margin-right:0;padding-left:0;padding-right:0}
+@media screen{:root[data-theme="dark"] main.sm-wide :is(h1,h2,h3,.ti,.sm-part){color:#C9D8EA!important}}      /* dark theme: the same heading blue as the chapters */
+@media screen and (prefers-color-scheme:dark){:root:not([data-theme="light"]) main.sm-wide :is(h1,h2,h3,.ti,.sm-part){color:#C9D8EA!important}}
 </style>
 <script id="osn-jsonld" type="application/ld+json">
 {
@@ -669,14 +676,7 @@ html[data-theme="dark"] .osn-logo-title.on-light{display:none}
 <p class="osn-x-row"><a class="osn-x-btn primary" href="SM01_Start_Here_Find_Plug_Check.html">Start with Chapter 1 →</a><a class="osn-x-btn" href="Survival_Math_Formula_Sheet.html">Formula sheet</a><a class="osn-x-btn" href="SM15_The_Survival_Test.html">The Survival Test</a><a class="osn-x-btn" href="SM15_The_Survival_Test.html#endless">Endless Practice</a><a class="osn-x-btn" href="Survival_Math.pdf" download>Download the book (PDF, 3 MB)</a></p>
 </div></div>
 <p class="osn-lead">You survive your training. Your patients survive because you check every calculation.</p>
-<p class="osn-lead">This book assumes you always have a calculator. Most chapters teach one formula. Every chapter has worked examples that show which keys to press. Chapters 1 to 14 also have survival checks, a practice tool, a one-screen survival card, two practice sets with full solutions, and a mixed review after each part. From Chapter 5, cases give you a chart, an order and a label. Do the chapters in order, one at a time. Plan about an hour for each, with its practice questions. You are done when you have taken the Survival Test (Chapter 15) and reviewed every question you missed. For more after that, Endless Practice makes new questions for as long as you like.</p>
-<h2 class="osn-h2">Every chapter works the same way</h2>
-<ul class="osn-how">
-<li><strong>Find.</strong> Find the numbers on the order and the label.</li>
-<li><strong>Plug.</strong> Type them into the right formula on your calculator.</li>
-<li><strong>Check.</strong> Ask the survival questions before you give anything.</li>
-</ul>
-<p>Every chapter is for all students. Registered nursing students also have Appendix A, on titrated infusions, IV insulin, maintenance fluids for children and doses by body surface area. Does your school teach dimensional analysis, or ratio and proportion? <a class="xref" href="SMB_Other_Ways_to_Do_the_Math.html">Appendix B</a> shows how each one matches this book.</p>
+<p class="how-link"><a class="xref" href="#how-to-use">How to use this book</a> is below the chapter list.</p>
 </div>
 <h2 style="margin-top:2.2rem">The 15 chapters</h2>
 
@@ -719,6 +719,17 @@ html[data-theme="dark"] .osn-logo-title.on-light{display:none}
 <li class="sm-lv"><a class="sm-lva" href="SMA_Titrated_Infusions_by_Weight.html"><span class="no"><span class="sr-only">Appendix </span>A</span><span class="ti">Titrated Infusions, IV Insulin and Children’s Fluids <span class="badge rn">RN</span></span><span class="fx">mcg/mL first, then kg × dose × 60 ÷ mcg/mL = mL/h</span></a></li>
 <li class="sm-lv"><a class="sm-lva" href="SMB_Other_Ways_to_Do_the_Math.html"><span class="no"><span class="sr-only">Appendix </span>B</span><span class="ti">Other Ways to Do the Math</span><span class="fx">Dimensional analysis, and ratio and proportion<br>The same problems, three ways</span></a></li>
 </ul>
+<section id="how-to-use">
+<h2 class="sm-part">How to use this book</h2>
+<p>This book assumes you always have a calculator. Most chapters teach one formula. Every chapter has worked examples that show which keys to press. Chapters 1 to 14 also have survival checks, a practice tool, a one-screen survival card, two practice sets with full solutions, and a mixed review after each part. From Chapter 5, cases give you a chart, an order and a label. Do the chapters in order, one at a time. Plan about an hour for each, with its practice questions. You are done when you have taken the Survival Test (Chapter 15) and reviewed every question you missed. For more after that, Endless Practice makes new questions for as long as you like.</p>
+<h3>Every chapter works the same way</h3>
+<ul class="osn-how">
+<li><strong>Find.</strong> Find the numbers on the order and the label.</li>
+<li><strong>Plug.</strong> Type them into the right formula on your calculator.</li>
+<li><strong>Check.</strong> Ask the survival questions before you give anything.</li>
+</ul>
+<p>Every chapter is for all students. Registered nursing students also have Appendix A, on titrated infusions, IV insulin, maintenance fluids for children and doses by body surface area. Does your school teach dimensional analysis, or ratio and proportion? <a class="xref" href="SMB_Other_Ways_to_Do_the_Math.html">Appendix B</a> shows how each one matches this book.</p>
+</section>
 <h2 class="sm-part">Back of the book</h2>
 <p>The formula sheet puts every formula in the book in one place you can print. It also has the conversion table, the rounding rules, safe ways to write a dose and the red flags. The glossary has every key term. The index finds a topic or a drug.</p>
 <p class="osn-x-row"><a class="osn-x-btn primary" href="Survival_Math_Formula_Sheet.html">Open the formula sheet →</a><a class="osn-x-btn" href="Survival_Math_Glossary.html">Glossary</a><a class="osn-x-btn" href="Survival_Math_Index.html">Index</a></p>

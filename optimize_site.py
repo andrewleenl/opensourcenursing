@@ -842,9 +842,11 @@ def practice_bank():
         for part in re.split(r'<h2 class="sm-part">', fh.read())[1:]:
             title, rest = part.split("</h2>", 1)
             nums = sorted({int(x) for x in re.findall(r'href="CNS(\d\d)_', rest.split("<h2", 1)[0])})
-            topics.append({"b": 1, "n": htmlmod.unescape(title), "c": [where[1, x] for x in nums]})
+            if nums:      # "How to use this book" and the other headings under the chapter list are not parts
+                topics.append({"b": 1, "n": htmlmod.unescape(title), "c": [where[1, x] for x in nums]})
     for c, x in enumerate(chapters):
         x["s"] = {k: t for k, t in x["s"].items() if (c, k) in used}
+    assert all(t["c"] for t in topics), "a topic with no chapters"
     assert sorted(c for t in topics for c in t["c"]) == list(range(len(chapters))), "a chapter is in no unit or part, or in two"
     return {"books": books, "topics": topics, "chapters": chapters, "questions": questions}
 
@@ -1077,6 +1079,13 @@ html[data-theme="dark"] .osn-logo-title.on-light{display:none}
 @media (prefers-color-scheme:dark){html:not([data-theme="light"]) .osn-logo-title.on-dark{display:block}html:not([data-theme="light"]) .osn-logo-title.on-light{display:none}}
 @media (max-width:700px){.osn-logo-mark{height:42px}.osn-logo-title{width:min(228px,50vw)}}
 @media print{html .osn-logo-title.on-dark{display:none!important}html .osn-logo-title.on-light{display:block!important}}
+@media (max-width:37.5em){.osn-header.osn-header :is(.osn-sub,.brand-sub,.brand .sub,.brand>span:not([class])):not(:has(img)){display:none}}      /* one line on a phone in every chapter */
+body:has(main.sm-wide){--osn-edge:max(clamp(1rem,4vw,3rem),calc(50% - 31rem + clamp(1rem,4vw,3rem)))}      /* the contents, glossary and sheet pages: header, text and footer start on one line */
+body:has(main.sm-wide) :is(.osn-header.osn-header,footer.osn-footer){padding-left:var(--osn-edge)!important;padding-right:var(--osn-edge)!important}
+body:has(main.sm-wide) footer.osn-footer{text-align:left!important}
+body:has(main.sm-wide) footer.osn-footer>*{max-width:none;margin-left:0;margin-right:0;padding-left:0;padding-right:0}
+@media screen{:root[data-theme="dark"] main.sm-wide :is(h1,h2,h3,.ti,.sm-part){color:#C9D8EA!important}}      /* dark theme: the same heading blue as the chapters */
+@media screen and (prefers-color-scheme:dark){:root:not([data-theme="light"]) main.sm-wide :is(h1,h2,h3,.ti,.sm-part){color:#C9D8EA!important}}
 """
 CREST_RE = re.compile(r'(<(a|span|div)\b[^>]*class="[^"]*crest[^"]*"[^>]*>)\s*ON\s*(</\2>)')
 
@@ -1397,6 +1406,24 @@ REREAD = r'''<script id="osn-reread">
 })();
 </script>
 '''
+LOST = """<script id="osn-lost">
+/* An address the chapter does not have (an old bookmark, a mistyped link) opens the chapter's start page (optimize_site.py). */
+(function(){
+  function look(){
+    var h = location.hash, now = document.querySelector("nav [aria-current],aside [aria-current],#side [aria-current]");
+    if(h.length < 2 || h === "#home" || document.querySelector("main .osn-open")) return;
+    /* the chapter marks "Start here" as the current page when it does not know an address; Chapter 28 marks nothing */
+    if(now ? now.getAttribute("href") !== "#home" : document.getElementById("data").textContent.indexOf('"' + h.slice(1) + '"') >= 0) return;
+    try{ if(document.getElementById(decodeURIComponent(h.slice(1)))) return; }catch(e){}
+    history.replaceState(null, "", location.pathname + location.search + "#home");
+    window.dispatchEvent(new Event("hashchange"));
+  }
+  look();
+  window.addEventListener("hashchange", function(){ setTimeout(look, 0); });
+})();
+</script>
+"""
+
 TERMREAD = r'''<script id="osn-term-read">
 /* Under a flashcard: the page of the chapter that explains the term. It is the page where the term is in bold, or else
    the one that uses it most. No line for a term that the chapter's own pages do not use (optimize_site.py) */
@@ -1506,6 +1533,25 @@ FIGREF = r'''<script id="osn-figref">
 })();
 </script>
 '''
+
+
+def home_sections(all_pages):
+    """For "Find a chapter" on the homepage: the numbered sections of each med-surg chapter, and the synonyms from search.html
+    that lead to one of them (heart attack = myocardial infarction)."""
+    chapters = []
+    for page in sorted(p.replace("\\", "/") for p in all_pages):
+        if re.match(r"Medical-Surgical_Nursing/Ch\d\d_", page):
+            with open(page, encoding="utf-8") as fh:
+                D = chapter_data(fh.read())
+            chapters.append([[p["id"], plain(p["title"])] for p in D["pages"] if re.match(r"\d+\.\d", plain(p.get("title", "")))])
+    with open("index.html", encoding="utf-8") as fh:
+        home = json.loads(re.search(r"var CH_DATA = (\[.*?\]);", fh.read(), re.S)[1])
+    hay = " ".join([c["title"] + " " + c["topics"] for c in home] + [t for c in chapters for _, t in c]).lower()
+    with open("search.html", encoding="utf-8") as fh:
+        same = re.search(r"var SAME = \[(.*?)\]\.reduce", fh.read(), re.S)[1]
+    same = [g for g in re.findall(r'"([^"]+)"', same) if any(re.search(r"\b%s\b" % re.escape(w), hay) for w in g.lower().split(", "))]
+    return '<script id="osn-sections" type="application/json">%s</script>\n' % json.dumps(
+        {"s": chapters, "same": same}, ensure_ascii=False, separators=(",", ":")).replace("</", "<\\/")
 
 
 def book_refs(all_pages):
@@ -2154,6 +2200,7 @@ def site_extras(all_pages, dry):
     following = next_chapters(all_pages)
     others = other_books(all_pages)
     refs = book_refs(all_pages)
+    sections = home_sections(all_pages)
     pdfs, pdf_pages = chapter_pdfs(all_pages)
     if not dry:
         with open(PDF_PAGES, "w", encoding="utf-8", newline="\n") as fh:
@@ -2184,6 +2231,7 @@ def site_extras(all_pages, dry):
             if page.replace("\\", "/") in pdfs:
                 text = set_block(text, "osn-pdf", CHAPTER_PDF.replace("%pdf", json.dumps(pdfs[page.replace("\\", "/")]), 1), "body-end")
             text = set_block(text, "osn-reach", REACH, "body-end")
+            text = set_block(text, "osn-lost", LOST, "body-end")
             text = set_block(text, "osn-figref", FIGREF.replace("%refs", json.dumps(refs[page.replace("\\", "/")], ensure_ascii=False, separators=(",", ":")), 1), "body-end")
             if '"terms"' in text:
                 text = set_block(text, "osn-term-read", TERMREAD, "body-end")
@@ -2203,6 +2251,8 @@ def site_extras(all_pages, dry):
                 done.append("Auto theme follows a dark device")
         if page in ("Clinical_Nursing_Skills/index.html", "Survival_Math/index.html"):
             text = set_block(text, "osn-read-list", READ_LIST, "body-end")
+        if page == "index.html":
+            text = set_block(text, "osn-sections", sections, "head-end")
         if page == "Clinical_Nursing_Skills/reference.html":
             text = set_block(text, "osn-found", FOUND, "body-end")
         if page in ("Clinical_Nursing_Skills/reference.html", "medsurg-competency-map.html"):

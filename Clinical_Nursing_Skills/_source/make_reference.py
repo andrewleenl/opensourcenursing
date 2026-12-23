@@ -47,12 +47,47 @@ def sections(chs):
     return out
 
 CSS = """<style id="cns-reference">
-.rf-nav{display:flex;flex-wrap:wrap;gap:.5rem;list-style:none;padding:0;margin:1rem 0 1.6rem}.rf-nav a{display:inline-block;padding:.5rem .85rem;border:1px solid currentColor;border-radius:6px;text-decoration:none;font-weight:700}
-.rf-sk,.rf-gl,.rf-ab{padding:0;margin:0;list-style:none}.rf-sk{columns:2;column-gap:2rem}.rf-sk li{break-inside:avoid;margin:0 0 .45rem}.rf-l{margin:1.3rem 0 .4rem}
-.rf-n,.rf-src{font-size:.88rem;opacity:1;color:var(--muted,#55616f)}.rf-ab div{display:grid;grid-template-columns:8.5rem 1fr;padding:.3rem 0;border-bottom:1px solid var(--line,#d5dbe4)}.rf-ab dt,.rf-gl dt{font-weight:700}.rf-ab dd{margin:0}.rf-ev div{grid-template-columns:13rem 1fr}
-.rf-gl dt{margin-top:.8rem}.rf-gl dd{margin:.1rem 0 0}.tbl{overflow-x:auto;margin:1rem 0}.tbl table{border-collapse:collapse;width:100%}.tbl caption{text-align:left;font-weight:700;padding:.4rem 0}.tbl th,.tbl td{border:1px solid var(--line,#c9d1dc);padding:.45rem .6rem;text-align:left;vertical-align:top}
-@media(max-width:700px){.rf-sk{columns:1}.rf-ab div{grid-template-columns:6.5rem 1fr}.rf-ev div{grid-template-columns:1fr}}
+.rf-nav{display:flex;flex-wrap:wrap;gap:.5rem;list-style:none;padding:0;margin:1rem 0 1.6rem}main .rf-nav.rf-nav.rf-nav a{display:inline-flex;align-items:center;min-height:44px;padding:.4rem .95rem;border:1.5px solid var(--line-strong,#66768A);border-radius:6px;background:var(--surface,#fff);color:var(--osn-hdr-title,#1E3A5F);text-decoration:none;font-weight:700}main .rf-nav.rf-nav.rf-nav a:hover{text-decoration:underline;text-underline-offset:3px}
+.rf-find{margin:0 0 .5rem}.rf-find label{display:block;margin:0 0 .4rem;font-weight:700;color:var(--osn-hdr-title,#1E3A5F)}.rf-find input{width:100%;max-width:33rem;min-height:44px;padding:.6rem .75rem;border:1.5px solid var(--line-strong,#66768A);border-radius:6px;background:var(--surface,#fff);color:var(--ink,#1F2933);font:inherit;font-size:1rem}.rf-find p{margin:.4rem 0 0;font-size:.9rem;color:var(--muted,#55616f)}
+main section[aria-labelledby] [hidden],main section[aria-labelledby][hidden]{display:none!important}
+.rf-sk,.rf-gl,.rf-ab{padding:0;margin:0;list-style:none}.rf-sk{columns:2;column-gap:2.5rem}.rf-sk li{display:flex;justify-content:space-between;align-items:baseline;gap:1rem;break-inside:avoid;margin:0;border-bottom:1px solid var(--line,#d5dbe4)}.rf-l{margin:1.6rem 0 .2rem;color:var(--link,#B3261E)}
+main .rf-sk.rf-sk.rf-sk a{flex:1 1 auto;padding:.6rem 0;color:var(--osn-hdr-title,#1E3A5F);font-weight:600;line-height:1.35;text-decoration:none}main .rf-sk.rf-sk.rf-sk a:hover{text-decoration:underline;text-underline-offset:3px}
+.rf-n,.rf-src{font-size:.88rem;opacity:1;color:var(--muted,#55616f)}.rf-ab div{display:grid;grid-template-columns:8.5rem 1fr;padding:.45rem 0;border-bottom:1px solid var(--line,#d5dbe4)}.rf-ab dt,.rf-gl dt{font-weight:700}.rf-ab dd{margin:0}.rf-ev div{grid-template-columns:13rem 1fr}
+.rf-gl dt{margin-top:.7rem;padding-top:.7rem;border-top:1px solid var(--line,#d5dbe4);color:var(--osn-hdr-title,#1E3A5F)}.rf-gl dd{margin:.1rem 0 0;max-width:75ch}.tbl{overflow-x:auto;margin:1rem 0}.tbl table{border-collapse:collapse;width:100%}.tbl caption{text-align:left;font-weight:700;padding:.4rem 0}.tbl th,.tbl td{border:1px solid var(--line,#c9d1dc);padding:.45rem .6rem;text-align:left;vertical-align:top}
+@media(max-width:43.75em){.rf-sk{columns:1}.rf-ab div{grid-template-columns:6.5rem 1fr}.rf-ev div{grid-template-columns:1fr}}
+@media print{.rf-find,.rf-nav{display:none}}
 </style>"""
+
+# The Find box above the skills. The page still works without the script: the box stays hidden
+FIND_BOX = '''<div class="rf-find" role="search" hidden><label for="rfQ">Find a skill, an abbreviation or a term</label><input type="search" id="rfQ" placeholder="e.g. catheter, SBAR, sterile" autocomplete="off"><p id="rfN" role="status"></p></div>'''
+FIND_JS = r'''<script id="rf-find">
+/* one box searches the skills, the abbreviations and the glossary; the other parts of the page step aside while there is a word in it */
+(function(){
+  var box = document.querySelector(".rf-find"), q = document.getElementById("rfQ"), said = document.getElementById("rfN"), all = {};
+  function low(s){ return s.toLowerCase().normalize("NFD").replace(/[\u0300-\u036f]/g, "").replace(/[\u2018\u2019]/g, "'").replace(/[\u2010-\u2013]/g, "-"); }
+  function many(n, one){ return n + " " + one + (n === 1 ? "" : "s"); }
+  function row(els){ return {els: els, words: low(els.map(function(e){ return e.textContent; }).join(" "))}; }
+  function rows(id, sel){ return [].map.call(document.getElementById(id).closest("section").querySelectorAll(sel), function(e){
+    var g = [e]; if(e.tagName === "DT") for(var d = e.nextElementSibling; d && d.tagName === "DD"; d = d.nextElementSibling) g.push(d); return row(g); }); }
+  all.skill = rows("skills", "li"); all.abbreviation = rows("abbreviations", ".rf-ab > div"); all.term = rows("glossary", "dt");
+  var parts = [].slice.call(document.querySelectorAll("main > section[aria-labelledby]"));
+  function look(){
+    var w = low(q.value).split(/\s+/).filter(Boolean).map(function(x){ return x.length > 4 ? x.replace(/(ing|es|e|s)$/, "") : x; }), found = [], total = 0;
+    ["skill", "abbreviation", "term"].forEach(function(k){
+      var n = 0;
+      all[k].forEach(function(r){ var ok = w.every(function(x){ return r.words.indexOf(x) >= 0; }); if(ok) n++; r.els.forEach(function(e){ e.hidden = !ok; }); });
+      all[k][0].els[0].closest("section").hidden = !n; total += n; if(n) found.push(many(n, k));
+    });
+    [].forEach.call(document.querySelectorAll(".rf-sk"), function(u){ u.hidden = u.previousElementSibling.hidden = !u.querySelector("li:not([hidden])"); });
+    parts.forEach(function(s){ if(!/^(skills|abbreviations|glossary)$/.test(s.getAttribute("aria-labelledby"))) s.hidden = w.length > 0; });
+    said.textContent = total ? found.join(", ") : "Nothing matches. Try a shorter word.";
+  }
+  function clear(){ if(q.value){ q.value = ""; look(); } }
+  box.hidden = false; look(); q.addEventListener("input", look);
+  document.querySelector(".rf-nav").addEventListener("click", clear);
+  window.addEventListener("hashchange", function(){ var t = document.getElementById(location.hash.slice(1)); if(t && q.value){ clear(); t.scrollIntoView(); } });
+})();
+</script>'''
 
 # A Print button beside each heading: the whole page is 69 sheets, and the usual values are about 6
 PRINT_ONE = """<style id="rf-print-css">
@@ -76,7 +111,7 @@ def page():
     chs = bm.chapters(); S = sections(chs)
     s = open(os.path.join(BOOK_DIR, "index.html"), encoding="utf-8").read()      # the contents page is the shell
     body = ('<div class="osn-open"><p class="osn-kicker"><a href="index.html">Clinical Nursing Skills: A Canadian Open Text</a></p><h1 class="osn-h1">Reference</h1>'
-            f'<p class="osn-lead">{DESC}</p></div><ul class="rf-nav">' + "".join(f'<li><a href="#{i}">{h}</a></li>' for i, h, _ in S) + "</ul>" +
+            f'<p class="osn-lead">{DESC}</p></div><ul class="rf-nav">' + "".join(f'<li><a href="#{i}">{h}</a></li>' for i, h, _ in S) + "</ul>" + FIND_BOX +
             "".join(f'<section aria-labelledby="{i}"><h2 id="{i}">{h}</h2>{b}</section>' for i, h, b in S))
     m = re.search(r"<main\b[^>]*>", s); a, b = m.end(), s.index("</main>")
     s = s[:a] + "\n" + body + "\n" + s[b:]
@@ -87,7 +122,7 @@ def page():
     s = re.sub(r'<script id="osn-jsonld".*?</script>\s*', "", s, flags=re.S)
     s = re.sub(r'<script id="osn-read-list">.*?</script>\s*', "", s, flags=re.S)      # for the contents page only
     style, script = PRINT_ONE.split("\n<script", 1)
-    s = s.replace("</head>", CSS + "\n" + style + "\n</head>", 1).replace("</main>", "</main>\n<script" + script, 1)
+    s = s.replace("</head>", CSS + "\n" + style + "\n</head>", 1).replace("</main>", "</main>\n<script" + script + "\n" + FIND_JS, 1)
     open(os.path.join(BOOK_DIR, "reference.html"), "w", encoding="utf-8", newline="\n").write(s); print("wrote reference.html", len(s) // 1024, "KB")
 
 PRINT = """@page{size:Letter;margin:15mm 16mm 16mm;@bottom-left{content:"Clinical Nursing Skills: A Canadian Open Text · First Edition, January 2027 · CC BY-NC-SA 4.0";font:7.5pt "Atkinson Hyperlegible Next"}@bottom-right{content:counter(page);font:8pt "Atkinson Hyperlegible Next"}}

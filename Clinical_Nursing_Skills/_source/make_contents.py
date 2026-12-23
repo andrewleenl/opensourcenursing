@@ -21,6 +21,7 @@ sys.path.insert(0, HERE)
 import common  # noqa: E402
 
 BOOK = "Clinical Nursing Skills: A Canadian Open Text"
+PDF_CSS = '<style>.cns-pdfs{columns:2 20rem;column-gap:2.5rem;margin:0;padding:0;list-style:none}.cns-pdfs li{break-inside:avoid;margin:0;border-bottom:1px solid var(--line)}.cns-pdfs a{display:grid;grid-template-columns:2.1rem minmax(0,1fr) auto;gap:0 .5rem;align-items:baseline;min-height:44px;padding:.6rem 0;color:var(--osn-hdr-title,var(--ink));font-weight:600;line-height:1.35;text-decoration:none}.cns-pdfs a:hover span{text-decoration:underline;text-underline-offset:3px}.cns-pdfs b{color:var(--link)}.cns-pdfs small{color:var(--muted);font-size:.875rem;font-weight:400;white-space:nowrap}</style>'
 DESC = ("Clinical Nursing Skills: A Canadian Open Text. 167 skills for Canadian RPN and RN students, in 20 chapters, "
         "with step-by-step tables and the reason and evidence for every step.")
 URL = "https://opensourcenursing.ca/Clinical_Nursing_Skills/"
@@ -56,33 +57,21 @@ def main():
     button = ""
     if os.path.exists(pdf):
         button = '<a class="osn-x-btn" href="%s" download>Download the book (PDF, %.0f MB)</a>' % (PDF, os.path.getsize(pdf) / 1e6)
-    extra = '<a class="osn-x-btn" href="reference.html">Skills A to Z, glossary and usual values</a>'
+    extra = '<a class="osn-x-btn" href="reference.html">Skills A to Z and glossary</a>'
     if os.path.exists(os.path.join(BOOK_DIR, CHECKLISTS)):
-        extra += '<a class="osn-x-btn" href="%s" download>Download the checklists (PDF, steps only)</a>' % CHECKLISTS
+        extra += '<a class="osn-x-btn" href="%s" download>Skill checklists (PDF)</a>' % CHECKLISTS
 
     body = [
         '<div class="osn-open">', '<div class="sm-title">',
-        '<div class="sm-cover" aria-hidden="true"><img src="../assets/img/home/%s" width="612" height="792" alt="" style="display:block;width:100%%;height:auto"></div>' % cover,
+        '<div class="sm-cover" aria-hidden="true"><img src="../assets/img/home/%s" width="612" height="792" alt="" class="sm-svg"></div>' % cover,
         "<div>",
         '<p class="osn-kicker">OpenSourceNursing.ca · First Edition, January 2027</p>',
-        '<h1 class="osn-h1">%s</h1>' % BOOK,
+        '<h1 class="osn-h1">%s</h1>' % BOOK.replace("A Canadian Open Text", '<span style="white-space:nowrap">A Canadian Open Text</span>'),
         '<p class="osn-by">Andrew Lee, BEd, BN, MN, RN, CCN(C) · Open Source Nursing · CC BY-NC-SA 4.0</p>',
-        '<p class="osn-x-row"><a class="osn-x-btn primary" href="%s">Start with Chapter 1 →</a>%s</p>' % (chapters[1][1], button),
-        '<p class="osn-x-row">%s</p>' % extra,
+        '<p class="osn-x-row"><a class="osn-x-btn primary" href="%s">Start with Chapter 1 →</a>%s%s</p>' % (chapters[1][1], button, extra),
         "</div></div>",
         '<p class="osn-lead">%d clinical skills for Canadian practical nursing and registered nursing students, with the reason and the evidence for every step.</p>' % skills,
-        '<p class="osn-lead">The skills are mapped to the College of Nurses of Ontario entry-to-practice competencies for RPNs and RNs. '
-        "Each chapter ends with a summary, key terms, an unfolding case and practice questions with full rationales. <a href=\"../mixed-practice?topic=b1\">Mixed Practice</a> makes random sets from all 20 chapters.</p>",
-        '<h2 class="osn-h2">Every skill works the same way</h2>',
-        '<ul class="osn-how">',
-        "<li><strong>Scope and equipment.</strong> What the skill is for, who may do it in Ontario, and what to bring.</li>",
-        "<li><strong>Steps.</strong> Each step has its reason and its source. A star (★) marks a critical step: skip it or do it wrongly, and it could injure the client or you, with no later step to catch the mistake.</li>",
-        "<li><strong>After.</strong> Lifespan notes, what to report, and an example of what to chart.</li>",
-        "</ul>",
-        "<p><strong>RPN and RN students</strong> learn the same skills and the same critical steps. RN students also need the RN Focus boxes and the questions marked RN: clients who are complex, less predictable or at higher risk, and assigning care.</p>",
-        "<p><strong>This is an Ontario book.</strong> Its laws, scope of practice and competencies are Ontario’s. Elsewhere in Canada the steps and the evidence still apply, but check your own regulator’s rules wherever you see a Scope in Practice box.</p>",
-        "<p><strong>What is not here:</strong> 12-lead electrocardiograms and telemetry, implanted port access, parenteral nutrition, subcutaneous infusions (hypodermoclysis), eye and ear irrigation, casts, splints and bandaging, mental status and suicide risk screening, and admission, transfer and discharge as a process.</p>",
-        "<p>Policies and products differ between agencies. When this book and your agency’s policy differ, follow the policy, and ask why.</p>",
+        '<p class="how-link"><a class="xref" href="#how-to-use">How to use this book</a> is below the chapter list.</p>',
         "</div>",
         '<h2 style="margin-top:2.2rem">The 20 chapters</h2>',
     ]
@@ -94,15 +83,31 @@ def main():
             body.append('<li class="sm-lv"><a class="sm-lva" href="%s"><span class="no"><span class="sr-only">Chapter </span>%d</span><span class="ti">%s</span>'
                         '<span class="fx plain">%s</span></a></li>' % (file, n, html.escape(title), html.escape(line)))
         body.append("</ul>")
+    body += [
+        '<section id="how-to-use">', '<h2 class="sm-part">How to use this book</h2>',
+        '<p>The skills are mapped to the College of Nurses of Ontario entry-to-practice competencies for RPNs and RNs. '
+        "Each chapter ends with a summary, key terms, an unfolding case and practice questions with full rationales. <a href=\"../mixed-practice?topic=b1\">Mixed Practice</a> makes random sets from all 20 chapters.</p>",
+        '<h3>Every skill works the same way</h3>',
+        '<ul class="osn-how">',
+        "<li><strong>Scope and equipment.</strong> What the skill is for, who may do it in Ontario, and what to bring.</li>",
+        "<li><strong>Steps.</strong> Each step has its reason and its source. A star (★) marks a critical step: skip it or do it wrongly, and it could injure the client or you, with no later step to catch the mistake.</li>",
+        "<li><strong>After.</strong> Lifespan notes, what to report, and an example of what to chart.</li>",
+        "</ul>",
+        "<p><strong>RPN and RN students</strong> learn the same skills and the same critical steps. RN students also need the RN Focus boxes and the questions marked RN: clients who are complex, less predictable or at higher risk, and assigning care.</p>",
+        "<p><strong>This is an Ontario book.</strong> Its laws, scope of practice and competencies are Ontario’s. Elsewhere in Canada the steps and the evidence still apply, but check your own regulator’s rules wherever you see a Scope in Practice box.</p>",
+        "<p><strong>What is not here:</strong> 12-lead electrocardiograms and telemetry, implanted port access, parenteral nutrition, subcutaneous infusions (hypodermoclysis), eye and ear irrigation, casts, splints and bandaging, mental status and suicide risk screening, and admission, transfer and discharge as a process.</p>",
+        "<p>Policies and products differ between agencies. When this book and your agency’s policy differ, follow the policy, and ask why.</p>",
+        '</section>',
+    ]
     pdfs = {n: "chapters/" + c[1][:-5] + ".pdf" for n, c in chapters.items()}
     pdfs = {n: p for n, p in pdfs.items() if os.path.exists(os.path.join(BOOK_DIR, p))}
     if pdfs:
         assert len(pdfs) == 20, "some chapter PDFs are missing: run build_skills_pdf.py chapters"
-        body.append('<h2 class="osn-h2" id="chapter-pdfs">One chapter at a time (PDF)</h2><p>Each file has the whole chapter, with its answers and references.</p><ul class="cns-pdfs">' + "".join(
-            '<li><a href="%s" download>Chapter %d: %s</a> (%.1f MB)</li>' % (p, n, html.escape(chapters[n][0]), os.path.getsize(os.path.join(BOOK_DIR, p)) / 1e6) for n, p in pdfs.items()) + "</ul>")
-    body.append('<h2 class="osn-h2" id="link-to-a-skill">Link to one skill</h2><p>Every skill has its own address, which stays the same when a chapter is updated. Open the skill and copy the address from your browser, or copy its link from '
+        body.append('<h2 class="sm-part" id="chapter-pdfs">One chapter at a time (PDF)</h2><p>Each file has the whole chapter, with its answers and references.</p>' + PDF_CSS + '<ul class="cns-pdfs">' + "".join(
+            '<li><a class="cp" href="%s" download><b><span class="sr-only">Chapter </span>%d</b><span>%s</span><small>%.1f MB</small></a></li>' % (p, n, html.escape(chapters[n][0]), os.path.getsize(os.path.join(BOOK_DIR, p)) / 1e6) for n, p in pdfs.items()) + "</ul>")
+    body.append('<h2 class="sm-part" id="link-to-a-skill">Link to one skill</h2><p>Every skill has its own address, which stays the same when a chapter is updated. Open the skill and copy the address from your browser, or copy its link from '
                 '<a href="reference.html#skills">Skills A to Z</a>. For example, Section 5.6 is <a href="%s#s05-6">%s%s#s05-6</a>.</p>' % (chapters[5][1], URL.replace("https://", ""), chapters[5][1]))
-    body.append('<h2 class="osn-h2" id="how-made">How this book was made and reviewed</h2><p>%s</p><p>%s</p>' % (common.made().replace("opensourcenursing.ca/errata.html", '<a href="../errata.html">opensourcenursing.ca/errata.html</a>'), common.HIERARCHY))
+    body.append('<h2 class="sm-part" id="how-made">How this book was made and reviewed</h2><p>%s</p><p>%s</p>' % (common.made().replace("opensourcenursing.ca/errata.html", '<a href="../errata.html">opensourcenursing.ca/errata.html</a>'), common.HIERARCHY))
     main_open = re.search(r"<main\b[^>]*>", page).group(0)
     a, b = page.index(main_open) + len(main_open), page.index("</main>")
     page = page[:a] + "\n" + "\n".join(body) + "\n" + page[b:]

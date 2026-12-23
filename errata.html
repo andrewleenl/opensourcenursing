@@ -466,13 +466,14 @@ table.booktabs tbody tr:hover { background: var(--surface-alt); }
 .site-footer {
   background: var(--surface);
   border-top: 3px solid var(--primary);
-  padding: 28px 20px;
+  padding: 28px 0;
   font-size: .875rem;
   color: var(--muted);
 }
 .site-footer-inner {
   max-width: var(--page-w);
   margin: 0 auto;
+  padding: 0 20px;
   display: flex;
   flex-wrap: wrap;
   justify-content: space-between;
@@ -487,7 +488,7 @@ table.booktabs tbody tr:hover { background: var(--surface-alt); }
 @media (max-width: 40em) {
   .brand-titles .sub { display: none; }
   .site-header-inner { padding: 8px 16px; }
-  .container { padding-left: 16px; padding-right: 16px; }
+  .container, .site-footer-inner { padding-left: 16px; padding-right: 16px; }
   .facts { grid-template-columns: repeat(2, minmax(0, 1fr)); }
   .planned-item { grid-template-columns: 1fr; }
   .resource, .open-note { padding: 22px 18px; }
@@ -560,6 +561,7 @@ a,button,summary,[role=button]{font-family:"OSN Chevron",var(--osn-font,"Atkinso
 
 <style>
 .page{max-width:860px;margin:0 auto;padding:28px 20px 64px}
+@media (max-width:40em){.page{padding-left:16px;padding-right:16px}}
 .page h1{font-family:var(--font-display);font-size:clamp(28px,3.6vw,38px);line-height:1.18;color:var(--primary);margin:6px 0 10px;letter-spacing:-.015em}
 .page .kicker{font-size:.75rem;font-weight:700;letter-spacing:.14em;text-transform:uppercase;color:#A1221B;margin:0}
 .page .lead{font-size:1.09375rem;line-height:1.65;color:var(--ink);margin:0 0 22px}
@@ -615,6 +617,8 @@ main:focus{outline:none}
 .topic-chip:hover{background:rgba(127,127,127,.18)}
 @media (max-width:60em){.find-band{grid-template-columns:1fr}}
 @media (max-width:40em){.find-band{padding:20px 16px}}
+:where(main.page a:not([class])){color:var(--primary)}      /* no link in the browser's own blue */
+@media screen{body:has(>.site-footer){display:flex;flex-direction:column;min-height:100vh;min-height:100dvh}body:has(>.site-footer)>*{flex:0 0 auto}body:has(>.site-footer)>main{flex:1 0 auto;width:100%}}      /* on a short page the footer stays at the foot of the screen */
 </style>
 <style id="osn-logo">
 /* Header logo, drawn in Aseprite. The title has a light and a dark version. */
@@ -668,8 +672,8 @@ main.page li>a:not([class]){color:var(--primary);font-weight:600;text-decoration
 <h1>Errata &amp; Corrections</h1>
 <p class="lead">The open textbooks on this site are corrected as errors are found. This page lists every correction made after publication of the 1st edition of <em>Medical-Surgical Nursing: A Canadian Open Text</em>, <em>Clinical Nursing Skills: A Canadian Open Text</em> and <em>Survival Math: A Canadian Open Text</em>, so instructors and students can see what has changed.</p>
 
-<div class="card">
-  <h2 style="margin-top:0;border:0;padding:0">Report an error</h2>
+<section>
+  <h2>Report an error</h2>
   <p>Found a mistake, an out-of-date guideline, a broken link, or something unclear? Please email it in. It helps to include:</p>
   <ul>
     <li>the book, the chapter number and the section (or the slide number for a PowerPoint),</li>
@@ -678,7 +682,7 @@ main.page li>a:not([class]){color:var(--primary);font-weight:600;text-decoration
   </ul>
   <p>Errors that could affect patient safety, such as a dose, a lab value, or a critical action, are corrected first.</p>
   <p><a class="btn go" href="mailto:andrew@opensourcenursing.ca?subject=Erratum%3A%20Chapter%20&amp;body=Book%3A%0D%0AChapter%3A%0D%0ASection%20or%20slide%3A%0D%0AWhat%20is%20wrong%3A%0D%0ASuggested%20correction%3A%0D%0ASource%20(if%20clinical)%3A%0D%0A">Email a correction</a></p>
-</div>
+</section>
 
 <h2>Corrections log</h2>
 <form class="log-find" id="logFind" role="search" aria-label="Corrections log" hidden>

@@ -261,7 +261,7 @@ table.booktabs thead th {
 table.booktabs tbody tr:hover { background: var(--surface-alt); }
 .ch-btn { cursor: pointer; }
 table.labs tbody th { color: var(--primary); font-weight: 700; }
-table.labs tbody td:nth-child(3) { color: var(--accent-ink); font-weight: 700; }
+table.labs tbody td:nth-child(3) { color: var(--ink); font-weight: 700; }
 /* Phones: each test is its own block, so the critical value is never off the screen */
 @media (max-width: 40em) {
   table.labs, table.labs tbody, table.labs tr, table.labs tbody th, table.labs td { display: block; }
@@ -294,7 +294,7 @@ table.labs tbody td:nth-child(3) { color: var(--accent-ink); font-weight: 700; }
 /* ---------- Footer ---------- */
 .site-footer {
   background: var(--surface);
-  border-top: 1px solid var(--line);
+  border-top: 3px solid var(--primary);
   margin-top: 8px;
   padding: 28px 0;
   font-size: .875rem;
@@ -402,16 +402,26 @@ a,button,summary,[role=button]{font-family:"OSN Chevron",var(--osn-font,"Atkinso
 .ch-read{display:block;margin-bottom:2px;font-weight:600;color:#2A6B45}
 :root[data-theme="dark"] .ch-read{color:#8FD3A8}
 @media (prefers-color-scheme:dark){:root:not([data-theme="light"]) .ch-read{color:#8FD3A8}}
-.lab-ch{display:inline-block;min-width:24px;padding:3px 2px;text-align:center;color:var(--primary);font-weight:600;text-decoration:underline;text-decoration-thickness:1px;text-underline-offset:3px}
+.lab-ch{display:inline-block;min-width:26px;padding:3px 0;color:var(--primary);font-weight:600;text-decoration:underline;text-decoration-thickness:1px;text-underline-offset:3px}
 .lab-ch:hover{text-decoration-thickness:2px}
-.labs tr[hidden]{display:none!important}
+.lab-print{float:right;margin:-52px 0 0}@media (max-width:48em){.lab-print{display:none}}
+.labs :is(tr,tbody)[hidden]{display:none!important}
+table.labs .lab-group th{padding:16px 12px 6px;color:var(--accent-ink);font-size:.8rem;font-weight:700;letter-spacing:.06em;text-transform:uppercase;border-bottom:1px solid var(--line-strong)}
+@media (min-width:48.0625em){table.labs td:nth-child(2){white-space:nowrap}}
+@media (max-width:48em){table.labs .lab-group th{padding:18px 0 0;font-size:.875rem;border:0}}
 table.labs td:last-child{white-space:nowrap}
 /* The lab table on paper: two pages with the title, the table and nothing else */
 @media print{
-body:has(#labTable) :is(.site-footer,.sec-head .btn,.ch-filter,.ch-count,.toast){display:none!important}
+body:has(#labTable) :is(.lab-print,.site-footer,.sec-head .btn,.ch-filter,.ch-count,.toast){display:none!important}
 #labTable{border:0;padding:0;box-shadow:none;overflow:visible}
-#labTable table{font-size:8.5pt;line-height:1.25}
-#labTable :is(th,td){padding:3px 6px}
+#labTable table{font-size:7.4pt;line-height:1.18}
+#labTable :is(th,td){padding:1.05pt 4px}
+#labTable .lab-group th{padding:2.8pt 5px .8pt;font-size:7pt;break-after:avoid}
+#labTable .lab-ch:not(:last-child)::after{content:","}
+#labTable :is(td:nth-child(2),.lab-group th){white-space:nowrap}#labTable th[scope=row]{width:27.5%}
+main .bk-page h1{margin:0 0 3pt;font-size:15pt}main .bk-page h1::after{display:none}.bk-page .bk-kicker{display:none}.bk-page .bk-lead{max-width:none;margin:0 0 6pt;font-size:8.5pt;line-height:1.3}
+body:has(#labTable) .site-header-inner{padding-top:0;padding-bottom:4pt}body:has(#labTable) .brand-mark{height:28px;width:auto}body:has(#labTable) .brand-title{width:190px}body:has(#labTable) .sub{display:none}
+body:has(#labTable) main{padding-top:6pt}
 #labTable tr{break-inside:avoid}
 .lab-ch{min-width:0;padding:0;color:inherit;font-weight:400;text-decoration:none}
 }
@@ -503,8 +513,37 @@ main:focus{outline:none}
 .hl:has(.card-open:hover) h3{text-decoration:underline;text-decoration-thickness:2px;text-underline-offset:3px}
 .find{max-width:640px}
 .find label{display:block;font-size:1rem;font-weight:700;color:#FFFFFF;margin-bottom:6px}
+/* The title page of Medical-Surgical Nursing, laid out like those of the other two books */
+.bk-title{display:grid;grid-template-columns:13.5rem minmax(0,1fr);gap:2.4rem;align-items:center;margin:.75rem 0 1.8rem}
+:is(.bk-title,.bk-page) h1{margin:0 0 .6rem;font-size:clamp(1.6rem,1.15rem + 1.5vw,2.2rem);line-height:1.2;letter-spacing:-.01em;color:var(--primary)}
+:is(.bk-title,.bk-page) h1:focus{outline:none}
+:is(.bk-title,.bk-page) h1::after{content:"";display:block;width:56px;height:4px;margin-top:.8rem;border-radius:2px;background:var(--accent)}
+.bk-kicker{margin:0 0 .45rem;font-size:.8rem;line-height:1.3;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:var(--accent-ink)}
+.bk-by{margin:0 0 1.1rem;font-size:.95rem;line-height:1.5;color:var(--muted)}
+.bk-lead{max-width:70ch;margin:0 0 1.6rem;font-size:1.05rem;line-height:1.6}
+@media (max-width:43.75em){.bk-title{grid-template-columns:1fr;gap:1.4rem}.bk-title .hl-cover{width:9.5rem}}
+@media print{.bk-title .btn-row{display:none}}
+.unit-head{display:flex;flex-wrap:wrap;align-items:baseline;justify-content:space-between;gap:0 1.5rem;margin:34px 0 0;border-bottom:2px solid var(--primary)}
+.unit-head .unit-title{margin:0;border:0}
+.unit-pdf{margin:0;padding-bottom:6px;font-size:.875rem}
+.unit-pdf a{display:inline-block;padding:4px 0;font-weight:600;color:var(--primary);text-decoration:underline;text-underline-offset:3px}
+.ch-secs{list-style:none;margin:6px 0 0;padding:0;font-size:.9375rem}
+@media (max-width:40em){.ch-secs{grid-area:3/2/auto/-1;margin:0}.ch-item:has(.ch-secs)>.ch-btn{grid-area:1/3}}
+.ch-secs a{display:inline-block;padding:4px 0;font-weight:600;color:var(--primary);text-decoration:underline;text-underline-offset:3px}
 .find-row{display:flex;gap:8px}
 .find-row input{flex:1 1 auto;min-width:0;min-height:44px;padding:10px 12px;font-size:1rem;border:1.5px solid var(--line-strong);border-radius:6px;background:var(--surface);color:var(--ink)}
+.study h2{margin:0;color:#FFFFFF;font-size:1rem;font-weight:700;line-height:1.3}
+.study ul{list-style:none;margin:0;padding:0}
+.study li{margin:0}
+.study-link{color:#FFFFFF;text-decoration:none}
+.study-link:hover span{text-decoration:underline;text-decoration-thickness:2px;text-underline-offset:4px}
+@media (min-width:60.0625em){.hero:has(.study){grid-template-columns:minmax(0,1fr) minmax(0,25rem);gap:clamp(40px,6vw,88px);align-items:start}
+.study h2{padding-bottom:10px;border-bottom:2px solid rgba(255,255,255,.75)}
+.study li{border-bottom:1px solid rgba(255,255,255,.28)}
+.study-link{display:block;padding:8px 0 9px}.study-link span{display:block;font-weight:700;line-height:1.35}.study-link small{display:block;color:var(--hero-sub);font-size:.875rem;line-height:1.4}}
+@media (max-width:60em){.study{display:flex;flex-wrap:wrap;align-items:center;gap:0 22px}.study h2{color:var(--hero-sub);font-size:.9375rem;font-weight:400}.study ul{display:contents}.study small{display:none}
+.study-link{display:inline-flex;align-items:center;min-height:44px;font-weight:600}.study-link span{text-decoration:underline;text-decoration-thickness:1px;text-underline-offset:4px}}
+@media (max-width:40em){.study{margin-top:6px}}
 .topics{display:flex;flex-wrap:wrap;align-items:center;gap:0 22px;margin:10px 0 0;color:#FFFFFF}
 .topics ul{display:contents;list-style:none}
 .topics li{margin:0}
@@ -513,6 +552,8 @@ main:focus{outline:none}
 .topic-link:hover{text-decoration-thickness:2px}
 .hero .find .btn{background:#FFFFFF;border-color:#FFFFFF;color:#1E3A5F}
 .hero :focus-visible{outline-color:#FFFFFF}
+:where(main.page a:not([class])){color:var(--primary)}      /* no link in the browser's own blue */
+@media screen{body:has(>.site-footer){display:flex;flex-direction:column;min-height:100vh;min-height:100dvh}body:has(>.site-footer)>*{flex:0 0 auto}body:has(>.site-footer)>main{flex:1 0 auto;width:100%}}      /* on a short page the footer stays at the foot of the screen */
 </style>
 <script id="osn-jsonld" type="application/ld+json">
 {
@@ -610,6 +651,7 @@ main:focus{outline:none}
 @media (prefers-color-scheme:dark){:root:not([data-theme="light"]) .brand-title.on-dark{display:block}:root:not([data-theme="light"]) .brand-title.on-light{display:none}}
 @media (max-width:40em){.brand-block{gap:10px}.brand-mark{height:50px}}
 </style>
+<script id="osn-sections" type="application/json">{"s":[[["s1-1","1.1 Medical-Surgical Nursing in Canada"],["s1-2","1.2 The Canadian Health System"],["s1-3","1.3 Regulation and Scope of Practice"],["s1-4","1.4 Clinical Reasoning and Recognizing Deterioration"],["s1-5","1.5 Patient Safety"],["s1-6","1.6 Infection Prevention and Control"],["s1-7","1.7 Collaboration, Communication and Transitions"]],[["s2-1","2.1 Equity, Equality and the Social Determinants of Health"],["s2-2","2.2 Biological Embedding: How Social Conditions Become Disease"],["s2-3","2.3 First Nations, Inuit and Métis Peoples: Diversity, Rights and Jurisdiction"],["s2-4","2.4 Colonial History and Its Health Legacy"],["s2-5","2.5 Racism in Health Care"],["s2-6","2.6 Cultural Safety, Cultural Humility and Anti-Racist Practice"],["s2-7","2.7 Equity-Oriented Nursing Care Across Populations"]],[["s3-1","3.1 Fluid Volume Deficit and Excess"],["s3-2","3.2 Intravenous Fluid Therapy and Fluid Monitoring"],["s3-3","3.3 Sodium Imbalances"],["s3-4","3.4 Potassium Imbalances"],["s3-5","3.5 Calcium, Phosphate and Magnesium Imbalances"],["s3-6","3.6 Arterial Blood Gas Interpretation and Compensation"],["s3-7","3.7 Acid–Base Disorders"]],[["s4-1","4.1 Acute Inflammation"],["s4-2","4.2 Systemic Effects, Chronic Inflammation, and Healing"],["s4-3","4.3 Infection and the Host"],["s4-4","4.4 Local Infections, Microbiology, and Antimicrobial Therapy"],["s4-5","4.5 Sepsis: Definitions, Risk, and Pathogenesis"],["s4-6","4.6 Recognizing and Managing Sepsis and Septic Shock"],["s4-7","4.7 Special Populations, Recovery, and Prevention"]],[["s5-1","5.1 Classifying Pain"],["s5-2","5.2 Modulation, Sensitization and Unrelieved Pain"],["s5-3","5.3 Pain Assessment"],["s5-4","5.4 Acute Pain: Postoperative and Trauma"],["s5-5","5.5 Neuropathic Pain"],["s5-6","5.6 Chronic Pain"],["s5-7","5.7 Pharmacological Management"],["s5-8","5.8 Nonpharmacological and Integrative Care"]],[["s6-1","6.1 Recognizing Clinical Deterioration"],["s6-2","6.2 Shock: Definition, Classification, and Cellular Pathophysiology"],["s6-3","6.3 Assessment and Diagnostics in Shock"],["s6-4","6.4 Hypovolemic Shock"],["s6-5","6.5 Cardiogenic Shock"],["s6-6","6.6 Obstructive Shock"],["s6-7","6.7 Distributive Shock: Septic, Anaphylactic, and Neurogenic"],["s6-8","6.8 Nursing Care Across Shock States"]],[["s7-1","7.1 The Surgical Stress Response"],["s7-2","7.2 Preoperative Assessment and Risk Reduction"],["s7-3","7.3 Intraoperative Care and Anesthesia"],["s7-4","7.4 Immediate Postoperative Care: The PACU"],["s7-5","7.5 Respiratory and Thromboembolic Complications"],["s7-6","7.6 Wound Healing and Wound Complications"],["s7-7","7.7 Fluid, Renal, GI, Cardiac and Neurocognitive Complications"]],[["s8-1","8.1 Aging Physiology and Atypical Presentation"],["s8-2","8.2 Medications in Older Adults"],["s8-3","8.3 Frailty, Sarcopenia and Hospital-Associated Disability"],["s8-4","8.4 Delirium, Dementia and Depression"],["s8-5","8.5 Falls, Osteoporosis and Hip Fracture"],["s8-6","8.6 Skin Integrity: Pressure Injuries and Skin Tears"],["s8-7","8.7 Swallowing, Nutrition, Hydration and Continence"],["s8-8","8.8 Models of Care, Transitions and Legislation"]],[["s9-1","9.1 Carcinogenesis: From Normal Cell to Cancer"],["s9-2","9.2 Invasion, Metastasis, Grading and Staging"],["s9-3","9.3 How Cancer Presents"],["s9-4","9.4 Prevention, Screening and Diagnosis"],["s9-5","9.5 Cancer Treatment and How It Works"],["s9-6","9.6 Treatment Complications and Oncologic Emergencies"],["s9-7","9.7 Nursing Priorities, Survivorship and the Palliative Approach"]],[["s10-1","10.1 Foundations of the Palliative Approach"],["s10-2","10.2 Communication, Advance Care Planning & Decisions"],["s10-3","10.3 Pain in Serious Illness"],["s10-4","10.4 Dyspnea & Respiratory Symptoms"],["s10-5","10.5 Gastrointestinal Symptoms"],["s10-6","10.6 Skin, Edema, Delirium & Distress"],["s10-7","10.7 The Last Days & Hours of Life"],["s10-8","10.8 Grief, Bereavement & Caring for the Carer"]],[["s11-1","11.1 Substance Use, Stigma, and Harm Reduction in Hospital"],["s11-2","11.2 Alcohol Intoxication and Alcohol Withdrawal Syndrome"],["s11-3","11.3 Thiamine Deficiency, Wernicke–Korsakoff Syndrome, and Electrolytes"],["s11-4","11.4 Alcohol-Related Organ Injury in Acute Care"],["s11-5","11.5 Opioid Toxicity and the Unregulated Drug Supply"],["s11-6","11.6 Opioid Withdrawal, Opioid Use Disorder, and Acute Pain"],["s11-7","11.7 Stimulant Toxicity"],["s11-8","11.8 Tobacco, Cannabis, and Safe Transitions"]],[["s12-1","12.1 Hypoxemia and Tissue Hypoxia"],["s12-2","12.2 Hypercapnia and Hypoventilation"],["s12-3","12.3 Acute Respiratory Failure"],["s12-4","12.4 Respiratory Assessment"],["s12-5","12.5 Diagnostics and Monitoring"],["s12-6","12.6 Oxygen Therapy"],["s12-7","12.7 Airway Clearance, Positioning and Home Oxygen"]],[["s13-1","13.1 Acute Bronchitis and Viral Lower Respiratory Infections"],["s13-2","13.2 Community-Acquired Pneumonia"],["s13-3","13.3 Hospital-Acquired, Ventilator-Associated and Aspiration Pneumonia"],["s13-4","13.4 Complications of Pneumonia"],["s13-5","13.5 Tuberculosis"],["s13-6","13.6 Lung Cancer: Biology, Risk and Screening"],["s13-7","13.7 Lung Cancer: Diagnosis, Staging, Treatment and Nursing Care"]],[["s14-1","14.1 Mechanisms and Measurement of Airflow Obstruction"],["s14-2","14.2 Asthma"],["s14-3","14.3 Acute Asthma Exacerbation"],["s14-4","14.4 Chronic Obstructive Pulmonary Disease"],["s14-5","14.5 COPD Exacerbations and Long-Term Management"],["s14-6","14.6 Bronchiectasis and Cystic Fibrosis"]],[["s15-1","15.1 Acute Respiratory Failure"],["s15-2","15.2 Ventilatory Support"],["s15-3","15.3 Acute Respiratory Distress Syndrome"],["s15-4","15.4 VTE and Deep Vein Thrombosis"],["s15-5","15.5 Pulmonary Embolism: Recognition and Diagnosis"],["s15-6","15.6 Managing VTE and PE"]],[["s16-1","16.1 Cardiovascular Health History and Physical Assessment"],["s16-2","16.2 Cardiac Diagnostics"],["s16-3","16.3 ECG Interpretation Fundamentals"],["s16-4","16.4 Sinus and Atrial Dysrhythmias"],["s16-5","16.5 Ventricular Dysrhythmias and Cardiac Arrest"],["s16-6","16.6 Atrioventricular Blocks and Symptomatic Bradycardia"],["s16-7","16.7 Electrical Therapies and Device Care"]],[["s17-1","17.1 Atherosclerosis"],["s17-2","17.2 Chronic Coronary Syndromes"],["s17-3","17.3 Acute Coronary Syndromes"],["s17-4","17.4 Diagnosing ACS"],["s17-5","17.5 Collaborative Management"],["s17-6","17.6 Complications of MI"],["s17-7","17.7 Nursing Care Across the Continuum"],["s17-8","17.8 Peripheral Arterial and Venous Disease"]],[["s18-1","18.1 Heart Failure: Types, Causes and Signs"],["s18-2","18.2 Chronic Heart Failure: Assessment and Care"],["s18-3","18.3 Acute Decompensated Heart Failure and Pulmonary Edema"],["s18-4","18.4 Valvular Heart Disease"],["s18-5","18.5 Acute Rheumatic Fever and Rheumatic Heart Disease"],["s18-6","18.6 Infective Endocarditis"],["s18-7","18.7 Myocarditis and Cardiomyopathies"],["s18-8","18.8 Pericarditis, Pericardial Effusion and Tamponade"]],[["s19-1","19.1 Definition, Classification & Measurement"],["s19-2","19.2 Primary Hypertension"],["s19-3","19.3 Secondary Hypertension"],["s19-4","19.4 Target-Organ Damage & Complications"],["s19-5","19.5 Assessment & Diagnostics"],["s19-6","19.6 Collaborative Management"],["s19-7","19.7 Hypertensive Urgency & Emergency"],["s19-8","19.8 Special Populations, Equity & Cultural Safety"]],[["s20-1","20.1 Anemia: Classification and Iron Deficiency"],["s20-2","20.2 Megaloblastic Anemia and Anemia of Chronic Disease"],["s20-3","20.3 Hemolytic Anemias and Sickle Cell Disease"],["s20-4","20.4 Bleeding and Clotting Disorders"],["s20-5","20.5 Leukemias and Neutropenia"],["s20-6","20.6 Lymphomas and Multiple Myeloma"],["s20-7","20.7 Transfusion Therapy"]],[["s21-1","21.1 The Immune Response and Types of Immunity"],["s21-2","21.2 Immunodeficiency"],["s21-3","21.3 Hypersensitivity Reactions"],["s21-4","21.4 Allergic Disease and Anaphylaxis"],["s21-5","21.5 Drug, Latex and Contact Allergy"],["s21-6","21.6 HIV Infection: Pathophysiology"],["s21-7","21.7 HIV: Diagnosis, Complications and Management"],["s21-8","21.8 Nursing Care Across the HIV Continuum"]],[["s22-1","22.1 Classification, Screening, and Diagnosis"],["s22-2","22.2 Type 1 Diabetes"],["s22-3","22.3 Type 2 Diabetes and Prediabetes"],["s22-4","22.4 Pharmacologic Management"],["s22-5","22.5 Hyperglycemic Emergencies: DKA and HHS"],["s22-6","22.6 Hypoglycemia"],["s22-7","22.7 Chronic Complications"],["s22-8","22.8 Diabetes in Hospital and Self-Management"]],[["s23-1","23.1 Thyroid Function, Goitre and Nodules"],["s23-2","23.2 Hypothyroidism and Hashimoto Thyroiditis"],["s23-3","23.3 Hyperthyroidism and Graves Disease"],["s23-4","23.4 Parathyroid Disorders and Calcium Balance"],["s23-5","23.5 Adrenal Cortex Disorders"],["s23-6","23.6 Pheochromocytoma"],["s23-7","23.7 Pituitary Disorders"]],[["s24-1","24.1 Nutrition Assessment and Malnutrition"],["s24-2","24.2 Nausea, Vomiting, Oral and Swallowing Disorders"],["s24-3","24.3 GERD, Hiatal Hernia and Barrett Esophagus"],["s24-4","24.4 Gastritis, H. pylori and Peptic Ulcer Disease"],["s24-5","24.5 Upper GI Bleeding and Perforation"],["s24-6","24.6 Esophageal and Gastric Cancer and Gastric Surgery"],["s24-7","24.7 Obesity and Bariatric Surgery"],["s24-8","24.8 Enteral and Parenteral Nutrition"]],[["s25-1","25.1 Altered Bowel Elimination"],["s25-2","25.2 The Acute Abdomen: Appendicitis and Peritonitis"],["s25-3","25.3 Inflammatory Bowel Disease"],["s25-4","25.4 Diverticular Disease"],["s25-5","25.5 Intestinal Obstruction and Hernias"],["s25-6","25.6 Colorectal Polyps and Cancer"],["s25-7","25.7 Ostomy Surgery and Care"],["s25-8","25.8 Anorectal Disorders"]],[["s26-1","26.1 Liver Injury, Jaundice and Liver Function Tests"],["s26-2","26.2 Viral Hepatitis"],["s26-3","26.3 Steatotic Liver Disease"],["s26-4","26.4 Cirrhosis and Portal Hypertension"],["s26-5","26.5 Liver Cancer"],["s26-6","26.6 Gallbladder and Biliary Disorders"],["s26-7","26.7 Pancreatitis"],["s26-8","26.8 Pancreatic Cancer"]],[["s27-1","27.1 AKI: What It Is"],["s27-2","27.2 AKI: Why It Happens"],["s27-3","27.3 AKI: What You Will See and What to Check"],["s27-4","27.4 AKI: What to Do, When to Escalate, Medications and Teaching"],["s27-5","27.5 CKD: What It Is and Why It Happens"],["s27-6","27.6 CKD: What You Will See and What to Check"],["s27-7","27.7 CKD: What to Do, When to Escalate, Medications and Teaching"],["s27-8","27.8 Kidney Replacement Therapy & Conservative Care"]],[["s28-1","28.1 Urinary Tract Infection: Cystitis and Pyelonephritis"],["s28-2","28.2 Catheter-Associated Infection and Asymptomatic Bacteriuria"],["s28-3","28.3 Urolithiasis"],["s28-4","28.4 Urinary Retention and Obstructive Uropathy"],["s28-5","28.5 Urinary Incontinence"],["s28-6","28.6 Benign Prostatic Hyperplasia and Prostatitis"],["s28-7","28.7 Urologic Cancers: Bladder and Prostate"]],[["s29-1","29.1 Menstrual Disorders and Menopause"],["s29-2","29.2 Endometriosis and Uterine Fibroids"],["s29-3","29.3 Pelvic Inflammatory Disease"],["s29-4","29.4 Pelvic Organ Prolapse"],["s29-5","29.5 Cervical Cancer and Other Gynecologic Cancers"],["s29-6","29.6 Breast Disorders and Breast Cancer"],["s29-7","29.7 Male Reproductive Health"]],[["s30-1","30.1 Level of Consciousness and the Glasgow Coma Scale"],["s30-2","30.2 Pupils, Cranial Nerves, Motor, Sensory and Reflex Assessment"],["s30-3","30.3 Neurodiagnostic Testing"],["s30-4","30.4 ICP Dynamics: Monro–Kellie, Compliance and Perfusion"],["s30-5","30.5 Causes of Increased ICP"],["s30-6","30.6 Recognizing Increased ICP and Brain Herniation"],["s30-7","30.7 Collaborative Management of Increased ICP"],["s30-8","30.8 ICP Monitoring and EVD Care"]],[["s31-1","31.1 Classifying Stroke and Localizing the Lesion"],["s31-2","31.2 Transient Ischemic Attack"],["s31-3","31.3 Acute Ischemic Stroke"],["s31-4","31.4 Intracerebral Hemorrhage"],["s31-5","31.5 Aneurysmal Subarachnoid Hemorrhage"],["s31-6","31.6 Acute Stroke Unit Care and Complications"],["s31-7","31.7 Recovery, Rehabilitation and Secondary Prevention"]],[["s32-1","32.1 Traumatic Brain Injury: Mechanisms and Types"],["s32-2","32.2 Acute Care of Traumatic Brain Injury"],["s32-3","32.3 Spinal Cord Injury"],["s32-4","32.4 Spinal Cord Injury: Acute Care to Rehabilitation"],["s32-5","32.5 Multiple Sclerosis"],["s32-6","32.6 Parkinson Disease"],["s32-7","32.7 Myasthenia Gravis"],["s32-8","32.8 ALS, Huntington Disease, and Alzheimer Disease"],["s32-9","32.9 Seizures and Status Epilepticus"]],[["s33-1","33.1 Soft-Tissue Injuries"],["s33-2","33.2 Fractures: Classification, Healing and Assessment"],["s33-3","33.3 Fracture Management"],["s33-4","33.4 Complications of Musculoskeletal Trauma"],["s33-5","33.5 Specific Fractures"],["s33-6","33.6 Joint Replacement Surgery"],["s33-7","33.7 Amputation"]],[["s34-1","34.1 Osteoarthritis"],["s34-2","34.2 Rheumatoid Arthritis"],["s34-3","34.3 Spondyloarthritis"],["s34-4","34.4 Gout and Crystal Arthritis"],["s34-5","34.5 Septic Arthritis and Lyme Arthritis"],["s34-6","34.6 Systemic Lupus Erythematosus"],["s34-7","34.7 Systemic Sclerosis, Inflammatory Myopathies, and Sjögren Syndrome"],["s34-8","34.8 Fibromyalgia, Polymyalgia Rheumatica, and Giant Cell Arteritis"]],[["s35-1","35.1 Skin Assessment and Primary Lesions"],["s35-2","35.2 Wound Healing and Wound Care"],["s35-3","35.3 Pressure Injuries"],["s35-4","35.4 Lower Leg and Foot Ulcers"],["s35-5","35.5 Skin Infections and Inflammatory Disorders"],["s35-6","35.6 Skin Cancer"],["s35-7","35.7 Burns"]],[["s36-1","36.1 Eye and Vision Assessment"],["s36-2","36.2 Eyelid, Conjunctival and Corneal Disorders"],["s36-3","36.3 Cataract"],["s36-4","36.4 Glaucoma"],["s36-5","36.5 Retinal Disorders and Eye Emergencies"],["s36-6","36.6 Ear and Hearing Assessment"],["s36-7","36.7 Ear and Vestibular Disorders"],["s36-8","36.8 Living With Vision and Hearing Loss in Acute Care"]]],"same":["mi, stemi, nstemi, myocardial infarction, heart attack","chf, hf, heart failure","htn, hypertension, high blood pressure","copd, chronic obstructive pulmonary disease","pe, pulmonary embolism, pulmonary embolus","dvt, vte, deep vein thrombosis, venous thromboembolism","uti, urinary tract infection","cauti, catheter-associated urinary tract infection","ards, acute respiratory distress syndrome","aki, acute kidney injury","ckd, chronic kidney disease","cva, stroke","tia, transient ischemic attack","tbi, traumatic brain injury","sci, spinal cord injury","icp, intracranial pressure","gerd, gastroesophageal reflux, acid reflux, heartburn","afib, a-fib, atrial fibrillation","acs, acute coronary syndrome","cad, coronary artery disease","dka, diabetic ketoacidosis","hhs, hyperosmolar hyperglycemic","dic, disseminated intravascular coagulation","siadh, inappropriate antidiuretic hormone","bph, benign prostatic hyperplasia","sle, lupus","ms, multiple sclerosis","tb, tuberculosis","ng, nasogastric","peg, percutaneous endoscopic gastrostomy","tpn, parenteral nutrition","ecg, ekg, electrocardiogram","abg, arterial blood gas","bp, blood pressure","npo, nothing by mouth","sob, shortness of breath, dyspnea","hyperkalemia, high potassium","hyponatremia, low sodium","hypocalcemia, low calcium","hypoglycemia, low blood sugar, low blood glucose","bedsore, bed sore, pressure sore, pressure ulcer, pressure injury","loc, level of consciousness","eol, end of life, end-of-life, palliative","crohn's, crohn’s, crohn","blood clot, thrombus, thrombosis","narcan, naloxone","epipen, adrenaline, epinephrine","activase, alteplase"]}</script>
 </head>
 <body>
 <a class="skip-link" href="#mainContainer">Skip to content</a>
@@ -851,7 +893,7 @@ main:focus{outline:none}
   ];
   function unitPdf(u) {
     var p = UNIT_PDFS[UNITS.indexOf(u)];
-    return p ? '<p class="ch-topics"><a href="Medical-Surgical_Nursing/units/' + p[0] + '" download>Download ' + esc(u[1]) + ' only (PDF, ' + p[1] + ')</a></p>' : '';
+    return p ? '<p class="unit-pdf"><a href="Medical-Surgical_Nursing/units/' + p[0] + '" download>Download ' + esc(u[1]) + ' (PDF, ' + p[1] + ')</a></p>' : '';
   }
 
   /* "5 of 15 pages read" for a chapter this reader has started, from the same record as "Continue reading" */
@@ -862,23 +904,55 @@ main:focus{outline:none}
     return '<span class="ch-read">' + (x.n >= x.of ? 'All ' + (+x.of) + ' pages read' : (+x.n) + ' of ' + (+x.of) + ' pages read') + '</span>';
   }
 
+  /* Finding a chapter or a lab test: each word typed must begin a word. "heart attack" also finds myocardial infarction, and
+     fluids finds fluid. The sections and the synonyms are written by home_sections() in optimize_site.py. */
+  var BOOK = { s: [], same: [] };
+  try { BOOK = JSON.parse($('osn-sections').textContent); } catch (e) {}
+  var SAME = BOOK.same.map(function (g) { return g.toLowerCase().split(', '); });
+  var SHORT = {};      /* mi, pe, tb: whole words only, so MI does not find microbiology */
+  SAME.forEach(function (g) { g.forEach(function (w) { if (w.length < 4) SHORT[w] = 1; }); });
+  function wordsOf(q) { return plainText(q).split(/[\s,;]+/).filter(Boolean); }
+  function hasWords(hay, q) {
+    return wordsOf(q).every(function (w) {
+      if (w.length > 4 && /[^su]s$/.test(w)) w = w.slice(0, -1);
+      return new RegExp('(^|[^a-z0-9])' + w.replace(/[.*+?^${}()|[\]\\]/g, '\\$&') + (SHORT[w] ? '(?![a-z0-9])' : '')).test(hay);
+    });
+  }
+  /* what was typed, and other names for it */
+  function names(q, same) {
+    q = plainText(q).trim().replace(/\s+/g, ' ');
+    var out = [q];
+    same.forEach(function (g) {
+      if (g.some(function (w) { return w === q || (q.length > 4 && w.indexOf(q) === 0); })) out = out.concat(g);
+    });
+    return out;
+  }
+
   /* The chapter list, grouped by unit. The title opens the chapter; the button downloads its slides. */
   function chapterListHtml() {
     var term = (state.search || '').trim().toLowerCase();
-    var shown = 0, places = [];
+    var shown = 0, places = [], asked = term ? names(term, SAME) : [];
+    var number = /^(?:ch|chapter)?\.?\s*(\d+)$/.exec(term), unit = /^unit\s+([ivx]+)$/.exec(term);
+    var found = function (hay) { hay = plainText(hay); return asked.some(function (q) { return hasWords(hay, q); }); };
     try { places = JSON.parse(localStorage.getItem('osn-places')) || []; } catch (e) {}
 
     var html = UNITS.map(function (u) {
       var items = CH_DATA.filter(function (c) {
-        var hay = ('ch ' + c.n + ' chapter ' + c.n + ' unit ' + u[0] + ' ' + u[2] + ' ' + c.title + ' ' + c.topics).toLowerCase();
-        return c.unit === u[0] && (!term || hay.indexOf(term) >= 0);
+        if (c.unit !== u[0]) return false;
+        if (!term) return true;
+        c.secs = [];
+        if (number) return c.n === +number[1];
+        if (unit) return u[0].toLowerCase() === unit[1];
+        c.secs = (BOOK.s[c.n - 1] || []).filter(function (s) { return found(s[1]); });
+        return c.secs.length > 0 || found('ch ' + c.n + ' chapter ' + c.n + ' unit ' + u[0] + ' ' + u[2] + ' ' + c.title + ' ' + c.topics);
       });
       if (!items.length) return '';
       shown += items.length;
-      return '<h2 class="unit-title">' + esc(u[1] + ': ' + u[2]) + '</h2>' + unitPdf(u) + '<ul class="ch-list">' + items.map(function (c) {
+      return '<div class="unit-head"><h2 class="unit-title">' + esc(u[1] + ': ' + u[2]) + '</h2>' + unitPdf(u) + '</div>' + '<ul class="ch-list">' + items.map(function (c) {
         return '<li class="ch-item"><span class="ch-num"><span class="visually-hidden">Chapter </span>' + c.n + '</span>' +
           '<div><a class="ch-title" href="Medical-Surgical_Nursing/' + esc(c.file) + '">' + esc(c.title) + '</a>' +
-          '<p class="ch-topics">' + readHtml(c.file, places) + esc(c.topics) + '</p></div>' +
+          '<p class="ch-topics">' + readHtml(c.file, places) + esc(c.topics) + '</p>' +
+          (term && c.secs.length ? '<ul class="ch-secs">' + c.secs.slice(0, 4).map(function (s) { return '<li><a href="Medical-Surgical_Nursing/' + esc(c.file) + '#' + esc(s[0]) + '">' + esc(s[1]) + '</a></li>'; }).join('') + '</ul>' : '') + '</div>' +
           '<a class="ch-btn" href="Medical-Surgical_Nursing/' + esc(c.pptx) + '" download data-action="dl-pptx" data-ch="' + c.n + '" aria-label="Slides for Chapter ' + c.n + ': ' + esc(c.title) + ' (PowerPoint, ' + c.slides + ' slides, ' + esc(c.pptxSize) + ')">&#11015; Slides</a></li>';
       }).join('') + '</ul>';
     }).join('');
@@ -897,7 +971,7 @@ main:focus{outline:none}
       ['mixed practice questions quiz test exam rex-pn nclex-rn review', ' and Mixed Practice',
         '<li class="ch-item"><span class="ch-num" aria-hidden="true">Q</span><div><a class="ch-title" href="mixed-practice?topic=b0">Mixed Practice</a>' +
         '<p class="ch-topics">Practice questions from all the chapters, in random sets of 10, 25 or 50</p></div></li>']
-    ].filter(function (b) { return !term || b[0].indexOf(term) >= 0; });
+    ].filter(function (b) { return !term || hasWords(b[0], term); });
     if (back.length) html += '<h2 class="unit-title">Back of the Book</h2><ul class="ch-list">' + back.map(function (b) { return b[2]; }).join('') + '</ul>';
     var count = term ? 'Showing ' + shown + ' of ' + CH_DATA.length + ' chapters' + (back.length === 1 ? back[0][1] : '') : CH_DATA.length + ' chapters, an appendix and a glossary';
     return { html: html || '<p>No chapters match. Try a shorter word, or <a href="search?q=' + encodeURIComponent(term) + '">search inside the chapters</a>.</p>', count: count };
@@ -913,6 +987,19 @@ main:focus{outline:none}
   }
 
   var TOPICS = ['Sepsis', 'Stroke', 'ECG', 'Diabetes', 'Heart failure', 'Insulin'];
+  /* Beside the search box on a wide screen, and one line of links under it on a small one */
+  var STUDY = [
+    ['mixed-practice', 'Mixed Practice', 'Random sets of exam-style questions'],
+    ['#labs', 'Canadian lab values', 'Normal and critical ranges in SI units'],
+    ['Clinical_Nursing_Skills/reference', 'Skills A to Z', 'Every clinical skill, step by step'],
+    ['Survival_Math/Survival_Math_Formula_Sheet', 'Formula sheet', 'Every dosage formula in one place'],
+    ['abbreviations', 'Abbreviations', 'What the short forms mean']
+  ];
+  function studyToolsHtml() {
+    return '<nav class="study" aria-labelledby="studyH"><h2 id="studyH">Study tools</h2><ul>' + STUDY.map(function (s) {
+      return '<li><a class="study-link" href="' + s[0] + '"' + (s[0] === '#labs' ? ' data-action="go-view" data-target="labs"' : '') + '><span>' + s[1] + '</span> <small>' + s[2] + '</small></a></li>';
+    }).join('') + '</ul></nav>';
+  }
   function topicLinksHtml() {
     return '<div class="topics"><span class="topics-h" id="topicsH">Popular topics</span><ul aria-labelledby="topicsH">' + TOPICS.map(function (t) {
       return '<li><a class="topic-link" href="search?q=' + encodeURIComponent(t.toLowerCase()) + '">' + esc(t) + '</a></li>';
@@ -1010,7 +1097,7 @@ main:focus{outline:none}
     return '<section class="hero" aria-labelledby="heroTitle"><div>' +
         '<h1 id="heroTitle" tabindex="-1">Free Canadian nursing textbooks, lecture slides and clinical tools</h1>' +
         findFormHtml() + topicLinksHtml() +
-      '</div></section>' +
+      '</div>' + studyToolsHtml() + '</section>' +
       continueHtml() +
       '<section class="home-sec" aria-labelledby="booksTitle"><h2 class="home-h" id="booksTitle">Textbooks</h2>' + booksHtml() + '</section>' +
       '<section class="home-sec" aria-labelledby="toolsTitle"><h2 class="home-h" id="toolsTitle">Simulator and games</h2>' + toolsHtml() + '</section>' +
@@ -1023,15 +1110,18 @@ main:focus{outline:none}
     var list = chapterListHtml();
     return '<section id="medsurgTableSection" aria-labelledby="homeMedSurgDirHeading">' +
         '<p class="view-back"><a class="foot-link" data-action="go-view" data-target="home" href="#home">&larr; Home</a></p>' +
-        '<div class="sec-head">' +
+        '<div class="bk-title"><img class="hl-cover" src="' + SHOTS.medsurg[0] + '" width="612" height="792" alt="">' +
           '<div>' +
-            '<h1 id="homeMedSurgDirHeading" tabindex="-1"><span class="nb">Medical-Surgical</span> Nursing: A Canadian Open Text</h1>' +
-            '<p>Choose a chapter to read it online, or download its lecture slides. <a href="medsurg-competency-map">About this textbook</a> covers how it was made and reviewed, using it outside Ontario, the exams and the competency map.</p>' +
-          '</div>' +
-          '<div class="btn-row">' +
-            '<a class="btn sm" href="Medical-Surgical_Nursing/Medical-Surgical_Nursing_A_Canadian_Open_Text.pdf" download>Download the full textbook (PDF, 25 MB)</a>' +
-          '</div>' +
-        '</div>' +
+            '<p class="bk-kicker">OpenSourceNursing.ca · First Edition, October 2026</p>' +
+            '<h1 id="homeMedSurgDirHeading" tabindex="-1"><span class="nb">Medical-Surgical</span> Nursing: <span class="nb">A Canadian Open Text</span></h1>' +
+            '<p class="bk-by">Andrew Lee, BEd, BN, MN, RN, CCN(C) · Open Source Nursing · CC BY-NC-SA 4.0</p>' +
+            '<div class="btn-row">' +
+              '<a class="btn go" href="Medical-Surgical_Nursing/' + esc(CH_DATA[0].file) + '">Start with Chapter 1</a>' +
+              '<a class="btn outline" href="Medical-Surgical_Nursing/Medical-Surgical_Nursing_A_Canadian_Open_Text.pdf" download>Download the book (PDF, 25 MB)</a>' +
+              '<a class="btn outline" href="medsurg-glossary">Glossary</a>' +
+            '</div>' +
+          '</div></div>' +
+        '<p class="bk-lead">Choose a chapter to read it online, or download its lecture slides. <a href="medsurg-competency-map">About this textbook</a> covers how it was made and reviewed, using it outside Ontario, the exams and the competency map.</p>' +
         '<div class="ch-filter"><label for="chSearchInput">Find a chapter</label>' +
           '<input type="search" id="chSearchInput" placeholder="e.g. sepsis, ECG, diabetes" autocomplete="off" value="' + esc(state.search) + '"></div>' +
         '<p class="ch-count" id="chCount" role="status">' + list.count + '</p>' +
@@ -1041,19 +1131,49 @@ main:focus{outline:none}
 
   /* "Ch. 3, 27, 30" with each number a link to its chapter */
   function chapterLinks(v) {
-    return esc(v).replace(/\d+/g, function (n) {
+    return esc(v).replace(/^Ch\. /, '').replace(/, /g, ' ').replace(/\d+/g, function (n) {
       var c = CH_DATA[n - 1];
       return c ? '<a class="lab-ch" href="Medical-Surgical_Nursing/' + esc(c.file) + '" aria-label="Chapter ' + n + ': ' + esc(c.title) + '">' + n + '</a>' : n;
     });
   }
   /* Lower case, with K⁺ and CO₂ written as K+ and CO2, so either can be typed */
   function plainText(s) { return (s.normalize ? s.normalize('NFKD') : s).toLowerCase(); }
+  /* Other names for the tests, and the groups they are ordered in */
+  var LAB_WORDS = {
+    'Sodium': 'electrolytes lytes', 'Potassium': 'electrolytes lytes kidney renal', 'Chloride': 'electrolytes lytes',
+    'Bicarbonate': 'electrolytes lytes hco3 co2 abg blood gas acid base', 'Calcium': 'electrolytes', 'Magnesium': 'electrolytes', 'Phosphate': 'electrolytes phosphorus kidney renal',
+    'Glucose': 'blood sugar fbg diabetes', 'HbA1c': 'a1c hemoglobin glycated diabetes blood sugar', 'Urea': 'kidney renal function blood urea nitrogen', 'Creatinine': 'kidney renal function',
+    'eGFR': 'gfr kidney renal function glomerular filtration rate', 'Lactate': 'lactic acid sepsis blood gas', 'Hemoglobin': 'hgb haemoglobin cbc complete blood count anemia',
+    'Hematocrit': 'cbc complete blood count haematocrit', 'Ferritin': 'iron anemia', 'White': 'cbc complete blood count leukocytes cells infection', 'Absolute': 'cbc complete blood count neutropenia',
+    'Platelets': 'plt cbc complete blood count clotting bleeding', 'INR': 'pt prothrombin time coagulation clotting bleeding warfarin liver', 'aPTT': 'ptt partial thromboplastin time coagulation clotting bleeding heparin',
+    'D-Dimer': 'ddimer clot coagulation', 'Troponin': 'cardiac heart attack mi', 'BNP': 'cardiac heart failure natriuretic peptide', 'Total': 'liver function tests lfts jaundice',
+    'ALT': 'ast liver function tests lfts enzymes', 'Albumin': 'liver function tests lfts protein', 'Ammonia': 'nh3 liver', 'Lipase': 'pancreas pancreatitis', 'TSH': 'thyroid',
+    'Uric': 'gout', 'Arterial': 'abg blood gas acid base', 'PaCO': 'abg blood gas co2 carbon dioxide acid base', 'PaO': 'abg blood gas o2 oxygen'
+  };
+  function labWords(test) {
+    return Object.keys(LAB_WORDS).filter(function (k) { return test.indexOf(k) === 0; }).map(function (k) { return LAB_WORDS[k]; }).join(' ');
+  }
+  var LAB_GROUPS = [
+    ['Electrolytes', ['Sodium', 'Potassium', 'Chloride', 'Bicarbonate', 'Calcium', 'Magnesium', 'Phosphate']],
+    ['Kidney function and osmolality', ['Urea', 'Creatinine', 'eGFR', 'Serum Osmolality']],
+    ['Glucose', ['Glucose', 'HbA1c']],
+    ['Blood count and iron', ['Hemoglobin', 'Hematocrit', 'White', 'Absolute', 'Platelets', 'Ferritin']],
+    ['Clotting', ['INR', 'aPTT', 'D-Dimer']],
+    ['Heart', ['Troponin', 'BNP']],
+    ['Liver and pancreas', ['Total Bilirubin', 'ALT', 'Albumin', 'Ammonia', 'Lipase']],
+    ['Arterial blood gases and lactate', ['Arterial pH', 'PaCO', 'PaO', 'Lactate']],
+    ['Thyroid and uric acid', ['TSH', 'Uric']]
+  ];
   function filterLabs() {
-    var words = plainText($('labFind').value).split(/\s+/).filter(Boolean), shown = 0;
-    [].forEach.call(document.querySelectorAll('#labTable tbody tr'), function (tr) {
-      var hay = tr.getAttribute('data-find');
-      tr.hidden = !words.every(function (w) { return hay.indexOf(w) >= 0; });
-      if (!tr.hidden) shown++;
+    var typed = $('labFind').value, words = wordsOf(typed), shown = 0;
+    [].forEach.call(document.querySelectorAll('#labTable tbody'), function (group) {
+      var here = 0;
+      [].forEach.call(group.querySelectorAll('tr[data-find]'), function (tr) {
+        tr.hidden = words.length > 0 && !hasWords(tr.getAttribute('data-find'), typed);
+        if (!tr.hidden) here++;
+      });
+      group.hidden = !here;
+      shown += here;
     });
     $('labTable').hidden = !shown;
     $('labCount').textContent = !words.length ? SI_LABS.length + ' lab tests' :
@@ -1063,25 +1183,32 @@ main:focus{outline:none}
   function renderLabsView() {
     /* The roles keep this a table for screen readers when phones show each test as a block */
     var heads = ['Test', 'Specimen', 'Normal range', 'Critical value', 'Chapters'];
-    var rows = SI_LABS.map(function (r) {
-      return '<tr role="row" data-find="' + esc(plainText(r[0] + ' ' + r[1])) + '">' + r.map(function (v, k) {
+    var row = function (r) {
+      return '<tr role="row" data-find="' + esc(plainText(r[0] + ' ' + r[1] + ' ' + labWords(r[0]))) + '">' + r.map(function (v, k) {
         return k ? '<td role="cell" data-label="' + heads[k] + '">' + (k === 4 ? '<span>' + chapterLinks(v) + '</span>' : esc(v)) + '</td>' : '<th role="rowheader" scope="row">' + esc(v) + '</th>';
       }).join('') + '</tr>';
+    };
+    /* one block of rows for each group of tests; a test that is in no group goes into the last one */
+    var left = SI_LABS.slice();
+    var rows = LAB_GROUPS.map(function (g, i) {
+      var mine = i === LAB_GROUPS.length - 1 ? left : [];
+      if (!mine.length) g[1].forEach(function (k) { left = left.filter(function (r) { var ok = r[0].indexOf(k) === 0; if (ok) mine.push(r); return !ok; }); });
+      return '<tbody role="rowgroup"><tr role="row" class="lab-group"><th role="columnheader" scope="rowgroup" colspan="5">' + g[0] + '</th></tr>' + mine.map(row).join('') + '</tbody>';
     }).join('');
     return '<p class="view-back"><a class="foot-link" data-action="go-view" data-target="medsurg" href="#medsurg">&larr; All Chapters</a></p>' +
-      '<div class="sec-head">' +
-        '<div>' +
+      '<div class="bk-page">' +
+          '<p class="bk-kicker">Medical-Surgical Nursing</p>' +
           '<h1 id="labsHeading" tabindex="-1">Appendix A: Canadian Lab Values</h1>' +
-          '<p>Adult reference intervals in SI units for ' + SI_LABS.length + ' lab tests. Harmonized with the Canadian Society of Clinical Chemists (CSCC), Alberta Precision Laboratories and the Medical Council of Canada.</p>' +
-        '</div>' +
+          '<p class="bk-lead">Adult reference intervals in SI units for ' + SI_LABS.length + ' lab tests. Harmonized with the Canadian Society of Clinical Chemists (CSCC), Alberta Precision Laboratories and the Medical Council of Canada.</p>' +
       '</div>' +
       '<div class="ch-filter"><label for="labFind">Find a lab test</label>' +
         '<input type="search" id="labFind" placeholder="e.g. potassium, INR, creatinine" autocomplete="off"></div>' +
+      '<p class="lab-print"><button type="button" class="btn outline sm" data-action="print">Print the table</button></p>' +
       '<p class="ch-count" id="labCount" role="status">' + SI_LABS.length + ' lab tests</p>' +
       '<div class="table-wrap" id="labTable">' +
         '<table class="booktabs labs" role="table" aria-labelledby="labsHeading">' +
           '<thead role="rowgroup"><tr role="row">' + heads.map(function (h) { return '<th role="columnheader" scope="col">' + h + '</th>'; }).join('') + '</tr></thead>' +
-          '<tbody role="rowgroup">' + rows + '</tbody>' +
+          rows +
         '</table>' +
       '</div>';
   }
@@ -1140,6 +1267,8 @@ main:focus{outline:none}
       window.scrollTo(0, 0);
       render();
       focusHeading();
+    } else if (act === 'print') {
+      window.print();
     } else if (act === 'clear-places') {
       try { localStorage.removeItem('osn-places'); } catch (err) {}
       $('keep').remove();

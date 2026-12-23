@@ -201,3 +201,38 @@ Everything below is in the working folder only until Andrew says to publish it.
     `_tools/abbreviations.txt`; the page is made by `_tools/make_abbreviations.py`. It is linked from the end of the chapter
     list, the glossary and Search. Its find box also showed a fault in the med-surg glossary: the first word of a definition
     was joined to the term, so a search missed it (51 of 97 tries). Fixed in both.
+68. **Matching title pages for the three books.** Medical-Surgical Nursing now opens like the other two: cover, edition, title, red rule,
+    author and buttons ("Start with Chapter 1", the PDF, the glossary). Each unit's PDF link sits at the right of its heading.
+    In Clinical Nursing Skills the cover has its shadow and the four buttons take two rows.
+69. **"Find a chapter" and "Find a lab test" know everyday words.** Heart attack, DVT, pneumonia and fluids found no chapter; Hgb, LFT,
+    kidney and ABG found no lab test. The chapter finder now also looks at section titles and links straight to the section
+    (`home_sections()` in `optimize_site.py`; synonyms come from the list in `search.html`). Lab words are in `LAB_WORDS`.
+70. **The lab values table is grouped and prints on one page.** The 36 tests sit under nine headings (electrolytes, clotting, heart and so on).
+    Normal ranges are black, not red, because red reads as abnormal. A "Print the table" button gives a one-page sheet.
+    The groups are in `LAB_GROUPS` in `index.html`; no value was changed.
+71. **The Games page looks like the rest of the site.** The boxed cards with coloured bars are gone, and "Key terms by chapter" is a
+    ruled, numbered list like the chapter lists, in place of 36 underlined links.
+72. **An address a chapter does not have opens its proper start page.** An old bookmark or a mistyped link used to open an older,
+    unstyled start page in 56 chapters (`LOST` in `optimize_site.py`).
+73. **The header is one line on a phone in every chapter.** Chapters 4, 5, 15 and 35 also showed the site's description there.
+74. **Footers line up with the header, and two boxed cards are gone.** The footer of nine site pages sat 20 px to the left of everything
+    else. "Report an error" and "Feedback and alternative formats" are ordinary sections, not cards with a coloured bar.
+75. **The contents pages of Clinical Nursing Skills and Survival Math show the chapters first.** The introduction (same words) moved under
+    the chapter list as "How to use this book", with a link at the top. Changed in the pages and in both makers.
+76. **On the books' contents, glossary and sheet pages the header, text and footer start on one line.**
+77. **The 20 chapter PDFs of Clinical Nursing Skills are a two-column numbered list** with the file sizes lined up, and the last headings on
+    that page match the ones above.
+78. **The Clinical Nursing Skills reference page has a Find box.** One box searches the 167 skills, 130 abbreviations and 499 terms as you
+    type. The skill list is ruled, with section numbers lined up, in place of red underlined links; the buttons match the rest of the site.
+79. **No link is left in the browser's own bright blue.** There were 45, 43 of them on "About the Medical-Surgical Textbook". The
+    anatomy cards page lost its box and has a ruled list of body systems.
+80. **The footer stays at the foot of the screen on short pages** (Search and Mixed Practice).
+81. **Dark theme headings match.** On the seven contents, sheet, glossary, index and reference pages they were dull grey; they are now the
+    same pale blue as everywhere else.
+82. **The homepage links to the study tools.** Mixed Practice, the lab values, Skills A to Z, the formula sheet and the abbreviations had no link
+    on the homepage. They fill the empty right side of the blue banner, and are one line of links on a phone (`STUDY` in `index.html`).
+83. **"Page not found" looks like the site and helps.** It has the same header, typeface and ruled list as the other pages, and a search box that is
+    already filled in from the address: `/Ch17_Coronary_Artery` offers a search for "Coronary Artery". The homepage footer has the same
+    navy line as the other footers.
+84. **Search shows how many pages match in each book.** "Clinical Nursing Skills (41)" tells a reader where to look. Medical-Surgical results
+    are labelled "Med-Surg Ch. 22", as the other two books already were, and a button shows the results after the first 60.

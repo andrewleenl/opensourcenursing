@@ -466,13 +466,14 @@ table.booktabs tbody tr:hover { background: var(--surface-alt); }
 .site-footer {
   background: var(--surface);
   border-top: 3px solid var(--primary);
-  padding: 28px 20px;
+  padding: 28px 0;
   font-size: .875rem;
   color: var(--muted);
 }
 .site-footer-inner {
   max-width: var(--page-w);
   margin: 0 auto;
+  padding: 0 20px;
   display: flex;
   flex-wrap: wrap;
   justify-content: space-between;
@@ -487,7 +488,7 @@ table.booktabs tbody tr:hover { background: var(--surface-alt); }
 @media (max-width: 40em) {
   .brand-titles .sub { display: none; }
   .site-header-inner { padding: 8px 16px; }
-  .container { padding-left: 16px; padding-right: 16px; }
+  .container, .site-footer-inner { padding-left: 16px; padding-right: 16px; }
   .facts { grid-template-columns: repeat(2, minmax(0, 1fr)); }
   .planned-item { grid-template-columns: 1fr; }
   .resource, .open-note { padding: 22px 18px; }
@@ -560,6 +561,7 @@ a,button,summary,[role=button]{font-family:"OSN Chevron",var(--osn-font,"Atkinso
 
 <style>
 .page{max-width:860px;margin:0 auto;padding:28px 20px 64px}
+@media (max-width:40em){.page{padding-left:16px;padding-right:16px}}
 .page h1{font-family:var(--font-display);font-size:clamp(28px,3.6vw,38px);line-height:1.18;color:var(--primary);margin:6px 0 10px;letter-spacing:-.015em}
 .page .kicker{font-size:.75rem;font-weight:700;letter-spacing:.14em;text-transform:uppercase;color:#A1221B;margin:0}
 .page .lead{font-size:1.09375rem;line-height:1.65;color:var(--ink);margin:0 0 22px}
@@ -615,6 +617,8 @@ main:focus{outline:none}
 .topic-chip:hover{background:rgba(127,127,127,.18)}
 @media (max-width:60em){.find-band{grid-template-columns:1fr}}
 @media (max-width:40em){.find-band{padding:20px 16px}}
+:where(main.page a:not([class])){color:var(--primary)}      /* no link in the browser's own blue */
+@media screen{body:has(>.site-footer){display:flex;flex-direction:column;min-height:100vh;min-height:100dvh}body:has(>.site-footer)>*{flex:0 0 auto}body:has(>.site-footer)>main{flex:1 0 auto;width:100%}}      /* on a short page the footer stays at the foot of the screen */
 </style>
 <style id="osn-logo">
 /* Header logo, drawn in Aseprite. The title has a light and a dark version. */

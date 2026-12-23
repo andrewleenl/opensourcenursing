@@ -467,13 +467,14 @@ table.booktabs tbody tr:hover { background: var(--surface-alt); }
 .site-footer {
   background: var(--surface);
   border-top: 3px solid var(--primary);
-  padding: 28px 20px;
+  padding: 28px 0;
   font-size: .875rem;
   color: var(--muted);
 }
 .site-footer-inner {
   max-width: var(--page-w);
   margin: 0 auto;
+  padding: 0 20px;
   display: flex;
   flex-wrap: wrap;
   justify-content: space-between;
@@ -488,7 +489,7 @@ table.booktabs tbody tr:hover { background: var(--surface-alt); }
 @media (max-width: 40em) {
   .brand-titles .sub { display: none; }
   .site-header-inner { padding: 8px 16px; }
-  .container { padding-left: 16px; padding-right: 16px; }
+  .container, .site-footer-inner { padding-left: 16px; padding-right: 16px; }
   .facts { grid-template-columns: repeat(2, minmax(0, 1fr)); }
   .planned-item { grid-template-columns: 1fr; }
   .resource, .open-note { padding: 22px 18px; }
@@ -561,6 +562,7 @@ a,button,summary,[role=button]{font-family:"OSN Chevron",var(--osn-font,"Atkinso
 
 <style>
 .page{max-width:860px;margin:0 auto;padding:28px 20px 64px}
+@media (max-width:40em){.page{padding-left:16px;padding-right:16px}}
 .page h1{font-family:var(--font-display);font-size:clamp(28px,3.6vw,38px);line-height:1.18;color:var(--primary);margin:6px 0 10px;letter-spacing:-.015em}
 .page .kicker{font-size:.75rem;font-weight:700;letter-spacing:.14em;text-transform:uppercase;color:#A1221B;margin:0}
 .page .lead{font-size:1.09375rem;line-height:1.65;color:var(--ink);margin:0 0 22px}
@@ -616,13 +618,17 @@ main:focus{outline:none}
 .topic-chip:hover{background:rgba(127,127,127,.18)}
 @media (max-width:60em){.find-band{grid-template-columns:1fr}}
 @media (max-width:40em){.find-band{padding:20px 16px}}
+:where(main.page a:not([class])){color:var(--primary)}      /* no link in the browser's own blue */
+@media screen{body:has(>.site-footer){display:flex;flex-direction:column;min-height:100vh;min-height:100dvh}body:has(>.site-footer)>*{flex:0 0 auto}body:has(>.site-footer)>main{flex:1 0 auto;width:100%}}      /* on a short page the footer stays at the foot of the screen */
 </style>
 <style id="osn-search-page">
 .search-form{display:grid;grid-template-columns:minmax(0,1fr);gap:12px;margin:18px 0 8px}
 .search-form .find-row input{font-size:1.0625rem}
 .search-form fieldset{min-width:0;display:flex;flex-wrap:wrap;gap:8px 18px;margin:0;padding:0;border:0}
-.search-form legend{float:left;margin-right:10px;font-size:.875rem;font-weight:700;color:var(--primary)}
+.search-form legend{float:left;margin-right:10px;line-height:32px;font-size:.875rem;font-weight:700;color:var(--primary)}
 .search-form label.opt{display:inline-flex;align-items:center;gap:6px;min-height:32px;font-size:.9375rem;cursor:pointer}
+.search-form .n{color:var(--muted);font-size:.875rem;font-variant-numeric:tabular-nums}
+.search-more{margin:20px 0 0}
 .search-form input[type=radio]{width:18px;height:18px;accent-color:var(--primary)}
 .site-tools{margin:16px 0 0;padding:10px 14px;border-left:4px solid var(--primary);background:var(--surface);line-height:1.9}
 .site-tools span{margin-right:14px}
@@ -700,6 +706,7 @@ main.page li>a:not([class]){color:var(--primary);font-weight:600;text-decoration
 <p class="site-tools" id="siteSims" hidden></p>
 <p class="search-status" id="searchStatus" role="status" aria-live="polite"></p>
 <ol class="results" id="results"></ol>
+<p class="search-more" id="searchMore" hidden><button type="button" class="btn outline"></button></p>
 <div class="search-tips" id="searchTips">
   <h2>Tips</h2>
   <ul>
@@ -983,10 +990,20 @@ main.page li>a:not([class]){color:var(--primary);font-weight:600;text-decoration
     return top > 0 && n[top] > 3 * n[0] ? " or “" + ts[0][top] + "”" : "";
   }
 
+  /* The number of matching pages, beside each book */
+  var moreEl = document.getElementById("searchMore"), moreBtn = moreEl.querySelector("button");
+  function counts(all) {
+    [].forEach.call(form.querySelectorAll('input[name="book"]'), function (r) {
+      var n = all ? all.filter(function (h) { return r.value === "all" || h[1].b === r.value; }).length : 0, s = r.parentNode.querySelector(".n");
+      if (!s) { s = document.createElement("span"); s.className = "n"; r.parentNode.appendChild(s); }
+      s.textContent = all && all.length ? "(" + n + ")" : "";
+    });
+  }
+
   function search() {
     var q = input.value.trim(), ts = terms(q), which = book(), loose = false, fixed = "";
     list.innerHTML = "";
-    sims([]);
+    sims([]); counts(null); moreEl.hidden = true;
     if (!q) { statusEl.textContent = ""; tips.hidden = false; return; }
     if (!ts.length) { statusEl.textContent = "Type at least two letters."; return; }
     var whole = norm(q.replace(/"/g, "")).trim(), hits = find(ts, whole, which, false);
@@ -1000,17 +1017,28 @@ main.page li>a:not([class]){color:var(--primary);font-weight:600;text-decoration
     if (!hits.length) { loose = true; hits = find(ts, whole, which, true); }
     var shown = hits.slice(0, MAX);
     if (hits.length && !loose) sims(ts);
-    list.innerHTML = shown.map(function (h) {
+    var every = which === "all" ? hits : find(ts, fixed || whole, "all", loose);
+    counts(every);
+    var draw = function (h) {
       var p = h[1];
       return '<li><a class="hit" href="' + esc(address(p, ts, loose)) + '">' +
-        '<span class="where">' + esc(p.c + " · " + p.t) + '</span>' +
+        '<span class="where">' + esc((/^Ch\. /.test(p.c) ? "Med-Surg " : "") + p.c + " · " + p.t) + '</span>' +
         '<span class="what">' + esc(p.h) + '</span>' +
         '<span class="snip">' + snippet(p, ts, loose) + '</span></a></li>';
-    }).join("");
+    };
+    list.innerHTML = shown.map(draw).join("");
+    moreEl.hidden = hits.length <= MAX;
+    moreBtn.textContent = "Show the other " + (hits.length - MAX);
+    moreBtn.onclick = function () {
+      var first = list.children.length;
+      list.insertAdjacentHTML("beforeend", hits.slice(MAX).map(draw).join("")); moreEl.hidden = true;
+      list.children[first].querySelector("a").focus();
+    };
     tips.hidden = hits.length > 0;
     statusEl.textContent = hits.length
       ? (fixed ? "Nothing matches “" + q + "”. Showing “" + fixed + "” instead: " : "") +
         (hits.length === 1 ? "1 page matches" : hits.length + " pages match") + (fixed ? "" : " “" + q + "”" + (loose ? "" : otherName(ts, hits))) + (hits.length > MAX ? ". Showing the best " + MAX + "." : ".")
+      : every.length ? "No pages in this book match “" + q + "”. Choose All to see " + (every.length === 1 ? "1 page" : every.length + " pages") + " in the other books."
       : "No pages match “" + q + "”. Check the spelling, or try fewer words.";
   }
 

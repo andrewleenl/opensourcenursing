@@ -28,16 +28,16 @@ def e(s):
 
 
 CSS = '''<style id="anatomy-cards">
-.ac-tools{display:flex;flex-wrap:wrap;gap:14px 22px;align-items:end;margin:0 0 10px;padding:16px 18px;background:var(--surface);border:1px solid var(--line);border-radius:var(--radius)}
+.ac-tools{display:flex;flex-wrap:wrap;gap:14px 22px;align-items:end;margin:0 0 10px}
 .ac-tools label{font-weight:700}
 .ac-find{display:flex;flex-direction:column;gap:6px;flex:1 1 260px}
 .ac-find input{font:inherit;font-size:17px;min-height:44px;padding:8px 12px;border:2px solid var(--line-strong);border-radius:8px;background:var(--surface);color:var(--ink)}
 .ac-quiz{display:flex;align-items:center;gap:10px;min-height:44px}
 .ac-quiz input{width:22px;height:22px;accent-color:var(--primary);margin:0}
 .ac-status{margin:0 0 18px;color:var(--muted);font-size:15px}
-.ac-toc{columns:2 240px;column-gap:28px;margin:0 0 30px;padding:0;list-style:none}
-.ac-toc li{margin:0 0 6px;break-inside:avoid}
-.ac-toc a{color:var(--primary);font-weight:700}
+.page .ac-toc{columns:2 240px;column-gap:28px;margin:0 0 30px;padding:0;list-style:none}
+.ac-toc li{display:flex;justify-content:space-between;align-items:baseline;margin:0;color:var(--muted);border-bottom:1px solid var(--line);break-inside:avoid}
+.ac-toc.ac-toc.ac-toc a{flex:1;padding:10px 0;color:var(--primary);font-weight:600;text-decoration:none}.ac-toc.ac-toc.ac-toc a:hover{text-decoration:underline}
 .ac-sys{margin:0 0 34px}
 .ac-sys h2{font-size:24px;color:var(--ink);margin:0 0 12px;padding-bottom:6px;border-bottom:2px solid var(--line)}
 .ac-sys h2 span{font-size:15px;font-weight:400;color:var(--muted)}

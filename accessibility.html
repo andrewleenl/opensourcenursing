@@ -466,13 +466,14 @@ table.booktabs tbody tr:hover { background: var(--surface-alt); }
 .site-footer {
   background: var(--surface);
   border-top: 3px solid var(--primary);
-  padding: 28px 20px;
+  padding: 28px 0;
   font-size: .875rem;
   color: var(--muted);
 }
 .site-footer-inner {
   max-width: var(--page-w);
   margin: 0 auto;
+  padding: 0 20px;
   display: flex;
   flex-wrap: wrap;
   justify-content: space-between;
@@ -487,7 +488,7 @@ table.booktabs tbody tr:hover { background: var(--surface-alt); }
 @media (max-width: 40em) {
   .brand-titles .sub { display: none; }
   .site-header-inner { padding: 8px 16px; }
-  .container { padding-left: 16px; padding-right: 16px; }
+  .container, .site-footer-inner { padding-left: 16px; padding-right: 16px; }
   .facts { grid-template-columns: repeat(2, minmax(0, 1fr)); }
   .planned-item { grid-template-columns: 1fr; }
   .resource, .open-note { padding: 22px 18px; }
@@ -560,6 +561,7 @@ a,button,summary,[role=button]{font-family:"OSN Chevron",var(--osn-font,"Atkinso
 
 <style>
 .page{max-width:860px;margin:0 auto;padding:28px 20px 64px}
+@media (max-width:40em){.page{padding-left:16px;padding-right:16px}}
 .page h1{font-family:var(--font-display);font-size:clamp(28px,3.6vw,38px);line-height:1.18;color:var(--primary);margin:6px 0 10px;letter-spacing:-.015em}
 .page .kicker{font-size:.75rem;font-weight:700;letter-spacing:.14em;text-transform:uppercase;color:#A1221B;margin:0}
 .page .lead{font-size:1.09375rem;line-height:1.65;color:var(--ink);margin:0 0 22px}
@@ -615,6 +617,8 @@ main:focus{outline:none}
 .topic-chip:hover{background:rgba(127,127,127,.18)}
 @media (max-width:60em){.find-band{grid-template-columns:1fr}}
 @media (max-width:40em){.find-band{padding:20px 16px}}
+:where(main.page a:not([class])){color:var(--primary)}      /* no link in the browser's own blue */
+@media screen{body:has(>.site-footer){display:flex;flex-direction:column;min-height:100vh;min-height:100dvh}body:has(>.site-footer)>*{flex:0 0 auto}body:has(>.site-footer)>main{flex:1 0 auto;width:100%}}      /* on a short page the footer stays at the foot of the screen */
 </style>
 <style id="osn-logo">
 /* Header logo, drawn in Aseprite. The title has a light and a dark version. */
@@ -696,11 +700,11 @@ main.page li>a:not([class]){color:var(--primary);font-weight:600;text-decoration
 <p>On December 23, 2026, the main area of every page of all 73 chapters in the three textbooks (1,234 pages) was checked with axe-core against WCAG 2.1 Level A and AA and its best-practice rules, in the light and dark themes, and three pages of each chapter were checked whole, with the header, menu and footer. No page failed Level A or AA. Skipped heading levels, boxes that shared a spoken name and empty table corners were corrected. The homepage and its chapter list and lab table, the site pages, the new Medical-Surgical glossary, and the main screens of the simulator in English and French were checked too. The simulator's hand-off text box had no spoken name; it has one now, and a repeat check found no failures. The <em>Survival Math</em> PDF had lost its tags in a rebuild on December 22, and they were put back. Every chapter page was also measured at 320 pixels wide, and none scrolls sideways. Twenty-two pages were walked through with the Tab key alone. In many chapters the "Skip to content" link had opened the front page of the chapter instead of moving to the text; it now works in all 73.</p>
 <p>Automated tools cannot catch every barrier, so feedback from people who use assistive technology is especially welcome.</p>
 
-<div class="card">
-  <h2 style="margin-top:0;border:0;padding:0">Feedback and alternative formats</h2>
+<section>
+  <h2>Feedback and alternative formats</h2>
   <p>If something on this site is hard to use, or you need content in another format, please get in touch. Say which page or chapter you were using, what happened, and the format that works best for you, and we will work with you to provide it.</p>
   <p><a class="btn go" href="mailto:andrew@opensourcenursing.ca?subject=Accessibility%20feedback">Email accessibility feedback</a></p>
-</div>
+</section>
 <p class="meta">This statement was prepared on November 19, 2026, and updated on December 1, December 12 and December 23, 2026. It will be updated whenever the site changes in a way that affects accessibility.</p>
 
 </main>

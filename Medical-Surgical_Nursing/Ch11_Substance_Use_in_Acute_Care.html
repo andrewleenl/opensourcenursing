@@ -340,6 +340,13 @@ html[data-theme="dark"] .osn-logo-title.on-light{display:none}
 @media (prefers-color-scheme:dark){html:not([data-theme="light"]) .osn-logo-title.on-dark{display:block}html:not([data-theme="light"]) .osn-logo-title.on-light{display:none}}
 @media (max-width:43.75em){.osn-logo-mark{height:42px}.osn-logo-title{width:min(228px,50vw)}}
 @media print{html .osn-logo-title.on-dark{display:none!important}html .osn-logo-title.on-light{display:block!important}}
+@media (max-width:37.5em){.osn-header.osn-header :is(.osn-sub,.brand-sub,.brand .sub,.brand>span:not([class])):not(:has(img)){display:none}}      /* one line on a phone in every chapter */
+body:has(main.sm-wide){--osn-edge:max(clamp(1rem,4vw,3rem),calc(50% - 31rem + clamp(1rem,4vw,3rem)))}      /* the contents, glossary and sheet pages: header, text and footer start on one line */
+body:has(main.sm-wide) :is(.osn-header.osn-header,footer.osn-footer){padding-left:var(--osn-edge)!important;padding-right:var(--osn-edge)!important}
+body:has(main.sm-wide) footer.osn-footer{text-align:left!important}
+body:has(main.sm-wide) footer.osn-footer>*{max-width:none;margin-left:0;margin-right:0;padding-left:0;padding-right:0}
+@media screen{:root[data-theme="dark"] main.sm-wide :is(h1,h2,h3,.ti,.sm-part){color:#C9D8EA!important}}      /* dark theme: the same heading blue as the chapters */
+@media screen and (prefers-color-scheme:dark){:root:not([data-theme="light"]) main.sm-wide :is(h1,h2,h3,.ti,.sm-part){color:#C9D8EA!important}}
 </style>
 <style id="osn-side-style">
 /* ==== One side menu for every chapter (optimize_site.py) ==== */
@@ -1915,6 +1922,22 @@ render();
   function soon(){ setTimeout(both, 0); setTimeout(both, 100); }
   ["click", "keyup"].forEach(function(e){ document.addEventListener(e, function(){ if(/term/.test(location.hash)) soon(); }); });
   window.addEventListener("hashchange", soon); soon();
+})();
+</script>
+<script id="osn-lost">
+/* An address the chapter does not have (an old bookmark, a mistyped link) opens the chapter's start page (optimize_site.py). */
+(function(){
+  function look(){
+    var h = location.hash, now = document.querySelector("nav [aria-current],aside [aria-current],#side [aria-current]");
+    if(h.length < 2 || h === "#home" || document.querySelector("main .osn-open")) return;
+    /* the chapter marks "Start here" as the current page when it does not know an address; Chapter 28 marks nothing */
+    if(now ? now.getAttribute("href") !== "#home" : document.getElementById("data").textContent.indexOf('"' + h.slice(1) + '"') >= 0) return;
+    try{ if(document.getElementById(decodeURIComponent(h.slice(1)))) return; }catch(e){}
+    history.replaceState(null, "", location.pathname + location.search + "#home");
+    window.dispatchEvent(new Event("hashchange"));
+  }
+  look();
+  window.addEventListener("hashchange", function(){ setTimeout(look, 0); });
 })();
 </script>
 <script id="osn-book">

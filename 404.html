@@ -15,82 +15,84 @@ try{var osnT=localStorage.getItem("osn-theme");if(osnT==="light"||osnT==="dark")
 <!-- Shown for any address that does not exist on the site (wrangler.jsonc: not_found_handling).
      Links start with / because this page can appear at any depth. -->
 <style>
-:root { --primary: #1E3A5F; --bg: #F3F5F8; --ink: #1B2430; --muted: #4A5566; --line: #D5DCE4; }
+/* The same look as search.html, with addresses that start with / */
+@font-face{font-family:"Atkinson Hyperlegible Next";font-style:normal;font-weight:400;font-display:swap;src:url(/assets/fonts/atkinson-hyperlegible-next-400-c25a9c04.woff2) format("woff2");unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD}
+@font-face{font-family:"Atkinson Hyperlegible Next";font-style:normal;font-weight:600;font-display:swap;src:url(/assets/fonts/atkinson-hyperlegible-next-600-4bec7a5c.woff2) format("woff2");unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD}
+@font-face{font-family:"Atkinson Hyperlegible Next";font-style:normal;font-weight:700;font-display:swap;src:url(/assets/fonts/atkinson-hyperlegible-next-700-3fc3769e.woff2) format("woff2");unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD}
+:root { --primary: #1E3A5F; --bg: #F3F5F8; --surface: #FFFFFF; --ink: #1B2430; --muted: #4A5566; --line: #D5DCE4; --line-strong: #66768A; --red: #B3261E; --btn: #1E3A5F; --btn-ink: #FFFFFF; }
 * { box-sizing: border-box; }
-body {
-	margin: 0; min-height: 100vh; display: flex; flex-direction: column;
-	background: var(--bg); color: var(--ink); line-height: 1.5;
-	font-family: "Atkinson Hyperlegible Next", system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
-}
-header { background: var(--primary); color: #fff; padding: 8px 20px; }
-header a { color: #fff; font-weight: 700; text-decoration: none; font-size: 1.125rem; }
-header a:hover, header a:focus-visible { text-decoration: underline; }
-main { flex: 1; width: 100%; max-width: 640px; margin: 0 auto; padding: 48px 20px; }
-h1 { margin: 0 0 12px; font-size: 1.875rem; line-height: 1.2; color: var(--primary); }
+body { margin: 0; min-height: 100vh; display: flex; flex-direction: column; background: var(--bg); color: var(--ink); line-height: 1.6; font-family: "Atkinson Hyperlegible Next", system-ui, -apple-system, "Segoe UI", Roboto, sans-serif; }
+header { background: var(--surface); border-bottom: 3px solid #B3261E; }
+header .in { max-width: 1180px; margin: 0 auto; padding: 10px 20px; }
+header a { display: inline-flex; align-items: center; gap: 14px; color: var(--muted); text-decoration: none; }
+header img { display: block; width: auto; }
+header .mark { height: 70px; }
+header .title { width: 428px; max-width: 100%; height: auto; }
+header .sub { display: block; margin: 2px 0 0 2px; font-size: .875rem; }
+.on-dark { display: none !important; }
+main { flex: 1; width: 100%; max-width: 860px; margin: 0 auto; padding: 44px 20px 64px; }
+main:focus { outline: none; }
+h1 { margin: 0 0 12px; font-size: clamp(1.75rem, 3.2vw, 2.375rem); line-height: 1.2; color: var(--primary); }
 p { margin: 0 0 16px; font-size: 1.0625rem; }
-.addr { word-break: break-all; color: var(--muted); }
-ul { list-style: none; margin: 28px 0 0; padding: 0; display: grid; gap: 10px; }
-.btn {
-	display: flex; align-items: center; min-height: 44px; padding: 10px 18px;
-	border: 1.5px solid var(--primary); border-radius: 6px;
-	background: #fff; color: var(--primary); font-weight: 700; font-size: 1rem; text-decoration: none;
-}
-.btn.main { background: var(--primary); color: #fff; }
-.btn:hover, .btn:focus-visible { background: #2B4F7D; border-color: #2B4F7D; color: #fff; }
-a:focus-visible { outline: 3px solid #E8A33D; outline-offset: 2px; }
-.fr { margin-top: 36px; padding-top: 20px; border-top: 1px solid var(--line); font-size: 1rem; color: var(--muted); }
-.fr a { color: var(--primary); }
+.addr { color: var(--muted); overflow-wrap: anywhere; }
+label { display: block; margin: 26px 0 6px; font-weight: 700; color: var(--primary); }
+.row { display: flex; gap: 8px; }
+.row input { flex: 1 1 auto; min-width: 0; min-height: 44px; padding: 10px 12px; font: inherit; font-size: 1rem; line-height: 1.4; border: 1.5px solid var(--line-strong); border-radius: 6px; background: var(--surface); color: var(--ink); }
+.row button { min-height: 44px; padding: 10px 18px; font: inherit; font-size: .9375rem; font-weight: 700; line-height: 1.4; border: 1.5px solid var(--btn); border-radius: 6px; background: var(--btn); color: var(--btn-ink); cursor: pointer; }
+.row button:hover { text-decoration: underline; text-underline-offset: 3px; }
+h2 { margin: 44px 0 0; padding: 0 0 10px; font-size: 1.375rem; line-height: 1.25; color: var(--primary); border-bottom: 2px solid var(--primary); }
+ul { list-style: none; margin: 0; padding: 0; }
+li { border-bottom: 1px solid var(--line); }
+li a { display: flex; align-items: center; min-height: 44px; padding: 9px 0; font-weight: 600; color: var(--primary); text-decoration: none; }
+li a:hover { text-decoration: underline; text-underline-offset: 3px; }
+a:focus-visible, input:focus-visible, button:focus-visible { outline: 3px solid var(--red); outline-offset: 2px; }
+.fr { margin: 30px 0 0; font-size: 1rem; color: var(--muted); }
+.fr a { color: var(--primary); font-weight: 600; text-underline-offset: 3px; }
 .skip-link { position: absolute; left: 12px; top: -80px; z-index: 10; padding: 10px 16px; border-radius: 6px; background: #FFFFFF; color: #1E3A5F; font-weight: 700; text-decoration: none; }
 .skip-link:focus { top: 12px; }
-main:focus { outline: none; }
+@media (max-width: 40em) { header .in { padding: 8px 16px; } header .mark { height: 48px; } header .sub { display: none; } header a { gap: 12px; } main { padding: 32px 16px 48px; } }
 /* Dark mode: follows the reader's device setting, or the Light or Dark choice they made on any page of the site */
-:root[data-theme="dark"] {
-	--primary: #C9D8EA; --bg: #0F1722; --ink: #E6EBF1; --muted: #A9B5C4; --line: #34404F; color-scheme: dark;
-}
-:root[data-theme="dark"] header { background: #16202C; border-bottom: 3px solid #B3261E; }
-:root[data-theme="dark"] header a { color: #E6EBF1; }
-:root[data-theme="dark"] .btn { background: transparent; }
-:root[data-theme="dark"] .btn.main { background: var(--primary); color: #0F1722; }
-:root[data-theme="dark"] .btn:hover, :root[data-theme="dark"] .btn:focus-visible { background: #1F2B3A; border-color: var(--primary); color: var(--primary); }
-:root[data-theme="dark"] a:focus-visible { outline-color: #F2AE5C; }
+:root[data-theme="dark"] { --primary: #C9D8EA; --bg: #0F1722; --surface: #16202C; --ink: #E6EBF1; --muted: #A9B5C4; --line: #34404F; --line-strong: #7F8FA3; --red: #F28B82; --btn: #C9D8EA; --btn-ink: #0F1722; color-scheme: dark; }
+:root[data-theme="dark"] .on-dark { display: block !important; }
+:root[data-theme="dark"] .on-light { display: none; }
 @media (prefers-color-scheme: dark) {
-	:root:not([data-theme="light"]) {
-	--primary: #C9D8EA; --bg: #0F1722; --ink: #E6EBF1; --muted: #A9B5C4; --line: #34404F; color-scheme: dark;
-	}
-	:root:not([data-theme="light"]) header { background: #16202C; border-bottom: 3px solid #B3261E; }
-	:root:not([data-theme="light"]) header a { color: #E6EBF1; }
-	:root:not([data-theme="light"]) .btn { background: transparent; }
-	:root:not([data-theme="light"]) .btn.main { background: var(--primary); color: #0F1722; }
-	:root:not([data-theme="light"]) .btn:hover, :root:not([data-theme="light"]) .btn:focus-visible { background: #1F2B3A; border-color: var(--primary); color: var(--primary); }
-	:root:not([data-theme="light"]) a:focus-visible { outline-color: #F2AE5C; }
+	:root:not([data-theme="light"]) { --primary: #C9D8EA; --bg: #0F1722; --surface: #16202C; --ink: #E6EBF1; --muted: #A9B5C4; --line: #34404F; --line-strong: #7F8FA3; --red: #F28B82; --btn: #C9D8EA; --btn-ink: #0F1722; color-scheme: dark; }
+	:root:not([data-theme="light"]) .on-dark { display: block !important; }
+	:root:not([data-theme="light"]) .on-light { display: none; }
 }
-/* Header logo, drawn in Aseprite */
-header a.logo { display: inline-flex; align-items: center; gap: 12px; vertical-align: middle; }
-header a.logo img { display: block; height: auto; }
-header a.logo .logo-mark { width: 54px; }
-header a.logo .logo-title { width: min(285px, 50vw); }
 </style>
 </head>
 <body>
 <a class="skip-link" href="#main">Skip to content</a>
-<header><a class="logo" href="/"><img class="logo-mark" src="/assets/img/logo/osn-navymark-80ba763a.svg" width="224" height="210" alt=""><img class="logo-title" src="/assets/img/logo/osn-title-dark-8bb4c8c0.svg" width="1056" height="102" alt="OpenSourceNursing.ca"></a></header>
+<header><div class="in"><a href="/"><img class="mark" src="/assets/img/logo/osn-mark-88b65076.svg" width="224" height="210" alt=""><span><img class="title on-light" src="/assets/img/logo/osn-title-light-b0d1d3cc.svg" width="1056" height="102" alt="OpenSourceNursing.ca"><img class="title on-dark" src="/assets/img/logo/osn-title-dark-8bb4c8c0.svg" width="1056" height="102" alt="OpenSourceNursing.ca"><span class="sub">Open educational resources for Canadian nursing</span></span></a></div></header>
 <main id="main" tabindex="-1">
 	<h1>Page not found</h1>
 	<p>Sorry, there is no page at this address. It may have moved, or the link may have a typo.</p>
 	<p class="addr" id="addr"></p>
+	<form action="/search" role="search">
+		<label for="q">Search all three textbooks</label>
+		<div class="row"><input type="search" id="q" name="q" placeholder="e.g. sepsis, potassium, drip rate" autocomplete="off"><button type="submit">Search</button></div>
+	</form>
+	<h2>Or start here</h2>
 	<ul>
-		<li><a class="btn main" href="/">Go to the home page</a></li>
-		<li><a class="btn" href="/search">Search all three textbooks</a></li>
-		<li><a class="btn" href="/#medsurg">Medical-Surgical Nursing: chapters and slides</a></li>
-		<li><a class="btn" href="/Clinical_Nursing_Skills/">Clinical Nursing Skills</a></li>
-		<li><a class="btn" href="/Survival_Math/">Survival Math</a></li>
-		<li><a class="btn" href="/ehrsim">EHR simulator</a></li>
-		<li><a class="btn" href="/games/">Games: Critical Cues and Rosie's Rounds</a></li>
+		<li><a href="/">Home page</a></li>
+		<li><a href="/#medsurg">Medical-Surgical Nursing: chapters and slides</a></li>
+		<li><a href="/Clinical_Nursing_Skills/">Clinical Nursing Skills</a></li>
+		<li><a href="/Survival_Math/">Survival Math</a></li>
+		<li><a href="/ehrsim">EHR simulator</a></li>
+		<li><a href="/games/">Games: Critical Cues and Rosie's Rounds</a></li>
 	</ul>
 	<p class="fr" lang="fr-CA">Page introuvable. <a href="/ehrsim-fr">Simulateur de DSE en français</a></p>
 </main>
 <script>
-document.getElementById('addr').textContent = 'Address: ' + location.pathname;
+(function(){
+	document.getElementById('addr').textContent = 'Address: ' + location.pathname;
+	/* the words of the address go into the search box: /Medical-Surgical_Nursing/Ch17_Coronary_Artery gives "Coronary Artery" */
+	var last = location.pathname.split('/').filter(Boolean).pop() || '';
+	try { last = decodeURIComponent(last); } catch (e) {}
+	last = last.replace(/\.[a-z0-9]{2,5}$/i, '').replace(/^(Ch|CNS|SM)\d*[_-]?/, '').replace(/[^A-Za-z\u00C0-\u024F']+/g, ' ').trim();
+	if (last.length > 2 && last.length < 60) document.getElementById('q').value = last;
+})();
 </script>
 <script id="osn-theme-sync">
 /* Site-wide theme (optimize_site.py). One Light, Dark or Auto choice for the whole site, kept in localStorage "osn-theme".

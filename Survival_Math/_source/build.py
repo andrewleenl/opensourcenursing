@@ -88,14 +88,7 @@ contents = shell.head(f"{BOOK} · OpenSourceNursing.ca",
 <p class="osn-x-row"><a class="osn-x-btn primary" href="{FILES[1]}">Start with Chapter 1 →</a><a class="osn-x-btn" href="{SHEET_FILE}">Formula sheet</a><a class="osn-x-btn" href="{FILES[15]}">The Survival Test</a><a class="osn-x-btn" href="{FILES[15]}#endless">Endless Practice</a><a class="osn-x-btn" href="{PDF_FILE}" download>Download the book (PDF, 3 MB)</a></p>
 </div></div>
 <p class="osn-lead">You survive your training. Your patients survive because you check every calculation.</p>
-<p class="osn-lead">This book assumes you always have a calculator. Most chapters teach one formula. Every chapter has worked examples that show which keys to press. Chapters 1 to 14 also have survival checks, a practice tool, a one-screen survival card, two practice sets with full solutions, and a mixed review after each part. From Chapter 5, cases give you a chart, an order and a label. Do the chapters in order, one at a time. Plan about an hour for each, with its practice questions. You are done when you have taken the Survival Test (Chapter 15) and reviewed every question you missed. For more after that, Endless Practice makes new questions for as long as you like.</p>
-<h2 class="osn-h2">Every chapter works the same way</h2>
-<ul class="osn-how">
-<li><strong>Find.</strong> Find the numbers on the order and the label.</li>
-<li><strong>Plug.</strong> Type them into the right formula on your calculator.</li>
-<li><strong>Check.</strong> Ask the survival questions before you give anything.</li>
-</ul>
-<p>Every chapter is for all students. Registered nursing students also have Appendix A, on titrated infusions, IV insulin, maintenance fluids for children and doses by body surface area. Does your school teach dimensional analysis, or ratio and proportion? <a class="xref" href="{OTHER_FILE}">Appendix B</a> shows how each one matches this book.</p>
+<p class="how-link"><a class="xref" href="#how-to-use">How to use this book</a> is below the chapter list.</p>
 </div>
 <h2 style="margin-top:2.2rem">The {NCH} chapters</h2>
 
@@ -103,6 +96,17 @@ contents = shell.head(f"{BOOK} · OpenSourceNursing.ca",
 <h2 class="sm-part">Appendices</h2>
 <ul class="sm-levels">
 {level(APPX_FILE, "A", APPX_TITLE, "mcg/mL first, then kg × dose × 60 ÷ mcg/mL = mL/h", ' <span class="badge rn">RN</span>')}{level(OTHER_FILE, "B", OTHER_TITLE, "Dimensional analysis, and ratio and proportion<br>The same problems, three ways")}</ul>
+<section id="how-to-use">
+<h2 class="sm-part">How to use this book</h2>
+<p>This book assumes you always have a calculator. Most chapters teach one formula. Every chapter has worked examples that show which keys to press. Chapters 1 to 14 also have survival checks, a practice tool, a one-screen survival card, two practice sets with full solutions, and a mixed review after each part. From Chapter 5, cases give you a chart, an order and a label. Do the chapters in order, one at a time. Plan about an hour for each, with its practice questions. You are done when you have taken the Survival Test (Chapter 15) and reviewed every question you missed. For more after that, Endless Practice makes new questions for as long as you like.</p>
+<h3>Every chapter works the same way</h3>
+<ul class="osn-how">
+<li><strong>Find.</strong> Find the numbers on the order and the label.</li>
+<li><strong>Plug.</strong> Type them into the right formula on your calculator.</li>
+<li><strong>Check.</strong> Ask the survival questions before you give anything.</li>
+</ul>
+<p>Every chapter is for all students. Registered nursing students also have Appendix A, on titrated infusions, IV insulin, maintenance fluids for children and doses by body surface area. Does your school teach dimensional analysis, or ratio and proportion? <a class="xref" href="{OTHER_FILE}">Appendix B</a> shows how each one matches this book.</p>
+</section>
 <h2 class="sm-part">Back of the book</h2>
 <p>The formula sheet puts every formula in the book in one place you can print. It also has the conversion table, the rounding rules, safe ways to write a dose and the red flags. The glossary has every key term. The index finds a topic or a drug.</p>
 <p class="osn-x-row"><a class="osn-x-btn primary" href="{SHEET_FILE}">Open the formula sheet →</a><a class="osn-x-btn" href="{GLOSS_FILE}">Glossary</a><a class="osn-x-btn" href="{bookindex.INDEX_FILE}">Index</a></p>
