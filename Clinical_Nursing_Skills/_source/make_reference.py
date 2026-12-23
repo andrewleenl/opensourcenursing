@@ -55,7 +55,7 @@ main .rf-sk.rf-sk.rf-sk a{flex:1 1 auto;padding:.6rem 0;color:var(--osn-hdr-titl
 .rf-n,.rf-src{font-size:.88rem;opacity:1;color:var(--muted,#55616f)}.rf-ab div{display:grid;grid-template-columns:8.5rem 1fr;padding:.45rem 0;border-bottom:1px solid var(--line,#d5dbe4)}.rf-ab dt,.rf-gl dt{font-weight:700}.rf-ab dd{margin:0}.rf-ev div{grid-template-columns:13rem 1fr}
 .rf-gl dt{margin-top:.7rem;padding-top:.7rem;border-top:1px solid var(--line,#d5dbe4);color:var(--osn-hdr-title,#1E3A5F)}.rf-gl dd{margin:.1rem 0 0;max-width:75ch}.tbl{overflow-x:auto;margin:1rem 0}.tbl table{border-collapse:collapse;width:100%}.tbl caption{text-align:left;font-weight:700;padding:.4rem 0}.tbl th,.tbl td{border:1px solid var(--line,#c9d1dc);padding:.45rem .6rem;text-align:left;vertical-align:top}
 @media(max-width:43.75em){.rf-sk{columns:1}.rf-ab div{grid-template-columns:6.5rem 1fr}.rf-ev div{grid-template-columns:1fr}}
-@media print{.rf-find,.rf-nav{display:none}}
+@media print{.rf-find,.rf-nav{display:none}main .rf-sk.rf-sk.rf-sk a,.rf-ab div{padding:1.5pt 0}.rf-gl{columns:2;column-gap:16pt}.rf-gl dt{margin-top:3pt;padding-top:3pt;break-after:avoid}.rf-l{margin-top:7pt;break-after:avoid}}
 </style>"""
 
 # The Find box above the skills. The page still works without the script: the box stays hidden

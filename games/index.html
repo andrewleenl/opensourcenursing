@@ -619,6 +619,7 @@ main:focus{outline:none}
 @media (max-width:40em){.find-band{padding:20px 16px}}
 :where(main.page a:not([class])){color:var(--primary)}      /* no link in the browser's own blue */
 @media screen{body:has(>.site-footer){display:flex;flex-direction:column;min-height:100vh;min-height:100dvh}body:has(>.site-footer)>*{flex:0 0 auto}body:has(>.site-footer)>main{flex:1 0 auto;width:100%}}      /* on a short page the footer stays at the foot of the screen */
+@media (min-width:40.01em){main.page:not(.wide){margin-left:max(0px,calc((100% - var(--page-w))/2));margin-right:0}}      /* the text starts under the logo, in line with the footer */
 </style>
 <style id="osn-games-page">
 .page.wide{max-width:1180px}
@@ -692,7 +693,7 @@ main.page li>a:not([class]){color:var(--primary);font-weight:600;text-decoration
 <p class="back"><a class="foot-link" href="../">&larr; Home</a></p>
 <p class="kicker">OpenSourceNursing.ca</p>
 <h1>Games</h1>
-<p class="lead">Free games for nursing students. Each one plays in your browser on a computer or a tablet, with nothing to install. Rosie's Rounds also works on a phone.</p>
+<p class="lead" style="max-width:44em">Free games for nursing students. Each one plays in your browser on a computer or a tablet, with nothing to install. Rosie's Rounds also works on a phone.</p>
 <ul class="game-grid">
   <li class="game cc">
     <img class="hl-shot" src="../assets/img/home/critical-cues-card-5dd961d0.webp" width="1200" height="675" alt="Pixel art: a nurse with a clipboard thinking over the cues at the bedside of a sleeping patient." decoding="async">

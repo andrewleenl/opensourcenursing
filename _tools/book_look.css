@@ -182,3 +182,19 @@ html.bk :is(main,#_) figure img,html.bk .bk-dialog img{forced-color-adjust:none;
 html.bk nav [aria-current]:not(:focus-visible){outline:2px solid Highlight;outline-offset:-2px}
 html.bk nav [aria-current]:focus-visible{outline:4px double CanvasText;outline-offset:-2px}
 }
+/* ==== The logo, the chapter menu and the footer start on one line, at any window width (improvement 92) ==== */
+@media screen{html.bk body :has(>.osn-side.osn-side){max-width:none!important}html.bk body .osn-side.osn-side{padding-left:1.1rem!important;padding-right:1.1rem!important}}
+@media screen and (min-width:40.01em){html.bk body:not(:has(main.sm-wide)) .osn-header.osn-header{padding-left:1.1rem!important;padding-right:1.1rem!important}html.bk .osn-header.osn-header>.osn-header-inner{max-width:none;padding-left:0;padding-right:0}}
+/* ==== A checked answer says in words what its colour means (improvement 93) ==== */
+html.bk :is(main,#_) .bk-opt:has(input):is(.correct,.right,.is-right,:is(.correct,.right,.is-right)>*)::after,html.bk :is(main,#_) .bk-opt:has(input:checked):is(.wrong,.incorrect,.is-wrong,:is(.wrong,.incorrect,.is-wrong)>*)::after{content:"Correct answer";flex:none;margin-left:auto;padding-left:.8rem;font-size:.8125rem;font-weight:700;line-height:1.85;color:var(--ink);white-space:nowrap}
+html.bk :is(main,#_) .bk-opt.bk-opt:has(input:checked):is(.correct,.right,.is-right,:is(.correct,.right,.is-right)>*)::after{content:"Your answer, correct"}
+html.bk :is(main,#_) .bk-opt.bk-opt:has(input:checked):is(.wrong,.incorrect,.is-wrong,:is(.wrong,.incorrect,.is-wrong)>*)::after{content:"Your answer"}
+html.bk :is(main,#_) .bk-opt.bk-opt:has(>:is(.tag,.mk):not(:empty))::after{content:none!important}      /* Chapters 24 and 27 write their own */
+@media screen{html.bk :is(main,#_) .bk-opt:has(input):is(.correct,.right,.is-right,.wrong,.incorrect,.is-wrong){flex-wrap:nowrap}}
+@media screen and (max-width:600px){html.bk :is(main,#_) .bk-opt.bk-opt:has(input):is(.correct,.right,.is-right,.wrong,.incorrect,.is-wrong){flex-wrap:wrap}html.bk :is(main,#_) .bk-opt.bk-opt:has(input):is(.correct,.right,.is-right,.wrong,.incorrect,.is-wrong)>span:last-of-type{flex:1 1 calc(100% - 5rem)}html.bk :is(main,#_) .bk-opt.bk-opt:has(input)::after{flex:0 0 100%!important;margin-left:0!important;padding-left:0!important;text-align:right}}
+/* ==== The Menu button stays readable while it is pressed, pointed at or open, in both themes (improvement 97) ==== */
+html.bk .osn-header.osn-header :is(.menu-btn,#menuBtn,.menu):is(:hover,:active,[aria-expanded="true"]){background:var(--osn-hdr-title)!important;color:var(--osn-hdr-bg)!important;border-color:var(--osn-hdr-title)!important}
+/* ==== On a phone a table with two or three columns fits the screen in every chapter (improvement 98) ==== */
+@media screen and (max-width:600px){html.bk :is(main,#_) .tbl>table:not(:has(tr>:nth-child(4))){min-width:0!important;width:100%}html.bk :is(main,#_) .tbl>table:not(:has(tr>:nth-child(4))) :is(th,td){overflow-wrap:break-word}}
+/* ==== Room between the line and the caption of a table that is stacked on a phone (improvement 99) ==== */
+@media screen and (max-width:600px){html.bk :is(main,#_) .tbl table:is(.bk-stack,.steps,.sk-steps) caption{padding-top:.6rem!important}}

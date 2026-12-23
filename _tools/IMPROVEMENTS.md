@@ -236,3 +236,22 @@ Everything below is in the working folder only until Andrew says to publish it.
     navy line as the other footers.
 84. **Search shows how many pages match in each book.** "Clinical Nursing Skills (41)" tells a reader where to look. Medical-Surgical results
     are labelled "Med-Surg Ch. 22", as the other two books already were, and a button shows the results after the first 60.
+85. **Every chapter has the same footer as the site pages.** The text started at more than 15 different places. It now sits under the logo with the
+    links in one row, easier to press on a phone (`book_footer` in `optimize_site.py`). Chapter 36's footer spans the page like the others.
+86. **The Survival Math glossary has ruled lines** like the other two glossaries, and the Clinical Skills reference prints on fewer sheets.
+87. **Text starts under the logo on nine site pages** (Search, Errata, About, Mixed Practice and others). It used to start 160 pixels to the right of the logo and footer.
+88. **Search previews no longer repeat the heading** above them, and the simulator suggestions are a ruled line, not a box.
+89. **The Games introduction keeps to a comfortable reading width.**
+90. **Search highlights the word in the heading too**, not only in the preview.
+91. **The three columns on the homepage line up** between Textbooks and Simulator and games.
+92. **The logo, chapter menu and footer start on one line in every chapter.** On a wide monitor 25 chapters had the menu far to the right of the logo.
+93. **A checked answer says "Correct answer" or "Your answer"** beside the option. In most chapters only the colour showed it.
+94. **The example in each chapter's search box finds something in that chapter.** All 20 Clinical Skills chapters suggested "anion gap" and the eye and ear chapter
+    suggested "BNP, tamponade". 27 chapters changed; the build stops if a suggested word is not in the chapter (`SEARCH_HINT` in `optimize_site.py`).
+95. **The "Which formula?" table on the formula sheet fits on a phone.** The formulas broke across lines and the last column was cut off.
+96. **"Search this chapter" gives the same clear previews in all 73 chapters:** whole words, the search word highlighted, in a ruled list. Twelve chapters cut words
+    in half and 27 never highlighted anything. A word found only in an answer's explanation says so without showing the answer (`SIDE_JS` in `optimize_site.py`).
+97. **The Menu button can be read in dark mode while it is pressed or pointed at.** In 55 chapters the words almost vanished (contrast 1.6 to 1; now over 4.5 to 1).
+98. **Tables with two or three columns fit a phone in every chapter.** The learning outcomes were cut off at the edge in seven chapters. Of 1,070 tables,
+    2 now need sideways scrolling (five and six columns); it was 19.
+99. **Stacked tables on a phone have room between the line and the caption** (757 tables).

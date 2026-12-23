@@ -1082,10 +1082,8 @@ html[data-theme="dark"] .osn-logo-title.on-light{display:none}
 @media (max-width:37.5em){.osn-header.osn-header :is(.osn-sub,.brand-sub,.brand .sub,.brand>span:not([class])):not(:has(img)){display:none}}      /* one line on a phone in every chapter */
 body:has(main.sm-wide){--osn-edge:max(clamp(1rem,4vw,3rem),calc(50% - 31rem + clamp(1rem,4vw,3rem)))}      /* the contents, glossary and sheet pages: header, text and footer start on one line */
 body:has(main.sm-wide) :is(.osn-header.osn-header,footer.osn-footer){padding-left:var(--osn-edge)!important;padding-right:var(--osn-edge)!important}
-body:has(main.sm-wide) footer.osn-footer{text-align:left!important}
-body:has(main.sm-wide) footer.osn-footer>*{max-width:none;margin-left:0;margin-right:0;padding-left:0;padding-right:0}
-@media screen{:root[data-theme="dark"] main.sm-wide :is(h1,h2,h3,.ti,.sm-part){color:#C9D8EA!important}}      /* dark theme: the same heading blue as the chapters */
-@media screen and (prefers-color-scheme:dark){:root:not([data-theme="light"]) main.sm-wide :is(h1,h2,h3,.ti,.sm-part){color:#C9D8EA!important}}
+@media screen{:root[data-theme="dark"] main.sm-wide :is(h1,h2,h3,.ti,.sm-part,.gloss dt){color:#C9D8EA!important}}      /* dark theme: the same heading blue as the chapters */
+@media screen and (prefers-color-scheme:dark){:root:not([data-theme="light"]) main.sm-wide :is(h1,h2,h3,.ti,.sm-part,.gloss dt){color:#C9D8EA!important}}
 """
 CREST_RE = re.compile(r'(<(a|span|div)\b[^>]*class="[^"]*crest[^"]*"[^>]*>)\s*ON\s*(</\2>)')
 
@@ -1141,6 +1139,59 @@ def site_footer(text):
     text = text.replace('<p class="back"><a class="btn outline sm"', '<p class="back"><a class="foot-link"')
     return text if ".foot-link{" in text and 'id="osn-footer"' not in text else set_block(
         text, "osn-footer", '<style id="osn-footer">\n%s</style>\n' % FOOTER_CSS, "head-end")
+
+
+# ---------------------------------------------------------------- the example inside "Search this chapter"
+SEARCH_HINT = {      # chapters whose example found nothing, or that had none; the others keep their own
+    "CNS01": "SBAR, consent", "CNS02": "N95, fit test", "CNS03": "logroll, transfer belt", "CNS04": "Braden, mitred corner", "CNS05": "NEWS2, apical pulse",
+    "CNS06": "crackles, capillary refill", "CNS07": "PCA, FLACC", "CNS08": "dysphagia, bolus feed", "CNS09": "bladder scanner, CAUTI", "CNS10": "stoma, enema",
+    "CNS11": "midstream urine, MRSA", "CNS12": "eMAR, spacer", "CNS13": "deltoid, ampule", "CNS14": "phlebitis, PICC", "CNS15": "slough, sterile field",
+    "CNS16": "chest tube, CPAP", "CNS17": "DVT, ileus", "CNS18": "seizure, restraint", "CNS19": "AED, naloxone", "CNS20": "lochia, Apgar",
+    "Ch02": "equity, trauma", "Ch13": "empyema, CURB-65", "Ch14": "spacer, PaCO2", "Ch18": "afterload, tamponade", "Ch27": "dialysis, eGFR", "Ch29": "colposcopy, cystocele",
+    "Ch36": "glaucoma, vertigo"}
+
+
+def search_hint(page, text):
+    """An example in the search box has to find something in that chapter. Stops the build if one does not."""
+    m, name = re.search(r'<input[^>]*\bid="q"[^>]*>', text), re.split(r"[_.]", os.path.basename(page))[0]
+    if not m or not re.match(r"(Ch|CNS|SM)\w+$", name):
+        return text
+    box = m.group(0)
+    if name in SEARCH_HINT:
+        hint = 'placeholder="e.g. %s"' % SEARCH_HINT[name]
+        body = re.sub(r"<[^>]+>", "", text[text.index('id="data"'):]).lower()
+        lost = [w for w in SEARCH_HINT[name].split(", ") if w.lower() not in body]
+        assert not lost, "%s: the search box suggests %s, which is not in the chapter" % (name, lost)
+        box = re.sub(r'placeholder="[^"]*"', hint, box) if "placeholder=" in box else box[:-1] + " " + hint + ">"
+    return text.replace(m.group(0), box.replace('placeholder="e.g., ', 'placeholder="e.g. '))
+
+
+BOOK_FOOTER_CSS = """/* One footer for every book page: under the logo, with the links in a row, as on the site's own pages (optimize_site.py) */
+footer.osn-footer.osn-footer{text-align:left!important;margin:0!important;width:auto!important;max-width:none!important;padding:1.4rem var(--osn-edge,1.1rem) 1.1rem!important;font-size:.875rem!important;line-height:1.6!important}
+footer.osn-footer.osn-footer p{max-width:none!important;margin:0!important;padding:0!important;text-align:left!important;font-size:inherit!important}
+footer.osn-footer.osn-footer .osn-foot-links{display:flex;flex-wrap:wrap;align-items:center;gap:0 1.5rem;margin-top:.3rem!important}
+footer.osn-footer.osn-footer .osn-foot-links a{display:inline-flex;align-items:center;min-height:44px;font-weight:600}
+footer.osn-footer.osn-footer .osn-foot-mail{display:inline-flex;flex-wrap:wrap;align-items:center;gap:0 .35em}
+@media (max-width:40em){footer.osn-footer.osn-footer{padding-left:var(--osn-edge,1rem)!important;padding-right:var(--osn-edge,1rem)!important}}
+"""
+
+
+def book_footer(text):
+    """The footer of a chapter, contents or reference page: the homepage's words, and the links in a row of their own."""
+    foot = re.search(r'<footer class="osn-footer"[^>]*>.*?</footer>', text, re.S)
+    if not foot:
+        return text
+    old, new = foot.group(0), foot.group(0)
+    if "osn-foot-links" not in old:
+        links = re.findall(r'<a href="(\.\./[^"]+)"[^>]*>(.*?)</a>', old)
+        new = ('<footer class="osn-footer" role="contentinfo">\n  <p><strong>OpenSourceNursing.ca</strong>, written and maintained by <strong>Andrew Lee, BEd, BN, MN, RN, CCN(C)</strong>.<br>\n'
+               '  All textbooks, lecture presentations, and clinical tools are licensed under <a href="https://creativecommons.org/licenses/by-nc-sa/4.0/" target="_blank" rel="noopener">Creative Commons CC BY-NC-SA 4.0</a>.</p>\n'
+               '  <p class="osn-foot-links">' + "".join('<a href="%s">%s</a> ' % x for x in links) +
+               '<span class="osn-foot-mail">Contact: <a href="mailto:andrew@opensourcenursing.ca">andrew@opensourcenursing.ca</a></span></p>\n</footer>')
+        assert len(links) in (2, 3) and "mailto:" in old, "a footer this step does not know"
+    text = text.replace(old, new)
+    text = re.sub(r'(<footer class="osn-footer".*?</footer>)\s*</main>(\s*</div>)?', r"</main>\2\n\1", text, flags=re.S)      # Chapter 36 had it inside the text
+    return set_block(text, "osn-foot", '<style id="osn-foot">\n%s</style>\n' % BOOK_FOOTER_CSS, "head-end")
 
 
 # ---------------------------------------------------------------- "Continue reading" on the homepage
@@ -1641,7 +1692,7 @@ REPORT = r'''<script id="osn-report">
   if(!mail || !data) return;
   var a = document.createElement("a");
   a.textContent = "Report a mistake on this page"; if(mail.className) a.className = mail.className; if(mail.getAttribute("style")) a.setAttribute("style", mail.getAttribute("style"));
-  mail.after(" \u2022 ", a);
+  (mail.closest(".osn-foot-mail") || mail).before(a, " ");
   function fill(){
     D = D || JSON.parse(data.textContent);
     var id = decodeURIComponent(location.hash.slice(1)).split("~")[0], P = D.pages, page = P.filter(function(p){ return p.id === id; })[0] || P.filter(function(p){ return id.indexOf(p.id + "-") === 0; })[0] || P[0];
@@ -2063,6 +2114,14 @@ html body #side.osn-side .osn-s-all[hidden]{display:none}
 .osn-hits a{display:block;padding:8px 10px;border:1px solid var(--sm-line);border-radius:6px;background:var(--sm-field);color:var(--sm-ink);font-size:13.5px;line-height:1.4;text-decoration:none;overflow-wrap:anywhere}
 .osn-hits a:hover{background:var(--sm-cur)}
 .osn-hits a strong{display:block;color:var(--sm-title);font-size:14px}
+/* the results of every chapter: a ruled list with one preview each (SIDE_JS) */
+html body #side.osn-side :is(#results,#searchResults,#sr) :is(ul,ol,li){list-style:none!important;margin:0!important;padding:0!important;border:0!important;background:none!important}
+html body #side.osn-side :is(a,button).osn-r{display:block!important;width:100%!important;min-height:44px!important;margin:0!important;padding:9px 4px!important;border:0!important;border-top:1px solid var(--sm-track)!important;border-radius:0!important;background:none!important;box-shadow:none!important;color:var(--sm-ink)!important;font-size:13.5px!important;font-weight:400!important;line-height:1.45!important;text-align:left!important;text-decoration:none!important;white-space:normal!important;overflow-wrap:anywhere}
+html body #side.osn-side .osn-r:hover{background:var(--sm-cur)!important}
+html body #side.osn-side .osn-r::after,html body #side.osn-side .osn-r::before{content:none!important}
+html body #side.osn-side .osn-r .osn-r-t{display:block!important;margin:0!important;color:var(--sm-title)!important;font-size:14px!important;font-weight:700!important}
+html body #side.osn-side .osn-r .osn-r-s{display:block!important;margin:2px 0 0!important;color:var(--sm-ink)!important;font-size:13.5px!important}
+html body #side.osn-side .osn-r mark{padding:0 1px;border-radius:2px;background:#FCE7A6;color:#1F2933}
 @media (pointer:coarse){html body #side.osn-side .portal-nav-row a{min-height:44px!important}html body #side.osn-side #toc a{padding-top:10px!important;padding-bottom:10px!important}html body #side.osn-side #q{font-size:16px!important}}
 /* How to use this chapter: folded until it is needed */
 main .osn-open details.osn-howto{margin:1.4rem 0 0}
@@ -2122,6 +2181,62 @@ SIDE_JS = r'''/* One side menu for every chapter (optimize_site.py). Each chapte
   }
   q.addEventListener("input", offer);
   window.addEventListener("pageshow", offer);
+  /* One preview for the results of every chapter: whole words from the page itself, with the search word marked.
+     The chapter still finds the pages and opens them; only the words inside each result are written again. */
+  var list = side.querySelector("#results,#searchResults,#sr"), data = document.getElementById("data"), D = null, texts = {};
+  if(!list || !data) return;
+  function plain(html){
+    var d = new DOMParser().parseFromString(String(html || ""), "text/html");
+    d.querySelectorAll("script,style,svg,.sr-only,.visually-hidden").forEach(function(e){ e.remove(); });
+    d.querySelectorAll("p,li,h1,h2,h3,h4,td,th,tr,div,section,figcaption,caption,summary,dt,dd,br,button").forEach(function(e){ e.after("\u2028"); });
+    d.querySelectorAll("span[class],b,strong").forEach(function(e){ if(e.nextSibling && /^[\p{L}\p{N}]/u.test(e.nextSibling.textContent) && /\p{L}{3}$/u.test(e.textContent)) e.after(" "); });
+    return d.body.textContent.replace(/\s*\u2028[\s\u2028]*/g, "\u2028").replace(/[^\S\u2028]+/g, " ").replace(/ ([.,;:)])/g, "$1").replace(/^\u2028|\u2028$/g, "").trim();
+  }
+  function words(x){ return typeof x === "string" ? (x.length > 2 ? x + " " : "") : x && typeof x === "object" ? Object.values(x).map(words).join(" ") : ""; }
+  function textOf(p){
+    if(texts[p.id] === undefined){
+      var t = plain(p.html);
+      (p.qids || []).forEach(function(i){ var x = Array.isArray(D.questions) ? D.questions.filter(function(y){ return y.id === i; })[0] : D.questions[i]; if(x) t += " " + plain(x.stem) + " " + plain(words(x.opts)); });
+      if(p.kind === "terms" || p.id === "terms") (D.terms || []).forEach(function(x){ t += " " + plain(x.t + ": " + x.d); });
+      texts[p.id] = t.indexOf(p.osnT) === 0 ? t.slice(p.osnT.length).trim() : t;
+    }
+    return texts[p.id];
+  }
+  function place(t, w){      /* where the word starts, at the start of a word if it can be */
+    var low = t.replace(/\u0130/g, "I").toLowerCase(), i = low.indexOf(w), first = i;
+    while(i > 0 && /[\p{L}\p{N}]/u.test(t.charAt(i - 1))) i = low.indexOf(w, i + 1);
+    return low.length !== t.length ? -1 : i < 0 ? first : i;
+  }
+  function again(){
+    var v = q.value.trim().toLowerCase();
+    if(v.length < 2) return;
+    D = D || JSON.parse(data.textContent);
+    D.pages.forEach(function(p){ if(p.osnT === undefined) p.osnT = plain(p.title); });
+    list.querySelectorAll("a,button").forEach(function(a){
+      if(a.osnFor === v && a.querySelector(".osn-r-t")) return;
+      var id = (a.getAttribute("href") || "").replace(/^[^#]*#?/, "") || a.dataset.id || a.dataset.go, said = a.textContent.replace(/\s+/g, " ").trim(),
+          p = D.pages.filter(function(x){ return x.id === id; })[0] || D.pages.filter(function(x){ return said.indexOf(x.osnT) === 0; }).sort(function(x, y){ return y.osnT.length - x.osnT.length; })[0];
+      if(!p) return;
+      var t = textOf(p), w = v, i = place(t, w);
+      if(i < 0) v.split(/\s+/).filter(function(x){ return x.length > 2; }).some(function(x){ i = place(t, w = x); return i >= 0; });
+      var name = document.createElement("b"); name.className = "osn-r-t"; name.textContent = p.osnT;
+      a.textContent = ""; a.append(name); a.osnFor = v; a.classList.add("osn-r");
+      if(i < 0){      /* say where it is without showing the answer */
+        var why = (p.qids || []).some(function(n){ var x = D.questions.filter(function(y){ return y.id === n; })[0]; return x && place(plain(words(x.rat)), v) >= 0; });
+        if(why){ var note = document.createElement("span"); note.className = "osn-r-s"; note.textContent = "In the explanation of an answer"; a.append(note); }
+        return;
+      }
+      var s = i < 50 ? 0 : t.indexOf(" ", i - 50) + 1, e = Math.min(t.length, i + w.length + 80), line = t.lastIndexOf("\u2028", i - 1) + 1, stop = 0;
+      if(s > i) s = i;
+      if(line > s) s = line; stop = t.indexOf("\u2028", Math.max(i + w.length, s + 60));      /* a preview starts in the word's own paragraph or table cell */
+      if(stop > 0 && stop < e) e = stop;
+      while(e < t.length && !/\s/.test(t.charAt(e))) e++;
+      var some = document.createElement("span"), m = document.createElement("mark"); some.className = "osn-r-s"; m.textContent = t.slice(i, i + w.length);
+      some.append((s && s !== line ? "\u2026 " : "") + t.slice(s, i), m, t.slice(i + w.length, e).replace(/\u2028/g, " ") + (e < t.length && e !== stop ? " \u2026" : ""));
+      a.append(some);
+    });
+  }
+  new MutationObserver(again).observe(list, {childList: true, subtree: true});
 })();
 '''
 
@@ -2294,6 +2409,8 @@ def site_extras(all_pages, dry):
         if ld:
             block = '<script id="osn-jsonld" type="application/ld+json">\n%s\n</script>\n' % json.dumps(ld, ensure_ascii=False, indent=1).replace("</", "<\\/")
             text = set_block(text, "osn-jsonld", block, "head-end")
+        text = book_footer(text)
+        text = search_hint(page, text)
         text = text_size(page, text)
         if text != old:
             if not dry:

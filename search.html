@@ -620,6 +620,7 @@ main:focus{outline:none}
 @media (max-width:40em){.find-band{padding:20px 16px}}
 :where(main.page a:not([class])){color:var(--primary)}      /* no link in the browser's own blue */
 @media screen{body:has(>.site-footer){display:flex;flex-direction:column;min-height:100vh;min-height:100dvh}body:has(>.site-footer)>*{flex:0 0 auto}body:has(>.site-footer)>main{flex:1 0 auto;width:100%}}      /* on a short page the footer stays at the foot of the screen */
+@media (min-width:40.01em){main.page:not(.wide){margin-left:max(0px,calc((100% - var(--page-w))/2));margin-right:0}}      /* the text starts under the logo, in line with the footer */
 </style>
 <style id="osn-search-page">
 .search-form{display:grid;grid-template-columns:minmax(0,1fr);gap:12px;margin:18px 0 8px}
@@ -630,7 +631,7 @@ main:focus{outline:none}
 .search-form .n{color:var(--muted);font-size:.875rem;font-variant-numeric:tabular-nums}
 .search-more{margin:20px 0 0}
 .search-form input[type=radio]{width:18px;height:18px;accent-color:var(--primary)}
-.site-tools{margin:16px 0 0;padding:10px 14px;border-left:4px solid var(--primary);background:var(--surface);line-height:1.9}
+.site-tools{margin:16px 0 0;padding:10px 0 0;border-top:1px solid var(--line);line-height:1.9}
 .site-tools span{margin-right:14px}
 #siteSims a{display:table;margin:2px 0;line-height:1.45;padding:3px 0}
 .site-tools a{margin-right:14px;color:var(--primary);font-weight:700;text-underline-offset:3px}
@@ -866,14 +867,26 @@ main.page li>a:not([class]){color:var(--primary);font-weight:600;text-decoration
       for (var j = i, n = 0; j < all.length && all[j][0] < all[i][0] + 170; j++) n++;
       if (n > best) { best = n; at = all[i][0]; }
     }
-    if (at < 0) at = 0;
-    var a = Math.max(0, at - 90), b = Math.min(p.x.length, at + 170);
-    while (a > 0 && a > at - 120 && p.x.charAt(a - 1) !== " ") a--;
+    /* the page's heading is already shown above the preview, so do not repeat it */
+    var top = p.x.indexOf(p.h) === 0 ? p.h.length : 0;
+    while (/[\s.:]/.test(p.x.charAt(top)) && top) top++;
+    if (at < top) { at = top; all.some(function (m) { if (m[0] >= top) { at = m[0]; return true; } }); }
+    var a = Math.max(top, at - 90), b = Math.min(p.x.length, at + 170);
+    while (a > top && a > at - 120 && p.x.charAt(a - 1) !== " ") a--;
     while (b < p.x.length && b < at + 200 && p.x.charAt(b) !== " ") b++;
     var html = "", pos = a;
     all.forEach(function (m) { if (m[0] < pos || m[1] > b) return; html += esc(p.x.slice(pos, m[0])) + "<mark>" + esc(p.x.slice(m[0], m[1])) + "</mark>"; pos = m[1]; });
     html += esc(p.x.slice(pos, b));
-    return (a > 0 ? "… " : "") + html + (b < p.x.length ? " …" : "");
+    return (a > top ? "… " : "") + html + (b < p.x.length ? " …" : "");
+  }
+
+  /* the heading, with the words that were searched for highlighted */
+  function heading(p, ts, loose) {
+    var all = [], html = "", pos = 0;
+    ts.forEach(function (alts) { alts.forEach(function (t) { all = all.concat(places(p.nh, t, 10, loose)); }); });
+    all.sort(function (x, y) { return x[0] - y[0] || y[1] - x[1]; });
+    all.forEach(function (m) { if (m[0] < pos) return; html += esc(p.h.slice(pos, m[0])) + "<mark>" + esc(p.h.slice(m[0], m[1])) + "</mark>"; pos = m[1]; });
+    return html + esc(p.h.slice(pos));
   }
 
   function find(ts, whole, which, loose) {
@@ -1023,7 +1036,7 @@ main.page li>a:not([class]){color:var(--primary);font-weight:600;text-decoration
       var p = h[1];
       return '<li><a class="hit" href="' + esc(address(p, ts, loose)) + '">' +
         '<span class="where">' + esc((/^Ch\. /.test(p.c) ? "Med-Surg " : "") + p.c + " · " + p.t) + '</span>' +
-        '<span class="what">' + esc(p.h) + '</span>' +
+        '<span class="what">' + heading(p, ts, loose) + '</span>' +
         '<span class="snip">' + snippet(p, ts, loose) + '</span></a></li>';
     };
     list.innerHTML = shown.map(draw).join("");

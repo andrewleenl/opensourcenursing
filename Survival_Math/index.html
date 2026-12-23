@@ -400,6 +400,7 @@ ol.sm-checks>li p{margin:.3rem 0 0}
 /* Contents page */
 .sm-wide{max-width:62rem;margin:0 auto;padding:2rem clamp(1rem,4vw,3rem) 3rem}
 .sm-sheet .tbl table{min-width:34rem}.fxs .ln{display:block;padding-left:1em;text-indent:-1em}
+@media screen and (max-width:40em){main.sm-sheet .tbl[aria-label*="ounding"] :is(th,td){white-space:normal!important}main.sm-sheet .tbl[aria-label^="Start with"] table{min-width:0;width:100%;table-layout:fixed}main.sm-sheet .tbl[aria-label^="Start with"] th:first-child{width:35%}main.sm-sheet .tbl[aria-label^="Start with"] th:nth-child(2){width:30%}main.sm-sheet .tbl[aria-label^="Start with"] :is(th,td){white-space:normal!important;padding-left:.4rem;padding-right:.4rem;overflow-wrap:break-word}}
 .sm-wide .tbl td.fx{font-family:var(--osn-mono);font-size:.9rem}
 @media print{.plug,.numrow{break-inside:avoid}}
 /* main only takes focus so screen readers land on the new page; it is not a control, so no focus ring around the whole page */
@@ -437,7 +438,7 @@ ol.sm-checks>li p{margin:.3rem 0 0}
 
 /* glossary page */
 .sm-gloss dl.gloss{columns:2 22rem;column-gap:2.4rem;margin:1.6rem 0 0}
-.sm-gloss dl.gloss dt{font-weight:700;color:var(--accent);margin-top:.8rem;break-after:avoid}
+.sm-gloss dl.gloss dt{font-weight:700;color:var(--accent);margin-top:.7rem;padding-top:.7rem;border-top:1px solid var(--line);break-after:avoid}.sm-gloss dl.gloss dt:first-of-type{margin-top:0}
 .sm-gloss dl.gloss dd{margin:.15rem 0 0;break-before:avoid}
 .sm-gloss .gch{color:var(--muted);font-size:.88em;white-space:nowrap}
 /* ==== contents page: the cover beside the title, then one ruled list for each part ==== */
@@ -621,10 +622,8 @@ html[data-theme="dark"] .osn-logo-title.on-light{display:none}
 @media (max-width:37.5em){.osn-header.osn-header :is(.osn-sub,.brand-sub,.brand .sub,.brand>span:not([class])):not(:has(img)){display:none}}      /* one line on a phone in every chapter */
 body:has(main.sm-wide){--osn-edge:max(clamp(1rem,4vw,3rem),calc(50% - 31rem + clamp(1rem,4vw,3rem)))}      /* the contents, glossary and sheet pages: header, text and footer start on one line */
 body:has(main.sm-wide) :is(.osn-header.osn-header,footer.osn-footer){padding-left:var(--osn-edge)!important;padding-right:var(--osn-edge)!important}
-body:has(main.sm-wide) footer.osn-footer{text-align:left!important}
-body:has(main.sm-wide) footer.osn-footer>*{max-width:none;margin-left:0;margin-right:0;padding-left:0;padding-right:0}
-@media screen{:root[data-theme="dark"] main.sm-wide :is(h1,h2,h3,.ti,.sm-part){color:#C9D8EA!important}}      /* dark theme: the same heading blue as the chapters */
-@media screen and (prefers-color-scheme:dark){:root:not([data-theme="light"]) main.sm-wide :is(h1,h2,h3,.ti,.sm-part){color:#C9D8EA!important}}
+@media screen{:root[data-theme="dark"] main.sm-wide :is(h1,h2,h3,.ti,.sm-part,.gloss dt){color:#C9D8EA!important}}      /* dark theme: the same heading blue as the chapters */
+@media screen and (prefers-color-scheme:dark){:root:not([data-theme="light"]) main.sm-wide :is(h1,h2,h3,.ti,.sm-part,.gloss dt){color:#C9D8EA!important}}
 </style>
 <script id="osn-jsonld" type="application/ld+json">
 {
@@ -653,6 +652,15 @@ body:has(main.sm-wide) footer.osn-footer>*{max-width:none;margin-left:0;margin-r
  "educationalLevel": "Practical nursing and registered nursing students"
 }
 </script>
+<style id="osn-foot">
+/* One footer for every book page: under the logo, with the links in a row, as on the site's own pages (optimize_site.py) */
+footer.osn-footer.osn-footer{text-align:left!important;margin:0!important;width:auto!important;max-width:none!important;padding:1.4rem var(--osn-edge,1.1rem) 1.1rem!important;font-size:.875rem!important;line-height:1.6!important}
+footer.osn-footer.osn-footer p{max-width:none!important;margin:0!important;padding:0!important;text-align:left!important;font-size:inherit!important}
+footer.osn-footer.osn-footer .osn-foot-links{display:flex;flex-wrap:wrap;align-items:center;gap:0 1.5rem;margin-top:.3rem!important}
+footer.osn-footer.osn-footer .osn-foot-links a{display:inline-flex;align-items:center;min-height:44px;font-weight:600}
+footer.osn-footer.osn-footer .osn-foot-mail{display:inline-flex;flex-wrap:wrap;align-items:center;gap:0 .35em}
+@media (max-width:40em){footer.osn-footer.osn-footer{padding-left:var(--osn-edge,1rem)!important;padding-right:var(--osn-edge,1rem)!important}}
+</style>
 </head>
 <body>
 <a class="skip" href="#main">Skip to content</a>
@@ -738,8 +746,9 @@ body:has(main.sm-wide) footer.osn-footer>*{max-width:none;margin-left:0;margin-r
 <p class="osn-x-row"><a class="osn-x-btn" href="Survival_Math_For_Instructors.html">For instructors →</a></p>
 </main>
 <footer class="osn-footer" role="contentinfo">
-  <p>OpenSourceNursing.ca — Authored &amp; Maintained by Andrew Lee, BEd, BN, MN, RN, CCN(C) • Open Source Nursing. All textbooks, lecture presentations, and clinical tools are licensed under <a href="https://creativecommons.org/licenses/by-nc-sa/4.0/" target="_blank" rel="noopener">Creative Commons CC BY-NC-SA 4.0</a>.</p>
-  <p>Contact: <a href="mailto:andrew@opensourcenursing.ca">andrew@opensourcenursing.ca</a> • <a href="../errata">Errata &amp; Corrections</a> • <a href="../accessibility">Accessibility Statement</a></p>
+  <p><strong>OpenSourceNursing.ca</strong>, written and maintained by <strong>Andrew Lee, BEd, BN, MN, RN, CCN(C)</strong>.<br>
+  All textbooks, lecture presentations, and clinical tools are licensed under <a href="https://creativecommons.org/licenses/by-nc-sa/4.0/" target="_blank" rel="noopener">Creative Commons CC BY-NC-SA 4.0</a>.</p>
+  <p class="osn-foot-links"><a href="../errata">Errata &amp; Corrections</a> <a href="../accessibility">Accessibility Statement</a> <span class="osn-foot-mail">Contact: <a href="mailto:andrew@opensourcenursing.ca">andrew@opensourcenursing.ca</a></span></p>
 </footer>
 <script id="osn-theme-sync">
 /* Site-wide theme (optimize_site.py). One Light, Dark or Auto choice for the whole site, kept in localStorage "osn-theme".
