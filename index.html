@@ -458,9 +458,10 @@ main a:not([class]){color:var(--accent-ink)}   /* links in running text: never t
 @media (min-width:32.5625em) and (max-width:47.5em){.hl-tools .hl{display:grid;grid-template-columns:232px minmax(0,1fr);grid-template-rows:auto auto 1fr;gap:4px 24px}.hl-tools .hl-shot{grid-row:1/-1;margin:0}}
 @media (max-width:30em){.hl-book{grid-template-columns:116px minmax(0,1fr);gap:0 18px;align-items:start}.hl-book h3{font-size:1.1875rem}.hl-book p{font-size:.9375rem}}
 
-#instructors,#about{scroll-margin-top:96px}
-#instructors:focus,#about:focus{outline:none}
+#instructors,#ai,#about{scroll-margin-top:96px}
+#instructors:focus,#ai:focus,#about:focus{outline:none}
 .use-note>p{margin:0 0 18px;max-width:75ch}
+.use-note>p:last-child{margin-bottom:0}
 /* Why everything here is free: a full-width band under the tools */
 .why{position:relative;isolation:isolate;margin:56px 0 0;padding:44px 0 48px;color:#FFFFFF}
 .why::before{content:"";position:absolute;z-index:-1;top:0;bottom:0;left:calc(50% - 50vw);right:calc(50% - 50vw);background:var(--hero-bg)}
@@ -791,6 +792,10 @@ html body main>:last-child{margin-bottom:0}
       <li><a href="Medical-Surgical_Nursing/Ch35_Skin_Wounds_and_Burns.html">Chapter 35: Skin, Wounds and Burns</a></li>
       <li><a href="Medical-Surgical_Nursing/Ch36_Eye_and_Ear_Disorders.html">Chapter 36: Eye and Ear Disorders</a></li>
   </ul>
+  <h2 id="ai">On the use of AI</h2>
+  <p>This site was built with the help of artificial intelligence. I say so plainly, because a resource that asks for your trust should not hide how it was made.</p>
+  <p>A tool can draft a sentence. It cannot stand at a bedside, and it cannot be held to account. Nursing knowledge is earned in practice and owed to patients, and no machine carries that debt. I do. Every chapter, question and simulation here has passed through my judgment as a nurse and a teacher, and its errors are mine alone.</p>
+  <p>AI has let one person build what once took a publisher. I believe that is worth something, so long as the work stays free, open to correction, and clear about its origins. If you find a mistake, tell me. Open work is corrected in the open.</p>
   <h2 id="about">About the author</h2>
   <p>Andrew Lee, BEd, BN, MN, RN, CCN(C), is a Professor of Nursing at Loyalist College in Belleville, Ontario, where he has taught in the Practical Nursing program since 2018. He is a Registered Nurse with a cardiovascular nursing specialty certification and a background in cardiac and critical care. He writes the textbooks and builds the simulator and games on this site so that cost is never a barrier between a nursing student and safe practice.</p>
   <ul>
@@ -861,6 +866,16 @@ html body main>:last-child{margin-bottom:0}
       '<p class="why-lead">' + PULL[0] + '</p>' +
       '<p class="why-lead">' + PULL[1] + '</p>' +
       '<p class="why-licence">' + LICENCE + '</p>' +
+    '</section>';
+  }
+
+  /* On the use of AI: between For instructors and About the author */
+  function renderAiHtml() {
+    return '<section class="home-sec use-note" id="ai" tabindex="-1" aria-labelledby="aiTitle">' +
+      '<h2 class="home-h" id="aiTitle">On the use of AI</h2>' +
+      '<p>This site was built with the help of artificial intelligence. I say so plainly, because a resource that asks for your trust should not hide how it was made.</p>' +
+      '<p>A tool can draft a sentence. It cannot stand at a bedside, and it cannot be held to account. Nursing knowledge is earned in practice and owed to patients, and no machine carries that debt. I do. Every chapter, question and simulation here has passed through my judgment as a nurse and a teacher, and its errors are mine alone.</p>' +
+      '<p>AI has let one person build what once took a publisher. I believe that is worth something, so long as the work stays free, open to correction, and clear about its origins. If you find a mistake, tell me. Open work is corrected in the open.</p>' +
     '</section>';
   }
 
@@ -1121,6 +1136,7 @@ html body main>:last-child{margin-bottom:0}
       '<section class="home-sec" aria-labelledby="toolsTitle"><h2 class="home-h" id="toolsTitle">Simulator and games</h2>' + toolsHtml() + '</section>' +
       renderWhyHtml() +
       renderOpenNoteHtml() +
+      renderAiHtml() +
       renderAboutHtml();
   }
 
