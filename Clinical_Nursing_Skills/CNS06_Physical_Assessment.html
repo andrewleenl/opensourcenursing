@@ -208,7 +208,7 @@ dl.termlist dd{margin:.1rem 0 0 0}
 .osn-footer p{margin:.3rem auto;max-width:60rem}
 .osn-footer a{color:#fff}
 
-@media (max-width:900px){
+@media (max-width:56.25em){
   .layout{grid-template-columns:1fr}
   .side{position:fixed;inset:calc(63px + env(safe-area-inset-top,0px)) 0 0 0;height:auto;z-index:40;transform:translateX(-100%);transition:transform .2s;border-right:0;padding-bottom:calc(1rem + env(safe-area-inset-bottom,0px))}
   .side.open{transform:none}
@@ -217,14 +217,14 @@ dl.termlist dd{margin:.1rem 0 0 0}
   .intoc{columns:1}
   .fig-row{grid-template-columns:1fr}
 }
-@media (max-width:520px){.brand-sub{display:none}h1{font-size:1.55rem}}
+@media (max-width:32.5em){.brand-sub{display:none}h1{font-size:1.55rem}}
 @media print{.side,.osn-header,.pager,.btn-row,.osn-header .menu-btn{display:none}.layout{display:block}}
 </style>
 <style id="osn-ehr-style">
 /* iPhone and iPad behaviour */
 a,button,summary,label,select,input,textarea,[role=button]{touch-action:manipulation}
 @media (pointer:coarse){
-  input,select,textarea{font-size:16px}
+  input,select,textarea{font-size:1rem}
   .toc a{padding-top:14px;padding-bottom:14px}
   button,.btn,[role=button]{min-height:44px}
 }
@@ -340,7 +340,7 @@ html body .osn-header [class*="crest"]{display:block!important;flex:none;width:a
 html[data-theme="dark"] .osn-logo-title.on-dark{display:block}
 html[data-theme="dark"] .osn-logo-title.on-light{display:none}
 @media (prefers-color-scheme:dark){html:not([data-theme="light"]) .osn-logo-title.on-dark{display:block}html:not([data-theme="light"]) .osn-logo-title.on-light{display:none}}
-@media (max-width:700px){.osn-logo-mark{height:42px}.osn-logo-title{width:min(228px,50vw)}}
+@media (max-width:43.75em){.osn-logo-mark{height:42px}.osn-logo-title{width:min(228px,50vw)}}
 @media print{html .osn-logo-title.on-dark{display:none!important}html .osn-logo-title.on-light{display:block!important}}
 </style>
 <style id="osn-side-style">
@@ -351,41 +351,41 @@ html[data-theme="dark"] #side.osn-side{--sm-ink:#E6EBF1;--sm-title:#E6EBF1;--sm-
 html body #side.osn-side{background:var(--sm-bg)!important}
 html body #side.osn-side .brand{margin:0!important;padding:0!important;border:0!important}
 html body #side.osn-side .portal-nav-row{display:flex!important;gap:8px!important;margin:0 0 14px!important;padding:0!important;border:0!important;background:none!important}
-html body #side.osn-side .portal-nav-row a{flex:1 1 0!important;display:inline-flex!important;align-items:center!important;justify-content:center!important;min-height:40px!important;margin:0!important;padding:6px 10px!important;border:1.5px solid var(--sm-line)!important;border-radius:6px!important;background:transparent!important;color:var(--sm-title)!important;font-size:14px!important;font-weight:700!important;line-height:1.2!important;letter-spacing:0!important;text-transform:none!important;text-decoration:none!important;white-space:nowrap}
+html body #side.osn-side .portal-nav-row a{flex:1 1 0!important;display:inline-flex!important;align-items:center!important;justify-content:center!important;min-height:40px!important;margin:0!important;padding:6px 10px!important;border:1.5px solid var(--sm-line)!important;border-radius:6px!important;background:transparent!important;color:var(--sm-title)!important;font-size:.875rem!important;font-weight:700!important;line-height:1.2!important;letter-spacing:0!important;text-transform:none!important;text-decoration:none!important;white-space:nowrap}
 html body #side.osn-side .portal-nav-row a:hover{background:var(--sm-cur)!important}
 html body #side.osn-side .osn-s-book{display:none!important}
-html body #side.osn-side .osn-s-chap{display:block!important;margin:0 0 10px!important;padding:0!important;border:0!important;background:none!important;color:var(--sm-title)!important;font-family:inherit!important;font-size:17px!important;font-weight:700!important;font-style:normal!important;line-height:1.3!important;letter-spacing:0!important;text-transform:none!important}
+html body #side.osn-side .osn-s-chap{display:block!important;margin:0 0 10px!important;padding:0!important;border:0!important;background:none!important;color:var(--sm-title)!important;font-family:inherit!important;font-size:1.0625rem!important;font-weight:700!important;font-style:normal!important;line-height:1.3!important;letter-spacing:0!important;text-transform:none!important}
 html body #side.osn-side .osn-s-old{position:absolute!important;width:1px!important;height:1px!important;min-height:0!important;margin:-1px!important;padding:0!important;border:0!important;overflow:hidden!important;clip-path:inset(50%)!important;white-space:nowrap!important}
-.osn-s-prog{margin:0 0 14px;font-size:13.5px;line-height:1.4;color:var(--sm-mute)}
+.osn-s-prog{margin:0 0 14px;font-size:.84375rem;line-height:1.4;color:var(--sm-mute)}
 .osn-s-track{display:block;height:8px;margin:0 0 6px;border-radius:4px;background:var(--sm-track);overflow:hidden}
 .osn-s-track i{display:block;height:100%;width:0;border-radius:4px;background:#2E8B57}
-html body #side.osn-side label[for="q"]:not(.osn-s-old){position:static!important;display:block!important;width:auto!important;height:auto!important;clip:auto!important;clip-path:none!important;overflow:visible!important;margin:0 0 5px!important;padding:0!important;color:var(--sm-title)!important;font-size:14px!important;font-weight:700!important;font-style:normal!important;line-height:1.3!important;letter-spacing:0!important;text-transform:none!important}
-html body #side.osn-side #q{display:block!important;width:100%!important;min-height:44px!important;margin:0!important;padding:8px 12px!important;border:1.5px solid var(--sm-line)!important;border-radius:6px!important;background:var(--sm-field)!important;color:var(--sm-ink)!important;font-size:15px;font-weight:400!important}
-html body #side.osn-side #toc h2,html body #side.osn-side #toc h3,html body #side.osn-side #toc .toc-h{margin:18px 0 4px!important;padding:0 10px!important;border:0!important;background:none!important;color:var(--sm-mute)!important;font-family:inherit!important;font-size:13px!important;font-weight:700!important;line-height:1.3!important;letter-spacing:0!important;text-transform:none!important}
+html body #side.osn-side label[for="q"]:not(.osn-s-old){position:static!important;display:block!important;width:auto!important;height:auto!important;clip:auto!important;clip-path:none!important;overflow:visible!important;margin:0 0 5px!important;padding:0!important;color:var(--sm-title)!important;font-size:.875rem!important;font-weight:700!important;font-style:normal!important;line-height:1.3!important;letter-spacing:0!important;text-transform:none!important}
+html body #side.osn-side #q{display:block!important;width:100%!important;min-height:44px!important;margin:0!important;padding:8px 12px!important;border:1.5px solid var(--sm-line)!important;border-radius:6px!important;background:var(--sm-field)!important;color:var(--sm-ink)!important;font-size:.9375rem;font-weight:400!important}
+html body #side.osn-side #toc h2,html body #side.osn-side #toc h3,html body #side.osn-side #toc .toc-h{margin:18px 0 4px!important;padding:0 10px!important;border:0!important;background:none!important;color:var(--sm-mute)!important;font-family:inherit!important;font-size:.8125rem!important;font-weight:700!important;line-height:1.3!important;letter-spacing:0!important;text-transform:none!important}
 html body #side.osn-side #toc ul,html body #side.osn-side #toc ol{list-style:none!important;margin:0!important;padding:0!important}
 html body #side.osn-side #toc li{margin:0!important;padding:0!important;border:0!important}
-html body #side.osn-side #toc a{display:flex!important;align-items:baseline!important;justify-content:space-between!important;gap:8px!important;margin:0!important;padding:6px 10px!important;border:0!important;border-left:4px solid transparent!important;border-radius:0 6px 6px 0!important;background:transparent!important;box-shadow:none!important;color:var(--sm-ink)!important;font-size:15px!important;font-weight:400!important;line-height:1.35!important;text-decoration:none!important}
+html body #side.osn-side #toc a{display:flex!important;align-items:baseline!important;justify-content:space-between!important;gap:8px!important;margin:0!important;padding:6px 10px!important;border:0!important;border-left:4px solid transparent!important;border-radius:0 6px 6px 0!important;background:transparent!important;box-shadow:none!important;color:var(--sm-ink)!important;font-size:.9375rem!important;font-weight:400!important;line-height:1.35!important;text-decoration:none!important}
 html body #side.osn-side #toc a:hover{background:var(--sm-cur)!important}
 html body #side.osn-side #toc a[aria-current="page"]{border-left-color:var(--sm-red)!important;background:var(--sm-cur)!important;color:var(--sm-title)!important;font-weight:700!important}
 html body #side.osn-side #toc a>span{color:inherit!important}
 html body #side.osn-side #toc a>span:first-child:not([aria-hidden]){flex:1 1 auto}
 html body #side.osn-side #toc a>[aria-hidden]:first-child{order:2}
 html body #side.osn-side #toc a>[aria-hidden]:first-child+span{flex:1 1 auto}
-html body #side.osn-side #toc a>span+span:not([aria-hidden]+span){flex:none;font-size:13px!important;font-weight:400!important}
+html body #side.osn-side #toc a>span+span:not([aria-hidden]+span){flex:none;font-size:.8125rem!important;font-weight:400!important}
 html body #side.osn-side .theme:has([data-th]){display:none!important} /* chapter 2: the one Theme button below works these */
-html body #side.osn-side [data-osn-theme],html body #side.osn-side .theme-row button,html body #side.osn-side .theme button,html body #side.osn-side .side-foot button,html body #side.osn-side>button{min-height:44px!important;border:1.5px solid var(--sm-line)!important;border-radius:6px!important;font-size:14px!important;font-weight:700!important}
+html body #side.osn-side [data-osn-theme],html body #side.osn-side .theme-row button,html body #side.osn-side .theme button,html body #side.osn-side .side-foot button,html body #side.osn-side>button{min-height:44px!important;border:1.5px solid var(--sm-line)!important;border-radius:6px!important;font-size:.875rem!important;font-weight:700!important}
 html body #side.osn-side>button,html body #side.osn-side .theme-row>button:only-of-type,html body #side.osn-side .theme>button:only-of-type,html body #side.osn-side .side-foot>button:only-of-type{display:block!important;width:100%!important;background:transparent!important;color:var(--sm-title)!important}
-html body #side.osn-side .osn-s-all{display:block;margin:8px 0 0;padding:6px 0;color:var(--sm-title)!important;font-size:14px;font-weight:600;line-height:1.4;text-decoration:underline;text-underline-offset:3px;overflow-wrap:anywhere}
+html body #side.osn-side .osn-s-all{display:block;margin:8px 0 0;padding:6px 0;color:var(--sm-title)!important;font-size:.875rem;font-weight:600;line-height:1.4;text-decoration:underline;text-underline-offset:3px;overflow-wrap:anywhere}
 html body #side.osn-side .osn-s-all[hidden]{display:none}
 /* search results under the box (chapters 5, 9 and 26) */
-.osn-hits p{margin:8px 0 0!important;font-size:13.5px!important;color:var(--sm-mute)}
+.osn-hits p{margin:8px 0 0!important;font-size:.84375rem!important;color:var(--sm-mute)}
 .osn-hits p:empty{display:none}
 .osn-hits ul{list-style:none;margin:6px 0 0;padding:0;max-height:18rem;overflow:auto}
 .osn-hits li{margin:0 0 6px;padding:0}
-.osn-hits a{display:block;padding:8px 10px;border:1px solid var(--sm-line);border-radius:6px;background:var(--sm-field);color:var(--sm-ink);font-size:13.5px;line-height:1.4;text-decoration:none;overflow-wrap:anywhere}
+.osn-hits a{display:block;padding:8px 10px;border:1px solid var(--sm-line);border-radius:6px;background:var(--sm-field);color:var(--sm-ink);font-size:.84375rem;line-height:1.4;text-decoration:none;overflow-wrap:anywhere}
 .osn-hits a:hover{background:var(--sm-cur)}
-.osn-hits a strong{display:block;color:var(--sm-title);font-size:14px}
-@media (pointer:coarse){html body #side.osn-side .portal-nav-row a{min-height:44px!important}html body #side.osn-side #toc a{padding-top:10px!important;padding-bottom:10px!important}html body #side.osn-side #q{font-size:16px!important}}
+.osn-hits a strong{display:block;color:var(--sm-title);font-size:.875rem}
+@media (pointer:coarse){html body #side.osn-side .portal-nav-row a{min-height:44px!important}html body #side.osn-side #toc a{padding-top:10px!important;padding-bottom:10px!important}html body #side.osn-side #q{font-size:1rem!important}}
 /* How to use this chapter: folded until it is needed */
 main .osn-open details.osn-howto{margin:1.4rem 0 0}
 main .osn-open details.osn-howto>summary{color:var(--osn-hdr-title,#1E3A5F);font-size:.95rem}
@@ -398,14 +398,14 @@ main .osn-open details.osn-howto>ul.osn-how{margin-top:.9rem!important}
 .steps tr.crit th[scope=row],.steps tr.crit td:nth-child(2){font-weight:700}
 .steps .evt{display:block;margin-top:.2rem;font-size:.78rem;font-weight:700;line-height:1.25;color:var(--ink)}
 .steps .star{color:var(--terracotta-text,#B3261E)}
-@media(max-width:600px){.tbl table.steps,.tbl table.steps caption,.tbl table.steps tbody{display:block}
+@media(max-width:37.5em){.tbl table.steps,.tbl table.steps caption,.tbl table.steps tbody{display:block}
 .tbl table.steps thead{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
 .tbl table.steps tr{display:grid;grid-template-columns:3.1rem 1fr;padding:.65rem 0;border-bottom:1px solid #8a94a6}
 .tbl table.steps tbody th[scope=row]{grid-row:1/4;border:0!important;background:none!important;padding:.1rem 0!important}
 .tbl table.steps td{grid-column:2;border:0!important;padding:.1rem 0!important}
 .tbl table.steps td:nth-child(3)::before{content:"Why: ";font-weight:700}
 .tbl table.steps td:last-child::before{content:"Evidence: "}}
-@media(max-width:600px){.tbl table.lo{min-width:0;width:100%;table-layout:fixed;font-size:.85rem}
+@media(max-width:37.5em){.tbl table.lo{min-width:0;width:100%;table-layout:fixed;font-size:.85rem}
 .tbl table.lo th,.tbl table.lo td{padding:.45rem .3rem!important;hyphens:auto;overflow-wrap:break-word}
 .tbl table.lo th:nth-child(1){width:1.6rem}.tbl table.lo th:nth-child(3),.tbl table.lo th:nth-child(4){width:28.5%}.tbl table.lo th:nth-child(n+3),.tbl table.lo td:nth-child(n+3){font-size:.78rem!important;letter-spacing:0}}
 .vh{position:absolute!important;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap;border:0}
@@ -458,6 +458,15 @@ html{scroll-behavior:auto!important}      /* a new page opens at its top at once
 .osn-cite{display:flex;flex-wrap:wrap;align-items:center;gap:.4rem .9rem;margin:.5rem 0 1.4rem}
 .osn-cite button{min-height:44px;padding:.5rem 1rem;border:1.5px solid var(--line-strong,#66768A);border-radius:6px;background:var(--surface,#fff);color:var(--ink,#1F2933);font:inherit;font-weight:700;cursor:pointer}
 @media print{.osn-cite{display:none!important}}
+</style>
+<style id="osn-other-css">
+.osn-other{margin:2rem 0 1.5rem;padding:1rem 0 0;border-top:2px solid var(--line-strong,var(--line,#8A94A6))}
+.osn-other h2{margin:0 0 .4rem!important;padding:0!important;border:0!important;font-size:1.2rem!important}
+.osn-other ul+h2{margin-top:1.6rem!important}
+.osn-other ul{margin:.4rem 0 0;padding:0;list-style:none}
+.osn-other li{margin:0;padding:.55rem 0;border-bottom:1px solid var(--line,#D5DAE3)}
+.osn-other li:last-child{border-bottom:0}
+@media print{.osn-other{display:none!important}}
 </style>
 <style id="osn-book-style">
 /* ==== Textbook look, shared by all 36 chapters (_tools/book_look.css, added by optimize_site.py). book_look.js adds the bk- names.
@@ -527,7 +536,7 @@ html.bk :is(main,#_) .tbl :is(tbody th,td){padding:.55rem .7rem;background:none;
 html.bk :is(main,#_) .tbl tbody th{text-align:left;font-weight:700}
 html.bk :is(main,#_) .tbl tbody tr{background:none}
 html.bk :is(main,#_) .tbl tbody tr:first-child>*{border-top:0}
-@media (max-width:600px){
+@media (max-width:37.5em){
 html.bk :is(main,#_) .tbl table.bk-stack,html.bk :is(main,#_) .tbl table.bk-stack :is(caption,tbody,tr,th,td){display:block;width:auto;min-width:0;max-width:none}
 html.bk :is(main,#_) .tbl table.bk-stack thead{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
 html.bk :is(main,#_) .tbl table.bk-stack tbody tr{padding:.75rem 0;border-top:1px solid var(--line-strong)}
@@ -562,7 +571,7 @@ html.bk :is(main,#_) :not(.correct,.right,.is-right,.wrong,.incorrect,.is-wrong)
 html.bk :is(main,#_) .bk-q :is(.chip,.tag,.pill,.badge,.lvl){display:inline-block;padding:.05rem .55rem;background:none;border:1px solid var(--line-strong);border-radius:99px;font-size:.78rem;font-weight:600;line-height:1.5;letter-spacing:0;text-transform:none;color:var(--muted);vertical-align:.08em}
 html.bk :is(main,#_) .bk-score{display:block;width:auto;margin:0 0 1.3rem;padding:.6rem .9rem;background:var(--accent-soft);border:0;border-radius:4px;font-size:1rem;font-weight:700;color:var(--accent)}
 /* Survival Math: the typed answer and its button on one line */
-@media (min-width:601px){
+@media (min-width:37.5625em){
 html.bk :is(main,#_) .bk-q:has(>.numrow){display:flex;flex-wrap:wrap;align-items:center;gap:.7rem 1.1rem}
 html.bk :is(main,#_) .bk-q:has(>.numrow)>:is(p,.fb){flex:1 0 100%;margin:0!important}
 html.bk :is(main,#_) .bk-q:has(>.numrow)>.numrow{flex-wrap:nowrap;margin:0}
@@ -594,10 +603,10 @@ html.bk :is(main,#_) .pager a :is(small,.lbl,.dir,span:first-child:not(:last-chi
 /* the page area takes focus so screen readers start there; it is not a control, so it gets no ring */
 html.bk main:is(main,#_):is(:focus,:focus-visible){outline:none}
 html.bk .osn-header.osn-header [class*="book"]{font-size:.95rem!important;font-style:normal!important;font-weight:400!important}
-html.bk body #side.osn-side #toc a>.tick:first-child{order:2;flex:none;font-size:13px!important}
+html.bk body #side.osn-side #toc a>.tick:first-child{order:2;flex:none;font-size:.8125rem!important}
 html.bk body #side.osn-side #toc a>.tick:first-child+span{flex:1 1 auto!important;font-size:inherit!important}
 /* very narrow phones: long drug names and small data tables stay inside the page */
-@media screen and (max-width:400px){
+@media screen and (max-width:25em){
 html.bk main{overflow-wrap:break-word}
 html.bk :is(main,#_) .bk-opt>*{min-width:0;overflow-wrap:anywhere}
 html.bk :is(main,#_) .q-data{overflow-x:auto}
@@ -618,6 +627,27 @@ html.bk :is(main,#_) .bk-q button:not(.bk-opt,[role=radio],[role=checkbox],[aria
 }
 
 /* Windows high contrast (colours chosen by the reader): drawings keep their white backing, and the open page is ringed in the menu */
+/* The letter of an answer option stays on one line: on a phone "A." used to break into "A" and "." */
+html.bk :is(main,#_) :is(label,button,.opt,.bk-opt) :is(.let,.letter,.ltr,.lt,.ol){flex:none!important;white-space:nowrap!important}
+/* The "Correct" badge inside an answer (chapters 24 and 29): never narrower than its words, hidden while empty, on a line of its own on a phone */
+html.bk :is(main,#_) .bk-opt>.tag{flex:none!important;white-space:nowrap}
+html.bk :is(main,#_) .bk-opt>.tag:empty{display:none!important}
+@media (max-width:37.5em){html.bk :is(main,#_) .bk-opt:has(>.tag:not(:empty)){flex-wrap:wrap}html.bk :is(main,#_) .bk-opt:has(>.tag:not(:empty))>span:nth-last-child(2){flex:1 1 calc(100% - 5rem)!important}html.bk :is(main,#_) .bk-opt>.tag{margin-left:1.8rem!important}}
+/* The smallest phones: room for the unit beside a number box, and for long words in an ordering question */
+@media (max-width:22.5em){html.bk :is(main,#_) .q .opt>input.num{width:5.6rem}html.bk :is(main,#_) .q .opt.pick{flex-wrap:wrap}html.bk :is(main,#_) .q .opt.pick>span:last-child{flex:1 1 100%}}
+/* A phone with very large text (fewer than 19 letters' width): let long words break and rows wrap, so the page never scrolls sideways */
+@media (max-width:19em){
+html.bk :is(main,#_) :is(p,li,legend,h1,h2,h3,h4,td,th,span,label,figcaption){overflow-wrap:anywhere}
+html.bk :is(main,#_) :is(fieldset,legend,select,input,figure,article,section,.bk-wrap,.bk-flat){min-width:0;max-width:100%}
+html.bk :is(main,#_) :is(.opt,.bk-opt,.qf-pick,.qf-row,.qhead,.eq,.sm-card,.btn-row){flex-wrap:wrap}
+html.bk :is(main,#_) :is(.fig-row,.cards,.sm-pair,.qf-bow,.qf-row){display:block}
+html.bk :is(main,#_) :is(.fig-row,.cards,.sm-pair,.qf-bow)>*{width:auto!important;margin-bottom:.8rem}
+html.bk :is(main,#_) .eq{white-space:normal}
+html.bk header.osn-header{gap:.4rem;padding-left:.5rem;padding-right:.5rem}
+html.bk header.osn-header .osn-logo-mark{max-width:1.6rem;height:auto}
+html.bk header.osn-header :is(.brand,.osn-brand,.osn-titles){min-width:0}
+html.bk header.osn-header .brand>span{display:none}
+}
 @media (forced-colors:active){
 html.bk :is(main,#_) figure img,html.bk .bk-dialog img{forced-color-adjust:none;background:#fff}
 html.bk nav [aria-current]:not(:focus-visible){outline:2px solid Highlight;outline-offset:-2px}
@@ -1475,7 +1505,7 @@ render();
    and nowhere else. A page opened from a link still starts at the top. Added by optimize_site.py. */
 (function(){
   if(!window.history || !history.replaceState) return;
-  var timer = 0, want = null, busy = 0;
+  var timer = 0, want = null, busy = 0, count = 0;      /* count never goes back, so an old timer cannot act on a newer page */
   function keep(){
     clearTimeout(timer); timer = 0;
     if(busy) return;
@@ -1487,7 +1517,7 @@ render();
   }
   function stop(){ busy = 0; }
   function go(y){
-    var n = ++busy, tries = [0, 60, 180, 400, 800];
+    var n = busy = ++count, tries = [0, 60, 180, 400, 800];
     tries.forEach(function(ms, i){
       setTimeout(function(){
         if(busy !== n) return;
@@ -1640,18 +1670,176 @@ render();
   window.addEventListener("hashchange", function(){ picked = ""; fill(); });
   a.addEventListener("pointerdown", fill); a.addEventListener("focus", fill); a.addEventListener("click", fill);
   fill();
+  var log = document.querySelector('footer a[href="../errata"],[role=contentinfo] a[href="../errata"]');      /* the corrections page opens at this chapter's own */
+  if(log) log.href = "../errata#" + (/Medical-Surgical/.test(location.pathname) ? "med" : /Clinical_Nursing/.test(location.pathname) ? "clinical" : "survival") + "-" + String(D.meta.chapter || "").replace(/^(chapter|appendix)\s+/i, "").toLowerCase();
 })();
 </script>
 <script id="osn-pdf">
-/* The chapter's own PDF, beside "Start reading" (optimize_site.py adds this only when the file is in chapters/) */
+/* The chapter as a PDF, beside "Start reading" (optimize_site.py). Clinical Skills has a file for each chapter. The other
+   books open the unit or book PDF at the page where the chapter starts. */
 (function(){
+  var PDF = {"name": "Chapter PDF", "file": "chapters/CNS06_Physical_Assessment.pdf"};
   function draw(){
     var row = document.querySelector("main .osn-x-row"), first = row && row.querySelector("a");
     if(!first || row.querySelector(".osn-pdf")) return;
-    var a = document.createElement("a"); a.className = "osn-x-btn osn-pdf"; a.textContent = "Chapter PDF"; a.setAttribute("download", "");
-    a.href = "chapters/" + location.pathname.split("/").pop().replace(/\.html$/, "") + ".pdf"; first.after(a);
+    var a = document.createElement("a"); a.className = "osn-x-btn osn-pdf"; a.textContent = PDF.name; a.href = PDF.file;
+    if(/^chapters\//.test(PDF.file)) a.setAttribute("download", ""); else { a.target = "_blank"; a.rel = "noopener"; }
+    first.after(a);
   }
   draw(); window.addEventListener("hashchange", function(){ setTimeout(draw, 0); setTimeout(draw, 80); });
+})();
+</script>
+<script id="osn-other">
+/* At the end of the Summary page: the same topic in the other two books (_tools/other_books.json), and simulations that
+   practise it (_tools/sim_reading.json, which also gives the simulator its "Read more" list) (optimize_site.py) */
+(function(){
+  var BOOKS = [["../Medical-Surgical_Nursing/Ch12_Respiratory_Assessment_and_Oxygen_Therapy#s12-4", "Respiratory Assessment", "Medical-Surgical Nursing, Chapter 12"], ["../Medical-Surgical_Nursing/Ch16_Cardiac_Assessment_and_Dysrhythmias#s16-1", "Cardiovascular Health History and Physical Assessment", "Medical-Surgical Nursing, Chapter 16"], ["../Medical-Surgical_Nursing/Ch30_Neurologic_Assessment_and_Increased_Intracranial_Pressure#s30-1", "Level of Consciousness and the Glasgow Coma Scale", "Medical-Surgical Nursing, Chapter 30"]], SIMS = [["../ehrsim#m1", "Morning rounds: “She isn’t herself today”", "about 40 minutes"], ["../ehrsim#su1", "Post-op day 1: “That pill did nothing”", "about 40 minutes"], ["../ehrsim#p4", "08:00 insulin to start: “One unit per kilo an hour”", "about 55 minutes"]];
+  function list(s, id, title, L){
+    if(!L.length) return;
+    var h = document.createElement("h2"), u = document.createElement("ul");
+    h.id = id; h.textContent = title;
+    L.forEach(function(x){ var i = document.createElement("li"), a = document.createElement("a"); a.href = x[0]; a.textContent = x[1]; i.append(a, " (" + x[2] + ")"); u.append(i); });
+    s.append(h, u);
+  }
+  function draw(){
+    var main = document.querySelector("main"), pager = main && main.querySelector(".pager"), s = document.createElement("section");
+    var old = main.querySelector(".osn-other"), here = location.hash.slice(1) === "summary";
+    if(old && !here) old.remove();      /* some chapters keep the end of the page when they change it */
+    if(!pager || !here || old) return;
+    s.className = "osn-other"; s.setAttribute("aria-label", "More on this topic");
+    list(s, "osn-other-h", "In the other books", BOOKS); list(s, "osn-sims-h", "Practise in the EHR simulator", SIMS);
+    pager.before(s);
+  }
+  function soon(){ setTimeout(draw, 0); setTimeout(draw, 80); }
+  window.addEventListener("hashchange", soon); document.addEventListener("click", soon); soon();
+})();
+</script>
+<script id="osn-reread">
+/* After a question is answered: a link to the skill it tests. Each question names its skill in the chapter data.
+   Clinical Nursing Skills only: the explanations in Medical-Surgical Nursing link to their sections themselves (optimize_site.py) */
+(function(){
+  var D = JSON.parse(document.getElementById("data").textContent), Q = {}, P = {};
+  D.questions.forEach(function(q){ Q[q.id] = q; });
+  D.pages.forEach(function(p){ var m = /^\d+\.\d+/.exec(p.title); if(m) P[m[0]] = p; });
+  function draw(){
+    [].forEach.call(document.querySelectorAll('main .q[id^="card-"] .feedback'), function(f){
+      var q = Q[f.closest(".q").id.slice(5)];
+      if(!q || !f.querySelector(".verdict + div") || f.querySelector(".osn-reread")) return;      /* not answered yet, or done */
+      var L = (q.skill || []).map(function(s){ return P[s]; }).filter(Boolean), p = document.createElement("p"); if(!L.length) return;
+      p.className = "osn-reread"; p.append("Read again: ");
+      L.forEach(function(x, i){ var a = document.createElement("a"); a.href = "#" + x.id; a.textContent = x.title; p.append(i ? ", " : "", a); });
+      f.append(p);
+    });
+  }
+  function soon(){ setTimeout(draw, 0); setTimeout(draw, 80); }
+  document.addEventListener("click", soon); window.addEventListener("hashchange", soon); soon();
+})();
+</script>
+<script id="osn-figref">
+/* "Table 5.4", "Figure 5.2", "Section 5.3" and "Chapter 12" in the text become links when they are on another page.
+   The first mention on a page (or in one question) is enough. REFS is made by book_refs() in optimize_site.py from the
+   captions and page titles: a number that the book does not have is never a link, so sections of laws stay plain text.
+   On the References page only the number that opens a credit is ours; the others belong to the source. */
+(function(){
+  var REFS = {"Chapter 10":"CNS10_Bowel_Ostomy","Chapter 15":"CNS15_Wound_Care","Chapter 19":"CNS19_Emergency_Response","Chapter 20":"CNS20_Lifespan","Chapter 5":"CNS05_Vital_Signs","Chapter 7":"CNS07_Pain_Comfort","Chapter 9":"CNS09_Urinary","Figure 1.1":"CNS01_Foundations#s01-1","Figure 5.6":"CNS05_Vital_Signs#s05-1","Figure 6.1":"#s06-1","Figure 6.10":"#s06-4","Figure 6.11":"#s06-4","Figure 6.12":"#s06-4","Figure 6.13":"#s06-4","Figure 6.14":"#s06-5","Figure 6.15":"#s06-5","Figure 6.16":"#s06-6","Figure 6.17":"#s06-6","Figure 6.18":"#s06-6","Figure 6.19":"#s06-6","Figure 6.2":"#s06-1","Figure 6.20":"#s06-6","Figure 6.21":"#s06-6","Figure 6.22":"#s06-6","Figure 6.23":"#s06-7","Figure 6.24":"#s06-7","Figure 6.25":"#s06-7","Figure 6.26":"#s06-8","Figure 6.27":"#s06-8","Figure 6.28":"#s06-8","Figure 6.29":"#s06-8","Figure 6.3":"#s06-1","Figure 6.30":"#s06-8","Figure 6.31":"#s06-9","Figure 6.32":"#s06-10","Figure 6.33":"#s06-10","Figure 6.4":"#s06-2","Figure 6.5":"#s06-3","Figure 6.6":"#s06-3","Figure 6.7":"#s06-3","Figure 6.8":"#s06-4","Figure 6.9":"#s06-4","Figure 8.7":"CNS08_Nutrition_Enteral#s08-4","Section 1.1":"CNS01_Foundations#s01-1","Section 1.3":"CNS01_Foundations#s01-3","Section 1.6":"CNS01_Foundations#s01-6","Section 16.2":"CNS16_Respiratory#s16-2","Section 18.1":"CNS18_Client_Safety#s18-1","Section 18.2":"CNS18_Client_Safety#s18-2","Section 18.3":"CNS18_Client_Safety#s18-3","Section 19.1":"CNS19_Emergency_Response#s19-1","Section 19.2":"CNS19_Emergency_Response#s19-2","Section 2.3":"CNS02_Infection_Prevention#s02-3","Section 20.5":"CNS20_Lifespan#s20-5","Section 4.10":"CNS04_Hygiene#s04-10","Section 4.3":"CNS04_Hygiene#s04-3","Section 5.10":"CNS05_Vital_Signs#s05-10","Section 5.11":"CNS05_Vital_Signs#s05-11","Section 5.3":"CNS05_Vital_Signs#s05-3","Section 5.5":"CNS05_Vital_Signs#s05-5","Section 5.9":"CNS05_Vital_Signs#s05-9","Section 6.10":"#s06-10","Section 6.2":"#s06-2","Section 6.3":"#s06-3","Section 6.4":"#s06-4","Section 6.5":"#s06-5","Section 6.6":"#s06-6","Section 6.7":"#s06-7","Section 6.8":"#s06-8","Section 6.9":"#s06-9","Section 7.1":"CNS07_Pain_Comfort#s07-1","Section 8.1":"CNS08_Nutrition_Enteral#s08-1","Section 8.2":"CNS08_Nutrition_Enteral#s08-2","Table 2.3":"CNS02_Infection_Prevention#s02-1","Table 6.1":"#outcomes","Table 6.10":"#s06-3","Table 6.11":"#s06-4","Table 6.12":"#s06-4","Table 6.13":"#s06-5","Table 6.14":"#s06-5","Table 6.15":"#s06-6","Table 6.16":"#s06-6","Table 6.17":"#s06-6","Table 6.18":"#s06-6","Table 6.19":"#s06-7","Table 6.2":"#introduction","Table 6.20":"#s06-7","Table 6.21":"#s06-8","Table 6.22":"#s06-8","Table 6.23":"#s06-9","Table 6.24":"#s06-9","Table 6.25":"#s06-9","Table 6.26":"#s06-9","Table 6.27":"#s06-10","Table 6.28":"#s06-10","Table 6.29":"#s06-10","Table 6.3":"#introduction","Table 6.4":"#s06-1","Table 6.5":"#s06-1","Table 6.6":"#s06-2","Table 6.7":"#s06-2","Table 6.8":"#s06-2","Table 6.9":"#s06-3"}, main = document.querySelector("main"), want = null, KEY = "osn-figref";
+  var RX = /\b(Figure|Table|[Ss]ection|Chapter)(s?)\s+((?:\d+|[AB])(?:\.\d+)?)((?:(?:,\s*(?:and\s+|or\s+)?|\s+(?:and|or|to)\s+|–)(?:\d+|[AB])(?:\.\d+)?(?![\w%.]*\w))*)/g;
+  var SKIP = ".osn-other,a,button,label,summary,legend,nav,h1,h2,h3,h4,figcaption,caption,script,style,svg,textarea";
+  function caption(k){ return [].filter.call(main.querySelectorAll("figcaption,caption"), function(c){ return c.textContent.replace(/\s+/g, " ").trim().split(" ").slice(0, 2).join(" ") === k; })[0]; }
+  function link(kind, n, text, scope){
+    var k = (kind === "Chapter" && n.indexOf(".") > 0 ? "Section" : kind.charAt(0).toUpperCase() + kind.slice(1)) + " " + n, u = REFS[k], fig = /^[FT]/.test(k);
+    if(!u || u === "#" + location.hash.slice(1) || (fig && caption(k)) || scope.querySelector('a[data-ref="' + k + '"]')) return text;
+    var a = document.createElement("a"); a.href = u; a.textContent = text; a.setAttribute("data-ref", k); return a;
+  }
+  function draw(){
+    var w = document.createTreeWalker(main, 4), L = [], n, refs = /^#(references|about)$/.test(location.hash);
+    while((n = w.nextNode())) if(/\b(Figure|Table|[Ss]ection|Chapter)s?\s+[\dAB]/.test(n.data) && !n.parentElement.closest(SKIP)) L.push(n);
+    L.forEach(function(n){
+      var x, at = 0, box = document.createElement("span"), scope = n.parentElement.closest(".bk-q") || main;
+      if(refs && (n.data.search(/\S/) !== n.data.search(/\b(Figure|Table)\s/) || n.parentElement.closest("p,li,td,div").textContent.trim().indexOf(n.data.trim()) !== 0)) return;
+      function add(t){ box.append(t); }
+      RX.lastIndex = 0;
+      while((x = RX.exec(n.data))){
+        if(refs && at) break;
+        add(n.data.slice(at, x.index)); at = x.index + x[0].length;
+        /* one number: the whole "Table 5.4" is the link; "Sections 1.3 and 1.4": each number is */
+        var seen = {querySelector: function(q){ return box.querySelector(q) || scope.querySelector(q); }};
+        if(!x[2]){ add(link(x[1], x[3], x[0].slice(0, x[0].length - x[4].length), seen)); add(x[4]); continue; }
+        add(x[1] + x[2] + " "); add(link(x[1], x[3], x[3], seen));
+        x[4].split(/((?:\d+|[AB])(?:\.\d+)?)(?=,|\s|–|$)/).forEach(function(t, i){ if(t) add(i % 2 ? link(x[1], t, t, seen) : t); });
+      }
+      if(!box.querySelector("a")) return;
+      add(n.data.slice(at)); n.replaceWith.apply(n, [].slice.call(box.childNodes));
+    });
+  }
+  function go(k){
+    var c = caption(k), b = c && (c.closest("figure,.tbl,table") || c); if(!b) return;
+    if(!b.hasAttribute("tabindex")) b.tabIndex = -1;
+    b.focus({preventScroll: true}); window.scrollTo({top: b.getBoundingClientRect().top + window.scrollY - 90, behavior: "instant"});
+  }
+  function show(k){ [0, 70, 200].forEach(function(ms){ setTimeout(go, ms, k); }); }
+  function soon(){ setTimeout(draw, 0); setTimeout(draw, 90); }
+  document.addEventListener("click", function(e){
+    var a = e.target.closest && e.target.closest("a[data-ref]"), k = a && a.getAttribute("data-ref"); want = null; soon();
+    if(!k || !/^[FT]/.test(k) || e.ctrlKey || e.metaKey || e.shiftKey) return;
+    if(a.getAttribute("href").charAt(0) === "#") want = k; else try { sessionStorage.setItem(KEY, k); } catch(x){}      /* in another chapter */
+  }, true);
+  window.addEventListener("hashchange", function(){ var k = want; want = null; soon(); if(k) show(k); });
+  try { want = sessionStorage.getItem(KEY); sessionStorage.removeItem(KEY); } catch(x){}
+  if(want && !(history.state && history.state.osnY)) show(want);
+  want = null; soon();
+})();
+</script>
+<script id="osn-term-read">
+/* Under a flashcard: the page of the chapter that explains the term. It is the page where the term is in bold, or else
+   the one that uses it most. No line for a term that the chapter's own pages do not use (optimize_site.py) */
+(function(){
+  var D = JSON.parse(document.getElementById("data").textContent), main = document.querySelector("main"), T = D.terms || [], P = null, found = {};
+  if(!T.length || !main) return;
+  function low(s){ return s.toLowerCase().replace(/\u2019/g, "'").replace(/\s+/g, " ").trim(); }
+  function text(h){ var t = document.createElement("template"); t.innerHTML = h; return t.content; }
+  function where(i){
+    if(i in found) return found[i];
+    if(!P) P = D.pages.filter(function(p){ return /^(\w+\.\d+ |Introduction)/.test(p.title); }).map(function(p){ var c = text(p.html || p.body || p.content || "");
+      return {p: p, t: low(c.textContent), b: [].map.call(c.querySelectorAll("strong,b,dfn"), function(e){ return low(e.textContent).replace(/[.:,]$/, ""); })}; });
+    var t = low(text(T[i].t).textContent), all = [t, t.replace(/\s*\([^)]*\)/g, "").trim()].concat((t.match(/\([^)]{2,}\)/g) || []).map(function(x){ return x.slice(1, -1); })), best = null, most = 0;
+    var bold = P.filter(function(x){ return x.b.some(function(b){ return all.indexOf(b) >= 0; }); })[0];
+    if(!bold) P.forEach(function(x){ var n = 0; all.forEach(function(a){ var at = -1;
+      while((at = x.t.indexOf(a, at + 1)) >= 0) if(!/[\w-]/.test(x.t.charAt(at - 1)) && !/^(?!e?s\b)[\w-]/.test(x.t.slice(at + a.length))) n++; }); if(n > most){ most = n; best = x; } });
+    return found[i] = (bold || best || {p: null}).p;
+  }
+  function draw(){
+    var card = [].filter.call(main.querySelectorAll(".bk-flash,#fc.card,.card:has(>#fc-card)"), function(e){ return e.getClientRects().length; })[0], old = main.querySelector(".osn-term-read"), hit = -1, at = 1e9, box, page, p, a;
+    if(card){
+      var s = low(card.textContent);
+      T.forEach(function(x, i){ var d = low(text(x.d).textContent), t = low(text(x.t).textContent), k = d.length > 12 && s.indexOf(d) >= 0 ? -1 : s.indexOf(t);
+        if(k < 0 && !(d.length > 12 && s.indexOf(d) >= 0)) return;
+        if(k < at || (k === at && t.length > low(T[hit].t).length)){ at = k; hit = i; } });
+    }
+    page = hit >= 0 ? where(hit) : null;
+    if(!page){ if(old) old.style.visibility = "hidden"; if(!card && old) old.remove(); return; }
+    if(old && old.getAttribute("data-term") === String(hit)) return;
+    p = old || document.createElement("p"); p.className = "osn-term-read"; p.style.visibility = ""; p.setAttribute("data-term", hit); p.textContent = "Read about it: ";
+    a = document.createElement("a"); a.href = "#" + page.id; a.textContent = page.title; p.append(a);
+    if(old) return;
+    for(box = card; box.parentElement !== main && !box.parentElement.matches(".bk-wrap") && !box.parentElement.querySelector("dl,.bk-gloss,h1,h2,h3"); ) box = box.parentElement;
+    /* below the Previous and Next buttons, so that a long title never moves them */
+    for(var n = box.nextElementSibling, i = 0; n && i < 6 && !n.matches("dl,h2,h3,details") && !n.querySelector("dl,h2,h3"); n = n.nextElementSibling, i++)
+      if(/^\W*(previous|next)/i.test(n.textContent) || (n.matches("button") && box.matches("button:not(.bk-flash)"))) box = n;
+    box.after(p);
+  }
+  function list(){      /* chapter 28 shows every card at once: the link comes with the definition */
+    [].forEach.call(main.querySelectorAll("#cards > .card > .d:not([hidden])"), function(d){
+      if(d.querySelector("a")) return;
+      var t = low(d.parentElement.querySelector(".t").textContent), i = T.map(function(x){ return low(text(x.t).textContent); }).indexOf(t), page = i >= 0 && where(i), s, a;
+      if(!page) return;
+      s = document.createElement("span"); s.style.cssText = "display:block;margin-top:.4rem"; a = document.createElement("a"); a.href = "#" + page.id; a.textContent = page.title;
+      s.append("Read about it: ", a); d.append(s);
+    });
+  }
+  function both(){ draw(); list(); }
+  function soon(){ setTimeout(both, 0); setTimeout(both, 100); }
+  ["click", "keyup"].forEach(function(e){ document.addEventListener(e, function(){ if(/term/.test(location.hash)) soon(); }); });
+  window.addEventListener("hashchange", soon); soon();
 })();
 </script>
 <script id="osn-book">

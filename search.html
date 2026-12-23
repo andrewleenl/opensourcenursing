@@ -69,7 +69,7 @@ body {
   background: var(--bg);
   color: var(--ink);
   font-family: var(--font-sans);
-  font-size: 16px;
+  font-size: 1rem;
   line-height: 1.55;
 }
 :focus-visible { outline: 3px solid var(--accent); outline-offset: 2px; }
@@ -106,7 +106,7 @@ body {
 }
 .brand-titles .sub {
   display: block;
-  font-size: 13px;
+  font-size: .8125rem;
   color: var(--muted);
 }
 
@@ -125,7 +125,7 @@ body {
   justify-content: center;
   gap: 8px;
   padding: 11px 18px;
-  font-size: 15px;
+  font-size: .9375rem;
   font-weight: 700;
   border-radius: 6px;
   border: 1.5px solid var(--primary);
@@ -135,7 +135,7 @@ body {
   text-decoration: none;
 }
 .btn.outline { background: transparent; color: var(--primary); }
-.btn.sm { padding: 7px 12px; font-size: 14px; }
+.btn.sm { padding: 7px 12px; font-size: .875rem; }
 
 /* ---------- Hero: full-width charcoal band ---------- */
 .hero {
@@ -193,7 +193,7 @@ body {
   margin: 36px 0 0;
   padding-top: 18px;
   border-top: 1px solid rgba(255, 255, 255, 0.18);
-  font-size: 14.5px;
+  font-size: .90625rem;
   color: var(--hero-sub);
   max-width: 54ch;
 }
@@ -208,8 +208,8 @@ body {
   padding: 22px 20px 10px;
   box-shadow: 0 20px 44px rgba(6, 16, 30, 0.35);
 }
-.contents h2 { font-size: 19px; line-height: 1.25; margin: 0 0 4px; color: var(--primary); }
-.contents > p { margin: 0 0 12px; font-size: 14px; color: var(--muted); }
+.contents h2 { font-size: 1.1875rem; line-height: 1.25; margin: 0 0 4px; color: var(--primary); }
+.contents > p { margin: 0 0 12px; font-size: .875rem; color: var(--muted); }
 .contents ol { list-style: none; margin: 0; padding: 0; }
 .unit-row {
   display: grid;
@@ -224,7 +224,7 @@ body {
   border-top: 1px solid var(--line);
   border-radius: 0;
   color: var(--ink);
-  font-size: 14.5px;
+  font-size: .90625rem;
   font-weight: 600;
   line-height: 1.35;
   text-align: left;
@@ -233,7 +233,7 @@ body {
 }
 .unit-row:hover { background: var(--primary-soft); }
 .unit-num { color: var(--accent-ink); font-weight: 700; }
-.unit-ch { color: var(--muted); font-size: 13px; font-weight: 400; white-space: nowrap; }
+.unit-ch { color: var(--muted); font-size: .8125rem; font-weight: 400; white-space: nowrap; }
 
 /* ---------- Home sections ---------- */
 .home-section { margin: 0 0 60px; }
@@ -257,11 +257,11 @@ body {
   flex-direction: column;
   gap: 18px;
 }
-.resource h3 { font-size: 23px; line-height: 1.25; margin: 0; color: var(--primary); }
-.resource .desc { margin: 0; font-size: 15.5px; max-width: 62ch; }
+.resource h3 { font-size: 1.4375rem; line-height: 1.25; margin: 0; color: var(--primary); }
+.resource .desc { margin: 0; font-size: .96875rem; max-width: 62ch; }
 .resource-actions { margin-top: auto; display: flex; flex-wrap: wrap; gap: 10px; }
 
-.status { display: inline-flex; align-items: center; gap: 8px; font-size: 14px; font-weight: 700; color: var(--live); }
+.status { display: inline-flex; align-items: center; gap: 8px; font-size: .875rem; font-weight: 700; color: var(--live); }
 .status::before { content: ""; width: 9px; height: 9px; border-radius: 50%; background: currentColor; }
 .status.planned { color: var(--muted); }
 
@@ -273,21 +273,21 @@ body {
   border-bottom: 1px solid var(--line);
 }
 .facts > div { display: flex; flex-direction: column-reverse; padding: 12px 10px 12px 0; }
-.facts dt { font-size: 13px; color: var(--muted); line-height: 1.3; }
-.facts dd { margin: 0; font-size: 26px; font-weight: 700; color: var(--primary); line-height: 1.2; }
+.facts dt { font-size: .8125rem; color: var(--muted); line-height: 1.3; }
+.facts dd { margin: 0; font-size: 1.625rem; font-weight: 700; color: var(--primary); line-height: 1.2; }
 
 /* Sample chart banner (what a student sees in the simulator) */
 .chart { margin: 0; }
-.chart-frame { border: 1.5px solid var(--line-strong); border-radius: 8px; overflow: hidden; font-size: 13.5px; }
+.chart-frame { border: 1.5px solid var(--line-strong); border-radius: 8px; overflow: hidden; font-size: .84375rem; }
 .chart-bar { display: flex; align-items: center; flex-wrap: wrap; gap: 6px 10px; padding: 9px 12px; background: var(--primary); color: #FFFFFF; }
-.chart-h { width: 24px; height: 24px; border-radius: 4px; background: var(--accent); display: grid; place-items: center; font-weight: 700; font-size: 14px; }
-.chart-bar strong { font-size: 14.5px; }
-.chart-bar .mrn { margin-left: auto; color: var(--hero-sub); font-family: var(--osn-mono); font-size: 13px; }
+.chart-h { width: 24px; height: 24px; border-radius: 4px; background: var(--accent); display: grid; place-items: center; font-weight: 700; font-size: .875rem; }
+.chart-bar strong { font-size: .90625rem; }
+.chart-bar .mrn { margin-left: auto; color: var(--hero-sub); font-family: var(--osn-mono); font-size: .8125rem; }
 .chart-body { display: grid; gap: 6px; padding: 10px 12px; background: var(--surface); }
 .chart-allergy { color: var(--accent-ink); font-weight: 700; }
-.chart-labs { font-family: var(--osn-mono); font-size: 13px; }
+.chart-labs { font-family: var(--osn-mono); font-size: .8125rem; }
 .chart-labs .low { color: var(--accent-ink); font-weight: 700; }
-.chart figcaption { margin-top: 6px; font-size: 13px; color: var(--muted); }
+.chart figcaption { margin-top: 6px; font-size: .8125rem; color: var(--muted); }
 
 /* In development list */
 .planned-list { list-style: none; margin: 0; padding: 0; border-top: 2px solid var(--primary); }
@@ -299,8 +299,8 @@ body {
   padding: 22px 0;
   border-bottom: 1px solid var(--line);
 }
-.planned-item h3 { margin: 0 0 4px; font-size: 19px; line-height: 1.3; color: var(--primary); }
-.planned-item p { margin: 0; font-size: 15px; max-width: 72ch; }
+.planned-item h3 { margin: 0 0 4px; font-size: 1.1875rem; line-height: 1.3; color: var(--primary); }
+.planned-item p { margin: 0; font-size: .9375rem; max-width: 72ch; }
 
 /* Why it's open */
 .open-note {
@@ -323,14 +323,14 @@ body {
   color: var(--primary);
   max-width: 34ch;
 }
-.open-note .licence { margin: 0; font-size: 15.5px; max-width: 60ch; }
-.find label { display: block; font-size: 14px; font-weight: 700; color: var(--primary); margin-bottom: 6px; }
+.open-note .licence { margin: 0; font-size: .96875rem; max-width: 60ch; }
+.find label { display: block; font-size: .875rem; font-weight: 700; color: var(--primary); margin-bottom: 6px; }
 .find-row { display: flex; gap: 8px; }
-.find-row input { flex: 1 1 auto; min-width: 0; min-height: 44px; padding: 10px 12px; font-size: 15px; border: 1.5px solid var(--line-strong); border-radius: 6px; background: var(--bg); color: var(--ink); }
+.find-row input { flex: 1 1 auto; min-width: 0; min-height: 44px; padding: 10px 12px; font-size: .9375rem; border: 1.5px solid var(--line-strong); border-radius: 6px; background: var(--bg); color: var(--ink); }
 .licence a { color: var(--accent-ink); }
 .instructors { background: var(--primary-soft); border-radius: 8px; padding: 22px; }
-.instructors h3 { margin: 0 0 6px; font-size: 19px; color: var(--primary); }
-.instructors p { margin: 0 0 16px; font-size: 15px; }
+.instructors h3 { margin: 0 0 6px; font-size: 1.1875rem; color: var(--primary); }
+.instructors p { margin: 0 0 16px; font-size: .9375rem; }
 
 /* ---------- Chapter directory & lab tables ---------- */
 .sec-head {
@@ -344,7 +344,7 @@ body {
   border-bottom: 2px solid var(--line-strong);
 }
 .sec-head h2 { font-size: clamp(20px, 2.4vw, 26px); color: var(--primary); margin: 0; }
-.sec-head p { margin: 3px 0 0; font-size: 14px; color: var(--muted); }
+.sec-head p { margin: 3px 0 0; font-size: .875rem; color: var(--muted); }
 
 .filter-bar {
   background: var(--surface);
@@ -362,7 +362,7 @@ body {
 .search-input-wrap input {
   width: 100%;
   padding: 10px 12px;
-  font-size: 15px;
+  font-size: .9375rem;
   border: 1.5px solid var(--line-strong);
   border-radius: 6px;
   background: var(--bg);
@@ -371,7 +371,7 @@ body {
 .unit-filter-pills { display: flex; flex-wrap: wrap; gap: 5px; }
 .unit-pill {
   padding: 6px 10px;
-  font-size: 13px;
+  font-size: .8125rem;
   font-weight: 700;
   background: var(--surface-alt);
   color: var(--ink);
@@ -391,7 +391,7 @@ body {
 table.booktabs {
   width: 100%;
   border-collapse: collapse;
-  font-size: 14px;
+  font-size: .875rem;
   border-top: 2.5px solid var(--primary);
   border-bottom: 2.5px solid var(--primary);
 }
@@ -442,8 +442,8 @@ table.booktabs tbody tr:hover { background: var(--surface-alt); }
   border-bottom: 1px solid var(--line);
   margin-bottom: 16px;
 }
-.modal-kicker { display: block; font-size: 13px; font-weight: 700; color: var(--accent-ink); }
-.modal-top h3 { font-size: 22px; color: var(--primary); margin: 4px 0 0; }
+.modal-kicker { display: block; font-size: .8125rem; font-weight: 700; color: var(--accent-ink); }
+.modal-top h3 { font-size: 1.375rem; color: var(--primary); margin: 4px 0 0; }
 .close-btn { cursor: pointer; }
 
 /* ---------- Toast ---------- */
@@ -457,7 +457,7 @@ table.booktabs tbody tr:hover { background: var(--surface-alt); }
   border-left: 4px solid var(--accent);
   padding: 12px 18px;
   border-radius: 6px;
-  font-size: 14px;
+  font-size: .875rem;
   box-shadow: 0 10px 28px rgba(0, 0, 0, 0.35);
   max-width: 420px;
 }
@@ -468,7 +468,7 @@ table.booktabs tbody tr:hover { background: var(--surface-alt); }
   background: var(--surface);
   border-top: 3px solid var(--primary);
   padding: 28px 20px;
-  font-size: 14px;
+  font-size: .875rem;
   color: var(--muted);
 }
 .site-footer-inner {
@@ -481,11 +481,11 @@ table.booktabs tbody tr:hover { background: var(--surface-alt); }
 }
 
 /* ---------- Smaller screens ---------- */
-@media (max-width: 960px) {
+@media (max-width: 60em) {
   .hero { grid-template-columns: 1fr; gap: 36px; padding: 40px 0 44px; }
   .published, .open-note { grid-template-columns: 1fr; }
 }
-@media (max-width: 640px) {
+@media (max-width: 40em) {
   .brand-titles .sub { display: none; }
   .site-header-inner { padding: 8px 16px; }
   .container { padding-left: 16px; padding-right: 16px; }
@@ -511,7 +511,7 @@ table.booktabs tbody tr:hover { background: var(--surface-alt); }
 :root,[data-theme]{--osn-font:"Atkinson Hyperlegible Next",-apple-system,"Segoe UI",Roboto,sans-serif;--osn-mono:"Atkinson Hyperlegible Mono",ui-monospace,Menlo,Consolas,monospace}
 body,button,input,select,textarea{font-family:var(--osn-font)}
 
-.btn{border-radius:6px;border:1.5px solid var(--primary);background:var(--primary);color:#FFFFFF;padding:10px 18px;min-height:44px;font-size:15px;font-weight:700;text-decoration:none;box-shadow:0 2px 0 rgba(31,41,51,.12);transition:background .15s,border-color .15s,transform .1s;-webkit-tap-highlight-color:transparent}
+.btn{border-radius:6px;border:1.5px solid var(--primary);background:var(--primary);color:#FFFFFF;padding:10px 18px;min-height:44px;font-size:.9375rem;font-weight:700;text-decoration:none;box-shadow:0 2px 0 rgba(31,41,51,.12);transition:background .15s,border-color .15s,transform .1s;-webkit-tap-highlight-color:transparent}
 .btn:hover{background:var(--primary);border-color:var(--primary);color:#FFFFFF;filter:brightness(1.12)}
 .btn:active,.ch-btn:active{transform:translateY(2px);box-shadow:none}
 .btn.accent{background:var(--primary);border-color:var(--primary);color:#FFFFFF}
@@ -520,26 +520,26 @@ body,button,input,select,textarea{font-family:var(--osn-font)}
 .btn.outline:hover{background:var(--primary-soft);color:var(--primary);filter:none}
 .hero-banner .btn.outline{color:#FFFFFF;border-color:#8FA3BD}
 .hero-banner .btn.outline:hover{background:rgba(255,255,255,.12);color:#FFFFFF}
-.btn.sm{padding:9px 14px;font-size:14px}
+.btn.sm{padding:9px 14px;font-size:.875rem}
 .btn.go::after,.ch-btn.go::after{content:"";flex:none;width:8px;height:8px;border-right:2.5px solid currentColor;border-top:2.5px solid currentColor;transform:rotate(45deg)}
-.ch-btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:44px;padding:8px 12px;font-size:13.5px;white-space:nowrap;font-weight:700;border-radius:6px;border:1.5px solid var(--primary);background:transparent;color:var(--primary);text-decoration:none;transition:background .15s,transform .1s;-webkit-tap-highlight-color:transparent}
+.ch-btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:44px;padding:8px 12px;font-size:.84375rem;white-space:nowrap;font-weight:700;border-radius:6px;border:1.5px solid var(--primary);background:transparent;color:var(--primary);text-decoration:none;transition:background .15s,transform .1s;-webkit-tap-highlight-color:transparent}
 .ch-btn:hover{background:var(--primary-soft);color:var(--primary)}
 .ch-btn.go{background:var(--primary);color:#FFFFFF;box-shadow:0 2px 0 rgba(31,41,51,.12)}
 .ch-btn.go:hover{background:var(--primary);color:#FFFFFF;filter:brightness(1.12)}
 .ch-btn.pptx-dl{background:transparent;border-color:var(--primary);color:var(--primary)}
 .ch-btn.pptx-dl:hover{opacity:1;background:var(--primary-soft);color:var(--primary)}
-.close-btn{border:1.5px solid var(--primary);background:var(--surface);color:var(--primary);border-radius:6px;min-height:44px;padding:5px 14px;font-size:14px;font-weight:700}
+.close-btn{border:1.5px solid var(--primary);background:var(--surface);color:var(--primary);border-radius:6px;min-height:44px;padding:5px 14px;font-size:.875rem;font-weight:700}
 .close-btn:hover{background:var(--primary);color:#FFFFFF}
 
 /* ==== iPhone and iPad ==== */
 html{-webkit-text-size-adjust:100%;text-size-adjust:100%}                         /* no text inflation when an iPhone is turned sideways */
 a,button,summary,label,select,input,textarea,[role=button]{touch-action:manipulation}   /* no double-tap delay on controls */
 @media (pointer:coarse){
-  input:not([type=checkbox]):not([type=radio]):not([type=range]),select,textarea{font-size:16px!important}   /* Safari zooms the page when a field under 16px is tapped */
+  input:not([type=checkbox]):not([type=radio]):not([type=range]),select,textarea{font-size:1rem!important}   /* Safari zooms the page when a field under 16px is tapped */
 }
 @media (pointer:coarse){
   .unit-pill{min-height:44px;padding-left:14px;padding-right:14px}
-  .hero-eyebrow,.badge,.spec-chip,.ch-unit,.ch-table td span{font-size:12px}
+  .hero-eyebrow,.badge,.spec-chip,.ch-unit,.ch-table td span{font-size:.75rem}
 }
 @media (hover:none){.btn:hover,.ch-btn.go:hover{filter:none}}
 
@@ -562,16 +562,16 @@ a,button,summary,[role=button]{font-family:"OSN Chevron",var(--osn-font,"Atkinso
 <style>
 .page{max-width:860px;margin:0 auto;padding:28px 20px 64px}
 .page h1{font-family:var(--font-display);font-size:clamp(28px,3.6vw,38px);line-height:1.18;color:var(--primary);margin:6px 0 10px;letter-spacing:-.015em}
-.page .kicker{font-size:12px;font-weight:700;letter-spacing:.14em;text-transform:uppercase;color:#A1221B;margin:0}
-.page .lead{font-size:17.5px;line-height:1.65;color:var(--ink);margin:0 0 22px}
-.page h2{font-family:var(--font-display);font-size:23px;color:var(--primary);margin:34px 0 10px;padding-bottom:8px;border-bottom:2px solid var(--line)}
-.page h3{font-size:18px;color:var(--primary);margin:22px 0 6px}
-.page p,.page li{font-size:16.5px;line-height:1.65}
+.page .kicker{font-size:.75rem;font-weight:700;letter-spacing:.14em;text-transform:uppercase;color:#A1221B;margin:0}
+.page .lead{font-size:1.09375rem;line-height:1.65;color:var(--ink);margin:0 0 22px}
+.page h2{font-family:var(--font-display);font-size:1.4375rem;color:var(--primary);margin:34px 0 10px;padding-bottom:8px;border-bottom:2px solid var(--line)}
+.page h3{font-size:1.125rem;color:var(--primary);margin:22px 0 6px}
+.page p,.page li{font-size:1.03125rem;line-height:1.65}
 .page ul,.page ol{padding-left:1.3em}
 .page li{margin-bottom:6px}
 .card{background:var(--surface);border:1px solid var(--line);border-top:4px solid var(--accent);border-radius:var(--radius);padding:20px 22px;margin:18px 0}
 .card p:last-child{margin-bottom:0}
-.meta{font-size:14px;color:var(--muted)}
+.meta{font-size:.875rem;color:var(--muted)}
 .back{margin:0 0 18px}
 table.booktabs caption{text-align:left;font-weight:700;color:var(--primary);padding:0 0 8px}
 .site-header a.brand-block{text-decoration:none}
@@ -607,35 +607,36 @@ main:focus{outline:none}
 .footer-links{display:flex;flex-wrap:wrap;gap:8px;margin-top:8px}
 .hl-shot{display:block;width:100%;height:auto;aspect-ratio:16/9;object-fit:cover;object-position:top;border:1px solid var(--line);border-radius:6px;background:var(--surface-alt);margin:0 0 4px}
 .find-band{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.2fr);gap:24px 40px;align-items:end;background:var(--primary-soft);border-radius:var(--radius);padding:26px 28px}
-.find label{display:block;font-size:16px;font-weight:700;color:var(--primary);margin-bottom:6px}
+.find label{display:block;font-size:1rem;font-weight:700;color:var(--primary);margin-bottom:6px}
 .find-row{display:flex;gap:8px}
-.find-row input{flex:1 1 auto;min-width:0;min-height:44px;padding:10px 12px;font-size:16px;border:1.5px solid var(--line-strong);border-radius:6px;background:var(--surface);color:var(--ink)}
-.chips-label{display:block;font-size:14px;font-weight:700;color:var(--primary);margin-bottom:8px}
+.find-row input{flex:1 1 auto;min-width:0;min-height:44px;padding:10px 12px;font-size:1rem;border:1.5px solid var(--line-strong);border-radius:6px;background:var(--surface);color:var(--ink)}
+.chips-label{display:block;font-size:.875rem;font-weight:700;color:var(--primary);margin-bottom:8px}
 .topic-chips{display:flex;flex-wrap:wrap;gap:8px;list-style:none;margin:0;padding:0;color:var(--primary)}
-.topic-chip{display:inline-flex;align-items:center;min-height:44px;padding:8px 16px;border-radius:6px;border:1.5px solid currentColor;background:transparent;color:inherit;font-size:15px;font-weight:700;text-decoration:none;transition:background .15s}
+.topic-chip{display:inline-flex;align-items:center;min-height:44px;padding:8px 16px;border-radius:6px;border:1.5px solid currentColor;background:transparent;color:inherit;font-size:.9375rem;font-weight:700;text-decoration:none;transition:background .15s}
 .topic-chip:hover{background:rgba(127,127,127,.18)}
-@media (max-width:960px){.find-band{grid-template-columns:1fr}}
-@media (max-width:640px){.find-band{padding:20px 16px}}
+@media (max-width:60em){.find-band{grid-template-columns:1fr}}
+@media (max-width:40em){.find-band{padding:20px 16px}}
 </style>
 <style id="osn-search-page">
 .search-form{display:grid;grid-template-columns:minmax(0,1fr);gap:12px;margin:18px 0 8px}
-.search-form .find-row input{font-size:17px}
+.search-form .find-row input{font-size:1.0625rem}
 .search-form fieldset{min-width:0;display:flex;flex-wrap:wrap;gap:8px 18px;margin:0;padding:0;border:0}
-.search-form legend{float:left;margin-right:10px;font-size:14px;font-weight:700;color:var(--primary)}
-.search-form label.opt{display:inline-flex;align-items:center;gap:6px;min-height:32px;font-size:15px;cursor:pointer}
+.search-form legend{float:left;margin-right:10px;font-size:.875rem;font-weight:700;color:var(--primary)}
+.search-form label.opt{display:inline-flex;align-items:center;gap:6px;min-height:32px;font-size:.9375rem;cursor:pointer}
 .search-form input[type=radio]{width:18px;height:18px;accent-color:var(--primary)}
 .site-tools{margin:16px 0 0;padding:10px 14px;border-left:4px solid var(--primary);background:var(--surface);line-height:1.9}
 .site-tools span{margin-right:14px}
+#siteSims a{display:table;margin:2px 0;line-height:1.45;padding:3px 0}
 .site-tools a{margin-right:14px;color:var(--primary);font-weight:700;text-underline-offset:3px}
-.search-status{margin:14px 0 6px;font-size:15px;color:var(--muted);min-height:1.5em}
+.search-status{margin:14px 0 6px;font-size:.9375rem;color:var(--muted);min-height:1.5em}
 .page .results{list-style:none;margin:0;padding:0}
 .results li{padding:14px 0;border-bottom:1px solid var(--line)}
 .results li:first-child{border-top:2px solid var(--primary)}
 .results a.hit{display:block;text-decoration:none;color:inherit;border-radius:6px;padding:4px 6px;margin:-4px -6px}
 .results a.hit:hover{background:var(--primary-soft)}
-.results .where{display:block;font-size:13px;font-weight:700;color:var(--accent-ink);letter-spacing:.02em}
-.results .what{display:block;font-size:18px;font-weight:700;color:var(--primary);line-height:1.3;margin:2px 0 4px}
-.results .snip{display:block;font-size:15.5px;line-height:1.6;color:var(--ink)}
+.results .where{display:block;font-size:.8125rem;font-weight:700;color:var(--accent-ink);letter-spacing:.02em}
+.results .what{display:block;font-size:1.125rem;font-weight:700;color:var(--primary);line-height:1.3;margin:2px 0 4px}
+.results .snip{display:block;font-size:.96875rem;line-height:1.6;color:var(--ink)}
 .results mark{background:#FCE7A6;color:#1F2933;border-radius:3px;padding:0 1px}
 :root[data-theme="dark"] .results mark{background:#6B5A1C;color:#FFFFFF}
 @media (prefers-color-scheme:dark){:root:not([data-theme="light"]) .results mark{background:#6B5A1C;color:#FFFFFF}}
@@ -647,12 +648,12 @@ main:focus{outline:none}
 .brand-mark{display:block;flex:none;height:70px;width:auto}
 .brand-titles{min-width:0}
 .brand-title{display:block;width:428px;max-width:100%;height:auto}
-.brand-titles .sub{margin:2px 0 0 2px;font-size:14px}
+.brand-titles .sub{margin:2px 0 0 2px;font-size:.875rem}
 .brand-title.on-dark{display:none}
 :root[data-theme="dark"] .brand-title.on-dark{display:block}
 :root[data-theme="dark"] .brand-title.on-light{display:none}
 @media (prefers-color-scheme:dark){:root:not([data-theme="light"]) .brand-title.on-dark{display:block}:root:not([data-theme="light"]) .brand-title.on-light{display:none}}
-@media (max-width:640px){.brand-block{gap:10px}.brand-mark{height:50px}}
+@media (max-width:40em){.brand-block{gap:10px}.brand-mark{height:50px}}
 </style>
 <style id="osn-footer">
 /* Footer, Home link and plain list links in the homepage's style (optimize_site.py) */
@@ -677,7 +678,7 @@ main.page li>a:not([class]){color:var(--primary);font-weight:600;text-decoration
     </a>
   </div>
 </header>
-<main class="page" id="main" tabindex="-1" data-index="assets/search/search-6dfce37826.json">
+<main class="page" id="main" tabindex="-1" data-index="assets/search/search-c5e0ecf7ce.json">
 <p class="back"><a class="foot-link" href="./">&larr; Home</a></p>
 <p class="kicker">Medical-Surgical Nursing &middot; Clinical Nursing Skills &middot; Survival Math</p>
 <h1>Search</h1>
@@ -696,6 +697,7 @@ main.page li>a:not([class]){color:var(--primary);font-weight:600;text-decoration
   </fieldset>
 </form>
 <p class="site-tools" id="siteTools" hidden></p>
+<p class="site-tools" id="siteSims" hidden></p>
 <p class="search-status" id="searchStatus" role="status" aria-live="polite"></p>
 <ol class="results" id="results"></ol>
 <div class="search-tips" id="searchTips">
@@ -719,6 +721,7 @@ main.page li>a:not([class]){color:var(--primary);font-weight:600;text-decoration
     <div>Contact: <a href="mailto:andrew@opensourcenursing.ca" style="color:var(--primary);font-weight:700">andrew@opensourcenursing.ca</a></div>
   </div>
 </footer>
+<script id="sim-list" type="application/json">[["m1","Morning rounds: “She isn’t herself today”","New confusion on day 3: delirium, a full bladder and the wrong PRNs","recognizing delirium, CAM, comparing with baseline, looking for reversible causes (hypoxia, urinary retention, medications, sensory loss), non-drug measures, avoiding restraints and sedatives, SBAR, working with family, pneumonia"],["su1","Post-op day 1: “That pill did nothing”","Pain out of proportion: compartment syndrome after a tibial nail","pain assessment, neurovascular assessment, passive stretch, recognizing compartment syndrome, limb at heart level, releasing a tight dressing, urgent SBAR to the surgeon, pre-operative preparation, high-alert and controlled medication, fracture"],["c1","Telemetry: “His rhythm just changed”","A new rhythm on day 3 of diuresis: atrial fibrillation, low potassium and low magnesium","telemetry and rhythm changes, assessing the patient rather than the monitor, 12-lead ECG, electrolytes and diuretics, hold parameters, SBAR, IV and oral electrolyte replacement, evaluation, patient teaching, heart failure"],["f1","Discharge morning: “The Tylenol didn’t touch it”","Headache on discharge day: postpartum preeclampsia with severe features","postpartum assessment, recognizing severe hypertension, confirming with a repeat reading, symptoms of preeclampsia, reflexes and clonus, urgent SBAR, oral antihypertensive, magnesium sulfate (high-alert infusion and rate calculation), seizure precautions, monitoring for magnesium toxicity, family communication, "],["p1","Morning on the ward: “His breathing is getting worse again”","Working harder to breathe: a moderate asthma exacerbation in a 6-year-old","paediatric respiratory assessment, age-based vital signs, PRAM score, weight-based dosing, inhaler and spacer technique, back-to-back bronchodilators, reassessment, SBAR, family teaching, "],["mh1","Morning medications: “I can’t stop my hands shaking”","Shaking at the medication window: lithium toxicity after a stomach bug and ibuprofen","physical health assessment on a mental health unit, recognizing lithium toxicity, drug interactions and dehydration, withholding medications safely, SBAR, critical results, falls prevention, therapeutic communication, patient teaching, "],["i1","Day shift in the ICU: one patient, one vasopressor","Septic shock: titrating norepinephrine to a MAP target","vasopressor titration, dose-to-rate calculation, arterial line, MAP target, perfusion assessment, hourly urine output, lactate clearance, escalation to the intensivist, second vasopressor at a fixed rate, family communication, sepsis"],["m2","Before breakfast: “I passed something black again”","Black stool and a soft blood pressure: an upper GI bleed on apixaban and naproxen","recognizing GI bleeding and early hypovolemia, trending results, withholding an anticoagulant and an NSAID, NPO, second IV, fluid bolus, urgent SBAR, preparing for transfusion and endoscopy, reassessment, "],["m3","The lab is on the phone: “Critical result for room 505”","A critical potassium: hyperkalemia, an ECG that has changed and four drugs to hold","critical results, recognizing hyperkalemia, 12-lead ECG, withholding medications that raise potassium, urgent SBAR, IV calcium, IV insulin with dextrose (high alert, independent double check), glucose monitoring, evaluation, "],["m4","Noon medications: “That’s not what the order says”","HydrOXYzine in the hydrALAZINE slot: finding, disclosing and reporting a medication error","the rights of medication administration, look-alike sound-alike drugs, assessing for harm, calling pharmacy and the prescriber, disclosure to the patient and family, safety reporting, factual documentation, honesty when a colleague asks you to change the record, "],["m5","07:30 with three patients: “Who first?”","Three patients before breakfast: setting priorities, directing a PSW and working with the RN","organizing a three-patient assignment, prioritizing by acuity, recognizing sepsis, aspiration risk and dysphagia diets, assigning and supervising a PSW, consulting the RN, SBAR, reassessment, handoff, "],["m6","Pre-procedure check: “No. Home.”","A signature is not consent: capacity, a substitute decision-maker and a procedure at 10:00","informed consent, capacity as decision-specific, substitute decision-makers and the power of attorney for personal care, prior expressed wishes, goals of care, advocating when a prescriber disagrees, chain of command, least restraint, documentation, "],["m7","Afternoon in room 511: “Is that drug what’s making him so sleepy?”","Comfort care: breakthrough pain, a daughter who is afraid of the opioid and “can someone help me die?”","pain and breathlessness at the end of life, subcutaneous opioids, breakthrough dosing and reassessment, opioid safety, family conflict, the capable patient’s own voice, responding to a request about medical assistance in dying, spiritual care, documentation, palliative care, pancreatic cancer"],["su2","Post-op day 2: “I can’t catch my breath”","Sudden breathlessness on the walker: pulmonary embolism two days after a hip replacement","recognizing pulmonary embolism, oxygen therapy, respiratory and calf assessment, CCRT criteria, urgent SBAR, weight-based anticoagulant (high alert), missed prophylaxis as a safety event, reassessment, "],["su3","Post-op day 6: a coughing fit","“Something gave way”: wound dehiscence and evisceration six days after bowel surgery","wound assessment, risk factors for dehiscence, emergency care of evisceration, positioning, sterile saline dressings, NPO, staying with the patient, urgent SBAR to the surgeon, pre-operative preparation, IV fluids and antibiotics, family communication, "],["su4","First case of the day: “The porter is on his way”","Stop the line: the wrong side on a consent, a blood thinner that was not held and a coffee with cream","pre-operative checklist, verifying procedure and side with the patient, consent discrepancies, peri-operative anticoagulants, fasting rules, stopping a transfer, speaking up under time pressure, near-miss reporting, managing a second patient’s needs, hernia"],["su5","Morning report: “She had five doses overnight”","Pain that does not match the MAR: an undertreated patient and a concern about a colleague","pain assessment, comparing the record with the patient, opioid safety when the last dose is in doubt, SBAR, reassessment, duty to report to the employer, facts versus accusations, refusing gossip, factual documentation, "],["su6","Discharge day: “Just give the papers to Carla”","Home at 14:00 with a new colostomy: health literacy, teach-back and a safe transition","assessing readiness to learn and health literacy, stoma assessment, teaching by demonstration, return demonstration and teach-back, involving family, discharge medication reconciliation, community referral, advocating for a safe discharge time, ostomy"],["su7","Post-op day 1: “It’s okay”","Culturally safe care: undertreated pain, a label in the chart and a request to smudge","unbiased pain assessment, recognizing undertreated pain and its consequences, giving ordered analgesia, incentive spirometry, challenging stigmatizing labels, cultural humility, supporting ceremony and Indigenous healing practices, working with the Indigenous patient navigator, responding to a colleague’s racist remark, "],["c2","Mid-morning: “The elephant is back on my chest”","Chest pain on the telemetry unit: an ECG in ten minutes and a reason not to give the nitroglycerin","chest pain assessment, 12-lead ECG within 10 minutes, nurse-initiated protocol, nitroglycerin contraindications (PDE5 inhibitors, low blood pressure), ASA, urgent SBAR, critical troponin, antiplatelet loading, IV opioid, transfer to coronary care with handoff, acute coronary syndrome, myocardial infarction, angina"],["c3","Morning check: “My nose won’t stop”","A heparin infusion at the wrong rate: critical aPTT, a nosebleed and a restart you calculate yourself","high-alert infusions, verifying the pump against the order, heparin nomogram, units/kg/h to mL/h, critical aPTT, bleeding assessment, first aid for epistaxis, urgent SBAR, disclosure, safety reporting, independent double check, "],["c4","14:00: “She’s fine, the porter’s on his way”","One patient arriving and one leaving: a thin handover, a bag of pill bottles and a bed needed in ten minutes","receiving a patient, getting a complete handover, admission assessment, best possible medication history, reconciling discrepancies, SBAR to the prescriber, giving a transfer handoff, refusing to transfer without report, patient teaching before transfer, "],["c5","16:00: a patient in his coat","“I’m leaving”: informed choice, the reason behind it and what a nurse can do before the door","therapeutic communication, respecting an informed decision, checking understanding, explaining risk without coercion, problem-solving with social work, SBAR, safe discharge against advice, documentation, myocardial infarction"],["f2","Mother and baby: “He just won’t wake up to feed”","Two hours old and too sleepy to feed: newborn hypoglycemia, dextrose gel and a parent’s choice","newborn assessment, risk factors for hypoglycemia, heel-prick glucose, protocol-based care, weight-based dose (mL/kg), buccal dextrose gel, supporting breastfeeding, skin-to-skin, informed parental choice about supplements, reassessment, caring for mother and baby together, breastfeeding, gestational diabetes"],["f3","Discharge morning: “I explain her, no problem”","Discharge at 11:00 with no shared language: interpreters, family practices and what Samira herself wants","working with a professional interpreter, speaking to the patient, pain assessment, exploring beliefs without judgment, informed choice in infant feeding, safe sleep and honey, teach-back through an interpreter, newborn output and weight, community follow-up for a newcomer family, "],["f4","Postpartum day 2: “I bruise easy”","“Don’t tell anyone”: a disclosure of partner violence, a newborn and the duty to report","recognizing signs of intimate partner violence, creating privacy, asking directly, trauma- and violence-informed responses, limits of confidentiality, safety assessment, objective documentation, social work, duty to report a child in need of protection, staying safe when a partner is controlling, "],["p2","Handover at the bedside: “The antibiotic’s just gone up”","Hives, a hoarse voice and a wheeze: anaphylaxis five minutes into an IV antibiotic","recognizing anaphylaxis, stopping the trigger, calling for help, IM epinephrine under a medical directive, weight-based dose, positioning, oxygen, reassessment and repeat dosing, SBAR, fluid bolus, family support, allergy documentation, reporting, "],["p3","Day 2 on the ward: “You won’t tell my mom, right?”","Fifteen, capable and private: an adolescent’s health information and a mother who wants the chart","adolescent-centred communication, capacity and consent in minors (Ontario), confidentiality and its limits, psychosocial screening, responding to a parent’s request for information, preventing a privacy breach, supporting family communication, documentation of sensitive information, "],["p4","08:00 insulin to start: “One unit per kilo an hour”","Diabetic ketoacidosis in a 9-year-old: an insulin order ten times too high, and a headache that matters","weight-based high-alert infusion, recognizing a tenfold error, questioning an order, independent double check, hourly glucose and neurological checks in paediatric DKA, recognizing cerebral edema, urgent escalation, mannitol, family support, near-miss reporting, diabetes"],["mh2","Friday afternoon: “He gave me his watch”","Calm before a weekend pass: warning signs, asking directly about suicide and keeping someone safe","recognizing warning signs for suicide, therapeutic communication, asking directly, suicide risk screening, levels of observation, environmental safety, urgent SBAR, confidentiality and its limits, collaborative safety planning, working with a PSW, handoff, "],["mh3","Last full day: “You’re the only one who gets me”","A bracelet, a follow request and a video from the unit: boundaries, secrets and social media","therapeutic relationship and its ending, professional boundaries, gifts, social media, confidentiality when asked by a friend, responding to a privacy breach by a colleague, disclosure, secrets that affect treatment, medication adherence and side effects, transition to community care, "]]</script>
 <script id="osn-search">
 /* Site search. The index (every page of the three books as plain text) is built by optimize_site.py
    and its file name is in data-index on <main>. It is downloaded when the reader goes to the search box, here or on the homepage. */
@@ -929,6 +932,17 @@ main.page li>a:not([class]){color:var(--primary);font-weight:600;text-decoration
     return p.f + (p.p && p.p !== "labs" && words.length ? "?find=" + words.map(encodeURIComponent).join("|") : "") + (p.p ? "#" + p.p : "");
   }
 
+  /* Simulations on the topic, the ones with it in their title first. The list is written by _tools/sim_reading.py from ehrsim.html. */
+  var simsEl = document.getElementById("siteSims"), SIMS = JSON.parse(document.getElementById("sim-list").textContent);
+  function sims(ts) {
+    var at = function (text) { text = norm(text); return ts.every(function (g) { return g.some(function (t) { return places(text, t, 1, false).length; }); }); };
+    var top = SIMS.filter(function (s) { return at(s[2]); }), more = SIMS.filter(function (s) { return top.indexOf(s) < 0 && at(s[2] + " " + s[3]); });
+    if (more.length > 4) more = [];      /* a word as general as "assessment" */
+    var found = ts.length ? top.concat(more).slice(0, 3) : [];
+    simsEl.innerHTML = found.length ? "<span>Practise in the EHR simulator:</span>" + found.map(function (s) { return ' <a href="ehrsim#' + s[0] + '">' + esc(s[1]) + "</a>"; }).join("") : "";
+    simsEl.hidden = !found.length;
+  }
+
   /* Parts of the site that are not book pages. Shown when the whole search is one of these words, or the start of one. */
   var TOOLS = [
     ["EHR Simulator", "ehrsim", "simulator|simulators|ehr|ehr simulator|ehr sim|emr|emar|electronic health record|charting simulator|simulation|simulations"],
@@ -938,6 +952,7 @@ main.page li>a:not([class]){color:var(--primary);font-weight:600;text-decoration
     ["Rosie\u2019s Rounds", "games/rosies-rounds/", "rosie|rosie's|rosies rounds|rosie's rounds|flashcards|flash cards"],
     ["Anatomy and physiology cards", "games/anatomy-cards", "anatomy cards|anatomy and physiology|a&p|flashcards|flash cards"],
     ["Medical-Surgical Glossary", "medsurg-glossary", "glossary|glossaries|definitions|key terms|medsurg glossary|med-surg glossary"],
+    ["Abbreviations", "abbreviations", "abbreviation|abbreviations|acronym|acronyms|short forms|medical abbreviations"],
     ["Clinical Skills A to Z and Glossary", "Clinical_Nursing_Skills/reference", "glossary|glossaries|definitions|skills|skills list|skills a to z|usual values"],
     ["Survival Math Glossary", "Survival_Math/Survival_Math_Glossary", "glossary|glossaries|definitions|math glossary"],
     ["Canadian Lab Values", "./#labs", "lab values|labs|lab|normal values|lab results|reference ranges|normal ranges|appendix a"],
@@ -971,6 +986,7 @@ main.page li>a:not([class]){color:var(--primary);font-weight:600;text-decoration
   function search() {
     var q = input.value.trim(), ts = terms(q), which = book(), loose = false, fixed = "";
     list.innerHTML = "";
+    sims([]);
     if (!q) { statusEl.textContent = ""; tips.hidden = false; return; }
     if (!ts.length) { statusEl.textContent = "Type at least two letters."; return; }
     var whole = norm(q.replace(/"/g, "")).trim(), hits = find(ts, whole, which, false);
@@ -983,6 +999,7 @@ main.page li>a:not([class]){color:var(--primary);font-weight:600;text-decoration
     }
     if (!hits.length) { loose = true; hits = find(ts, whole, which, true); }
     var shown = hits.slice(0, MAX);
+    if (hits.length && !loose) sims(ts);
     list.innerHTML = shown.map(function (h) {
       var p = h[1];
       return '<li><a class="hit" href="' + esc(address(p, ts, loose)) + '">' +

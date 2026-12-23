@@ -495,8 +495,18 @@ def set_block(text, tag_id, block, where):
 INLINE_TAGS = r"(?:a|abbr|b|cite|code|dfn|em|i|kbd|mark|q|s|small|span|strong|sub|sup|u|var|wbr)"
 
 
+RAISED = str.maketrans("0123456789", "\u2070\u00b9\u00b2\u00b3\u2074\u2075\u2076\u2077\u2078\u2079")
+
+
+def raised_digits(text):
+    """10<sup>9</sup>/L and m<sup>2</sup> get the real raised character. A <sup> is lost when text is copied, searched or
+    shortened, and 62 \u00d7 10\u2079/L then reads 62 \u00d7 109/L."""
+    return re.sub(r"(?<![\w.])(10|m|cm|mm|kg/m)<sup>(\d{1,2})<\\?/sup>", lambda m: m[1] + m[2].translate(RAISED), text)
+
+
 def plain(html_text):
     t = re.sub(r"<(script|style)\b.*?</\1>", " ", html_text or "", flags=re.S | re.I)
+    t = raised_digits(t)
     t = re.sub(r"</?%s\b[^>]*>" % INLINE_TAGS, "", t, flags=re.I)   # K<sup>+</sup> stays K+, not K +
     t = re.sub(r"<[^>]+>", " ", t)
     return re.sub(r"\s+", " ", htmlmod.unescape(t)).strip()
@@ -789,7 +799,7 @@ def stands_alone(q, page):
 
 def practice_bank():
     books, topics, chapters, questions = ["Medical-Surgical Nursing", "Clinical Nursing Skills"], [], [], []
-    where = {}
+    where, used = {}, set()
     for b, files in enumerate((sorted(glob.glob("Medical-Surgical_Nursing/Ch[0-9][0-9]_*.html")), sorted(glob.glob("Clinical_Nursing_Skills/CNS[0-9][0-9]_*.html")))):
         for f in files:
             f = f.replace("\\", "/")
@@ -799,6 +809,8 @@ def practice_bank():
             chapters.append({"b": b, "f": address, "t": "%s, Chapter %d: %s" % (books[b], n, d["meta"]["title"])})
             where[b, n] = c
             page_of = {q: p for p in d["pages"] for q in p.get("qids") or []}
+            titles = {p["id"]: plain(p["title"]) for p in d["pages"] if re.match(r"\d+\.\d+ ", p["title"])}
+            chapters[c]["s"] = titles
 
             def link(m):      # a link inside an explanation: "#s5-1" or "Ch06_...html" belongs to the chapter
                 h = m.group(2)
@@ -818,6 +830,10 @@ def practice_bank():
                     e["m"] = 1
                 if q.get("tag") == "RN":
                     e["rn"] = 1
+                # the sections that teach it: the skills it names, or the first two that its explanation links to
+                e["v"] = [x["id"] for x in d["pages"] if x["title"].split(" ")[0] in (q.get("skill") or [])] or \
+                    [x for x in dict.fromkeys(next((t for t in titles if x == t or x.startswith(t + "-")), x) for x in re.findall(r'<a\b[^>]*?href="#([\w-]+)"', q["rat"])) if x in titles][:2]
+                used.update((c, x) for x in e["v"])
                 questions.append(e)
     with open("index.html", encoding="utf-8") as fh:
         for name, title, nums in re.findall(r'\["[IVX]+", "(Unit [IVX]+)", "([^"]+)", \[([\d, ]+)\]', fh.read()):
@@ -827,6 +843,8 @@ def practice_bank():
             title, rest = part.split("</h2>", 1)
             nums = sorted({int(x) for x in re.findall(r'href="CNS(\d\d)_', rest.split("<h2", 1)[0])})
             topics.append({"b": 1, "n": htmlmod.unescape(title), "c": [where[1, x] for x in nums]})
+    for c, x in enumerate(chapters):
+        x["s"] = {k: t for k, t in x["s"].items() if (c, k) in used}
     assert sorted(c for t in topics for c in t["c"]) == list(range(len(chapters))), "a chapter is in no unit or part, or in two"
     return {"books": books, "topics": topics, "chapters": chapters, "questions": questions}
 
@@ -879,18 +897,46 @@ def loc_file(loc):
     return p if p.endswith(".html") else p + ".html"
 
 
+def text_size(page, text):
+    """Sizes that follow the text size a reader sets in the browser: 900px becomes 56.25em in a width rule, and 14px
+    becomes .875rem in a font size. At the usual setting (16px) they are the same to the pixel. In a chapter only the
+    shared blocks (id="osn-...") get new font sizes: its own styles already follow the reader. The simulators and the
+    drawn games keep theirs, because their screens are laid out in pixels."""
+    if page.startswith("games/") and page != "games/index.html":
+        return text
+    chapter = kind_of(page) in BOOKS and chapter_data(text)
+
+    def short(px, unit):
+        return ("%.6f" % (float(px) / 16)).rstrip("0").rstrip(".").replace("0.", ".", 1 if float(px) < 16 else 0) + unit
+
+    def style(m):
+        css = re.sub(r"\(((?:min|max)-width:\s*)([\d.]+)px\)", lambda w: "(" + w[1] + short(w[2], "em") + ")", m[2])
+        if not chapter or re.search(r'\bid="osn-', m[1]):
+            css = re.sub(r"(\bfont-size:\s*)([\d.]+)px", lambda w: w[1] + short(w[2], "rem"), css)
+            css = re.sub(r"(\bfont:[^;}/]*?\s?)([\d.]+)px(?=[/ ])", lambda w: w[1] + short(w[2], "rem"), css)
+        return m[1] + css + m[3]
+    text = re.sub(r"(<style\b[^>]*>)(.*?)(</style>)", style, text, flags=re.S)
+    return re.sub(r"window\.innerWidth ?<= ?900\b", 'matchMedia("(max-width:56.25em)").matches', text)
+
+
 def update_sitemap(dry):
     if not os.path.exists("sitemap.xml"):
         return None
     with open("sitemap.xml", encoding="utf-8", newline="") as fh:
         text = fh.read()
     new = text
-    if os.path.exists("games/index.html") and "<loc>%s/games/</loc>" % SITE not in new:
-        new = new.replace("  <url><loc>%s/games/critical-cues/</loc>" % SITE,
-                          "  <url><loc>%s/games/</loc></url>\n  <url><loc>%s/games/critical-cues/</loc>" % (SITE, SITE), 1)
-    if os.path.exists("games/anatomy-cards.html") and "<loc>%s/games/anatomy-cards</loc>" % SITE not in new:
-        new = new.replace("  <url><loc>%s/games/rosies-rounds/</loc>" % SITE,
-                          "  <url><loc>%s/games/anatomy-cards</loc></url>\n  <url><loc>%s/games/rosies-rounds/</loc>" % (SITE, SITE), 1)
+    # every public page is listed: one that names its own address (rel="canonical") and is not marked noindex
+    for f in sorted(glob.glob("*.html") + glob.glob("*/*.html") + glob.glob("games/*/index.html")):
+        with open(f, encoding="utf-8") as fh:
+            head = fh.read().split("</head>", 1)[0]
+        own = re.search(r'<link rel="canonical" href="(%s/[^"#?]*)"' % re.escape(SITE), head)
+        if not own or re.search(r'<meta name="robots"[^>]*noindex', head) or "<loc>%s</loc>" % own[1] in new:
+            continue
+        if os.path.normpath(loc_file(own[1])) == os.path.normpath(f):
+            line, folder = "  <url><loc>%s</loc></url>\n" % own[1], own[1].rsplit("/", 1)[0] + "/"
+            at = max(new.rfind("<loc>" + folder), new.rfind("<loc>" + SITE + "/")) if folder == SITE + "/" else new.rfind("<loc>" + folder)
+            at = new.index("\n", at) + 1 if at >= 0 else new.index("</urlset>")
+            new = new[:at] + line + new[at:]
     if git_date("sitemap.xml") is None:
         note = "sitemap: Git not found, so last-updated dates were not added"
     else:
@@ -1014,6 +1060,7 @@ def a11y_css(page):
     parts = [css for key, css in A11Y_CSS.items() if name.startswith(key)]
     if page.startswith("Survival_Math/") or page in ("Clinical_Nursing_Skills/index.html", "Clinical_Nursing_Skills/reference.html"):
         parts.append(SM_CSS)
+        parts.append("@media (max-width:19em){body :is(p,li,dt,dd,h1,h2,h3,td,th,a){overflow-wrap:anywhere}main dl,main dl>div{display:block!important}}")      # very large text
     if not parts:
         return None
     return '<style id="osn-a11y-fixes">\n/* Colour contrast fixes found by axe-core (optimize_site.py) */\n' + "\n".join(parts) + "\n</style>\n"
@@ -1313,18 +1360,230 @@ CITE = r'''<script id="osn-cite">
 
 # ---------------------------------------------------------------- "Chapter PDF" on the opening page of a Clinical Skills chapter
 CHAPTER_PDF = r'''<script id="osn-pdf">
-/* The chapter's own PDF, beside "Start reading" (optimize_site.py adds this only when the file is in chapters/) */
+/* The chapter as a PDF, beside "Start reading" (optimize_site.py). Clinical Skills has a file for each chapter. The other
+   books open the unit or book PDF at the page where the chapter starts. */
 (function(){
+  var PDF = %pdf;
   function draw(){
     var row = document.querySelector("main .osn-x-row"), first = row && row.querySelector("a");
     if(!first || row.querySelector(".osn-pdf")) return;
-    var a = document.createElement("a"); a.className = "osn-x-btn osn-pdf"; a.textContent = "Chapter PDF"; a.setAttribute("download", "");
-    a.href = "chapters/" + location.pathname.split("/").pop().replace(/\.html$/, "") + ".pdf"; first.after(a);
+    var a = document.createElement("a"); a.className = "osn-x-btn osn-pdf"; a.textContent = PDF.name; a.href = PDF.file;
+    if(/^chapters\//.test(PDF.file)) a.setAttribute("download", ""); else { a.target = "_blank"; a.rel = "noopener"; }
+    first.after(a);
   }
   draw(); window.addEventListener("hashchange", function(){ setTimeout(draw, 0); setTimeout(draw, 80); });
 })();
 </script>
 '''
+REREAD = r'''<script id="osn-reread">
+/* After a question is answered: a link to the skill it tests. Each question names its skill in the chapter data.
+   Clinical Nursing Skills only: the explanations in Medical-Surgical Nursing link to their sections themselves (optimize_site.py) */
+(function(){
+  var D = JSON.parse(document.getElementById("data").textContent), Q = {}, P = {};
+  D.questions.forEach(function(q){ Q[q.id] = q; });
+  D.pages.forEach(function(p){ var m = /^\d+\.\d+/.exec(p.title); if(m) P[m[0]] = p; });
+  function draw(){
+    [].forEach.call(document.querySelectorAll('main .q[id^="card-"] .feedback'), function(f){
+      var q = Q[f.closest(".q").id.slice(5)];
+      if(!q || !f.querySelector(".verdict + div") || f.querySelector(".osn-reread")) return;      /* not answered yet, or done */
+      var L = (q.skill || []).map(function(s){ return P[s]; }).filter(Boolean), p = document.createElement("p"); if(!L.length) return;
+      p.className = "osn-reread"; p.append("Read again: ");
+      L.forEach(function(x, i){ var a = document.createElement("a"); a.href = "#" + x.id; a.textContent = x.title; p.append(i ? ", " : "", a); });
+      f.append(p);
+    });
+  }
+  function soon(){ setTimeout(draw, 0); setTimeout(draw, 80); }
+  document.addEventListener("click", soon); window.addEventListener("hashchange", soon); soon();
+})();
+</script>
+'''
+TERMREAD = r'''<script id="osn-term-read">
+/* Under a flashcard: the page of the chapter that explains the term. It is the page where the term is in bold, or else
+   the one that uses it most. No line for a term that the chapter's own pages do not use (optimize_site.py) */
+(function(){
+  var D = JSON.parse(document.getElementById("data").textContent), main = document.querySelector("main"), T = D.terms || [], P = null, found = {};
+  if(!T.length || !main) return;
+  function low(s){ return s.toLowerCase().replace(/\u2019/g, "'").replace(/\s+/g, " ").trim(); }
+  function text(h){ var t = document.createElement("template"); t.innerHTML = h; return t.content; }
+  function where(i){
+    if(i in found) return found[i];
+    if(!P) P = D.pages.filter(function(p){ return /^(\w+\.\d+ |Introduction)/.test(p.title); }).map(function(p){ var c = text(p.html || p.body || p.content || "");
+      return {p: p, t: low(c.textContent), b: [].map.call(c.querySelectorAll("strong,b,dfn"), function(e){ return low(e.textContent).replace(/[.:,]$/, ""); })}; });
+    var t = low(text(T[i].t).textContent), all = [t, t.replace(/\s*\([^)]*\)/g, "").trim()].concat((t.match(/\([^)]{2,}\)/g) || []).map(function(x){ return x.slice(1, -1); })), best = null, most = 0;
+    var bold = P.filter(function(x){ return x.b.some(function(b){ return all.indexOf(b) >= 0; }); })[0];
+    if(!bold) P.forEach(function(x){ var n = 0; all.forEach(function(a){ var at = -1;
+      while((at = x.t.indexOf(a, at + 1)) >= 0) if(!/[\w-]/.test(x.t.charAt(at - 1)) && !/^(?!e?s\b)[\w-]/.test(x.t.slice(at + a.length))) n++; }); if(n > most){ most = n; best = x; } });
+    return found[i] = (bold || best || {p: null}).p;
+  }
+  function draw(){
+    var card = [].filter.call(main.querySelectorAll(".bk-flash,#fc.card,.card:has(>#fc-card)"), function(e){ return e.getClientRects().length; })[0], old = main.querySelector(".osn-term-read"), hit = -1, at = 1e9, box, page, p, a;
+    if(card){
+      var s = low(card.textContent);
+      T.forEach(function(x, i){ var d = low(text(x.d).textContent), t = low(text(x.t).textContent), k = d.length > 12 && s.indexOf(d) >= 0 ? -1 : s.indexOf(t);
+        if(k < 0 && !(d.length > 12 && s.indexOf(d) >= 0)) return;
+        if(k < at || (k === at && t.length > low(T[hit].t).length)){ at = k; hit = i; } });
+    }
+    page = hit >= 0 ? where(hit) : null;
+    if(!page){ if(old) old.style.visibility = "hidden"; if(!card && old) old.remove(); return; }
+    if(old && old.getAttribute("data-term") === String(hit)) return;
+    p = old || document.createElement("p"); p.className = "osn-term-read"; p.style.visibility = ""; p.setAttribute("data-term", hit); p.textContent = "Read about it: ";
+    a = document.createElement("a"); a.href = "#" + page.id; a.textContent = page.title; p.append(a);
+    if(old) return;
+    for(box = card; box.parentElement !== main && !box.parentElement.matches(".bk-wrap") && !box.parentElement.querySelector("dl,.bk-gloss,h1,h2,h3"); ) box = box.parentElement;
+    /* below the Previous and Next buttons, so that a long title never moves them */
+    for(var n = box.nextElementSibling, i = 0; n && i < 6 && !n.matches("dl,h2,h3,details") && !n.querySelector("dl,h2,h3"); n = n.nextElementSibling, i++)
+      if(/^\W*(previous|next)/i.test(n.textContent) || (n.matches("button") && box.matches("button:not(.bk-flash)"))) box = n;
+    box.after(p);
+  }
+  function list(){      /* chapter 28 shows every card at once: the link comes with the definition */
+    [].forEach.call(main.querySelectorAll("#cards > .card > .d:not([hidden])"), function(d){
+      if(d.querySelector("a")) return;
+      var t = low(d.parentElement.querySelector(".t").textContent), i = T.map(function(x){ return low(text(x.t).textContent); }).indexOf(t), page = i >= 0 && where(i), s, a;
+      if(!page) return;
+      s = document.createElement("span"); s.style.cssText = "display:block;margin-top:.4rem"; a = document.createElement("a"); a.href = "#" + page.id; a.textContent = page.title;
+      s.append("Read about it: ", a); d.append(s);
+    });
+  }
+  function both(){ draw(); list(); }
+  function soon(){ setTimeout(both, 0); setTimeout(both, 100); }
+  ["click", "keyup"].forEach(function(e){ document.addEventListener(e, function(){ if(/term/.test(location.hash)) soon(); }); });
+  window.addEventListener("hashchange", soon); soon();
+})();
+</script>
+'''
+FIGREF = r'''<script id="osn-figref">
+/* "Table 5.4", "Figure 5.2", "Section 5.3" and "Chapter 12" in the text become links when they are on another page.
+   The first mention on a page (or in one question) is enough. REFS is made by book_refs() in optimize_site.py from the
+   captions and page titles: a number that the book does not have is never a link, so sections of laws stay plain text.
+   On the References page only the number that opens a credit is ours; the others belong to the source. */
+(function(){
+  var REFS = %refs, main = document.querySelector("main"), want = null, KEY = "osn-figref";
+  var RX = /\b(Figure|Table|[Ss]ection|Chapter)(s?)\s+((?:\d+|[AB])(?:\.\d+)?)((?:(?:,\s*(?:and\s+|or\s+)?|\s+(?:and|or|to)\s+|–)(?:\d+|[AB])(?:\.\d+)?(?![\w%.]*\w))*)/g;
+  var SKIP = ".osn-other,a,button,label,summary,legend,nav,h1,h2,h3,h4,figcaption,caption,script,style,svg,textarea";
+  function caption(k){ return [].filter.call(main.querySelectorAll("figcaption,caption"), function(c){ return c.textContent.replace(/\s+/g, " ").trim().split(" ").slice(0, 2).join(" ") === k; })[0]; }
+  function link(kind, n, text, scope){
+    var k = (kind === "Chapter" && n.indexOf(".") > 0 ? "Section" : kind.charAt(0).toUpperCase() + kind.slice(1)) + " " + n, u = REFS[k], fig = /^[FT]/.test(k);
+    if(!u || u === "#" + location.hash.slice(1) || (fig && caption(k)) || scope.querySelector('a[data-ref="' + k + '"]')) return text;
+    var a = document.createElement("a"); a.href = u; a.textContent = text; a.setAttribute("data-ref", k); return a;
+  }
+  function draw(){
+    var w = document.createTreeWalker(main, 4), L = [], n, refs = /^#(references|about)$/.test(location.hash);
+    while((n = w.nextNode())) if(/\b(Figure|Table|[Ss]ection|Chapter)s?\s+[\dAB]/.test(n.data) && !n.parentElement.closest(SKIP)) L.push(n);
+    L.forEach(function(n){
+      var x, at = 0, box = document.createElement("span"), scope = n.parentElement.closest(".bk-q") || main;
+      if(refs && (n.data.search(/\S/) !== n.data.search(/\b(Figure|Table)\s/) || n.parentElement.closest("p,li,td,div").textContent.trim().indexOf(n.data.trim()) !== 0)) return;
+      function add(t){ box.append(t); }
+      RX.lastIndex = 0;
+      while((x = RX.exec(n.data))){
+        if(refs && at) break;
+        add(n.data.slice(at, x.index)); at = x.index + x[0].length;
+        /* one number: the whole "Table 5.4" is the link; "Sections 1.3 and 1.4": each number is */
+        var seen = {querySelector: function(q){ return box.querySelector(q) || scope.querySelector(q); }};
+        if(!x[2]){ add(link(x[1], x[3], x[0].slice(0, x[0].length - x[4].length), seen)); add(x[4]); continue; }
+        add(x[1] + x[2] + " "); add(link(x[1], x[3], x[3], seen));
+        x[4].split(/((?:\d+|[AB])(?:\.\d+)?)(?=,|\s|–|$)/).forEach(function(t, i){ if(t) add(i % 2 ? link(x[1], t, t, seen) : t); });
+      }
+      if(!box.querySelector("a")) return;
+      add(n.data.slice(at)); n.replaceWith.apply(n, [].slice.call(box.childNodes));
+    });
+  }
+  function go(k){
+    var c = caption(k), b = c && (c.closest("figure,.tbl,table") || c); if(!b) return;
+    if(!b.hasAttribute("tabindex")) b.tabIndex = -1;
+    b.focus({preventScroll: true}); window.scrollTo({top: b.getBoundingClientRect().top + window.scrollY - 90, behavior: "instant"});
+  }
+  function show(k){ [0, 70, 200].forEach(function(ms){ setTimeout(go, ms, k); }); }
+  function soon(){ setTimeout(draw, 0); setTimeout(draw, 90); }
+  document.addEventListener("click", function(e){
+    var a = e.target.closest && e.target.closest("a[data-ref]"), k = a && a.getAttribute("data-ref"); want = null; soon();
+    if(!k || !/^[FT]/.test(k) || e.ctrlKey || e.metaKey || e.shiftKey) return;
+    if(a.getAttribute("href").charAt(0) === "#") want = k; else try { sessionStorage.setItem(KEY, k); } catch(x){}      /* in another chapter */
+  }, true);
+  window.addEventListener("hashchange", function(){ var k = want; want = null; soon(); if(k) show(k); });
+  try { want = sessionStorage.getItem(KEY); sessionStorage.removeItem(KEY); } catch(x){}
+  if(want && !(history.state && history.state.osnY)) show(want);
+  want = null; soon();
+})();
+</script>
+'''
+
+
+def book_refs(all_pages):
+    """{page: {"Table 5.4": "#s5-3", "Section 18.2": "CNS18_Fall_Prevention#s18-2", "Chapter 12": "CNS12_Medications"}}:
+    every figure, table, section and chapter of the same book that the chapter mentions, with its address."""
+    number, unit = r"(?:\d+|[AB])(?:\.\d+)?", r"(Figure|Table|[Ss]ection|Chapter)s?\s+"
+    out = {}
+    for folder, rx in (("Medical-Surgical_Nursing", r"Ch(\d\d)_"), ("Clinical_Nursing_Skills", r"CNS(\d\d)_"), ("Survival_Math", r"SM(\d\d|[AB])_")):
+        where, texts = {}, {}
+        for page in all_pages:
+            page = page.replace("\\", "/")
+            m = re.match(folder + "/" + rx, page)
+            if not m:
+                continue
+            with open(page, encoding="utf-8") as fh:
+                D = chapter_data(fh.read())
+            name, own = page.split("/")[1][:-5], "Chapter " + m[1].lstrip("0")
+            where.setdefault(own, (page, name, ""))
+            for p in D["pages"]:
+                t = re.match(r"(\w+\.\d+)(?=\s)", p.get("title", ""))
+                if t:
+                    where.setdefault("Section " + t[1], (page, name, p["id"]))
+                for c in re.findall(r"<(?:figcaption|caption)\b[^>]*>(.*?)</(?:figcaption|caption)>", p.get("html") or p.get("body") or p.get("content") or "", re.S):
+                    t = re.match(r"\s*(Figure|Table)\s+(\w+\.\d+)", plain(c))
+                    if t:
+                        where.setdefault("%s %s" % t.groups(), (page, name, p["id"]))
+            texts[page] = (own, re.sub(r"<[^>]+>", "", json.dumps(D, ensure_ascii=False)))
+        for page, (own, text) in texts.items():
+            refs = {}
+            for m in re.finditer(unit + "(%s(?:(?:,\\s*(?:and\\s+|or\\s+)?|\\s+(?:and|or|to)\\s+|–)%s)*)" % (number, number), text):
+                for n in re.findall(number, m[2]):
+                    k = ("Section" if m[1] == "Chapter" and "." in n else m[1].capitalize()) + " " + n
+                    if k in where and k != own:
+                        at = where[k]
+                        refs[k] = ("" if at[0] == page else at[1]) + ("#" + at[2] if at[2] else "")
+            out[page] = dict(sorted(refs.items()))
+    return out
+
+
+PDF_PAGES = os.path.join("_tools", "pdf_pages.json")
+
+
+def chapter_pdfs(all_pages):
+    """{page: {"name": button, "file": address}}. The page numbers come from the bookmarks in each PDF. They are kept in
+    _tools/pdf_pages.json with the size of the PDF, and read again (needs pymupdf) when the PDF was rebuilt."""
+    try:
+        with open(PDF_PAGES, encoding="utf-8") as fh:
+            kept = json.load(fh)
+    except OSError:
+        kept = {}
+    now = {}
+    for path in sorted(glob.glob("Medical-Surgical_Nursing/units/*.pdf")) + ["Survival_Math/Survival_Math.pdf"]:
+        path = path.replace("\\", "/")
+        size = os.path.getsize(path)
+        if kept.get(path, {}).get("size") != size:
+            import pymupdf
+            starts = {}
+            for _, title, number in pymupdf.open(path).get_toc():
+                m = re.match(r"Chapter (\d+) \u00b7" if "/units/" in path else r"(\d+)\. |Appendix ([AB])\. ", title)
+                if m:
+                    n = m[1] or m[2]
+                    starts.setdefault(("Ch%02d" if "/units/" in path else "SM%02d") % int(n) if n.isdigit() else "SM" + n, number)
+            kept[path] = {"size": size, "starts": starts}
+        now[path] = kept[path]
+    out = {}
+    for page in all_pages:
+        page = page.replace("\\", "/")
+        name = os.path.basename(page)
+        if page.startswith("Clinical_Nursing_Skills/") and os.path.exists("Clinical_Nursing_Skills/chapters/" + name[:-5] + ".pdf"):
+            out[page] = {"name": "Chapter PDF", "file": "chapters/" + name[:-5] + ".pdf"}
+        for path, info in now.items():
+            number = info["starts"].get(name.split("_")[0])
+            if number and path.split("/")[0] == page.split("/")[0]:
+                out[page] = {"name": "Unit PDF" if "/units/" in path else "Book PDF", "file": "%s#page=%d" % (path.split("/", 1)[1], number)}
+    missing = [p for p in all_pages if re.search(r"/(Ch\d\d|SM\d\d|SM[AB])_", p.replace("\\", "/")) and p.replace("\\", "/") not in out]
+    if missing:
+        raise SystemExit("No PDF page was found for " + ", ".join(missing))
+    return out, json.dumps(now, indent=1, sort_keys=True) + "\n"
 
 
 # ---------------------------------------------------------------- "Report a mistake on this page" in a chapter's footer
@@ -1353,6 +1612,8 @@ REPORT = r'''<script id="osn-report">
   window.addEventListener("hashchange", function(){ picked = ""; fill(); });
   a.addEventListener("pointerdown", fill); a.addEventListener("focus", fill); a.addEventListener("click", fill);
   fill();
+  var log = document.querySelector('footer a[href="../errata"],[role=contentinfo] a[href="../errata"]');      /* the corrections page opens at this chapter's own */
+  if(log) log.href = "../errata#" + (/Medical-Surgical/.test(location.pathname) ? "med" : /Clinical_Nursing/.test(location.pathname) ? "clinical" : "survival") + "-" + String(D.meta.chapter || "").replace(/^(chapter|appendix)\s+/i, "").toLowerCase();
 })();
 </script>
 '''
@@ -1472,7 +1733,7 @@ BACK = r'''<script id="osn-back">
    and nowhere else. A page opened from a link still starts at the top. Added by optimize_site.py. */
 (function(){
   if(!window.history || !history.replaceState) return;
-  var timer = 0, want = null, busy = 0;
+  var timer = 0, want = null, busy = 0, count = 0;      /* count never goes back, so an old timer cannot act on a newer page */
   function keep(){
     clearTimeout(timer); timer = 0;
     if(busy) return;
@@ -1484,7 +1745,7 @@ BACK = r'''<script id="osn-back">
   }
   function stop(){ busy = 0; }
   function go(y){
-    var n = ++busy, tries = [0, 60, 180, 400, 800];
+    var n = busy = ++count, tries = [0, 60, 180, 400, 800];
     tries.forEach(function(ms, i){
       setTimeout(function(){
         if(busy !== n) return;
@@ -1504,6 +1765,98 @@ BACK = r'''<script id="osn-back">
 })();
 </script>
 '''
+
+
+# ---------------------------------------------------------------- "In the other books" on the Summary page
+OTHER_CSS = r'''<style id="osn-other-css">
+.osn-other{margin:2rem 0 1.5rem;padding:1rem 0 0;border-top:2px solid var(--line-strong,var(--line,#8A94A6))}
+.osn-other h2{margin:0 0 .4rem!important;padding:0!important;border:0!important;font-size:1.2rem!important}
+.osn-other ul+h2{margin-top:1.6rem!important}
+.osn-other ul{margin:.4rem 0 0;padding:0;list-style:none}
+.osn-other li{margin:0;padding:.55rem 0;border-bottom:1px solid var(--line,#D5DAE3)}
+.osn-other li:last-child{border-bottom:0}
+@media print{.osn-other{display:none!important}}
+</style>
+'''
+OTHER = r'''<script id="osn-other">
+/* At the end of the Summary page: the same topic in the other two books (_tools/other_books.json), and simulations that
+   practise it (_tools/sim_reading.json, which also gives the simulator its "Read more" list) (optimize_site.py) */
+(function(){
+  var BOOKS = %books, SIMS = %sims;
+  function list(s, id, title, L){
+    if(!L.length) return;
+    var h = document.createElement("h2"), u = document.createElement("ul");
+    h.id = id; h.textContent = title;
+    L.forEach(function(x){ var i = document.createElement("li"), a = document.createElement("a"); a.href = x[0]; a.textContent = x[1]; i.append(a, " (" + x[2] + ")"); u.append(i); });
+    s.append(h, u);
+  }
+  function draw(){
+    var main = document.querySelector("main"), pager = main && main.querySelector(".pager"), s = document.createElement("section");
+    var old = main.querySelector(".osn-other"), here = location.hash.slice(1) === "summary";
+    if(old && !here) old.remove();      /* some chapters keep the end of the page when they change it */
+    if(!pager || !here || old) return;
+    s.className = "osn-other"; s.setAttribute("aria-label", "More on this topic");
+    list(s, "osn-other-h", "In the other books", BOOKS); list(s, "osn-sims-h", "Practise in the EHR simulator", SIMS);
+    pager.before(s);
+  }
+  function soon(){ setTimeout(draw, 0); setTimeout(draw, 80); }
+  window.addEventListener("hashchange", soon); document.addEventListener("click", soon); soon();
+})();
+</script>
+'''
+OTHER_LIST = os.path.join("_tools", "other_books.json")
+
+
+def simulations():
+    """{chapter: [[address, opening title, "about n minutes"], ...]}, at most three, from _tools/sim_reading.json and ehrsim.html"""
+    with open(os.path.join("_tools", "sim_reading.json"), encoding="utf-8") as fh:
+        reading = json.load(fh)["ehrsim"]
+    with open("ehrsim.html", encoding="utf-8") as fh:
+        text = fh.read()
+    out = {}
+    for sim, targets in reading.items():
+        m = re.search(r"\n  id: '%s', n: \d+,.*? minutes: (\d+),\s*card: \['((?:[^'\\]|\\.)*)'" % re.escape(sim), text)
+        if not m:
+            raise SystemExit("ehrsim.html: simulation %s was not found" % sim)
+        for key in dict.fromkeys(t.split(" ", 1)[0] for t in targets):
+            rows = out.setdefault(key, [])
+            if len(rows) < 3:
+                rows.append(["../ehrsim#" + sim, m[2].replace("\\'", "'"), "about %s minutes" % m[1]])
+    return out
+
+
+def other_books(all_pages):
+    """{page: (book rows, simulation rows)}. A book row is [address, section title, "Book, Chapter n"], from
+    _tools/other_books.json. Stops if a section is not found."""
+    with open(OTHER_LIST, encoding="utf-8") as fh:
+        want = {k: v for k, v in json.load(fh).items() if k[0] != "_"}
+    files, info = {}, {}
+    for page in all_pages:
+        m = re.match(r"(?:Medical-Surgical_Nursing/(Ch\d\d)|Clinical_Nursing_Skills/(CNS\d\d)|Survival_Math/(SM\d\d|SM[AB]))_", page)
+        if m:
+            files[m[1] or m[2] or m[3]] = page
+
+    def look(key):
+        if key not in info:
+            with open(files[key], encoding="utf-8") as fh:
+                D = chapter_data(fh.read())
+            number = str(D["meta"].get("label") or "Chapter %s" % D["meta"].get("chapter")).split(":")[0]
+            book = {"Ch": "Medical-Surgical Nursing", "CN": "Clinical Nursing Skills", "SM": "Survival Math"}[key[:2]]
+            pages = [(p["id"], re.sub(r"^[\dA-Z]{1,2}\.\d+\s*", "", plain(p.get("title", "")))) for p in D["pages"]]
+            info[key] = (pages, "%s, %s" % (book, number))
+        return info[key]
+    out, sims = {}, simulations()
+    for key, targets in want.items():
+        rows = []
+        for t in targets:
+            k, start = t.split(" ", 1)
+            pages, where = look(k)
+            hit = [p for p in pages if p[1].startswith(start)]
+            if len(hit) != 1:
+                raise SystemExit("%s: %s has %d sections that start with %r" % (OTHER_LIST, k, len(hit), start))
+            rows.append(["../%s#%s" % (files[k][:-5], hit[0][0]), hit[0][1], where])
+        out[files[key]] = (rows, sims.get(key, []))
+    return out
 
 
 NEXT_JS = r'''<script id="osn-next-chapter">
@@ -1799,6 +2152,12 @@ def book_look(text, kind):
 def site_extras(all_pages, dry):
     notes, state = [], {}
     following = next_chapters(all_pages)
+    others = other_books(all_pages)
+    refs = book_refs(all_pages)
+    pdfs, pdf_pages = chapter_pdfs(all_pages)
+    if not dry:
+        with open(PDF_PAGES, "w", encoding="utf-8", newline="\n") as fh:
+            fh.write(pdf_pages)
     for page in all_pages:
         with open(page, encoding="utf-8", newline="") as fh:
             old = fh.read()
@@ -1807,6 +2166,7 @@ def site_extras(all_pages, dry):
         text = set_block(text, "osn-theme-early", THEME_EARLY, "head-start")
         text = set_block(text, "osn-theme-sync", THEME_LATE, "body-end")
         if kind in BOOKS and chapter_data(text):
+            text = re.sub(r'(<script[^>]*\bid="data"[^>]*>)(.*?)(</script>)', lambda m: m[1] + raised_digits(m[2]) + m[3], text, count=1, flags=re.S)
             text = set_block(text, "osn-one-h1", ONE_H1, "body-end")
             text = set_block(text, "osn-place", PLACE, "body-end")
             text = set_block(text, "osn-start", START, "body-end")
@@ -1821,11 +2181,20 @@ def site_extras(all_pages, dry):
             text = set_block(text, "osn-cite-css", CITE_CSS, "head-end")
             text = set_block(text, "osn-cite", CITE, "body-end")
             text = set_block(text, "osn-report", REPORT, "body-end")
-            if page.startswith("Clinical_Nursing_Skills/") and os.path.exists("Clinical_Nursing_Skills/chapters/" + os.path.basename(page)[:-5] + ".pdf"):
-                text = set_block(text, "osn-pdf", CHAPTER_PDF, "body-end")
+            if page.replace("\\", "/") in pdfs:
+                text = set_block(text, "osn-pdf", CHAPTER_PDF.replace("%pdf", json.dumps(pdfs[page.replace("\\", "/")]), 1), "body-end")
             text = set_block(text, "osn-reach", REACH, "body-end")
+            text = set_block(text, "osn-figref", FIGREF.replace("%refs", json.dumps(refs[page.replace("\\", "/")], ensure_ascii=False, separators=(",", ":")), 1), "body-end")
+            if '"terms"' in text:
+                text = set_block(text, "osn-term-read", TERMREAD, "body-end")
+            if page.startswith("Clinical_Nursing_Skills/"):
+                text = set_block(text, "osn-reread", REREAD, "body-end")
             text = set_block(text, "osn-found", FOUND, "body-end")
             text = next_chapter(page, text, following)
+            if others.get(page.replace("\\", "/")):
+                rows = [json.dumps(r, ensure_ascii=False).replace("</", "<\\/") for r in others[page.replace("\\", "/")]]
+                text = set_block(text, "osn-other-css", OTHER_CSS, "head-end")
+                text = set_block(text, "osn-other", OTHER.replace("%books", rows[0], 1).replace("%sims", rows[1], 1), "body-end")
         if kind in BOOKS or page.startswith(BOOK_FOLDERS):
             text = set_block(text, "osn-names", NAMES, "body-end")
             auto = chapter_auto_dark(text)
@@ -1875,6 +2244,7 @@ def site_extras(all_pages, dry):
         if ld:
             block = '<script id="osn-jsonld" type="application/ld+json">\n%s\n</script>\n' % json.dumps(ld, ensure_ascii=False, indent=1).replace("</", "<\\/")
             text = set_block(text, "osn-jsonld", block, "head-end")
+        text = text_size(page, text)
         if text != old:
             if not dry:
                 with open(page, "w", encoding="utf-8", newline="") as fh:

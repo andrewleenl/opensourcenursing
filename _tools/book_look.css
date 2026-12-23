@@ -156,6 +156,27 @@ html.bk :is(main,#_) .bk-q button:not(.bk-opt,[role=radio],[role=checkbox],[aria
 }
 
 /* Windows high contrast (colours chosen by the reader): drawings keep their white backing, and the open page is ringed in the menu */
+/* The letter of an answer option stays on one line: on a phone "A." used to break into "A" and "." */
+html.bk :is(main,#_) :is(label,button,.opt,.bk-opt) :is(.let,.letter,.ltr,.lt,.ol){flex:none!important;white-space:nowrap!important}
+/* The "Correct" badge inside an answer (chapters 24 and 29): never narrower than its words, hidden while empty, on a line of its own on a phone */
+html.bk :is(main,#_) .bk-opt>.tag{flex:none!important;white-space:nowrap}
+html.bk :is(main,#_) .bk-opt>.tag:empty{display:none!important}
+@media (max-width:600px){html.bk :is(main,#_) .bk-opt:has(>.tag:not(:empty)){flex-wrap:wrap}html.bk :is(main,#_) .bk-opt:has(>.tag:not(:empty))>span:nth-last-child(2){flex:1 1 calc(100% - 5rem)!important}html.bk :is(main,#_) .bk-opt>.tag{margin-left:1.8rem!important}}
+/* The smallest phones: room for the unit beside a number box, and for long words in an ordering question */
+@media (max-width:360px){html.bk :is(main,#_) .q .opt>input.num{width:5.6rem}html.bk :is(main,#_) .q .opt.pick{flex-wrap:wrap}html.bk :is(main,#_) .q .opt.pick>span:last-child{flex:1 1 100%}}
+/* A phone with very large text (fewer than 19 letters' width): let long words break and rows wrap, so the page never scrolls sideways */
+@media (max-width:19em){
+html.bk :is(main,#_) :is(p,li,legend,h1,h2,h3,h4,td,th,span,label,figcaption){overflow-wrap:anywhere}
+html.bk :is(main,#_) :is(fieldset,legend,select,input,figure,article,section,.bk-wrap,.bk-flat){min-width:0;max-width:100%}
+html.bk :is(main,#_) :is(.opt,.bk-opt,.qf-pick,.qf-row,.qhead,.eq,.sm-card,.btn-row){flex-wrap:wrap}
+html.bk :is(main,#_) :is(.fig-row,.cards,.sm-pair,.qf-bow,.qf-row){display:block}
+html.bk :is(main,#_) :is(.fig-row,.cards,.sm-pair,.qf-bow)>*{width:auto!important;margin-bottom:.8rem}
+html.bk :is(main,#_) .eq{white-space:normal}
+html.bk header.osn-header{gap:.4rem;padding-left:.5rem;padding-right:.5rem}
+html.bk header.osn-header .osn-logo-mark{max-width:1.6rem;height:auto}
+html.bk header.osn-header :is(.brand,.osn-brand,.osn-titles){min-width:0}
+html.bk header.osn-header .brand>span{display:none}
+}
 @media (forced-colors:active){
 html.bk :is(main,#_) figure img,html.bk .bk-dialog img{forced-color-adjust:none;background:#fff}
 html.bk nav [aria-current]:not(:focus-visible){outline:2px solid Highlight;outline-offset:-2px}

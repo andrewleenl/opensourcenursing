@@ -25,7 +25,7 @@ html{scroll-behavior:auto!important}
 .gl dd{margin:.15rem 0 0;line-height:1.55}
 .gl dd span{color:var(--muted);white-space:nowrap}
 .gl [hidden]{display:none!important}
-.gl a{color:var(--primary);font-weight:600;text-underline-offset:3px}
+.page .lead a,.gl a{color:var(--primary);font-weight:600;text-underline-offset:3px}
 @media (max-width:640px){.gl-az,.gl-tools label{display:none}.gl-tools{padding:8px 0}}
 @media print{.gl-tools{display:none}.gl{columns:2;font-size:9pt}.gl dl>div{break-inside:avoid;padding:3pt 0}}
 </style>
@@ -37,7 +37,7 @@ JS = '''<script>
   var box = document.getElementById("glFind"), say = document.getElementById("glCount"), az = document.querySelector(".gl-az");
   function norm(s) { return s.toLowerCase().normalize("NFKD").replace(/[\\u0300-\\u036f]/g, "").replace(/[\\u2018\\u2019]/g, "'"); }
   var groups = [].map.call(document.querySelectorAll(".gl section"), function (s) {
-    return { s: s, items: [].map.call(s.querySelectorAll("dl>div"), function (d) { return { d: d, text: norm(d.textContent) }; }) };
+    return { s: s, items: [].map.call(s.querySelectorAll("dl>div"), function (d) { return { d: d, text: norm([].map.call(d.children, function (x) { return x.textContent; }).join(" ")) }; }) };
   });
   var all = groups.reduce(function (n, g) { return n + g.items.length; }, 0);
   function draw() {
@@ -80,7 +80,7 @@ def main():
     body = '''<p class="back"><a class="foot-link" href="./#medsurg">&larr; All Chapters</a></p>
 <p class="kicker">Medical-Surgical Nursing</p>
 <h1>Glossary</h1>
-<p class="lead">Every key term in the book. The numbers are the chapters that define it.</p>
+<p class="lead">Every key term in the book. The numbers are the chapters that define it. For short forms, see <a href="abbreviations">Abbreviations</a>.</p>
 <div class="gl-tools" role="search"><label for="glFind">Find a term</label>
 <input type="search" id="glFind" aria-label="Find a term" placeholder="e.g. preload, sepsis, MAP" autocomplete="off">
 <p id="glCount" role="status">%s terms</p>

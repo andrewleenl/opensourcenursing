@@ -1,0 +1,299 @@
+# The abbreviations on abbreviations.html: one a line, then its meaning, or its meanings, separated by |
+# Meanings come from the textbooks. Common words such as RN, PO and HR, which the books use without spelling them out, are added by hand.
+# The page finds the section to link to. To choose it yourself, end the meaning with @ and the section: @M5.7, @C12.3 or @S3.3 (Med-Surg, Clinical Skills, Survival Math).
+# After a change: python _tools/make_abbreviations.py, then python optimize_site.py
+AAA|abdominal aortic aneurysm
+ABCDE|airway, breathing, circulation, disability, exposure
+ABG|arterial blood gas
+ABHR|alcohol-based hand rub
+ABI|ankle-brachial index
+ABO|the main blood group system (A, B, AB and O) @M20.7
+ABPM|ambulatory blood pressure monitoring
+ACE|angiotensin-converting enzyme @M19.6|adverse childhood experiences (ACEs)
+ACR|albumin-to-creatinine ratio
+ACS|acute coronary syndrome
+ACTH|adrenocorticotropic hormone @M23.5
+ADH|antidiuretic hormone @M23.7
+ADHF|acute decompensated heart failure
+AED|automated external defibrillator
+AF|atrial fibrillation
+AFB|acid-fast bacilli
+AHS|Alberta Health Services @none
+AIDS|acquired immunodeficiency syndrome
+AKI|acute kidney injury
+ALP|alkaline phosphatase @M26.1
+ALS|amyotrophic lateral sclerosis
+ALT|alanine aminotransferase @M26.1
+AMD|age-related macular degeneration
+ANC|absolute neutrophil count @M20.5
+ANTT|aseptic non touch technique
+AODA|Accessibility for Ontarians with Disabilities Act @none
+AOM|acute otitis media
+ARB|angiotensin receptor blocker
+ARDS|acute respiratory distress syndrome
+ARO|antimicrobial-resistant organism
+ART|antiretroviral therapy
+AS|ankylosing spondylitis
+ASA|acetylsalicylic acid|American Society of Anesthesiologists
+AST|aspartate aminotransferase @M26.1
+AUD|alcohol use disorder
+AV|atrioventricular|arteriovenous
+AVF|arteriovenous fistula
+AVG|arteriovenous graft
+AVPU|Alert, responds to Voice, responds to Pain, Unresponsive
+BLS|basic life support
+BM|bowel movement @none
+BMI|body mass index
+BNP|B-type natriuretic peptide
+BP|blood pressure
+BPH|benign prostatic hyperplasia
+BPMH|best possible medication history
+BPPV|benign paroxysmal positional vertigo
+BSA|body surface area
+BScN|Bachelor of Science in Nursing @none
+CABG|coronary artery bypass grafting
+CAD|coronary artery disease @M17.1
+CAM|Confusion Assessment Method
+CAP|community-acquired pneumonia
+CAPD|continuous ambulatory peritoneal dialysis
+CAUTI|catheter-associated urinary tract infection
+CBC|complete blood count
+CBI|continuous bladder irrigation
+CCB|calcium channel blocker
+CDI|Clostridioides difficile infection
+CF|cystic fibrosis
+CFS|Clinical Frailty Scale
+CGM|continuous glucose monitoring
+CIWA-Ar|Clinical Institute Withdrawal Assessment for Alcohol, revised
+CK|creatine kinase
+CKD|chronic kidney disease
+CLABSI|central line–associated bloodstream infection
+CNO|College of Nurses of Ontario @M1.3
+COPD|chronic obstructive pulmonary disease
+COWS|Clinical Opiate Withdrawal Scale
+CPAP|continuous positive airway pressure
+CPOT|Critical-Care Pain Observation Tool
+CPP|cerebral perfusion pressure
+CPR|cardiopulmonary resuscitation
+CPS|Canadian Paediatric Society @none
+CRP|C-reactive protein
+CRPS|complex regional pain syndrome
+CRRT|continuous renal replacement therapy
+CSA|Canadian Standards Association (CSA Group) @none
+CSF|cerebrospinal fluid @M30.5
+CT|computed tomography
+CVC|central venous catheter
+DAPT|dual antiplatelet therapy
+DAR|data, action, response
+DIC|disseminated intravascular coagulation
+DIN|Drug Identification Number
+DKA|diabetic ketoacidosis
+DMARD|disease-modifying antirheumatic drug
+DNR|do not resuscitate @M10.2
+DOAC|direct oral anticoagulant
+DPI|dry powder inhaler
+DRE|digital rectal examination
+DVT|deep vein thrombosis
+ECF|extracellular fluid @M3.1
+ECG|electrocardiogram
+EEG|electroencephalogram
+EF|ejection fraction @M18.1
+EGD|esophagogastroduodenoscopy
+EHR|electronic health record
+ERCP|endoscopic retrograde cholangiopancreatography
+ESAS-r|Edmonton Symptom Assessment System–revised
+ESR|erythrocyte sedimentation rate
+ETT|endotracheal tube
+EVD|external ventricular drain
+FIT|fecal immunochemical test
+FLACC|face, legs, activity, cry, consolability (a pain scale) @C7.1
+FVC|forced vital capacity
+GBS|Guillain–Barré syndrome
+GCA|giant cell arteritis
+GCS|Glasgow Coma Scale
+GERD|gastroesophageal reflux disease
+GFR|glomerular filtration rate @M27.5
+GI|gastrointestinal
+GJ|gastrojejunostomy
+GRV|gastric residual volume
+HAP|hospital-acquired pneumonia
+HCM|hypertrophic cardiomyopathy @M18.7
+HD|hemodialysis|Huntington disease
+HF|heart failure
+HFNC|high-flow nasal cannula
+HHS|hyperosmolar hyperglycemic state
+HIT|heparin-induced thrombocytopenia
+HIV|human immunodeficiency virus
+HOB|head of the bed @none
+HPV|human papillomavirus
+HR|heart rate @C5.2
+IBD|inflammatory bowel disease
+IBS|irritable bowel syndrome
+ICD|implantable cardioverter-defibrillator
+ICF|intracellular fluid
+ICH|intracerebral hemorrhage
+ICP|intracranial pressure
+ICS|inhaled corticosteroid
+ICU|intensive care unit
+ID|intradermal|identification
+IDDSI|International Dysphagia Diet Standardisation Initiative
+IE|infective endocarditis
+IM|intramuscular
+INR|international normalized ratio
+IO|intraosseous
+IOP|intraocular pressure @M36.4
+IPAC|infection prevention and control
+IPC|intermittent pneumatic compression
+ISMP Canada|Institute for Safe Medication Practices Canada @none
+ITP|immune thrombocytopenia
+IV|intravenous
+JP|Jackson-Pratt (drain)
+JVD|jugular venous distention
+JVP|jugular venous pressure @M16.1
+LAMA|long-acting muscarinic antagonist
+LDL|low-density lipoprotein
+LES|lower esophageal sphincter
+LLQ|left lower quadrant @none
+LMWH|low-molecular-weight heparin
+LOC|level of consciousness
+LP|lumbar puncture
+LUTS|lower urinary tract symptoms
+LVEF|left ventricular ejection fraction
+LVH|left ventricular hypertrophy
+MAID|medical assistance in dying
+MAP|mean arterial pressure
+MAR|medication administration record
+MDI|metered-dose inhaler
+MG|myasthenia gravis
+MH|malignant hyperthermia
+MI|myocardial infarction
+MODS|multiple organ dysfunction syndrome
+MRI|magnetic resonance imaging
+MRP|most responsible provider
+MRSA|methicillin-resistant Staphylococcus aureus
+MS|multiple sclerosis
+NEWS2|National Early Warning Score 2
+NEX|nose-earlobe-xiphoid (tube measurement)
+NG|nasogastric
+NIHB|Non-Insured Health Benefits
+NIHSS|National Institutes of Health Stroke Scale
+NIPS|Neonatal Infant Pain Scale @C20.5
+NIV|non-invasive ventilation
+NP|nurse practitioner|nasopharyngeal
+NPH|neutral protamine Hagedorn (an intermediate-acting insulin) @M22.4
+NPIAP|National Pressure Injury Advisory Panel @none
+NPO|nothing by mouth (nil per os) @C6.10
+NPWT|negative pressure wound therapy
+NRS|Numeric Rating Scale
+NRT|nicotine replacement therapy
+NSAID|nonsteroidal anti-inflammatory drug @M5.7
+NSTEMI|non-ST-elevation myocardial infarction @M17.3
+NSWOC|nurse specialized in wound, ostomy and continence
+NSWOCC|Nurses Specialized in Wound, Ostomy and Continence Canada @none
+NT|not testable
+OA|osteoarthritis
+OAT|opioid agonist treatment
+ODT|orally disintegrating tablet @C12.3
+OHIP|Ontario Health Insurance Plan @none
+ORBCoN|Ontario Regional Blood Coordinating Network @none
+ORIF|open reduction and internal fixation
+OUD|opioid use disorder
+PAC|premature atrial complex
+PACU|post-anesthesia care unit
+PAD|peripheral arterial disease @M17.8
+PAINAD|Pain Assessment in Advanced Dementia
+PCA|patient-controlled analgesia|posterior cerebral artery
+PCI|percutaneous coronary intervention
+PCRA|point-of-care risk assessment @C2.3
+PD|peritoneal dialysis|Parkinson disease
+PE|pulmonary embolism|phenytoin sodium equivalents (fosphenytoin doses)
+PEA|pulseless electrical activity
+PEEP|positive end-expiratory pressure
+PEF|peak expiratory flow
+PEG|percutaneous endoscopic gastrostomy|polyethylene glycol
+PEP|post-exposure prophylaxis
+PEWS|pediatric early warning score
+PHAC|Public Health Agency of Canada @none
+PHIPA|Personal Health Information Protection Act, 2004
+PHO|Public Health Ontario @none
+PICC|peripherally inserted central catheter
+PID|pelvic inflammatory disease
+PIDAC|Provincial Infectious Diseases Advisory Committee @none
+PMR|polymyalgia rheumatica
+PN|practical nurse @M1.1|parenteral nutrition
+PND|paroxysmal nocturnal dyspnea
+PO|by mouth (per os) @C12.3
+PONV|postoperative nausea and vomiting
+POSS|Pasero Opioid-Induced Sedation Scale
+PPE|personal protective equipment
+PPS|Palliative Performance Scale
+PQRSTU|questions about pain: provoking and palliating, quality, region and radiation, severity, timing, understanding and impact @M5.3
+PR|by the rectum|PR interval (part of an ECG) @M16.3
+PRN|as needed (pro re nata)
+PSA|prostate-specific antigen
+PSHSA|Public Services Health and Safety Association @none
+PT|prothrombin time @M20.4|physiotherapist
+PTH|parathyroid hormone
+PVC|premature ventricular complex
+PVR|post-void residual
+RA|rheumatoid arthritis|room air @C5.9
+RAAS|renin–angiotensin–aldosterone system @M19.2
+RN|registered nurse @M1.3
+RNAO|Registered Nurses' Association of Ontario @none
+ROM|range of motion
+ROSC|return of spontaneous circulation
+RPN|registered practical nurse @M1.3
+RR|respiratory rate @C5.5
+RRT|registered respiratory therapist|rapid response team @C19.1
+RSV|respiratory syncytial virus
+RVR|rapid ventricular response
+SA|sinoatrial @M16.4
+SAH|subarachnoid hemorrhage
+SBAR|Situation, Background, Assessment, Recommendation
+SBP|systolic blood pressure @C5.6|spontaneous bacterial peritonitis
+SCD|sickle cell disease|sequential compression device
+SCI|spinal cord injury
+SDM|substitute decision-maker
+SIADH|syndrome of inappropriate antidiuretic hormone
+SL|sublingual
+SLE|systemic lupus erythematosus
+SLP|speech-language pathologist @C8.2
+SOAP|subjective, objective, assessment, plan
+SOFA|Sequential Organ Failure Assessment
+SpO₂|oxygen saturation measured by pulse oximetry @C5.9
+SSI|surgical site infection
+STAT|right away @none
+STEMI|ST-elevation myocardial infarction @M17.4
+subcut|subcutaneous @C13.7
+SVR|systemic vascular resistance @M6.2|sustained virologic response @M26.2
+SVT|supraventricular tachycardia
+TACO|transfusion-associated circulatory overload
+TB|tuberculosis
+TBI|traumatic brain injury
+TBSA|total body surface area
+TEE|transesophageal echocardiogram
+TENS|transcutaneous electrical nerve stimulation
+THA|total hip arthroplasty
+TIA|transient ischemic attack
+TKA|total knee arthroplasty
+TKVO|to keep the vein open @C14.3
+TLS|tumour lysis syndrome
+TNF|tumour necrosis factor @M4.1
+TOR-BSST|Toronto Bedside Swallowing Screening Test
+TRALI|transfusion-related acute lung injury
+TSH|thyroid-stimulating hormone @M23.1
+TST|tuberculin skin test
+TTE|transthoracic echocardiogram
+TU|tuberculin units @C13.6
+TURP|transurethral resection of the prostate
+UCP|unregulated care provider
+UTI|urinary tract infection
+VAP|ventilator-associated pneumonia
+VF|ventricular fibrillation
+VRE|vancomycin-resistant enterococci
+VT|ventricular tachycardia
+VTBI|volume to be infused
+VTE|venous thromboembolism
+WBAT|weight bearing as tolerated
+WBC|white blood cell @M4.2
+WHO|World Health Organization @none

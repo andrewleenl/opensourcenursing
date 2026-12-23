@@ -149,7 +149,7 @@ figure.fig figcaption strong{color:var(--accent)}
 figure.fig .credit{display:block;margin-top:.3rem;font-size:.8rem;color:var(--muted)}
 .fig-row{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:1rem;margin:1.6rem 0}
 .fig-row figure.fig{margin:0}
-@media (max-width:700px){.fig-row{grid-template-columns:1fr}}
+@media (max-width:43.75em){.fig-row{grid-template-columns:1fr}}
 /* References */
 .refs p{padding-left:2.2em;text-indent:-2.2em;margin:0 0 .8rem;word-break:break-word}
 
@@ -212,7 +212,7 @@ figure.fig .credit{display:block;margin-top:.3rem;font-size:.8rem;color:var(--mu
 .osn-footer{padding:1.4rem clamp(1rem,4vw,3rem);background:var(--sand);border-top:1px solid var(--line);font-size:.85rem;color:var(--muted);text-align:center}
 .osn-footer p{margin:.3rem auto;max-width:60rem}
 
-@media (max-width:900px){
+@media (max-width:56.25em){
   .wrap{grid-template-columns:1fr}
   .menu-btn{display:inline-block}
   .osn-header .booktitle{display:none}
@@ -252,13 +252,13 @@ button.btn,button.btn2,button.qbtn,button.btn-primary,.menu-btn,.theme-btn{min-h
 html{-webkit-text-size-adjust:100%;text-size-adjust:100%}                         /* no text inflation when an iPhone is turned sideways */
 a,button,summary,label,select,input,textarea,[role=button]{touch-action:manipulation}   /* no double-tap delay on controls */
 @media (pointer:coarse){
-  input:not([type=checkbox]):not([type=radio]):not([type=range]),select,textarea{font-size:16px!important}   /* Safari zooms the page when a field under 16px is tapped */
+  input:not([type=checkbox]):not([type=radio]):not([type=range]),select,textarea{font-size:1rem!important}   /* Safari zooms the page when a field under 16px is tapped */
 }
 @media (pointer:coarse){
   #toc a,.toc a,.toc-group a,#side nav a,#side li a{padding-top:14px;padding-bottom:14px}
-  .portal-nav-row a,.portal-back{padding-top:12px;padding-bottom:12px;font-size:13px}
+  .portal-nav-row a,.portal-back{padding-top:12px;padding-bottom:12px;font-size:.8125rem}
   .chipbtn,.theme,.theme-btn,.menu-btn,button.contents,button.menu{min-height:44px}
-  .eyebrow,#bookName,.book,.osn-sub,.st,#side h2{font-size:12px}
+  .eyebrow,#bookName,.book,.osn-sub,.st,#side h2{font-size:.75rem}
 }
 @media (hover:none){.btn:hover,.btn2:hover,.qbtn:hover,.btn-primary:hover{filter:none}}
 
@@ -335,7 +335,7 @@ main .osn-open ul.osn-toc a:hover{text-decoration:underline!important}
 .sm-formula .short{display:block;margin-top:.35rem;font-family:var(--osn-mono);font-size:1.05rem;color:var(--ink)}
 .sm-say{font-size:1.1rem;font-weight:600;border-left:4px solid var(--terracotta);padding:.35rem 0 .35rem .9rem;margin:1.2rem 0}
 .sm-pair{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:.8rem;margin:1rem 0}
-@media (max-width:620px){.sm-pair{grid-template-columns:1fr}}
+@media (max-width:38.75em){.sm-pair{grid-template-columns:1fr}}
 .sm-card{padding:.75rem .95rem;background:var(--surface);border:1px solid var(--line-strong);border-radius:4px}
 .sm-card .who{display:block;margin-bottom:.25rem;font-size:.75rem;font-weight:700;letter-spacing:.07em;text-transform:uppercase;color:var(--muted)}
 .sm-card .what{display:block;font-family:var(--osn-mono);font-size:1.02rem;font-weight:600;line-height:1.45}
@@ -346,7 +346,7 @@ main .osn-open ul.osn-toc a:hover{text-decoration:underline!important}
 .sm-step>b{font-size:.82rem;letter-spacing:.07em;text-transform:uppercase;color:var(--link);padding-top:.15rem}
 .sm-step>div>p{margin:0 0 .4rem}
 .sm-step>div>p:last-child{margin-bottom:0}
-@media (max-width:520px){.sm-step{grid-template-columns:1fr}}
+@media (max-width:32.5em){.sm-step{grid-template-columns:1fr}}
 .keys{display:flex;flex-wrap:wrap;align-items:center;gap:.35rem;margin:.2rem 0 .5rem}
 .keys kbd{display:inline-grid;place-items:center;min-width:2.3rem;min-height:2.3rem;padding:.15rem .55rem;font-family:var(--osn-mono);font-size:1rem;font-weight:600;color:var(--ink);background:var(--sand);border:1.5px solid var(--line-strong);border-bottom-width:2.5px;border-radius:5px}
 .keys kbd.op{background:var(--accent);color:var(--surface);border-color:var(--accent)}
@@ -413,7 +413,7 @@ ol.sm-checks>li p{margin:.3rem 0 0}
 .sm-ladder .how{display:block;margin-top:.35rem;color:var(--muted)}
 :root[data-theme="dark"] .osn-header :focus-visible{outline-color:#F07B72!important}
 @media (prefers-color-scheme:dark){:root:not([data-theme="light"]) .osn-header :focus-visible{outline-color:#F07B72!important}}
-@media (max-width:400px){.osn-header .brand .site{font-size:1rem;overflow-wrap:anywhere}}
+@media (max-width:25em){.osn-header .brand .site{font-size:1rem;overflow-wrap:anywhere}}
 .sr-only{position:absolute!important;width:1px;height:1px;margin:-1px;padding:0;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap;border:0}
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{transition:none!important;animation:none!important}.btn:active,.btn2:active,.qbtn:active,.btn-primary:active,.pager a:active{transform:none!important}}
 
@@ -444,7 +444,7 @@ ol.sm-checks>li p{margin:.3rem 0 0}
 .sm-title{display:grid;grid-template-columns:13.5rem minmax(0,1fr);gap:2.4rem;align-items:center;margin:0 0 1.8rem}
 .sm-cover .sm-svg{display:block;width:100%;height:auto;border-radius:3px;box-shadow:0 1px 2px rgba(15,23,34,.25),0 8px 22px rgba(15,23,34,.22)}
 :root[data-theme="dark"] .sm-cover .sm-svg{outline:1px solid var(--line)}
-@media (max-width:760px){.sm-title{grid-template-columns:1fr;gap:1.4rem}.sm-cover{width:9.5rem}}
+@media (max-width:47.5em){.sm-title{grid-template-columns:1fr;gap:1.4rem}.sm-cover{width:9.5rem}}
 .sm-wide .sm-part{margin:2.6rem 0 0;padding:0 0 .55rem;border-bottom:2px solid var(--accent);font-size:1.25rem}
 .sm-part small{display:block;margin-top:.15rem;font-weight:400;font-size:.95rem;color:var(--muted)}
 .sm-levels{list-style:none;margin:0;padding:0}
@@ -456,14 +456,14 @@ ol.sm-checks>li p{margin:.3rem 0 0}
 .sm-lv .ti{font-size:1.08rem;font-weight:700;line-height:1.35;color:var(--accent)}
 .sm-lv .ti .badge{vertical-align:.1em}
 .sm-lv .fx{font-size:.95rem;line-height:1.5;color:var(--muted)}
-@media (max-width:700px){.sm-lv a{grid-template-columns:2.2rem minmax(0,1fr)}.sm-lv .fx{grid-column:2}}
+@media (max-width:43.75em){.sm-lv a{grid-template-columns:2.2rem minmax(0,1fr)}.sm-lv .fx{grid-column:2}}
 /* teaching figures (figures.py): a white plate in both themes, so the drawing and its lettering keep their contrast */
 .sm-fig{margin:1.8rem 0;padding:0;max-width:26rem}
 /* text flows around a figure (sm-wrap), or a worked example stands next to it (sm-side). One column on a phone or tablet */
 .sm-wrap{display:flow-root}
 .sm-side{margin:1.8rem 0}
 .sm-side>.sm-ex{margin:0}
-@media screen and (min-width:760px) and (max-width:900px),screen and (min-width:1120px),print{
+@media screen and (min-width:47.5em) and (max-width:56.25em),screen and (min-width:70em),print{
 .sm-wrap>.sm-fig{float:right;width:46%;max-width:23rem;margin:.4rem 0 1.2rem 1.8rem}
 .sm-wrap>.box,.sm-wrap>.tbl,.sm-wrap>.sm-formula,.sm-wrap>.sm-ladder,.sm-wrap>.sm-one{display:flow-root}
 .sm-wrap>.tbl table{min-width:0}
@@ -479,7 +479,7 @@ ol.sm-checks>li p{margin:.3rem 0 0}
 .sm-fig figcaption{margin-top:.6rem;font-size:.95rem;color:var(--muted);line-height:1.5}
 .sm-fig figcaption strong{color:var(--accent)}
 .sm-figzoom{display:none;margin:.5rem 0 0;padding:.45rem .9rem;min-height:44px;font:inherit;font-weight:700;font-size:.92rem;color:var(--accent);background:transparent;border:1.5px solid var(--accent);border-radius:6px;cursor:pointer}
-@media (max-width:760px){
+@media (max-width:47.5em){
 .sm-figzoom{display:block}
 .sm-fig .sm-svg{cursor:zoom-in}
 .sm-fig.zoom{overflow-x:auto}
@@ -525,7 +525,7 @@ main.sm-sheet .osn-open p.osn-lead{font-size:9.5pt!important;line-height:1.3!imp
 }
 
 /* mobile pass, Dec 2026: tables fit phones, unit stays by the answer box, dark Menu hover readable, bigger menu taps, MC marks not by colour alone, calculator "=" stays with its result */
-@media screen and (max-width:620px){
+@media screen and (max-width:38.75em){
 .tbl table,.sm-sheet .tbl table{min-width:0}
 .sm-wide .tbl th[style*="width"]{width:auto!important}
 .sm-wide .tbl th,.sm-wide .tbl td{padding:.5rem .4rem}
@@ -534,12 +534,12 @@ main.sm-sheet .osn-open p.osn-lead{font-size:9.5pt!important;line-height:1.3!imp
 .numrow label{flex:1 0 100%}
 :root[data-theme="dark"] .osn-header #menuBtn:hover,:root[data-theme="dark"] .osn-header .menu-btn:hover{color:var(--osn-hdr-title)!important}
 @media (prefers-color-scheme:dark){:root:not([data-theme="light"]) .osn-header #menuBtn:hover,:root:not([data-theme="light"]) .osn-header .menu-btn:hover{color:var(--osn-hdr-title)!important}}
-@media (max-width:900px){#toc a{min-height:44px;align-items:center}.portal-nav-row a{min-height:44px;display:flex;align-items:center;justify-content:center}}
+@media (max-width:56.25em){#toc a{min-height:44px;align-items:center}.portal-nav-row a{min-height:44px;display:flex;align-items:center;justify-content:center}}
 .opt.right>span:last-child::after{content:" \2713  Correct answer";font-weight:700}
 .opt.wrong>span:last-child::after{content:" \2717  Your answer";font-weight:700}
 .keys .eq{display:inline-flex;align-items:center;gap:.35rem;white-space:nowrap}
 
-@media screen and (max-width:620px){.sm-sheet .tbl td:first-child{white-space:nowrap}}
+@media screen and (max-width:38.75em){.sm-sheet .tbl td:first-child{white-space:nowrap}}
 .opt.right>span:last-child::after{content:" \2713  Correct answer"/"Correct answer"}
 .opt.wrong>span:last-child::after{content:" \2717  Your answer"/"Your answer"}
 
@@ -605,6 +605,7 @@ body.sm-ws{background:#fff!important}
 <style id="osn-a11y-fixes">
 /* Colour contrast fixes found by axe-core (optimize_site.py) */
 .sm-figtext{margin:.55rem 0 0;max-width:44rem}.sm-figtext summary{display:inline-flex;align-items:center;min-height:44px;cursor:pointer;font-weight:700;font-size:.95rem;color:var(--accent)}.sm-figtext p{margin:.3rem 0 0;font-size:1rem;line-height:1.55;color:var(--ink)}@media print{.sm-figtext{display:none}}:root[data-theme="dark"] main .osn-open p.osn-kicker{color:#F28B82!important}@media (prefers-color-scheme:dark){:root:not([data-theme="light"]) main .osn-open p.osn-kicker{color:#F28B82!important}}
+@media (max-width:19em){body :is(p,li,dt,dd,h1,h2,h3,td,th,a){overflow-wrap:anywhere}main dl,main dl>div{display:block!important}}
 </style>
 <style id="osn-side-style">
 /* ==== One side menu for every chapter (optimize_site.py) ==== */
@@ -614,41 +615,41 @@ html[data-theme="dark"] #side.osn-side{--sm-ink:#E6EBF1;--sm-title:#E6EBF1;--sm-
 html body #side.osn-side{background:var(--sm-bg)!important}
 html body #side.osn-side .brand{margin:0!important;padding:0!important;border:0!important}
 html body #side.osn-side .portal-nav-row{display:flex!important;gap:8px!important;margin:0 0 14px!important;padding:0!important;border:0!important;background:none!important}
-html body #side.osn-side .portal-nav-row a{flex:1 1 0!important;display:inline-flex!important;align-items:center!important;justify-content:center!important;min-height:40px!important;margin:0!important;padding:6px 10px!important;border:1.5px solid var(--sm-line)!important;border-radius:6px!important;background:transparent!important;color:var(--sm-title)!important;font-size:14px!important;font-weight:700!important;line-height:1.2!important;letter-spacing:0!important;text-transform:none!important;text-decoration:none!important;white-space:nowrap}
+html body #side.osn-side .portal-nav-row a{flex:1 1 0!important;display:inline-flex!important;align-items:center!important;justify-content:center!important;min-height:40px!important;margin:0!important;padding:6px 10px!important;border:1.5px solid var(--sm-line)!important;border-radius:6px!important;background:transparent!important;color:var(--sm-title)!important;font-size:.875rem!important;font-weight:700!important;line-height:1.2!important;letter-spacing:0!important;text-transform:none!important;text-decoration:none!important;white-space:nowrap}
 html body #side.osn-side .portal-nav-row a:hover{background:var(--sm-cur)!important}
 html body #side.osn-side .osn-s-book{display:none!important}
-html body #side.osn-side .osn-s-chap{display:block!important;margin:0 0 10px!important;padding:0!important;border:0!important;background:none!important;color:var(--sm-title)!important;font-family:inherit!important;font-size:17px!important;font-weight:700!important;font-style:normal!important;line-height:1.3!important;letter-spacing:0!important;text-transform:none!important}
+html body #side.osn-side .osn-s-chap{display:block!important;margin:0 0 10px!important;padding:0!important;border:0!important;background:none!important;color:var(--sm-title)!important;font-family:inherit!important;font-size:1.0625rem!important;font-weight:700!important;font-style:normal!important;line-height:1.3!important;letter-spacing:0!important;text-transform:none!important}
 html body #side.osn-side .osn-s-old{position:absolute!important;width:1px!important;height:1px!important;min-height:0!important;margin:-1px!important;padding:0!important;border:0!important;overflow:hidden!important;clip-path:inset(50%)!important;white-space:nowrap!important}
-.osn-s-prog{margin:0 0 14px;font-size:13.5px;line-height:1.4;color:var(--sm-mute)}
+.osn-s-prog{margin:0 0 14px;font-size:.84375rem;line-height:1.4;color:var(--sm-mute)}
 .osn-s-track{display:block;height:8px;margin:0 0 6px;border-radius:4px;background:var(--sm-track);overflow:hidden}
 .osn-s-track i{display:block;height:100%;width:0;border-radius:4px;background:#2E8B57}
-html body #side.osn-side label[for="q"]:not(.osn-s-old){position:static!important;display:block!important;width:auto!important;height:auto!important;clip:auto!important;clip-path:none!important;overflow:visible!important;margin:0 0 5px!important;padding:0!important;color:var(--sm-title)!important;font-size:14px!important;font-weight:700!important;font-style:normal!important;line-height:1.3!important;letter-spacing:0!important;text-transform:none!important}
-html body #side.osn-side #q{display:block!important;width:100%!important;min-height:44px!important;margin:0!important;padding:8px 12px!important;border:1.5px solid var(--sm-line)!important;border-radius:6px!important;background:var(--sm-field)!important;color:var(--sm-ink)!important;font-size:15px;font-weight:400!important}
-html body #side.osn-side #toc h2,html body #side.osn-side #toc h3,html body #side.osn-side #toc .toc-h{margin:18px 0 4px!important;padding:0 10px!important;border:0!important;background:none!important;color:var(--sm-mute)!important;font-family:inherit!important;font-size:13px!important;font-weight:700!important;line-height:1.3!important;letter-spacing:0!important;text-transform:none!important}
+html body #side.osn-side label[for="q"]:not(.osn-s-old){position:static!important;display:block!important;width:auto!important;height:auto!important;clip:auto!important;clip-path:none!important;overflow:visible!important;margin:0 0 5px!important;padding:0!important;color:var(--sm-title)!important;font-size:.875rem!important;font-weight:700!important;font-style:normal!important;line-height:1.3!important;letter-spacing:0!important;text-transform:none!important}
+html body #side.osn-side #q{display:block!important;width:100%!important;min-height:44px!important;margin:0!important;padding:8px 12px!important;border:1.5px solid var(--sm-line)!important;border-radius:6px!important;background:var(--sm-field)!important;color:var(--sm-ink)!important;font-size:.9375rem;font-weight:400!important}
+html body #side.osn-side #toc h2,html body #side.osn-side #toc h3,html body #side.osn-side #toc .toc-h{margin:18px 0 4px!important;padding:0 10px!important;border:0!important;background:none!important;color:var(--sm-mute)!important;font-family:inherit!important;font-size:.8125rem!important;font-weight:700!important;line-height:1.3!important;letter-spacing:0!important;text-transform:none!important}
 html body #side.osn-side #toc ul,html body #side.osn-side #toc ol{list-style:none!important;margin:0!important;padding:0!important}
 html body #side.osn-side #toc li{margin:0!important;padding:0!important;border:0!important}
-html body #side.osn-side #toc a{display:flex!important;align-items:baseline!important;justify-content:space-between!important;gap:8px!important;margin:0!important;padding:6px 10px!important;border:0!important;border-left:4px solid transparent!important;border-radius:0 6px 6px 0!important;background:transparent!important;box-shadow:none!important;color:var(--sm-ink)!important;font-size:15px!important;font-weight:400!important;line-height:1.35!important;text-decoration:none!important}
+html body #side.osn-side #toc a{display:flex!important;align-items:baseline!important;justify-content:space-between!important;gap:8px!important;margin:0!important;padding:6px 10px!important;border:0!important;border-left:4px solid transparent!important;border-radius:0 6px 6px 0!important;background:transparent!important;box-shadow:none!important;color:var(--sm-ink)!important;font-size:.9375rem!important;font-weight:400!important;line-height:1.35!important;text-decoration:none!important}
 html body #side.osn-side #toc a:hover{background:var(--sm-cur)!important}
 html body #side.osn-side #toc a[aria-current="page"]{border-left-color:var(--sm-red)!important;background:var(--sm-cur)!important;color:var(--sm-title)!important;font-weight:700!important}
 html body #side.osn-side #toc a>span{color:inherit!important}
 html body #side.osn-side #toc a>span:first-child:not([aria-hidden]){flex:1 1 auto}
 html body #side.osn-side #toc a>[aria-hidden]:first-child{order:2}
 html body #side.osn-side #toc a>[aria-hidden]:first-child+span{flex:1 1 auto}
-html body #side.osn-side #toc a>span+span:not([aria-hidden]+span){flex:none;font-size:13px!important;font-weight:400!important}
+html body #side.osn-side #toc a>span+span:not([aria-hidden]+span){flex:none;font-size:.8125rem!important;font-weight:400!important}
 html body #side.osn-side .theme:has([data-th]){display:none!important} /* chapter 2: the one Theme button below works these */
-html body #side.osn-side [data-osn-theme],html body #side.osn-side .theme-row button,html body #side.osn-side .theme button,html body #side.osn-side .side-foot button,html body #side.osn-side>button{min-height:44px!important;border:1.5px solid var(--sm-line)!important;border-radius:6px!important;font-size:14px!important;font-weight:700!important}
+html body #side.osn-side [data-osn-theme],html body #side.osn-side .theme-row button,html body #side.osn-side .theme button,html body #side.osn-side .side-foot button,html body #side.osn-side>button{min-height:44px!important;border:1.5px solid var(--sm-line)!important;border-radius:6px!important;font-size:.875rem!important;font-weight:700!important}
 html body #side.osn-side>button,html body #side.osn-side .theme-row>button:only-of-type,html body #side.osn-side .theme>button:only-of-type,html body #side.osn-side .side-foot>button:only-of-type{display:block!important;width:100%!important;background:transparent!important;color:var(--sm-title)!important}
-html body #side.osn-side .osn-s-all{display:block;margin:8px 0 0;padding:6px 0;color:var(--sm-title)!important;font-size:14px;font-weight:600;line-height:1.4;text-decoration:underline;text-underline-offset:3px;overflow-wrap:anywhere}
+html body #side.osn-side .osn-s-all{display:block;margin:8px 0 0;padding:6px 0;color:var(--sm-title)!important;font-size:.875rem;font-weight:600;line-height:1.4;text-decoration:underline;text-underline-offset:3px;overflow-wrap:anywhere}
 html body #side.osn-side .osn-s-all[hidden]{display:none}
 /* search results under the box (chapters 5, 9 and 26) */
-.osn-hits p{margin:8px 0 0!important;font-size:13.5px!important;color:var(--sm-mute)}
+.osn-hits p{margin:8px 0 0!important;font-size:.84375rem!important;color:var(--sm-mute)}
 .osn-hits p:empty{display:none}
 .osn-hits ul{list-style:none;margin:6px 0 0;padding:0;max-height:18rem;overflow:auto}
 .osn-hits li{margin:0 0 6px;padding:0}
-.osn-hits a{display:block;padding:8px 10px;border:1px solid var(--sm-line);border-radius:6px;background:var(--sm-field);color:var(--sm-ink);font-size:13.5px;line-height:1.4;text-decoration:none;overflow-wrap:anywhere}
+.osn-hits a{display:block;padding:8px 10px;border:1px solid var(--sm-line);border-radius:6px;background:var(--sm-field);color:var(--sm-ink);font-size:.84375rem;line-height:1.4;text-decoration:none;overflow-wrap:anywhere}
 .osn-hits a:hover{background:var(--sm-cur)}
-.osn-hits a strong{display:block;color:var(--sm-title);font-size:14px}
-@media (pointer:coarse){html body #side.osn-side .portal-nav-row a{min-height:44px!important}html body #side.osn-side #toc a{padding-top:10px!important;padding-bottom:10px!important}html body #side.osn-side #q{font-size:16px!important}}
+.osn-hits a strong{display:block;color:var(--sm-title);font-size:.875rem}
+@media (pointer:coarse){html body #side.osn-side .portal-nav-row a{min-height:44px!important}html body #side.osn-side #toc a{padding-top:10px!important;padding-bottom:10px!important}html body #side.osn-side #q{font-size:1rem!important}}
 /* How to use this chapter: folded until it is needed */
 main .osn-open details.osn-howto{margin:1.4rem 0 0}
 main .osn-open details.osn-howto>summary{color:var(--osn-hdr-title,#1E3A5F);font-size:.95rem}
@@ -663,7 +664,7 @@ html body .osn-header [class*="crest"]{display:block!important;flex:none;width:a
 html[data-theme="dark"] .osn-logo-title.on-dark{display:block}
 html[data-theme="dark"] .osn-logo-title.on-light{display:none}
 @media (prefers-color-scheme:dark){html:not([data-theme="light"]) .osn-logo-title.on-dark{display:block}html:not([data-theme="light"]) .osn-logo-title.on-light{display:none}}
-@media (max-width:700px){.osn-logo-mark{height:42px}.osn-logo-title{width:min(228px,50vw)}}
+@media (max-width:43.75em){.osn-logo-mark{height:42px}.osn-logo-title{width:min(228px,50vw)}}
 @media print{html .osn-logo-title.on-dark{display:none!important}html .osn-logo-title.on-light{display:block!important}}
 </style>
 <script id="osn-jsonld" type="application/ld+json">
@@ -736,6 +737,15 @@ html{scroll-behavior:auto!important}      /* a new page opens at its top at once
 .osn-cite button{min-height:44px;padding:.5rem 1rem;border:1.5px solid var(--line-strong,#66768A);border-radius:6px;background:var(--surface,#fff);color:var(--ink,#1F2933);font:inherit;font-weight:700;cursor:pointer}
 @media print{.osn-cite{display:none!important}}
 </style>
+<style id="osn-other-css">
+.osn-other{margin:2rem 0 1.5rem;padding:1rem 0 0;border-top:2px solid var(--line-strong,var(--line,#8A94A6))}
+.osn-other h2{margin:0 0 .4rem!important;padding:0!important;border:0!important;font-size:1.2rem!important}
+.osn-other ul+h2{margin-top:1.6rem!important}
+.osn-other ul{margin:.4rem 0 0;padding:0;list-style:none}
+.osn-other li{margin:0;padding:.55rem 0;border-bottom:1px solid var(--line,#D5DAE3)}
+.osn-other li:last-child{border-bottom:0}
+@media print{.osn-other{display:none!important}}
+</style>
 <style id="osn-book-style">
 /* ==== Textbook look, shared by all 36 chapters (_tools/book_look.css, added by optimize_site.py). book_look.js adds the bk- names.
    ":is(main,#_)" gives these rules enough weight to apply over each chapter's own styles. ==== */
@@ -804,7 +814,7 @@ html.bk :is(main,#_) .tbl :is(tbody th,td){padding:.55rem .7rem;background:none;
 html.bk :is(main,#_) .tbl tbody th{text-align:left;font-weight:700}
 html.bk :is(main,#_) .tbl tbody tr{background:none}
 html.bk :is(main,#_) .tbl tbody tr:first-child>*{border-top:0}
-@media (max-width:600px){
+@media (max-width:37.5em){
 html.bk :is(main,#_) .tbl table.bk-stack,html.bk :is(main,#_) .tbl table.bk-stack :is(caption,tbody,tr,th,td){display:block;width:auto;min-width:0;max-width:none}
 html.bk :is(main,#_) .tbl table.bk-stack thead{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
 html.bk :is(main,#_) .tbl table.bk-stack tbody tr{padding:.75rem 0;border-top:1px solid var(--line-strong)}
@@ -839,7 +849,7 @@ html.bk :is(main,#_) :not(.correct,.right,.is-right,.wrong,.incorrect,.is-wrong)
 html.bk :is(main,#_) .bk-q :is(.chip,.tag,.pill,.badge,.lvl){display:inline-block;padding:.05rem .55rem;background:none;border:1px solid var(--line-strong);border-radius:99px;font-size:.78rem;font-weight:600;line-height:1.5;letter-spacing:0;text-transform:none;color:var(--muted);vertical-align:.08em}
 html.bk :is(main,#_) .bk-score{display:block;width:auto;margin:0 0 1.3rem;padding:.6rem .9rem;background:var(--accent-soft);border:0;border-radius:4px;font-size:1rem;font-weight:700;color:var(--accent)}
 /* Survival Math: the typed answer and its button on one line */
-@media (min-width:601px){
+@media (min-width:37.5625em){
 html.bk :is(main,#_) .bk-q:has(>.numrow){display:flex;flex-wrap:wrap;align-items:center;gap:.7rem 1.1rem}
 html.bk :is(main,#_) .bk-q:has(>.numrow)>:is(p,.fb){flex:1 0 100%;margin:0!important}
 html.bk :is(main,#_) .bk-q:has(>.numrow)>.numrow{flex-wrap:nowrap;margin:0}
@@ -871,10 +881,10 @@ html.bk :is(main,#_) .pager a :is(small,.lbl,.dir,span:first-child:not(:last-chi
 /* the page area takes focus so screen readers start there; it is not a control, so it gets no ring */
 html.bk main:is(main,#_):is(:focus,:focus-visible){outline:none}
 html.bk .osn-header.osn-header [class*="book"]{font-size:.95rem!important;font-style:normal!important;font-weight:400!important}
-html.bk body #side.osn-side #toc a>.tick:first-child{order:2;flex:none;font-size:13px!important}
+html.bk body #side.osn-side #toc a>.tick:first-child{order:2;flex:none;font-size:.8125rem!important}
 html.bk body #side.osn-side #toc a>.tick:first-child+span{flex:1 1 auto!important;font-size:inherit!important}
 /* very narrow phones: long drug names and small data tables stay inside the page */
-@media screen and (max-width:400px){
+@media screen and (max-width:25em){
 html.bk main{overflow-wrap:break-word}
 html.bk :is(main,#_) .bk-opt>*{min-width:0;overflow-wrap:anywhere}
 html.bk :is(main,#_) .q-data{overflow-x:auto}
@@ -895,6 +905,27 @@ html.bk :is(main,#_) .bk-q button:not(.bk-opt,[role=radio],[role=checkbox],[aria
 }
 
 /* Windows high contrast (colours chosen by the reader): drawings keep their white backing, and the open page is ringed in the menu */
+/* The letter of an answer option stays on one line: on a phone "A." used to break into "A" and "." */
+html.bk :is(main,#_) :is(label,button,.opt,.bk-opt) :is(.let,.letter,.ltr,.lt,.ol){flex:none!important;white-space:nowrap!important}
+/* The "Correct" badge inside an answer (chapters 24 and 29): never narrower than its words, hidden while empty, on a line of its own on a phone */
+html.bk :is(main,#_) .bk-opt>.tag{flex:none!important;white-space:nowrap}
+html.bk :is(main,#_) .bk-opt>.tag:empty{display:none!important}
+@media (max-width:37.5em){html.bk :is(main,#_) .bk-opt:has(>.tag:not(:empty)){flex-wrap:wrap}html.bk :is(main,#_) .bk-opt:has(>.tag:not(:empty))>span:nth-last-child(2){flex:1 1 calc(100% - 5rem)!important}html.bk :is(main,#_) .bk-opt>.tag{margin-left:1.8rem!important}}
+/* The smallest phones: room for the unit beside a number box, and for long words in an ordering question */
+@media (max-width:22.5em){html.bk :is(main,#_) .q .opt>input.num{width:5.6rem}html.bk :is(main,#_) .q .opt.pick{flex-wrap:wrap}html.bk :is(main,#_) .q .opt.pick>span:last-child{flex:1 1 100%}}
+/* A phone with very large text (fewer than 19 letters' width): let long words break and rows wrap, so the page never scrolls sideways */
+@media (max-width:19em){
+html.bk :is(main,#_) :is(p,li,legend,h1,h2,h3,h4,td,th,span,label,figcaption){overflow-wrap:anywhere}
+html.bk :is(main,#_) :is(fieldset,legend,select,input,figure,article,section,.bk-wrap,.bk-flat){min-width:0;max-width:100%}
+html.bk :is(main,#_) :is(.opt,.bk-opt,.qf-pick,.qf-row,.qhead,.eq,.sm-card,.btn-row){flex-wrap:wrap}
+html.bk :is(main,#_) :is(.fig-row,.cards,.sm-pair,.qf-bow,.qf-row){display:block}
+html.bk :is(main,#_) :is(.fig-row,.cards,.sm-pair,.qf-bow)>*{width:auto!important;margin-bottom:.8rem}
+html.bk :is(main,#_) .eq{white-space:normal}
+html.bk header.osn-header{gap:.4rem;padding-left:.5rem;padding-right:.5rem}
+html.bk header.osn-header .osn-logo-mark{max-width:1.6rem;height:auto}
+html.bk header.osn-header :is(.brand,.osn-brand,.osn-titles){min-width:0}
+html.bk header.osn-header .brand>span{display:none}
+}
 @media (forced-colors:active){
 html.bk :is(main,#_) figure img,html.bk .bk-dialog img{forced-color-adjust:none;background:#fff}
 html.bk nav [aria-current]:not(:focus-visible){outline:2px solid Highlight;outline-offset:-2px}
@@ -2332,7 +2363,7 @@ go();
    and nowhere else. A page opened from a link still starts at the top. Added by optimize_site.py. */
 (function(){
   if(!window.history || !history.replaceState) return;
-  var timer = 0, want = null, busy = 0;
+  var timer = 0, want = null, busy = 0, count = 0;      /* count never goes back, so an old timer cannot act on a newer page */
   function keep(){
     clearTimeout(timer); timer = 0;
     if(busy) return;
@@ -2344,7 +2375,7 @@ go();
   }
   function stop(){ busy = 0; }
   function go(y){
-    var n = ++busy, tries = [0, 60, 180, 400, 800];
+    var n = busy = ++count, tries = [0, 60, 180, 400, 800];
     tries.forEach(function(ms, i){
       setTimeout(function(){
         if(busy !== n) return;
@@ -2497,6 +2528,155 @@ go();
   window.addEventListener("hashchange", function(){ picked = ""; fill(); });
   a.addEventListener("pointerdown", fill); a.addEventListener("focus", fill); a.addEventListener("click", fill);
   fill();
+  var log = document.querySelector('footer a[href="../errata"],[role=contentinfo] a[href="../errata"]');      /* the corrections page opens at this chapter's own */
+  if(log) log.href = "../errata#" + (/Medical-Surgical/.test(location.pathname) ? "med" : /Clinical_Nursing/.test(location.pathname) ? "clinical" : "survival") + "-" + String(D.meta.chapter || "").replace(/^(chapter|appendix)\s+/i, "").toLowerCase();
+})();
+</script>
+<script id="osn-other">
+/* At the end of the Summary page: the same topic in the other two books (_tools/other_books.json), and simulations that
+   practise it (_tools/sim_reading.json, which also gives the simulator its "Read more" list) (optimize_site.py) */
+(function(){
+  var BOOKS = [["../Clinical_Nursing_Skills/CNS05_Vital_Signs#s05-10", "Height, Weight and Body Mass Index", "Clinical Nursing Skills, Chapter 5"], ["../Clinical_Nursing_Skills/CNS08_Nutrition_Enteral#s08-6", "Enteral Feeding: Bolus, Gravity and Pump", "Clinical Nursing Skills, Chapter 8"]], SIMS = [["../ehrsim#su2", "Post-op day 2: “I can’t catch my breath”", "about 45 minutes"], ["../ehrsim#f2", "Mother and baby: “He just won’t wake up to feed”", "about 55 minutes"]];
+  function list(s, id, title, L){
+    if(!L.length) return;
+    var h = document.createElement("h2"), u = document.createElement("ul");
+    h.id = id; h.textContent = title;
+    L.forEach(function(x){ var i = document.createElement("li"), a = document.createElement("a"); a.href = x[0]; a.textContent = x[1]; i.append(a, " (" + x[2] + ")"); u.append(i); });
+    s.append(h, u);
+  }
+  function draw(){
+    var main = document.querySelector("main"), pager = main && main.querySelector(".pager"), s = document.createElement("section");
+    var old = main.querySelector(".osn-other"), here = location.hash.slice(1) === "summary";
+    if(old && !here) old.remove();      /* some chapters keep the end of the page when they change it */
+    if(!pager || !here || old) return;
+    s.className = "osn-other"; s.setAttribute("aria-label", "More on this topic");
+    list(s, "osn-other-h", "In the other books", BOOKS); list(s, "osn-sims-h", "Practise in the EHR simulator", SIMS);
+    pager.before(s);
+  }
+  function soon(){ setTimeout(draw, 0); setTimeout(draw, 80); }
+  window.addEventListener("hashchange", soon); document.addEventListener("click", soon); soon();
+})();
+</script>
+<script id="osn-pdf">
+/* The chapter as a PDF, beside "Start reading" (optimize_site.py). Clinical Skills has a file for each chapter. The other
+   books open the unit or book PDF at the page where the chapter starts. */
+(function(){
+  var PDF = {"name": "Book PDF", "file": "Survival_Math.pdf#page=108"};
+  function draw(){
+    var row = document.querySelector("main .osn-x-row"), first = row && row.querySelector("a");
+    if(!first || row.querySelector(".osn-pdf")) return;
+    var a = document.createElement("a"); a.className = "osn-x-btn osn-pdf"; a.textContent = PDF.name; a.href = PDF.file;
+    if(/^chapters\//.test(PDF.file)) a.setAttribute("download", ""); else { a.target = "_blank"; a.rel = "noopener"; }
+    first.after(a);
+  }
+  draw(); window.addEventListener("hashchange", function(){ setTimeout(draw, 0); setTimeout(draw, 80); });
+})();
+</script>
+<script id="osn-figref">
+/* "Table 5.4", "Figure 5.2", "Section 5.3" and "Chapter 12" in the text become links when they are on another page.
+   The first mention on a page (or in one question) is enough. REFS is made by book_refs() in optimize_site.py from the
+   captions and page titles: a number that the book does not have is never a link, so sections of laws stay plain text.
+   On the References page only the number that opens a credit is ours; the others belong to the source. */
+(function(){
+  var REFS = {"Chapter 10":"SM10_IV_Pump_Rates_and_Infusion_Time","Chapter 11":"SM11_Gravity_Drip_Rates","Chapter 12":"SM12_Insulin","Chapter 13":"SM13_Heparin_and_Other_Infusions","Chapter 14":"SM14_Intake_and_Output","Chapter 15":"SM15_The_Survival_Test","Chapter 2":"SM02_Units_and_Conversions","Chapter 3":"SM03_Reading_the_Order_and_the_Label","Chapter 4":"SM04_The_One_Formula_Tablets_and_Capsules","Chapter 5":"SM05_Oral_Liquids","Chapter 6":"SM06_Injections","Chapter 9":"SM09_Pediatric_Safe_Dose_Ranges","Figure 8.1":"#s8-2","Figure 8.2":"#s8-4","Figure 8.3":"#s8-5","Table 8.1":"#s8-1","Table 8.2":"#s8-4","Table 8.3":"#s8-4"}, main = document.querySelector("main"), want = null, KEY = "osn-figref";
+  var RX = /\b(Figure|Table|[Ss]ection|Chapter)(s?)\s+((?:\d+|[AB])(?:\.\d+)?)((?:(?:,\s*(?:and\s+|or\s+)?|\s+(?:and|or|to)\s+|–)(?:\d+|[AB])(?:\.\d+)?(?![\w%.]*\w))*)/g;
+  var SKIP = ".osn-other,a,button,label,summary,legend,nav,h1,h2,h3,h4,figcaption,caption,script,style,svg,textarea";
+  function caption(k){ return [].filter.call(main.querySelectorAll("figcaption,caption"), function(c){ return c.textContent.replace(/\s+/g, " ").trim().split(" ").slice(0, 2).join(" ") === k; })[0]; }
+  function link(kind, n, text, scope){
+    var k = (kind === "Chapter" && n.indexOf(".") > 0 ? "Section" : kind.charAt(0).toUpperCase() + kind.slice(1)) + " " + n, u = REFS[k], fig = /^[FT]/.test(k);
+    if(!u || u === "#" + location.hash.slice(1) || (fig && caption(k)) || scope.querySelector('a[data-ref="' + k + '"]')) return text;
+    var a = document.createElement("a"); a.href = u; a.textContent = text; a.setAttribute("data-ref", k); return a;
+  }
+  function draw(){
+    var w = document.createTreeWalker(main, 4), L = [], n, refs = /^#(references|about)$/.test(location.hash);
+    while((n = w.nextNode())) if(/\b(Figure|Table|[Ss]ection|Chapter)s?\s+[\dAB]/.test(n.data) && !n.parentElement.closest(SKIP)) L.push(n);
+    L.forEach(function(n){
+      var x, at = 0, box = document.createElement("span"), scope = n.parentElement.closest(".bk-q") || main;
+      if(refs && (n.data.search(/\S/) !== n.data.search(/\b(Figure|Table)\s/) || n.parentElement.closest("p,li,td,div").textContent.trim().indexOf(n.data.trim()) !== 0)) return;
+      function add(t){ box.append(t); }
+      RX.lastIndex = 0;
+      while((x = RX.exec(n.data))){
+        if(refs && at) break;
+        add(n.data.slice(at, x.index)); at = x.index + x[0].length;
+        /* one number: the whole "Table 5.4" is the link; "Sections 1.3 and 1.4": each number is */
+        var seen = {querySelector: function(q){ return box.querySelector(q) || scope.querySelector(q); }};
+        if(!x[2]){ add(link(x[1], x[3], x[0].slice(0, x[0].length - x[4].length), seen)); add(x[4]); continue; }
+        add(x[1] + x[2] + " "); add(link(x[1], x[3], x[3], seen));
+        x[4].split(/((?:\d+|[AB])(?:\.\d+)?)(?=,|\s|–|$)/).forEach(function(t, i){ if(t) add(i % 2 ? link(x[1], t, t, seen) : t); });
+      }
+      if(!box.querySelector("a")) return;
+      add(n.data.slice(at)); n.replaceWith.apply(n, [].slice.call(box.childNodes));
+    });
+  }
+  function go(k){
+    var c = caption(k), b = c && (c.closest("figure,.tbl,table") || c); if(!b) return;
+    if(!b.hasAttribute("tabindex")) b.tabIndex = -1;
+    b.focus({preventScroll: true}); window.scrollTo({top: b.getBoundingClientRect().top + window.scrollY - 90, behavior: "instant"});
+  }
+  function show(k){ [0, 70, 200].forEach(function(ms){ setTimeout(go, ms, k); }); }
+  function soon(){ setTimeout(draw, 0); setTimeout(draw, 90); }
+  document.addEventListener("click", function(e){
+    var a = e.target.closest && e.target.closest("a[data-ref]"), k = a && a.getAttribute("data-ref"); want = null; soon();
+    if(!k || !/^[FT]/.test(k) || e.ctrlKey || e.metaKey || e.shiftKey) return;
+    if(a.getAttribute("href").charAt(0) === "#") want = k; else try { sessionStorage.setItem(KEY, k); } catch(x){}      /* in another chapter */
+  }, true);
+  window.addEventListener("hashchange", function(){ var k = want; want = null; soon(); if(k) show(k); });
+  try { want = sessionStorage.getItem(KEY); sessionStorage.removeItem(KEY); } catch(x){}
+  if(want && !(history.state && history.state.osnY)) show(want);
+  want = null; soon();
+})();
+</script>
+<script id="osn-term-read">
+/* Under a flashcard: the page of the chapter that explains the term. It is the page where the term is in bold, or else
+   the one that uses it most. No line for a term that the chapter's own pages do not use (optimize_site.py) */
+(function(){
+  var D = JSON.parse(document.getElementById("data").textContent), main = document.querySelector("main"), T = D.terms || [], P = null, found = {};
+  if(!T.length || !main) return;
+  function low(s){ return s.toLowerCase().replace(/\u2019/g, "'").replace(/\s+/g, " ").trim(); }
+  function text(h){ var t = document.createElement("template"); t.innerHTML = h; return t.content; }
+  function where(i){
+    if(i in found) return found[i];
+    if(!P) P = D.pages.filter(function(p){ return /^(\w+\.\d+ |Introduction)/.test(p.title); }).map(function(p){ var c = text(p.html || p.body || p.content || "");
+      return {p: p, t: low(c.textContent), b: [].map.call(c.querySelectorAll("strong,b,dfn"), function(e){ return low(e.textContent).replace(/[.:,]$/, ""); })}; });
+    var t = low(text(T[i].t).textContent), all = [t, t.replace(/\s*\([^)]*\)/g, "").trim()].concat((t.match(/\([^)]{2,}\)/g) || []).map(function(x){ return x.slice(1, -1); })), best = null, most = 0;
+    var bold = P.filter(function(x){ return x.b.some(function(b){ return all.indexOf(b) >= 0; }); })[0];
+    if(!bold) P.forEach(function(x){ var n = 0; all.forEach(function(a){ var at = -1;
+      while((at = x.t.indexOf(a, at + 1)) >= 0) if(!/[\w-]/.test(x.t.charAt(at - 1)) && !/^(?!e?s\b)[\w-]/.test(x.t.slice(at + a.length))) n++; }); if(n > most){ most = n; best = x; } });
+    return found[i] = (bold || best || {p: null}).p;
+  }
+  function draw(){
+    var card = [].filter.call(main.querySelectorAll(".bk-flash,#fc.card,.card:has(>#fc-card)"), function(e){ return e.getClientRects().length; })[0], old = main.querySelector(".osn-term-read"), hit = -1, at = 1e9, box, page, p, a;
+    if(card){
+      var s = low(card.textContent);
+      T.forEach(function(x, i){ var d = low(text(x.d).textContent), t = low(text(x.t).textContent), k = d.length > 12 && s.indexOf(d) >= 0 ? -1 : s.indexOf(t);
+        if(k < 0 && !(d.length > 12 && s.indexOf(d) >= 0)) return;
+        if(k < at || (k === at && t.length > low(T[hit].t).length)){ at = k; hit = i; } });
+    }
+    page = hit >= 0 ? where(hit) : null;
+    if(!page){ if(old) old.style.visibility = "hidden"; if(!card && old) old.remove(); return; }
+    if(old && old.getAttribute("data-term") === String(hit)) return;
+    p = old || document.createElement("p"); p.className = "osn-term-read"; p.style.visibility = ""; p.setAttribute("data-term", hit); p.textContent = "Read about it: ";
+    a = document.createElement("a"); a.href = "#" + page.id; a.textContent = page.title; p.append(a);
+    if(old) return;
+    for(box = card; box.parentElement !== main && !box.parentElement.matches(".bk-wrap") && !box.parentElement.querySelector("dl,.bk-gloss,h1,h2,h3"); ) box = box.parentElement;
+    /* below the Previous and Next buttons, so that a long title never moves them */
+    for(var n = box.nextElementSibling, i = 0; n && i < 6 && !n.matches("dl,h2,h3,details") && !n.querySelector("dl,h2,h3"); n = n.nextElementSibling, i++)
+      if(/^\W*(previous|next)/i.test(n.textContent) || (n.matches("button") && box.matches("button:not(.bk-flash)"))) box = n;
+    box.after(p);
+  }
+  function list(){      /* chapter 28 shows every card at once: the link comes with the definition */
+    [].forEach.call(main.querySelectorAll("#cards > .card > .d:not([hidden])"), function(d){
+      if(d.querySelector("a")) return;
+      var t = low(d.parentElement.querySelector(".t").textContent), i = T.map(function(x){ return low(text(x.t).textContent); }).indexOf(t), page = i >= 0 && where(i), s, a;
+      if(!page) return;
+      s = document.createElement("span"); s.style.cssText = "display:block;margin-top:.4rem"; a = document.createElement("a"); a.href = "#" + page.id; a.textContent = page.title;
+      s.append("Read about it: ", a); d.append(s);
+    });
+  }
+  function both(){ draw(); list(); }
+  function soon(){ setTimeout(both, 0); setTimeout(both, 100); }
+  ["click", "keyup"].forEach(function(e){ document.addEventListener(e, function(){ if(/term/.test(location.hash)) soon(); }); });
+  window.addEventListener("hashchange", soon); soon();
 })();
 </script>
 <script id="osn-book">

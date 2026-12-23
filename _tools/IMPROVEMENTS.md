@@ -133,3 +133,71 @@ Everything below is in the working folder only until Andrew says to publish it.
     chapter now offers its own beside "Start reading", where med-surg chapters have their slides (`osn-pdf`).
 48. **Page turns no longer glide in six chapters.** Med-Surg 15, 23, 24, 28, 29 and 31 scrolled up to each new page, and
     Chapter 28 did so even for readers who ask their device for less motion. All chapters now open a page at its top.
+49. **"In the other books" on each Summary page.** Only 2 of the 73 chapters linked to another book. Now 72 list one to four
+    matching sections: the diabetes chapter leads to glucose testing, insulin pens, treating hypoglycemia and correction
+    scales. The matches are in `_tools/other_books.json`, easy to change, and the build stops if a section title is gone.
+50. **"Read more" at the end of a simulation.** No simulator linked to the books. Now the debrief lists one to three matching
+    chapter sections, as buttons that open in a new tab: 28 of the 31 website simulations and all 33 Loyalist ones. Three
+    have none because the books do not cover the topic: partner violence (`f4`), suicide risk (`mh2`) and professional
+    boundaries (`mh3`). The matches are in `_tools/sim_reading.json`; after a change run `python _tools/sim_reading.py`.
+    The French debrief was also wider than a phone screen, because of its "Toutes les actions" switch. That is fixed.
+51. **Each chapter's corrections.** The "Errata & Corrections" link in a chapter's footer opened the top of a 330-row log.
+    It now opens with that chapter's corrections already picked out, together with those for the whole book.
+52. **A link to each simulation.** While a simulation's directions are open, the address bar shows its own link, such as
+    `ehrsim#su1`, to copy into a course page. It opens the right unit with that simulation first and outlined. An open
+    shift is never replaced: the link waits until the student chooses another scenario. All 102 links were opened.
+53. **From a chapter to a matching simulation.** 38 chapters now list up to three simulations under "Practise in the EHR
+    simulator", on the Summary page below the links to the other books. They come from the same list as number 50, so one
+    file (`_tools/sim_reading.json`) keeps both directions right: after a change run `python _tools/sim_reading.py`, then
+    `python optimize_site.py`.
+54. **Search finds simulations.** A search for "compartment syndrome" or "DKA" now also shows up to three simulations that
+    practise it, above the pages. Very general words, such as "assessment", show none. `python _tools/sim_reading.py`
+    writes the list from `ehrsim.html`; extra search words are in `_tools/sim_reading.json`.
+55. **A PDF button in every chapter.** Med-surg chapters now have "Unit PDF" and Survival Math chapters "Book PDF" beside
+    "Start reading". They open the PDF at the page where the chapter starts (some phones open it at the cover instead).
+    `optimize_site.py` reads those pages from the PDF's bookmarks into `_tools/pdf_pages.json`, and reads them again when a
+    PDF is rebuilt, so run it after a PDF build.
+56. **"Read again" after a Clinical Skills question.** Once a question is answered, its explanation ends with a link to the
+    skill it tests (all 362 questions name one). Mixed Practice does the same for its 179 Clinical Skills questions.
+    The med-surg explanations already link to their sections. Block `osn-reread` in `optimize_site.py`.
+57. **Option letters stay whole on a phone.** In all of Clinical Skills and several med-surg chapters, "A." broke into "A"
+    with the full stop on the next line. Fixed in `_tools/book_look.css`.
+58. **Answer rows fit narrow phones.** In chapters 24 and 29 the "Correct" badge spilled out of its box and made the page
+    scroll sideways, and chapter 24 showed empty badges as stray dashes. At 320 px, units beside number boxes and long
+    words in ordering questions also ran over the edge in eight Clinical Skills chapters.
+59. **"Table 5.4" is a link when the table is on another page.** The same for figures, in all three books, including the
+    picture credits in med-surg. It opens the page at that table or figure, and Back returns to the line you were on.
+    A table on the same page stays plain text. Block `osn-figref` in `optimize_site.py`, built from the captions.
+    Also fixed: going Back twice within a second could land at the previous page's position (block `osn-back`).
+60. **"Section 1.2" and "Chapter 12" are links too.** The first mention on each page links to that section or chapter of the
+    same book (about 1,000 links; Clinical Skills had none). `book_refs()` in `optimize_site.py` finds the addresses from the
+    chapter titles and captions, so they follow any renumbering at the next run. Sections of laws ("section 25 of the
+    Health Care Consent Act") and figure numbers of the source books in the picture credits stay plain text.
+61. **A content checker.** `python _tools/check_content.py` reads all three books in about two seconds and changes nothing.
+    It finds: an explanation that names a different answer from the key, two identical options, a calculation whose answer
+    is not in its solution, a written sum that is wrong, a link or picture that leads nowhere, a picture with no
+    description, and a word typed twice. On December 23, 2026: 2,240 questions and 976 sums, 0 mistakes. It cannot judge clinical facts.
+62. **From a flashcard to the page that explains it.** Under each Key Terms card, "Read about it" links to the page where
+    the term is in bold, or else the page that uses it most. About 5 terms in 100 are not used in the chapter's own pages,
+    so they get no link. Block `osn-term-read` in `optimize_site.py`.
+63. **Every public page is in the sitemap.** Survival Math Appendix B, its index and its page for instructors were missing
+    from the list that search engines read. `optimize_site.py` now adds any page that names its own address
+    (`rel="canonical"`) and is not marked `noindex`.
+64. **10⁹/L is never "109/L".** On the live site, search results (about 160 places) and the missed questions in Mixed Practice
+    lost the raised 9 of values such as 3.5–12.0 × 10⁹/L, because it was made with formatting (`<sup>`). The chapters now use
+    the real character (10⁹, m²; 32 chapters), so search, excerpts and copied text are right. `raised_digits()` in
+    `optimize_site.py` does the same to anything new. The chapter pages always showed it correctly.
+65. **Missed questions lead to the section that explains them.** At the end of a Mixed Practice set, each one links to its
+    section, not to the page of questions. While testing it, two faults in numbers 49 and 60 were found and fixed before
+    they were published: "Chapter 12" in the list "In the other books" linked to the wrong book, and in some chapters
+    that list stayed on the pages after the Summary.
+66. **The site follows the reader's text size.** Some people set larger text in the browser. The homepage, Search and the other
+    site pages ignored that setting, and in the chapters the menu stayed beside the text and took half the screen. Sizes and
+    width rules now follow the setting (`text_size()` in `optimize_site.py` turns 900px into 56.25em and 14px into .875rem).
+    At the usual setting nothing moves: every box was compared before and after. At double size no chapter page tested
+    scrolls sideways, on a computer or a phone. The simulators are not included: their screens are laid out in pixels.
+67. **An Abbreviations page** (`abbreviations.html`): 295 short forms used in the three textbooks, what each one means, and a link to
+    the section that explains it. Where a short form has two meanings (PN, RA, SCD, PCA), both are shown. The list is
+    `_tools/abbreviations.txt`; the page is made by `_tools/make_abbreviations.py`. It is linked from the end of the chapter
+    list, the glossary and Search. Its find box also showed a fault in the med-surg glossary: the first word of a definition
+    was joined to the term, so a search missed it (51 of 97 tries). Fixed in both.

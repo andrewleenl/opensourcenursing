@@ -1,0 +1,105 @@
+{
+ "Medical-Surgical_Nursing/units/Unit_1_Foundations_of_Canadian_Medical_Surgical_Practice.pdf": {
+  "size": 3989386,
+  "starts": {
+   "Ch01": 10,
+   "Ch02": 52,
+   "Ch03": 95,
+   "Ch04": 153,
+   "Ch05": 205,
+   "Ch06": 258
+  }
+ },
+ "Medical-Surgical_Nursing/units/Unit_2_Cross_Cutting_Clinical_Priorities_in_Adult_Care.pdf": {
+  "size": 3026520,
+  "starts": {
+   "Ch07": 10,
+   "Ch08": 60,
+   "Ch09": 112,
+   "Ch10": 163,
+   "Ch11": 213
+  }
+ },
+ "Medical-Surgical_Nursing/units/Unit_3_Respiratory_Nursing_Care.pdf": {
+  "size": 2400307,
+  "starts": {
+   "Ch12": 10,
+   "Ch13": 59,
+   "Ch14": 105,
+   "Ch15": 154
+  }
+ },
+ "Medical-Surgical_Nursing/units/Unit_4_Cardiovascular_and_Vascular_Nursing_Care.pdf": {
+  "size": 4083108,
+  "starts": {
+   "Ch16": 10,
+   "Ch17": 69,
+   "Ch18": 111,
+   "Ch19": 157
+  }
+ },
+ "Medical-Surgical_Nursing/units/Unit_5_Hematologic_Immunologic_and_Endocrine_Care.pdf": {
+  "size": 2838432,
+  "starts": {
+   "Ch20": 10,
+   "Ch21": 67,
+   "Ch22": 119,
+   "Ch23": 171
+  }
+ },
+ "Medical-Surgical_Nursing/units/Unit_6_Gastrointestinal_Hepatic_Biliary_and_Pancreatic_Care.pdf": {
+  "size": 1690715,
+  "starts": {
+   "Ch24": 10,
+   "Ch25": 64,
+   "Ch26": 114
+  }
+ },
+ "Medical-Surgical_Nursing/units/Unit_7_Renal_Urologic_and_Reproductive_Health_Care.pdf": {
+  "size": 2241605,
+  "starts": {
+   "Ch27": 10,
+   "Ch28": 55,
+   "Ch29": 106
+  }
+ },
+ "Medical-Surgical_Nursing/units/Unit_8_Neurologic_and_Cerebrovascular_Nursing_Care.pdf": {
+  "size": 2096360,
+  "starts": {
+   "Ch30": 10,
+   "Ch31": 60,
+   "Ch32": 112
+  }
+ },
+ "Medical-Surgical_Nursing/units/Unit_9_Musculoskeletal_Integumentary_and_Sensory_Care.pdf": {
+  "size": 2754948,
+  "starts": {
+   "Ch33": 10,
+   "Ch34": 59,
+   "Ch35": 115,
+   "Ch36": 170
+  }
+ },
+ "Survival_Math/Survival_Math.pdf": {
+  "size": 2890227,
+  "starts": {
+   "SM01": 6,
+   "SM02": 19,
+   "SM03": 28,
+   "SM04": 42,
+   "SM05": 58,
+   "SM06": 73,
+   "SM07": 92,
+   "SM08": 108,
+   "SM09": 123,
+   "SM10": 140,
+   "SM11": 159,
+   "SM12": 174,
+   "SM13": 190,
+   "SM14": 215,
+   "SM15": 228,
+   "SMA": 244,
+   "SMB": 261
+  }
+ }
+}
