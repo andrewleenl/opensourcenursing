@@ -587,7 +587,7 @@ def case13(m):
     m.inf("", "", 1332, "units", "h", 25000, "units", 250, 13, stem="What rate will you set on the pump, in mL/h?")
     m.inf("", "", 1332 - 150, "units", "h", 25000, "units", 250, 12, "D = 1332 − 150 = 1182 units. ", stem="After a blood test, the protocol says to <strong>decrease the infusion by 150 units/h</strong>. What is the new rate, in mL/h?")
     import ch13
-    m.lead("Case 2: Two blood tests in one shift", [("Patient", "49 years old, clot in the right leg"), ("Weight", "81 kg"), ("Heparin infusion", "running at 1350 units/h"), ("aPTT at 1000", "52 seconds"), ("Platelets", "212 × 10<sup>9</sup>/L")],
+    m.lead("Case 2: Two blood tests in one shift", [("Patient", "49 years old, clot in the right leg"), ("Weight", "81 kg"), ("Heparin infusion", "running at 1350 units/h"), ("aPTT at 1000", "52 seconds"), ("Platelets", "212 × 10⁹/L")],
            [(("The vial says", "heparin 1000 units/mL<small>10 mL vial</small>"), ("The bag says", HEP2))])
     m._lead += ch13.protocol_table("Table 13.3 (repeated) An example heparin protocol")
     P = {r[0]: r for r in ch13.PROTOCOL}

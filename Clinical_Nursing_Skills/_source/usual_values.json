@@ -51,7 +51,7 @@
     {"c": ["Magnesium", "0.74 to 1.03 mmol/L", "Falls in refeeding syndrome; often low with a high-output ileostomy"], "s": ["8.6", "10.5"], "find": ["[Mm]agnesium"], "each": true},
     {"c": ["Creatinine", "Women 22 to 75 µmol/L; men 49 to 93 µmol/L", "A rise means that insulin and enoxaparin last longer"], "s": ["13.7", "19.7"], "find": ["creatinine"], "each": true},
     {"c": ["Hemoglobin", "Women 115 to 155 g/L; men 125 to 170 g/L", "A fall after surgery or an injection can mean bleeding"], "s": ["13.8", "14.12"], "find": ["hemoglobin"], "each": true},
-    {"c": ["Platelets", "130 to 380 × 10<sup>9</sup>/L", "Below 100, or falling fast, on a low molecular weight heparin: hold the dose and report"], "s": ["13.7"], "find": ["platelet count below 100"]},
+    {"c": ["Platelets", "130 to 380 × 10⁹/L", "Below 100, or falling fast, on a low molecular weight heparin: hold the dose and report"], "s": ["13.7"], "find": ["platelet count below 100"]},
     {"c": ["INR, no blood thinner", "0.9 to 1.2", "Above 2.0, ask before you put in a nasogastric tube"], "s": ["8.4"], "find": ["INR \\(a blood clotting test\\) above 2\\.0"]},
     {"c": ["Lactate", "0.5 to 2.5 mmol/L", "A level that does not fall in sepsis: call again"], "s": ["19.1"], "find": ["A lactate that does not fall means"]}]}
  ]
