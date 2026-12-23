@@ -28,7 +28,7 @@ December 22, 2026. Everything else on the punch list is done. Nothing here was c
 Every step now has a type of evidence, and `EVIDENCE_LISTS.md` lists the steps that rest on each weaker type.
 
 - [ ] **Three types that you did not approve yet (2.4).** Your six types did not fit textbooks, patient handouts, or the policies of Ontario agencies. I added "Textbook", "Patient handout" and "Agency policy". "Monograph" also covers the maker's instructions for a device. Keep them?
-- [ ] **RNAO guidelines (2.1).** The site refuses automated reading. The table in the punch list says which guideline goes where; `LIBRARY_LIST.md` says how to record what you find.
+- [ ] **RNAO guidelines (2.1).** The site refuses automated reading. Table A at the end of this file says which guideline goes where; `LIBRARY_LIST.md` says how to record what you find.
 - [ ] **Infusion standards (2.2).** The Infusion Nurses Society (2024) and the Canadian Vascular Access Association (2024), for Chapter 14.
 - [ ] **Standard nursing practice (2.3).** Every one of these steps is now marked "Convention": 172 with no other evidence, 64 with something beside it. Earlier searches found no source for them. Say if you want any of them searched again.
 - [ ] **A drug monograph as evidence for general technique (2.5).** The clearest ones: 13.3 steps 6 to 9 (drawing up from a vial, insulin monographs), 13.4 steps 3 and 9 (an ampule, one Novartis monograph), 13.6 (reconstituting, one Fresenius Kabi monograph), and 13.11 (a subcutaneous injection, one enoxaparin monograph).
@@ -41,8 +41,8 @@ Every step now has a type of evidence, and `EVIDENCE_LISTS.md` lists the steps t
 
 ## Figures
 
-- [ ] **Skills with no figure (4.2)** and **lab photos (4.5).** The lists are in the punch list and in `LAB_PHOTOS.md`.
-- [ ] **Figures that do not match (4.3).** The punch list has ten. Mentioning every figure in the text turned up more. I judged these from the captions and descriptions, so look before you decide.
+- [ ] **Skills with no figure (4.2)** and **lab photos (4.5).** The lists are in Table B at the end of this file and in `LAB_PHOTOS.md`.
+- [ ] **Figures that do not match (4.3).** Table C at the end of this file has ten. Mentioning every figure in the text turned up more. I judged these from the captions and descriptions, so look before you decide.
 
 | Figure | What does not match |
 |---|---|
@@ -74,3 +74,56 @@ Every step now has a type of evidence, and `EVIDENCE_LISTS.md` lists the steps t
 
 - [ ] **What the book leaves out (S4).** Subcutaneous infusions and suicide risk screening are the two that the review would add first.
 - [ ] **Larger text in the printed tables (S6).** Step tables are about 8.7 points. Larger text means more pages.
+
+## Tables kept from the punch list
+
+The punch list was deleted on December 22, 2026. These three tables are copied from it word for word. Page, step and figure numbers
+are from the build that was reviewed, so some have changed since.
+
+### Table A. RNAO guidelines and where they go (2.1)
+
+| Where | Now | Replace with or add |
+|---|---|---|
+| Ch 7, pp. 360–361, refs pp. 378, 380 | News release (RNAO, 2025) and a journal summary (Braun et al., 2025) | *Pain: Prevention, Assessment and Management*, 4th ed., 2025 |
+| Ch 14, p. 733, ref p. 797 | Journal summary (Buchanan et al., 2024) | *Vascular Access*, 2nd ed., 2021 |
+| Ch 18, p. 990 | RNAO falls guideline described through Montero-Odasso et al. (2021) | *Preventing Falls and Reducing Injury from Falls*, 4th ed., 2017. A new edition was expected in 2026: check |
+| Ch 9 | No RNAO citation | Bladder and bowel management guideline: confirm current edition |
+| Ch 10 | No RNAO citation | *Supporting Adults Who Anticipate or Live with an Ostomy*, 2nd ed., 2019 |
+| Ch 4 (4.3–4.5) | RNAO cited only for pressure injury (pp. 208, 219) | Oral health guideline, 2nd ed.: confirm year |
+| Ch 6 (6.9) | No RNAO citation | Delirium, dementia and depression guideline. A new edition was expected in 2026: check |
+| Ch 18 (18.3, 18.4) | No RNAO citation | Restraint alternatives guideline: confirm current edition |
+| Ch 20 (20.4) | No RNAO citation | Breastfeeding guideline: confirm current edition |
+
+The titles and editions in the first three rows and the ostomy row were confirmed on rnao.ca during the review. The others were from memory and need confirming.
+
+### Table B. Skills with no figure (4.2)
+
+| Skill | Page | Suggested figure |
+|---|---|---|
+| 18.4 Applying and Monitoring a Physical Restraint | 1005 | Quick-release tie; where the strap fastens |
+| 11.4 Urine Specimen From an Indwelling Catheter | 572 | Sampling port and clamp position |
+| 20.6 Pediatric Medication Administration | 1129 | Oral syringe and positioning |
+| 11.5 24-Hour Urine Collection | 575 | Container and label |
+| 5.4 Apical–Radial Pulse Deficit | 239 | Two nurses counting together |
+| 5.8 Orthostatic Vital Signs | 253 | Lying, sitting, standing sequence |
+| 6.2 Head-to-Toe Screening Assessment | 288 | Optional |
+| 6.9 Delirium Screening | 323 | Optional: the screening tool layout |
+| 5.11 Early Warning Scores | 264 | Optional: a scored chart |
+| 20.8 Care of the Body After Death | 1140 | Optional |
+| 1.3 Informed Consent | 18 | Optional |
+| 1.4 Deciding Whether a Skill Is in Your Scope | 23 | Optional: decision diagram, if Andrew wants one |
+
+### Table C. Figures that do not match the text or the Canadian setting (4.3)
+
+| Figure | Page | Issue |
+|---|---|---|
+| 2.8–2.11 | 62–63 | Museum object photos of a gown, mask, visor and gloves laid flat. They do not show the skill |
+| 2.22 | 78 | Door signs from the United States |
+| 13.8 | 683 | Insulin vial with a United States label |
+| 13.12 | 690 | French ceftriaxone product |
+| 13.16 | 695 | Doses differ from the worked example in the text; NPH is drawn blue |
+| 19.5 | 1049 | Shows fingers resting on the chest, which the caption then corrects |
+| 17.3, 17.4 | 943 | Recovery rooms in Germany and England |
+| 16.27 | 906 | Catheter pushed past the tube, which the caption then corrects |
+| 7.14 | 370 | British Columbia naloxone kit |
+| 9.14 | 465 | Label inside the image misspells "millimetres" as "milimeters" |
