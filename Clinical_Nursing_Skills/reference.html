@@ -612,13 +612,14 @@ body.sm-ws{background:#fff!important}
 html body .osn-header [class*="crest"]{display:block!important;flex:none;width:auto!important;height:auto!important;min-width:0!important;padding:0!important;background:none!important;border:0!important;border-radius:0!important;box-shadow:none!important}
 .osn-logo-mark{display:block;height:54px;width:auto;max-width:none;margin:0;border:0;border-radius:0;background:none}
 .osn-logo-title{display:block;width:304px;max-width:100%;height:auto;margin:0;border:0;border-radius:0;background:none}
+html .osn-tagline.osn-tagline{display:block;margin:.15rem 0 0;padding:0;font-size:.8125rem;font-weight:400;font-style:normal;letter-spacing:0;line-height:1.35;text-transform:none}
 .osn-logo-title.on-dark{display:none}
 html[data-theme="dark"] .osn-logo-title.on-dark{display:block}
 html[data-theme="dark"] .osn-logo-title.on-light{display:none}
 @media (prefers-color-scheme:dark){html:not([data-theme="light"]) .osn-logo-title.on-dark{display:block}html:not([data-theme="light"]) .osn-logo-title.on-light{display:none}}
 @media (max-width:43.75em){.osn-logo-mark{height:42px}.osn-logo-title{width:min(228px,50vw)}}
-@media print{html .osn-logo-title.on-dark{display:none!important}html .osn-logo-title.on-light{display:block!important}}
-@media (max-width:37.5em){.osn-header.osn-header :is(.osn-sub,.brand-sub,.brand .sub,.brand>span:not([class])):not(:has(img)){display:none}}      /* one line on a phone in every chapter */
+@media print{html .osn-logo-title.on-dark{display:none!important}html .osn-logo-title.on-light{display:block!important}html :is(.btn,button[type=submit],main ol>li)::before,html :is(.btn,button[type=submit]){-webkit-print-color-adjust:exact;print-color-adjust:exact}}
+@media (max-width:37.5em){.osn-header.osn-header :is(.osn-tagline,.osn-sub,.brand-sub,.brand .sub,.brand>span:not([class])):not(:has(img)){display:none}}      /* one line on a phone in every chapter */
 body:has(main.sm-wide){--osn-edge:max(clamp(1rem,4vw,3rem),calc(50% - 31rem + clamp(1rem,4vw,3rem)))}      /* the contents, glossary and sheet pages: header, text and footer start on one line */
 body:has(main.sm-wide) :is(.osn-header.osn-header,footer.osn-footer){padding-left:var(--osn-edge)!important;padding-right:var(--osn-edge)!important}
 @media screen{:root[data-theme="dark"] main.sm-wide :is(h1,h2,h3,.ti,.sm-part,.gloss dt){color:#C9D8EA!important}}      /* dark theme: the same heading blue as the chapters */
@@ -656,7 +657,7 @@ footer.osn-footer.osn-footer .osn-foot-mail{display:inline-flex;flex-wrap:wrap;a
   <a class="crest" href="../index.html#home" aria-label="OpenSourceNursing.ca home"><img class="osn-logo-mark" src="../assets/img/logo/osn-mark-88b65076.svg" width="224" height="210" alt=""></a>
   <div class="brand">
     <a class="site" href="../index.html#home"><img class="osn-logo-title on-light" src="../assets/img/logo/osn-title-light-b0d1d3cc.svg" width="1056" height="102" alt="OpenSourceNursing.ca"><img class="osn-logo-title on-dark" src="../assets/img/logo/osn-title-dark-8bb4c8c0.svg" width="1056" height="102" alt="OpenSourceNursing.ca"></a>
-    <span class="tag">Canadian Open Educational Resources for Nursing Education • CC BY-NC-SA 4.0</span>
+    <span class="tag osn-tagline">Open educational resources for Canadian nursing</span>
   </div>
   <div class="booktitle" id="hdrBook">Clinical Nursing Skills: A Canadian Open Text</div>
   
@@ -747,8 +748,11 @@ footer.osn-footer.osn-footer .osn-foot-mail{display:inline-flex;flex-wrap:wrap;a
   function current(){ var a = root.getAttribute("data-theme"); return a === "light" || a === "dark" ? a : "auto"; }
   function apply(t){ if(t === "auto") root.removeAttribute("data-theme"); else root.setAttribute("data-theme", t); }
   /* any later change, from any theme button on the page, becomes the site-wide choice */
-  function watch(){ new MutationObserver(function(){ save(current()); }).observe(root, {attributes: true, attributeFilter: ["data-theme"]}); }
-  var want = saved(), chapter = !!document.getElementById("data");
+  function watch(){ new MutationObserver(function(){ if(!paper) save(current()); }).observe(root, {attributes: true, attributeFilter: ["data-theme"]}); }
+  var want = saved(), chapter = !!document.getElementById("data"), paper = false, was;
+  /* paper is white: print in the light colours, then go back to the reader's own */
+  addEventListener("beforeprint", function(){ if(paper) return; was = current(); paper = true; apply("light"); });
+  addEventListener("afterprint", function(){ if(!paper) return; apply(was); setTimeout(function(){ paper = false; }, 0); });
   var btn = document.getElementById("themeBtn") || document.getElementById("theme-btn") || document.getElementById("theme");
   if(chapter && (!btn || btn.hasAttribute("data-osn-theme"))){
     btn = null;
@@ -935,6 +939,33 @@ footer.osn-footer.osn-footer .osn-foot-mail{display:inline-flex;flex-wrap:wrap;a
   function soon(){ setTimeout(reach, 80); }
   reach(); window.addEventListener("resize", reach); window.addEventListener("load", reach);
   window.addEventListener("hashchange", soon); document.addEventListener("click", soon);
+})();
+</script>
+<script id="osn-keep">
+/* Back to a page with a find box (optimize_site.py): the words that were typed, and the place in the list, are kept with the
+   page's entry in the browser's history when a link is followed, and put back when the reader returns. */
+(function(){
+  var IDS = "#glFind,#logQ,#csQ,#rfQ,#findq,#chSearchInput,#labFind";
+  function links(){ return document.querySelectorAll("main a[href]"); }
+  document.addEventListener("click", function(e){
+    var a = e.target.closest && e.target.closest("main a[href]"), words = {}, any = false;
+    if(!a || a.getAttribute("href").charAt(0) === "#") return;
+    [].forEach.call(document.querySelectorAll(IDS), function(i){ if(i.value){ words[i.id] = i.value; any = true; } });
+    if(any) try{ history.replaceState({words: words, n: [].indexOf.call(links(), a), top: Math.round(a.getBoundingClientRect().top), key: !e.detail}, ""); }catch(x){}
+  });
+  var nav = performance.getEntriesByType && performance.getEntriesByType("navigation")[0], was = history.state;
+  if(!nav || nav.type !== "back_forward" || !was || !was.words) return;
+  history.scrollRestoration = "manual";
+  addEventListener("load", function(){
+    Object.keys(was.words).forEach(function(id){ var i = document.getElementById(id); if(i){ i.value = was.words[id]; i.dispatchEvent(new Event("input", {bubbles: true})); } });
+    var left = 8;
+    (function settle(){
+      var a = links()[was.n]; if(!a || !a.getClientRects().length){ if(left--) setTimeout(settle, 50); return; }
+      scrollBy({top: a.getBoundingClientRect().top - was.top, behavior: "instant"});
+      if(was.key) a.focus({preventScroll: true});
+      if(left--) setTimeout(settle, 50);
+    })();
+  });
 })();
 </script>
 </body>

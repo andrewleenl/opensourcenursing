@@ -715,8 +715,11 @@ main.page li>a:not([class]){color:var(--primary);font-weight:600;text-decoration
   function current(){ var a = root.getAttribute("data-theme"); return a === "light" || a === "dark" ? a : "auto"; }
   function apply(t){ if(t === "auto") root.removeAttribute("data-theme"); else root.setAttribute("data-theme", t); }
   /* any later change, from any theme button on the page, becomes the site-wide choice */
-  function watch(){ new MutationObserver(function(){ save(current()); }).observe(root, {attributes: true, attributeFilter: ["data-theme"]}); }
-  var want = saved(), chapter = !!document.getElementById("data");
+  function watch(){ new MutationObserver(function(){ if(!paper) save(current()); }).observe(root, {attributes: true, attributeFilter: ["data-theme"]}); }
+  var want = saved(), chapter = !!document.getElementById("data"), paper = false, was;
+  /* paper is white: print in the light colours, then go back to the reader's own */
+  addEventListener("beforeprint", function(){ if(paper) return; was = current(); paper = true; apply("light"); });
+  addEventListener("afterprint", function(){ if(!paper) return; apply(was); setTimeout(function(){ paper = false; }, 0); });
   var btn = document.getElementById("themeBtn") || document.getElementById("theme-btn") || document.getElementById("theme");
   if(chapter && (!btn || btn.hasAttribute("data-osn-theme"))){
     btn = null;

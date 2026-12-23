@@ -425,9 +425,9 @@ ol.sm-checks>li p{margin:.3rem 0 0}
 .sm-wide button.osn-x-btn{font:inherit;font-weight:700;font-size:.95rem}
 @media print{.osn-x-row,.osn-footer{display:none!important}.sm-wide{padding:0;max-width:none}.sm-wide h2{margin-top:1.2rem}.tbl{break-inside:avoid}body{background:#fff}}
 /* index page */
-.sm-index .ix-nav{display:flex;flex-wrap:wrap;gap:.4rem;margin:1.6rem 0 1.2rem}
-.sm-index .ix-nav a{display:inline-flex;align-items:center;justify-content:center;min-width:2.75rem;min-height:2.75rem;padding:0 .6rem;border:1px solid var(--line-strong);border-radius:4px;font-weight:700;color:var(--accent);text-decoration:none}
-.sm-index .ix-nav a:hover{background:var(--accent);color:var(--surface)}
+.sm-index .ix-nav{display:flex;flex-wrap:wrap;margin:1rem 0 1.4rem;border-bottom:2px solid var(--accent)}
+.sm-index .ix-nav a{display:inline-flex;align-items:center;justify-content:center;min-width:2.75rem;min-height:2.75rem;padding:0 .4rem;font-weight:600;color:var(--accent);text-decoration:underline;text-decoration-thickness:1px;text-underline-offset:4px}.sm-index .ix-nav a:first-child{padding-left:0}
+.sm-index .ix-nav a:hover{text-decoration-thickness:2px}
 .sm-index .ix-cols{columns:3 17rem;column-gap:2.2rem}
 .sm-index .ix-l h2{margin:1.2rem 0 .3rem;padding:0;border:0;font-size:1.25rem;color:var(--link);break-after:avoid;scroll-margin-top:6rem}
 .sm-index .ix-l:first-child h2{margin-top:0}
@@ -669,13 +669,14 @@ main .osn-open details.osn-howto>ul.osn-how{margin-top:.9rem!important}
 html body .osn-header [class*="crest"]{display:block!important;flex:none;width:auto!important;height:auto!important;min-width:0!important;padding:0!important;background:none!important;border:0!important;border-radius:0!important;box-shadow:none!important}
 .osn-logo-mark{display:block;height:54px;width:auto;max-width:none;margin:0;border:0;border-radius:0;background:none}
 .osn-logo-title{display:block;width:304px;max-width:100%;height:auto;margin:0;border:0;border-radius:0;background:none}
+html .osn-tagline.osn-tagline{display:block;margin:.15rem 0 0;padding:0;font-size:.8125rem;font-weight:400;font-style:normal;letter-spacing:0;line-height:1.35;text-transform:none}
 .osn-logo-title.on-dark{display:none}
 html[data-theme="dark"] .osn-logo-title.on-dark{display:block}
 html[data-theme="dark"] .osn-logo-title.on-light{display:none}
 @media (prefers-color-scheme:dark){html:not([data-theme="light"]) .osn-logo-title.on-dark{display:block}html:not([data-theme="light"]) .osn-logo-title.on-light{display:none}}
 @media (max-width:43.75em){.osn-logo-mark{height:42px}.osn-logo-title{width:min(228px,50vw)}}
-@media print{html .osn-logo-title.on-dark{display:none!important}html .osn-logo-title.on-light{display:block!important}}
-@media (max-width:37.5em){.osn-header.osn-header :is(.osn-sub,.brand-sub,.brand .sub,.brand>span:not([class])):not(:has(img)){display:none}}      /* one line on a phone in every chapter */
+@media print{html .osn-logo-title.on-dark{display:none!important}html .osn-logo-title.on-light{display:block!important}html :is(.btn,button[type=submit],main ol>li)::before,html :is(.btn,button[type=submit]){-webkit-print-color-adjust:exact;print-color-adjust:exact}}
+@media (max-width:37.5em){.osn-header.osn-header :is(.osn-tagline,.osn-sub,.brand-sub,.brand .sub,.brand>span:not([class])):not(:has(img)){display:none}}      /* one line on a phone in every chapter */
 body:has(main.sm-wide){--osn-edge:max(clamp(1rem,4vw,3rem),calc(50% - 31rem + clamp(1rem,4vw,3rem)))}      /* the contents, glossary and sheet pages: header, text and footer start on one line */
 body:has(main.sm-wide) :is(.osn-header.osn-header,footer.osn-footer){padding-left:var(--osn-edge)!important;padding-right:var(--osn-edge)!important}
 @media screen{:root[data-theme="dark"] main.sm-wide :is(h1,h2,h3,.ti,.sm-part,.gloss dt){color:#C9D8EA!important}}      /* dark theme: the same heading blue as the chapters */
@@ -919,6 +920,16 @@ html.bk .bk-oldk{display:none!important}
 html.bk .bk-kicker{margin:0 0 .3rem;font-size:8.5pt;font-weight:700;letter-spacing:.05em;text-transform:uppercase}
 html.bk :is(h1,h2,h3,h4,figcaption,caption){break-after:avoid}
 html.bk :is(figure,tr,li,.bk-q){break-inside:avoid}
+/* browsers leave out background colours, so white numbers and labels vanished: these few keep theirs */
+html.bk :is(main,#_) :is(ol.steps,ol.takeaways,ol.sm-checks)>li::before,html.bk :is(main,#_) :is(.stage,.badge,.box-label,.tag,kbd.op){-webkit-print-color-adjust:exact;print-color-adjust:exact}
+html.bk :is(main,#_) .tbl{clear:both}
+html.bk :is(main,#_) .osn-x-row{display:none!important}
+html.osn-terms-on body :has(>.osn-terms-paper)>:not(h1,.bk-title,.bk-kicker,header:has(.bk-title),.osn-terms-paper){display:none!important}
+html.bk .osn-terms-paper{margin:8pt 0 0;padding:0;border-bottom:.5pt solid #999}
+html.bk .osn-terms-paper>div{display:grid;grid-template-columns:32% 1fr;column-gap:12pt;margin:0;padding:3.5pt 0;border-top:.5pt solid #999;break-inside:avoid}
+html.bk .osn-terms-paper dt{margin:0;padding:0;font-size:9.5pt;line-height:1.4;font-weight:700}
+html.bk .osn-terms-paper dd{margin:0;padding:0;font-size:9.5pt;line-height:1.4}
+html.bk .bk-wrap{border:0!important;box-shadow:none!important}
 /* practice questions: two or three to a page, without the buttons */
 html.bk :is(main,#_) .bk-q{margin:0 0 9pt!important;padding:7pt 9pt!important;box-shadow:none!important;font-size:9.5pt;line-height:1.35}
 html.bk :is(main,#_) .bk-q :is(p,li,legend,label,h2,h3,h4,.stem){font-size:9.5pt;line-height:1.35}
@@ -978,7 +989,7 @@ html.bk .osn-header.osn-header :is(.menu-btn,#menuBtn,.menu):is(:hover,:active,[
   <a class="crest" href="../index.html#home" aria-label="OpenSourceNursing.ca home"><img class="osn-logo-mark" src="../assets/img/logo/osn-mark-88b65076.svg" width="224" height="210" alt=""></a>
   <div class="brand">
     <a class="site" href="../index.html#home"><img class="osn-logo-title on-light" src="../assets/img/logo/osn-title-light-b0d1d3cc.svg" width="1056" height="102" alt="OpenSourceNursing.ca"><img class="osn-logo-title on-dark" src="../assets/img/logo/osn-title-dark-8bb4c8c0.svg" width="1056" height="102" alt="OpenSourceNursing.ca"></a>
-    <span class="tag">Canadian Open Educational Resources for Nursing Education • CC BY-NC-SA 4.0</span>
+    <span class="tag osn-tagline">Open educational resources for Canadian nursing</span>
   </div>
   <div class="booktitle" id="hdrBook"></div>
   <button class="menu-btn" id="menuBtn" aria-expanded="false" aria-controls="side">Menu</button>
@@ -2030,8 +2041,11 @@ go();
   function current(){ var a = root.getAttribute("data-theme"); return a === "light" || a === "dark" ? a : "auto"; }
   function apply(t){ if(t === "auto") root.removeAttribute("data-theme"); else root.setAttribute("data-theme", t); }
   /* any later change, from any theme button on the page, becomes the site-wide choice */
-  function watch(){ new MutationObserver(function(){ save(current()); }).observe(root, {attributes: true, attributeFilter: ["data-theme"]}); }
-  var want = saved(), chapter = !!document.getElementById("data");
+  function watch(){ new MutationObserver(function(){ if(!paper) save(current()); }).observe(root, {attributes: true, attributeFilter: ["data-theme"]}); }
+  var want = saved(), chapter = !!document.getElementById("data"), paper = false, was;
+  /* paper is white: print in the light colours, then go back to the reader's own */
+  addEventListener("beforeprint", function(){ if(paper) return; was = current(); paper = true; apply("light"); });
+  addEventListener("afterprint", function(){ if(!paper) return; apply(was); setTimeout(function(){ paper = false; }, 0); });
   var btn = document.getElementById("themeBtn") || document.getElementById("theme-btn") || document.getElementById("theme");
   if(chapter && (!btn || btn.hasAttribute("data-osn-theme"))){
     btn = null;
@@ -2200,6 +2214,15 @@ go();
 (function(){
   var side = document.getElementById("side"), q = document.getElementById("q"), toc = document.getElementById("toc");
   if(!side || !q || !toc) return;
+  /* The same page stands under the same heading in every menu: Summary ends "Chapter", Key Terms begins "Study" */
+  function sort(){
+    var L = [].filter.call(toc.querySelectorAll("ul,ol"), function(u){ return !u.parentElement.closest("li"); }), c = L[0], s = L[1];
+    function is(li, w){ var x = li && li.querySelector("a"); return !!x && x.getAttribute("href") === w; }
+    if(!c || !s) return;
+    if(is(s.firstElementChild, "#summary")) c.append(s.firstElementChild);
+    if(is(c.lastElementChild, "#terms")) s.prepend(c.lastElementChild);
+  }
+  sort(); new MutationObserver(sort).observe(toc, {childList: true, subtree: true});
   var parts = [], kids = side.children, i, e;
   for(i = 0; i < kids.length; i++){
     e = kids[i];
@@ -2728,6 +2751,21 @@ go();
 (function(){
   var D = JSON.parse(document.getElementById("data").textContent), main = document.querySelector("main"), T = D.terms || [], P = null, found = {};
   if(!T.length || !main) return;
+  /* On paper the Key terms page is the whole list, not one flashcard and its buttons */
+  function paper(on){
+    var old = main.querySelector(".osn-terms-paper"), h, dl;
+    if(old) old.remove();
+    document.documentElement.classList.remove("osn-terms-on");
+    if(!on || location.hash !== "#terms") return;
+    h = [].filter.call(main.querySelectorAll(".bk-title,h1"), function(e){ return e.getClientRects().length; })[0];
+    if(!h) return;
+    if(h.parentElement.matches("header")) h = h.parentElement;      /* chapter 27 */
+    dl = document.createElement("dl"); dl.className = "osn-terms-paper";
+    T.forEach(function(x){ var b = document.createElement("div"), t = document.createElement("dt"), d = document.createElement("dd"); t.innerHTML = x.t; d.innerHTML = x.d; b.append(t, d); dl.append(b); });
+    h.after(dl); document.documentElement.classList.add("osn-terms-on");
+  }
+  addEventListener("beforeprint", function(){ paper(true); });
+  addEventListener("afterprint", function(){ paper(false); });
   function low(s){ return s.toLowerCase().replace(/\u2019/g, "'").replace(/\s+/g, " ").trim(); }
   function text(h){ var t = document.createElement("template"); t.innerHTML = h; return t.content; }
   function where(i){
@@ -2789,6 +2827,54 @@ go();
   }
   look();
   window.addEventListener("hashchange", function(){ setTimeout(look, 0); });
+})();
+</script>
+<script id="osn-outline">
+/* "On this page" (optimize_site.py): only on a page with three headings or more that is longer than two screens, and only
+   where the margin beside the text has room for it. The buttons leave the address alone, because it names the page. */
+(function(){
+  var main = document.querySelector("main"); if(!main) return;
+  var st = document.createElement("style");
+  st.textContent = ".osn-outline{position:fixed;z-index:5;overflow-y:auto;font-size:.875rem;line-height:1.35}.osn-outline[hidden]{display:none}" +
+    ".osn-outline p{margin:0 0 .35rem;padding:0 0 0 .75rem;font-size:.8125rem;font-weight:700;color:var(--muted,#4A5566)}.osn-outline ul{list-style:none;margin:0;padding:0;border-left:1px solid var(--line,#D5DCE4)}.osn-outline li{margin:0;padding:0}" +
+    ".osn-outline button{display:block;width:100%;min-height:0;margin:0 0 0 -1px;padding:.35rem .5rem .35rem .75rem;border:0;border-left:3px solid transparent;border-radius:0;background:none;color:var(--ink,#1B2430);font:inherit;text-align:left;cursor:pointer}" +
+    ".osn-outline button:hover{text-decoration:underline;text-underline-offset:3px}.osn-outline button[aria-current]{border-left-color:#B3261E;font-weight:700}" +
+    ".osn-outline button:focus-visible{outline:2px solid currentColor;outline-offset:-2px}@media print{.osn-outline{display:none!important}}";
+  document.head.appendChild(st);
+  var nav = document.createElement("nav"), H = [], key = "", wait, tick = 0;
+  nav.className = "osn-outline"; nav.setAttribute("aria-label", "On this page"); nav.hidden = true;
+  nav.innerHTML = '<p aria-hidden="true">On this page</p><ul></ul>'; main.insertAdjacentElement("afterend", nav);
+  function top(){ var h = document.querySelector(".osn-header"); return h ? Math.max(0, h.getBoundingClientRect().bottom) : 0; }
+  function draw(){
+    H = [].filter.call(main.querySelectorAll(".bk-h2"), function(h){ return h.getClientRects().length && !h.closest(".bk-q,aside,figure,.osn-open"); });
+    var first = main.querySelector(".bk-wrap") || main, right = H.length ? Math.max.apply(null, H.map(function(h){ return h.getBoundingClientRect().right; }).concat(first.getBoundingClientRect().right)) : 0, room = document.documentElement.clientWidth - right;
+    if(H.length < 3 || room < 214 || main.getBoundingClientRect().height < innerHeight * 2){ nav.hidden = true; return; }
+    var names = H.map(function(h){ return h.textContent.replace(/\s+/g, " ").trim(); });
+    if(names.join("|") !== key){
+      key = names.join("|");
+      nav.lastChild.replaceChildren.apply(nav.lastChild, names.map(function(t, i){
+        var li = document.createElement("li"), b = document.createElement("button"); b.type = "button"; b.textContent = t;
+        b.addEventListener("click", function(){ var h = H[i]; if(!h) return; h.setAttribute("tabindex", "-1"); scrollTo({top: h.getBoundingClientRect().top + scrollY - top() - 20, behavior: "auto"}); h.focus({preventScroll: true}); });
+        li.append(b); return li;
+      }));
+    }
+    nav.hidden = false; nav.style.left = Math.round(right + 32) + "px"; nav.style.width = Math.min(240, Math.round(room - 48)) + "px";
+    place();
+  }
+  function place(){
+    tick = 0; if(nav.hidden) return;
+    var t = top(), foot = document.querySelector("footer"), end = foot ? foot.getBoundingClientRect().top - 24 : innerHeight, now = -1;
+    nav.style.maxHeight = Math.max(120, innerHeight - t - 56) + "px";
+    nav.style.top = Math.min(t + 32, end - nav.offsetHeight) + "px";
+    H.forEach(function(h, i){ if(h.getBoundingClientRect().top < t + 120) now = i; });
+    if(innerHeight + scrollY >= document.documentElement.scrollHeight - 4) now = H.length - 1;
+    [].forEach.call(nav.querySelectorAll("button"), function(b, i){ if(i === now) b.setAttribute("aria-current", "true"); else b.removeAttribute("aria-current"); });
+  }
+  function soon(){ clearTimeout(wait); wait = setTimeout(draw, 60); }
+  new MutationObserver(soon).observe(main, {childList: true, subtree: true});
+  addEventListener("resize", soon); addEventListener("load", soon);
+  addEventListener("scroll", function(){ if(!tick) tick = requestAnimationFrame(place); }, {passive: true});
+  soon();
 })();
 </script>
 <script id="osn-book">

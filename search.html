@@ -621,6 +621,7 @@ main:focus{outline:none}
 :where(main.page a:not([class])){color:var(--primary)}      /* no link in the browser's own blue */
 @media screen{body:has(>.site-footer){display:flex;flex-direction:column;min-height:100vh;min-height:100dvh}body:has(>.site-footer)>*{flex:0 0 auto}body:has(>.site-footer)>main{flex:1 0 auto;width:100%}}      /* on a short page the footer stays at the foot of the screen */
 @media (min-width:40.01em){main.page:not(.wide){margin-left:max(0px,calc((100% - var(--page-w))/2));margin-right:0}}      /* the text starts under the logo, in line with the footer */
+@media print{.btn,button[type=submit]{-webkit-print-color-adjust:exact;print-color-adjust:exact}}
 </style>
 <style id="osn-search-page">
 .search-form{display:grid;grid-template-columns:minmax(0,1fr);gap:12px;margin:18px 0 8px}
@@ -652,15 +653,15 @@ main:focus{outline:none}
 <style id="osn-logo">
 /* Header logo, drawn in Aseprite. The title has a light and a dark version. */
 .brand-block{gap:14px;min-width:0}
-.brand-mark{display:block;flex:none;height:70px;width:auto}
+.brand-mark{display:block;flex:none;height:54px;width:auto}
 .brand-titles{min-width:0}
-.brand-title{display:block;width:428px;max-width:100%;height:auto}
-.brand-titles .sub{margin:2px 0 0 2px;font-size:.875rem}
+.brand-title{display:block;width:304px;max-width:100%;height:auto}
+.brand-titles .sub{margin:.15rem 0 0;font-size:.8125rem;line-height:1.35}
 .brand-title.on-dark{display:none}
 :root[data-theme="dark"] .brand-title.on-dark{display:block}
 :root[data-theme="dark"] .brand-title.on-light{display:none}
 @media (prefers-color-scheme:dark){:root:not([data-theme="light"]) .brand-title.on-dark{display:block}:root:not([data-theme="light"]) .brand-title.on-light{display:none}}
-@media (max-width:40em){.brand-block{gap:10px}.brand-mark{height:50px}}
+@media (max-width:40em){.brand-block{gap:10px}.brand-mark{height:42px}.brand-title{width:min(228px,50vw)}}
 </style>
 <style id="osn-footer">
 /* Footer, Home link and plain list links in the homepage's style (optimize_site.py) */
@@ -738,7 +739,7 @@ main.page li>a:not([class]){color:var(--primary);font-weight:600;text-decoration
   var main = document.getElementById("main"), INDEX = main.getAttribute("data-index");
   var form = document.getElementById("searchForm"), input = document.getElementById("q");
   var statusEl = document.getElementById("searchStatus"), list = document.getElementById("results"), tips = document.getElementById("searchTips");
-  var MAX = 60, pages = null, loading = null, timer = null;
+  var MAX = 60, pages = null, loading = null, timer = null, back = null;
 
   function esc(s) { return String(s).replace(/[&<>"]/g, function (c) { return {"&": "&amp;", "<": "&lt;", ">": "&gt;", "\"": "&quot;"}[c]; }); }
   /* lower case, accents removed, and K⁺, PaCO₂ and similar matched by K+ and PaCO2. One character out for each
@@ -1042,17 +1043,29 @@ main.page li>a:not([class]){color:var(--primary);font-weight:600;text-decoration
     list.innerHTML = shown.map(draw).join("");
     moreEl.hidden = hits.length <= MAX;
     moreBtn.textContent = "Show the other " + (hits.length - MAX);
-    moreBtn.onclick = function () {
-      var first = list.children.length;
+    var rest = function () {
       list.insertAdjacentHTML("beforeend", hits.slice(MAX).map(draw).join("")); moreEl.hidden = true;
-      list.children[first].querySelector("a").focus();
+      statusEl.textContent = statusEl.textContent.replace(/ Showing the best \d+\.$/, " Showing all of them.");
     };
+    moreBtn.onclick = function () { rest(); list.children[MAX].querySelector("a").focus(); };
     tips.hidden = hits.length > 0;
     statusEl.textContent = hits.length
       ? (fixed ? "Nothing matches “" + q + "”. Showing “" + fixed + "” instead: " : "") +
         (hits.length === 1 ? "1 page matches" : hits.length + " pages match") + (fixed ? "" : " “" + q + "”" + (loose ? "" : otherName(ts, hits))) + (hits.length > MAX ? ". Showing the best " + MAX + "." : ".")
       : every.length ? "No pages in this book match “" + q + "”. Choose All to see " + (every.length === 1 ? "1 page" : every.length + " pages") + " in the other books."
       : "No pages match “" + q + "”. Check the spelling, or try fewer words.";
+    if (back) {
+      if (back.all && hits.length > MAX) rest();
+      settle(list.children[back.i], back, 6); back = null;
+    }
+  }
+
+  /* Puts a result back where it was on the screen. Results further up get their real height only as they are drawn, so look again a few times. */
+  function settle(item, was, left) {
+    if (!item) { scrollTo({top: was.y, behavior: "instant"}); return; }
+    scrollBy({top: item.getBoundingClientRect().top - was.top, behavior: "instant"});
+    if (was.key) item.querySelector("a").focus({preventScroll: true});
+    if (left) requestAnimationFrame(function () { settle(item, was, left - 1); });
   }
 
   function run(updateAddress) {
@@ -1070,6 +1083,14 @@ main.page li>a:not([class]){color:var(--primary);font-weight:600;text-decoration
   form.addEventListener("submit", function (e) { e.preventDefault(); run(true); });
   input.addEventListener("input", function () { clearTimeout(timer); timer = setTimeout(function () { run(true); }, 250); });
   form.addEventListener("change", function (e) { if (e.target.name === "book") run(true); });
+
+  /* Back from a result returns to the same place in the list: the place is kept with this entry in the browser's history */
+  document.addEventListener("click", function (e) {
+    var a = e.target.closest && e.target.closest("a[href]"); if (!a || !input.value.trim()) return;
+    try { history.replaceState({y: Math.round(scrollY), all: list.children.length > MAX, i: [].indexOf.call(list.children, a.parentNode), top: Math.round(a.parentNode.getBoundingClientRect().top), key: !e.detail}, ""); } catch (x) {}
+  });
+  var nav = performance.getEntriesByType && performance.getEntriesByType("navigation")[0];
+  if (nav && nav.type === "back_forward" && history.state && history.state.y >= 0) { back = history.state; history.scrollRestoration = "manual"; }
 
   var params = new URLSearchParams(location.search);
   input.value = params.get("q") || "";
@@ -1090,8 +1111,11 @@ main.page li>a:not([class]){color:var(--primary);font-weight:600;text-decoration
   function current(){ var a = root.getAttribute("data-theme"); return a === "light" || a === "dark" ? a : "auto"; }
   function apply(t){ if(t === "auto") root.removeAttribute("data-theme"); else root.setAttribute("data-theme", t); }
   /* any later change, from any theme button on the page, becomes the site-wide choice */
-  function watch(){ new MutationObserver(function(){ save(current()); }).observe(root, {attributes: true, attributeFilter: ["data-theme"]}); }
-  var want = saved(), chapter = !!document.getElementById("data");
+  function watch(){ new MutationObserver(function(){ if(!paper) save(current()); }).observe(root, {attributes: true, attributeFilter: ["data-theme"]}); }
+  var want = saved(), chapter = !!document.getElementById("data"), paper = false, was;
+  /* paper is white: print in the light colours, then go back to the reader's own */
+  addEventListener("beforeprint", function(){ if(paper) return; was = current(); paper = true; apply("light"); });
+  addEventListener("afterprint", function(){ if(!paper) return; apply(was); setTimeout(function(){ paper = false; }, 0); });
   var btn = document.getElementById("themeBtn") || document.getElementById("theme-btn") || document.getElementById("theme");
   if(chapter && (!btn || btn.hasAttribute("data-osn-theme"))){
     btn = null;

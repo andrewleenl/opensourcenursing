@@ -147,6 +147,16 @@ html.bk .bk-oldk{display:none!important}
 html.bk .bk-kicker{margin:0 0 .3rem;font-size:8.5pt;font-weight:700;letter-spacing:.05em;text-transform:uppercase}
 html.bk :is(h1,h2,h3,h4,figcaption,caption){break-after:avoid}
 html.bk :is(figure,tr,li,.bk-q){break-inside:avoid}
+/* browsers leave out background colours, so white numbers and labels vanished: these few keep theirs */
+html.bk :is(main,#_) :is(ol.steps,ol.takeaways,ol.sm-checks)>li::before,html.bk :is(main,#_) :is(.stage,.badge,.box-label,.tag,kbd.op){-webkit-print-color-adjust:exact;print-color-adjust:exact}
+html.bk :is(main,#_) .tbl{clear:both}
+html.bk :is(main,#_) .osn-x-row{display:none!important}
+html.osn-terms-on body :has(>.osn-terms-paper)>:not(h1,.bk-title,.bk-kicker,header:has(.bk-title),.osn-terms-paper){display:none!important}
+html.bk .osn-terms-paper{margin:8pt 0 0;padding:0;border-bottom:.5pt solid #999}
+html.bk .osn-terms-paper>div{display:grid;grid-template-columns:32% 1fr;column-gap:12pt;margin:0;padding:3.5pt 0;border-top:.5pt solid #999;break-inside:avoid}
+html.bk .osn-terms-paper dt{margin:0;padding:0;font-size:9.5pt;line-height:1.4;font-weight:700}
+html.bk .osn-terms-paper dd{margin:0;padding:0;font-size:9.5pt;line-height:1.4}
+html.bk .bk-wrap{border:0!important;box-shadow:none!important}
 /* practice questions: two or three to a page, without the buttons */
 html.bk :is(main,#_) .bk-q{margin:0 0 9pt!important;padding:7pt 9pt!important;box-shadow:none!important;font-size:9.5pt;line-height:1.35}
 html.bk :is(main,#_) .bk-q :is(p,li,legend,label,h2,h3,h4,.stem){font-size:9.5pt;line-height:1.35}

@@ -620,19 +620,20 @@ main:focus{outline:none}
 :where(main.page a:not([class])){color:var(--primary)}      /* no link in the browser's own blue */
 @media screen{body:has(>.site-footer){display:flex;flex-direction:column;min-height:100vh;min-height:100dvh}body:has(>.site-footer)>*{flex:0 0 auto}body:has(>.site-footer)>main{flex:1 0 auto;width:100%}}      /* on a short page the footer stays at the foot of the screen */
 @media (min-width:40.01em){main.page:not(.wide){margin-left:max(0px,calc((100% - var(--page-w))/2));margin-right:0}}      /* the text starts under the logo, in line with the footer */
+@media print{.btn,button[type=submit]{-webkit-print-color-adjust:exact;print-color-adjust:exact}}
 </style>
 <style id="osn-logo">
 /* Header logo, drawn in Aseprite. The title has a light and a dark version. */
 .brand-block{gap:14px;min-width:0}
-.brand-mark{display:block;flex:none;height:70px;width:auto}
+.brand-mark{display:block;flex:none;height:54px;width:auto}
 .brand-titles{min-width:0}
-.brand-title{display:block;width:428px;max-width:100%;height:auto}
-.brand-titles .sub{margin:2px 0 0 2px;font-size:.875rem}
+.brand-title{display:block;width:304px;max-width:100%;height:auto}
+.brand-titles .sub{margin:.15rem 0 0;font-size:.8125rem;line-height:1.35}
 .brand-title.on-dark{display:none}
 :root[data-theme="dark"] .brand-title.on-dark{display:block}
 :root[data-theme="dark"] .brand-title.on-light{display:none}
 @media (prefers-color-scheme:dark){:root:not([data-theme="light"]) .brand-title.on-dark{display:block}:root:not([data-theme="light"]) .brand-title.on-light{display:none}}
-@media (max-width:40em){.brand-block{gap:10px}.brand-mark{height:50px}}
+@media (max-width:40em){.brand-block{gap:10px}.brand-mark{height:42px}.brand-title{width:min(228px,50vw)}}
 </style>
 <style id="osn-footer">
 /* Footer, Home link and plain list links in the homepage's style (optimize_site.py) */
@@ -2178,8 +2179,11 @@ html{scroll-behavior:auto!important}
   function current(){ var a = root.getAttribute("data-theme"); return a === "light" || a === "dark" ? a : "auto"; }
   function apply(t){ if(t === "auto") root.removeAttribute("data-theme"); else root.setAttribute("data-theme", t); }
   /* any later change, from any theme button on the page, becomes the site-wide choice */
-  function watch(){ new MutationObserver(function(){ save(current()); }).observe(root, {attributes: true, attributeFilter: ["data-theme"]}); }
-  var want = saved(), chapter = !!document.getElementById("data");
+  function watch(){ new MutationObserver(function(){ if(!paper) save(current()); }).observe(root, {attributes: true, attributeFilter: ["data-theme"]}); }
+  var want = saved(), chapter = !!document.getElementById("data"), paper = false, was;
+  /* paper is white: print in the light colours, then go back to the reader's own */
+  addEventListener("beforeprint", function(){ if(paper) return; was = current(); paper = true; apply("light"); });
+  addEventListener("afterprint", function(){ if(!paper) return; apply(was); setTimeout(function(){ paper = false; }, 0); });
   var btn = document.getElementById("themeBtn") || document.getElementById("theme-btn") || document.getElementById("theme");
   if(chapter && (!btn || btn.hasAttribute("data-osn-theme"))){
     btn = null;
@@ -2209,6 +2213,33 @@ html{scroll-behavior:auto!important}
     }
     watch();
   }
+})();
+</script>
+<script id="osn-keep">
+/* Back to a page with a find box (optimize_site.py): the words that were typed, and the place in the list, are kept with the
+   page's entry in the browser's history when a link is followed, and put back when the reader returns. */
+(function(){
+  var IDS = "#glFind,#logQ,#csQ,#rfQ,#findq,#chSearchInput,#labFind";
+  function links(){ return document.querySelectorAll("main a[href]"); }
+  document.addEventListener("click", function(e){
+    var a = e.target.closest && e.target.closest("main a[href]"), words = {}, any = false;
+    if(!a || a.getAttribute("href").charAt(0) === "#") return;
+    [].forEach.call(document.querySelectorAll(IDS), function(i){ if(i.value){ words[i.id] = i.value; any = true; } });
+    if(any) try{ history.replaceState({words: words, n: [].indexOf.call(links(), a), top: Math.round(a.getBoundingClientRect().top), key: !e.detail}, ""); }catch(x){}
+  });
+  var nav = performance.getEntriesByType && performance.getEntriesByType("navigation")[0], was = history.state;
+  if(!nav || nav.type !== "back_forward" || !was || !was.words) return;
+  history.scrollRestoration = "manual";
+  addEventListener("load", function(){
+    Object.keys(was.words).forEach(function(id){ var i = document.getElementById(id); if(i){ i.value = was.words[id]; i.dispatchEvent(new Event("input", {bubbles: true})); } });
+    var left = 8;
+    (function settle(){
+      var a = links()[was.n]; if(!a || !a.getClientRects().length){ if(left--) setTimeout(settle, 50); return; }
+      scrollBy({top: a.getBoundingClientRect().top - was.top, behavior: "instant"});
+      if(was.key) a.focus({preventScroll: true});
+      if(left--) setTimeout(settle, 50);
+    })();
+  });
 })();
 </script>
 </body>

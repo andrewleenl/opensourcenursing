@@ -421,7 +421,7 @@ class Shell:
   <a class="crest" href="{SITE}index.html#home" aria-label="OpenSourceNursing.ca home">ON</a>
   <div class="brand">
     <a class="site" href="{SITE}index.html#home">OpenSourceNursing.ca</a>
-    <span class="tag">Canadian Open Educational Resources for Nursing Education • CC BY-NC-SA 4.0</span>
+    <span class="tag osn-tagline">Open educational resources for Canadian nursing</span>
   </div>
   <div class="booktitle" id="hdrBook">{'' if menu else html.escape(BOOK)}</div>
   {'<button class="menu-btn" id="menuBtn" aria-expanded="false" aria-controls="side">Menu</button>' if menu else ''}

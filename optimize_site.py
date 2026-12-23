@@ -50,6 +50,7 @@ are never touched. This script, _tools/ and single_file/ are not published.
 To undo everything, restore the pages from Git (GitHub Desktop: discard changes).
 """
 import argparse
+import collections
 import base64
 import datetime
 import html as htmlmod
@@ -393,7 +394,7 @@ BOOKS = {"med": (MED_BOOK, "/#medsurg"), "sm": (SM_BOOK, "/Survival_Math/"), "cn
 
 THEME_EARLY = '<script id="osn-theme-early">\n/* Site-wide theme (optimize_site.py): apply the reader\'s saved Light or Dark choice before the page is drawn. */\ntry{var osnT=localStorage.getItem("osn-theme");if(osnT==="light"||osnT==="dark")document.documentElement.setAttribute("data-theme",osnT);}catch(e){}\n</script>\n'
 
-THEME_LATE = '<script id="osn-theme-sync">\n/* Site-wide theme (optimize_site.py). One Light, Dark or Auto choice for the whole site, kept in localStorage "osn-theme".\n   Chapters keep their own Theme button and storage: this script presses that button until the chapter matches the\n   site choice, then remembers any change the reader makes. Pages without their own theme code use the footer button. */\n(function(){\n  var KEY = "osn-theme", root = document.documentElement, ORDER = ["auto", "light", "dark"];\n  function saved(){ try { var t = localStorage.getItem(KEY); return ORDER.indexOf(t) < 0 ? null : t; } catch(e){ return null; } }\n  function save(t){ try { localStorage.setItem(KEY, t); } catch(e){} }\n  function current(){ var a = root.getAttribute("data-theme"); return a === "light" || a === "dark" ? a : "auto"; }\n  function apply(t){ if(t === "auto") root.removeAttribute("data-theme"); else root.setAttribute("data-theme", t); }\n  /* any later change, from any theme button on the page, becomes the site-wide choice */\n  function watch(){ new MutationObserver(function(){ save(current()); }).observe(root, {attributes: true, attributeFilter: ["data-theme"]}); }\n  var want = saved(), chapter = !!document.getElementById("data");\n  var btn = document.getElementById("themeBtn") || document.getElementById("theme-btn") || document.getElementById("theme");\n  if(chapter && (!btn || btn.hasAttribute("data-osn-theme"))){\n    btn = null;\n    var all = document.querySelectorAll("button");\n    for(var k = 0; k < all.length && !btn; k++){ if(/^Theme\\b/.test(all[k].textContent.trim())) btn = all[k]; }\n  }\n  if(chapter && (btn || document.querySelector("[data-th]"))){\n    /* a chapter: wait until its own code has finished setting up, then use its controls,\n       so its button label and its own storage stay right */\n    var sync = function(){\n      if(want && current() !== want){\n        for(var i = 0; btn && i < 3 && current() !== want; i++) btn.click();\n        var direct = document.querySelector(\'[data-th="\' + want + \'"]\');\n        if(direct && current() !== want) direct.click();\n        if(current() !== want) apply(want);\n      }\n      watch();\n    };\n    if(document.readyState === "complete") setTimeout(sync, 0);\n    else window.addEventListener("load", function(){ setTimeout(sync, 0); });\n  } else {\n    if(want) apply(want);\n    if(btn){\n      var label = function(){ var t = current(); btn.textContent = "Theme: " + t.charAt(0).toUpperCase() + t.slice(1); };\n      label();\n      btn.addEventListener("click", function(){ var t = ORDER[(ORDER.indexOf(current()) + 1) % 3]; apply(t); save(t); label(); });\n    }\n    watch();\n  }\n})();\n</script>\n'
+THEME_LATE = '<script id="osn-theme-sync">\n/* Site-wide theme (optimize_site.py). One Light, Dark or Auto choice for the whole site, kept in localStorage "osn-theme".\n   Chapters keep their own Theme button and storage: this script presses that button until the chapter matches the\n   site choice, then remembers any change the reader makes. Pages without their own theme code use the footer button. */\n(function(){\n  var KEY = "osn-theme", root = document.documentElement, ORDER = ["auto", "light", "dark"];\n  function saved(){ try { var t = localStorage.getItem(KEY); return ORDER.indexOf(t) < 0 ? null : t; } catch(e){ return null; } }\n  function save(t){ try { localStorage.setItem(KEY, t); } catch(e){} }\n  function current(){ var a = root.getAttribute("data-theme"); return a === "light" || a === "dark" ? a : "auto"; }\n  function apply(t){ if(t === "auto") root.removeAttribute("data-theme"); else root.setAttribute("data-theme", t); }\n  /* any later change, from any theme button on the page, becomes the site-wide choice */\n  function watch(){ new MutationObserver(function(){ if(!paper) save(current()); }).observe(root, {attributes: true, attributeFilter: ["data-theme"]}); }\n  var want = saved(), chapter = !!document.getElementById("data"), paper = false, was;\n  /* paper is white: print in the light colours, then go back to the reader\'s own */\n  addEventListener("beforeprint", function(){ if(paper) return; was = current(); paper = true; apply("light"); });\n  addEventListener("afterprint", function(){ if(!paper) return; apply(was); setTimeout(function(){ paper = false; }, 0); });\n  var btn = document.getElementById("themeBtn") || document.getElementById("theme-btn") || document.getElementById("theme");\n  if(chapter && (!btn || btn.hasAttribute("data-osn-theme"))){\n    btn = null;\n    var all = document.querySelectorAll("button");\n    for(var k = 0; k < all.length && !btn; k++){ if(/^Theme\\b/.test(all[k].textContent.trim())) btn = all[k]; }\n  }\n  if(chapter && (btn || document.querySelector("[data-th]"))){\n    /* a chapter: wait until its own code has finished setting up, then use its controls,\n       so its button label and its own storage stay right */\n    var sync = function(){\n      if(want && current() !== want){\n        for(var i = 0; btn && i < 3 && current() !== want; i++) btn.click();\n        var direct = document.querySelector(\'[data-th="\' + want + \'"]\');\n        if(direct && current() !== want) direct.click();\n        if(current() !== want) apply(want);\n      }\n      watch();\n    };\n    if(document.readyState === "complete") setTimeout(sync, 0);\n    else window.addEventListener("load", function(){ setTimeout(sync, 0); });\n  } else {\n    if(want) apply(want);\n    if(btn){\n      var label = function(){ var t = current(); btn.textContent = "Theme: " + t.charAt(0).toUpperCase() + t.slice(1); };\n      label();\n      btn.addEventListener("click", function(){ var t = ORDER[(ORDER.indexOf(current()) + 1) % 3]; apply(t); save(t); label(); });\n    }\n    watch();\n  }\n})();\n</script>\n'
 
 ONE_H1 = """<script id="osn-one-h1">
 /* One main heading for screen readers on every page of a chapter (optimize_site.py). When the page on screen has
@@ -1073,13 +1074,14 @@ LOGO_CSS = """/* Header logo (optimize_site.py), drawn by _tools/make_logo_files
 html body .osn-header [class*="crest"]{display:block!important;flex:none;width:auto!important;height:auto!important;min-width:0!important;padding:0!important;background:none!important;border:0!important;border-radius:0!important;box-shadow:none!important}
 .osn-logo-mark{display:block;height:54px;width:auto;max-width:none;margin:0;border:0;border-radius:0;background:none}
 .osn-logo-title{display:block;width:304px;max-width:100%;height:auto;margin:0;border:0;border-radius:0;background:none}
+html .osn-tagline.osn-tagline{display:block;margin:.15rem 0 0;padding:0;font-size:.8125rem;font-weight:400;font-style:normal;letter-spacing:0;line-height:1.35;text-transform:none}
 .osn-logo-title.on-dark{display:none}
 html[data-theme="dark"] .osn-logo-title.on-dark{display:block}
 html[data-theme="dark"] .osn-logo-title.on-light{display:none}
 @media (prefers-color-scheme:dark){html:not([data-theme="light"]) .osn-logo-title.on-dark{display:block}html:not([data-theme="light"]) .osn-logo-title.on-light{display:none}}
 @media (max-width:700px){.osn-logo-mark{height:42px}.osn-logo-title{width:min(228px,50vw)}}
-@media print{html .osn-logo-title.on-dark{display:none!important}html .osn-logo-title.on-light{display:block!important}}
-@media (max-width:37.5em){.osn-header.osn-header :is(.osn-sub,.brand-sub,.brand .sub,.brand>span:not([class])):not(:has(img)){display:none}}      /* one line on a phone in every chapter */
+@media print{html .osn-logo-title.on-dark{display:none!important}html .osn-logo-title.on-light{display:block!important}html :is(.btn,button[type=submit],main ol>li)::before,html :is(.btn,button[type=submit]){-webkit-print-color-adjust:exact;print-color-adjust:exact}}
+@media (max-width:37.5em){.osn-header.osn-header :is(.osn-tagline,.osn-sub,.brand-sub,.brand .sub,.brand>span:not([class])):not(:has(img)){display:none}}      /* one line on a phone in every chapter */
 body:has(main.sm-wide){--osn-edge:max(clamp(1rem,4vw,3rem),calc(50% - 31rem + clamp(1rem,4vw,3rem)))}      /* the contents, glossary and sheet pages: header, text and footer start on one line */
 body:has(main.sm-wide) :is(.osn-header.osn-header,footer.osn-footer){padding-left:var(--osn-edge)!important;padding-right:var(--osn-edge)!important}
 @media screen{:root[data-theme="dark"] main.sm-wide :is(h1,h2,h3,.ti,.sm-part,.gloss dt){color:#C9D8EA!important}}      /* dark theme: the same heading blue as the chapters */
@@ -1481,6 +1483,21 @@ TERMREAD = r'''<script id="osn-term-read">
 (function(){
   var D = JSON.parse(document.getElementById("data").textContent), main = document.querySelector("main"), T = D.terms || [], P = null, found = {};
   if(!T.length || !main) return;
+  /* On paper the Key terms page is the whole list, not one flashcard and its buttons */
+  function paper(on){
+    var old = main.querySelector(".osn-terms-paper"), h, dl;
+    if(old) old.remove();
+    document.documentElement.classList.remove("osn-terms-on");
+    if(!on || location.hash !== "#terms") return;
+    h = [].filter.call(main.querySelectorAll(".bk-title,h1"), function(e){ return e.getClientRects().length; })[0];
+    if(!h) return;
+    if(h.parentElement.matches("header")) h = h.parentElement;      /* chapter 27 */
+    dl = document.createElement("dl"); dl.className = "osn-terms-paper";
+    T.forEach(function(x){ var b = document.createElement("div"), t = document.createElement("dt"), d = document.createElement("dd"); t.innerHTML = x.t; d.innerHTML = x.d; b.append(t, d); dl.append(b); });
+    h.after(dl); document.documentElement.classList.add("osn-terms-on");
+  }
+  addEventListener("beforeprint", function(){ paper(true); });
+  addEventListener("afterprint", function(){ paper(false); });
   function low(s){ return s.toLowerCase().replace(/\u2019/g, "'").replace(/\s+/g, " ").trim(); }
   function text(h){ var t = document.createElement("template"); t.innerHTML = h; return t.content; }
   function where(i){
@@ -1586,6 +1603,20 @@ FIGREF = r'''<script id="osn-figref">
 '''
 
 
+def head_words(page):
+    """The words of a section's own headings that its title does not have: dialysis, shingles, chest tube."""
+    title, words = plain(page["title"]).lower(), {}
+    for h in re.findall(r"<h[2-4]\b[^>]*>(.*?)</h[2-4]>", page.get("html") or page.get("body") or page.get("content") or "", re.S):
+        h = plain(h)
+        if re.match(r"(Practice Story|Clinical Judgment|Scope in Practice|Canadian Context)|[\"\u201c]", h):
+            continue
+        h = re.sub(r"^(Patient Education|Clinical Safety|Lifespan Considerations|Going Deeper|Advanced)[^:\u2014\u00b7]*[:\u2014\u00b7]\s*", "", h)
+        for w in re.findall(r"[^\W_]+(?:-[^\W_]+)*", h.lower()):
+            if len(w) > 2 and not re.search(r"\b%s\b" % re.escape(w), title):
+                words[w] = 1
+    return list(words)
+
+
 def home_sections(all_pages):
     """For "Find a chapter" on the homepage: the numbered sections of each med-surg chapter, and the synonyms from search.html
     that lead to one of them (heart attack = myocardial infarction)."""
@@ -1594,13 +1625,20 @@ def home_sections(all_pages):
         if re.match(r"Medical-Surgical_Nursing/Ch\d\d_", page):
             with open(page, encoding="utf-8") as fh:
                 D = chapter_data(fh.read())
-            chapters.append([[p["id"], plain(p["title"])] for p in D["pages"] if re.match(r"\d+\.\d", plain(p.get("title", "")))])
+            chapters.append([[p["id"], plain(p["title"]), head_words(p)] for p in D["pages"] if re.match(r"\d+\.\d", plain(p.get("title", "")))])
+    # a word that heads many sections (assessment, treatment) finds nothing in particular
+    often = collections.Counter(w for c in chapters for s in c for w in s[2])
+    for c in chapters:
+        for s in c:
+            s[2] = " ".join(w for w in s[2] if often[w] <= 12)
     with open("index.html", encoding="utf-8") as fh:
         home = json.loads(re.search(r"var CH_DATA = (\[.*?\]);", fh.read(), re.S)[1])
-    hay = " ".join([c["title"] + " " + c["topics"] for c in home] + [t for c in chapters for _, t in c]).lower()
+    hay = " ".join([c["title"] + " " + c["topics"] for c in home] + [t for c in chapters for _, t, _ in c]).lower()
     with open("search.html", encoding="utf-8") as fh:
         same = re.search(r"var SAME = \[(.*?)\]\.reduce", fh.read(), re.S)[1]
     same = [g for g in re.findall(r'"([^"]+)"', same) if any(re.search(r"\b%s\b" % re.escape(w), hay) for w in g.lower().split(", "))]
+    # everyday words for a section that is named another way; only for finding a chapter
+    same += ["epilepsy, seizures", "gallstones, gallbladder", "vertigo, vestibular", "post-op, postoperative", "tube feeding, enteral nutrition", "delegation, delegating"]
     return '<script id="osn-sections" type="application/json">%s</script>\n' % json.dumps(
         {"s": chapters, "same": same}, ensure_ascii=False, separators=(",", ":")).replace("</", "<\\/")
 
@@ -1681,6 +1719,90 @@ def chapter_pdfs(all_pages):
     if missing:
         raise SystemExit("No PDF page was found for " + ", ".join(missing))
     return out, json.dumps(now, indent=1, sort_keys=True) + "\n"
+
+
+# ---------------------------------------------------------------- Back to a list that was narrowed with its find box
+KEEP_BOX = re.compile(r'id="(?:glFind|logQ|csQ|rfQ|findq|chSearchInput)"')
+KEEP = r'''<script id="osn-keep">
+/* Back to a page with a find box (optimize_site.py): the words that were typed, and the place in the list, are kept with the
+   page's entry in the browser's history when a link is followed, and put back when the reader returns. */
+(function(){
+  var IDS = "#glFind,#logQ,#csQ,#rfQ,#findq,#chSearchInput,#labFind";
+  function links(){ return document.querySelectorAll("main a[href]"); }
+  document.addEventListener("click", function(e){
+    var a = e.target.closest && e.target.closest("main a[href]"), words = {}, any = false;
+    if(!a || a.getAttribute("href").charAt(0) === "#") return;
+    [].forEach.call(document.querySelectorAll(IDS), function(i){ if(i.value){ words[i.id] = i.value; any = true; } });
+    if(any) try{ history.replaceState({words: words, n: [].indexOf.call(links(), a), top: Math.round(a.getBoundingClientRect().top), key: !e.detail}, ""); }catch(x){}
+  });
+  var nav = performance.getEntriesByType && performance.getEntriesByType("navigation")[0], was = history.state;
+  if(!nav || nav.type !== "back_forward" || !was || !was.words) return;
+  history.scrollRestoration = "manual";
+  addEventListener("load", function(){
+    Object.keys(was.words).forEach(function(id){ var i = document.getElementById(id); if(i){ i.value = was.words[id]; i.dispatchEvent(new Event("input", {bubbles: true})); } });
+    var left = 8;
+    (function settle(){
+      var a = links()[was.n]; if(!a || !a.getClientRects().length){ if(left--) setTimeout(settle, 50); return; }
+      scrollBy({top: a.getBoundingClientRect().top - was.top, behavior: "instant"});
+      if(was.key) a.focus({preventScroll: true});
+      if(left--) setTimeout(settle, 50);
+    })();
+  });
+})();
+</script>
+'''
+
+
+# ---------------------------------------------------------------- "On this page": the headings of a long section, in the empty margin of a wide screen
+OUTLINE = r'''<script id="osn-outline">
+/* "On this page" (optimize_site.py): only on a page with three headings or more that is longer than two screens, and only
+   where the margin beside the text has room for it. The buttons leave the address alone, because it names the page. */
+(function(){
+  var main = document.querySelector("main"); if(!main) return;
+  var st = document.createElement("style");
+  st.textContent = ".osn-outline{position:fixed;z-index:5;overflow-y:auto;font-size:.875rem;line-height:1.35}.osn-outline[hidden]{display:none}" +
+    ".osn-outline p{margin:0 0 .35rem;padding:0 0 0 .75rem;font-size:.8125rem;font-weight:700;color:var(--muted,#4A5566)}.osn-outline ul{list-style:none;margin:0;padding:0;border-left:1px solid var(--line,#D5DCE4)}.osn-outline li{margin:0;padding:0}" +
+    ".osn-outline button{display:block;width:100%;min-height:0;margin:0 0 0 -1px;padding:.35rem .5rem .35rem .75rem;border:0;border-left:3px solid transparent;border-radius:0;background:none;color:var(--ink,#1B2430);font:inherit;text-align:left;cursor:pointer}" +
+    ".osn-outline button:hover{text-decoration:underline;text-underline-offset:3px}.osn-outline button[aria-current]{border-left-color:#B3261E;font-weight:700}" +
+    ".osn-outline button:focus-visible{outline:2px solid currentColor;outline-offset:-2px}@media print{.osn-outline{display:none!important}}";
+  document.head.appendChild(st);
+  var nav = document.createElement("nav"), H = [], key = "", wait, tick = 0;
+  nav.className = "osn-outline"; nav.setAttribute("aria-label", "On this page"); nav.hidden = true;
+  nav.innerHTML = '<p aria-hidden="true">On this page</p><ul></ul>'; main.insertAdjacentElement("afterend", nav);
+  function top(){ var h = document.querySelector(".osn-header"); return h ? Math.max(0, h.getBoundingClientRect().bottom) : 0; }
+  function draw(){
+    H = [].filter.call(main.querySelectorAll(".bk-h2"), function(h){ return h.getClientRects().length && !h.closest(".bk-q,aside,figure,.osn-open"); });
+    var first = main.querySelector(".bk-wrap") || main, right = H.length ? Math.max.apply(null, H.map(function(h){ return h.getBoundingClientRect().right; }).concat(first.getBoundingClientRect().right)) : 0, room = document.documentElement.clientWidth - right;
+    if(H.length < 3 || room < 214 || main.getBoundingClientRect().height < innerHeight * 2){ nav.hidden = true; return; }
+    var names = H.map(function(h){ return h.textContent.replace(/\s+/g, " ").trim(); });
+    if(names.join("|") !== key){
+      key = names.join("|");
+      nav.lastChild.replaceChildren.apply(nav.lastChild, names.map(function(t, i){
+        var li = document.createElement("li"), b = document.createElement("button"); b.type = "button"; b.textContent = t;
+        b.addEventListener("click", function(){ var h = H[i]; if(!h) return; h.setAttribute("tabindex", "-1"); scrollTo({top: h.getBoundingClientRect().top + scrollY - top() - 20, behavior: "auto"}); h.focus({preventScroll: true}); });
+        li.append(b); return li;
+      }));
+    }
+    nav.hidden = false; nav.style.left = Math.round(right + 32) + "px"; nav.style.width = Math.min(240, Math.round(room - 48)) + "px";
+    place();
+  }
+  function place(){
+    tick = 0; if(nav.hidden) return;
+    var t = top(), foot = document.querySelector("footer"), end = foot ? foot.getBoundingClientRect().top - 24 : innerHeight, now = -1;
+    nav.style.maxHeight = Math.max(120, innerHeight - t - 56) + "px";
+    nav.style.top = Math.min(t + 32, end - nav.offsetHeight) + "px";
+    H.forEach(function(h, i){ if(h.getBoundingClientRect().top < t + 120) now = i; });
+    if(innerHeight + scrollY >= document.documentElement.scrollHeight - 4) now = H.length - 1;
+    [].forEach.call(nav.querySelectorAll("button"), function(b, i){ if(i === now) b.setAttribute("aria-current", "true"); else b.removeAttribute("aria-current"); });
+  }
+  function soon(){ clearTimeout(wait); wait = setTimeout(draw, 60); }
+  new MutationObserver(soon).observe(main, {childList: true, subtree: true});
+  addEventListener("resize", soon); addEventListener("load", soon);
+  addEventListener("scroll", function(){ if(!tick) tick = requestAnimationFrame(place); }, {passive: true});
+  soon();
+})();
+</script>
+'''
 
 
 # ---------------------------------------------------------------- "Report a mistake on this page" in a chapter's footer
@@ -2134,6 +2256,15 @@ SIDE_JS = r'''/* One side menu for every chapter (optimize_site.py). Each chapte
 (function(){
   var side = document.getElementById("side"), q = document.getElementById("q"), toc = document.getElementById("toc");
   if(!side || !q || !toc) return;
+  /* The same page stands under the same heading in every menu: Summary ends "Chapter", Key Terms begins "Study" */
+  function sort(){
+    var L = [].filter.call(toc.querySelectorAll("ul,ol"), function(u){ return !u.parentElement.closest("li"); }), c = L[0], s = L[1];
+    function is(li, w){ var x = li && li.querySelector("a"); return !!x && x.getAttribute("href") === w; }
+    if(!c || !s) return;
+    if(is(s.firstElementChild, "#summary")) c.append(s.firstElementChild);
+    if(is(c.lastElementChild, "#terms")) s.prepend(c.lastElementChild);
+  }
+  sort(); new MutationObserver(sort).observe(toc, {childList: true, subtree: true});
   var parts = [], kids = side.children, i, e;
   for(i = 0; i < kids.length; i++){
     e = kids[i];
@@ -2327,6 +2458,8 @@ def site_extras(all_pages, dry):
         kind = kind_of(page)
         text = set_block(text, "osn-theme-early", THEME_EARLY, "head-start")
         text = set_block(text, "osn-theme-sync", THEME_LATE, "body-end")
+        if KEEP_BOX.search(text) and 'id="data"' not in text:
+            text = set_block(text, "osn-keep", KEEP, "body-end")
         if kind in BOOKS and chapter_data(text):
             text = re.sub(r'(<script[^>]*\bid="data"[^>]*>)(.*?)(</script>)', lambda m: m[1] + raised_digits(m[2]) + m[3], text, count=1, flags=re.S)
             text = set_block(text, "osn-one-h1", ONE_H1, "body-end")
@@ -2343,6 +2476,7 @@ def site_extras(all_pages, dry):
             text = set_block(text, "osn-cite-css", CITE_CSS, "head-end")
             text = set_block(text, "osn-cite", CITE, "body-end")
             text = set_block(text, "osn-report", REPORT, "body-end")
+            text = set_block(text, "osn-outline", OUTLINE, "body-end")
             if page.replace("\\", "/") in pdfs:
                 text = set_block(text, "osn-pdf", CHAPTER_PDF.replace("%pdf", json.dumps(pdfs[page.replace("\\", "/")]), 1), "body-end")
             text = set_block(text, "osn-reach", REACH, "body-end")

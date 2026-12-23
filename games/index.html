@@ -620,6 +620,7 @@ main:focus{outline:none}
 :where(main.page a:not([class])){color:var(--primary)}      /* no link in the browser's own blue */
 @media screen{body:has(>.site-footer){display:flex;flex-direction:column;min-height:100vh;min-height:100dvh}body:has(>.site-footer)>*{flex:0 0 auto}body:has(>.site-footer)>main{flex:1 0 auto;width:100%}}      /* on a short page the footer stays at the foot of the screen */
 @media (min-width:40.01em){main.page:not(.wide){margin-left:max(0px,calc((100% - var(--page-w))/2));margin-right:0}}      /* the text starts under the logo, in line with the footer */
+@media print{.btn,button[type=submit]{-webkit-print-color-adjust:exact;print-color-adjust:exact}}
 </style>
 <style id="osn-games-page">
 .page.wide{max-width:1180px}
@@ -656,15 +657,15 @@ main:focus{outline:none}
 <style id="osn-logo">
 /* Header logo, drawn in Aseprite. The title has a light and a dark version. */
 .brand-block{gap:14px;min-width:0}
-.brand-mark{display:block;flex:none;height:70px;width:auto}
+.brand-mark{display:block;flex:none;height:54px;width:auto}
 .brand-titles{min-width:0}
-.brand-title{display:block;width:428px;max-width:100%;height:auto}
-.brand-titles .sub{margin:2px 0 0 2px;font-size:.875rem}
+.brand-title{display:block;width:304px;max-width:100%;height:auto}
+.brand-titles .sub{margin:.15rem 0 0;font-size:.8125rem;line-height:1.35}
 .brand-title.on-dark{display:none}
 :root[data-theme="dark"] .brand-title.on-dark{display:block}
 :root[data-theme="dark"] .brand-title.on-light{display:none}
 @media (prefers-color-scheme:dark){:root:not([data-theme="light"]) .brand-title.on-dark{display:block}:root:not([data-theme="light"]) .brand-title.on-light{display:none}}
-@media (max-width:40em){.brand-block{gap:10px}.brand-mark{height:50px}}
+@media (max-width:40em){.brand-block{gap:10px}.brand-mark{height:42px}.brand-title{width:min(228px,50vw)}}
 </style>
 <style id="osn-footer">
 /* Footer, Home link and plain list links in the homepage's style (optimize_site.py) */
@@ -740,8 +741,11 @@ main.page li>a:not([class]){color:var(--primary);font-weight:600;text-decoration
   function current(){ var a = root.getAttribute("data-theme"); return a === "light" || a === "dark" ? a : "auto"; }
   function apply(t){ if(t === "auto") root.removeAttribute("data-theme"); else root.setAttribute("data-theme", t); }
   /* any later change, from any theme button on the page, becomes the site-wide choice */
-  function watch(){ new MutationObserver(function(){ save(current()); }).observe(root, {attributes: true, attributeFilter: ["data-theme"]}); }
-  var want = saved(), chapter = !!document.getElementById("data");
+  function watch(){ new MutationObserver(function(){ if(!paper) save(current()); }).observe(root, {attributes: true, attributeFilter: ["data-theme"]}); }
+  var want = saved(), chapter = !!document.getElementById("data"), paper = false, was;
+  /* paper is white: print in the light colours, then go back to the reader's own */
+  addEventListener("beforeprint", function(){ if(paper) return; was = current(); paper = true; apply("light"); });
+  addEventListener("afterprint", function(){ if(!paper) return; apply(was); setTimeout(function(){ paper = false; }, 0); });
   var btn = document.getElementById("themeBtn") || document.getElementById("theme-btn") || document.getElementById("theme");
   if(chapter && (!btn || btn.hasAttribute("data-osn-theme"))){
     btn = null;

@@ -86,7 +86,7 @@ JS = '''<script id="anatomy-cards-js">
     [].forEach.call(document.querySelectorAll(".ac-sys"), function(sec){
       sec.hidden = !sec.querySelector(".ac-card:not([hidden])");
     });
-    status.textContent = s ? (n === 1 ? "1 card matches." : n + " cards match.") : cards.length + " cards.";
+    status.textContent = s ? (!n ? "No card has that word. Try a shorter one." : n === 1 ? "1 card matches." : n + " cards match.") : cards.length + " cards";
   }
   q.addEventListener("input", function(){ clearTimeout(timer); timer = setTimeout(filter, 200); });
   quiz.addEventListener("change", function(){ setQuiz(quiz.checked); });
@@ -113,15 +113,15 @@ def main():
                     '<dl class="ac-cards">%s</dl><p class="ac-top"><a href="#main">Back to top</a></p></section>'
                     % (e(s['id']), e(s['id']), e(s['id']), e(s['name']), len(s['cards']), ''.join(items)))
     main_html = f'''<main class="page" id="main" tabindex="-1">
-<p class="back"><a class="btn outline sm" href="./">&larr; Back to Games</a></p>
+<p class="back"><a class="btn outline sm" href="./">&larr; Games</a></p>
 <p class="kicker">Rosie's Rounds · Accessible version</p>
 <h1>Anatomy and physiology cards</h1>
 <p class="lead">All {total:,} cards from <a href="rosies-rounds/">Rosie's Rounds</a> on one page that works with a keyboard, a screen reader and zoom. Find a term with the search box, or choose <strong>Quiz yourself</strong> to hide each definition until you are ready to check it.</p>
 <div class="ac-tools" role="search">
- <div class="ac-find"><label for="ac-q">Find a term or a word in a definition</label><input id="ac-q" type="search" autocomplete="off" spellcheck="false"></div>
+ <div class="ac-find"><label for="ac-q">Find a card</label><input id="ac-q" type="search" autocomplete="off" autocapitalize="none" spellcheck="false" placeholder="e.g. nephron, femur, insulin"></div>
  <div class="ac-quiz" hidden><input id="ac-quiz" type="checkbox"><label for="ac-quiz">Quiz yourself (hide definitions)</label></div>
 </div>
-<p class="ac-status" id="ac-status" role="status">{total:,} cards.</p>
+<p class="ac-status" id="ac-status" role="status">{total:,} cards</p>
 <nav aria-label="Body systems"><ul class="ac-toc">{toc}</ul></nav>
 {''.join(secs)}
 <p class="meta">These are the same anatomy and physiology cards as the game. Card levels: Core, Intermediate and Advanced.</p>

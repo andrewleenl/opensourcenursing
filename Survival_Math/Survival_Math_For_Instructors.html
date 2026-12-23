@@ -425,9 +425,9 @@ ol.sm-checks>li p{margin:.3rem 0 0}
 .sm-wide button.osn-x-btn{font:inherit;font-weight:700;font-size:.95rem}
 @media print{.osn-x-row,.osn-footer{display:none!important}.sm-wide{padding:0;max-width:none}.sm-wide h2{margin-top:1.2rem}.tbl{break-inside:avoid}body{background:#fff}}
 /* index page */
-.sm-index .ix-nav{display:flex;flex-wrap:wrap;gap:.4rem;margin:1.6rem 0 1.2rem}
-.sm-index .ix-nav a{display:inline-flex;align-items:center;justify-content:center;min-width:2.75rem;min-height:2.75rem;padding:0 .6rem;border:1px solid var(--line-strong);border-radius:4px;font-weight:700;color:var(--accent);text-decoration:none}
-.sm-index .ix-nav a:hover{background:var(--accent);color:var(--surface)}
+.sm-index .ix-nav{display:flex;flex-wrap:wrap;margin:1rem 0 1.4rem;border-bottom:2px solid var(--accent)}
+.sm-index .ix-nav a{display:inline-flex;align-items:center;justify-content:center;min-width:2.75rem;min-height:2.75rem;padding:0 .4rem;font-weight:600;color:var(--accent);text-decoration:underline;text-decoration-thickness:1px;text-underline-offset:4px}.sm-index .ix-nav a:first-child{padding-left:0}
+.sm-index .ix-nav a:hover{text-decoration-thickness:2px}
 .sm-index .ix-cols{columns:3 17rem;column-gap:2.2rem}
 .sm-index .ix-l h2{margin:1.2rem 0 .3rem;padding:0;border:0;font-size:1.25rem;color:var(--link);break-after:avoid;scroll-margin-top:6rem}
 .sm-index .ix-l:first-child h2{margin-top:0}
@@ -613,13 +613,14 @@ body.sm-ws{background:#fff!important}
 html body .osn-header [class*="crest"]{display:block!important;flex:none;width:auto!important;height:auto!important;min-width:0!important;padding:0!important;background:none!important;border:0!important;border-radius:0!important;box-shadow:none!important}
 .osn-logo-mark{display:block;height:54px;width:auto;max-width:none;margin:0;border:0;border-radius:0;background:none}
 .osn-logo-title{display:block;width:304px;max-width:100%;height:auto;margin:0;border:0;border-radius:0;background:none}
+html .osn-tagline.osn-tagline{display:block;margin:.15rem 0 0;padding:0;font-size:.8125rem;font-weight:400;font-style:normal;letter-spacing:0;line-height:1.35;text-transform:none}
 .osn-logo-title.on-dark{display:none}
 html[data-theme="dark"] .osn-logo-title.on-dark{display:block}
 html[data-theme="dark"] .osn-logo-title.on-light{display:none}
 @media (prefers-color-scheme:dark){html:not([data-theme="light"]) .osn-logo-title.on-dark{display:block}html:not([data-theme="light"]) .osn-logo-title.on-light{display:none}}
 @media (max-width:43.75em){.osn-logo-mark{height:42px}.osn-logo-title{width:min(228px,50vw)}}
-@media print{html .osn-logo-title.on-dark{display:none!important}html .osn-logo-title.on-light{display:block!important}}
-@media (max-width:37.5em){.osn-header.osn-header :is(.osn-sub,.brand-sub,.brand .sub,.brand>span:not([class])):not(:has(img)){display:none}}      /* one line on a phone in every chapter */
+@media print{html .osn-logo-title.on-dark{display:none!important}html .osn-logo-title.on-light{display:block!important}html :is(.btn,button[type=submit],main ol>li)::before,html :is(.btn,button[type=submit]){-webkit-print-color-adjust:exact;print-color-adjust:exact}}
+@media (max-width:37.5em){.osn-header.osn-header :is(.osn-tagline,.osn-sub,.brand-sub,.brand .sub,.brand>span:not([class])):not(:has(img)){display:none}}      /* one line on a phone in every chapter */
 body:has(main.sm-wide){--osn-edge:max(clamp(1rem,4vw,3rem),calc(50% - 31rem + clamp(1rem,4vw,3rem)))}      /* the contents, glossary and sheet pages: header, text and footer start on one line */
 body:has(main.sm-wide) :is(.osn-header.osn-header,footer.osn-footer){padding-left:var(--osn-edge)!important;padding-right:var(--osn-edge)!important}
 @media screen{:root[data-theme="dark"] main.sm-wide :is(h1,h2,h3,.ti,.sm-part,.gloss dt){color:#C9D8EA!important}}      /* dark theme: the same heading blue as the chapters */
@@ -641,7 +642,7 @@ footer.osn-footer.osn-footer .osn-foot-mail{display:inline-flex;flex-wrap:wrap;a
   <a class="crest" href="../index.html#home" aria-label="OpenSourceNursing.ca home"><img class="osn-logo-mark" src="../assets/img/logo/osn-mark-88b65076.svg" width="224" height="210" alt=""></a>
   <div class="brand">
     <a class="site" href="../index.html#home"><img class="osn-logo-title on-light" src="../assets/img/logo/osn-title-light-b0d1d3cc.svg" width="1056" height="102" alt="OpenSourceNursing.ca"><img class="osn-logo-title on-dark" src="../assets/img/logo/osn-title-dark-8bb4c8c0.svg" width="1056" height="102" alt="OpenSourceNursing.ca"></a>
-    <span class="tag">Canadian Open Educational Resources for Nursing Education • CC BY-NC-SA 4.0</span>
+    <span class="tag osn-tagline">Open educational resources for Canadian nursing</span>
   </div>
   <div class="booktitle" id="hdrBook">Survival Math: A Canadian Open Text</div>
   
@@ -782,8 +783,11 @@ footer.osn-footer.osn-footer .osn-foot-mail{display:inline-flex;flex-wrap:wrap;a
   function current(){ var a = root.getAttribute("data-theme"); return a === "light" || a === "dark" ? a : "auto"; }
   function apply(t){ if(t === "auto") root.removeAttribute("data-theme"); else root.setAttribute("data-theme", t); }
   /* any later change, from any theme button on the page, becomes the site-wide choice */
-  function watch(){ new MutationObserver(function(){ save(current()); }).observe(root, {attributes: true, attributeFilter: ["data-theme"]}); }
-  var want = saved(), chapter = !!document.getElementById("data");
+  function watch(){ new MutationObserver(function(){ if(!paper) save(current()); }).observe(root, {attributes: true, attributeFilter: ["data-theme"]}); }
+  var want = saved(), chapter = !!document.getElementById("data"), paper = false, was;
+  /* paper is white: print in the light colours, then go back to the reader's own */
+  addEventListener("beforeprint", function(){ if(paper) return; was = current(); paper = true; apply("light"); });
+  addEventListener("afterprint", function(){ if(!paper) return; apply(was); setTimeout(function(){ paper = false; }, 0); });
   var btn = document.getElementById("themeBtn") || document.getElementById("theme-btn") || document.getElementById("theme");
   if(chapter && (!btn || btn.hasAttribute("data-osn-theme"))){
     btn = null;

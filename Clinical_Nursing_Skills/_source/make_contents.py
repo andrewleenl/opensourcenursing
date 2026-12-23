@@ -22,6 +22,58 @@ import common  # noqa: E402
 
 BOOK = "Clinical Nursing Skills: A Canadian Open Text"
 PDF_CSS = '<style>.cns-pdfs{columns:2 20rem;column-gap:2.5rem;margin:0;padding:0;list-style:none}.cns-pdfs li{break-inside:avoid;margin:0;border-bottom:1px solid var(--line)}.cns-pdfs a{display:grid;grid-template-columns:2.1rem minmax(0,1fr) auto;gap:0 .5rem;align-items:baseline;min-height:44px;padding:.6rem 0;color:var(--osn-hdr-title,var(--ink));font-weight:600;line-height:1.35;text-decoration:none}.cns-pdfs a:hover span{text-decoration:underline;text-underline-offset:3px}.cns-pdfs b{color:var(--link)}.cns-pdfs small{color:var(--muted);font-size:.875rem;font-weight:400;white-space:nowrap}</style>'
+FIND = """<style>.cs-find{margin:1.8rem 0 0}.cs-find label{display:block;margin:0 0 .4rem;font-weight:700;color:var(--osn-hdr-title,#1E3A5F)}.cs-find input{width:100%;max-width:33rem;min-height:44px;padding:.6rem .75rem;border:1.5px solid var(--line-strong,#66768A);border-radius:6px;background:var(--surface);color:var(--ink);font:inherit}.cs-find p{margin:.5rem 0 0;font-size:.9375rem;color:var(--muted)}.cs-find ul{list-style:none;margin:1rem 0 0;padding:0;border-top:2px solid var(--accent)}.cs-find ul:empty{display:none}.cs-find li{margin:0;border-bottom:1px solid var(--line)}.cs-find li a{display:grid;grid-template-columns:3.2rem minmax(0,1fr);align-items:baseline;min-height:44px;padding:.6rem 0;color:var(--accent);font-weight:600;text-decoration:none}.cs-find li a:hover span{text-decoration:underline}.cs-find li b{color:var(--link)}@media print{.cs-find{display:none}}</style>
+<div class="cs-find" hidden><label for="csQ">Find a skill</label><input id="csQ" type="search" autocomplete="off" autocapitalize="none" spellcheck="false" placeholder="e.g. catheter, SBAR, insulin"><p id="csN" role="status"></p><ul id="csL"></ul></div>
+<script id="cs-skills" type="application/json">%s</script>
+<script>
+/* Each skill is [chapter file, address, number, name, other names from the book's index] (make_contents.py). While there is a word in the box, the chapter list steps aside. */
+addEventListener("DOMContentLoaded", function(){
+  var S = JSON.parse(document.getElementById("cs-skills").textContent), box = document.querySelector(".cs-find"), q = document.getElementById("csQ"), said = document.getElementById("csN"), list = document.getElementById("csL"), all = document.getElementById("csAll");
+  function low(s){ return s.toLowerCase().normalize("NFKD").replace(/[\\u0300-\\u036f]/g, "").replace(/[^a-z0-9.]+/g, " "); }
+  function has(hay, w){ return w.every(function(x){ return (" " + hay).indexOf(" " + x) >= 0; }); }
+  S.forEach(function(s){ s.name = low(s[2] + " " + s[3]); s.more = low(s[3] + " " + s[4]); });
+  function look(){
+    var w = low(q.value).split(" ").filter(Boolean).map(function(x){ return x.length > 4 ? x.replace(/(ing|es|e|s)$/, "") : x; }), first = [], then = [];
+    list.textContent = ""; all.hidden = w.length > 0;
+    if(!w.length){ said.textContent = S.length + " skills"; return; }
+    S.forEach(function(s){ if(has(s.name, w)) first.push(s); else if(has(s.more, w)) then.push(s); });
+    first = first.concat(then);
+    first.forEach(function(s){
+      var li = document.createElement("li"), a = document.createElement("a"), b = document.createElement("b"), t = document.createElement("span");
+      a.href = s[0] + "#" + s[1]; b.textContent = s[2]; t.textContent = s[3]; a.append(b, t); li.append(a); list.append(li);
+    });
+    said.textContent = first.length ? first.length + (first.length === 1 ? " skill" : " skills") : "No skill has that name. Try a shorter word, or ";
+    if(!first.length){ var a = document.createElement("a"); a.href = "../search?q=" + encodeURIComponent(q.value.trim()); a.textContent = "search the chapters"; said.append(a, "."); }
+  }
+  box.hidden = false; q.addEventListener("input", look); look();
+  addEventListener("pageshow", look);
+});
+</script>"""
+
+
+# what students call a skill, when the book uses the full name; only the finder reads these
+EVERYDAY = [("blood pressure", "bp"), ("personal protective equipment", "ppe"), ("nasogastric", "ng"), ("intramuscular", "im"), ("subcutaneous", "subq sq sc"),
+            ("indwelling catheter", "foley"), ("urine", "sample"), ("bed making", "bedmaking"), ("mechanical lift", "hoyer"), ("cardiac arrest", "code blue"),
+            ("naloxone", "narcan"), ("blood glucose", "glucometer sugar")]
+
+
+def skill_list(chapters):
+    """Every skill with its address, and the other names that the book's index has for it."""
+    names = json.load(open(os.path.join(HERE, "index_skills.json"), encoding="utf-8"))["skills"]
+    out = []
+    for n, c in chapters.items():
+        page = open(os.path.join(BOOK_DIR, c[1]), encoding="utf-8").read()
+        data = json.loads(re.search(r'<script[^>]*id="data"[^>]*>(.*?)</script>', page, re.S).group(1))
+        for p in data["pages"]:
+            t = re.match(r"(\d+\.\d+)\s+(.*)", html.unescape(re.sub(r"<[^>]+>", "", p["title"])))
+            if t and t.group(1) in names:
+                other = ", ".join(names[t.group(1)])
+                hay = (t.group(2) + " " + other).lower()
+                out.append([c[1][:-5], p["id"], t.group(1), t.group(2), " ".join([other] + [w for k, w in EVERYDAY if k in hay])])
+    assert len(out) == 167, "the finder has %d skills" % len(out)
+    return json.dumps(out, ensure_ascii=False, separators=(",", ":")).replace("</", "<\\/")
+
+
 DESC = ("Clinical Nursing Skills: A Canadian Open Text. 167 skills for Canadian RPN and RN students, in 20 chapters, "
         "with step-by-step tables and the reason and evidence for every step.")
 URL = "https://opensourcenursing.ca/Clinical_Nursing_Skills/"
@@ -73,6 +125,8 @@ def main():
         '<p class="osn-lead">%d clinical skills for Canadian practical nursing and registered nursing students, with the reason and the evidence for every step.</p>' % skills,
         '<p class="how-link"><a class="xref" href="#how-to-use">How to use this book</a> is below the chapter list.</p>',
         "</div>",
+        FIND.replace("%s", skill_list(chapters)),
+        '<div id="csAll">',
         '<h2 style="margin-top:2.2rem">The 20 chapters</h2>',
     ]
     for i, (name, has) in enumerate(PARTS):
@@ -83,6 +137,7 @@ def main():
             body.append('<li class="sm-lv"><a class="sm-lva" href="%s"><span class="no"><span class="sr-only">Chapter </span>%d</span><span class="ti">%s</span>'
                         '<span class="fx plain">%s</span></a></li>' % (file, n, html.escape(title), html.escape(line)))
         body.append("</ul>")
+    body.append("</div>")
     body += [
         '<section id="how-to-use">', '<h2 class="sm-part">How to use this book</h2>',
         '<p>The skills are mapped to the College of Nurses of Ontario entry-to-practice competencies for RPNs and RNs. '

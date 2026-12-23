@@ -4,7 +4,7 @@ var host=document.querySelector("[data-find]");if(!host)return;
 var gl=host.getAttribute("data-find")==="term",nav=document.querySelector(".ix-nav");
 function norm(s){return s.toLowerCase().normalize("NFD").replace(/[\u0300-\u036f]/g,"").replace(/[’']/g,"").replace(/[^a-z0-9.%÷×]+/g," ").trim();}
 function has(t,q){return q.every(function(w){return (" "+t).indexOf(" "+w)>=0;});}
-host.innerHTML='<label for="findq">'+(gl?"Find a term":"Find a topic or a drug")+'</label><input id="findq" type="search" autocomplete="off" autocapitalize="none" spellcheck="false"><p id="findn" role="status"></p>';
+host.innerHTML='<label for="findq">'+(gl?"Find a term":"Find a topic or a drug")+'</label><input id="findq" type="search" autocomplete="off" autocapitalize="none" spellcheck="false" placeholder="'+(gl?"e.g. diluent, drop factor":"e.g. heparin, rounding")+'"><p id="findn" role="status"></p>';
 var box=host.querySelector("input"),say=host.querySelector("p"),rows=[],m="";
 if(gl)document.querySelectorAll("dl.gloss dt").forEach(function(dt){var dd=dt.nextElementSibling;rows.push({els:[dt,dd],t:norm(dt.textContent),w:norm(dd.textContent)});});
 else document.querySelectorAll("ul.ix li").forEach(function(li){

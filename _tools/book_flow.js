@@ -182,6 +182,9 @@
     if(f.querySelector(".bk-zoom") || im.closest("button,a")) return;
     var s = document.createElement("span"), b = document.createElement("button");
     s.className = "bk-pic"; im.parentNode.insertBefore(s, im); s.appendChild(im);
+    /* the size the picture will have, so that it holds its place before it arrives and the text below does not jump */
+    var iw = +im.getAttribute("width"), ih = +im.getAttribute("height");
+    if(iw && ih){ s.style.setProperty("--iw", iw + "px"); s.style.setProperty("--ir", (iw / ih).toFixed(4)); var mh = getComputedStyle(im).maxHeight; if(/px$/.test(mh)) s.style.setProperty("--mh", mh); im.setAttribute("data-size", ""); }
     b.type = "button"; b.className = "bk-zoom"; b.textContent = "Enlarge"; b.setAttribute("aria-label", "Enlarge " + title(f));
     b.addEventListener("click", function(){ open(f); }); im.addEventListener("click", function(){ open(f); });
     s.appendChild(b);

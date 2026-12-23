@@ -255,3 +255,28 @@ Everything below is in the working folder only until Andrew says to publish it.
 98. **Tables with two or three columns fit a phone in every chapter.** The learning outcomes were cut off at the edge in seven chapters. Of 1,070 tables,
     2 now need sideways scrolling (five and six columns); it was 19.
 99. **Stacked tables on a phone have room between the line and the caption** (757 tables).
+100. **The competency map has a row of chapter numbers, and each chapter's link opens its own table.** All 36 links used to open the top of a very long page.
+     The map and the errata page jump straight to the place instead of gliding past everything.
+101. **The Survival Math index has the same underlined letters as the abbreviations page**, and the find boxes on the index and glossary show an example.
+102. **The competency tables fit a phone.** The RN and RPN lists stand under each learning outcome; they used to be cut off at the edge.
+103. **Step numbers print.** They were white on a dark circle that browsers leave out of print, so they vanished on 103 pages in 25 chapters.
+     Labels and calculator keys keep their colour too, tables are no longer squeezed beside a figure, and the button row stays off the paper.
+104. **Printing "Key terms" gives the whole list**, as a ruled list on 2 or 3 pages, in all 56 chapters that have one. It used to print one flashcard and its buttons.
+105. **Pages print dark on white, whatever the screen shows.** A reader in dark mode used to get pale grey words on white paper, on every page.
+     The page now prints in the light colours and goes back to the reader's own choice. The homepage's title and "Why everything here is free" were pale for everyone.
+106. **One top bar.** Every page has the homepage's line, "Open educational resources for Canadian nursing", in one size. The books had a longer line in several styles.
+     Pages inside the site have the books' logo size; only the homepage keeps the large logo.
+107. **"Summary" ends the Chapter list and "Key Terms" begins the Study list in all 56 chapter menus.** They used to move between the two from chapter to chapter.
+108. **"Find a chapter" looks inside the sections when no title fits.** Dialysis, chest tube, shingles, consent and concussion used to find nothing; now each opens its section.
+     The lab finder says when a test is not in the table and offers a search of the chapters. It also knows pCO2 and pO2.
+109. **Clinical Nursing Skills has "Find a skill" on its front page.** It knows all 167 skills by name, by the names in the book's index and by everyday words (Foley, PPE, blood draw).
+110. **Text no longer jumps while pictures load.** Every picture in the med-surg and skills chapters holds its place before it arrives. On a slow connection the text used to move by up to 2,000 px on a phone,
+     and a link to a figure could land in the wrong place.
+111. **Chapter 8's top bar is as tall as the others** (75 px, and 65 px on a phone), so the page no longer shifts when moving between chapters.
+112. **"On this page" on wide screens.** A long section with three headings or more lists them in the empty margin at the right, and marks the one being read.
+     It shows on 515 of the 1,234 pages in the books at 1600 px wide, only where there is room, and never on a phone, a tablet or paper (`OUTLINE` in `optimize_site.py`).
+113. **Going back to the search results keeps your place.** Back from a chapter used to cut the list to 60 again and start at the top. It now returns to the result that was opened, with the full list if it was open.
+     The line above the list says "Showing all of them" once the rest are shown.
+114. **The other find boxes keep your place too.** Abbreviations, both glossaries, Skills A to Z, the Survival Math index, "Find a skill", "Find a chapter" and the corrections log: Back from a link puts back the words
+     that were typed and the same place in the list (`KEEP` in `optimize_site.py`).
+115. **The anatomy cards page matches the other finders:** "Find a card" with example words, a plain count, a hint when nothing is found, and a short "Games" link at the top.
