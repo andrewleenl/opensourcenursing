@@ -284,3 +284,17 @@ Everything below is in the working folder only until Andrew says to publish it.
      It now looks every 5 seconds. After an edit to `offline.html`, raise the number beside `OFFLINE_PAGE` in `sw.js` so devices fetch the new copy.
 117. **Survival Math has "Find a topic or a drug" on its front page.** It reads the entries from the book's index, so there is one list to keep. The index and the new box also know brand names and everyday words
      (Lasix, Tylenol, drip rate, sliding scale): `ALSO` in `Survival_Math/_source/bookindex.py`. The box itself is `_source/front_find.html`.
+118. **Printed questions use the space on the page.** On paper a bow-tie prints in three columns and "one answer for each row" as a table, not in the tall phone layout that jumped to a new page. The cases and
+     practice pages of the three books take 74 fewer sheets, and the emptiest page went from 89% empty to 60%. Ordering questions print a plain box to write in.
+119. **Every printed section ends with one short line: the site, the author and the licence.** Survival Math, chapter 5 and chapter 36 printed none, and the other chapters printed five links that do nothing on paper,
+     often on a sheet of their own. A test of 256 sections went from 1,319 sheets to 1,278. In vital signs tables inside questions, the row names line up at the left.
+120. **The site's own pages print more cleanly.** The homepage, abbreviations, glossary, corrections log, competency map, search results and games pages end with the same short line as the chapters,
+     without the "Home" link, the Theme button or footer links (`SITE_PAPER` in `optimize_site.py`).
+121. **The chapter menu shows where you are.** It opens with the current page in view, on a computer and on a phone, and never moves while the reader scrolls it. In more than half of the tries before, the current line was out of sight.
+     On phones, new versions of Chrome and Edge drew the menu taller than the screen in 21 chapters (16 of them in Survival Math), so References, About This Book and the Theme button were out of reach: fixed. Chapter 36 has its Menu button in the top bar like the others, and the bar stays in view.
+122. **The same arrows on "Previous", "Next" and "Next chapter"** in all 73 chapters.
+123. **On a phone the lab values are a ruled list**, like the other lists on the site, and no longer sit inside a box.
+124. **"Previous" and "Next" above the links at the bottom of every page.** Six chapters (20, 21, 25, 28, 29, 31) showed only a title and an arrow, and chapter 28's start page had no link at the bottom at all. All 1,307 pages checked.
+125. **Mixed Practice questions look like the chapter questions**: the question text is bold, "Question 1 of 10" is said once, and the introduction is hidden while you answer.
+126. **The corrections log is a ruled list on a phone**: date and book, the place, then the correction. It was a table that had to be dragged sideways to read each correction.
+127. **"Choose one for each row" questions fit a phone in Clinical Skills.** Each statement has its answers under it, by name, with room to tap. Before, the statements were squeezed into a narrow column and in several questions the last answers were off the screen. Same layout as in the med-surg book; no change on a computer or on paper.

@@ -95,7 +95,11 @@ CSS = """
 .q select{font:inherit;margin:0 .25rem;max-width:100%;padding:.4rem .5rem;border:2px solid var(--muted,#55616f);border-radius:6px;background:var(--surface,#fff);color:inherit}
 .q .opt.pick{display:flex;gap:.6rem;align-items:center}.q .opt.pick select{flex:none}
 .q .qtab{width:100%;border-collapse:collapse;margin:.6rem 0}.q .qtab th,.q .qtab td{border:1px solid var(--line,#c9d1dc);padding:.45rem .5rem;text-align:center;vertical-align:middle}
-.q .qtab th[scope=row]{text-align:left;font-weight:400}.q .qtab input{width:1.25rem;height:1.25rem}
+.q .qtab th[scope=row]{text-align:left;font-weight:400}.q .qtab input{width:1.25rem;height:1.25rem}.q .qtab td label{display:block;cursor:pointer}.q .qtab td label span{display:none}
+@media screen and (max-width:46rem){html.bk main .q .qtab.qtab :is(tbody,tr,th[scope=row],td),html.bk main .q .qtab.qtab{display:block;width:auto;min-width:0;text-align:left}
+html.bk main .q .qtab.qtab thead{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
+html.bk main .q .qtab.qtab tbody tr{padding:.8rem 0 .5rem;border-bottom:1px solid var(--line)}html.bk main .q .qtab.qtab :is(th[scope=row],td){padding:0!important;border:0!important}
+.q .qtab td label{display:flex;align-items:center;gap:.7rem;min-height:44px}.q .qtab td label span{display:inline}.q .qtab td input{flex:none;margin:0 0 0 .2rem}}
 .q .cloze{line-height:2.4}.q .grp{margin:.8rem 0 0;padding:.4rem .8rem .8rem;border:1px solid var(--line,#c9d1dc);border-radius:8px}.q .grp legend{font-weight:700;padding:0 .3rem;font-size:1rem}
 .q .good{outline:3px solid #2E7D4F;outline-offset:1px}.q .bad{outline:3px dashed #B3261E;outline-offset:1px}
 .box-rn-focus{border-left-color:#5a4b81}
@@ -121,7 +125,7 @@ function qCard(q){
   else if(T==="order"){fs.appendChild(el("p",{class:"small"},"Give each step its place in the order.")); q.opts.forEach(function(o,i){var d=el("div",{class:"opt pick"}), L=AZ[i].toUpperCase();
     d.appendChild(sel(q.opts.map(function(_,j){return [j,String(j+1)];}),"Place of step "+L)); d.appendChild(el("span",{class:"let"},L+".")); d.appendChild(el("span",null,o)); fs.appendChild(d);});}
   else if(T==="matrix"){var t='<table class="qtab"><thead><tr><th scope="col">Choose one for each row</th>'+q.cols.map(function(c){return '<th scope="col">'+c+'</th>';}).join("")+'</tr></thead><tbody>';
-    q.rows.forEach(function(r,i){t+='<tr><th scope="row">'+(i+1)+'. '+r+'</th>'+q.cols.map(function(c,j){return '<td><input type="radio" name="m-'+q.id+'-'+i+'" value="'+j+'" aria-label="'+strip("Row "+(i+1)+": "+c).replace(/"/g,"&quot;")+'"></td>';}).join("")+'</tr>';}); fs.appendChild(el("div",{class:"tbl"},t+'</tbody></table>'));}
+    q.rows.forEach(function(r,i){t+='<tr><th scope="row">'+(i+1)+'. '+r+'</th>'+q.cols.map(function(c,j){return '<td><label><input type="radio" name="m-'+q.id+'-'+i+'" value="'+j+'" aria-label="'+strip("Row "+(i+1)+": "+c).replace(/"/g,"&quot;")+'"><span>'+c+'</span></label></td>';}).join("")+'</tr>';}); fs.appendChild(el("div",{class:"tbl"},t+'</tbody></table>'));}
   else if(T==="cloze"){var p=el("p",{class:"cloze"}); q.text.split(/\\[\\[\\d\\]\\]/).forEach(function(s,i){p.appendChild(el("span",null,s)); if(i<q.drops.length) p.appendChild(sel(q.drops[i].map(function(o,j){return [j,o];}),"Blank "+(i+1)));}); fs.appendChild(p);}
   else q.groups.forEach(function(g,i){var f=el("fieldset",{class:"grp"}); f.appendChild(el("legend",null,g.label+" (choose "+g.ans.length+")")); choices(f,g.opts,g.ans.length>1?"checkbox":"radio","g-"+q.id+"-"+i,String(i)); fs.appendChild(f);});
   function read(){

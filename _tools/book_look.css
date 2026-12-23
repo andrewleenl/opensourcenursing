@@ -141,12 +141,30 @@ html.bk :is(main,#_) .bk-opt>*{min-width:0;overflow-wrap:anywhere}
 html.bk :is(main,#_) .q-data{overflow-x:auto}
 html.bk :is(main,#_) .q-data :is(th,td){padding-left:.35rem;padding-right:.35rem}
 }
+html.bk :is(main,#_) .q-data tbody th{text-align:left;border-bottom:1px solid var(--line)}
 /* On paper the chapters keep their own plain style, but the name of the chapter is printed once */
 @media print{
 html.bk .bk-oldk{display:none!important}
 html.bk .bk-kicker{margin:0 0 .3rem;font-size:8.5pt;font-weight:700;letter-spacing:.05em;text-transform:uppercase}
 html.bk :is(h1,h2,h3,h4,figcaption,caption){break-after:avoid}
 html.bk :is(figure,tr,li,.bk-q){break-inside:avoid}
+/* bow-ties sit in three columns on paper, and rows with one answer each stay a table, so a question fits in the space that is left */
+html.bk :is(main,#_) .bk-q .qf-bow,html.bk :is(main,#_) .bk-q fieldset:has(>.grp){display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:0 8pt;align-items:start}
+html.bk :is(main,#_) .bk-q fieldset:has(>.grp)>:not(.grp){grid-column:1/-1}
+html.bk :is(main,#_) .bk-q :is(.qf-bow>fieldset,.grp){margin:0 0 6pt;padding:4pt 6pt 6pt}
+html.bk :is(main,#_) .bk-q :is(.qf-bow,.grp) :is(.qf-pick,.bk-opt){padding:3pt 0;gap:5pt;font-size:9.5pt;line-height:1.35}
+html.bk :is(main,#_) .bk-q table :is(th,td){padding:3.5pt 5pt;font-size:9.5pt;line-height:1.35}
+html.bk :is(main,#_) .bk-q table :is(tbody th,tr>:first-child){text-align:left}
+html.bk :is(main,#_) .bk-q .qf-row{padding:3pt 0}
+html.bk :is(main,#_) .bk-q select{appearance:none;min-width:26pt;min-height:22pt;padding:2pt 5pt;border:1pt solid #555;border-radius:3pt;background:none;text-align:center}
+html.bk :is(main,#_) .bk-q select:has(option:first-child:checked){color:transparent}
+/* every printed section ends with the site, the author and the licence in small type, and without the links */
+html.bk .osn-footer.osn-footer{display:block!important;margin:12pt 0 0!important;padding:5pt 0 0!important;border:0!important;border-top:.75pt solid #999!important;background:none!important;color:#333!important;font-size:8.5pt!important;line-height:1.4;break-inside:avoid}
+html.bk .osn-footer.osn-footer p{max-width:none;margin:0;font-size:inherit}
+html.bk .osn-footer.osn-footer .osn-foot-links{display:none!important}
+html.bk :is(.wrap,.layout,main,main .bk-wrap,main .page){padding-bottom:0!important;margin-bottom:0!important}
+html.bk main :is(.bk-wrap,.page,.page-body)>:last-child{margin-bottom:0!important}
+html.bk :is(.wrap,.layout,main){min-height:0!important}
 /* browsers leave out background colours, so white numbers and labels vanished: these few keep theirs */
 html.bk :is(main,#_) :is(ol.steps,ol.takeaways,ol.sm-checks)>li::before,html.bk :is(main,#_) :is(.stage,.badge,.box-label,.tag,kbd.op){-webkit-print-color-adjust:exact;print-color-adjust:exact}
 html.bk :is(main,#_) .tbl{clear:both}

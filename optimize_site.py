@@ -1721,6 +1721,19 @@ def chapter_pdfs(all_pages):
     return out, json.dumps(now, indent=1, sort_keys=True) + "\n"
 
 
+# ---------------------------------------------------------------- The site's own pages on paper: a short last line, and no buttons or links that only work on a screen
+SITE_PAPER = '''<style id="osn-site-paper">
+@media print{
+html body .site-footer{margin:12pt 0 0;padding:5pt 0 0;border:0;border-top:.75pt solid #999;background:none;color:#333;font-size:8.5pt;line-height:1.4;break-inside:avoid}
+html body .site-footer-inner{display:block;max-width:none;margin:0;padding:0}
+html body :is(.site-footer .footer-links,p.back,#searchMore,#themeBtn){display:none!important}
+html body main{min-height:0!important;padding-bottom:0!important;margin-bottom:0!important}
+html body main>:last-child{margin-bottom:0}
+}
+</style>
+'''
+
+
 # ---------------------------------------------------------------- Back to a list that was narrowed with its find box
 KEEP_BOX = re.compile(r'id="(?:glFind|logQ|csQ|smQ|rfQ|findq|chSearchInput)"')
 KEEP = r'''<script id="osn-keep">
@@ -2087,7 +2100,7 @@ NEXT_JS = r'''<script id="osn-next-chapter">
     if(!pager || pager.querySelectorAll("a").length !== 1 || location.hash.slice(1) !== NEXT.last) return;
     var a = document.createElement("a"), s = document.createElement("small");
     a.className = "next"; a.rel = "next"; a.href = NEXT.file;
-    s.textContent = "Next chapter"; a.appendChild(s); a.appendChild(document.createTextNode(NEXT.title));
+    s.textContent = "Next chapter \u2192"; a.appendChild(s); a.appendChild(document.createTextNode(NEXT.title));
     pager.appendChild(a);
   }
   function soon(){ setTimeout(add, 0); }   /* after the chapter has drawn the page */
@@ -2236,6 +2249,8 @@ html body #side.osn-side .osn-s-all[hidden]{display:none}
 .osn-hits a{display:block;padding:8px 10px;border:1px solid var(--sm-line);border-radius:6px;background:var(--sm-field);color:var(--sm-ink);font-size:13.5px;line-height:1.4;text-decoration:none;overflow-wrap:anywhere}
 .osn-hits a:hover{background:var(--sm-cur)}
 .osn-hits a strong{display:block;color:var(--sm-title);font-size:14px}
+/* on a phone the menu fills the screen below the top bar and scrolls by itself. "align-self:start" made new browsers give it the height of all its lines, so the last ones were out of reach */
+@media (max-width:56.25em){html body #side.osn-side{align-self:stretch}}
 /* the results of every chapter: a ruled list with one preview each (SIDE_JS) */
 html body #side.osn-side :is(#results,#searchResults,#sr) :is(ul,ol,li){list-style:none!important;margin:0!important;padding:0!important;border:0!important;background:none!important}
 html body #side.osn-side :is(a,button).osn-r{display:block!important;width:100%!important;min-height:44px!important;margin:0!important;padding:9px 4px!important;border:0!important;border-top:1px solid var(--sm-track)!important;border-radius:0!important;background:none!important;box-shadow:none!important;color:var(--sm-ink)!important;font-size:13.5px!important;font-weight:400!important;line-height:1.45!important;text-align:left!important;text-decoration:none!important;white-space:normal!important;overflow-wrap:anywhere}
@@ -2265,6 +2280,31 @@ SIDE_JS = r'''/* One side menu for every chapter (optimize_site.py). Each chapte
     if(is(c.lastElementChild, "#terms")) s.prepend(c.lastElementChild);
   }
   sort(); new MutationObserver(sort).observe(toc, {childList: true, subtree: true});
+  /* The menu scrolls by itself: when another page opens, bring its line into view. Leave it alone at any other time, so it never moves under the reader's hand. */
+  var last = "", soon = 0;
+  function show(){
+    var a = toc.querySelector("[aria-current]"), s = toc;
+    if(!a || a.getAttribute("href") === last || !a.getClientRects().length) return;
+    while(s && s !== document.body && !/auto|scroll/.test(getComputedStyle(s).overflowY)) s = s.parentElement;
+    if(!s || s === document.body) return;
+    var r = a.getBoundingClientRect(), b = s.getBoundingClientRect(), low = Math.min(b.bottom, innerHeight);
+    if(b.right <= 0 || b.left >= innerWidth) return;   /* the menu of a phone, while it is closed */
+    last = a.getAttribute("href");
+    if(r.top < Math.max(b.top, 0) + 8 || r.bottom > low - 8) s.scrollTo({top: s.scrollTop + r.top - b.top - (low - b.top) / 2, behavior: "instant"});
+  }
+  function later(){ clearTimeout(soon); soon = setTimeout(show, 60); }
+  new MutationObserver(later).observe(toc, {childList: true, subtree: true, attributes: true, attributeFilter: ["aria-current"]});
+  new IntersectionObserver(later).observe(toc); addEventListener("load", later); later();
+  /* On a phone the menu opens at the page being read. In a few chapters it opens above the text and the whole page scrolls. */
+  document.addEventListener("click", function(e){
+    if(!e.target.closest || !e.target.closest(".osn-header button,.menu-btn")) return;
+    setTimeout(function(){
+      last = ""; show();
+      var on = document.activeElement, a = toc.querySelector("[aria-current]"), r = a && a.getClientRects().length && a.getBoundingClientRect();
+      if(r && getComputedStyle(side).position === "static" && innerWidth < 900 && (r.top < 60 || r.bottom > innerHeight)) scrollBy({top: r.top - innerHeight / 2, behavior: "instant"});
+      if(r && side.contains(on) && on !== a) a.focus({preventScroll: true});   /* chapters that move the keyboard into the menu: to the same line */
+    }, 120);
+  });
   var parts = [], kids = side.children, i, e;
   for(i = 0; i < kids.length; i++){
     e = kids[i];
@@ -2458,6 +2498,8 @@ def site_extras(all_pages, dry):
         kind = kind_of(page)
         text = set_block(text, "osn-theme-early", THEME_EARLY, "head-start")
         text = set_block(text, "osn-theme-sync", THEME_LATE, "body-end")
+        if 'class="site-footer-inner"' in text and kind not in BOOKS:
+            text = set_block(text, "osn-site-paper", SITE_PAPER, "head-end")
         if KEEP_BOX.search(text) and 'id="data"' not in text:
             text = set_block(text, "osn-keep", KEEP, "body-end")
         if kind in BOOKS and chapter_data(text):

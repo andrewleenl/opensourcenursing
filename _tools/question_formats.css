@@ -29,7 +29,7 @@ html.bk main .qf .qf-bow legend{padding:0 .3rem;font-size:1rem;font-weight:700;c
 .qf .qf-say{font-size:.85rem;font-weight:700}
 .qf-msg{margin:.6rem 0 0;font-weight:700;color:var(--link)}
 .qf-msg:empty{display:none}
-@media (max-width:46rem){.qf .qf-bow{grid-template-columns:1fr}
+@media screen and (max-width:46rem){.qf .qf-bow{grid-template-columns:1fr}
  .qf .qf-tab,.qf .qf-tab tbody,.qf .qf-tab tr,.qf .qf-tab tbody th,.qf .qf-tab td{display:block;text-align:left}
  .qf .qf-tab thead{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
  .qf .qf-tab td{border-top:0;padding:.15rem .3rem}.qf .qf-tab label{justify-content:flex-start;gap:.6rem;min-height:2.4rem}.qf .qf-tab label span{display:inline}}

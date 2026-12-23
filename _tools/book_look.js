@@ -100,7 +100,19 @@
     all("dl").forEach(function(d){ if(d.querySelectorAll("dt").length > 8 && !d.closest(".box")) cls(d, "bk-gloss"); });
   }
   var obs = new MutationObserver(run);
-  function run(){ obs.disconnect(); try { mark(); } catch(e){ if(window.console) console.error(e); } finally { obs.observe(main, {childList: true, subtree: true}); } }
-  window.addEventListener("hashchange", function(){ setTimeout(run, 0); });
+  function arrows(){   /* the same arrows in every chapter, on the start page too */
+    document.querySelectorAll(".pager a > :first-child").forEach(function(e){
+      var t = e.textContent.trim(); if(!e.children.length && /^(Previous|Next)$/.test(t)) e.textContent = t === "Next" ? "Next \u2192" : "\u2190 Previous";
+      var x = e.nextSibling, y = x && x.textContent.replace(/^\s*\u2190\s*|\s*\u2192\s*$/g, "");   /* one arrow for each link */
+      if(x && !(x.children && x.children.length) && y !== x.textContent) x.textContent = y;
+    });
+    document.querySelectorAll(".pager > a").forEach(function(a){   /* links that are only a title and an arrow get the same label line */
+      var t = a.textContent.trim(), m = !a.children.length && (/^(\u2190)\s*(.+)$/.exec(t) || /^(.+?)\s*(\u2192)$/.exec(t)); if(!m) return;
+      var back = m[1] === "\u2190", s = document.createElement("small"); s.textContent = back ? "\u2190 Previous" : "Next \u2192";
+      a.textContent = back ? m[2] : m[1]; a.insertBefore(s, a.firstChild);
+    });
+  }
+  function run(){ obs.disconnect(); arrows(); try { mark(); } catch(e){ if(window.console) console.error(e); } finally { obs.observe(main, {childList: true, subtree: true}); } }
+  window.addEventListener("hashchange", function(){ setTimeout(run, 0); }); window.addEventListener("load", function(){ setTimeout(arrows, 0); });
   run();
 })();

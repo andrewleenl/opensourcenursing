@@ -575,6 +575,19 @@ a,button,summary,[role=button]{font-family:"OSN Chevron",var(--osn-font,"Atkinso
 .meta{font-size:.875rem;color:var(--muted)}
 .back{margin:0 0 18px}
 table.booktabs caption{text-align:left;font-weight:700;color:var(--primary);padding:0 0 8px}
+/* on a phone the log is a ruled list: date and book, then the place, then the correction */
+@media screen and (max-width:48em){
+#logTable{padding:0;border:0;border-radius:0;background:none;box-shadow:none;overflow:visible}
+#logTable :is(table,caption,tbody,tr){display:block;width:auto;min-width:0;border:0}
+#logTable thead{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
+#logTable tbody{border-top:2px solid var(--primary)}
+#logTable tbody tr{padding:14px 0;border-bottom:1px solid var(--line)}
+#logTable tbody tr[hidden]{display:none}
+#logTable tbody td{display:block;width:auto;padding:0;border:0;background:none;font-size:1rem;line-height:1.55}
+#logTable tbody td:nth-child(-n+2){display:inline;font-size:.875rem;color:var(--muted)}
+#logTable tbody td:nth-child(2)::before{content:"\00b7";margin:0 .45em}
+#logTable tbody td:nth-child(3){margin:2px 0;font-weight:700;color:var(--primary)}
+}
 .site-header a.brand-block{text-decoration:none}
 .footer-links{display:flex;flex-wrap:wrap;gap:8px;margin-top:8px}
 </style>
@@ -652,6 +665,15 @@ main:focus{outline:none}
 .foot-link:hover{text-decoration-thickness:2px}
 .back{margin:0 0 8px}
 main.page li>a:not([class]){color:var(--primary);font-weight:600;text-decoration-thickness:1px;text-underline-offset:3px}
+</style>
+<style id="osn-site-paper">
+@media print{
+html body .site-footer{margin:12pt 0 0;padding:5pt 0 0;border:0;border-top:.75pt solid #999;background:none;color:#333;font-size:8.5pt;line-height:1.4;break-inside:avoid}
+html body .site-footer-inner{display:block;max-width:none;margin:0;padding:0}
+html body :is(.site-footer .footer-links,p.back,#searchMore,#themeBtn){display:none!important}
+html body main{min-height:0!important;padding-bottom:0!important;margin-bottom:0!important}
+html body main>:last-child{margin-bottom:0}
+}
 </style>
 </head>
 <body>

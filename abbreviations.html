@@ -662,6 +662,15 @@ html{scroll-behavior:auto!important}
 @media (max-width:40em){.gl-az,.gl-tools label{display:none}.gl-tools{padding:8px 0}}
 @media print{.gl-tools{display:none}.gl{columns:2;font-size:9pt}.gl dl>div{break-inside:avoid;padding:3pt 0}}
 </style>
+<style id="osn-site-paper">
+@media print{
+html body .site-footer{margin:12pt 0 0;padding:5pt 0 0;border:0;border-top:.75pt solid #999;background:none;color:#333;font-size:8.5pt;line-height:1.4;break-inside:avoid}
+html body .site-footer-inner{display:block;max-width:none;margin:0;padding:0}
+html body :is(.site-footer .footer-links,p.back,#searchMore,#themeBtn){display:none!important}
+html body main{min-height:0!important;padding-bottom:0!important;margin-bottom:0!important}
+html body main>:last-child{margin-bottom:0}
+}
+</style>
 </head>
 <body>
 <a class="skip-link" href="#main">Skip to content</a>

@@ -660,7 +660,8 @@ html[data-theme="dark"]{--ok:#7CC793;--ok-soft:#1C3324;--bad:#F09A8C;--bad-soft:
 .mx-card{padding:1.2rem 1.25rem;background:var(--surface);border:1px solid var(--line);border-top:3px solid var(--primary);border-radius:0 0 6px 6px}
 .mx-card h2{margin:0;font-size:1.05rem;color:var(--ink)}
 .mx-card h2 span{margin-left:.5rem;padding:.05rem .55rem;border:1px solid var(--line-strong);border-radius:99px;font-size:.78rem;font-weight:600}
-.mx-stem{margin:.7rem 0 1rem;font-size:1.05rem;line-height:1.6}
+.mx-stem{margin:.7rem 0 1rem;font-size:1.05rem;font-weight:600;line-height:1.5}
+.page:has(#mxQuiz:not([hidden])) .lead{display:none}   /* the introduction is for the form, not for every question */
 .mx-card fieldset{min-width:0;margin:0;padding:0;border:0}
 .mx-card legend{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
 .mx-opt{display:flex;gap:.6rem;align-items:flex-start;min-height:44px;margin:.5rem 0;padding:.6rem .8rem;border:1px solid var(--line);border-radius:4px;line-height:1.5;cursor:pointer}
@@ -688,6 +689,15 @@ html[data-theme="dark"]{--ok:#7CC793;--ok-soft:#1C3324;--bad:#F09A8C;--bad-soft:
 .mx :is(h2,.mx-fb h3):focus{outline:none}
 @media (max-width:35em){.mx-row{grid-template-columns:1fr}}
 @media print{.mx-act,.mx-bar,.mx form{display:none}}
+</style>
+<style id="osn-site-paper">
+@media print{
+html body .site-footer{margin:12pt 0 0;padding:5pt 0 0;border:0;border-top:.75pt solid #999;background:none;color:#333;font-size:8.5pt;line-height:1.4;break-inside:avoid}
+html body .site-footer-inner{display:block;max-width:none;margin:0;padding:0}
+html body :is(.site-footer .footer-links,p.back,#searchMore,#themeBtn){display:none!important}
+html body main{min-height:0!important;padding-bottom:0!important;margin-bottom:0!important}
+html body main>:last-child{margin-bottom:0}
+}
 </style>
 </head>
 <body>
@@ -787,8 +797,8 @@ html[data-theme="dark"]{--ok:#7CC793;--ok-soft:#1C3324;--bad:#F09A8C;--bad-soft:
   function draw(focus) {
     var q = byId[S.ids[S.at]], c = D.chapters[q.c], picked = S.pick[q.id] || [], done = !!S.done[q.id], last = S.at === S.ids.length - 1;
     show(quiz);
-    quiz.innerHTML = '<p class="mx-note">Question ' + (S.at + 1) + " of " + S.ids.length + '</p><div class="mx-bar" aria-hidden="true"><i style="width:' + Math.round(100 * (S.at + (done ? 1 : 0)) / S.ids.length) + '%"></i></div>' +
-      '<div class="mx-card' + (done ? " mx-done" : "") + '"><h2 tabindex="-1" id="mxH">Question ' + (S.at + 1) + (q.rn ? " <span>RN</span>" : "") + '</h2><div class="mx-stem" id="mxS">' + q.s + "</div>" +
+    quiz.innerHTML = '<div class="mx-bar" aria-hidden="true"><i style="width:' + Math.round(100 * (S.at + (done ? 1 : 0)) / S.ids.length) + '%"></i></div>' +
+      '<div class="mx-card' + (done ? " mx-done" : "") + '"><h2 tabindex="-1" id="mxH">Question ' + (S.at + 1) + " of " + S.ids.length + (q.rn ? " <span>RN</span>" : "") + '</h2><div class="mx-stem" id="mxS">' + q.s + "</div>" +
       (q.w ? '<div class="mx-num"><label for="mxA">Your answer</label><input type="text" id="mxA" inputmode="decimal" autocomplete="off" aria-describedby="mxS mxU" value="' + String(picked[0] || "").replace(/[&"<]/g, "") + '"' + (done ? " disabled" : "") + '><span id="mxU">' + q.u + "</span></div>" :
       '<fieldset aria-describedby="mxS"><legend>Question ' + (S.at + 1) + " options</legend>" + q.o.map(function (o, i) {
         var l = "abcdefghij".charAt(i), on = picked.indexOf(l) >= 0, good = q.a.indexOf(l) >= 0;

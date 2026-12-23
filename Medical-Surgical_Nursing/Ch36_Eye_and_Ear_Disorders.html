@@ -737,6 +737,7 @@ details.all dt .ok { color: var(--ok); font-family: var(--font-body); font-size:
    SITE SHELL — header, footer and dark mode matched to index.html (Nov 2026)
    ========================================================================== */
 :root { --hdr: 76px; }
+@media (min-width: 56.3125em) { .osn-header .menu-btn { display: none; } }
 .osn-header {
   position: sticky; top: 0; z-index: 25;
   background: var(--surface);
@@ -771,13 +772,14 @@ details.all dt .ok { color: var(--ok); font-family: var(--font-body); font-size:
 .osn-footer a { color: var(--terracotta); }
 .osn-footer a.mail { color: var(--accent); font-weight: 700; }
 @media (max-width: 56.25em) {
-  .osn-header { position: static; }
+  .osn-header { position: sticky; }  .topbar { display: none; }
   .osn-header-inner { height: auto; padding: 12px 16px; }
   .osn-h-crest { width: 40px; height: 40px; font-size: 18px; }
   .osn-h-txt strong { font-size: 18px; }
   .osn-h-book { display: none; }
   .app { min-height: 0; }
-  .side { top: 0; height: auto; }
+  .side { top: 5rem; height: auto; z-index: 24; }  .scrim { z-index: 23; }
+  @media (max-width: 40em) { .side { top: 4.25rem; } }
 }
 @media (max-width: 32.5em) { .osn-h-txt span { display: none; } }
 @media print { .osn-header, .osn-footer { display: none !important; } }
@@ -1061,6 +1063,8 @@ html body #side.osn-side .osn-s-all[hidden]{display:none}
 .osn-hits a{display:block;padding:8px 10px;border:1px solid var(--sm-line);border-radius:6px;background:var(--sm-field);color:var(--sm-ink);font-size:.84375rem;line-height:1.4;text-decoration:none;overflow-wrap:anywhere}
 .osn-hits a:hover{background:var(--sm-cur)}
 .osn-hits a strong{display:block;color:var(--sm-title);font-size:.875rem}
+/* on a phone the menu fills the screen below the top bar and scrolls by itself. "align-self:start" made new browsers give it the height of all its lines, so the last ones were out of reach */
+@media (max-width:56.25em){html body #side.osn-side{align-self:stretch}}
 /* the results of every chapter: a ruled list with one preview each (SIDE_JS) */
 html body #side.osn-side :is(#results,#searchResults,#sr) :is(ul,ol,li){list-style:none!important;margin:0!important;padding:0!important;border:0!important;background:none!important}
 html body #side.osn-side :is(a,button).osn-r{display:block!important;width:100%!important;min-height:44px!important;margin:0!important;padding:9px 4px!important;border:0!important;border-top:1px solid var(--sm-track)!important;border-radius:0!important;background:none!important;box-shadow:none!important;color:var(--sm-ink)!important;font-size:.84375rem!important;font-weight:400!important;line-height:1.45!important;text-align:left!important;text-decoration:none!important;white-space:normal!important;overflow-wrap:anywhere}
@@ -1107,7 +1111,7 @@ html.bk main .qf .qf-bow legend{padding:0 .3rem;font-size:1rem;font-weight:700;c
 .qf .qf-say{font-size:.85rem;font-weight:700}
 .qf-msg{margin:.6rem 0 0;font-weight:700;color:var(--link)}
 .qf-msg:empty{display:none}
-@media (max-width:46rem){.qf .qf-bow{grid-template-columns:1fr}
+@media screen and (max-width:46rem){.qf .qf-bow{grid-template-columns:1fr}
  .qf .qf-tab,.qf .qf-tab tbody,.qf .qf-tab tr,.qf .qf-tab tbody th,.qf .qf-tab td{display:block;text-align:left}
  .qf .qf-tab thead{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
  .qf .qf-tab td{border-top:0;padding:.15rem .3rem}.qf .qf-tab label{justify-content:flex-start;gap:.6rem;min-height:2.4rem}.qf .qf-tab label span{display:inline}}
@@ -1309,12 +1313,30 @@ html.bk :is(main,#_) .bk-opt>*{min-width:0;overflow-wrap:anywhere}
 html.bk :is(main,#_) .q-data{overflow-x:auto}
 html.bk :is(main,#_) .q-data :is(th,td){padding-left:.35rem;padding-right:.35rem}
 }
+html.bk :is(main,#_) .q-data tbody th{text-align:left;border-bottom:1px solid var(--line)}
 /* On paper the chapters keep their own plain style, but the name of the chapter is printed once */
 @media print{
 html.bk .bk-oldk{display:none!important}
 html.bk .bk-kicker{margin:0 0 .3rem;font-size:8.5pt;font-weight:700;letter-spacing:.05em;text-transform:uppercase}
 html.bk :is(h1,h2,h3,h4,figcaption,caption){break-after:avoid}
 html.bk :is(figure,tr,li,.bk-q){break-inside:avoid}
+/* bow-ties sit in three columns on paper, and rows with one answer each stay a table, so a question fits in the space that is left */
+html.bk :is(main,#_) .bk-q .qf-bow,html.bk :is(main,#_) .bk-q fieldset:has(>.grp){display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:0 8pt;align-items:start}
+html.bk :is(main,#_) .bk-q fieldset:has(>.grp)>:not(.grp){grid-column:1/-1}
+html.bk :is(main,#_) .bk-q :is(.qf-bow>fieldset,.grp){margin:0 0 6pt;padding:4pt 6pt 6pt}
+html.bk :is(main,#_) .bk-q :is(.qf-bow,.grp) :is(.qf-pick,.bk-opt){padding:3pt 0;gap:5pt;font-size:9.5pt;line-height:1.35}
+html.bk :is(main,#_) .bk-q table :is(th,td){padding:3.5pt 5pt;font-size:9.5pt;line-height:1.35}
+html.bk :is(main,#_) .bk-q table :is(tbody th,tr>:first-child){text-align:left}
+html.bk :is(main,#_) .bk-q .qf-row{padding:3pt 0}
+html.bk :is(main,#_) .bk-q select{appearance:none;min-width:26pt;min-height:22pt;padding:2pt 5pt;border:1pt solid #555;border-radius:3pt;background:none;text-align:center}
+html.bk :is(main,#_) .bk-q select:has(option:first-child:checked){color:transparent}
+/* every printed section ends with the site, the author and the licence in small type, and without the links */
+html.bk .osn-footer.osn-footer{display:block!important;margin:12pt 0 0!important;padding:5pt 0 0!important;border:0!important;border-top:.75pt solid #999!important;background:none!important;color:#333!important;font-size:8.5pt!important;line-height:1.4;break-inside:avoid}
+html.bk .osn-footer.osn-footer p{max-width:none;margin:0;font-size:inherit}
+html.bk .osn-footer.osn-footer .osn-foot-links{display:none!important}
+html.bk :is(.wrap,.layout,main,main .bk-wrap,main .page){padding-bottom:0!important;margin-bottom:0!important}
+html.bk main :is(.bk-wrap,.page,.page-body)>:last-child{margin-bottom:0!important}
+html.bk :is(.wrap,.layout,main){min-height:0!important}
 /* browsers leave out background colours, so white numbers and labels vanished: these few keep theirs */
 html.bk :is(main,#_) :is(ol.steps,ol.takeaways,ol.sm-checks)>li::before,html.bk :is(main,#_) :is(.stage,.badge,.box-label,.tag,kbd.op){-webkit-print-color-adjust:exact;print-color-adjust:exact}
 html.bk :is(main,#_) .tbl{clear:both}
@@ -1419,9 +1441,8 @@ html.bk :is(main,#_) .bk-pic:hover .bk-zoom,html.bk :is(main,#_) .bk-zoom:focus-
 </head>
 <body>
 <a class="skip" href="#main">Skip to content</a>
-<header class="osn-header"><div class="osn-header-inner"><a class="osn-brand" href="../index.html"><div class="osn-h-crest"><img class="osn-logo-mark" src="../assets/img/logo/osn-mark-88b65076.svg" width="224" height="210" alt=""></div><div class="osn-h-txt"><strong><img class="osn-logo-title on-light" src="../assets/img/logo/osn-title-light-b0d1d3cc.svg" width="1056" height="102" alt="OpenSourceNursing.ca"><img class="osn-logo-title on-dark" src="../assets/img/logo/osn-title-dark-8bb4c8c0.svg" width="1056" height="102" alt="OpenSourceNursing.ca"></strong><span class="osn-tagline">Open educational resources for Canadian nursing</span></div></a><span class="osn-h-book">Medical-Surgical Nursing: A Canadian Open Text</span></div></header>
+<header class="osn-header"><div class="osn-header-inner"><a class="osn-brand" href="../index.html"><div class="osn-h-crest"><img class="osn-logo-mark" src="../assets/img/logo/osn-mark-88b65076.svg" width="224" height="210" alt=""></div><div class="osn-h-txt"><strong><img class="osn-logo-title on-light" src="../assets/img/logo/osn-title-light-b0d1d3cc.svg" width="1056" height="102" alt="OpenSourceNursing.ca"><img class="osn-logo-title on-dark" src="../assets/img/logo/osn-title-dark-8bb4c8c0.svg" width="1056" height="102" alt="OpenSourceNursing.ca"></strong><span class="osn-tagline">Open educational resources for Canadian nursing</span></div></a><span class="osn-h-book">Medical-Surgical Nursing: A Canadian Open Text</span><button class="btn menu-btn" type="button" id="menuBtn" aria-controls="side" aria-expanded="false">Menu</button></div></header>
 <div class="topbar">
-  <button class="chipbtn" id="menuBtn" aria-controls="side" aria-expanded="false">Menu</button>
   <span class="t" id="topTitle"></span>
 </div>
 <div class="scrim" id="scrim" hidden></div>
@@ -2018,6 +2039,31 @@ html.bk :is(main,#_) .bk-pic:hover .bk-zoom,html.bk :is(main,#_) .bk-zoom:focus-
     if(is(c.lastElementChild, "#terms")) s.prepend(c.lastElementChild);
   }
   sort(); new MutationObserver(sort).observe(toc, {childList: true, subtree: true});
+  /* The menu scrolls by itself: when another page opens, bring its line into view. Leave it alone at any other time, so it never moves under the reader's hand. */
+  var last = "", soon = 0;
+  function show(){
+    var a = toc.querySelector("[aria-current]"), s = toc;
+    if(!a || a.getAttribute("href") === last || !a.getClientRects().length) return;
+    while(s && s !== document.body && !/auto|scroll/.test(getComputedStyle(s).overflowY)) s = s.parentElement;
+    if(!s || s === document.body) return;
+    var r = a.getBoundingClientRect(), b = s.getBoundingClientRect(), low = Math.min(b.bottom, innerHeight);
+    if(b.right <= 0 || b.left >= innerWidth) return;   /* the menu of a phone, while it is closed */
+    last = a.getAttribute("href");
+    if(r.top < Math.max(b.top, 0) + 8 || r.bottom > low - 8) s.scrollTo({top: s.scrollTop + r.top - b.top - (low - b.top) / 2, behavior: "instant"});
+  }
+  function later(){ clearTimeout(soon); soon = setTimeout(show, 60); }
+  new MutationObserver(later).observe(toc, {childList: true, subtree: true, attributes: true, attributeFilter: ["aria-current"]});
+  new IntersectionObserver(later).observe(toc); addEventListener("load", later); later();
+  /* On a phone the menu opens at the page being read. In a few chapters it opens above the text and the whole page scrolls. */
+  document.addEventListener("click", function(e){
+    if(!e.target.closest || !e.target.closest(".osn-header button,.menu-btn")) return;
+    setTimeout(function(){
+      last = ""; show();
+      var on = document.activeElement, a = toc.querySelector("[aria-current]"), r = a && a.getClientRects().length && a.getBoundingClientRect();
+      if(r && getComputedStyle(side).position === "static" && innerWidth < 900 && (r.top < 60 || r.bottom > innerHeight)) scrollBy({top: r.top - innerHeight / 2, behavior: "instant"});
+      if(r && side.contains(on) && on !== a) a.focus({preventScroll: true});   /* chapters that move the keyboard into the menu: to the same line */
+    }, 120);
+  });
   var parts = [], kids = side.children, i, e;
   for(i = 0; i < kids.length; i++){
     e = kids[i];
@@ -2969,8 +3015,20 @@ html.bk :is(main,#_) .bk-pic:hover .bk-zoom,html.bk :is(main,#_) .bk-zoom:focus-
     all("dl").forEach(function(d){ if(d.querySelectorAll("dt").length > 8 && !d.closest(".box")) cls(d, "bk-gloss"); });
   }
   var obs = new MutationObserver(run);
-  function run(){ obs.disconnect(); try { mark(); } catch(e){ if(window.console) console.error(e); } finally { obs.observe(main, {childList: true, subtree: true}); } }
-  window.addEventListener("hashchange", function(){ setTimeout(run, 0); });
+  function arrows(){   /* the same arrows in every chapter, on the start page too */
+    document.querySelectorAll(".pager a > :first-child").forEach(function(e){
+      var t = e.textContent.trim(); if(!e.children.length && /^(Previous|Next)$/.test(t)) e.textContent = t === "Next" ? "Next \u2192" : "\u2190 Previous";
+      var x = e.nextSibling, y = x && x.textContent.replace(/^\s*\u2190\s*|\s*\u2192\s*$/g, "");   /* one arrow for each link */
+      if(x && !(x.children && x.children.length) && y !== x.textContent) x.textContent = y;
+    });
+    document.querySelectorAll(".pager > a").forEach(function(a){   /* links that are only a title and an arrow get the same label line */
+      var t = a.textContent.trim(), m = !a.children.length && (/^(\u2190)\s*(.+)$/.exec(t) || /^(.+?)\s*(\u2192)$/.exec(t)); if(!m) return;
+      var back = m[1] === "\u2190", s = document.createElement("small"); s.textContent = back ? "\u2190 Previous" : "Next \u2192";
+      a.textContent = back ? m[2] : m[1]; a.insertBefore(s, a.firstChild);
+    });
+  }
+  function run(){ obs.disconnect(); arrows(); try { mark(); } catch(e){ if(window.console) console.error(e); } finally { obs.observe(main, {childList: true, subtree: true}); } }
+  window.addEventListener("hashchange", function(){ setTimeout(run, 0); }); window.addEventListener("load", function(){ setTimeout(arrows, 0); });
   run();
 })();
 </script>
