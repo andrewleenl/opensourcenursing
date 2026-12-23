@@ -19,7 +19,7 @@ INTRO = '''<p>Giving medications is one of the most frequent things that a nurse
 <li>the <strong>law</strong> for the setting requires an order. In a hospital, this covers every treatment.</li>
 </ul>
 ''' + f"<p>{INITIATE} Section 1.4 takes you through this decision.</p>" + '''
-<p>An order can be a <strong>direct order</strong>, which is for one client, or a <strong>directive</strong>, which is for many clients who meet set conditions. A directive is always in writing (CNO, {y:directives}). Orders for controlled substances must be direct orders (CNO, {y:medication}).</p>
+<p>An order can be a <strong>client-specific order</strong>, which is for one client, or a <strong>directive</strong>, which is for many clients who meet set conditions. A directive is always in writing (CNO, {y:directives}). Orders for controlled substances must be client-specific orders (CNO, {y:medication}).</p>
 <h2 id="order">Is the order clear, complete and appropriate?</h2>
 <p>Accept an order only if it is clear, complete and appropriate. If it is not, <strong>do not give the medication</strong>. Contact the prescriber promptly (CNO, {y:medication}). As an example, one province asks for these parts in every order (Alberta Health Services [AHS], 2018):</p>
 <ul>

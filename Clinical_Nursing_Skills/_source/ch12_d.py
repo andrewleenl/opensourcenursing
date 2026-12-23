@@ -194,7 +194,7 @@ TERMS = list({
  "Best possible medication history (BPMH)": "A list of what a client really takes, from an interview and at least one other reliable source.",
  "Buccal": "Between the cheek and the gum.",
  "Controlled substance": "A medication, such as an opioid or a benzodiazepine, that the law controls closely because it can be misused.",
- "Direct order": "An order for one client. Controlled substances need this kind.",
+ "Client-specific order": "An order for one client, also called a direct order. Controlled substances need this kind.",
  "Directive": "A written order for any client who meets set conditions.",
  "Diversion": "Taking or sending a medication away from the client or place it was meant for.",
  "Dry powder inhaler (DPI)": "A device that gives powder when the client breathes in quickly and deeply.",

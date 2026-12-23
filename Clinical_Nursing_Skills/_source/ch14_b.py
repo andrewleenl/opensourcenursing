@@ -49,7 +49,7 @@ PIV = skill_open('''<p>A peripheral intravenous (IV) catheter is a short, soft t
  (True, "Then <strong>hold the needle still and slide the catheter off it</strong> into the vein, up to the hub.", "The soft catheter goes in, and the needle goes no further.", "Wang et al. (2024); Liu (2025)"),
  (True, "Never push the needle back into the catheter.", "A needle that goes back in can cut off a piece of the catheter.", "Wang et al. (2024)"),
  (True, "<strong>Stop and take it out</strong> if the client feels an electric shock, tingling or numbness, if bright red blood pulses back, or if a lump forms. Do not probe. Press with gauze.", "These are signs of a nerve, an artery, or a leaking vein.", "Boeson et al. (2000), for nerves; Gorski (2024); Liu (2025)"),
- (True, "Release the tourniquet. Press on the vein above the catheter tip.", "Pressure stops the bleeding.", "Liu (2025)"),
+ (True, "Release the tourniquet. Press on the vein above the catheter tip.", "Pressure stops the bleeding.", "HSE (2017); Liu (2025)"),
  (True, "Take out the needle, set off the safety device, and <strong>drop it straight into the sharps container.</strong>", "A used hollow needle is the most dangerous sharp on the ward (Section 2.8).", HSE + "; Liu (2025); O. Reg. 474/07"),
  (False, "Connect the extension set.", "Closes the line.", "HSE (2026)"),
  (True, "<strong>Draw back for blood, then flush with 3 to 5 mL of saline,</strong> slowly. Watch and feel above the site. Swelling, pain or resistance means that the catheter is not in the vein.", "Nothing else goes in until you know that it is in the vein.", HSE + "; Liu (2025); Ontario Health atHome (2025)"),

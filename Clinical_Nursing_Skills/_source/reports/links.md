@@ -1,6 +1,6 @@
 # Reference and link report
 
-Tested 2026-12-22. 1332 ok, 63 undated, 20 redirect, 10 refused, 3 dead.
+Tested 2026-12-23. 1334 ok, 63 undated, 19 redirect, 17 refused, 3 dead.
 
 ## Dead (3)
 
@@ -8,20 +8,27 @@ Tested 2026-12-22. 1332 ok, 63 undated, 20 redirect, 10 refused, 3 dead.
 - Ch 14: https://professionaleducation.blood.ca/en/transfusion/clinical-guide/blood-components (gaierror: [Errno 11001] getaddrinfo failed)
 - Ch 20: https://professionaleducation.blood.ca/en/transfusion/clinical-guide/hemolytic-disease-fetus-and-newborn-and-perinatal-immune (gaierror: [Errno 11001] getaddrinfo failed)
 
-## Site refuses automated visits: open by hand (10)
+## Site refuses automated visits: open by hand (17)
 
 - Ch 4: https://ipac-canada.org/wp-content/uploads/2025/03/Clean-Intermittent-Urethral-Catheterization-Adults-for-Nurses-BPR-May2020.pdf (RemoteDisconnected: Remote end closed connection without response)
+- Ch 5: https://www23.statcan.gc.ca/imdb-bmdi/instrument/5071_Q2_V5-eng.pdf (TimeoutError: The read operation timed out)
 - Ch 6: https://aci.health.nsw.gov.au/__data/assets/pdf_file/0004/458185/ACI-MSK-Neurovascular-assessment.pdf (HTTP 403)
 - Ch 7: https://pubmed.ncbi.nlm.nih.gov/9220806/ (HTTP 203)
+- Ch 7: https://www.icumed.com/media/zasdrotw/canada_lifecare_pca.pdf (TimeoutError: The read operation timed out)
 - Ch 8: https://www.muhclibraries.ca/Documents/RR_Final-Report_NG-Tube-Placement_AUG2016.pdf (RemoteDisconnected: Remote end closed connection without response)
 - Ch 9: https://ipac-canada.org/wp-content/uploads/2025/03/Clean-Intermittent-Urethral-Catheterization-Adults-for-Nurses-BPR-May2020.pdf (RemoteDisconnected: Remote end closed connection without response)
+- Ch 12: https://dhpp.hpfb-dgpsa.ca/documents-d-examen/ressource/SSR00120 (TimeoutError: The read operation timed out)
 - Ch 12: https://pubmed.ncbi.nlm.nih.gov/18712695/ (HTTP 203)
 - Ch 14: https://ambulance.qld.gov.au/__data/assets/pdf_file/0022/219235/cpp_priming-alaris-giving-set.pdf (HTTP 403)
 - Ch 14: https://pubmed.ncbi.nlm.nih.gov/10876452/ (HTTP 203)
+- Ch 17: https://dhpp.hpfb-dgpsa.ca/review-documents/resource/SSR1724175682293 (TimeoutError: The read operation timed out)
+- Ch 17: https://dhpp.hpfb-dgpsa.ca/review-documents/resource/SSR1773942015728 (TimeoutError: The read operation timed out)
 - Ch 18: https://cec.health.nsw.gov.au/__data/assets/pdf_file/0003/258465/Post-Falls-Management-Guide.pdf (HTTP 403)
+- Ch 20: https://aci.health.nsw.gov.au/networks/urology/resources/bladder-irrigation/continuous (HTTP 403)
+- Ch 20: https://aci.health.nsw.gov.au/networks/urology/resources/bladder-irrigation/manual (HTTP 403)
 - Ch 20: https://aci.health.nsw.gov.au/networks/urology/resources/bladder-irrigation/overview (HTTP 403)
 
-## Moved (20)
+## Moved (19)
 
 - Ch 1: https://cdn.halifax.ca/media/75095 (https://www.halifax.ca/sites/default/files/documents/city-hall/meetings/211018aacInformationItem2.pdf)
 - Ch 1: https://cfhi-fcass.ca/media/v4zni14t/cpsi-canadian-disclosure-guidelines-final-ua.pdf (https://a-ca.storyblok.com/f/850807391887861/904d0aadef/cpsi-canadian-disclosure-guidelines-final-ua.pdf)
@@ -33,7 +40,6 @@ Tested 2026-12-22. 1332 ok, 63 undated, 20 redirect, 10 refused, 3 dead.
 - Ch 6: https://alzheimer.ca/communication (https://alzheimer.ca/en/help-information/i-have-friend-or-family-member-who-lives-dementia/communicating-people-living)
 - Ch 6: https://www.vch.ca/en/going-home-after-your-coronary-angiogram (https://www.vch.ca/en/patients-and-visitors/patient-guides/patient-guide-coronary-angiogram/going-home-after-your)
 - Ch 12: https://cfhi-fcass.ca/media/v4zni14t/cpsi-canadian-disclosure-guidelines-final-ua.pdf (https://a-ca.storyblok.com/f/850807391887861/904d0aadef/cpsi-canadian-disclosure-guidelines-final-ua.pdf)
-- Ch 12: https://dhpp.hpfb-dgpsa.ca/documents-d-examen/ressource/SSR00120 (https://dhpp.hpfb-dgpsa.ca/review-documents/resource/SSR00120)
 - Ch 12: https://www.ismp-canada.org/download/ISMPCSB2008-06Hydromorphone.pdf (https://ismpcanada.ca/wp-content/uploads/ISMPCSB2008-06Hydromorphone.pdf)
 - Ch 12: https://www.ismp-canada.org/download/safetyBulletins/2017/ISMPCSB2017-04-Acetaminophen.pdf (https://ismpcanada.ca/wp-content/uploads/ISMPCSB2017-04-Acetaminophen.pdf)
 - Ch 12: https://www.ismp-canada.org/download/safetyBulletins/2018/ISMPCSB2018-i9-Chlorhexidine.pdf (https://ismpcanada.ca/wp-content/uploads/ISMPCSB2018-i9-Chlorhexidine.pdf)

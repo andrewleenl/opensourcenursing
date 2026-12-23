@@ -1,6 +1,6 @@
 # Steps by type of evidence
 
-Made by `python evidence.py lists` from the chapters, December 22, 2026. Step numbers are the current ones; ★ is a critical step.
+Made by `python evidence.py lists` from the chapters, December 23, 2026. Step numbers are the current ones; ★ is a critical step.
 “Alone” means that the step has no other type of evidence. “With others” means that something else supports it too.
 
 ## Convention: 173 steps alone, 65 with others
@@ -127,7 +127,7 @@ Punch list 2.3. Steps that cite standard nursing practice. No published source w
 | 20.25 | Steps for continuous bladder irrigation |  | 11 | standard nursing practice |
 | 20.31 | Steps for care of the body after an expected death |  | 13 | standard nursing practice |
 
-## Monograph: 60 steps alone, 94 with others
+## Monograph: 58 steps alone, 97 with others
 
 Punch list 2.5. Look for general technique that rests on the monograph of one drug. A monograph is the right source for how that drug or device is used.
 
@@ -137,6 +137,7 @@ Punch list 2.5. Look for general technique that rests on the monograph of one dr
 | 5.8 | Measuring the apical pulse |  | ★9 | Pharmascience Inc. (2022) |
 | 5.17 | Measuring blood pressure with an automated device |  | 10 | maker's instructions |
 | 5.20 | Measuring oxygen saturation | 10 |  | maker's instructions |
+| 7.16 | Monitoring a client who is receiving an opioid |  | ★9 | Hospira (2016) |
 | 8.6 | Giving food and fluids with dysphagia precautions |  | ★6 | maker's instructions |
 | 9.24 | Applying an external urine device to a vulva | 2, ★5, 8, 9 | 3, ★7 | Becton Dickinson (2024) |
 | 11.8 | Testing urine with a strip | 3, 4, 5, 6, 7, 8, ★9 |  | Henry Schein (2018) |
@@ -151,7 +152,7 @@ Punch list 2.5. Look for general technique that rests on the monograph of one dr
 | 12.24 | Using a dry powder inhaler |  | ★5 | AstraZeneca Canada (2021) |
 | 12.25 | Giving a medication by nebulizer | 4, 7, ★8, ★10 | 5, 9 | AA Pharma (2023); GlaxoSmithKline (2025) |
 | 12.27 | Giving a vaginal medication | 14 | ★2, ★9, 11, 12 | Bayer (2024); maker's instructions |
-| 13.3 | Drawing up medication from a vial | 6, 8 | 7, ★9 | Eli Lilly Canada (2021); Novo Nordisk Canada (2024) |
+| 13.3 | Drawing up medication from a vial |  | 6, 7, 8, ★9 | Eli Lilly Canada (2021); Novo Nordisk Canada (2024) |
 | 13.4 | Drawing up medication from an ampule | 3 | 9 | Novartis Pharmaceuticals Canada (2026) |
 | 13.6 | Reconstituting a powdered medication | ★2, ★4, ★8, 10 | 6, 9 | Fresenius Kabi Canada (2022) |
 | 13.7 | Mixing two insulins in one syringe | ★4 | ★2, ★3, 5, ★9, 10, ★11, ★12 | Sanofi-aventis Canada (2021a); Novo Nordisk Canada (2024); Eli Lilly Canada (2021) |
@@ -174,7 +175,7 @@ Punch list 2.5. Look for general technique that rests on the monograph of one dr
 | 19.22 | Responding to suspected opioid toxicity | 8, 13 | ★6, 7, ★12 | Emergent Operations Ireland (2026) |
 | 19.25 | Treating hypoglycemia in an adult | 7, 9 |  | Amphastar Pharmaceuticals (2024); Strides Pharma Canada (2026) |
 
-## Patient handout: 75 steps alone, 122 with others
+## Patient handout: 72 steps alone, 125 with others
 
 Punch list 2.6. A handout is a fair source for what to teach a client, and a weak one for how a nurse does the skill.
 
@@ -231,13 +232,13 @@ Punch list 2.6. A handout is a fair source for what to teach a client, and a wea
 | 17.5 | Preoperative checklist and preparation |  | 13 | London Health Sciences Centre (n.d.) |
 | 17.14 | Measuring and applying anti-embolism stockings | 6, 7, 8 | ★9, 12, ★13 | Norfolk and Norwich University Hospitals (n.d.); Nova Scotia Health (2025) |
 | 17.18 | First time up after surgery, with a splinted incision | 7, 8 | 6 | MyHealth.Alberta.ca (2026) |
-| 18.16 | Care during and after a seizure | 11, ★12, ★13, 15 | 1, 2, 3, ★4, ★5, 14 | Epilepsy Ontario (n.d.); London Health Sciences Centre (n.d.) |
+| 18.16 | Care during and after a seizure | 11, 15 | 1, 2, 3, ★4, ★5, ★12, ★13, 14 | Epilepsy Ontario (n.d.); London Health Sciences Centre (n.d.) |
 | 20.3 | Steps for newborn assessment and vital signs | 15 |  | Canadian Paediatric Society (2021) |
 | 20.7 | Steps for measuring weight, length or height, and head circumference |  | ★3 | ISMP Canada (2017) |
 | 20.18 | Steps for taking a child's vital signs |  | ★11 | CPS (2022) |
-| 20.23 | Steps for giving an oral medicine to a child | ★3 | ★5, 10 | ISMP Canada (2017); ISMP Canada (2022b); ISMP Canada (2011a) |
+| 20.23 | Steps for giving an oral medicine to a child |  | ★3, ★5, 10 | ISMP Canada (2017); ISMP Canada (2022b); ISMP Canada (2011a) |
 
-## Textbook: 155 steps alone, 221 with others
+## Textbook: 154 steps alone, 222 with others
 
 Punch list 2.7. The book says that a textbook supports a step only when nothing else does.
 
@@ -306,7 +307,7 @@ Punch list 2.7. The book says that a textbook supports a step only when nothing 
 | 13.6 | Reconstituting a powdered medication |  | 5 | Doyle & McCutcheon (2015) |
 | 13.11 | Giving a subcutaneous injection |  | 10, 11 | Doyle & McCutcheon (2015) |
 | 13.13 | Giving an intramuscular injection |  | 7, 11, 12, 15 | Doyle & McCutcheon (2015) |
-| 14.4 | Starting a peripheral IV | 6, 11, 12, ★17 | ★8, ★9, ★10, 13, ★14, ★16, ★18, ★20 | Ernstmeyer & Christman (2023); Liu (2025); Olinde (2025) |
+| 14.4 | Starting a peripheral IV | 6, 11, 12 | ★8, ★9, ★10, 13, ★14, ★16, ★17, ★18, ★20 | Ernstmeyer & Christman (2023); Liu (2025); Olinde (2025) |
 | 14.7 | Priming a set and starting a primary infusion |  | 5, 8, 9, ★10, 12, 13 | Doyle & McCutcheon (2015) |
 | 14.13 | Setting a gravity flow rate |  | 5, 7, 11 | Doyle & McCutcheon (2015) |
 | 14.15 | Changing an IV bag and tubing |  | 1, 5, 7, 8, 9 | Doyle & McCutcheon (2015) |

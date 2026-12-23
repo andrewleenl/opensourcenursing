@@ -114,7 +114,7 @@
 {
 "ch": 1,
 "kind": "url",
-"link": "https://cno.org/Assets/CNO/Documents/Standard-and-Learning/Practice-Standards/49041-scope-of-practice.pdf",
+"link": "https://cno.org/Assets/CNO/Documents/Standard-and-Learning/Practice-Standards/49041-scope-of-practice-march-2027.pdf",
 "state": "ok",
 "note": ""
 },
@@ -711,14 +711,14 @@
 "kind": "doi",
 "link": "10.1093/ageing/afx128",
 "state": "ok",
-"note": ""
+"note": "registered outside Crossref"
 },
 {
 "ch": 3,
 "kind": "doi",
 "link": "10.1097/01.NAJ.0000282296.18688.b1",
 "state": "ok",
-"note": "registered outside Crossref"
+"note": ""
 },
 {
 "ch": 3,
@@ -765,7 +765,7 @@
 {
 "ch": 3,
 "kind": "url",
-"link": "https://cno.org/Assets/CNO/Documents/Standard-and-Learning/Practice-Standards/49041-scope-of-practice.pdf",
+"link": "https://cno.org/Assets/CNO/Documents/Standard-and-Learning/Practice-Standards/49041-scope-of-practice-march-2027.pdf",
 "state": "ok",
 "note": ""
 },
@@ -1402,7 +1402,7 @@
 {
 "ch": 4,
 "kind": "url",
-"link": "https://cno.org/Assets/CNO/Documents/Standard-and-Learning/Practice-Standards/49041-scope-of-practice.pdf",
+"link": "https://cno.org/Assets/CNO/Documents/Standard-and-Learning/Practice-Standards/49041-scope-of-practice-march-2027.pdf",
 "state": "ok",
 "note": ""
 },
@@ -1796,7 +1796,7 @@
 "kind": "doi",
 "link": "10.1007/s10286-011-0119-5",
 "state": "ok",
-"note": "registered outside Crossref"
+"note": ""
 },
 {
 "ch": 5,
@@ -1957,7 +1957,7 @@
 "kind": "doi",
 "link": "10.4187/respcare.10399",
 "state": "ok",
-"note": "registered outside Crossref"
+"note": ""
 },
 {
 "ch": 5,
@@ -1990,6 +1990,13 @@
 {
 "ch": 5,
 "kind": "url",
+"link": "https://cdn.ymaws.com/cannt-acitn.ca/resource/resmgr/standards/cannt-va-guidelines-2023-end.pdf",
+"state": "ok",
+"note": ""
+},
+{
+"ch": 5,
+"kind": "url",
 "link": "https://cno.org/Assets/CNO/Documents/Become-a-Nurse/41037-entry-to-practice-competencies-2020.pdf",
 "state": "ok",
 "note": ""
@@ -1997,7 +2004,7 @@
 {
 "ch": 5,
 "kind": "url",
-"link": "https://cno.org/Assets/CNO/Documents/Standard-and-Learning/Practice-Standards/49041-scope-of-practice.pdf",
+"link": "https://cno.org/Assets/CNO/Documents/Standard-and-Learning/Practice-Standards/49041-scope-of-practice-march-2027.pdf",
 "state": "ok",
 "note": ""
 },
@@ -2152,8 +2159,8 @@
 "ch": 5,
 "kind": "url",
 "link": "https://www23.statcan.gc.ca/imdb-bmdi/instrument/5071_Q2_V5-eng.pdf",
-"state": "ok",
-"note": ""
+"state": "refused",
+"note": "TimeoutError: The read operation timed out"
 },
 {
 "ch": 5,
@@ -2279,7 +2286,7 @@
 "kind": "doi",
 "link": "10.1097/NCQ.0b013e31827993bc",
 "state": "ok",
-"note": "registered outside Crossref"
+"note": ""
 },
 {
 "ch": 6,
@@ -2438,7 +2445,7 @@
 {
 "ch": 6,
 "kind": "url",
-"link": "https://cno.org/Assets/CNO/Documents/Standard-and-Learning/Practice-Standards/49041-scope-of-practice.pdf",
+"link": "https://cno.org/Assets/CNO/Documents/Standard-and-Learning/Practice-Standards/49041-scope-of-practice-march-2027.pdf",
 "state": "ok",
 "note": ""
 },
@@ -2956,7 +2963,7 @@
 {
 "ch": 7,
 "kind": "url",
-"link": "https://cno.org/Assets/CNO/Documents/Standard-and-Learning/Practice-Standards/49041-scope-of-practice.pdf",
+"link": "https://cno.org/Assets/CNO/Documents/Standard-and-Learning/Practice-Standards/49041-scope-of-practice-march-2027.pdf",
 "state": "ok",
 "note": ""
 },
@@ -3179,6 +3186,13 @@
 },
 {
 "ch": 7,
+"kind": "url",
+"link": "https://www.icumed.com/media/zasdrotw/canada_lifecare_pca.pdf",
+"state": "refused",
+"note": "TimeoutError: The read operation timed out"
+},
+{
+"ch": 7,
 "kind": "year",
 "link": "Heart and Stroke Foundation of Canada. (n.d.). Emergency signs. Retrieved December 20, 2026, from https://www.heartandstroke.ca/heart-diseas",
 "state": "undated",
@@ -3334,7 +3348,7 @@
 {
 "ch": 8,
 "kind": "url",
-"link": "https://cno.org/Assets/CNO/Documents/Standard-and-Learning/Practice-Standards/49041-scope-of-practice.pdf",
+"link": "https://cno.org/Assets/CNO/Documents/Standard-and-Learning/Practice-Standards/49041-scope-of-practice-march-2027.pdf",
 "state": "ok",
 "note": ""
 },
@@ -3817,7 +3831,7 @@
 {
 "ch": 9,
 "kind": "url",
-"link": "https://cno.org/Assets/CNO/Documents/Standard-and-Learning/Practice-Standards/49041-scope-of-practice.pdf",
+"link": "https://cno.org/Assets/CNO/Documents/Standard-and-Learning/Practice-Standards/49041-scope-of-practice-march-2027.pdf",
 "state": "ok",
 "note": ""
 },
@@ -4167,7 +4181,7 @@
 {
 "ch": 10,
 "kind": "url",
-"link": "https://cno.org/Assets/CNO/Documents/Standard-and-Learning/Practice-Standards/49041-scope-of-practice.pdf",
+"link": "https://cno.org/Assets/CNO/Documents/Standard-and-Learning/Practice-Standards/49041-scope-of-practice-march-2027.pdf",
 "state": "ok",
 "note": ""
 },
@@ -4503,7 +4517,7 @@
 {
 "ch": 11,
 "kind": "url",
-"link": "https://cno.org/Assets/CNO/Documents/Standard-and-Learning/Practice-Standards/49041-scope-of-practice.pdf",
+"link": "https://cno.org/Assets/CNO/Documents/Standard-and-Learning/Practice-Standards/49041-scope-of-practice-march-2027.pdf",
 "state": "ok",
 "note": ""
 },
@@ -4909,7 +4923,7 @@
 {
 "ch": 12,
 "kind": "url",
-"link": "https://cno.org/Assets/CNO/Documents/Standard-and-Learning/Practice-Standards/49041-scope-of-practice.pdf",
+"link": "https://cno.org/Assets/CNO/Documents/Standard-and-Learning/Practice-Standards/49041-scope-of-practice-march-2027.pdf",
 "state": "ok",
 "note": ""
 },
@@ -5532,13 +5546,6 @@
 {
 "ch": 12,
 "kind": "url",
-"link": "https://dhpp.hpfb-dgpsa.ca/documents-d-examen/ressource/SSR00120",
-"state": "redirect",
-"note": "https://dhpp.hpfb-dgpsa.ca/review-documents/resource/SSR00120"
-},
-{
-"ch": 12,
-"kind": "url",
 "link": "https://www.ismp-canada.org/download/ISMPCSB2008-06Hydromorphone.pdf",
 "state": "redirect",
 "note": "https://ismpcanada.ca/wp-content/uploads/ISMPCSB2008-06Hydromorphone.pdf"
@@ -5556,6 +5563,13 @@
 "link": "https://www.ismp-canada.org/download/safetyBulletins/2018/ISMPCSB2018-i9-Chlorhexidine.pdf",
 "state": "redirect",
 "note": "https://ismpcanada.ca/wp-content/uploads/ISMPCSB2018-i9-Chlorhexidine.pdf"
+},
+{
+"ch": 12,
+"kind": "url",
+"link": "https://dhpp.hpfb-dgpsa.ca/documents-d-examen/ressource/SSR00120",
+"state": "refused",
+"note": "TimeoutError: The read operation timed out"
 },
 {
 "ch": 12,
@@ -5700,7 +5714,7 @@
 {
 "ch": 13,
 "kind": "url",
-"link": "https://cno.org/Assets/CNO/Documents/Standard-and-Learning/Practice-Standards/49041-scope-of-practice.pdf",
+"link": "https://cno.org/Assets/CNO/Documents/Standard-and-Learning/Practice-Standards/49041-scope-of-practice-march-2027.pdf",
 "state": "ok",
 "note": ""
 },
@@ -5708,6 +5722,13 @@
 "ch": 13,
 "kind": "url",
 "link": "https://cumming.ucalgary.ca/sites/default/files/teams/90/clp-ahs-scn-don-guidelines-for-safe-management-of-ipt-in-hospital.pdf",
+"state": "ok",
+"note": ""
+},
+{
+"ch": 13,
+"kind": "url",
+"link": "https://immunize.ca/sites/default/files/Immunize%20Canada_How%20to%20Vaccinate%20Booklet_2022_ENG.pdf",
 "state": "ok",
 "note": ""
 },
@@ -6134,7 +6155,7 @@
 {
 "ch": 14,
 "kind": "url",
-"link": "https://cno.org/Assets/CNO/Documents/Standard-and-Learning/Practice-Standards/49041-scope-of-practice.pdf",
+"link": "https://cno.org/Assets/CNO/Documents/Standard-and-Learning/Practice-Standards/49041-scope-of-practice-march-2027.pdf",
 "state": "ok",
 "note": ""
 },
@@ -6191,6 +6212,13 @@
 "ch": 14,
 "kind": "url",
 "link": "https://louis.pressbooks.pub/intravenoustherapy/chapter/initiating/",
+"state": "ok",
+"note": ""
+},
+{
+"ch": 14,
+"kind": "url",
+"link": "https://media.childrenshealthireland.ie/documents/IV-Cannulation-and-Venepuncture-Guiding-Framework-HSE-2017.pdf",
 "state": "ok",
 "note": ""
 },
@@ -6715,7 +6743,7 @@
 {
 "ch": 15,
 "kind": "url",
-"link": "https://cno.org/Assets/CNO/Documents/Standard-and-Learning/Practice-Standards/49041-scope-of-practice.pdf",
+"link": "https://cno.org/Assets/CNO/Documents/Standard-and-Learning/Practice-Standards/49041-scope-of-practice-march-2027.pdf",
 "state": "ok",
 "note": ""
 },
@@ -7156,7 +7184,7 @@
 {
 "ch": 16,
 "kind": "url",
-"link": "https://cno.org/Assets/CNO/Documents/Standard-and-Learning/Practice-Standards/49041-scope-of-practice.pdf",
+"link": "https://cno.org/Assets/CNO/Documents/Standard-and-Learning/Practice-Standards/49041-scope-of-practice-march-2027.pdf",
 "state": "ok",
 "note": ""
 },
@@ -7522,7 +7550,7 @@
 "kind": "doi",
 "link": "10.1007/s10286-011-0119-5",
 "state": "ok",
-"note": "registered outside Crossref"
+"note": ""
 },
 {
 "ch": 17,
@@ -7767,7 +7795,7 @@
 "kind": "doi",
 "link": "10.4187/respcare.10399",
 "state": "ok",
-"note": "registered outside Crossref"
+"note": ""
 },
 {
 "ch": 17,
@@ -7835,7 +7863,7 @@
 {
 "ch": 17,
 "kind": "url",
-"link": "https://cno.org/Assets/CNO/Documents/Standard-and-Learning/Practice-Standards/49041-scope-of-practice.pdf",
+"link": "https://cno.org/Assets/CNO/Documents/Standard-and-Learning/Practice-Standards/49041-scope-of-practice-march-2027.pdf",
 "state": "ok",
 "note": ""
 },
@@ -7843,20 +7871,6 @@
 "ch": 17,
 "kind": "url",
 "link": "https://content.learninghub.nhs.uk/content/4e5202f5-5c43-44d4-8ab7-ae2ebc20a512/story_content/external_files/Procedure%20guideline%20Step-by-step%20guide%20to%20measuring%20and%20applying%20AES.pdf",
-"state": "ok",
-"note": ""
-},
-{
-"ch": 17,
-"kind": "url",
-"link": "https://dhpp.hpfb-dgpsa.ca/review-documents/resource/SSR1724175682293",
-"state": "ok",
-"note": ""
-},
-{
-"ch": 17,
-"kind": "url",
-"link": "https://dhpp.hpfb-dgpsa.ca/review-documents/resource/SSR1773942015728",
 "state": "ok",
 "note": ""
 },
@@ -8114,6 +8128,20 @@
 },
 {
 "ch": 17,
+"kind": "url",
+"link": "https://dhpp.hpfb-dgpsa.ca/review-documents/resource/SSR1724175682293",
+"state": "refused",
+"note": "TimeoutError: The read operation timed out"
+},
+{
+"ch": 17,
+"kind": "url",
+"link": "https://dhpp.hpfb-dgpsa.ca/review-documents/resource/SSR1773942015728",
+"state": "refused",
+"note": "TimeoutError: The read operation timed out"
+},
+{
+"ch": 17,
 "kind": "year",
 "link": "Health Canada. (n.d.). Summary safety review: Glucagon-like peptide 1 receptor agonists: Pulmonary aspiration. Government of Canada. Retriev",
 "state": "undated",
@@ -8292,7 +8320,7 @@
 "kind": "doi",
 "link": "10.1177/0025802420988370",
 "state": "ok",
-"note": "registered outside Crossref"
+"note": ""
 },
 {
 "ch": 18,
@@ -8430,7 +8458,7 @@
 {
 "ch": 18,
 "kind": "url",
-"link": "https://cno.org/Assets/CNO/Documents/Standard-and-Learning/Practice-Standards/49041-scope-of-practice.pdf",
+"link": "https://cno.org/Assets/CNO/Documents/Standard-and-Learning/Practice-Standards/49041-scope-of-practice-march-2027.pdf",
 "state": "ok",
 "note": ""
 },
@@ -8606,6 +8634,13 @@
 "ch": 18,
 "kind": "url",
 "link": "https://www.fraserhealth.ca/-/media/Project/FraserHealth/FraserHealth/employees/clinical-resources/acute-care-orientation/Post-Fall-AlgorithmAcute-care-April-2021.pdf",
+"state": "ok",
+"note": ""
+},
+{
+"ch": 18,
+"kind": "url",
+"link": "https://www.ifrc.org/sites/default/files/2022-02/EN_GFARC_GUIDELINES_2020.pdf",
 "state": "ok",
 "note": ""
 },
@@ -8955,7 +8990,7 @@
 {
 "ch": 19,
 "kind": "url",
-"link": "https://cno.org/Assets/CNO/Documents/Standard-and-Learning/Practice-Standards/49041-scope-of-practice.pdf",
+"link": "https://cno.org/Assets/CNO/Documents/Standard-and-Learning/Practice-Standards/49041-scope-of-practice-march-2027.pdf",
 "state": "ok",
 "note": ""
 },
@@ -9480,20 +9515,6 @@
 {
 "ch": 20,
 "kind": "url",
-"link": "https://aci.health.nsw.gov.au/networks/urology/resources/bladder-irrigation/continuous",
-"state": "ok",
-"note": ""
-},
-{
-"ch": 20,
-"kind": "url",
-"link": "https://aci.health.nsw.gov.au/networks/urology/resources/bladder-irrigation/manual",
-"state": "ok",
-"note": ""
-},
-{
-"ch": 20,
-"kind": "url",
 "link": "https://caringforkids.cps.ca/handouts/health-conditions-and-treatments/fever_and_temperature_taking",
 "state": "ok",
 "note": ""
@@ -9529,7 +9550,7 @@
 {
 "ch": 20,
 "kind": "url",
-"link": "https://cno.org/Assets/CNO/Documents/Standard-and-Learning/Practice-Standards/49041-scope-of-practice.pdf",
+"link": "https://cno.org/Assets/CNO/Documents/Standard-and-Learning/Practice-Standards/49041-scope-of-practice-march-2027.pdf",
 "state": "ok",
 "note": ""
 },
@@ -9558,6 +9579,13 @@
 "ch": 20,
 "kind": "url",
 "link": "https://cps.ca/en/documents/position/hyperbilirubinemia-newborns",
+"state": "ok",
+"note": ""
+},
+{
+"ch": 20,
+"kind": "url",
+"link": "https://cps.ca/en/documents/position/management-of-febrile-neutropenia-in-immunocompetent-children-and-youth",
 "state": "ok",
 "note": ""
 },
@@ -9649,6 +9677,13 @@
 "ch": 20,
 "kind": "url",
 "link": "https://ismpcanada.ca/wp-content/uploads/2022/01/ISMPCSB2021-i10-Pediatric-Formulations-1.pdf",
+"state": "ok",
+"note": ""
+},
+{
+"ch": 20,
+"kind": "url",
+"link": "https://ismpcanada.ca/wp-content/uploads/ISMPCSB2016-09-WeightBasedDoseErrors.pdf",
 "state": "ok",
 "note": ""
 },
@@ -9879,6 +9914,13 @@
 {
 "ch": 20,
 "kind": "url",
+"link": "https://www.nice.org.uk/guidance/ng143",
+"state": "ok",
+"note": ""
+},
+{
+"ch": 20,
+"kind": "url",
 "link": "https://www.ohrc.on.ca/en/policy-preventing-discrimination-based-creed/11-indigenous-spiritual-practices",
 "state": "ok",
 "note": ""
@@ -9959,6 +10001,20 @@
 "link": "https://www.who.int/news/item/05-10-2025-global-health-agencies-issue-new-recommendations-to-help-end-deaths-from-postpartum-haemorrhage",
 "state": "ok",
 "note": ""
+},
+{
+"ch": 20,
+"kind": "url",
+"link": "https://aci.health.nsw.gov.au/networks/urology/resources/bladder-irrigation/continuous",
+"state": "refused",
+"note": "HTTP 403"
+},
+{
+"ch": 20,
+"kind": "url",
+"link": "https://aci.health.nsw.gov.au/networks/urology/resources/bladder-irrigation/manual",
+"state": "refused",
+"note": "HTTP 403"
 },
 {
 "ch": 20,

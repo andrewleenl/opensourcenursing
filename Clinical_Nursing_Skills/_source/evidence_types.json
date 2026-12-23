@@ -227,7 +227,8 @@
    "Sneed & Hollerbach (1992)": "Study",
    "Statistics Canada (2016)": "Study",
    "Vandervliet et al. (2021)": "Study",
-   "Wharton et al. (2020)": "Guideline"
+   "Wharton et al. (2020)": "Guideline",
+   "Canadian Association of Nephrology Nurses and Technologists (2023)": "Guideline"
   },
   "6": {
    "ACI (2026)": "Policy from another jurisdiction",
@@ -309,7 +310,8 @@
    "Trottier et al. (2019)": "Guideline",
    "Vila et al. (2005)": "Study",
    "WA Country Health Service (2026)": "Policy from another jurisdiction",
-   "Warden et al. (2003)": "Study"
+   "Warden et al. (2003)": "Study",
+   "Hospira (2016)": "Monograph"
   },
   "8": {
    "AACN (2016)": "Guideline",
@@ -549,7 +551,8 @@
    "Sanofi-aventis Canada (2021b)": "Monograph",
    "Sisson (2015)": "Study",
    "Small (2004)": "Study",
-   "Tuğrul & Khorshıd (2014)": "Study"
+   "Tuğrul & Khorshıd (2014)": "Study",
+   "Immunize Canada (2022)": "Guideline"
   },
   "14": {
    "AboutKidsHealth (2021)": "Patient handout",
@@ -607,7 +610,8 @@
    "Toronto East Health Network (n.d.)": "Patient handout",
    "WHO (2024)": "Guideline",
    "Wang et al. (2024)": "Study",
-   "Western Australia Department of Health (2025)": "Policy from another jurisdiction"
+   "Western Australia Department of Health (2025)": "Policy from another jurisdiction",
+   "HSE (2017)": "Guideline"
   },
   "15": {
    "AHS (2022)": "Patient handout",
@@ -780,7 +784,8 @@
    "Shorr et al. (2012)": "Study",
    "Steinberg (2021)": "Study",
    "TIDI Products (2018)": "Monograph",
-   "Trinka et al. (2015)": "Guideline"
+   "Trinka et al. (2015)": "Guideline",
+   "International Federation of Red Cross and Red Crescent Societies (2020)": "Guideline"
   },
   "19": {
    "Abrams et al. (2024)": "Study",
@@ -861,7 +866,10 @@
    "Trottier et al. (2022)": "Guideline",
    "WA Country Health Service (2026)": "Policy from another jurisdiction",
    "Yin et al. (2016)": "Study",
-   "Zheng et al. (2018)": "Study"
+   "Zheng et al. (2018)": "Study",
+   "Lirette et al. (2023)": "Guideline",
+   "ISMP Canada (2016)": "Guideline",
+   "National Institute for Health and Care Excellence (2021)": "Guideline"
   }
  }
 }

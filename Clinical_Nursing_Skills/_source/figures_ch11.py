@@ -20,7 +20,7 @@ FIGS = {
  # 11.2
  "strip": dict(title="Visually read a urine test strip by comparing it with the color key provided by the manufacturer. Color chart from Urinox-10 urine test strips by Diagnox is shown in this image.jpg", file="cns11_strip_packet.jpg", author="Hxa098020",
    alt="Photograph of two bare hands holding an open packet of urine test strips. The inside of the packet is printed with a colour chart: one row of colour blocks, with a reading time, for each test. A used strip lies along the left edge of the chart, so that each pad lines up with its row.",
-   cap="Compare each pad with the chart on the bottle or packet that the strip came from, row by row, at the time the label gives for that pad. Do not let a wet strip touch the chart. Wear gloves."),
+   cap="Compare each pad with the chart on the bottle or packet that the strip came from, row by row, at the time the label gives for that pad. Do not let a wet strip touch the chart. The hands in this photo are bare: wear gloves."),
  "cup": dict(title="Urine sample for Culture and Sensitivity.jpg",
    alt="Photograph of a gloved hand holding a clear plastic specimen cup of yellow urine with a blue screw lid. There is no label on the cup that can be seen.",
    cap="A urine specimen in a sterile, screw-cap container. What is missing? A label. Put it on the cup, not on the lid."),

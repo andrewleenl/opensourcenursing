@@ -137,7 +137,7 @@ APICAL = skill_open(
 
 DEFICIT = skill_open(
  '<p>A <strong>pulse deficit</strong> is the difference between the apical rate and the radial rate, counted over the same minute. In a healthy person the two are equal. When the heart beats too early or too weakly, there is a sound at the apex but no wave at the wrist (Table 5.9 and <a href="#fig-af_pulse">{{ref:af_pulse}}</a>). A deficit shows that some heartbeats are not moving enough blood. It is most often seen in atrial fibrillation (AF).</p>{{fig:af_pulse}}',
- "Who does this", '<p>This is not a controlled act and needs no order. It takes two people who can count a pulse, usually two nurses. Interpreting a new deficit and deciding what to do may be complex, so an RPN consults the RN or the prescriber when the finding is new or the client is not stable (CNO, {y:scope}).</p>',
+ "Who does this", '<p>This is not a controlled act and needs no order. It takes two people who can count a pulse, usually two nurses. Interpreting a new deficit and deciding what to do may be complex, so an RPN consults the RN or the prescriber when the finding is new or the client is not stable (CNO, {y:rpn}, {y:scope}).</p>',
  ["Stethoscope, disinfected", "<strong>One</strong> watch or clock that both nurses can see", "A second nurse"]) + '''
 {{tab:deficit}}
 <h2 id="{ID}-steps">Steps</h2>

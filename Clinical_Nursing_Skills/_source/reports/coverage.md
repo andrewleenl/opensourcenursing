@@ -4,9 +4,9 @@
 |---|---|
 | 1.1 The Before-and-After Care Routine | Q1-06, Q1-07 |
 | 1.2 Identifying the Client With Two Identifiers | Q1-01, Q1-08 |
-| 1.3 Explaining a Procedure and Obtaining Informed Consent | Q1-02, Q1-03, Q1-09, Q1-10, Q1-19 |
-| 1.4 Deciding Whether a Skill Is in Your Scope | Q1-11, Q1-12, Q1-13 |
-| 1.5 Documenting Care in the Electronic Health Record | Q1-05, Q1-14, Q1-15, Q1-16 |
+| 1.3 Explaining a Procedure and Obtaining Informed Consent | Q1-02, Q1-03, Q1-09, Q1-10, Q1-19, Q1-20, Q1-22 |
+| 1.4 Deciding Whether a Skill Is in Your Scope | Q1-11, Q1-12, Q1-13, Q1-21 |
+| 1.5 Documenting Care in the Electronic Health Record | Q1-05, Q1-14, Q1-15, Q1-16, Q1-23 |
 | 1.6 Reporting and Handing Over With SBAR | Q1-04, Q1-17, Q1-18 |
 | 2.1 Hand Hygiene With Alcohol-Based Hand Rub | Q2-06, Q2-11 |
 | 2.2 Hand Hygiene With Soap and Water | Q2-02, Q2-11 |
@@ -14,7 +14,7 @@
 | 2.4 Putting On Personal Protective Equipment | Q2-03 |
 | 2.5 Taking Off Personal Protective Equipment | Q2-08, Q2-12 |
 | 2.6 N95 Respirator Seal Check | Q2-07, Q2-12 |
-| 2.7 Setting Up Contact, Droplet and Airborne Precautions | Q2-01, Q2-09, Q2-14 |
+| 2.7 Setting Up Contact, Droplet and Airborne Precautions | Q2-01, Q2-09, Q2-14, Q2-15 |
 | 2.8 Sharps Safety and Needlestick Response | Q2-04, Q2-05, Q2-13 |
 | 3.1 Body Mechanics for the Nurse | Q3-06 |
 | 3.2 Positioning in Bed | Q3-07 |
@@ -22,7 +22,7 @@
 | 3.4 Logrolling | Q3-08, Q3-15 |
 | 3.5 Dangling and Assessing Readiness to Stand | Q3-02, Q3-17 |
 | 3.6 Bed-to-Chair Transfer With a Transfer Belt | Q3-03, Q3-09, Q3-10 |
-| 3.7 Using a Total Mechanical Lift | Q3-10, Q3-11, Q3-16 |
+| 3.7 Using a Total Mechanical Lift | Q3-10, Q3-11, Q3-16, Q3-18 |
 | 3.8 Using a Sit-to-Stand Lift | Q3-10 |
 | 3.9 Assisting With Walking | Q3-04 |
 | 3.10 Fitting and Teaching a Cane, Walker or Crutches | Q3-05, Q3-12, Q3-13 |
@@ -51,18 +51,18 @@
 | 6.1 Inspection, Palpation, Percussion and Auscultation | Q6-06 |
 | 6.2 Head-to-Toe Screening Assessment | Q6-01 |
 | 6.3 Respiratory Assessment and Lung Sounds | Q6-04, Q6-07 |
-| 6.4 Cardiac Assessment and Heart Sounds | Q6-07, Q6-08 |
+| 6.4 Cardiac Assessment and Heart Sounds | Q6-07, Q6-08, Q6-16 |
 | 6.5 Abdominal Assessment and Bowel Sounds | Q6-09 |
 | 6.6 Neurological Checks: Coma Scale, Pupils and Limb Strength | Q6-10, Q6-11 |
 | 6.7 Neurovascular Assessment of a Limb | Q6-01, Q6-02, Q6-14 |
-| 6.8 Pulses, Capillary Refill and Edema | Q6-05, Q6-14 |
-| 6.9 Delirium Screening | Q6-03, Q6-12, Q6-15 |
+| 6.8 Pulses, Capillary Refill and Edema | Q6-05, Q6-14, Q6-18 |
+| 6.9 Delirium Screening | Q6-03, Q6-12, Q6-15, Q6-17 |
 | 6.10 Bedside Swallowing Screen | Q6-13 |
 | 7.1 Assessing Pain with Validated Scales | Q7-01, Q7-06, Q7-07, Q7-16 |
 | 7.2 Applying Heat | Q7-05, Q7-08, Q7-11 |
 | 7.3 Applying Cold | Q7-09, Q7-10 |
 | 7.4 Non-Drug Comfort Measures | Q7-02, Q7-07, Q7-11 |
-| 7.5 Monitoring Opioids and PCA | Q7-02, Q7-03, Q7-04, Q7-12, Q7-13, Q7-14, Q7-15, Q7-16 |
+| 7.5 Monitoring Opioids and PCA | Q7-02, Q7-03, Q7-04, Q7-12, Q7-13, Q7-14, Q7-15, Q7-16, Q7-17 |
 | 8.1 Assisting With Meals and Feeding | Q8-01, Q8-06 |
 | 8.2 Dysphagia Precautions and Thickened Fluids | Q8-01, Q8-07 |
 | 8.3 Measuring Intake and Output | Q8-02, Q8-08, Q8-16 |
@@ -99,7 +99,7 @@
 | 12.3 Oral Tablets, Capsules and Liquids | Q12-02, Q12-05, Q12-08, Q12-09, Q12-14 |
 | 12.4 Sublingual and Buccal Medications | Q12-14, Q12-15 |
 | 12.5 Topical and Transdermal Medications | Q12-04, Q12-17 |
-| 12.6 Eye Drops and Ointments | Q12-12 |
+| 12.6 Eye Drops and Ointments | Q12-12, Q12-20 |
 | 12.7 Ear Drops | Q12-11 |
 | 12.8 Nasal Sprays | Q12-16 |
 | 12.9 Inhalers and Nebulizers | Q12-03 |
@@ -108,10 +108,10 @@
 | 13.2 Drawing Up From an Ampule | Q13-08 |
 | 13.3 Reconstituting a Powdered Medication | Q13-09 |
 | 13.4 Mixing Two Insulins in One Syringe | Q13-01, Q13-02 |
-| 13.5 Giving Insulin With a Pen | Q13-10, Q13-11 |
+| 13.5 Giving Insulin With a Pen | Q13-10, Q13-11, Q13-18 |
 | 13.6 Intradermal Injection: The Tuberculin Skin Test | Q13-12, Q13-13, Q13-14 |
 | 13.7 Subcutaneous Injection, Including Anticoagulants | Q13-03, Q13-06, Q13-15 |
-| 13.8 Intramuscular Injection: Sites, Landmarks and Z-Track | Q13-04, Q13-05, Q13-16, Q13-17 |
+| 13.8 Intramuscular Injection: Sites, Landmarks and Z-Track | Q13-04, Q13-05, Q13-16, Q13-17, Q13-19 |
 | 14.1 Starting a Peripheral IV | Q14-01, Q14-15 |
 | 14.2 Venipuncture for Blood Samples | Q14-06 |
 | 14.3 Priming Tubing and Starting a Primary Infusion | Q14-08 |
@@ -122,7 +122,7 @@
 | 14.8 Secondary (Piggyback) IV Medications | Q14-02 |
 | 14.9 IV Push Medications | Q14-09 |
 | 14.10 Assessing and Removing a Peripheral IV | Q14-03, Q14-14 |
-| 14.11 Central Line and PICC Dressing Change and Flush | Q14-10, Q14-16 |
+| 14.11 Central Line and PICC Dressing Change and Flush | Q14-10, Q14-16, Q14-19 |
 | 14.12 Blood Transfusion: Checks and Monitoring | Q14-04, Q14-05, Q14-17 |
 | 15.1 Setting Up a Sterile Field | Q15-01 |
 | 15.2 Sterile Gloving | Q15-06 |
@@ -134,7 +134,7 @@
 | 15.8 Removing Sutures and Staples | Q15-03, Q15-13, Q15-14 |
 | 15.9 Monitoring Negative Pressure Wound Therapy | Q15-05, Q15-15, Q15-16 |
 | 16.1 Deep Breathing, Coughing and Incentive Spirometry | Q16-03 |
-| 16.2 Oxygen Devices and Titrating to a Target SpO₂ | Q16-01, Q16-06, Q16-07 |
+| 16.2 Oxygen Devices and Titrating to a Target SpO₂ | Q16-01, Q16-06, Q16-07, Q16-15 |
 | 16.3 Peak Flow Measurement | Q16-08 |
 | 16.4 Oropharyngeal (Yankauer) Suctioning | Q16-09 |
 | 16.5 Nasopharyngeal Suctioning | Q16-10 |
@@ -152,9 +152,9 @@
 | 18.2 Assessing a Client After a Fall | Q18-02, Q18-07, Q18-16 |
 | 18.3 Least-Restraint Alternatives | Q18-03, Q18-09 |
 | 18.4 Applying and Monitoring a Physical Restraint | Q18-08, Q18-09, Q18-10, Q18-11, Q18-15 |
-| 18.5 Seizure Precautions and Care During a Seizure | Q18-05, Q18-12, Q18-13, Q18-17 |
-| 18.6 De-escalation and Personal Safety | Q18-04, Q18-14 |
-| 19.1 Recognizing Deterioration and Calling the Rapid Response Team | Q19-02, Q19-15, Q19-16 |
+| 18.5 Seizure Precautions and Care During a Seizure | Q18-05, Q18-12, Q18-13, Q18-17, Q18-19 |
+| 18.6 De-escalation and Personal Safety | Q18-04, Q18-14, Q18-18, Q18-20, Q18-21 |
+| 19.1 Recognizing Deterioration and Calling the Rapid Response Team | Q19-02, Q19-15, Q19-16, Q19-19, Q19-20 |
 | 19.2 Adult CPR: Basic Life Support | Q19-05, Q19-08, Q19-17 |
 | 19.3 Using an Automated External Defibrillator (AED) | Q19-05, Q19-07, Q19-10 |
 | 19.4 Choking: The Conscious and the Unconscious Adult | Q19-04, Q19-14 |
@@ -168,4 +168,4 @@
 | 20.5 Pediatric Vital Signs | Q20-06, Q20-07 |
 | 20.6 Pediatric Medication Administration | Q20-05, Q20-11 |
 | 20.7 Continuous Bladder Irrigation | Q20-13, Q20-14 |
-| 20.8 Care of the Body After Death | Q20-15, Q20-16 |
+| 20.8 Care in the Last Days of Life and After Death | Q20-15, Q20-16, Q20-18, Q20-19 |

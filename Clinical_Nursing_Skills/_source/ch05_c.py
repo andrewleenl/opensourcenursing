@@ -86,7 +86,7 @@ AUTO = skill_open(
 <h2 id="{ID}-steps">Steps</h2>
 ''' + steps("Table 5.17 Measuring blood pressure with an automated device (★ critical step)", [
  (False, "Complete the before-care routine (Section 1.1).", "Sets up safe care.", "Section 1.1"),
- (True, "Choose the arm: never an arm with a fistula or graft (Table 5.13).", "The cuff can clot the access.", "London Health Sciences Centre (n.d.); Kidney Foundation of Canada (2020)"),
+ (True, "Choose the arm: never an arm with a fistula or graft (Table 5.13).", "The cuff can clot the access.", "Canadian Association of Nephrology Nurses and Technologists (2023); London Health Sciences Centre (n.d.); Kidney Foundation of Canada (2020)"),
  (True, "Feel the radial pulse. If it is irregular or very fast, or the client is shaking or shivering, plan a manual BP.", "Automated devices need a steady pulse and a still arm. They can be wrong with irregular rhythms.", G + "; Lapum et al. (2021)"),
  (False, "Prepare and position the client as for a manual BP: rest, back supported, feet flat, legs uncrossed, bare arm supported with the cuff at heart level (<a href=\"#fig-bp_position\">{{ref:bp_position}}</a>).", "The device cannot correct for a poor position.", G),
  (True, "Choose the cuff size by measuring the arm and following the manufacturer's range. Use only cuffs made for the device.", "A regular cuff on a large arm can read almost 20 mmHg too high.", "Ishigami et al. (2023); " + HC),

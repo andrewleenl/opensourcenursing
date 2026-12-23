@@ -8,20 +8,20 @@ import html as _h, json, os, re
 CNO = {
  "rn": ("2019", "Entry-to-practice competencies for registered nurses"),
  "rpn": ("2023", "Entry-to-practice competencies for registered practical nurses"),
- "scope": ("2023", "Scope of practice"),
+ "scope": ("2026", "Scope of practice"),
  "conduct": ("2026", "Code of conduct"),
  "council": ("2026", "Council approves changes"),
  "consent": ("2025", "Consent"),
  "directives": ("2025", "Directives"),
  "documentation": ("2025", "Documentation"),
- "medication": ("2025", "Medication"),
+ "medication": ("2026", "Medication"),
  "virtual": ("2026", "Virtual care"),
  "social": ("2026", "Social media: Reflect before you post"),
  "deathcert": ("2025", "Decision tree for registered nurses"),
  "maid": ("2025", "Guidance on nurses' roles in medical assistance in dying"),
 }
 # New versions that will replace the ones above. check_book.py reports a problem from the date given, until "done" is True.
-CNO_CHANGES = [{"date": "2027-03-01", "docs": ["scope", "medication"], "done": False},
+CNO_CHANGES = [{"date": "2027-03-01", "docs": ["medication"], "done": True},      # scope and medication: the March 2027 standards were read and the book changed on December 23, 2026
                {"date": "2027-09-01", "docs": ["rn", "rpn"], "done": False}]      # CNO newsletter, October 2026: the revised entry-level competencies take effect in Ontario in September 2027. competencies.json then needs a new mapping
 
 def years(x, refs):
@@ -64,13 +64,13 @@ def link(u):
 # References that several chapters use, each checked against the source in December 2026.
 REFLIB = {
  "rn": 'College of Nurses of Ontario. ({y:rn}). <em>Entry-to-practice competencies for registered nurses</em>. ' + link("https://cno.org/Assets/CNO/Documents/Become-a-Nurse/41037-entry-to-practice-competencies-2020.pdf"),
- "scope": 'College of Nurses of Ontario. ({y:scope}). <em>Scope of practice</em> [Practice standard, updated July 2025]. ' + link("https://cno.org/Assets/CNO/Documents/Standard-and-Learning/Practice-Standards/49041-scope-of-practice.pdf"),
+ "scope": 'College of Nurses of Ontario. ({y:scope}). <em>Scope of practice</em> [Practice standard, in effect March 1, 2027]. ' + link("https://cno.org/Assets/CNO/Documents/Standard-and-Learning/Practice-Standards/49041-scope-of-practice-march-2027.pdf"),
  "rpn": 'College of Nurses of Ontario. ({y:rpn}). <em>Entry-to-practice competencies for registered practical nurses</em>. ' + link("https://www.cno.org/Assets/CNO/Documents/Become-a-Nurse/41042_entrypracrpn-2020.pdf"),
  "conduct": 'College of Nurses of Ontario. ({y:conduct}). <em>Code of conduct</em> [Practice standard, updated March 2026]. ' + link("https://cno.org/Assets/CNO/Documents/Standard-and-Learning/Practice-Standards/49040_code-of-conduct.pdf"),
  "virtual": 'College of Nurses of Ontario. ({y:virtual}). <em>Virtual care</em> [Practice guideline, updated November 2026]. ' + link(C + "practice-guideline-virtual-care-en.pdf"),
  "consent": 'College of Nurses of Ontario. ({y:consent}). <em>Consent</em> [Practice guideline]. ' + link("https://cno.org/Assets/CNO/Documents/Standard-and-Learning/Practice-Standards/41020_consent.pdf"),
  "documentation": 'College of Nurses of Ontario. ({y:documentation}). <em>Documentation</em> [Practice standard, in effect February 1, 2026]. ' + link(C + "41001_documentation.pdf"),
- "medication": 'College of Nurses of Ontario. ({y:medication}). <em>Medication</em> [Practice standard]. ' + link(C + "41007_medication.pdf"),
+ "medication": 'College of Nurses of Ontario. ({y:medication}). <em>Medication</em> [Practice standard, in effect March 1, 2027]. ' + link(C + "41007_medication-march-2027.pdf"),
  "reg275": 'General, O. Reg. 275/94. (1994). Under <em>Nursing Act, 1991</em>, S.O. 1991, c. 32. ' + link("https://www.ontario.ca/laws/regulation/940275"),
  "hcca": '<em>Health Care Consent Act, 1996</em>, S.O. 1996, c. 2, Sched. A. ' + link("https://www.ontario.ca/laws/statute/96h02"),
  "phipa": '<em>Personal Health Information Protection Act, 2004</em>, S.O. 2004, c. 3, Sched. A. ' + link("https://www.ontario.ca/laws/statute/04p03"),

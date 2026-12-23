@@ -9,12 +9,13 @@ When the new standards are read and the text is right:
 """
 import glob, html, os, re
 HERE = os.path.dirname(os.path.abspath(__file__))
-NAMES = {"scope": "Scope of Practice", "medication": "Medication"}
+NAMES = {"medication": "Medication"}      # scope was done on December 23, 2026
 
 def main():
     out = ["# CNO standards that change on March 1, 2027", "",
            "Made by `cno_changes.py`. The *Scope of Practice* and *Medication* standards were approved by CNO Council on September 24, 2026 and take effect on March 1, 2027.", "",
-           "**A person has to read them.** CNO's file for the new *Scope of Practice* says that it may not be used with AI tools, so Claude did not open it. "
+           "**Scope of Practice: done on December 23, 2026.** Andrew provided the new standard and said that he has permission for Claude to read it. The book now cites it. "
+           "**Medication: done on December 23, 2026**, in the same way. Its only new content is on aesthetic services, which the book does not cover, so no sentence changed: only the year and the link. "
            "The book keeps the standards that are in force now. `check_book.py` fails after March 1, 2027 until this is done.", "",
            "What CNO's public news page says will change: clearer delegation requirements; an assessment by an authorized provider before a client-specific order; and, in aesthetic services, "
            "client-specific orders in place of directives, with the delegating nurse on site for the whole procedure. The new *Scope of Practice* also replaces *Decisions About Procedures and Authority* "

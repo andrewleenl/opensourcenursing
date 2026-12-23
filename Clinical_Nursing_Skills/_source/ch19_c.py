@@ -5,7 +5,7 @@ ANA = skill_open('''<p><strong>Anaphylaxis</strong> is a sudden, severe allergic
 "a controlled act, with an emergency exception",
 '''<ul>
 <li>Giving epinephrine by needle is a <strong>controlled act</strong> (giving a substance by injection). In an emergency, the exception in section 29 (1) (a) of the <em>Regulated Health Professions Act, 1991</em> lets registered nurses (RNs), registered practical nurses (RPNs) and students act at once, within their competence.</li>
-<li>Where anaphylaxis can be expected, such as vaccine clinics, infusion rooms and surgical units, there should be a <strong>directive and a kit</strong> (CNO, {y:scope}). Read yours before the first injection of the day.</li>
+<li>Where anaphylaxis can be expected, such as vaccine clinics, infusion rooms and surgical units, agencies keep a <strong>directive and a kit</strong>. A directive is an order, written ahead, for every client who meets its conditions (CNO, {y:scope}). Read yours before the first injection of the day.</li>
 <li>Intravenous (IV) epinephrine for anaphylaxis is for critical care teams. It is not a ward procedure.</li>
 <li>A student or colleague with their own auto-injector can use it, or you can help them. Do not use one client's device for another unless there is nothing else and life is at risk.</li>
 </ul>''',

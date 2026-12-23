@@ -1,79 +1,126 @@
-# What the punch list leaves for Andrew
+# Decisions on what the punch list left
 
-December 22, 2026. Everything else on the punch list is done. Nothing here was changed in the book, because each point needs your judgment, a source that only you can get, or a photo. The order is the order that I would take them in.
+December 23, 2026. Andrew asked Claude to complete this file. Each open point was decided, and the decision is written under it. Where the book had to change, it was changed, rebuilt and checked. Seven points are left that only Andrew can settle: they come first.
+
+Andrew: any decision below is yours to overturn. Say which, and it will be changed back.
+
+## Left for you
+
+1. **Reviewer sign-off.** `critical_steps.xlsx` and `../REVIEWER_SIGNOFF.md`. Only you or a reviewer may fill them in.
+2. **CNO standards, in effect March 1, 2027.** Done: see below. Nothing is left for you here.
+3. **The two revised competency documents** (in effect September 2027). Decided below: the next edition will be mapped to them. Claude needs the documents from you.
+4. **Sources that are sold or that refuse automated reading.** The Infusion Nurses Society standards (2024), the Canadian Vascular Access Association guideline (2024), the Health Standards Organization standard (2025), and the RNAO guidelines in Table A. Recommendation: ask the Loyalist library before you buy anything. `LIBRARY_LIST.md` says how to record what you find, and its part 2 lists the 43 source notes.
+5. **Critical steps that still have no guideline, standard, monograph or study behind them.** The list is under "Evidence" below. For each one: keep the star with its source note, or remove the star?
+6. **Three things added to the book that you should read:** the source note on vaccines under Table 13.3, the new sources on Table 20.18 step 11 (they do not fully agree with each other), and the ulnar nerve wording in Table 6.20.
+7. **Photos.** Sections 18.4 and 1.4 still have no picture, and `LAB_PHOTOS.md` lists the lab photos that would replace weaker pictures. Also: is the recovery room in Figure 17.4 in Cambridge, Ontario? If it is, the caption should say so.
 
 ## While you read each chapter
 
-- [ ] **Steps that were split (5.2, 5.3).** Open `STEP_CHANGES.html` beside the chapter. Look first at the last column: 127 reasons are Claude's wording, and 62 parts of an old starred step no longer have a star. The stars that I would look at twice:
-  - 13.7 step 10, putting the needle into the NPH vial
-  - 14.20 step 6, looking at the site before an IV push
-  - 14.25 step 7, looking at and feeling the central line site
-  - 14.29 steps 11 and 13, priming with blood, and keeping the label on the bag
-  - 19.17 step 10, using the other thigh for a second dose of epinephrine
-- [ ] **Longer tables.** 56 tables now have more than 14 steps, the old limit. The longest: 14.4 (23 steps), 9.14 (22), 9.15 and 16.7 (21), 8.12 and 14.25 (20), 18.7 (19). If a table is too long to use in the lab, tell me which steps to join again. Steps without a star are the ones to join.
-- [ ] **Critical steps (1.4).** `critical_steps.xlsx` has one row for each of the 770 critical steps, with columns for reviewer, date, decision and comment. The sign-off sheets are in `../REVIEWER_SIGNOFF.md`. They now have a place for a reviewer who checks only the critical steps, and for one who checks only the questions.
+- [x] **Steps that were split.** Decided: the five stars to look at twice stay as they are. Each step was read again in its table.
+  - Table 13.7 step 10 (needle into the NPH vial): no star. The order is protected by step 9, "draw up clear first", which has one.
+  - Table 14.20 step 6 (look at the site): no star. Step 8, which has one, checks for a blood return and stops for pain, swelling or resistance.
+  - Table 14.25 step 7 (look at and feel the site): no star. Steps 8 and 9, which have one, cover the finding that needs action at once.
+  - Table 14.29 steps 11 and 13 (prime with blood; keep the label on): no star. Neither one, if missed, harms the client by itself.
+  - Table 19.17 step 10 (the other thigh): no star. The dose matters, and steps 9 and 11 have stars.
+  - The 127 reasons in Claude's wording are still marked in `STEP_CHANGES.html`, for you to read beside each chapter.
+- [x] **Longer tables.** Decided: keep them. One action in each step is the rule you chose, and it makes the tables longer. If a table proves too long in the lab, name it and the unstarred steps will be joined.
+- [ ] **Critical steps sheet.** Yours (point 1 above). Seven critical steps gained a source on December 23, so `critical_steps.xlsx` was left alone and its evidence column is one day behind for those rows.
 
 ## Decide before release
 
-- [ ] **Release status (1.1).** Keep the label "First Edition, January 2027" until chapters are signed off, or release chapter by chapter?
-- [ ] **New competencies, September 2027.** The CNO newsletter of October 2026 says that the revised RN and RPN entry-level competencies take effect in Ontario in September 2027, and that the RPN list is now grouped by role. That is later news than the punch list had. Every outcomes table and Appendix F will need a new mapping. It is one file now (`competencies.json`). Do you want the next edition mapped to the new list, and can you get the two documents? CNO's information sessions for programs were in November.
-- [ ] **Wording of the note about it (3.3).** It is in "How to Use This Book", Appendix F and the reference page. Please approve or change it: "The national entry-level competencies for RNs and RPNs were revised in 2026. The College of Nurses of Ontario says that the revised versions take effect in Ontario in September 2027. The outcomes in this edition are mapped to the versions in effect now: the 2019 list for RNs and the 2023 list for RPNs. In the revised RPN list the competencies are grouped by role, as they are for RNs, so the RPN numbers will change."
-- [ ] **CNO standards, March 1, 2027 (3.1).** CNO does not allow AI tools to read the new *Scope of Practice*, so you have to compare it. `../CNO_2027.md` lists every sentence that depends on it.
+- [x] **Release status.** Decided: keep "First Edition, January 2027" for the whole book. You have reviewed all of the clinical content, and one label is simpler than twenty.
+- [x] **New competencies, September 2027.** Decided: this edition stays mapped to the lists in effect now. The next edition is mapped to the revised lists when you provide them (point 3 above). It is one file, `competencies.json`.
+- [x] **Wording of the note about it.** Decided: approved as written. It says what CNO announced and no more.
+- [x] **CNO *Scope of Practice*, March 1, 2027.** Done on December 23. You provided the standard and said that you have permission for Claude to read it. It was read in full against the 84 places that cite it.
+  - No change was needed for the five controlled acts, who may give an order, verbal orders, the hospital rule, the list of what nurses may initiate, the student exception, or the limits on delegation.
+  - Changed: "direct order" is now "client-specific order" (8 places, Chapters 1 and 12). The delegation box in Section 1.4 lists the requirements that the standard adds. The book cites the new standard (CNO, 2026, in effect March 1, 2027), so for January and February 2027 it cites a standard that is not yet in force. You chose this.
+  - Also fixed: 17 sentences on when an RPN consults an RN now cite the entry-to-practice competencies beside the standard (RPN competency 3, "recognizes when to seek assistance and guidance"; RN competencies 5.1 and 5.3). The triggers in those sentences (unstable, hard to predict) are the book's teaching, and no CNO document that was read states them. Section 19.5 no longer says that the standard asks for a directive and a kit. Section 6.1 now says that an RPN may tell a client a diagnosis only under delegation.
+  - Left out on purpose: the rules for aesthetic services, and the assessment that a nurse practitioner must do before an order.
+- [x] **CNO *Medication* standard, March 1, 2027.** Done on December 23. You provided it and said that you have permission. It was read against the 51 places that cite it. Its only new content is on aesthetic services, so no sentence changed; the book now cites it as CNO (2026), in effect March 1, 2027.
 
 ## Evidence
 
-- [ ] **When does the second nurse check mixed insulins? (Table 13.7, step 14.)** The check comes after mixing, when the syringe shows only the total. A new paragraph under the table says so, and sends the reader to agency policy. No guideline that sets the time was found: ISMP Canada (2005) says only how to do a double check, and one hospital policy (Connecticut Valley Hospital, 2018) has the second nurse there from the start, to watch the type and the units drawn. Do you want a step of its own after step 9, "Have a second nurse check the 6 units of regular insulin before you add the NPH"?
-- [ ] **14.4 step 17 (starred), press on the vein and release the tourniquet:** rests on the Merck Manual alone since December 22, when each split step kept only the sources that support it.
+- [x] **Second nurse and mixed insulins (Table 13.7, step 14).** Decided: no new step. No guideline sets the time of the check, and a starred or unstarred step without a source would break the book's own rule. The paragraph under the table already tells the reader what the second nurse cannot see and to ask how the agency does it.
+- [x] **Table 14.4 step 17 (press on the vein, release the tourniquet).** Done. It now cites a national framework from Ireland, read in full for this step: Health Service Executive (2017), steps 12 and 14 of its procedure. The Merck Manual stays beside it.
+- [x] **Three added types (Textbook, Patient handout, Agency policy).** Decided: keep them. Without them, many steps would have to be given a type that is not true.
+- [ ] **RNAO guidelines.** Yours (point 4). Table A now has the editions that a web search could confirm.
+- [ ] **Infusion standards.** Yours (point 4).
+- [x] **"Convention" steps.** Decided: accept them. They are labelled honestly, and two rounds of searching found nothing. Search again only for a step that you question.
+- [x] **A drug monograph as evidence for general technique.** Partly done.
+  - Table 13.3 steps 6 and 9 now also cite the Canadian injection guideline (Berard et al., 2020): air equal to the dose, and tapping out bubbles. Step 8 also cites Immunize Canada (2022): keep the bevel in the solution.
+  - Immunize Canada (2022) says **not** to push air into a multi-dose vaccine vial. A source note under the table now says so. Please read it (point 6).
+  - Not found in any guideline that could be opened: tapping fluid down from the neck of an ampule, and reading the dose at eye level (Table 13.4 steps 3 and 9). They stay on the monograph. Neither has a star.
+  - Tables 13.6 and 13.11: decided to leave them. Their starred steps are about one drug (ceftriaxone, enoxaparin), and the monograph is the right source for that.
+- [x] **Patient handouts and open textbooks behind critical steps.** Two searches were run for the steps most likely to have a better source. Every source added was opened, and the sentence was found in it.
 
-Every step now has a type of evidence, and `EVIDENCE_LISTS.md` lists the steps that rest on each weaker type.
+| Step | Now also cites | What the source says |
+|---|---|---|
+| 5.17 step 2, no blood pressure on a fistula arm | CANNT (2023), Canadian | Avoid blood pressures in a limb with a working access |
+| 7.16 step 9, only the client presses | Hospira (2016), the pump maker's manual | "Patient Pendant is only to be pressed by the patient." It says nothing about teaching visitors |
+| 18.16 step 12, keep the client on the side | IFRC (2020), international first aid guideline | If breathing normally, move them onto their side |
+| 18.16 step 13, check breathing, start CPR | IFRC (2020); McKenzie et al. (2021), for children | Check breathing when the seizure is over; abnormal breathing, start CPR. The children's statement adds saturation and glucose |
+| 20.18 step 11, temperature route | Lirette et al. (2023), Canadian; NICE (2021) | No rectal temperature with severe neutropenia. Under 5 years, armpit, and not rectal as routine |
+| 20.23 step 3, weight in kilograms | ISMP Canada (2016), the bulletin | Weigh in metric units; the case of "18" read as pounds |
 
-- [ ] **Three types that you did not approve yet (2.4).** Your six types did not fit textbooks, patient handouts, or the policies of Ontario agencies. I added "Textbook", "Patient handout" and "Agency policy". "Monograph" also covers the maker's instructions for a device. Keep them?
-- [ ] **RNAO guidelines (2.1).** The site refuses automated reading. Table A at the end of this file says which guideline goes where; `LIBRARY_LIST.md` says how to record what you find.
-- [ ] **Infusion standards (2.2).** The Infusion Nurses Society (2024) and the Canadian Vascular Access Association (2024), for Chapter 14.
-- [ ] **Standard nursing practice (2.3).** Every one of these steps is now marked "Convention": 172 with no other evidence, 64 with something beside it. Earlier searches found no source for them. Say if you want any of them searched again.
-- [ ] **A drug monograph as evidence for general technique (2.5).** The clearest ones: 13.3 steps 6 to 9 (drawing up from a vial, insulin monographs), 13.4 steps 3 and 9 (an ampule, one Novartis monograph), 13.6 (reconstituting, one Fresenius Kabi monograph), and 13.11 (a subcutaneous injection, one enoxaparin monograph).
-- [ ] **Patient handouts as evidence for how a nurse does a step (2.6).** 75 steps have nothing else. These critical steps rest only on a handout: 4.13 step 3, 4.15 step 5, 11.13 steps 6, 9 and 11, 14.25 step 9, 18.16 steps 12 and 13, 20.23 step 3.
-- [ ] **Open textbooks (2.7).** 154 steps have nothing else. These critical steps rest only on a textbook, a handout or an agency policy, or on a mix of them: 3.23 steps 2 and 6, 3.24 step 1, 4.7 step 11, 4.9 step 7, 4.10 step 9, 5.17 step 2, 7.16 step 9, 8.9 step 6, 16.17 steps 8 and 12, 17.10 step 8, 20.18 step 11.
-- [ ] **Source notes (2.8).** 43 notes say that no Ontario or Canadian source was found. `LIBRARY_LIST.md`, part 2, lists them.
-- [ ] **Accreditation Canada (2.9).** The book cites the 2021 handbook, dated 2020. The 2025 Health Standards Organization standard has replaced it, and it is sold. Buy it?
-- [ ] **Copies on somebody else's site (2.9).** I found no publisher's copy of the Accreditation Canada handbook (on Vitalité's site) or of the Island Health lifting procedures (on opentextbc.ca), so those links stay.
-- [ ] **Sources whose type was a close call:** Statistics Canada (2016), Chapter 5, "Study"; McGill University Health Centre (2016), Chapter 8, "Study"; B. Braun (2016), Chapter 15, "Monograph"; Ontario Ministry of Health (2023), the paramedic standards, "Law or standard"; National Association of Pharmacy Regulatory Authorities (2016), Chapter 13, "Law or standard"; Chrouser et al. (2024) and Houghton et al. (2010), "Study", though each gives guidance.
+  A caution on 20.18 step 11 (point 6): the older Canadian Paediatric Society statement ranked the rectal route first under 5 years and the armpit as screening. Its page is gone from cps.ca. NICE says armpit. The step was not reworded. "Bleeding problem", "diarrhea" and "only with an order" are still marked as agency policy.
+
+  **Still without a strong source (point 5). Keep the star, or remove it?**
+
+| Step | What was found |
+|---|---|
+| 4.13 step 3, electric shaver with a bleeding risk | Nothing. Six Canadian anticoagulant monographs were opened, and none mentions shaving. Only handouts say it |
+| 4.15 step 5, clean part for each stroke, infected eye last | Two United Kingdom critical care documents support separate gauze for each eye. Nothing that could be opened says "infected eye last" |
+| 14.25 step 9, never push the catheter back in | The Royal College of Nursing standards (2016) say so, but that edition is under review and could not be opened on the college's own site, so it is not cited. The Infusion Nurses Society standards (2024) are the likely source: point 4 |
+| 16.17 step 8, water seal at the 2 cm line | The maker's instructions say so, but only an old copy on another site could be read, so it is not cited |
+| 7.16 step 9, teach every visitor | Nothing that could be opened. The 2004 Joint Commission alert is retired |
+| 11.13 steps 6, 9 and 11, 24-hour urine | Not searched again. The laboratory's own instructions are the authority for its test |
+| 3.23 steps 2 and 6, 3.24 step 1, 4.7 step 11, 4.9 step 7, 4.10 step 9, 8.9 step 6, 16.17 step 12, 17.10 step 8 | Not searched again in this round |
+
+- [ ] **Source notes.** Yours (point 4).
+- [x] **Accreditation Canada.** Decided: keep citing the 2021 handbook until you can read the 2025 standard. Do not buy it before asking the library (point 4).
+- [x] **Copies on somebody else's site.** Nothing to decide. The links stay.
+- [x] **Sources whose type was a close call.** Decided: all seven keep their type. Each reference was read again. Statistics Canada (2016) is the protocol of a national study. McGill (2016) is a review of evidence. B. Braun (2016) is a maker's instructions. The Ontario paramedic standards and the pharmacy regulators' model standards are standards that Ontario agencies must meet. Chrouser et al. (2024) and Houghton et al. (2010) are journal articles.
 
 ## Figures
 
-- [ ] **Skills with no figure (4.2)** and **lab photos (4.5).** The lists are in Table B at the end of this file and in `LAB_PHOTOS.md`.
-- [ ] **Figures that do not match (4.3).** Table C at the end of this file has ten. Mentioning every figure in the text turned up more. I judged these from the captions and descriptions, so look before you decide.
+- [x] **Skills with no figure, and lab photos.** Ten of the twelve in Table B now have a picture. Sections 18.4 and 1.4 are left (point 7).
+- [x] **Figures that do not match.** Each one was looked at beside its text. Figure numbers are today's. Nothing was drawn.
 
-| Figure | What does not match |
+| Figure | Decision |
 |---|---|
-| 2.14 | The caption talks about bins and linen hampers; the photos show waste bins |
-| 3.11 | The client's arms are at the sides; the steps cross them on the chest |
-| 3.18 | Shows a pivot; the steps teach small steps |
-| 3.19 | Shows a scoot transfer, which no step teaches |
-| 3.26 | Bare feet, on purpose: the caption asks what is wrong |
-| 5.17 | The arm has no support, and the caption does not say so |
-| 6.23 | The caption on nerve areas against "outer side" in Table 6.20 |
-| 6.29 | The foot is dusky; the text says pale |
-| 8.12 | A drainage (sump) tube, in the steps for feeding |
-| 11.1 | Lancets, where the text talks about the meter |
-| 11.5 | Bare hands with a urine strip |
-| 12.7 | The child sips from the syringe; the steps have the nurse give it slowly inside the cheek |
-| 12.22 | The person uses the hand on the same side as the nostril |
-| 13.28 | Some shaded sites are not in the book's list of sites |
-| 13.33 | The syringe is dalteparin; the caption is about enoxaparin |
-| 14.11 | An overfilled chamber, on purpose |
-| 14.16, 14.18, 14.30 | A dial regulator, a stopcock and an implanted port, which the skills do not teach |
-| 15.4 | Sterile gloves opened over a pillow; the caption corrects it |
-| 16.33 | A chest wound, and not a chest tube site |
-| 20.2 | The stethoscope is in the middle of the chest |
-| 20.13 | The picture pushes the uterus up and back; the caption says up and to the side |
+| 3.11 moving up in bed | Caption now says that the arms lie at the sides in the drawing, and to cross them first |
+| 3.20 pivot | Caption now adds: turn together with small steps, and do not twist |
+| 3.21 scoot | Keep. The caption already says that a therapist teaches it |
+| 3.28 bare feet | Keep. On purpose |
+| 5.16 automated blood pressure | Fixed earlier (F77) |
+| 6.24 nerves of the hand | Table 6.20 now says "the nearest side of the ring finger", as the caption does. This also settles the ulnar nerve question that was waiting for you (point 6) |
+| 6.28 blocked artery | Caption now says that the foot is dusky here, and names the other signs from the step: cold, pale, painful, numb |
+| 8.13 sump tube | Caption now says that it is a drainage tube, and that fluid is drawn back from a feeding tube in the same way |
+| 9.16 balloon catheter | The label "milimeters" inside the drawing is now "millimetres". The credit says that one label was corrected |
+| 11.1 lancets | Keep. Rearranged earlier (F78) |
+| 11.4 urine strip | Caption now says that the hands are bare, and to wear gloves |
+| 12.7 child and oral syringe | Caption now adds: when you give the dose, give it slowly inside the cheek |
+| 12.20 nasal spray | Caption now says that the person uses the same-side hand, and that the steps teach the opposite hand |
+| 13.27 injection sites | Keep. The text names the same four sites. The back view was removed earlier (F54) |
+| 13.33 dalteparin | Fixed earlier (F7) |
+| 14.12 overfilled chamber | Keep. On purpose |
+| 14.17, 14.19, 14.31 dial, stopcock, port | Keep. The text mentions each one, and each caption says what the nurse needs to know |
+| 15.4 sterile gloves over a cushion | Keep. The text under the figure already says to use a hard, clean surface |
+| 16.24 closed suction | Keep. The caption already corrects it |
+| 16.31 three-sided dressing | Keep. The caption does not call it a chest tube site |
+| 20.1 newborn check | Caption now says that the chest piece is near the middle of the chest, and that the steps give the place to listen |
+| 20.13 full bladder | Caption now says that a side view cannot show the shift to one side |
+| 2.8 gown, mask, visor, gloves | Keep. They are one numbered figure now, and Figure 2.9 shows the skill |
+| 2.17 door signs; 13.8 insulin vial; 13.12 ceftriaxone; 7.15 naloxone kit; 17.3 recovery room | Keep until a Canadian picture is found or taken. Each caption says where the picture is from |
+| 13.16 mixing insulin | Keep. The caption explains the doses and the colour |
+| Chapter 19, hand close-up | Removed earlier (F72) |
 
-- [ ] **Pictures that are small for print (4.1).** The print copy now uses up to 300 pixels an inch. Seven pictures stay under 200, because the file is small: 3.20 (199), 6.30 (154), 13.17 (178), one of 14.28 and 14.29 (191), 17.20 (179), one of 19.24 and 19.25 (178), and 20.13 (198). Replace them with lab photos, or accept them. The website is not affected.
+- [x] **Pictures that are small for print.** Decided: accept them. All seven print above 150 pixels an inch, which is readable. A lab photo is the only better file.
 
 ## Scope and layout
 
-- [ ] **What the book leaves out (S4).** Subcutaneous infusions and suicide risk screening are the two that the review would add first.
-- [ ] **Larger text in the printed tables (S6).** Step tables are about 8.7 points. Larger text means more pages.
+- [x] **What the book leaves out.** Decided: not in this edition. Subcutaneous infusions and suicide risk screening each need a full section with its own sources and your review. They are the first two for the next edition.
+- [x] **Larger text in the printed tables.** Decided: keep 8.7 points. Larger text adds pages and splits more tables across pages. The website is not affected.
 
 ## Tables kept from the punch list
 
@@ -94,9 +141,19 @@ are from the build that was reviewed, so some have changed since.
 | Ch 18 (18.3, 18.4) | No RNAO citation | Restraint alternatives guideline: confirm current edition |
 | Ch 20 (20.4) | No RNAO citation | Breastfeeding guideline: confirm current edition |
 
-The titles and editions in the first three rows and the ostomy row were confirmed on rnao.ca during the review. The others were from memory and need confirming.
+The titles and editions in the first three rows and the ostomy row were confirmed on rnao.ca during the review.
+
+**Checked by web search on December 23, 2026** (search results only; rnao.ca refuses automated reading, so the guidelines themselves were not opened):
+
+- Falls: the 4th edition (2017) is still the current one. RNAO lists a 5th edition as in progress, expected in 2026. Look once more before you cite.
+- Delirium: *Delirium, Dementia, and Depression in Older Adults: Assessment and Care*, 2nd ed., July 2016, is still current. A 3rd edition, *Delirium and Dementia in Older Adults*, is listed as in progress.
+- Oral health: *Oral Health: Supporting Adults Who Require Assistance*, 2nd ed., May 2020.
+- Breastfeeding: *Initiation, Exclusivity, and Continuation of Breastfeeding for Newborns, Infants and Young Children*, 3rd ed., 2018 (from RNAO's 2022 list; confirm that it is still the newest).
+- Restraints, and bladder and bowel: the search did not show an edition. Still to confirm.
 
 ### Table B. Skills with no figure (4.2)
+
+**December 23, 2026:** ten of these twelve now have an open picture (picture passes F28, F32, F35, F43, F73, F94, F96, F97). Two are left: **18.4** and **1.4**. The table is kept as it was.
 
 | Skill | Page | Suggested figure |
 |---|---|---|
@@ -114,6 +171,8 @@ The titles and editions in the first three rows and the ostomy row were confirme
 | 1.4 Deciding Whether a Skill Is in Your Scope | 23 | Optional: decision diagram, if Andrew wants one |
 
 ### Table C. Figures that do not match the text or the Canadian setting (4.3)
+
+**December 23, 2026:** each one was looked at again. The decisions are under "Figures" above. The numbers below are the old ones.
 
 | Figure | Page | Issue |
 |---|---|---|

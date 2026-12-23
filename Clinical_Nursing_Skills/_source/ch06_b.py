@@ -7,7 +7,7 @@ SCOPE = "<p>Physical assessment is not a controlled act and needs no order. RNs 
 
 TECH = skill_open(
  '<p>There are four basic techniques. <strong>Inspection</strong> is looking. <strong>Palpation</strong> is touching to feel. <strong>Percussion</strong> is tapping to hear whether air, fluid or solid tissue lies underneath. <strong>Auscultation</strong> is listening with a stethoscope. Every assessment in this chapter uses them.</p>',
- "Order, authority and limits", SCOPE + "Percussion and deep palpation are mostly used by nurse practitioners and physicians. Putting a finger, hand or instrument into a body opening, such as the rectum or vagina, is a controlled act, and is not part of this chapter. Telling a client a <em>diagnosis</em> is also a controlled act. RPNs may not do it, and RNs may do it only as part of RN prescribing (College of Nurses of Ontario [CNO], {y:scope}). You may, and should, tell clients what you <em>found</em>.</p>",
+ "Order, authority and limits", SCOPE + "Percussion and deep palpation are mostly used by nurse practitioners and physicians. Putting a finger, hand or instrument into a body opening, such as the rectum or vagina, is a controlled act, and is not part of this chapter. Telling a client a <em>diagnosis</em> is also a controlled act. RPNs are not authorized to do it unless it is delegated to them, and RNs may do it only as part of RN prescribing (College of Nurses of Ontario [CNO], {y:scope}). You may, and should, tell clients what you <em>found</em>.</p>",
  ["Stethoscope with a diaphragm and a bell", "Alcohol or other approved wipes", "Penlight", "Watch or clock that shows seconds", "Ruler or tape measure marked in millimetres", "Gloves if you may touch body fluids, broken skin or mucous membranes", "Drape or blanket"]) + '''
 <h2 id="{ID}-steps">Steps</h2>
 ''' + steps("Table 6.4 Using the four techniques (★ critical step)", [
@@ -53,7 +53,7 @@ TECH = skill_open(
 
 H2T = skill_open(
  '<p>A head-to-toe screening assessment is a quick check of every body system, done in the same order each time. It gives you a <strong>baseline</strong> to compare later findings with, shows you what has changed since the last shift, and tells you which system needs a closer look. It is slow at first, and gets quick with practice.</p>{{fig:first_talk}}',
- "Order, authority and assignment", SCOPE + "The nurse who does the assessment must be able to act on it. An RPN who finds that a client is becoming less stable or less predictable consults an RN, nurse practitioner or physician, or transfers the care (CNO, {y:scope}). Unregulated care providers can report what they see, but the assessment belongs to the nurse.</p>",
+ "Order, authority and assignment", SCOPE + "The nurse who does the assessment must be able to act on it. An RPN who finds that a client is becoming less stable or less predictable consults an RN, nurse practitioner or physician, or transfers the care (CNO, {y:rpn}, {y:scope}). Unregulated care providers can report what they see, but the assessment belongs to the nurse.</p>",
  ["Stethoscope and wipes", "Equipment for vital signs (Chapter 5)", "Penlight", "Watch or clock that shows seconds", "Gloves", "The client's last assessment, care plan and orders", "Pain scale that suits the client (Section 7.1)"]) + '''
 <h2 id="{ID}-steps">Steps</h2>
 ''' + steps("Table 6.6 Head-to-toe screening assessment of an adult (★ critical step)", [

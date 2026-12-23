@@ -39,8 +39,8 @@ SEIZURE = skill_open(
  (True, "<strong>At 5 minutes, it is an emergency.</strong> Call the code or rapid response team, or 911. Give the ordered benzodiazepine, by the ordered route, now.", "After 5 minutes, a convulsive seizure is unlikely to stop by itself.", AES + "; " + NSE + "; Trinka et al. (2015)"),
  (True, "After the drug, watch breathing, saturation and blood pressure without a break. If the seizure goes on for 5 to 10 minutes after the dose, a second dose is usual, if ordered.", "Benzodiazepines can slow the breathing. So can a seizure that is not treated.", NSE + "; " + AES),
  (False, "When it stops, note the time.", "The team will ask how long it lasted.", EO),
- (True, "Keep the client on the side.", "Fluid can run out of the mouth, and not into the airway.", EO),
- (True, "Check airway, breathing, pulse, saturation, glucose and GCS. If they do not respond and do not breathe normally, start CPR.", "Sleep after a seizure is normal. Not breathing is not.", EO),
+ (True, "Keep the client on the side.", "Fluid can run out of the mouth, and not into the airway.", "International Federation of Red Cross and Red Crescent Societies (2020); " + EO),
+ (True, "Check airway, breathing, pulse, saturation, glucose and GCS. If they do not respond and do not breathe normally, start CPR.", "Sleep after a seizure is normal. Not breathing is not.", "International Federation of Red Cross and Red Crescent Societies (2020); " + CPS + ", for children; " + EO),
  (False, "Look for injury: tongue (<a href=\"#fig-tongue\">{{ref:tongue}}</a>), head, shoulders, back and hips. Clean and cover the client, and protect their privacy. Tell them what happened, as many times as they need.", "Many people wake up confused, wet, sore and ashamed.", EO + "; " + STD.lower()),
  (False, "Give nothing by mouth until the client is fully awake and can swallow safely. Stay until they are back to normal. Report, chart, and complete the after-care routine.", "A sleepy client can choke.", EO),
 ]) + '''

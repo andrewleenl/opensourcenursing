@@ -36,7 +36,7 @@ December 19, 2026. This file tells you how to continue.
 | `chapters/` | One PDF for each chapter, made by `build_skills_pdf.py chapters`. |
 | `_source/make_reference.py`, `reference.html`, `Clinical_Nursing_Skills_Checklists.pdf` | The online reference page and the steps-only checklists, and the script that makes both. |
 | `_source/reviews/chNN.md` | Clinical review notes: the source read for each ★ step, what changed, weak evidence, questions, and a sign-off line. These notes are an AI read. Andrew confirmed on December 22, 2026 having reviewed all of the clinical content; the sign-off lines are still empty. |
-| `_source/cno_changes.py`, `CNO_2027.md` | Every sentence that cites a CNO standard that changes on March 1, 2027. CNO does not allow AI tools to read the new *Scope of Practice*: Andrew reads it. |
+| `_source/cno_changes.py`, `CNO_2027.md` | Every sentence that cites a CNO standard that changes on March 1, 2027. The new *Scope of Practice* was read and the book changed on December 23, 2026: its file says that AI use needs CNO's written consent, and Andrew said that day that he has permission. The new *Medication* standard was read the same day, also on his word; only its year and link changed. |
 | `_source/check_book.py` | Book-wide checks: question mix, guessable keys, calculations, cross-references, competencies, index, Appendix E, change log, ★ share, links, dated CNO wording, and `check_chapter.py` for all 20. `--table` shows each chapter. |
 | `_source/drawings/` | Old scripts for drawings that the book no longer uses. **Do not run them, and do not draw anything new** (rule 5). |
 | `_source/chart_tables.py` | The 114 tables that replaced charts and flow charts. `{{tab:slug}}` in a chapter puts one on the page. |

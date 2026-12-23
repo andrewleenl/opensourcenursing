@@ -101,7 +101,7 @@ FIGS = {
    cap="A clot in a vein of the right leg, in two clients. 1, a deep vein thrombosis. 2, thrombophlebitis: a clot with an inflamed vein. On brown skin the colour change is harder to see, so compare the two legs for size, heat and shine. Report one leg that is more swollen than the other right away."),
  "ischemia": dict(title="Arterial thrombosis causing cyanosis.jpg",
    alt="Photograph of the soles of two feet. The client's right foot is dusky purple, and the left foot is pink.",
-   cap="A blocked artery in the client's right leg. The foot is dusky. This is an emergency."),
+   cap="A blocked artery in the client's right leg. The foot is dusky here. A limb that is cold, pale, painful or numb, with a pulse that is newly gone, is the same emergency."),
  # 6.9
  "commboard": dict(photo="cns06_commboard_photo.jpg", source=dict(kind="Illustration", title="Communication board (Figure 8.7)", author="OpenStax", place="Fundamentals of Nursing (OpenStax)", url="https://openstax.org/books/fundamentals-nursing/pages/8-1-patient-admission", licence="CC BY-NC-SA 4.0", licence_url="https://creativecommons.org/licenses/by-nc-sa/4.0/"),
    alt="A board with 20 labelled pictures in four rows: yes, no, down, up, bathroom; lights on or off, thirsty, hot or cold, pain, medicine; glasses, need a pillow, need a blanket, call my family, don't leave; call doctor, call nurse, ice chips, reposition, trouble breathing.",

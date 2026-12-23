@@ -16,7 +16,7 @@ FIGS = {
    cap="Look at the cup from the side, at eye level, on a hard, flat surface. On a soft towel, as here, the cup can tilt."),
  "childsyringe": dict(title="Child uses a straw to drink medicine from an oral syringe indoors.jpg",
    alt="Photograph of the lower face of a child who sips from the end of a marked oral syringe while an adult holds it.",
-   cap="A child helps to take a dose from an oral syringe. Choice and control make medicine time easier."),
+   cap="A child helps to take a dose from an oral syringe. Choice and control make medicine time easier. When you give the dose yourself, give it slowly inside the cheek, and wait for each swallow."),
  "organizer": dict(title="Schachtel für Tagestablets 2H1A0973WI.jpg",
    alt="Photograph of a weekly pill organizer with seven coloured columns numbered 1 to 7 and labelled with the days of the week.",
    cap="A weekly pill organizer. It can help a client at home to remember doses, but it has no labels, so it must be filled with care. Some tablets must stay in their original container."),
@@ -53,7 +53,7 @@ FIGS = {
  # 12.8
  "nose_adult": dict(title="Nasal Spray (46057881342).jpg",
    alt="Photograph of the lower part of a person's face. They hold a spray bottle with its white tip in one nostril.",
-   cap="The tip stays near the opening of the nostril. Clients often use a nasal spray by themselves, so check their technique."),
+   cap="The tip stays near the opening of the nostril. Clients often use a nasal spray by themselves, so check their technique. This person uses the hand on the same side as the nostril. The steps teach the opposite hand, which points the spray away from the septum."),
  # 12.9
  "mdi": dict(title="Treating Kids with Asthma.jpg", author="U.S. Food and Drug Administration", crop=(0, 0.19, 1, 0.87),
    alt="Photograph of a girl in profile using an inhaler with a spacer. Her lips are sealed around the mouthpiece of a clear, tube-shaped spacer. The inhaler fits into the far end, canister up, and her finger rests on top of the canister.",

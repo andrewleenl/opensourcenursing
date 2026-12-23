@@ -122,7 +122,7 @@ NEURO = skill_open(
 <li><strong>Find the true baseline.</strong> A client with dementia or an old brain injury may never score 15 (NICE, 2023b). Ask what their score was last week. Put that number at the top of the flow sheet, so that the next nurse does not chase an old problem or miss a new one.</li>
 <li><strong>Weigh the parts, not the total.</strong> A drop of 1 in the motor part matters more than a drop of 1 in the others.</li>
 <li><strong>Do not let a normal scan end the story.</strong> If the client is worse now, ask for another assessment, and say the words "repeat scan". NICE (2023b) asks the team to consider an immediate scan when a client gets worse, and another one if the first was normal but the score is not 15 after 24 hours.</li>
-<li><strong>Match the nurse to the client.</strong> A client on checks every 30 minutes, with a score that moves, is neither stable nor predictable. Decide with the RPN who will care for this client, and who will cover the rest of the assignment (CNO, {y:scope}).</li>
+<li><strong>Match the nurse to the client.</strong> A client on checks every 30 minutes, with a score that moves, is neither stable nor predictable. Decide with the RPN who will care for this client, and who will cover the rest of the assignment (CNO, {y:rn}, {y:scope}).</li>
 <li><strong>Have the facts ready before the physician calls back:</strong> the time of the injury, the three parts of each score, the pupils, every blood thinner with the time of the last dose, and the goals of care.</li>
 </ul>''') + box("life", "Neurological checks at different ages", '''<ul>
 <li><strong>Children younger than 5:</strong> use a pediatric version of the GCS. A baby cannot be "orientated". Ask a parent whether the child is responding in the usual way. Feel the soft spot (fontanelle): a bulging one is an emergency.</li>
@@ -161,7 +161,7 @@ NV = skill_open(
 ]) + table("Table 6.20 Testing the nerves of the hand and foot", ["Nerve", "Touch here", "Ask the client to"], [
  ["Radial", "Back of the hand, between the thumb and index finger", "Straighten the thumb (\"thumbs up\")"],
  ["Median", "Palm side, near the thumb and index finger", "Touch the thumb to the little finger"],
- ["Ulnar", "Little finger and the outer side of the ring finger", "Spread the fingers apart"],
+ ["Ulnar", "Little finger and the nearest side of the ring finger", "Spread the fingers apart"],
  ["Peroneal", "Top of the foot, above all between the big toe and the second toe", "Pull the foot and toes up"],
  ["Tibial", "Sole of the foot", "Point the foot and toes down"]],
  "Based on ACI (2026) and Taylor et al. (2012). If the cast stops the ankle from moving, test the toes.") + '''

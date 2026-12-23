@@ -31,5 +31,5 @@ INTRO = '''<p><strong>Perioperative</strong> means all the time around an operat
 ]) + '''
 <h2 id="scope">Scope: what needs an order</h2>
 <p>Assessing, teaching, walking a client and looking at an incision are not controlled acts. <strong>Stockings and compression devices need an order</strong>, because they can harm a client with poor circulation. Medications, IV lines, catheters, bladder scans by protocol and wound care below the skin surface have their own rules (Chapters 9, 12, 14 and 15).</p>
-<p>RNs and RPNs both care for clients before and after surgery. An RPN works together with an RN, or the RN takes over, when the client is unstable or the outcome is hard to predict. That is common in the first hours after major surgery (CNO, {y:scope}).</p>
+<p>RNs and RPNs both care for clients before and after surgery. An RPN works together with an RN, or the RN takes over, when the client is unstable or the outcome is hard to predict. That is common in the first hours after major surgery (CNO, {y:rpn}, {y:scope}).</p>
 <p class="small">Short names for two sources in this chapter: the National Institute for Health and Care Excellence (NICE) writes guidelines for the United Kingdom. The Canadian Patient Safety Institute (CPSI) is now part of Healthcare Excellence Canada.</p>'''

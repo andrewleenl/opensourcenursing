@@ -39,7 +39,7 @@ FIGS = {
    alt="Drawing of a seated person holding the penis upright with one hand and guiding a thin catheter into the urethra with the other.",
    cap="Holding the penis up straightens the first bend in the urethra."),
  # 9.5
- "foley_parts": dict(title="Foley catheter inflated and deflated EN.svg", author="Olek Remesz",
+ "foley_parts": dict(title="Foley catheter inflated and deflated EN.svg", author="Olek Remesz", file="cns09_foley_parts_spelling.svg", change="Spelling of one label corrected.",
    alt="Labelled drawing of a balloon catheter with a drainage port, a balloon port marked 10 mL, a size of 18 French, an opening near the tip, and the balloon shown flat and inflated.",
    cap="A two-channel balloon catheter. Read the size and the balloon volume on the catheter itself before you start."),
  "foley_sizes": dict(title="Urinary catheters 05.JPG",
