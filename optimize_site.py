@@ -513,6 +513,15 @@ def plain(html_text):
     return re.sub(r"\s+", " ", htmlmod.unescape(t)).strip()
 
 
+def flat(html_text):
+    """The text of a page for the search index: no picture credits or numbers from drawings, and a mark where a heading, a list item or a table cell ends."""
+    t = re.sub(r'<span class="credit">.*?</span>|<svg\b.*?</svg>', " ", html_text or "", flags=re.S)
+    t = re.sub(r"</h[1-6]>", "\x01", t)
+    t = re.sub(r"</(?:p|li|t[dhr]|d[td]|div|caption|figcaption|summary|button|label|section|article)>|<br\s*/?>", "\x02", t)
+    t = re.sub(r"\s*([\x01\x02])[\s\x01\x02]*", lambda m: m[1], plain(t)).strip("\x01\x02 ")
+    return re.sub(r"(^|.)([\x01\x02])", lambda m: m[1] + (" " if not m[1] or m[1] in ".?!:;,·" else ": " if m[2] == "\x01" else " · "), t)
+
+
 def meta_content(text, attr, name):
     m = re.search(r'<meta %s="%s" content="([^"]*)"' % (attr, re.escape(name)), text)
     return htmlmod.unescape(m.group(1)) if m else ""
@@ -704,7 +713,7 @@ def search_entries():
             if m and title:
                 head = htmlmod.unescape(title.group(1)).split(" · ")[0].strip()
                 out.append({"b": book, "f": url, "c": "Survival Math", "t": "Back of the book", "p": "", "h": head,
-                            "x": plain(m.group(1))})
+                            "x": flat(m.group(1))})
             continue
         M = D.get("meta", {})
         c = ("Ch. %s" % M.get("chapter")) if kind == "med" else ("Survival Math " + (M.get("label") or "Ch. %s" % M.get("chapter")).replace("Chapter", "Ch."))
@@ -713,9 +722,9 @@ def search_entries():
         for p in D.get("pages", []):
             k = p.get("kind")
             if k == "text":
-                x = plain(p.get("html"))
+                x = flat(p.get("html"))
             elif k == "case":
-                x = plain((p.get("case") or "") + " " + (p.get("html") or ""))
+                x = flat((p.get("case") or "") + " " + (p.get("html") or ""))
             elif k == "terms":
                 x = " ".join("%s: %s" % (t.get("t", ""), t.get("d", "")) for t in D.get("terms", []))
             else:
@@ -733,7 +742,7 @@ def search_entries():
             pid, head = re.match(r'<h2 id="([^"]+)"[^>]*>(.*?)</h2>', part, re.S).groups()
             if pid not in ("skills", "competencies"):
                 out.append({"b": "c", "f": ref[:-5], "c": "Clinical Skills", "t": "Reference", "p": pid, "h": plain(head),
-                            "x": plain(part[part.index("</h2>") + 5:])})
+                            "x": flat(part[part.index("</h2>") + 5:])})
     # Appendix A, the lab table on the homepage (index.html#labs)
     with open("index.html", encoding="utf-8") as fh:
         m = re.search(r"var SI_LABS = (\[.*?\]);\r?\n", fh.read())
@@ -1722,6 +1731,12 @@ def chapter_pdfs(all_pages):
 
 
 # ---------------------------------------------------------------- The site's own pages on paper: a short last line, and no buttons or links that only work on a screen
+# the narrowest phones (320 px, or a page made very large): a table gets closer columns and hyphens, so nothing is dragged sideways
+NARROW_CSS = '''<style id="osn-narrow">
+@media screen and (max-width:22.5em){main table :is(th,td){padding-left:.25rem!important;padding-right:.25rem!important;-webkit-hyphens:auto;hyphens:auto;overflow-wrap:break-word}main .tbl>table:not(.bk-stack,.bk-stack-s,.qtab,.sm-stack){font-size:.84rem!important}}
+</style>
+'''
+
 SITE_PAPER = '''<style id="osn-site-paper">
 @media print{
 html body .site-footer{margin:12pt 0 0;padding:5pt 0 0;border:0;border-top:.75pt solid #999;background:none;color:#333;font-size:8.5pt;line-height:1.4;break-inside:avoid}
@@ -2500,6 +2515,8 @@ def site_extras(all_pages, dry):
         text = set_block(text, "osn-theme-sync", THEME_LATE, "body-end")
         if 'class="site-footer-inner"' in text and kind not in BOOKS:
             text = set_block(text, "osn-site-paper", SITE_PAPER, "head-end")
+        if "<table" in text and not re.match(r"(games/|ehrsim|loyalist)", page.replace("\\", "/")):
+            text = set_block(text, "osn-narrow", NARROW_CSS, "head-end")
         if KEEP_BOX.search(text) and 'id="data"' not in text:
             text = set_block(text, "osn-keep", KEEP, "body-end")
         if kind in BOOKS and chapter_data(text):

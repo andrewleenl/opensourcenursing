@@ -121,7 +121,7 @@ def page(shell):
 
 <h2>What a wrong answer tells you</h2>
 <p>The same few slips make most wrong answers. Each one leaves its own number behind. Find the number, and you know what to teach. On the website, the page looks for these numbers itself. When it finds one, it tells the student what probably went wrong.</p>
-{table("Common wrong answers", ["The problem", "Right", "The student has", "What happened", "Send them to"], slips())}
+{table("Common wrong answers", ["The problem", "Right", "The student has", "What happened", "Send them to"], slips(), stack=True)}
 
 <h2>Where the questions are</h2>
 {table("Questions in each chapter", ["Chapter", "Set 1", "Set 2", "Cases", "Part review", "All"], rows, row_head=True)}

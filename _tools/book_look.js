@@ -89,12 +89,13 @@
     }
     all("p,div").forEach(function(e){ if(!e.children.length || e.children.length < 3) if(!e.closest(".bk-q,.bk-flash,.pager,footer") && /^(Score: )?\d+ (of|\/) \d+ correct/.test(txt(e)) && txt(e).length < 60 && !e.querySelector("button,p,div")) cls(e, "bk-score"); });
     /* tables of four or more columns, or three with long entries: on a phone each row becomes a short labelled list (book_look.css) */
-    all(".tbl table:not(.bk-stack,.steps,.lo)").forEach(function(t){
+    all(".tbl table:not(.bk-stack,.bk-stack-s,.steps,.lo)").forEach(function(t){
       var h = t.tHead && t.tHead.rows.length === 1 && t.tHead.rows[0].cells;
-      if(!h || h.length < 3 || (h.length === 3 && !all("td", t).some(function(c){ return txt(c).length > 70; })) || t.closest(".qf,.bk-q") || t.querySelector("[colspan],[rowspan]")) return;
-      cls(t, "bk-stack");
+      if(!h || h.length < 3 || t.closest(".qf,.bk-q") || t.querySelector("thead [colspan],[rowspan]")) return;
+      cls(t, h.length > 3 || all("td", t).some(function(c){ return txt(c).length > 70; }) ? "bk-stack" : "bk-stack-s");   /* -s: only on the narrowest phones */
       Array.prototype.forEach.call(t.tBodies, function(b){ Array.prototype.forEach.call(b.rows, function(r){
-        Array.prototype.forEach.call(r.cells, function(c, i){ if(i && h[i]) c.setAttribute("data-l", txt(h[i])); });
+        var i = 0;   /* a merged cell gets the names of all its columns */
+        Array.prototype.forEach.call(r.cells, function(c){ var to = i + c.colSpan, l = Array.prototype.slice.call(h, i, to).map(txt).filter(Boolean); if(i && l.length) c.setAttribute("data-l", l.join(", ")); i = to; });
       }); });
     });
     all("dl").forEach(function(d){ if(d.querySelectorAll("dt").length > 8 && !d.closest(".box")) cls(d, "bk-gloss"); });
@@ -112,7 +113,35 @@
       a.textContent = back ? m[2] : m[1]; a.insertBefore(s, a.firstChild);
     });
   }
-  function run(){ obs.disconnect(); arrows(); try { mark(); } catch(e){ if(window.console) console.error(e); } finally { obs.observe(main, {childList: true, subtree: true}); } }
+  /* a number stays on the same line as its unit ("2 mmol/L"), and in a heading "12-Lead" stays whole. Only what is shown changes, not the chapter's text. */
+  var UNIT = /(\d) (?=(?:mg|mcg|g|kg|mL|dL|L|mmol|µmol|umol|nmol|pmol|mEq|units?|mmHg|cm|mm|kPa|kcal|lb|°C|h|min|bpm|IU|gtt)(?![A-Za-z]))/g;
+  function together(){
+    var w = document.createTreeWalker(main, NodeFilter.SHOW_TEXT), t, p, s;
+    while((t = w.nextNode())){
+      if(t.data.indexOf(" ") < 0 || !/\d /.test(t.data)) continue;
+      p = t.parentElement; if(!p || p.closest("script,style,textarea,select,table:has(tr>:nth-child(3)):not(.bk-stack,.bk-stack-s,.steps,.sk-steps,.lo)")) continue;
+      s = t.data.replace(UNIT, "$1\u00a0"); if(s !== t.data) t.data = s;
+    }
+    /* a range stays whole too: "135\u2013145" */
+    var some = [], R = /\d+(?:[.,]\d+)*(?:[\u2013-]\d+(?:[.,]\d+)*)+/;
+    if(!/ref/i.test(location.hash)){
+      w = document.createTreeWalker(main, NodeFilter.SHOW_TEXT);
+      while((t = w.nextNode())) if(R.test(t.data) && (p = t.parentElement) && !p.closest("script,style,textarea,select,a,.bk-nb,svg")) some.push(t);
+      some.forEach(function(k){
+        var m, e;
+        while(k && (m = R.exec(k.data))){
+          k = k.splitText(m.index); t = k.data.length > m[0].length ? k.splitText(m[0].length) : null;
+          e = document.createElement("span"); e.className = "bk-nb"; k.replaceWith(e); e.appendChild(k); k = t;
+        }
+      });
+    }
+    all("h1,h2,h3,h4").forEach(function(h){
+      if(!/\d-[A-Za-z]/.test(h.textContent) || h.querySelector(".bk-nb")) return;
+      var x = document.createTreeWalker(h, NodeFilter.SHOW_TEXT), k, m, s;
+      while((k = x.nextNode())) if((m = /\d+-[A-Za-z]+/.exec(k.data))){ k = k.splitText(m.index); k.splitText(m[0].length); s = document.createElement("span"); s.className = "bk-nb"; k.replaceWith(s); s.appendChild(k); return; }
+    });
+  }
+  function run(){ obs.disconnect(); arrows(); try { mark(); together(); } catch(e){ if(window.console) console.error(e); } finally { obs.observe(main, {childList: true, subtree: true}); } }
   window.addEventListener("hashchange", function(){ setTimeout(run, 0); }); window.addEventListener("load", function(){ setTimeout(arrows, 0); });
   run();
 })();

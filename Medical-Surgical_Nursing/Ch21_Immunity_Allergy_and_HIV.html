@@ -497,6 +497,9 @@ footer.osn-footer.osn-footer .osn-foot-links a{display:inline-flex;align-items:c
 footer.osn-footer.osn-footer .osn-foot-mail{display:inline-flex;flex-wrap:wrap;align-items:center;gap:0 .35em}
 @media (max-width:40em){footer.osn-footer.osn-footer{padding-left:var(--osn-edge,1rem)!important;padding-right:var(--osn-edge,1rem)!important}}
 </style>
+<style id="osn-narrow">
+@media screen and (max-width:22.5em){main table :is(th,td){padding-left:.25rem!important;padding-right:.25rem!important;-webkit-hyphens:auto;hyphens:auto;overflow-wrap:break-word}main .tbl>table:not(.bk-stack,.bk-stack-s,.qtab,.sm-stack){font-size:.84rem!important}}
+</style>
 <style id="osn-book-style">
 /* ==== Textbook look, shared by all 36 chapters (_tools/book_look.css, added by optimize_site.py). book_look.js adds the bk- names.
    ":is(main,#_)" gives these rules enough weight to apply over each chapter's own styles. ==== */
@@ -622,7 +625,7 @@ html.bk :is(main,#_) dl.bk-gloss :is(dt,dd){float:none;padding:0;background:none
 html.bk :is(main,#_) dl.bk-gloss dt{margin:.9rem 0 0;font-size:1rem;font-weight:700;color:var(--accent);break-after:avoid}
 html.bk :is(main,#_) dl.bk-gloss dd{margin:.1rem 0 0;font-size:.96rem;line-height:1.5;color:var(--ink);break-inside:avoid;break-before:avoid}
 html.bk :is(main,#_) .refs p{font-size:.95rem;line-height:1.5}
-html.bk :is(main,#_) .pager{display:flex;flex-wrap:wrap;justify-content:space-between;gap:1rem;margin:3rem 0 0;padding:1.1rem 0 0;border:0;border-top:1px solid var(--line);background:none}
+html.bk :is(main,#_) .pager{display:flex;flex-flow:row wrap;justify-content:space-between;gap:1rem;margin:3rem 0 0;padding:1.1rem 0 0;border:0;border-top:1px solid var(--line);background:none}
 html.bk :is(main,#_) .pager a{flex:0 1 auto;display:block;min-height:44px;max-width:47%;width:auto;margin:0;padding:.35rem 0;background:none;border:0;border-radius:0;box-shadow:none;font-size:1rem;font-weight:700;line-height:1.4;color:var(--accent);text-decoration:none}
 html.bk :is(main,#_) .pager a:hover{text-decoration:underline;text-underline-offset:3px}
 html.bk :is(main,#_) .pager a:is(.next,[rel="next"],:last-child:not(:first-child)){margin-left:auto;text-align:right}
@@ -726,6 +729,35 @@ html.bk .osn-header.osn-header :is(.menu-btn,#menuBtn,.menu):is(:hover,:active,[
 @media screen and (max-width:37.5em){html.bk :is(main,#_) .tbl>table:not(:has(tr>:nth-child(4))){min-width:0!important;width:100%}html.bk :is(main,#_) .tbl>table:not(:has(tr>:nth-child(4))) :is(th,td){overflow-wrap:break-word}}
 /* ==== Room between the line and the caption of a table that is stacked on a phone (improvement 99) ==== */
 @media screen and (max-width:37.5em){html.bk :is(main,#_) .tbl table:is(.bk-stack,.steps,.sk-steps) caption{padding-top:.6rem!important}}
+/* ==== A vital signs table inside a question fits a phone (improvement 128) ==== */
+@media screen and (max-width:37.5em){html.bk :is(main,#_) .bk-q .tbl table:not(.bk-stack,.qtab) :is(th,td){padding-left:.35rem!important;padding-right:.35rem!important}}
+/* ==== The narrowest phones (320 px, or a page made very large): tables of three columns become labelled lists too (improvement 130) ==== */
+@media screen and (max-width:22.5em){
+html.bk :is(main,#_) .tbl table.bk-stack-s,html.bk :is(main,#_) .tbl table.bk-stack-s :is(caption,tbody,tr,th,td){display:block;width:auto;min-width:0;max-width:none}
+html.bk :is(main,#_) .tbl table.bk-stack-s thead{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
+html.bk :is(main,#_) .tbl table.bk-stack-s tbody tr{padding:.75rem 0;border-top:1px solid var(--line-strong)}
+html.bk :is(main,#_) .tbl table.bk-stack-s tbody tr:first-child{border-top:0}
+html.bk :is(main,#_) .tbl table.bk-stack-s tbody tr>*{padding:0 0 .4rem;border:0;text-align:left;white-space:normal}
+html.bk :is(main,#_) .tbl table.bk-stack-s tbody tr>:first-child{padding-bottom:.45rem;font-size:1.02rem;font-weight:700;color:var(--accent)}
+html.bk :is(main,#_) .tbl table.bk-stack-s [data-l]::before{content:attr(data-l);display:block;font-size:.78rem;font-weight:700;line-height:1.4;color:var(--muted)}
+html.bk :is(main,#_) .tbl table.bk-stack-s caption{padding-top:.6rem!important}
+html.bk :is(main,#_) .bk-q{padding-left:.5rem!important;padding-right:.5rem!important}
+}
+html.bk .bk-nb{white-space:nowrap}
+@media (min-width:37.5625em){html.bk table .bk-nb{white-space:normal}}
+/* ==== Dark theme: main buttons and chosen options are light, as most chapters had them, and the others have an outline (improvement 134) ==== */
+@media screen{
+html.bk[data-theme="dark"] main :is(button,a.btn,summary.btn):is(.primary,.btn-primary,.chk,.check,[aria-pressed="true"]):not(:disabled){background:#C9D8EA!important;color:#16202C!important;border-color:#C9D8EA!important}
+html.bk[data-theme="dark"] main :is(button,a.btn,summary.btn):is(.primary,.btn-primary,.chk,.check,[aria-pressed="true"]):not(:disabled):hover{background:#E3EAF3!important}
+html.bk[data-theme="dark"] main button[aria-pressed="false"]{box-shadow:inset 0 0 0 1px #8A9BB0}
+html.bk[data-theme="dark"] main :is(.termbar button,.row>button,.chipbtn){border-color:#8A9BB0}
+}
+@media screen and (prefers-color-scheme:dark){
+html.bk:not([data-theme="light"]) main :is(button,a.btn,summary.btn):is(.primary,.btn-primary,.chk,.check,[aria-pressed="true"]):not(:disabled){background:#C9D8EA!important;color:#16202C!important;border-color:#C9D8EA!important}
+html.bk:not([data-theme="light"]) main :is(button,a.btn,summary.btn):is(.primary,.btn-primary,.chk,.check,[aria-pressed="true"]):not(:disabled):hover{background:#E3EAF3!important}
+html.bk:not([data-theme="light"]) main button[aria-pressed="false"]{box-shadow:inset 0 0 0 1px #8A9BB0}
+html.bk:not([data-theme="light"]) main :is(.termbar button,.row>button,.chipbtn){border-color:#8A9BB0}
+}
 </style>
 <style id="osn-flow-style">
 /* ==== Text around the figures (_tools/book_flow.css, added by optimize_site.py). book_flow.js measures the page and adds the names. ==== */
@@ -2377,12 +2409,13 @@ route();
     }
     all("p,div").forEach(function(e){ if(!e.children.length || e.children.length < 3) if(!e.closest(".bk-q,.bk-flash,.pager,footer") && /^(Score: )?\d+ (of|\/) \d+ correct/.test(txt(e)) && txt(e).length < 60 && !e.querySelector("button,p,div")) cls(e, "bk-score"); });
     /* tables of four or more columns, or three with long entries: on a phone each row becomes a short labelled list (book_look.css) */
-    all(".tbl table:not(.bk-stack,.steps,.lo)").forEach(function(t){
+    all(".tbl table:not(.bk-stack,.bk-stack-s,.steps,.lo)").forEach(function(t){
       var h = t.tHead && t.tHead.rows.length === 1 && t.tHead.rows[0].cells;
-      if(!h || h.length < 3 || (h.length === 3 && !all("td", t).some(function(c){ return txt(c).length > 70; })) || t.closest(".qf,.bk-q") || t.querySelector("[colspan],[rowspan]")) return;
-      cls(t, "bk-stack");
+      if(!h || h.length < 3 || t.closest(".qf,.bk-q") || t.querySelector("thead [colspan],[rowspan]")) return;
+      cls(t, h.length > 3 || all("td", t).some(function(c){ return txt(c).length > 70; }) ? "bk-stack" : "bk-stack-s");   /* -s: only on the narrowest phones */
       Array.prototype.forEach.call(t.tBodies, function(b){ Array.prototype.forEach.call(b.rows, function(r){
-        Array.prototype.forEach.call(r.cells, function(c, i){ if(i && h[i]) c.setAttribute("data-l", txt(h[i])); });
+        var i = 0;   /* a merged cell gets the names of all its columns */
+        Array.prototype.forEach.call(r.cells, function(c){ var to = i + c.colSpan, l = Array.prototype.slice.call(h, i, to).map(txt).filter(Boolean); if(i && l.length) c.setAttribute("data-l", l.join(", ")); i = to; });
       }); });
     });
     all("dl").forEach(function(d){ if(d.querySelectorAll("dt").length > 8 && !d.closest(".box")) cls(d, "bk-gloss"); });
@@ -2400,7 +2433,35 @@ route();
       a.textContent = back ? m[2] : m[1]; a.insertBefore(s, a.firstChild);
     });
   }
-  function run(){ obs.disconnect(); arrows(); try { mark(); } catch(e){ if(window.console) console.error(e); } finally { obs.observe(main, {childList: true, subtree: true}); } }
+  /* a number stays on the same line as its unit ("2 mmol/L"), and in a heading "12-Lead" stays whole. Only what is shown changes, not the chapter's text. */
+  var UNIT = /(\d) (?=(?:mg|mcg|g|kg|mL|dL|L|mmol|µmol|umol|nmol|pmol|mEq|units?|mmHg|cm|mm|kPa|kcal|lb|°C|h|min|bpm|IU|gtt)(?![A-Za-z]))/g;
+  function together(){
+    var w = document.createTreeWalker(main, NodeFilter.SHOW_TEXT), t, p, s;
+    while((t = w.nextNode())){
+      if(t.data.indexOf(" ") < 0 || !/\d /.test(t.data)) continue;
+      p = t.parentElement; if(!p || p.closest("script,style,textarea,select,table:has(tr>:nth-child(3)):not(.bk-stack,.bk-stack-s,.steps,.sk-steps,.lo)")) continue;
+      s = t.data.replace(UNIT, "$1\u00a0"); if(s !== t.data) t.data = s;
+    }
+    /* a range stays whole too: "135\u2013145" */
+    var some = [], R = /\d+(?:[.,]\d+)*(?:[\u2013-]\d+(?:[.,]\d+)*)+/;
+    if(!/ref/i.test(location.hash)){
+      w = document.createTreeWalker(main, NodeFilter.SHOW_TEXT);
+      while((t = w.nextNode())) if(R.test(t.data) && (p = t.parentElement) && !p.closest("script,style,textarea,select,a,.bk-nb,svg")) some.push(t);
+      some.forEach(function(k){
+        var m, e;
+        while(k && (m = R.exec(k.data))){
+          k = k.splitText(m.index); t = k.data.length > m[0].length ? k.splitText(m[0].length) : null;
+          e = document.createElement("span"); e.className = "bk-nb"; k.replaceWith(e); e.appendChild(k); k = t;
+        }
+      });
+    }
+    all("h1,h2,h3,h4").forEach(function(h){
+      if(!/\d-[A-Za-z]/.test(h.textContent) || h.querySelector(".bk-nb")) return;
+      var x = document.createTreeWalker(h, NodeFilter.SHOW_TEXT), k, m, s;
+      while((k = x.nextNode())) if((m = /\d+-[A-Za-z]+/.exec(k.data))){ k = k.splitText(m.index); k.splitText(m[0].length); s = document.createElement("span"); s.className = "bk-nb"; k.replaceWith(s); s.appendChild(k); return; }
+    });
+  }
+  function run(){ obs.disconnect(); arrows(); try { mark(); together(); } catch(e){ if(window.console) console.error(e); } finally { obs.observe(main, {childList: true, subtree: true}); } }
   window.addEventListener("hashchange", function(){ setTimeout(run, 0); }); window.addEventListener("load", function(){ setTimeout(arrows, 0); });
   run();
 })();

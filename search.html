@@ -695,7 +695,7 @@ html body main>:last-child{margin-bottom:0}
     </a>
   </div>
 </header>
-<main class="page" id="main" tabindex="-1" data-index="assets/search/search-c5e0ecf7ce.json">
+<main class="page" id="main" tabindex="-1" data-index="assets/search/search-f633e80cfe.json">
 <p class="back"><a class="foot-link" href="./">&larr; Home</a></p>
 <p class="kicker">Medical-Surgical Nursing &middot; Clinical Nursing Skills &middot; Survival Math</p>
 <h1>Search</h1>
@@ -879,15 +879,19 @@ html body main>:last-child{margin-bottom:0}
     }
     /* the page's heading is already shown above the preview, so do not repeat it */
     var top = p.x.indexOf(p.h) === 0 ? p.h.length : 0;
-    while (/[\s.:]/.test(p.x.charAt(top)) && top) top++;
+    while (/[\s.:·]/.test(p.x.charAt(top)) && top) top++;
     if (at < top) { at = top; all.some(function (m) { if (m[0] >= top) { at = m[0]; return true; } }); }
     var a = Math.max(top, at - 90), b = Math.min(p.x.length, at + 170);
     while (a > top && a > at - 120 && p.x.charAt(a - 1) !== " ") a--;
     while (b < p.x.length && b < at + 200 && p.x.charAt(b) !== " ") b++;
+    /* start at the beginning of a sentence, a list item or a cell, when one is near */
+    var from = Math.max(top, at - 150), clean = a === top;
+    p.x.slice(from, at).replace(/[.?!:] (?=[A-Z0-9])|· /g, function (m, i) { if (!clean) { a = from + i + m.length; clean = true; } return m; });
+    if (clean) { b = Math.max(b, Math.min(p.x.length, a + 260)); while (b < p.x.length && p.x.charAt(b) !== " ") b++; }
     var html = "", pos = a;
     all.forEach(function (m) { if (m[0] < pos || m[1] > b) return; html += esc(p.x.slice(pos, m[0])) + "<mark>" + esc(p.x.slice(m[0], m[1])) + "</mark>"; pos = m[1]; });
     html += esc(p.x.slice(pos, b));
-    return (a > top ? "… " : "") + html + (b < p.x.length ? " …" : "");
+    return (clean ? "" : "… ") + html + (b < p.x.length ? " …" : "");
   }
 
   /* the heading, with the words that were searched for highlighted */

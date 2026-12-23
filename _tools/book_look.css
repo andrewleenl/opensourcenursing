@@ -122,7 +122,7 @@ html.bk :is(main,#_) dl.bk-gloss :is(dt,dd){float:none;padding:0;background:none
 html.bk :is(main,#_) dl.bk-gloss dt{margin:.9rem 0 0;font-size:1rem;font-weight:700;color:var(--accent);break-after:avoid}
 html.bk :is(main,#_) dl.bk-gloss dd{margin:.1rem 0 0;font-size:.96rem;line-height:1.5;color:var(--ink);break-inside:avoid;break-before:avoid}
 html.bk :is(main,#_) .refs p{font-size:.95rem;line-height:1.5}
-html.bk :is(main,#_) .pager{display:flex;flex-wrap:wrap;justify-content:space-between;gap:1rem;margin:3rem 0 0;padding:1.1rem 0 0;border:0;border-top:1px solid var(--line);background:none}
+html.bk :is(main,#_) .pager{display:flex;flex-flow:row wrap;justify-content:space-between;gap:1rem;margin:3rem 0 0;padding:1.1rem 0 0;border:0;border-top:1px solid var(--line);background:none}
 html.bk :is(main,#_) .pager a{flex:0 1 auto;display:block;min-height:44px;max-width:47%;width:auto;margin:0;padding:.35rem 0;background:none;border:0;border-radius:0;box-shadow:none;font-size:1rem;font-weight:700;line-height:1.4;color:var(--accent);text-decoration:none}
 html.bk :is(main,#_) .pager a:hover{text-decoration:underline;text-underline-offset:3px}
 html.bk :is(main,#_) .pager a:is(.next,[rel="next"],:last-child:not(:first-child)){margin-left:auto;text-align:right}
@@ -226,3 +226,32 @@ html.bk .osn-header.osn-header :is(.menu-btn,#menuBtn,.menu):is(:hover,:active,[
 @media screen and (max-width:600px){html.bk :is(main,#_) .tbl>table:not(:has(tr>:nth-child(4))){min-width:0!important;width:100%}html.bk :is(main,#_) .tbl>table:not(:has(tr>:nth-child(4))) :is(th,td){overflow-wrap:break-word}}
 /* ==== Room between the line and the caption of a table that is stacked on a phone (improvement 99) ==== */
 @media screen and (max-width:600px){html.bk :is(main,#_) .tbl table:is(.bk-stack,.steps,.sk-steps) caption{padding-top:.6rem!important}}
+/* ==== A vital signs table inside a question fits a phone (improvement 128) ==== */
+@media screen and (max-width:600px){html.bk :is(main,#_) .bk-q .tbl table:not(.bk-stack,.qtab) :is(th,td){padding-left:.35rem!important;padding-right:.35rem!important}}
+/* ==== The narrowest phones (320 px, or a page made very large): tables of three columns become labelled lists too (improvement 130) ==== */
+@media screen and (max-width:22.5em){
+html.bk :is(main,#_) .tbl table.bk-stack-s,html.bk :is(main,#_) .tbl table.bk-stack-s :is(caption,tbody,tr,th,td){display:block;width:auto;min-width:0;max-width:none}
+html.bk :is(main,#_) .tbl table.bk-stack-s thead{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
+html.bk :is(main,#_) .tbl table.bk-stack-s tbody tr{padding:.75rem 0;border-top:1px solid var(--line-strong)}
+html.bk :is(main,#_) .tbl table.bk-stack-s tbody tr:first-child{border-top:0}
+html.bk :is(main,#_) .tbl table.bk-stack-s tbody tr>*{padding:0 0 .4rem;border:0;text-align:left;white-space:normal}
+html.bk :is(main,#_) .tbl table.bk-stack-s tbody tr>:first-child{padding-bottom:.45rem;font-size:1.02rem;font-weight:700;color:var(--accent)}
+html.bk :is(main,#_) .tbl table.bk-stack-s [data-l]::before{content:attr(data-l);display:block;font-size:.78rem;font-weight:700;line-height:1.4;color:var(--muted)}
+html.bk :is(main,#_) .tbl table.bk-stack-s caption{padding-top:.6rem!important}
+html.bk :is(main,#_) .bk-q{padding-left:.5rem!important;padding-right:.5rem!important}
+}
+html.bk .bk-nb{white-space:nowrap}
+@media (min-width:601px){html.bk table .bk-nb{white-space:normal}}
+/* ==== Dark theme: main buttons and chosen options are light, as most chapters had them, and the others have an outline (improvement 134) ==== */
+@media screen{
+html.bk[data-theme="dark"] main :is(button,a.btn,summary.btn):is(.primary,.btn-primary,.chk,.check,[aria-pressed="true"]):not(:disabled){background:#C9D8EA!important;color:#16202C!important;border-color:#C9D8EA!important}
+html.bk[data-theme="dark"] main :is(button,a.btn,summary.btn):is(.primary,.btn-primary,.chk,.check,[aria-pressed="true"]):not(:disabled):hover{background:#E3EAF3!important}
+html.bk[data-theme="dark"] main button[aria-pressed="false"]{box-shadow:inset 0 0 0 1px #8A9BB0}
+html.bk[data-theme="dark"] main :is(.termbar button,.row>button,.chipbtn){border-color:#8A9BB0}
+}
+@media screen and (prefers-color-scheme:dark){
+html.bk:not([data-theme="light"]) main :is(button,a.btn,summary.btn):is(.primary,.btn-primary,.chk,.check,[aria-pressed="true"]):not(:disabled){background:#C9D8EA!important;color:#16202C!important;border-color:#C9D8EA!important}
+html.bk:not([data-theme="light"]) main :is(button,a.btn,summary.btn):is(.primary,.btn-primary,.chk,.check,[aria-pressed="true"]):not(:disabled):hover{background:#E3EAF3!important}
+html.bk:not([data-theme="light"]) main button[aria-pressed="false"]{box-shadow:inset 0 0 0 1px #8A9BB0}
+html.bk:not([data-theme="light"]) main :is(.termbar button,.row>button,.chipbtn){border-color:#8A9BB0}
+}

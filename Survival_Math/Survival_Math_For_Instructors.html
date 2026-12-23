@@ -602,6 +602,16 @@ body.sm-ws{background:#fff!important}
 .sm-find p{min-height:1.5em;margin:.4rem 0 0;color:var(--muted)}
 .sm-index [hidden],.sm-gloss [hidden]{display:none!important}
 @media print{.sm-find{display:none}}
+/* a wide table on a page that is not a chapter: on a phone each row is a short labelled list, as in the chapters */
+@media screen and (max-width:37.5em){
+.tbl table.sm-stack,.tbl table.sm-stack :is(caption,tbody,tr,th,td){display:block;width:auto;min-width:0}
+.tbl table.sm-stack thead{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
+.tbl table.sm-stack tbody tr{padding:.75rem 0;border-top:1px solid var(--line-strong)}
+.tbl table.sm-stack tbody tr>*{padding:0 0 .4rem;border:0;text-align:left}
+.tbl:has(>.sm-stack),.tbl table.sm-stack,.tbl table.sm-stack :is(tr,th,td,caption){background:none!important}
+.tbl table.sm-stack tbody tr>:first-child{font-weight:700;color:var(--accent)}
+.tbl table.sm-stack [data-l]::before{content:attr(data-l);display:block;font-size:.8rem;font-weight:700;line-height:1.4;color:var(--muted)}
+}
 </style>
 <style id="osn-a11y-fixes">
 /* Colour contrast fixes found by axe-core (optimize_site.py) */
@@ -634,6 +644,9 @@ footer.osn-footer.osn-footer .osn-foot-links{display:flex;flex-wrap:wrap;align-i
 footer.osn-footer.osn-footer .osn-foot-links a{display:inline-flex;align-items:center;min-height:44px;font-weight:600}
 footer.osn-footer.osn-footer .osn-foot-mail{display:inline-flex;flex-wrap:wrap;align-items:center;gap:0 .35em}
 @media (max-width:40em){footer.osn-footer.osn-footer{padding-left:var(--osn-edge,1rem)!important;padding-right:var(--osn-edge,1rem)!important}}
+</style>
+<style id="osn-narrow">
+@media screen and (max-width:22.5em){main table :is(th,td){padding-left:.25rem!important;padding-right:.25rem!important;-webkit-hyphens:auto;hyphens:auto;overflow-wrap:break-word}main .tbl>table:not(.bk-stack,.bk-stack-s,.qtab,.sm-stack){font-size:.84rem!important}}
 </style>
 </head>
 <body>
@@ -703,24 +716,24 @@ footer.osn-footer.osn-footer .osn-foot-mail{display:inline-flex;flex-wrap:wrap;a
 
 <h2>What a wrong answer tells you</h2>
 <p>The same few slips make most wrong answers. Each one leaves its own number behind. Find the number, and you know what to teach. On the website, the page looks for these numbers itself. When it finds one, it tells the student what probably went wrong.</p>
-<div class="tbl" role="region" tabindex="0" aria-label="Common wrong answers"><table>
+<div class="tbl" role="region" tabindex="0" aria-label="Common wrong answers"><table class="sm-stack">
 <caption>Common wrong answers</caption>
 <thead><tr><th scope="col">The problem</th><th scope="col">Right</th><th scope="col">The student has</th><th scope="col">What happened</th><th scope="col">Send them to</th></tr></thead>
 <tbody>
-<tr><td>200 mg from 125 mg/5 mL</td><td>8&nbsp;mL</td><td>1.6&nbsp;mL</td><td>Forgot × Q.</td><td><a class="xref" href="SM05_Oral_Liquids.html#s5-2">5.2</a></td></tr>
-<tr><td>200 mg from 125 mg/5 mL</td><td>8&nbsp;mL</td><td>3.1&nbsp;mL</td><td>Typed H ÷ D. An estimate catches this.</td><td><a class="xref" href="SM05_Oral_Liquids.html#s5-4">5.4</a></td></tr>
-<tr><td>125 mcg from 0.05 mg/mL</td><td>2.5&nbsp;mL</td><td>2500&nbsp;mL</td><td>Did not match the units.</td><td><a class="xref" href="SM02_Units_and_Conversions.html#s2-2">2.2</a></td></tr>
-<tr><td>500 mg from a 1 g vial: add 2.5 mL for 334 mg/mL</td><td>1.5&nbsp;mL</td><td>1.25&nbsp;mL</td><td>Used the diluent as Q.</td><td><a class="xref" href="SM07_Reconstitution.html#s7-4">7.4</a></td></tr>
-<tr><td>1 mg/kg for 154 lb</td><td>70&nbsp;mg</td><td>154&nbsp;mg</td><td>Used pounds as kilograms.</td><td><a class="xref" href="SM08_Weight_Based_Doses.html#s8-1">8.1</a></td></tr>
-<tr><td>45 mg/kg/day in 2 doses, 20 kg</td><td>450&nbsp;mg</td><td>900&nbsp;mg</td><td>Gave the whole day in one dose.</td><td><a class="xref" href="SM08_Weight_Based_Doses.html#s8-4">8.4</a></td></tr>
-<tr><td>150 mL/kg/day every 3 hours, 2.4 kg</td><td>45&nbsp;mL</td><td>120&nbsp;mL</td><td>Divided by 3, not by 8 feeds.</td><td><a class="xref" href="SM08_Weight_Based_Doses.html#s8-5">8.5</a></td></tr>
-<tr><td>100 mL over 30 minutes</td><td>200&nbsp;mL/h</td><td>3&nbsp;mL/h</td><td>Forgot × 60.</td><td><a class="xref" href="SM10_IV_Pump_Rates_and_Infusion_Time.html#s10-4">10.4</a></td></tr>
-<tr><td>1000 mL at 150 mL/h</td><td>6 h 40 min</td><td>6 h 67 min</td><td>Read 6.67 hours as hours and minutes.</td><td><a class="xref" href="SM10_IV_Pump_Rates_and_Infusion_Time.html#s10-5">10.5</a></td></tr>
-<tr><td>1000 mL over 8 h, 15 drops/mL</td><td>31&nbsp;drops/min</td><td>1875&nbsp;drops/min</td><td>Left the time in hours.</td><td><a class="xref" href="SM11_Gravity_Drip_Rates.html#s11-3">11.3</a></td></tr>
-<tr><td>1300 units/h, 25 000 units in 250 mL</td><td>13&nbsp;mL/h</td><td>26&nbsp;mL/h</td><td>Used 500 mL from memory, not from the bag.</td><td><a class="xref" href="SM13_Heparin_and_Other_Infusions.html#s13-3">13.3</a></td></tr>
-<tr><td>1 mg/min, 450 mg in 250 mL</td><td>33&nbsp;mL/h</td><td>1&nbsp;mL/h</td><td>Missed “/min” in the order.</td><td><a class="xref" href="SM13_Heparin_and_Other_Infusions.html#s13-5">13.5</a></td></tr>
-<tr><td>290 mL of blood in 3 hours, the first 15 minutes at 50 mL/h: the second rate</td><td>101&nbsp;mL/h</td><td>97&nbsp;mL/h</td><td>Forgot the slow start.</td><td><a class="xref" href="SM10_IV_Pump_Rates_and_Infusion_Time.html#s10-7">10.7</a></td></tr>
-<tr><td>PCA, 0.2 mg for each dose: 31 tries, 19 doses given</td><td>3.8&nbsp;mg</td><td>6.2&nbsp;mg</td><td>Counted the tries, not the doses given.</td><td><a class="xref" href="SM13_Heparin_and_Other_Infusions.html#s13-6">13.6</a></td></tr>
+<tr><td>200 mg from 125 mg/5 mL</td><td data-l="Right">8&nbsp;mL</td><td data-l="The student has">1.6&nbsp;mL</td><td data-l="What happened">Forgot × Q.</td><td data-l="Send them to"><a class="xref" href="SM05_Oral_Liquids.html#s5-2">5.2</a></td></tr>
+<tr><td>200 mg from 125 mg/5 mL</td><td data-l="Right">8&nbsp;mL</td><td data-l="The student has">3.1&nbsp;mL</td><td data-l="What happened">Typed H ÷ D. An estimate catches this.</td><td data-l="Send them to"><a class="xref" href="SM05_Oral_Liquids.html#s5-4">5.4</a></td></tr>
+<tr><td>125 mcg from 0.05 mg/mL</td><td data-l="Right">2.5&nbsp;mL</td><td data-l="The student has">2500&nbsp;mL</td><td data-l="What happened">Did not match the units.</td><td data-l="Send them to"><a class="xref" href="SM02_Units_and_Conversions.html#s2-2">2.2</a></td></tr>
+<tr><td>500 mg from a 1 g vial: add 2.5 mL for 334 mg/mL</td><td data-l="Right">1.5&nbsp;mL</td><td data-l="The student has">1.25&nbsp;mL</td><td data-l="What happened">Used the diluent as Q.</td><td data-l="Send them to"><a class="xref" href="SM07_Reconstitution.html#s7-4">7.4</a></td></tr>
+<tr><td>1 mg/kg for 154 lb</td><td data-l="Right">70&nbsp;mg</td><td data-l="The student has">154&nbsp;mg</td><td data-l="What happened">Used pounds as kilograms.</td><td data-l="Send them to"><a class="xref" href="SM08_Weight_Based_Doses.html#s8-1">8.1</a></td></tr>
+<tr><td>45 mg/kg/day in 2 doses, 20 kg</td><td data-l="Right">450&nbsp;mg</td><td data-l="The student has">900&nbsp;mg</td><td data-l="What happened">Gave the whole day in one dose.</td><td data-l="Send them to"><a class="xref" href="SM08_Weight_Based_Doses.html#s8-4">8.4</a></td></tr>
+<tr><td>150 mL/kg/day every 3 hours, 2.4 kg</td><td data-l="Right">45&nbsp;mL</td><td data-l="The student has">120&nbsp;mL</td><td data-l="What happened">Divided by 3, not by 8 feeds.</td><td data-l="Send them to"><a class="xref" href="SM08_Weight_Based_Doses.html#s8-5">8.5</a></td></tr>
+<tr><td>100 mL over 30 minutes</td><td data-l="Right">200&nbsp;mL/h</td><td data-l="The student has">3&nbsp;mL/h</td><td data-l="What happened">Forgot × 60.</td><td data-l="Send them to"><a class="xref" href="SM10_IV_Pump_Rates_and_Infusion_Time.html#s10-4">10.4</a></td></tr>
+<tr><td>1000 mL at 150 mL/h</td><td data-l="Right">6 h 40 min</td><td data-l="The student has">6 h 67 min</td><td data-l="What happened">Read 6.67 hours as hours and minutes.</td><td data-l="Send them to"><a class="xref" href="SM10_IV_Pump_Rates_and_Infusion_Time.html#s10-5">10.5</a></td></tr>
+<tr><td>1000 mL over 8 h, 15 drops/mL</td><td data-l="Right">31&nbsp;drops/min</td><td data-l="The student has">1875&nbsp;drops/min</td><td data-l="What happened">Left the time in hours.</td><td data-l="Send them to"><a class="xref" href="SM11_Gravity_Drip_Rates.html#s11-3">11.3</a></td></tr>
+<tr><td>1300 units/h, 25 000 units in 250 mL</td><td data-l="Right">13&nbsp;mL/h</td><td data-l="The student has">26&nbsp;mL/h</td><td data-l="What happened">Used 500 mL from memory, not from the bag.</td><td data-l="Send them to"><a class="xref" href="SM13_Heparin_and_Other_Infusions.html#s13-3">13.3</a></td></tr>
+<tr><td>1 mg/min, 450 mg in 250 mL</td><td data-l="Right">33&nbsp;mL/h</td><td data-l="The student has">1&nbsp;mL/h</td><td data-l="What happened">Missed “/min” in the order.</td><td data-l="Send them to"><a class="xref" href="SM13_Heparin_and_Other_Infusions.html#s13-5">13.5</a></td></tr>
+<tr><td>290 mL of blood in 3 hours, the first 15 minutes at 50 mL/h: the second rate</td><td data-l="Right">101&nbsp;mL/h</td><td data-l="The student has">97&nbsp;mL/h</td><td data-l="What happened">Forgot the slow start.</td><td data-l="Send them to"><a class="xref" href="SM10_IV_Pump_Rates_and_Infusion_Time.html#s10-7">10.7</a></td></tr>
+<tr><td>PCA, 0.2 mg for each dose: 31 tries, 19 doses given</td><td data-l="Right">3.8&nbsp;mg</td><td data-l="The student has">6.2&nbsp;mg</td><td data-l="What happened">Counted the tries, not the doses given.</td><td data-l="Send them to"><a class="xref" href="SM13_Heparin_and_Other_Infusions.html#s13-6">13.6</a></td></tr>
 </tbody></table></div>
 
 <h2>Where the questions are</h2>

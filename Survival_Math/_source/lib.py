@@ -294,11 +294,11 @@ def checks(items):
         f"<li><strong>{q}</strong>" + "".join(f"<p>{p}</p>" for p in ps) + "</li>" for q, ps in items) + "</ol>"
 
 
-def table(caption, heads, rows, row_head=False):
-    h = f'<div class="tbl" role="region" tabindex="0" aria-label="{html.escape(re.sub("<[^>]+>", "", caption))}"><table>\n<caption>{caption}</caption>\n<thead><tr>' + "".join(
+def table(caption, heads, rows, row_head=False, stack=False):
+    h = f'<div class="tbl" role="region" tabindex="0" aria-label="{html.escape(re.sub("<[^>]+>", "", caption))}"><table{' class="sm-stack"' if stack else ""}>\n<caption>{caption}</caption>\n<thead><tr>' + "".join(
         f'<th scope="col">{x}</th>' for x in heads) + "</tr></thead>\n<tbody>\n"
     for r in rows:
-        cells = "".join((f'<th scope="row">{c}</th>' if (row_head and i == 0) else f"<td>{c}</td>") for i, c in enumerate(r))
+        cells = "".join((f'<th scope="row">{c}</th>' if (row_head and i == 0) else f'<td data-l="{html.escape(heads[i])}">{c}</td>' if (stack and i) else f"<td>{c}</td>") for i, c in enumerate(r))
         h += f"<tr>{cells}</tr>\n"
     return h + "</tbody></table></div>"
 

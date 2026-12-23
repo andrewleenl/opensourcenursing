@@ -602,6 +602,16 @@ body.sm-ws{background:#fff!important}
 .sm-find p{min-height:1.5em;margin:.4rem 0 0;color:var(--muted)}
 .sm-index [hidden],.sm-gloss [hidden]{display:none!important}
 @media print{.sm-find{display:none}}
+/* a wide table on a page that is not a chapter: on a phone each row is a short labelled list, as in the chapters */
+@media screen and (max-width:37.5em){
+.tbl table.sm-stack,.tbl table.sm-stack :is(caption,tbody,tr,th,td){display:block;width:auto;min-width:0}
+.tbl table.sm-stack thead{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
+.tbl table.sm-stack tbody tr{padding:.75rem 0;border-top:1px solid var(--line-strong)}
+.tbl table.sm-stack tbody tr>*{padding:0 0 .4rem;border:0;text-align:left}
+.tbl:has(>.sm-stack),.tbl table.sm-stack,.tbl table.sm-stack :is(tr,th,td,caption){background:none!important}
+.tbl table.sm-stack tbody tr>:first-child{font-weight:700;color:var(--accent)}
+.tbl table.sm-stack [data-l]::before{content:attr(data-l);display:block;font-size:.8rem;font-weight:700;line-height:1.4;color:var(--muted)}
+}
 </style>
 <style id="osn-a11y-fixes">
 /* Colour contrast fixes found by axe-core (optimize_site.py) */
@@ -634,6 +644,9 @@ footer.osn-footer.osn-footer .osn-foot-links{display:flex;flex-wrap:wrap;align-i
 footer.osn-footer.osn-footer .osn-foot-links a{display:inline-flex;align-items:center;min-height:44px;font-weight:600}
 footer.osn-footer.osn-footer .osn-foot-mail{display:inline-flex;flex-wrap:wrap;align-items:center;gap:0 .35em}
 @media (max-width:40em){footer.osn-footer.osn-footer{padding-left:var(--osn-edge,1rem)!important;padding-right:var(--osn-edge,1rem)!important}}
+</style>
+<style id="osn-narrow">
+@media screen and (max-width:22.5em){main table :is(th,td){padding-left:.25rem!important;padding-right:.25rem!important;-webkit-hyphens:auto;hyphens:auto;overflow-wrap:break-word}main .tbl>table:not(.bk-stack,.bk-stack-s,.qtab,.sm-stack){font-size:.84rem!important}}
 </style>
 </head>
 <body>
