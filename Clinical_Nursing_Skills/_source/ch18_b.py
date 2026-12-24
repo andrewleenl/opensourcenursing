@@ -36,12 +36,13 @@ FALLS = skill_open(
  (False, "Put the call bell in the client's hand (<a href=\"#fig-callbell\">{{ref:callbell}}</a>). Ask them to show you how it works. Say what you will do: \"Press this before you get up. I want you to call.\"", "Many clients do not call because they do not want to bother you.", "Accreditation Canada (2020); " + NF),
  (False, "Put glasses, water, phone, tissues and the walking aid on the side that the client can reach.", "Reaching and twisting tip people out of bed.", "Accreditation Canada (2020)"),
  (False, "Help the client into their own shoes that fit well, with a back and a non-slip sole.", "The safest footwear in hospital is usually the client's own.", "Hartung &amp; Lalonde (2017)"),
- (False, "Offer the toilet at planned times. <strong>Stay within reach</strong> of a client who is unsteady or confused while they use it.", "A confused client may not wait, and may not use the bell. Give privacy with a blanket or a half-closed door, not by leaving.", STD),
+ (False, "Offer the toilet at planned times.", "A confused client may not wait, and may not use the bell.", STD),
+ (True, "<strong>Stay within reach</strong> of a client who is unsteady or confused while they use the toilet.", "They may stand up alone and fall. Give privacy with a blanket or a half-closed door, not by leaving.", "Victoria Department of Health (2026)"),
  (False, "Clear the floor. Clean up spills at once. Turn on a light at night.", "These protect visitors and staff too.", "Accreditation Canada (2020)"),
  (False, "Teach the client and family what <em>their</em> risks are, and ask them to say the plan back.", "Teaching tailored to the client probably reduces falls in hospital.", "McLennan et al. (2026); Morris et al. (2022)"),
  (False, "Get the client up and walking as the activity order allows, with the help that they need.", "Bed rest is not protection. It causes weakness.", NF),
  (False, "Tell the next nurse the reasons, not just the score. Complete the after-care routine. Chart the plan.", "\"High risk\" tells the next nurse nothing. \"Dizzy on standing, up to void at 0200\" does.", STD),
-]) + '''
+]) + '''<p class="small">Source note: no Ontario or Canadian source was found in December 2026 for staying within reach of a client on the toilet who may fall (step 10). Guidance from the state of Victoria, Australia, is cited instead.</p>
 {{fig:callbell}}
 {{fig:grabbar}}
 <h2 id="{ID}-works">What works, and what does not?</h2>

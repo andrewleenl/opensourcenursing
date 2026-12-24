@@ -5,6 +5,72 @@
    "date": "2026-12-23",
    "rows": [
     [
+     "Clinical Skills, Chapter 1",
+     "Section 1.4, When a client outgrows the assignment",
+     "Added: many employers do not allow an RN to give an order to another nurse, so check your agency's policy first."
+    ],
+    [
+     "Clinical Skills, Chapter 3",
+     "Figure 3.20; Section 3.10",
+     "Figure 3.20 is now called a standing transfer with a belt. The charting example for stairs now has two staff, as the steps ask while you are learning."
+    ],
+    [
+     "Clinical Skills, Chapter 4",
+     "Section 4.10",
+     "New paragraph: the section describes the original Braden Scale, an updated Braden Scale II is licensed too, and you should check which one your chart uses."
+    ],
+    [
+     "Clinical Skills, Chapters 4, 8 and 11",
+     "Critical steps",
+     "Five steps lost their star, because missing one is not likely to harm the client by itself: the infected eye last (Table 4.15), rinsing dentures (Table 4.10), adding IV fluids and flushes to the intake (Table 8.9), and lost urine and container labels in a 24-hour collection (Table 11.13). The steps did not change."
+    ],
+    [
+     "Clinical Skills, Chapter 8",
+     "Section 8.4",
+     "Added: some Ontario hospitals use two steps and two X-rays for a feeding tube. The steps did not change."
+    ],
+    [
+     "Clinical Skills, Chapter 10",
+     "Section 10.5",
+     "Added: Ontario advice for an ileostomy goes up to 2 to 3 L of fluid a day, so follow the surgeon or the ostomy nurse."
+    ],
+    [
+     "Clinical Skills, Chapter 12",
+     "Table 12.24, step 5",
+     "Added: for a Diskus, breathe in steadily and deeply, as its monograph says."
+    ],
+    [
+     "Clinical Skills, Chapter 14",
+     "Table 14.25",
+     "New source note: London Health Sciences Centre also asks for a gown, a cap and an eye shield near the open site, and flushes with 20 mL each time a locked line is used."
+    ],
+    [
+     "Clinical Skills, Chapter 17",
+     "Figure 17.4",
+     "The caption now says that the clinic is in Cambridge, Ontario."
+    ],
+    [
+     "Clinical Skills, Chapter 18",
+     "Table 18.4, steps 9 and 10",
+     "The step about the toilet is now two steps. \"Stay within reach\" is a critical step, with a source."
+    ],
+    [
+     "Clinical Skills, Chapters 7, 10 and 20",
+     "References",
+     "Three web pages show no date to the reader, so they are now cited as \"n.d.\": NYSORA, Ostomy Canada Society and the Bereavement Authority of Ontario."
+    ],
+    [
+     "Clinical Skills, whole book",
+     "About This Book",
+     "The sentence about AI tools now links to \"On the use of AI\" on the homepage."
+    ]
+   ],
+   "build": "1e63f820ae7ced67"
+  },
+  {
+   "date": "2026-12-23",
+   "rows": [
+    [
      "Clinical Skills, whole book",
      "CNO Scope of Practice and Medication standards",
      "The book now cites the Scope of Practice and Medication standards that take effect on March 1, 2027. Andrew Lee provided the documents. No sentence that cites the Medication standard needed to change. The controlled acts, the rules for orders and the list of what nurses may initiate are unchanged. \"Direct order\" is now \"client-specific order\", the standard's term (Chapters 1 and 12, and the key terms)."

@@ -139,12 +139,13 @@ errors, all figures load, every `#fig-…` link resolves, and the reference cros
 - Chapter 13's figures were all viewed on December 19, 2026. Two photos were removed (`vg_photo`, `vl_photo`) because they did not show the technique in the text. Their files are still in `assets/img/cns13/` and are not used.
 - The book is on the site: contents page, home page card, search (book code `c`), sitemap, share images, errata and
   accessibility pages, and the PDF. Done December 19, 2026.
+- December 23, 2026: Andrew answered every open question (`_source/reviews/DECISIONS.md`, "Andrew's answers"). Do not ask them again.
 - Link the matching skills from the PNUR 1019 and PNUR 2024 week guides in Canvas (Andrew does this, or
   asks for it in the Claude app, which has Canvas access through Chrome).
 - December 21, 2026: every figure was reviewed and every drawing made for the book is gone. Open images replaced some, 114 became tables (`_source/chart_tables.py`), and the rest were removed. The cover is a public domain photo (`cover_art.py`). The before-and-after page is `C:\Users\andre\Downloads\Open_Images_Review\review.html`. Andrew has since reviewed them (December 22, 2026). Photographs that Andrew could take are in `reviews/LAB_PHOTOS.md`.
 - December 21, 2026 (later): 97 more open images were added across the 20 chapters (543 figures now), only as `{{fig:slug}}` lines; no other text changed. Every later figure in a chapter was renumbered. Andrew's review page, with the points for him to decide and what was looked for and not found, is `C:\Users\andre\Downloads\More_Images_Review\review.html` (reports `chNN.json` beside it). `_tools/skills_pdf/figure_places.json` is keyed by figure number: after adding figures, re-key it by slug before `tune_figures.py`.
 - The review punch list of December 22, 2026 (deleted the same day; its three open tables are at the end of `DECISIONS.md`) is enacted, apart from what `_source/reviews/DECISIONS.md` lists for Andrew.
-- The revised RN and RPN entry-level competencies take effect in Ontario in September 2027 (CNO newsletter, October 2026). `competencies.json` then needs a new mapping: `check_book.py` fails from September 1, 2027 until it is done.
+- The revised RN and RPN entry-level competencies take effect in Ontario in September 2027 (CNO newsletter, October 2026). `competencies.json` then needs a new mapping: `check_book.py` fails from September 1, 2027 until it is done. Andrew chose summer 2027 for this; the documents, and permission for Claude to read them, come from Andrew.
 - All 20 chapters are written. Andrew has reviewed all of the clinical content (December 22, 2026); `common.AUTHOR_REVIEW` says so in the book. Keep the AI statement to one short sentence at the end of `common.made()`: do not remove it, and do not make it more prominent.
 
 ## Andrew's preferences

@@ -253,7 +253,7 @@ What the trend shows: gliclazide hypoglycemia is recurring. The MRP orders dextr
 What to teach Daniel before he travels, with teach-back: carry your meter, strips and fast-acting sugar in your hand luggage; check more often if you cannot eat on time; know a low (shaky, sweaty, hungry, confused) and treat it with 15 g of fast-acting sugar, then recheck in 15 minutes; wear or carry identification that says you have diabetes; tell the medical travel office if you have no money for food. The people with you should call 911 if you cannot swallow safely or are getting more confused.` });
   S({ k: "2.5 Warning signs and escalation", t: "When bias changes care, it is a safety event", max: 24, body: [
     { steps: ["**Treat** the immediate clinical risk", "**Speak up** to the charge nurse or MRP", "**Document facts,** not labels", "**File** an incident or safety report", "**Involve** the Indigenous patient navigator"] },
-    { box: "safety", h: "A warning sign", b: "Symptoms are put down to intoxication before a basic assessment." }], src: "On speaking up: College of Nurses of Ontario (2026).",
+    { box: "safety", h: "A warning sign", b: "Symptoms are put down to intoxication before a basic assessment." }], src: "On speaking up: College of Nurses of Ontario (2026a).",
     n: `Speaking up is part of CNO's Code of Conduct.
 
 Practise one sentence out loud: "I'm concerned that we've stopped assessing. Can we do a full set of vitals, a glucose and a neuro check before we decide?"
@@ -269,7 +269,7 @@ Treat the risk first: assess, treat, and call the MRP or rapid response team for
   d.part("Cultural safety in practice");
   S({ k: "2.6 Cultural safety and cultural humility", t: "The client decides whether care was safe", max: 22, body: [
     { table: [["Term", "What it means"], ["Awareness", "Differences exist, including in your own culture"], ["Sensitivity", "Other ways of living are legitimate"], ["Competence", "Knowledge and skill; can become stereotype"], ["Safety", "Looks at power. **Judged by the person receiving care**"]], w: [2.7, 8.6], less: 0 },
-    { box: "key", h: "Cultural humility", b: "Lifelong reflection on your own biases, and willingness to learn from the client" }], src: "Sources: Papps and Ramsden (1996); Curtis et al. (2019); College of Nurses of Ontario (2026).",
+    { box: "key", h: "Cultural humility", b: "Lifelong reflection on your own biases, and willingness to learn from the client" }], src: "Sources: Papps and Ramsden (1996); Curtis et al. (2019); College of Nurses of Ontario (2026a).",
     n: `Cultural safety was developed by Māori nurse educator Irihapeti Ramsden and colleagues in Aotearoa New Zealand. It is a nursing idea.
 
 A widely cited review concluded that health systems should move from cultural competency to cultural safety, because competency approaches alone have not reduced inequities.
@@ -313,7 +313,7 @@ What did the team assume at the time?
 A "yes" is not reliable agreement: slow down, and use open questions and a support person. For a label, document objective findings and raise it with the team. A client who wants to leave may feel disrespected: involve the navigator, and make sure they know they can return. Explain any limits on visitors respectfully. For distress, use the least restrictive option and involve family.` });
   S({ k: "2.6 Scope in practice", t: "Every nurse, and when an RPN consults", max: 22, body: [
     { cards: [{ h: "RPN consultation triggers", c: "accent4", b: ["Confused, drowsy or glucose below 3.9 mmol/L, cause not clear", "Changes blamed on intoxication before assessment", "Violence disclosed, or risk to a child", "Wants to leave and may lack capacity", "Complex discharge", "Any complaint of racism"] }], dot: true },
-    { box: "scope", b: "Cultural safety is expected of **every** nurse." }], src: "Sources: College of Nurses of Ontario (2025, 2026); Child, Youth and Family Services Act, 2017.",
+    { box: "scope", b: "Cultural safety is expected of **every** nurse." }], src: "Sources: College of Nurses of Ontario (2026a, 2026b); Child, Youth and Family Services Act, 2017.",
     n: `Cultural safety, humility and anti-racist practice are expected of every nurse. What differs is how complex a client each nurse cares for on their own: complexity, predictability and the risk of negative outcomes.
 
 In each case, the RPN keeps giving care within competence, consults the RN or MRP, and documents the consultation. Consultation is a sign of accountability, not of failure.
@@ -399,5 +399,5 @@ Closing activity, two minutes: write down one sentence you will use on your next
 Remind students of the support lines: Hope for Wellness, 1-855-242-3310, and the National Indian Residential School Crisis Line, 1-866-925-4419.
 
 For next time: Case 1, Case 2 and the practice questions online. Chapter 3 is on fluids, electrolytes and acid-base balance.`);
-  d.closing(["Bartlett", "Brcic", "CBC News", "College of Nurses of Ontario. (2025)", "College of Nurses of Ontario. (2026)", "Council of the Atikamekw", "Crowshoe", "CTV News", "Curtis", "Hager", "Immigration, Refugees", "Indigenous Services Canada. (2019)", "Indigenous Services Canada. (n.d.)", "Johnston, B. L.", "Johnston, J. C.", "Karliner", "Lega", "McEwen", "Novo Nordisk", "Papps", "Passafiume", "PROOF", "Public Health Agency of Canada. (2018)", "sanofi", "Senate of Canada", "Servier", "Statistics Canada. (2022", "Statistics Canada. (2025", "Truth and Reconciliation Commission of Canada. (2015a)", "Truth and Reconciliation Commission of Canada. (2015b)", "Turpel-Lafond", "Child, Youth and Family"]);
+  d.closing(["Bartlett", "Brcic", "CBC News", "College of Nurses of Ontario. (2026b)", "College of Nurses of Ontario. (2026a)", "Council of the Atikamekw", "Crowshoe", "CTV News", "Curtis", "Hager", "Immigration, Refugees", "Indigenous Services Canada. (2019)", "Indigenous Services Canada. (n.d.)", "Johnston, B. L.", "Johnston, J. C.", "Karliner", "Lega", "McEwen", "Novo Nordisk", "Papps", "Passafiume", "PROOF", "Public Health Agency of Canada. (2018)", "sanofi", "Senate of Canada", "Servier", "Statistics Canada. (2022", "Statistics Canada. (2025", "Truth and Reconciliation Commission of Canada. (2015a)", "Truth and Reconciliation Commission of Canada. (2015b)", "Turpel-Lafond", "Child, Youth and Family"]);
 };

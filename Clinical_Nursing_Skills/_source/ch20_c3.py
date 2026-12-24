@@ -157,7 +157,7 @@ BODY = skill_open('''<p>A nurse is often the person in the room when someone die
 <li><strong>Make room for many people.</strong> A large family at the bedside is there out of duty and love. Find a bigger room before you count visitors.</li>
 <li><strong>If the coroner is involved, tell the family at once</strong>, and tell the coroner's office what the family needs, and by when. The time of burial may matter.</li>
 <li><strong>If the death is far from home</strong>, ask early who will arrange and pay for the trip back, and call the social worker.</li></ul>''') + '''
-<p>Families may also care for their own dead. In Ontario, a family may wash, dress and transport the body themselves once the paperwork is complete. The Bereavement Authority of Ontario (2020) explains how. Never say that only a funeral home can do it.</p>
+<p>Families may also care for their own dead. In Ontario, a family may wash, dress and transport the body themselves once the paperwork is complete. The Bereavement Authority of Ontario (n.d.) explains how. Never say that only a funeral home can do it.</p>
 ''' + box("life", "children, babies and different settings", '''<ul>
 <li><strong>Death of a baby or stillbirth:</strong> use the baby's name. Offer time, and offer more than once: holding, washing, dressing, photographs, hand and foot prints. Do not press. Cooling cots give families more time. The parent who gave birth also needs the care in Section 20.3 (Hendson &amp; Davies, 2018). A stillbirth has its own certificate.</li>
 <li><strong>Death of a child:</strong> parents may want to carry the child, or lie beside them. Brothers and sisters can be there if they wish, with honest words: “He died. His body does not work any more.”</li>

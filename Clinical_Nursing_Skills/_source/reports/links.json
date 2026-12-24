@@ -226,7 +226,7 @@
 {
 "ch": 1,
 "kind": "url",
-"link": "https://www.cno.org/Assets/CNO/Documents/Standard-and-Learning/Practice-Standards/41007_medication.pdf",
+"link": "https://www.cno.org/Assets/CNO/Documents/Standard-and-Learning/Practice-Standards/41007_medication-march-2027.pdf",
 "state": "ok",
 "note": ""
 },
@@ -711,7 +711,7 @@
 "kind": "doi",
 "link": "10.1093/ageing/afx128",
 "state": "ok",
-"note": "registered outside Crossref"
+"note": ""
 },
 {
 "ch": 3,
@@ -1852,7 +1852,7 @@
 "kind": "doi",
 "link": "10.1097/CCM.0000000000006022",
 "state": "ok",
-"note": ""
+"note": "registered outside Crossref"
 },
 {
 "ch": 5,
@@ -2159,8 +2159,8 @@
 "ch": 5,
 "kind": "url",
 "link": "https://www23.statcan.gc.ca/imdb-bmdi/instrument/5071_Q2_V5-eng.pdf",
-"state": "refused",
-"note": "TimeoutError: The read operation timed out"
+"state": "ok",
+"note": ""
 },
 {
 "ch": 5,
@@ -2265,7 +2265,7 @@
 "kind": "doi",
 "link": "10.1044/1092-4388(2001/051)",
 "state": "ok",
-"note": ""
+"note": "registered outside Crossref"
 },
 {
 "ch": 6,
@@ -3124,7 +3124,7 @@
 {
 "ch": 7,
 "kind": "url",
-"link": "https://www.cno.org/Assets/CNO/Documents/Standard-and-Learning/Practice-Standards/41007_medication.pdf",
+"link": "https://www.cno.org/Assets/CNO/Documents/Standard-and-Learning/Practice-Standards/41007_medication-march-2027.pdf",
 "state": "ok",
 "note": ""
 },
@@ -3132,6 +3132,13 @@
 "ch": 7,
 "kind": "url",
 "link": "https://www.heartandstroke.ca/heart-disease/emergency-signs",
+"state": "ok",
+"note": ""
+},
+{
+"ch": 7,
+"kind": "url",
+"link": "https://www.icumed.com/media/zasdrotw/canada_lifecare_pca.pdf",
 "state": "ok",
 "note": ""
 },
@@ -3186,17 +3193,17 @@
 },
 {
 "ch": 7,
-"kind": "url",
-"link": "https://www.icumed.com/media/zasdrotw/canada_lifecare_pca.pdf",
-"state": "refused",
-"note": "TimeoutError: The read operation timed out"
-},
-{
-"ch": 7,
 "kind": "year",
 "link": "Heart and Stroke Foundation of Canada. (n.d.). Emergency signs. Retrieved December 20, 2026, from https://www.heartandstroke.ca/heart-diseas",
 "state": "undated",
 "note": "https://www.heartandstroke.ca/heart-disease/emergency-signs"
+},
+{
+"ch": 7,
+"kind": "year",
+"link": "NYSORA. (n.d.). Postoperative pain management. Retrieved December 20, 2026, from https://www.nysora.com/anesthesia/postoperative-pain-manage",
+"state": "undated",
+"note": "https://www.nysora.com/anesthesia/postoperative-pain-management"
 },
 {
 "ch": 8,
@@ -3523,7 +3530,7 @@
 {
 "ch": 8,
 "kind": "url",
-"link": "https://www.cno.org/Assets/CNO/Documents/Standard-and-Learning/Practice-Standards/41007_medication.pdf",
+"link": "https://www.cno.org/Assets/CNO/Documents/Standard-and-Learning/Practice-Standards/41007_medication-march-2027.pdf",
 "state": "ok",
 "note": ""
 },
@@ -4265,7 +4272,7 @@
 {
 "ch": 10,
 "kind": "url",
-"link": "https://www.cno.org/Assets/CNO/Documents/Standard-and-Learning/Practice-Standards/41007_medication.pdf",
+"link": "https://www.cno.org/Assets/CNO/Documents/Standard-and-Learning/Practice-Standards/41007_medication-march-2027.pdf",
 "state": "ok",
 "note": ""
 },
@@ -4380,6 +4387,13 @@
 "link": "Martelli, M. E. (n.d.). Enema administration. In Gale encyclopedia of nursing and allied health. Encyclopedia.com. Retrieved December 19, 20",
 "state": "undated",
 "note": "https://www.encyclopedia.com/medicine/encyclopedias-almanacs-transcripts-and-maps/enema-administration-0"
+},
+{
+"ch": 10,
+"kind": "year",
+"link": "Ostomy Canada Society. (n.d.). Bowel obstructions. Retrieved December 23, 2026, from https://www.ostomycanada.ca/ostomy-care-basics/potentia",
+"state": "undated",
+"note": "https://www.ostomycanada.ca/ostomy-care-basics/potential-problems/bowel-obstructions/"
 },
 {
 "ch": 11,
@@ -5021,13 +5035,6 @@
 {
 "ch": 12,
 "kind": "url",
-"link": "https://mssa-training.ismp-canada.org/data/cdn-diversion/diversion-reference-guide.pdf",
-"state": "ok",
-"note": ""
-},
-{
-"ch": 12,
-"kind": "url",
 "link": "https://myhealth.alberta.ca/Health/Pages/conditions.aspx?hwid=tw9187",
 "state": "ok",
 "note": ""
@@ -5155,6 +5162,13 @@
 "ch": 12,
 "kind": "url",
 "link": "https://pdf.hres.ca/dpd_pm/00075411.PDF",
+"state": "ok",
+"note": ""
+},
+{
+"ch": 12,
+"kind": "url",
+"link": "https://pdf.hres.ca/dpd_pm/00081829.PDF",
 "state": "ok",
 "note": ""
 },
@@ -5343,7 +5357,7 @@
 {
 "ch": 12,
 "kind": "url",
-"link": "https://www.cno.org/Assets/CNO/Documents/Standard-and-Learning/Practice-Standards/41007_medication.pdf",
+"link": "https://www.cno.org/Assets/CNO/Documents/Standard-and-Learning/Practice-Standards/41007_medication-march-2027.pdf",
 "state": "ok",
 "note": ""
 },
@@ -5546,6 +5560,13 @@
 {
 "ch": 12,
 "kind": "url",
+"link": "https://dhpp.hpfb-dgpsa.ca/documents-d-examen/ressource/SSR00120",
+"state": "redirect",
+"note": "https://dhpp.hpfb-dgpsa.ca/review-documents/resource/SSR00120"
+},
+{
+"ch": 12,
+"kind": "url",
 "link": "https://www.ismp-canada.org/download/ISMPCSB2008-06Hydromorphone.pdf",
 "state": "redirect",
 "note": "https://ismpcanada.ca/wp-content/uploads/ISMPCSB2008-06Hydromorphone.pdf"
@@ -5567,9 +5588,9 @@
 {
 "ch": 12,
 "kind": "url",
-"link": "https://dhpp.hpfb-dgpsa.ca/documents-d-examen/ressource/SSR00120",
+"link": "https://mssa-training.ismp-canada.org/data/cdn-diversion/diversion-reference-guide.pdf",
 "state": "refused",
-"note": "TimeoutError: The read operation timed out"
+"note": "HTTP 403"
 },
 {
 "ch": 12,
@@ -5854,7 +5875,7 @@
 {
 "ch": 13,
 "kind": "url",
-"link": "https://www.cno.org/Assets/CNO/Documents/Standard-and-Learning/Practice-Standards/41007_medication.pdf",
+"link": "https://www.cno.org/Assets/CNO/Documents/Standard-and-Learning/Practice-Standards/41007_medication-march-2027.pdf",
 "state": "ok",
 "note": ""
 },
@@ -6365,7 +6386,7 @@
 {
 "ch": 14,
 "kind": "url",
-"link": "https://www.cno.org/Assets/CNO/Documents/Standard-and-Learning/Practice-Standards/41007_medication.pdf",
+"link": "https://www.cno.org/Assets/CNO/Documents/Standard-and-Learning/Practice-Standards/41007_medication-march-2027.pdf",
 "state": "ok",
 "note": ""
 },
@@ -6464,6 +6485,13 @@
 "ch": 14,
 "kind": "url",
 "link": "https://www.lhsc.on.ca/critical-care-trauma-centre/standard-of-care-central-venous-monitoring",
+"state": "ok",
+"note": ""
+},
+{
+"ch": 14,
+"kind": "url",
+"link": "https://www.lhsc.on.ca/media/2031/download",
 "state": "ok",
 "note": ""
 },
@@ -7877,6 +7905,20 @@
 {
 "ch": 17,
 "kind": "url",
+"link": "https://dhpp.hpfb-dgpsa.ca/review-documents/resource/SSR1724175682293",
+"state": "ok",
+"note": ""
+},
+{
+"ch": 17,
+"kind": "url",
+"link": "https://dhpp.hpfb-dgpsa.ca/review-documents/resource/SSR1773942015728",
+"state": "ok",
+"note": ""
+},
+{
+"ch": 17,
+"kind": "url",
 "link": "https://myhealth.alberta.ca/Alberta/Pages/deep-breathing-coughing-after-abdominal-surgery.aspx",
 "state": "ok",
 "note": ""
@@ -8125,20 +8167,6 @@
 "link": "https://www.vumc.org/global-surgical-atlas/sites/default/files/public_files/PDF/Closure%20of%20laparotomy%20dehiscence.pdf",
 "state": "ok",
 "note": ""
-},
-{
-"ch": 17,
-"kind": "url",
-"link": "https://dhpp.hpfb-dgpsa.ca/review-documents/resource/SSR1724175682293",
-"state": "refused",
-"note": "TimeoutError: The read operation timed out"
-},
-{
-"ch": 17,
-"kind": "url",
-"link": "https://dhpp.hpfb-dgpsa.ca/review-documents/resource/SSR1773942015728",
-"state": "refused",
-"note": "TimeoutError: The read operation timed out"
 },
 {
 "ch": 17,
@@ -8634,6 +8662,13 @@
 "ch": 18,
 "kind": "url",
 "link": "https://www.fraserhealth.ca/-/media/Project/FraserHealth/FraserHealth/employees/clinical-resources/acute-care-orientation/Post-Fall-AlgorithmAcute-care-April-2021.pdf",
+"state": "ok",
+"note": ""
+},
+{
+"ch": 18,
+"kind": "url",
+"link": "https://www.health.vic.gov.au/older-people-in-hospital/falls-mobility-and-self-care/falls",
 "state": "ok",
 "note": ""
 },
@@ -9837,7 +9872,7 @@
 {
 "ch": 20,
 "kind": "url",
-"link": "https://www.cno.org/Assets/CNO/Documents/Standard-and-Learning/Practice-Standards/41007_medication.pdf",
+"link": "https://www.cno.org/Assets/CNO/Documents/Standard-and-Learning/Practice-Standards/41007_medication-march-2027.pdf",
 "state": "ok",
 "note": ""
 },
@@ -10022,6 +10057,13 @@
 "link": "https://aci.health.nsw.gov.au/networks/urology/resources/bladder-irrigation/overview",
 "state": "refused",
 "note": "HTTP 403"
+},
+{
+"ch": 20,
+"kind": "year",
+"link": "Bereavement Authority of Ontario. (n.d.). Family-led death care. Retrieved December 19, 2026, from https://thebao.ca/for-consumers/family-le",
+"state": "undated",
+"note": "https://thebao.ca/for-consumers/family-led-death-care/"
 },
 {
 "ch": 20,

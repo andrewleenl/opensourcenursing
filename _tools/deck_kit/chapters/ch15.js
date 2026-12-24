@@ -75,7 +75,7 @@ Going Deeper, RN required and PN optional: PaO₂ ÷ FiO₂. A PaO₂ of 75 mmHg
 
 Also: bradycardia or a new dysrhythmia in a hypoxic client, and a PaO₂ below 60 mmHg on supplemental oxygen. A silent chest matters in a client who was wheezy.
 
-When an unregulated care provider takes vital signs, tell them which findings to report at once: new confusion or restlessness, an SpO₂ below target, or breathlessness that stops full sentences. Confirm when and how to report them (College of Nurses of Ontario, 2025c). Chapter question 13 tests this.` });
+When an unregulated care provider takes vital signs, tell them which findings to report at once: new confusion or restlessness, an SpO₂ below target, or breathlessness that stops full sentences. Confirm when and how to report them (College of Nurses of Ontario, 2025). Chapter question 13 tests this.` });
   S({ k: "15.1 Clinical safety", t: "SpO₂ 97% can hide failing breathing", max: 22, split: .56, left: [
     { p: "After surgery, a client on opioids is **drowsy**. SpO₂ reads **97% on 4 L/min**." },
     { steps: ["Oxygen keeps SpO₂ **high**", "Breathing slows; **CO₂ builds up**", "When SpO₂ drops, it may be **nearly too late**"] }], right: [
@@ -129,7 +129,7 @@ Advanced, optional for PN students: if the cause is not obvious, disconnect the 
 RN practice, chapter question 14: high-pressure alarms, SpO₂ 78%, BP 82/50, no breath sounds on the left, trachea shifted to the right.` });
   S({ k: "15.2 Preventing harm", t: "Less sedation, clean teeth, more movement", max: 22, body: [
     { cards: [{ h: "Prevent pneumonia", c: "accent3", b: ["Head of bed **30–45°**", "Oral care **with toothbrushing**", "**Not** chlorhexidine", "Circuit changed only if **soiled or faulty**"] }, { h: "Prevent weakness and delirium", c: "accent5", b: ["Treat **pain first,** then light sedation", "Screen for **delirium** each shift", "**Move** early, when safe", "Invite the **family** in"] }], dot: true },
-    { box: "scope", b: "Clients on **new HFNO, NIV for acute respiratory acidosis, or ICU ventilation**: RN-led. RPNs may care for clients on **stable, long-term** support." }], src: "Sources: Klompas et al. (2022), for pneumonia; College of Nurses of Ontario (2025b), for the Scope of Practice standard.",
+    { box: "scope", b: "Clients on **new HFNO, NIV for acute respiratory acidosis, or ICU ventilation**: RN-led. RPNs may care for clients on **stable, long-term** support." }], src: "Sources: Klompas et al. (2022), for pneumonia; College of Nurses of Ontario (2026b), for the Scope of Practice standard.",
     n: `Also for pneumonia prevention: avoid intubation where possible, and early enteral rather than parenteral nutrition.
 
 Stable, long-term support means, for example, home CPAP or a long-term tracheostomy with established settings, when the setting supports it and the RPN is competent. RNs work with respiratory therapists and physicians.
@@ -275,7 +275,7 @@ Reversal: protamine sulfate for heparin, given slowly, only partly effective for
 
 Dabigatran and edoxaban start only after at least 5 days of LMWH. Before a procedure: stop IV heparin 4 to 6 hours ahead, and give the last once-daily therapeutic LMWH dose 2 days ahead. IV heparin is paused during an alteplase infusion. Vitamin K may be given if the INR is above 10.
 
-A caught pump error is a near miss: correct it and report it (College of Nurses of Ontario, 2025a; chapter question 32).` });
+A caught pump error is a near miss: correct it and report it (College of Nurses of Ontario, 2026a; chapter question 32).` });
   S({ dark: true, k: "Mrs. Okafor · 1000 to 1400, one flow sheet", t: "Her pressure is still above 90. Is she safe?", max: 21, body: [
     { table: [["Time", "Oxygen", "SpO₂", "HR", "BP", "RR", "Urine"], ["1000", "Room air", "87%", "116", "128/82", "28", ""], ["1200", "4 L/min", "91%", "118", "112/74", "28", "60 mL"], ["1400", "6 L/min", "90%", "124", "**94/60**", "32", "**20 mL**"]], w: [1.3, 2, 1.5, 1.4, 2, 1.3, 1.8], less: 0 },
     { p: "At 1400 she is **dizzy** when she sits up. Her skin is cool and clammy. Lactate **2.9**." },
@@ -309,7 +309,7 @@ Also: avoid platelet transfusion unless the client is bleeding or needs a high-r
 RN practice: chapter question 28, the bow-tie on Mr. Fortin.` });
   S({ k: "15.6 Scope in practice", t: "Stable on tablets, or on a drip?", max: 21, body: [
     { table: [["Client", "Typical role"], ["Low-risk PE or DVT, on an **established DOAC,** stable, going home", "**RPN** can care and teach autonomously"], ["Intermediate-low risk PE on LMWH, oxygen **stable or falling**", "**RPN** may provide care, with clear triggers and an **RN readily available**"], ["Intermediate-high or high-risk PE, **IV heparin titration,** thrombolysis, HFNO, NIV or ventilator for acute failure", "**RN** provides care"]], w: [7.2, 5], less: 0 },
-    { box: "scope", h: "RPNs consult for", b: "More breathless, more oxygen, HR **above 110**, falling BP, fainting, chest pain, **bleeding**, new leg swelling, new confusion, platelet fall, **any heparin infusion order**, or whenever **unsure**" }], src: "From Table 15.16 of the chapter; College of Nurses of Ontario (2025b), for the standard.",
+    { box: "scope", h: "RPNs consult for", b: "More breathless, more oxygen, HR **above 110**, falling BP, fainting, chest pain, **bleeding**, new leg swelling, new confusion, platelet fall, **any heparin infusion order**, or whenever **unsure**" }], src: "From Table 15.16 of the chapter; College of Nurses of Ontario (2026b), for the standard.",
     n: `Heart rate means persistently above 110. The platelet trigger is a fall of more than 30% after day 5 of heparin. SpO₂ below target, light-headedness and hemoptysis are also triggers. The RPN consults the RN and notifies the most responsible provider as appropriate.
 
 Signs of bleeding: black or bloody stools, blood in urine, vomiting blood, severe headache, new neurological change, or a large hematoma.
@@ -328,5 +328,5 @@ Use teach-back. Before this slide, ask chapter question 10: which statement show
 Closing activity, two minutes: write one trend you will check on your next shift that you do not usually check.
 
 For next time: Case 1 and Case 2 online, and the practice questions for sections 15.1 to 15.6.`);
-  d.closing(["Agency for", "Apotex", "BC Ministry", "College of Nurses of Ontario. (2025a)", "College of Nurses of Ontario. (2025b)", "College of Nurses of Ontario. (2025c)", "Fowler", "Herridge", "Kline", "Klompas", "Konstantinides", "Matthay", "Mendelson", "Mirabile", "National Collaborating", "Pfizer", "Pun", "Qadir", "Rochwerg", "Shared Health", "Siemieniuk", "Thrombosis Canada. (2025c)", "Thrombosis Canada. (2026a)", "Thrombosis Canada. (2026b)", "Thrombosis Canada. (2026c)", "Toronto"]);
+  d.closing(["Agency for", "Apotex", "BC Ministry", "College of Nurses of Ontario. (2026a)", "College of Nurses of Ontario. (2026b)", "College of Nurses of Ontario. (2025)", "Fowler", "Herridge", "Kline", "Klompas", "Konstantinides", "Matthay", "Mendelson", "Mirabile", "National Collaborating", "Pfizer", "Pun", "Qadir", "Rochwerg", "Shared Health", "Siemieniuk", "Thrombosis Canada. (2025c)", "Thrombosis Canada. (2026a)", "Thrombosis Canada. (2026b)", "Thrombosis Canada. (2026c)", "Toronto"]);
 };

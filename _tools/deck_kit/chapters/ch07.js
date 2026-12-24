@@ -90,7 +90,7 @@ Also in the table. Acetylsalicylic acid (ASA): generally not started or continue
 Back to Mrs. Martin: her empagliflozin was stopped too late. The anesthesiologist reviewed her before surgery went ahead.` });
   S({ k: "7.2 Consent and advocacy", t: "A signature is evidence, not consent", max: 22, body: [
     { cards: [{ h: "The surgeon", c: "accent3", b: ["**Obtains** informed consent", "Answers questions about the operation"] }, { h: "You", c: "accent5", b: ["Check that the form matches what the **client believes**", "Check capacity; arrange a qualified interpreter when needed"] }], dot: true },
-    { box: "safety", h: "Stop and call the surgeon if", b: "the client is **confused**, has **unanswered questions**, or says they **did not agree**." }], src: "Sources: Health Care Consent Act, 1996; College of Nurses of Ontario (2025a).",
+    { box: "safety", h: "Stop and call the surgeon if", b: "the client is **confused**, has **unanswered questions**, or says they **did not agree**." }], src: "Sources: Health Care Consent Act, 1996; College of Nurses of Ontario (2025).",
     n: `If the client is not capable, the right substitute decision-maker must have consented. Consent can be withdrawn at any time.
 
 Nurses advocate for the client's access to information about the treatment when it has not come from the surgeon.
@@ -359,7 +359,7 @@ Also in the table: SpO₂ falling despite oxygen, and an expanding swelling at t
 Activity: call out a finding from the left column, and have students answer with who they call and the first sentence they say.` });
   S({ k: "7.2 Scope in practice", t: "Who cares for which surgical client?", max: 22, body: [
     { cards: [{ h: "Most suitable for RPN care", c: "accent3", b: ["ASA I–II, low-risk planned surgery", "**Stable, predictable,** clear plan"] }, { h: "RN, or close RN collaboration", c: "accent4", b: ["First hours after **major surgery**", "Epidural, ASA III or higher, new confusion, bleeding"] }], dot: true },
-    { box: "scope", h: "RPNs consult promptly for", b: "new oxygen need, rate below 10 or above 24, **POSS 3 or 4**, falling BP, low urine, new confusion, or a client **changing faster than planned**." }], src: "On scope: College of Nurses of Ontario (2025b).",
+    { box: "scope", h: "RPNs consult promptly for", b: "new oxygen need, rate below 10 or above 24, **POSS 3 or 4**, falling BP, low urine, new confusion, or a client **changing faster than planned**." }], src: "On scope: College of Nurses of Ontario (2026).",
     n: `Consult the RN or the most responsible provider.
 
 RN care or close collaboration also covers unstable or changing vital signs, a high-dose opioid infusion, uncontrolled glucose, and a rapidly changing plan.
@@ -384,5 +384,5 @@ If English is not the client's first language, give this in their language or wi
 Closing activity, two minutes: each student names the one complication they would worry about most for Mrs. Martin on the drive home, and the first sign of it.
 
 For next time: Case 1 and Case 2 online, and the practice questions for sections 7.1 to 7.7.`);
-  d.closing(["American Geriatrics", "Anderson", "Berríos", "Canadian Anesthesiologists", "Canadian Patient Safety", "College of Nurses of Ontario. (2025a)", "College of Nurses of Ontario. (2025b)", "Cusack", "Desborough", "Duceppe", "Gan", "Health Care Consent", "Hedenstierna", "Kidney Disease", "Ljungqvist", "McVicar", "National Institute for Health and Care Excellence. (2016)", "National Institute for Health and Care Excellence. (2023)", "Operating Room", "Pasero", "Rosenberg", "Writing Committee"]);
+  d.closing(["American Geriatrics", "Anderson", "Berríos", "Canadian Anesthesiologists", "Canadian Patient Safety", "College of Nurses of Ontario. (2025)", "College of Nurses of Ontario. (2026)", "Cusack", "Desborough", "Duceppe", "Gan", "Health Care Consent", "Hedenstierna", "Kidney Disease", "Ljungqvist", "McVicar", "National Institute for Health and Care Excellence. (2016)", "National Institute for Health and Care Excellence. (2023)", "Operating Room", "Pasero", "Rosenberg", "Writing Committee"]);
 };

@@ -75,7 +75,7 @@ Then try chapter question 12: office 148/94, home 122/76.` });
   S({ k: "19.1 Clinical safety", t: "Trust the person, then check the number", max: 22, body: [
     { cards: [{ h: "Right technique?", c: "accent3", b: ["Cuff size, arm position", "Just walked in, smoked or had coffee?"] }, { h: "Right device?", c: "accent5", b: ["**Irregular rhythm:** confirm manually"] }, { h: "Right person?", c: "accent4", b: ["**Look at them.** Calm, or confused, vomiting, short of breath?"] }], dot: true },
     { box: "safety", b: "Signs of organ damage? **Never delay escalation** while you recheck a reading." },
-    { box: "scope", h: "When a UCP takes vital signs", b: "Say **which readings to report right away**. Recheck any high reading **yourself**." }], src: "From section 19.1 of the chapter. On unregulated care providers: College of Nurses of Ontario (2025c).",
+    { box: "scope", h: "When a UCP takes vital signs", b: "Say **which readings to report right away**. Recheck any high reading **yourself**." }], src: "From section 19.1 of the chapter. On unregulated care providers: College of Nurses of Ontario (2025).",
     n: `An automated monitor will show a number even when the cuff is upside down over a sweater sleeve. A pressure of 210/120 in someone who is confused, vomiting or short of breath is a very different problem from the same number in someone calm and well.
 
 UCP is an unregulated care provider. Examples of what to report right away: a systolic pressure above 180 mmHg or any new symptom.` });
@@ -174,7 +174,7 @@ Later her home average is 141/89, and perindopril/indapamide is prescribed. Her 
 
 Beta-blockers are not first-line for uncomplicated hypertension. They are used for another specific reason, such as heart failure, angina, a previous myocardial infarction, or rate or rhythm control.
 
-If an order would combine an ACE inhibitor with an ARB, do not give it: hold the dose, clarify it with the prescriber, and report the near miss (College of Nurses of Ontario, 2025a). Chapter question 26.
+If an order would combine an ACE inhibitor with an ARB, do not give it: hold the dose, clarify it with the prescriber, and report the near miss (College of Nurses of Ontario, 2026a). Chapter question 26.
 
 Calculation, question 24: 12.5 mg from 25 mg scored tablets is half a tablet. Frailty, falls risk, orthostatic hypotension and goals of care may justify a higher target.` });
   S({ k: "19.6 Nursing safety", t: "What to watch for with each drug", max: 19, big: true, body: [
@@ -240,7 +240,7 @@ The provider's orders at 0845 included rechecking BP in 1 hour and every 4 hours
 He goes home with a validated monitor and primary care follow-up within one month. Then try question 8: which statement shows he needs more teaching?` });
   S({ k: "19.7 Scope in practice", t: "As risk rises, so does the RN's role", max: 20, body: [
     { table: [["Client", "Typical nursing role"], ["**Stable,** established oral medications, usual readings", "**RPN** assesses, gives medications, teaches"], ["New drug or dose, borderline labs, dizzy older adult", "RPN **consults** the RN or prescriber on trends and holds"], ["**Urgency**", "RPN rechecks, screens for red flags, **notifies the RN and provider**"], ["**Emergency,** IV infusion", "**RN** assumes care. RPN starts the rapid response"]], w: [5, 7], less: 0 },
-    { box: "scope", h: "RPNs consult for", b: "**Above 180 or 120** on repeat; any **red flag;** BP below the hold parameter or symptomatic low BP; apical rate **below 60** before a beta-blocker; abnormal **potassium;** **angioedema**" }], src: "From Table 19.13 of the chapter. See also College of Nurses of Ontario (2025b).",
+    { box: "scope", h: "RPNs consult for", b: "**Above 180 or 120** on repeat; any **red flag;** BP below the hold parameter or symptomatic low BP; apical rate **below 60** before a beta-blocker; abnormal **potassium;** **angioedema**" }], src: "From Table 19.13 of the chapter. See also College of Nurses of Ontario (2026b).",
     n: `The apical rate trigger applies unless other parameters are ordered. The potassium trigger is for a client on an ACE inhibitor, ARB, diuretic or spironolactone. Also consult for any client whose condition is changing faster than the care plan expected.
 
 Before you perform an activity, check your authority, your competence and the context.` });
@@ -285,5 +285,5 @@ Then try chapter question 36: Ms. Lavallée, in a fly-in community.` });
 Closing activity, two minutes: in pairs, name two errors that make a reading falsely high, two drugs to ask about, and two red flags.
 
 For next time: Case 1 and Case 2 online, and the practice questions for sections 19.1 to 19.8.`);
-  d.closing(["Betts", "Chiu", "College of Nurses of Ontario. (2025a)", "College of Nurses of Ontario. (2025b)", "College of Nurses of Ontario. (2025c)", "DeGuire", "Emergency Care BC", "Freeman", "Goupil", "Health Canada", "Hulisz", "Kelly", "Magee, L. A., Pels", "Magee, L. A., Smith", "National Council", "Oparil", "Paradis", "Rabi", "Sandoz"]);
+  d.closing(["Betts", "Chiu", "College of Nurses of Ontario. (2026a)", "College of Nurses of Ontario. (2026b)", "College of Nurses of Ontario. (2025)", "DeGuire", "Emergency Care BC", "Freeman", "Goupil", "Health Canada", "Hulisz", "Kelly", "Magee, L. A., Pels", "Magee, L. A., Smith", "National Council", "Oparil", "Paradis", "Rabi", "Sandoz"]);
 };

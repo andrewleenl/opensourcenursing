@@ -204,7 +204,7 @@ The next slide asks what to do first when it leaks.` });
 The site needs follow-up after the event, because tissue death can appear days to weeks later.` });
   S({ k: "9.5 Scope in practice", t: "Who does what in cancer care?", max: 22, body: [
     { cards: [{ h: "RPN", c: "accent3", b: ["**Predictable** clients, such as between cycles with controlled symptoms", "Counts, symptom scores, reinforcing teaching"] }, { h: "RN", c: "accent4", b: ["Gives **systemic treatment,** after a course", "New symptoms at the low point; emergencies"] }], dot: true },
-    { box: "scope", h: "RPNs consult immediately for", b: "**38.0 °C or higher,** chills, new confusion, new back pain or leg weakness, bleeding, swelling of the face or arms, or a painful line site." }], src: "Sources: College of Nurses of Ontario (2025); Ontario Health (Cancer Care Ontario, n.d.-d).",
+    { box: "scope", h: "RPNs consult immediately for", b: "**38.0 °C or higher,** chills, new confusion, new back pain or leg weakness, bleeding, swelling of the face or arms, or a painful line site." }], src: "Sources: College of Nurses of Ontario (2026); Ontario Health (Cancer Care Ontario, n.d.-d).",
     n: `Consult the RN or most responsible provider.
 
 In Ontario, the provincial standards identify the RN as the appropriate nurse to administer systemic cancer treatment. The RN completes a standardized chemotherapy and biotherapy course, and a competency maintenance course every 24 months. Until the first course is complete, the RN may give systemic treatment only under supervision.

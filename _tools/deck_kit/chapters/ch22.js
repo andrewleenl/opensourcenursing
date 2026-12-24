@@ -121,7 +121,7 @@ Concentrated insulins, such as U-200 or U-300, are given only with their own pen
 Then try chapter question 21: Mrs. Fischer's afternoon lows. Work out which insulin is peaking at 1500.` });
   S({ k: "22.4 Clinical safety", t: "Insulin is a high-alert medication", max: 21, body: [
     { cards: [{ h: "How errors happen", c: "accent2", b: ["Two **clear insulins** mixed up", "“U” read as a **zero**", "**Millilitres** instead of units", "Mealtime dose, **no meal**", "**Basal dose missed** in a transfer"] }, { h: "What protects the client", c: "accent5", b: ["**Check glucose, confirm the meal** is on the unit", "Write “**units**” in full", "**Independent double checks** per policy", "**One pen, one client,** always"] }], dot: true },
-    { box: "safety", b: "**Report every error and every near miss** promptly, even if nothing reached the client." }], src: "Sources: Kasprzak (2016), for reported harm; College of Nurses of Ontario (2025a), for reporting.",
+    { box: "safety", b: "**Report every error and every near miss** promptly, even if nothing reached the client." }], src: "Sources: Kasprzak (2016), for reported harm; College of Nurses of Ontario (2026b), for reporting.",
     n: `Reconcile insulin type, dose and timing at every admission, transfer and discharge. Double checks matter particularly for IV insulin infusions and pump rate changes. Never share a pen between clients, even when the needle is changed.
 
 A tuberculin syringe marked in millilitres must never be used for insulin: confusing millilitres with units can cause a tenfold overdose (Koczmara et al., 2004).
@@ -329,12 +329,12 @@ Critically ill clients: 6.0 to 10.0. IV insulin: check glucose every 1 to 2 hour
 RN and RPN calculation, chapter question 36: 60 g ÷ 10 = 6 units; (12.4 − 8.0) ÷ 2.0 = 2.2, rounded down to 2; total 8 units.` });
   S({ k: "22.8 Scope in practice", t: "Stable with the RPN, unstable with the RN", max: 21, body: [
     { cards: [{ h: "Well suited to RPN care", c: "accent5", b: ["Established **type 2, stable** glucose", "Routine oral agents or **scheduled** insulin", "**Eating predictably**"] }, { h: "Requires RN care", c: "accent3", b: ["**DKA, HHS,** IV insulin", "**Recurrent or unexplained** severe lows", "**Rapid change** in sepsis or on high-dose steroids", "New diagnosis, **full insulin teaching plan**"] }], dot: true },
-    { box: "scope", h: "RPNs consult promptly for", b: "Glucose **below 4.0** not responding to the first treatment, any **Level 3 low;** glucose **persistently above target or “HI”;** **ketones;** vomiting or **not eating** on insulin or a sulfonylurea; new confusion, chest pain or low BP; a **worse foot wound**" }], src: "From the Scope in Practice box in section 22.8. See also College of Nurses of Ontario (2025b).",
+    { box: "scope", h: "RPNs consult promptly for", b: "Glucose **below 4.0** not responding to the first treatment, any **Level 3 low;** glucose **persistently above target or “HI”;** **ketones;** vomiting or **not eating** on insulin or a sulfonylurea; new confusion, chest pain or low BP; a **worse foot wound**" }], src: "From the Scope in Practice box in section 22.8. See also College of Nurses of Ontario (2026c).",
     n: `Glucose above target means persistently above. Also consult for Kussmaul breathing, a new foot wound or signs of infection, and any uncertainty about an insulin order or pump. The consultation is with the RN and/or the most responsible provider. Any client whose condition becomes less predictable moves to RN care.
 
 In DKA or HHS an RPN may contribute, for example with capillary glucose checks and comfort care, while the RN manages the insulin infusion, the potassium protocol and ongoing assessment.
 
-Unregulated care providers may do capillary glucose checks where policy allows. Say exactly which results to report right away; the nurse interprets them (College of Nurses of Ontario, 2025c).
+Unregulated care providers may do capillary glucose checks where policy allows. Say exactly which results to report right away; the nurse interprets them (College of Nurses of Ontario, 2025).
 
 Then try chapter question 35: Ms. Thompson.` });
   S({ k: "22.8 Practice story · SBAR", t: "“Her numbers didn't fit”", max: 20, big: true, body: [
@@ -355,12 +355,12 @@ Teach-back: "Can you show me how you'll treat a low at home?" Listen for: he nev
 
 Ask, "Will you be able to get these medications and supplies?" Coverage differs across provinces and territories. A pharmacist or social worker can help. Refer him to a community diabetes education program.
 
-Protect his privacy: check with him first about what he wants shared (College of Nurses of Ontario, 2026).` });
+Protect his privacy: check with him first about what he wants shared (College of Nurses of Ontario, 2026a).` });
   d.part("Wrap-up");
   d.takeaways(`These points are word for word from the chapter summary. The one marked RN is about DKA treatment.
 
 Closing activity, two minutes: in pairs, one student names a glucose reading and a client; the other says what to do first. Then swap.
 
 For next time: Case 1 and Case 2 online, and the practice questions for sections 22.1 to 22.8.`);
-  d.closing(["Alberta", "BC Emergency", "Blanchette", "College of Nurses of Ontario. (2025a)", "College of Nurses of Ontario. (2025b)", "College of Nurses of Ontario. (2025c)", "College of Nurses of Ontario. (2026)", "Crowshoe", "Diabetes Canada. (2024)", "Diabetes Canada. (n.d.-a)", "Diabetes Canada. (n.d.-b)", "Ekoé", "Embil", "Feig", "Goguen", "Health Canada", "Houlden, R. L. (2018)", "Houlden, R. L., Berard", "Imran", "Kasprzak", "Koczmara", "Lega", "Lipscombe", "Malcolm", "McGibbon", "Meneilly", "Public Health Agency", "Punthakee", "Robinson", "Shah"]);
+  d.closing(["Alberta", "BC Emergency", "Blanchette", "College of Nurses of Ontario. (2026b)", "College of Nurses of Ontario. (2026c)", "College of Nurses of Ontario. (2025)", "College of Nurses of Ontario. (2026a)", "Crowshoe", "Diabetes Canada. (2024)", "Diabetes Canada. (n.d.-a)", "Diabetes Canada. (n.d.-b)", "Ekoé", "Embil", "Feig", "Goguen", "Health Canada", "Houlden, R. L. (2018)", "Houlden, R. L., Berard", "Imran", "Kasprzak", "Koczmara", "Lega", "Lipscombe", "Malcolm", "McGibbon", "Meneilly", "Public Health Agency", "Punthakee", "Robinson", "Shah"]);
 };

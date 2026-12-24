@@ -216,12 +216,12 @@ After repair also report fever, increasing redness or swelling, and new vomiting
 Before this slide, ask chapter questions 31 and 32.` });
   S({ k: "25.5 Scope in practice", t: "Decide by the client, not the task", max: 20, body: [
     { table: [["RPN may care for independently", "RN care, or RPN and RN together"], ["Established colostomy, formed output; stable inflammatory bowel disease", "**New ileostomy, rising output;** acute severe colitis"], ["Expected recovery after laparoscopic appendectomy, stable vital signs", "Small bowel obstruction **managed without surgery**"], ["Routine bowel care, scheduled pouch change", "**IV potassium,** biologic infusion reactions, **fulminant C. difficile**"]], w: [6, 6], less: 0 },
-    { box: "scope", h: "RPNs consult for", b: "**Distension, rigidity;** tube drainage that stops or turns brown; ileostomy **above 1.5 L a day or rising;** **dusky stoma;** HR above 100, falling BP, low urine; potassium out of range; **fever on a biologic;** six or more bloody stools a day" }], src: "From Table 25.15 and the Scope in Practice box. See also College of Nurses of Ontario (2025a).",
+    { box: "scope", h: "RPNs consult for", b: "**Distension, rigidity;** tube drainage that stops or turns brown; ileostomy **above 1.5 L a day or rising;** **dusky stoma;** HR above 100, falling BP, low urine; potassium out of range; **fever on a biologic;** six or more bloody stools a day" }], src: "From Table 25.15 and the Scope in Practice box. See also College of Nurses of Ontario (2026b).",
     n: `Consult the RN or the most responsible provider promptly. In full: new or worsening distension, rigidity or rebound tenderness; drainage that stops suddenly or turns brown and smells of stool; ileostomy output of more than 1.5 L in 24 hours or rising day over day; a stoma that is dusky, black or sinks below the skin; urine below 0.5 mL/kg/h; new fever on a biologic or immunosuppressant; six or more bloody stools a day.
 
 Inserting a nasogastric tube, giving an enema, a digital rectal examination and irrigating a stoma are controlled acts. RNs and RPNs perform them with an order or as regulation allows, when competent and when policy supports it.
 
-A UCP may empty a pouch and report the measured output once the nurse confirms competence (College of Nurses of Ontario, 2025b): chapter question 28.` });
+A UCP may empty a pouch and report the measured output once the nurse confirms competence (College of Nurses of Ontario, 2025): chapter question 28.` });
 
   d.part("Cancer and ostomies");
   S({ k: "25.6 Colorectal cancer", t: "Do not blame hemorrhoids", max: 21, body: [
@@ -251,7 +251,7 @@ Before this slide, ask chapter question 33.` });
 
 Points to listen for (chapter question 34): say you are sorry it happened, ask if she would like to tell you more, and ask what would help her feel safe here. Avoid mailing another kit without listening, defending the clinic, or charting a refusal.
 
-Cultural safety is defined by whether the client feels safe. Experiences of racism in health care shape trust (College of Nurses of Ontario, 2026).` });
+Cultural safety is defined by whether the client feels safe. Experiences of racism in health care shape trust (College of Nurses of Ontario, 2026a).` });
   S({ k: "25.6 After bowel resection", t: "Watch the join, the fluids and the legs", max: 21, body: [
     { steps: ["**Leak and bleeding.** A leak usually appears **several days** after surgery", "**Fluids and kidneys,** above all with a new ileostomy", "**Pain control that spares opioids**", "**Walk early,** deep breathing, clot prevention as ordered", "**Eat and drink early** as tolerated; stoma teaching, support"] },
     { box: "safety", h: "A leak: escalate immediately", b: "**Fever, fast heart rate, worsening pain,** a bowel that stops again, **new confusion,** drain output like pus or stool" }], src: "From section 25.6 of the chapter.",
@@ -324,5 +324,5 @@ Then try chapter question 36, RN level.` });
 Closing activity, two minutes: in pairs, one student says "the drainage has slowed down"; the other names three things to check before calling it good news.
 
 For next time: Case 1 and Case 2 online, and the practice questions for sections 25.1 to 25.8.`);
-  d.closing(["Alberta Health", "Becirevic", "Bitton", "College of Nurses of Ontario. (2025a)", "College of Nurses of Ontario. (2025b)", "College of Nurses of Ontario. (2026)", "Crockett", "Crohn's and Colitis", "Di Saverio", "Government of Ontario", "HerniaSurge", "Jamal", "Johnson", "Loo", "Ontario Health", "Peery", "Provincial Infectious", "Registered Nurses", "ten Broek", "Vogel"]);
+  d.closing(["Alberta Health", "Becirevic", "Bitton", "College of Nurses of Ontario. (2026b)", "College of Nurses of Ontario. (2025)", "College of Nurses of Ontario. (2026a)", "Crockett", "Crohn's and Colitis", "Di Saverio", "Government of Ontario", "HerniaSurge", "Jamal", "Johnson", "Loo", "Ontario Health", "Peery", "Provincial Infectious", "Registered Nurses", "ten Broek", "Vogel"]);
 };

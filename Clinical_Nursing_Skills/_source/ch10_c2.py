@@ -47,7 +47,7 @@ EMPTY = skill_open('''<p>An ostomy is a surgical opening that lets stool or urin
 <li><strong>Call the surgeon or NSWOC when output is more than 1200 mL in 24 hours</strong> (NSWOCC, 2022b). Other sources use 1500 mL for "high output", some only after 2 days in a row (WA Country Health Service, 2025). Use your agency's limit, but do not wait for the number if the client looks dry.</li>
 <li><strong>At home,</strong> emptying more than six to eight times a day is a warning sign (NSWOCC, 2022b).</li>
 <li><strong>Do not just push water.</strong> Water, tea, coffee and juice have little salt. In a client with high output they draw salt into the bowel, and the output rises. These drinks are limited, and the client sips an oral rehydration solution instead (Nightingale, 2022). The team sets the amounts.</li>
-<li><strong>In everyday life,</strong> when output is normal, the advice is still 1.5 to 2 L of fluid a day, with a little extra salt on food unless it is restricted (NSWOCC, 2022b).</li>
+<li><strong>In everyday life,</strong> when output is normal, the advice is still 1.5 to 2 L of fluid a day, with a little extra salt on food unless it is restricted (NSWOCC, 2022b). Ontario advice goes higher for an ileostomy: 2 to 3 L a day (Miller et al., 2017). Follow the advice of the client's surgeon or ostomy nurse.</li>
 <li>Ask for blood work and a medication review. Diuretics and some blood pressure drugs are risky when a client is dry.</li></ul>
 ''' + box("rn", "Managing a high-output ileostomy", '''<p>The RN does more than report the number. The work is to put the picture together, find the cause and follow the response.</p>
 <ul>
@@ -61,10 +61,10 @@ EMPTY = skill_open('''<p>An ostomy is a surgical opening that lets stool or urin
 <h2 id="{ID}-low">Too little: blockage</h2>
 <p>Signs are cramps, a swollen abdomen or stoma, spurts of watery, foul output and then <strong>none at all</strong>, with nausea or vomiting. Popcorn, nuts, corn, raw vegetables, dried fruit and tough meat are common causes, above all in the first 6 to 8 weeks.</p>
 <ul>
-<li><strong>No ileostomy output for 4 hours or more, with cramps, nausea or a swollen abdomen, needs urgent review</strong> (Ostomy Canada Society, 2024; WA Country Health Service, 2025).</li>
-<li><strong>Never put anything into the stoma,</strong> and <strong>never give a laxative</strong> to a client with an ileostomy unless the surgical team directs it (NSWOCC, 2022b; Ostomy Canada Society, 2024).</li>
+<li><strong>No ileostomy output for 4 hours or more, with cramps, nausea or a swollen abdomen, needs urgent review</strong> (Ostomy Canada Society, n.d.; WA Country Health Service, 2025).</li>
+<li><strong>Never put anything into the stoma,</strong> and <strong>never give a laxative</strong> to a client with an ileostomy unless the surgical team directs it (NSWOCC, 2022b; Ostomy Canada Society, n.d.).</li>
 <li>In hospital: nothing by mouth until you have called. Assess the abdomen, take vital signs, and look at the stoma. If it is swollen, change to a barrier with a larger opening.</li>
-<li>At home, while the stoma is <em>still working and there is no vomiting</em>: no solid food, sip fluids, walk, try a warm bath, lie with the knees to the chest, and massage around the stoma. <strong>If output stops or vomiting starts, do not eat or drink, and go to the emergency department.</strong> Someone else should drive (NSWOCC, 2022b; Ostomy Canada Society, 2024). The two guides differ about fluids: the first says not to drink once output has stopped, and the second allows sips. We chose the more cautious rule.</li></ul>
+<li>At home, while the stoma is <em>still working and there is no vomiting</em>: no solid food, sip fluids, walk, try a warm bath, lie with the knees to the chest, and massage around the stoma. <strong>If output stops or vomiting starts, do not eat or drink, and go to the emergency department.</strong> Someone else should drive (NSWOCC, 2022b; Ostomy Canada Society, n.d.). The two guides differ about fluids: the first says not to drink once output has stopped, and the second allows sips. We chose the more cautious rule.</li></ul>
 ''' + box("deeper", "Clients with a urostomy", '''<p>A urostomy, or ileal conduit, carries urine through a short piece of bowel to the skin (<a href="#fig-urostomy">{{ref:urostomy}}</a>). The skills are the same, with these differences (Doyle &amp; McCutcheon, 2015; WA Country Health Service, 2025):</p>
 <ul>
 <li>Empty it at one-third full, through the tap. At night it can join a larger drainage bag.</li>

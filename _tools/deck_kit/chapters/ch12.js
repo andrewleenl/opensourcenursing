@@ -183,7 +183,7 @@ Activity: in pairs, make the call without looking.` });
     { box: "scope", h: "RPNs consult for", b: "Below target at the **top of the order**; a **new** oxygen need; RR below 12 or above 20; new drowsiness, confusion or agitation; POSS unacceptable; acidemia; more work to breathe" }], src: "From Table 12.9 and the Scope in Practice box in the chapter.",
     n: `Also consult for any client whose condition is changing faster than expected. Consult the RN, and escalate per agency policy.
 
-Each nurse considers authority, competence and context, and consults or transfers care when needed (College of Nurses of Ontario, 2025a). As complexity, unpredictability and risk increase, so does the need for RN involvement.
+Each nurse considers authority, competence and context, and consults or transfers care when needed (College of Nurses of Ontario, 2026). As complexity, unpredictability and risk increase, so does the need for RN involvement.
 
 Unregulated care providers often take vital signs and may be the first to hear an alarm. The nurse makes sure they know when, how and to whom to report, and remains responsible for ongoing assessment. Titrating oxygen is a nursing decision made after assessing the client.
 
@@ -410,5 +410,5 @@ Before this slide, ask chapter question 34: which statements show that the teach
 Closing activity, two minutes: Mr. Morin had an SpO₂ of 96% at his sickest. Write one sentence that explains this to a new classmate.
 
 For next time: Case 1 and Case 2 online, and the practice questions for sections 12.1 to 12.7.`);
-  d.closing(["Abdo", "Centre int", "College of Nurses of Ontario. (2025a)", "College of Nurses of Ontario. (n.d.-b)", "College of Respiratory", "Doyle", "Ernstmeyer", "Global", "Government of Alberta", "Gupta", "Health Canada", "Hikma", "Nisbet", "O'Driscoll", "Ontario. (n.d.)", "Ontario Ministry of Health", "Ospina", "Restrepo", "Royal College of Physicians. (2017)", "Sarkar", "Siemieniuk", "Sjoding", "Turpel"]);
+  d.closing(["Abdo", "Centre int", "College of Nurses of Ontario. (2026)", "College of Nurses of Ontario. (n.d.-b)", "College of Respiratory", "Doyle", "Ernstmeyer", "Global", "Government of Alberta", "Gupta", "Health Canada", "Hikma", "Nisbet", "O'Driscoll", "Ontario. (n.d.)", "Ontario Ministry of Health", "Ospina", "Restrepo", "Royal College of Physicians. (2017)", "Sarkar", "Siemieniuk", "Sjoding", "Turpel"]);
 };

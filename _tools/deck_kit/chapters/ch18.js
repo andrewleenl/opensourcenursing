@@ -100,7 +100,7 @@ Before every heart failure medication, check the blood pressure, heart rate, pot
 Digoxin [cardiac glycoside] slows the heart rate in atrial fibrillation and slightly strengthens the heartbeat. Below 60 beats per minute is a common agency parameter. Check potassium and kidney function. The gap between a helpful and a toxic dose is narrow.` });
   S({ k: "18.2 Clinical safety", t: "Five traps in heart failure therapy", max: 21, body: [
     { steps: ["**ACE inhibitor, then sacubitril-valsartan:** wait at least **36 hours**", "**ARNI or ACE inhibitor + MRA:** potassium climbs fast with **poor intake, dehydration** or kidney injury", "**NSAID** + RAAS blocker + diuretic: **kidney injury,** fluid retention", "**SGLT2 inhibitor** and ill: **ketoacidosis,** even with near-normal glucose", "A **pillar missing** from the discharge list: clarify it"] },
-    { box: "safety", h: "An unsafe order", b: "**Do not give it. Clarify it with the prescriber. Report the near miss.**" }], src: "Sources: Canadian Cardiovascular Society (2021), for 36 hours; College of Nurses of Ontario (2025a), for reporting.",
+    { box: "safety", h: "An unsafe order", b: "**Do not give it. Clarify it with the prescriber. Report the near miss.**" }], src: "Sources: Canadian Cardiovascular Society (2021), for 36 hours; College of Nurses of Ontario (2026a), for reporting.",
     n: `An ACE inhibitor and an ARNI must never be taken together, because of the risk of angioedema. No waiting period is needed when switching from an ARB.
 
 Potassium: check the most recent result before you give an MRA or a potassium supplement.
@@ -175,7 +175,7 @@ Answer (chapter question 7): urine output, breathing, crackles limited to the ba
 Before discharge: he is close to his dry weight, his medications have been restarted, potassium and creatinine are acceptable, and the trigger has been dealt with. He and his wife show how they will weigh daily, limit sodium and use the action plan. An early follow-up visit is booked.` });
   S({ k: "18.3 Scope in practice", t: "Who cares for this client?", max: 21, body: [
     { cards: [{ h: "RPN independent care", c: "accent5", b: ["**Stable chronic** heart failure, **predictable** outcomes", "Weight, vital signs, potassium and oxygen needs are **steady**", "Established oral medications"] }, { h: "RN, or close RPN–RN collaboration", c: "accent3", b: ["ADHF in the **first 24 to 48 hours**", "Infusions, non-invasive ventilation", "Diagnosis still **unclear**"] }], dot: true },
-    { box: "scope", h: "RPNs consult the RN or provider promptly for", b: "More **oxygen,** faster breathing, crackles **higher**; falling **BP** or **urine**; new rhythm or **confusion**; **chest pain**; potassium or creatinine out of range; up **more than 2 kg in 2 days**" }], src: "From the Scope in Practice box in section 18.3. See also College of Nurses of Ontario (2025b).",
+    { box: "scope", h: "RPNs consult the RN or provider promptly for", b: "More **oxygen,** faster breathing, crackles **higher**; falling **BP** or **urine**; new rhythm or **confusion**; **chest pain**; potassium or creatinine out of range; up **more than 2 kg in 2 days**" }], src: "From the Scope in Practice box in section 18.3. See also College of Nurses of Ontario (2026b).",
     n: `Also consult for an SpO₂ below target, symptomatic hypotension, or a change in heart rate. Falling urine output counts even when the client is receiving diuretics. Infusions means IV diuretics with fast-changing electrolytes, or a nitroglycerin or inotrope infusion.
 
 Before you perform an activity, check your authority, your competence and the context. As complexity, unpredictability and risk increase, so does the need for RN involvement. Recognizing the change and consulting early is itself a core competency.` });
@@ -321,5 +321,5 @@ Before this slide, ask chapter question 31. RN level: question 32.` });
 Closing activity, two minutes: in pairs, name the four pillars and one reason to hold each. Then say why a diuretic helps in pulmonary edema and harms in tamponade.
 
 For next time: Case 1 and Case 2 online, and the practice questions for sections 18.1 to 18.8.`);
-  d.closing(["Armstrong", "Baddour", "Canadian Cardiovascular Society", "College of Nurses of Ontario. (2025a)", "College of Nurses of Ontario. (2025b)", "Cremer", "Gewitz", "Goguen", "Gordon", "Heart and Stroke Foundation of Canada. (n.d.-a)", "Marcan", "McDonald", "Office of the Chief", "Ommen", "Otto", "Royal College", "Schulz-Menger", "Stashko", "Weir", "Wilson"]);
+  d.closing(["Armstrong", "Baddour", "Canadian Cardiovascular Society", "College of Nurses of Ontario. (2026a)", "College of Nurses of Ontario. (2026b)", "Cremer", "Gewitz", "Goguen", "Gordon", "Heart and Stroke Foundation of Canada. (n.d.-a)", "Marcan", "McDonald", "Office of the Chief", "Ommen", "Otto", "Royal College", "Schulz-Menger", "Stashko", "Weir", "Wilson"]);
 };

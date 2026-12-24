@@ -13,6 +13,10 @@ equipment would be better, because students would see what is in their lab. Noth
 - One step in each photo. In a series, keep the same angle and the same distance. Numbers and arrows are added afterwards, in the book's colours.
 - Positions only for back blows and thrusts. Never strike or thrust on a person.
 
+## First: the one photo that Andrew chose to take
+
+- [ ] **Section 18.4, a quick-release tie** (`cns18`, name in the source: `quick_release`). The tie on the part of the bed frame that moves with the client, not on a side rail. One clear photo, close up, with the loose end in view. Nobody needs to be in the picture. The section has no picture now.
+
 ## How to add one
 
 1. Save it as `assets/img/cnsNN/cnsNN_name.jpg`, at most 1,600 pixels on the long side.

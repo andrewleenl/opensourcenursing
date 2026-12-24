@@ -165,7 +165,7 @@ Pain control comes before movement. Poorly controlled pain delays mobilization a
 Have a student demonstrate going up and down one step while the class says the order out loud.` });
   S({ k: "33.3 Scope in practice", t: "Following the expected path, or not?", max: 20, big: true, body: [
     { cards: [{ h: "RPN can care for independently", c: "accent5", b: ["**One stable fracture** in a cast or after **uncomplicated** fixation", "Pain controlled on **oral** analgesics; **stable** checks"] }, { h: "RN consulted or providing care", c: "accent3", b: ["**Multiple injuries,** interacting conditions, new skeletal traction, **fresh external fixator,** epidural or patient-controlled analgesia", "**Changing neurovascular findings, unstable vital signs,** new delirium, unclear cause of a fall"] }], dot: true },
-    { box: "scope", h: "RPN consults the RN for", b: "**Pain that keeps rising** or on gentle stretch. **New loss of feeling or movement;** pale or cool limb. **New or worse confusion. Falling SpO₂, rising need for oxygen. Systolic under 90, new heart rate over 100. Hemoglobin drop, visible bleeding. Signs of infection. Off the expected course.**" }], src: "From Table 33.7 and the Scope in Practice box. See also College of Nurses of Ontario (2025b).",
+    { box: "scope", h: "RPN consults the RN for", b: "**Pain that keeps rising** or on gentle stretch. **New loss of feeling or movement;** pale or cool limb. **New or worse confusion. Falling SpO₂, rising need for oxygen. Systolic under 90, new heart rate over 100. Hemoglobin drop, visible bleeding. Signs of infection. Off the expected course.**" }], src: "From Table 33.7 and the Scope in Practice box. See also College of Nurses of Ontario (2026).",
     n: `Before taking on any activity, each nurse confirms their authority, their competence and a practice context that supports it. Three questions help the team decide: how complex is the client, how predictable is their course, and how high is the risk of a poor outcome?
 
 RN care also fits a high risk of rapid deterioration, such as compartment syndrome, fat embolism, bleeding or pulmonary embolism.
@@ -262,7 +262,7 @@ Answers (chapter questions 4 to 8; 5 and 6 are RN): an acute change in attention
 
 Screen with a validated tool on the first assessment, at least every 12 hours, after any move between settings and after any change in condition (Ontario Health, 2024).
 
-Consent: report delirium before consent is sought. Capacity is judged for each decision, and the surgeon who proposes the operation decides whether the client is capable of consenting to it. If not, consent comes from the highest-ranked available substitute decision-maker under Ontario's Health Care Consent Act (College of Nurses of Ontario, 2025a).
+Consent: report delirium before consent is sought. Capacity is judged for each decision, and the surgeon who proposes the operation decides whether the client is capable of consenting to it. If not, consent comes from the highest-ranked available substitute decision-maker under Ontario's Health Care Consent Act (College of Nurses of Ontario, 2025).
 
 Then try chapter question 3.` });
   S({ k: "33.5 Preventing the next fracture", t: "Treat the bones, not only the break", max: 19, big: true, body: [
@@ -351,5 +351,5 @@ Cast: keep it dry, cover it with a sealed plastic bag for showers, and put nothi
 Closing activity, two minutes: in pairs, one person is a client with a new leg cast and rising pain; the other says out loud what they check and whom they call.
 
 For next time: Case 1 and Case 2 online, and the practice questions for sections 33.1 to 33.7.`);
-  d.closing(["British Orthopaedic", "Campagne", "Canadian Institute", "Carrier", "College of Nurses of Ontario. (2025a)", "College of Nurses of Ontario. (2025b)", "Coombs", "Hu, Y.", "Leslie", "Limakatso", "Morin", "Ontario Health", "Osteoporosis Canada. (n.d.-a)", "Pechar", "Public Health Agency of Canada. (2020)", "Public Health Agency of Canada. (2026)", "Sandoz", "Shaikh"]);
+  d.closing(["British Orthopaedic", "Campagne", "Canadian Institute", "Carrier", "College of Nurses of Ontario. (2025)", "College of Nurses of Ontario. (2026)", "Coombs", "Hu, Y.", "Leslie", "Limakatso", "Morin", "Ontario Health", "Osteoporosis Canada. (n.d.-a)", "Pechar", "Public Health Agency of Canada. (2020)", "Public Health Agency of Canada. (2026)", "Sandoz", "Shaikh"]);
 };

@@ -72,7 +72,6 @@ MED_DIR = "Medical-Surgical_Nursing"       # the med-surg chapters, slide decks 
 
 # Pages that are never changed.
 SKIP_FILES = {"ehrsim.html", "ehrsim-fr.html", "loyalist.html"}
-SKIP_PARTS = ("Survival_Math_Cover.",)
 
 # Anything smaller than this stays inside the page: a separate download would cost more than it saves.
 MIN_FONT_BYTES = 2000
@@ -99,7 +98,7 @@ def pages():
     for f in found:
         f = f.replace("\\", "/")
         name = f.rsplit("/", 1)[-1]
-        if name in SKIP_FILES or any(p in name for p in SKIP_PARTS):
+        if name in SKIP_FILES:
             continue
         out.append(f)
     return out
@@ -699,8 +698,6 @@ def search_entries():
     out = []
     for page in sorted(glob.glob(MED_DIR + "/Ch[0-9][0-9]_*.html")) + sorted(glob.glob("Survival_Math/S*.html")) + sorted(glob.glob("Clinical_Nursing_Skills/CNS*.html")):
         page = page.replace("\\", "/")
-        if any(p in page for p in SKIP_PARTS):
-            continue
         with open(page, encoding="utf-8") as fh:
             text = fh.read()
         url = page[:-5]

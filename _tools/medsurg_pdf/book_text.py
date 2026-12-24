@@ -15,7 +15,7 @@ PREFACE = '''<p>This is an open textbook of adult medical-surgical nursing for s
 
 MADE = '''<p>Andrew Lee, RN, CCN(C), is the author and is responsible for the content. The author has reviewed all of the clinical content in this book, including the tables, cases, questions and answers. Facts, statistics and guideline recommendations are cited to their sources in each chapter's reference list.</p>
 <p>The clinical review is the author's own. No outside clinician has reviewed the book yet. Outside reviewers will be named here, with the chapters that they reviewed and the dates. Always check a dose, threshold or protocol against a current source and your agency's policy before you use it in practice.</p>
-<p>The figures were made by other people and are used under open licences. The credit under each figure names its maker, source and licence. The text was written for this book, and artificial intelligence (AI) tools were used in the drafting.</p>'''
+<p>The figures were made by other people and are used under open licences. The credit under each figure names its maker, source and licence. The text was written for this book, and <a href="https://opensourcenursing.ca/#ai">artificial intelligence (AI) tools</a> were used in the drafting.</p>'''
 
 LENS = '''<p>The book is written from Ontario, and it uses Ontario's rules and words. Where a chapter names the College of Nurses of Ontario (CNO), a controlled act, an Ontario law or an Ontario program, the same topic is handled by a different regulator, law or program elsewhere in Canada. The clinical content follows national guidelines where they exist.</p>
 <ul>
@@ -38,7 +38,7 @@ PLAN = [('Management of Care', '18–24%', '15–21%'), ('Safety and Infection P
 FORMATS = [('Multiple choice', 'mc', 'One best answer.'), ('Select all that apply', 'sata', 'Every correct option, and no others.'), ('Calculation', 'calc', 'Type a number.'), ('Put in order', 'order', 'Give each step its place.'),
            ('Matrix', 'matrix', 'One answer in every row.'), ('Bow-tie', 'bowtie', 'Two actions, one condition and two things to monitor.')]
 
-MAP_LEAD = '''<p>The tables show which entry-to-practice competencies each learning outcome serves. The numbers come from the two CNO documents of June 2023, one for %s and one for %s. RN competencies are grouped by role, and RPN competencies by category.</p>
+MAP_LEAD = '''<p>The tables show which entry-to-practice competencies each learning outcome serves. The numbers come from two CNO documents: the one for %s, revised in 2019, and the one for %s, revised in June 2023. RN competencies are grouped by role, and RPN competencies by category.</p>
 <p><strong>What is changing.</strong> The regulators have finished new national competencies for both groups, released in November 2026. In Ontario they take effect in September 2027, and practical nurses will then also have roles in place of categories. These tables will be redone against the new documents: %s and %s. Until then, use the numbers below.</p>''' % (
     A('https://www.cno.org/Assets/CNO/Documents/Become-a-Nurse/41037-entry-to-practice-competencies-2020.pdf', 'registered nurses'), A('https://www.cno.org/Assets/CNO/Documents/Become-a-Nurse/41042_entrypracrpn-2020.pdf', 'practical nurses'),
     A('https://ccrnr.ca/s/CCRNR-FINAL-English-website.pdf', 'registered nurses'), A('https://ccpnr.ca/wp-content/uploads/2026/11/CCPNR-FINAL-English-website17-Nov.pdf', 'practical nurses'))

@@ -12,7 +12,7 @@ FIGS = {
   cap="A recovery room bay in a German hospital. Before the client arrives, the oxygen, the suction and the monitor are on the wall, checked, and within reach. Do the same check in the room on your unit."),
  "bays": dict(title="RecoveryRoom.jpg", author="Ian Furst",
   alt="A row of empty stretchers with side rails and curtains in a small recovery room, with a nursing desk close by.",
-  cap="The recovery room of a surgery clinic in Cambridge. Clients lie where the nurse can see every face from the desk. On a surgical unit, you lose that view, so your checks have to replace it."),
+  cap="The recovery room of a surgery clinic in Cambridge, Ontario. Clients lie where the nurse can see every face from the desk. On a surgical unit, you lose that view, so your checks have to replace it."),
  "firstlook": dict(title="LRMC health care professionals lauded as top on the Hilltop (6635012).jpg",
   alt="A nurse in scrubs, a jacket and a mask leans over a client who lies on a stretcher with the head raised, under a white blanket. The nurse rests one hand on the client's shoulder, holds a stethoscope in the other hand and looks at the client's face. Wall outlets and a phone are behind the stretcher.",
   cap="A nurse with a client in a post-anesthesia care unit. The first assessment starts with looking and listening: is the client awake and talking, and how is the breathing? Then count the breaths for a full minute and measure the rest."),

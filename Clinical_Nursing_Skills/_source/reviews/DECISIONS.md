@@ -4,6 +4,19 @@ December 23, 2026. Andrew asked Claude to complete this file. Each open point wa
 
 Andrew: any decision below is yours to overturn. Say which, and it will be changed back.
 
+## Andrew's answers, December 23, 2026
+
+Andrew answered every open question in this file and in `QUESTIONS.md`, one at a time. What changed in the book is in the change log of the same date.
+
+- **Stars (point 5).** Five removed: Table 4.15 step 5, Table 4.10 step 9, Table 8.9 step 6, and Table 11.13 steps 9 and 11. The other twelve keep the star and their source note.
+- **Table 18.4.** "Stay within reach" is now its own critical step (step 10). It cites the State of Victoria, as Sections 9.6 and 10.1 do.
+- **Photos (point 7).** Figure 17.4 is in Cambridge, Ontario (its Commons category is "January 2008 in Ontario"), and the caption says so. Section 1.4 gets no picture. Andrew will take one photo for 18.4: it is first in `LAB_PHOTOS.md`.
+- **New competencies (point 3).** The maps are redone in summer 2027. Claude needs the documents, and permission to read them, from Andrew.
+- **Sold standards (point 4).** No library request. Andrew will download the RNAO guidelines, and they will be compared later.
+- **Copyright librarian.** Dropped.
+- **Still for Andrew:** the sign-offs (point 1), and the three additions in point 6.
+- **Old figure list.** `FIGURE_REPLACEMENT_TASK.md` was deleted. Of its figures, one was never changed: the photo of cleaning a closed incision (`clean`, Chapter 15). The list asked for three photos of forceps and gauze on a manikin. The later picture reviews kept the photo, and its caption matches it.
+
 ## Left for you
 
 1. **Reviewer sign-off.** `critical_steps.xlsx` and `../REVIEWER_SIGNOFF.md`. Only you or a reviewer may fill them in.

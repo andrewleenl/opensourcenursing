@@ -211,10 +211,10 @@ RN drugs, used mainly for unstable clients. Octreotide: hold and clarify for a s
 Then try chapter question 22: five medications due at 0800, three days of trends.` });
   S({ k: "26.4 Scope in practice", t: "Match the nurse to the client", max: 20, body: [
     { table: [["", "RPN, independently", "RN involvement needed"], ["Complexity", "**Compensated** cirrhosis, unrelated stable problem; ascites controlled on stable doses", "**Decompensated,** several problems at once"], ["Predictability", "**Stable** mental status, vital signs, laboratory trends", "**Changing alertness,** rising creatinine, falling hemoglobin"], ["Risk", "Low risk of sudden deterioration", "Recent bleeding, **octreotide,** large paracentesis, severe withdrawal"]], w: [2.2, 5, 5], less: 0 },
-    { box: "scope", h: "RPNs consult for", b: "**New confusion or asterixis;** black stools, vomiting blood, a drop in hemoglobin; **systolic below 90,** new fast heart rate; **fever or new abdominal pain with ascites;** falling urine, rising creatinine; rising **CIWA-Ar** scores" }], src: "From Table 26.8 and the Scope in Practice box. See also College of Nurses of Ontario (2025a).",
+    { box: "scope", h: "RPNs consult for", b: "**New confusion or asterixis;** black stools, vomiting blood, a drop in hemoglobin; **systolic below 90,** new fast heart rate; **fever or new abdominal pain with ascites;** falling urine, rising creatinine; rising **CIWA-Ar** scores" }], src: "From Table 26.8 and the Scope in Practice box. See also College of Nurses of Ontario (2026b).",
     n: `Before taking on any activity, each nurse, RPN or RN, confirms their authority, their competence and a practice context that supports it. Consult the RN or prescriber, or transfer care, when needs go beyond these. Consult too when CIWA-Ar scores rise despite treatment, or in any situation beyond the RPN's individual competence.
 
-An unregulated care provider may be assigned to weigh the client before breakfast on the same scale and report the result. Before assigning, the nurse confirms that the provider is competent to do the task for this client and knows when, how and to whom to report (College of Nurses of Ontario, 2025b). Ongoing assessment, care planning and evaluation stay with the nurse.
+An unregulated care provider may be assigned to weigh the client before breakfast on the same scale and report the result. Before assigning, the nurse confirms that the provider is competent to do the task for this client and knows when, how and to whom to report (College of Nurses of Ontario, 2025). Ongoing assessment, care planning and evaluation stay with the nurse.
 
 Then try chapter question 16. RN level, before this slide: chapter question 21.` });
   S({ k: "26.4 Living with cirrhosis", t: "What to teach before going home", max: 21, body: [
@@ -337,12 +337,12 @@ RN level, before this slide: chapter question 34.` });
     { box: "ask", h: "Role play", b: "What do you say first? Try it, then swap. How did it feel to be answered that way?" }],
     n: `Points to listen for (chapter question 36): invite the client to say more before you reassure or give information, for example, "Tell me more about what being a burden means to you and what worries you most."
 
-Avoid false reassurance, changing the subject to the pain plan, or telling the client how to feel. Listening to and seeking to understand the client's experience comes first (College of Nurses of Ontario, 2026).` });
+Avoid false reassurance, changing the subject to the pain plan, or telling the client how to feel. Listening to and seeking to understand the client's experience comes first (College of Nurses of Ontario, 2026a).` });
   d.part("Wrap-up");
   d.takeaways(`These points are word for word from the chapter summary.
 
 Closing activity, two minutes: in pairs, one student names a condition from today; the other says where the blockage or the injury is, and the first thing to report.
 
 For next time: Case 1 and Case 2 online, and the practice questions for sections 26.1 to 26.8.`);
-  d.closing(["Banks", "BGP Pharma", "Biggins", "Canadian Cancer Society. (n.d.-a)", "Canadian Cancer Society. (n.d.-c)", "Canadian Cancer Society. (n.d.-d)", "Challacombe", "Coffin", "College of Nurses of Ontario. (2025a)", "College of Nurses of Ontario. (2025b)", "College of Nurses of Ontario. (2026)", "de Franchis", "Health Canada. (2015)", "Health Canada. (2016)", "HealthLink BC. (2023a)", "HealthLink BC. (2023b)", "Jophlin", "Kidney Disease", "Liver Canada", "Miura", "O'Kane", "Ontario Health", "Osiowy", "Rinella", "Shah", "Singal", "Tenner", "Vilstrup"]);
+  d.closing(["Banks", "BGP Pharma", "Biggins", "Canadian Cancer Society. (n.d.-a)", "Canadian Cancer Society. (n.d.-c)", "Canadian Cancer Society. (n.d.-d)", "Challacombe", "Coffin", "College of Nurses of Ontario. (2026b)", "College of Nurses of Ontario. (2025)", "College of Nurses of Ontario. (2026a)", "de Franchis", "Health Canada. (2015)", "Health Canada. (2016)", "HealthLink BC. (2023a)", "HealthLink BC. (2023b)", "Jophlin", "Kidney Disease", "Liver Canada", "Miura", "O'Kane", "Ontario Health", "Osiowy", "Rinella", "Shah", "Singal", "Tenner", "Vilstrup"]);
 };

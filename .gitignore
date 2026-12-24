@@ -14,3 +14,6 @@ _tools/skills_pdf/print/
 
 # the copy of the med-surg book for a printing company, made by build_medsurg_pdf.py print
 _tools/medsurg_pdf/print/
+
+# page numbers kept between builds of the Survival Math PDF
+Survival_Math/_source/pdf/index_pages.json

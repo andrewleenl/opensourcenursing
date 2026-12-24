@@ -123,7 +123,7 @@ def made():
             f"Facts, statistics and guideline recommendations are cited to their sources in each chapter's reference list. "
             f"Scripts check the links, the calculations and the answer keys. The clinical review is the author's own. {state} "
             f"The page “About This Book” in each online chapter names its reviewers. Every change is dated in the change log at opensourcenursing.ca/errata.html. "
-            f"The text was written for this book. Artificial intelligence (AI) tools were used in the drafting and to compare the steps with their sources.")
+            f"The text was written for this book. <a href=\"https://opensourcenursing.ca/#ai\">Artificial intelligence (AI) tools</a> were used in the drafting and to compare the steps with their sources.")
 
 KIT = {1, 2, 3, 4, 5, 6, 9, 11, 12, 17, 18, 19, 20}       # chapters with drawings from drawings/kit
 def count_originals(ch):

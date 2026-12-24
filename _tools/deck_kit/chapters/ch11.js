@@ -173,7 +173,7 @@ Before this slide, ask chapter question 14: lorazepam and hydromorphone are both
 
 The full list of RPN triggers: a CIWA-Ar score that continues to rise after two treatment doses, any new confusion, a seizure, a respiratory rate or SpO₂ below the ordered parameter, hypoglycemia, a client who cannot reliably report symptoms, and a plan to leave the unit or hospital.
 
-Each nurse considers authority, competence and context, and consults or transfers care when that is needed for safe care (College of Nurses of Ontario, 2025).
+Each nurse considers authority, competence and context, and consults or transfers care when that is needed for safe care (College of Nurses of Ontario, 2026c).
 
 Discuss chapter question 18: which of four clients would you assign to an RPN?` });
   S({ k: "11.3 Thiamine and glucose", t: "Thiamine first, but never delay glucose for a low", max: 22, split: .5, left: [
@@ -389,5 +389,5 @@ Discuss chapter question 25: Ms. Thompson has been taking 16 mg daily, but her d
 Closing activity, two minutes: write one label you have heard or used about a client. Rewrite it as something you could chart.
 
 For next time: Case 1 and Case 2 online, and the practice questions for sections 11.1 to 11.8.`);
-  d.closing(["Bayard", "Canadian Centre on Substance", "Canadian Research", "Canadian Substance Use Costs and Harms Scientific Working Group. (2026)", "Centre int", "College of Nurses of Ontario. (2025)", "College of Nurses of Ontario. (2026b)", "CorHealth", "First Nations", "Galvin", "Health Canada. (2025)", "Health Quality", "Maldonado", "Mullen", "O'Malley", "Ontario Ministry", "Paradis", "Patient Restraints", "Public Health Agency of Canada. (2025)", "Public Health Agency of Canada. (2026", "Seabrook", "Sullivan", "Wood", "Yakovenko"]);
+  d.closing(["Bayard", "Canadian Centre on Substance", "Canadian Research", "Canadian Substance Use Costs and Harms Scientific Working Group. (2026)", "Centre int", "College of Nurses of Ontario. (2026c)", "College of Nurses of Ontario. (2026b)", "CorHealth", "First Nations", "Galvin", "Health Canada. (2025)", "Health Quality", "Maldonado", "Mullen", "O'Malley", "Ontario Ministry", "Paradis", "Patient Restraints", "Public Health Agency of Canada. (2025)", "Public Health Agency of Canada. (2026", "Seabrook", "Sullivan", "Wood", "Yakovenko"]);
 };

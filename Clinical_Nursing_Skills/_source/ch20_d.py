@@ -259,7 +259,7 @@ REFS = [
  cps("Altit, G., Hamilton, D., &amp; O'Brien, K.", "2024", "Skin-to-skin care (SSC) for term and preterm infants", "Position statement", "skin-to-skin-care"),
  'American College of Obstetricians and Gynecologists. (2015). Committee Opinion No. 644: The Apgar score. <em>Obstetrics &amp; Gynecology, 126</em>(4), e52–e55. ' + doi("10.1097/AOG.0000000000001108"),
  'Association of Ontario Midwives. (2024). <em>Prevention and management of postpartum hemorrhage</em> (Clinical Practice Guideline No. 17). ' + link("https://ontariomidwives.ca/sites/default/files/2024-06/CPG-Postpartum%20Hemorrhage-2024-PUB.pdf"),
- 'Bereavement Authority of Ontario. (2020). <em>Family-led death care</em>. ' + GOT + link("https://thebao.ca/for-consumers/family-led-death-care/"),
+ 'Bereavement Authority of Ontario. (n.d.). <em>Family-led death care</em>. ' + GOT + link("https://thebao.ca/for-consumers/family-led-death-care/"),
  'Blundon, E. G., Gallagher, R. E., &amp; Ward, L. M. (2020). Electrophysiological evidence of preserved hearing at the end of life. <em>Scientific Reports, 10</em>(1), Article 10336. ' + link("https://doi.org/10.1038/s41598-020-67234-9"),
  'Bonafide, C. P., Brady, P. W., Keren, R., Conway, P. H., Marsolo, K., &amp; Daymont, C. (2013). Development of heart and respiratory rate percentile curves for hospitalized children. <em>Pediatrics, 131</em>(4), e1150–e1157. ' + doi("10.1542/peds.2012-2443"),
  cps("Burstein, B., Lirette, M.-P., Beck, C., Chauvin-Kimoff, L., &amp; Chan, K.", "2023", "Management of well-appearing febrile young infants aged ≤90 days", "Position statement, updated May 2026", "management-of-well-appearing-febrile-young-infants-aged-90-days"),

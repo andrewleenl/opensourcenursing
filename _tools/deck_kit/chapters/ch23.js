@@ -124,12 +124,12 @@ The agency's post-thyroidectomy airway protocol may include keeping suture or st
     na: `Airway threats come first. A hematoma can obstruct the airway within minutes. Ask: what would you do in the next 60 seconds? Stay, call the rapid response and the surgeon, sit the client upright, apply oxygen.` });
   S({ k: "23.3 Scope in practice", t: "Predictable with the RPN, high-risk with the RN", max: 21, body: [
     { table: [["Client", "Usual care provider"], ["Stable hypothyroidism, long-standing dose, elective procedure", "**RPN**"], ["Day 2 after thyroidectomy, airway clear, calcium in range", "**RPN,** RN consultation if cues change"], ["**First 24 hours** after total thyroidectomy", "**RN,** RPN contributes to monitoring"], ["Suspected storm or myxedema coma, **IV calcium,** new atrial fibrillation", "**RN,** critical care as needed"]], w: [7.4, 4.6], less: 0 },
-    { box: "scope", h: "RPNs consult for", b: "**Stridor, neck swelling,** tight dressing; worsening voice; **tingling;** low calcium; fast or **new irregular** rhythm; **rising temperature with agitation or confusion;** less alert" }], src: "From Table 23.11 and the Scope in Practice box. See also College of Nurses of Ontario (2025b).",
+    { box: "scope", h: "RPNs consult for", b: "**Stridor, neck swelling,** tight dressing; worsening voice; **tingling;** low calcium; fast or **new irregular** rhythm; **rising temperature with agitation or confusion;** less alert" }], src: "From Table 23.11 and the Scope in Practice box. See also College of Nurses of Ontario (2026c).",
     n: `Each nurse confirms their authority, their competence and a practice context that supports the activity.
 
 The day 2 client is on oral supplements and preparing for discharge. Consulting does not replace a rapid response: stridor or a swelling neck needs one at once. Also consult for a positive Chvostek or Trousseau sign and a heart rate above agency parameters.
 
-Unregulated care providers may measure vital signs and intake and output where policy allows. Say exactly which results to report right away; assessment and decisions stay with the nurse (College of Nurses of Ontario, 2025c).` });
+Unregulated care providers may measure vital signs and intake and output where policy allows. Say exactly which results to report right away; assessment and decisions stay with the nurse (College of Nurses of Ontario, 2025).` });
   S({ k: "23.3 Equity and cultural safety", t: "Care that is 600 km away", max: 22, body: [
     { cards: [{ h: "Barriers people report", c: "accent4", b: ["Hard to get a **specialist referral**", "No transportation, **high travel costs**", "**Racism** in health care, concerns **dismissed**"] }, { h: "What you can do", c: "accent5", b: ["Ask about **travel, escorts and costs**", "**Local blood draws,** virtual visits, written plans", "Take symptoms **seriously** and document them", "Respect **traditional medicines**"] }], dot: true },
     { box: "ask", b: "Jessie Morin, 34, is Métis: “The last time I went south for care, nobody listened to me.” What do you say?" }], src: "Source: Statistics Canada (2024), for the barriers. Responses from section 23.3.",
@@ -177,7 +177,7 @@ Notify the most responsible provider immediately for tingling, a positive sign, 
 Before this slide, ask chapter question 3: which of Amira's findings come from low calcium? Afterwards, try question 16: high or low calcium?` });
   S({ k: "23.4 Clinical safety", t: "Give IV calcium slowly, on a monitor", max: 21, body: [
     { table: [["Check", "Why"], ["**The product:** gluconate, **not chloride**", "Chloride delivers **far more calcium** per mL"], ["**Diluted, slow,** continuous **ECG**", "Too fast: **slow heart, low BP,** dysrhythmia"], ["**On digoxin?**", "Calcium greatly raises the risk of **toxicity**"], ["**The vein:** patent, preferably large, checked often", "Leaks damage tissue. **Stop** at swelling or pain"], ["**Never with** phosphate or bicarbonate", "It **precipitates** in the line"]], w: [5.6, 6.4], less: 0 },
-    { box: "key", h: "Wrong product in your hand?", b: "**Do not hang it.** Get the right one and **report the near miss**." }], src: "Sources: NHS Lanarkshire Area Drug and Therapeutics Committee (2025), for the calcium products; College of Nurses of Ontario (2025a), for reporting. Other checks from section 23.4.",
+    { box: "key", h: "Wrong product in your hand?", b: "**Do not hang it.** Get the right one and **report the near miss**." }], src: "Sources: NHS Lanarkshire Area Drug and Therapeutics Committee (2025), for the calcium products; College of Nurses of Ontario (2026b), for reporting. Other checks from section 23.4.",
     n: `Calcium gluconate [calcium salt]. Independent double check if your agency requires one. Stop and report bradycardia, hypotension or IV site swelling. Recheck calcium at the ordered intervals: overcorrection harms the kidneys.
 
 Magnesium sulfate IV [electrolyte replacement]: hold and report loss of reflexes or slowed breathing. Infusion-rate errors cause toxicity.
@@ -334,5 +334,5 @@ The stat sodium was 149, high, and osmolality 305, high. By evening his output h
 Closing activity, two minutes: in pairs, one student names a surgery or a drug from this chapter; the other names the first thing to check. Then swap.
 
 For next time: Case 1 and Case 2 online, and the practice questions for sections 23.1 to 23.7.`);
-  d.closing(["Arima", "Beuschlein", "Bilezikian", "Birtwhistle", "Bornstein", "College of Nurses of Ontario. (2025a)", "College of Nurses of Ontario. (2025b)", "College of Nurses of Ontario. (2025c)", "Jonklaas", "Kopp", "Lega", "Lenders", "National Collaborating", "NHS Lanarkshire", "Orloff", "Ross", "Royal College", "Spasovski", "Statistics Canada"]);
+  d.closing(["Arima", "Beuschlein", "Bilezikian", "Birtwhistle", "Bornstein", "College of Nurses of Ontario. (2026b)", "College of Nurses of Ontario. (2026c)", "College of Nurses of Ontario. (2025)", "Jonklaas", "Kopp", "Lega", "Lenders", "National Collaborating", "NHS Lanarkshire", "Orloff", "Ross", "Royal College", "Spasovski", "Statistics Canada"]);
 };

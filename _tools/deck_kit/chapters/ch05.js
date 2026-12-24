@@ -260,14 +260,14 @@ Bring the LAST checklist with the kit. Know where the kit is kept on your unit.
 Ask: a client with a nerve block catheter says her lips "feel funny" and her hands are twitching. What is your first action? Stop the infusion.` });
   S({ k: "5.4 Scope in practice", t: "RPN and RN roles in acute pain", max: 22, body: [
     { cards: [{ h: "Typically RPN, autonomous", c: "accent3", b: ["Pain **improving** on oral medication", "Stable vital signs, **POSS 1 to 2**"] }, { h: "Typically RN, or RPN with RN consultation", c: "accent4", b: ["PCA in the **first 24 hours**", "Epidural or continuous block", "Sleep apnea, high opioid needs, **unexpected** rise in pain"] }], dot: true },
-    { box: "scope", h: "RPNs consult the RN for", b: "**POSS 3 or higher**, rate below 10/min, low SpO₂, rising pain or any red flag." }], src: "Client examples from section 5.4 of the chapter. On authority and consultation: College of Nurses of Ontario (2025b).",
+    { box: "scope", h: "RPNs consult the RN for", b: "**POSS 3 or higher**, rate below 10/min, low SpO₂, rising pain or any red flag." }], src: "Client examples from section 5.4 of the chapter. On authority and consultation: College of Nurses of Ontario (2026b).",
     n: `Both RPNs and RNs assess pain and sedation, give analgesics on an order, monitor, teach and document. Each nurse must have the authority, the competence and a practice context that supports the activity. Agency policy applies.
 
 RN care, or RPN care with RN consultation, also covers PCA after a setting change and combinations of sedating drugs.
 
 Full list of consultation triggers: POSS 3 or higher; respiratory rate below 10/min or a new snoring-with-pauses pattern; SpO₂ falling below the client's target; pain that is rising despite treatment or does not fit the expected course; any red flag in Table 5.10; new leg weakness or numbness with an epidural; and suspected local anesthetic systemic toxicity.
 
-Unregulated care providers may be assigned repositioning, comfort measures and reporting changes in behaviour. Assessing pain, deciding on an as-needed dose and evaluating its effect stay with the nurse (College of Nurses of Ontario, 2025c).` });
+Unregulated care providers may be assigned repositioning, comfort measures and reporting changes in behaviour. Assessing pain, deciding on an as-needed dose and evaluating its effect stay with the nurse (College of Nurses of Ontario, 2025).` });
   d.q("q14", { k: "5.4 Check your understanding", t: "Which client should the nurse assess first?", why: [["B", "POSS 3 is unacceptable sedation. Sleep apnea, age and the first 24 hours of PCA add to the risk"], ["Not A", "Expected, moderate pain with movement, and safe sedation"], ["Not C", "POSS 2 is acceptable. The request can wait a few minutes"], ["Not D", "Sleeping, easy to rouse, with regular breathing: POSS S"]],
     n: "Give one minute alone, then compare in pairs.", na: "Ask: what do you do in the first minute in that room? Stop the PCA, rouse the client, coach deep breaths and call for help." });
 
@@ -399,5 +399,5 @@ Do not fall asleep on a heating pad. Tell the team if you feel low or hopeless. 
 Closing activity, two minutes: each student writes the two things they will check before every opioid dose. Hear three or four. You are listening for sedation and breathing.
 
 For next time: Case 1 and Case 2 online, and practice questions 5.1 to 5.8.`);
-  d.closing(["American Geriatrics", "Bril", "Bruneau", "Busse", "Canadian Pain Task Force", "Centre for Effective", "Chou", "College of Nurses of Ontario. (2025b)", "College of Nurses of Ontario. (2025c)", "Gélinas, C., Harel", "Gomes", "Greenall", "Guay", "Health Canada. (2016)", "Health Canada. (2026", "Health Quality Ontario", "Hoffman", "Institute for Safe", "Jungquist", "Moulin", "National Advisory Committee on Immunization. (2018)", "National Advisory Committee on Immunization. (2025)", "Neal", "Pasero", "Raja", "Registered Nurses", "Strides", "Turpel", "Woolf"]);
+  d.closing(["American Geriatrics", "Bril", "Bruneau", "Busse", "Canadian Pain Task Force", "Centre for Effective", "Chou", "College of Nurses of Ontario. (2026b)", "College of Nurses of Ontario. (2025)", "Gélinas, C., Harel", "Gomes", "Greenall", "Guay", "Health Canada. (2016)", "Health Canada. (2026", "Health Quality Ontario", "Hoffman", "Institute for Safe", "Jungquist", "Moulin", "National Advisory Committee on Immunization. (2018)", "National Advisory Committee on Immunization. (2025)", "Neal", "Pasero", "Raja", "Registered Nurses", "Strides", "Turpel", "Woolf"]);
 };

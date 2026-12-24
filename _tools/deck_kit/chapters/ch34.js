@@ -137,7 +137,7 @@ Before this slide, ask chapter question 16 (RN).` });
   S({ k: "34.2 Clinical safety", t: "Methotrexate is once a week", max: 21, body: [
     { box: "safety", b: "Daily dosing errors have caused **deaths**. If a client has been taking it daily: **immediate medical attention**." },
     { cards: [{ h: "You", c: "accent3", b: ["**Confirm the dose day** with the client and the record", "The order should **name the day,** but not Monday: it can be misread as “morning”", "**2.5 mg tablets:** up to **8 together** on one day"] }, { h: "The client", c: "accent5", b: ["**Same day each week;** on the calendar", "Blood tests; **little alcohol; reliable birth control**", "**Ask before any new medicine,** including antibiotics"] }], dot: true }], src: "Sources: Eugia Pharma Inc. (2026); Institute for Safe Medication Practices Canada (2015).",
-    n: `The weekly dose for rheumatoid arthritis is not ordinarily more than 20 mg. An order that is unclear or inappropriate must be followed up with the prescriber (College of Nurses of Ontario, 2025a).
+    n: `The weekly dose for rheumatoid arthritis is not ordinarily more than 20 mg. An order that is unclear or inappropriate must be followed up with the prescriber (College of Nurses of Ontario, 2026b).
 
 Folic acid reduces mouth ulcers and nausea. Avoid trimethoprim-sulfamethoxazole [sulfonamide antibiotic combination], which raises methotrexate toxicity. Methotrexate can harm a developing baby.
 
@@ -149,7 +149,7 @@ Before this slide, ask chapter questions 15 and 20.` });
     { cards: [{ h: "Why", c: "accent2", b: ["**Colonialism, distance and system design,** not individual choices"] }, { h: "What you can do", c: "accent5", b: ["Ask **how they want information** and **who to involve**", "Ask **openly** about traditional medicines", "Arrange **blood tests close to home;** help with **drug coverage**"] }], dot: true }], src: "Source for the figures: Barnabe et al. (2017). Other points from section 34.2.",
     n: `The figure is for rheumatoid arthritis. Ankylosing spondylitis and psoriatic disease were also more common among First Nations residents.
 
-Drug coverage includes Non-Insured Health Benefits for eligible First Nations and Inuit clients. Teach every client to recognize flares and drug toxicity and whom to call. The College of Nurses of Ontario (2026) expects culturally safe care through cultural humility.
+Drug coverage includes Non-Insured Health Benefits for eligible First Nations and Inuit clients. Teach every client to recognize flares and drug toxicity and whom to call. The College of Nurses of Ontario (2026a) expects culturally safe care through cultural humility.
 
 Before this slide, ask chapter question 11: Darlene drinks a tea prepared by an Elder. The best reply thanks her and offers to have the pharmacist check the tea with her medicines.` });
 
@@ -258,7 +258,7 @@ Ask: where could the bacteria have come from? Listen for the blood, from the uri
 Then try chapter question 4: which facts belong in Background?` });
   S({ k: "34.5 Scope in practice", t: "Stable pathway, or subtle signs?", max: 20, big: true, body: [
     { cards: [{ h: "RPN practises autonomously", c: "accent5", b: ["**Stable** osteoarthritis or rheumatoid arthritis", "Routine care after joint replacement **on a pathway**"] }, { h: "RN involvement increases", c: "accent3", b: ["**Multisystem disease;** several high-alert drugs", "**Fever on immunosuppression;** signs that are subtle"] }], dot: true },
-    { box: "scope", h: "RPN consults for", b: "**New hot joint.** On DMARDs, biologics or steroids: **38.0 °C or higher, or any rise in heart or breathing rate. Rash on allopurinol.** Older adult with **new jaw pain, headache, visual change.** Lupus or systemic sclerosis: **rising BP or falling urine output.** Myositis: **new weakness or trouble swallowing.** After joint replacement: **calf swelling, chest pain, breathlessness.**" }], src: "From Table 34.12 and the Scope in Practice box. See also College of Nurses of Ontario (2025b, 2025c).",
+    { box: "scope", h: "RPN consults for", b: "**New hot joint.** On DMARDs, biologics or steroids: **38.0 °C or higher, or any rise in heart or breathing rate. Rash on allopurinol.** Older adult with **new jaw pain, headache, visual change.** Lupus or systemic sclerosis: **rising BP or falling urine output.** Myositis: **new weakness or trouble swallowing.** After joint replacement: **calf swelling, chest pain, breathlessness.**" }], src: "From Table 34.12 and the Scope in Practice box. See also College of Nurses of Ontario (2025, 2026c).",
     n: `Before taking on any activity, each nurse confirms their authority, their competence and a practice context that supports it. Consultation does not end the RPN's accountability: the RPN continues to assess, document and act within their competence.
 
 RN involvement also increases with a new hot joint, rising creatinine, or a change in vision or breathing.
@@ -394,5 +394,5 @@ Before this slide, ask chapter question 36.` });
 Closing activity, two minutes: in pairs, one person describes a hot joint, foamy urine or a new headache in one sentence; the other says how fast to report it and to whom.
 
 For next time: Case 1 and Case 2 online, and the practice questions for sections 34.1 to 34.8.`);
-  d.closing(["Arthritis Society Canada. (n.d.-b)", "Bannuru", "Barnabe", "College of Nurses of Ontario. (2025a)", "College of Nurses of Ontario. (2025b)", "College of Nurses of Ontario. (2025c)", "College of Nurses of Ontario. (2026)", "Denton", "Earwood", "Eugia", "Fanouriakis", ...d.book.refs.filter(r => /^Fitzcharles/.test(r)), "FitzGerald", "Hazlewood", "HealthLink", "Institute for Safe", "JAMP", "Liddle", "Mariette", "Marmor", "Maz", "Morin", "Mouthon", "National Advisory", "Odan", "Ontario Health", "Public Health Agency of Canada. (2025)", "Public Health Agency of Canada. (2026a)", "Public Health Agency of Canada. (2026b)", "Public Health Agency of Canada. (n.d.)", "Ramiro", "Region of Peel", "Singer"]);
+  d.closing(["Arthritis Society Canada. (n.d.-b)", "Bannuru", "Barnabe", "College of Nurses of Ontario. (2026b)", "College of Nurses of Ontario. (2026c)", "College of Nurses of Ontario. (2025)", "College of Nurses of Ontario. (2026a)", "Denton", "Earwood", "Eugia", "Fanouriakis", ...d.book.refs.filter(r => /^Fitzcharles/.test(r)), "FitzGerald", "Hazlewood", "HealthLink", "Institute for Safe", "JAMP", "Liddle", "Mariette", "Marmor", "Maz", "Morin", "Mouthon", "National Advisory", "Odan", "Ontario Health", "Public Health Agency of Canada. (2025)", "Public Health Agency of Canada. (2026a)", "Public Health Agency of Canada. (2026b)", "Public Health Agency of Canada. (n.d.)", "Ramiro", "Region of Peel", "Singer"]);
 };

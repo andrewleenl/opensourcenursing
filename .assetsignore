@@ -20,7 +20,6 @@ _tools
 # Survival Math: build source and cover drafts stay off the website
 Survival_Math/_source
 Survival_Math/README.txt
-Survival_Math/Survival_Math_Cover.*
 
 # Clinical Nursing Skills: build source stays off the website
 Clinical_Nursing_Skills/_source

@@ -223,14 +223,14 @@ The hospitalist came within the hour. The pharmacist flagged two other anticholi
 Activity: in threes, make the call for Mrs. Doucette.` });
   S({ k: "8.4 Scope in practice", t: "Who cares for the client with delirium?", max: 22, body: [
     { cards: [{ h: "RPN", c: "accent3", b: ["**Stable, predictable** clients", "Screening, prevention, teaching"] }, { h: "RN takes on or joins", c: "accent4", b: ["**Cause unknown,** or unstable", "Antipsychotics or restraint"] }, { h: "Care provider (UCP)", c: "accent5", b: ["Walking, meals, toileting"] }], dot: true },
-    { box: "scope", h: "RPNs consult for", b: "a new positive or **rising 4AT**, new drowsiness, a new fall, a PRN sedative, any restraint, or a family who says the client “is not herself.”" }], src: "From the Scope in Practice box in section 8.4 of the chapter. See also College of Nurses of Ontario (2025a, 2025b).",
+    { box: "scope", h: "RPNs consult for", b: "a new positive or **rising 4AT**, new drowsiness, a new fall, a PRN sedative, any restraint, or a family who says the client “is not herself.”" }], src: "From the Scope in Practice box in section 8.4 of the chapter. See also College of Nurses of Ontario (2025, 2026b).",
     n: `CNO asks every nurse to consider authority, competence and context before taking on an activity, and to consult or transfer care when needed.
 
 RNs also take on or join care when several problems interact, such as delirium with sepsis and acute kidney injury.
 
 All the RPN consultation triggers: a new positive 4AT or CAM, or a rising 4AT score; a new change in level of consciousness; a new fall; vital signs outside expected parameters; a new need for a PRN antipsychotic or sedative; consideration of any restraint; refusal of food, fluids or essential medications; or a family who reports that the client "is not herself." Notify the provider as appropriate.
 
-Tell the UCP exactly which changes to report and when. Assessment, delirium screening and decisions about PRN medications stay with the nurse (CNO, 2025b).
+Tell the UCP exactly which changes to report and when. Assessment, delirium screening and decisions about PRN medications stay with the nurse (CNO, 2025).
 
 Discuss chapter question 11: which task for Mrs. Doucette goes to the UCP? Helping her sit in a chair for meals, and reporting at once if she seems drowsier or more agitated.` });
   S({ k: "8.4 Responsive behaviours", t: "Behaviour is communication", max: 22, body: [
@@ -425,5 +425,5 @@ Rural older adults may travel long distances for specialist care. Language barri
 Closing activity, two minutes: each student names one thing they will check on their next older client before calling them "confused."
 
 For next time: Case 1 and Case 2 online, and the practice questions for sections 8.1 to 8.8.`);
-  d.closing(["Allard", "Alzheimer Society", "American Geriatrics", "Bergstrom", "Boudrias", "Canadian Centre", "Canadian Institute for Health Information. (2022", "Canadian Institute for Health Information. (2024", "Choosing Wisely Canada. (2017)", "Choosing Wisely Canada. (2024a)", "College of Nurses of Ontario. (2025a)", "College of Nurses of Ontario. (2025b)", "Covinsky", "Eckert", "Edsberg", "Health Canada", "Health Care Consent", "Hshieh", "Inouye, S. K., van", "Inouye, S. K., West", "LeBlanc", "Liu", "Mandell", "Morin", "National Initiative", "Ontario Health. (2021)", "Ontario Health. (2024)", "Patient Restraints", "Personal Health", "Public Health Agency of Canada. (2022)", "Rockwood", "Stiell", "Tieges", "University Health"]);
+  d.closing(["Allard", "Alzheimer Society", "American Geriatrics", "Bergstrom", "Boudrias", "Canadian Centre", "Canadian Institute for Health Information. (2022", "Canadian Institute for Health Information. (2024", "Choosing Wisely Canada. (2017)", "Choosing Wisely Canada. (2024a)", "College of Nurses of Ontario. (2026b)", "College of Nurses of Ontario. (2025)", "Covinsky", "Eckert", "Edsberg", "Health Canada", "Health Care Consent", "Hshieh", "Inouye, S. K., van", "Inouye, S. K., West", "LeBlanc", "Liu", "Mandell", "Morin", "National Initiative", "Ontario Health. (2021)", "Ontario Health. (2024)", "Patient Restraints", "Personal Health", "Public Health Agency of Canada. (2022)", "Rockwood", "Stiell", "Tieges", "University Health"]);
 };

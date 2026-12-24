@@ -105,7 +105,7 @@ AIDS = skill_open(
 <h2 id="{ID}-report">What to report</h2>
 <p>Report numbness or weakness of the hand or wrist, a client who puts more weight on the leg than ordered, an aid that is broken or the wrong size, and a client who cannot manage the stairs at home.</p>
 <h2 id="{ID}-doc">Documentation</h2>
-''' + doc("2026-04-14 1620. Underarm crutches fitted: pads 5 cm below axillae, grips at wrist crease, elbows slightly bent, tips intact. Order: non-weight-bearing L leg x 6 weeks. Taught flat walking, sit to stand, and stairs with rail. Client returned demonstration on 4 stairs up and down with belt x 1 staff; kept L foot off floor, weight on hands. Wife present. Written guide given. Knows to report numb hands. ——— A. Student, PN student")
+''' + doc("2026-04-14 1620. Underarm crutches fitted: pads 5 cm below axillae, grips at wrist crease, elbows slightly bent, tips intact. Order: non-weight-bearing L leg x 6 weeks. Taught flat walking, sit to stand, and stairs with rail. Client returned demonstration on 4 stairs up and down with belt x 2 staff; kept L foot off floor, weight on hands. Wife present. Written guide given. Knows to report numb hands. ——— A. Student, PN student")
 
 ROM = skill_open(
  '<p>Range of motion (ROM) is the full movement that a joint can make. ROM exercises move joints that the client is not using enough. They are <strong>active</strong> when the client does the movement alone, <strong>active-assisted</strong> when you help, and <strong>passive</strong> when you do all of the movement.</p>{{fig:rom}}',

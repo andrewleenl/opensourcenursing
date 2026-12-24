@@ -109,7 +109,7 @@ Her lactate was 3.6 mmol/L, and she went to the operating room that morning. Her
 Answer: new confusion.` });
   S({ k: "6.1 Scope in practice", t: "When a stable client stops being stable", max: 22, body: [
     { table: [["", "RPN, autonomous", "RN involved, or RN provides care"], ["Complexity", "Stable, clear plan of care", "New organ dysfunction; frequent titration"], ["Predictability", "Vital signs stable over time", "Trending, new or worsening signs"], ["Risk", "Low; change is easy to detect", "High; change is subtle and fast"]], w: [2, 4, 5], less: 0 },
-    { box: "scope", b: "**Any nurse** can call the rapid response team or a code directly. Consultation must **never delay help**." }], src: "From Table 6.5 of the chapter. On scope: College of Nurses of Ontario (2025b).",
+    { box: "scope", b: "**Any nurse** can call the rapid response team or a code directly. Consultation must **never delay help**." }], src: "From Table 6.5 of the chapter. On scope: College of Nurses of Ontario (2026b).",
     n: `Both RPNs and RNs are accountable for recognizing deterioration, acting on it and escalating.
 
 The RPN consults the RN, and escalates according to hospital policy, for any of these: an early warning score at the urgent threshold or a single parameter scoring 3; new confusion or a decreased level of consciousness; a shock index above 0.9; systolic blood pressure of 90 mmHg or less, or a fall of 40 mmHg from baseline; urine output below 0.5 mL/kg/h for 2 consecutive hours; a new oxygen requirement or SpO₂ below target; new bleeding, chest pain or signs of anaphylaxis; or worry for any reason.
@@ -351,5 +351,5 @@ Families: offer a quiet place and regular updates in plain language. Acknowledge
 Closing activity, two minutes: each student writes the sentence they will use to call for help when the numbers look fine but the client does not. Hear three or four.
 
 For next time: Case 1 and Case 2 online, and practice questions 6.1 to 6.8.`);
-  d.closing(["Abrams", "American College of Surgeons", "College of Nurses of Ontario. (2025b)", "Dave", "Institute for Safe", "Konstantinides", "Lett", "Li, L", "Ontario Regional", "Padkins", "Prescott", "Royal College of Physicians. (2017)", "Royal College of Physicians. (2020)", "Thrombosis Canada", "Turpel", "van Diepen", "Vincent"]);
+  d.closing(["Abrams", "American College of Surgeons", "College of Nurses of Ontario. (2026b)", "Dave", "Institute for Safe", "Konstantinides", "Lett", "Li, L", "Ontario Regional", "Padkins", "Prescott", "Royal College of Physicians. (2017)", "Royal College of Physicians. (2020)", "Thrombosis Canada", "Turpel", "van Diepen", "Vincent"]);
 };

@@ -204,7 +204,7 @@ Look, measure, listen, feel: mottling is often first seen over the knees; count 
 In the history, ask about rigors, a possible source, when they last passed urine, recent surgery, devices, chemotherapy, corticosteroids, and drugs that mask signs, such as beta-blockers or regular acetaminophen.` });
   S({ k: "4.6 Scope in practice", t: "RPN and RN roles as risk rises", max: 22, body: [
     { table: [["Client", "RPN", "RN"], ["Stable local infection", "May provide **full care**", "Available to consult"], ["Rising score, or positive sepsis screen", "**Recognizes, repeats, escalates;** stays involved", "Assesses and **leads** the response with the MRP"], ["Septic shock on vasopressors", "Contributes under RN leadership", "**Primary nurse** until critical care"]], w: [3.4, 4, 4], less: 0 },
-    { box: "scope", h: "RPNs consult the RN and notify the MRP", b: "Red-flag vital sign, positive screen, new confusion, or **lactate above 2 mmol/L**." }], src: "From Table 4.14 of the chapter. On scope: College of Nurses of Ontario (2025b).",
+    { box: "scope", h: "RPNs consult the RN and notify the MRP", b: "Red-flag vital sign, positive screen, new confusion, or **lactate above 2 mmol/L**." }], src: "From Table 4.14 of the chapter. On scope: College of Nurses of Ontario (2026b).",
     n: `RNs and RPNs in Ontario are authorized to perform the same controlled acts. Each nurse must have the authority, a supportive practice context and the competence.
 
 Other consultation triggers: an early warning score at or above the urgent response threshold, urine output below 0.5 mL/kg/h, fever after recent chemotherapy, a client not responding as expected to antimicrobials, or any time you feel uncertain.
@@ -343,5 +343,5 @@ Vaccination: one dose of a 20- or 21-valent pneumococcal conjugate vaccine is re
 Closing activity, two minutes: each student writes the one finding they will never again put down to "just tired" or "just dementia". Hear three or four.
 
 For next time: Case 1 and Case 2 online, and practice questions 4.1 to 4.7.`);
-  d.closing(["Angus", "College of Nurses of Ontario. (2025b)", "Freifeld", "Health Canada", "Hennessy", "Hikma", "Institute for Safe Medication Practices", "National Advisory", "Norman", "Pfizer", "Prescott, H. C., & Angus", "Prescott, H. C., Antonelli", "Provincial Infectious Diseases Advisory Committee. (2012)", "Public Health Agency", "Royal College of Physicians. (2017)", "Singer", "Stevens", "Taplitz", "Tyrrell"]);
+  d.closing(["Angus", "College of Nurses of Ontario. (2026b)", "Freifeld", "Health Canada", "Hennessy", "Hikma", "Institute for Safe Medication Practices", "National Advisory", "Norman", "Pfizer", "Prescott, H. C., & Angus", "Prescott, H. C., Antonelli", "Provincial Infectious Diseases Advisory Committee. (2012)", "Public Health Agency", "Royal College of Physicians. (2017)", "Singer", "Stevens", "Taplitz", "Tyrrell"]);
 };

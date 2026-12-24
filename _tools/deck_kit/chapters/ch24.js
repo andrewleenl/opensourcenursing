@@ -48,7 +48,7 @@ Edema can hide weight loss. Compare with usual weight, not ideal weight. Screen 
 
 At mealtimes: analgesics and antiemetics before meals, mouth care, dentures and glasses in, sit upright, open packages. Question long NPO orders.
 
-Assign to a UCP whose competence has been confirmed: weights and percentage of meals eaten, with what to report and when. Assessment stays with you (College of Nurses of Ontario, 2025b).
+Assign to a UCP whose competence has been confirmed: weights and percentage of meals eaten, with what to report and when. Assessment stays with you (College of Nurses of Ontario, 2025).
 
 Before this slide, ask chapter question 12.` });
   S({ k: "24.1 Food insecurity and equity", t: "Low income, not a lack of cooking knowledge", max: 21, body: [
@@ -170,7 +170,7 @@ Then try the calculation, chapter question 19: 112 tablets.` });
 
 After the discussion: the pattern reflects social and economic conditions, including the health effects of colonial policies, not individual behaviour.
 
-Nurses do not act on stereotypes or assumptions, and they listen to each client's lived experience (College of Nurses of Ontario, 2026). The research was community-driven, answering questions that residents themselves raised.` });
+Nurses do not act on stereotypes or assumptions, and they listen to each client's lived experience (College of Nurses of Ontario, 2026a). The research was community-driven, answering questions that residents themselves raised.` });
 
   d.part("Upper GI bleeding");
   S({ k: "24.5 Upper GI bleeding", t: "The trend tells you before the blood does", max: 21, body: [
@@ -222,10 +222,10 @@ His breathing rate went from 24 to 18 and SpO₂ from 94 to 97%. He has not vomi
 What happened next: endoscopy found a duodenal ulcer with a visible vessel, treated with clips and heat. Biopsies were positive for H. pylori. By day 4 his hemoglobin was 92 and stable for 24 hours, and he was eating a regular diet.` });
   S({ k: "24.5 Scope in practice", t: "The match can change hour by hour", max: 21, body: [
     { table: [["Client", "Typical assignment"], ["**Day 3** after successful endoscopy, stable, eating, on oral medication", "**RPN,** independently"], ["**First 24 hours** after endoscopic therapy, IV proton pump inhibitor infusion", "**RN,** or RPN with ready RN consultation, clear parameters and agency policy"], ["**Active bleeding,** low BP, several units of blood, less alert", "**RN**"]], w: [6.6, 5.4], less: 0 },
-    { box: "scope", h: "RPNs consult for", b: "**New bloody or coffee-ground vomit, black or bloody stool;** rising heart rate or falling BP; dizziness or fainting; **any drop in hemoglobin;** new confusion; low urine output; chest pain, shortness of breath; **severe or rigid abdomen**" }], src: "From Table 24.13 and the Scope in Practice box. See also College of Nurses of Ontario (2025a).",
+    { box: "scope", h: "RPNs consult for", b: "**New bloody or coffee-ground vomit, black or bloody stool;** rising heart rate or falling BP; dizziness or fainting; **any drop in hemoglobin;** new confusion; low urine output; chest pain, shortness of breath; **severe or rigid abdomen**" }], src: "From Table 24.13 and the Scope in Practice box. See also College of Nurses of Ontario (2026b).",
     n: `Each nurse confirms their authority, their competence and a practice context that supports the activity. The nurse's competence also decides the middle row.
 
-Consultation means sharing findings promptly with the RN and the most responsible provider, and transferring care when the client's needs exceed the RPN's competence. RNs and RPNs both remain accountable for their own decisions (College of Nurses of Ontario, 2023a, 2023b). Abdominal pain that is sudden, severe or comes with rigidity is a trigger.
+Consultation means sharing findings promptly with the RN and the most responsible provider, and transferring care when the client's needs exceed the RPN's competence. RNs and RPNs both remain accountable for their own decisions (College of Nurses of Ontario, 2019, 2023). Abdominal pain that is sudden, severe or comes with rigidity is a trigger.
 
 Before this slide, ask chapter question 10: Mr. Lavoie on day 4.` });
   S({ k: "24.5 Practice story · SBAR", t: "The quiet bleed at 03:00", max: 20, big: true, body: [
@@ -262,7 +262,7 @@ Before this slide, ask chapter questions 25 and 29.` });
 
 Semaglutide [GLP-1 receptor agonist] slows stomach emptying: this matters whenever a client is fasting for a procedure or receiving sedation. Nausea, vomiting and constipation are common.
 
-Nurses do not act on stereotypes or assumptions (College of Nurses of Ontario, 2026).
+Nurses do not act on stereotypes or assumptions (College of Nurses of Ontario, 2026a).
 
 Before this slide, ask chapter question 33.
 
@@ -327,5 +327,5 @@ Before this slide, ask chapter questions 21 and 24.` });
 Closing activity, two minutes: in pairs, one student names a client from today; the other says the first thing to check and whom to call. Then swap.
 
 For next time: Case 1 and Case 2 online, and the practice questions for sections 24.1 to 24.8.`);
-  d.closing(["Barkun", "Boullata", "College of Nurses of Ontario. (2023a)", "College of Nurses of Ontario. (2023b)", "College of Nurses of Ontario. (2025a)", "College of Nurses of Ontario. (2025b)", "College of Nurses of Ontario. (2026)", "da Silva", "Eckert", "Fafard", "Fagan", "Fallone", "Farrell", "GlaxoSmithKline", "Gralnek", "Groulx", "Health Canada", "Heart and Stroke", "Laporte", "Lega", "Moayyedi", "PROOF", "Scarpellini", "Shiau", "Takeda", "Wharton"]);
+  d.closing(["Barkun", "Boullata", "College of Nurses of Ontario. (2019)", "College of Nurses of Ontario. (2023)", "College of Nurses of Ontario. (2026b)", "College of Nurses of Ontario. (2025)", "College of Nurses of Ontario. (2026a)", "da Silva", "Eckert", "Fafard", "Fagan", "Fallone", "Farrell", "GlaxoSmithKline", "Gralnek", "Groulx", "Health Canada", "Heart and Stroke", "Laporte", "Lega", "Moayyedi", "PROOF", "Scarpellini", "Shiau", "Takeda", "Wharton"]);
 };

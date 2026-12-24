@@ -286,7 +286,7 @@ Care on NIV (chapter question 7): keep him upright, check mask fit and the skin 
 Advanced, optional for PN students: NIV is strongly recommended for acute or acute-on-chronic respiratory acidosis and reduces intubation and death. It is not recommended for a high PaCO₂ with a normal pH (Rochwerg et al., 2017). Invasive ventilation is used when NIV fails or cannot be used, or consciousness worsens, guided by goals of care.` });
   S({ k: "14.5 Scope in practice", t: "“Too sleepy,” with an SpO₂ of 96%", max: 21, body: [
     { cards: [{ h: "RPN, typically", c: "accent3", b: ["**Stable** COPD or asthma", "Recovering, **oxygen steady** in target", "Inhaler teaching"] }, { h: "RN, typically", c: "accent4", b: ["**Rising** oxygen needs, high PaCO₂, acidosis", "Starting or on **NIV**", "Silent chest, drowsiness, instability"] }], dot: true },
-    { box: "scope", h: "RPNs consult for", b: "SpO₂ below target or more oxygen needed; RR **above 24** or more accessory muscle use; new drowsiness, confusion or headache; chest pain, fever, purulent sputum; **any less predictable course**" }], src: "From the Scope in Practice box in section 14.5 of the chapter. See also College of Nurses of Ontario (2025b).",
+    { box: "scope", h: "RPNs consult for", b: "SpO₂ below target or more oxygen needed; RR **above 24** or more accessory muscle use; new drowsiness, confusion or headache; chest pain, fever, purulent sputum; **any less predictable course**" }], src: "From the Scope in Practice box in section 14.5 of the chapter. See also College of Nurses of Ontario (2026b).",
     n: `The Scope of Practice standard asks every nurse to confirm legal authority, a practice context that supports the activity, and their own competence. Organizations then match nurses to clients by complexity, predictability and risk.
 
 Also triggers: a rising PaCO₂ or falling pH, and reliever use more frequent than ordered.
@@ -295,7 +295,7 @@ The story behind the title. At 0300, the wife of Mr. D., 74, told the RPN that h
 
 Discuss: which cue showed that 96% was a warning? What system change could prevent this?
 
-Oxygen is a medication. Treat the client first, then report through the incident reporting system (College of Nurses of Ontario, 2025a; chapter question 34).` });
+Oxygen is a medication. Treat the client first, then report through the incident reporting system (College of Nurses of Ontario, 2026a; chapter question 34).` });
   S({ k: "14.5 Client teaching", t: "Living well with COPD", max: 22, body: [
     { cards: [{ h: "Every day", c: "accent5", b: ["Long-acting inhaler, **even when well**", "**Pursed lips;** pace yourself", "Oxygen at the flow **prescribed.** No smoking, **no flames**"] }, { h: "Call your provider early", c: "accent4", b: ["More breathless than usual", "**More sputum,** or a new colour", "Follow your **action plan**"] }, { h: "Call 911", c: "accent2", b: ["Too breathless to speak", "**Blue or grey** lips or fingertips", "Chest pain, **confused or very sleepy**"] }], dot: true }], src: "From the Patient Education box in section 14.5 of the chapter.",
     n: `Bring your inhalers to every appointment. Stopping smoking is the most important thing you can do, at any age. Stay up to date with vaccines.
@@ -343,5 +343,5 @@ Ask: which two of these diseases share the same core problem, failed mucociliary
 Closing activity, two minutes: tell your partner the oxygen target for Ms. Sandhu and the oxygen target for Mr. Fraser, and why they differ.
 
 For next time: Case 1 and Case 2 online, and the practice questions for sections 14.1 to 14.6.`);
-  d.closing(["Baxter", "Bourbeau", "College of Nurses of Ontario. (2025a)", "College of Nurses of Ontario. (2025b)", "College of Respiratory", "Cystic", "Farrell", "Global Initiative for Asthma. (2025)", "Global Initiative for Asthma. (2026)", "Global Initiative for Chronic", "Health Canada", "Mantra", "Marciniuk", "National Advisory", "O'Driscoll", "Ospina", "Polverino", "Rochwerg", "Yang"]);
+  d.closing(["Baxter", "Bourbeau", "College of Nurses of Ontario. (2026a)", "College of Nurses of Ontario. (2026b)", "College of Respiratory", "Cystic", "Farrell", "Global Initiative for Asthma. (2025)", "Global Initiative for Asthma. (2026)", "Global Initiative for Chronic", "Health Canada", "Mantra", "Marciniuk", "National Advisory", "O'Driscoll", "Ospina", "Polverino", "Rochwerg", "Yang"]);
 };
