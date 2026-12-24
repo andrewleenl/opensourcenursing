@@ -64,7 +64,7 @@ ADH: too little effect causes large volumes of dilute urine, as in diabetes insi
 
 RAAS and drugs: ramipril [ACE inhibitor] and spironolactone [mineralocorticoid receptor antagonist, potassium-sparing diuretic] block this system and raise serum potassium. Vomiting and diuretics drive it and lower serum potassium.
 
-A high BNP supports a diagnosis of heart failure. The Medical Council of Canada (2020) lists a normal BNP of 50 pg/mL or less.
+A high BNP supports a diagnosis of heart failure. The Medical Council of Canada (2020) lists a normal BNP of 50 ng/L or less.
 
 The kidney is the final regulator. A client with advanced chronic kidney disease cannot excrete a potassium load, a phosphate load or a fluid bolus the way a healthy adult can.
 

@@ -18,4 +18,7 @@ Andrew uses Windows 11: always give the exact PowerShell command for anything he
   then run `python optimize_site.py`, which puts them into every chapter. Run it again with `--dry-run`: it should say 0 pages.
 - PDFs: `_tools/medsurg_pdf/page_layout.py` holds what both nursing PDFs share: the navy chapter openers, questions in pairs,
   references in two columns, captions and boxes beside figures. Survival Math has the same look in `Survival_Math/_source/pdf.py`.
+- PDF fonts: every font file needs a family name of its own (`font_css()` in `build_medsurg_pdf.py`). Files that share one overwrite
+  each other in WeasyPrint, and accented letters come out wrong.
+- "About This Book" in the med-surg chapters is one text: `about()` in `_tools/medsurg_pdf/book_text.py`. `optimize_site.py` puts it in.
 - Do not put cards that must stay whole in CSS columns in a PDF: WeasyPrint becomes many times slower. Set them in pairs.

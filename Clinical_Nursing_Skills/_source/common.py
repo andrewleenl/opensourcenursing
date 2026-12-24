@@ -125,7 +125,6 @@ def made():
             f"The page “About This Book” in each online chapter names its reviewers. Every change is dated in the change log at opensourcenursing.ca/errata.html. "
             f"The text was written for this book. <a href=\"https://opensourcenursing.ca/#ai\">Artificial intelligence (AI) tools</a> were used in the drafting and to compare the steps with their sources.")
 
-KIT = {1, 2, 3, 4, 5, 6, 9, 11, 12, 17, 18, 19, 20}       # chapters with drawings from drawings/kit
 def count_originals(ch):
     """How many of the chapter's figures were drawn for the book."""
     p = os.path.join(os.path.dirname(os.path.abspath(__file__)), f"figures_ch{ch:02d}.json")
@@ -138,14 +137,13 @@ def about(ch, title, originals=0):
     num = {1: "one original diagram is", 2: "two original diagrams are", 3: "three original diagrams are", 4: "four original diagrams are",
            5: "five original diagrams are", 6: "six original diagrams are"}.get(originals, f"{originals} original diagrams are")
     own = f" The {num} part of the chapter and share{'s' if originals == 1 else ''} its licence." if originals else ""
-    if ch in KIT: own += " The people and hands in the technique drawings are based on the MakeHuman base mesh, which is in the public domain (CC0)."
     return f'''<h2 id="about-book">About this book</h2>
 <p><em>Clinical Nursing Skills: A Canadian Open Text</em> is an open textbook of the psychomotor skills that practical nursing and registered nursing students need to meet the College of Nurses of Ontario entry-to-practice competencies. Each skill has numbered steps, with a reason and the evidence for each one, and is illustrated with openly licensed figures.</p>
 <h3>Author</h3>
 <p>Andrew Lee, BEd, BN, MN, RN, CCN(C)</p>
 <h3>Licence</h3>
 <p>This chapter is licensed under a <a href="{"https://creativecommons.org/licenses/by-nc-sa/4.0/"}">Creative Commons Attribution-NonCommercial-ShareAlike 4.0 International (CC BY-NC-SA 4.0)</a> licence. You may share and adapt it for non-commercial purposes, with attribution, as long as you distribute your adaptations under the same licence.</p>
-<p>The figures from Wikimedia Commons are not covered by the chapter licence. Each carries its own open licence (public domain, CC0, CC BY or CC BY-SA), stated in its caption and in the Figure Credits on the References page. Reuse each figure according to its own licence.{own}</p>
+<p>The figures are third-party works and are not covered by the chapter licence. Each carries its own open licence (public domain, CC0, CC BY, CC BY-SA, CC BY-NC or CC BY-NC-SA), stated in its caption and in the Figure Credits on the References page. Reuse each figure under the terms of its own licence.{own}</p>
 <h3>Version</h3>
 <p>Chapter {ch}, First Edition, January 2027. Recommendations reflect the Canadian sources available at the time of writing. Always check current guidelines, product monographs and your agency's policies before applying this content in practice.</p>
 <h3>How this book was made and reviewed</h3>

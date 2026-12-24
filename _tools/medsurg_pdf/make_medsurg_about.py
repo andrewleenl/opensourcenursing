@@ -17,6 +17,22 @@ CSS = '''<style id="map-style">
 .page .tbl th,.page .tbl td{text-align:left;vertical-align:top;padding:.5rem .6rem;border-top:1px solid var(--line)}
 .page .tbl thead th{background:var(--primary-soft);color:var(--primary);border-top:0}
 .page .tbl .cmap td:first-child{white-space:nowrap;font-weight:700}
+.cm-ch{display:flex;flex-wrap:wrap;align-items:center;margin:1.2rem 0 1.6rem;padding:.5rem 0;border-top:1px solid var(--line);border-bottom:1px solid var(--line)}
+.cm-ch strong{margin-right:.6rem;color:var(--primary)}
+.cm-ch a{display:inline-flex;align-items:center;justify-content:center;min-width:2.75rem;min-height:2.75rem;font-weight:600;color:var(--primary);text-underline-offset:4px}
+h3[id^=map-]{scroll-margin-top:7rem}
+@media print{.cm-ch{display:none}}
+/* on a phone the two lists of competencies stand under the outcome, so nothing is cut off at the edge */
+@media screen and (max-width:40em){
+.page .tbl table.cmap,.page .tbl .cmap tbody{display:block;min-width:0;width:auto}
+.page .tbl .cmap thead{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
+.page .tbl .cmap tbody tr{display:grid;grid-template-columns:3.2rem minmax(0,1fr);padding:.7rem 0;border-top:1px solid var(--line)}
+.page .tbl .cmap tbody tr:first-child{border-top:0}
+.page .tbl .cmap tbody td{display:block;min-width:0;padding:0 0 .3rem;border:0;background:none}
+.page .tbl .cmap tbody td:nth-child(n+3){grid-column:2;font-size:.9375rem}
+.page .tbl .cmap tbody td:nth-child(3)::before{content:"RN: ";font-weight:700}
+.page .tbl .cmap tbody td:nth-child(4)::before{content:"RPN: ";font-weight:700}
+}
 .page .tbl .cmap th:nth-child(2){min-width:16rem}
 </style>
 '''
@@ -46,9 +62,10 @@ def main():
 <h2 id="exams">The Entry-to-Practice Exams</h2>%s
 <h2 id="map">Competency Map</h2>%s
 <p class="meta">Corrections to this book are listed on the <a href="errata">errata page</a>.</p>
-''' % (TITLE, t.PREFACE, t.TAGS_NOTE, t.UNITS_NOTE, t.MADE, t.LENS, t.exams(chs), t.competencies(chs, link))
+''' % (TITLE, t.PREFACE, t.TAGS_NOTE, t.UNITS_NOTE, t.MADE, t.LENS, t.exams(chs), t.competencies(chs, link, jump=True))
     rest = re.sub(r'(<main\b[^>]*>).*?(</main>)', lambda m: m[1] + '\n' + body + m[2], rest, flags=re.S)
     head = re.sub(r'<style id="map-style">.*?</style>\n', '', head, flags=re.S) + CSS
+    head = head.replace('html { scroll-behavior: smooth; }', 'html { scroll-behavior: auto; }')      # a link to a chapter's table opens there at once
     open(os.path.join(ROOT, NAME), 'w', encoding='utf-8', newline='').write(head + '</head>' + rest)
     print('wrote', NAME)
 

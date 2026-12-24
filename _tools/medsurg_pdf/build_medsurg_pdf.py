@@ -113,7 +113,8 @@ def uri(path):
 # ---------------------------------------------------------------- fonts
 def ranges(path):
     from fontTools.ttLib import TTFont
-    cps = sorted(TTFont(path).getBestCmap())
+    # no loose accents (U+0300 to U+036F): with them, "ā" is set as an a and a separate mark, and copies as "aā"
+    cps = sorted(c for c in TTFont(path).getBestCmap() if not 0x300 <= c <= 0x36F)
     out, start, prev = [], cps[0], cps[0]
     for c in cps[1:]:
         if c != prev + 1:
@@ -124,16 +125,27 @@ def ranges(path):
     return ', '.join('U+%X' % a if a == b else 'U+%X-%X' % (a, b) for a, b in out)
 
 
+def has(path, letter):
+    from fontTools.ttLib import TTFont
+    return ord(letter) in TTFont(path).getBestCmap()
+
+
+NOTO = {'latin': '', 'latin-ext': ' Ext', 'greek': ' Greek', 'math': ' Math'}
+
+
 def font_css():
+    """The website keeps each face in several files (Latin, Latin Extended, Greek, mathematics). WeasyPrint embeds fonts by family name,
+    weight and style, so files that share a family overwrite one another: glyph 117 is "w" in one and "s" with a caron in the other.
+    Every file therefore gets a family name of its own, and the font list in CSS names them all."""
     css = []
     for f in sorted(glob.glob(os.path.join(SITE_FONTS, 'atkinson-hyperlegible-next-*.woff2'))):
         m = re.search(r'next-(\d+)(-italic)?-', os.path.basename(f))
-        css.append('@font-face{font-family:"Atkinson Hyperlegible Next";src:url("%s");font-weight:%s;font-style:%s;unicode-range:%s}'
-                   % (uri(f), m.group(1), 'italic' if m.group(2) else 'normal', ranges(f)))
+        css.append('@font-face{font-family:"Atkinson Hyperlegible Next%s";src:url("%s");font-weight:%s;font-style:%s;unicode-range:%s}'
+                   % ('' if has(f, 'w') else ' Ext', uri(f), m.group(1), 'italic' if m.group(2) else 'normal', ranges(f)))
     for f in sorted(glob.glob(os.path.join(FONTS, 'noto-serif-*.woff2'))):
-        m = re.search(r'-(\d+)-(normal|italic)\.woff2$', f)
-        css.append('@font-face{font-family:"Noto Serif";src:url("%s");font-weight:%s;font-style:%s;unicode-range:%s}'
-                   % (uri(f), m.group(1), m.group(2), ranges(f)))
+        m = re.search(r'noto-serif-([a-z-]+)-(\d+)-(normal|italic)\.woff2$', f)
+        css.append('@font-face{font-family:"Noto Serif%s";src:url("%s");font-weight:%s;font-style:%s;unicode-range:%s}'
+                   % (NOTO[m.group(1)], uri(f), m.group(2), m.group(3), ranges(f)))
     # Atkinson has no micro sign; this one is drawn to match it
     css.append('@font-face{font-family:"Micro Sign";src:url("%s");unicode-range:U+00B5,U+03BC}' % uri(os.path.join(FONTS, 'micro-sign-400.woff2')))
     return '\n'.join(css)
@@ -193,6 +205,10 @@ def load_chapters():
         d['file'] = os.path.basename(f)
         chs.append(d)
     return chs
+
+
+# a place for questions in a case: <!--Q:q1,q2-->, [[Q:q1]], or an empty <div> with data-q, data-qs or data-qids
+SLOT = re.compile(r'(?:<p>\s*)?(?:<!--\s*Q:[\w,\s]+-->|\[\[Q:[\w,\s]+\]\])(?:\s*</p>)?|<div\b[^>]*\bdata-(?:q|qs|qids)="[^"]*"[^>]*>\s*</div>')
 
 
 def qid_list(v):
@@ -406,9 +422,21 @@ class Chapter:
             self.index.mark(soup, self.p + pg['id'], pg['title'])
         return str(soup)
 
+    def mark_slots(self, body, qids):
+        """The chapters mark the places of their case questions in several ways. Turn each one into <div class="qslot" data-qids="q1,q2"></div>."""
+        slot = lambda ids: '<div class="qslot" data-qids="%s"></div>' % ','.join(ids)
+        body = SLOT.sub(lambda m: slot(qid_list(m.group(0))), body)
+        parts = body.split('<!--stage-->')
+        if len(parts) > 1:                      # Ch 32: the questions name the part of the story they follow, counted from 0
+            body = ''.join(part + slot([i for i in qids if (self.q[i].get('stage') or 0) == n]) for n, part in enumerate(parts))
+        return body
+
     def case_page(self, pg, body):
         qids = qid_list(pg['qids'])
-        soup = self.clean(body)
+        soup = self.clean(self.mark_slots(body, qids))
+        for s in soup.find_all('section', attrs={'data-qids': True}):      # Ch 15 and 27: the questions of a stage follow its text
+            s.append(soup.new_tag('div', attrs={'class': 'qslot', 'data-qids': s['data-qids']}))
+            del s['data-qids']
         slots = soup.find_all(class_=['qslot', 'q-slot'])
         if slots:
             for s in slots:
@@ -465,8 +493,8 @@ class Chapter:
                 break
             k = pg['kind']
             html = pg.get('html') or ''
-            if k == 'case' and not html.strip():
-                html = pg.get('case', '')
+            if k == 'case' and not SLOT.search(html):      # with slots, the html is the whole case (Ch 3); without, it is at most a line of introduction
+                html += pg.get('case') or ''
             title, html = split_title(pg, html)
             if k == 'text':
                 body = self.text_page(pg, html)
@@ -602,16 +630,16 @@ def unit_page(num, name, chs):
 CSS = r'''
 /* The same look as Survival Math (Survival_Math/_source/pdf.py). Callout colours are the ones used online (_tools/book_look.css). */
 @page { size: letter; margin: 61pt 63pt 56pt 63pt }
-@page body:left { @top-left { content: string(run); font: 600 7.5pt "Atkinson Hyperlegible Next"; color: #55616f; letter-spacing: .06em; text-transform: uppercase; white-space: nowrap; vertical-align: bottom; padding-bottom: 14pt }
-  @bottom-left { content: counter(page); font: 700 9pt "Atkinson Hyperlegible Next"; color: #1e3a5f; vertical-align: top; padding-top: 14pt } }
-@page body:right { @top-right { content: string(sec); font: 600 7.5pt "Atkinson Hyperlegible Next"; color: #55616f; letter-spacing: .06em; text-transform: uppercase; white-space: nowrap; vertical-align: bottom; padding-bottom: 14pt }
-  @bottom-right { content: counter(page); font: 700 9pt "Atkinson Hyperlegible Next"; color: #1e3a5f; vertical-align: top; padding-top: 14pt } }
-@page front { @bottom-center { content: counter(page, lower-roman); font: 700 9pt "Atkinson Hyperlegible Next"; color: #1e3a5f; vertical-align: top; padding-top: 14pt } }
+@page body:left { @top-left { content: string(run); font: 600 7.5pt "Atkinson Hyperlegible Next", "Atkinson Hyperlegible Next Ext"; color: #55616f; letter-spacing: .06em; text-transform: uppercase; white-space: nowrap; vertical-align: bottom; padding-bottom: 14pt }
+  @bottom-left { content: counter(page); font: 700 9pt "Atkinson Hyperlegible Next", "Atkinson Hyperlegible Next Ext"; color: #1e3a5f; vertical-align: top; padding-top: 14pt } }
+@page body:right { @top-right { content: string(sec); font: 600 7.5pt "Atkinson Hyperlegible Next", "Atkinson Hyperlegible Next Ext"; color: #55616f; letter-spacing: .06em; text-transform: uppercase; white-space: nowrap; vertical-align: bottom; padding-bottom: 14pt }
+  @bottom-right { content: counter(page); font: 700 9pt "Atkinson Hyperlegible Next", "Atkinson Hyperlegible Next Ext"; color: #1e3a5f; vertical-align: top; padding-top: 14pt } }
+@page front { @bottom-center { content: counter(page, lower-roman); font: 700 9pt "Atkinson Hyperlegible Next", "Atkinson Hyperlegible Next Ext"; color: #1e3a5f; vertical-align: top; padding-top: 14pt } }
 @page cover { margin: 0; background: #1e3a5f }
 @page unit { margin: 0 }   /* main() adds the heart rhythm as the background */
 @page titlep { margin: 61pt 63pt }
-@page opener { @bottom-center { content: counter(page); font: 700 9pt "Atkinson Hyperlegible Next"; color: #1e3a5f; vertical-align: top; padding-top: 14pt } }
-html { font-family: "Atkinson Hyperlegible Next", "Micro Sign", "Segoe UI", "Segoe UI Symbol", "DejaVu Sans", "Noto Serif", sans-serif; font-size: 10pt; line-height: 1.46; color: #1d2733 }
+@page opener { @bottom-center { content: counter(page); font: 700 9pt "Atkinson Hyperlegible Next", "Atkinson Hyperlegible Next Ext"; color: #1e3a5f; vertical-align: top; padding-top: 14pt } }
+html { font-family: "Atkinson Hyperlegible Next", "Atkinson Hyperlegible Next Ext", "Micro Sign", "Segoe UI", "Segoe UI Symbol", "DejaVu Sans", "Noto Serif", "Noto Serif Ext", "Noto Serif Greek", "Noto Serif Math", sans-serif; font-size: 10pt; line-height: 1.46; color: #1d2733 }
 body { margin: 0 }
 h1, h2, h3, h4, h5, h6 { color: #1e3a5f; font-weight: 700; line-height: 1.24; break-after: avoid }
 a { color: inherit; text-decoration: none }

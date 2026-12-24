@@ -50,6 +50,31 @@ def kind(q):
     return q.get('type') or ('sata' if q.get('multi') else 'mc')
 
 
+# "About This Book" in every online chapter. optimize_site.py puts it there: change it here, never in a chapter.
+ABOUT_MORE = {2: ('A note on this chapter', "Indigenous knowledges belong to the Nations that hold them, and teachings differ from Nation to Nation. Where this chapter describes practices such as smudging or the medicine wheel, it does so only to help nurses support clients who ask for them. Learn from the Indigenous communities, Elders and Indigenous health staff where you practise.")}
+
+
+def about(meta, h=2):
+    """One text for all 36 chapters; h is the level of its headings. The page's script fills in the citation."""
+    n = int(meta['chapter'])
+    mail = '<a class="mail" href="mailto:andrew@opensourcenursing.ca">andrew@opensourcenursing.ca</a>'
+    parts = [
+        ('Author', 'Andrew Lee, BEd, BN, MN, RN, CCN(C), is a Professor of Nursing at Loyalist College in Belleville, Ontario, and a Registered Nurse with a cardiovascular nursing specialty certification and a background in cardiac and critical care.'),
+        ('This chapter', 'Chapter %d: %s. %s.' % (n, esc(meta['title']), esc(meta['version']))),
+        ABOUT_MORE.get(n),
+        ('Clinical review', 'The author, Andrew Lee, RN, CCN(C), has reviewed all of the clinical content in this chapter. <a href="../medsurg-competency-map#made">How this book was made and reviewed</a>'),
+        ('Original authorship', "The text, tables, cases and questions were written for this book. Facts, statistics and guideline recommendations are cited to their sources in the reference list. AI tools were used in the drafting."),
+        ('Licence', 'The text of this chapter is licensed under a <a href="https://creativecommons.org/licenses/by-nc-sa/4.0/">Creative Commons Attribution-NonCommercial-ShareAlike 4.0 International (CC BY-NC-SA 4.0)</a> licence. You may share and adapt it for non-commercial purposes if you give appropriate credit, indicate any changes and distribute your adaptations under the same licence.'),
+        ('Figures', "The figures are other people's work and are not covered by the chapter licence. Each one carries its own open licence (public domain, CC0, CC BY or CC BY-SA), stated in its caption and in the Figure Credits on the References page. Reuse each figure under its own licence."),
+        ('Accessibility', 'This chapter is designed to meet the Accessibility for Ontarians with Disabilities Act (AODA) and the Web Content Accessibility Guidelines (WCAG) 2.1 Level AA. It uses headings in order, controls that work from a keyboard, visible focus, a text description for every figure, and colour contrast that meets Level AA in the light and dark themes. Your reading progress and answers are saved only in your own browser. If you find a barrier, please write to %s.' % mail),
+        ('How to cite this chapter', 'Lee, A. (2026). Chapter %d: %s. In <em>Medical-surgical nursing: A Canadian open text</em>. Open Source Nursing. https://opensourcenursing.ca' % (n, esc(meta['title']))),
+        ('Contact and errata', 'Corrections and suggestions are welcome: %s. Corrections are listed on the <a href="../errata">errata page</a>.' % mail),
+        ('Disclaimer', "This chapter is an educational resource. Clinical practice must follow current guidelines, your agency's policies, the prescriber's orders and the scope of practice set by your regulatory body. Reference ranges, doses and hold parameters vary: check a current source before you use them in practice."),
+    ]
+    return ('<p><em>Medical-Surgical Nursing: A Canadian Open Text</em> is an open textbook for practical nursing and registered nursing students in Canada. It uses Canadian guidelines, statistics and SI units, and the College of Nurses of Ontario entry-to-practice competencies for RNs and RPNs.</p>'
+            + ''.join('<h%d>%s</h%d><p>%s</p>' % (h, x[0], h, x[1]) for x in parts if x))
+
+
 def exams(chs):
     """chs: the chapters' JSON data. The counts are taken from the questions themselves."""
     qs = [q for d in chs for q in d['questions']]
@@ -63,11 +88,14 @@ def exams(chs):
             '<div class="tbl"><table class="plan"><caption>Question formats in this book</caption><thead><tr><th scope="col">Format</th><th scope="col">What you do</th><th scope="col">Questions</th></tr></thead><tbody>%s</tbody></table></div>' % fr + EXAMS_2)
 
 
-def competencies(chs, link, level=3):
+def competencies(chs, link, level=3, jump=False):
     out = [MAP_LEAD]
+    if jump:            # the web page: a row of chapter numbers, and an anchor for the link on each chapter's outcomes page
+        out.append('<nav class="cm-ch" aria-label="Competency map by chapter"><strong>Chapter</strong> %s</nav>' % ' '.join(
+            '<a href="#map-%s" aria-label="Chapter %s: %s">%s</a>' % (d['meta']['chapter'], d['meta']['chapter'], esc(d['meta']['title']).replace('"', '&quot;'), d['meta']['chapter']) for d in chs))
     for d in chs:
         n = int(d['meta']['chapter'])
         rows = ''.join('<tr><td>%d.%d</td><td>%s</td><td>%s</td><td>%s</td></tr>' % (n, i, x['outcome'], x['rn'], x['rpn']) for i, x in enumerate(MAP[str(n)], 1))
-        out.append('<h%d>%s</h%d><div class="tbl"><table class="cmap"><thead><tr><th scope="col">No.</th><th scope="col">Learning outcome</th><th scope="col">RN roles</th><th scope="col">RPN categories</th></tr></thead><tbody>%s</tbody></table></div>'
-                   % (level, link(d, 'Chapter %d: %s' % (n, esc(d['meta']['title']))), level, rows))
+        out.append('<h%d%s>%s</h%d><div class="tbl"><table class="cmap"><thead><tr><th scope="col">No.</th><th scope="col">Learning outcome</th><th scope="col">RN roles</th><th scope="col">RPN categories</th></tr></thead><tbody>%s</tbody></table></div>'
+                   % (level, ' id="map-%d"' % n if jump else '', link(d, 'Chapter %d: %s' % (n, esc(d['meta']['title']))), level, rows))
     return ''.join(out)

@@ -63,6 +63,16 @@
      "Clinical Skills, whole book",
      "About This Book",
      "The sentence about AI tools now links to \"On the use of AI\" on the homepage."
+    ],
+    [
+     "Clinical Skills, all chapters",
+     "About This Book, Licence",
+     "The note on figures now names every licence in use, including CC BY-NC and CC BY-NC-SA. It had named only the licences of the Wikimedia Commons figures. In 13 chapters, a sentence about technique drawings is gone, because the drawings are no longer in the book."
+    ],
+    [
+     "Clinical Skills, PDF",
+     "Accented names",
+     "Letters such as ř, ă and ş now copy, search and read aloud correctly."
     ]
    ],
    "build": "1e63f820ae7ced67"

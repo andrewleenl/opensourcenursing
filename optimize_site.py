@@ -2493,6 +2493,35 @@ def book_look(text, kind):
 
 
 # ---------------------------------------------------------------- run all the extras
+ABOUT_TITLE = re.compile(r'(?:<p class="[^"]*">Back matter</p>)?\s*<h([12])[^>]*>About This Book</h\1>')
+
+
+def medsurg_about(text):
+    """"About This Book" is one text for the 36 med-surg chapters: about() in _tools/medsurg_pdf/book_text.py.
+    Each chapter keeps its own title line, if its page needs one, and its own level of headings."""
+    if os.path.abspath("_tools/medsurg_pdf") not in sys.path:
+        sys.path.insert(0, os.path.abspath("_tools/medsurg_pdf"))
+    import book_text
+    block = re.search(r'<script[^>]*\bid="data"[^>]*>(.*?)</script>', text, re.S)
+    raw, read = block[1], json.JSONDecoder().raw_decode
+    meta = json.loads(raw)["meta"]
+    for m in re.finditer(r'\{(?="id"\s*:\s*"about")', raw):
+        page, end = read(raw[m.start():])
+        if page.get("kind") != "about":
+            continue
+        title = ABOUT_TITLE.match(page["html"].lstrip())
+        title = title[0] if title else ""
+        level = int(re.search(r"<h([1-6])", page["html"].lstrip()[len(title):])[1])
+        html = title + book_text.about(meta, level)
+        if html == page["html"]:
+            return text
+        page["html"] = html
+        new = json.dumps(page, ensure_ascii=False, separators=(",", ":")).replace("</", "<\\/")
+        at = block.start(1) + m.start()
+        return text[:at] + new + text[at + end:]
+    sys.exit("No About page in this chapter: %s" % meta["title"])
+
+
 def site_extras(all_pages, dry):
     notes, state = [], {}
     following = next_chapters(all_pages)
@@ -2516,6 +2545,8 @@ def site_extras(all_pages, dry):
             text = set_block(text, "osn-narrow", NARROW_CSS, "head-end")
         if KEEP_BOX.search(text) and 'id="data"' not in text:
             text = set_block(text, "osn-keep", KEEP, "body-end")
+        if page.replace("\\", "/").startswith("Medical-Surgical_Nursing/Ch"):
+            text = medsurg_about(text)
         if kind in BOOKS and chapter_data(text):
             text = re.sub(r'(<script[^>]*\bid="data"[^>]*>)(.*?)(</script>)', lambda m: m[1] + raised_digits(m[2]) + m[3], text, count=1, flags=re.S)
             text = set_block(text, "osn-one-h1", ONE_H1, "body-end")
