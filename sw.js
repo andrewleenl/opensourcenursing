@@ -49,8 +49,22 @@ self.addEventListener('activate', event => {
     caches.keys()
       .then(keys => Promise.all(keys.filter(k => k.startsWith('osn-pwa-') && k !== CACHE_NAME).map(k => caches.delete(k))))
       .then(() => self.clients.claim())
+      .then(keepOpenPages)
   );
 });
+
+// A page that is open when this file first takes over was fetched before a copy could be kept, so it did not open
+// without internet until it had been opened a second time. (The Loyalist and French simulators were caught by this:
+// only /ehrsim is in the list at the top.) Keep a copy of every page that is open now.
+function keepOpenPages() {
+  return self.clients.matchAll({ type: 'window', includeUncontrolled: true }).then(list => Promise.all(list.map(client => {
+    const url = new URL(client.url);
+    if (url.origin !== location.origin || /\.(pptx|pdf)$/.test(url.pathname) || SKIP_PREFIXES.some(p => url.pathname.startsWith(p))) return null;
+    return fetch(url.pathname + url.search)
+      .then(res => res.status === 200 ? plainCopy(res).then(copy => caches.open(CACHE_NAME).then(cache => cache.put(pageKey(url), copy))) : null)
+      .catch(() => {});
+  })));
+}
 
 self.addEventListener('fetch', event => {
   const req = event.request;

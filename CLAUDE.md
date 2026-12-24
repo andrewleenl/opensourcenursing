@@ -8,7 +8,9 @@ Andrew uses Windows 11: always give the exact PowerShell command for anything he
 - `Survival_Math/`: *Survival Math*, a dosage-calculation open text (see its `README.txt`).
 - `Clinical_Nursing_Skills/`: *Clinical Nursing Skills: A Canadian Open Text*, 20 chapters, and its PDF (made by `_tools/skills_pdf/`).
   **Read `Clinical_Nursing_Skills/CLAUDE.md` before working on it.**
-- `ehrsim.html`, `games/`: the EHR simulator and the study games.
+- `ehrsim.html`, `ehrsim-fr.html`, `loyalist.html`: the EHR simulator (website version, its French version, and the unlisted Loyalist College version). Each is one self-contained file, and the three share one engine: make every engine change in all three (`_tools/sim_checks/apply_edits.py` applies one list of edits to all of them and stops if a text is not found exactly once). After a change run `python _tools/sim_checks/run_all.py` (about twenty minutes, and nothing prints until the end; `quick` takes about two).
+- Do not use `git stash` (or check a file out again) to compare with the published version: `core.autocrlf` is on, so every file that Git writes back gets Windows line endings, while the scripts here write plain ones. Use `git show HEAD:<file>` into a scratch folder.
+- `games/`: the study games.
 - `assets/img/<chapter>/`: figures; `optimize_site.py`: the site-wide page tidy-up script.
 
 ## The look of the three books

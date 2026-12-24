@@ -448,6 +448,7 @@ a.mailbtn{text-decoration:none;display:inline-flex;align-items:center;justify-co
 @media (hover:hover){.linkbtn:hover{background:var(--accent-soft);color:var(--accent);border-color:var(--accent)}}
 .linkbtn:active{transform:translateY(1px)}
 .panel > .linkbtn,.start > .linkbtn{justify-self:start;align-self:start}
+.lobbytop{display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap}
 .task .linkbtn{justify-content:flex-start;text-align:left;font-weight:600;white-space:normal}
 .small .linkbtn,.card h3 .linkbtn,.noteitem .linkbtn,.notice .linkbtn{min-height:34px;padding:4px 12px;font-size:13.5px}
 .small .linkbtn{margin:2px 3px;vertical-align:middle}
@@ -533,7 +534,10 @@ body{padding-top:env(safe-area-inset-top,0px)}
 .banner .kv .k{font-size:11.5px}
 .banner .allergy,.banner .iso{padding:2px 8px}
 .banner button.gcd{min-height:30px}
-@media (pointer:coarse){.banner button.gcd{min-height:36px}}
+@media (pointer:coarse){.banner button.gcd{min-height:36px;position:relative}.banner button.gcd::before{content:"";position:absolute;inset:-4px -7px}}   /* the pill stays small in the header, but the area that takes a tap is 44px tall */
+td label.tick{display:grid;place-items:center;min-width:44px;min-height:44px;margin:-6px 0;cursor:pointer}
+td label.tick input{width:22px;height:22px;margin:0;accent-color:var(--accent)}
+.scroll[tabindex]:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
 @media (max-width:999px){.banner .gcdtxt,.banner .kv.att{display:none}}
 /* ---------- calmer event banner ---------- */
 .noticewrap{background:#FBF7EA;box-shadow:inset 4px 0 0 #E2C987}
@@ -704,6 +708,9 @@ table.census{min-width:740px}
   table.census td:nth-child(6):not(:empty)::before{content:"NEWS2";font-size:11px;font-weight:600;letter-spacing:.06em;color:var(--muted);margin-right:6px}
 }
 .modal:focus{outline:none}
+.mbody[tabindex]:focus-visible{outline:2px solid var(--accent);outline-offset:-2px}
+#app :is(h1,h2,h3,.pname)[tabindex="-1"]:focus{outline:none}
+#sysNote .alertbox{margin:10px 0 0}
 /* ---- pop-up windows and messages stay above the on-screen keyboard ----
    --vvt and --vvh are the top and height of the part of the screen that is not covered by the keyboard (fitKeyboard()) */
 .scrim{top:var(--vvt,0px);bottom:auto;height:var(--vvh,100%)}
@@ -722,6 +729,30 @@ table.census{min-width:740px}
 .kb .modal header,.kb .modal footer{padding-block:6px}
 .toast{bottom:calc(20px + env(safe-area-inset-bottom,0px) + var(--kb,0px))}
 html.modalopen{overflow:hidden}
+/* ---- a phone held sideways (about 340 to 400 px of height): the top bar scrolls away with the page, and a window's title and buttons take less room ---- */
+@media (max-height:480px) and (orientation:landscape){
+  .appbar{position:static}
+  .scrim{padding-top:max(4px,env(safe-area-inset-top,0px));padding-bottom:max(4px,env(safe-area-inset-bottom,0px))}
+  .modal header,.modal footer{padding-block:5px}
+  #app .savebar{padding-top:5px;padding-bottom:calc(5px + env(safe-area-inset-bottom,0px))}
+}
+/* ---- Windows contrast themes replace every colour with the system's. A switch drawn only with colour disappeared, and nothing showed which tab
+   or choice was selected. Here they are drawn with lines and the system's highlight colour. ---- */
+@media (forced-colors:active){
+  .ms-track,.toggle{border:2px solid ButtonText}
+  .ms-knob,.toggle::after{forced-color-adjust:none;background:ButtonText;box-shadow:none}
+  .ms-knob{top:2px;left:2px}.toggle::after{top:1px;left:1px}.toggle[aria-checked="true"]::after{left:21px}
+  .ms-track[aria-checked="true"],.toggle[aria-checked="true"]{border-color:Highlight}
+  .ms-track[aria-checked="true"] .ms-knob,.toggle[aria-checked="true"]::after{background:Highlight}
+  .ms-lbl.on{outline:2px solid Highlight;outline-offset:-2px;border-radius:6px}
+  .sidenav button[aria-current="page"],.seg button[aria-pressed="true"],.tabs button[aria-selected="true"],.dbfilter button[aria-pressed="true"]{forced-color-adjust:none;background:Highlight;color:HighlightText;border-color:Highlight}
+  .sidenav button[aria-current="page"]:focus-visible,.seg button[aria-pressed="true"]:focus-visible,.tabs button[aria-selected="true"]:focus-visible,.dbfilter button[aria-pressed="true"]:focus-visible{outline:3px solid ButtonText;outline-offset:2px}
+  .ptcard[aria-pressed="true"],label.chk:has(input:checked){outline:3px solid Highlight;outline-offset:-3px}
+}
+/* ---- the debrief printed straight from the browser (Ctrl+P): no buttons, and no closed "Show…" boxes ---- */
+@media print{.dbpage button,.dbpage .dbfilter,.dbpage details:not([open]){display:none!important}}
+.toast{pointer-events:none}   /* a message never takes a tap meant for the button under it */
+html:not(.modalopen):has(#panel .savebar) .toast{bottom:calc(96px + env(safe-area-inset-bottom,0px) + var(--kb,0px))}   /* and it sits above the Save bar, not on it */
 .modalopen .toast{bottom:auto;top:calc(max(14px,env(safe-area-inset-top,0px)) + var(--vvt,0px))}
 /* ---- assessment: jump buttons, and a Save bar that stays in view while the form is being filled in ---- */
 .evalrow{display:grid;grid-template-columns:minmax(0,190px) minmax(0,1fr) auto;gap:8px;align-items:center}
@@ -5046,7 +5077,24 @@ const hmClock = t => hm(((Math.floor(t) % 1440) + 1440) % 1440);
 let S = load();
 const ui = { view: S ? 'census' : 'start', briefId: null, pid: null, tab: 'summary', dirty: false, facTab: 'overview', noteType: 'DAR', facPid: null, modal: null, unit: null };
 function load() { try { const r = localStorage.getItem(KEY); return r ? JSON.parse(r) : null; } catch (e) { return null; } }
-function save() { try { localStorage.setItem(KEY, JSON.stringify(S)); } catch (e) { } }
+/* A browser can refuse to keep the shift (private browsing on some devices, storage full or turned off). That used to fail without a
+   word, and the work was gone at the next reload. The student is now told, and told what to do before closing the page. */
+let saveOk = true; try { localStorage.setItem(KEY + '-probe', '1'); localStorage.removeItem(KEY + '-probe'); } catch (e) { saveOk = false; }
+let shelved = false;
+function save() {
+  let ok = true; try { localStorage.setItem(KEY, JSON.stringify(S)); } catch (e) { ok = false; }
+  if (ok !== saveOk) { saveOk = ok; sysNote(); }
+}
+function sysNote() {
+  const msg = [!saveOk ? `<b>This browser is not saving your shift.</b> It may be in private browsing, or its storage is full or turned off. Your charting stays while this page is open. Before you close the page, open <b>My shift report</b> and save it as a PDF.` : '', shelved ? `<b>The shift saved in this browser could not be opened.</b> It was made with an earlier version of the simulator. It has been set aside, and you can start a simulation again.` : ''].filter(Boolean);
+  let el = $('#sysNote'); if (!el) { if (!msg.length) return; el = document.createElement('div'); el.id = 'sysNote'; el.setAttribute('role', 'alert'); $('#noticeBar').before(el); }
+  el.innerHTML = msg.map(m => `<div class="wrap"><div class="alertbox crit">${m}</div></div>`).join(''); el.hidden = !msg.length;
+}
+/* a saved shift that this version cannot open (it was made before an update) used to leave a blank page for good. It is set aside, not deleted. */
+function shelve() {
+  try { localStorage.setItem(KEY + '-unopened', localStorage.getItem(KEY) || ''); localStorage.removeItem(KEY); } catch (e) { }
+  S = null; shelved = true; ui.view = 'start'; ui.pid = null; ui.modal = false;
+}
 const settingsDefault = () => ({ alerts: true, autoReply: true });
 // Accessibility setting, turned on by an instructor on the Verify page: on-screen Scan buttons. Off unless turned on.
 const OSKEY = KEY + '-onscreen-scan';
@@ -5068,7 +5116,7 @@ function cyrb53(str, seed = 0) {
   return (4294967296 * (2097151 & h2) + (h1 >>> 0)).toString(16).padStart(14, '0');
 }
 function fmtDT(ms) { const d = new Date(ms); return `${d.getFullYear()}-${pad(d.getMonth() + 1)}-${pad(d.getDate())} ${pad(d.getHours())}:${pad(d.getMinutes())}`; }
-const cleanField = s => String(s ?? '').replace(/[|\r\n]+/g, ' ').trim();
+const cleanField = s => String(s ?? '').replace(/[|\s]+/g, ' ').trim();   // two spaces in a row count as one: a web page and a copied line show only one, and the code must be worked out from what is shown
 function sealOf(f) {
   const base = [VERIFY_KEY, f.name, f.shift, f.started, f.generated, f.entries, f.fp].join('|');
   return (cyrb53(base, 7).slice(-6) + cyrb53(base, 1931).slice(-6)).toUpperCase().replace(/(.{4})(?=.)/g, '$1-');
@@ -5080,15 +5128,31 @@ function verification() {
   f.line = ['ORN1', f.name, f.shift, f.started, f.generated, f.entries, f.fp, f.seal].join('|');
   return f;
 }
+/* A line that was e-mailed or pasted into a comment box often arrives broken over two or three lines. A break can stand where a space was
+   or where nothing was, so each one is tried both ways: a genuine line must never come back as "does not match". */
 function parseVerification(line) {
+  const cuts = String(line || '').trim().split(/[ \t]*[\r\n]+[ \t]*/); let first = null;
+  for (let n = 0; n < 1 << Math.min(cuts.length - 1, 6); n++) {
+    const f = parseVerLine(cuts.reduce((a, c, i) => a + (n >> (i - 1) & 1 ? ' ' : '') + c));
+    if (f && f.ok) return f; first = first || f;
+  }
+  return first;
+}
+function parseVerLine(line) {
   const parts = String(line || '').trim().split('|').map(x => x.trim());
   if (parts.length !== 8 || parts[0] !== 'ORN1') return null;
-  const [, name, shift, started, generated, entries, fp, seal] = parts;
-  const f = { name, shift, started, generated, entries, fp, seal };
-  f.ok = sealOf(f) === seal.toUpperCase();
-  return f;
+  const read = p => { const [, name, shift, started, generated, entries, fp, seal] = p, f = { name, shift, started, generated, entries, fp, seal }; f.ok = sealOf(f) === seal.toUpperCase(); return f; };
+  const f = read(parts); if (f.ok) return f;
+  const g = read(parts.map(x => x.replace(/\s+/g, ' ')));   // a no-break space or a doubled space that came in with the paste
+  return g.ok ? g : f;
 }
+const QR_MADE = new Map();   // a code is worked out once: the labels page holds about a hundred, and it is drawn again each time something happens on the unit
 function qrSVG(text, px = 132) {
+  const key = px + '|' + text; if (QR_MADE.has(key)) return QR_MADE.get(key);
+  const svg = qrDraw(text, px); if (svg && QR_MADE.size < 600) QR_MADE.set(key, svg);
+  return svg;
+}
+function qrDraw(text, px) {
   try { const q = qrcode(0, 'M'); q.addData(text); q.make(); const n = q.getModuleCount(), m = 2, size = n + m * 2; let d = '';
     for (let r = 0; r < n; r++) for (let c = 0; c < n; c++) if (q.isDark(r, c)) d += `M${c + m},${r + m}h1v1h-1z`;
     return `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 ${size} ${size}" width="${px}" height="${px}" shape-rendering="crispEdges" role="img" aria-label="QR code with the report verification line"><rect width="${size}" height="${size}" fill="#FFFFFF"/><path d="${d}" fill="#131A2C"/></svg>`;
@@ -5096,7 +5160,7 @@ function qrSVG(text, px = 132) {
 }
 
 function newShift(student, scenarioId, mode, role) {
-  useScenario(scenarioId); clearDrafts();
+  useScenario(scenarioId); clearDrafts(); if (shelved) { shelved = false; sysNote(); }
   const settings = { alerts: mode !== 'test', autoReply: true };
   const assigned = ROOMS.map(r => r[1]).filter(Boolean);
   S = { v: 2, scenario: scenarioId, mode, role, settings, student, assigned, shiftId: makeShiftId(), clock: { base: UNIT.shiftStart, anchor: Date.now(), running: true }, pts: {}, log: [], fired: [], flags: {}, notices: [], pendingReplies: [], pendingResults: [], used: {}, started: Date.now(), ended: null };
@@ -5242,8 +5306,35 @@ function requestRender() {
 }
 function showRefresh() { const b = $('#refreshBtn'); if (b) b.hidden = false; }
 
+/* ---------------- keyboard focus ----------------
+   Every screen is redrawn from the saved record. That used to drop the keyboard focus to the top of the page after each button,
+   so someone using a keyboard, a switch or a screen reader lost their place every time. The focus now goes back to the same
+   control, to the next one of its kind if that one is gone, or to the heading of a new screen. Nothing scrolls because of it. */
+let focusWant = null, modalFrom = null, lastScreen = '';
+const dataSel = el => Object.entries(el.dataset).map(([k, v]) => `[data-${k.replace(/[A-Z]/g, c => '-' + c.toLowerCase())}="${String(v).replace(/["\\]/g, '\\$&')}"]`).join('');
+function focusKey(el) {
+  const app = $('#app'); if (!el || !app || !app.contains(el)) return null;
+  if (el.id) return { id: el.id };
+  if (!el.dataset.act) return null;
+  try { const sel = dataSel(el); return { sel, act: el.dataset.act, n: $$(sel, app).indexOf(el) }; } catch (e) { return null; }
+}
+function refocus(k, sameScreen = true, samePatient = true) {
+  const app = $('#app'); if (!k || !app) return;
+  const ok = el => el && !el.disabled && el.getClientRects().length;
+  let el = null;
+  try {
+    if (k.id) { el = document.getElementById(k.id); if (!ok(el) || !app.contains(el)) el = null; }
+    else if (k.sel) { el = $$(k.sel, app)[k.n]; if (!ok(el)) el = null; }
+    if (!el && k.act && sameScreen) { const same = $$(`[data-act="${k.act}"]`, app).filter(ok); el = same[Math.min(k.n, same.length - 1)] || null; }
+  } catch (e) { el = null; }
+  if (!el) { el = (samePatient && $('#panel h2, #panel h3')) || $('h1, .pname', app) || $('#panel h2, #panel h3'); if (el && !el.hasAttribute('tabindex')) el.tabIndex = -1; }   // a new patient or a new screen: its name
+  if (el && el !== document.activeElement) try { el.focus({ preventScroll: true }); } catch (e) { }
+}
+const screenKey = () => [ui.view, ui.pid, ui.tab, ui.unit, ui.briefId].join('|');
+
 /* ---------------- rendering ---------------- */
 function render() {
+  const fk = focusKey(document.activeElement) || focusWant;
   renderPending = false; ui.dirty = false; $('#refreshBtn').hidden = true;
   $('#clockBox').hidden = !S; $('#clockBox').classList.toggle('is-paused', !!S && !S.clock.running); $('.appbar').classList.toggle('lobbybar', !S); $('#who').textContent = S ? S.student : ''; $$('.inshift').forEach(el => { el.hidden = !S || !!S.ended; });
   if ($('#pauseBtn')) $('#pauseBtn').textContent = S && !S.clock.running ? 'Resume' : 'Pause';
@@ -5255,7 +5346,8 @@ function render() {
   app.innerHTML = ({ start: viewStart, unit: viewUnit, brief: viewBrief, labels: viewLabels, verify: viewVerify, gcdinfo: viewGcdInfo, census: viewCensus, chart: viewChart, report: viewReport, debrief: viewDebrief })[v]();
   ui.panelKey = v === 'chart' ? draftKey() : null;
   if (v === 'chart') afterChart(); else pinBars();
-  rememberPlace(v);
+  rememberPlace(v); scrollKeys();
+  const sk = screenKey(); if (!ui.modal) refocus(fk, sk === lastScreen, lastScreen.startsWith(ui.view + '|' + ui.pid + '|')); lastScreen = sk;
 }
 /* ---- Back swipe and reload ----
    This is one page, so an iPad's edge swipe (Back) used to leave the simulator in the middle of a shift. Each screen is now a step in the
@@ -5317,6 +5409,19 @@ function clockWake() {
 }
 window.addEventListener('pagehide', () => { keepDrafts(); clockRest(); });
 window.addEventListener('pageshow', clockWake);
+/* ---- The same shift open in two tabs or windows ----
+   Each tab kept its own copy of the shift and saved over the other, so a reload could bring back an older copy and lose charting.
+   A tab now takes up what another tab saves, and a tab with newer charting saves it again so that the other catches up. */
+window.addEventListener('storage', e => {
+  if (e.key !== KEY && e.key !== null) return;
+  let n = null; try { const r = localStorage.getItem(KEY); n = r ? JSON.parse(r) : null; } catch (x) { return; }
+  if (!n) { if (S) { ui.modal && closeModal(); S = null; clearDrafts(); ui.view = 'start'; ui.pid = null; render(); } return; }
+  if (!n.scenario || !SCN[n.scenario] || !n.log || !n.pts) return;
+  if (S && S.shiftId === n.shiftId) {
+    if (n.log.length < S.log.length) return save();
+    const paused = !!S.clock.away; S = n; if (!paused || !document.hidden) clockWake(); requestRender();
+  } else { ui.modal && closeModal(); S = n; useScenario(S.scenario); clearDrafts(); ui.view = S.ended ? 'debrief' : 'census'; ui.pid = null; render(); }
+});
 document.addEventListener('visibilitychange', () => { if (document.hidden) { keepDrafts(); clockRest(); } else clockWake(); });
 function renderNotices() {
   const bar = $('#noticeBar'); if (!S || S.ended) { bar.innerHTML = ''; if ($('#evt')) $('#evt').hidden = true; return; }
@@ -5406,13 +5511,23 @@ const KEEPS = new Set(['hideEvent', 'tab', 'census', 'openChart', 'goTab', 'open
 function navEdges() { const nav = $('.sidenav'); if (!nav) return; nav.classList.toggle('more-l', nav.scrollLeft > 4); nav.classList.toggle('more-r', nav.scrollLeft < nav.scrollWidth - nav.clientWidth - 4); nav.classList.toggle('more-b', nav.scrollTop < nav.scrollHeight - nav.clientHeight - 4); }
 /* heights of the top bar and the patient header, for everything that is pinned underneath them */
 function pinBars() {
-  const bar = $('.appbar'), ban = $('.banner'), de = document.documentElement.style, h = bar ? bar.offsetHeight : 0;
+  const bar = $('.appbar'), ban = $('.banner'), de = document.documentElement.style;
+  const pinned = el => el && getComputedStyle(el).position === 'sticky' ? el.offsetHeight : 0, h = pinned(bar);   // on a phone the patient header scrolls away, and on a phone held sideways the top bar does too: only what stays in view counts
   const row = $('.bannerin'); if (row) { row.classList.remove('two'); row.classList.toggle('two', [...row.children].some(x => x.getBoundingClientRect().right > row.getBoundingClientRect().right - parseFloat(getComputedStyle(row).paddingRight) + .5)); }   // a long name or allergy list takes a second line rather than running off the side
-  de.setProperty('--appbar', h + 'px'); de.setProperty('--pin', h + (ban ? ban.offsetHeight : 0) + 'px');
+  de.setProperty('--appbar', h + 'px'); de.setProperty('--pin', h + pinned(ban) + 'px');
 }
 /* text boxes grow with what is written, so nothing scrolls inside a small box on a touch screen. They only ever grow, so the page never jumps. */
 function growText(el) { if (el.clientHeight && el.scrollHeight > el.clientHeight + 1) el.style.height = el.scrollHeight + el.offsetHeight - el.clientHeight + 'px'; }
 const growAll = () => $$('#panel textarea, #modalRoot textarea').forEach(growText);
+/* a table that is wider than the screen scrolls sideways. With a keyboard it can only be scrolled once it can take the focus. */
+function scrollKeys() {
+  $$('#app .scroll, #modalRoot .scroll').forEach(el => {
+    const wide = el.scrollWidth > el.clientWidth + 1;
+    if (wide && !el.hasAttribute('tabindex')) { el.tabIndex = 0; el.setAttribute('role', 'group'); const h = el.closest('.card')?.querySelector('h3'); el.setAttribute('aria-label', ((h && h.textContent.trim()) || 'Table') + SCROLL_HINT); }
+    else if (!wide && el.hasAttribute('tabindex')) { el.removeAttribute('tabindex'); el.removeAttribute('role'); el.removeAttribute('aria-label'); }
+  });
+}
+const SCROLL_HINT = ': scrolls sideways';
 function afterChart() {
   const p = P();
   restoreDraft(); growAll();
@@ -5523,7 +5638,7 @@ function tFlow(p) {
     <div class="card"><h3>Oxygen</h3><div class="body stack-s">
       <div class="small">Current: <b>${p.o2.device === 'RA' ? 'Room air' : esc(p.o2.device) + ' at ' + p.o2.flow + ' L/min'}</b>${p.o2Order ? ` · Order: ${p.o2Order.min}–${p.o2Order.max} L/min, target ${p.o2Order.target}` : ''}</div>
       <div class="row-s"><select class="input w-auto" id="o2dev" aria-label="Oxygen device"><option value="RA">Room air</option><option value="NP">Nasal prongs</option><option value="Mask">Simple face mask</option><option value="Venturi">Venturi mask</option><option value="NRB">Non-rebreather mask</option><option value="Trach mask">Tracheostomy mask</option></select>
-      <input class="input w-80 mono" id="o2flow" type="number" min="0" max="15" step="0.5" value="${p.o2.flow}" aria-label="Flow L/min"><span class="small">L/min</span>
+      <input class="input w-80 mono" id="o2flow" type="number" inputmode="decimal" min="0" max="15" step="0.5" value="${p.o2.flow}" aria-label="Flow L/min"><span class="small">L/min</span>
       <button class="btn sm" type="button" data-act="setO2">Apply</button></div></div></div>
   </div>
   <div class="card"><h3>Document vital signs <span class="note">${p.noNews ? 'NEWS2 is not used under 16: compare with age-based normal ranges' : 'NEWS2 ' + (s2 ? 'SpO₂ scale 2 (target 88–92%)' : 'SpO₂ scale 1')}</span></h3><div class="body stack">
@@ -5546,7 +5661,7 @@ function tFlow(p) {
       <div class="iotot"><div><span class="k">This shift in</span><b>${sum(io7, 'in')} mL</b></div><div><span class="k">This shift out</span><b>${sum(io7, 'out')} mL</b></div><div><span class="k">24 h balance</span><b>${sum(io24, 'in') - sum(io24, 'out') > 0 ? '+' : ''}${sum(io24, 'in') - sum(io24, 'out')} mL</b></div></div>
       <div class="row-s"><select class="input w-auto" id="ioKind" aria-label="Intake or output"><option value="in">Intake</option><option value="out">Output</option></select>
         <select class="input w-auto" id="ioCat" aria-label="Intake or output type"><option>PO</option><option>IV</option><option>Tube feed</option><option>Urine</option><option>Emesis</option><option>Stool</option><option>Drain</option></select>
-        <input class="input w-80 mono" id="ioMl" type="number" min="0" placeholder="mL" aria-label="Volume mL"><button class="btn sm" type="button" data-act="addIO">Add</button></div>
+        <input class="input w-80 mono" id="ioMl" type="number" inputmode="numeric" min="0" placeholder="mL" aria-label="Volume mL"><button class="btn sm" type="button" data-act="addIO">Add</button></div>
       <table class="simple small"><tbody>${[...p.io].sort((a, b) => b.t - a.t).slice(0, 8).map(i => `<tr><td class="mono">${hm(i.t)}</td><td>${i.kind === 'in' ? 'In' : 'Out'} · ${esc(i.cat)}</td><td class="mono">${i.ml} mL</td><td class="muted">${esc(i.by || 'Prior shift')}</td></tr>`).join('')}</tbody></table>
     </div></div>
     <div class="card"><h3>Glucose &amp; weight</h3><div class="body stack">
@@ -5604,12 +5719,12 @@ function tAssess(p) {
   <div class="card" data-sec="sys"><h3>Head-to-toe assessment <span class="note">Tick “Within defined limits” or record findings</span></h3><div class="body"><div class="systems">
     ${SYSTEMS.map(([k, l, f]) => `<fieldset class="sys"><legend>${l}</legend><label class="chk"><input type="checkbox" id="wdl-${k}"> Within defined limits</label>
       <div class="chks">${f.map((x, i) => `<label class="chk"><input type="checkbox" id="f-${k}-${i}" value="${esc(x)}"> ${esc(x)}</label>`).join('')}</div>
-      <input class="input" id="c-${k}" placeholder="Comment"></fieldset>`).join('')}
+      <input class="input" id="c-${k}" placeholder="Comment" aria-label="${l}: comment"></fieldset>`).join('')}
   </div><div class="savebar"><span class="count" id="sysCount" aria-live="polite"></span><button class="btn" type="button" data-act="saveSystems">Save assessment</button></div></div></div>
   <div class="grid2c">
     ${p.orders.some(o => o.task === 'ciwa' && o.status !== 'dc') ? `<div class="card span2" data-sec="ciwa"><h3>Alcohol withdrawal (CIWA-Ar) <span class="note">Total <b id="ciwaTot">—</b></span></h3><div class="body stack-s">
       ${monitor(p).ciwaNote ? `<div class="obs small"><b>What you see and what ${esc(p.pref)} tells you:</b> ${esc(monitor(p).ciwaNote)}</div>` : ''}
-      <div class="vform">${CIWA.map(([l, max, anchors], i) => `<div class="field"><label for="ciwa${i}">${l} (0–${max})</label><input class="input mono" id="ciwa${i}" type="number" min="0" max="${max}" data-live="ciwa"><div class="small muted">${esc(anchors)}</div></div>`).join('')}</div>
+      <div class="vform">${CIWA.map(([l, max, anchors], i) => `<div class="field"><label for="ciwa${i}">${l} (0–${max})</label><input class="input mono" id="ciwa${i}" type="number" inputmode="numeric" min="0" max="${max}" data-live="ciwa"><div class="small muted">${esc(anchors)}</div></div>`).join('')}</div>
       <div class="small muted">Under 10 minimal · 10–15 mild · 16–20 moderate · over 20 severe.</div>
       <div class="row end"><button class="btn sm" type="button" data-act="saveCiwa">Save CIWA-Ar</button></div></div></div>` : ''}
     <div class="card" data-sec="braden"><h3>Braden scale <span class="note">Total <b id="bradenTot">—</b></span></h3><div class="body stack-s">${BRADEN.map(([l, o], i) => `<div class="field"><label for="br${i}">${l}</label><select class="input" id="br${i}" data-live="braden"><option value="">Select</option>${o.map(x => `<option value="${x[0]}">${esc(x)}</option>`).join('')}</select></div>`).join('')}<div class="row end"><button class="btn sm" type="button" data-act="saveBraden">Save Braden</button></div></div></div>
@@ -5682,7 +5797,7 @@ function tResults(p) {
   const tests = [...new Set(p.results.map(r => r.test))];
   return `${un.map(r => `<div class="card ${r.critical ? 'critcard' : 'attn'}"><h3>${r.critical ? 'CRITICAL RESULT' : 'New result'} — acknowledge</h3><div class="body stack-s">
     <div><b>${esc(r.test)}: ${esc(r.value)} ${esc(r.unit)}</b> <span class="muted">(ref ${esc(r.ref)}) · ${hm(r.t)}</span></div>
-    <div class="row-s"><select class="input w-auto" id="ackHow-${r.id}"><option value="">Prescriber notification…</option><option>Prescriber notified by SBAR</option><option>Will notify prescriber now</option><option>Prescriber already aware</option></select><button class="btn sm" type="button" data-act="ackResult" data-id="${r.id}">Acknowledge</button></div></div></div>`).join('')}
+    <div class="row-s"><select class="input w-auto" id="ackHow-${r.id}" aria-label="Prescriber notification for ${esc(r.test)}"><option value="">Prescriber notification…</option><option>Prescriber notified by SBAR</option><option>Will notify prescriber now</option><option>Prescriber already aware</option></select><button class="btn sm" type="button" data-act="ackResult" data-id="${r.id}">Acknowledge</button></div></div></div>`).join('')}
   <div class="card"><h3>Laboratory</h3><div class="scroll"><table class="simple"><thead><tr><th>Test</th><th>Latest</th><th>Flag</th><th>Previous</th><th>Reference</th></tr></thead><tbody>
     ${tests.map(tn => { const rs = p.results.filter(r => r.test === tn).sort((a, b) => b.t - a.t); const l = rs[0], pr = rs[1];
       return `<tr><td>${esc(tn)}</td><td class="mono ${l.flag === 'C' ? 'tx-red' : l.flag ? 'tx-amber' : ''}"><b>${esc(l.value)}</b> ${esc(l.unit)} <span class="muted small">${hm(l.t)}</span></td><td>${l.flag === 'C' ? '<span class="pill crit">Critical</span>' : l.flag ? `<span class="pill warn">${l.flag}</span>` : ''}</td><td class="mono small">${pr ? esc(pr.value) + ' · ' + hm(pr.t) : ''}</td><td class="mono small">${esc(l.ref)}</td></tr>`; }).join('')}
@@ -5730,7 +5845,7 @@ function tMedrec(p) {
   return `<div class="card"><h3>Home medications ${p.medrecDone ? '<span class="pill ok">Reconciled</span>' : '<span class="pill warn">Not reconciled</span>'}</h3>
     ${p.medrecHint && !p.medrecDone ? `<div class="body small muted">${esc(p.medrecHint)}</div>` : ''}
     <div class="scroll"><table class="simple wide"><thead><tr><th>Medication (${esc(p.homeListSource || 'admission list')})</th>${bottles ? '<th>Pill bottle</th>' : ''}<th>Last dose taken</th><th>Source</th>${hasDisc ? '<th>Matches?</th>' : ''}<th>Verified</th></tr></thead><tbody>
-    ${p.homeMeds.map((h, i) => h.onlyBottle && !bottles ? '' : `<tr><td>${esc(h.med)}</td>${bottles ? `<td>${esc(h.bottle || '—')}</td>` : ''}<td>${p.medrecDone ? esc(h.last) : `<input class="input" id="mrLast${i}" value="${esc(h.last)}" placeholder="e.g. yesterday 2100">`}</td><td>${p.medrecDone ? esc(h.source) : `<select class="input" id="mrSrc${i}"><option value="">Select</option>${['Patient', 'Family member', 'Pharmacy list', 'Pill bottles', 'Emergency record'].map(s => `<option${h.source === s ? ' selected' : ''}>${s}</option>`).join('')}</select>`}</td>${hasDisc ? `<td>${p.medrecDone ? esc(h.marked || '') : h.disc != null ? `<select class="input" id="mrDisc${i}"><option value="">Select</option><option>Matches</option><option>Discrepancy</option></select>` : ''}</td>` : ''}<td>${p.medrecDone ? '✓' : `<input type="checkbox" id="mrOk${i}" aria-label="Verified">`}</td></tr>`).join('')}
+    ${p.homeMeds.map((h, i) => h.onlyBottle && !bottles ? '' : `<tr><td>${esc(h.med)}</td>${bottles ? `<td>${esc(h.bottle || '—')}</td>` : ''}<td>${p.medrecDone ? esc(h.last) : `<input class="input" id="mrLast${i}" value="${esc(h.last)}" placeholder="e.g. yesterday 2100" aria-label="Last dose taken: ${esc(h.med)}">`}</td><td>${p.medrecDone ? esc(h.source) : `<select class="input" id="mrSrc${i}" aria-label="Source: ${esc(h.med)}"><option value="">Select</option>${['Patient', 'Family member', 'Pharmacy list', 'Pill bottles', 'Emergency record'].map(s => `<option${h.source === s ? ' selected' : ''}>${s}</option>`).join('')}</select>`}</td>${hasDisc ? `<td>${p.medrecDone ? esc(h.marked || '') : h.disc != null ? `<select class="input" id="mrDisc${i}" aria-label="Matches? ${esc(h.med)}"><option value="">Select</option><option>Matches</option><option>Discrepancy</option></select>` : ''}</td>` : ''}<td>${p.medrecDone ? '✓' : `<label class="tick"><input type="checkbox" id="mrOk${i}" aria-label="Verified: ${esc(h.med)}"></label>`}</td></tr>`).join('')}
   </tbody></table></div>${p.medrecDone ? '' : `<div class="body stack-s"><div class="field"><label for="mrNote">Discrepancies or concerns for the prescriber</label><textarea class="input" id="mrNote" rows="2"></textarea></div><div class="row end"><button class="btn" type="button" data-act="medrec">Complete medication reconciliation</button></div></div>`}</div>`;
 }
 
@@ -5751,7 +5866,7 @@ const REPORT_CSS = `.rp{background:#FFFFFF;color:#1F2933;font-family:Calibri,"Se
 .rp th,.rp td{text-align:left;padding:3px 6px;border-bottom:1px solid #E3ECE9;vertical-align:top}
 .rp th{background:#E6EAF0;font-size:10px;text-transform:uppercase;letter-spacing:.05em;color:#536070}
 .rp tr{break-inside:avoid}
-.rp .none{color:#8A9C9D;font-style:italic}
+.rp .none{color:#536070;font-style:italic}
 .rp .mono{font-family:"Atkinson Hyperlegible Mono",Consolas,monospace}
 .rp .held{color:#9A5B00;font-weight:600} .rp .given{color:#2B7A3A;font-weight:600}
 .rp .ov{color:#B5364A}
@@ -5872,7 +5987,7 @@ function signInCard() {
 function viewStart() {
   const floor = f => Object.keys(UNITS).filter(k => UNITS[k].floor === f);
   return `<section class="start wrap">
-    <a class="linkbtn bk" href="https://opensourcenursing.ca/">OpenSourceNursing.ca home</a>
+    <div class="lobbytop"><a class="linkbtn bk" href="https://opensourcenursing.ca/">OpenSourceNursing.ca home</a><a class="linkbtn" href="https://opensourcenursing.ca/ehrsim-fr" lang="fr-CA" hreflang="fr-CA">Français</a></div>
     <div class="lobby"><div class="lobby-sign"><span class="ls-mark" aria-hidden="true"><svg viewBox="0 0 32 32" width="78%" height="78%" aria-hidden="true"><path d="M9 7h4.5v6.75h5V7H23v18h-4.5v-7h-5v7H9z" fill="currentColor"/></svg></span><div><p class="eyebrow">Open Source Nursing · Simulation</p><h1>${HOSPITAL}</h1><p class="ls-sub">Nursing simulation electronic health record</p></div></div></div>
     <div class="directory" aria-label="Floor directory">
       ${[5, 4, 1].map(f => `<div class="floor"><div class="floornum"><span>Floor</span><b>${f}</b></div><div class="floorunits f${f}">${floor(f).map(unitTile).join('')}</div></div>`).join('')}
@@ -6093,12 +6208,13 @@ async function givePDF(bytes, name, done, share) {
   }
 }
 const ON_IOS = /iPad|iPhone|iPod/.test(navigator.userAgent) || (navigator.platform === 'MacIntel' && navigator.maxTouchPoints > 1);
-/* hands the labels PDF to the share sheet (Print, Save to Files, AirDrop), or downloads it where there is no share sheet */
+/* Hands the labels PDF to the share sheet on an iPad or iPhone (Print, Save to Files, AirDrop) and downloads it anywhere else, like the
+   shift report. A computer also has a share window, but with no Print or Save in it, so "Save as PDF" used to open a window for sending the file. */
 async function labelsPDF() {
   const sc = SCN[ui.labelsId]; if (!sc) return;
   let pdf; try { pdf = buildLabelsPDF(sc, !!ui.labelsOnly, $('#labelFilter') ? $('#labelFilter').value : ''); } catch (e) { toast('The labels PDF could not be made.'); return; }
   const name = `Labels - ${String(sc.unit.name).split(' — ')[0]} - ${openTitle(sc)}`.replace(/[^\w\s.-]/g, '').replace(/\s+/g, ' ').trim().slice(0, 90) + '.pdf';
-  await givePDF(pdf.bytes, name, 'Labels PDF downloaded', true);
+  await givePDF(pdf.bytes, name, 'Labels PDF downloaded', ON_IOS);
 }
 function viewLabels() {
   const sc = SCN[ui.labelsId]; if (!sc) { ui.view = S ? 'census' : 'start'; return S ? viewCensus() : viewStart(); }
@@ -6150,7 +6266,7 @@ function tDischarge(p) {
   return `<div class="card"><h3>Discharge medication reconciliation ${done ? '<span class="pill ok">Completed</span>' : '<span class="pill warn">Not done</span>'}</h3><div class="body stack">
     <div class="small muted">Compare what the patient took before admission with the discharge medication orders. Decide what each one is, so the patient and the next provider know exactly what changed.</div>
     <div class="scroll"><table class="simple"><thead><tr><th>Medication</th><th>Before admission</th><th>Discharge order</th><th>Status</th></tr></thead><tbody>
-      ${p.dischargeRec.map((r, i) => `<tr><td><b>${esc(r.med)}</b></td><td>${esc(r.home || '—')}</td><td>${esc(r.discharge || '—')}</td><td>${done ? esc(p.dcRecAnswers[i]) : `<select class="input" id="dc${i}"><option value="">Select</option>${DC_CHOICES.map(c => `<option>${c}</option>`).join('')}</select>`}</td></tr>`).join('')}
+      ${p.dischargeRec.map((r, i) => `<tr><td><b>${esc(r.med)}</b></td><td>${esc(r.home || '—')}</td><td>${esc(r.discharge || '—')}</td><td>${done ? esc(p.dcRecAnswers[i]) : `<select class="input" id="dc${i}" aria-label="Status of ${esc(r.med)}"><option value="">Select</option>${DC_CHOICES.map(c => `<option>${c}</option>`).join('')}</select>`}</td></tr>`).join('')}
     </tbody></table></div>
     ${done ? '' : '<div class="row end"><button class="btn" type="button" data-act="dcRec">Complete reconciliation</button></div>'}</div></div>
   <div class="card"><h3>Discharge ${p.discharged ? `<span class="pill ok">Left at ${hm(p.discharged.t)}</span>` : ''}</h3><div class="body stack">
@@ -6170,6 +6286,7 @@ function debriefRows(pid) {
   return (DEBRIEF || []).filter(d => d.pid === pid && (!d.role || d.role === S.role)).map(d => {
     if (d.ev && !S.fired.includes(d.ev)) return { ...d, r: null, why2: 'Not reached: the event hadn’t happened when you ended the shift.' };
     let r; try { r = d.fn(p, S); } catch (e) { r = false; }
+    if (r !== null) r = !!r;   // a result is met, missed or not applicable, never anything in between
     return { ...d, r, why2: r === null ? 'Not applicable this time.' : '' };
   });
 }
@@ -6256,7 +6373,8 @@ function loadSettings() { try { const r = localStorage.getItem(SKEY); return r ?
 
 /* ---------------- modal ---------------- */
 function modal(title, body, foot, wide) {
-  ui.modal = true; document.documentElement.classList.add('modalopen');
+  if (!ui.modal) modalFrom = focusKey(document.activeElement) || focusWant;   // where the focus goes back to when the window closes
+  ui.modal = true; document.documentElement.classList.add('modalopen'); behind(true);
   $('#modalRoot').innerHTML = `<div class="scrim"><div class="modal ${wide ? 'wide' : ''}" role="dialog" aria-modal="true" aria-labelledby="mTitle" tabindex="-1">
     <header><h2 id="mTitle">${title}</h2><button class="x" type="button" data-act="closeModal" aria-label="Close">×</button></header>
     <div class="mbody">${body}</div><footer>${foot}</footer></div></div>`;
@@ -6264,6 +6382,8 @@ function modal(title, body, foot, wide) {
     const root = $('#modalRoot'); if (root.contains(document.activeElement)) return;
     const first = root.querySelector('.mbody input, .mbody select, .mbody textarea'), box = root.querySelector('.modal');
     (first && (first.inputMode === 'none' || !matchMedia('(pointer:coarse)').matches) ? first : box)?.focus({ preventScroll: true });
+    const mb = root.querySelector('.mbody'); if (mb && mb.scrollHeight > mb.clientHeight + 1 && !mb.querySelector('input, select, textarea, button')) mb.tabIndex = 0;   // a long window with only text in it can be scrolled with the keyboard
+    scrollKeys();
   }, 30);
 }
 /* the part of the screen that is left when the on-screen keyboard is open */
@@ -6276,7 +6396,13 @@ function fitKeyboard() {
   if (open && ui.modal) { const el = document.activeElement; if (el && el.closest('.mbody')) el.scrollIntoView({ block: 'center' }); }
 }
 if (window.visualViewport) { visualViewport.addEventListener('resize', fitKeyboard); visualViewport.addEventListener('scroll', fitKeyboard); }
-function closeModal() { document.documentElement.classList.remove('modalopen'); stashDraft(); ui.modal = false; ui.md = null; $('#modalRoot').innerHTML = ''; if (renderPending) render(); }
+/* while a window is open, the page behind it cannot be reached with Tab or by a screen reader */
+function behind(on) { $$('.appbar, #noticeBar, #app, .foot').forEach(el => { el.inert = on; }); }
+function closeModal() {
+  const k = modalFrom; modalFrom = null;
+  document.documentElement.classList.remove('modalopen'); behind(false); stashDraft(); ui.modal = false; ui.md = null; $('#modalRoot').innerHTML = '';
+  if (renderPending) { focusWant = k; render(); focusWant = null; } else refocus(k);
+}
 function info(title, text, cls = '') { modal(title, `<div class="alertbox ${cls}">${text}</div>`, `<button class="btn" type="button" data-act="closeModal">OK</button>`); }
 function after(msg) { closeModal(); render(); if (msg) toast(msg); }
 function toast(msg) { const el = $('#toast'); el.textContent = msg; el.hidden = false; clearTimeout(toast.t); toast.t = setTimeout(() => { el.hidden = true; }, Math.min(9000, Math.max(2600, msg.length * 65))); }   // a longer message stays up long enough to read
@@ -6336,10 +6462,10 @@ function drawDoc(keep = {}) {
       ${g ? `<div class="field"><label for="mdAmt">Amount given${range ? ' (dose within range)' : ''}</label><input class="input" id="mdAmt" value="${esc(keep.mdAmt || '')}" placeholder="e.g. 2 tabs, 0.5 mL"></div>` :
         `<div class="field"><label for="mdWhy">Reason not given</label><select class="input" id="mdWhy"><option value="">Select a reason</option>${NOT_GIVEN.map(x => `<option${keep.mdWhy === x ? ' selected' : ''}>${x}</option>`).join('')}</select></div>`}
       ${g ? siteField(p, m, keep) : ''}
-      ${m.needsBG ? `<div class="field"><label for="mdBG">Blood glucose (mmol/L)</label><input class="input mono" id="mdBG" value="${esc(keep.mdBG ?? (latestBG && now() - latestBG.t <= 30 ? latestBG.v : ''))}"></div>` : ''}
+      ${m.needsBG ? `<div class="field"><label for="mdBG">Blood glucose (mmol/L)</label><input class="input mono" id="mdBG" inputmode="decimal" value="${esc(keep.mdBG ?? (latestBG && now() - latestBG.t <= 30 ? latestBG.v : ''))}"></div>` : ''}
       ${prn && g ? `<div class="field"><label for="mdReason">Reason for PRN</label><input class="input" id="mdReason" value="${esc(keep.mdReason || '')}" placeholder="e.g. pain 7/10 right knee"></div>
-        <div class="field"><label for="mdPain">Pain before (0–10)</label><input class="input mono" id="mdPain" type="number" min="0" max="10" value="${esc(keep.mdPain || '')}"></div>` : ''}
-      ${prn && g && (m.controlled || m.holdRule?.rr) ? `<div class="field"><label for="mdRR">RR before</label><input class="input mono" id="mdRR" type="number" value="${esc(keep.mdRR || '')}"></div>
+        <div class="field"><label for="mdPain">Pain before (0–10)</label><input class="input mono" id="mdPain" type="number" inputmode="numeric" min="0" max="10" value="${esc(keep.mdPain || '')}"></div>` : ''}
+      ${prn && g && (m.controlled || m.holdRule?.rr) ? `<div class="field"><label for="mdRR">RR before</label><input class="input mono" id="mdRR" type="number" inputmode="numeric" value="${esc(keep.mdRR || '')}"></div>
         <div class="field"><label for="mdPoss">POSS before</label><select class="input" id="mdPoss"><option value="">Select</option>${['S', '1', '2', '3', '4'].map(x => `<option${keep.mdPoss === x ? ' selected' : ''}>${x}</option>`).join('')}</select></div>` : ''}
       ${g && m.highAlert ? `<div class="field"><label for="mdDC">Independent double check by</label><input class="input" id="mdDC" value="${esc(keep.mdDC || '')}" placeholder="Name of second nurse"></div>` : ''}
       ${g && m.controlled ? `<div class="field"><label for="mdWaste">Amount wasted</label><input class="input" id="mdWaste" value="${esc(keep.mdWaste || '')}" placeholder="e.g. none, 1 mg"></div><div class="field"><label for="mdWit">Waste witnessed by</label><input class="input" id="mdWit" value="${esc(keep.mdWit || '')}"></div>` : ''}
@@ -6500,8 +6626,8 @@ const ACT = {
   mdSave,
   reassess(el) { const d = P().prn.find(x => x.id === el.dataset.id); ui.reId = d.id;
     modal('PRN reassessment', `${forPt(P())}<div class="summary">Dose given ${hm(d.t)} · ${esc(d.amount)} · ${esc(d.reason || '')}${d.prePain != null ? ' · pain before ' + d.prePain + '/10' : ''}</div><div class="vform">
-      <div class="field"><label for="raPain">Pain now (0–10)</label><input class="input mono" id="raPain" type="number" min="0" max="10"></div>
-      <div class="field"><label for="raRR">RR</label><input class="input mono" id="raRR" type="number"></div>
+      <div class="field"><label for="raPain">Pain now (0–10)</label><input class="input mono" id="raPain" type="number" inputmode="numeric" min="0" max="10"></div>
+      <div class="field"><label for="raRR">RR</label><input class="input mono" id="raRR" type="number" inputmode="numeric"></div>
       <div class="field"><label for="raPoss">POSS</label><select class="input" id="raPoss"><option value="">—</option>${['S', '1', '2', '3', '4'].map(x => `<option>${x}</option>`).join('')}</select></div></div>
       <div class="field"><label for="raNote">Effect / comment</label><input class="input" id="raNote" placeholder="e.g. resting comfortably, pain improved"></div>`,
     `<button class="btn ghost" type="button" data-act="closeModal">Cancel</button><button class="btn" type="button" data-act="reGo">Save reassessment</button>`); },
@@ -6511,8 +6637,8 @@ const ACT = {
   docInf(el) { ui.infId = el.dataset.id; const o = P().orders.find(x => x.id === ui.infId);
     modal('Document infusion', `${forPt(P())}<div class="summary"><b>${esc(o.med.name)}</b><span>${esc(o.med.route)} · ordered ${esc(o.med.infusion)}</span>${o.med.conc ? `<span class="muted">Concentration: ${esc(o.med.conc)}</span>` : ''}${o.med.pump && !P().infusionLog.some(x => x.orderId === o.id) ? `<span class="tx-amber">Pump display now: ${esc(o.med.pump)}</span>` : ''}</div><div class="vform">
       <div class="field"><label for="ifAct">Action</label><select class="input" id="ifAct"><option>Verified rate, line and site</option><option>Hung new bag</option><option>Changed rate</option><option>Paused / stopped</option></select></div>
-      <div class="field"><label for="ifRate">Rate (mL/h)</label><input class="input mono" id="ifRate" value="${esc(o.med.rateMl != null || !/mL\/h/.test(o.med.infusion) ? '' : String(parseFloat(o.med.infusion)))}" placeholder="mL/h"></div>
-      <div class="field"><label for="ifVol">Volume infused since last entry (mL)</label><input class="input mono" id="ifVol" type="number"></div></div>`,
+      <div class="field"><label for="ifRate">Rate (mL/h)</label><input class="input mono" id="ifRate" inputmode="decimal" value="${esc(o.med.rateMl != null || !/mL\/h/.test(o.med.infusion) ? '' : String(parseFloat(o.med.infusion)))}" placeholder="mL/h"></div>
+      <div class="field"><label for="ifVol">Volume infused since last entry (mL)</label><input class="input mono" id="ifVol" type="number" inputmode="decimal"></div></div>`,
     `<button class="btn ghost" type="button" data-act="closeModal">Cancel</button><button class="btn" type="button" data-act="infGo">Save</button>`); },
   infGo() { const p = P(), o = p.orders.find(x => x.id === ui.infId), t = now(), rate = val('ifRate') + ' mL/h', vol = num('ifVol');
     p.infusionLog.push({ t, orderId: o.id, action: val('ifAct'), rate, by: S.student, student: true });
@@ -6638,10 +6764,10 @@ const ACT = {
   openReport() { L(null, 'report', 'Opened shift report'); ui.view = 'report'; render(); window.scrollTo({ top: 0 }); },
   reportPdf() { let pdf; try { pdf = buildReportPDF(); } catch (e) { return toast('The PDF could not be made. Take screenshots of this page and tell your instructor.'); }
     L(null, 'report', 'Saved shift report as a PDF');
-    return givePDF(pdf.bytes, `Shift report - ${S.student.replace(/[^\p{L}\p{N}\s-]/gu, '').trim()} - ${new Date(S.started).toISOString().slice(0, 10)}.pdf`, 'Report PDF downloaded', ON_IOS); },
+    return givePDF(pdf.bytes, `Shift report - ${S.student.replace(/[^\p{L}\p{N}\s-]/gu, '').trim()} - ${fmtDT(S.started).slice(0, 10)}.pdf`, 'Report PDF downloaded', ON_IOS); },
   printReport() { L(null, 'report', 'Printed / saved shift report'); try { window.print(); } catch (e) { toast('Printing is not available here — use Download report.'); } },
   async downloadReport() {
-    const name = `Shift report - ${S.student.replace(/[^\w\s-]/g, '')} - ${new Date(S.started).toISOString().slice(0, 10)}.html`;
+    const name = `Shift report - ${S.student.replace(/[^\w\s-]/g, '')} - ${fmtDT(S.started).slice(0, 10)}.html`;
     const doc = `<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Shift report — ${esc(S.student)}</title><style>body{margin:0;padding:24px;background:#F3F5F8}@media print{body{background:#fff;padding:0}.rp{border:0;padding:0;max-width:none}}${REPORT_CSS}</style></head><body>${reportHTML()}</body></html>`;
     L(null, 'report', 'Downloaded shift report');
     try {
@@ -6746,10 +6872,10 @@ function doScan(raw, onscreen) {
 /* ---------------- events & init ---------------- */
 document.addEventListener('click', e => {
   const el = e.target.closest('[data-act]'); if (!el || el.tagName === 'FORM') return;
-  const fn = ACT[el.dataset.act]; if (fn) { e.preventDefault(); stashDraft(ui.modal || KEEPS.has(el.dataset.act) ? null : el.closest('#panel .card')); fn(el, e); }
+  const fn = ACT[el.dataset.act]; if (fn) { e.preventDefault(); stashDraft(ui.modal || KEEPS.has(el.dataset.act) ? null : el.closest('#panel .card')); focusWant = focusKey(el); try { fn(el, e); } finally { focusWant = null; } }
 });
 document.addEventListener('touchstart', () => { }, { passive: true });   // iPad Safari only shows :active styles when the page listens for touch
-window.addEventListener('resize', () => { pinBars(); navEdges(); growAll(); });
+window.addEventListener('resize', () => { pinBars(); navEdges(); growAll(); scrollKeys(); });
 document.addEventListener('input', e => { if (e.target.tagName === 'TEXTAREA') growText(e.target); });
 document.addEventListener('input', e => {
   if (e.target.id === 'labelFilter') { const q = e.target.value.trim().toLowerCase(); $$('#labelGrid .medlabel').forEach(el => { el.hidden = !!q && !el.dataset.name.includes(q); }); }
@@ -6758,6 +6884,30 @@ document.addEventListener('submit', e => {
   if (e.target.closest('[data-act="scanSubmit"]')) { e.preventDefault(); const v = val('scanIn'); if (v) doScan(v, false); }
   if (e.target.closest('[data-act="mdScanSubmit"]')) { e.preventDefault(); const v = val('mdScanIn'); if (v) mdScan(v); }
 });
+/* ---- a handheld scanner works wherever the cursor is ----
+   A scanner types its code in a few hundredths of a second and ends with Enter. When the cursor was in no box, those keys went nowhere and the
+   Enter pressed whichever button had the focus, which could file a dose that had not been scanned. Keys that arrive at that speed are collected
+   here and read as a scan. Nobody types five keys and Enter with under 80 ms between each, so typing is never taken for a scan. */
+let wedge = '', wedgeAt = 0, wedgeList = null;
+document.addEventListener('keydown', e => {
+  if (e.ctrlKey || e.metaKey || e.altKey || e.isComposing || e.key === 'Shift') return;
+  if (e.target.matches?.('input:not([type=checkbox]):not([type=radio]), textarea, [contenteditable]')) { wedge = ''; return; }   // typing in a box, the scan boxes included, goes on as before
+  const t = performance.now(), fast = t - wedgeAt < 80;
+  if (e.key.length === 1) {
+    if (!fast) { wedge = ''; wedgeList = e.target.tagName === 'SELECT' ? { el: e.target, id: e.target.id, v: e.target.value } : null; }
+    wedge += e.key; wedgeAt = t; return;
+  }
+  const code = wedge, list = wedgeList; wedge = ''; wedgeList = null;
+  if (e.key !== 'Enter' || !fast || code.length < 5) return;
+  e.preventDefault(); e.stopPropagation();   // this Enter ends the code: it is not a press of the button that has the focus
+  if (list) {   // a drop-down list had the focus and took the scanner's letters as a choice ("R" for Room air): put back what it said
+    const el = list.el.isConnected ? list.el : list.id && document.getElementById(list.id);
+    if (el && el.value !== list.v) { el.value = list.v; el.dispatchEvent(new Event('input', { bubbles: true })); el.dispatchEvent(new Event('change', { bubbles: true })); }
+  }
+  if ($('#mdScanIn')) mdScan(code);
+  else if ($('#scanIn') && !ui.modal) doScan(code, false);
+  else toast(ui.modal ? 'Close this window, then scan again.' : 'Open the patient’s MAR, then scan.');
+}, true);
 document.addEventListener('keydown', e => {
   if (e.key === 'Escape' && ui.modal) closeModal();
   if (e.key === 'Enter' && e.target.matches('tr[data-act]')) ACT[e.target.dataset.act](e.target);
@@ -6780,7 +6930,9 @@ if (S && (!S.scenario || !useScenario(S.scenario))) { S = null; try { localStora
 if (S) { ui.view = S.ended ? 'debrief' : 'census'; } else ui.view = 'start';
 try { const k = JSON.parse(sessionStorage.getItem(DKEY) || 'null'); if (k && S && k.shift === S.shiftId) Object.assign(DRAFTS, k.d); } catch (e) { }
 if (history.state && history.state.v && (!S || history.state.shift === S.shiftId)) goPlace(history.state);
-const fresh = !(history.state && history.state.v), link0 = location.hash; render(); clockWake(); setInterval(tick, 1000);
+const fresh = !(history.state && history.state.v), link0 = location.hash;
+try { render(); } catch (err) { if (!S) throw err; shelve(); render(); }
+sysNote(); clockWake(); setInterval(tick, 1000);
 if (fresh && link0) { history.replaceState(history.state, '', location.pathname + location.search + link0); readLink(); }
 /* what the camera should ask for next while a dose is being documented; null closes the camera */
 window.scanNext = function () {
