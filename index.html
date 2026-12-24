@@ -451,7 +451,7 @@ main a:not([class]){color:var(--accent-ink)}   /* links in running text: never t
 .hl-sub::after{content:"";display:inline-block;width:8px;height:8px;margin-left:9px;vertical-align:.12em;border-right:2.5px solid currentColor;border-top:2.5px solid currentColor;transform:rotate(45deg)}
 .hl-text{display:flex;flex-direction:column;gap:8px}
 .hl-cover{display:block;width:100%;height:auto;border-radius:3px;box-shadow:0 0 0 1px rgba(30,58,95,.18),0 8px 22px rgba(15,23,34,.2)}
-.hl-shot{display:block;width:100%;height:auto;border-radius:6px;margin:0 0 8px}
+.hl-shot{display:block;width:100%;height:auto;border:1px solid var(--line);border-radius:6px;margin:0 0 8px}
 @media (max-width:60em){.hl-books{grid-template-columns:1fr}}
 /* three books side by side: each cover goes above its title */
 @media (min-width:60.0625em){.hl-book{grid-template-columns:1fr;gap:20px 0;align-content:start}.hl-book .hl-cover{width:210px}.hl-book h3{font-size:1.375rem}}
@@ -1050,17 +1050,18 @@ html body main>:last-child{margin-bottom:0}
     }).join('') + '</ul></div>';
   }
 
-  /* The three textbooks with their covers, then the simulator and the games. Pictures are drawn by _tools/make_home_pictures.py. */
+  /* The three textbooks with their covers, then the simulator and the games. The covers are drawn by _tools/make_home_pictures.py;
+     the simulator and the games show screenshots, taken by _tools/make_home_screenshots.py (games/index.html uses the two game ones). */
   var SHOTS = {
     medsurg: ['assets/img/home/medsurg-cover-95df7c1e.svg', 'Cover of Medical-Surgical Nursing: A Canadian Open Text'],
     skills: ['assets/img/home/clinical-skills-cover-d2b41afd.svg', 'Cover of Clinical Nursing Skills: A Canadian Open Text'],
     math: ['assets/img/home/survival-math-cover-f96c1829.svg', 'Cover of Survival Math: A Canadian Open Text'],
-    sim: ['assets/img/home/ehr-simulator-0cbb3dc6.svg', 'Drawing of a medication record on a computer screen, with two doses given, one due and one for later.'],
-    game: ['assets/img/home/critical-cues-304b677a.svg', 'Drawing of a bedside monitor. The low oxygen saturation, 86%, is ringed in red.'],
-    rosie: ['assets/img/home/rosies-rounds-63ced94f.svg', 'Drawing of a phone showing a flash-card quiz question, with the right answer, tachycardia, ticked in green.']
+    sim: ['assets/img/home/ehr-simulator-shot-818c4625.webp', 'Screenshot of a patient\'s chart in the simulator, open at vital signs. A bedside monitor shows the heart rate, blood pressure, oxygen saturation and respiratory rate.'],
+    game: ['assets/img/home/critical-cues-shot-f31d272c.webp', 'Screenshot of Critical Cues. A nurse stands in a patient\'s room on a hospital unit while an urgent call asks, Where do you go first?'],
+    rosie: ['assets/img/home/rosies-rounds-shot-25a82ae3.webp', 'Screenshot of the Rosie\'s Rounds title screen. Rosie, a smiling red blood cell, stands beside the two games: Cell Yeah! for anatomy and physiology, and Patho Pursuit for med-surg key terms.']
   };
   function shot(k) {
-    return '<img class="hl-shot" src="' + SHOTS[k][0] + '" width="640" height="360" alt="' + esc(SHOTS[k][1]) + '" decoding="async">';
+    return '<img class="hl-shot" src="' + SHOTS[k][0] + '" width="640" height="360" alt="' + esc(SHOTS[k][1]) + '" loading="lazy" decoding="async">';
   }
   function cover(k) {
     return '<img class="hl-cover" src="' + SHOTS[k][0] + '" width="612" height="792" alt="' + esc(SHOTS[k][1]) + '" decoding="async">';

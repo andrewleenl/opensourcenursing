@@ -1,0 +1,100 @@
+"""Takes the three screenshots shown on the homepage ("Simulator and games") and on the games page, into assets/img/home.
+
+Run from the site folder:   python _tools/make_home_screenshots.py              (all three)
+                            python _tools/make_home_screenshots.py sim          (one: sim, critical-cues or rosies-rounds)
+
+- The simulator is opened from this folder in Microsoft Edge through Playwright, as the simulator checks do.
+- Each game is run from its project folder with Godot, in a window placed off the screen. A game whose project or
+  Godot is not on this computer is skipped.
+
+It prints the new file names. Put them in SHOTS in index.html and in the two <img> tags of games/index.html.
+The name changes when the picture changes, and a game's picture changes a little on every run, because the game is
+moving when it is taken. If a screen shows something new, bring its alt text up to date as well.
+
+The simulator screenshot is taken at the start of a shift, before any dose is given or held, so that the picture
+shows no clinical action that could be wrong.
+"""
+import glob, hashlib, io, os, subprocess, sys, tempfile
+
+from PIL import Image
+
+OUT = "assets/img/home"
+SIZE = (1280, 720)            # shown at 640 x 360, so it stays sharp on a high-density screen
+HOME = os.path.expanduser("~")                      # the game projects are kept outside this repository
+GODOT = os.path.join(HOME, "GameDev", "Godot", "Godot_v4.7.2-stable_win64_console.exe")
+GAMES = os.path.join(HOME, "GameDev", "Projects")
+AWAY = ["--resolution", "%dx%d" % SIZE, "--position", "-6000,-6000"]
+
+
+def simulator():
+    """The Vitals & I&O page of the first patient in simulation c1 (4 North), as a student sees it at 07:30."""
+    sys.path.insert(0, os.path.join(os.path.dirname(os.path.abspath(__file__)), "sim_checks"))
+    from simlib import serve, launch
+    from playwright.sync_api import sync_playwright
+    base = serve()
+    with sync_playwright() as p:
+        b = launch(p)
+        pg = b.new_page(viewport={"width": 1024, "height": 576}, device_scale_factor=2)
+        pg.goto(base + "ehrsim"); pg.wait_for_selector("#app *")
+        unit = pg.evaluate("id=>(SCN[id].units||[]).find(k=>UNITS[k])", "c1")
+        pg.evaluate("([u,id])=>{ACT.openUnit({dataset:{u}});ui.name='Student Nurse';ACT.startScenario({dataset:{id}})}", [unit, "c1"])
+        pg.click('button[data-act="openChart"][data-id="%s"]' % pg.evaluate("S.assigned")[0])
+        for box in pg.locator("#modalRoot input[id^=ppe]").all():
+            box.check()
+        if pg.locator('#modalRoot [data-act="ppeGo"]').count():
+            pg.click('#modalRoot [data-act="ppeGo"]')
+        pg.click('[data-act="tab"][data-tab="flow"]'); pg.wait_for_timeout(400)
+        png = pg.screenshot()
+        b.close()
+    return Image.open(io.BytesIO(png))
+
+
+def game(folder, args):
+    """One picture from a game: the game saves it itself, then closes."""
+    project = os.path.join(GAMES, folder)
+    if not (os.path.isdir(project) and os.path.exists(GODOT)):
+        print("skipped: %s or Godot is not on this computer" % project)
+        return None
+    with tempfile.TemporaryDirectory() as tmp:
+        png = os.path.join(tmp, "shot.png").replace("\\", "/")
+        subprocess.run([GODOT, "--path", "."] + AWAY + ["--"] + [a.replace("{png}", png) for a in args], cwd=project,
+                       stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL, timeout=120)
+        if not os.path.exists(png):
+            print("no picture came back from", folder)
+            return None
+        return Image.open(png).copy()
+
+
+def critical_cues():
+    """Walking the unit in shift c1, as the urgent call asks where to go first. No answer has been chosen."""
+    return game("Critical-Cues", ["mute", "notips", "fake_best=m1:3:test,m2:2:learn,c1:3:learn", "shot={png}",
+                                  "screen=shift", "auto=right", "id=c1", "stop_beat=2", "stop_phase=walk", "shot_after=7"])
+
+
+def rosies_rounds():
+    """The title screen, with a made-up player's progress."""
+    return game("Rosies-Rounds", ["--screen=title", "--wait=3.5", "--demo", "--shot={png}"])
+
+
+def save(name, im):
+    im = im.convert("RGB")
+    if im.size != SIZE:
+        im = im.resize(SIZE, Image.LANCZOS)
+    kinds = []
+    for kw in (dict(lossless=True, quality=100, method=6), dict(quality=90, method=6)):      # keep the smaller file
+        b = io.BytesIO(); im.save(b, "WEBP", **kw); kinds.append(b.getvalue())
+    data = min(kinds, key=len)
+    for old in glob.glob(f"{OUT}/{name}-shot-????????.webp"):
+        os.remove(old)
+    p = f"{OUT}/{name}-shot-{hashlib.sha256(data).hexdigest()[:8]}.webp"
+    open(p, "wb").write(data)
+    print(p, len(data) // 1024, "KB")
+
+
+if __name__ == "__main__":
+    SHOTS = {"sim": ("ehr-simulator", simulator), "critical-cues": ("critical-cues", critical_cues), "rosies-rounds": ("rosies-rounds", rosies_rounds)}
+    for key in (sys.argv[1:] or list(SHOTS)):
+        name, take = SHOTS[key]
+        im = take()
+        if im is not None:
+            save(name, im)

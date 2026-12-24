@@ -1,10 +1,13 @@
-"""Draws the six pictures on the homepage cards as vector files (SVG) in assets/img/home.
+"""Draws the covers of the three textbooks for the homepage as vector files (SVG) in assets/img/home.
 
-The three textbooks show their real covers. The simulator and the games get a small drawing in the same style as the
-Survival Math figures. Lettering is turned into outlines, because a picture file cannot use the page's own font.
+Lettering is turned into outlines, because a picture file cannot use the page's own font.
 
 Run from the site folder:  python _tools/make_home_pictures.py     (needs: pip install fonttools brotli pymupdf)
 It prints the new file names. Put them in SHOTS in index.html. The name changes when the picture changes.
+
+Since December 24, 2026 the simulator and the games show screenshots, taken by _tools/make_home_screenshots.py.
+Their three drawings, in the style of the Survival Math figures, are still here and are no longer on the site:
+    python _tools/make_home_pictures.py drawings     draws them again
 """
 import glob, hashlib, html, os, re, sys
 
@@ -204,5 +207,6 @@ if __name__ == "__main__":
     save("medsurg-cover", medsurg_cover())
     save("clinical-skills-cover", skills_cover())
     save("survival-math-cover", outline(F.cover("Andrew Lee", "BEd, BN, MN, RN, CCN(C)", "First edition, December 2026")))
-    for name, draw in (("ehr-simulator", simulator), ("critical-cues", critical_cues), ("rosies-rounds", rosies_rounds)):
-        save(name, outline(draw().svg("")))
+    if "drawings" in sys.argv[1:]:
+        for name, draw in (("ehr-simulator", simulator), ("critical-cues", critical_cues), ("rosies-rounds", rosies_rounds)):
+            save(name, outline(draw().svg("")))
