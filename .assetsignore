@@ -28,3 +28,6 @@ Clinical_Nursing_Skills/_source
 # Python leftovers stay off the website
 __pycache__
 *.pyc
+
+# The faculty section's access-code gate runs on Cloudflare; its code is not a page of the site
+_faculty_gate

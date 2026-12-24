@@ -12,6 +12,8 @@ Andrew uses Windows 11: always give the exact PowerShell command for anything he
 - Do not use `git stash` (or check a file out again) to compare with the published version: `core.autocrlf` is on, so every file that Git writes back gets Windows line endings, while the scripts here write plain ones. Use `git show HEAD:<file>` into a scratch folder.
 - `games/`: the study games.
 - `assets/img/<chapter>/`: figures; `optimize_site.py`: the site-wide page tidy-up script.
+- `faculty/`: the faculty section, for instructors only. Every address under `/faculty` opens only with an access code: `_faculty_gate/worker.js` (the `main` Worker in `wrangler.jsonc`, with `run_worker_first`) checks it before any file is served. A file saved in `faculty/` is protected automatically; add it to the list in `faculty/index.html`. Never put instructor-only files anywhere else in the site folder.
+  The code is the Cloudflare secret `FACULTY_CODE`, never a file here: `npx wrangler secret put FACULTY_CODE` sets or changes it (several codes, separated by commas, can be active at once; changing a code signs out everyone who used it). `faculty/index.html` and `faculty/sign-in.html` use the font and logo file names that `404.html` uses, and `optimize_site.py` does not look after them: change them by hand if those names change.
 
 ## The look of the three books
 

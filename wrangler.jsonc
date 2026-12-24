@@ -1,12 +1,28 @@
 {
   "$schema": "node_modules/wrangler/config-schema.json",
   "name": "opensourcenursing",
+  // The faculty section's access-code gate. The rest of the site is served as plain files, without running it.
+  "main": "_faculty_gate/worker.js",
   "compatibility_date": "2026-11-04",
   "observability": {
     "enabled": true
   },
   "assets": {
     "directory": ".",
-    "not_found_handling": "404-page"
-  }
+    "binding": "ASSETS",
+    "not_found_handling": "404-page",
+    // Every address under /faculty goes through the gate before any file is served
+    "run_worker_first": ["/faculty", "/faculty/*"]
+  },
+  // At most 10 tries at the access code a minute from one address
+  "ratelimits": [
+    {
+      "name": "FACULTY_LIMITER",
+      "namespace_id": "1001",
+      "simple": {
+        "limit": 10,
+        "period": 60
+      }
+    }
+  ]
 }
