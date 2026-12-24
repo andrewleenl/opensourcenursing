@@ -6604,7 +6604,7 @@ const ACT = {
   dismissNotice(el) { S.notices.find(x => x.id === el.dataset.id).seen = true; save(); renderNotices(); },
   refresh() { render(); },
   jump(el) { const t = $(`[data-sec="${el.dataset.to}"]`); if (!t) return; t.scrollIntoView({ block: 'start', behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth' }); },
-  ppeGo() { const all = [...document.querySelectorAll('#modalRoot input[id^=ppe]')].every(c => c.checked); if (!all) return toast('Confirmez chaque élément avant d’entrer.'); S.flags[ui.ppePid + '-ppe'] = true; L(ui.ppePid, 'ppe', 'A confirmé l’hygiène des mains, la blouse, les gants, le masque et la protection oculaire avant d’entrer'); closeModal(); ui.view = 'chart'; ui.pid = ui.ppePid; ui.tab = ui.ppeTab; render(); },
+  ppeGo() { const all = [...document.querySelectorAll('#modalRoot input[id^=ppe]')].every(c => c.checked); if (!all) return toast('Confirmez chaque élément avant d’entrer.'); S.flags[ui.ppePid + '-ppe'] = true; L(ui.ppePid, 'ppe', 'A confirmé avant d’entrer : ' + (P(ui.ppePid).isolation.items || ['hygiène des mains', 'blouse', 'gants', 'masque', 'protection oculaire']).join(', ').toLowerCase()); closeModal(); ui.view = 'chart'; ui.pid = ui.ppePid; ui.tab = ui.ppeTab; render(); },
 
   /* orders */
   ackOrders() { const p = P(), nw = p.orders.filter(isUnack), phone = nw.some(o => o.source !== 'Écrite');

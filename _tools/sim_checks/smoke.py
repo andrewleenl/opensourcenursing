@@ -15,7 +15,10 @@ with sync_playwright() as p:
                 assert pg.evaluate("ui.view")=='census' and pg.locator('table.census').count()==1,'no census'
                 done=False
                 for pid in pg.evaluate("S.assigned"):
-                    pg.click('button[data-act="openChart"][data-id="%s"]'%pid); assert pg.evaluate("ui.view")=='chart'
+                    pg.click('button[data-act="openChart"][data-id="%s"]'%pid)
+                    for box in pg.locator('#modalRoot input[id^=ppe]').all(): box.check()   # isolation: PPE at the door
+                    if pg.locator('#modalRoot [data-act="ppeGo"]').count(): pg.click('#modalRoot [data-act="ppeGo"]')
+                    assert pg.evaluate("ui.view")=='chart'
                     pg.click('[data-act="tab"][data-tab="mar"]')
                     # the first dose that is not one of the simulation's own traps (an order not yet acknowledged, or a drug the patient is allergic to)
                     i=pg.evaluate("[...document.querySelectorAll('#panel [data-act=docMed]')].findIndex(b=>{const o=P().orders.find(x=>x.id===b.dataset.id||x.id===b.dataset.order||x.id===b.dataset.o);return o&&o.status!=='new'&&!allergyHit(P(),o.med.name)})")
