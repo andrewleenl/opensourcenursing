@@ -904,6 +904,31 @@ def build_practice(dry):
     return note
 
 
+# ---------------------------------------------------------------- My Progress (my-progress.html)
+def build_progress(dry):
+    """The page reads each chapter's own storage on the reader's device, so it needs every chapter's storage name."""
+    page = "my-progress.html"
+    if not os.path.exists(page):
+        return None
+    rows = []
+    for b, pattern in enumerate(("Medical-Surgical_Nursing/Ch[0-9][0-9]_*.html", "Clinical_Nursing_Skills/CNS[0-9][0-9]_*.html", "Survival_Math/SM[0-9][0-9]_*.html")):
+        for f in sorted(glob.glob(pattern)):
+            with open(f, encoding="utf-8") as fh:
+                d = chapter_data(fh.read())
+            rows.append([b, int(d["meta"]["chapter"]), plain(d["meta"]["title"]), f.replace("\\", "/")[:-5], d["meta"]["store"], len(d.get("questions") or [])])
+    assert len({r[4] for r in rows}) == len(rows), "two chapters share one storage name"
+    data = json.dumps(rows, ensure_ascii=False, separators=(",", ":")).replace("</", "<\\/")
+    with open(page, encoding="utf-8", newline="") as fh:
+        text = fh.read()
+    new = re.sub(r'(<script id="progress-chapters" type="application/json">).*?(</script>)', lambda m: m.group(1) + data + m.group(2), text, count=1, flags=re.S)
+    if new == text:
+        return None
+    if not dry:
+        with open(page, "w", encoding="utf-8", newline="") as fh:
+            fh.write(new)
+    return "my progress: %d chapters%s" % (len(rows), ", would update" if dry else "")
+
+
 # ---------------------------------------------------------------- sitemap
 def git_date(path):
     """The day the file was last committed, today if it has changes not yet committed, or None without Git."""
@@ -2661,7 +2686,7 @@ def site_extras(all_pages, dry):
             state["pages"] = state.get("pages", 0) + 1
     if state.get("no_pil"):
         notes.append("share images: install Pillow (python -m pip install pillow) to draw images for new or renamed chapters")
-    for step in (build_search, build_practice, update_sitemap):
+    for step in (build_search, build_practice, build_progress, update_sitemap):
         n = step(dry)
         if n:
             notes.append(n)

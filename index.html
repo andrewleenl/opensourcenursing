@@ -395,6 +395,7 @@ a,button,summary,[role=button]{font-family:"OSN Chevron",var(--osn-font,"Atkinso
 .keep-link:hover{text-decoration-thickness:2px}
 .keep .hl-meta{margin-top:6px}
 .keep-note{margin:18px 0 0;font-size:.9375rem;color:var(--muted)}
+.keep-all{display:inline-flex;align-items:center;min-height:44px;padding:0 4px;color:var(--primary);font-weight:600;text-underline-offset:4px}
 .keep-clear{min-height:44px;padding:0 4px;border:0;background:none;color:var(--primary);font:inherit;font-weight:600;text-decoration:underline;text-underline-offset:4px;cursor:pointer}
 @media (max-width:50em){.keep{grid-template-columns:1fr}}
 .view-back{margin:0 0 4px}
@@ -1130,7 +1131,7 @@ html body main>:last-child{margin-bottom:0}
     }).join('');
     return items ? '<section class="home-sec" id="keep" aria-labelledby="keepTitle"><h2 class="home-h" id="keepTitle">Continue reading</h2>' +
       '<ul class="keep">' + items + '</ul>' +
-      '<p class="keep-note">This list is kept on this device only. <button type="button" class="keep-clear" data-action="clear-places">Clear the list</button></p></section>' : '';
+      '<p class="keep-note">This list is kept on this device only. <a class="keep-all" href="my-progress">See all your progress</a> <button type="button" class="keep-clear" data-action="clear-places">Clear the list</button></p></section>' : '';
   }
 
   function renderHomeView() {

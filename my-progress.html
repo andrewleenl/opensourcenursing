@@ -1,0 +1,954 @@
+<!DOCTYPE html>
+<html lang="en-CA" data-style="clinical">
+<head>
+<meta charset="utf-8">
+<script id="osn-theme-early">
+/* Site-wide theme (optimize_site.py): apply the reader's saved Light or Dark choice before the page is drawn. */
+try{var osnT=localStorage.getItem("osn-theme");if(osnT==="light"||osnT==="dark")document.documentElement.setAttribute("data-theme",osnT);}catch(e){}
+</script>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="manifest" href="manifest.json">
+<meta name="theme-color" content="#1E3A5F">
+<link rel="icon" type="image/svg+xml" href="icon.svg?v=3">
+<link rel="apple-touch-icon" href="icon-192.png?v=3">
+<title>My Progress · OpenSourceNursing.ca</title>
+<meta name="description" content="What this device remembers about your reading, your practice questions and your practice tests on OpenSourceNursing.ca, and how to move it to another device.">
+<meta name="robots" content="noindex">
+<meta name="author" content="Andrew Lee, BEd, BN, MN, RN, CCN(C)">
+<link rel="canonical" href="https://opensourcenursing.ca/my-progress">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="OpenSourceNursing.ca">
+<meta property="og:locale" content="en_CA">
+<meta property="og:url" content="https://opensourcenursing.ca/my-progress">
+<meta property="og:title" content="My Progress · OpenSourceNursing.ca">
+<meta property="og:description" content="What this device remembers about your reading, your practice questions and your practice tests on OpenSourceNursing.ca, and how to move it to another device.">
+<meta property="og:image" content="https://opensourcenursing.ca/og-image.png?v=3">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="OpenSourceNursing.ca: free Canadian nursing textbooks, lecture slides and clinical tools">
+<meta name="twitter:card" content="summary_large_image">
+<style>
+/* ==========================================================================
+   OPENSOURCENURSING.CA — HOMEPAGE (lake blue & maple red)
+   ========================================================================== */
+:root {
+  /* Lake & maple */
+  --bg: #F3F5F8;
+  --surface: #FFFFFF;
+  --surface-alt: #E6EAF0;
+  --hero-bg: #1E3A5F;         /* deep lake blue */
+  --hero-ink: #FFFFFF;
+  --hero-sub: #D3DCE8;
+  --ink: #1F2933;
+  --muted: #536070;
+  --line: #D5DCE4;
+  --line-strong: #66768A;
+  --primary: #1E3A5F;
+  --primary-soft: #E3EAF3;
+  --accent: #B3261E;          /* maple red for rules, bars and fills */
+  --accent-ink: #A1221B;      /* maple red for text (passes WCAG AA on white) */
+  --accent-on-dark: #E5534A;  /* brighter maple for accents on the blue band */
+  --accent-soft: #FBECEA;
+  --live: #2E6F40;
+  --page-w: 1180px;
+  --radius: 10px;
+  --font-display: var(--osn-font);
+  --font-serif: var(--osn-font);
+  --font-sans: var(--osn-font);
+}
+
+*, *::before, *::after { box-sizing: border-box; }
+html { scroll-behavior: smooth; }
+html, body { overflow-x: clip; }
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+  *, *::before, *::after { transition: none !important; }
+}
+body {
+  margin: 0;
+  background: var(--bg);
+  color: var(--ink);
+  font-family: var(--font-sans);
+  font-size: 1rem;
+  line-height: 1.55;
+}
+:focus-visible { outline: 3px solid var(--accent); outline-offset: 2px; }
+.visually-hidden { position: absolute; width: 1px; height: 1px; margin: -1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
+
+/* ---------- Header ---------- */
+.site-header {
+  position: sticky;
+  top: 0;
+  z-index: 90;
+  background: var(--surface);
+  border-bottom: 3px solid var(--accent);
+}
+.site-header-inner {
+  max-width: var(--page-w);
+  margin: 0 auto;
+  padding: 10px 20px;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px 24px;
+}
+.brand-block {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  cursor: pointer;
+  background: none;
+  border: none;
+  padding: 0;
+  text-align: left;
+  color: inherit;
+}
+.brand-titles .sub {
+  display: block;
+  font-size: .8125rem;
+  color: var(--muted);
+}
+
+/* ---------- Page container ---------- */
+.container {
+  max-width: var(--page-w);
+  margin: 0 auto;
+  padding: 28px 20px 64px;
+}
+
+/* ---------- Buttons (base; the simulator button block below refines these) ---------- */
+.btn-row { display: flex; flex-wrap: wrap; gap: 10px; }
+.btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  padding: 11px 18px;
+  font-size: .9375rem;
+  font-weight: 700;
+  border-radius: 6px;
+  border: 1.5px solid var(--primary);
+  background: var(--primary);
+  color: #FFFFFF;
+  cursor: pointer;
+  text-decoration: none;
+}
+.btn.outline { background: transparent; color: var(--primary); }
+.btn.sm { padding: 7px 12px; font-size: .875rem; }
+
+/* ---------- Hero: full-width charcoal band ---------- */
+.hero {
+  position: relative;
+  isolation: isolate;
+  color: var(--hero-ink);
+  margin: -28px 0 48px;
+  padding: 56px 0 60px;
+  display: grid;
+  grid-template-columns: minmax(0, 1.15fr) minmax(0, 0.85fr);
+  gap: 56px;
+  align-items: start;
+}
+.hero::before {
+  content: "";
+  position: absolute;
+  z-index: -1;
+  top: 0;
+  bottom: 0;
+  left: calc(50% - 50vw);
+  right: calc(50% - 50vw);
+  background: var(--hero-bg);
+}
+.hero h1 {
+  font-size: clamp(34px, 4.4vw, 54px);
+  line-height: 1.08;
+  letter-spacing: -0.02em;
+  font-weight: 700;
+  margin: 0 0 20px;
+  max-width: 17ch;
+  color: #FFFFFF;
+}
+.hero h1::after {
+  content: "";
+  display: block;
+  width: 72px;
+  height: 5px;
+  margin-top: 22px;
+  border-radius: 3px;
+  background: var(--accent-on-dark);
+}
+.hero-lead {
+  font-size: clamp(17px, 1.45vw, 19px);
+  line-height: 1.62;
+  color: var(--hero-sub);
+  max-width: 54ch;
+  margin: 0 0 28px;
+}
+.hero-actions { display: flex; flex-wrap: wrap; gap: 12px; }
+.hero .btn.light { background: #FFFFFF; border-color: #FFFFFF; color: var(--primary); }
+.hero .btn.light:hover { background: #E3EAF3; border-color: #E3EAF3; color: var(--primary); filter: none; }
+.hero .btn.ghost { background: transparent; border-color: #8FA3BD; color: #FFFFFF; box-shadow: none; }
+.hero .btn.ghost:hover { background: rgba(255, 255, 255, 0.12); color: #FFFFFF; filter: none; }
+.hero-byline {
+  margin: 36px 0 0;
+  padding-top: 18px;
+  border-top: 1px solid rgba(255, 255, 255, 0.18);
+  font-size: .90625rem;
+  color: var(--hero-sub);
+  max-width: 54ch;
+}
+.hero-byline strong { color: #FFFFFF; }
+
+/* Table of contents card in the hero */
+.contents {
+  background: var(--surface);
+  color: var(--ink);
+  border-radius: var(--radius);
+  border-top: 5px solid var(--accent);
+  padding: 22px 20px 10px;
+  box-shadow: 0 20px 44px rgba(6, 16, 30, 0.35);
+}
+.contents h2 { font-size: 1.1875rem; line-height: 1.25; margin: 0 0 4px; color: var(--primary); }
+.contents > p { margin: 0 0 12px; font-size: .875rem; color: var(--muted); }
+.contents ol { list-style: none; margin: 0; padding: 0; }
+.unit-row {
+  display: grid;
+  grid-template-columns: 2.8em minmax(0, 1fr) auto;
+  gap: 10px;
+  align-items: baseline;
+  width: 100%;
+  min-height: 44px;
+  padding: 10px 6px;
+  background: none;
+  border: 0;
+  border-top: 1px solid var(--line);
+  border-radius: 0;
+  color: var(--ink);
+  font-size: .90625rem;
+  font-weight: 600;
+  line-height: 1.35;
+  text-align: left;
+  cursor: pointer;
+  transition: background 0.12s ease;
+}
+.unit-row:hover { background: var(--primary-soft); }
+.unit-num { color: var(--accent-ink); font-weight: 700; }
+.unit-ch { color: var(--muted); font-size: .8125rem; font-weight: 400; white-space: nowrap; }
+
+/* ---------- Home sections ---------- */
+.home-section { margin: 0 0 60px; }
+.section-head { margin: 0 0 22px; }
+.section-head h2 {
+  font-size: clamp(24px, 2.6vw, 30px);
+  line-height: 1.2;
+  letter-spacing: -0.01em;
+  margin: 0;
+  color: var(--primary);
+}
+.section-head p { margin: 6px 0 0; color: var(--muted); max-width: 64ch; }
+
+.published { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 24px; }
+.resource {
+  background: var(--surface);
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  padding: 28px;
+  display: flex;
+  flex-direction: column;
+  gap: 18px;
+}
+.resource h3 { font-size: 1.4375rem; line-height: 1.25; margin: 0; color: var(--primary); }
+.resource .desc { margin: 0; font-size: .96875rem; max-width: 62ch; }
+.resource-actions { margin-top: auto; display: flex; flex-wrap: wrap; gap: 10px; }
+
+.status { display: inline-flex; align-items: center; gap: 8px; font-size: .875rem; font-weight: 700; color: var(--live); }
+.status::before { content: ""; width: 9px; height: 9px; border-radius: 50%; background: currentColor; }
+.status.planned { color: var(--muted); }
+
+.facts {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  margin: 0;
+  border-top: 1px solid var(--line);
+  border-bottom: 1px solid var(--line);
+}
+.facts > div { display: flex; flex-direction: column-reverse; padding: 12px 10px 12px 0; }
+.facts dt { font-size: .8125rem; color: var(--muted); line-height: 1.3; }
+.facts dd { margin: 0; font-size: 1.625rem; font-weight: 700; color: var(--primary); line-height: 1.2; }
+
+/* Sample chart banner (what a student sees in the simulator) */
+.chart { margin: 0; }
+.chart-frame { border: 1.5px solid var(--line-strong); border-radius: 8px; overflow: hidden; font-size: .84375rem; }
+.chart-bar { display: flex; align-items: center; flex-wrap: wrap; gap: 6px 10px; padding: 9px 12px; background: var(--primary); color: #FFFFFF; }
+.chart-h { width: 24px; height: 24px; border-radius: 4px; background: var(--accent); display: grid; place-items: center; font-weight: 700; font-size: .875rem; }
+.chart-bar strong { font-size: .90625rem; }
+.chart-bar .mrn { margin-left: auto; color: var(--hero-sub); font-family: var(--osn-mono); font-size: .8125rem; }
+.chart-body { display: grid; gap: 6px; padding: 10px 12px; background: var(--surface); }
+.chart-allergy { color: var(--accent-ink); font-weight: 700; }
+.chart-labs { font-family: var(--osn-mono); font-size: .8125rem; }
+.chart-labs .low { color: var(--accent-ink); font-weight: 700; }
+.chart figcaption { margin-top: 6px; font-size: .8125rem; color: var(--muted); }
+
+/* In development list */
+.planned-list { list-style: none; margin: 0; padding: 0; border-top: 2px solid var(--primary); }
+.planned-item {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  gap: 10px 32px;
+  align-items: center;
+  padding: 22px 0;
+  border-bottom: 1px solid var(--line);
+}
+.planned-item h3 { margin: 0 0 4px; font-size: 1.1875rem; line-height: 1.3; color: var(--primary); }
+.planned-item p { margin: 0; font-size: .9375rem; max-width: 72ch; }
+
+/* Why it's open */
+.open-note {
+  display: grid;
+  grid-template-columns: minmax(0, 1.25fr) minmax(0, 1fr);
+  gap: 36px;
+  align-items: start;
+  background: var(--surface);
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  padding: 32px;
+}
+.open-note .pull {
+  margin: 0 0 16px;
+  padding-left: 20px;
+  border-left: 5px solid var(--accent);
+  font-size: clamp(20px, 2.1vw, 25px);
+  line-height: 1.4;
+  font-weight: 600;
+  color: var(--primary);
+  max-width: 34ch;
+}
+.open-note .licence { margin: 0; font-size: .96875rem; max-width: 60ch; }
+.find label { display: block; font-size: .875rem; font-weight: 700; color: var(--primary); margin-bottom: 6px; }
+.find-row { display: flex; gap: 8px; }
+.find-row input { flex: 1 1 auto; min-width: 0; min-height: 44px; padding: 10px 12px; font-size: .9375rem; border: 1.5px solid var(--line-strong); border-radius: 6px; background: var(--bg); color: var(--ink); }
+.licence a { color: var(--accent-ink); }
+.instructors { background: var(--primary-soft); border-radius: 8px; padding: 22px; }
+.instructors h3 { margin: 0 0 6px; font-size: 1.1875rem; color: var(--primary); }
+.instructors p { margin: 0 0 16px; font-size: .9375rem; }
+
+/* ---------- Chapter directory & lab tables ---------- */
+.sec-head {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-end;
+  flex-wrap: wrap;
+  gap: 12px;
+  margin-bottom: 16px;
+  padding-bottom: 10px;
+  border-bottom: 2px solid var(--line-strong);
+}
+.sec-head h2 { font-size: clamp(20px, 2.4vw, 26px); color: var(--primary); margin: 0; }
+.sec-head p { margin: 3px 0 0; font-size: .875rem; color: var(--muted); }
+
+.filter-bar {
+  background: var(--surface);
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  padding: 16px 18px;
+  margin-bottom: 18px;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+  align-items: center;
+  justify-content: space-between;
+}
+.search-input-wrap { flex: 1 1 280px; }
+.search-input-wrap input {
+  width: 100%;
+  padding: 10px 12px;
+  font-size: .9375rem;
+  border: 1.5px solid var(--line-strong);
+  border-radius: 6px;
+  background: var(--bg);
+  color: var(--ink);
+}
+.unit-filter-pills { display: flex; flex-wrap: wrap; gap: 5px; }
+.unit-pill {
+  padding: 6px 10px;
+  font-size: .8125rem;
+  font-weight: 700;
+  background: var(--surface-alt);
+  color: var(--ink);
+  border: 1px solid var(--line);
+  border-radius: 6px;
+  cursor: pointer;
+}
+.unit-pill[aria-pressed="true"] { background: var(--primary); color: #FFFFFF; border-color: var(--primary); }
+
+.table-wrap {
+  overflow-x: auto;
+  background: var(--surface);
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  padding: 14px 16px;
+}
+table.booktabs {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: .875rem;
+  border-top: 2.5px solid var(--primary);
+  border-bottom: 2.5px solid var(--primary);
+}
+table.booktabs th, table.booktabs td {
+  text-align: left;
+  padding: 10px 12px;
+  border-bottom: 1px solid var(--line);
+  vertical-align: middle;
+}
+table.booktabs thead th {
+  font-weight: 700;
+  color: var(--primary);
+  border-bottom: 1.5px solid var(--primary);
+  background: var(--surface-alt);
+}
+table.booktabs tbody tr:hover { background: var(--surface-alt); }
+.ch-btn { cursor: pointer; }
+
+/* ---------- Modal ---------- */
+.modal-backdrop {
+  position: fixed;
+  inset: 0;
+  background: rgba(14, 28, 46, 0.72);
+  z-index: 200;
+  display: grid;
+  place-items: center;
+  padding: 20px;
+}
+.modal-backdrop[hidden] { display: none; }
+.modal-card {
+  background: var(--surface);
+  color: var(--ink);
+  border-top: 5px solid var(--accent);
+  border-radius: var(--radius);
+  max-width: 720px;
+  width: 100%;
+  max-height: 88vh;
+  overflow-y: auto;
+  padding: 26px 28px;
+  box-shadow: 0 20px 50px rgba(0, 0, 0, 0.4);
+}
+.modal-top {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  gap: 12px;
+  padding-bottom: 12px;
+  border-bottom: 1px solid var(--line);
+  margin-bottom: 16px;
+}
+.modal-kicker { display: block; font-size: .8125rem; font-weight: 700; color: var(--accent-ink); }
+.modal-top h3 { font-size: 1.375rem; color: var(--primary); margin: 4px 0 0; }
+.close-btn { cursor: pointer; }
+
+/* ---------- Toast ---------- */
+.toast {
+  position: fixed;
+  bottom: 20px;
+  right: 20px;
+  z-index: 250;
+  background: #14273F;
+  color: #FFFFFF;
+  border-left: 4px solid var(--accent);
+  padding: 12px 18px;
+  border-radius: 6px;
+  font-size: .875rem;
+  box-shadow: 0 10px 28px rgba(0, 0, 0, 0.35);
+  max-width: 420px;
+}
+.toast[hidden] { display: none; }
+
+/* ---------- Footer ---------- */
+.site-footer {
+  background: var(--surface);
+  border-top: 3px solid var(--primary);
+  padding: 28px 0;
+  font-size: .875rem;
+  color: var(--muted);
+}
+.site-footer-inner {
+  max-width: var(--page-w);
+  margin: 0 auto;
+  padding: 0 20px;
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  gap: 16px;
+}
+
+/* ---------- Smaller screens ---------- */
+@media (max-width: 60em) {
+  .hero { grid-template-columns: 1fr; gap: 36px; padding: 40px 0 44px; }
+  .published, .open-note { grid-template-columns: 1fr; }
+}
+@media (max-width: 40em) {
+  .brand-titles .sub { display: none; }
+  .site-header-inner { padding: 8px 16px; }
+  .container, .site-footer-inner { padding-left: 16px; padding-right: 16px; }
+  .facts { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .planned-item { grid-template-columns: 1fr; }
+  .resource, .open-note { padding: 22px 18px; }
+  .chart-bar .mrn { margin-left: 0; }
+}
+</style>
+<style id="osn-ehr-style">
+/* ==== Type and buttons matched to the hospital EHR simulator ==== */
+/* Atkinson Hyperlegible Next and Mono — Copyright Braille Institute of America — SIL Open Font License 1.1 */
+@font-face{font-family:"Atkinson Hyperlegible Next";font-style:normal;font-weight:400;font-display:swap;src:url(assets/fonts/atkinson-hyperlegible-next-400-c25a9c04.woff2) format("woff2");unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD}
+@font-face{font-family:"Atkinson Hyperlegible Next";font-style:normal;font-weight:400;font-display:swap;src:url(assets/fonts/atkinson-hyperlegible-next-400-d79d6121.woff2) format("woff2");unicode-range:U+0100-02BA,U+02BD-02C5,U+02C7-02CC,U+02CE-02D7,U+02DD-02FF,U+0304,U+0308,U+0329,U+1D00-1DBF,U+1E00-1E9F,U+1EF2-1EFF,U+2020,U+20A0-20AB,U+20AD-20C0,U+2113,U+2C60-2C7F,U+A720-A7FF}
+@font-face{font-family:"Atkinson Hyperlegible Next";font-style:normal;font-weight:600;font-display:swap;src:url(assets/fonts/atkinson-hyperlegible-next-600-4bec7a5c.woff2) format("woff2");unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD}
+@font-face{font-family:"Atkinson Hyperlegible Next";font-style:normal;font-weight:600;font-display:swap;src:url(assets/fonts/atkinson-hyperlegible-next-600-c03ad38c.woff2) format("woff2");unicode-range:U+0100-02BA,U+02BD-02C5,U+02C7-02CC,U+02CE-02D7,U+02DD-02FF,U+0304,U+0308,U+0329,U+1D00-1DBF,U+1E00-1E9F,U+1EF2-1EFF,U+2020,U+20A0-20AB,U+20AD-20C0,U+2113,U+2C60-2C7F,U+A720-A7FF}
+@font-face{font-family:"Atkinson Hyperlegible Next";font-style:normal;font-weight:700;font-display:swap;src:url(assets/fonts/atkinson-hyperlegible-next-700-3fc3769e.woff2) format("woff2");unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD}
+@font-face{font-family:"Atkinson Hyperlegible Next";font-style:normal;font-weight:700;font-display:swap;src:url(assets/fonts/atkinson-hyperlegible-next-700-e00614c5.woff2) format("woff2");unicode-range:U+0100-02BA,U+02BD-02C5,U+02C7-02CC,U+02CE-02D7,U+02DD-02FF,U+0304,U+0308,U+0329,U+1D00-1DBF,U+1E00-1E9F,U+1EF2-1EFF,U+2020,U+20A0-20AB,U+20AD-20C0,U+2113,U+2C60-2C7F,U+A720-A7FF}
+@font-face{font-family:"Atkinson Hyperlegible Next";font-style:italic;font-weight:400;font-display:swap;src:url(assets/fonts/atkinson-hyperlegible-next-400-italic-af1fbc5d.woff2) format("woff2");unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD}
+@font-face{font-family:"Atkinson Hyperlegible Mono";font-style:normal;font-weight:400;font-display:swap;src:url(assets/fonts/atkinson-hyperlegible-mono-400-7baf46dd.woff2) format("woff2");unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD}
+@font-face{font-family:"Atkinson Hyperlegible Mono";font-style:normal;font-weight:500;font-display:swap;src:url(assets/fonts/atkinson-hyperlegible-mono-500-2a7ed278.woff2) format("woff2");unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD}
+@font-face{font-family:"Atkinson Hyperlegible Mono";font-style:normal;font-weight:600;font-display:swap;src:url(assets/fonts/atkinson-hyperlegible-mono-600-fe447058.woff2) format("woff2");unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD}
+:root,[data-theme]{--osn-font:"Atkinson Hyperlegible Next",-apple-system,"Segoe UI",Roboto,sans-serif;--osn-mono:"Atkinson Hyperlegible Mono",ui-monospace,Menlo,Consolas,monospace}
+body,button,input,select,textarea{font-family:var(--osn-font)}
+
+.btn{border-radius:6px;border:1.5px solid var(--primary);background:var(--primary);color:#FFFFFF;padding:10px 18px;min-height:44px;font-size:.9375rem;font-weight:700;text-decoration:none;box-shadow:0 2px 0 rgba(31,41,51,.12);transition:background .15s,border-color .15s,transform .1s;-webkit-tap-highlight-color:transparent}
+.btn:hover{background:var(--primary);border-color:var(--primary);color:#FFFFFF;filter:brightness(1.12)}
+.btn:active,.ch-btn:active{transform:translateY(2px);box-shadow:none}
+.btn.accent{background:var(--primary);border-color:var(--primary);color:#FFFFFF}
+.btn.accent:hover{opacity:1}
+.btn.outline{background:transparent;color:var(--primary);border-color:var(--primary);box-shadow:none}
+.btn.outline:hover{background:var(--primary-soft);color:var(--primary);filter:none}
+.hero-banner .btn.outline{color:#FFFFFF;border-color:#8FA3BD}
+.hero-banner .btn.outline:hover{background:rgba(255,255,255,.12);color:#FFFFFF}
+.btn.sm{padding:9px 14px;font-size:.875rem}
+.btn.go::after,.ch-btn.go::after{content:"";flex:none;width:8px;height:8px;border-right:2.5px solid currentColor;border-top:2.5px solid currentColor;transform:rotate(45deg)}
+.ch-btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:44px;padding:8px 12px;font-size:.84375rem;white-space:nowrap;font-weight:700;border-radius:6px;border:1.5px solid var(--primary);background:transparent;color:var(--primary);text-decoration:none;transition:background .15s,transform .1s;-webkit-tap-highlight-color:transparent}
+.ch-btn:hover{background:var(--primary-soft);color:var(--primary)}
+.ch-btn.go{background:var(--primary);color:#FFFFFF;box-shadow:0 2px 0 rgba(31,41,51,.12)}
+.ch-btn.go:hover{background:var(--primary);color:#FFFFFF;filter:brightness(1.12)}
+.ch-btn.pptx-dl{background:transparent;border-color:var(--primary);color:var(--primary)}
+.ch-btn.pptx-dl:hover{opacity:1;background:var(--primary-soft);color:var(--primary)}
+.close-btn{border:1.5px solid var(--primary);background:var(--surface);color:var(--primary);border-radius:6px;min-height:44px;padding:5px 14px;font-size:.875rem;font-weight:700}
+.close-btn:hover{background:var(--primary);color:#FFFFFF}
+
+/* ==== iPhone and iPad ==== */
+html{-webkit-text-size-adjust:100%;text-size-adjust:100%}                         /* no text inflation when an iPhone is turned sideways */
+a,button,summary,label,select,input,textarea,[role=button]{touch-action:manipulation}   /* no double-tap delay on controls */
+@media (pointer:coarse){
+  input:not([type=checkbox]):not([type=radio]):not([type=range]),select,textarea{font-size:1rem!important}   /* Safari zooms the page when a field under 16px is tapped */
+}
+@media (pointer:coarse){
+  .unit-pill{min-height:44px;padding-left:14px;padding-right:14px}
+  .hero-eyebrow,.badge,.spec-chip,.ch-unit,.ch-table td span{font-size:.75rem}
+}
+@media (hover:none){.btn:hover,.ch-btn.go:hover{filter:none}}
+
+/* ==== Links in text: underlined (optimize_site.py) ==== */
+body a:not([class]):not(:where(nav,header,.toc,#toc,.side,#side,.pager,.portal-nav-row,.cards,.home-grid,.grid-list,.grid-links,.hometiles) *):not(.grid > a),body a.xref,body a.mail{font-weight:600;text-decoration:underline;text-decoration-thickness:1px;text-underline-offset:3px;overflow-wrap:anywhere}
+body a:not([class]):not(:where(nav:hover,header:hover,.toc:hover,#toc:hover,.side:hover,#side:hover,.pager:hover,.portal-nav-row:hover,.cards:hover,.home-grid:hover,.grid-list:hover,.grid-links:hover,.hometiles) *):not(.grid > a):hover,body a.xref:hover,body a.mail:hover{text-decoration-thickness:2px;background:rgba(127,127,127,.16);background:color-mix(in srgb,currentColor 14%,transparent)}
+body a:not([class]):not(:where(nav:active,header:active,.toc:active,#toc:active,.side:active,#side:active,.pager:active,.portal-nav-row:active,.cards:active,.home-grid:active,.grid-list:active,.grid-links:active,.hometiles) *):not(.grid > a):active,body a.xref:active,body a.mail:active{background:rgba(127,127,127,.28);background:color-mix(in srgb,currentColor 26%,transparent)}
+a.skip,a.btn,a.btn2,a.btn-primary,a.qbtn{text-decoration:none}
+details > summary{width:-moz-fit-content;width:fit-content;max-width:100%;border:1.5px solid currentColor;border-radius:6px;padding:.5rem .95rem;font-weight:700;cursor:pointer}
+details > summary:hover{background:rgba(127,127,127,.16);background:color-mix(in srgb,currentColor 14%,transparent)}
+@media (pointer:coarse){details > summary{min-height:44px;display:flex;align-items:center;gap:.5rem}details > summary::before{content:"\25B8";flex:none}details[open] > summary::before{content:"\25BE"}details > summary::-webkit-details-marker{display:none}}
+@media print{body a:not([class]):not(:where(nav,header,.toc,#toc,.side,#side,.pager,.portal-nav-row,.cards,.home-grid,.grid-list,.grid-links,.hometiles) *):not(.grid > a),body a.xref,body a.mail{border:0;padding:0;font-weight:inherit;text-decoration:underline}}
+
+/* ==== One arrow: left and right arrows on buttons and links are drawn as the simulator's chevron ==== */
+@font-face{font-family:"OSN Chevron";src:url(data:font/ttf;base64,AAEAAAAKAIAAAwAgT1MvMmpXZ74AAAEoAAAAYGNtYXAhpiHrAAABkAAAADxnbHlm85wkMwAAAdQAAABMaGVhZC+zZ04AAACsAAAANmhoZWEGNgFoAAAA5AAAACRobXR4AqIARgAAAYgAAAAIbG9jYQATACYAAAHMAAAACG1heHAABQAIAAABCAAAACBuYW1lmzjXrgAAAiAAAABscG9zdDkvwRoAAAKMAAAAPQABAAAAAQAAjE08UF8PPPUAAwPoAAAAAOcgEekAAAAA5yAR6QBG/+wCFgKwAAAAAwACAAAAAAAAAAEAAAPY/sQAAAJcAEYARgIWAAEAAAAAAAAAAAAAAAAAAAABAAEAAAADAAYAAQAAAAAAAgAAAAAAAAAAAAAAAAAAAAAAAwJcAZAABQAEAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAIAAAAAAAAAAAPz8/PwAAIZAhkgPY/sQAAAPYATwAAAAAAAAAAAHwApwAAAAgAAACXAAAAEYARgAAAAIAAAADAAAAFAADAAEAAAAUAAQAKAAAAAYABAABAAIhkCGS//8AACGQIZL//95x3nAAAQAAAAAAAAAAAAAAEwAmAAEARv/sAhYCsAAFAAABBxcHAQECFvPzbv6eAWICQfPzbwFiAWIAAQBG/+wCFgKwAAUAABMBASc3J7QBYv6ebvPzArD+nv6eb/PzAAAAAAQANgABAAAAAAABAAsAAAABAAAAAAACAAcACwADAAEECQABABYAEgADAAEECQACAA4AKE9TTiBDaGV2cm9uUmVndWxhcgBPAFMATgAgAEMAaABlAHYAcgBvAG4AUgBlAGcAdQBsAGEAcgACAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAMAAAECAQMJYXJyb3dsZWZ0CmFycm93cmlnaHQAAAA=) format("truetype");font-weight:100 900;font-style:normal;unicode-range:U+2190,U+2192}
+a,button,summary,[role=button]{font-family:"OSN Chevron",var(--osn-font,"Atkinson Hyperlegible Next"),-apple-system,"Segoe UI",Roboto,sans-serif!important}
+.pager a b,.pager a strong{font-family:inherit!important}
+</style>
+
+<style>
+.page{max-width:860px;margin:0 auto;padding:28px 20px 64px}
+@media (max-width:40em){.page{padding-left:16px;padding-right:16px}}
+.page h1{font-family:var(--font-display);font-size:clamp(28px,3.6vw,38px);line-height:1.18;color:var(--primary);margin:6px 0 10px;letter-spacing:-.015em}
+.page .kicker{font-size:.75rem;font-weight:700;letter-spacing:.14em;text-transform:uppercase;color:#A1221B;margin:0}
+.page .lead{font-size:1.09375rem;line-height:1.65;color:var(--ink);margin:0 0 22px}
+.page h2{font-family:var(--font-display);font-size:1.4375rem;color:var(--primary);margin:34px 0 10px;padding-bottom:8px;border-bottom:2px solid var(--line)}
+.page h3{font-size:1.125rem;color:var(--primary);margin:22px 0 6px}
+.page p,.page li{font-size:1.03125rem;line-height:1.65}
+.page ul,.page ol{padding-left:1.3em}
+.page li{margin-bottom:6px}
+.card{background:var(--surface);border:1px solid var(--line);border-top:4px solid var(--accent);border-radius:var(--radius);padding:20px 22px;margin:18px 0}
+.card p:last-child{margin-bottom:0}
+.meta{font-size:.875rem;color:var(--muted)}
+.back{margin:0 0 18px}
+table.booktabs caption{text-align:left;font-weight:700;color:var(--primary);padding:0 0 8px}
+.site-header a.brand-block{text-decoration:none}
+.footer-links{display:flex;flex-wrap:wrap;gap:8px;margin-top:8px}
+</style>
+<style id="osn-auto-dark">
+/* ==== Light and dark. The page follows the reader's device setting unless they pick a theme with the Theme button
+   (in the footer here, or in any chapter): that choice is remembered for the whole site. Dark colours match the chapters. ==== */
+:root{color-scheme:light;--btn-bg:#1E3A5F;--btn-ink:#FFFFFF;--crest:#1E3A5F;--hdr-title:#1E3A5F}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#0F1722;--surface:#16202C;--surface-alt:#1D2836;--ink:#E6EBF1;--muted:#A9B5C4;--line:#34404F;--line-strong:#8A9BB0;--primary:#C9D8EA;--primary-soft:#1F2B3A;--accent:#F07B72;--accent-ink:#F28B82;--accent-soft:#3A2321;--live:#76C892;--btn-bg:#C9D8EA;--btn-ink:#0F1722;--crest:#2C4E7A;--hdr-title:#E6EBF1;color-scheme:dark}}
+:root[data-theme="dark"]{--bg:#0F1722;--surface:#16202C;--surface-alt:#1D2836;--ink:#E6EBF1;--muted:#A9B5C4;--line:#34404F;--line-strong:#8A9BB0;--primary:#C9D8EA;--primary-soft:#1F2B3A;--accent:#F07B72;--accent-ink:#F28B82;--accent-soft:#3A2321;--live:#76C892;--btn-bg:#C9D8EA;--btn-ink:#0F1722;--crest:#2C4E7A;--hdr-title:#E6EBF1;color-scheme:dark}
+/* Filled buttons take their colours from --btn-bg and --btn-ink, so their text stays readable in both modes */
+.btn,.btn:hover,.btn.accent,.ch-btn.go,.ch-btn.go:hover,.nav-tab[aria-current="page"],.unit-pill[aria-pressed="true"],.close-btn:hover{background:var(--btn-bg);border-color:var(--btn-bg);color:var(--btn-ink)}
+/* Header: same crest, title and maple-red rule as the chapter header in both modes */
+.site-header{border-bottom-color:#B3261E}
+.hero .btn.light,.hero .btn.light:hover{color:#1E3A5F}
+.page .kicker,.site-footer a[href*="creativecommons"]{color:var(--accent-ink)!important}
+:root[data-theme="dark"] .hl.hl-math,:root[data-theme="dark"] .hl-wrap .hl.hl-math{border-top-color:#F2AE5C}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]) .hl.hl-math,:root:not([data-theme="light"]) .hl-wrap .hl.hl-math{border-top-color:#F2AE5C}}
+:root[data-theme="dark"] .hl-wrap .hl{box-shadow:0 16px 36px rgba(0,0,0,.45)}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]) .hl-wrap .hl{box-shadow:0 16px 36px rgba(0,0,0,.45)}}
+:root[data-theme="dark"] .btn,:root[data-theme="dark"] .ch-btn.go{box-shadow:none}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]) .btn,:root:not([data-theme="light"]) .ch-btn.go{box-shadow:none}}
+:root[data-theme="dark"] .hl-shot{border-color:#34404F}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]) .hl-shot{border-color:#34404F}}
+</style>
+<style id="osn-shared">
+/* ==== Shared by the homepage and the site pages: skip link, header menu on phones, theme button, screenshots, topic search ==== */
+.skip-link{position:absolute;left:12px;top:-80px;z-index:300;padding:10px 16px;border-radius:6px;background:var(--btn-bg);color:var(--btn-ink);font-weight:700;text-decoration:none}
+.skip-link:focus{top:12px}
+main:focus{outline:none}
+.site-header a.brand-block{text-decoration:none}
+.footer-links{display:flex;flex-wrap:wrap;gap:8px;margin-top:8px}
+.hl-shot{display:block;width:100%;height:auto;aspect-ratio:16/9;object-fit:cover;object-position:top;border:1px solid var(--line);border-radius:6px;background:var(--surface-alt);margin:0 0 4px}
+.find-band{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.2fr);gap:24px 40px;align-items:end;background:var(--primary-soft);border-radius:var(--radius);padding:26px 28px}
+.find label{display:block;font-size:1rem;font-weight:700;color:var(--primary);margin-bottom:6px}
+.find-row{display:flex;gap:8px}
+.find-row input{flex:1 1 auto;min-width:0;min-height:44px;padding:10px 12px;font-size:1rem;border:1.5px solid var(--line-strong);border-radius:6px;background:var(--surface);color:var(--ink)}
+.chips-label{display:block;font-size:.875rem;font-weight:700;color:var(--primary);margin-bottom:8px}
+.topic-chips{display:flex;flex-wrap:wrap;gap:8px;list-style:none;margin:0;padding:0;color:var(--primary)}
+.topic-chip{display:inline-flex;align-items:center;min-height:44px;padding:8px 16px;border-radius:6px;border:1.5px solid currentColor;background:transparent;color:inherit;font-size:.9375rem;font-weight:700;text-decoration:none;transition:background .15s}
+.topic-chip:hover{background:rgba(127,127,127,.18)}
+@media (max-width:60em){.find-band{grid-template-columns:1fr}}
+@media (max-width:40em){.find-band{padding:20px 16px}}
+:where(main.page a:not([class])){color:var(--primary)}      /* no link in the browser's own blue */
+@media screen{body:has(>.site-footer){display:flex;flex-direction:column;min-height:100vh;min-height:100dvh}body:has(>.site-footer)>*{flex:0 0 auto}body:has(>.site-footer)>main{flex:1 0 auto;width:100%}}      /* on a short page the footer stays at the foot of the screen */
+@media (min-width:40.01em){main.page:not(.wide){margin-left:max(0px,calc((100% - var(--page-w))/2));margin-right:0}}      /* the text starts under the logo, in line with the footer */
+@media print{.btn,button[type=submit]{-webkit-print-color-adjust:exact;print-color-adjust:exact}}
+</style>
+<style id="osn-logo">
+/* Header logo, drawn in Aseprite. The title has a light and a dark version. */
+.brand-block{gap:14px;min-width:0}
+.brand-mark{display:block;flex:none;height:54px;width:auto}
+.brand-titles{min-width:0}
+.brand-title{display:block;width:304px;max-width:100%;height:auto}
+.brand-titles .sub{margin:.15rem 0 0;font-size:.8125rem;line-height:1.35}
+.brand-title.on-dark{display:none}
+:root[data-theme="dark"] .brand-title.on-dark{display:block}
+:root[data-theme="dark"] .brand-title.on-light{display:none}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]) .brand-title.on-dark{display:block}:root:not([data-theme="light"]) .brand-title.on-light{display:none}}
+@media (max-width:40em){.brand-block{gap:10px}.brand-mark{height:42px}.brand-title{width:min(228px,50vw)}}
+</style>
+<style id="osn-footer">
+/* Footer, Home link and plain list links in the homepage's style (optimize_site.py) */
+.footer-links{gap:0 24px}
+.foot-link{display:inline-flex;align-items:center;min-height:44px;font-weight:600;color:var(--primary);text-decoration:underline;text-decoration-thickness:1px;text-underline-offset:4px}
+.foot-link:hover{text-decoration-thickness:2px}
+.back{margin:0 0 8px}
+main.page li>a:not([class]){color:var(--primary);font-weight:600;text-decoration-thickness:1px;text-underline-offset:3px}
+</style>
+<style id="progress-style">
+.mp [hidden]{display:none!important}
+.mp-note{margin:.6rem 0 0;color:var(--muted)}
+.mp a{color:var(--primary);font-weight:600;text-underline-offset:3px}
+.mp-tbl{overflow-x:auto;margin:.8rem 0 0}
+.mp-tbl table{width:100%;border-collapse:collapse;font-size:.96875rem;table-layout:fixed}
+.mp-tbl thead th:first-child{width:46%}   /* the same columns in every book's table */
+.mp-tbl th,.mp-tbl td{padding:.55rem .8rem .55rem 0;border-bottom:1px solid var(--line);text-align:left;vertical-align:top;line-height:1.4}
+.mp-tbl thead th{border-bottom:2px solid var(--primary);color:var(--primary);font-size:.875rem;vertical-align:bottom}
+.mp-tbl tbody th{font-weight:400}
+.mp-tbl td.n{white-space:nowrap;font-variant-numeric:tabular-nums}
+.mp-meter{display:block;width:6rem;height:.5rem;margin-top:.35rem;border:1px solid var(--line-strong);border-radius:3px;background:var(--surface);overflow:hidden}
+.mp-meter i{display:block;height:100%;background:var(--primary)}
+.mp-act{display:flex;flex-wrap:wrap;gap:10px;margin:1rem 0 0}
+.mp-ask{margin:1rem 0 0;padding:.9rem 1rem;border:1px solid var(--line-strong);border-radius:6px;background:var(--surface-alt)}
+.page .mp-ask p{margin:0 0 .7rem;font-weight:600}
+.mp-ask .mp-act{margin:0}
+.mp-say{min-height:1.6em;margin:.8rem 0 0;font-weight:600;color:var(--primary)}
+.mp :is(h2,p):focus{outline:none}
+@media (max-width:35em){
+.mp-tbl table,.mp-tbl tbody{display:block}
+.mp-tbl thead{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
+.mp-tbl tr{display:grid;grid-template-columns:1fr;gap:.1rem;padding:.6rem 0;border-bottom:1px solid var(--line)}
+.mp-tbl tbody th,.mp-tbl td{display:block;padding:0;border:0}
+.mp-tbl tbody th{font-weight:600}
+.mp-tbl td[data-l]::before{content:attr(data-l) ": ";color:var(--muted)}
+.mp-meter{display:none}
+}
+@media print{.mp-act,#mpMove,#mpGone{display:none}}
+</style>
+<style id="osn-site-paper">
+@media print{
+html body .site-footer{margin:12pt 0 0;padding:5pt 0 0;border:0;border-top:.75pt solid #999;background:none;color:#333;font-size:8.5pt;line-height:1.4;break-inside:avoid}
+html body .site-footer-inner{display:block;max-width:none;margin:0;padding:0}
+html body :is(.site-footer .footer-links,p.back,#searchMore,#themeBtn){display:none!important}
+html body main{min-height:0!important;padding-bottom:0!important;margin-bottom:0!important}
+html body main>:last-child{margin-bottom:0}
+}
+</style>
+<style id="osn-narrow">
+@media screen and (max-width:22.5em){main table :is(th,td){padding-left:.25rem!important;padding-right:.25rem!important;-webkit-hyphens:auto;hyphens:auto;overflow-wrap:break-word}main .tbl>table:not(.bk-stack,.bk-stack-s,.qtab,.sm-stack){font-size:.84rem!important}}
+</style>
+</head>
+<body>
+<a class="skip-link" href="#main">Skip to content</a>
+<header class="site-header">
+  <div class="site-header-inner">
+    <a class="brand-block" href="./">
+      <img class="brand-mark" src="assets/img/logo/osn-mark-88b65076.svg" width="224" height="210" alt="">
+      <div class="brand-titles">
+        <img class="brand-title on-light" src="assets/img/logo/osn-title-light-b0d1d3cc.svg" width="1056" height="102" alt="OpenSourceNursing.ca">
+        <img class="brand-title on-dark" src="assets/img/logo/osn-title-dark-8bb4c8c0.svg" width="1056" height="102" alt="OpenSourceNursing.ca">
+        <span class="sub">Open educational resources for Canadian nursing</span>
+      </div>
+    </a>
+  </div>
+</header>
+<main class="page" id="main" tabindex="-1">
+<p class="back"><a class="foot-link" href="./">&larr; Home</a></p>
+<h1 id="mpH" tabindex="-1">My Progress</h1>
+<p class="lead">What this device remembers about your reading, your questions and your practice tests. It is kept in this browser only, and nothing is sent to the website. To carry on with another phone or computer, save it to a file and load the file there.</p>
+<div class="mp">
+<p id="mpNone" hidden>Nothing is saved on this device yet. Open a chapter of <a href="./#medsurg">Medical-Surgical Nursing</a>, <a href="Clinical_Nursing_Skills/">Clinical Nursing Skills</a> or <a href="Survival_Math/">Survival Math</a>, and the pages you read and the questions you answer will be listed here.</p>
+<div id="mpBooks"></div>
+<section id="mpTests" aria-labelledby="mpT" hidden></section>
+<section id="mpMove" aria-labelledby="mpM"><h2 id="mpM">Use another device</h2>
+<p>A progress file holds the pages you have read, your answers and your test results. Save it here, send it to yourself, then load it on the other device. Loading a file adds to what that device already has.</p>
+<div class="mp-act"><button type="button" class="btn" id="mpSave" disabled>Save my progress to a file</button><button type="button" class="btn outline" id="mpLoad">Load progress from a file</button></div>
+<input type="file" id="mpFile" accept=".json,application/json" aria-label="Progress file" hidden>
+</section>
+<section id="mpGone" aria-labelledby="mpG"><h2 id="mpG">Clear this device</h2>
+<p>On a shared computer, clear your progress when you finish.</p>
+<div class="mp-act"><button type="button" class="btn outline" id="mpClear" disabled>Clear my progress on this device</button></div>
+</section>
+<div class="mp-ask" id="mpAsk" hidden></div>
+<p class="mp-say" id="mpSay" role="status"></p>
+<noscript><p>This page needs JavaScript.</p></noscript>
+</div>
+</main>
+<footer class="site-footer">
+  <div class="site-footer-inner">
+    <div>
+      <strong style="color:var(--primary)">OpenSourceNursing.ca</strong>, written and maintained by <strong>Andrew Lee, BEd, BN, MN, RN, CCN(C)</strong>.<br>
+      All textbooks, lecture presentations, and clinical tools are licensed under <a href="https://creativecommons.org/licenses/by-nc-sa/4.0/" target="_blank" rel="noopener" style="color:var(--accent-ink)">Creative Commons CC BY-NC-SA 4.0</a>.
+      <div class="footer-links"><a class="foot-link" href="games/">Games</a><a class="foot-link" href="search">Search</a><a class="foot-link" href="errata">Errata &amp; Corrections</a><a class="foot-link" href="accessibility">Accessibility Statement</a><button type="button" class="btn outline sm" id="themeBtn" data-osn-theme>Theme: Auto</button></div>
+    </div>
+    <div>Contact: <a href="mailto:andrew@opensourcenursing.ca" style="color:var(--primary);font-weight:700">andrew@opensourcenursing.ca</a></div>
+  </div>
+</footer>
+<script id="progress-chapters" type="application/json">[[0,1,"Medical-Surgical Nursing in Canada","Medical-Surgical_Nursing/Ch01_MedSurg_Nursing_in_Canada","patho-open-text-ch01-v5",36],[0,2,"Equity, Cultural Safety and Indigenous Health","Medical-Surgical_Nursing/Ch02_Equity_Cultural_Safety_Indigenous_Health","patho-open-text-ch02-v5",36],[0,3,"Fluid, Electrolyte, and Acid–Base Imbalances","Medical-Surgical_Nursing/Ch03_Fluids_Electrolytes_Acid_Base","patho-open-text-ch03-v5",36],[0,4,"Inflammation, Infection, and Sepsis","Medical-Surgical_Nursing/Ch04_Inflammation_Infection_Sepsis","patho-open-text-ch04-v6",36],[0,5,"Pain Assessment and Management","Medical-Surgical_Nursing/Ch05_Pain","patho-open-text-ch05-v6",36],[0,6,"Recognizing Deterioration and Shock","Medical-Surgical_Nursing/Ch06_Deterioration_and_Shock","patho-open-text-ch06-v5",36],[0,7,"Perioperative Nursing","Medical-Surgical_Nursing/Ch07_Perioperative_Nursing","patho-open-text-ch07-v5",36],[0,8,"Older Adults in Acute Care","Medical-Surgical_Nursing/Ch08_Older_Adults_in_Acute_Care","patho-open-text-ch08-v6",36],[0,9,"Cancer Care","Medical-Surgical_Nursing/Ch09_Cancer_Care","patho-open-text-ch9-v6",36],[0,10,"Palliative and End-of-Life Care","Medical-Surgical_Nursing/Ch10_Palliative_and_End-of-Life_Care","patho-open-text-ch10-v5",36],[0,11,"Substance Use in Acute Care","Medical-Surgical_Nursing/Ch11_Substance_Use_in_Acute_Care","patho-open-text-ch11-v5",36],[0,12,"Respiratory Assessment and Oxygen Therapy","Medical-Surgical_Nursing/Ch12_Respiratory_Assessment_and_Oxygen_Therapy","medsurg-open-text-ch12-v5",36],[0,13,"Lower Respiratory Infections and Lung Cancer","Medical-Surgical_Nursing/Ch13_Lower_Respiratory_Infections_and_Lung_Cancer","patho-open-text-ch13-v5",36],[0,14,"Obstructive Lung Disease","Medical-Surgical_Nursing/Ch14_Obstructive_Lung_Disease","patho-open-text-ch14-v5",36],[0,15,"Acute Respiratory Failure and Pulmonary Embolism","Medical-Surgical_Nursing/Ch15_Acute_Respiratory_Failure_and_Pulmonary_Embolism","patho-open-text-ch15-v5",36],[0,16,"Cardiac Assessment and Dysrhythmias","Medical-Surgical_Nursing/Ch16_Cardiac_Assessment_and_Dysrhythmias","patho-open-text-ch16-v5",36],[0,17,"Coronary Artery Disease and Acute Coronary Syndromes","Medical-Surgical_Nursing/Ch17_Coronary_Artery_Disease_and_Acute_Coronary_Syndromes","patho-open-text-ch17-v6",36],[0,18,"Heart Failure, Valvular and Inflammatory Heart Disease","Medical-Surgical_Nursing/Ch18_Heart_Failure_Valvular_and_Inflammatory_Heart_Disease","medsurg-open-text-ch18-v6",36],[0,19,"Hypertension","Medical-Surgical_Nursing/Ch19_Hypertension","patho-open-text-ch19-v6",36],[0,20,"Hematologic Disorders and Transfusion","Medical-Surgical_Nursing/Ch20_Hematologic_Disorders_and_Transfusion","patho-open-text-ch20-v5",36],[0,21,"Immunity, Allergy and HIV","Medical-Surgical_Nursing/Ch21_Immunity_Allergy_and_HIV","patho-open-text-ch21-v5",36],[0,22,"Diabetes Mellitus","Medical-Surgical_Nursing/Ch22_Diabetes","patho-open-text-ch22-v5",36],[0,23,"Thyroid, Parathyroid, Adrenal and Pituitary Disorders","Medical-Surgical_Nursing/Ch23_Thyroid_Parathyroid_Adrenal_and_Pituitary_Disorders","patho-open-text-ch23-v5",36],[0,24,"Upper Gastrointestinal Disorders and Nutrition","Medical-Surgical_Nursing/Ch24_Upper_Gastrointestinal_Disorders_and_Nutrition","patho-open-text-ch24-v5",36],[0,25,"Lower Gastrointestinal Disorders","Medical-Surgical_Nursing/Ch25_Lower_Gastrointestinal_Disorders","patho-open-text-ch25-v5",36],[0,26,"Liver, Biliary and Pancreatic Disorders","Medical-Surgical_Nursing/Ch26_Liver_Biliary_and_Pancreatic_Disorders","patho-open-text-ch26-v6",36],[0,27,"Acute Kidney Injury and Chronic Kidney Disease","Medical-Surgical_Nursing/Ch27_Acute_Kidney_Injury_and_Chronic_Kidney_Disease","patho-open-text-ch27-v6",36],[0,28,"Urinary Tract and Prostate Disorders","Medical-Surgical_Nursing/Ch28_Urinary_Tract_and_Prostate_Disorders","patho-open-text-ch28-v6",36],[0,29,"Reproductive and Breast Health in Adult Care","Medical-Surgical_Nursing/Ch29_Reproductive_and_Breast_Health_in_Adult_Care","patho-open-text-ch29-v6",36],[0,30,"Neurologic Assessment and Increased Intracranial Pressure","Medical-Surgical_Nursing/Ch30_Neurologic_Assessment_and_Increased_Intracranial_Pressure","patho-open-text-ch30-v5",36],[0,31,"Stroke","Medical-Surgical_Nursing/Ch31_Stroke","patho-open-text-ch31-v5",36],[0,32,"Traumatic Brain and Spinal Cord Injury and Chronic Neurologic Disorders","Medical-Surgical_Nursing/Ch32_Traumatic_Brain_and_Spinal_Cord_Injury_and_Chronic_Neurologic_Disorders","patho-open-text-ch32-v5",36],[0,33,"Musculoskeletal Trauma and Orthopedic Surgery","Medical-Surgical_Nursing/Ch33_Musculoskeletal_Trauma_and_Orthopedic_Surgery","patho-open-text-ch33-v5",36],[0,34,"Arthritis and Connective Tissue Disorders","Medical-Surgical_Nursing/Ch34_Arthritis_and_Connective_Tissue_Disorders","patho-open-text-ch34-v4",36],[0,35,"Skin, Wounds and Burns","Medical-Surgical_Nursing/Ch35_Skin_Wounds_and_Burns","patho-open-text-ch35-v5",36],[0,36,"Eye and Ear Disorders","Medical-Surgical_Nursing/Ch36_Eye_and_Ear_Disorders","msn-open-text-ch36-v5",36],[1,1,"Foundations: Scope, Consent, Identification and Documentation","Clinical_Nursing_Skills/CNS01_Foundations","cns-ch01-v1",23],[1,2,"Infection Prevention and Control","Clinical_Nursing_Skills/CNS02_Infection_Prevention","cns-ch02-v1",15],[1,3,"Safe Client Handling, Positioning and Mobility","Clinical_Nursing_Skills/CNS03_Mobility","cns-ch03-v1",18],[1,4,"Hygiene, Skin Integrity and Bedmaking","Clinical_Nursing_Skills/CNS04_Hygiene","cns-ch04-v1",16],[1,5,"Vital Signs and Body Measurements","Clinical_Nursing_Skills/CNS05_Vital_Signs","cns-ch05-v1",17],[1,6,"Physical Assessment Techniques","Clinical_Nursing_Skills/CNS06_Physical_Assessment","cns-ch06-v1",18],[1,7,"Pain Assessment and Comfort Measures","Clinical_Nursing_Skills/CNS07_Pain_Comfort","cns-ch07-v1",17],[1,8,"Nutrition, Feeding and Enteral Tubes","Clinical_Nursing_Skills/CNS08_Nutrition_Enteral","cns-ch08-v1",19],[1,9,"Urinary Elimination and Catheterization","Clinical_Nursing_Skills/CNS09_Urinary","cns-ch09-v1",16],[1,10,"Bowel Elimination and Ostomy Care","Clinical_Nursing_Skills/CNS10_Bowel_Ostomy","cns-ch10-v1",18],[1,11,"Specimen Collection and Point-of-Care Testing","Clinical_Nursing_Skills/CNS11_Specimens_POCT","cns-ch11-v1",18],[1,12,"Medication Administration: Principles and Non-Parenteral Routes","Clinical_Nursing_Skills/CNS12_Medications","cns-ch12-v1",20],[1,13,"Injections: Intradermal, Subcutaneous and Intramuscular","Clinical_Nursing_Skills/CNS13_Injections","cns-ch13-v1",19],[1,14,"Intravenous Therapy and Vascular Access","Clinical_Nursing_Skills/CNS14_IV_Therapy","cns-ch14-v1",19],[1,15,"Surgical Asepsis, Wound Care and Drains","Clinical_Nursing_Skills/CNS15_Wound_Care","cns-ch15-v1",18],[1,16,"Respiratory Care and Oxygen Therapy","Clinical_Nursing_Skills/CNS16_Respiratory","cns-ch16-v1",15],[1,17,"Perioperative Care","Clinical_Nursing_Skills/CNS17_Perioperative","cns-ch17-v1",16],[1,18,"Client Safety: Falls, Restraints, Seizures and De-escalation","Clinical_Nursing_Skills/CNS18_Client_Safety","cns-ch18-v1",21],[1,19,"Emergency Response","Clinical_Nursing_Skills/CNS19_Emergency_Response","cns-ch19-v1",20],[1,20,"Lifespan and Specialty Skills","Clinical_Nursing_Skills/CNS20_Lifespan","cns-ch20-v1",19],[2,1,"Start Here: Find, Plug, Check","Survival_Math/SM01_Start_Here_Find_Plug_Check","survival-math-ch01-v4",22],[2,2,"Units and Conversions","Survival_Math/SM02_Units_and_Conversions","survival-math-ch02-v4",26],[2,3,"Reading the Order and the Label","Survival_Math/SM03_Reading_the_Order_and_the_Label","survival-math-ch03-v4",34],[2,4,"The One Formula: Tablets and Capsules","Survival_Math/SM04_The_One_Formula_Tablets_and_Capsules","survival-math-ch04-v4",29],[2,5,"Oral Liquids","Survival_Math/SM05_Oral_Liquids","survival-math-ch05-v5",32],[2,6,"Injections","Survival_Math/SM06_Injections","survival-math-ch06-v5",36],[2,7,"Reconstitution","Survival_Math/SM07_Reconstitution","survival-math-ch07-v4",34],[2,8,"Weight-Based Doses","Survival_Math/SM08_Weight_Based_Doses","survival-math-ch08-v4",30],[2,9,"Pediatric Safe-Dose Ranges","Survival_Math/SM09_Pediatric_Safe_Dose_Ranges","survival-math-ch09-v4",38],[2,10,"IV Pump Rates and Infusion Time","Survival_Math/SM10_IV_Pump_Rates_and_Infusion_Time","survival-math-ch10-v5",35],[2,11,"Gravity Drip Rates","Survival_Math/SM11_Gravity_Drip_Rates","survival-math-ch11-v4",37],[2,12,"Insulin","Survival_Math/SM12_Insulin","survival-math-ch12-v5",32],[2,13,"Heparin and Other Infusions","Survival_Math/SM13_Heparin_and_Other_Infusions","survival-math-ch13-v5",48],[2,14,"Intake and Output","Survival_Math/SM14_Intake_and_Output","survival-math-ch14-v5",38],[2,15,"The Survival Test","Survival_Math/SM15_The_Survival_Test","survival-math-ch15-v4",72]]</script>
+<script id="my-progress">
+/* My Progress. Everything on this page is read from this browser's own storage, where the chapters, Mixed Practice and the
+   Practice Test keep it. Nothing is sent anywhere. The list of chapters is written in by optimize_site.py.
+   A progress file is this storage, word for word, so that it can be loaded on another device. */
+(function () {
+  "use strict";
+  var BOOKS = [["Medical-Surgical Nursing", "./#medsurg"], ["Clinical Nursing Skills", "Clinical_Nursing_Skills/"], ["Survival Math", "Survival_Math/"]];
+  var CH = JSON.parse(document.getElementById("progress-chapters").textContent).map(function (c) { return { b: c[0], n: c[1], t: c[2], f: c[3], k: c[4], q: c[5] }; });
+  var LISTS = ["osn-places", "osn-mixed-seen", "osn-mixed-miss", "osn-test-log"], WHAT = "opensourcenursing.ca progress";
+  var books = $("mpBooks"), none = $("mpNone"), tests = $("mpTests"), say = $("mpSay"), ask = $("mpAsk"), pick = $("mpFile"), waiting = null;
+  function $(id) { return document.getElementById(id); }
+  function get(k) { try { return localStorage.getItem(k); } catch (e) { return null; } }
+  function put(k, v) { try { localStorage.setItem(k, v); return true; } catch (e) { return false; } }
+  function parse(s) { try { return JSON.parse(s); } catch (e) { return null; } }
+  function obj(x) { return x && typeof x === "object" && !Array.isArray(x) ? x : null; }
+  function list(k) { var a = parse(get(k)); return Array.isArray(a) ? a : []; }
+  function esc(s) { return String(s).replace(/[&<>"]/g, function (c) { return { "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]; }); }
+  function pct(a, b) { return b ? Math.round(100 * a / b) : 0; }
+  function many(n, one, more) { return n.toLocaleString("en-CA") + " " + (n === 1 ? one : more || one + "s"); }
+  function day(d) { var x = new Date(d + "T12:00:00"); return isNaN(x) ? String(d) : x.toLocaleDateString("en-CA", { year: "numeric", month: "long", day: "numeric" }); }
+  function today() { var d = new Date(), two = function (x) { return (x < 10 ? "0" : "") + x; }; return d.getFullYear() + "-" + two(d.getMonth() + 1) + "-" + two(d.getDate()); }
+  function keys() { var out = LISTS.slice(); CH.forEach(function (c) { out.push(c.k, "osn-qf-" + c.k); }); return out; }
+
+  /* one chapter, from what it saved: pages read, questions answered and how many were right */
+  function chapter(c, places, raw) {
+    var s = obj(parse(raw === undefined ? get(c.k) : raw)) || {}, read = obj(s.read) || obj(s.visited) || {}, ans = obj(s.ans) || obj(s.q) || {}, done = 0, right = 0, marked = 0;
+    Object.keys(ans).forEach(function (id) {
+      var a = ans[id]; if (a == null || (obj(a) && (a.checked === false || a.done === false))) return;
+      done++;
+      var ok = obj(a) ? (a.ok !== undefined ? a.ok : a.correct) : undefined;
+      if (ok !== undefined) { marked++; if (ok) right++; }
+    });
+    var p = places["/" + c.f + ".html"] || places["/" + c.f], n = Object.keys(read).filter(function (k) { return read[k]; }).length;
+    return { c: c, n: p && p.of ? Math.min(+p.n || 0, +p.of) : n, of: p && p.of ? +p.of : 0, done: Math.min(done, c.q), right: Math.min(right, c.q), marked: marked >= done && done > 0, at: p && p.p ? p.u.replace(/\.html$/, "").replace(/^\//, "") + "#" + encodeURIComponent(p.p) : c.f };
+  }
+  function placesNow(a) { var m = {}; (a || list("osn-places")).forEach(function (x) { if (x && typeof x.u === "string" && !m[x.u]) m[x.u] = x; }); return m; }
+
+  function draw() {
+    var places = placesNow(), any = false, html = "";
+    BOOKS.forEach(function (b, i) {
+      var all = CH.filter(function (c) { return c.b === i; }), rows = all.map(function (c) { return chapter(c, places); }).filter(function (r) { return r.n || r.done; });
+      if (!rows.length) return;
+      any = true;
+      var done = 0, right = 0, marked = 0;
+      rows.forEach(function (r) { done += r.done; if (r.marked) { right += r.right; marked += r.done; } });
+      html += '<section aria-labelledby="mpB' + i + '"><h2 id="mpB' + i + '">' + b[0] + "</h2><p>" + many(rows.length, "chapter") + " of " + all.length + " started. " +
+        (done ? many(done, "question") + " answered" + (marked ? ", " + right.toLocaleString("en-CA") + " of " + (marked === done ? "them" : marked.toLocaleString("en-CA")) + " right (" + pct(right, marked) + "%)" : "") + "." : "No questions answered yet.") + "</p>" +
+        '<div class="mp-tbl"><table><thead><tr><th scope="col">Chapter</th><th scope="col">Pages read</th><th scope="col">Questions answered</th><th scope="col">Right</th></tr></thead><tbody>' +
+        rows.map(function (r) {
+          return '<tr><th scope="row"><a href="' + esc(r.at) + '">' + r.c.n + ". " + esc(r.c.t) + "</a></th>" +
+            '<td class="n" data-l="Pages read">' + (r.of ? r.n + " of " + r.of + '<span class="mp-meter" aria-hidden="true"><i style="width:' + pct(r.n, r.of) + '%"></i></span>' : r.n || "None yet") + "</td>" +
+            '<td class="n" data-l="Questions answered">' + r.done + " of " + r.c.q + "</td>" +
+            '<td class="n" data-l="Right">' + (r.marked ? r.right + " of " + r.done : r.done ? "Shown in the chapter" : "\u2013") + "</td></tr>";
+        }).join("") + "</tbody></table></div>" +
+        (rows.length < all.length ? '<p class="mp-note">' + many(all.length - rows.length, "chapter") + ' not started. <a href="' + b[1] + '">All chapters of ' + b[0] + "</a></p>" : "") + "</section>";
+    });
+    books.innerHTML = html;
+    var log = list("osn-test-log").filter(function (x) { return x && x.n; }), miss = list("osn-mixed-miss").length;
+    tests.innerHTML = !log.length && !miss ? "" : '<h2 id="mpT">Practice tests and missed questions</h2>' +
+      (log.length ? '<div class="mp-tbl"><table><thead><tr><th scope="col">Practice Test</th><th scope="col">Test plan</th><th scope="col">Right</th></tr></thead><tbody>' + log.slice(-5).reverse().map(function (x) {
+        return '<tr><th scope="row">' + esc(day(x.d)) + '</th><td data-l="Test plan">' + (x.p === "rn" ? "NCLEX-RN 2026" : "REx-PN 2027") + '</td><td class="n" data-l="Right">' + (+x.r || 0) + " of " + (+x.n) + " (" + pct(+x.r || 0, +x.n) + "%)</td></tr>";
+      }).join("") + '</tbody></table></div><p class="mp-note"><a href="practice-test">Take a Practice Test</a></p>' : "") +
+      (miss ? "<p>" + many(miss, "missed question") + " to go over. <a href=\"mixed-practice\">Open Mixed Practice</a> and choose the topic \u201cQuestions I missed\u201d.</p>" : "");
+    tests.hidden = !tests.innerHTML;
+    any = any || !!log.length || !!miss;
+    none.hidden = any; $("mpSave").disabled = !any; $("mpClear").disabled = !any;
+    return any;
+  }
+  function tell(msg, focus) { say.textContent = ""; setTimeout(function () { say.textContent = msg; }, 30); if (focus) focus.focus(); }
+  function close() { ask.hidden = true; ask.innerHTML = ""; waiting = null; }
+  function open(section, html) {      /* the question, and the message after it, sit under the button that was pressed */
+    section.appendChild(ask); section.appendChild(say); say.textContent = "";
+    ask.innerHTML = html; ask.hidden = false; $("mpAskP").focus();
+  }
+
+  /* ---- save to a file ---- */
+  function file() {
+    var data = {}; keys().forEach(function (k) { var v = get(k); if (v != null) data[k] = v; });
+    return JSON.stringify({ what: WHAT, version: 1, saved: today(), data: data });
+  }
+  function give(name, text) {
+    var f = null; try { f = new File([text], name, { type: "application/json" }); } catch (e) {}
+    var app = (window.matchMedia && matchMedia("(display-mode: standalone)").matches) || navigator.standalone;      /* an installed app on an iPhone cannot download: it hands the file to the share sheet */
+    if (app && f && navigator.canShare && navigator.canShare({ files: [f] })) { navigator.share({ files: [f], title: "OpenSourceNursing.ca progress" }).catch(function () {}); return; }
+    var a = document.createElement("a"), u = URL.createObjectURL(new Blob([text], { type: "application/json" }));
+    a.href = u; a.download = name; document.body.appendChild(a); a.click(); a.remove(); setTimeout(function () { URL.revokeObjectURL(u); }, 4000);
+  }
+
+  /* ---- load from a file: what the file holds is added, and what is already on this device stays ---- */
+  function union(mine, theirs) {      /* {read:{...}, ans:{...}}: a page or an answer this device does not have is added */
+    var out = {}, k, j;
+    for (k in mine) out[k] = mine[k];
+    for (k in theirs) {
+      if (out[k] === undefined) out[k] = theirs[k];
+      else if (obj(out[k]) && obj(theirs[k])) { var m = {}; for (j in out[k]) m[j] = out[k][j]; for (j in theirs[k]) if (m[j] === undefined) m[j] = theirs[k][j]; out[k] = m; }
+    }
+    return out;
+  }
+  function word(x, max) { return typeof x === "string" && x.length <= max; }
+  function merged(k, mine, theirs) {
+    var a = parse(mine), b = parse(theirs);
+    if (LISTS.indexOf(k) < 0) return obj(b) ? JSON.stringify(obj(a) ? union(a, b) : b) : null;
+    if (!Array.isArray(b)) return null;
+    a = Array.isArray(a) ? a : [];
+    if (k === "osn-places") {
+      b = b.filter(function (x) { return obj(x) && word(x.u, 200) && /^\/[\w-]+\/[\w.-]+$/.test(x.u) && word(x.p, 80) && word(x.c, 80) && word(x.t, 200) && word(x.h, 300) && isFinite(x.n) && isFinite(x.of); })
+        .map(function (x) { return { u: x.u, p: x.p, c: x.c, t: x.t, h: x.h, n: +x.n, of: +x.of }; });
+      var have = placesNow(a); return JSON.stringify(a.concat(b.filter(function (x) { return !have[x.u]; })).slice(0, 100));
+    }
+    if (k === "osn-test-log") {
+      b = b.filter(function (x) { return obj(x) && word(x.d, 10) && /^\d{4}-\d\d-\d\d$/.test(x.d) && (x.p === "pn" || x.p === "rn") && x.n > 0 && x.n <= 500 && x.r >= 0 && x.r <= x.n; });
+      var seen = {}, all = a.concat(b).filter(function (x) { var s = JSON.stringify(x); if (seen[s]) return false; seen[s] = 1; return true; });
+      return JSON.stringify(all.sort(function (x, y) { return x.d < y.d ? -1 : x.d > y.d ? 1 : 0; }).slice(-30));
+    }
+    b = b.filter(function (x) { return word(x, 40) && /^[\w-]+$/.test(x); });
+    return JSON.stringify(a.concat(b.filter(function (x) { return a.indexOf(x) < 0; })).slice(-1000));
+  }
+  function read(text) {
+    var f = obj(parse(text)), ok = keys(), data = {}, n = 0;
+    if (!f || f.what !== WHAT || !obj(f.data)) return null;
+    ok.forEach(function (k) { if (word(f.data[k], 400000) && parse(f.data[k]) != null) { data[k] = f.data[k]; n++; } });
+    if (!n) return null;
+    var places = placesNow(parse(data["osn-places"]) || []), ch = 0, ans = 0;
+    CH.forEach(function (c) { if (data[c.k]) { var r = chapter(c, places, data[c.k]); if (r.n || r.done) { ch++; ans += r.done; } } });
+    return { data: data, saved: word(f.saved, 10) && /^\d{4}-\d\d-\d\d$/.test(f.saved) ? f.saved : "", ch: ch, ans: ans, tests: (parse(data["osn-test-log"]) || []).length };
+  }
+  pick.addEventListener("change", function () {
+    var f = pick.files && pick.files[0]; pick.value = "";
+    if (!f) return;
+    if (f.size > 5000000) { tell("That file is too large to be a progress file.", $("mpLoad")); return; }
+    var r = new FileReader();
+    r.onerror = function () { tell("The file could not be read.", $("mpLoad")); };
+    r.onload = function () {
+      var got = read(String(r.result));
+      if (!got) { close(); tell("That is not a progress file from this website. Choose the file that \u201cSave my progress to a file\u201d made.", $("mpLoad")); return; }
+      waiting = got;
+      open($("mpMove"), '<p id="mpAskP" tabindex="-1">' + (got.saved ? "This file was saved on " + esc(day(got.saved)) + ". " : "") + "It holds " + many(got.ch, "chapter") + ", " + many(got.ans, "answer") + " and " + many(got.tests, "practice test") +
+        ". Adding it keeps everything that is already on this device.</p>" + '<div class="mp-act"><button type="button" class="btn" id="mpAdd">Add it to this device</button><button type="button" class="btn outline" id="mpNo">Cancel</button></div>');
+    };
+    r.readAsText(f);
+  });
+
+  document.querySelector(".mp").addEventListener("click", function (e) {
+    var id = (e.target.closest("button") || {}).id;
+    if (id === "mpSave") { close(); $("mpMove").appendChild(say); give("opensourcenursing-progress-" + today() + ".json", file()); tell("Your progress file is saved. Open this page on the other device and choose \u201cLoad progress from a file\u201d."); }
+    else if (id === "mpLoad") { close(); $("mpMove").appendChild(say); say.textContent = ""; pick.click(); }
+    else if (id === "mpAdd" && waiting) {
+      var full = false, d = waiting.data;
+      Object.keys(d).forEach(function (k) { var v = merged(k, get(k), d[k]); if (v != null && !put(k, v)) full = true; });
+      close(); draw();
+      tell(full ? "This browser\u2019s storage is full or switched off, so only part of the file could be added." : "The file was added. Your chapters will show it the next time you open them.", $("mpLoad"));
+    }
+    else if (id === "mpNo") { var back = waiting ? $("mpLoad") : $("mpClear"); close(); back.focus(); }
+    else if (id === "mpClear") {
+      close();
+      open($("mpGone"), '<p id="mpAskP" tabindex="-1">Clear the pages read, the answers and the test results on this device? This cannot be undone. Save your progress to a file first if you may want it back.</p>' +
+        '<div class="mp-act"><button type="button" class="btn" id="mpYes">Clear it</button><button type="button" class="btn outline" id="mpNo">Keep it</button></div>');
+    }
+    else if (id === "mpYes") {
+      keys().forEach(function (k) { try { localStorage.removeItem(k); } catch (x) {} });
+      try { sessionStorage.removeItem("osn-test"); sessionStorage.removeItem("osn-mixed"); } catch (x) {}
+      close(); draw(); tell("Your progress on this device is cleared.", $("mpH"));
+    }
+  });
+  addEventListener("storage", draw);      /* a chapter open in another tab */
+  addEventListener("pageshow", draw);
+  draw();
+})();
+</script>
+<script id="osn-theme-sync">
+/* Site-wide theme (optimize_site.py). One Light, Dark or Auto choice for the whole site, kept in localStorage "osn-theme".
+   Chapters keep their own Theme button and storage: this script presses that button until the chapter matches the
+   site choice, then remembers any change the reader makes. Pages without their own theme code use the footer button. */
+(function(){
+  var KEY = "osn-theme", root = document.documentElement, ORDER = ["auto", "light", "dark"];
+  function saved(){ try { var t = localStorage.getItem(KEY); return ORDER.indexOf(t) < 0 ? null : t; } catch(e){ return null; } }
+  function save(t){ try { localStorage.setItem(KEY, t); } catch(e){} }
+  function current(){ var a = root.getAttribute("data-theme"); return a === "light" || a === "dark" ? a : "auto"; }
+  function apply(t){ if(t === "auto") root.removeAttribute("data-theme"); else root.setAttribute("data-theme", t); }
+  /* any later change, from any theme button on the page, becomes the site-wide choice */
+  function watch(){ new MutationObserver(function(){ if(!paper) save(current()); }).observe(root, {attributes: true, attributeFilter: ["data-theme"]}); }
+  var want = saved(), chapter = !!document.getElementById("data"), paper = false, was;
+  /* paper is white: print in the light colours, then go back to the reader's own */
+  addEventListener("beforeprint", function(){ if(paper) return; was = current(); paper = true; apply("light"); });
+  addEventListener("afterprint", function(){ if(!paper) return; apply(was); setTimeout(function(){ paper = false; }, 0); });
+  var btn = document.getElementById("themeBtn") || document.getElementById("theme-btn") || document.getElementById("theme");
+  if(chapter && (!btn || btn.hasAttribute("data-osn-theme"))){
+    btn = null;
+    var all = document.querySelectorAll("button");
+    for(var k = 0; k < all.length && !btn; k++){ if(/^Theme\b/.test(all[k].textContent.trim())) btn = all[k]; }
+  }
+  if(chapter && (btn || document.querySelector("[data-th]"))){
+    /* a chapter: wait until its own code has finished setting up, then use its controls,
+       so its button label and its own storage stay right */
+    var sync = function(){
+      if(want && current() !== want){
+        for(var i = 0; btn && i < 3 && current() !== want; i++) btn.click();
+        var direct = document.querySelector('[data-th="' + want + '"]');
+        if(direct && current() !== want) direct.click();
+        if(current() !== want) apply(want);
+      }
+      watch();
+    };
+    if(document.readyState === "complete") setTimeout(sync, 0);
+    else window.addEventListener("load", function(){ setTimeout(sync, 0); });
+  } else {
+    if(want) apply(want);
+    if(btn){
+      var label = function(){ var t = current(); btn.textContent = "Theme: " + t.charAt(0).toUpperCase() + t.slice(1); };
+      label();
+      btn.addEventListener("click", function(){ var t = ORDER[(ORDER.indexOf(current()) + 1) % 3]; apply(t); save(t); label(); });
+    }
+    watch();
+  }
+})();
+</script>
+</body>
+</html>

@@ -959,7 +959,7 @@ html body main>:last-child{margin-bottom:0}
       log.map(function (x) {
         var d = new Date(x.d + "T12:00:00");
         return '<tr><th scope="row">' + (isNaN(d) ? esc(x.d) : d.toLocaleDateString("en-CA", { year: "numeric", month: "long", day: "numeric" })) + '</th><td data-l="Test plan">' + PLANS[x.p][0] + '</td><td class="n" data-l="Right">' + x.r + " of " + x.n + " (" + pct(x.r, x.n) + '%)</td><td class="n" data-l="Time used">' + clock(x.s) + (x.t ? " of " + clock(x.t) : "") + "</td></tr>";
-      }).join("") + '</tbody></table></div><p class="pt-note">This list is kept on this device only.</p><div class="pt-act"><button type="button" class="btn outline sm" id="ptClear">Clear this list</button></div>';
+      }).join("") + '</tbody></table></div><p class="pt-note">This list is kept on this device only. <a href="my-progress">See all your progress</a></p><div class="pt-act"><button type="button" class="btn outline sm" id="ptClear">Clear this list</button></div>';
   }
   function toForm() { stop(); S = null; try { sessionStorage.removeItem("osn-test"); } catch (e) {} live.textContent = ""; earlier(); count(); show(form); plan.focus(); window.scrollTo({ top: 0, behavior: "instant" }); }
   function top() { var h = document.querySelector(".site-header"); return h ? h.offsetHeight : 0; }
