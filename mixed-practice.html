@@ -679,7 +679,8 @@ html[data-theme="dark"]{--ok:#7CC793;--ok-soft:#1C3324;--bad:#F09A8C;--bad-soft:
 .mx-fb h3{margin:0 0 .5rem;font-size:1.02rem;color:var(--bad)}
 .mx-fb.ok h3{color:var(--ok)}
 .mx-fb :is(p,ul){margin:.5rem 0}
-.mx-fb a,.mx-list a{color:var(--primary);font-weight:600;text-underline-offset:3px}
+.mx-also{margin:1.4rem 0 0}
+.mx-fb a,.mx-list a,.mx-also a{color:var(--primary);font-weight:600;text-underline-offset:3px}
 .mx-say{margin:.8rem 0 0;font-weight:600;color:var(--bad)}
 .mx-act{display:flex;flex-wrap:wrap;gap:10px;margin:1.1rem 0 0}
 .page .mx-list{margin:.6rem 0 0;padding:0;list-style:none}
@@ -726,6 +727,7 @@ html body main>:last-child{margin-bottom:0}
 <label class="mx-check"><input type="checkbox" id="mxRpn"> Leave out RN-only questions</label>
 <p class="mx-note" id="mxCount" role="status">Loading the questions.</p>
 <button type="submit" class="btn" id="mxStart" disabled>Start</button>
+<p class="mx-note mx-also">For a timed test with the answers at the end, use the <a href="practice-test">Practice Test</a>.</p>
 </form>
 <section id="mxQuiz" aria-label="Practice set" hidden></section>
 <section id="mxEnd" aria-label="Your results" hidden></section>
@@ -742,7 +744,7 @@ html body main>:last-child{margin-bottom:0}
     <div>Contact: <a href="mailto:andrew@opensourcenursing.ca" style="color:var(--primary);font-weight:700">andrew@opensourcenursing.ca</a></div>
   </div>
 </footer>
-<script id="mixed-practice" data-bank="assets/practice/practice-f6265d51e6.json">
+<script id="mixed-practice" data-bank="assets/practice/practice-f67ee33d4c.json">
 /* Mixed Practice. The questions come from the chapters; optimize_site.py collects those that make sense on their own.
    The set you are working on is kept in this tab, and the questions you have seen on this device, so a new set starts
    with ones you have not had. A missed question is kept on this device until it is answered right. Nothing is sent anywhere. */

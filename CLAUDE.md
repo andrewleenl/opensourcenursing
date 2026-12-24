@@ -22,3 +22,5 @@ Andrew uses Windows 11: always give the exact PowerShell command for anything he
   each other in WeasyPrint, and accented letters come out wrong.
 - "About This Book" in the med-surg chapters is one text: `about()` in `_tools/medsurg_pdf/book_text.py`. `optimize_site.py` puts it in.
 - Do not put cards that must stay whole in CSS columns in a PDF: WeasyPrint becomes many times slower. Set them in pairs.
+- `practice-test.html` and `mixed-practice.html` share one question bank, which `optimize_site.py` rebuilds from the chapters (client needs come from `_tools/medsurg_pdf/client_needs.json`).
+- `medications.html` is written by `python _tools/make_medications.py` from the bracketed drug classes in the chapters. Run it after a chapter's medications change, then `optimize_site.py`. Corrections go in `_tools/medications.txt`.

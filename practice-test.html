@@ -1,0 +1,1043 @@
+<!DOCTYPE html>
+<html lang="en-CA" data-style="clinical">
+<head>
+<meta charset="utf-8">
+<script id="osn-theme-early">
+/* Site-wide theme (optimize_site.py): apply the reader's saved Light or Dark choice before the page is drawn. */
+try{var osnT=localStorage.getItem("osn-theme");if(osnT==="light"||osnT==="dark")document.documentElement.setAttribute("data-theme",osnT);}catch(e){}
+</script>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="manifest" href="manifest.json">
+<meta name="theme-color" content="#1E3A5F">
+<link rel="icon" type="image/svg+xml" href="icon.svg?v=3">
+<link rel="apple-touch-icon" href="icon-192.png?v=3">
+<title>Practice Test · OpenSourceNursing.ca</title>
+<meta name="description" content="A timed practice test of medical-surgical nursing questions, mixed in the proportions of the REx-PN or NCLEX-RN test plan. Your results show each client need and what to read again.">
+<meta name="author" content="Andrew Lee, BEd, BN, MN, RN, CCN(C)">
+<link rel="canonical" href="https://opensourcenursing.ca/practice-test">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="OpenSourceNursing.ca">
+<meta property="og:locale" content="en_CA">
+<meta property="og:url" content="https://opensourcenursing.ca/practice-test">
+<meta property="og:title" content="Practice Test · OpenSourceNursing.ca">
+<meta property="og:description" content="A timed practice test of medical-surgical nursing questions, mixed in the proportions of the REx-PN or NCLEX-RN test plan. Your results show each client need and what to read again.">
+<meta property="og:image" content="https://opensourcenursing.ca/og-image.png?v=3">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="OpenSourceNursing.ca: free Canadian nursing textbooks, lecture slides and clinical tools">
+<meta name="twitter:card" content="summary_large_image">
+<style>
+/* ==========================================================================
+   OPENSOURCENURSING.CA — HOMEPAGE (lake blue & maple red)
+   ========================================================================== */
+:root {
+  /* Lake & maple */
+  --bg: #F3F5F8;
+  --surface: #FFFFFF;
+  --surface-alt: #E6EAF0;
+  --hero-bg: #1E3A5F;         /* deep lake blue */
+  --hero-ink: #FFFFFF;
+  --hero-sub: #D3DCE8;
+  --ink: #1F2933;
+  --muted: #536070;
+  --line: #D5DCE4;
+  --line-strong: #66768A;
+  --primary: #1E3A5F;
+  --primary-soft: #E3EAF3;
+  --accent: #B3261E;          /* maple red for rules, bars and fills */
+  --accent-ink: #A1221B;      /* maple red for text (passes WCAG AA on white) */
+  --accent-on-dark: #E5534A;  /* brighter maple for accents on the blue band */
+  --accent-soft: #FBECEA;
+  --live: #2E6F40;
+  --page-w: 1180px;
+  --radius: 10px;
+  --font-display: var(--osn-font);
+  --font-serif: var(--osn-font);
+  --font-sans: var(--osn-font);
+}
+
+*, *::before, *::after { box-sizing: border-box; }
+html { scroll-behavior: smooth; }
+html, body { overflow-x: clip; }
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+  *, *::before, *::after { transition: none !important; }
+}
+body {
+  margin: 0;
+  background: var(--bg);
+  color: var(--ink);
+  font-family: var(--font-sans);
+  font-size: 1rem;
+  line-height: 1.55;
+}
+:focus-visible { outline: 3px solid var(--accent); outline-offset: 2px; }
+.visually-hidden { position: absolute; width: 1px; height: 1px; margin: -1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
+
+/* ---------- Header ---------- */
+.site-header {
+  position: sticky;
+  top: 0;
+  z-index: 90;
+  background: var(--surface);
+  border-bottom: 3px solid var(--accent);
+}
+.site-header-inner {
+  max-width: var(--page-w);
+  margin: 0 auto;
+  padding: 10px 20px;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px 24px;
+}
+.brand-block {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  cursor: pointer;
+  background: none;
+  border: none;
+  padding: 0;
+  text-align: left;
+  color: inherit;
+}
+.brand-titles .sub {
+  display: block;
+  font-size: .8125rem;
+  color: var(--muted);
+}
+
+/* ---------- Page container ---------- */
+.container {
+  max-width: var(--page-w);
+  margin: 0 auto;
+  padding: 28px 20px 64px;
+}
+
+/* ---------- Buttons (base; the simulator button block below refines these) ---------- */
+.btn-row { display: flex; flex-wrap: wrap; gap: 10px; }
+.btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  padding: 11px 18px;
+  font-size: .9375rem;
+  font-weight: 700;
+  border-radius: 6px;
+  border: 1.5px solid var(--primary);
+  background: var(--primary);
+  color: #FFFFFF;
+  cursor: pointer;
+  text-decoration: none;
+}
+.btn.outline { background: transparent; color: var(--primary); }
+.btn.sm { padding: 7px 12px; font-size: .875rem; }
+
+/* ---------- Hero: full-width charcoal band ---------- */
+.hero {
+  position: relative;
+  isolation: isolate;
+  color: var(--hero-ink);
+  margin: -28px 0 48px;
+  padding: 56px 0 60px;
+  display: grid;
+  grid-template-columns: minmax(0, 1.15fr) minmax(0, 0.85fr);
+  gap: 56px;
+  align-items: start;
+}
+.hero::before {
+  content: "";
+  position: absolute;
+  z-index: -1;
+  top: 0;
+  bottom: 0;
+  left: calc(50% - 50vw);
+  right: calc(50% - 50vw);
+  background: var(--hero-bg);
+}
+.hero h1 {
+  font-size: clamp(34px, 4.4vw, 54px);
+  line-height: 1.08;
+  letter-spacing: -0.02em;
+  font-weight: 700;
+  margin: 0 0 20px;
+  max-width: 17ch;
+  color: #FFFFFF;
+}
+.hero h1::after {
+  content: "";
+  display: block;
+  width: 72px;
+  height: 5px;
+  margin-top: 22px;
+  border-radius: 3px;
+  background: var(--accent-on-dark);
+}
+.hero-lead {
+  font-size: clamp(17px, 1.45vw, 19px);
+  line-height: 1.62;
+  color: var(--hero-sub);
+  max-width: 54ch;
+  margin: 0 0 28px;
+}
+.hero-actions { display: flex; flex-wrap: wrap; gap: 12px; }
+.hero .btn.light { background: #FFFFFF; border-color: #FFFFFF; color: var(--primary); }
+.hero .btn.light:hover { background: #E3EAF3; border-color: #E3EAF3; color: var(--primary); filter: none; }
+.hero .btn.ghost { background: transparent; border-color: #8FA3BD; color: #FFFFFF; box-shadow: none; }
+.hero .btn.ghost:hover { background: rgba(255, 255, 255, 0.12); color: #FFFFFF; filter: none; }
+.hero-byline {
+  margin: 36px 0 0;
+  padding-top: 18px;
+  border-top: 1px solid rgba(255, 255, 255, 0.18);
+  font-size: .90625rem;
+  color: var(--hero-sub);
+  max-width: 54ch;
+}
+.hero-byline strong { color: #FFFFFF; }
+
+/* Table of contents card in the hero */
+.contents {
+  background: var(--surface);
+  color: var(--ink);
+  border-radius: var(--radius);
+  border-top: 5px solid var(--accent);
+  padding: 22px 20px 10px;
+  box-shadow: 0 20px 44px rgba(6, 16, 30, 0.35);
+}
+.contents h2 { font-size: 1.1875rem; line-height: 1.25; margin: 0 0 4px; color: var(--primary); }
+.contents > p { margin: 0 0 12px; font-size: .875rem; color: var(--muted); }
+.contents ol { list-style: none; margin: 0; padding: 0; }
+.unit-row {
+  display: grid;
+  grid-template-columns: 2.8em minmax(0, 1fr) auto;
+  gap: 10px;
+  align-items: baseline;
+  width: 100%;
+  min-height: 44px;
+  padding: 10px 6px;
+  background: none;
+  border: 0;
+  border-top: 1px solid var(--line);
+  border-radius: 0;
+  color: var(--ink);
+  font-size: .90625rem;
+  font-weight: 600;
+  line-height: 1.35;
+  text-align: left;
+  cursor: pointer;
+  transition: background 0.12s ease;
+}
+.unit-row:hover { background: var(--primary-soft); }
+.unit-num { color: var(--accent-ink); font-weight: 700; }
+.unit-ch { color: var(--muted); font-size: .8125rem; font-weight: 400; white-space: nowrap; }
+
+/* ---------- Home sections ---------- */
+.home-section { margin: 0 0 60px; }
+.section-head { margin: 0 0 22px; }
+.section-head h2 {
+  font-size: clamp(24px, 2.6vw, 30px);
+  line-height: 1.2;
+  letter-spacing: -0.01em;
+  margin: 0;
+  color: var(--primary);
+}
+.section-head p { margin: 6px 0 0; color: var(--muted); max-width: 64ch; }
+
+.published { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 24px; }
+.resource {
+  background: var(--surface);
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  padding: 28px;
+  display: flex;
+  flex-direction: column;
+  gap: 18px;
+}
+.resource h3 { font-size: 1.4375rem; line-height: 1.25; margin: 0; color: var(--primary); }
+.resource .desc { margin: 0; font-size: .96875rem; max-width: 62ch; }
+.resource-actions { margin-top: auto; display: flex; flex-wrap: wrap; gap: 10px; }
+
+.status { display: inline-flex; align-items: center; gap: 8px; font-size: .875rem; font-weight: 700; color: var(--live); }
+.status::before { content: ""; width: 9px; height: 9px; border-radius: 50%; background: currentColor; }
+.status.planned { color: var(--muted); }
+
+.facts {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  margin: 0;
+  border-top: 1px solid var(--line);
+  border-bottom: 1px solid var(--line);
+}
+.facts > div { display: flex; flex-direction: column-reverse; padding: 12px 10px 12px 0; }
+.facts dt { font-size: .8125rem; color: var(--muted); line-height: 1.3; }
+.facts dd { margin: 0; font-size: 1.625rem; font-weight: 700; color: var(--primary); line-height: 1.2; }
+
+/* Sample chart banner (what a student sees in the simulator) */
+.chart { margin: 0; }
+.chart-frame { border: 1.5px solid var(--line-strong); border-radius: 8px; overflow: hidden; font-size: .84375rem; }
+.chart-bar { display: flex; align-items: center; flex-wrap: wrap; gap: 6px 10px; padding: 9px 12px; background: var(--primary); color: #FFFFFF; }
+.chart-h { width: 24px; height: 24px; border-radius: 4px; background: var(--accent); display: grid; place-items: center; font-weight: 700; font-size: .875rem; }
+.chart-bar strong { font-size: .90625rem; }
+.chart-bar .mrn { margin-left: auto; color: var(--hero-sub); font-family: var(--osn-mono); font-size: .8125rem; }
+.chart-body { display: grid; gap: 6px; padding: 10px 12px; background: var(--surface); }
+.chart-allergy { color: var(--accent-ink); font-weight: 700; }
+.chart-labs { font-family: var(--osn-mono); font-size: .8125rem; }
+.chart-labs .low { color: var(--accent-ink); font-weight: 700; }
+.chart figcaption { margin-top: 6px; font-size: .8125rem; color: var(--muted); }
+
+/* In development list */
+.planned-list { list-style: none; margin: 0; padding: 0; border-top: 2px solid var(--primary); }
+.planned-item {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  gap: 10px 32px;
+  align-items: center;
+  padding: 22px 0;
+  border-bottom: 1px solid var(--line);
+}
+.planned-item h3 { margin: 0 0 4px; font-size: 1.1875rem; line-height: 1.3; color: var(--primary); }
+.planned-item p { margin: 0; font-size: .9375rem; max-width: 72ch; }
+
+/* Why it's open */
+.open-note {
+  display: grid;
+  grid-template-columns: minmax(0, 1.25fr) minmax(0, 1fr);
+  gap: 36px;
+  align-items: start;
+  background: var(--surface);
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  padding: 32px;
+}
+.open-note .pull {
+  margin: 0 0 16px;
+  padding-left: 20px;
+  border-left: 5px solid var(--accent);
+  font-size: clamp(20px, 2.1vw, 25px);
+  line-height: 1.4;
+  font-weight: 600;
+  color: var(--primary);
+  max-width: 34ch;
+}
+.open-note .licence { margin: 0; font-size: .96875rem; max-width: 60ch; }
+.find label { display: block; font-size: .875rem; font-weight: 700; color: var(--primary); margin-bottom: 6px; }
+.find-row { display: flex; gap: 8px; }
+.find-row input { flex: 1 1 auto; min-width: 0; min-height: 44px; padding: 10px 12px; font-size: .9375rem; border: 1.5px solid var(--line-strong); border-radius: 6px; background: var(--bg); color: var(--ink); }
+.licence a { color: var(--accent-ink); }
+.instructors { background: var(--primary-soft); border-radius: 8px; padding: 22px; }
+.instructors h3 { margin: 0 0 6px; font-size: 1.1875rem; color: var(--primary); }
+.instructors p { margin: 0 0 16px; font-size: .9375rem; }
+
+/* ---------- Chapter directory & lab tables ---------- */
+.sec-head {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-end;
+  flex-wrap: wrap;
+  gap: 12px;
+  margin-bottom: 16px;
+  padding-bottom: 10px;
+  border-bottom: 2px solid var(--line-strong);
+}
+.sec-head h2 { font-size: clamp(20px, 2.4vw, 26px); color: var(--primary); margin: 0; }
+.sec-head p { margin: 3px 0 0; font-size: .875rem; color: var(--muted); }
+
+.filter-bar {
+  background: var(--surface);
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  padding: 16px 18px;
+  margin-bottom: 18px;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+  align-items: center;
+  justify-content: space-between;
+}
+.search-input-wrap { flex: 1 1 280px; }
+.search-input-wrap input {
+  width: 100%;
+  padding: 10px 12px;
+  font-size: .9375rem;
+  border: 1.5px solid var(--line-strong);
+  border-radius: 6px;
+  background: var(--bg);
+  color: var(--ink);
+}
+.unit-filter-pills { display: flex; flex-wrap: wrap; gap: 5px; }
+.unit-pill {
+  padding: 6px 10px;
+  font-size: .8125rem;
+  font-weight: 700;
+  background: var(--surface-alt);
+  color: var(--ink);
+  border: 1px solid var(--line);
+  border-radius: 6px;
+  cursor: pointer;
+}
+.unit-pill[aria-pressed="true"] { background: var(--primary); color: #FFFFFF; border-color: var(--primary); }
+
+.table-wrap {
+  overflow-x: auto;
+  background: var(--surface);
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  padding: 14px 16px;
+}
+table.booktabs {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: .875rem;
+  border-top: 2.5px solid var(--primary);
+  border-bottom: 2.5px solid var(--primary);
+}
+table.booktabs th, table.booktabs td {
+  text-align: left;
+  padding: 10px 12px;
+  border-bottom: 1px solid var(--line);
+  vertical-align: middle;
+}
+table.booktabs thead th {
+  font-weight: 700;
+  color: var(--primary);
+  border-bottom: 1.5px solid var(--primary);
+  background: var(--surface-alt);
+}
+table.booktabs tbody tr:hover { background: var(--surface-alt); }
+.ch-btn { cursor: pointer; }
+
+/* ---------- Modal ---------- */
+.modal-backdrop {
+  position: fixed;
+  inset: 0;
+  background: rgba(14, 28, 46, 0.72);
+  z-index: 200;
+  display: grid;
+  place-items: center;
+  padding: 20px;
+}
+.modal-backdrop[hidden] { display: none; }
+.modal-card {
+  background: var(--surface);
+  color: var(--ink);
+  border-top: 5px solid var(--accent);
+  border-radius: var(--radius);
+  max-width: 720px;
+  width: 100%;
+  max-height: 88vh;
+  overflow-y: auto;
+  padding: 26px 28px;
+  box-shadow: 0 20px 50px rgba(0, 0, 0, 0.4);
+}
+.modal-top {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  gap: 12px;
+  padding-bottom: 12px;
+  border-bottom: 1px solid var(--line);
+  margin-bottom: 16px;
+}
+.modal-kicker { display: block; font-size: .8125rem; font-weight: 700; color: var(--accent-ink); }
+.modal-top h3 { font-size: 1.375rem; color: var(--primary); margin: 4px 0 0; }
+.close-btn { cursor: pointer; }
+
+/* ---------- Toast ---------- */
+.toast {
+  position: fixed;
+  bottom: 20px;
+  right: 20px;
+  z-index: 250;
+  background: #14273F;
+  color: #FFFFFF;
+  border-left: 4px solid var(--accent);
+  padding: 12px 18px;
+  border-radius: 6px;
+  font-size: .875rem;
+  box-shadow: 0 10px 28px rgba(0, 0, 0, 0.35);
+  max-width: 420px;
+}
+.toast[hidden] { display: none; }
+
+/* ---------- Footer ---------- */
+.site-footer {
+  background: var(--surface);
+  border-top: 3px solid var(--primary);
+  padding: 28px 0;
+  font-size: .875rem;
+  color: var(--muted);
+}
+.site-footer-inner {
+  max-width: var(--page-w);
+  margin: 0 auto;
+  padding: 0 20px;
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  gap: 16px;
+}
+
+/* ---------- Smaller screens ---------- */
+@media (max-width: 60em) {
+  .hero { grid-template-columns: 1fr; gap: 36px; padding: 40px 0 44px; }
+  .published, .open-note { grid-template-columns: 1fr; }
+}
+@media (max-width: 40em) {
+  .brand-titles .sub { display: none; }
+  .site-header-inner { padding: 8px 16px; }
+  .container, .site-footer-inner { padding-left: 16px; padding-right: 16px; }
+  .facts { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .planned-item { grid-template-columns: 1fr; }
+  .resource, .open-note { padding: 22px 18px; }
+  .chart-bar .mrn { margin-left: 0; }
+}
+</style>
+<style id="osn-ehr-style">
+/* ==== Type and buttons matched to the hospital EHR simulator ==== */
+/* Atkinson Hyperlegible Next and Mono — Copyright Braille Institute of America — SIL Open Font License 1.1 */
+@font-face{font-family:"Atkinson Hyperlegible Next";font-style:normal;font-weight:400;font-display:swap;src:url(assets/fonts/atkinson-hyperlegible-next-400-c25a9c04.woff2) format("woff2");unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD}
+@font-face{font-family:"Atkinson Hyperlegible Next";font-style:normal;font-weight:400;font-display:swap;src:url(assets/fonts/atkinson-hyperlegible-next-400-d79d6121.woff2) format("woff2");unicode-range:U+0100-02BA,U+02BD-02C5,U+02C7-02CC,U+02CE-02D7,U+02DD-02FF,U+0304,U+0308,U+0329,U+1D00-1DBF,U+1E00-1E9F,U+1EF2-1EFF,U+2020,U+20A0-20AB,U+20AD-20C0,U+2113,U+2C60-2C7F,U+A720-A7FF}
+@font-face{font-family:"Atkinson Hyperlegible Next";font-style:normal;font-weight:600;font-display:swap;src:url(assets/fonts/atkinson-hyperlegible-next-600-4bec7a5c.woff2) format("woff2");unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD}
+@font-face{font-family:"Atkinson Hyperlegible Next";font-style:normal;font-weight:600;font-display:swap;src:url(assets/fonts/atkinson-hyperlegible-next-600-c03ad38c.woff2) format("woff2");unicode-range:U+0100-02BA,U+02BD-02C5,U+02C7-02CC,U+02CE-02D7,U+02DD-02FF,U+0304,U+0308,U+0329,U+1D00-1DBF,U+1E00-1E9F,U+1EF2-1EFF,U+2020,U+20A0-20AB,U+20AD-20C0,U+2113,U+2C60-2C7F,U+A720-A7FF}
+@font-face{font-family:"Atkinson Hyperlegible Next";font-style:normal;font-weight:700;font-display:swap;src:url(assets/fonts/atkinson-hyperlegible-next-700-3fc3769e.woff2) format("woff2");unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD}
+@font-face{font-family:"Atkinson Hyperlegible Next";font-style:normal;font-weight:700;font-display:swap;src:url(assets/fonts/atkinson-hyperlegible-next-700-e00614c5.woff2) format("woff2");unicode-range:U+0100-02BA,U+02BD-02C5,U+02C7-02CC,U+02CE-02D7,U+02DD-02FF,U+0304,U+0308,U+0329,U+1D00-1DBF,U+1E00-1E9F,U+1EF2-1EFF,U+2020,U+20A0-20AB,U+20AD-20C0,U+2113,U+2C60-2C7F,U+A720-A7FF}
+@font-face{font-family:"Atkinson Hyperlegible Next";font-style:italic;font-weight:400;font-display:swap;src:url(assets/fonts/atkinson-hyperlegible-next-400-italic-af1fbc5d.woff2) format("woff2");unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD}
+@font-face{font-family:"Atkinson Hyperlegible Mono";font-style:normal;font-weight:400;font-display:swap;src:url(assets/fonts/atkinson-hyperlegible-mono-400-7baf46dd.woff2) format("woff2");unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD}
+@font-face{font-family:"Atkinson Hyperlegible Mono";font-style:normal;font-weight:500;font-display:swap;src:url(assets/fonts/atkinson-hyperlegible-mono-500-2a7ed278.woff2) format("woff2");unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD}
+@font-face{font-family:"Atkinson Hyperlegible Mono";font-style:normal;font-weight:600;font-display:swap;src:url(assets/fonts/atkinson-hyperlegible-mono-600-fe447058.woff2) format("woff2");unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD}
+:root,[data-theme]{--osn-font:"Atkinson Hyperlegible Next",-apple-system,"Segoe UI",Roboto,sans-serif;--osn-mono:"Atkinson Hyperlegible Mono",ui-monospace,Menlo,Consolas,monospace}
+body,button,input,select,textarea{font-family:var(--osn-font)}
+
+.btn{border-radius:6px;border:1.5px solid var(--primary);background:var(--primary);color:#FFFFFF;padding:10px 18px;min-height:44px;font-size:.9375rem;font-weight:700;text-decoration:none;box-shadow:0 2px 0 rgba(31,41,51,.12);transition:background .15s,border-color .15s,transform .1s;-webkit-tap-highlight-color:transparent}
+.btn:hover{background:var(--primary);border-color:var(--primary);color:#FFFFFF;filter:brightness(1.12)}
+.btn:active,.ch-btn:active{transform:translateY(2px);box-shadow:none}
+.btn.accent{background:var(--primary);border-color:var(--primary);color:#FFFFFF}
+.btn.accent:hover{opacity:1}
+.btn.outline{background:transparent;color:var(--primary);border-color:var(--primary);box-shadow:none}
+.btn.outline:hover{background:var(--primary-soft);color:var(--primary);filter:none}
+.hero-banner .btn.outline{color:#FFFFFF;border-color:#8FA3BD}
+.hero-banner .btn.outline:hover{background:rgba(255,255,255,.12);color:#FFFFFF}
+.btn.sm{padding:9px 14px;font-size:.875rem}
+.btn.go::after,.ch-btn.go::after{content:"";flex:none;width:8px;height:8px;border-right:2.5px solid currentColor;border-top:2.5px solid currentColor;transform:rotate(45deg)}
+.ch-btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:44px;padding:8px 12px;font-size:.84375rem;white-space:nowrap;font-weight:700;border-radius:6px;border:1.5px solid var(--primary);background:transparent;color:var(--primary);text-decoration:none;transition:background .15s,transform .1s;-webkit-tap-highlight-color:transparent}
+.ch-btn:hover{background:var(--primary-soft);color:var(--primary)}
+.ch-btn.go{background:var(--primary);color:#FFFFFF;box-shadow:0 2px 0 rgba(31,41,51,.12)}
+.ch-btn.go:hover{background:var(--primary);color:#FFFFFF;filter:brightness(1.12)}
+.ch-btn.pptx-dl{background:transparent;border-color:var(--primary);color:var(--primary)}
+.ch-btn.pptx-dl:hover{opacity:1;background:var(--primary-soft);color:var(--primary)}
+.close-btn{border:1.5px solid var(--primary);background:var(--surface);color:var(--primary);border-radius:6px;min-height:44px;padding:5px 14px;font-size:.875rem;font-weight:700}
+.close-btn:hover{background:var(--primary);color:#FFFFFF}
+
+/* ==== iPhone and iPad ==== */
+html{-webkit-text-size-adjust:100%;text-size-adjust:100%}                         /* no text inflation when an iPhone is turned sideways */
+a,button,summary,label,select,input,textarea,[role=button]{touch-action:manipulation}   /* no double-tap delay on controls */
+@media (pointer:coarse){
+  input:not([type=checkbox]):not([type=radio]):not([type=range]),select,textarea{font-size:1rem!important}   /* Safari zooms the page when a field under 16px is tapped */
+}
+@media (pointer:coarse){
+  .unit-pill{min-height:44px;padding-left:14px;padding-right:14px}
+  .hero-eyebrow,.badge,.spec-chip,.ch-unit,.ch-table td span{font-size:.75rem}
+}
+@media (hover:none){.btn:hover,.ch-btn.go:hover{filter:none}}
+
+/* ==== Links in text: underlined (optimize_site.py) ==== */
+body a:not([class]):not(:where(nav,header,.toc,#toc,.side,#side,.pager,.portal-nav-row,.cards,.home-grid,.grid-list,.grid-links,.hometiles) *):not(.grid > a),body a.xref,body a.mail{font-weight:600;text-decoration:underline;text-decoration-thickness:1px;text-underline-offset:3px;overflow-wrap:anywhere}
+body a:not([class]):not(:where(nav:hover,header:hover,.toc:hover,#toc:hover,.side:hover,#side:hover,.pager:hover,.portal-nav-row:hover,.cards:hover,.home-grid:hover,.grid-list:hover,.grid-links:hover,.hometiles) *):not(.grid > a):hover,body a.xref:hover,body a.mail:hover{text-decoration-thickness:2px;background:rgba(127,127,127,.16);background:color-mix(in srgb,currentColor 14%,transparent)}
+body a:not([class]):not(:where(nav:active,header:active,.toc:active,#toc:active,.side:active,#side:active,.pager:active,.portal-nav-row:active,.cards:active,.home-grid:active,.grid-list:active,.grid-links:active,.hometiles) *):not(.grid > a):active,body a.xref:active,body a.mail:active{background:rgba(127,127,127,.28);background:color-mix(in srgb,currentColor 26%,transparent)}
+a.skip,a.btn,a.btn2,a.btn-primary,a.qbtn{text-decoration:none}
+details > summary{width:-moz-fit-content;width:fit-content;max-width:100%;border:1.5px solid currentColor;border-radius:6px;padding:.5rem .95rem;font-weight:700;cursor:pointer}
+details > summary:hover{background:rgba(127,127,127,.16);background:color-mix(in srgb,currentColor 14%,transparent)}
+@media (pointer:coarse){details > summary{min-height:44px;display:flex;align-items:center;gap:.5rem}details > summary::before{content:"\25B8";flex:none}details[open] > summary::before{content:"\25BE"}details > summary::-webkit-details-marker{display:none}}
+@media print{body a:not([class]):not(:where(nav,header,.toc,#toc,.side,#side,.pager,.portal-nav-row,.cards,.home-grid,.grid-list,.grid-links,.hometiles) *):not(.grid > a),body a.xref,body a.mail{border:0;padding:0;font-weight:inherit;text-decoration:underline}}
+
+/* ==== One arrow: left and right arrows on buttons and links are drawn as the simulator's chevron ==== */
+@font-face{font-family:"OSN Chevron";src:url(data:font/ttf;base64,AAEAAAAKAIAAAwAgT1MvMmpXZ74AAAEoAAAAYGNtYXAhpiHrAAABkAAAADxnbHlm85wkMwAAAdQAAABMaGVhZC+zZ04AAACsAAAANmhoZWEGNgFoAAAA5AAAACRobXR4AqIARgAAAYgAAAAIbG9jYQATACYAAAHMAAAACG1heHAABQAIAAABCAAAACBuYW1lmzjXrgAAAiAAAABscG9zdDkvwRoAAAKMAAAAPQABAAAAAQAAjE08UF8PPPUAAwPoAAAAAOcgEekAAAAA5yAR6QBG/+wCFgKwAAAAAwACAAAAAAAAAAEAAAPY/sQAAAJcAEYARgIWAAEAAAAAAAAAAAAAAAAAAAABAAEAAAADAAYAAQAAAAAAAgAAAAAAAAAAAAAAAAAAAAAAAwJcAZAABQAEAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAIAAAAAAAAAAAPz8/PwAAIZAhkgPY/sQAAAPYATwAAAAAAAAAAAHwApwAAAAgAAACXAAAAEYARgAAAAIAAAADAAAAFAADAAEAAAAUAAQAKAAAAAYABAABAAIhkCGS//8AACGQIZL//95x3nAAAQAAAAAAAAAAAAAAEwAmAAEARv/sAhYCsAAFAAABBxcHAQECFvPzbv6eAWICQfPzbwFiAWIAAQBG/+wCFgKwAAUAABMBASc3J7QBYv6ebvPzArD+nv6eb/PzAAAAAAQANgABAAAAAAABAAsAAAABAAAAAAACAAcACwADAAEECQABABYAEgADAAEECQACAA4AKE9TTiBDaGV2cm9uUmVndWxhcgBPAFMATgAgAEMAaABlAHYAcgBvAG4AUgBlAGcAdQBsAGEAcgACAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAMAAAECAQMJYXJyb3dsZWZ0CmFycm93cmlnaHQAAAA=) format("truetype");font-weight:100 900;font-style:normal;unicode-range:U+2190,U+2192}
+a,button,summary,[role=button]{font-family:"OSN Chevron",var(--osn-font,"Atkinson Hyperlegible Next"),-apple-system,"Segoe UI",Roboto,sans-serif!important}
+.pager a b,.pager a strong{font-family:inherit!important}
+</style>
+
+<style>
+.page{max-width:860px;margin:0 auto;padding:28px 20px 64px}
+@media (max-width:40em){.page{padding-left:16px;padding-right:16px}}
+.page h1{font-family:var(--font-display);font-size:clamp(28px,3.6vw,38px);line-height:1.18;color:var(--primary);margin:6px 0 10px;letter-spacing:-.015em}
+.page .kicker{font-size:.75rem;font-weight:700;letter-spacing:.14em;text-transform:uppercase;color:#A1221B;margin:0}
+.page .lead{font-size:1.09375rem;line-height:1.65;color:var(--ink);margin:0 0 22px}
+.page h2{font-family:var(--font-display);font-size:1.4375rem;color:var(--primary);margin:34px 0 10px;padding-bottom:8px;border-bottom:2px solid var(--line)}
+.page h3{font-size:1.125rem;color:var(--primary);margin:22px 0 6px}
+.page p,.page li{font-size:1.03125rem;line-height:1.65}
+.page ul,.page ol{padding-left:1.3em}
+.page li{margin-bottom:6px}
+.card{background:var(--surface);border:1px solid var(--line);border-top:4px solid var(--accent);border-radius:var(--radius);padding:20px 22px;margin:18px 0}
+.card p:last-child{margin-bottom:0}
+.meta{font-size:.875rem;color:var(--muted)}
+.back{margin:0 0 18px}
+table.booktabs caption{text-align:left;font-weight:700;color:var(--primary);padding:0 0 8px}
+.site-header a.brand-block{text-decoration:none}
+.footer-links{display:flex;flex-wrap:wrap;gap:8px;margin-top:8px}
+</style>
+<style id="osn-auto-dark">
+/* ==== Light and dark. The page follows the reader's device setting unless they pick a theme with the Theme button
+   (in the footer here, or in any chapter): that choice is remembered for the whole site. Dark colours match the chapters. ==== */
+:root{color-scheme:light;--btn-bg:#1E3A5F;--btn-ink:#FFFFFF;--crest:#1E3A5F;--hdr-title:#1E3A5F}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#0F1722;--surface:#16202C;--surface-alt:#1D2836;--ink:#E6EBF1;--muted:#A9B5C4;--line:#34404F;--line-strong:#8A9BB0;--primary:#C9D8EA;--primary-soft:#1F2B3A;--accent:#F07B72;--accent-ink:#F28B82;--accent-soft:#3A2321;--live:#76C892;--btn-bg:#C9D8EA;--btn-ink:#0F1722;--crest:#2C4E7A;--hdr-title:#E6EBF1;color-scheme:dark}}
+:root[data-theme="dark"]{--bg:#0F1722;--surface:#16202C;--surface-alt:#1D2836;--ink:#E6EBF1;--muted:#A9B5C4;--line:#34404F;--line-strong:#8A9BB0;--primary:#C9D8EA;--primary-soft:#1F2B3A;--accent:#F07B72;--accent-ink:#F28B82;--accent-soft:#3A2321;--live:#76C892;--btn-bg:#C9D8EA;--btn-ink:#0F1722;--crest:#2C4E7A;--hdr-title:#E6EBF1;color-scheme:dark}
+/* Filled buttons take their colours from --btn-bg and --btn-ink, so their text stays readable in both modes */
+.btn,.btn:hover,.btn.accent,.ch-btn.go,.ch-btn.go:hover,.nav-tab[aria-current="page"],.unit-pill[aria-pressed="true"],.close-btn:hover{background:var(--btn-bg);border-color:var(--btn-bg);color:var(--btn-ink)}
+/* Header: same crest, title and maple-red rule as the chapter header in both modes */
+.site-header{border-bottom-color:#B3261E}
+.hero .btn.light,.hero .btn.light:hover{color:#1E3A5F}
+.page .kicker,.site-footer a[href*="creativecommons"]{color:var(--accent-ink)!important}
+:root[data-theme="dark"] .hl.hl-math,:root[data-theme="dark"] .hl-wrap .hl.hl-math{border-top-color:#F2AE5C}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]) .hl.hl-math,:root:not([data-theme="light"]) .hl-wrap .hl.hl-math{border-top-color:#F2AE5C}}
+:root[data-theme="dark"] .hl-wrap .hl{box-shadow:0 16px 36px rgba(0,0,0,.45)}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]) .hl-wrap .hl{box-shadow:0 16px 36px rgba(0,0,0,.45)}}
+:root[data-theme="dark"] .btn,:root[data-theme="dark"] .ch-btn.go{box-shadow:none}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]) .btn,:root:not([data-theme="light"]) .ch-btn.go{box-shadow:none}}
+:root[data-theme="dark"] .hl-shot{border-color:#34404F}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]) .hl-shot{border-color:#34404F}}
+</style>
+<style id="osn-shared">
+/* ==== Shared by the homepage and the site pages: skip link, header menu on phones, theme button, screenshots, topic search ==== */
+.skip-link{position:absolute;left:12px;top:-80px;z-index:300;padding:10px 16px;border-radius:6px;background:var(--btn-bg);color:var(--btn-ink);font-weight:700;text-decoration:none}
+.skip-link:focus{top:12px}
+main:focus{outline:none}
+.site-header a.brand-block{text-decoration:none}
+.footer-links{display:flex;flex-wrap:wrap;gap:8px;margin-top:8px}
+.hl-shot{display:block;width:100%;height:auto;aspect-ratio:16/9;object-fit:cover;object-position:top;border:1px solid var(--line);border-radius:6px;background:var(--surface-alt);margin:0 0 4px}
+.find-band{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.2fr);gap:24px 40px;align-items:end;background:var(--primary-soft);border-radius:var(--radius);padding:26px 28px}
+.find label{display:block;font-size:1rem;font-weight:700;color:var(--primary);margin-bottom:6px}
+.find-row{display:flex;gap:8px}
+.find-row input{flex:1 1 auto;min-width:0;min-height:44px;padding:10px 12px;font-size:1rem;border:1.5px solid var(--line-strong);border-radius:6px;background:var(--surface);color:var(--ink)}
+.chips-label{display:block;font-size:.875rem;font-weight:700;color:var(--primary);margin-bottom:8px}
+.topic-chips{display:flex;flex-wrap:wrap;gap:8px;list-style:none;margin:0;padding:0;color:var(--primary)}
+.topic-chip{display:inline-flex;align-items:center;min-height:44px;padding:8px 16px;border-radius:6px;border:1.5px solid currentColor;background:transparent;color:inherit;font-size:.9375rem;font-weight:700;text-decoration:none;transition:background .15s}
+.topic-chip:hover{background:rgba(127,127,127,.18)}
+@media (max-width:60em){.find-band{grid-template-columns:1fr}}
+@media (max-width:40em){.find-band{padding:20px 16px}}
+:where(main.page a:not([class])){color:var(--primary)}      /* no link in the browser's own blue */
+@media screen{body:has(>.site-footer){display:flex;flex-direction:column;min-height:100vh;min-height:100dvh}body:has(>.site-footer)>*{flex:0 0 auto}body:has(>.site-footer)>main{flex:1 0 auto;width:100%}}      /* on a short page the footer stays at the foot of the screen */
+@media (min-width:40.01em){main.page:not(.wide){margin-left:max(0px,calc((100% - var(--page-w))/2));margin-right:0}}      /* the text starts under the logo, in line with the footer */
+@media print{.btn,button[type=submit]{-webkit-print-color-adjust:exact;print-color-adjust:exact}}
+</style>
+<style id="osn-logo">
+/* Header logo, drawn in Aseprite. The title has a light and a dark version. */
+.brand-block{gap:14px;min-width:0}
+.brand-mark{display:block;flex:none;height:54px;width:auto}
+.brand-titles{min-width:0}
+.brand-title{display:block;width:304px;max-width:100%;height:auto}
+.brand-titles .sub{margin:.15rem 0 0;font-size:.8125rem;line-height:1.35}
+.brand-title.on-dark{display:none}
+:root[data-theme="dark"] .brand-title.on-dark{display:block}
+:root[data-theme="dark"] .brand-title.on-light{display:none}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]) .brand-title.on-dark{display:block}:root:not([data-theme="light"]) .brand-title.on-light{display:none}}
+@media (max-width:40em){.brand-block{gap:10px}.brand-mark{height:42px}.brand-title{width:min(228px,50vw)}}
+</style>
+<style id="osn-footer">
+/* Footer, Home link and plain list links in the homepage's style (optimize_site.py) */
+.footer-links{gap:0 24px}
+.foot-link{display:inline-flex;align-items:center;min-height:44px;font-weight:600;color:var(--primary);text-decoration:underline;text-decoration-thickness:1px;text-underline-offset:4px}
+.foot-link:hover{text-decoration-thickness:2px}
+.back{margin:0 0 8px}
+main.page li>a:not([class]){color:var(--primary);font-weight:600;text-decoration-thickness:1px;text-underline-offset:3px}
+</style>
+<style id="test-style">
+:root{--ok:#2E6F40;--ok-soft:#E8F4EC;--bad:#A63A2B;--bad-soft:#FBECE9}
+html[data-theme="dark"]{--ok:#7CC793;--ok-soft:#1C3324;--bad:#F09A8C;--bad-soft:#3A2220}
+@media (prefers-color-scheme:dark){html:not([data-theme="light"]){--ok:#7CC793;--ok-soft:#1C3324;--bad:#F09A8C;--bad-soft:#3A2220}}
+.pt [hidden]{display:none!important}
+.pt section{scroll-margin-top:112px}
+.pt-row{display:grid;grid-template-columns:minmax(0,1.5fr) minmax(0,.7fr) minmax(0,1.2fr);gap:14px 18px;margin:1.2rem 0 .6rem}
+.pt-row label{display:block;margin-bottom:6px;font-weight:700;color:var(--primary)}
+.pt select{width:100%;min-height:44px;padding:9px 12px;font:inherit;font-size:1rem;border:1.5px solid var(--line-strong);border-radius:6px;background:var(--surface);color:var(--ink)}
+.pt-note{margin:.2rem 0 1rem;color:var(--muted)}
+.page:has(:is(#ptQuiz,#ptEnd):not([hidden])) .lead{display:none}   /* the introduction is for the form, not for every question */
+.page .pt-rules{margin:.4rem 0 1.2rem;padding:0;list-style:none}
+.pt-rules li{margin:0;padding:.55rem 0;border-bottom:1px solid var(--line)}
+.pt-rules li:first-child{border-top:1px solid var(--line)}
+.pt-top{position:sticky;top:var(--pt-h,0px);z-index:5;display:flex;flex-wrap:wrap;align-items:baseline;justify-content:space-between;gap:.2rem 1rem;margin:0 -4px;padding:.55rem 4px .45rem;background:var(--bg)}
+.page .pt-top h2{margin:0;padding:0;border:0;font-size:1.05rem;color:var(--ink)}
+.pt-top h2 span{margin-left:.5rem;padding:.05rem .55rem;border:1px solid var(--line-strong);border-radius:99px;font-size:.78rem;font-weight:600}
+.page .pt-clock{margin:0;font-size:1rem;color:var(--muted)}
+.pt-clock b{display:inline-block;min-width:3.2em;text-align:right;font-variant-numeric:tabular-nums;color:var(--ink)}
+.pt-clock.low b{color:var(--bad)}
+.pt-bar{height:6px;margin:0 0 1.1rem;border-radius:3px;background:var(--surface-alt);overflow:hidden}
+.pt-bar i{display:block;height:100%;background:var(--primary)}
+.pt-card{padding:1.2rem 1.25rem;background:var(--surface);border:1px solid var(--line);border-top:3px solid var(--primary);border-radius:0 0 6px 6px}
+.pt-stem{margin:0 0 1rem;font-size:1.05rem;font-weight:600;line-height:1.5}
+.pt-card fieldset{min-width:0;margin:0;padding:0;border:0}
+.pt-card legend,.pt .vh{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
+.pt-opt{display:flex;gap:.6rem;align-items:flex-start;min-height:44px;margin:.5rem 0;padding:.6rem .8rem;border:1px solid var(--line);border-radius:4px;line-height:1.5;cursor:pointer}
+.pt-opt:hover{border-color:var(--line-strong)}
+.pt-opt input{flex:none;width:18px;height:18px;margin:.2rem 0 0;accent-color:var(--primary)}
+.pt-opt b{flex:none}
+.pt-num{display:flex;flex-wrap:wrap;align-items:center;gap:.5rem .7rem}
+.pt-num label{font-weight:700}
+.pt-num input{width:6.5rem;min-height:44px;padding:9px 12px;font:inherit;font-size:1rem;border:1.5px solid var(--line-strong);border-radius:6px;background:var(--surface);color:var(--ink)}
+.pt-say{margin:.8rem 0 0;font-weight:600;color:var(--bad)}
+.pt-act{display:flex;flex-wrap:wrap;gap:10px;margin:1.1rem 0 0}
+.pt-ask{margin:1rem 0 0;padding:.9rem 1rem;border:1px solid var(--line-strong);border-radius:6px;background:var(--surface-alt)}
+.page .pt-ask p{margin:0 0 .7rem;font-weight:600}
+.pt-ask .pt-act{margin:0}
+.pt-score{margin:.2rem 0 .6rem;font-size:1.09375rem}
+.pt-tbl{overflow-x:auto;margin:.8rem 0 0}
+.pt-tbl table{width:100%;border-collapse:collapse;font-size:.96875rem}
+.pt-tbl caption{text-align:left;font-weight:700;color:var(--primary);padding:0 0 .5rem}
+.pt-tbl th,.pt-tbl td{padding:.55rem .6rem .55rem 0;border-bottom:1px solid var(--line);text-align:left;vertical-align:top;line-height:1.4}
+.pt-tbl thead th{border-bottom:2px solid var(--primary);color:var(--primary);font-size:.875rem;vertical-align:bottom}
+.pt-tbl tbody th{font-weight:600}
+.pt-tbl td.n{white-space:nowrap;font-variant-numeric:tabular-nums}
+.pt-meter{display:block;width:100%;min-width:4.5rem;max-width:9rem;height:.6rem;margin-top:.35rem;border:1px solid var(--line-strong);border-radius:3px;background:var(--surface);overflow:hidden}
+.pt-meter i{display:block;height:100%;background:var(--primary)}
+.page .pt-list{margin:.6rem 0 0;padding:0;list-style:none}
+.pt-list li{margin:0;padding:.7rem 0;border-bottom:1px solid var(--line);line-height:1.5}
+.pt-list a,.pt-miss a,.pt-note a,.pt-rules a{color:var(--primary);font-weight:600;text-underline-offset:3px}
+.pt-miss{margin:.5rem 0}
+.pt-miss>summary{width:100%;min-height:44px;border-color:var(--line-strong);font-weight:400;line-height:1.5}   /* a button, as everywhere on the site; a whole question in bold is hard to read */
+.pt-miss[open]>summary{font-weight:700;border-color:var(--primary)}
+.pt-in{padding:.9rem 0 1rem 1rem}
+.page .pt-in ol{margin:.4rem 0 .8rem;padding:0;list-style:none}
+.pt-in ol li{margin:.3rem 0;padding:.45rem .7rem;border:1px solid var(--line);border-radius:4px;font-size:1rem;line-height:1.45}
+.pt-in ol li.right{border-color:var(--ok);background:var(--ok-soft)}
+.pt-in ol li.wrong{border-color:var(--bad);background:var(--bad-soft)}
+.pt-in ol li em{display:block;font-style:normal;font-weight:700;font-size:.875rem}
+.pt-in ol li.right em{color:var(--ok)}
+.pt-in ol li.wrong em{color:var(--bad)}
+.pt-in :is(p,ul){margin:.5rem 0}
+.pt :is(h2,h3):focus{outline:none}
+@media (max-width:44em){.pt-row{grid-template-columns:1fr 1fr}.pt-row>div:first-child{grid-column:1/-1}}
+@media (max-width:26em){.pt-row{grid-template-columns:1fr}}
+@media (max-width:35em){
+.pt-tbl table,.pt-tbl tbody,.pt-tbl caption{display:block}
+.pt-tbl thead{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
+.pt-tbl tr{display:grid;grid-template-columns:1fr auto;gap:0 .8rem;padding:.6rem 0;border-bottom:1px solid var(--line)}
+.pt-tbl tbody th,.pt-tbl td{display:block;padding:0;border:0}
+.pt-tbl tbody th{grid-column:1/-1}
+.pt-tbl td[data-l]::before{content:attr(data-l) ": ";color:var(--muted)}
+.pt-meter{display:none}
+}
+@media print{.pt-act,.pt-bar,.pt form,.pt-clock{display:none}.pt-miss summary{list-style:none}.pt-top{position:static}}
+</style>
+<style id="osn-site-paper">
+@media print{
+html body .site-footer{margin:12pt 0 0;padding:5pt 0 0;border:0;border-top:.75pt solid #999;background:none;color:#333;font-size:8.5pt;line-height:1.4;break-inside:avoid}
+html body .site-footer-inner{display:block;max-width:none;margin:0;padding:0}
+html body :is(.site-footer .footer-links,p.back,#searchMore,#themeBtn){display:none!important}
+html body main{min-height:0!important;padding-bottom:0!important;margin-bottom:0!important}
+html body main>:last-child{margin-bottom:0}
+}
+</style>
+<style id="osn-narrow">
+@media screen and (max-width:22.5em){main table :is(th,td){padding-left:.25rem!important;padding-right:.25rem!important;-webkit-hyphens:auto;hyphens:auto;overflow-wrap:break-word}main .tbl>table:not(.bk-stack,.bk-stack-s,.qtab,.sm-stack){font-size:.84rem!important}}
+</style>
+</head>
+<body>
+<a class="skip-link" href="#main">Skip to content</a>
+<header class="site-header">
+  <div class="site-header-inner">
+    <a class="brand-block" href="./">
+      <img class="brand-mark" src="assets/img/logo/osn-mark-88b65076.svg" width="224" height="210" alt="">
+      <div class="brand-titles">
+        <img class="brand-title on-light" src="assets/img/logo/osn-title-light-b0d1d3cc.svg" width="1056" height="102" alt="OpenSourceNursing.ca">
+        <img class="brand-title on-dark" src="assets/img/logo/osn-title-dark-8bb4c8c0.svg" width="1056" height="102" alt="OpenSourceNursing.ca">
+        <span class="sub">Open educational resources for Canadian nursing</span>
+      </div>
+    </a>
+  </div>
+</header>
+<main class="page" id="main" tabindex="-1">
+<p class="back"><a class="foot-link" href="./">&larr; Home</a></p>
+<p class="kicker">Medical-Surgical Nursing</p>
+<h1>Practice Test</h1>
+<p class="lead">A timed test with no answers until the end. The questions are mixed in the proportions of the exam's test plan. Your results show how you did in each client need, and what to read again.</p>
+<div class="pt">
+<form id="ptForm">
+<div class="pt-row"><div><label for="ptPlan">Test plan</label><select id="ptPlan"><option value="pn">REx-PN 2027 (practical nursing)</option><option value="rn">NCLEX-RN 2026 (registered nursing)</option></select></div>
+<div><label for="ptNum">Questions</label><select id="ptNum"><option>25</option><option selected>50</option><option>75</option></select></div>
+<div><label for="ptTime">Time</label><select id="ptTime"><option value="60">1 minute a question</option><option value="90" selected>1½ minutes a question</option><option value="120">2 minutes a question</option><option value="0">No time limit</option></select></div></div>
+<p class="pt-note" id="ptCount" role="status">Loading the questions.</p>
+<ul class="pt-rules">
+<li>You see one question at a time. You cannot go back to a question after you move on.</li>
+<li>The answers and the reasons come at the end, with a link to the section that explains each question you missed.</li>
+<li>The clock stops while this page is hidden, and you can choose a test with no time limit.</li>
+<li>Every question comes from <em>Medical-Surgical Nursing: A Canadian Open Text</em>. The test does not cover your other courses, so it does not stand in for the whole exam. <a href="medsurg-competency-map#exams">About the exams and their test plans</a></li>
+</ul>
+<button type="submit" class="btn" id="ptStart" disabled>Start the test</button>
+</form>
+<section id="ptPast" aria-labelledby="ptPastH" hidden></section>
+<section id="ptQuiz" aria-label="Practice test" hidden></section>
+<section id="ptEnd" aria-label="Your results" hidden></section>
+<p class="vh" id="ptLive" role="status"></p>
+<noscript><p>The Practice Test needs JavaScript. Every chapter also has its own practice questions, and the PDFs have them with the answers.</p></noscript>
+</div>
+</main>
+<footer class="site-footer">
+  <div class="site-footer-inner">
+    <div>
+      <strong style="color:var(--primary)">OpenSourceNursing.ca</strong>, written and maintained by <strong>Andrew Lee, BEd, BN, MN, RN, CCN(C)</strong>.<br>
+      All textbooks, lecture presentations, and clinical tools are licensed under <a href="https://creativecommons.org/licenses/by-nc-sa/4.0/" target="_blank" rel="noopener" style="color:var(--accent-ink)">Creative Commons CC BY-NC-SA 4.0</a>.
+      <div class="footer-links"><a class="foot-link" href="games/">Games</a><a class="foot-link" href="search">Search</a><a class="foot-link" href="errata">Errata &amp; Corrections</a><a class="foot-link" href="accessibility">Accessibility Statement</a><button type="button" class="btn outline sm" id="themeBtn" data-osn-theme>Theme: Auto</button></div>
+    </div>
+    <div>Contact: <a href="mailto:andrew@opensourcenursing.ca" style="color:var(--primary);font-weight:700">andrew@opensourcenursing.ca</a></div>
+  </div>
+</footer>
+<script id="practice-test" data-bank="assets/practice/practice-f67ee33d4c.json">
+/* Practice Test. The questions are the med-surg ones in the Mixed Practice bank (optimize_site.py), each filed under one of the
+   eight client needs. A test draws them in the proportions of the test plan, as far as the book's questions allow.
+   The test you are writing is kept in this tab; your results, and the questions you missed, stay on this device. Nothing is sent anywhere. */
+(function () {
+  "use strict";
+  var bank = document.getElementById("practice-test").getAttribute("data-bank"), form = $("ptForm"), plan = $("ptPlan"), num = $("ptNum"), time = $("ptTime"),
+      say = $("ptCount"), past = $("ptPast"), quiz = $("ptQuiz"), end = $("ptEnd"), live = $("ptLive"), D = null, byId = {}, S = null, timer = 0, last = 0;
+  var PLANS = { pn: ["REx-PN 2027", 1], rn: ["NCLEX-RN 2026", 2] };
+  function $(id) { return document.getElementById(id); }
+  function load(store, key) { try { return JSON.parse(store.getItem(key)); } catch (e) { return null; } }
+  function save(store, key, v) { try { store.setItem(key, JSON.stringify(v)); } catch (e) {} }
+  function keep() { save(sessionStorage, "osn-test", S); }
+  function url(q, page) { return D.chapters[q.c].f + "#" + (page || q.p); }
+  function teach(q) { return q.v.map(function (v) { return '<a href="' + url(q, v) + '">' + D.chapters[q.c].s[v] + "</a>"; }).join(", "); }
+  function letters(a) { a = a.map(function (x) { return x.toUpperCase(); }); return a.length < 2 ? a.join("") : a.slice(0, -1).join(", ") + " and " + a[a.length - 1]; }
+  function num1(s) { return parseFloat(String(s).replace(/[,\s]/g, "")); }
+  function same(a, b) { return a.length === b.length && a.every(function (x) { return b.indexOf(x) >= 0; }); }
+  function right(q, p) { return !!p && (q.w ? Math.abs(num1(p[0]) - q.k) <= q.t + 1e-9 : same(p, q.a)); }      /* marked the way the chapters do it */
+  function given() { return [].map.call(quiz.querySelectorAll("input:checked,input[type=text]"), function (i) { return i.value.trim(); }).filter(Boolean); }
+  function shuffle(a) { for (var i = a.length - 1; i > 0; i--) { var j = Math.floor(Math.random() * (i + 1)), t = a[i]; a[i] = a[j]; a[j] = t; } return a; }
+  function show(el) { [form, quiz, end].forEach(function (x) { x.hidden = x !== el; }); past.hidden = el !== form || !past.innerHTML; }
+  function esc(s) { return String(s).replace(/[&<>"]/g, function (c) { return { "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]; }); }
+  function clock(s) { s = Math.max(0, Math.ceil(s)); var h = Math.floor(s / 3600), m = Math.floor(s % 3600 / 60), x = s % 60; return (h ? h + ":" + (m < 10 ? "0" : "") : "") + m + ":" + (x < 10 ? "0" : "") + x; }
+  function minutes(s) { var m = Math.max(1, Math.round(s / 60)); return m + (m === 1 ? " minute" : " minutes"); }
+  function mid(range) { var m = range.match(/(\d+)\D+(\d+)/); return (+m[1] + +m[2]) / 2; }
+  function pool(key) { return D.questions.filter(function (q) { return q.n != null && !(key === "pn" && q.rn); }); }
+
+  /* how many questions of each client need: the middle of the plan's range, rounded so that the numbers add up to n */
+  function shares(n, key) {
+    var w = D.plan.map(function (r) { return mid(r[PLANS[key][1]]); }), sum = w.reduce(function (a, b) { return a + b; }, 0),
+        want = w.map(function (x) { return n * x / sum; }), take = want.map(Math.floor), left = n - take.reduce(function (a, b) { return a + b; }, 0);
+    want.map(function (x, i) { return [x - take[i], i]; }).sort(function (a, b) { return b[0] - a[0] || a[1] - b[1]; }).slice(0, left).forEach(function (x) { take[x[1]]++; });
+    return take;
+  }
+  function choose(n, key) {
+    var seen = load(localStorage, "osn-mixed-seen") || [], all = pool(key), take = shares(n, key), spare = 0, ids = [];
+    var groups = D.plan.map(function (r, i) {      /* questions you have not had come first */
+      var g = shuffle(all.filter(function (q) { return q.n === i; }));
+      return g.filter(function (q) { return seen.indexOf(q.id) < 0; }).concat(g.filter(function (q) { return seen.indexOf(q.id) >= 0; }));
+    });
+    take = take.map(function (t, i) { var k = Math.min(t, groups[i].length); spare += t - k; return k; });
+    while (spare > 0) {      /* a client need with too few questions: the one with the most left gives one more */
+      var best = -1;
+      groups.forEach(function (g, i) { if (g.length > take[i] && (best < 0 || g.length - take[i] > groups[best].length - take[best])) best = i; });
+      if (best < 0) break;
+      take[best]++; spare--;
+    }
+    groups.forEach(function (g, i) { ids = ids.concat(g.slice(0, take[i]).map(function (q) { return q.id; })); });
+    return shuffle(ids);
+  }
+  function count() {
+    var n = +num.value, per = +time.value, have = D ? pool(plan.value).length : 0;
+    say.textContent = n + " questions" + (per ? " in " + minutes(n * per) : ", with no time limit") + ". " + have + " questions to draw from.";
+    $("ptStart").disabled = have < n;
+  }
+
+  /* ---- the clock: it counts only while the page can be seen ---- */
+  function run() {
+    stop(); last = Date.now();
+    timer = setInterval(function () {
+      var now = Date.now(), d = (now - last) / 1000; last = now;
+      if (!S || S.end || document.hidden || d > 5) return;
+      var before = S.left;
+      S.used += d;
+      if (S.secs) {
+        S.left -= d;
+        [300, 60].forEach(function (mark) { if (before > mark && S.left <= mark && S.secs > mark) live.textContent = minutes(mark) + " left."; });
+        if (S.left <= 0) { S.left = 0; finish("time"); return; }
+      }
+      tick(); if (Math.floor(S.used) % 5 === 0) keep();
+    }, 250);
+  }
+  function stop() { clearInterval(timer); timer = 0; }
+  function tick() {
+    var c = $("ptClock"); if (!c) return;
+    var t = S.secs ? clock(S.left) : clock(S.used);
+    if (c.textContent !== t) c.textContent = t;
+    c.parentNode.classList.toggle("low", !!S.secs && S.left <= 60);
+  }
+
+  function start() {
+    var n = +num.value, per = +time.value;
+    S = { ids: choose(n, plan.value), at: 0, pick: {}, plan: plan.value, secs: n * per, left: n * per, used: 0 };
+    live.textContent = ""; keep(); draw(true); run();
+  }
+  function draw(focus) {
+    var q = byId[S.ids[S.at]], lastQ = S.at === S.ids.length - 1;
+    show(quiz);
+    quiz.innerHTML = '<div class="pt-top"><h2 tabindex="-1" id="ptH">Question ' + (S.at + 1) + " of " + S.ids.length + (q.rn ? " <span>RN</span>" : "") + "</h2>" +
+      '<p class="pt-clock" role="timer" aria-live="off">' + (S.secs ? "Time left" : "Time") + ' <b id="ptClock"></b></p></div>' +
+      '<div class="pt-bar" aria-hidden="true"><i style="width:' + Math.round(100 * S.at / S.ids.length) + '%"></i></div>' +
+      '<div class="pt-card"><div class="pt-stem" id="ptS">' + q.s + "</div>" +
+      (q.w ? '<div class="pt-num"><label for="ptA">Your answer</label><input type="text" id="ptA" inputmode="decimal" autocomplete="off" aria-describedby="ptS ptU"><span id="ptU">' + q.u + "</span></div>" :
+      '<fieldset aria-describedby="ptS"><legend>Question ' + (S.at + 1) + " options" + (q.m ? ". Select all that apply." : "") + "</legend>" + q.o.map(function (o, i) {
+        var l = "abcdefghij".charAt(i);
+        return '<label class="pt-opt"><input type="' + (q.m ? "checkbox" : "radio") + '" name="ptq" value="' + l + '"><b>' + l.toUpperCase() + ".</b><span>" + o + "</span></label>";
+      }).join("") + "</fieldset>") +
+      '<p class="pt-say" id="ptSay" role="alert" hidden></p>' +
+      '<div class="pt-act"><button type="button" class="btn" id="ptNext">' + (lastQ ? "Finish the test" : "Next question") + "</button>" +
+      '<button type="button" class="btn outline" id="ptStop">End the test now</button></div>' +
+      '<div class="pt-ask" id="ptAsk" hidden><p id="ptAskP" tabindex="-1"></p><div class="pt-act"><button type="button" class="btn" id="ptYes">End the test</button><button type="button" class="btn outline" id="ptNo">Keep going</button></div></div></div>';
+    tick();
+    if (focus) { $("ptH").focus({ preventScroll: true }); window.scrollTo({ top: Math.max(0, quiz.getBoundingClientRect().top + scrollY - top() - 8), behavior: "instant" }); }
+  }
+  function next() {
+    var q = byId[S.ids[S.at]], p = given(), msg = $("ptSay");
+    if (q.w && p.length && isNaN(num1(p[0]))) { msg.hidden = false; msg.textContent = "Type a number, such as 2 or 0.5."; return; }
+    if (!p.length) { msg.hidden = false; msg.textContent = q.w ? "Type an answer first." : "Choose an answer first."; return; }
+    S.pick[q.id] = p; S.at++; keep();
+    if (S.at < S.ids.length) draw(true); else finish("done");
+  }
+  function ask() {
+    var leftQ = S.ids.length - S.at;
+    $("ptAskP").textContent = "End the test now? The " + (leftQ === 1 ? "question" : leftQ + " questions") + " you have not answered will count as not right.";
+    $("ptAsk").hidden = false; $("ptAskP").focus();
+  }
+
+  function finish(why) {
+    stop();
+    var done = S.ids.slice(0, S.at), ok = done.filter(function (i) { return right(byId[i], S.pick[i]); }), needs = D.plan.map(function () { return [0, 0]; });
+    S.ids.forEach(function (i) { var q = byId[i]; needs[q.n][1]++; if (ok.indexOf(i) >= 0) needs[q.n][0]++; });
+    S.end = why; S.ok = ok; keep();
+    /* on this device: the questions seen, the ones missed (Mixed Practice offers them again), and a line in "Your earlier tests" */
+    var seen = (load(localStorage, "osn-mixed-seen") || []).filter(function (x) { return done.indexOf(x) < 0; });
+    save(localStorage, "osn-mixed-seen", seen.concat(done).slice(-1000));
+    var miss = (load(localStorage, "osn-mixed-miss") || []).filter(function (x) { return done.indexOf(x) < 0; });
+    save(localStorage, "osn-mixed-miss", miss.concat(done.filter(function (i) { return ok.indexOf(i) < 0; })));
+    var log = load(localStorage, "osn-test-log") || [];
+    log.push({ d: today(), p: S.plan, n: S.ids.length, a: done.length, r: ok.length, s: Math.round(S.used), t: S.secs, by: needs });
+    save(localStorage, "osn-test-log", log.slice(-30));
+    results(true);
+  }
+  function today() { var d = new Date(), two = function (x) { return (x < 10 ? "0" : "") + x; }; return d.getFullYear() + "-" + two(d.getMonth() + 1) + "-" + two(d.getDate()); }      /* the reader's own date, not the date in Greenwich */
+  function pct(a, b) { return b ? Math.round(100 * a / b) : 0; }
+  function brief(q) { var d = document.createElement("div"); d.innerHTML = q.s; var t = d.textContent.replace(/\s+/g, " ").trim(); if (t.length > 150) t = t.slice(0, 150).replace(/\s\S*$/, "") + " …"; return esc(t); }
+  function whole(q) { return q.s.indexOf("<") < 0 && brief(q).slice(-1) !== "…"; }      /* the button already shows all of the question */
+  function results(focus) {
+    var done = S.ids.slice(0, S.at), ok = S.ok || [], n = S.ids.length, miss = done.filter(function (i) { return ok.indexOf(i) < 0; }), name = PLANS[S.plan][0], col = PLANS[S.plan][1];
+    var needs = D.plan.map(function () { return [0, 0]; }), ch = {};
+    S.ids.forEach(function (i) { var q = byId[i]; needs[q.n][1]++; if (ok.indexOf(i) >= 0) needs[q.n][0]++; });
+    miss.forEach(function (i) { var c = byId[i].c; ch[c] = (ch[c] || 0) + 1; });
+    var worst = Object.keys(ch).sort(function (a, b) { return ch[b] - ch[a] || a - b; }).slice(0, 3);
+    show(end);
+    end.innerHTML = '<h2 tabindex="-1" id="ptR">You got ' + ok.length + " of " + n + " right (" + pct(ok.length, n) + "%)</h2>" +
+      '<p class="pt-score">' + (S.end === "time" ? "Time is up. " : "") + (done.length < n ? "You answered " + done.length + " of the " + n + " questions. The " + (n - done.length === 1 ? "one you did not answer counts" : (n - done.length) + " you did not answer count") + " as not right. " : "") +
+      "Time used: " + clock(S.used) + (S.secs ? " of " + clock(S.secs) : "") + ".</p>" +
+      '<div class="pt-tbl"><table><caption>Your results by client need</caption><thead><tr><th scope="col">Client need</th><th scope="col">Share of the ' + name + ' test plan</th><th scope="col">Right</th><th scope="col"><span class="vh">Share right</span></th></tr></thead><tbody>' +
+      D.plan.map(function (r, i) {
+        var x = needs[i]; if (!x[1]) return "";
+        return '<tr><th scope="row">' + esc(r[0]) + '</th><td class="n" data-l="Test plan">' + r[col] + '</td><td class="n" data-l="Right">' + x[0] + " of " + x[1] + '</td><td aria-hidden="true"><span class="pt-meter"><i style="width:' + pct(x[0], x[1]) + '%"></i></span></td></tr>';
+      }).join("") + "</tbody></table></div>" +
+      '<p class="pt-note">A few questions in one client need say little by themselves. Look for the same weak spot over several tests.</p>' +
+      (worst.length ? '<h3>Where to read first</h3><ul class="pt-list">' + worst.map(function (c) {
+        return '<li><a href="' + D.chapters[c].f + '">' + esc(D.chapters[c].t) + "</a><br>" + ch[c] + (ch[c] === 1 ? " question missed" : " questions missed") + "</li>";
+      }).join("") + "</ul>" : "") +
+      (miss.length ? '<h3 id="ptMissH">The questions you missed</h3><p>Open a question to see the answer and the reason. They are also in <a href="mixed-practice">Mixed Practice</a> under “Questions I missed”, to try again another day.</p>' + miss.map(function (i) {
+        var q = byId[i], p = S.pick[i] || [];
+        return '<details class="pt-miss"><summary>' + brief(q) + '</summary><div class="pt-in">' + (whole(q) ? "" : '<div class="pt-stem">' + q.s + "</div>") +
+          (q.w ? "<p><strong>Your answer:</strong> " + esc(p[0] || "") + " " + q.u + "<br><strong>Correct answer:</strong> " + q.w + "</p>" :
+          "<ol>" + q.o.map(function (o, k) {
+            var l = "abcdefghij".charAt(k), good = q.a.indexOf(l) >= 0, on = p.indexOf(l) >= 0;
+            return "<li" + (good ? ' class="right"' : on ? ' class="wrong"' : "") + "><b>" + l.toUpperCase() + ".</b> " + o + (good || on ? "<em>" + (good ? "Correct answer" + (on ? ", and your answer" : "") : "Your answer") + "</em>" : "") + "</li>";
+          }).join("") + "</ol>") + q.r +
+          "<p>" + (q.v.length ? "Read again: " + teach(q) + "<br>" : "") + 'From <a href="' + url(q) + '">' + esc(D.chapters[q.c].t) + "</a></p></div></details>";
+      }).join("") : done.length ? "<p>Every answer you gave was right.</p>" : "") +
+      '<div class="pt-act"><button type="button" class="btn" id="ptNew">New test</button></div>';
+    if (focus) { $("ptR").focus({ preventScroll: true }); window.scrollTo({ top: Math.max(0, end.getBoundingClientRect().top + scrollY - top() - 8), behavior: "instant" }); }
+  }
+
+  function earlier() {
+    var log = (load(localStorage, "osn-test-log") || []).filter(function (x) { return x && PLANS[x.p] && x.n; }).slice(-10).reverse();
+    past.innerHTML = !log.length ? "" : '<h2 id="ptPastH">Your earlier tests</h2><div class="pt-tbl"><table><thead><tr><th scope="col">Date</th><th scope="col">Test plan</th><th scope="col">Right</th><th scope="col">Time used</th></tr></thead><tbody>' +
+      log.map(function (x) {
+        var d = new Date(x.d + "T12:00:00");
+        return '<tr><th scope="row">' + (isNaN(d) ? esc(x.d) : d.toLocaleDateString("en-CA", { year: "numeric", month: "long", day: "numeric" })) + '</th><td data-l="Test plan">' + PLANS[x.p][0] + '</td><td class="n" data-l="Right">' + x.r + " of " + x.n + " (" + pct(x.r, x.n) + '%)</td><td class="n" data-l="Time used">' + clock(x.s) + (x.t ? " of " + clock(x.t) : "") + "</td></tr>";
+      }).join("") + '</tbody></table></div><p class="pt-note">This list is kept on this device only.</p><div class="pt-act"><button type="button" class="btn outline sm" id="ptClear">Clear this list</button></div>';
+  }
+  function toForm() { stop(); S = null; try { sessionStorage.removeItem("osn-test"); } catch (e) {} live.textContent = ""; earlier(); count(); show(form); plan.focus(); window.scrollTo({ top: 0, behavior: "instant" }); }
+  function top() { var h = document.querySelector(".site-header"); return h ? h.offsetHeight : 0; }
+  function under() { document.documentElement.style.setProperty("--pt-h", top() + "px"); }
+
+  document.querySelector(".pt").addEventListener("click", function (e) {
+    var id = (e.target.closest("button") || {}).id;
+    if (id === "ptNext") next();
+    else if (id === "ptStop") ask();
+    else if (id === "ptNo") { $("ptAsk").hidden = true; $("ptStop").focus(); }
+    else if (id === "ptYes") finish("stop");
+    else if (id === "ptNew") toForm();
+    else if (id === "ptClear") { try { localStorage.removeItem("osn-test-log"); } catch (x) {} earlier(); show(form); plan.focus(); }
+  });
+  quiz.addEventListener("input", function () { $("ptSay").hidden = true; });
+  quiz.addEventListener("keydown", function (e) { if (e.key === "Enter" && e.target.id === "ptA") { e.preventDefault(); next(); } });
+  form.addEventListener("submit", function (e) { e.preventDefault(); if (!D) return; save(localStorage, "osn-test-form", [plan.value, num.value, time.value]); start(); });
+  form.addEventListener("change", count);
+  document.addEventListener("visibilitychange", function () { last = Date.now(); if (S && !S.end) keep(); });
+  addEventListener("pagehide", function () { if (S && !S.end) keep(); });
+  addEventListener("resize", under); under();
+
+  fetch(bank).then(function (r) { if (!r.ok) throw 0; return r.json(); }).then(function (d) {
+    D = d; D.questions.forEach(function (q) { byId[q.id] = q; });
+    var f = load(localStorage, "osn-test-form");
+    if (f) [plan, num, time].forEach(function (el, i) { el.value = f[i]; if (el.selectedIndex < 0) el.selectedIndex = el.querySelector("[selected]") ? el.querySelector("[selected]").index : 0; });
+    earlier(); count(); show(form);
+    S = load(sessionStorage, "osn-test");
+    if (S && S.ids && S.ids.length && PLANS[S.plan] && S.ids.every(function (i) { return byId[i]; })) { if (S.end) results(false); else { draw(false); run(); } } else S = null;
+  }).catch(function () { say.textContent = "The questions did not load. Check your internet connection, then reload the page. Each chapter also has its own practice questions."; });
+})();
+</script>
+<script id="osn-theme-sync">
+/* Site-wide theme (optimize_site.py). One Light, Dark or Auto choice for the whole site, kept in localStorage "osn-theme".
+   Chapters keep their own Theme button and storage: this script presses that button until the chapter matches the
+   site choice, then remembers any change the reader makes. Pages without their own theme code use the footer button. */
+(function(){
+  var KEY = "osn-theme", root = document.documentElement, ORDER = ["auto", "light", "dark"];
+  function saved(){ try { var t = localStorage.getItem(KEY); return ORDER.indexOf(t) < 0 ? null : t; } catch(e){ return null; } }
+  function save(t){ try { localStorage.setItem(KEY, t); } catch(e){} }
+  function current(){ var a = root.getAttribute("data-theme"); return a === "light" || a === "dark" ? a : "auto"; }
+  function apply(t){ if(t === "auto") root.removeAttribute("data-theme"); else root.setAttribute("data-theme", t); }
+  /* any later change, from any theme button on the page, becomes the site-wide choice */
+  function watch(){ new MutationObserver(function(){ if(!paper) save(current()); }).observe(root, {attributes: true, attributeFilter: ["data-theme"]}); }
+  var want = saved(), chapter = !!document.getElementById("data"), paper = false, was;
+  /* paper is white: print in the light colours, then go back to the reader's own */
+  addEventListener("beforeprint", function(){ if(paper) return; was = current(); paper = true; apply("light"); });
+  addEventListener("afterprint", function(){ if(!paper) return; apply(was); setTimeout(function(){ paper = false; }, 0); });
+  var btn = document.getElementById("themeBtn") || document.getElementById("theme-btn") || document.getElementById("theme");
+  if(chapter && (!btn || btn.hasAttribute("data-osn-theme"))){
+    btn = null;
+    var all = document.querySelectorAll("button");
+    for(var k = 0; k < all.length && !btn; k++){ if(/^Theme\b/.test(all[k].textContent.trim())) btn = all[k]; }
+  }
+  if(chapter && (btn || document.querySelector("[data-th]"))){
+    /* a chapter: wait until its own code has finished setting up, then use its controls,
+       so its button label and its own storage stay right */
+    var sync = function(){
+      if(want && current() !== want){
+        for(var i = 0; btn && i < 3 && current() !== want; i++) btn.click();
+        var direct = document.querySelector('[data-th="' + want + '"]');
+        if(direct && current() !== want) direct.click();
+        if(current() !== want) apply(want);
+      }
+      watch();
+    };
+    if(document.readyState === "complete") setTimeout(sync, 0);
+    else window.addEventListener("load", function(){ setTimeout(sync, 0); });
+  } else {
+    if(want) apply(want);
+    if(btn){
+      var label = function(){ var t = current(); btn.textContent = "Theme: " + t.charAt(0).toUpperCase() + t.slice(1); };
+      label();
+      btn.addEventListener("click", function(){ var t = ORDER[(ORDER.indexOf(current()) + 1) % 3]; apply(t); save(t); label(); });
+    }
+    watch();
+  }
+})();
+</script>
+</body>
+</html>

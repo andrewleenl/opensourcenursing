@@ -1001,9 +1001,15 @@ html body main>:last-child{margin-bottom:0}
       ['abbreviations acronyms short forms medical', ' and the abbreviations',
         '<li class="ch-item"><span class="ch-num" aria-hidden="true">Ab</span><div><a class="ch-title" href="abbreviations">Abbreviations</a>' +
         '<p class="ch-topics">What the short forms in all three textbooks mean, and where to read about them</p></div></li>'],
+      ['medications drugs medicines drug classes pharmacology brand names generic', ' and the medications',
+        '<li class="ch-item"><span class="ch-num" aria-hidden="true">Rx</span><div><a class="ch-title" href="medications">Medications A to Z</a>' +
+        '<p class="ch-topics">The medications named in the nursing textbooks, each with its class and the sections to read</p></div></li>'],
       ['mixed practice questions quiz test exam rex-pn nclex-rn review', ' and Mixed Practice',
         '<li class="ch-item"><span class="ch-num" aria-hidden="true">Q</span><div><a class="ch-title" href="mixed-practice?topic=b0">Mixed Practice</a>' +
-        '<p class="ch-topics">Practice questions from all the chapters, in random sets of 10, 25 or 50</p></div></li>']
+        '<p class="ch-topics">Practice questions from all the chapters, in random sets of 10, 25 or 50</p></div></li>'],
+      ['practice test timed exam mock rex-pn nclex-rn client needs test plan', ' and the Practice Test',
+        '<li class="ch-item"><span class="ch-num" aria-hidden="true">T</span><div><a class="ch-title" href="practice-test">Practice Test</a>' +
+        '<p class="ch-topics">A timed test in the proportions of the REx-PN or NCLEX-RN test plan, scored by client need</p></div></li>']
     ].filter(function (b) { return !term || hasWords(b[0], term); });
     if (back.length) html += '<h2 class="unit-title">Back of the Book</h2><ul class="ch-list">' + back.map(function (b) { return b[2]; }).join('') + '</ul>';
     var count = term ? 'Showing ' + shown + ' of ' + CH_DATA.length + ' chapters' + (back.length === 1 ? back[0][1] : '') : CH_DATA.length + ' chapters, an appendix and a glossary';
@@ -1023,6 +1029,7 @@ html body main>:last-child{margin-bottom:0}
   /* Beside the search box on a wide screen, and one line of links under it on a small one */
   var STUDY = [
     ['mixed-practice', 'Mixed Practice', 'Random sets of exam-style questions'],
+    ['practice-test', 'Practice Test', 'Timed, and scored by client need'],
     ['#labs', 'Canadian lab values', 'Normal and critical ranges in SI units'],
     ['Clinical_Nursing_Skills/reference', 'Skills A to Z', 'Every clinical skill, step by step'],
     ['Survival_Math/Survival_Math_Formula_Sheet', 'Formula sheet', 'Every dosage formula in one place'],

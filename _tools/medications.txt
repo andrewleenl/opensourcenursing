@@ -1,0 +1,34 @@
+# Corrections for _tools/make_medications.py, which reads the medications out of the chapters.
+#   a name alone        the name is left out of the list (a group of medications, or not a medication)
+#   a name = another    the name is written the other way, so that two spellings make one entry
+# The name on the left is the one that "python _tools/make_medications.py --list" prints.
+opioid
+bisphosphonate
+sulfamethoxazole
+aspirin = ASA
+acetylsalicylic acid = ASA
+n-acetylcysteine = acetylcysteine
+sulfamethoxazole-trimethoprim = trimethoprim–sulfamethoxazole
+5% in water = dextrose 5% in water
+50% in water = dextrose
+5% dextrose = dextrose
+10% dextrose = dextrose
+50% dextrose = dextrose
+insulin regular = regular insulin
+vitamin k = vitamin K
+lactated Ringer's = Ringer's lactate
+fumarate/emtricitabine = tenofovir disoproxil fumarate/emtricitabine
+IVIG = immune globulin
+100% oxygen = oxygen
+protamine = protamine sulfate
+ipratropium = ipratropium bromide
+docusate sodium = docusate
+5% albumin = albumin
+scopolamine hydrobromide = scopolamine
+10% calcium gluconate = calcium gluconate
+10% calcium chloride = calcium chloride
+normal saline = 0.9% sodium chloride
+oral rehydration = oral rehydration solution
+benzathine penicillin = benzathine penicillin G
+propionate-salmeterol = fluticasone-salmeterol
+2% lidocaine = lidocaine

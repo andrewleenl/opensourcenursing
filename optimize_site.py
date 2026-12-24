@@ -786,6 +786,7 @@ def build_search(dry):
 
 # ---------------------------------------------------------------- Mixed Practice (mixed-practice.html)
 PRACTICE_PAGE = "mixed-practice.html"
+PRACTICE_PAGES = (PRACTICE_PAGE, "practice-test.html")      # both read the same bank; the test uses the med-surg questions, which have a client need
 PRACTICE_DIR = ASSETS + "/practice"
 PERSON = r"(?:Mr|Mrs|Ms|Mx|Miss|Dr)\.?\s+[A-Z\u00c9][\w'\u2019\u00e9\u00e8\u00f4-]+"
 
@@ -798,15 +799,26 @@ def stands_alone(q, page):
     for m in re.finditer(PERSON, s):
         if not re.search(re.escape(m.group(0)) + r"[^.?]{0,40}?,\s*(?:aged\s*)?\d{1,3}\b", s) and not re.search(r"\b\d{1,3}[- ]year[- ]old", s):
             return False
-    if re.search(r"\b(the same (client|patient)|this (client|patient|resident)|these results|now has|the next (day|morning)|later that|"
+    if re.search(r"\b(the same (\w+ )?(client|patient|resident)|this (client|patient|resident)|these results|now has|the next (day|morning)|later that|"
                  r"question \d|above|earlier|previous question|figure \d|table \d)\b", s, re.I):
         return False
     return not re.match(r"(?:[^.,]{0,40}, )?the (client|patient|resident) with\b", s, re.I)
 
 
+def test_plan():
+    """The eight client needs of the REx-PN and the NCLEX-RN, the share of each exam as the med-surg book prints it
+    ("18–24%"), and the client need of each med-surg question. One source: _tools/medsurg_pdf/book_text.py."""
+    if os.path.abspath("_tools/medsurg_pdf") not in sys.path:
+        sys.path.insert(0, os.path.abspath("_tools/medsurg_pdf"))
+    import book_text
+    return [list(row) for row in book_text.PLAN], book_text.NEEDS
+
+
 def practice_bank():
     books, topics, chapters, questions = ["Medical-Surgical Nursing", "Clinical Nursing Skills"], [], [], []
     where, used = {}, set()
+    plan, needs = test_plan()
+    names = [row[0] for row in plan]
     for b, files in enumerate((sorted(glob.glob("Medical-Surgical_Nursing/Ch[0-9][0-9]_*.html")), sorted(glob.glob("Clinical_Nursing_Skills/CNS[0-9][0-9]_*.html")))):
         for f in files:
             f = f.replace("\\", "/")
@@ -837,6 +849,8 @@ def practice_bank():
                     e["m"] = 1
                 if q.get("tag") == "RN":
                     e["rn"] = 1
+                if b == 0:      # the Practice Test sorts its results by client need
+                    e["n"] = names.index(needs["Ch%02d" % n][q["id"]])
                 # the sections that teach it: the skills it names, or the first two that its explanation links to
                 e["v"] = [x["id"] for x in d["pages"] if x["title"].split(" ")[0] in (q.get("skill") or [])] or \
                     [x for x in dict.fromkeys(next((t for t in titles if x == t or x.startswith(t + "-")), x) for x in re.findall(r'<a\b[^>]*?href="#([\w-]+)"', q["rat"])) if x in titles][:2]
@@ -855,29 +869,35 @@ def practice_bank():
         x["s"] = {k: t for k, t in x["s"].items() if (c, k) in used}
     assert all(t["c"] for t in topics), "a topic with no chapters"
     assert sorted(c for t in topics for c in t["c"]) == list(range(len(chapters))), "a chapter is in no unit or part, or in two"
-    return {"books": books, "topics": topics, "chapters": chapters, "questions": questions}
+    return {"books": books, "topics": topics, "chapters": chapters, "questions": questions, "plan": plan}
 
 
 def build_practice(dry):
-    if not os.path.exists(PRACTICE_PAGE):
+    pages = [p for p in PRACTICE_PAGES if os.path.exists(p)]
+    if not pages:
         return None
     bank = practice_bank()
     data = json.dumps(bank, ensure_ascii=False, separators=(",", ":")).encode("utf-8")
     name = "practice-%s.json" % hashlib.sha1(data).hexdigest()[:10]
     path = PRACTICE_DIR + "/" + name
-    with open(PRACTICE_PAGE, encoding="utf-8", newline="") as fh:
-        text = fh.read()
-    new = re.sub(r'data-bank="[^"]*"', 'data-bank="%s"' % path, text, count=1)
-    if new == text and os.path.exists(path):
+    changed = []
+    for page in pages:
+        with open(page, encoding="utf-8", newline="") as fh:
+            text = fh.read()
+        new = re.sub(r'data-bank="[^"]*"', 'data-bank="%s"' % path, text, count=1)
+        if new != text:
+            changed.append((page, new))
+    if not changed and os.path.exists(path):
         return None
-    note = "mixed practice: %d questions (%d KB before compression)" % (len(bank["questions"]), len(data) // 1024)
+    note = "mixed practice and practice test: %d questions (%d KB before compression)" % (len(bank["questions"]), len(data) // 1024)
     if dry:
         return note + ", would update"
     os.makedirs(PRACTICE_DIR, exist_ok=True)
     with open(path, "wb") as fh:
         fh.write(data)
-    with open(PRACTICE_PAGE, "w", encoding="utf-8", newline="") as fh:
-        fh.write(new)
+    for page, new in changed:
+        with open(page, "w", encoding="utf-8", newline="") as fh:
+            fh.write(new)
     for old in glob.glob(PRACTICE_DIR + "/practice-*.json"):
         if os.path.basename(old) != name:
             os.remove(old)
