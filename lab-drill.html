@@ -1,0 +1,883 @@
+<!DOCTYPE html>
+<html lang="en-CA" data-style="clinical">
+<head>
+<meta charset="utf-8">
+<script id="osn-theme-early">
+/* Site-wide theme (optimize_site.py): apply the reader's saved Light or Dark choice before the page is drawn. */
+try{var osnT=localStorage.getItem("osn-theme");if(osnT==="light"||osnT==="dark")document.documentElement.setAttribute("data-theme",osnT);}catch(e){}
+</script>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="manifest" href="manifest.json">
+<meta name="theme-color" content="#1E3A5F">
+<link rel="icon" type="image/svg+xml" href="icon.svg?v=3">
+<link rel="apple-touch-icon" href="icon-192.png?v=3">
+<title>Lab Values Drill · OpenSourceNursing.ca</title>
+<meta name="description" content="Practise Canadian lab values in SI units: see a result and decide whether it is low, normal, high or critical. The ranges are those of the site's lab values table.">
+<meta name="author" content="Andrew Lee, BEd, BN, MN, RN, CCN(C)">
+<link rel="canonical" href="https://opensourcenursing.ca/lab-drill">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="OpenSourceNursing.ca">
+<meta property="og:locale" content="en_CA">
+<meta property="og:url" content="https://opensourcenursing.ca/lab-drill">
+<meta property="og:title" content="Lab Values Drill · OpenSourceNursing.ca">
+<meta property="og:description" content="Practise Canadian lab values in SI units: see a result and decide whether it is low, normal, high or critical. The ranges are those of the site's lab values table.">
+<meta property="og:image" content="https://opensourcenursing.ca/og-image.png?v=3">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="OpenSourceNursing.ca: free Canadian nursing textbooks, lecture slides and clinical tools">
+<meta name="twitter:card" content="summary_large_image">
+<style>
+/* ==========================================================================
+   OPENSOURCENURSING.CA — HOMEPAGE (lake blue & maple red)
+   ========================================================================== */
+:root {
+  /* Lake & maple */
+  --bg: #F3F5F8;
+  --surface: #FFFFFF;
+  --surface-alt: #E6EAF0;
+  --hero-bg: #1E3A5F;         /* deep lake blue */
+  --hero-ink: #FFFFFF;
+  --hero-sub: #D3DCE8;
+  --ink: #1F2933;
+  --muted: #536070;
+  --line: #D5DCE4;
+  --line-strong: #66768A;
+  --primary: #1E3A5F;
+  --primary-soft: #E3EAF3;
+  --accent: #B3261E;          /* maple red for rules, bars and fills */
+  --accent-ink: #A1221B;      /* maple red for text (passes WCAG AA on white) */
+  --accent-on-dark: #E5534A;  /* brighter maple for accents on the blue band */
+  --accent-soft: #FBECEA;
+  --live: #2E6F40;
+  --page-w: 1180px;
+  --radius: 10px;
+  --font-display: var(--osn-font);
+  --font-serif: var(--osn-font);
+  --font-sans: var(--osn-font);
+}
+
+*, *::before, *::after { box-sizing: border-box; }
+html { scroll-behavior: smooth; }
+html, body { overflow-x: clip; }
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+  *, *::before, *::after { transition: none !important; }
+}
+body {
+  margin: 0;
+  background: var(--bg);
+  color: var(--ink);
+  font-family: var(--font-sans);
+  font-size: 1rem;
+  line-height: 1.55;
+}
+:focus-visible { outline: 3px solid var(--accent); outline-offset: 2px; }
+.visually-hidden { position: absolute; width: 1px; height: 1px; margin: -1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
+
+/* ---------- Header ---------- */
+.site-header {
+  position: sticky;
+  top: 0;
+  z-index: 90;
+  background: var(--surface);
+  border-bottom: 3px solid var(--accent);
+}
+.site-header-inner {
+  max-width: var(--page-w);
+  margin: 0 auto;
+  padding: 10px 20px;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px 24px;
+}
+.brand-block {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  cursor: pointer;
+  background: none;
+  border: none;
+  padding: 0;
+  text-align: left;
+  color: inherit;
+}
+.brand-titles .sub {
+  display: block;
+  font-size: .8125rem;
+  color: var(--muted);
+}
+
+/* ---------- Page container ---------- */
+.container {
+  max-width: var(--page-w);
+  margin: 0 auto;
+  padding: 28px 20px 64px;
+}
+
+/* ---------- Buttons (base; the simulator button block below refines these) ---------- */
+.btn-row { display: flex; flex-wrap: wrap; gap: 10px; }
+.btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  padding: 11px 18px;
+  font-size: .9375rem;
+  font-weight: 700;
+  border-radius: 6px;
+  border: 1.5px solid var(--primary);
+  background: var(--primary);
+  color: #FFFFFF;
+  cursor: pointer;
+  text-decoration: none;
+}
+.btn.outline { background: transparent; color: var(--primary); }
+.btn.sm { padding: 7px 12px; font-size: .875rem; }
+
+/* ---------- Hero: full-width charcoal band ---------- */
+.hero {
+  position: relative;
+  isolation: isolate;
+  color: var(--hero-ink);
+  margin: -28px 0 48px;
+  padding: 56px 0 60px;
+  display: grid;
+  grid-template-columns: minmax(0, 1.15fr) minmax(0, 0.85fr);
+  gap: 56px;
+  align-items: start;
+}
+.hero::before {
+  content: "";
+  position: absolute;
+  z-index: -1;
+  top: 0;
+  bottom: 0;
+  left: calc(50% - 50vw);
+  right: calc(50% - 50vw);
+  background: var(--hero-bg);
+}
+.hero h1 {
+  font-size: clamp(34px, 4.4vw, 54px);
+  line-height: 1.08;
+  letter-spacing: -0.02em;
+  font-weight: 700;
+  margin: 0 0 20px;
+  max-width: 17ch;
+  color: #FFFFFF;
+}
+.hero h1::after {
+  content: "";
+  display: block;
+  width: 72px;
+  height: 5px;
+  margin-top: 22px;
+  border-radius: 3px;
+  background: var(--accent-on-dark);
+}
+.hero-lead {
+  font-size: clamp(17px, 1.45vw, 19px);
+  line-height: 1.62;
+  color: var(--hero-sub);
+  max-width: 54ch;
+  margin: 0 0 28px;
+}
+.hero-actions { display: flex; flex-wrap: wrap; gap: 12px; }
+.hero .btn.light { background: #FFFFFF; border-color: #FFFFFF; color: var(--primary); }
+.hero .btn.light:hover { background: #E3EAF3; border-color: #E3EAF3; color: var(--primary); filter: none; }
+.hero .btn.ghost { background: transparent; border-color: #8FA3BD; color: #FFFFFF; box-shadow: none; }
+.hero .btn.ghost:hover { background: rgba(255, 255, 255, 0.12); color: #FFFFFF; filter: none; }
+.hero-byline {
+  margin: 36px 0 0;
+  padding-top: 18px;
+  border-top: 1px solid rgba(255, 255, 255, 0.18);
+  font-size: .90625rem;
+  color: var(--hero-sub);
+  max-width: 54ch;
+}
+.hero-byline strong { color: #FFFFFF; }
+
+/* Table of contents card in the hero */
+.contents {
+  background: var(--surface);
+  color: var(--ink);
+  border-radius: var(--radius);
+  border-top: 5px solid var(--accent);
+  padding: 22px 20px 10px;
+  box-shadow: 0 20px 44px rgba(6, 16, 30, 0.35);
+}
+.contents h2 { font-size: 1.1875rem; line-height: 1.25; margin: 0 0 4px; color: var(--primary); }
+.contents > p { margin: 0 0 12px; font-size: .875rem; color: var(--muted); }
+.contents ol { list-style: none; margin: 0; padding: 0; }
+.unit-row {
+  display: grid;
+  grid-template-columns: 2.8em minmax(0, 1fr) auto;
+  gap: 10px;
+  align-items: baseline;
+  width: 100%;
+  min-height: 44px;
+  padding: 10px 6px;
+  background: none;
+  border: 0;
+  border-top: 1px solid var(--line);
+  border-radius: 0;
+  color: var(--ink);
+  font-size: .90625rem;
+  font-weight: 600;
+  line-height: 1.35;
+  text-align: left;
+  cursor: pointer;
+  transition: background 0.12s ease;
+}
+.unit-row:hover { background: var(--primary-soft); }
+.unit-num { color: var(--accent-ink); font-weight: 700; }
+.unit-ch { color: var(--muted); font-size: .8125rem; font-weight: 400; white-space: nowrap; }
+
+/* ---------- Home sections ---------- */
+.home-section { margin: 0 0 60px; }
+.section-head { margin: 0 0 22px; }
+.section-head h2 {
+  font-size: clamp(24px, 2.6vw, 30px);
+  line-height: 1.2;
+  letter-spacing: -0.01em;
+  margin: 0;
+  color: var(--primary);
+}
+.section-head p { margin: 6px 0 0; color: var(--muted); max-width: 64ch; }
+
+.published { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 24px; }
+.resource {
+  background: var(--surface);
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  padding: 28px;
+  display: flex;
+  flex-direction: column;
+  gap: 18px;
+}
+.resource h3 { font-size: 1.4375rem; line-height: 1.25; margin: 0; color: var(--primary); }
+.resource .desc { margin: 0; font-size: .96875rem; max-width: 62ch; }
+.resource-actions { margin-top: auto; display: flex; flex-wrap: wrap; gap: 10px; }
+
+.status { display: inline-flex; align-items: center; gap: 8px; font-size: .875rem; font-weight: 700; color: var(--live); }
+.status::before { content: ""; width: 9px; height: 9px; border-radius: 50%; background: currentColor; }
+.status.planned { color: var(--muted); }
+
+.facts {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  margin: 0;
+  border-top: 1px solid var(--line);
+  border-bottom: 1px solid var(--line);
+}
+.facts > div { display: flex; flex-direction: column-reverse; padding: 12px 10px 12px 0; }
+.facts dt { font-size: .8125rem; color: var(--muted); line-height: 1.3; }
+.facts dd { margin: 0; font-size: 1.625rem; font-weight: 700; color: var(--primary); line-height: 1.2; }
+
+/* Sample chart banner (what a student sees in the simulator) */
+.chart { margin: 0; }
+.chart-frame { border: 1.5px solid var(--line-strong); border-radius: 8px; overflow: hidden; font-size: .84375rem; }
+.chart-bar { display: flex; align-items: center; flex-wrap: wrap; gap: 6px 10px; padding: 9px 12px; background: var(--primary); color: #FFFFFF; }
+.chart-h { width: 24px; height: 24px; border-radius: 4px; background: var(--accent); display: grid; place-items: center; font-weight: 700; font-size: .875rem; }
+.chart-bar strong { font-size: .90625rem; }
+.chart-bar .mrn { margin-left: auto; color: var(--hero-sub); font-family: var(--osn-mono); font-size: .8125rem; }
+.chart-body { display: grid; gap: 6px; padding: 10px 12px; background: var(--surface); }
+.chart-allergy { color: var(--accent-ink); font-weight: 700; }
+.chart-labs { font-family: var(--osn-mono); font-size: .8125rem; }
+.chart-labs .low { color: var(--accent-ink); font-weight: 700; }
+.chart figcaption { margin-top: 6px; font-size: .8125rem; color: var(--muted); }
+
+/* In development list */
+.planned-list { list-style: none; margin: 0; padding: 0; border-top: 2px solid var(--primary); }
+.planned-item {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  gap: 10px 32px;
+  align-items: center;
+  padding: 22px 0;
+  border-bottom: 1px solid var(--line);
+}
+.planned-item h3 { margin: 0 0 4px; font-size: 1.1875rem; line-height: 1.3; color: var(--primary); }
+.planned-item p { margin: 0; font-size: .9375rem; max-width: 72ch; }
+
+/* Why it's open */
+.open-note {
+  display: grid;
+  grid-template-columns: minmax(0, 1.25fr) minmax(0, 1fr);
+  gap: 36px;
+  align-items: start;
+  background: var(--surface);
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  padding: 32px;
+}
+.open-note .pull {
+  margin: 0 0 16px;
+  padding-left: 20px;
+  border-left: 5px solid var(--accent);
+  font-size: clamp(20px, 2.1vw, 25px);
+  line-height: 1.4;
+  font-weight: 600;
+  color: var(--primary);
+  max-width: 34ch;
+}
+.open-note .licence { margin: 0; font-size: .96875rem; max-width: 60ch; }
+.find label { display: block; font-size: .875rem; font-weight: 700; color: var(--primary); margin-bottom: 6px; }
+.find-row { display: flex; gap: 8px; }
+.find-row input { flex: 1 1 auto; min-width: 0; min-height: 44px; padding: 10px 12px; font-size: .9375rem; border: 1.5px solid var(--line-strong); border-radius: 6px; background: var(--bg); color: var(--ink); }
+.licence a { color: var(--accent-ink); }
+.instructors { background: var(--primary-soft); border-radius: 8px; padding: 22px; }
+.instructors h3 { margin: 0 0 6px; font-size: 1.1875rem; color: var(--primary); }
+.instructors p { margin: 0 0 16px; font-size: .9375rem; }
+
+/* ---------- Chapter directory & lab tables ---------- */
+.sec-head {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-end;
+  flex-wrap: wrap;
+  gap: 12px;
+  margin-bottom: 16px;
+  padding-bottom: 10px;
+  border-bottom: 2px solid var(--line-strong);
+}
+.sec-head h2 { font-size: clamp(20px, 2.4vw, 26px); color: var(--primary); margin: 0; }
+.sec-head p { margin: 3px 0 0; font-size: .875rem; color: var(--muted); }
+
+.filter-bar {
+  background: var(--surface);
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  padding: 16px 18px;
+  margin-bottom: 18px;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+  align-items: center;
+  justify-content: space-between;
+}
+.search-input-wrap { flex: 1 1 280px; }
+.search-input-wrap input {
+  width: 100%;
+  padding: 10px 12px;
+  font-size: .9375rem;
+  border: 1.5px solid var(--line-strong);
+  border-radius: 6px;
+  background: var(--bg);
+  color: var(--ink);
+}
+.unit-filter-pills { display: flex; flex-wrap: wrap; gap: 5px; }
+.unit-pill {
+  padding: 6px 10px;
+  font-size: .8125rem;
+  font-weight: 700;
+  background: var(--surface-alt);
+  color: var(--ink);
+  border: 1px solid var(--line);
+  border-radius: 6px;
+  cursor: pointer;
+}
+.unit-pill[aria-pressed="true"] { background: var(--primary); color: #FFFFFF; border-color: var(--primary); }
+
+.table-wrap {
+  overflow-x: auto;
+  background: var(--surface);
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  padding: 14px 16px;
+}
+table.booktabs {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: .875rem;
+  border-top: 2.5px solid var(--primary);
+  border-bottom: 2.5px solid var(--primary);
+}
+table.booktabs th, table.booktabs td {
+  text-align: left;
+  padding: 10px 12px;
+  border-bottom: 1px solid var(--line);
+  vertical-align: middle;
+}
+table.booktabs thead th {
+  font-weight: 700;
+  color: var(--primary);
+  border-bottom: 1.5px solid var(--primary);
+  background: var(--surface-alt);
+}
+table.booktabs tbody tr:hover { background: var(--surface-alt); }
+.ch-btn { cursor: pointer; }
+
+/* ---------- Modal ---------- */
+.modal-backdrop {
+  position: fixed;
+  inset: 0;
+  background: rgba(14, 28, 46, 0.72);
+  z-index: 200;
+  display: grid;
+  place-items: center;
+  padding: 20px;
+}
+.modal-backdrop[hidden] { display: none; }
+.modal-card {
+  background: var(--surface);
+  color: var(--ink);
+  border-top: 5px solid var(--accent);
+  border-radius: var(--radius);
+  max-width: 720px;
+  width: 100%;
+  max-height: 88vh;
+  overflow-y: auto;
+  padding: 26px 28px;
+  box-shadow: 0 20px 50px rgba(0, 0, 0, 0.4);
+}
+.modal-top {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  gap: 12px;
+  padding-bottom: 12px;
+  border-bottom: 1px solid var(--line);
+  margin-bottom: 16px;
+}
+.modal-kicker { display: block; font-size: .8125rem; font-weight: 700; color: var(--accent-ink); }
+.modal-top h3 { font-size: 1.375rem; color: var(--primary); margin: 4px 0 0; }
+.close-btn { cursor: pointer; }
+
+/* ---------- Toast ---------- */
+.toast {
+  position: fixed;
+  bottom: 20px;
+  right: 20px;
+  z-index: 250;
+  background: #14273F;
+  color: #FFFFFF;
+  border-left: 4px solid var(--accent);
+  padding: 12px 18px;
+  border-radius: 6px;
+  font-size: .875rem;
+  box-shadow: 0 10px 28px rgba(0, 0, 0, 0.35);
+  max-width: 420px;
+}
+.toast[hidden] { display: none; }
+
+/* ---------- Footer ---------- */
+.site-footer {
+  background: var(--surface);
+  border-top: 3px solid var(--primary);
+  padding: 28px 0;
+  font-size: .875rem;
+  color: var(--muted);
+}
+.site-footer-inner {
+  max-width: var(--page-w);
+  margin: 0 auto;
+  padding: 0 20px;
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  gap: 16px;
+}
+
+/* ---------- Smaller screens ---------- */
+@media (max-width: 60em) {
+  .hero { grid-template-columns: 1fr; gap: 36px; padding: 40px 0 44px; }
+  .published, .open-note { grid-template-columns: 1fr; }
+}
+@media (max-width: 40em) {
+  .brand-titles .sub { display: none; }
+  .site-header-inner { padding: 8px 16px; }
+  .container, .site-footer-inner { padding-left: 16px; padding-right: 16px; }
+  .facts { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .planned-item { grid-template-columns: 1fr; }
+  .resource, .open-note { padding: 22px 18px; }
+  .chart-bar .mrn { margin-left: 0; }
+}
+</style>
+<style id="osn-ehr-style">
+/* ==== Type and buttons matched to the hospital EHR simulator ==== */
+/* Atkinson Hyperlegible Next and Mono — Copyright Braille Institute of America — SIL Open Font License 1.1 */
+@font-face{font-family:"Atkinson Hyperlegible Next";font-style:normal;font-weight:400;font-display:swap;src:url(assets/fonts/atkinson-hyperlegible-next-400-c25a9c04.woff2) format("woff2");unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD}
+@font-face{font-family:"Atkinson Hyperlegible Next";font-style:normal;font-weight:400;font-display:swap;src:url(assets/fonts/atkinson-hyperlegible-next-400-d79d6121.woff2) format("woff2");unicode-range:U+0100-02BA,U+02BD-02C5,U+02C7-02CC,U+02CE-02D7,U+02DD-02FF,U+0304,U+0308,U+0329,U+1D00-1DBF,U+1E00-1E9F,U+1EF2-1EFF,U+2020,U+20A0-20AB,U+20AD-20C0,U+2113,U+2C60-2C7F,U+A720-A7FF}
+@font-face{font-family:"Atkinson Hyperlegible Next";font-style:normal;font-weight:600;font-display:swap;src:url(assets/fonts/atkinson-hyperlegible-next-600-4bec7a5c.woff2) format("woff2");unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD}
+@font-face{font-family:"Atkinson Hyperlegible Next";font-style:normal;font-weight:600;font-display:swap;src:url(assets/fonts/atkinson-hyperlegible-next-600-c03ad38c.woff2) format("woff2");unicode-range:U+0100-02BA,U+02BD-02C5,U+02C7-02CC,U+02CE-02D7,U+02DD-02FF,U+0304,U+0308,U+0329,U+1D00-1DBF,U+1E00-1E9F,U+1EF2-1EFF,U+2020,U+20A0-20AB,U+20AD-20C0,U+2113,U+2C60-2C7F,U+A720-A7FF}
+@font-face{font-family:"Atkinson Hyperlegible Next";font-style:normal;font-weight:700;font-display:swap;src:url(assets/fonts/atkinson-hyperlegible-next-700-3fc3769e.woff2) format("woff2");unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD}
+@font-face{font-family:"Atkinson Hyperlegible Next";font-style:normal;font-weight:700;font-display:swap;src:url(assets/fonts/atkinson-hyperlegible-next-700-e00614c5.woff2) format("woff2");unicode-range:U+0100-02BA,U+02BD-02C5,U+02C7-02CC,U+02CE-02D7,U+02DD-02FF,U+0304,U+0308,U+0329,U+1D00-1DBF,U+1E00-1E9F,U+1EF2-1EFF,U+2020,U+20A0-20AB,U+20AD-20C0,U+2113,U+2C60-2C7F,U+A720-A7FF}
+@font-face{font-family:"Atkinson Hyperlegible Next";font-style:italic;font-weight:400;font-display:swap;src:url(assets/fonts/atkinson-hyperlegible-next-400-italic-af1fbc5d.woff2) format("woff2");unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD}
+@font-face{font-family:"Atkinson Hyperlegible Mono";font-style:normal;font-weight:400;font-display:swap;src:url(assets/fonts/atkinson-hyperlegible-mono-400-7baf46dd.woff2) format("woff2");unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD}
+@font-face{font-family:"Atkinson Hyperlegible Mono";font-style:normal;font-weight:500;font-display:swap;src:url(assets/fonts/atkinson-hyperlegible-mono-500-2a7ed278.woff2) format("woff2");unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD}
+@font-face{font-family:"Atkinson Hyperlegible Mono";font-style:normal;font-weight:600;font-display:swap;src:url(assets/fonts/atkinson-hyperlegible-mono-600-fe447058.woff2) format("woff2");unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD}
+:root,[data-theme]{--osn-font:"Atkinson Hyperlegible Next",-apple-system,"Segoe UI",Roboto,sans-serif;--osn-mono:"Atkinson Hyperlegible Mono",ui-monospace,Menlo,Consolas,monospace}
+body,button,input,select,textarea{font-family:var(--osn-font)}
+
+.btn{border-radius:6px;border:1.5px solid var(--primary);background:var(--primary);color:#FFFFFF;padding:10px 18px;min-height:44px;font-size:.9375rem;font-weight:700;text-decoration:none;box-shadow:0 2px 0 rgba(31,41,51,.12);transition:background .15s,border-color .15s,transform .1s;-webkit-tap-highlight-color:transparent}
+.btn:hover{background:var(--primary);border-color:var(--primary);color:#FFFFFF;filter:brightness(1.12)}
+.btn:active,.ch-btn:active{transform:translateY(2px);box-shadow:none}
+.btn.accent{background:var(--primary);border-color:var(--primary);color:#FFFFFF}
+.btn.accent:hover{opacity:1}
+.btn.outline{background:transparent;color:var(--primary);border-color:var(--primary);box-shadow:none}
+.btn.outline:hover{background:var(--primary-soft);color:var(--primary);filter:none}
+.hero-banner .btn.outline{color:#FFFFFF;border-color:#8FA3BD}
+.hero-banner .btn.outline:hover{background:rgba(255,255,255,.12);color:#FFFFFF}
+.btn.sm{padding:9px 14px;font-size:.875rem}
+.btn.go::after,.ch-btn.go::after{content:"";flex:none;width:8px;height:8px;border-right:2.5px solid currentColor;border-top:2.5px solid currentColor;transform:rotate(45deg)}
+.ch-btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:44px;padding:8px 12px;font-size:.84375rem;white-space:nowrap;font-weight:700;border-radius:6px;border:1.5px solid var(--primary);background:transparent;color:var(--primary);text-decoration:none;transition:background .15s,transform .1s;-webkit-tap-highlight-color:transparent}
+.ch-btn:hover{background:var(--primary-soft);color:var(--primary)}
+.ch-btn.go{background:var(--primary);color:#FFFFFF;box-shadow:0 2px 0 rgba(31,41,51,.12)}
+.ch-btn.go:hover{background:var(--primary);color:#FFFFFF;filter:brightness(1.12)}
+.ch-btn.pptx-dl{background:transparent;border-color:var(--primary);color:var(--primary)}
+.ch-btn.pptx-dl:hover{opacity:1;background:var(--primary-soft);color:var(--primary)}
+.close-btn{border:1.5px solid var(--primary);background:var(--surface);color:var(--primary);border-radius:6px;min-height:44px;padding:5px 14px;font-size:.875rem;font-weight:700}
+.close-btn:hover{background:var(--primary);color:#FFFFFF}
+
+/* ==== iPhone and iPad ==== */
+html{-webkit-text-size-adjust:100%;text-size-adjust:100%}                         /* no text inflation when an iPhone is turned sideways */
+a,button,summary,label,select,input,textarea,[role=button]{touch-action:manipulation}   /* no double-tap delay on controls */
+@media (pointer:coarse){
+  input:not([type=checkbox]):not([type=radio]):not([type=range]),select,textarea{font-size:1rem!important}   /* Safari zooms the page when a field under 16px is tapped */
+}
+@media (pointer:coarse){
+  .unit-pill{min-height:44px;padding-left:14px;padding-right:14px}
+  .hero-eyebrow,.badge,.spec-chip,.ch-unit,.ch-table td span{font-size:.75rem}
+}
+@media (hover:none){.btn:hover,.ch-btn.go:hover{filter:none}}
+
+/* ==== Links in text: underlined (optimize_site.py) ==== */
+body a:not([class]):not(:where(nav,header,.toc,#toc,.side,#side,.pager,.portal-nav-row,.cards,.home-grid,.grid-list,.grid-links,.hometiles) *):not(.grid > a),body a.xref,body a.mail{font-weight:600;text-decoration:underline;text-decoration-thickness:1px;text-underline-offset:3px;overflow-wrap:anywhere}
+body a:not([class]):not(:where(nav:hover,header:hover,.toc:hover,#toc:hover,.side:hover,#side:hover,.pager:hover,.portal-nav-row:hover,.cards:hover,.home-grid:hover,.grid-list:hover,.grid-links:hover,.hometiles) *):not(.grid > a):hover,body a.xref:hover,body a.mail:hover{text-decoration-thickness:2px;background:rgba(127,127,127,.16);background:color-mix(in srgb,currentColor 14%,transparent)}
+body a:not([class]):not(:where(nav:active,header:active,.toc:active,#toc:active,.side:active,#side:active,.pager:active,.portal-nav-row:active,.cards:active,.home-grid:active,.grid-list:active,.grid-links:active,.hometiles) *):not(.grid > a):active,body a.xref:active,body a.mail:active{background:rgba(127,127,127,.28);background:color-mix(in srgb,currentColor 26%,transparent)}
+a.skip,a.btn,a.btn2,a.btn-primary,a.qbtn{text-decoration:none}
+details > summary{width:-moz-fit-content;width:fit-content;max-width:100%;border:1.5px solid currentColor;border-radius:6px;padding:.5rem .95rem;font-weight:700;cursor:pointer}
+details > summary:hover{background:rgba(127,127,127,.16);background:color-mix(in srgb,currentColor 14%,transparent)}
+@media (pointer:coarse){details > summary{min-height:44px;display:flex;align-items:center;gap:.5rem}details > summary::before{content:"\25B8";flex:none}details[open] > summary::before{content:"\25BE"}details > summary::-webkit-details-marker{display:none}}
+@media print{body a:not([class]):not(:where(nav,header,.toc,#toc,.side,#side,.pager,.portal-nav-row,.cards,.home-grid,.grid-list,.grid-links,.hometiles) *):not(.grid > a),body a.xref,body a.mail{border:0;padding:0;font-weight:inherit;text-decoration:underline}}
+
+/* ==== One arrow: left and right arrows on buttons and links are drawn as the simulator's chevron ==== */
+@font-face{font-family:"OSN Chevron";src:url(data:font/ttf;base64,AAEAAAAKAIAAAwAgT1MvMmpXZ74AAAEoAAAAYGNtYXAhpiHrAAABkAAAADxnbHlm85wkMwAAAdQAAABMaGVhZC+zZ04AAACsAAAANmhoZWEGNgFoAAAA5AAAACRobXR4AqIARgAAAYgAAAAIbG9jYQATACYAAAHMAAAACG1heHAABQAIAAABCAAAACBuYW1lmzjXrgAAAiAAAABscG9zdDkvwRoAAAKMAAAAPQABAAAAAQAAjE08UF8PPPUAAwPoAAAAAOcgEekAAAAA5yAR6QBG/+wCFgKwAAAAAwACAAAAAAAAAAEAAAPY/sQAAAJcAEYARgIWAAEAAAAAAAAAAAAAAAAAAAABAAEAAAADAAYAAQAAAAAAAgAAAAAAAAAAAAAAAAAAAAAAAwJcAZAABQAEAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAIAAAAAAAAAAAPz8/PwAAIZAhkgPY/sQAAAPYATwAAAAAAAAAAAHwApwAAAAgAAACXAAAAEYARgAAAAIAAAADAAAAFAADAAEAAAAUAAQAKAAAAAYABAABAAIhkCGS//8AACGQIZL//95x3nAAAQAAAAAAAAAAAAAAEwAmAAEARv/sAhYCsAAFAAABBxcHAQECFvPzbv6eAWICQfPzbwFiAWIAAQBG/+wCFgKwAAUAABMBASc3J7QBYv6ebvPzArD+nv6eb/PzAAAAAAQANgABAAAAAAABAAsAAAABAAAAAAACAAcACwADAAEECQABABYAEgADAAEECQACAA4AKE9TTiBDaGV2cm9uUmVndWxhcgBPAFMATgAgAEMAaABlAHYAcgBvAG4AUgBlAGcAdQBsAGEAcgACAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAMAAAECAQMJYXJyb3dsZWZ0CmFycm93cmlnaHQAAAA=) format("truetype");font-weight:100 900;font-style:normal;unicode-range:U+2190,U+2192}
+a,button,summary,[role=button]{font-family:"OSN Chevron",var(--osn-font,"Atkinson Hyperlegible Next"),-apple-system,"Segoe UI",Roboto,sans-serif!important}
+.pager a b,.pager a strong{font-family:inherit!important}
+</style>
+
+<style>
+.page{max-width:860px;margin:0 auto;padding:28px 20px 64px}
+@media (max-width:40em){.page{padding-left:16px;padding-right:16px}}
+.page h1{font-family:var(--font-display);font-size:clamp(28px,3.6vw,38px);line-height:1.18;color:var(--primary);margin:6px 0 10px;letter-spacing:-.015em}
+.page .kicker{font-size:.75rem;font-weight:700;letter-spacing:.14em;text-transform:uppercase;color:#A1221B;margin:0}
+.page .lead{font-size:1.09375rem;line-height:1.65;color:var(--ink);margin:0 0 22px}
+.page h2{font-family:var(--font-display);font-size:1.4375rem;color:var(--primary);margin:34px 0 10px;padding-bottom:8px;border-bottom:2px solid var(--line)}
+.page h3{font-size:1.125rem;color:var(--primary);margin:22px 0 6px}
+.page p,.page li{font-size:1.03125rem;line-height:1.65}
+.page ul,.page ol{padding-left:1.3em}
+.page li{margin-bottom:6px}
+.card{background:var(--surface);border:1px solid var(--line);border-top:4px solid var(--accent);border-radius:var(--radius);padding:20px 22px;margin:18px 0}
+.card p:last-child{margin-bottom:0}
+.meta{font-size:.875rem;color:var(--muted)}
+.back{margin:0 0 18px}
+table.booktabs caption{text-align:left;font-weight:700;color:var(--primary);padding:0 0 8px}
+.site-header a.brand-block{text-decoration:none}
+.footer-links{display:flex;flex-wrap:wrap;gap:8px;margin-top:8px}
+</style>
+<style id="osn-auto-dark">
+/* ==== Light and dark. The page follows the reader's device setting unless they pick a theme with the Theme button
+   (in the footer here, or in any chapter): that choice is remembered for the whole site. Dark colours match the chapters. ==== */
+:root{color-scheme:light;--btn-bg:#1E3A5F;--btn-ink:#FFFFFF;--crest:#1E3A5F;--hdr-title:#1E3A5F}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#0F1722;--surface:#16202C;--surface-alt:#1D2836;--ink:#E6EBF1;--muted:#A9B5C4;--line:#34404F;--line-strong:#8A9BB0;--primary:#C9D8EA;--primary-soft:#1F2B3A;--accent:#F07B72;--accent-ink:#F28B82;--accent-soft:#3A2321;--live:#76C892;--btn-bg:#C9D8EA;--btn-ink:#0F1722;--crest:#2C4E7A;--hdr-title:#E6EBF1;color-scheme:dark}}
+:root[data-theme="dark"]{--bg:#0F1722;--surface:#16202C;--surface-alt:#1D2836;--ink:#E6EBF1;--muted:#A9B5C4;--line:#34404F;--line-strong:#8A9BB0;--primary:#C9D8EA;--primary-soft:#1F2B3A;--accent:#F07B72;--accent-ink:#F28B82;--accent-soft:#3A2321;--live:#76C892;--btn-bg:#C9D8EA;--btn-ink:#0F1722;--crest:#2C4E7A;--hdr-title:#E6EBF1;color-scheme:dark}
+/* Filled buttons take their colours from --btn-bg and --btn-ink, so their text stays readable in both modes */
+.btn,.btn:hover,.btn.accent,.ch-btn.go,.ch-btn.go:hover,.nav-tab[aria-current="page"],.unit-pill[aria-pressed="true"],.close-btn:hover{background:var(--btn-bg);border-color:var(--btn-bg);color:var(--btn-ink)}
+/* Header: same crest, title and maple-red rule as the chapter header in both modes */
+.site-header{border-bottom-color:#B3261E}
+.hero .btn.light,.hero .btn.light:hover{color:#1E3A5F}
+.page .kicker,.site-footer a[href*="creativecommons"]{color:var(--accent-ink)!important}
+:root[data-theme="dark"] .hl.hl-math,:root[data-theme="dark"] .hl-wrap .hl.hl-math{border-top-color:#F2AE5C}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]) .hl.hl-math,:root:not([data-theme="light"]) .hl-wrap .hl.hl-math{border-top-color:#F2AE5C}}
+:root[data-theme="dark"] .hl-wrap .hl{box-shadow:0 16px 36px rgba(0,0,0,.45)}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]) .hl-wrap .hl{box-shadow:0 16px 36px rgba(0,0,0,.45)}}
+:root[data-theme="dark"] .btn,:root[data-theme="dark"] .ch-btn.go{box-shadow:none}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]) .btn,:root:not([data-theme="light"]) .ch-btn.go{box-shadow:none}}
+:root[data-theme="dark"] .hl-shot{border-color:#34404F}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]) .hl-shot{border-color:#34404F}}
+</style>
+<style id="osn-shared">
+/* ==== Shared by the homepage and the site pages: skip link, header menu on phones, theme button, screenshots, topic search ==== */
+.skip-link{position:absolute;left:12px;top:-80px;z-index:300;padding:10px 16px;border-radius:6px;background:var(--btn-bg);color:var(--btn-ink);font-weight:700;text-decoration:none}
+.skip-link:focus{top:12px}
+main:focus{outline:none}
+.site-header a.brand-block{text-decoration:none}
+.footer-links{display:flex;flex-wrap:wrap;gap:8px;margin-top:8px}
+.hl-shot{display:block;width:100%;height:auto;aspect-ratio:16/9;object-fit:cover;object-position:top;border:1px solid var(--line);border-radius:6px;background:var(--surface-alt);margin:0 0 4px}
+.find-band{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.2fr);gap:24px 40px;align-items:end;background:var(--primary-soft);border-radius:var(--radius);padding:26px 28px}
+.find label{display:block;font-size:1rem;font-weight:700;color:var(--primary);margin-bottom:6px}
+.find-row{display:flex;gap:8px}
+.find-row input{flex:1 1 auto;min-width:0;min-height:44px;padding:10px 12px;font-size:1rem;border:1.5px solid var(--line-strong);border-radius:6px;background:var(--surface);color:var(--ink)}
+.chips-label{display:block;font-size:.875rem;font-weight:700;color:var(--primary);margin-bottom:8px}
+.topic-chips{display:flex;flex-wrap:wrap;gap:8px;list-style:none;margin:0;padding:0;color:var(--primary)}
+.topic-chip{display:inline-flex;align-items:center;min-height:44px;padding:8px 16px;border-radius:6px;border:1.5px solid currentColor;background:transparent;color:inherit;font-size:.9375rem;font-weight:700;text-decoration:none;transition:background .15s}
+.topic-chip:hover{background:rgba(127,127,127,.18)}
+@media (max-width:60em){.find-band{grid-template-columns:1fr}}
+@media (max-width:40em){.find-band{padding:20px 16px}}
+:where(main.page a:not([class])){color:var(--primary)}      /* no link in the browser's own blue */
+@media screen{body:has(>.site-footer){display:flex;flex-direction:column;min-height:100vh;min-height:100dvh}body:has(>.site-footer)>*{flex:0 0 auto}body:has(>.site-footer)>main{flex:1 0 auto;width:100%}}      /* on a short page the footer stays at the foot of the screen */
+@media (min-width:40.01em){main.page:not(.wide){margin-left:max(0px,calc((100% - var(--page-w))/2));margin-right:0}}      /* the text starts under the logo, in line with the footer */
+@media print{.btn,button[type=submit]{-webkit-print-color-adjust:exact;print-color-adjust:exact}}
+</style>
+<style id="osn-logo">
+/* Header logo, drawn in Aseprite. The title has a light and a dark version. */
+.brand-block{gap:14px;min-width:0}
+.brand-mark{display:block;flex:none;height:54px;width:auto}
+.brand-titles{min-width:0}
+.brand-title{display:block;width:304px;max-width:100%;height:auto}
+.brand-titles .sub{margin:.15rem 0 0;font-size:.8125rem;line-height:1.35}
+.brand-title.on-dark{display:none}
+:root[data-theme="dark"] .brand-title.on-dark{display:block}
+:root[data-theme="dark"] .brand-title.on-light{display:none}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]) .brand-title.on-dark{display:block}:root:not([data-theme="light"]) .brand-title.on-light{display:none}}
+@media (max-width:40em){.brand-block{gap:10px}.brand-mark{height:42px}.brand-title{width:min(228px,50vw)}}
+</style>
+<style id="osn-footer">
+/* Footer, Home link and plain list links in the homepage's style (optimize_site.py) */
+.footer-links{gap:0 24px}
+.foot-link{display:inline-flex;align-items:center;min-height:44px;font-weight:600;color:var(--primary);text-decoration:underline;text-decoration-thickness:1px;text-underline-offset:4px}
+.foot-link:hover{text-decoration-thickness:2px}
+.back{margin:0 0 8px}
+main.page li>a:not([class]){color:var(--primary);font-weight:600;text-decoration-thickness:1px;text-underline-offset:3px}
+</style>
+<style id="lab-style">
+:root{--ok:#2E6F40;--ok-soft:#E8F4EC;--bad:#A63A2B;--bad-soft:#FBECE9}
+html[data-theme="dark"]{--ok:#7CC793;--ok-soft:#1C3324;--bad:#F09A8C;--bad-soft:#3A2220}
+@media (prefers-color-scheme:dark){html:not([data-theme="light"]){--ok:#7CC793;--ok-soft:#1C3324;--bad:#F09A8C;--bad-soft:#3A2220}}
+.ld [hidden]{display:none!important}
+.ld section{scroll-margin-top:112px}
+.page:has(:is(#ldQuiz,#ldEnd):not([hidden])) .lead{display:none}   /* the introduction is for the start, not for every result */
+.page .ld-rules{margin:.4rem 0 1.2rem;padding:0;list-style:none}
+.ld-rules li{margin:0;padding:.55rem 0;border-bottom:1px solid var(--line)}
+.ld-rules li:first-child{border-top:1px solid var(--line)}
+.ld a{color:var(--primary);font-weight:600;text-underline-offset:3px}
+.ld a.btn{text-decoration:none}
+.ld-bar{height:6px;margin:.5rem 0 1.2rem;border-radius:3px;background:var(--surface-alt);overflow:hidden}
+.ld-bar i{display:block;height:100%;background:var(--primary)}
+.ld-card{padding:1.2rem 1.25rem;background:var(--surface);border:1px solid var(--line);border-top:3px solid var(--primary);border-radius:0 0 6px 6px}
+.page .ld-card h2{margin:0;padding:0;border:0;font-size:1.05rem;color:var(--ink)}
+.page .ld-test{margin:.9rem 0 0;font-size:1.05rem;font-weight:600;color:var(--muted)}
+.page .ld-value{margin:.1rem 0 1rem;font-size:clamp(1.7rem,6vw,2.3rem);font-weight:700;line-height:1.2;color:var(--primary);font-variant-numeric:tabular-nums}
+.ld-opts{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:8px}
+.ld-opt{min-height:52px;padding:.5rem .4rem;border:1.5px solid var(--line-strong);border-radius:6px;background:var(--surface);color:var(--ink);font:inherit;font-weight:700;line-height:1.25;cursor:pointer}
+.ld-opt:hover:not(:disabled){border-color:var(--primary);background:var(--primary-soft)}
+.ld-opt:disabled{cursor:default;color:var(--muted)}
+.ld-opt small{display:block;margin-top:.15rem;font-size:.8125rem;font-weight:700}
+.ld-opt.right{border-color:var(--ok);background:var(--ok-soft);color:var(--ink)}
+.ld-opt.right small{color:var(--ok)}
+.ld-opt.wrong{border-color:var(--bad);background:var(--bad-soft);color:var(--ink)}
+.ld-opt.wrong small{color:var(--bad)}
+.ld-fb{margin:1rem 0 0;padding:1rem 1.1rem;border:1px solid var(--bad);border-radius:6px;background:var(--bad-soft);line-height:1.6}
+.ld-fb.ok{border-color:var(--ok);background:var(--ok-soft)}
+.page .ld-fb h3{margin:0 0 .5rem;font-size:1.02rem;color:var(--bad)}
+.page .ld-fb.ok h3{color:var(--ok)}
+.page .ld-fb p{margin:.5rem 0 0}
+.ld-act{display:flex;flex-wrap:wrap;gap:10px;margin:1.1rem 0 0}
+.page .ld-list{margin:.6rem 0 0;padding:0;list-style:none}
+.ld-list li{margin:0;padding:.8rem 0;border-bottom:1px solid var(--line);line-height:1.5}
+.page .ld-list p{margin:.3rem 0 0;font-size:.96875rem;color:var(--muted)}
+.ld :is(h2,h3):focus{outline:none}
+@media (max-width:44em){.ld-opts{grid-template-columns:1fr}.ld-opt{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:0 .8rem;min-height:48px;padding:.5rem .9rem;text-align:left}.ld-opt small{margin:0}}
+@media print{.ld-act,.ld-bar{display:none}}
+</style>
+<style id="osn-site-paper">
+@media print{
+html body .site-footer{margin:12pt 0 0;padding:5pt 0 0;border:0;border-top:.75pt solid #999;background:none;color:#333;font-size:8.5pt;line-height:1.4;break-inside:avoid}
+html body .site-footer-inner{display:block;max-width:none;margin:0;padding:0}
+html body :is(.site-footer .footer-links,p.back,#searchMore,#themeBtn){display:none!important}
+html body main{min-height:0!important;padding-bottom:0!important;margin-bottom:0!important}
+html body main>:last-child{margin-bottom:0}
+}
+</style>
+</head>
+<body>
+<a class="skip-link" href="#main">Skip to content</a>
+<header class="site-header">
+  <div class="site-header-inner">
+    <a class="brand-block" href="./">
+      <img class="brand-mark" src="assets/img/logo/osn-mark-88b65076.svg" width="224" height="210" alt="">
+      <div class="brand-titles">
+        <img class="brand-title on-light" src="assets/img/logo/osn-title-light-b0d1d3cc.svg" width="1056" height="102" alt="OpenSourceNursing.ca">
+        <img class="brand-title on-dark" src="assets/img/logo/osn-title-dark-8bb4c8c0.svg" width="1056" height="102" alt="OpenSourceNursing.ca">
+        <span class="sub">Open educational resources for Canadian nursing</span>
+      </div>
+    </a>
+  </div>
+</header>
+<main class="page" id="main" tabindex="-1">
+<p class="back"><a class="foot-link" href="./">&larr; Home</a></p>
+<p class="kicker">Canadian lab values in SI units</p>
+<h1>Lab Values Drill</h1>
+<p class="lead">You see one lab result at a time. Decide whether it is critically low, low, normal, high or critically high, then check it against the range.</p>
+<div class="ld">
+<section id="ldStart">
+<ul class="ld-rules">
+<li>Ten results in a set, from <span id="ldCount">the</span> tests in the <a href="./#labs">lab values table</a>. Every result is made up, so each set is new.</li>
+<li>&ldquo;Critical&rdquo; means past the critical value in the table: a result that is reported to the prescriber at once.</li>
+<li>The ranges are for adults and are the ones this site&rsquo;s textbooks use. Laboratories differ a little, so in practice use the range printed on your agency&rsquo;s report.</li>
+</ul>
+<button type="button" class="btn" id="ldGo" disabled>Start</button>
+</section>
+<section id="ldQuiz" aria-label="Lab result" hidden></section>
+<section id="ldEnd" aria-label="Your results" hidden></section>
+<noscript><p>The drill needs JavaScript. The <a href="./#labs">lab values table</a> has every range.</p></noscript>
+</div>
+</main>
+<footer class="site-footer">
+  <div class="site-footer-inner">
+    <div>
+      <strong style="color:var(--primary)">OpenSourceNursing.ca</strong>, written and maintained by <strong>Andrew Lee, BEd, BN, MN, RN, CCN(C)</strong>.<br>
+      All textbooks, lecture presentations, and clinical tools are licensed under <a href="https://creativecommons.org/licenses/by-nc-sa/4.0/" target="_blank" rel="noopener" style="color:var(--accent-ink)">Creative Commons CC BY-NC-SA 4.0</a>.
+      <div class="footer-links"><a class="foot-link" href="games/">Games</a><a class="foot-link" href="search">Search</a><a class="foot-link" href="errata">Errata &amp; Corrections</a><a class="foot-link" href="accessibility">Accessibility Statement</a><button type="button" class="btn outline sm" id="themeBtn" data-osn-theme>Theme: Auto</button></div>
+    </div>
+    <div>Contact: <a href="mailto:andrew@opensourcenursing.ca" style="color:var(--primary);font-weight:700">andrew@opensourcenursing.ca</a></div>
+  </div>
+</footer>
+<script id="lab-tests" type="application/json">[{"t":"Sodium (Na⁺)","u":"mmol/L","d":0,"g":[{"who":"","lo":135.0,"hi":145.0}],"cl":[120.0,false],"ch":[160.0,false],"n":"135–145 mmol/L","c":"< 120 or > 160 mmol/L","r":[[3,"Medical-Surgical_Nursing/Ch03_Fluids_Electrolytes_Acid_Base","Fluid, Electrolyte, and Acid–Base Imbalances"],[27,"Medical-Surgical_Nursing/Ch27_Acute_Kidney_Injury_and_Chronic_Kidney_Disease","Acute Kidney Injury and Chronic Kidney Disease"],[30,"Medical-Surgical_Nursing/Ch30_Neurologic_Assessment_and_Increased_Intracranial_Pressure","Neurologic Assessment and Increased Intracranial Pressure"]]},{"t":"Potassium (K⁺)","u":"mmol/L","d":1,"g":[{"who":"","lo":3.5,"hi":5.1}],"cl":[2.8,false],"ch":[6.0,false],"n":"3.5–5.1 mmol/L","c":"< 2.8 or > 6.0 mmol/L","r":[[3,"Medical-Surgical_Nursing/Ch03_Fluids_Electrolytes_Acid_Base","Fluid, Electrolyte, and Acid–Base Imbalances"],[16,"Medical-Surgical_Nursing/Ch16_Cardiac_Assessment_and_Dysrhythmias","Cardiac Assessment and Dysrhythmias"],[27,"Medical-Surgical_Nursing/Ch27_Acute_Kidney_Injury_and_Chronic_Kidney_Disease","Acute Kidney Injury and Chronic Kidney Disease"]]},{"t":"Chloride (Cl⁻)","u":"mmol/L","d":0,"g":[{"who":"","lo":96.0,"hi":106.0}],"cl":[80.0,false],"ch":[115.0,false],"n":"96–106 mmol/L","c":"< 80 or > 115 mmol/L","r":[[3,"Medical-Surgical_Nursing/Ch03_Fluids_Electrolytes_Acid_Base","Fluid, Electrolyte, and Acid–Base Imbalances"]]},{"t":"Bicarbonate (HCO₃⁻ / Total CO₂)","u":"mmol/L","d":0,"g":[{"who":"","lo":23.0,"hi":29.0}],"cl":[15.0,false],"ch":[40.0,false],"n":"23–29 mmol/L (arterial HCO₃⁻ 22–26)","c":"< 15 or > 40 mmol/L","r":[[3,"Medical-Surgical_Nursing/Ch03_Fluids_Electrolytes_Acid_Base","Fluid, Electrolyte, and Acid–Base Imbalances"],[15,"Medical-Surgical_Nursing/Ch15_Acute_Respiratory_Failure_and_Pulmonary_Embolism","Acute Respiratory Failure and Pulmonary Embolism"],[27,"Medical-Surgical_Nursing/Ch27_Acute_Kidney_Injury_and_Chronic_Kidney_Disease","Acute Kidney Injury and Chronic Kidney Disease"]]},{"t":"Calcium, Total (Ca²⁺)","u":"mmol/L","d":2,"g":[{"who":"","lo":2.1,"hi":2.5}],"cl":[1.75,false],"ch":[3.25,false],"n":"2.10–2.50 mmol/L","c":"< 1.75 or > 3.25 mmol/L","r":[[3,"Medical-Surgical_Nursing/Ch03_Fluids_Electrolytes_Acid_Base","Fluid, Electrolyte, and Acid–Base Imbalances"],[23,"Medical-Surgical_Nursing/Ch23_Thyroid_Parathyroid_Adrenal_and_Pituitary_Disorders","Thyroid, Parathyroid, Adrenal and Pituitary Disorders"],[27,"Medical-Surgical_Nursing/Ch27_Acute_Kidney_Injury_and_Chronic_Kidney_Disease","Acute Kidney Injury and Chronic Kidney Disease"]]},{"t":"Calcium, Ionized","u":"mmol/L","d":2,"g":[{"who":"","lo":1.15,"hi":1.35}],"cl":[0.8,false],"ch":[1.6,false],"n":"1.15–1.35 mmol/L","c":"< 0.80 or > 1.60 mmol/L","r":[[3,"Medical-Surgical_Nursing/Ch03_Fluids_Electrolytes_Acid_Base","Fluid, Electrolyte, and Acid–Base Imbalances"],[20,"Medical-Surgical_Nursing/Ch20_Hematologic_Disorders_and_Transfusion","Hematologic Disorders and Transfusion"],[23,"Medical-Surgical_Nursing/Ch23_Thyroid_Parathyroid_Adrenal_and_Pituitary_Disorders","Thyroid, Parathyroid, Adrenal and Pituitary Disorders"]]},{"t":"Magnesium (Mg²⁺)","u":"mmol/L","d":2,"g":[{"who":"","lo":0.65,"hi":1.05}],"cl":[0.5,false],"ch":[2.0,false],"n":"0.65–1.05 mmol/L","c":"< 0.50 or > 2.00 mmol/L","r":[[3,"Medical-Surgical_Nursing/Ch03_Fluids_Electrolytes_Acid_Base","Fluid, Electrolyte, and Acid–Base Imbalances"],[16,"Medical-Surgical_Nursing/Ch16_Cardiac_Assessment_and_Dysrhythmias","Cardiac Assessment and Dysrhythmias"]]},{"t":"Phosphate (PO₄³⁻)","u":"mmol/L","d":2,"g":[{"who":"","lo":1.0,"hi":1.5}],"cl":[0.32,false],"ch":null,"n":"1.0–1.5 mmol/L","c":"< 0.32 mmol/L","r":[[3,"Medical-Surgical_Nursing/Ch03_Fluids_Electrolytes_Acid_Base","Fluid, Electrolyte, and Acid–Base Imbalances"],[27,"Medical-Surgical_Nursing/Ch27_Acute_Kidney_Injury_and_Chronic_Kidney_Disease","Acute Kidney Injury and Chronic Kidney Disease"]]},{"t":"Glucose (Fasting)","u":"mmol/L","d":1,"g":[{"who":"","lo":3.9,"hi":6.1}],"cl":[2.8,false],"ch":[25.0,false],"n":"3.9–6.1 mmol/L","c":"< 2.8 or > 25.0 mmol/L","r":[[22,"Medical-Surgical_Nursing/Ch22_Diabetes","Diabetes Mellitus"]]},{"t":"Urea (BUN equivalent)","u":"mmol/L","d":1,"g":[{"who":"","lo":2.9,"hi":8.2}],"cl":null,"ch":[35.0,false],"n":"2.9–8.2 mmol/L","c":"> 35.0 mmol/L","r":[[27,"Medical-Surgical_Nursing/Ch27_Acute_Kidney_Injury_and_Chronic_Kidney_Disease","Acute Kidney Injury and Chronic Kidney Disease"]]},{"t":"Creatinine","u":"µmol/L","d":0,"g":[{"who":"","lo":50.0,"hi":110.0}],"cl":null,"ch":[400.0,false],"n":"50–110 µmol/L","c":"> 400 µmol/L (acute)","r":[[27,"Medical-Surgical_Nursing/Ch27_Acute_Kidney_Injury_and_Chronic_Kidney_Disease","Acute Kidney Injury and Chronic Kidney Disease"]]},{"t":"eGFR","u":"mL/min/1.73 m²","d":0,"g":[{"who":"","lo":60.0,"hi":null}],"cl":[15.0,false],"ch":null,"n":"≥ 60 mL/min/1.73 m²","c":"< 15 mL/min/1.73 m² (G5)","r":[[27,"Medical-Surgical_Nursing/Ch27_Acute_Kidney_Injury_and_Chronic_Kidney_Disease","Acute Kidney Injury and Chronic Kidney Disease"]]},{"t":"Lactate (Arterial / Venous)","u":"mmol/L","d":1,"g":[{"who":"","lo":0.5,"hi":2.5}],"cl":null,"ch":[4.0,true],"n":"0.5–2.5 mmol/L","c":"≥ 4.0 mmol/L (septic shock)","r":[[4,"Medical-Surgical_Nursing/Ch04_Inflammation_Infection_Sepsis","Inflammation, Infection, and Sepsis"],[6,"Medical-Surgical_Nursing/Ch06_Deterioration_and_Shock","Recognizing Deterioration and Shock"]]},{"t":"Serum Osmolality","u":"mmol/kg","d":0,"g":[{"who":"","lo":285.0,"hi":295.0}],"cl":[250.0,false],"ch":[325.0,false],"n":"285–295 mmol/kg","c":"< 250 or > 325 mmol/kg","r":[[3,"Medical-Surgical_Nursing/Ch03_Fluids_Electrolytes_Acid_Base","Fluid, Electrolyte, and Acid–Base Imbalances"],[22,"Medical-Surgical_Nursing/Ch22_Diabetes","Diabetes Mellitus"],[30,"Medical-Surgical_Nursing/Ch30_Neurologic_Assessment_and_Increased_Intracranial_Pressure","Neurologic Assessment and Increased Intracranial Pressure"]]},{"t":"Hemoglobin (Hb)","u":"g/L","d":0,"g":[{"who":"female","lo":120.0,"hi":160.0},{"who":"male","lo":140.0,"hi":180.0}],"cl":[70.0,false],"ch":null,"n":"120–160 g/L (F) / 140–180 g/L (M)","c":"< 70 g/L (inpatient critical / transfusion threshold)","r":[[20,"Medical-Surgical_Nursing/Ch20_Hematologic_Disorders_and_Transfusion","Hematologic Disorders and Transfusion"],[24,"Medical-Surgical_Nursing/Ch24_Upper_Gastrointestinal_Disorders_and_Nutrition","Upper Gastrointestinal Disorders and Nutrition"]]},{"t":"Hematocrit (Hct)","u":"L/L","d":2,"g":[{"who":"female","lo":0.37,"hi":0.47},{"who":"male","lo":0.4,"hi":0.54}],"cl":[0.21,false],"ch":null,"n":"0.37–0.47 L/L (F) / 0.40–0.54 L/L (M)","c":"< 0.21 L/L","r":[[20,"Medical-Surgical_Nursing/Ch20_Hematologic_Disorders_and_Transfusion","Hematologic Disorders and Transfusion"]]},{"t":"White Blood Cell Count (WBC)","u":"× 10⁹/L","d":1,"g":[{"who":"","lo":3.5,"hi":12.0}],"cl":[1.5,false],"ch":[30.0,false],"n":"3.5–12.0 × 10⁹/L","c":"< 1.5 or > 30.0 × 10⁹/L","r":[[4,"Medical-Surgical_Nursing/Ch04_Inflammation_Infection_Sepsis","Inflammation, Infection, and Sepsis"],[9,"Medical-Surgical_Nursing/Ch09_Cancer_Care","Cancer Care"],[20,"Medical-Surgical_Nursing/Ch20_Hematologic_Disorders_and_Transfusion","Hematologic Disorders and Transfusion"]]},{"t":"Absolute Neutrophil Count (ANC)","u":"× 10⁹/L","d":1,"g":[{"who":"","lo":2.0,"hi":7.5}],"cl":[0.5,false],"ch":null,"n":"2.0–7.5 × 10⁹/L","c":"< 0.5 × 10⁹/L (febrile neutropenia)","r":[[9,"Medical-Surgical_Nursing/Ch09_Cancer_Care","Cancer Care"],[20,"Medical-Surgical_Nursing/Ch20_Hematologic_Disorders_and_Transfusion","Hematologic Disorders and Transfusion"]]},{"t":"Platelets","u":"× 10⁹/L","d":0,"g":[{"who":"","lo":150.0,"hi":400.0}],"cl":[10.0,false],"ch":[1000.0,false],"n":"150–400 × 10⁹/L","c":"< 10 × 10⁹/L (inpatient critical; < 20 febrile) or > 1,000 × 10⁹/L","r":[[20,"Medical-Surgical_Nursing/Ch20_Hematologic_Disorders_and_Transfusion","Hematologic Disorders and Transfusion"],[26,"Medical-Surgical_Nursing/Ch26_Liver_Biliary_and_Pancreatic_Disorders","Liver, Biliary and Pancreatic Disorders"]]},{"t":"aPTT","u":"seconds","d":0,"g":[{"who":"","lo":25.0,"hi":40.0}],"cl":null,"ch":[100.0,false],"n":"25–40 seconds","c":"> 100 seconds","r":[[15,"Medical-Surgical_Nursing/Ch15_Acute_Respiratory_Failure_and_Pulmonary_Embolism","Acute Respiratory Failure and Pulmonary Embolism"],[19,"Medical-Surgical_Nursing/Ch19_Hypertension","Hypertension"],[20,"Medical-Surgical_Nursing/Ch20_Hematologic_Disorders_and_Transfusion","Hematologic Disorders and Transfusion"]]},{"t":"Total Bilirubin","u":"µmol/L","d":0,"g":[{"who":"","lo":3.0,"hi":22.0}],"cl":null,"ch":[250.0,false],"n":"3–22 µmol/L","c":"> 250 µmol/L","r":[[20,"Medical-Surgical_Nursing/Ch20_Hematologic_Disorders_and_Transfusion","Hematologic Disorders and Transfusion"],[26,"Medical-Surgical_Nursing/Ch26_Liver_Biliary_and_Pancreatic_Disorders","Liver, Biliary and Pancreatic Disorders"]]},{"t":"Albumin","u":"g/L","d":0,"g":[{"who":"","lo":35.0,"hi":50.0}],"cl":[20.0,false],"ch":null,"n":"35–50 g/L","c":"< 20 g/L","r":[[24,"Medical-Surgical_Nursing/Ch24_Upper_Gastrointestinal_Disorders_and_Nutrition","Upper Gastrointestinal Disorders and Nutrition"],[26,"Medical-Surgical_Nursing/Ch26_Liver_Biliary_and_Pancreatic_Disorders","Liver, Biliary and Pancreatic Disorders"],[27,"Medical-Surgical_Nursing/Ch27_Acute_Kidney_Injury_and_Chronic_Kidney_Disease","Acute Kidney Injury and Chronic Kidney Disease"]]},{"t":"Ammonia (NH₃)","u":"µmol/L","d":0,"g":[{"who":"","lo":null,"hi":35.0}],"cl":null,"ch":[100.0,false],"n":"≤ 35 µmol/L","c":"> 100 µmol/L (encephalopathy)","r":[[26,"Medical-Surgical_Nursing/Ch26_Liver_Biliary_and_Pancreatic_Disorders","Liver, Biliary and Pancreatic Disorders"]]},{"t":"TSH (Thyroid-Stimulating Hormone)","u":"mIU/L","d":2,"g":[{"who":"","lo":0.4,"hi":4.8}],"cl":[0.01,false],"ch":[20.0,false],"n":"0.4–4.8 mIU/L","c":"< 0.01 or > 20.0 mIU/L","r":[[23,"Medical-Surgical_Nursing/Ch23_Thyroid_Parathyroid_Adrenal_and_Pituitary_Disorders","Thyroid, Parathyroid, Adrenal and Pituitary Disorders"]]},{"t":"Uric Acid (Urate)","u":"µmol/L","d":0,"g":[{"who":"","lo":120.0,"hi":420.0}],"cl":null,"ch":[540.0,false],"n":"120–420 µmol/L (Target < 360 µmol/L)","c":"> 540 µmol/L","r":[[34,"Medical-Surgical_Nursing/Ch34_Arthritis_and_Connective_Tissue_Disorders","Arthritis and Connective Tissue Disorders"]]},{"t":"Arterial pH","u":"","d":2,"g":[{"who":"","lo":7.35,"hi":7.45}],"cl":[7.2,false],"ch":[7.6,false],"n":"7.35–7.45","c":"< 7.20 or > 7.60","r":[[3,"Medical-Surgical_Nursing/Ch03_Fluids_Electrolytes_Acid_Base","Fluid, Electrolyte, and Acid–Base Imbalances"],[15,"Medical-Surgical_Nursing/Ch15_Acute_Respiratory_Failure_and_Pulmonary_Embolism","Acute Respiratory Failure and Pulmonary Embolism"]]},{"t":"PaCO₂","u":"mmHg","d":0,"g":[{"who":"","lo":35.0,"hi":45.0}],"cl":[20.0,false],"ch":[65.0,false],"n":"35–45 mmHg","c":"< 20 or > 65 mmHg","r":[[3,"Medical-Surgical_Nursing/Ch03_Fluids_Electrolytes_Acid_Base","Fluid, Electrolyte, and Acid–Base Imbalances"],[12,"Medical-Surgical_Nursing/Ch12_Respiratory_Assessment_and_Oxygen_Therapy","Respiratory Assessment and Oxygen Therapy"],[15,"Medical-Surgical_Nursing/Ch15_Acute_Respiratory_Failure_and_Pulmonary_Embolism","Acute Respiratory Failure and Pulmonary Embolism"]]},{"t":"PaO₂","u":"mmHg","d":0,"g":[{"who":"","lo":80.0,"hi":100.0}],"cl":[60.0,false],"ch":null,"n":"80–100 mmHg","c":"< 60 mmHg (hypoxemic failure)","r":[[12,"Medical-Surgical_Nursing/Ch12_Respiratory_Assessment_and_Oxygen_Therapy","Respiratory Assessment and Oxygen Therapy"],[15,"Medical-Surgical_Nursing/Ch15_Acute_Respiratory_Failure_and_Pulmonary_Embolism","Acute Respiratory Failure and Pulmonary Embolism"]]}]</script>
+<script id="lab-drill">
+/* Lab Values Drill. The tests, ranges and critical values are the homepage's own lab table (Appendix A), written in here by
+   optimize_site.py, so the drill and the table always agree. Each result is made up on the spot. Nothing is kept or sent. */
+(function () {
+  "use strict";
+  var T = JSON.parse(document.getElementById("lab-tests").textContent), start = $("ldStart"), quiz = $("ldQuiz"), end = $("ldEnd"), S = null;
+  var KINDS = [["cl", "Critically low"], ["l", "Low"], ["n", "Normal"], ["h", "High"], ["ch", "Critically high"]], SAY = { cl: "critically low", l: "low", n: "normal", h: "high", ch: "critically high" };
+  function $(id) { return document.getElementById(id); }
+  function esc(s) { return String(s).replace(/[&<>"]/g, function (c) { return { "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]; }); }
+  function rand(a, b) { return a + Math.floor(Math.random() * (b - a + 1)); }
+  function shuffle(a) { for (var i = a.length - 1; i > 0; i--) { var j = rand(0, i), t = a[i]; a[i] = a[j]; a[j] = t; } return a; }
+  function show(el) { [start, quiz, end].forEach(function (x) { x.hidden = x !== el; }); }
+
+  /* The results a test can give, in whole steps of its last decimal place (potassium 3.5 is 35), so that no rounding slips in.
+     A side with no critical value is asked only where a result there means something: not "lactate 0.2 is low". */
+  function bands(t, g) {
+    var k = Math.pow(10, t.d), I = function (x) { return Math.round(x * k); }, b = {};
+    var lo = g.lo == null ? null : I(g.lo), hi = g.hi == null ? null : I(g.hi), cl = t.cl && I(t.cl[0]), ch = t.ch && I(t.ch[0]);
+    var bottom = lo == null ? Math.max(1, Math.round(hi * 0.3)) : lo, top = hi == null ? lo * 2 : hi, span = top - bottom, edge = Math.max(2, Math.round(span * 0.4));
+    b.n = [bottom, top];
+    if (lo != null) {
+      if (t.cl) b.l = [t.cl[1] ? cl + 1 : cl, lo - 1];
+      else if (g.lo >= 0.25 * g.hi) b.l = [Math.max(1, lo - edge, Math.round(lo * 0.6)), lo - 1];      /* a made-up result stays believable: not "uric acid 5" */
+      if (t.cl) b.cl = [Math.max(1, cl - Math.max(1, Math.round((lo - cl) / 2)), Math.round(cl * 0.6)), t.cl[1] ? cl : cl - 1];
+    }
+    if (hi != null) {
+      b.h = [hi + 1, t.ch ? (t.ch[1] ? ch - 1 : ch) : hi + edge];
+      if (t.ch) b.ch = [t.ch[1] ? ch : ch + 1, ch + Math.max(1, Math.round((ch - hi) / 2))];
+    }
+    Object.keys(b).forEach(function (x) { if (b[x][0] > b[x][1]) delete b[x]; });
+    return b;
+  }
+  function kind(t, g, v) {      /* what the table says about a result: used to mark every answer, whatever band it was drawn from */
+    var x = v / Math.pow(10, t.d), e = 1e-9;
+    if (t.cl && (t.cl[1] ? x <= t.cl[0] + e : x < t.cl[0] - e)) return "cl";
+    if (t.ch && (t.ch[1] ? x >= t.ch[0] - e : x > t.ch[0] + e)) return "ch";
+    if (g.lo != null && x < g.lo - e) return "l";
+    if (g.hi != null && x > g.hi + e) return "h";
+    return "n";
+  }
+  function text(t, v) { return (v / Math.pow(10, t.d)).toLocaleString("en-CA", { minimumFractionDigits: t.d, maximumFractionDigits: t.d }) + (t.u ? "\u00a0" + t.u : ""); }
+  function make(i) {
+    var t = T[i], g = t.g[rand(0, t.g.length - 1)], b = bands(t, g), ks = Object.keys(b), k = ks[rand(0, ks.length - 1)], v = rand(b[k][0], b[k][1]);
+    return { i: i, who: g.who, v: v, k: kind(t, g, v), gi: t.g.indexOf(g) };
+  }
+  function begin() {
+    var order = shuffle(T.map(function (t, i) { return i; })).slice(0, 10);
+    S = { qs: order.map(make), at: 0, pick: [] };
+    draw(true);
+  }
+  function draw(focus) {
+    var q = S.qs[S.at], t = T[q.i], picked = S.pick[S.at], done = picked !== undefined, last = S.at === S.qs.length - 1;
+    show(quiz);
+    quiz.innerHTML = '<div class="ld-bar" aria-hidden="true"><i style="width:' + Math.round(100 * (S.at + (done ? 1 : 0)) / S.qs.length) + '%"></i></div>' +
+      '<div class="ld-card"><h2 tabindex="-1" id="ldH">Result ' + (S.at + 1) + " of " + S.qs.length + '</h2>' +
+      '<p class="ld-test" id="ldT">' + esc(t.t) + (q.who ? ", " + q.who + " client" : "") + '</p><p class="ld-value">' + esc(text(t, q.v)) + "</p>" +
+      '<div class="ld-opts" role="group" aria-labelledby="ldT">' + KINDS.map(function (k) {
+        var mark = !done ? "" : k[0] === q.k ? " right" : k[0] === picked ? " wrong" : "";
+        return '<button type="button" class="ld-opt' + mark + '" data-k="' + k[0] + '"' + (done ? " disabled" : "") + ">" + k[1] +
+          (mark ? "<small>" + (k[0] === q.k ? "Correct answer" + (picked === q.k ? ", and your answer" : "") : "Your answer") + "</small>" : "") + "</button>";
+      }).join("") + "</div>" + (done ? feedback(q, t, picked) : "") +
+      (done ? '<div class="ld-act"><button type="button" class="btn" id="ldNext">' + (last ? "See your results" : "Next result") + "</button></div>" : "") + "</div>";
+    if (focus) { $("ldH").focus({ preventScroll: true }); quiz.scrollIntoView({ block: "start", behavior: "instant" }); }
+  }
+  function ranges(t) { return "<p><strong>Normal range:</strong> " + esc(t.n) + "<br><strong>Critical value:</strong> " + esc(t.c) + "</p>"; }
+  function feedback(q, t, picked) {
+    var ok = picked === q.k;
+    return '<div class="ld-fb' + (ok ? " ok" : "") + '"><h3 tabindex="-1" id="ldV">' + (ok ? "Correct. " : "Not quite. ") + esc(text(t, q.v)) + " is " + SAY[q.k] + ".</h3>" + ranges(t) +
+      "<p>Read about it: " + t.r.map(function (r) { return '<a href="' + r[1] + '" title="' + esc(r[2]) + '">Chapter ' + r[0] + "</a>"; }).join(", ") + "</p></div>";
+  }
+  function results() {
+    var miss = S.qs.filter(function (q, i) { return S.pick[i] !== q.k; }), n = S.qs.length;
+    show(end);
+    end.innerHTML = '<h2 tabindex="-1" id="ldR">You got ' + (n - miss.length) + " of " + n + " right</h2>" +
+      (miss.length ? "<p>Go over these ranges.</p><ul class=\"ld-list\">" + miss.map(function (q) {
+        var t = T[q.i];
+        return "<li><strong>" + esc(t.t) + (q.who ? ", " + q.who + " client" : "") + ":</strong> " + esc(text(t, q.v)) + " is " + SAY[q.k] + "." + ranges(t) + "</li>";
+      }).join("") + "</ul>" : "<p>Every answer was right.</p>") +
+      '<div class="ld-act"><button type="button" class="btn" id="ldAgain">Ten more results</button><a class="btn outline" href="./#labs">The lab values table</a></div>';
+    $("ldR").focus({ preventScroll: true }); end.scrollIntoView({ block: "start", behavior: "instant" });
+  }
+  document.querySelector(".ld").addEventListener("click", function (e) {
+    var b = e.target.closest("button"); if (!b) return;
+    if (b.id === "ldGo" || b.id === "ldAgain") begin();
+    else if (b.id === "ldNext") { if (S.at < S.qs.length - 1) { S.at++; draw(true); } else results(); }
+    else if (b.dataset.k && S.pick[S.at] === undefined) {
+      S.pick[S.at] = b.dataset.k; draw(false); $("ldV").focus({ preventScroll: true });
+      var r = $("ldNext").getBoundingClientRect(); if (r.bottom > innerHeight - 12) window.scrollBy({ top: r.bottom - innerHeight + 24, behavior: "instant" });
+    }
+  });
+  $("ldCount").textContent = T.length;
+  $("ldGo").disabled = false;
+  window.osnLabDrill = { tests: T, bands: bands, kind: kind, make: make };      /* for the site's own checks */
+})();
+</script>
+<script id="osn-theme-sync">
+/* Site-wide theme (optimize_site.py). One Light, Dark or Auto choice for the whole site, kept in localStorage "osn-theme".
+   Chapters keep their own Theme button and storage: this script presses that button until the chapter matches the
+   site choice, then remembers any change the reader makes. Pages without their own theme code use the footer button. */
+(function(){
+  var KEY = "osn-theme", root = document.documentElement, ORDER = ["auto", "light", "dark"];
+  function saved(){ try { var t = localStorage.getItem(KEY); return ORDER.indexOf(t) < 0 ? null : t; } catch(e){ return null; } }
+  function save(t){ try { localStorage.setItem(KEY, t); } catch(e){} }
+  function current(){ var a = root.getAttribute("data-theme"); return a === "light" || a === "dark" ? a : "auto"; }
+  function apply(t){ if(t === "auto") root.removeAttribute("data-theme"); else root.setAttribute("data-theme", t); }
+  /* any later change, from any theme button on the page, becomes the site-wide choice */
+  function watch(){ new MutationObserver(function(){ if(!paper) save(current()); }).observe(root, {attributes: true, attributeFilter: ["data-theme"]}); }
+  var want = saved(), chapter = !!document.getElementById("data"), paper = false, was;
+  /* paper is white: print in the light colours, then go back to the reader's own */
+  addEventListener("beforeprint", function(){ if(paper) return; was = current(); paper = true; apply("light"); });
+  addEventListener("afterprint", function(){ if(!paper) return; apply(was); setTimeout(function(){ paper = false; }, 0); });
+  var btn = document.getElementById("themeBtn") || document.getElementById("theme-btn") || document.getElementById("theme");
+  if(chapter && (!btn || btn.hasAttribute("data-osn-theme"))){
+    btn = null;
+    var all = document.querySelectorAll("button");
+    for(var k = 0; k < all.length && !btn; k++){ if(/^Theme\b/.test(all[k].textContent.trim())) btn = all[k]; }
+  }
+  if(chapter && (btn || document.querySelector("[data-th]"))){
+    /* a chapter: wait until its own code has finished setting up, then use its controls,
+       so its button label and its own storage stay right */
+    var sync = function(){
+      if(want && current() !== want){
+        for(var i = 0; btn && i < 3 && current() !== want; i++) btn.click();
+        var direct = document.querySelector('[data-th="' + want + '"]');
+        if(direct && current() !== want) direct.click();
+        if(current() !== want) apply(want);
+      }
+      watch();
+    };
+    if(document.readyState === "complete") setTimeout(sync, 0);
+    else window.addEventListener("load", function(){ setTimeout(sync, 0); });
+  } else {
+    if(want) apply(want);
+    if(btn){
+      var label = function(){ var t = current(); btn.textContent = "Theme: " + t.charAt(0).toUpperCase() + t.slice(1); };
+      label();
+      btn.addEventListener("click", function(){ var t = ORDER[(ORDER.indexOf(current()) + 1) % 3]; apply(t); save(t); label(); });
+    }
+    watch();
+  }
+})();
+</script>
+</body>
+</html>

@@ -929,6 +929,76 @@ def build_progress(dry):
     return "my progress: %d chapters%s" % (len(rows), ", would update" if dry else "")
 
 
+# ---------------------------------------------------------------- Lab Values Drill (lab-drill.html)
+# Tests the drill leaves out, because one number cannot be sorted into low, normal or high without knowing more about the client
+LAB_SKIP = {"HbA1c": "a target beside the range", "INR": "depends on warfarin", "D-Dimer": "cutoff changes with age", "Troponin": "no number in the table",
+            "BNP": "two tests in one row", "ALT / AST": "two tests in one row", "Lipase": "depends on the assay", "Ferritin": "low within the range in anemia"}
+
+
+def lab_number(s):
+    s = s.replace(",", "")
+    return float(s), len(s.split(".")[1]) if "." in s else 0
+
+
+def lab_tests():
+    """The lab table on the homepage (SI_LABS in index.html) as numbers for the drill. Stops if a row cannot be read."""
+    with open("index.html", encoding="utf-8") as fh:
+        text = fh.read()
+    start = text.index("var SI_LABS = ") + len("var SI_LABS = ")
+    table = json.loads(text[start:text.index("];", start) + 1])
+    files = {}
+    for f in sorted(glob.glob("Medical-Surgical_Nursing/Ch[0-9][0-9]_*.html")):
+        with open(f, encoding="utf-8") as fh:
+            m = chapter_data(fh.read())["meta"]
+        files[int(m["chapter"])] = [int(m["chapter"]), f.replace("\\", "/")[:-5], plain(m["title"])]
+    num, out = r"(\d[\d,]*(?:\.\d+)?)", []
+    for name, _, normal, critical, chapters in table:
+        if any(name.startswith(k) for k in LAB_SKIP):
+            continue
+        groups, dec = [], 0
+        for part in normal.split(" / "):      # "120–160 g/L (F) / 140–180 g/L (M)"
+            who = {"(F)": "female", "(M)": "male"}.get((re.search(r"\((F|M)\)", part) or [""])[0], "")
+            part = re.sub(r"\s*\([^)]*\)", "", part).strip()
+            m = re.fullmatch(num + "\u2013" + num + r"(?: (.+))?", part)
+            if m:
+                (lo, d1), (hi, d2), unit = lab_number(m[1]), lab_number(m[2]), m[3] or ""
+            else:
+                m = re.fullmatch(r"([\u2265\u2264]) " + num + r"(?: (.+))?", part)
+                assert m, "lab drill cannot read the normal range of %s: %s" % (name, normal)
+                (v, d1), d2, unit = lab_number(m[2]), 0, m[3] or ""
+                lo, hi = (v, None) if m[1] == "\u2265" else (None, v)
+            groups.append({"who": who, "lo": lo, "hi": hi})
+            dec = max(dec, d1, d2)
+        crit = {}
+        for sign, value in re.findall(r"([<>\u2265\u2264])\s*" + num, re.sub(r"\([^)]*\)", "", critical)):
+            v, d = lab_number(value)
+            dec = max(dec, d)
+            crit["l" if sign in "<\u2264" else "h"] = [v, sign in "\u2265\u2264"]
+        for g in groups:
+            assert "l" not in crit or g["lo"] is None or crit["l"][0] < g["lo"], "lab drill: critical low of %s is inside the normal range" % name
+            assert "h" not in crit or g["hi"] is None or crit["h"][0] > g["hi"], "lab drill: critical high of %s is inside the normal range" % name
+        out.append({"t": name, "u": unit, "d": dec, "g": groups, "cl": crit.get("l"), "ch": crit.get("h"), "n": normal, "c": critical,
+                    "r": [files[int(x)] for x in re.findall(r"\d+", chapters)]})
+    return out
+
+
+def build_labs(dry):
+    page = "lab-drill.html"
+    if not os.path.exists(page):
+        return None
+    tests = lab_tests()
+    data = json.dumps(tests, ensure_ascii=False, separators=(",", ":")).replace("</", "<\\/")
+    with open(page, encoding="utf-8", newline="") as fh:
+        text = fh.read()
+    new = re.sub(r'(<script id="lab-tests" type="application/json">).*?(</script>)', lambda m: m.group(1) + data + m.group(2), text, count=1, flags=re.S)
+    if new == text:
+        return None
+    if not dry:
+        with open(page, "w", encoding="utf-8", newline="") as fh:
+            fh.write(new)
+    return "lab drill: %d of the lab tests%s" % (len(tests), ", would update" if dry else "")
+
+
 # ---------------------------------------------------------------- sitemap
 def git_date(path):
     """The day the file was last committed, today if it has changes not yet committed, or None without Git."""
@@ -2686,7 +2756,7 @@ def site_extras(all_pages, dry):
             state["pages"] = state.get("pages", 0) + 1
     if state.get("no_pil"):
         notes.append("share images: install Pillow (python -m pip install pillow) to draw images for new or renamed chapters")
-    for step in (build_search, build_practice, build_progress, update_sitemap):
+    for step in (build_search, build_practice, build_progress, build_labs, update_sitemap):
         n = step(dry)
         if n:
             notes.append(n)

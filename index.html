@@ -407,7 +407,7 @@ a,button,summary,[role=button]{font-family:"OSN Chevron",var(--osn-font,"Atkinso
 @media (prefers-color-scheme:dark){:root:not([data-theme="light"]) .ch-read{color:#8FD3A8}}
 .lab-ch{display:inline-block;min-width:26px;padding:3px 0;color:var(--primary);font-weight:600;text-decoration:underline;text-decoration-thickness:1px;text-underline-offset:3px}
 .lab-ch:hover{text-decoration-thickness:2px}
-.lab-print{float:right;margin:-52px 0 0}@media (max-width:48em){.lab-print{display:none}}
+.lab-print{float:right;display:flex;gap:10px;margin:-52px 0 0}@media (max-width:48em){.lab-print{float:none;margin:10px 0 14px}.lab-print button{display:none}}   /* a phone keeps the drill link, not the print button */
 .labs :is(tr,tbody)[hidden]{display:none!important}
 table.labs .lab-group th{padding:16px 12px 6px;color:var(--accent-ink);font-size:.8rem;font-weight:700;letter-spacing:.06em;text-transform:uppercase;border-bottom:1px solid var(--line-strong)}
 @media (min-width:48.0625em){table.labs td:nth-child(2){white-space:nowrap}}
@@ -996,6 +996,9 @@ html body main>:last-child{margin-bottom:0}
       ['appendix a canadian si reference laboratory lab values intervals critical thresholds mmol/l analytes', ' and the appendix',
         '<li class="ch-item"><span class="ch-num">A</span><div><a class="ch-title" data-action="go-view" data-target="labs" href="#labs">Appendix A: Canadian Lab Values</a>' +
         '<p class="ch-topics">' + SI_LABS.length + ' lab tests with adult normal ranges in SI units, critical values and related chapters</p></div></li>'],
+      ['lab values drill practise practice labs normal ranges critical quiz', ' and the Lab Values Drill',
+        '<li class="ch-item"><span class="ch-num" aria-hidden="true">Lab</span><div><a class="ch-title" href="lab-drill">Lab Values Drill</a>' +
+        '<p class="ch-topics">See a lab result and decide whether it is low, normal, high or critical</p></div></li>'],
       ['glossary key terms definitions words dictionary vocabulary', ' and the glossary',
         '<li class="ch-item"><span class="ch-num" aria-hidden="true">A–Z</span><div><a class="ch-title" href="medsurg-glossary">Glossary</a>' +
         '<p class="ch-topics">Every key term in the book, with the chapters that define it</p></div></li>'],
@@ -1245,7 +1248,7 @@ html body main>:last-child{margin-bottom:0}
       '</div>' +
       '<div class="ch-filter"><label for="labFind">Find a lab test</label>' +
         '<input type="search" id="labFind" placeholder="e.g. potassium, INR, creatinine" autocomplete="off"></div>' +
-      '<p class="lab-print"><button type="button" class="btn outline sm" data-action="print">Print the table</button></p>' +
+      '<p class="lab-print"><a class="btn outline sm" href="lab-drill">Practise these values</a> <button type="button" class="btn outline sm" data-action="print">Print the table</button></p>' +
       '<p class="ch-count" id="labCount" role="status">' + SI_LABS.length + ' lab tests</p>' +
       '<div class="table-wrap" id="labTable">' +
         '<table class="booktabs labs" role="table" aria-labelledby="labsHeading">' +
