@@ -14,6 +14,14 @@
     // Every address under /faculty goes through the gate before any file is served
     "run_worker_first": ["/faculty", "/faculty/*"]
   },
+  // The instructor files (PDFs, Word files, .zip files): private storage that only the gate can read.
+  // They are not in this folder on GitHub, which is public. "python _tools/faculty_upload.py" sends them there.
+  "kv_namespaces": [
+    {
+      "binding": "FACULTY_FILES",
+      "id": "27d4731bf1154e1599357d5602f96f2f"
+    }
+  ],
   // At most 10 tries at the access code a minute from one address
   "ratelimits": [
     {

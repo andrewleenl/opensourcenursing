@@ -1,5 +1,5 @@
 # The GitHub repository for this site is public, so instructor-only files in this folder stay off GitHub.
-# They still go to the website with "npx wrangler deploy", where the access code protects them.
+# They reach the website through private storage instead: python _tools/faculty_upload.py
 # Only the pages and the README below are kept in Git. Do not remove this file.
 *
 !.gitignore

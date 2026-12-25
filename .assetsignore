@@ -31,3 +31,7 @@ __pycache__
 
 # The faculty section's access-code gate runs on Cloudflare; its code is not a page of the site
 _faculty_gate
+
+# Instructor files are served from private storage (python _tools/faculty_upload.py), never as files of the site:
+# everything in a folder inside faculty/ stays off the website's own files
+faculty/*/

@@ -12,6 +12,13 @@
      Several codes can be active at once (one for each school, or an old and a new one during a change):
      separate them with commas. Capital letters do not matter.
    - Until FACULTY_CODE is set, the section stays closed to everyone.
+   - The instructor files themselves (PDFs, Word files, .zip files) are NOT in the site folder on GitHub, which is
+     public. They are kept in private Cloudflare storage (the KV namespace bound as FACULTY_FILES in wrangler.jsonc)
+     and handed out here, after the access code has been checked. This command sends them there from this computer:
+
+         python _tools/faculty_upload.py
+
+     The two pages of the section (faculty/index.html and faculty/sign-in.html) are ordinary pages of the site.
 
    The rest of the site never runs this file: its pages are served directly, as before. */
 
@@ -69,9 +76,62 @@ async function gate(request, env, url) {
 
   if (await hasPass(request, codes)) {
     if (isSignIn(path)) return new Response(null, { status: 303, headers: { Location: HOME } });
-    return env.ASSETS.fetch(request);
+    return (await storedFile(request, env, path)) || env.ASSETS.fetch(request);
   }
   return signInPage(env, url, 401, '');
+}
+
+// What a file is, by the end of its name. Anything else is offered as a download.
+const TYPES = {
+  pdf: 'application/pdf',
+  docx: 'application/vnd.openxmlformats-officedocument.wordprocessingml.document',
+  pptx: 'application/vnd.openxmlformats-officedocument.presentationml.presentation',
+  xlsx: 'application/vnd.openxmlformats-officedocument.spreadsheetml.sheet',
+  zip: 'application/zip',
+  csv: 'text/csv; charset=utf-8',
+  txt: 'text/plain; charset=utf-8',
+  png: 'image/png',
+  jpg: 'image/jpeg',
+  jpeg: 'image/jpeg'
+};
+// These open in the browser; every other kind of file is saved to the device
+const OPENS = ['pdf', 'png', 'jpg', 'jpeg', 'txt'];
+
+// An instructor file from private storage, or null when the address is a page or no such file is stored
+// (the site then answers as usual, with the page or with "Page not found").
+// The name of a stored file is its address after /faculty/: EHR_Simulator/EHR_Simulator_Instructor_Guide.pdf
+async function storedFile(request, env, path) {
+  if (!env.FACULTY_FILES || (request.method !== 'GET' && request.method !== 'HEAD')) return null;
+  let name;
+  try { name = decodeURIComponent(path.slice(AREA.length + 1)); } catch (e) { return null; }
+  const kind = (name.match(/\.([A-Za-z0-9]{1,8})$/) || [])[1];
+  if (!kind || name.length > 400 || /^html?$/i.test(kind)) return null;
+  const file = await env.FACULTY_FILES.get(name, { type: 'arrayBuffer' });
+  if (file === null) return null;
+
+  const ext = kind.toLowerCase();
+  const shortName = name.slice(name.lastIndexOf('/') + 1).replace(/[^A-Za-z0-9._-]/g, '_');
+  const headers = new Headers({
+    'Content-Type': TYPES[ext] || 'application/octet-stream',
+    'Content-Disposition': (OPENS.includes(ext) ? 'inline' : 'attachment') + '; filename="' + shortName + '"',
+    'Accept-Ranges': 'bytes'
+  });
+  // A PDF viewer or a download that was interrupted may ask for one part of the file
+  const size = file.byteLength;
+  const part = (request.headers.get('Range') || '').match(/^bytes=(\d*)-(\d*)$/);
+  if (part && (part[1] || part[2]) && size > 0) {
+    let from = part[1] ? Number(part[1]) : Math.max(0, size - Number(part[2]));
+    let to = part[1] && part[2] ? Math.min(Number(part[2]), size - 1) : size - 1;
+    if (from > to || from >= size) {
+      headers.set('Content-Range', 'bytes */' + size);
+      return new Response(null, { status: 416, headers });
+    }
+    headers.set('Content-Range', 'bytes ' + from + '-' + to + '/' + size);
+    headers.set('Content-Length', String(to - from + 1));
+    return new Response(request.method === 'HEAD' ? null : file.slice(from, to + 1), { status: 206, headers });
+  }
+  headers.set('Content-Length', String(size));
+  return new Response(request.method === 'HEAD' ? null : file, { status: 200, headers });
 }
 
 function isSignIn(path) {
