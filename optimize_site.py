@@ -99,6 +99,21 @@ LOCAL_FONTS_ID = "osn-local-fonts"
 ASSET_URL_RE = re.compile(r"(?:\.\./)*assets/(?:fonts|img|og|search)/[A-Za-z0-9._/-]+\.(?:woff2|woff|ttf|otf|png|jpg|gif|webp|json)")
 
 
+TOUCH_CSS = """/* Links are at least 44px tall on touch screens, as the accessibility statement says (optimize_site.py).
+   Padding on a link inside a line makes it easier to press and moves nothing. */
+@media screen and (max-width:48em),screen and (pointer:coarse){
+header :is(a.brand-block,.in>a,a.logo,a.brand,a.osn-brand,a.crest,a.osn-crest,a.osn-home){min-height:44px;padding-block:2px;margin-block:-2px}
+header :is(.brand>a.site,.brand>a.brand-title,.osn-brand>a.t,.osn-brand>a.osn-title,p.osn-title>a){display:inline-block;padding-block:13px;margin-block:-13px}
+main :is(h2,h3)>a:only-child{padding-block:11px}
+footer.site-footer a:not([class]){padding-block:14px}
+html body #side.side.side :is(li>a,.portal-nav-row a),html body #side.osn-side.osn-side.osn-side.osn-side :is(li>a,.portal-nav-row a){min-height:44px!important;box-sizing:border-box}
+main .find>label,main :is(.ms-find,.cs-find,.sm-ff,.ch-filter,.ac-find,.ac-quiz,.pt-tools,.mx-tools)>label{display:flex;align-items:center;min-height:44px;margin-block:0}
+main .ac-top a{padding-block:12px}
+html body #labTable .lab-ch{display:inline-flex;align-items:center;justify-content:center;min-width:44px;min-height:44px}
+main>ul:has(>li:first-child>a[href^="#"]:only-child)>li>a{display:inline-flex;align-items:center;min-height:44px}
+}"""
+
+
 def pages():
     """Every page this script looks after, as paths with forward slashes."""
     found = sorted(glob.glob("*.html")) + sorted(glob.glob(MED_DIR + "/*.html")) + sorted(glob.glob("Survival_Math/*.html")) + sorted(glob.glob("Clinical_Nursing_Skills/*.html")) + sorted(glob.glob("games/*.html")) + sorted(glob.glob("games/*/index.html"))
@@ -2866,6 +2881,7 @@ def site_extras(all_pages, dry):
         text = search_hint(page, text)
         text = text_size(page, text)
         text = site_menu(page, text)
+        text = set_block(text, "osn-touch", '<style id="osn-touch">\n%s\n</style>\n' % TOUCH_CSS, "head-end")
         text = clean_links(text, page)
         if whole:                                          # last, so the copy has the finished text
             text = static_chapter.put_in(text, chapter_data(text))

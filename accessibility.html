@@ -679,6 +679,21 @@ body:has(main.sm-wide) .osn-nav>div{max-width:none;padding:0 var(--osn-edge)}
 @media (max-width:48em) and (prefers-color-scheme:dark){:root:not([data-theme="light"]) .osn-nav.js a[aria-current]{border-color:transparent;border-left-color:#F07B72}}
 @media print{.osn-nav{display:none!important}}
 </style>
+<style id="osn-touch">
+/* Links are at least 44px tall on touch screens, as the accessibility statement says (optimize_site.py).
+   Padding on a link inside a line makes it easier to press and moves nothing. */
+@media screen and (max-width:48em),screen and (pointer:coarse){
+header :is(a.brand-block,.in>a,a.logo,a.brand,a.osn-brand,a.crest,a.osn-crest,a.osn-home){min-height:44px;padding-block:2px;margin-block:-2px}
+header :is(.brand>a.site,.brand>a.brand-title,.osn-brand>a.t,.osn-brand>a.osn-title,p.osn-title>a){display:inline-block;padding-block:13px;margin-block:-13px}
+main :is(h2,h3)>a:only-child{padding-block:11px}
+footer.site-footer a:not([class]){padding-block:14px}
+html body #side.side.side :is(li>a,.portal-nav-row a),html body #side.osn-side.osn-side.osn-side.osn-side :is(li>a,.portal-nav-row a){min-height:44px!important;box-sizing:border-box}
+main .find>label,main :is(.ms-find,.cs-find,.sm-ff,.ch-filter,.ac-find,.ac-quiz,.pt-tools,.mx-tools)>label{display:flex;align-items:center;min-height:44px;margin-block:0}
+main .ac-top a{padding-block:12px}
+html body #labTable .lab-ch{display:inline-flex;align-items:center;justify-content:center;min-width:44px;min-height:44px}
+main>ul:has(>li:first-child>a[href^="#"]:only-child)>li>a{display:inline-flex;align-items:center;min-height:44px}
+}
+</style>
 </head>
 <body>
 <a class="skip-link" href="#main">Skip to content</a>
@@ -746,6 +761,7 @@ body:has(main.sm-wide) .osn-nav>div{max-width:none;padding:0 var(--osn-edge)}
 <p>On December 12, 2026, the whole site was checked again with axe-core 4.14 against WCAG 2.1 Level A and AA: the homepage with its chapter list and lab appendix, the Games, Search and Errata pages, this statement, the page-not-found page, every page of all 36 chapters and of <em>Survival Math</em> (about 830 pages), and the main screens of the EHR simulator in English and French, from the floor directory through a shift and its chart tabs to the debrief. The site pages and chapters were each checked in the light and dark themes, both when the reader picks a theme and when the page follows the device setting; the simulator screens were checked in its light and dark themes. The problems found (button names that did not match their words, three unnamed drop-down menus in the simulator, some text colours, and a chapter where Auto did not follow a dark device) were fixed the same day, and a repeat check found no failures.</p>
 <p>Later on December 12, 2026, the earlier limitations were fixed and checked. The textbook PDF was rebuilt as a tagged PDF and its tags were checked: language, title, bookmarks, alt text on all 456 figures, and every "Answer and rationale" page number. The slides, 1,256 at that time, were updated by a script and each deck was checked again; sample decks were drawn before and after to confirm that nothing moved. The new accessible cards page, the Games page, the <em>Survival Math</em> figure text, and the simulator's new setting, Scan buttons, report and debrief were checked with axe-core in light and dark, with no failures.</p>
 <p>On December 23, 2026, the main area of every page of all 73 chapters in the three textbooks (1,234 pages) was checked with axe-core against WCAG 2.1 Level A and AA and its best-practice rules, in the light and dark themes, and three pages of each chapter were checked whole, with the header, menu and footer. No page failed Level A or AA. Skipped heading levels, boxes that shared a spoken name and empty table corners were corrected. The homepage and its chapter list and lab table, the site pages, the new Medical-Surgical glossary, and the main screens of the simulator in English and French were checked too. The simulator's hand-off text box had no spoken name; it has one now, and a repeat check found no failures. The <em>Survival Math</em> PDF had lost its tags in a rebuild on December 22, and they were put back. Every chapter page was also measured at 320 pixels wide, and none scrolls sideways. Twenty-two pages were walked through with the Tab key alone. In many chapters the "Skip to content" link had opened the front page of the chapter instead of moving to the text; it now works in all 73.</p>
+<p>On December 25, 2026, buttons and links were measured on a phone-sized screen (390 pixels wide) on the homepage, the site pages, the first page and the chapter menu of all 73 chapters, and the main screens of the simulator. Those under 44 pixels tall were made larger: the site name at the top of each page, titles that open a book, game or the simulator, the book choices on the Search page, the lines of the chapter menu, the Enlarge button on figures and the chapter numbers in the lab table. Links inside a sentence keep the height of the text. The first page of every chapter and the site pages were then checked again with axe-core against WCAG 2.1 Level A and AA in the light and dark themes and at 320 pixels wide, with no failures.</p>
 <p>Automated tools cannot catch every barrier, so feedback from people who use assistive technology is especially welcome.</p>
 
 <section>
@@ -753,7 +769,7 @@ body:has(main.sm-wide) .osn-nav>div{max-width:none;padding:0 var(--osn-edge)}
   <p>If something on this site is hard to use, or you need content in another format, please get in touch. Say which page or chapter you were using, what happened, and the format that works best for you, and we will work with you to provide it.</p>
   <p><a class="btn go" href="mailto:andrew@opensourcenursing.ca?subject=Accessibility%20feedback">Email accessibility feedback</a></p>
 </section>
-<p class="meta">This statement was prepared on November 19, 2026, and updated on December 1, December 12 and December 23, 2026. It will be updated whenever the site changes in a way that affects accessibility.</p>
+<p class="meta">This statement was prepared on November 19, 2026, and updated on December 1, December 12, December 23 and December 25, 2026. It will be updated whenever the site changes in a way that affects accessibility.</p>
 
 </main>
 <footer class="site-footer">

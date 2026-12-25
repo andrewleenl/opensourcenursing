@@ -35,7 +35,7 @@ main:focus { outline: none; }
 h1 { margin: 0 0 12px; font-size: clamp(1.75rem, 3.2vw, 2.375rem); line-height: 1.2; color: var(--primary); }
 p { margin: 0 0 16px; font-size: 1.0625rem; }
 .addr { color: var(--muted); overflow-wrap: anywhere; }
-label { display: block; margin: 26px 0 6px; font-weight: 700; color: var(--primary); }
+label { display: flex; align-items: center; min-height: 44px; margin: 10px 0 0; font-weight: 700; color: var(--primary); }
 .row { display: flex; gap: 8px; }
 .row input { flex: 1 1 auto; min-width: 0; min-height: 44px; padding: 10px 12px; font: inherit; font-size: 1rem; line-height: 1.4; border: 1.5px solid var(--line-strong); border-radius: 6px; background: var(--surface); color: var(--ink); }
 .row button { min-height: 44px; padding: 10px 18px; font: inherit; font-size: .9375rem; font-weight: 700; line-height: 1.4; border: 1.5px solid var(--btn); border-radius: 6px; background: var(--btn); color: var(--btn-ink); cursor: pointer; }
@@ -61,6 +61,21 @@ a:focus-visible, input:focus-visible, button:focus-visible { outline: 3px solid 
 	:root:not([data-theme="light"]) .on-light { display: none; }
 }
 @media print{form{display:none}}
+</style>
+<style id="osn-touch">
+/* Links are at least 44px tall on touch screens, as the accessibility statement says (optimize_site.py).
+   Padding on a link inside a line makes it easier to press and moves nothing. */
+@media screen and (max-width:48em),screen and (pointer:coarse){
+header :is(a.brand-block,.in>a,a.logo,a.brand,a.osn-brand,a.crest,a.osn-crest,a.osn-home){min-height:44px;padding-block:2px;margin-block:-2px}
+header :is(.brand>a.site,.brand>a.brand-title,.osn-brand>a.t,.osn-brand>a.osn-title,p.osn-title>a){display:inline-block;padding-block:13px;margin-block:-13px}
+main :is(h2,h3)>a:only-child{padding-block:11px}
+footer.site-footer a:not([class]){padding-block:14px}
+html body #side.side.side :is(li>a,.portal-nav-row a),html body #side.osn-side.osn-side.osn-side.osn-side :is(li>a,.portal-nav-row a){min-height:44px!important;box-sizing:border-box}
+main .find>label,main :is(.ms-find,.cs-find,.sm-ff,.ch-filter,.ac-find,.ac-quiz,.pt-tools,.mx-tools)>label{display:flex;align-items:center;min-height:44px;margin-block:0}
+main .ac-top a{padding-block:12px}
+html body #labTable .lab-ch{display:inline-flex;align-items:center;justify-content:center;min-width:44px;min-height:44px}
+main>ul:has(>li:first-child>a[href^="#"]:only-child)>li>a{display:inline-flex;align-items:center;min-height:44px}
+}
 </style>
 </head>
 <body>
