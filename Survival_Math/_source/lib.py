@@ -4,7 +4,10 @@ import slips
 import json, re, html
 from decimal import Decimal, ROUND_HALF_UP, ROUND_DOWN
 from pathlib import Path
+import sys
 import figures
+sys.path.insert(0, str(Path(__file__).resolve().parents[2] / "_tools"))
+import shared_code
 
 HERE = Path(__file__).parent
 BOOK = "Survival Math: A Canadian Open Text"
@@ -366,7 +369,7 @@ FOOTER = """<footer class="osn-footer" role="contentinfo">
 
 class Shell:
     def __init__(self, ref_path):
-        ref = Path(ref_path).read_text(encoding="utf-8")
+        ref = shared_code.expand(Path(ref_path).read_text(encoding="utf-8"))
         # The site's own four blocks, whichever state the chapter is in: optimize_site.py adds more blocks and moves the fonts to assets/
         blocks = [m.group(0) for m in re.finditer(r"<style[^>]*>.*?</style>", ref, re.S)]
         blocks = blocks[:1] + [b for b in blocks[1:] if re.match(r'<style id="osn-(ehr-style|site-look|site-tidy-style)"', b)]

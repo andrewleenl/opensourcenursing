@@ -1,0 +1,3 @@
+
+/* Colour contrast fixes found by axe-core (optimize_site.py) */
+:root{--line-strong:#56657A}html[data-theme="dark"]{--line-strong:#929DAC}@media (prefers-color-scheme:dark){html:not([data-theme="light"]){--line-strong:#929DAC}}

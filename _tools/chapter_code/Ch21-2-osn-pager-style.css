@@ -1,0 +1,3 @@
+
+.pager a:not([class]){display:block;border:1.5px solid currentColor;border-radius:8px;padding:.55rem .9rem;text-decoration:none;background:transparent}
+.pager a:not([class]):hover{background:rgba(127,127,127,.16);background:color-mix(in srgb,currentColor 14%,transparent)}

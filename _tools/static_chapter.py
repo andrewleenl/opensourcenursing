@@ -30,6 +30,8 @@ OFF = '''<script id="osn-static-off">
   box.style.setProperty("display", "none", "important");
   s.parentNode.removeChild(s);
   if(box.attachShadow){ box.attachShadow({mode: "open"}).appendChild(s); document.body.appendChild(box); }
+  /* if the shared scripts cannot be fetched, and the page code with them, the plain copy comes back */
+  window.osnPlain = function(){ var m = document.querySelector("main"); if(m && !m.textContent.trim()){ document.documentElement.classList.remove("osn-js", "osn-wait"); m.appendChild(s); } };
 })();
 </script>
 '''

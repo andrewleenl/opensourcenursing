@@ -69,6 +69,7 @@ import sys
 sys.path.insert(0, os.path.join(os.path.dirname(os.path.abspath(__file__)), "_tools"))
 import chapter_record
 import make_medsurg_contents
+import shared_code
 import static_chapter
 
 ASSETS = "assets"
@@ -331,7 +332,7 @@ def switch_google_fonts(page, rules, dry):
 
 # Every kind of file a page can link to in assets/, for the "no longer used" check. It includes .svg (the logo, the
 # book covers on the homepage and some figures), which ASSET_URL_RE leaves out because --embed cannot put one back in a page.
-USED_ASSET_RE = re.compile(r"(?:\.\./)*assets/(?:fonts|img|og|practice|search)/[A-Za-z0-9._/-]+\.[A-Za-z0-9]+")
+USED_ASSET_RE = re.compile(r"(?:\.\./)*assets/(?:code|fonts|img|og|practice|search)/[A-Za-z0-9._/-]+\.[A-Za-z0-9]+")
 
 
 def referenced_assets():
@@ -342,6 +343,9 @@ def referenced_assets():
             text = fh.read()
         for m in USED_ASSET_RE.finditer(text.replace("\\/", "/")):
             used.add(m.group(0).replace("../", ""))
+    for f in [f for f in used if f.startswith(ASSETS + "/code/") and f.endswith(".css")]:      # the fonts a shared style file names
+        with open(f, encoding="utf-8") as fh:
+            used.update(ASSETS + "/" + u for u in re.findall(r"url\([\'\"]?\.\./((?:fonts|img)/[^)\'\"]+)", fh.read()))
     return used
 
 
@@ -357,7 +361,7 @@ def embed(page):
     """Write a one-file copy of a page, with its fonts and pictures back inside."""
     page = page.replace("\\", "/")
     with open(page, encoding="utf-8", newline="") as fh:
-        text = static_chapter.take_out(fh.read())      # one copy of the pictures is enough in a one-file copy
+        text = static_chapter.take_out(shared_code.expand(fh.read()))      # one copy of the pictures is enough in a one-file copy
     prefix = rel_prefix(page)
     n = [0]
 
@@ -2644,7 +2648,7 @@ def site_menu(page, text):
     header, so there two links go at the top of the side menu."""
     if 'id="side"' in text:
         def row(m):
-            home = re.search(r'<a([^>]*?) href="\.\./">Home</a>', m[0])
+            home = re.search(r'<a([^>]*?) href="\.\./(?:index\.html(?:#home)?)?">(?:Platform )?Home</a>', m[0])
             old = re.sub(r'\s*<a[^>]*data-osn-site[^>]*>[^<]*</a>', "", m[0])
             links = "".join('<a%s href="%s" data-osn-site>%s</a>' % (home[1], to, name) for name, to in (("Search all books", "../search"), ("Study tools", "../#study")))
             return re.sub(r"\s*</(?:div|nav)>$", lambda e: links + e[0], old)
@@ -2748,7 +2752,7 @@ def medsurg_about(text):
 
 
 def site_extras(all_pages, dry):
-    notes, state = [], {}
+    notes, state, ready, chapters = [], {}, [], {}
     following = next_chapters(all_pages)
     others = other_books(all_pages)
     refs = book_refs(all_pages)
@@ -2760,7 +2764,7 @@ def site_extras(all_pages, dry):
     for page in all_pages:
         with open(page, encoding="utf-8", newline="") as fh:
             old = fh.read()
-        text, done = static_chapter.take_out(old), []
+        text, done = static_chapter.take_out(shared_code.expand(old)), []      # the chapter with all of its code in it: every step below sees it so
         kind = kind_of(page)
         whole = kind in BOOKS and chapter_data(text)      # a chapter, whose text is also written into the page (static_chapter.py)
         text = set_block(text, "osn-theme-early", THEME_EARLY.replace("</script>", static_chapter.EARLY + "</script>") if whole else THEME_EARLY, "head-start")
@@ -2865,6 +2869,15 @@ def site_extras(all_pages, dry):
         text = clean_links(text, page)
         if whole:                                          # last, so the copy has the finished text
             text = static_chapter.put_in(text, chapter_data(text))
+            chapters.setdefault(kind, {})[page.replace("\\", "/")] = text
+        ready.append((page, old, text, done))
+    packed = {}
+    for kind, texts in chapters.items():                   # the code that chapters share goes back to assets/code
+        new, said = shared_code.pack(texts, kind, dry)
+        packed.update(new)
+        notes += said
+    for page, old, text, done in ready:
+        text = packed.get(page.replace("\\", "/"), text)
         if text != old:
             if not dry:
                 with open(page, "w", encoding="utf-8", newline="") as fh:

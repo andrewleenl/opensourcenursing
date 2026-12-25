@@ -1,0 +1,17 @@
+
+@font-face{font-family:"Atkinson Hyperlegible Next";font-style:normal;font-weight:400;font-display:swap;src:url(../assets/fonts/atkinson-hyperlegible-next-400-c25a9c04.woff2) format("woff2")}
+@font-face{font-family:"Atkinson Hyperlegible Next";font-style:italic;font-weight:400;font-display:swap;src:url(../assets/fonts/atkinson-hyperlegible-next-400-italic-af1fbc5d.woff2) format("woff2")}
+@font-face{font-family:"Atkinson Hyperlegible Next";font-style:normal;font-weight:600;font-display:swap;src:url(../assets/fonts/atkinson-hyperlegible-next-600-4bec7a5c.woff2) format("woff2")}
+@font-face{font-family:"Atkinson Hyperlegible Next";font-style:normal;font-weight:700;font-display:swap;src:url(../assets/fonts/atkinson-hyperlegible-next-700-3fc3769e.woff2) format("woff2")}
+@font-face{font-family:"Atkinson Hyperlegible Mono";font-style:normal;font-weight:400;font-display:swap;src:url(../assets/fonts/atkinson-hyperlegible-mono-400-7baf46dd.woff2) format("woff2")}
+@font-face{font-family:"Atkinson Hyperlegible Mono";font-style:normal;font-weight:700;font-display:swap;src:url(../assets/fonts/atkinson-hyperlegible-mono-700-1db19886.woff2) format("woff2")}
+:root{--osn-font:"Atkinson Hyperlegible Next",-apple-system,"Segoe UI",Roboto,sans-serif;--osn-mono:"Atkinson Hyperlegible Mono",ui-monospace,Menlo,Consolas,monospace}
+html{-webkit-text-size-adjust:100%;text-size-adjust:100%}
+body,button,input,select,textarea{font-family:var(--osn-font)}
+a,button,summary,label,select,input,textarea,[role=button]{touch-action:manipulation}
+.btn,button.btn{display:inline-flex;align-items:center;justify-content:center;gap:.4rem;border:1.5px solid var(--line-strong);border-radius:6px;font-weight:700;padding:.6rem 1rem;text-decoration:none;min-height:44px;background:var(--surface);color:var(--ink);cursor:pointer;font-size:1rem;line-height:1.2}
+.btn.primary,button.btn.primary{background:#1E3A5F;border-color:#1E3A5F;color:#fff}
+.btn:hover{filter:brightness(1.12)}
+.btn:active{transform:translateY(2px)}
+@media (pointer:coarse){input,select,textarea{font-size:1rem}.toc a{padding-top:14px;padding-bottom:14px}button,.btn{min-height:44px}}
+@media (hover:none){.btn:hover{filter:none}}

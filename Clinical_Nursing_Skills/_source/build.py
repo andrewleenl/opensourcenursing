@@ -12,7 +12,7 @@ the chapter content, titles and paths change. The output sits one level below th
 import html, importlib, json, os, re, sys
 import chart_tables, common, qtypes
 sys.path.insert(0, os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", "..", "_tools"))
-import static_chapter
+import shared_code, static_chapter
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 SHELL = os.path.join(HERE, "..", "..", "Medical-Surgical_Nursing", "Ch22_Diabetes.html")
@@ -121,13 +121,15 @@ def main(ch, shell_path=SHELL, out_path=None):
             "pages": pages, "questions": questions, "terms": [{"t": t, "d": d} for t, d in TERMS]}
     js = to_js(data, RAW)
 
-    s = static_chapter.take_out(open(shell_path, encoding="utf-8").read())       # without the shell chapter's plain copy
+    s = static_chapter.take_out(shared_code.expand(open(shell_path, encoding="utf-8").read()))       # without the shell chapter's plain copy
     # The med-surg chapters sit in their own folder since December 2026, so their links start with "../".
     # Put the shell's links back as they are written from the site root: the steps below expect that form.
+    s = re.sub(r'\bhref=(\\?")\.\./(?=[#"\\])', r"href=\1../index.html", s)      # the homepage, whose address is only "../"
     s = re.sub(r'\b(href|src)=(\\?")\.\./', r"\1=\2", s).replace("url(../assets/", "url(assets/").replace("register('../sw.js')", "register('sw.js')")
     s = s.replace("https://opensourcenursing.ca/Medical-Surgical_Nursing/", "https://opensourcenursing.ca/")
     # parts that belong to the med-surg book only: its question formats (this book has its own, in qtypes.py) and the link to its About page
     s = re.sub(r'<style id="osn-formats-style">.*?</style>\n?', "", s, flags=re.S)
+    s = re.sub(r'<style id="osn-chevron">.*?</style>\n?', "", s, flags=re.S)      # already in this chapter's osn-ehr-style
     s = re.sub(r'<script id="osn-formats">.*?</script>\n?', "", s, flags=re.S)
     s = re.sub(r'<a href="medsurg-competency-map">.*?</a>\s*(?:•|&bull;|·|&middot;)?\s*', "", s)
     s = re.sub(r'(<script id="data" type="application/json">).*?(</script>)', lambda m: m.group(1) + js + m.group(2), s, flags=re.S)

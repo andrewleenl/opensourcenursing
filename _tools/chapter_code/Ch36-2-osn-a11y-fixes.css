@@ -1,0 +1,3 @@
+
+/* Colour contrast fixes found by axe-core (optimize_site.py) */
+:root[data-theme="light"] .box-clinical-safety > .box-type{color:#A14A08}@media (prefers-color-scheme:light){:root:not([data-theme="dark"]) .box-clinical-safety > .box-type{color:#A14A08}}@media (prefers-color-scheme:no-preference){:root:not([data-theme="dark"]) .box-clinical-safety > .box-type{color:#A14A08}}

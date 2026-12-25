@@ -1,0 +1,30 @@
+
+/* Atkinson Hyperlegible Next & Mono, SIL Open Font License 1.1, embedded */
+@font-face{font-family:"Atkinson Hyperlegible Next";src:url(../assets/fonts/atkinson-hyperlegible-next-400-c25a9c04.woff2) format("woff2");font-weight:400;font-style:normal;font-display:swap}
+@font-face{font-family:"Atkinson Hyperlegible Next";src:url(../assets/fonts/atkinson-hyperlegible-next-600-4bec7a5c.woff2) format("woff2");font-weight:600;font-style:normal;font-display:swap}
+@font-face{font-family:"Atkinson Hyperlegible Next";src:url(../assets/fonts/atkinson-hyperlegible-next-700-3fc3769e.woff2) format("woff2");font-weight:700;font-style:normal;font-display:swap}
+@font-face{font-family:"Atkinson Hyperlegible Next";src:url(../assets/fonts/atkinson-hyperlegible-next-400-italic-af1fbc5d.woff2) format("woff2");font-weight:400;font-style:italic;font-display:swap}
+@font-face{font-family:"Atkinson Hyperlegible Mono";src:url(../assets/fonts/atkinson-hyperlegible-mono-400-7baf46dd.woff2) format("woff2");font-weight:400;font-style:normal;font-display:swap}
+:root{--osn-font:"Atkinson Hyperlegible Next",-apple-system,"Segoe UI",Roboto,sans-serif;--osn-mono:"Atkinson Hyperlegible Mono",ui-monospace,Menlo,Consolas,monospace}
+body,button,input,select,textarea{font-family:var(--osn-font)}
+html{-webkit-text-size-adjust:100%;text-size-adjust:100%}
+a,button,summary,label,select,input,textarea,[role=button]{touch-action:manipulation}
+/* Buttons (EHR simulator style) */
+.btn,button.btn{display:inline-flex;align-items:center;justify-content:center;gap:.45rem;border:1.5px solid var(--line-strong);border-radius:6px;font-weight:700;padding:.6rem 1rem;min-height:44px;text-decoration:none;background:var(--surface);color:var(--ink);cursor:pointer;font-size:1rem;line-height:1.2;transition:filter .15s,transform .05s}
+.btn:hover{filter:brightness(1.12)}
+.btn:active{transform:translateY(2px)}
+.btn-primary,button.btn-primary{background:#1E3A5F;border-color:#1E3A5F;color:#fff}
+.btn[aria-pressed="true"]{background:var(--accent-soft);border-color:var(--terracotta);color:var(--ink)}
+@media (pointer:coarse){input,select,textarea{font-size:1rem}.toc a{padding-top:14px!important;padding-bottom:14px!important}button,.btn,[role=button]{min-height:44px}}
+@media (hover:none){.btn:hover,.pager a:hover{filter:none}}
+/* ==== Links in text: underlined (optimize_site.py) ==== */
+body a:not([class]):not(:where(nav,header,.toc,#toc,.side,#side,.pager,.portal-nav-row) *),body a.xref,body a.mail{font-weight:600;text-decoration:underline;text-decoration-thickness:1px;text-underline-offset:3px;overflow-wrap:anywhere}
+body a:not([class]):not(:where(nav,header,.toc,#toc,.side,#side,.pager,.portal-nav-row) *):hover,body a.xref:hover,body a.mail:hover{text-decoration-thickness:2px;background:rgba(127,127,127,.16);background:color-mix(in srgb,currentColor 14%,transparent)}
+a.skip,a.btn{text-decoration:none}
+.pager a:not([class]){display:block;border:1.5px solid currentColor;border-radius:8px;padding:.55rem .9rem;text-decoration:none}
+details > summary{width:fit-content;max-width:100%;border:1.5px solid currentColor;border-radius:6px;padding:.5rem .95rem;font-weight:700;cursor:pointer}
+@media (pointer:coarse){details > summary{min-height:44px}}
+@media print{body a:not([class]):not(:where(nav,header,.toc,#toc,.side,#side,.pager,.portal-nav-row) *),body a.xref,body a.mail{border:0;padding:0;font-weight:inherit;text-decoration:underline}}
+/* ==== One arrow ==== */
+a,button,summary,[role=button]{font-family:"OSN Chevron",var(--osn-font)!important}
+.pager a b,.pager a strong{font-family:inherit!important}

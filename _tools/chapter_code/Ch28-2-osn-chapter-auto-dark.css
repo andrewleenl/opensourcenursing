@@ -1,0 +1,13 @@
+
+/* Auto follows a dark device (optimize_site.py): this chapter's own dark colours, repeated */
+@media (prefers-color-scheme:dark){
+html:not([data-theme="light"]){--bg:#0F1722; --surface:#16202C; --sand:#1D2836; --ink:#E3EAF3; --muted:#A9B5C4;
+  --line:#34404F; --line-strong:#808A99; --accent:#C9D8EA; --accent-soft:#1F2933;
+  --terracotta:#F07B72; --ok:#7FD39B; --ok-soft:#1B2E22; --bad:#F09A8C; --bad-soft:#2E1E1C;
+  --c-deeper:#B8A6E0; --c-scope:#9FD2CF; --c-canada:#F07B72; --c-judgment:#9DBDE4;
+  --c-safety:#E8B264; --c-education:#7FD39B; --c-lifespan:#D9A979; --c-meds:#AEBAC9; --c-story:#A6C2D4;}
+html:not([data-theme="light"]) mark{background:#6B5A1F;color:#FFF8E1}
+html:not([data-theme="light"]) .qbtn{color:#0F1722}
+html:not([data-theme="light"]) .termbar button[aria-pressed="true"]{color:#0F1722}
+html:not([data-theme="light"]) .osn-footer{background:#0F1012;color:var(--muted)}
+}
