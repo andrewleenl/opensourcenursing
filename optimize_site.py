@@ -2372,8 +2372,8 @@ html[data-theme="dark"] #side.osn-side{--sm-ink:#E6EBF1;--sm-title:#E6EBF1;--sm-
 @media (prefers-color-scheme:dark){html:not([data-theme="light"]) #side.osn-side{--sm-ink:#E6EBF1;--sm-title:#E6EBF1;--sm-mute:#A9B5C4;--sm-line:#8A9BB0;--sm-track:#3A4757;--sm-cur:#2A394B;--sm-red:#F07B72;--sm-field:#0F1722;--sm-bg:#16202C;color-scheme:dark}}
 html body #side.osn-side{background:var(--sm-bg)!important}
 html body #side.osn-side .brand{margin:0!important;padding:0!important;border:0!important}
-html body #side.osn-side .portal-nav-row{display:flex!important;gap:8px!important;margin:0 0 14px!important;padding:0!important;border:0!important;background:none!important}
-html body #side.osn-side .portal-nav-row a{flex:1 1 0!important;display:inline-flex!important;align-items:center!important;justify-content:center!important;min-height:40px!important;margin:0!important;padding:6px 10px!important;border:1.5px solid var(--sm-line)!important;border-radius:6px!important;background:transparent!important;color:var(--sm-title)!important;font-size:14px!important;font-weight:700!important;line-height:1.2!important;letter-spacing:0!important;text-transform:none!important;text-decoration:none!important;white-space:nowrap}
+html body #side.osn-side .portal-nav-row{display:flex!important;flex-wrap:wrap!important;gap:8px!important;margin:0 0 14px!important;padding:0!important;border:0!important;background:none!important}
+html body #side.osn-side .portal-nav-row a{flex:1 1 40%!important;display:inline-flex!important;align-items:center!important;justify-content:center!important;min-height:40px!important;margin:0!important;padding:6px 10px!important;border:1.5px solid var(--sm-line)!important;border-radius:6px!important;background:transparent!important;color:var(--sm-title)!important;font-size:14px!important;font-weight:700!important;line-height:1.2!important;letter-spacing:0!important;text-transform:none!important;text-decoration:none!important;white-space:nowrap}
 html body #side.osn-side .portal-nav-row a:hover{background:var(--sm-cur)!important}
 html body #side.osn-side .osn-s-book{display:none!important}
 html body #side.osn-side .osn-s-chap{display:block!important;margin:0 0 10px!important;padding:0!important;border:0!important;background:none!important;color:var(--sm-title)!important;font-family:inherit!important;font-size:17px!important;font-weight:700!important;font-style:normal!important;line-height:1.3!important;letter-spacing:0!important;text-transform:none!important}
@@ -2585,6 +2585,80 @@ def side_menu(text):
     return text
 
 
+# ---------------------------------------------------------------- the site menu
+SITE_MENU = [      # name, address from the site folder, and the pages where it is marked as the current part of the site
+    ("Textbooks", "./#textbooks", r"(Medical-Surgical_Nursing|Clinical_Nursing_Skills|Survival_Math)/|medsurg-competency-map"),
+    ("Simulator", "ehrsim", None),
+    ("Games", "games/", r"games/"),
+    ("Study tools", "./#study", r"lab-drill|mixed-practice|practice-test|medsurg-glossary|abbreviations|medications|my-progress"),
+    ("For instructors", "./#instructors", None),
+    ("Search", "search", r"search"),
+]
+SITE_MENU_CSS = '''<style id="osn-nav-style">
+/* The site menu under the header (optimize_site.py) */
+.osn-nav{background:var(--surface,#fff);border-bottom:1px solid var(--line,#D5DCE4)}
+.osn-nav>div{box-sizing:border-box;max-width:var(--page-w,1180px);margin:0 auto;padding:0 20px}
+.osn-nav ul{display:flex;flex-wrap:wrap;gap:0 1.75rem;margin:0;padding:0;list-style:none}
+.osn-nav li{margin:0;padding:0;max-width:none}
+.osn-nav a{box-sizing:border-box;display:inline-flex;align-items:center;min-height:44px;padding:3px 0 0;border-bottom:3px solid transparent;color:var(--osn-hdr-title,var(--primary,#1E3A5F));font-weight:600;font-size:.9375rem;line-height:1.2;text-decoration:none}
+.osn-nav a:hover{text-decoration:underline;text-decoration-thickness:2px;text-underline-offset:4px}
+.osn-nav a[aria-current]{border-bottom-color:#B3261E}
+.osn-nav button{display:none}
+body:has(main.sm-wide) .osn-nav>div{max-width:none;padding:0 var(--osn-edge)}
+@media (max-width:48em){
+.osn-nav>div{padding:0 16px}
+.osn-nav.js button{display:flex;align-items:center;gap:.5rem;width:100%;min-height:44px;margin:0;padding:0;border:0;background:none;color:var(--osn-hdr-title,var(--primary,#1E3A5F));font:inherit;font-weight:700;font-size:.9375rem;text-align:left;cursor:pointer}
+.osn-nav button::after{content:"";width:.5em;height:.5em;margin-top:-.2em;border:solid currentColor;border-width:0 2px 2px 0;transform:rotate(45deg)}
+.osn-nav button[aria-expanded=true]::after{margin-top:.25em;transform:rotate(225deg)}
+.osn-nav.js ul{display:none}
+.osn-nav.js button[aria-expanded=true]+ul{display:block;padding:0 0 .5rem}
+.osn-nav.js a{display:flex;border-bottom:0;border-left:3px solid transparent;padding:0 0 0 .75rem}
+.osn-nav.js a[aria-current]{border-left-color:#B3261E}
+}
+:root[data-theme="dark"] .osn-nav a[aria-current]{border-color:transparent;border-bottom-color:#F07B72}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]) .osn-nav a[aria-current]{border-color:transparent;border-bottom-color:#F07B72}}
+@media (max-width:48em){:root[data-theme="dark"] .osn-nav.js a[aria-current]{border-color:transparent;border-left-color:#F07B72}}
+@media (max-width:48em) and (prefers-color-scheme:dark){:root:not([data-theme="light"]) .osn-nav.js a[aria-current]{border-color:transparent;border-left-color:#F07B72}}
+@media print{.osn-nav{display:none!important}}
+</style>
+'''
+SITE_MENU_JS = '''<script>
+/* On a small screen the menu opens and closes. Without JavaScript the links are simply listed. */
+(function(n){
+  var b = n.querySelector("button"); n.classList.add("js");
+  function set(open){ b.setAttribute("aria-expanded", open); }
+  b.addEventListener("click", function(){ set(b.getAttribute("aria-expanded") !== "true"); });
+  n.addEventListener("keydown", function(e){ if(e.key === "Escape" && b.getAttribute("aria-expanded") === "true"){ set(false); b.focus(); } });
+  n.querySelector("ul").addEventListener("click", function(e){ if(e.target.closest("a")) set(false); });
+})(document.currentScript.parentNode);
+</script>'''
+
+
+def site_menu(page, text):
+    """The menu of the site on the homepage and every page that is not a chapter. A chapter has a Menu button of its own in the
+    header, so there two links go at the top of the side menu."""
+    if 'id="side"' in text:
+        def row(m):
+            home = re.search(r'<a([^>]*?) href="\.\./">Home</a>', m[0])
+            old = re.sub(r'\s*<a[^>]*data-osn-site[^>]*>[^<]*</a>', "", m[0])
+            links = "".join('<a%s href="%s" data-osn-site>%s</a>' % (home[1], to, name) for name, to in (("Search all books", "../search"), ("Study tools", "../#study")))
+            return re.sub(r"\s*</(?:div|nav)>$", lambda e: links + e[0], old)
+        return re.sub(r'<(div|nav) class="portal-nav-row"[^>]*>.*?</\1>', row, text, count=1, flags=re.S)
+    if not re.search(r'<header class="(?:site-header|osn-header)"', text):
+        return text
+    pre, items = rel_prefix(page), []
+    for name, to, here in SITE_MENU:
+        href = "#" + to.split("#")[1] if page == "index.html" and "#" in to else (pre + to.replace("./", "") if pre else to)
+        now = "" if not here or not re.match(here, page) else ' aria-current="%s"' % ("page" if page in (to + ".html", to + "index.html") else "true")
+        items.append('<li><a href="%s"%s>%s</a></li>' % (href, now, name))
+    nav = ('<nav class="osn-nav" aria-label="Site"><div><button type="button" aria-expanded="false" aria-controls="siteMenu">Menu</button><ul id="siteMenu">%s</ul></div>%s</nav>'
+           % ("".join(items), SITE_MENU_JS))
+    text = re.sub(r'\r?\n<nav class="osn-nav".*?</nav>', "", text, flags=re.S)
+    at = text.index("</header>") + len("</header>")
+    text = text[:at] + "\n" + nav + text[at:]
+    return set_block(text, "osn-nav-style", SITE_MENU_CSS, "head-end")
+
+
 # ---------------------------------------------------------------- textbook look for the medical-surgical chapters
 def figure_lists(text):
     """The pictures of this page that book_flow.js must keep wide, or large, because their lettering is small."""
@@ -2782,6 +2856,7 @@ def site_extras(all_pages, dry):
         text = book_footer(text)
         text = search_hint(page, text)
         text = text_size(page, text)
+        text = site_menu(page, text)
         text = clean_links(text, page)
         if whole:                                          # last, so the copy has the finished text
             text = static_chapter.put_in(text, chapter_data(text))

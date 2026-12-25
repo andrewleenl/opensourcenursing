@@ -459,8 +459,8 @@ main a:not([class]){color:var(--accent-ink)}   /* links in running text: never t
 @media (min-width:32.5625em) and (max-width:47.5em){.hl-tools .hl{display:grid;grid-template-columns:232px minmax(0,1fr);grid-template-rows:auto auto 1fr;gap:4px 24px}.hl-tools .hl-shot{grid-row:1/-1;margin:0}}
 @media (max-width:30em){.hl-book{grid-template-columns:116px minmax(0,1fr);gap:0 18px;align-items:start}.hl-book h3{font-size:1.1875rem}.hl-book p{font-size:.9375rem}}
 
-#instructors,#ai,#about{scroll-margin-top:96px}
-#instructors:focus,#ai:focus,#about:focus{outline:none}
+#instructors,#ai,#about,#textbooks,#study{scroll-margin-top:96px}
+#instructors:focus,#ai:focus,#about:focus,#textbooks:focus,#study:focus{outline:none}
 .use-note>p{margin:0 0 18px;max-width:75ch}
 .use-note>p:last-child{margin-bottom:0}
 /* Why everything here is free: a full-width band under the tools */
@@ -669,6 +669,33 @@ html body main>:last-child{margin-bottom:0}
 <style id="osn-narrow">
 @media screen and (max-width:22.5em){main table :is(th,td){padding-left:.25rem!important;padding-right:.25rem!important;-webkit-hyphens:auto;hyphens:auto;overflow-wrap:break-word}main .tbl>table:not(.bk-stack,.bk-stack-s,.qtab,.sm-stack){font-size:.84rem!important}}
 </style>
+<style id="osn-nav-style">
+/* The site menu under the header (optimize_site.py) */
+.osn-nav{background:var(--surface,#fff);border-bottom:1px solid var(--line,#D5DCE4)}
+.osn-nav>div{box-sizing:border-box;max-width:var(--page-w,1180px);margin:0 auto;padding:0 20px}
+.osn-nav ul{display:flex;flex-wrap:wrap;gap:0 1.75rem;margin:0;padding:0;list-style:none}
+.osn-nav li{margin:0;padding:0;max-width:none}
+.osn-nav a{box-sizing:border-box;display:inline-flex;align-items:center;min-height:44px;padding:3px 0 0;border-bottom:3px solid transparent;color:var(--osn-hdr-title,var(--primary,#1E3A5F));font-weight:600;font-size:.9375rem;line-height:1.2;text-decoration:none}
+.osn-nav a:hover{text-decoration:underline;text-decoration-thickness:2px;text-underline-offset:4px}
+.osn-nav a[aria-current]{border-bottom-color:#B3261E}
+.osn-nav button{display:none}
+body:has(main.sm-wide) .osn-nav>div{max-width:none;padding:0 var(--osn-edge)}
+@media (max-width:48em){
+.osn-nav>div{padding:0 16px}
+.osn-nav.js button{display:flex;align-items:center;gap:.5rem;width:100%;min-height:44px;margin:0;padding:0;border:0;background:none;color:var(--osn-hdr-title,var(--primary,#1E3A5F));font:inherit;font-weight:700;font-size:.9375rem;text-align:left;cursor:pointer}
+.osn-nav button::after{content:"";width:.5em;height:.5em;margin-top:-.2em;border:solid currentColor;border-width:0 2px 2px 0;transform:rotate(45deg)}
+.osn-nav button[aria-expanded=true]::after{margin-top:.25em;transform:rotate(225deg)}
+.osn-nav.js ul{display:none}
+.osn-nav.js button[aria-expanded=true]+ul{display:block;padding:0 0 .5rem}
+.osn-nav.js a{display:flex;border-bottom:0;border-left:3px solid transparent;padding:0 0 0 .75rem}
+.osn-nav.js a[aria-current]{border-left-color:#B3261E}
+}
+:root[data-theme="dark"] .osn-nav a[aria-current]{border-color:transparent;border-bottom-color:#F07B72}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]) .osn-nav a[aria-current]{border-color:transparent;border-bottom-color:#F07B72}}
+@media (max-width:48em){:root[data-theme="dark"] .osn-nav.js a[aria-current]{border-color:transparent;border-left-color:#F07B72}}
+@media (max-width:48em) and (prefers-color-scheme:dark){:root:not([data-theme="light"]) .osn-nav.js a[aria-current]{border-color:transparent;border-left-color:#F07B72}}
+@media print{.osn-nav{display:none!important}}
+</style>
 </head>
 <body>
 <a class="skip-link" href="#mainContainer">Skip to content</a>
@@ -686,6 +713,16 @@ html body main>:last-child{margin-bottom:0}
     </a>
   </div>
 </header>
+<nav class="osn-nav" aria-label="Site"><div><button type="button" aria-expanded="false" aria-controls="siteMenu">Menu</button><ul id="siteMenu"><li><a href="#textbooks">Textbooks</a></li><li><a href="ehrsim">Simulator</a></li><li><a href="games/">Games</a></li><li><a href="#study">Study tools</a></li><li><a href="#instructors">For instructors</a></li><li><a href="search">Search</a></li></ul></div><script>
+/* On a small screen the menu opens and closes. Without JavaScript the links are simply listed. */
+(function(n){
+  var b = n.querySelector("button"); n.classList.add("js");
+  function set(open){ b.setAttribute("aria-expanded", open); }
+  b.addEventListener("click", function(){ set(b.getAttribute("aria-expanded") !== "true"); });
+  n.addEventListener("keydown", function(e){ if(e.key === "Escape" && b.getAttribute("aria-expanded") === "true"){ set(false); b.focus(); } });
+  n.querySelector("ul").addEventListener("click", function(e){ if(e.target.closest("a")) set(false); });
+})(document.currentScript.parentNode);
+</script></nav>
 
 <!-- MAIN DYNAMIC VIEW CONTAINER -->
 <main class="container" id="mainContainer" tabindex="-1" data-index="assets/search/search-77770af4dd.json">
@@ -932,7 +969,7 @@ html body main>:last-child{margin-bottom:0}
     ['abbreviations', 'Abbreviations', 'What the short forms mean']
   ];
   function studyToolsHtml() {
-    return '<nav class="study" aria-labelledby="studyH"><h2 id="studyH">Study tools</h2><ul>' + STUDY.map(function (s) {
+    return '<nav class="study" id="study" tabindex="-1" aria-labelledby="studyH"><h2 id="studyH">Study tools</h2><ul>' + STUDY.map(function (s) {
       return '<li><a class="study-link" href="' + s[0] + '"' + (s[0] === '#labs' ? ' data-action="go-view" data-target="labs"' : '') + '><span>' + s[1] + '</span> <small>' + s[2] + '</small></a></li>';
     }).join('') + '</ul></nav>';
   }
@@ -1036,7 +1073,7 @@ html body main>:last-child{margin-bottom:0}
         findFormHtml() + topicLinksHtml() +
       '</div>' + studyToolsHtml() + '</section>' +
       continueHtml() +
-      '<section class="home-sec" aria-labelledby="booksTitle"><h2 class="home-h" id="booksTitle">Textbooks</h2>' + booksHtml() + '</section>' +
+      '<section class="home-sec" id="textbooks" tabindex="-1" aria-labelledby="booksTitle"><h2 class="home-h" id="booksTitle">Textbooks</h2>' + booksHtml() + '</section>' +
       '<section class="home-sec" aria-labelledby="toolsTitle"><h2 class="home-h" id="toolsTitle">Simulator and games</h2>' + toolsHtml() + '</section>' +
       renderWhyHtml() +
       renderOpenNoteHtml() +
@@ -1217,7 +1254,10 @@ html body main>:last-child{margin-bottom:0}
     if (/^#(medsurg|patho)$/.test(window.location.hash)) { window.location.replace('Medical-Surgical_Nursing/'); return; }   /* the old address of the chapter list */
     if (window.location.hash === '#labs') state.view = 'labs';
     else if (window.location.hash === '#home' || window.location.hash === '') state.view = 'home';
+    var part = /^#(textbooks|study|instructors|ai|about)$/.exec(window.location.hash), away = part && state.view !== 'home';   /* a section of the homepage, asked for from another view */
+    if (away) state.view = 'home';
     render();
+    if (away) $(part[1]).scrollIntoView();
   }
   window.addEventListener('hashchange', syncFromHash);
   /* Coming back with the Back button shows a kept copy of the page: bring "Continue reading" up to date */

@@ -645,6 +645,33 @@ footer.osn-footer.osn-footer .osn-foot-links a{display:inline-flex;align-items:c
 footer.osn-footer.osn-footer .osn-foot-mail{display:inline-flex;flex-wrap:wrap;align-items:center;gap:0 .35em}
 @media (max-width:40em){footer.osn-footer.osn-footer{padding-left:var(--osn-edge,1rem)!important;padding-right:var(--osn-edge,1rem)!important}}
 </style>
+<style id="osn-nav-style">
+/* The site menu under the header (optimize_site.py) */
+.osn-nav{background:var(--surface,#fff);border-bottom:1px solid var(--line,#D5DCE4)}
+.osn-nav>div{box-sizing:border-box;max-width:var(--page-w,1180px);margin:0 auto;padding:0 20px}
+.osn-nav ul{display:flex;flex-wrap:wrap;gap:0 1.75rem;margin:0;padding:0;list-style:none}
+.osn-nav li{margin:0;padding:0;max-width:none}
+.osn-nav a{box-sizing:border-box;display:inline-flex;align-items:center;min-height:44px;padding:3px 0 0;border-bottom:3px solid transparent;color:var(--osn-hdr-title,var(--primary,#1E3A5F));font-weight:600;font-size:.9375rem;line-height:1.2;text-decoration:none}
+.osn-nav a:hover{text-decoration:underline;text-decoration-thickness:2px;text-underline-offset:4px}
+.osn-nav a[aria-current]{border-bottom-color:#B3261E}
+.osn-nav button{display:none}
+body:has(main.sm-wide) .osn-nav>div{max-width:none;padding:0 var(--osn-edge)}
+@media (max-width:48em){
+.osn-nav>div{padding:0 16px}
+.osn-nav.js button{display:flex;align-items:center;gap:.5rem;width:100%;min-height:44px;margin:0;padding:0;border:0;background:none;color:var(--osn-hdr-title,var(--primary,#1E3A5F));font:inherit;font-weight:700;font-size:.9375rem;text-align:left;cursor:pointer}
+.osn-nav button::after{content:"";width:.5em;height:.5em;margin-top:-.2em;border:solid currentColor;border-width:0 2px 2px 0;transform:rotate(45deg)}
+.osn-nav button[aria-expanded=true]::after{margin-top:.25em;transform:rotate(225deg)}
+.osn-nav.js ul{display:none}
+.osn-nav.js button[aria-expanded=true]+ul{display:block;padding:0 0 .5rem}
+.osn-nav.js a{display:flex;border-bottom:0;border-left:3px solid transparent;padding:0 0 0 .75rem}
+.osn-nav.js a[aria-current]{border-left-color:#B3261E}
+}
+:root[data-theme="dark"] .osn-nav a[aria-current]{border-color:transparent;border-bottom-color:#F07B72}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]) .osn-nav a[aria-current]{border-color:transparent;border-bottom-color:#F07B72}}
+@media (max-width:48em){:root[data-theme="dark"] .osn-nav.js a[aria-current]{border-color:transparent;border-left-color:#F07B72}}
+@media (max-width:48em) and (prefers-color-scheme:dark){:root:not([data-theme="light"]) .osn-nav.js a[aria-current]{border-color:transparent;border-left-color:#F07B72}}
+@media print{.osn-nav{display:none!important}}
+</style>
 </head>
 <body>
 <a class="skip" href="#main">Skip to content</a>
@@ -657,6 +684,16 @@ footer.osn-footer.osn-footer .osn-foot-mail{display:inline-flex;flex-wrap:wrap;a
   <div class="booktitle" id="hdrBook">Survival Math: A Canadian Open Text</div>
   
 </header>
+<nav class="osn-nav" aria-label="Site"><div><button type="button" aria-expanded="false" aria-controls="siteMenu">Menu</button><ul id="siteMenu"><li><a href="../#textbooks" aria-current="true">Textbooks</a></li><li><a href="../ehrsim">Simulator</a></li><li><a href="../games/">Games</a></li><li><a href="../#study">Study tools</a></li><li><a href="../#instructors">For instructors</a></li><li><a href="../search">Search</a></li></ul></div><script>
+/* On a small screen the menu opens and closes. Without JavaScript the links are simply listed. */
+(function(n){
+  var b = n.querySelector("button"); n.classList.add("js");
+  function set(open){ b.setAttribute("aria-expanded", open); }
+  b.addEventListener("click", function(){ set(b.getAttribute("aria-expanded") !== "true"); });
+  n.addEventListener("keydown", function(e){ if(e.key === "Escape" && b.getAttribute("aria-expanded") === "true"){ set(false); b.focus(); } });
+  n.querySelector("ul").addEventListener("click", function(e){ if(e.target.closest("a")) set(false); });
+})(document.currentScript.parentNode);
+</script></nav>
 <main id="main" tabindex="-1" class="sm-wide sm-gloss">
 <div class="osn-open">
 <p class="osn-kicker">Survival Math: A Canadian Open Text · Back of the book</p>
