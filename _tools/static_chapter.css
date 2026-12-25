@@ -1,0 +1,25 @@
+/* ==== The whole chapter on one page, for readers without JavaScript (optimize_site.py, _tools/static_chapter.css) ==== */
+html.osn-js .osn-static{display:none!important}
+html:not(.osn-js) :is(#side,.side,#menuBtn,.menu-btn,#page,#view,#content:not(main),#pager){display:none!important}
+html:not(.osn-js) :is(.layout,.wrap){display:block!important}
+html:not(.osn-js) body>h1{display:none!important}      /* a hidden title that chapters 2 and 15 carry outside the text */
+html:not(.osn-js) main{max-width:none!important;border:0!important}
+.osn-static{box-sizing:border-box;max-width:48rem;margin:0 auto;padding:1.5rem 1rem 3rem;overflow-wrap:anywhere;color:var(--ink)}
+.osn-static>section{margin:0 0 3rem}
+.osn-static>section+section{border-top:2px solid var(--line-strong);padding-top:1.5rem}
+.osn-static :is(img,svg){max-width:100%;height:auto}
+.osn-static figure{margin:1.25rem 0;max-width:100%}
+.osn-static .osn-s-scroll{overflow-x:auto;max-width:100%;overflow-wrap:normal}
+.osn-static .osn-s-tags{color:var(--muted);font-weight:700;margin:0 0 .4rem}
+.osn-static .osn-s-q{border:1px solid var(--line-strong);border-radius:8px;padding:1rem;margin:1rem 0}
+.osn-static .osn-s-stem{font-weight:700}
+.osn-static .osn-s-opts li{margin:.35rem 0}
+.osn-static .osn-s-q summary{min-height:44px;display:flex;align-items:center;cursor:pointer;font-weight:700;color:var(--link);text-decoration:underline;text-underline-offset:3px}
+.osn-static .osn-s-note{font-style:italic}
+.osn-static dt{font-weight:700;margin-top:.8rem}
+.osn-static dd{margin:0 0 0 1rem}
+.osn-static .osn-s-hid{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
+.osn-static>section>h2{border-top:0;padding-top:0;margin-top:0}
+#osn-static a{color:var(--link)}
+.osn-static .sm-step>*{min-width:0}
+.osn-static .keys *{white-space:normal}

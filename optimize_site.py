@@ -31,6 +31,8 @@ What it does:
  10. Footer. The site's own pages share the homepage's footer style.
  11. Sitemap. The Games page and last-updated dates are added to sitemap.xml
      (the dates come from Git; without Git this step is skipped).
+ 12. Plain copy. Every chapter carries its whole text as ordinary HTML, for readers
+     and search engines without JavaScript (_tools/static_chapter.py).
 
 It is safe to run again and again: pages that are already done are left alone.
 
@@ -63,6 +65,9 @@ import os
 import re
 import struct
 import sys
+
+sys.path.insert(0, os.path.join(os.path.dirname(os.path.abspath(__file__)), "_tools"))
+import static_chapter
 
 ASSETS = "assets"
 FONT_DIR = ASSETS + "/fonts"
@@ -350,7 +355,7 @@ def embed(page):
     """Write a one-file copy of a page, with its fonts and pictures back inside."""
     page = page.replace("\\", "/")
     with open(page, encoding="utf-8", newline="") as fh:
-        text = fh.read()
+        text = static_chapter.take_out(fh.read())      # one copy of the pictures is enough in a one-file copy
     prefix = rel_prefix(page)
     n = [0]
 
@@ -2650,9 +2655,10 @@ def site_extras(all_pages, dry):
     for page in all_pages:
         with open(page, encoding="utf-8", newline="") as fh:
             old = fh.read()
-        text, done = old, []
+        text, done = static_chapter.take_out(old), []
         kind = kind_of(page)
-        text = set_block(text, "osn-theme-early", THEME_EARLY, "head-start")
+        whole = kind in BOOKS and chapter_data(text)      # a chapter, whose text is also written into the page (static_chapter.py)
+        text = set_block(text, "osn-theme-early", THEME_EARLY.replace("</script>", static_chapter.EARLY + "</script>") if whole else THEME_EARLY, "head-start")
         text = set_block(text, "osn-theme-sync", THEME_LATE, "body-end")
         if 'class="site-footer-inner"' in text and kind not in BOOKS:
             text = set_block(text, "osn-site-paper", SITE_PAPER, "head-end")
@@ -2748,6 +2754,8 @@ def site_extras(all_pages, dry):
         text = book_footer(text)
         text = search_hint(page, text)
         text = text_size(page, text)
+        if whole:                                          # last, so the copy has the finished text
+            text = static_chapter.put_in(text, chapter_data(text))
         if text != old:
             if not dry:
                 with open(page, "w", encoding="utf-8", newline="") as fh:
