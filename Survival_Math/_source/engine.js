@@ -932,7 +932,7 @@ function renderAbout(box){
   (M.making||'')+
   '<h3>Licence</h3><p>This work is licensed under a <a href="https://creativecommons.org/licenses/by-nc-sa/4.0/">Creative Commons Attribution-NonCommercial-ShareAlike 4.0 International (CC BY-NC-SA 4.0)</a> licence. You may share and adapt it for non-commercial purposes, with attribution, under the same licence.</p>'+
   '<h3>Accessibility</h3><p>This chapter is designed to meet the Accessibility for Ontarians with Disabilities Act (AODA) and WCAG 2.1 Level AA: semantic headings and landmarks, keyboard operation of every control, visible focus, text alternatives, and colour contrast that meets AA in light and dark themes. If you find a barrier, please email <a href="mailto:andrew@opensourcenursing.ca">andrew@opensourcenursing.ca</a>.</p>'+
-  '<h3>How to cite this book (APA 7)</h3><p class="refs" style="padding-left:2.2em;text-indent:-2.2em">Lee, A. (2026). <em>Survival math: A Canadian open text</em>. Open Source Nursing. https://opensourcenursing.ca/Survival_Math/</p>'+
+  '<h3>How to cite this chapter</h3><p class="refs" style="padding-left:2.2em;text-indent:-2.2em">'+(M.cite||'')+'</p>'+(M.ids||'')+
   '<h3>Disclaimer</h3><p>This text supports nursing education. The drugs, doses and strengths in the examples are for practice only. The practice tools are learning tools and must not be used for patient care. Nothing here replaces clinical judgment, agency policy, the product label in your hand, or the orders of the most responsible provider.</p>'+
   '<h3>Contact &amp; errata</h3><p><a href="mailto:andrew@opensourcenursing.ca">andrew@opensourcenursing.ca</a></p>'+
   (M.refs?'<h3>References</h3>'+M.refs:'');

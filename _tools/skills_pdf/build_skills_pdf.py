@@ -662,9 +662,9 @@ def front(chs):
  <h2>Accessibility</h2>
  <p>The online edition is designed to meet the Accessibility for Ontarians with Disabilities Act (AODA) and the Web Content Accessibility Guidelines (WCAG) 2.1 Level AA, with descriptive alternative text for every figure. This print edition is generated from the same source. It is a tagged PDF: headings, lists, tables, links and figure descriptions can be read by screen readers, and the bookmarks follow the chapters and sections.</p>
  <h2>How to cite this book</h2>
- <p>Lee, A. (2027). <em>Clinical nursing skills: A Canadian open text.</em> Open Source Nursing. https://opensourcenursing.ca</p>
+ <p>{book.chapter_record.cite_book("cns")}</p>
  <h2>Contact and errata</h2>
- <p>Corrections, suggestions and accessibility feedback are welcome: andrew@opensourcenursing.ca. Corrections and changes, with their dates, are listed at opensourcenursing.ca/errata.html.</p>
+ <p>Corrections, suggestions and accessibility feedback are welcome: andrew@opensourcenursing.ca. Corrections and changes, with their dates, are listed at opensourcenursing.ca/errata.</p>
  <h2>Disclaimer</h2>
  <p>This book is an educational resource. Clinical practice must follow current guidelines, product monographs, agency policies, prescriber orders and the scope of practice set by your regulatory body. Reading about a skill does not make you competent to perform it: practise it in the lab and under supervision first. Medication doses and hold parameters are examples only.</p>
 </section>

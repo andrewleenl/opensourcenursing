@@ -8,6 +8,8 @@ import base64
 import os, re, sys, html as H
 from pathlib import Path
 from weasyprint import HTML
+sys.path.append(str(Path(__file__).resolve().parents[2] / "_tools"))
+import chapter_record
 import bookindex
 import figures
 from lib import BOOK, AUTHOR, FILES, TITLES, TOC_FILE, SHEET_FILE, GLOSS_FILE, APPS, NOTES, REFS_HTML, MAKING_HTML, fmt, glue
@@ -322,7 +324,7 @@ copyright = f"""<section class="copyright fm">
 <p>Copyright © 2026 Andrew Lee.</p>
 <p>This work is licensed under a Creative Commons Attribution-NonCommercial-ShareAlike 4.0 International licence (CC BY-NC-SA 4.0). You may share and adapt it for non-commercial purposes, as long as you give credit and share your adaptation under the same licence. To view a copy of the licence, visit <a href="https://creativecommons.org/licenses/by-nc-sa/4.0/">creativecommons.org/licenses/by-nc-sa/4.0</a>.</p>
 <h2 class="cp-h">How to cite this book (APA 7)</h2>
-<p class="hang">Lee, A. (2026). <em>Survival math: A Canadian open text</em>. Open Source Nursing. https://opensourcenursing.ca/Survival_Math/</p>
+<p class="hang">{chapter_record.cite_book("sm")}</p>
 <h2 class="cp-h">Disclaimer</h2>
 <p>This book supports nursing education. The drugs, doses, strengths, bags, scales and limits in the examples are for practising the math. They are not prescribing advice, protocols or a drug reference. Nothing here replaces clinical judgment, agency policy, the product label in your hand, or the orders of the most responsible provider.</p>
 <h2 class="cp-h">About the examples</h2>

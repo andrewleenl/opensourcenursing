@@ -152,7 +152,7 @@ def about(ch, title, originals=0):
 <h3>Accessibility</h3>
 <p>This chapter is designed to meet the Accessibility for Ontarians with Disabilities Act (AODA) and WCAG 2.1 Level AA. It uses semantic headings, landmarks, descriptive alternative text for every figure, keyboard-operable controls, visible focus indicators, and colour contrast that meets AA requirements in both light and dark themes. If you find an accessibility barrier, please report it.</p>
 <h3>How to cite this chapter</h3>
-<p class="cite">Lee, A. (2027). Chapter {ch}: {title}. In <em>Clinical nursing skills: A Canadian open text</em>. Open Source Nursing. <a href="https://opensourcenursing.ca">https://opensourcenursing.ca</a></p>
+<p class="cite">Filled in by optimize_site.py (_tools/chapter_record.py).</p>
 <h3>Contact and errata</h3>
 <p>Please send corrections and suggestions to <a class="mail" href="mailto:andrew@opensourcenursing.ca">andrew@opensourcenursing.ca</a>. Corrections and changes are listed, with their dates, on the <a href="{ERRATA}">errata page</a>.</p>
 '''

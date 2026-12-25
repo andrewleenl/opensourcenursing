@@ -574,7 +574,7 @@ def jsonld_for(page, text):
             "educationalLevel": "Practical nursing and registered nursing students",
             "author": author_obj(M.get("author")),
             "publisher": org,
-            "isPartOf": {"@type": "Book", "name": book_name, "url": book_url, "bookEdition": "First Edition",
+            "isPartOf": {"@type": "Book", "name": book_name, "url": book_url, "bookEdition": "First Edition", **chapter_record.ids(kind),
                          "inLanguage": "en-CA", "license": LICENCE_URL},
         }
         if str(M.get("chapter", "")).isdigit():
@@ -591,15 +591,15 @@ def jsonld_for(page, text):
              "publisher": org,
              "potentialAction": {"@type": "SearchAction", "target": SITE + "/search?q={search_term_string}",
                                  "query-input": "required name=search_term_string"}},
-            {"@type": "Book", "name": MED_BOOK, "url": SITE + "/Medical-Surgical_Nursing/", "bookEdition": "First Edition",
+            {"@type": "Book", "name": MED_BOOK, "url": SITE + "/Medical-Surgical_Nursing/", "bookEdition": "First Edition", **chapter_record.ids("med"),
              "inLanguage": "en-CA", "isAccessibleForFree": True, "license": LICENCE_URL,
              "author": author_obj(None), "publisher": org,
              "description": "A free adult medical-surgical nursing textbook written for Canadian practice, with a PowerPoint lecture deck and review questions for every chapter."},
-            {"@type": "Book", "name": SM_BOOK, "url": SITE + "/Survival_Math/", "bookEdition": "First Edition",
+            {"@type": "Book", "name": SM_BOOK, "url": SITE + "/Survival_Math/", "bookEdition": "First Edition", **chapter_record.ids("sm"),
              "inLanguage": "en-CA", "isAccessibleForFree": True, "license": LICENCE_URL,
              "author": author_obj(None), "publisher": org,
              "description": "Medication math for nursing students, one calculator formula at a time."},
-            {"@type": "Book", "name": CNS_BOOK, "url": SITE + "/Clinical_Nursing_Skills/", "bookEdition": "First Edition",
+            {"@type": "Book", "name": CNS_BOOK, "url": SITE + "/Clinical_Nursing_Skills/", "bookEdition": "First Edition", **chapter_record.ids("cns"),
              "inLanguage": "en-CA", "isAccessibleForFree": True, "license": LICENCE_URL,
              "author": author_obj(None), "publisher": org,
              "description": "167 clinical skills for Canadian RPN and RN students, with the reason and the evidence for every step."},
@@ -607,7 +607,7 @@ def jsonld_for(page, text):
     if page in ("Survival_Math/index.html", "Clinical_Nursing_Skills/index.html", "Medical-Surgical_Nursing/index.html"):
         name, where = BOOKS["sm" if page.startswith("Survival") else "cns" if page.startswith("Clinical") else "med"]
         return {"@context": "https://schema.org", "@type": ["Book", "LearningResource"], "name": name,
-                "url": SITE + where, "bookEdition": "First Edition", "inLanguage": "en-CA",
+                "url": SITE + where, "bookEdition": "First Edition", **chapter_record.ids(chapter_record.kind(page)), "inLanguage": "en-CA",
                 "isAccessibleForFree": True, "license": LICENCE_URL, "author": author_obj(None), "publisher": org,
                 "description": meta_content(text, "name", "description"),
                 "educationalLevel": "Practical nursing and registered nursing students"}
@@ -1542,33 +1542,15 @@ CITE_CSS = r'''<style id="osn-cite-css">
 </style>
 '''
 CITE = r'''<script id="osn-cite">
-/* One APA citation for every chapter, with the chapter's own address and a Copy button (optimize_site.py).
-   Med-surg chapters wrote theirs in several ways, and two had none, so it is made here from the chapter's title.
-   Clinical Skills keeps its words and gets the address. Survival Math cites the whole book, as its About page says. */
+/* A Copy button under "How to cite this chapter" (optimize_site.py). The citation itself is meta.cite: _tools/chapter_record.py */
 (function(){
   "use strict";
-  var main = document.querySelector("main"), data = document.getElementById("data"), M;
-  if(!main || !data) return;
-  var path = location.pathname.replace(/\.html$/, ""), book = /Medical-Surgical_Nursing/.test(path) ? "m" : /Clinical_Nursing_Skills/.test(path) ? "c" : "s",
-      url = "https://opensourcenursing.ca" + path;
-  function link(){ var a = document.createElement("a"); a.href = url; a.textContent = url; a.style.overflowWrap = "anywhere"; return a; }
-  function sentence(t){      /* APA: capitals only for the first word and for names */
-    t = t.split(" ").map(function(w){ return /^(Canada|Indigenous|HIV)\b/.test(w) ? w : w.toLowerCase(); }).join(" ");
-    return t.charAt(0).toUpperCase() + t.slice(1);
-  }
+  var main = document.querySelector("main");
+  if(!main) return;
   function draw(){
     if(!/^#about\b/.test(location.hash) || main.querySelector(".osn-cite")) return;
-    var H = [].slice.call(main.querySelectorAll("h2,h3,h4")), h = H.filter(function(e){ return /\bcite\b/i.test(e.textContent); })[0], p = h && h.nextElementSibling;
-    if(!h && book === "m"){
-      var at = H.filter(function(e){ return /contact|errata|clinical use|progress/i.test(e.textContent); })[0]; if(!at) return;
-      h = document.createElement(at.tagName); h.className = at.className; h.textContent = "How to cite this chapter"; p = document.createElement("p"); at.before(h, p);
-    }
+    var h = [].slice.call(main.querySelectorAll("h2,h3,h4")).filter(function(e){ return /\bcite\b/i.test(e.textContent); })[0], p = h && h.nextElementSibling;
     if(!p) return;
-    if(book === "m"){
-      M = M || JSON.parse(data.textContent).meta;
-      var i = document.createElement("em"); i.textContent = "Medical-surgical nursing: A Canadian open text";
-      p.replaceChildren("Lee, A. (2026). Chapter " + M.chapter + ": " + sentence(M.title) + ". In ", i, ". Open Source Nursing. ", link());
-    } else if(book === "c"){ var a = p.querySelector("a"); if(a) a.replaceWith(link()); }
     if(!navigator.clipboard) return;
     var d = document.createElement("div"), b = document.createElement("button"), s = document.createElement("span");
     d.className = "osn-cite"; b.type = "button"; b.textContent = "Copy citation"; s.setAttribute("role", "status"); d.append(b, s); p.after(d);

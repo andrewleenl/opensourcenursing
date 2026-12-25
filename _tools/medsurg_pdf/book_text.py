@@ -55,7 +55,7 @@ ABOUT_MORE = {2: ('A note on this chapter', "Indigenous knowledges belong to the
 
 
 def about(meta, h=2):
-    """One text for all 36 chapters; h is the level of its headings. The page's script fills in the citation."""
+    """One text for all 36 chapters; h is the level of its headings. The citation is meta.cite."""
     n = int(meta['chapter'])
     mail = '<a class="mail" href="mailto:andrew@opensourcenursing.ca">andrew@opensourcenursing.ca</a>'
     parts = [
@@ -67,7 +67,7 @@ def about(meta, h=2):
         ('Licence', 'The text of this chapter is licensed under a <a href="https://creativecommons.org/licenses/by-nc-sa/4.0/">Creative Commons Attribution-NonCommercial-ShareAlike 4.0 International (CC BY-NC-SA 4.0)</a> licence. You may share and adapt it for non-commercial purposes if you give appropriate credit, indicate any changes and distribute your adaptations under the same licence.'),
         ('Figures', "The figures are other people's work and are not covered by the chapter licence. Each one carries its own open licence (public domain, CC0, CC BY or CC BY-SA), stated in its caption and in the Figure Credits on the References page. Reuse each figure under its own licence."),
         ('Accessibility', 'This chapter is designed to meet the Accessibility for Ontarians with Disabilities Act (AODA) and the Web Content Accessibility Guidelines (WCAG) 2.1 Level AA. It uses headings in order, controls that work from a keyboard, visible focus, a text description for every figure, and colour contrast that meets Level AA in the light and dark themes. Your reading progress and answers are saved only in your own browser. If you find a barrier, please write to %s.' % mail),
-        ('How to cite this chapter', 'Lee, A. (2026). Chapter %d: %s. In <em>Medical-surgical nursing: A Canadian open text</em>. Open Source Nursing. https://opensourcenursing.ca' % (n, esc(meta['title']))),
+        ('How to cite this chapter', meta['cite'] + (meta.get('ids') or '').replace('<p class="cite-ids">', '</p><p>').removesuffix('</p>')),        # made by _tools/chapter_record.py
         ('Contact and errata', 'Corrections and suggestions are welcome: %s. Corrections are listed on the <a href="../errata">errata page</a>.' % mail),
         ('Disclaimer', "This chapter is an educational resource. Clinical practice must follow current guidelines, your agency's policies, the prescriber's orders and the scope of practice set by your regulatory body. Reference ranges, doses and hold parameters vary: check a current source before you use them in practice."),
     ]

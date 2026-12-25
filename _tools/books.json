@@ -1,0 +1,6 @@
+{
+ "_how": "What a citation needs for each textbook (_tools/chapter_record.py). Fill in isbn (978-1-0000-0000-0) and doi (10.0000/abcd) once they are assigned, then run optimize_site.py: they appear in the citation, on About This Book and in the structured data. The next PDF build prints them too.",
+ "med": {"title": "Medical-surgical nursing: A Canadian open text", "year": 2026, "edition": "1st ed.", "isbn": "", "doi": "", "url": "https://opensourcenursing.ca/Medical-Surgical_Nursing/"},
+ "cns": {"title": "Clinical nursing skills: A Canadian open text", "year": 2027, "edition": "1st ed.", "isbn": "", "doi": "", "url": "https://opensourcenursing.ca/Clinical_Nursing_Skills/"},
+ "sm": {"title": "Survival math: A Canadian open text", "year": 2026, "edition": "1st ed.", "isbn": "", "doi": "", "url": "https://opensourcenursing.ca/Survival_Math/"}
+}

@@ -32,8 +32,10 @@ import time
 from bs4 import BeautifulSoup, NavigableString
 from PIL import Image
 
+sys.path.append(os.path.join(os.path.dirname(os.path.abspath(__file__)), ".."))
 import back_matter
 import book_text
+import chapter_record
 import cover_art
 import figure_wrap
 import page_layout
@@ -593,7 +595,7 @@ def front(chs, whole=True, part=''):
  <h2>Accessibility</h2>
  <p>The online edition is designed to meet the Accessibility for Ontarians with Disabilities Act (AODA) and the Web Content Accessibility Guidelines (WCAG) 2.1 Level AA, with descriptive alternative text for every figure. This print edition is generated from the same source. It is a tagged PDF: headings, lists, tables, links and figure descriptions can be read by screen readers, and the bookmarks follow the chapters and sections.</p>
  <h2>How to cite this book</h2>
- <p>Lee, A. (2026). <em>Medical-surgical nursing: A Canadian open text.</em> Open Source Nursing. https://opensourcenursing.ca</p>
+ <p>{chapter_record.cite_book("med")}</p>
  <h2>Contact and errata</h2>
  <p>Corrections, suggestions and accessibility feedback are welcome: andrew@opensourcenursing.ca. Corrections are listed at opensourcenursing.ca/errata.</p>
  <h2>Disclaimer</h2>
