@@ -1315,6 +1315,12 @@ def plain_links(text):
     return text.replace(">Platform Home<", ">Home<")
 
 
+def chevrons(text):
+    """Buttons and links use one arrow, the chevron. In the chapters book_look.js does this, because their own code draws the buttons."""
+    text = re.sub(r"(<(?:a|button)\b[^<>]*>)\s*(?:\u2190|&larr;)\s*", "\\1\u2039 ", text)
+    return re.sub(r"\s*(?:\u2192|&rarr;)\s*(</(?:a|button)>)", " \u203a\\1", text)
+
+
 FOOTER_CSS = """/* Footer, Home link and plain list links in the homepage's style (optimize_site.py) */
 .footer-links{gap:0 24px}
 .foot-link{display:inline-flex;align-items:center;min-height:44px;font-weight:600;color:var(--primary);text-decoration:underline;text-decoration-thickness:1px;text-underline-offset:4px}
@@ -2621,7 +2627,7 @@ SITE_MENU = [      # name, address from the site folder, and the pages where it 
     ("Simulator", "ehrsim", None),
     ("Games", "games/", r"games/"),
     ("Study tools", "./#study", r"lab-drill|mixed-practice|practice-test|medsurg-glossary|abbreviations|medications|my-progress"),
-    ("For instructors", "./#instructors", r"instructor-files"),
+    ("For instructors", "instructor-files", r"instructor-files"),
     ("Search", "search", r"search"),
 ]
 SITE_MENU_CSS = '''<style id="osn-nav-style">
@@ -2898,6 +2904,8 @@ def site_extras(all_pages, dry):
         text = text_size(page, text)
         text = site_menu(page, text)
         text = book_files(page, text)
+        if not whole:
+            text = chevrons(text)
         text = set_block(text, "osn-touch", '<style id="osn-touch">\n%s\n</style>\n' % TOUCH_CSS, "head-end")
         text = clean_links(text, page)
         if whole:                                          # last, so the copy has the finished text

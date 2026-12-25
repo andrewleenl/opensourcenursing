@@ -166,7 +166,7 @@ def main():
         letter = re.sub(r'^[\d.%\s]+', '', name)[0].upper()
         groups.setdefault(letter, []).append('<div><dt>%s</dt>%s</div>' % (html.escape(name), dd))
     count = sum(map(len, groups.values()))
-    body = '''<p class="back"><a class="foot-link" href="./">&larr; Home</a></p>
+    body = '''<p class="back"><a class="foot-link" href="./">&lsaquo; Home</a></p>
 <h1>Medications A to Z</h1>
 <p class="lead">The medications named in <em>Medical-Surgical Nursing</em> and <em>Clinical Nursing Skills</em>, each with its class as the books give it and the sections to read. The names are the generic names used in Canada. This list is a way into the books, not a drug guide: check doses and cautions in your agency&rsquo;s drug reference.</p>
 <div class="gl-tools" role="search"><label for="glFind">Find a medication or a class</label>

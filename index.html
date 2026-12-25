@@ -476,13 +476,6 @@ main a:not([class]){color:var(--accent-ink)}   /* links in running text: never t
 .why .why-licence a{color:#FFFFFF}
 @media (max-width:51.25em){.why{padding:36px 0 40px}}
 .cite-box{margin-top:20px;max-width:75ch}
-/* The arrow points down when the credit line is closed and up when it is open */
-.btn.cite-toggle::after{transform:translateY(-2px) rotate(135deg)}
-.btn.cite-toggle[aria-expanded="true"]::after{transform:translateY(3px) rotate(-45deg)}
-.cite-box .cite-help{margin:14px 0 10px;font-size:.90625rem;color:var(--muted)}
-.cite-box label{display:block;margin:0 0 6px;font-size:.875rem;font-weight:700;color:var(--primary)}
-.cite-box select{min-height:44px;width:100%;max-width:34rem;padding:8px 10px;font:inherit;font-size:.9375rem;border:1.5px solid var(--line-strong);border-radius:6px;background:var(--surface);color:var(--ink)}
-.cite-text{margin:12px 0;padding:12px 14px;font-size:.90625rem;line-height:1.55;background:var(--surface-alt);border-radius:6px;overflow-wrap:anywhere}
 /* Flat buttons, as on the chapter pages */
 .btn,.ch-btn.go{box-shadow:none}
 </style>
@@ -732,7 +725,7 @@ main>ul:has(>li:first-child>a[href^="#"]:only-child)>li>a{display:inline-flex;al
     </a>
   </div>
 </header>
-<nav class="osn-nav" aria-label="Site"><div><button type="button" aria-expanded="false" aria-controls="siteMenu">Menu</button><ul id="siteMenu"><li><a href="#textbooks">Textbooks</a></li><li><a href="ehrsim">Simulator</a></li><li><a href="games/">Games</a></li><li><a href="#study">Study tools</a></li><li><a href="#instructors">For instructors</a></li><li><a href="search">Search</a></li></ul></div><script>
+<nav class="osn-nav" aria-label="Site"><div><button type="button" aria-expanded="false" aria-controls="siteMenu">Menu</button><ul id="siteMenu"><li><a href="#textbooks">Textbooks</a></li><li><a href="ehrsim">Simulator</a></li><li><a href="games/">Games</a></li><li><a href="#study">Study tools</a></li><li><a href="instructor-files">For instructors</a></li><li><a href="search">Search</a></li></ul></div><script>
 /* On a small screen the menu opens and closes. Without JavaScript the links are simply listed. */
 (function(n){
   var b = n.querySelector("button"); n.classList.add("js");
@@ -935,21 +928,8 @@ main>ul:has(>li:first-child>a[href^="#"]:only-child)>li>a{display:inline-flex;al
   function renderOpenNoteHtml() {
     return '<section class="home-sec use-note" id="instructors" tabindex="-1" aria-labelledby="useTitle">' +
       '<h2 class="home-h" id="useTitle">For instructors</h2>' +
-      '<p>Use any chapter, slide deck or simulator scenario in your own course, and adapt it under the same licence. Every chapter comes as a Word file, and its questions as a Canvas quiz. Faculty resources, including the simulator’s instructor reference, open with an access code, which is available on request. If you use these resources, please tell me: it helps to know where.</p>' +
-      '<div class="btn-row">' +
-        '<a class="btn outline sm go" href="instructor-files">Word and Canvas files</a>' +
-        '<a class="btn outline sm go" href="faculty/">Faculty resources</a>' +
-        '<a class="btn outline sm go" href="' + FACULTY_MAIL + '">Email to request access</a>' +
-        '<a class="btn outline sm go" href="' + ADOPT_MAIL + '">Tell me you’re using it</a>' +
-        '<button type="button" class="btn outline sm go cite-toggle" data-action="toggle-cite" aria-expanded="false" aria-controls="citeBox">How to credit this work</button>' +
-      '</div>' +
-      '<div class="cite-box" id="citeBox" hidden>' +
-        '<p class="cite-help">The licence asks you to credit the original. Copy this line into your course, slides or handout. If you changed anything, add “Adapted by” with your name and what you changed.</p>' +
-        '<label for="citeWhich">Resource</label>' +
-        '<select id="citeWhich">' + CREDITS.map(function (c, i) { return '<option value="' + i + '">' + esc(c[1]) + '</option>'; }).join('') + '</select>' +
-        '<p class="cite-text" id="citeText">' + esc(creditLine(0)) + '</p>' +
-        '<button type="button" class="btn outline sm" data-action="copy-cite">Copy the credit line</button>' +
-      '</div>' +
+      '<p>Use any chapter, slide deck or simulator scenario in your own course. Every chapter comes as a Word file and a Canvas quiz, and there are test banks and simulator guides for faculty.</p>' +
+      '<div class="btn-row"><a class="btn outline sm go" href="instructor-files">Instructor resources</a></div>' +
     '</section>';
   }
 
@@ -1052,23 +1032,8 @@ main>ul:has(>li:first-child>a[href^="#"]:only-child)>li>a{display:inline-flex;al
     skills: '1st edition, January 2027',
     math: '1st edition, December 2026'
   };
-  /* Ready-to-copy credit lines (title, author, source, licence) for instructors who reuse the work */
-  var CC_URL = 'https://creativecommons.org/licenses/by-nc-sa/4.0/';
-  var CREDITS = [
-    ['medsurg', 'Medical-Surgical Nursing: A Canadian Open Text', 'https://opensourcenursing.ca/Medical-Surgical_Nursing/'],
-    ['skills', 'Clinical Nursing Skills: A Canadian Open Text', 'https://opensourcenursing.ca/Clinical_Nursing_Skills/'],
-    ['math', 'Survival Math: A Canadian Open Text', 'https://opensourcenursing.ca/Survival_Math/'],
-    ['sim', 'Open Clinical EHR Simulator', 'https://opensourcenursing.ca/ehrsim']
-  ];
-  function creditLine(i) {
-    var c = CREDITS[i] || CREDITS[0];
-    return c[1] + ' by Andrew Lee, OpenSourceNursing.ca (' + c[2] + '), is licensed under CC BY-NC-SA 4.0 (' + CC_URL + ').';
-  }
-  var ADOPT_MAIL = 'mailto:andrew@opensourcenursing.ca?subject=' + encodeURIComponent('I am using OpenSourceNursing.ca in my course') +
-    '&body=' + encodeURIComponent('Institution:\nCourse:\nResource(s) I am using:\nApproximate number of students:\n');
   var PULL = ['Knowledge that heals belongs to everyone it might help.', 'A barrier between a nursing student and that knowledge is a barrier to safe patient care.'];
   var LICENCE = 'That is why every resource on OpenSourceNursing.ca is free to read, print and adapt under a <a href="https://creativecommons.org/licenses/by-nc-sa/4.0/" target="_blank" rel="noopener">CC BY-NC-SA 4.0 licence</a>. The site is built to meet AODA and WCAG 2.1 AA accessibility standards.';
-  var FACULTY_MAIL = 'mailto:andrew@opensourcenursing.ca?subject=Faculty%20Resources%20Request';
 
   /* The last places this reader stopped, kept on this device by the chapters ("osn-place" in optimize_site.py) */
   var PLACE_BOOKS = { 'Medical-Surgical_Nursing': 'Medical-Surgical Nursing', 'Clinical_Nursing_Skills': 'Clinical Nursing Skills', 'Survival_Math': 'Survival Math' };
@@ -1168,7 +1133,7 @@ main>ul:has(>li:first-child>a[href^="#"]:only-child)>li>a{display:inline-flex;al
       if (!mine.length) g[1].forEach(function (k) { left = left.filter(function (r) { var ok = r[0].indexOf(k) === 0; if (ok) mine.push(r); return !ok; }); });
       return '<tbody role="rowgroup"><tr role="row" class="lab-group"><th role="columnheader" scope="rowgroup" colspan="5">' + g[0] + '</th></tr>' + mine.map(row).join('') + '</tbody>';
     }).join('');
-    return '<p class="view-back"><a class="foot-link" href="Medical-Surgical_Nursing/">&larr; All Chapters</a></p>' +
+    return '<p class="view-back"><a class="foot-link" href="Medical-Surgical_Nursing/">‹ All Chapters</a></p>' +
       '<div class="bk-page">' +
           '<p class="bk-kicker">Medical-Surgical Nursing</p>' +
           '<h1 id="labsHeading" tabindex="-1">Appendix A: Canadian Lab Values</h1>' +
@@ -1234,31 +1199,6 @@ main>ul:has(>li:first-child>a[href^="#"]:only-child)>li>a{display:inline-flex;al
       $('keep').remove();
       showToast('The list is cleared. Quiz answers and pages read are still saved inside each chapter.');
       focusHeading();
-    } else if (act === 'toggle-cite') {
-      var box = $('citeBox');
-      box.hidden = !box.hidden;
-      actEl.setAttribute('aria-expanded', String(!box.hidden));
-    } else if (act === 'copy-cite') {
-      var line = ($('citeText') || {}).textContent || '';
-      var done = function () { showToast('Credit line copied.'); };
-      if (navigator.clipboard && navigator.clipboard.writeText) {
-        navigator.clipboard.writeText(line).then(done, function () { selectCite(); });
-      } else { selectCite(); }
-    }
-  });
-
-  /* If copying is blocked, select the credit line so it can be copied with the keyboard */
-  function selectCite() {
-    var el = $('citeText');
-    if (!el) return;
-    var r = document.createRange(); r.selectNodeContents(el);
-    var sel = window.getSelection(); sel.removeAllRanges(); sel.addRange(r);
-    showToast('Press Ctrl+C (or Cmd+C) to copy the selected credit line.');
-  }
-  document.addEventListener('change', function (e) {
-    if (e.target && e.target.id === 'citeWhich') {
-      var out = $('citeText');
-      if (out) out.textContent = creditLine(parseInt(e.target.value, 10));
     }
   });
 

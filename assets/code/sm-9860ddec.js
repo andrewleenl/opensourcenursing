@@ -2029,14 +2029,23 @@ if(OSN_PAGE.not.indexOf("osn-book") < 0) try{
   var obs = new MutationObserver(run);
   function arrows(){   /* the same arrows in every chapter, on the start page too */
     document.querySelectorAll(".pager a > :first-child").forEach(function(e){
-      var t = e.textContent.trim(); if(!e.children.length && /^(Previous|Next)$/.test(t)) e.textContent = t === "Next" ? "Next \u2192" : "\u2190 Previous";
-      var x = e.nextSibling, y = x && x.textContent.replace(/^\s*\u2190\s*|\s*\u2192\s*$/g, "");   /* one arrow for each link */
+      var t = e.textContent.trim(); if(!e.children.length && /^(Previous|Next)$/.test(t)) e.textContent = t === "Next" ? "Next \u203a" : "\u2039 Previous";
+      var x = e.nextSibling, y = x && x.textContent.replace(/^\s*[\u2190\u2039]\s*|\s*[\u2192\u203a]\s*$/g, "");   /* one arrow for each link */
       if(x && !(x.children && x.children.length) && y !== x.textContent) x.textContent = y;
     });
     document.querySelectorAll(".pager > a").forEach(function(a){   /* links that are only a title and an arrow get the same label line */
-      var t = a.textContent.trim(), m = !a.children.length && (/^(\u2190)\s*(.+)$/.exec(t) || /^(.+?)\s*(\u2192)$/.exec(t)); if(!m) return;
-      var back = m[1] === "\u2190", s = document.createElement("small"); s.textContent = back ? "\u2190 Previous" : "Next \u2192";
+      var t = a.textContent.trim(), m = !a.children.length && (/^([\u2190\u2039])\s*(.+)$/.exec(t) || /^(.+?)\s*([\u2192\u203a])$/.exec(t)); if(!m) return;
+      var back = /^[\u2190\u2039]$/.test(m[1]), s = document.createElement("small"); s.textContent = back ? "\u2039 Previous" : "Next \u203a";
       a.textContent = back ? m[2] : m[1]; a.insertBefore(s, a.firstChild);
+    });
+    /* a chevron in place of an arrow at the start or end of a button or link. Arrows inside the text of the chapter stay. */
+    document.querySelectorAll("button,a[href]").forEach(function(b){
+      if(!/^\s*\u2190|\u2192\s*$/.test(b.textContent) && !b.querySelector("small,span")) return;
+      var w = document.createTreeWalker(b, NodeFilter.SHOW_TEXT), t, s;
+      while((t = w.nextNode())){
+        s = t.data.replace(/^(\s*)\u2190(?=\s)/, "$1\u2039").replace(/(\s)\u2192(\s*)$/, "$1\u203a$2");
+        if(s !== t.data) t.data = s;
+      }
     });
   }
   /* a number stays on the same line as its unit ("2 mmol/L"), and in a heading "12-Lead" stays whole. Only what is shown changes, not the chapter's text. */

@@ -57,7 +57,7 @@ def main():
             dd += '<dd>%s%s</dd>' % (html.escape(m), ' <span>(<a href="%s" title="%s">%s %s</a>)</span>' % (p['url'], html.escape(p['name']), p['book'], p['n']) if p else '')
         count += 1
         groups.setdefault(short[0].upper(), []).append('<div><dt>%s</dt>%s</div>' % (html.escape(short), dd))
-    body = '''<p class="back"><a class="foot-link" href="./">&larr; Home</a></p>
+    body = '''<p class="back"><a class="foot-link" href="./">&lsaquo; Home</a></p>
 <h1>Abbreviations</h1>
 <p class="lead">What the abbreviations in the three textbooks mean, and where to read about them. In your own charting, use only those your agency allows: some are <a href="%s">never safe for medications</a>.</p>
 <div class="gl-tools" role="search"><label for="glFind">Find an abbreviation</label>

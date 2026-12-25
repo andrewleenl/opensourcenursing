@@ -51,7 +51,7 @@ def main():
     head, rest = s.split('</head>', 1)
     head = head.replace('opensourcenursing.ca/accessibility"', 'opensourcenursing.ca/medsurg-competency-map"')
     link = lambda d, name: '<a href="Medical-Surgical_Nursing/%s">%s</a>' % (d['file'], name)
-    body = '''<p class="back"><a class="foot-link" href="./">&larr; Home</a></p>
+    body = '''<p class="back"><a class="foot-link" href="./">&lsaquo; Home</a></p>
 <p class="kicker">Medical-Surgical Nursing</p>
 <h1>%s</h1>
 <p class="lead">Who the book is for, how it was made and reviewed, how to use it outside Ontario, and how it lines up with the entry-to-practice exams and competencies.</p>
