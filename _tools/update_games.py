@@ -8,8 +8,9 @@ Cloudflare does not accept a file over 25 MiB. The Godot engine file (index.wasm
 compressed (.wasm.gz, about 10 MiB) and cf-wasm-shim.js unpacks it in the student's browser (iOS 16.4 or later).
 The big files are named by their contents, so a browser can keep them for a year (_headers) and a new build gets a new name:
     games/engine/godot-<fingerprint>.*           the engine, one copy for every game built with the same Godot version
-    games/<game>/play/data/<game>-<fingerprint>.pck     the game itself
-The game's page (games/<game>/index.html) shows a picture and "Play (27 MB download)". Nothing is fetched before that is
+    games/<game>/play/data/<game>-<fingerprint>.pck.gz  the game itself, compressed, and unpacked by the same shim
+Godot's text data for Burmese, Chinese, Japanese, Khmer, Lao and Thai (icudt_godot.dat, 5 MB) is left out: see slim().
+The game's page (games/<game>/index.html) shows a picture and "Play (20 MB download)". Nothing is fetched before that is
 pressed (games/fullscreen.js). This script writes the size into it.
 Only finished builds are copied: never put a game's raw art folder in this repository (Pixel Clinic licence).
 """
@@ -18,6 +19,7 @@ import hashlib
 import os
 import re
 import shutil
+import struct
 import sys
 
 ROOT = os.path.abspath(os.path.join(os.path.dirname(os.path.abspath(__file__)), '..'))
@@ -46,11 +48,41 @@ def swap(page, old, new):
     return page.replace(old, new)
 
 
+LEAVE_OUT = {'icudt_godot.dat'}      # finds where lines may break in languages written without spaces: the games are in English
+
+
+def slim(pack):
+    """The game file (.pck, format 4 of Godot 4.7) without the files in LEAVE_OUT. Another format is returned as it is."""
+    if pack[:4] != b'GDPC' or struct.unpack_from('<I', pack, 4)[0] != 4:
+        print('  note: a new .pck format, so nothing was left out of it')
+        return pack
+    base, at = struct.unpack_from('<QQ', pack, 24)
+    count, p, files = struct.unpack_from('<I', pack, at)[0], at + 4, []
+    for _ in range(count):
+        n = struct.unpack_from('<I', pack, p)[0]
+        name, (start, size) = pack[p + 4:p + 4 + n], struct.unpack_from('<QQ', pack, p + 4 + n)
+        files.append((name, start, size, pack[p + 20 + n:p + 40 + n]))      # the last part: its MD5 and flags
+        p += 40 + n
+    keep = [f for f in files if f[0].rstrip(b'\0').decode() not in LEAVE_OUT]
+    if len(keep) == len(files):
+        return pack
+    body, where = bytearray(), {}
+    for name, start, size, _ in sorted(keep, key=lambda f: f[1]):
+        where[name] = len(body)
+        body += pack[base + start:base + start + size]
+        body += bytes(-len(body) % 16)
+    head = bytearray(pack[:base])
+    struct.pack_into('<Q', head, 32, base + len(body))
+    listing = struct.pack('<I', len(keep)) + b''.join(
+        struct.pack('<I', len(name)) + name + struct.pack('<QQ', where[name], size) + rest for name, _, size, rest in keep)
+    return bytes(head + body + listing)
+
+
 def update(name):
     src = os.path.join(PROJECTS, GAMES[name], 'export', 'web')
     out = os.path.join(ROOT, 'games', name, 'play')
     page = read(os.path.join(src, 'index.html')).decode('utf-8').replace('\r\n', '\n')
-    pack = read(os.path.join(src, 'index.pck'))
+    pack = slim(read(os.path.join(src, 'index.pck')))
     shim = read(os.path.join(ROOT, '_tools', 'cf-wasm-shim.js')).replace(b'\r\n', b'\n')
     parts = {f: read(os.path.join(src, f)) for f in ENGINE}
     engine = 'godot-' + hashlib.sha256(b''.join(parts[f] for f in ENGINE) + shim).hexdigest()[:8]
@@ -60,7 +92,9 @@ def update(name):
     base = '../../engine/' + engine
     page = swap(page, TAG, '<script src="%s.shim.js"></script>\n<script src="%s.js"></script>' % (base, base))
     page = swap(page, '"executable":"index"', '"executable":"%s","mainPack":"%s"' % (base, data))
-    page = swap(page, '"index.pck":', '"%s":' % data)
+    page, n = re.subn(r'"index\.pck":\d+', '"%s":%d' % (data, len(pack)), page)      # the loading bar counts the unpacked size
+    if n != 1:
+        raise SystemExit('index.html does not have the size of index.pck exactly once; nothing was changed')
     page = swap(page, '"index.wasm":', '"%s.wasm":' % base)
 
     if os.path.isdir(out):
@@ -70,7 +104,7 @@ def update(name):
             continue
         write(os.path.join(out, f), read(os.path.join(src, f)))
     write(os.path.join(out, 'index.html'), page.encode('utf-8'))
-    write(os.path.join(out, data), pack)
+    write(os.path.join(out, data + '.gz'), gzip.compress(pack, 9, mtime=0))
     for f, body in parts.items():
         to = os.path.join(ENGINE_DIR, engine + f[len('index'):])
         if f.endswith('.wasm'):
@@ -78,7 +112,7 @@ def update(name):
         write(to, body)
     write(os.path.join(ENGINE_DIR, engine + '.shim.js'), shim)
 
-    load = [os.path.join(out, data)] + [os.path.join(ENGINE_DIR, engine + x) for x in ('.wasm.gz', '.js')]
+    load = [os.path.join(out, data + '.gz')] + [os.path.join(ENGINE_DIR, engine + x) for x in ('.wasm.gz', '.js')]
     size = '%d MB' % round(sum(os.path.getsize(f) for f in load) / 1e6)
     door = os.path.join(ROOT, 'games', name, 'index.html')
     text = read(door).decode('utf-8')

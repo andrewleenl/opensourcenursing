@@ -1,4 +1,4 @@
-/* The game opens when "Play" is pressed, not before: it is a download of 20 to 30 MB. Then the full screen button.
+/* The game opens when "Play" is pressed, not before: it is a download of about 20 MB. Then the full screen button.
    Without JavaScript, "Play" is a plain link to the game on a page of its own.
    Safari on iPhone does not let a web page or an embedded game go full screen, so a button inside the game does nothing there.
    This button uses real full screen where the device has it. Where it does not, the game fills the whole browser window.
