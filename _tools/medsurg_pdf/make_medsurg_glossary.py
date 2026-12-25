@@ -77,7 +77,7 @@ def main():
             dd += '<dd>%s <span>(Chapter%s %s)</span></dd>' % (text, 's' if len(where) > 1 else '', links)
         groups.setdefault('0–9' if a.isdigit() else a, []).append('<div><dt>%s</dt>%s</div>' % (term, dd))
     key = lambda g: 'num' if g == '0–9' else g.lower()
-    body = '''<p class="back"><a class="foot-link" href="Medical-Surgical_Nursing/">&larr; All Chapters</a></p>
+    body = '''<p class="back"><a class="foot-link" href="Medical-Surgical_Nursing/">&lsaquo; All Chapters</a></p>
 <p class="kicker">Medical-Surgical Nursing</p>
 <h1>Glossary</h1>
 <p class="lead">Every key term in the book. The numbers are the chapters that define it. For short forms, see <a href="abbreviations">Abbreviations</a>.</p>

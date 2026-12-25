@@ -113,7 +113,7 @@ def main():
                     '<dl class="ac-cards">%s</dl><p class="ac-top"><a href="#main">Back to top</a></p></section>'
                     % (e(s['id']), e(s['id']), e(s['id']), e(s['name']), len(s['cards']), ''.join(items)))
     main_html = f'''<main class="page" id="main" tabindex="-1">
-<p class="back"><a class="btn outline sm" href="./">&larr; Games</a></p>
+<p class="back"><a class="btn outline sm" href="./">&lsaquo; Games</a></p>
 <p class="kicker">Rosie's Rounds · Accessible version</p>
 <h1>Anatomy and physiology cards</h1>
 <p class="lead">All {total:,} cards from <a href="rosies-rounds/">Rosie's Rounds</a> on one page that works with a keyboard, a screen reader and zoom. Find a term with the search box, or choose <strong>Quiz yourself</strong> to hide each definition until you are ready to check it.</p>

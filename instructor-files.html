@@ -11,16 +11,16 @@ try{var osnT=localStorage.getItem("osn-theme");if(osnT==="light"||osnT==="dark")
 <meta name="theme-color" content="#1E3A5F">
 <link rel="icon" type="image/svg+xml" href="icon.svg?v=3">
 <link rel="apple-touch-icon" href="icon-192.png?v=3">
-<title>Word and Canvas Files for Instructors · OpenSourceNursing.ca</title>
-<meta name="description" content="Every chapter of the three OpenSourceNursing.ca textbooks as a Word document you can change, and its practice questions as a quiz file for Canvas. Free under CC BY-NC-SA 4.0.">
+<title>For Instructors · OpenSourceNursing.ca</title>
+<meta name="description" content="For nursing instructors: every chapter as a Word file, practice questions for Canvas, faculty resources with an access code, and how to credit the work.">
 <meta name="author" content="Andrew Lee, BEd, BN, MN, RN, CCN(C)">
 <link rel="canonical" href="https://opensourcenursing.ca/instructor-files">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="OpenSourceNursing.ca">
 <meta property="og:locale" content="en_CA">
 <meta property="og:url" content="https://opensourcenursing.ca/instructor-files">
-<meta property="og:title" content="Word and Canvas Files for Instructors · OpenSourceNursing.ca">
-<meta property="og:description" content="Every chapter of the three OpenSourceNursing.ca textbooks as a Word document you can change, and its practice questions as a quiz file for Canvas. Free under CC BY-NC-SA 4.0.">
+<meta property="og:title" content="For Instructors · OpenSourceNursing.ca">
+<meta property="og:description" content="For nursing instructors: every chapter as a Word file, practice questions for Canvas, faculty resources with an access code, and how to credit the work.">
 <meta property="og:image" content="https://opensourcenursing.ca/og-image.png?v=3">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
@@ -710,6 +710,14 @@ main>ul:has(>li:first-child>a[href^="#"]:only-child)>li>a{display:inline-flex;al
 <style id="osn-narrow">
 @media screen and (max-width:22.5em){main table :is(th,td){padding-left:.25rem!important;padding-right:.25rem!important;-webkit-hyphens:auto;hyphens:auto;overflow-wrap:break-word}main .tbl>table:not(.bk-stack,.bk-stack-s,.qtab,.sm-stack){font-size:.84rem!important}}
 </style>
+<style id="inst-style">
+.inst-row{display:flex;flex-wrap:wrap;gap:10px;margin:0 0 1.25rem}
+main ul.credits{list-style:none;margin:0 0 1rem;padding:0}
+.credits li{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:8px 16px;align-items:center;padding:12px 0;border-bottom:1px solid var(--line)}
+.credit-line{overflow-wrap:anywhere}
+@media (max-width:40em){.credits li{grid-template-columns:1fr;justify-items:start}}
+main h2[id]{scroll-margin-top:96px}
+</style>
 </head>
 <body>
 <a class="skip-link" href="#main">Skip to content</a>
@@ -725,7 +733,7 @@ main>ul:has(>li:first-child>a[href^="#"]:only-child)>li>a{display:inline-flex;al
     </a>
   </div>
 </header>
-<nav class="osn-nav" aria-label="Site"><div><button type="button" aria-expanded="false" aria-controls="siteMenu">Menu</button><ul id="siteMenu"><li><a href="./#textbooks">Textbooks</a></li><li><a href="ehrsim">Simulator</a></li><li><a href="games/">Games</a></li><li><a href="./#study">Study tools</a></li><li><a href="./#instructors" aria-current="true">For instructors</a></li><li><a href="search">Search</a></li></ul></div><script>
+<nav class="osn-nav" aria-label="Site"><div><button type="button" aria-expanded="false" aria-controls="siteMenu">Menu</button><ul id="siteMenu"><li><a href="./#textbooks">Textbooks</a></li><li><a href="ehrsim">Simulator</a></li><li><a href="games/">Games</a></li><li><a href="./#study">Study tools</a></li><li><a href="instructor-files" aria-current="page">For instructors</a></li><li><a href="search">Search</a></li></ul></div><script>
 /* On a small screen the menu opens and closes. Without JavaScript the links are simply listed. */
 (function(n){
   var b = n.querySelector("button"); n.classList.add("js");
@@ -736,23 +744,46 @@ main>ul:has(>li:first-child>a[href^="#"]:only-child)>li>a{display:inline-flex;al
 })(document.currentScript.parentNode);
 </script></nav>
 <main class="page" id="main" tabindex="-1">
-<p class="back"><a class="foot-link" href="./">&larr; Home</a></p>
-<p class="kicker">For instructors</p>
-<h1>Word and Canvas Files</h1>
-<p class="lead">Take any chapter and make it your own. Each one is here as a Word document, and its practice questions are here as a quiz file for Canvas.</p>
+<p class="back"><a class="foot-link" href="./">‹ Home</a></p>
+<p class="kicker">OpenSourceNursing.ca</p>
+<h1>For instructors</h1>
+<p class="lead">Use any chapter, slide deck or simulator scenario in your own course, and adapt it under the same licence.</p>
+<ul>
+  <li><a href="#faculty">Faculty resources</a>, with an access code</li>
+  <li><a href="#credit">How to credit this work</a></li>
+  <li><a href="#files">Word and Canvas files</a>, open to everyone</li>
+</ul>
+
+<h2 id="faculty">Faculty resources</h2>
+<p>The test banks and the simulator’s instructor guides open with an access code, so that students do not see them. If you teach nursing, email me from your school address and I will send you the code.</p>
+<div class="inst-row"><a class="btn go" href="faculty/">Open faculty resources</a><a class="btn outline go" href="mailto:andrew@opensourcenursing.ca?subject=Faculty%20Resources%20Request">Email to request access</a></div>
+<p>For Survival Math there is also an open <a href="Survival_Math/Survival_Math_For_Instructors">teaching guide</a>, with a 12-week plan.</p>
+
+<h2 id="credit">How to credit this work</h2>
+<p>The work is licensed <a href="https://creativecommons.org/licenses/by-nc-sa/4.0/" rel="license">CC BY-NC-SA 4.0</a>. You may change and share it for non-commercial use if you credit the original, say what you changed, and use the same licence. Each picture has its own credit and licence under it: keep them together.</p>
+<p>Copy a line into your course, slides or handout. If you changed anything, add “Adapted by” with your name and what you changed.</p>
+<ul class="credits">
+<li><span class="credit-line" id="credit0">Medical-Surgical Nursing: A Canadian Open Text by Andrew Lee, OpenSourceNursing.ca (https://opensourcenursing.ca/Medical-Surgical_Nursing/), is licensed under CC BY-NC-SA 4.0 (https://creativecommons.org/licenses/by-nc-sa/4.0/).</span> <button type="button" class="btn outline sm" data-copy="credit0" aria-label="Copy the credit line for Medical-Surgical Nursing">Copy</button></li>
+<li><span class="credit-line" id="credit1">Clinical Nursing Skills: A Canadian Open Text by Andrew Lee, OpenSourceNursing.ca (https://opensourcenursing.ca/Clinical_Nursing_Skills/), is licensed under CC BY-NC-SA 4.0 (https://creativecommons.org/licenses/by-nc-sa/4.0/).</span> <button type="button" class="btn outline sm" data-copy="credit1" aria-label="Copy the credit line for Clinical Nursing Skills">Copy</button></li>
+<li><span class="credit-line" id="credit2">Survival Math: A Canadian Open Text by Andrew Lee, OpenSourceNursing.ca (https://opensourcenursing.ca/Survival_Math/), is licensed under CC BY-NC-SA 4.0 (https://creativecommons.org/licenses/by-nc-sa/4.0/).</span> <button type="button" class="btn outline sm" data-copy="credit2" aria-label="Copy the credit line for Survival Math">Copy</button></li>
+<li><span class="credit-line" id="credit3">Open Clinical EHR Simulator by Andrew Lee, OpenSourceNursing.ca (https://opensourcenursing.ca/ehrsim), is licensed under CC BY-NC-SA 4.0 (https://creativecommons.org/licenses/by-nc-sa/4.0/).</span> <button type="button" class="btn outline sm" data-copy="credit3" aria-label="Copy the credit line for Open Clinical EHR Simulator">Copy</button></li>
+</ul>
+<p role="status" id="copied"></p>
+<p>If you use these resources, please tell me: it helps to know where.</p>
+<div class="inst-row"><a class="btn outline go" href="mailto:andrew@opensourcenursing.ca?subject=I%20am%20using%20OpenSourceNursing.ca%20in%20my%20course&amp;body=Institution%3A%0ACourse%3A%0AResource(s)%20I%20am%20using%3A%0AApproximate%20number%20of%20students%3A%0A">Tell me you’re using it</a></div>
+
+<h2 id="files">Word and Canvas files</h2>
+<p>Each chapter is here as a Word document, and its practice questions are here as a quiz file for Canvas. Go to the files:</p>
 <ul>
   <li><a href="#med">Medical-Surgical Nursing</a></li>
   <li><a href="#cns">Clinical Nursing Skills</a></li>
   <li><a href="#sm">Survival Math</a></li>
 </ul>
 
-<h2>The licence</h2>
-<p>The chapters are licensed <a href="https://creativecommons.org/licenses/by-nc-sa/4.0/" rel="license">CC BY-NC-SA 4.0</a>. You may change and share them for non-commercial use if you credit the original, say what you changed, and use the same licence. Each picture has its own credit and licence under it: keep them together. The homepage has a <a href="./#instructors">credit line to copy</a>.</p>
-
-<h2>The Word files</h2>
+<h3>The Word files</h3>
 <p>Each file has the whole chapter: text, tables, pictures with their descriptions, cases, and questions with answers and rationales. The headings are real Word headings. To take out the answers, open the Styles pane, right-click <strong>Answer</strong>, choose <strong>Select All</strong> and press Delete.</p>
 
-<h2>The Canvas files</h2>
+<h3>The Canvas files</h3>
 <p>These hold the practice questions that students can already see in the chapters, with their answers. Use them for practice, not for marks.</p>
 <ol>
   <li>In your Canvas course, open <strong>Settings</strong>, then <strong>Import Course Content</strong>.</li>
@@ -848,6 +879,14 @@ main>ul:has(>li:first-child>a[href^="#"]:only-child)>li>a{display:inline-flex;al
 </tbody></table>
 <!--/files-->
 </main>
+<script id="inst-copy">
+document.querySelector(".credits").addEventListener("click", function (e) {
+  var b = e.target.closest("button[data-copy]"); if (!b) return;
+  var line = document.getElementById(b.getAttribute("data-copy")), said = document.getElementById("copied");
+  function pick() { var r = document.createRange(), s = getSelection(); r.selectNodeContents(line); s.removeAllRanges(); s.addRange(r); said.textContent = "The line is selected. Copy it with your keyboard or the menu on your screen."; }
+  if (navigator.clipboard && navigator.clipboard.writeText) navigator.clipboard.writeText(line.textContent).then(function () { said.textContent = "Credit line copied."; }, pick); else pick();
+});
+</script>
 <footer class="site-footer">
   <div class="site-footer-inner">
     <div>

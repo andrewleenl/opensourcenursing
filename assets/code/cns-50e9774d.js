@@ -1,5 +1,220 @@
 /* The scripts of the chapters, one after the other (_tools/shared_code.py). One that fails does not stop the next. */
 var OSN_PAGE = JSON.parse(document.getElementById("osn-page").textContent);
+/*#*/
+if(OSN_PAGE.not.indexOf("") < 0) try{
+
+(function(){
+"use strict";
+var D=JSON.parse(document.getElementById("data").textContent);
+var P=D.pages, QS={}, M=D.meta;
+D.questions.forEach(function(q){QS[q.id]=q;});
+var KEY=M.store, ST={read:{},ans:{},learn:{},theme:"auto"};
+try{var s=localStorage.getItem(KEY); if(s){var o=JSON.parse(s); for(var k in o) ST[k]=o[k];}}catch(e){}
+function save(){try{localStorage.setItem(KEY,JSON.stringify(ST));}catch(e){}}
+var view=document.getElementById("view"), toc=document.getElementById("toc"), meter=document.getElementById("meter");
+var qInput=document.getElementById("q"), results=document.getElementById("results");
+var GROUPS=[["Chapter",function(p){return p.kind==="home"||p.kind==="text"&&!/^(summary|references)$/.test(p.id);}],
+            ["Study",function(p){return /^(summary|terms)$/.test(p.id)||p.kind==="case"||p.kind==="questions";}],
+            ["Back matter",function(p){return p.id==="references"||p.kind==="about";}]];
+function el(t,a,h){var e=document.createElement(t); if(a) for(var k in a){ if(k==="class") e.className=a[k]; else e.setAttribute(k,a[k]); } if(h!=null) e.innerHTML=h; return e;}
+function idx(id){for(var i=0;i<P.length;i++) if(P[i].id===id) return i; return -1;}
+function strip(h){var d=document.createElement("div"); d.innerHTML=h; return d.textContent||"";}
+function qText(q){return (q.data||"")+" "+q.stem+" "+(q.words||q.opts.join(" "))+" "+q.rat;}
+var TEXT=P.map(function(p){var t=p.title+" "+strip(p.html||"")+" "+strip(p.case||""); (p.qids||[]).forEach(function(id){t+=" "+strip(qText(QS[id]));}); if(p.kind==="terms") D.terms.forEach(function(x){t+=" "+x.t+" "+x.d;}); return t;});
+
+function correct(q,given){if(!given) return false; var k=q.key;
+  if(q.type==="calc"){var v=parseFloat(String(given[0]).replace(/[,\s]/g,"")); return !isNaN(v)&&Math.abs(v-parseFloat(k[0]))<=(q.tol||0)+1e-9;}
+  if(q.type==="order"||q.type==="matrix"||q.type==="cloze") return given.join("|")===k.join("|");
+  return given.slice().sort().join("|")===k.slice().sort().join("|");}
+function pageScore(p){var c=0,n=(p.qids||[]).length; (p.qids||[]).forEach(function(id){if(ST.ans[id]&&ST.ans[id].ok) c++;}); return [c,n];}
+function renderToc(cur){
+  toc.innerHTML="";
+  GROUPS.forEach(function(g){
+    var items=P.filter(g[1]); if(!items.length) return;
+    toc.appendChild(el("h2",null,g[0]));
+    var ul=el("ul");
+    items.forEach(function(p){
+      var tick="";
+      if(p.qids){var sc=pageScore(p); tick=sc[0]+"/"+sc[1];} else if(ST.read[p.id]) tick="✓";
+      var a=el("a",{href:"#"+p.id},'<span>'+p.title+'</span><span class="tick">'+tick+'</span>');
+      if(p.id===cur) a.setAttribute("aria-current","page");
+      var li=el("li"); li.appendChild(a); ul.appendChild(li);
+    });
+    toc.appendChild(ul);
+  });
+  var readable=P.filter(function(p){return p.kind!=="home";}), r=readable.filter(function(p){return ST.read[p.id];}).length;
+  var qc=D.questions.filter(function(q){return ST.ans[q.id]&&ST.ans[q.id].ok;}).length;
+  meter.innerHTML=r+" of "+readable.length+" pages read · "+qc+" of "+D.questions.length+" questions correct<div class=\"bar\" aria-hidden=\"true\"><span style=\"width:"+Math.round(100*r/readable.length)+"%\"></span></div>";
+}
+function pager(i){
+  var w=el("nav",{class:"pager","aria-label":"Previous and next pages"});
+  if(i>0){var pv=P[i-1]; w.appendChild(el("a",{class:"prev",href:"#"+pv.id},"<small>← Previous</small><b>"+pv.title+"</b>"));}
+  else w.appendChild(el("span"));
+  if(i<P.length-1){var nx=P[i+1]; w.appendChild(el("a",{class:"next",href:"#"+nx.id},"<small>Next →</small><b>"+nx.title+"</b>"));}
+  return w;
+}
+var QNAME={mc:"Multiple choice",sata:"Select all that apply",calc:"Calculation",order:"Put in order",matrix:"Matrix",cloze:"Drop-down",bowtie:"Bow-tie"};
+function qCard(q){
+  var AZ="abcdefghij", T=q.type||"mc", box=el("div",{class:"q",id:"card-"+q.id}), name="Q"+M.chapter+"-"+(q.n<10?"0":"")+q.n;
+  box.appendChild(el("div",{class:"q-meta"},'<span class="tag">'+name+'</span><span class="tag'+(q.tag==="RN"?" rn":"")+'">'+(q.tag==="RN"?"RN":"Core")+'</span><span class="tag">'+QNAME[T]+'</span><span class="tag">'+q.level+'</span>'));
+  if(q.data) box.appendChild(el("div",{class:"q-data"},q.data));
+  var fs=el("fieldset"); fs.appendChild(el("legend",null,q.stem)); box.appendChild(fs);
+  function sel(list,lab){var s=el("select",{"aria-label":lab}); s.appendChild(el("option",{value:""},"Choose")); list.forEach(function(o){s.appendChild(el("option",{value:o[0]},o[1]));}); return s;}
+  function choices(into,opts,type,nm,pre){opts.forEach(function(o,i){var L=AZ[i], lab=el("label",{class:"opt"}), inp=el("input",{type:type,name:nm,value:pre+L});
+    lab.appendChild(inp); lab.appendChild(el("span",{class:"let"},L.toUpperCase()+".")); lab.appendChild(el("span",null,o)); into.appendChild(lab);});}
+  if(T==="mc"||T==="sata") choices(fs,q.opts,T==="sata"?"checkbox":"radio","opt-"+q.id,"");
+  else if(T==="calc"){var lb=el("label",{class:"opt"},"<span>Your answer</span>"); lb.appendChild(el("input",{class:"num",type:"text",inputmode:"decimal",autocomplete:"off"})); lb.appendChild(el("span",null,q.unit)); fs.appendChild(lb);}
+  else if(T==="order"){fs.appendChild(el("p",{class:"small"},"Give each step its place in the order.")); q.opts.forEach(function(o,i){var d=el("div",{class:"opt pick"}), L=AZ[i].toUpperCase();
+    d.appendChild(sel(q.opts.map(function(_,j){return [j,String(j+1)];}),"Place of step "+L)); d.appendChild(el("span",{class:"let"},L+".")); d.appendChild(el("span",null,o)); fs.appendChild(d);});}
+  else if(T==="matrix"){var t='<table class="qtab"><thead><tr><th scope="col">Choose one for each row</th>'+q.cols.map(function(c){return '<th scope="col">'+c+'</th>';}).join("")+'</tr></thead><tbody>';
+    q.rows.forEach(function(r,i){t+='<tr><th scope="row">'+(i+1)+'. '+r+'</th>'+q.cols.map(function(c,j){return '<td><label><input type="radio" name="m-'+q.id+'-'+i+'" value="'+j+'" aria-label="'+strip("Row "+(i+1)+": "+c).replace(/"/g,"&quot;")+'"><span>'+c+'</span></label></td>';}).join("")+'</tr>';}); fs.appendChild(el("div",{class:"tbl"},t+'</tbody></table>'));}
+  else if(T==="cloze"){var p=el("p",{class:"cloze"}); q.text.split(/\[\[\d\]\]/).forEach(function(s,i){p.appendChild(el("span",null,s)); if(i<q.drops.length) p.appendChild(sel(q.drops[i].map(function(o,j){return [j,o];}),"Blank "+(i+1)));}); fs.appendChild(p);}
+  else q.groups.forEach(function(g,i){var f=el("fieldset",{class:"grp"}); f.appendChild(el("legend",null,g.label+" (choose "+g.ans.length+")")); choices(f,g.opts,g.ans.length>1?"checkbox":"radio","g-"+q.id+"-"+i,String(i)); fs.appendChild(f);});
+  function read(){
+    var sl=[].slice.call(box.querySelectorAll("select"));
+    if(T==="calc"){var v=box.querySelector(".num").value.trim(); return v?[v]:null;}
+    if(T==="cloze"){var c=sl.map(function(s){return s.value;}); return c.indexOf("")>-1?null:c;}
+    if(T==="order"){var o=[],full=true; sl.forEach(function(s,i){if(s.value===""||o[+s.value]) full=false; else o[+s.value]=AZ[i];}); return full?o:null;}
+    var g=[].slice.call(box.querySelectorAll("input:checked")).map(function(i){return i.value;});
+    if(T==="matrix") return g.length===q.rows.length?g:null;
+    if(T==="bowtie") return q.groups.every(function(x,i){return g.filter(function(y){return y[0]===String(i);}).length===x.ans.length;})?g:null;
+    return g.length?g:null;}
+  var MISS={calc:"Type a number first.",order:"Give every step a different place first.",matrix:"Choose one answer in every row first.",cloze:"Fill every blank first.",bowtie:"Choose the number asked for in each list first."};
+  function lock(on){box.querySelectorAll("input,select").forEach(function(x){x.disabled=on;});}
+  function mark(e,ok){e.classList.add(ok?"good":"bad");}
+  var row=el("div",{class:"btn-row"}), chk=el("button",{class:"btn primary",type:"button"},"Check answer"), rst=el("button",{class:"btn",type:"button"},"Try again");
+  row.appendChild(chk); row.appendChild(rst); box.appendChild(row);
+  var fb=el("div",{class:"feedback",role:"status","aria-live":"polite"}); fb.hidden=true; box.appendChild(fb);
+  function show(given){
+    var ok=correct(q,given), k=q.key, sl=[].slice.call(box.querySelectorAll("select"));
+    if(T==="mc"||T==="sata"||T==="bowtie") box.querySelectorAll(".opt").forEach(function(lab){var i=lab.querySelector("input"), v=i.value; i.checked=given.indexOf(v)>-1;
+      lab.classList.remove("correct","wrong"); if(k.indexOf(v)>-1) lab.classList.add("correct"); else if(i.checked) lab.classList.add("wrong");});
+    if(T==="calc"){var n=box.querySelector(".num"); n.value=given[0]; mark(n,ok);}
+    if(T==="cloze") sl.forEach(function(s,i){s.value=given[i]; mark(s,given[i]===k[i]);});
+    if(T==="order") sl.forEach(function(s,i){var at=given.indexOf(AZ[i]); s.value=String(at); mark(s,k[at]===AZ[i]);});
+    if(T==="matrix") q.rows.forEach(function(_,i){box.querySelectorAll('input[name="m-'+q.id+'-'+i+'"]').forEach(function(r){r.checked=r.value===given[i]; if(r.value===k[i]) mark(r,true); else if(r.checked) mark(r,false);});});
+    lock(true); fb.hidden=false; fb.className="feedback "+(ok?"ok":"no");
+    fb.innerHTML='<p class="verdict">'+(ok?"Correct.":"Not quite.")+' The answer is '+q.answer+'.</p><div>'+q.rat+'</div>'; chk.disabled=true;
+  }
+  chk.addEventListener("click",function(){
+    var given=read(); if(!given){fb.hidden=false; fb.className="feedback"; fb.innerHTML='<p class="verdict">'+(MISS[T]||"Choose an answer first.")+'</p>'; return;}
+    ST.ans[q.id]={given:given,ok:correct(q,given)}; save(); show(given); renderToc(cur);});
+  rst.addEventListener("click",function(){
+    delete ST.ans[q.id]; save(); lock(false);
+    box.querySelectorAll(".opt").forEach(function(l){l.classList.remove("correct","wrong");});
+    box.querySelectorAll("input,select").forEach(function(x){x.classList.remove("good","bad"); if(x.type==="radio"||x.type==="checkbox") x.checked=false; else x.value="";});
+    fb.hidden=true; chk.disabled=false; renderToc(cur);});
+  if(ST.ans[q.id]) show(ST.ans[q.id].given);
+  return box;
+}
+function renderHome(){
+  var h='<div class="hero"><p class="kicker">Chapter '+M.chapter+'</p><h1>'+M.title+'</h1><p class="by">'+M.book+'<br>'+M.author+'</p><p class="small">'+M.version+' · '+M.licence+'</p>'+
+  '<div class="btn-row"><a class="btn primary" href="#outcomes">Start reading →</a><a class="btn" href="#terms">Key terms</a><a class="btn" href="#case-1">Anchor case</a></div></div>';
+  h+='<p>'+(M.intro||'')+'</p>';
+  h+='<h2>In this chapter</h2><ul class="intoc">';
+  P.forEach(function(p){if(p.kind!=="home") h+='<li><a href="#'+p.id+'">'+p.title+'</a></li>';});
+  h+='</ul>';
+  return h;
+}
+function renderTerms(){
+  var w=el("div");
+  w.appendChild(el("p",null,"Flip each card to check your understanding. Mark the terms you are still learning, then switch to <strong>Still learning</strong> to review only those."));
+  var ctr=el("div",{class:"deck-controls"});
+  var seg=el("div",{class:"seg",role:"group","aria-label":"Which cards to show"});
+  var bAll=el("button",{type:"button","aria-pressed":"true"},"All"), bL=el("button",{type:"button","aria-pressed":"false"},"Still learning");
+  seg.appendChild(bAll); seg.appendChild(bL); ctr.appendChild(seg);
+  var cnt=el("span",{class:"count","aria-live":"polite"}); ctr.appendChild(cnt); w.appendChild(ctr);
+  var card=el("button",{class:"card",type:"button","aria-live":"polite"}); w.appendChild(card);
+  var row=el("div",{class:"btn-row"});
+  var prev=el("button",{class:"btn",type:"button"},"← Previous"), flip=el("button",{class:"btn primary",type:"button"},"Flip card"), next=el("button",{class:"btn",type:"button"},"Next →"), mark=el("button",{class:"btn",type:"button","aria-pressed":"false"},"Mark as still learning");
+  [prev,flip,next,mark].forEach(function(b){row.appendChild(b);}); w.appendChild(row);
+  var listBtn=el("button",{class:"btn",type:"button","aria-expanded":"false"},"Show all terms as a list"); w.appendChild(listBtn);
+  var dl=el("dl",{class:"termlist"}); dl.hidden=true;
+  D.terms.slice().sort(function(a,b){return a.t.localeCompare(b.t);}).forEach(function(x){dl.appendChild(el("dt",null,x.t)); dl.appendChild(el("dd",null,x.d));});
+  w.appendChild(dl);
+  var mode="all", i=0, flipped=false;
+  function deck(){return mode==="all"?D.terms:D.terms.filter(function(x){return ST.learn[x.t];});}
+  function draw(){
+    var d=deck(); if(i>=d.length) i=0;
+    if(!d.length){card.innerHTML='<span class="face-d">No cards marked as still learning yet.</span>'; cnt.textContent="0 cards"; mark.disabled=true; return;}
+    mark.disabled=false; var x=d[i];
+    card.innerHTML=flipped?'<span class="face-d">'+x.d+'</span><span class="hint">'+x.t+' · select to flip back</span>':'<span class="face-t">'+x.t+'</span><span class="hint">Select to see the definition</span>';
+    cnt.textContent="Card "+(i+1)+" of "+d.length;
+    var on=!!ST.learn[x.t]; mark.setAttribute("aria-pressed",on?"true":"false"); mark.textContent=on?"Still learning ✓":"Mark as still learning";
+  }
+  card.addEventListener("click",function(){flipped=!flipped; draw();}); flip.addEventListener("click",function(){flipped=!flipped; draw();});
+  next.addEventListener("click",function(){var d=deck(); if(d.length){i=(i+1)%d.length; flipped=false; draw();}});
+  prev.addEventListener("click",function(){var d=deck(); if(d.length){i=(i-1+d.length)%d.length; flipped=false; draw();}});
+  mark.addEventListener("click",function(){var x=deck()[i]; if(!x) return; if(ST.learn[x.t]) delete ST.learn[x.t]; else ST.learn[x.t]=1; save(); draw();});
+  bAll.addEventListener("click",function(){mode="all"; i=0; flipped=false; bAll.setAttribute("aria-pressed","true"); bL.setAttribute("aria-pressed","false"); draw();});
+  bL.addEventListener("click",function(){mode="learn"; i=0; flipped=false; bL.setAttribute("aria-pressed","true"); bAll.setAttribute("aria-pressed","false"); draw();});
+  listBtn.addEventListener("click",function(){dl.hidden=!dl.hidden; listBtn.setAttribute("aria-expanded",dl.hidden?"false":"true"); listBtn.textContent=dl.hidden?"Show all terms as a list":"Hide the list";});
+  draw();
+  return w;
+}
+var cur="home";
+function highlight(root,term){
+  if(!term||term.length<2) return;
+  var re=new RegExp(term.replace(/[.*+?^${}()|[\]\\]/g,"\\$&"),"gi");
+  var walker=document.createTreeWalker(root,NodeFilter.SHOW_TEXT,{acceptNode:function(n){var p=n.parentNode; if(!p||/^(SCRIPT|STYLE|MARK|BUTTON|INPUT)$/.test(p.nodeName)) return NodeFilter.FILTER_REJECT; return re.test(n.nodeValue)?NodeFilter.FILTER_ACCEPT:NodeFilter.FILTER_SKIP;}});
+  var nodes=[], n; while((n=walker.nextNode())) nodes.push(n);
+  var first=null;
+  nodes.forEach(function(t){
+    var frag=document.createDocumentFragment(), s=t.nodeValue, last=0; re.lastIndex=0; var m;
+    while((m=re.exec(s))){frag.appendChild(document.createTextNode(s.slice(last,m.index))); var mk=el("mark",null,null); mk.textContent=m[0]; frag.appendChild(mk); if(!first) first=mk; last=m.index+m[0].length;}
+    frag.appendChild(document.createTextNode(s.slice(last))); t.parentNode.replaceChild(frag,t);
+  });
+  if(first) first.scrollIntoView({block:"center"});
+}
+function render(){
+  var h=decodeURIComponent((location.hash||"#home").slice(1)), target=null, i=idx(h);
+  if(i<0){ // anchor inside a page
+    for(var k=0;k<P.length;k++){ if((P[k].html||"").indexOf('id="'+h+'"')>-1||(P[k].case||"").indexOf('id="'+h+'"')>-1){i=k; target=h; break;} }
+    if(i<0) i=0;
+  }
+  var p=P[i]; cur=p.id; view.innerHTML="";
+  if(p.kind==="home"){view.innerHTML=renderHome();}
+  else{
+    view.appendChild(el("p",{class:"kicker"},"Chapter "+M.chapter+" · "+M.title));
+    view.appendChild(el("h1",{id:"page-title"},p.title));
+    if(p.kind==="text"||p.kind==="about"){view.appendChild(el("div",{class:"page-body"},p.html));}
+    else if(p.kind==="terms"){view.appendChild(renderTerms());}
+    else if(p.kind==="case"){
+      var ct=el("div",{class:"case-text"},p.case); view.appendChild(ct);
+      ct.querySelectorAll(".qslot").forEach(function(slot){slot.getAttribute("data-qids").split(",").forEach(function(id){slot.appendChild(qCard(QS[id]));});});
+    } else if(p.kind==="questions"){
+      view.appendChild(el("p",null,"Answer each question, then select <strong>Check answer</strong> to see the rationale."));
+      p.qids.forEach(function(id){view.appendChild(qCard(QS[id]));});
+    }
+  }
+  view.appendChild(pager(i));
+  ST.read[p.id]=1; save(); renderToc(cur);
+  document.title=(p.kind==="home"?"Chapter "+M.chapter+": "+M.title:p.title+" | Chapter "+M.chapter+": "+M.title)+" | "+M.book;
+  side.classList.remove("open"); menuBtn.setAttribute("aria-expanded","false");
+  var term=qInput.value.trim();
+  if(target){var t=document.getElementById(target); if(t) t.scrollIntoView();}
+  else if(term) highlight(view,term);
+  else {window.scrollTo(0,0); var main=document.getElementById("main"); try{main.focus({preventScroll:true});}catch(e){main.focus();}}
+}
+var side=document.getElementById("side"), menuBtn=document.getElementById("menuBtn");
+menuBtn.addEventListener("click",function(){var o=side.classList.toggle("open"); menuBtn.setAttribute("aria-expanded",o?"true":"false");});
+qInput.addEventListener("input",function(){
+  var t=qInput.value.trim().toLowerCase(); results.innerHTML="";
+  if(t.length<2) return;
+  var hits=0;
+  P.forEach(function(p,i){var tx=TEXT[i].toLowerCase(), c=0, pos=tx.indexOf(t); while(pos>-1){c++; pos=tx.indexOf(t,pos+t.length);} if(c){hits++; var li=el("li"); li.appendChild(el("a",{href:"#"+p.id,class:"hit"},p.title+" ("+c+")")); results.appendChild(li);}});
+  if(!hits) results.appendChild(el("li",{class:"none"},"No matches"));
+});
+results.addEventListener("click",function(e){var a=e.target.closest("a"); if(a&&a.getAttribute("href")===location.hash){e.preventDefault(); render();}});
+var themeBtn=document.getElementById("themeBtn");
+function applyTheme(){var t=ST.theme||"auto"; if(t==="auto") document.documentElement.removeAttribute("data-theme"); else document.documentElement.setAttribute("data-theme",t); themeBtn.textContent="Theme: "+t.charAt(0).toUpperCase()+t.slice(1);}
+themeBtn.addEventListener("click",function(){ST.theme={auto:"light",light:"dark",dark:"auto"}[ST.theme||"auto"]; save(); applyTheme();});
+applyTheme();
+window.addEventListener("hashchange",render);
+render();
+})();
+
+}catch(e){ setTimeout(function(){ throw e; }); }
 /*#osn-site-tidy*/
 if(OSN_PAGE.not.indexOf("osn-site-tidy") < 0) try{
 
@@ -7,7 +222,7 @@ if(OSN_PAGE.not.indexOf("osn-site-tidy") < 0) try{
 (function(){
   "use strict";
   var CFG = OSN_PAGE["osn-site-tidy.0"];
-  var DECK = CFG.deck, BOOK = "Medical-Surgical Nursing: A Canadian Open Text", THEME_FIX = !!CFG.themeFix;
+  var DECK = CFG.deck, BOOK = "Clinical Nursing Skills: A Canadian Open Text", THEME_FIX = !!CFG.themeFix;
   var D; try { D = JSON.parse(document.getElementById("data").textContent); } catch(e){ return; }
   var M = D.meta || {}, N = parseInt(M.chapter, 10), CH = "Chapter " + N + ": " + M.title;
   var main = document.querySelector("main"); if(!main) return;
@@ -38,9 +253,9 @@ if(OSN_PAGE.not.indexOf("osn-site-tidy") < 0) try{
     (CFG.intro || []).forEach(function(t){ h += '<p class="osn-lead">' + esc(t) + '</p>'; });
     if(M.review) h += '<p class="osn-note"><strong>Clinical review:</strong> ' + M.review.text + '</p>';
     h += '<details class="osn-howto"><summary>How to use this chapter</summary><ul class="osn-how">' +
-      '<li>Work through the sections in order: each one builds on the normal physiology in the Introduction.</li>' +
-      '<li><strong>Going Deeper</strong> boxes are required for RN students and optional for PN students.</li>' +
-      '<li>Test yourself with the two unfolding cases and ' + nq + ' practice questions. Questions tagged <strong>Core</strong> are for all students; questions tagged <strong>RN</strong> describe more complex, less predictable client situations. Every question has a rationale.</li>' +
+      OSN_PAGE["osn-site-tidy.1"] +
+      '' +
+      '<li>Test yourself with the unfolding case and ' + nq + ' practice questions. Questions tagged <strong>Core</strong> are for all students; questions tagged <strong>RN</strong> describe more complex, less predictable client situations. Every question has a rationale.</li>' +
       '<li>Use the search box to find any term in the chapter, and the Key Terms page to study ' + nt + ' terms as flashcards.</li>' +
       '<li>Your progress and answers are saved in this browser on this device only.</li></ul></details>';
     h += '<h2 class="osn-h2">In this chapter</h2><ul class="osn-toc">' +
@@ -457,147 +672,6 @@ if(OSN_PAGE.not.indexOf("osn-side-menu") < 0) try{
     });
   }
   new MutationObserver(again).observe(list, {childList: true, subtree: true});
-})();
-
-}catch(e){ setTimeout(function(){ throw e; }); }
-/*#osn-formats*/
-if(OSN_PAGE.not.indexOf("osn-formats") < 0) try{
-
-/* Question formats beyond multiple choice and select-all: calc (typed number), order, matrix and bowtie.
-   Every chapter has its own page code, which only knows options A to F. A question with a "type" therefore reaches that code as
-   a two-way question, right (option a) or wrong (option b), so scores, progress and "Try again" keep working. This script hides
-   those options, shows the real question, marks it, and passes the result on.
-   Data: type; key; and opts (order), rows + cols (matrix), groups [{label, opts, key}] (bowtie) or unit + tol (calc);
-   answer is the key in words. The PDF prints the same fields (_tools/medsurg_pdf/build_medsurg_pdf.py). */
-(function(){
-  "use strict";
-  var main = document.querySelector("main"), D; if(!main) return;
-  try { D = JSON.parse(document.getElementById("data").textContent); } catch(e){ return; }
-  var Q = {}, AZ = "abcdefghij"; (D.questions || []).forEach(function(q){ if(q.type) Q[q.id] = q; });
-  if(!Object.keys(Q).length) return;
-  var KEY = "osn-qf-" + (D.meta && D.meta.store || location.pathname), S = {}, busy = false;
-  try { S = JSON.parse(localStorage.getItem(KEY)) || {}; } catch(e){}
-  function save(){ try { localStorage.setItem(KEY, JSON.stringify(S)); } catch(e){} }
-  function el(t, a, h){ var e = document.createElement(t); for(var k in a || {}) e.setAttribute(k, a[k]); if(h != null) e.innerHTML = h; return e; }
-  function arr(l){ return Array.prototype.slice.call(l); }
-  function plain(h){ return el("div", null, h).textContent; }
-  function natives(card){ return arr(card.querySelectorAll(".bk-opt")).filter(function(o){ return !o.closest(".qf"); }); }
-  function button(card, re){ return arr(card.querySelectorAll("button")).filter(function(b){ return !b.closest(".qf") && !b.classList.contains("bk-opt") && re.test(b.textContent); })[0]; }
-  function idOf(card){
-    var i = natives(card)[0], n = i && i.querySelector("input"), s = [card.id, card.getAttribute("data-q"), card.getAttribute("data-qid"), n && n.name, n && n.id, i && i.getAttribute("data-q"), i && i.id];
-    for(var k = 0; k < s.length; k++){ var m = /(?:^|[^a-z])(q\d+)(?!\d)/i.exec(s[k] || ""); if(m) return m[1]; }
-  }
-  function cardOf(id){ return arr(main.querySelectorAll(".bk-q")).filter(function(c){ return (c.getAttribute("data-qf") || idOf(c)) === id; })[0]; }
-
-  function select(n, label){ var s = el("select", {"aria-label": label}); s.appendChild(el("option", {value: ""}, "–")); for(var i = 0; i < n; i++) s.appendChild(el("option", {value: i}, String(i + 1))); return s; }
-  function build(q){
-    var w = el("div", {"class": "qf", role: "group", "aria-label": "Your answer"}), nm = "qf-" + q.id;
-    if(q.type === "calc"){
-      var l = el("label", {"class": "qf-num"}, "Your answer"); l.appendChild(el("input", {type: "text", inputmode: "decimal", autocomplete: "off"})); l.appendChild(el("span", null, q.unit)); w.appendChild(l);
-    } else if(q.type === "order"){
-      w.appendChild(el("p", {"class": "qf-hint"}, "Choose the place of each step, from 1 to " + q.opts.length + "."));
-      q.opts.forEach(function(o, i){ var L = AZ[i].toUpperCase(), r = el("div", {"class": "qf-row"}); r.appendChild(select(q.opts.length, "Place of step " + L + ": " + plain(o))); r.appendChild(el("b", null, L + ".")); r.appendChild(el("span", null, o)); w.appendChild(r); });
-    } else if(q.type === "matrix"){
-      w.appendChild(el("p", {"class": "qf-hint"}, "Choose one answer for each row."));
-      var t = '<table class="qf-tab"><thead><tr><th scope="col"><span>Row</span></th>' + q.cols.map(function(c){ return '<th scope="col">' + c + "</th>"; }).join("") + "</tr></thead><tbody>";
-      q.rows.forEach(function(r, i){ t += '<tr><th scope="row">' + (i + 1) + ". " + r + "</th>" + q.cols.map(function(c, j){
-        return '<td><label><input type="radio" name="' + nm + "-" + i + '" value="' + j + '" aria-label="' + plain("Row " + (i + 1) + ": " + c).replace(/"/g, "&quot;") + '"><span>' + c + "</span></label></td>"; }).join("") + "</tr>"; });
-      w.appendChild(el("div", null, t + "</tbody></table>"));
-    } else {
-      var b = el("div", {"class": "qf-bow"});
-      q.groups.forEach(function(g, i){
-        var f = el("fieldset"); f.appendChild(el("legend", null, g.label + " (choose " + (g.key.length > 1 ? "two" : "one") + ")"));
-        g.opts.forEach(function(o, j){ f.appendChild(el("label", {"class": "qf-pick"}, '<input type="' + (g.key.length > 1 ? "checkbox" : "radio") + '" name="' + nm + "-" + i + '" value="' + AZ[j] + '"><b>' + AZ[j].toUpperCase() + ".</b><span>" + o + "</span>")); });
-        b.appendChild(f);
-      });
-      w.appendChild(b);
-    }
-    var msg = el("p", {"class": "qf-msg", role: "status"}); w.appendChild(msg);
-    /* keep the chapter's own click and change handlers away from these controls */
-    ["click", "change", "input", "keyup"].forEach(function(e){ w.addEventListener(e, function(ev){ ev.stopPropagation(); }); });
-    w.addEventListener("input", function(){ msg.textContent = ""; });
-    w.addEventListener("keydown", function(ev){ ev.stopPropagation(); if(ev.key === "Enter" && q.type === "calc"){ ev.preventDefault(); check(q.id); } });
-    return w;
-  }
-  function read(q, w){
-    if(q.type === "calc"){ var v = w.querySelector("input").value.trim().replace(/[\s\u00a0,]+/g, ""); return /^\d*\.?\d+$/.test(v) ? v : null; }
-    if(q.type === "order"){ var o = [], full = true; arr(w.querySelectorAll("select")).forEach(function(s, i){ if(s.value === "" || o[+s.value]) full = false; else o[+s.value] = AZ[i]; }); return full ? o : null; }
-    if(q.type === "matrix"){ var m = q.rows.map(function(_, i){ var c = w.querySelector('input[name="qf-' + q.id + "-" + i + '"]:checked'); return c ? +c.value : null; }); return m.indexOf(null) < 0 ? m : null; }
-    var g = q.groups.map(function(_, i){ return arr(w.querySelectorAll('input[name="qf-' + q.id + "-" + i + '"]:checked')).map(function(c){ return c.value; }); });
-    return g.every(function(x, i){ return x.length === q.groups[i].key.length; }) ? g : null;
-  }
-  var NAME = {calc: "Calculation", order: "Put in order", matrix: "Matrix", bowtie: "Bow-tie"};
-  var MISS = {calc: "Type a number first.", order: "Give every step a different place first.", matrix: "Choose one answer in every row first.", bowtie: "Choose two actions, one condition and two things to monitor first."};
-  function right(q, g){
-    if(q.type === "calc") return Math.abs(parseFloat(g) - parseFloat(q.key)) <= (q.tol || 0) + 1e-9;
-    if(q.type === "bowtie") return q.groups.every(function(x, i){ return x.key.slice().sort().join() === g[i].slice().sort().join(); });
-    return q.key.join() === g.join();
-  }
-  function tone(e, ok){ e.classList.add(ok ? "qf-good" : "qf-bad"); }
-  function fill(q, w, g){
-    function mark(e, ok, say){ tone(e, ok); if(say) e.appendChild(el("span", {"class": "qf-say"}, say)); }
-    if(q.type === "calc"){ var n = w.querySelector("input"); if(g){ n.value = g; tone(n, right(q, g)); } }
-    else if(q.type === "order") arr(w.querySelectorAll(".qf-row")).forEach(function(r, i){ var s = r.querySelector("select"), k = q.key.indexOf(AZ[i]); if(g){ s.value = String(g.indexOf(AZ[i])); tone(s, g[k] === AZ[i]); if(g[k] !== AZ[i]) r.appendChild(el("span", {"class": "qf-say"}, "Place " + (k + 1))); } });
-    else if(q.type === "matrix") q.rows.forEach(function(_, i){ arr(w.querySelectorAll('input[name="qf-' + q.id + "-" + i + '"]')).forEach(function(r, j){ r.checked = !!g && g[i] === j; if(j === q.key[i]) mark(r.closest("label"), true); else if(r.checked) mark(r.closest("label"), false); }); });
-    else q.groups.forEach(function(x, i){ arr(w.querySelectorAll('input[name="qf-' + q.id + "-" + i + '"]')).forEach(function(r){ r.checked = !!g && g[i].indexOf(r.value) > -1; if(x.key.indexOf(r.value) > -1) mark(r.closest("label"), true, "Correct"); else if(r.checked) mark(r.closest("label"), false, "Not correct"); }); });
-    arr(w.querySelectorAll("input,select")).forEach(function(x){ x.disabled = true; });
-  }
-  /* "Answer: A" in the chapter's own feedback becomes the answer in words */
-  function verdict(q, card, w){
-    var t = document.createTreeWalker(card, NodeFilter.SHOW_TEXT), n, re = /((?:the )?(?:correct )?answers?(?: is|:|s:)?\s*)([A-F](?:, [A-F])*)?\.?\s*$/i, hit = null;
-    while((n = t.nextNode())){
-      if(w.contains(n) || n.parentElement.closest("button,legend")) continue;
-      if(hit){ var m2 = /^\s*[A-F]\.?\s*$/.exec(n.data); if(m2) n.data = q.answer + "."; hit = null; if(m2) return; }
-      var m = re.exec(n.data); if(!m || !/(is|:)\s*$/i.test(m[1])) continue;
-      if(m[2]){ n.data = n.data.slice(0, m.index) + m[1] + q.answer + "."; return; }
-      hit = n;
-    }
-    var v = card.querySelector(".verdict,.fb");
-    if(v && !w.contains(v) && !v.querySelector(".qf-ans")) v.insertAdjacentHTML(v.classList.contains("verdict") ? "beforeend" : "afterend", ' <span class="qf-ans">Answer: ' + q.answer + ".</span>");
-  }
-  function done(card){ return natives(card).some(function(o){ var li = o.closest("li"); return /\b(correct|right)\b/.test(o.className + " " + (li ? li.className : "")); }); }
-  function dress(card){
-    var id = card.getAttribute("data-qf") || idOf(card), q = Q[id]; if(!q) return;
-    var nat = natives(card); if(!nat.length) return;
-    var state = done(card) ? "done" : "open", w = card.querySelector(".qf");
-    if(w && w.getAttribute("data-state") === state) return;
-    if(w){ w.remove(); if(state === "open"){ delete S[id]; save(); } }
-    card.setAttribute("data-qf", id);
-    nat.forEach(function(o){ (o.closest("li") || o).classList.add("qf-native"); });
-    var tw = document.createTreeWalker(card, NodeFilter.SHOW_TEXT), n;      /* the card's own label for the format */
-    while((n = tw.nextNode())) if(n.data.length < 90 && !n.parentElement.closest(".qf-native,button")) n.data = n.data.replace(/\b(multiple[- ]choice|single answer|(choose|select) one( answer)?|one answer)\b/i, NAME[q.type]);
-    w = build(q); w.setAttribute("data-state", state);
-    var at = nat[0].closest("ul,ol"); if(!at || !card.contains(at)) at = nat[0];
-    while(at.parentElement !== card && at.parentElement.tagName !== "FIELDSET" && at.parentElement.children.length === natives(card).length) at = at.parentElement;
-    at.parentNode.insertBefore(w, at);
-    var c = button(card, /check answer/i); if(c && state === "open") c.disabled = false;
-    if(state === "done"){ fill(q, w, S[id]); verdict(q, card, w); }
-  }
-  function check(id){
-    var card = cardOf(id), q = Q[id], w = card && card.querySelector(".qf"); if(!w || w.getAttribute("data-state") === "done") return;
-    var g = read(q, w);
-    if(g === null){ w.querySelector(".qf-msg").textContent = MISS[q.type]; return; }
-    S[id] = g; save();
-    var pick = right(q, g) ? 0 : 1, o = natives(card)[pick], inp = o.querySelector("input");
-    obs.disconnect(); w.remove();                           /* the chapter's code must only see its own options */
-    if(inp){ if(!inp.checked) inp.click(); } else o.click();
-    var again = function(){ var c = cardOf(id) || card, b = button(c, /check answer/i); if(b){ busy = true; b.disabled = false; b.click(); busy = false; } setTimeout(run, 0); };
-    setTimeout(again, 0);
-  }
-  main.addEventListener("click", function(e){
-    if(busy) return;
-    var b = e.target.closest && e.target.closest("button"); if(!b || b.closest(".qf") || b.classList.contains("bk-opt")) return;
-    var card = b.closest(".bk-q"), id = card && (card.getAttribute("data-qf") || idOf(card)); if(!id || !Q[id]) return;
-    if(!/check answer/i.test(b.textContent)){               /* Try again: the chapter's code must not meet these controls */
-      var w = card.querySelector(".qf"); if(w){ obs.disconnect(); w.remove(); delete S[id]; save(); setTimeout(run, 0); }
-      return;
-    }
-    e.preventDefault(); e.stopImmediatePropagation(); check(id);
-  }, true);
-  var obs = new MutationObserver(run);
-  function run(){ obs.disconnect(); try { arr(main.querySelectorAll(".bk-q")).forEach(dress); } catch(e){ if(window.console) console.error(e); } finally { obs.observe(main, {childList: true, subtree: true, attributes: true, attributeFilter: ["class"]}); } }
-  window.addEventListener("hashchange", function(){ setTimeout(run, 0); });
-  run();
 })();
 
 }catch(e){ setTimeout(function(){ throw e; }); }
@@ -1245,6 +1319,30 @@ if(OSN_PAGE.not.indexOf("osn-outline") < 0) try{
 })();
 
 }catch(e){ setTimeout(function(){ throw e; }); }
+/*#osn-reread*/
+if(OSN_PAGE.not.indexOf("osn-reread") < 0) try{
+
+/* After a question is answered: a link to the skill it tests. Each question names its skill in the chapter data.
+   Clinical Nursing Skills only: the explanations in Medical-Surgical Nursing link to their sections themselves (optimize_site.py) */
+(function(){
+  var D = JSON.parse(document.getElementById("data").textContent), Q = {}, P = {};
+  D.questions.forEach(function(q){ Q[q.id] = q; });
+  D.pages.forEach(function(p){ var m = /^\d+\.\d+/.exec(p.title); if(m) P[m[0]] = p; });
+  function draw(){
+    [].forEach.call(document.querySelectorAll('main .q[id^="card-"] .feedback'), function(f){
+      var q = Q[f.closest(".q").id.slice(5)];
+      if(!q || !f.querySelector(".verdict + div") || f.querySelector(".osn-reread")) return;      /* not answered yet, or done */
+      var L = (q.skill || []).map(function(s){ return P[s]; }).filter(Boolean), p = document.createElement("p"); if(!L.length) return;
+      p.className = "osn-reread"; p.append("Read again: ");
+      L.forEach(function(x, i){ var a = document.createElement("a"); a.href = "#" + x.id; a.textContent = x.title; p.append(i ? ", " : "", a); });
+      f.append(p);
+    });
+  }
+  function soon(){ setTimeout(draw, 0); setTimeout(draw, 80); }
+  document.addEventListener("click", soon); window.addEventListener("hashchange", soon); soon();
+})();
+
+}catch(e){ setTimeout(function(){ throw e; }); }
 /*#osn-book*/
 if(OSN_PAGE.not.indexOf("osn-book") < 0) try{
 
@@ -1353,14 +1451,23 @@ if(OSN_PAGE.not.indexOf("osn-book") < 0) try{
   var obs = new MutationObserver(run);
   function arrows(){   /* the same arrows in every chapter, on the start page too */
     document.querySelectorAll(".pager a > :first-child").forEach(function(e){
-      var t = e.textContent.trim(); if(!e.children.length && /^(Previous|Next)$/.test(t)) e.textContent = t === "Next" ? "Next \u2192" : "\u2190 Previous";
-      var x = e.nextSibling, y = x && x.textContent.replace(/^\s*\u2190\s*|\s*\u2192\s*$/g, "");   /* one arrow for each link */
+      var t = e.textContent.trim(); if(!e.children.length && /^(Previous|Next)$/.test(t)) e.textContent = t === "Next" ? "Next \u203a" : "\u2039 Previous";
+      var x = e.nextSibling, y = x && x.textContent.replace(/^\s*[\u2190\u2039]\s*|\s*[\u2192\u203a]\s*$/g, "");   /* one arrow for each link */
       if(x && !(x.children && x.children.length) && y !== x.textContent) x.textContent = y;
     });
     document.querySelectorAll(".pager > a").forEach(function(a){   /* links that are only a title and an arrow get the same label line */
-      var t = a.textContent.trim(), m = !a.children.length && (/^(\u2190)\s*(.+)$/.exec(t) || /^(.+?)\s*(\u2192)$/.exec(t)); if(!m) return;
-      var back = m[1] === "\u2190", s = document.createElement("small"); s.textContent = back ? "\u2190 Previous" : "Next \u2192";
+      var t = a.textContent.trim(), m = !a.children.length && (/^([\u2190\u2039])\s*(.+)$/.exec(t) || /^(.+?)\s*([\u2192\u203a])$/.exec(t)); if(!m) return;
+      var back = /^[\u2190\u2039]$/.test(m[1]), s = document.createElement("small"); s.textContent = back ? "\u2039 Previous" : "Next \u203a";
       a.textContent = back ? m[2] : m[1]; a.insertBefore(s, a.firstChild);
+    });
+    /* a chevron in place of an arrow at the start or end of a button or link. Arrows inside the text of the chapter stay. */
+    document.querySelectorAll("button,a[href]").forEach(function(b){
+      if(!/^\s*\u2190|\u2192\s*$/.test(b.textContent) && !b.querySelector("small,span")) return;
+      var w = document.createTreeWalker(b, NodeFilter.SHOW_TEXT), t, s;
+      while((t = w.nextNode())){
+        s = t.data.replace(/^(\s*)\u2190(?=\s)/, "$1\u2039").replace(/(\s)\u2192(\s*)$/, "$1\u203a$2");
+        if(s !== t.data) t.data = s;
+      }
     });
   }
   /* a number stays on the same line as its unit ("2 mmol/L"), and in a heading "12-Lead" stays whole. Only what is shown changes, not the chapter's text. */
