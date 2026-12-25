@@ -52,6 +52,16 @@ label { display: block; margin: 26px 0 6px; font-weight: 700; color: var(--prima
 .files .what { flex: 1 1 18rem; }
 .files .what strong { display: block; color: var(--primary); }
 .files .what span { color: var(--muted); font-size: .9375rem; }
+h3 { margin: 30px 0 10px; font-size: 1.125rem; line-height: 1.3; color: var(--primary); }
+ol { margin: 0 0 16px; padding-left: 1.4rem; font-size: 1.0625rem; max-width: 70ch; }
+.files .dl { display: flex; flex-wrap: wrap; gap: 8px; }
+.files.chapters li { padding: 10px 0; }
+h4 { margin: 22px 0 2px; font-size: .9375rem; line-height: 1.3; letter-spacing: .02em; color: var(--muted); }
+.files.chapters .what strong { font-weight: 600; }
+.btn.sm { padding: 8px 12px; font-size: .875rem; }
+.msg.note { max-width: 70ch; font-size: 1rem; }
+.jump { margin: 22px 0 0; }
+[id] { scroll-margin-top: 16px; }
 .quiet { color: var(--muted); }
 .out { margin: 44px 0 0; }
 a:focus-visible, input:focus-visible, button:focus-visible { outline: 3px solid var(--red); outline-offset: 2px; }
@@ -77,17 +87,220 @@ a:focus-visible, input:focus-visible, button:focus-visible { outline: 3px solid 
 	<h1>Faculty resources</h1>
 	<p>These resources are for instructors. Please do not share them, or the access code, with students.</p>
 
-	<h2>Resources</h2>
-	<!-- To add a resource: save the file in this folder, copy the list below out of this comment,
-	     change its title, its one-line description and its file name, and delete the "Nothing has been added yet" paragraph.
-	     One <li> for each file.
+	<div class="btn-row jump">
+		<a class="btn outline go" href="#ehr-simulator">EHR simulator</a>
+		<a class="btn outline go" href="#test-banks">Test banks</a>
+	</div>
 
+	<h2 id="ehr-simulator">EHR simulator</h2>
+	<!-- How this folder is laid out, and how to add a resource: see README.md in this folder.
+	     In short: save the file in the folder for its group (EHR_Simulator, or Test_Banks and the book), then copy one list item and
+	     change its title, its one-line description and its address. A new group gets its own folder, heading and list. -->
 	<ul class="files">
-		<li><span class="what"><strong>Title of the resource</strong><span>PDF. One line about what it is.</span></span>
-			<a class="btn outline go" href="/faculty/File_Name.pdf">Open</a></li>
+		<li><span class="what"><strong>EHR simulator: instructor guide</strong><span>PDF, 207 pages, 2.6 MB. The timeline, patient states, prescriber scripts and debrief key for each of the 31 simulations, and the set-up for a hybrid simulation with a manikin.</span></span>
+			<a class="btn outline go" href="/faculty/EHR_Simulator/EHR_Simulator_Instructor_Guide.pdf">Open</a></li>
+		<li><span class="what"><strong lang="fr-CA">Simulateur de DSE : guide de l’enseignant</strong><span lang="fr-CA">PDF, 222 pages, 2,8 Mo. Le même guide en français, pour le simulateur en français.</span></span>
+			<a class="btn outline go" href="/faculty/EHR_Simulator/Simulateur_DSE_Guide_de_l_enseignant.pdf" hreflang="fr-CA">Ouvrir</a></li>
 	</ul>
-	-->
-	<p class="quiet">Nothing has been added yet.</p>
+
+	<h2 id="test-banks">Test banks</h2>
+	<h3>Medical-Surgical Nursing: A Canadian Open Text</h3>
+	<p>For each of the 36 chapters there are 20 questions written for the REx-PN and 20 written for the NCLEX-RN: 1,440 questions in all. Every question is new, and none repeats a case, example or question from the textbook. Each set has 15 multiple-choice questions, 4 select-all-that-apply questions and 1 calculation.</p>
+	<p>The <strong>Word</strong> file for a chapter holds both sets, with the answer, the rationale and the labels for every question (cognitive level, clinical judgment step, client need, learning outcome and entry-to-practice competencies). The <strong>REx-PN</strong> and <strong>NCLEX-RN</strong> files are Canvas import files (QTI .zip), one for each set.</p>
+	<p class="msg note">Draft of December 24, 2026, not yet reviewed by the author: check each key before a graded test. If you would change a question, please email me.</p>
+
+	<h3>Everything at once</h3>
+	<ul class="files">
+		<li><span class="what"><strong>All 36 Word files</strong><span>One .zip file, 2.2 MB.</span></span>
+			<a class="btn outline go" href="/faculty/Test_Banks/Medical-Surgical_Nursing/All_Word_Test_Banks.zip" download>Download</a></li>
+		<li><span class="what"><strong>All 36 Canvas files, REx-PN sets</strong><span>One .zip file, 0.5 MB. Unzip it once; leave the chapter files inside it zipped.</span></span>
+			<a class="btn outline go" href="/faculty/Test_Banks/Medical-Surgical_Nursing/All_Canvas_REx-PN.zip" download>Download</a></li>
+		<li><span class="what"><strong>All 36 Canvas files, NCLEX-RN sets</strong><span>One .zip file, 0.5 MB. Unzip it once; leave the chapter files inside it zipped.</span></span>
+			<a class="btn outline go" href="/faculty/Test_Banks/Medical-Surgical_Nursing/All_Canvas_NCLEX-RN.zip" download>Download</a></li>
+	</ul>
+
+	<h3>By chapter</h3>
+	<h4>Unit I: Foundations of Canadian Medical-Surgical Practice</h4>
+	<ul class="files chapters">
+		<li><span class="what"><strong>Chapter 1: Medical-Surgical Nursing in Canada</strong></span>
+			<span class="dl"><a class="btn outline go sm" href="/faculty/Test_Banks/Medical-Surgical_Nursing/Word/Ch01_Medical-Surgical_Nursing_in_Canada_Test_Bank.docx" download aria-label="Chapter 1, Word file">Word</a>
+			<a class="btn outline go sm" href="/faculty/Test_Banks/Medical-Surgical_Nursing/Canvas_import/Ch01_Medical-Surgical_Nursing_in_Canada_REx-PN.zip" download aria-label="Chapter 1, Canvas file, REx-PN set">REx-PN</a>
+			<a class="btn outline go sm" href="/faculty/Test_Banks/Medical-Surgical_Nursing/Canvas_import/Ch01_Medical-Surgical_Nursing_in_Canada_NCLEX-RN.zip" download aria-label="Chapter 1, Canvas file, NCLEX-RN set">NCLEX-RN</a></span></li>
+		<li><span class="what"><strong>Chapter 2: Equity, Cultural Safety and Indigenous Health</strong></span>
+			<span class="dl"><a class="btn outline go sm" href="/faculty/Test_Banks/Medical-Surgical_Nursing/Word/Ch02_Equity_Cultural_Safety_and_Indigenous_Health_Test_Bank.docx" download aria-label="Chapter 2, Word file">Word</a>
+			<a class="btn outline go sm" href="/faculty/Test_Banks/Medical-Surgical_Nursing/Canvas_import/Ch02_Equity_Cultural_Safety_and_Indigenous_Health_REx-PN.zip" download aria-label="Chapter 2, Canvas file, REx-PN set">REx-PN</a>
+			<a class="btn outline go sm" href="/faculty/Test_Banks/Medical-Surgical_Nursing/Canvas_import/Ch02_Equity_Cultural_Safety_and_Indigenous_Health_NCLEX-RN.zip" download aria-label="Chapter 2, Canvas file, NCLEX-RN set">NCLEX-RN</a></span></li>
+		<li><span class="what"><strong>Chapter 3: Fluid, Electrolyte, and Acid–Base Imbalances</strong></span>
+			<span class="dl"><a class="btn outline go sm" href="/faculty/Test_Banks/Medical-Surgical_Nursing/Word/Ch03_Fluid_Electrolyte_and_Acid-Base_Imbalances_Test_Bank.docx" download aria-label="Chapter 3, Word file">Word</a>
+			<a class="btn outline go sm" href="/faculty/Test_Banks/Medical-Surgical_Nursing/Canvas_import/Ch03_Fluid_Electrolyte_and_Acid-Base_Imbalances_REx-PN.zip" download aria-label="Chapter 3, Canvas file, REx-PN set">REx-PN</a>
+			<a class="btn outline go sm" href="/faculty/Test_Banks/Medical-Surgical_Nursing/Canvas_import/Ch03_Fluid_Electrolyte_and_Acid-Base_Imbalances_NCLEX-RN.zip" download aria-label="Chapter 3, Canvas file, NCLEX-RN set">NCLEX-RN</a></span></li>
+		<li><span class="what"><strong>Chapter 4: Inflammation, Infection, and Sepsis</strong></span>
+			<span class="dl"><a class="btn outline go sm" href="/faculty/Test_Banks/Medical-Surgical_Nursing/Word/Ch04_Inflammation_Infection_and_Sepsis_Test_Bank.docx" download aria-label="Chapter 4, Word file">Word</a>
+			<a class="btn outline go sm" href="/faculty/Test_Banks/Medical-Surgical_Nursing/Canvas_import/Ch04_Inflammation_Infection_and_Sepsis_REx-PN.zip" download aria-label="Chapter 4, Canvas file, REx-PN set">REx-PN</a>
+			<a class="btn outline go sm" href="/faculty/Test_Banks/Medical-Surgical_Nursing/Canvas_import/Ch04_Inflammation_Infection_and_Sepsis_NCLEX-RN.zip" download aria-label="Chapter 4, Canvas file, NCLEX-RN set">NCLEX-RN</a></span></li>
+		<li><span class="what"><strong>Chapter 5: Pain Assessment and Management</strong></span>
+			<span class="dl"><a class="btn outline go sm" href="/faculty/Test_Banks/Medical-Surgical_Nursing/Word/Ch05_Pain_Assessment_and_Management_Test_Bank.docx" download aria-label="Chapter 5, Word file">Word</a>
+			<a class="btn outline go sm" href="/faculty/Test_Banks/Medical-Surgical_Nursing/Canvas_import/Ch05_Pain_Assessment_and_Management_REx-PN.zip" download aria-label="Chapter 5, Canvas file, REx-PN set">REx-PN</a>
+			<a class="btn outline go sm" href="/faculty/Test_Banks/Medical-Surgical_Nursing/Canvas_import/Ch05_Pain_Assessment_and_Management_NCLEX-RN.zip" download aria-label="Chapter 5, Canvas file, NCLEX-RN set">NCLEX-RN</a></span></li>
+		<li><span class="what"><strong>Chapter 6: Recognizing Deterioration and Shock</strong></span>
+			<span class="dl"><a class="btn outline go sm" href="/faculty/Test_Banks/Medical-Surgical_Nursing/Word/Ch06_Recognizing_Deterioration_and_Shock_Test_Bank.docx" download aria-label="Chapter 6, Word file">Word</a>
+			<a class="btn outline go sm" href="/faculty/Test_Banks/Medical-Surgical_Nursing/Canvas_import/Ch06_Recognizing_Deterioration_and_Shock_REx-PN.zip" download aria-label="Chapter 6, Canvas file, REx-PN set">REx-PN</a>
+			<a class="btn outline go sm" href="/faculty/Test_Banks/Medical-Surgical_Nursing/Canvas_import/Ch06_Recognizing_Deterioration_and_Shock_NCLEX-RN.zip" download aria-label="Chapter 6, Canvas file, NCLEX-RN set">NCLEX-RN</a></span></li>
+	</ul>
+	<h4>Unit II: Cross-Cutting Clinical Priorities in Adult Care</h4>
+	<ul class="files chapters">
+		<li><span class="what"><strong>Chapter 7: Perioperative Nursing</strong></span>
+			<span class="dl"><a class="btn outline go sm" href="/faculty/Test_Banks/Medical-Surgical_Nursing/Word/Ch07_Perioperative_Nursing_Test_Bank.docx" download aria-label="Chapter 7, Word file">Word</a>
+			<a class="btn outline go sm" href="/faculty/Test_Banks/Medical-Surgical_Nursing/Canvas_import/Ch07_Perioperative_Nursing_REx-PN.zip" download aria-label="Chapter 7, Canvas file, REx-PN set">REx-PN</a>
+			<a class="btn outline go sm" href="/faculty/Test_Banks/Medical-Surgical_Nursing/Canvas_import/Ch07_Perioperative_Nursing_NCLEX-RN.zip" download aria-label="Chapter 7, Canvas file, NCLEX-RN set">NCLEX-RN</a></span></li>
+		<li><span class="what"><strong>Chapter 8: Older Adults in Acute Care</strong></span>
+			<span class="dl"><a class="btn outline go sm" href="/faculty/Test_Banks/Medical-Surgical_Nursing/Word/Ch08_Older_Adults_in_Acute_Care_Test_Bank.docx" download aria-label="Chapter 8, Word file">Word</a>
+			<a class="btn outline go sm" href="/faculty/Test_Banks/Medical-Surgical_Nursing/Canvas_import/Ch08_Older_Adults_in_Acute_Care_REx-PN.zip" download aria-label="Chapter 8, Canvas file, REx-PN set">REx-PN</a>
+			<a class="btn outline go sm" href="/faculty/Test_Banks/Medical-Surgical_Nursing/Canvas_import/Ch08_Older_Adults_in_Acute_Care_NCLEX-RN.zip" download aria-label="Chapter 8, Canvas file, NCLEX-RN set">NCLEX-RN</a></span></li>
+		<li><span class="what"><strong>Chapter 9: Cancer Care</strong></span>
+			<span class="dl"><a class="btn outline go sm" href="/faculty/Test_Banks/Medical-Surgical_Nursing/Word/Ch09_Cancer_Care_Test_Bank.docx" download aria-label="Chapter 9, Word file">Word</a>
+			<a class="btn outline go sm" href="/faculty/Test_Banks/Medical-Surgical_Nursing/Canvas_import/Ch09_Cancer_Care_REx-PN.zip" download aria-label="Chapter 9, Canvas file, REx-PN set">REx-PN</a>
+			<a class="btn outline go sm" href="/faculty/Test_Banks/Medical-Surgical_Nursing/Canvas_import/Ch09_Cancer_Care_NCLEX-RN.zip" download aria-label="Chapter 9, Canvas file, NCLEX-RN set">NCLEX-RN</a></span></li>
+		<li><span class="what"><strong>Chapter 10: Palliative and End-of-Life Care</strong></span>
+			<span class="dl"><a class="btn outline go sm" href="/faculty/Test_Banks/Medical-Surgical_Nursing/Word/Ch10_Palliative_and_End-of-Life_Care_Test_Bank.docx" download aria-label="Chapter 10, Word file">Word</a>
+			<a class="btn outline go sm" href="/faculty/Test_Banks/Medical-Surgical_Nursing/Canvas_import/Ch10_Palliative_and_End-of-Life_Care_REx-PN.zip" download aria-label="Chapter 10, Canvas file, REx-PN set">REx-PN</a>
+			<a class="btn outline go sm" href="/faculty/Test_Banks/Medical-Surgical_Nursing/Canvas_import/Ch10_Palliative_and_End-of-Life_Care_NCLEX-RN.zip" download aria-label="Chapter 10, Canvas file, NCLEX-RN set">NCLEX-RN</a></span></li>
+		<li><span class="what"><strong>Chapter 11: Substance Use in Acute Care</strong></span>
+			<span class="dl"><a class="btn outline go sm" href="/faculty/Test_Banks/Medical-Surgical_Nursing/Word/Ch11_Substance_Use_in_Acute_Care_Test_Bank.docx" download aria-label="Chapter 11, Word file">Word</a>
+			<a class="btn outline go sm" href="/faculty/Test_Banks/Medical-Surgical_Nursing/Canvas_import/Ch11_Substance_Use_in_Acute_Care_REx-PN.zip" download aria-label="Chapter 11, Canvas file, REx-PN set">REx-PN</a>
+			<a class="btn outline go sm" href="/faculty/Test_Banks/Medical-Surgical_Nursing/Canvas_import/Ch11_Substance_Use_in_Acute_Care_NCLEX-RN.zip" download aria-label="Chapter 11, Canvas file, NCLEX-RN set">NCLEX-RN</a></span></li>
+	</ul>
+	<h4>Unit III: Respiratory Nursing Care</h4>
+	<ul class="files chapters">
+		<li><span class="what"><strong>Chapter 12: Respiratory Assessment and Oxygen Therapy</strong></span>
+			<span class="dl"><a class="btn outline go sm" href="/faculty/Test_Banks/Medical-Surgical_Nursing/Word/Ch12_Respiratory_Assessment_and_Oxygen_Therapy_Test_Bank.docx" download aria-label="Chapter 12, Word file">Word</a>
+			<a class="btn outline go sm" href="/faculty/Test_Banks/Medical-Surgical_Nursing/Canvas_import/Ch12_Respiratory_Assessment_and_Oxygen_Therapy_REx-PN.zip" download aria-label="Chapter 12, Canvas file, REx-PN set">REx-PN</a>
+			<a class="btn outline go sm" href="/faculty/Test_Banks/Medical-Surgical_Nursing/Canvas_import/Ch12_Respiratory_Assessment_and_Oxygen_Therapy_NCLEX-RN.zip" download aria-label="Chapter 12, Canvas file, NCLEX-RN set">NCLEX-RN</a></span></li>
+		<li><span class="what"><strong>Chapter 13: Lower Respiratory Infections and Lung Cancer</strong></span>
+			<span class="dl"><a class="btn outline go sm" href="/faculty/Test_Banks/Medical-Surgical_Nursing/Word/Ch13_Lower_Respiratory_Infections_and_Lung_Cancer_Test_Bank.docx" download aria-label="Chapter 13, Word file">Word</a>
+			<a class="btn outline go sm" href="/faculty/Test_Banks/Medical-Surgical_Nursing/Canvas_import/Ch13_Lower_Respiratory_Infections_and_Lung_Cancer_REx-PN.zip" download aria-label="Chapter 13, Canvas file, REx-PN set">REx-PN</a>
+			<a class="btn outline go sm" href="/faculty/Test_Banks/Medical-Surgical_Nursing/Canvas_import/Ch13_Lower_Respiratory_Infections_and_Lung_Cancer_NCLEX-RN.zip" download aria-label="Chapter 13, Canvas file, NCLEX-RN set">NCLEX-RN</a></span></li>
+		<li><span class="what"><strong>Chapter 14: Obstructive Lung Disease</strong></span>
+			<span class="dl"><a class="btn outline go sm" href="/faculty/Test_Banks/Medical-Surgical_Nursing/Word/Ch14_Obstructive_Lung_Disease_Test_Bank.docx" download aria-label="Chapter 14, Word file">Word</a>
+			<a class="btn outline go sm" href="/faculty/Test_Banks/Medical-Surgical_Nursing/Canvas_import/Ch14_Obstructive_Lung_Disease_REx-PN.zip" download aria-label="Chapter 14, Canvas file, REx-PN set">REx-PN</a>
+			<a class="btn outline go sm" href="/faculty/Test_Banks/Medical-Surgical_Nursing/Canvas_import/Ch14_Obstructive_Lung_Disease_NCLEX-RN.zip" download aria-label="Chapter 14, Canvas file, NCLEX-RN set">NCLEX-RN</a></span></li>
+		<li><span class="what"><strong>Chapter 15: Acute Respiratory Failure and Pulmonary Embolism</strong></span>
+			<span class="dl"><a class="btn outline go sm" href="/faculty/Test_Banks/Medical-Surgical_Nursing/Word/Ch15_Acute_Respiratory_Failure_and_Pulmonary_Embolism_Test_Bank.docx" download aria-label="Chapter 15, Word file">Word</a>
+			<a class="btn outline go sm" href="/faculty/Test_Banks/Medical-Surgical_Nursing/Canvas_import/Ch15_Acute_Respiratory_Failure_and_Pulmonary_Embolism_REx-PN.zip" download aria-label="Chapter 15, Canvas file, REx-PN set">REx-PN</a>
+			<a class="btn outline go sm" href="/faculty/Test_Banks/Medical-Surgical_Nursing/Canvas_import/Ch15_Acute_Respiratory_Failure_and_Pulmonary_Embolism_NCLEX-RN.zip" download aria-label="Chapter 15, Canvas file, NCLEX-RN set">NCLEX-RN</a></span></li>
+	</ul>
+	<h4>Unit IV: Cardiovascular &amp; Vascular Nursing Care</h4>
+	<ul class="files chapters">
+		<li><span class="what"><strong>Chapter 16: Cardiac Assessment and Dysrhythmias</strong></span>
+			<span class="dl"><a class="btn outline go sm" href="/faculty/Test_Banks/Medical-Surgical_Nursing/Word/Ch16_Cardiac_Assessment_and_Dysrhythmias_Test_Bank.docx" download aria-label="Chapter 16, Word file">Word</a>
+			<a class="btn outline go sm" href="/faculty/Test_Banks/Medical-Surgical_Nursing/Canvas_import/Ch16_Cardiac_Assessment_and_Dysrhythmias_REx-PN.zip" download aria-label="Chapter 16, Canvas file, REx-PN set">REx-PN</a>
+			<a class="btn outline go sm" href="/faculty/Test_Banks/Medical-Surgical_Nursing/Canvas_import/Ch16_Cardiac_Assessment_and_Dysrhythmias_NCLEX-RN.zip" download aria-label="Chapter 16, Canvas file, NCLEX-RN set">NCLEX-RN</a></span></li>
+		<li><span class="what"><strong>Chapter 17: Coronary Artery Disease and Acute Coronary Syndromes</strong></span>
+			<span class="dl"><a class="btn outline go sm" href="/faculty/Test_Banks/Medical-Surgical_Nursing/Word/Ch17_Coronary_Artery_Disease_and_Acute_Coronary_Syndromes_Test_Bank.docx" download aria-label="Chapter 17, Word file">Word</a>
+			<a class="btn outline go sm" href="/faculty/Test_Banks/Medical-Surgical_Nursing/Canvas_import/Ch17_Coronary_Artery_Disease_and_Acute_Coronary_Syndromes_REx-PN.zip" download aria-label="Chapter 17, Canvas file, REx-PN set">REx-PN</a>
+			<a class="btn outline go sm" href="/faculty/Test_Banks/Medical-Surgical_Nursing/Canvas_import/Ch17_Coronary_Artery_Disease_and_Acute_Coronary_Syndromes_NCLEX-RN.zip" download aria-label="Chapter 17, Canvas file, NCLEX-RN set">NCLEX-RN</a></span></li>
+		<li><span class="what"><strong>Chapter 18: Heart Failure, Valvular and Inflammatory Heart Disease</strong></span>
+			<span class="dl"><a class="btn outline go sm" href="/faculty/Test_Banks/Medical-Surgical_Nursing/Word/Ch18_Heart_Failure_Valvular_and_Inflammatory_Heart_Disease_Test_Bank.docx" download aria-label="Chapter 18, Word file">Word</a>
+			<a class="btn outline go sm" href="/faculty/Test_Banks/Medical-Surgical_Nursing/Canvas_import/Ch18_Heart_Failure_Valvular_and_Inflammatory_Heart_Disease_REx-PN.zip" download aria-label="Chapter 18, Canvas file, REx-PN set">REx-PN</a>
+			<a class="btn outline go sm" href="/faculty/Test_Banks/Medical-Surgical_Nursing/Canvas_import/Ch18_Heart_Failure_Valvular_and_Inflammatory_Heart_Disease_NCLEX-RN.zip" download aria-label="Chapter 18, Canvas file, NCLEX-RN set">NCLEX-RN</a></span></li>
+		<li><span class="what"><strong>Chapter 19: Hypertension</strong></span>
+			<span class="dl"><a class="btn outline go sm" href="/faculty/Test_Banks/Medical-Surgical_Nursing/Word/Ch19_Hypertension_Test_Bank.docx" download aria-label="Chapter 19, Word file">Word</a>
+			<a class="btn outline go sm" href="/faculty/Test_Banks/Medical-Surgical_Nursing/Canvas_import/Ch19_Hypertension_REx-PN.zip" download aria-label="Chapter 19, Canvas file, REx-PN set">REx-PN</a>
+			<a class="btn outline go sm" href="/faculty/Test_Banks/Medical-Surgical_Nursing/Canvas_import/Ch19_Hypertension_NCLEX-RN.zip" download aria-label="Chapter 19, Canvas file, NCLEX-RN set">NCLEX-RN</a></span></li>
+	</ul>
+	<h4>Unit V: Hematologic, Immunologic &amp; Endocrine Care</h4>
+	<ul class="files chapters">
+		<li><span class="what"><strong>Chapter 20: Hematologic Disorders and Transfusion</strong></span>
+			<span class="dl"><a class="btn outline go sm" href="/faculty/Test_Banks/Medical-Surgical_Nursing/Word/Ch20_Hematologic_Disorders_and_Transfusion_Test_Bank.docx" download aria-label="Chapter 20, Word file">Word</a>
+			<a class="btn outline go sm" href="/faculty/Test_Banks/Medical-Surgical_Nursing/Canvas_import/Ch20_Hematologic_Disorders_and_Transfusion_REx-PN.zip" download aria-label="Chapter 20, Canvas file, REx-PN set">REx-PN</a>
+			<a class="btn outline go sm" href="/faculty/Test_Banks/Medical-Surgical_Nursing/Canvas_import/Ch20_Hematologic_Disorders_and_Transfusion_NCLEX-RN.zip" download aria-label="Chapter 20, Canvas file, NCLEX-RN set">NCLEX-RN</a></span></li>
+		<li><span class="what"><strong>Chapter 21: Immunity, Allergy and HIV</strong></span>
+			<span class="dl"><a class="btn outline go sm" href="/faculty/Test_Banks/Medical-Surgical_Nursing/Word/Ch21_Immunity_Allergy_and_HIV_Test_Bank.docx" download aria-label="Chapter 21, Word file">Word</a>
+			<a class="btn outline go sm" href="/faculty/Test_Banks/Medical-Surgical_Nursing/Canvas_import/Ch21_Immunity_Allergy_and_HIV_REx-PN.zip" download aria-label="Chapter 21, Canvas file, REx-PN set">REx-PN</a>
+			<a class="btn outline go sm" href="/faculty/Test_Banks/Medical-Surgical_Nursing/Canvas_import/Ch21_Immunity_Allergy_and_HIV_NCLEX-RN.zip" download aria-label="Chapter 21, Canvas file, NCLEX-RN set">NCLEX-RN</a></span></li>
+		<li><span class="what"><strong>Chapter 22: Diabetes Mellitus</strong></span>
+			<span class="dl"><a class="btn outline go sm" href="/faculty/Test_Banks/Medical-Surgical_Nursing/Word/Ch22_Diabetes_Mellitus_Test_Bank.docx" download aria-label="Chapter 22, Word file">Word</a>
+			<a class="btn outline go sm" href="/faculty/Test_Banks/Medical-Surgical_Nursing/Canvas_import/Ch22_Diabetes_Mellitus_REx-PN.zip" download aria-label="Chapter 22, Canvas file, REx-PN set">REx-PN</a>
+			<a class="btn outline go sm" href="/faculty/Test_Banks/Medical-Surgical_Nursing/Canvas_import/Ch22_Diabetes_Mellitus_NCLEX-RN.zip" download aria-label="Chapter 22, Canvas file, NCLEX-RN set">NCLEX-RN</a></span></li>
+		<li><span class="what"><strong>Chapter 23: Thyroid, Parathyroid, Adrenal and Pituitary Disorders</strong></span>
+			<span class="dl"><a class="btn outline go sm" href="/faculty/Test_Banks/Medical-Surgical_Nursing/Word/Ch23_Thyroid_Parathyroid_Adrenal_and_Pituitary_Disorders_Test_Bank.docx" download aria-label="Chapter 23, Word file">Word</a>
+			<a class="btn outline go sm" href="/faculty/Test_Banks/Medical-Surgical_Nursing/Canvas_import/Ch23_Thyroid_Parathyroid_Adrenal_and_Pituitary_Disorders_REx-PN.zip" download aria-label="Chapter 23, Canvas file, REx-PN set">REx-PN</a>
+			<a class="btn outline go sm" href="/faculty/Test_Banks/Medical-Surgical_Nursing/Canvas_import/Ch23_Thyroid_Parathyroid_Adrenal_and_Pituitary_Disorders_NCLEX-RN.zip" download aria-label="Chapter 23, Canvas file, NCLEX-RN set">NCLEX-RN</a></span></li>
+	</ul>
+	<h4>Unit VI: Gastrointestinal, Hepatic, Biliary &amp; Pancreatic Care</h4>
+	<ul class="files chapters">
+		<li><span class="what"><strong>Chapter 24: Upper Gastrointestinal Disorders and Nutrition</strong></span>
+			<span class="dl"><a class="btn outline go sm" href="/faculty/Test_Banks/Medical-Surgical_Nursing/Word/Ch24_Upper_Gastrointestinal_Disorders_and_Nutrition_Test_Bank.docx" download aria-label="Chapter 24, Word file">Word</a>
+			<a class="btn outline go sm" href="/faculty/Test_Banks/Medical-Surgical_Nursing/Canvas_import/Ch24_Upper_Gastrointestinal_Disorders_and_Nutrition_REx-PN.zip" download aria-label="Chapter 24, Canvas file, REx-PN set">REx-PN</a>
+			<a class="btn outline go sm" href="/faculty/Test_Banks/Medical-Surgical_Nursing/Canvas_import/Ch24_Upper_Gastrointestinal_Disorders_and_Nutrition_NCLEX-RN.zip" download aria-label="Chapter 24, Canvas file, NCLEX-RN set">NCLEX-RN</a></span></li>
+		<li><span class="what"><strong>Chapter 25: Lower Gastrointestinal Disorders</strong></span>
+			<span class="dl"><a class="btn outline go sm" href="/faculty/Test_Banks/Medical-Surgical_Nursing/Word/Ch25_Lower_Gastrointestinal_Disorders_Test_Bank.docx" download aria-label="Chapter 25, Word file">Word</a>
+			<a class="btn outline go sm" href="/faculty/Test_Banks/Medical-Surgical_Nursing/Canvas_import/Ch25_Lower_Gastrointestinal_Disorders_REx-PN.zip" download aria-label="Chapter 25, Canvas file, REx-PN set">REx-PN</a>
+			<a class="btn outline go sm" href="/faculty/Test_Banks/Medical-Surgical_Nursing/Canvas_import/Ch25_Lower_Gastrointestinal_Disorders_NCLEX-RN.zip" download aria-label="Chapter 25, Canvas file, NCLEX-RN set">NCLEX-RN</a></span></li>
+		<li><span class="what"><strong>Chapter 26: Liver, Biliary and Pancreatic Disorders</strong></span>
+			<span class="dl"><a class="btn outline go sm" href="/faculty/Test_Banks/Medical-Surgical_Nursing/Word/Ch26_Liver_Biliary_and_Pancreatic_Disorders_Test_Bank.docx" download aria-label="Chapter 26, Word file">Word</a>
+			<a class="btn outline go sm" href="/faculty/Test_Banks/Medical-Surgical_Nursing/Canvas_import/Ch26_Liver_Biliary_and_Pancreatic_Disorders_REx-PN.zip" download aria-label="Chapter 26, Canvas file, REx-PN set">REx-PN</a>
+			<a class="btn outline go sm" href="/faculty/Test_Banks/Medical-Surgical_Nursing/Canvas_import/Ch26_Liver_Biliary_and_Pancreatic_Disorders_NCLEX-RN.zip" download aria-label="Chapter 26, Canvas file, NCLEX-RN set">NCLEX-RN</a></span></li>
+	</ul>
+	<h4>Unit VII: Renal, Urologic &amp; Reproductive Health Care</h4>
+	<ul class="files chapters">
+		<li><span class="what"><strong>Chapter 27: Acute Kidney Injury and Chronic Kidney Disease</strong></span>
+			<span class="dl"><a class="btn outline go sm" href="/faculty/Test_Banks/Medical-Surgical_Nursing/Word/Ch27_Acute_Kidney_Injury_and_Chronic_Kidney_Disease_Test_Bank.docx" download aria-label="Chapter 27, Word file">Word</a>
+			<a class="btn outline go sm" href="/faculty/Test_Banks/Medical-Surgical_Nursing/Canvas_import/Ch27_Acute_Kidney_Injury_and_Chronic_Kidney_Disease_REx-PN.zip" download aria-label="Chapter 27, Canvas file, REx-PN set">REx-PN</a>
+			<a class="btn outline go sm" href="/faculty/Test_Banks/Medical-Surgical_Nursing/Canvas_import/Ch27_Acute_Kidney_Injury_and_Chronic_Kidney_Disease_NCLEX-RN.zip" download aria-label="Chapter 27, Canvas file, NCLEX-RN set">NCLEX-RN</a></span></li>
+		<li><span class="what"><strong>Chapter 28: Urinary Tract and Prostate Disorders</strong></span>
+			<span class="dl"><a class="btn outline go sm" href="/faculty/Test_Banks/Medical-Surgical_Nursing/Word/Ch28_Urinary_Tract_and_Prostate_Disorders_Test_Bank.docx" download aria-label="Chapter 28, Word file">Word</a>
+			<a class="btn outline go sm" href="/faculty/Test_Banks/Medical-Surgical_Nursing/Canvas_import/Ch28_Urinary_Tract_and_Prostate_Disorders_REx-PN.zip" download aria-label="Chapter 28, Canvas file, REx-PN set">REx-PN</a>
+			<a class="btn outline go sm" href="/faculty/Test_Banks/Medical-Surgical_Nursing/Canvas_import/Ch28_Urinary_Tract_and_Prostate_Disorders_NCLEX-RN.zip" download aria-label="Chapter 28, Canvas file, NCLEX-RN set">NCLEX-RN</a></span></li>
+		<li><span class="what"><strong>Chapter 29: Reproductive and Breast Health in Adult Care</strong></span>
+			<span class="dl"><a class="btn outline go sm" href="/faculty/Test_Banks/Medical-Surgical_Nursing/Word/Ch29_Reproductive_and_Breast_Health_in_Adult_Care_Test_Bank.docx" download aria-label="Chapter 29, Word file">Word</a>
+			<a class="btn outline go sm" href="/faculty/Test_Banks/Medical-Surgical_Nursing/Canvas_import/Ch29_Reproductive_and_Breast_Health_in_Adult_Care_REx-PN.zip" download aria-label="Chapter 29, Canvas file, REx-PN set">REx-PN</a>
+			<a class="btn outline go sm" href="/faculty/Test_Banks/Medical-Surgical_Nursing/Canvas_import/Ch29_Reproductive_and_Breast_Health_in_Adult_Care_NCLEX-RN.zip" download aria-label="Chapter 29, Canvas file, NCLEX-RN set">NCLEX-RN</a></span></li>
+	</ul>
+	<h4>Unit VIII: Neurologic &amp; Cerebrovascular Nursing Care</h4>
+	<ul class="files chapters">
+		<li><span class="what"><strong>Chapter 30: Neurologic Assessment and Increased Intracranial Pressure</strong></span>
+			<span class="dl"><a class="btn outline go sm" href="/faculty/Test_Banks/Medical-Surgical_Nursing/Word/Ch30_Neurologic_Assessment_and_Increased_Intracranial_Pressure_Test_Bank.docx" download aria-label="Chapter 30, Word file">Word</a>
+			<a class="btn outline go sm" href="/faculty/Test_Banks/Medical-Surgical_Nursing/Canvas_import/Ch30_Neurologic_Assessment_and_Increased_Intracranial_Pressure_REx-PN.zip" download aria-label="Chapter 30, Canvas file, REx-PN set">REx-PN</a>
+			<a class="btn outline go sm" href="/faculty/Test_Banks/Medical-Surgical_Nursing/Canvas_import/Ch30_Neurologic_Assessment_and_Increased_Intracranial_Pressure_NCLEX-RN.zip" download aria-label="Chapter 30, Canvas file, NCLEX-RN set">NCLEX-RN</a></span></li>
+		<li><span class="what"><strong>Chapter 31: Stroke</strong></span>
+			<span class="dl"><a class="btn outline go sm" href="/faculty/Test_Banks/Medical-Surgical_Nursing/Word/Ch31_Stroke_Test_Bank.docx" download aria-label="Chapter 31, Word file">Word</a>
+			<a class="btn outline go sm" href="/faculty/Test_Banks/Medical-Surgical_Nursing/Canvas_import/Ch31_Stroke_REx-PN.zip" download aria-label="Chapter 31, Canvas file, REx-PN set">REx-PN</a>
+			<a class="btn outline go sm" href="/faculty/Test_Banks/Medical-Surgical_Nursing/Canvas_import/Ch31_Stroke_NCLEX-RN.zip" download aria-label="Chapter 31, Canvas file, NCLEX-RN set">NCLEX-RN</a></span></li>
+		<li><span class="what"><strong>Chapter 32: Traumatic Brain and Spinal Cord Injury and Chronic Neurologic Disorders</strong></span>
+			<span class="dl"><a class="btn outline go sm" href="/faculty/Test_Banks/Medical-Surgical_Nursing/Word/Ch32_Traumatic_Brain_and_Spinal_Cord_Injury_and_Chronic_Neurologic_Disorders_Test_Bank.docx" download aria-label="Chapter 32, Word file">Word</a>
+			<a class="btn outline go sm" href="/faculty/Test_Banks/Medical-Surgical_Nursing/Canvas_import/Ch32_Traumatic_Brain_and_Spinal_Cord_Injury_and_Chronic_Neurologic_Disorders_REx-PN.zip" download aria-label="Chapter 32, Canvas file, REx-PN set">REx-PN</a>
+			<a class="btn outline go sm" href="/faculty/Test_Banks/Medical-Surgical_Nursing/Canvas_import/Ch32_Traumatic_Brain_and_Spinal_Cord_Injury_and_Chronic_Neurologic_Disorders_NCLEX-RN.zip" download aria-label="Chapter 32, Canvas file, NCLEX-RN set">NCLEX-RN</a></span></li>
+	</ul>
+	<h4>Unit IX: Musculoskeletal, Integumentary &amp; Sensory Care</h4>
+	<ul class="files chapters">
+		<li><span class="what"><strong>Chapter 33: Musculoskeletal Trauma and Orthopedic Surgery</strong></span>
+			<span class="dl"><a class="btn outline go sm" href="/faculty/Test_Banks/Medical-Surgical_Nursing/Word/Ch33_Musculoskeletal_Trauma_and_Orthopedic_Surgery_Test_Bank.docx" download aria-label="Chapter 33, Word file">Word</a>
+			<a class="btn outline go sm" href="/faculty/Test_Banks/Medical-Surgical_Nursing/Canvas_import/Ch33_Musculoskeletal_Trauma_and_Orthopedic_Surgery_REx-PN.zip" download aria-label="Chapter 33, Canvas file, REx-PN set">REx-PN</a>
+			<a class="btn outline go sm" href="/faculty/Test_Banks/Medical-Surgical_Nursing/Canvas_import/Ch33_Musculoskeletal_Trauma_and_Orthopedic_Surgery_NCLEX-RN.zip" download aria-label="Chapter 33, Canvas file, NCLEX-RN set">NCLEX-RN</a></span></li>
+		<li><span class="what"><strong>Chapter 34: Arthritis and Connective Tissue Disorders</strong></span>
+			<span class="dl"><a class="btn outline go sm" href="/faculty/Test_Banks/Medical-Surgical_Nursing/Word/Ch34_Arthritis_and_Connective_Tissue_Disorders_Test_Bank.docx" download aria-label="Chapter 34, Word file">Word</a>
+			<a class="btn outline go sm" href="/faculty/Test_Banks/Medical-Surgical_Nursing/Canvas_import/Ch34_Arthritis_and_Connective_Tissue_Disorders_REx-PN.zip" download aria-label="Chapter 34, Canvas file, REx-PN set">REx-PN</a>
+			<a class="btn outline go sm" href="/faculty/Test_Banks/Medical-Surgical_Nursing/Canvas_import/Ch34_Arthritis_and_Connective_Tissue_Disorders_NCLEX-RN.zip" download aria-label="Chapter 34, Canvas file, NCLEX-RN set">NCLEX-RN</a></span></li>
+		<li><span class="what"><strong>Chapter 35: Skin, Wounds and Burns</strong></span>
+			<span class="dl"><a class="btn outline go sm" href="/faculty/Test_Banks/Medical-Surgical_Nursing/Word/Ch35_Skin_Wounds_and_Burns_Test_Bank.docx" download aria-label="Chapter 35, Word file">Word</a>
+			<a class="btn outline go sm" href="/faculty/Test_Banks/Medical-Surgical_Nursing/Canvas_import/Ch35_Skin_Wounds_and_Burns_REx-PN.zip" download aria-label="Chapter 35, Canvas file, REx-PN set">REx-PN</a>
+			<a class="btn outline go sm" href="/faculty/Test_Banks/Medical-Surgical_Nursing/Canvas_import/Ch35_Skin_Wounds_and_Burns_NCLEX-RN.zip" download aria-label="Chapter 35, Canvas file, NCLEX-RN set">NCLEX-RN</a></span></li>
+		<li><span class="what"><strong>Chapter 36: Eye and Ear Disorders</strong></span>
+			<span class="dl"><a class="btn outline go sm" href="/faculty/Test_Banks/Medical-Surgical_Nursing/Word/Ch36_Eye_and_Ear_Disorders_Test_Bank.docx" download aria-label="Chapter 36, Word file">Word</a>
+			<a class="btn outline go sm" href="/faculty/Test_Banks/Medical-Surgical_Nursing/Canvas_import/Ch36_Eye_and_Ear_Disorders_REx-PN.zip" download aria-label="Chapter 36, Canvas file, REx-PN set">REx-PN</a>
+			<a class="btn outline go sm" href="/faculty/Test_Banks/Medical-Surgical_Nursing/Canvas_import/Ch36_Eye_and_Ear_Disorders_NCLEX-RN.zip" download aria-label="Chapter 36, Canvas file, NCLEX-RN set">NCLEX-RN</a></span></li>
+	</ul>
+
+	<h3>Loading a set into Canvas</h3>
+	<p>Into an item bank, which is best for building tests later:</p>
+	<ol>
+		<li>In the course, open <strong>Item Banks</strong> (from any New Quiz’s Build page, or the course menu).</li>
+		<li>Create a new bank, for example “Med-Surg Ch 19 REx-PN”.</li>
+		<li>In the empty bank, choose to import a QTI package, and pick the chapter’s .zip file.</li>
+	</ol>
+	<p>Into a quiz: create a quiz with <strong>New Quizzes</strong>, open its <strong>Build</strong> page, select the <strong>Options</strong> (three dots) icon, then <strong>Import Content</strong>, and drop the .zip file in.</p>
+	<p>Each question arrives with 1 point and its rationale as general feedback. Nothing is published by an import. Load one chapter first and look at a multiple-choice, a select-all and the calculation question before you load the rest.</p>
 
 	<h2>Questions or requests</h2>
 	<p>If something is missing, or you would like a resource in another format, send me an email.</p>

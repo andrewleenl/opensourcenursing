@@ -1,0 +1,8 @@
+# The GitHub repository for this site is public, so instructor-only files in this folder stay off GitHub.
+# They still go to the website with "npx wrangler deploy", where the access code protects them.
+# Only the pages and the README below are kept in Git. Do not remove this file.
+*
+!.gitignore
+!index.html
+!sign-in.html
+!README.md
