@@ -641,7 +641,7 @@ main:focus{outline:none}
 /* viewport-fit=cover: keep clear of the camera cut-out when a phone is held sideways */
 @supports (padding:max(0px)){.site-header-inner,.page.game-page,.site-footer-inner{padding-left:max(20px,env(safe-area-inset-left));padding-right:max(20px,env(safe-area-inset-right))}}
 </style>
-<link rel="stylesheet" href="/games/fullscreen.css?v=2">
+<link rel="stylesheet" href="/games/fullscreen.css?v=3">
 <style id="osn-footer">
 /* Footer, Home link and plain list links in the homepage's style (optimize_site.py) */
 .footer-links{gap:0 24px}
@@ -717,9 +717,7 @@ body:has(main.sm-wide) .osn-nav>div{max-width:none;padding:0 var(--osn-edge)}
 <h1>Rosie's Rounds</h1>
 <p class="lead">Flash-card adventures for nursing students. Study key terms with Rosie, a cheerful red blood cell.</p>
 <div class="game-embed" data-fullscreen>
-  <iframe src="play/" title="Rosie's Rounds flash-card game" allow="autoplay; fullscreen" allowfullscreen loading="lazy">
-    <a href="play/">Play Rosie's Rounds</a>
-  </iframe>
+  <a class="game-start" href="play/" data-title="Rosie's Rounds flash-card game"><img src="../../assets/img/home/rosies-rounds-shot-25a82ae3.webp" width="1280" height="720" alt=""><span class="game-play">Play (19 MB download)</span></a>
 </div>
 <section class="about" aria-labelledby="twoTitle">
   <h2 id="twoTitle">Two games in one</h2>
@@ -797,6 +795,6 @@ body:has(main.sm-wide) .osn-nav>div{max-width:none;padding:0 var(--osn-edge)}
   }
 })();
 </script>
-<script src="/games/fullscreen.js"></script>
+<script src="/games/fullscreen.js?v=2"></script>
 </body>
 </html>

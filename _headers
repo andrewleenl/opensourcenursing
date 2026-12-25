@@ -31,3 +31,12 @@
   X-Robots-Tag: noindex
 /games/rosies-rounds/play/*
   X-Robots-Tag: noindex
+
+# The game engine and the games: named by their contents (_tools/update_games.py), so browsers can keep them for a year.
+/games/engine/*
+  Cache-Control: public, max-age=31536000, immutable
+  X-Robots-Tag: noindex
+/games/critical-cues/play/data/*
+  Cache-Control: public, max-age=31536000, immutable
+/games/rosies-rounds/play/data/*
+  Cache-Control: public, max-age=31536000, immutable

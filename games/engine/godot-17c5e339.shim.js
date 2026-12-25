@@ -1,19 +1,18 @@
-/* cf-wasm-shim.js - copied into each game by _tools/update_games.py.
+/* cf-wasm-shim.js - put beside the game engine by _tools/update_games.py.
  * Godot asks for <name>.wasm. That file is over Cloudflare's 25 MiB per-file
  * limit, so the site holds <name>.wasm.gz instead. This serves the unpacked
  * .gz whenever the page fetches the .wasm. Everything else is left alone. */
 (function () {
 	'use strict';
-	var MAP = {"index.wasm": "index.wasm.gz"};
 	if (typeof window.fetch !== 'function') { return; }
 	var realFetch = window.fetch.bind(window);
 	window.fetch = function (input, init) {
 		var url = (typeof input === 'string') ? input : ((input && input.url) || String(input));
 		var abs;
 		try { abs = new URL(url, document.baseURI); } catch (e) { return realFetch(input, init); }
-		var name = abs.pathname.split('/').pop();
-		if (!Object.prototype.hasOwnProperty.call(MAP, name)) { return realFetch(input, init); }
-		return realFetch(new URL(MAP[name], abs).href, init).then(function (res) {
+		if (!/\.wasm$/.test(abs.pathname)) { return realFetch(input, init); }
+		abs.pathname += '.gz';
+		return realFetch(abs.href, init).then(function (res) {
 			if (!res.ok || !res.body) { return res; }
 			var reader = res.body.getReader();
 			return reader.read().then(function (first) {

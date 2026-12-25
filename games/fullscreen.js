@@ -1,12 +1,27 @@
-/* Full screen button for the embedded games.
+/* The game opens when "Play" is pressed, not before: it is a download of 20 to 30 MB. Then the full screen button.
+   Without JavaScript, "Play" is a plain link to the game on a page of its own.
    Safari on iPhone does not let a web page or an embedded game go full screen, so a button inside the game does nothing there.
    This button uses real full screen where the device has it. Where it does not, the game fills the whole browser window.
-   Use: put data-fullscreen on the box around the iframe, and load fullscreen.css and this file. */
+   Use: put data-fullscreen on the box around <a class="game-start" href="play/">, and load fullscreen.css and this file. */
 (function () {
   'use strict';
   var stage = document.querySelector('[data-fullscreen]');
-  var frame = stage && stage.querySelector('iframe');
-  if (!frame) return;
+  var play = stage && stage.querySelector('.game-start'), frame = null;
+  if (!play) return;
+  function start() {
+    if (frame) return;
+    frame = document.createElement('iframe');
+    frame.title = play.getAttribute('data-title');
+    frame.allow = 'fullscreen; autoplay';
+    frame.allowFullscreen = true;
+    frame.src = play.href;
+    stage.replaceChild(frame, play);
+    frame.focus({ preventScroll: true });
+  }
+  play.addEventListener('click', function (e) {
+    if (e.ctrlKey || e.metaKey || e.shiftKey) return;      /* the reader asked for a new tab */
+    e.preventDefault(); start();
+  });
   var root = document.documentElement, isOpen = false, hidden = [];
   var request = stage.requestFullscreen || stage.webkitRequestFullscreen;
   var allowed = document.fullscreenEnabled || document.webkitFullscreenEnabled;
@@ -53,6 +68,7 @@
   }
 
   function open() {
+    start();
     setOpen(true);
     if (!request || !allowed) return;
     try {

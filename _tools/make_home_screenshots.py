@@ -84,10 +84,18 @@ def save(name, im):
     for kw in (dict(lossless=True, quality=100, method=6), dict(quality=90, method=6)):      # keep the smaller file
         b = io.BytesIO(); im.save(b, "WEBP", **kw); kinds.append(b.getvalue())
     data = min(kinds, key=len)
+    olds = []
     for old in glob.glob(f"{OUT}/{name}-shot-????????.webp"):
         os.remove(old)
+        olds.append(os.path.basename(old))
     p = f"{OUT}/{name}-shot-{hashlib.sha256(data).hexdigest()[:8]}.webp"
     open(p, "wb").write(data)
+    for page in ["index.html"] + glob.glob("games/**/index.html", recursive=True):      # the pages that show the picture
+        t = old_t = open(page, encoding="utf-8", newline="").read()
+        for old in olds:
+            t = t.replace(old, os.path.basename(p))
+        if t != old_t:
+            open(page, "w", encoding="utf-8", newline="").write(t)
     print(p, len(data) // 1024, "KB")
 
 
