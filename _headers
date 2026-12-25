@@ -40,3 +40,7 @@
   Cache-Control: public, max-age=31536000, immutable
 /games/rosies-rounds/play/data/*
   Cache-Control: public, max-age=31536000, immutable
+
+# The Word and Canvas copies are for instructors: search engines should show the chapter itself.
+/:book/editable/*
+  X-Robots-Tag: noindex

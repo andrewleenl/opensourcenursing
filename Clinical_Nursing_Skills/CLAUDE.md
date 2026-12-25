@@ -64,6 +64,7 @@ python Clinical_Nursing_Skills\_source\make_reference.py
 python Clinical_Nursing_Skills\_source\make_reference.py checklists
 python Clinical_Nursing_Skills\_source\book_log.py stamp
 python optimize_site.py
+python _tools\make_editable.py
 python Clinical_Nursing_Skills\_source\check_book.py --table
 python Clinical_Nursing_Skills\_source\tools\linkcheck.py
 ```

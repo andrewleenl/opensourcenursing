@@ -60,7 +60,7 @@ self.addEventListener('activate', event => {
 function keepOpenPages() {
   return self.clients.matchAll({ type: 'window', includeUncontrolled: true }).then(list => Promise.all(list.map(client => {
     const url = new URL(client.url);
-    if (url.origin !== location.origin || /\.(pptx|pdf)$/.test(url.pathname) || SKIP_PREFIXES.some(p => url.pathname.startsWith(p))) return null;
+    if (url.origin !== location.origin || /\.(pptx|pdf|docx|zip)$/.test(url.pathname) || SKIP_PREFIXES.some(p => url.pathname.startsWith(p))) return null;
     return fetch(url.pathname + url.search)
       .then(res => res.status === 200 ? plainCopy(res).then(copy => caches.open(CACHE_NAME).then(cache => cache.put(pageKey(url), copy))) : null)
       .catch(() => {});
@@ -74,8 +74,8 @@ self.addEventListener('fetch', event => {
   const url = new URL(req.url);
   if (url.origin !== location.origin) return;
 
-  // Large downloads (.pptx, .pdf) are left to the browser so a student's device does not fill up
-  if (url.pathname.endsWith('.pptx') || url.pathname.endsWith('.pdf')) return;
+  // Large downloads (.pptx, .pdf, .docx, .zip) are left to the browser so a student's device does not fill up
+  if (/\.(pptx|pdf|docx|zip)$/.test(url.pathname)) return;
   if (SKIP_PREFIXES.some(p => url.pathname.startsWith(p))) return;
 
   const isPage = req.mode === 'navigate';

@@ -2615,7 +2615,7 @@ SITE_MENU = [      # name, address from the site folder, and the pages where it 
     ("Simulator", "ehrsim", None),
     ("Games", "games/", r"games/"),
     ("Study tools", "./#study", r"lab-drill|mixed-practice|practice-test|medsurg-glossary|abbreviations|medications|my-progress"),
-    ("For instructors", "./#instructors", None),
+    ("For instructors", "./#instructors", r"instructor-files"),
     ("Search", "search", r"search"),
 ]
 SITE_MENU_CSS = '''<style id="osn-nav-style">
@@ -2656,6 +2656,16 @@ SITE_MENU_JS = '''<script>
   n.querySelector("ul").addEventListener("click", function(e){ if(e.target.closest("a")) set(false); });
 })(document.currentScript.parentNode);
 </script>'''
+
+
+BOOK_FILES = {"Medical-Surgical_Nursing/index.html": "med", "Clinical_Nursing_Skills/index.html": "cns", "Survival_Math/index.html": "sm"}
+
+
+def book_files(page, text):
+    """The contents page of each book leads to its Word and Canvas files (_tools/make_editable.py)."""
+    if page not in BOOK_FILES or "instructor-files" in text:
+        return text
+    return re.sub(r'(<p class="osn-x-row">.*?)</p>', lambda m: m[1] + '<a class="osn-x-btn" href="../instructor-files#%s">Word and Canvas files</a></p>' % BOOK_FILES[page], text, count=1, flags=re.S)
 
 
 def site_menu(page, text):
@@ -2881,6 +2891,7 @@ def site_extras(all_pages, dry):
         text = search_hint(page, text)
         text = text_size(page, text)
         text = site_menu(page, text)
+        text = book_files(page, text)
         text = set_block(text, "osn-touch", '<style id="osn-touch">\n%s\n</style>\n' % TOUCH_CSS, "head-end")
         text = clean_links(text, page)
         if whole:                                          # last, so the copy has the finished text
@@ -2904,6 +2915,13 @@ def site_extras(all_pages, dry):
         chapter_record.save()
     if state.get("no_pil"):
         notes.append("share images: install Pillow (python -m pip install pillow) to draw images for new or renamed chapters")
+    try:
+        import make_editable
+        old = make_editable.stale()
+        if old:
+            notes.append("the Word and Canvas files of %d chapters are out of date (%s): run python _tools\\make_editable.py" % (len(old), ", ".join(n.split("_")[0] for n in old[:8]) + (", ..." if len(old) > 8 else "")))
+    except ImportError:
+        pass
     for step in (build_search, build_practice, build_progress, build_labs, link_pages, update_sitemap):
         n = step(dry)
         if n:
