@@ -782,9 +782,14 @@ def build_search(dry):
     if not os.path.exists("search.html"):
         return None
     entries = search_entries()
-    data = json.dumps({"v": 1, "pages": entries}, ensure_ascii=False, separators=(",", ":")).encode("utf-8")
-    name = "search-%s.json" % hashlib.sha1(data).hexdigest()[:10]
-    path = SEARCH_DIR + "/" + name
+    # One file for each book (m, s, c), so a search in one book downloads only that book, and an update to one book
+    # does not make a returning reader download the others again.
+    files = {}
+    for b in "msc":
+        part = json.dumps({"v": 2, "pages": [e for e in entries if e["b"] == b]}, ensure_ascii=False, separators=(",", ":")).encode("utf-8")
+        files["search-%s-%s.json" % (b, hashlib.sha1(part).hexdigest()[:10])] = part
+    size = sum(map(len, files.values())) // 1024
+    path = " ".join(SEARCH_DIR + "/" + name for name in files)
     with open("search.html", encoding="utf-8", newline="") as fh:
         text = fh.read()
     new = re.sub(r'data-index="[^"]*"', 'data-index="%s"' % path, text, count=1)
@@ -792,23 +797,24 @@ def build_search(dry):
         home = fh.read()
     home_new = re.sub(r'data-index="[^"]*"', 'data-index="%s"' % path, home, count=1)
     if dry:
-        return "search index: %d pages (%d KB)%s" % (len(entries), len(data) // 1024, "" if new == text and home_new == home else ", would update")
+        return "search index: %d pages (%d KB)%s" % (len(entries), size, "" if new == text and home_new == home else ", would update")
     if home_new != home:
         with open("index.html", "w", encoding="utf-8", newline="") as fh:
             fh.write(home_new)
-    if not os.path.exists(path):
-        os.makedirs(SEARCH_DIR, exist_ok=True)
-        with open(path, "wb") as fh:
-            fh.write(data)
+    os.makedirs(SEARCH_DIR, exist_ok=True)
+    for name, part in files.items():
+        if not os.path.exists(SEARCH_DIR + "/" + name):
+            with open(SEARCH_DIR + "/" + name, "wb") as fh:
+                fh.write(part)
     if new != text:
         with open("search.html", "w", encoding="utf-8", newline="") as fh:
             fh.write(new)
-    # Each rebuild gets a new file name, so delete the older indexes: at about 6 MB each they would all be published.
+    # Each rebuild gets a new file name, so delete the older indexes: at about 7 MB a set they would all be published.
     for old in glob.glob(SEARCH_DIR + "/search-*.json"):
-        if os.path.basename(old) != name:
+        if os.path.basename(old) not in files:
             os.remove(old)
     if new != text:
-        return "search index rebuilt: %d pages (%d KB before compression)" % (len(entries), len(data) // 1024)
+        return "search index rebuilt: %d pages (%d KB before compression)" % (len(entries), size)
     return None
 
 

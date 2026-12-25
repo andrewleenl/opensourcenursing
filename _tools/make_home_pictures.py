@@ -2,14 +2,14 @@
 
 Lettering is turned into outlines, because a picture file cannot use the page's own font.
 
-Run from the site folder:  python _tools/make_home_pictures.py     (needs: pip install fonttools brotli pymupdf)
+Run from the site folder:  python _tools/make_home_pictures.py     (needs: pip install fonttools brotli pymupdf pillow)
 It prints the new file names. Put them in SHOTS in index.html. The name changes when the picture changes.
 
 Since December 24, 2026 the simulator and the games show screenshots, taken by _tools/make_home_screenshots.py.
 Their three drawings, in the style of the Survival Math figures, are still here and are no longer on the site:
     python _tools/make_home_pictures.py drawings     draws them again
 """
-import glob, hashlib, html, os, re, sys
+import base64, glob, hashlib, html, io, os, re, sys
 
 sys.path.insert(0, "Survival_Math/_source")
 import figures as F
@@ -187,10 +187,25 @@ def medsurg_cover():
     return re.sub(r"(\d+\.\d{3})\d+", r"\1", re.sub(r">\s+<", "><", s))
 
 
+def slim(svg, wide=640, quality=74):
+    """The cover is shown about 210 pixels wide, so its photo is kept 640 pixels wide (WebP) and the lettering to one decimal."""
+    from PIL import Image
+
+    def photo(m):
+        im = Image.open(io.BytesIO(base64.b64decode(m.group(1)))).convert("RGB")
+        if im.width > wide:
+            im = im.resize((wide, round(im.height * wide / im.width)), Image.LANCZOS)
+        out = io.BytesIO()
+        im.save(out, "WEBP", quality=quality, method=6)
+        return "data:image/webp;base64," + base64.b64encode(out.getvalue()).decode()
+    svg = re.sub(r"data:image/(?:jpeg|png);base64,([A-Za-z0-9+/=]+)", photo, svg)
+    return re.sub(r' d="([^"]*)"', lambda m: ' d="%s"' % re.sub(r"\d+\.\d{2,}", lambda v: "%g" % round(float(v.group()), 1), m.group(1)), svg)
+
+
 def skills_cover():
     sys.path.insert(0, "_tools/skills_pdf")
     import build_skills_pdf as b
-    return outline(b.cover_svg(px=900))
+    return slim(outline(b.cover_svg(px=900)))
 
 
 def save(name, svg):

@@ -8,7 +8,6 @@ const OFFLINE_PAGE = '/offline'; // stored when this file changes: after an edit
 const SKIP_PREFIXES = ['/hospital/', '/games/', '/faculty'];
 const CORE_ASSETS = [
   '/',
-  '/ehrsim',
   OFFLINE_PAGE,
   '/manifest.json',
   '/icon.svg?v=3',
@@ -55,8 +54,8 @@ self.addEventListener('activate', event => {
 });
 
 // A page that is open when this file first takes over was fetched before a copy could be kept, so it did not open
-// without internet until it had been opened a second time. (The Loyalist and French simulators were caught by this:
-// only /ehrsim is in the list at the top.) Keep a copy of every page that is open now.
+// without internet until it had been opened a second time. (The simulators are caught by this:
+// they are large, so they are stored when a reader opens one, not for every visitor.) Keep a copy of every page that is open now.
 function keepOpenPages() {
   return self.clients.matchAll({ type: 'window', includeUncontrolled: true }).then(list => Promise.all(list.map(client => {
     const url = new URL(client.url);
@@ -106,13 +105,15 @@ function fromNetwork(event, req, key) {
   });
 }
 
-// The search index (about 7 MB) and the Mixed Practice questions get a new name with each update. Keep only the newest of each on the device.
+// The search index (one file for each book) and the Mixed Practice questions get a new name with each update. Keep only the newest of each on the device.
+function indexKind(path) { return path.replace(/-[0-9a-f]+\.json$/, ''); }   // /assets/search/search-m-77770af4dd.json: /assets/search/search-m
 function dropOldIndex(cache, key) {
   const name = new URL(typeof key === 'string' ? key : key.url, self.location.origin).pathname;
   const folder = ['/assets/search/', '/assets/practice/'].find(f => name.startsWith(f));
   if (!folder) return Promise.resolve();
   return cache.keys().then(all => Promise.all(all.filter(r => {
     const other = new URL(r.url).pathname;
-    return other.startsWith(folder) && other !== name;
+    // "/assets/search/search" is the index in one file, used until December 2026
+    return other !== name && (indexKind(other) === indexKind(name) || (folder === '/assets/search/' && indexKind(other) === '/assets/search/search'));
   }).map(r => cache.delete(r))));
 }
