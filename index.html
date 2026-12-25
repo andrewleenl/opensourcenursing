@@ -15,7 +15,7 @@ try{var osnT=localStorage.getItem("osn-theme");if(osnT==="light"||osnT==="dark")
 <meta name="apple-mobile-web-app-title" content="OpenSourceNursing">
 <link rel="icon" type="image/svg+xml" href="icon.svg?v=3">
 <link rel="apple-touch-icon" href="icon-192.png?v=3">
-<title>OpenSourceNursing.ca — Canadian Open Nursing Textbooks, Lecture PowerPoints &amp; Clinical Tools</title>
+<title>OpenSourceNursing.ca — Canadian Open Nursing Textbooks &amp; Clinical Tools</title>
 <meta name="description" content="Three free Canadian open nursing textbooks (Medical-Surgical Nursing, Clinical Nursing Skills and Survival Math), lecture slides, an EHR simulator and study games.">
 <meta name="author" content="Andrew Lee, BEd, BN, MN, RN, CCN(C)">
 <link rel="canonical" href="https://opensourcenursing.ca/">
@@ -32,7 +32,7 @@ try{var osnT=localStorage.getItem("osn-theme");if(osnT==="light"||osnT==="dark")
 <meta property="og:image:alt" content="OpenSourceNursing.ca: free Canadian nursing textbooks, lecture slides and clinical tools">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:title" content="OpenSourceNursing.ca — Canadian Open Nursing Textbooks &amp; Clinical Tools">
-<meta name="twitter:description" content="Free Canadian open nursing textbooks, 36 lecture PowerPoints, a browser-based EHR simulator and Critical Cues, a clinical judgment game for nursing students and instructors.">
+<meta name="twitter:description" content="Three free Canadian open nursing textbooks (Medical-Surgical Nursing, Clinical Nursing Skills and Survival Math), lecture slides, an EHR simulator and study games.">
 <meta name="twitter:image" content="https://opensourcenursing.ca/og-image.png?v=3">
 <style>
 /* ==========================================================================
@@ -882,8 +882,9 @@ html body main>:last-child{margin-bottom:0}
   function renderOpenNoteHtml() {
     return '<section class="home-sec use-note" id="instructors" tabindex="-1" aria-labelledby="useTitle">' +
       '<h2 class="home-h" id="useTitle">For instructors</h2>' +
-      '<p>Use any chapter, slide deck or simulator scenario in your own course, and adapt it under the same licence. Faculty resources, including the simulator’s instructor reference, are available on request. If you use these resources, please tell me: it helps to know where.</p>' +
+      '<p>Use any chapter, slide deck or simulator scenario in your own course, and adapt it under the same licence. Faculty resources, including the simulator’s instructor reference, open with an access code, which is available on request. If you use these resources, please tell me: it helps to know where.</p>' +
       '<div class="btn-row">' +
+        '<a class="btn outline sm go" href="faculty/">Faculty resources</a>' +
         '<a class="btn outline sm go" href="' + FACULTY_MAIL + '">Email to request access</a>' +
         '<a class="btn outline sm go" href="' + ADOPT_MAIL + '">Tell me you’re using it</a>' +
         '<button type="button" class="btn outline sm go cite-toggle" data-action="toggle-cite" aria-expanded="false" aria-controls="citeBox">How to credit this work</button>' +
