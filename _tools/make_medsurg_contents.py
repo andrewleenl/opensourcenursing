@@ -128,7 +128,7 @@ def main():
     cover = re.search(r"assets/img/home/medsurg-cover-\w+\.svg", home)[0]
     edition = re.search(r"medsurg: '1st edition, ([^']+)'", home)[1]
     for c in chapters:
-        for f in (c["file"], c["pptx"]):
+        for f in (c["file"] + ".html", c["pptx"]):
             assert os.path.exists(os.path.join(FOLDER, f)), f
 
     body = [
@@ -139,7 +139,7 @@ def main():
         '<h1 class="osn-h1"><span style="white-space:nowrap">Medical-Surgical</span> Nursing: <span style="white-space:nowrap">A Canadian Open Text</span></h1>',
         '<p class="osn-by">Andrew Lee, BEd, BN, MN, RN, CCN(C) · Open Source Nursing · CC BY-NC-SA 4.0</p>',
         '<p class="osn-x-row"><a class="osn-x-btn primary" href="%s">Start with Chapter 1 →</a><a class="osn-x-btn" href="%s" download>Download the book (PDF, %s)</a>'
-        '<a class="osn-x-btn" href="../medsurg-glossary">Glossary</a></p>' % (chapters[0]["file"][:-5], PDF, size(os.path.join(FOLDER, PDF))),
+        '<a class="osn-x-btn" href="../medsurg-glossary">Glossary</a></p>' % (chapters[0]["file"], PDF, size(os.path.join(FOLDER, PDF))),
         "</div></div>",
         '<p class="osn-lead">Choose a chapter to read it online, or download its lecture slides. <a class="xref" href="../medsurg-competency-map">About this textbook</a> covers how it was made and reviewed, using it outside Ontario, the exams and the competency map.</p>',
         "</div>", CSS,
@@ -154,7 +154,7 @@ def main():
             find = "ch %d chapter %d unit %s %s %s %s" % (c["n"], c["n"], n, name, c["title"], c["topics"])
             body.append('<li class="sm-lv ms-ch" data-n="%d" data-unit="%s" data-find="%s"><a class="sm-lva" href="%s"><span class="no"><span class="sr-only">Chapter </span>%d</span><span class="ti">%s</span><span class="fx plain">%s</span></a>'
                         '<a class="osn-x-btn" href="%s" download aria-label="Slides for Chapter %d: %s (PowerPoint, %d slides, %s)">Slides</a></li>'
-                        % (c["n"], n.lower(), esc(find), c["file"][:-5], c["n"], esc(c["title"]), esc(c["topics"]), esc(c["pptx"]), c["n"], esc(c["title"]), c["slides"], c["pptxSize"]))
+                        % (c["n"], n.lower(), esc(find), c["file"], c["n"], esc(c["title"]), esc(c["topics"]), esc(c["pptx"]), c["n"], esc(c["title"]), c["slides"], c["pptxSize"]))
         body.append("</ul></section>")
     body.append('<section class="ms-part"><h2 class="sm-part">Back of the Book</h2><ul class="sm-levels ms-back">')
     for sign, href, title, line, more in BACK:

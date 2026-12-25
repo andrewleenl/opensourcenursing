@@ -127,6 +127,8 @@ def main():
                     real = next((t for t in (target, target + ".html", target + "/index.html") if os.path.isfile(t)), None)
                     if not real:
                         say("the link %s leads nowhere" % u)
+                    elif file.endswith(".html"):
+                        say("the link %s is redirected: run optimize_site.py" % u)
                     elif anchor and re.search(r"/(Ch|CNS|SM)\w\w_", real) and anchor not in ids(real):
                         say("the link %s opens a chapter that has no such page" % u)
                 for tag in re.findall(r"<img\b[^>]*>", h):

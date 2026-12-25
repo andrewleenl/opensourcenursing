@@ -1006,6 +1006,44 @@ def build_labs(dry):
     return "lab drill: %d of the lab tests%s" % (len(tests), ", would update" if dry else "")
 
 
+# ---------------------------------------------------------------- the final address of every page
+OWN_LINK = re.compile(r"""(?<=["'])(\.?/|(?:\.\./)+)?((?:[\w%-]+/)*)([\w%-]+)\.html([#?][^"'\\\s<>]*)?(?=\\?["'])""")
+
+
+def clean_links(text, page):
+    """Links to pages of this site use the address Cloudflare serves: without ".html" and without "index.html". The other form works
+    too, but is redirected each time. It reads whole quoted values, in the page and in its data; a value that is not a file is left alone."""
+    folder = os.path.dirname(page)
+
+    def fix(m):
+        up, dirs, name, rest = m[1] or "", m[2], m[3], m[4] or ""
+        path = dirs + name + ".html" if up == "/" else os.path.normpath(os.path.join(folder, up + dirs + name + ".html"))
+        if not os.path.isfile(path):
+            return m[0]
+        if name != "index":
+            return up + dirs + name + rest
+        if rest == "#home" and os.path.normpath(path) == "index.html":
+            rest = ""
+        return (up + dirs or "./") + rest
+    text = OWN_LINK.sub(fix, text)
+    return re.sub(r"\bopensourcenursing\.ca/((?:[\w-]+/)*)([\w-]+)\.html\b", lambda m: "opensourcenursing.ca/" + m[1] + ("" if m[2] == "index" else m[2]), text)
+
+
+def link_pages(dry):
+    """The course backups are made by a script of their own (_tools/course_backup), and only need this step from here."""
+    n = 0
+    for page in sorted(glob.glob("pnur*/*.html")):
+        with open(page, encoding="utf-8", newline="") as fh:
+            text = fh.read()
+        new = clean_links(text, page.replace("\\", "/"))
+        if new != text:
+            n += 1
+            if not dry:
+                with open(page, "w", encoding="utf-8", newline="") as fh:
+                    fh.write(new)
+    return "links: %d pages of the course backups" % n if n else None
+
+
 # ---------------------------------------------------------------- sitemap
 def git_date(path):
     """The day the file was last committed, today if it has changes not yet committed, or None without Git."""
@@ -2257,8 +2295,8 @@ def next_chapters(all_pages):
 
 def next_chapter(page, text, following):
     nxt = following.get(page)
-    if not nxt:
-        return text
+    if not nxt:      # the last chapter of a book: also takes out what came with another chapter's page code
+        return re.sub(r'<script id="osn-next-chapter">.*?</script>\n?', "", text, flags=re.S)
     with open(nxt, encoding="utf-8") as fh:
         M = (chapter_data(fh.read()) or {}).get("meta", {})
     title = "%s: %s" % (M.get("label") or "Chapter %s" % M.get("chapter"), plain(M.get("title", "")))
@@ -2757,6 +2795,7 @@ def site_extras(all_pages, dry):
         text = book_footer(text)
         text = search_hint(page, text)
         text = text_size(page, text)
+        text = clean_links(text, page)
         if whole:                                          # last, so the copy has the finished text
             text = static_chapter.put_in(text, chapter_data(text))
         if text != old:
@@ -2767,7 +2806,7 @@ def site_extras(all_pages, dry):
             state["pages"] = state.get("pages", 0) + 1
     if state.get("no_pil"):
         notes.append("share images: install Pillow (python -m pip install pillow) to draw images for new or renamed chapters")
-    for step in (build_search, build_practice, build_progress, build_labs, update_sitemap):
+    for step in (build_search, build_practice, build_progress, build_labs, link_pages, update_sitemap):
         n = step(dry)
         if n:
             notes.append(n)

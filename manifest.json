@@ -2,7 +2,7 @@
   "name": "OpenSourceNursing.ca: Canadian Open Nursing Textbooks",
   "short_name": "OpenSourceNursing",
   "description": "Three free Canadian nursing textbooks, lecture slides, an EHR simulator and study games.",
-  "start_url": "./index.html",
+  "start_url": "./",
   "scope": "./",
   "display": "browser",
   "background_color": "#F3F5F8",

@@ -92,7 +92,7 @@ INITIATE_SHORT = ("In a hospital, nurses always need an order or directive. In s
 
 import signoff
 REVIEWERS = {"build": json.load(open(os.path.join(os.path.dirname(os.path.abspath(__file__)), "changelog.json"), encoding="utf-8"))["entries"][0]["date"], "chapters": signoff.signed(), "questions": signoff.signed_questions()}      # who signed off: only from REVIEWER_SIGNOFF.md. build: the date of the newest change log entry
-ERRATA = "https://opensourcenursing.ca/errata.html"
+ERRATA = "https://opensourcenursing.ca/errata"
 # Andrew confirmed on December 22, 2026 having reviewed all of the clinical content. An outside reviewer still comes only from REVIEWER_SIGNOFF.md.
 AUTHOR_REVIEW = "The author, Andrew Lee, RN, CCN(C), has reviewed all of the clinical content in this %s."
 
@@ -122,7 +122,7 @@ def made():
     return (f"Andrew Lee, RN, CCN(C), is the author and is responsible for the content. The author has reviewed all of the clinical content in this book, including the steps, tables, cases, questions and answers. "
             f"Facts, statistics and guideline recommendations are cited to their sources in each chapter's reference list. "
             f"Scripts check the links, the calculations and the answer keys. The clinical review is the author's own. {state} "
-            f"The page “About This Book” in each online chapter names its reviewers. Every change is dated in the change log at opensourcenursing.ca/errata.html. "
+            f"The page “About This Book” in each online chapter names its reviewers. Every change is dated in the change log at opensourcenursing.ca/errata. "
             f"The text was written for this book. <a href=\"https://opensourcenursing.ca/#ai\">Artificial intelligence (AI) tools</a> were used in the drafting and to compare the steps with their sources.")
 
 def count_originals(ch):
