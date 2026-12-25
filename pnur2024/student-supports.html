@@ -634,6 +634,14 @@ main:focus{outline:none}
 .wide-t{min-width:640px}.page table .visually-hidden{position:absolute}
 @media print{.site-header,.site-footer,.jump,.back{display:none}}
 </style>
+<style id="osn-footer">
+/* Footer, Home link and plain list links in the homepage's style (optimize_site.py) */
+.footer-links{gap:0 24px}
+.foot-link{display:inline-flex;align-items:center;min-height:44px;font-weight:600;color:var(--primary);text-decoration:underline;text-decoration-thickness:1px;text-underline-offset:4px}
+.foot-link:hover{text-decoration-thickness:2px}
+.back{margin:0 0 8px}
+main.page li>a:not([class]){color:var(--primary);font-weight:600;text-decoration-thickness:1px;text-underline-offset:3px}
+</style>
 </head>
 <body>
 <a class="skip-link" href="#main">Skip to content</a>
@@ -650,7 +658,7 @@ main:focus{outline:none}
   </div>
 </header>
 <main class="page" id="main" tabindex="-1">
-<p class="back"><a class="btn outline sm" href="./">&larr; PNUR 2024</a></p>
+<p class="back"><a class="foot-link" href="./">&larr; PNUR 2024</a></p>
 <h1>Student Supports</h1>
 <p class="card">This page was saved from Canvas on December 22, 2026. During an outage, some of the college links below may not open.</p>
 <p>At Loyalist, we’re invested in your success. You’ll receive support from faculty and staff who really care that you’re getting the most out of your College experience — academically, socially and personally. On this page, you will find a variety of services and resources that are available to you as a student at Loyalist College.</p><p><strong>Jump to a service:</strong></p><ul><li><a href="#support-academic-centre-for-testing-act">Academic Centre for Testing (ACT)</a></li><li><a href="#support-academic-integrity-module">Academic Integrity Module</a></li><li><a href="#support-accessability-services">AccessAbility Services</a></li><li><a href="#support-alumni-services">Alumni Services</a></li><li><a href="#support-athletics-recreation">Athletics &amp; Recreation</a></li><li><a href="#support-awards-and-bursaries">Awards and Bursaries</a></li><li><a href="#support-bookstore">Bookstore</a></li><li><a href="#support-canvas-help">Canvas Help</a></li><li><a href="#support-campus-safety-app">Campus Safety APP</a></li><li><a href="#support-career-services">Career Services</a></li><li><a href="#support-counselling-services">Counselling Services</a></li><li><a href="#support-failsafe-and-access-labs">FailSafe and Access Labs</a></li><li><a href="#support-food-services">Food Services</a></li><li><a href="#support-food-cupboard">Food Cupboard</a></li><li><a href="#support-guardme-health-insurance">GuardMe Health Insurance</a></li><li><a href="#support-health-centre">Health Centre</a></li><li><a href="#support-indigenous-services">Indigenous Services</a></li><li><a href="#support-international-centre-services">International Centre Services</a></li><li><a href="#support-library-services">Library Services</a></li><li><a href="#support-registrar-s-office-and-welcome-centre-2h1">Registrar's Office and Welcome Centre (2H1)</a></li><li><a href="#support-residence-housing">Residence &amp; Housing</a></li><li><a href="#support-service-desk">Service Desk</a></li><li><a href="#support-student-experience-and-engagement-office">Student Experience and Engagement Office</a></li><li><a href="#support-student-government">Student Government</a></li><li><a href="#support-student-advisors">Student Advisors</a></li><li><a href="#support-student-rights-and-responsibilities">Student Rights and Responsibilities</a></li><li><a href="#support-tutoring-services">Tutoring Services</a></li></ul>
@@ -750,9 +758,9 @@ main:focus{outline:none}
 <footer class="site-footer">
   <div class="site-footer-inner">
     <div>
-      <strong style="color:var(--primary)">OpenSourceNursing.ca</strong> &mdash; Authored &amp; Maintained by <strong>Andrew Lee, BEd, BN, MN, RN, CCN(C)</strong> &bull; Open Source Nursing.<br>
+      <strong style="color:var(--primary)">OpenSourceNursing.ca</strong>, written and maintained by <strong>Andrew Lee, BEd, BN, MN, RN, CCN(C)</strong>.<br>
       All textbooks, lecture presentations, and clinical tools are licensed under <a href="https://creativecommons.org/licenses/by-nc-sa/4.0/" target="_blank" rel="noopener" style="color:var(--accent-ink)">Creative Commons CC BY-NC-SA 4.0</a>.
-      <div class="footer-links"><a class="btn outline sm" href="../games/">Games</a><a class="btn outline sm" href="../search">Search</a><a class="btn outline sm" href="../errata">Errata &amp; Corrections</a><a class="btn outline sm" href="../accessibility">Accessibility Statement</a><button type="button" class="btn outline sm" id="themeBtn" data-osn-theme>Theme: Auto</button></div>
+      <div class="footer-links"><a class="foot-link" href="../games/">Games</a><a class="foot-link" href="../search">Search</a><a class="foot-link" href="../errata">Errata &amp; Corrections</a><a class="foot-link" href="../accessibility">Accessibility Statement</a><a class="foot-link" href="../privacy">Privacy</a><button type="button" class="btn outline sm" id="themeBtn" data-osn-theme>Theme: Auto</button></div>
     </div>
     <div>Contact: <a href="mailto:andrew@opensourcenursing.ca" style="color:var(--primary);font-weight:700">andrew@opensourcenursing.ca</a></div>
   </div>

@@ -322,7 +322,7 @@ def theory(course):
 <div class="table-wrap sched"><table class="booktabs"><caption>PNUR {course} course schedule</caption><thead><tr><th scope="col">Week</th><th scope="col">Session 1</th><th scope="col">Session 2</th></tr></thead><tbody>{rows}</tbody></table></div>
 <h2 id="tests">Tests and final exam</h2>
 <p>Each test is one hour long, held in the second class of the week, and is the only activity in that class. All tests and the final exam are written on Canvas in a computer lab with LockDown Browser.</p>
-<div class="table-wrap"><table class="booktabs"><caption>Test dates and what each test covers</caption><thead><tr><th scope="col">Test</th><th scope="col">Date</th><th scope="col">Covers</th><th scope="col">Worth</th></tr></thead><tbody>{tests}</tbody></table></div>
+<div class="table-wrap" tabindex="0" role="region" aria-label="Test dates and what each test covers"><table class="booktabs"><caption>Test dates and what each test covers</caption><thead><tr><th scope="col">Test</th><th scope="col">Date</th><th scope="col">Covers</th><th scope="col">Worth</th></tr></thead><tbody>{tests}</tbody></table></div>
 <p>The chapters for each test are listed in the <a href="#announcements">Test Plan announcement</a>.</p>
 <h2 id="modules">Modules</h2>
 <p>Every reading is a chapter of <em>Medical-Surgical Nursing: A Canadian Open Text</em> (Lee, 2026). For each module:</p>
@@ -435,7 +435,7 @@ def lab(course):
 {labs}
 <h2 id="due">Due dates</h2>
 <p>Everything is due by 11:59 p.m. Pre-lab quizzes are practice and do not count toward your grade. The Medication Calculation Practice quiz is on Canvas too, with no due date. Pass marks are in the <a href="overview.html">course overview</a>. If you miss one, see <a href="remediation.html">Remediation and Retesting</a>.</p>
-<div class="table-wrap"><table class="booktabs"><caption>What is due, in date order</caption><thead><tr><th scope="col">What</th><th scope="col">Due</th></tr></thead><tbody>{due}</tbody></table></div>
+<div class="table-wrap" tabindex="0" role="region" aria-label="What is due, in date order"><table class="booktabs"><caption>What is due, in date order</caption><thead><tr><th scope="col">What</th><th scope="col">Due</th></tr></thead><tbody>{due}</tbody></table></div>
 <h2 id="evaluations">Lab evaluations</h2>
 {ev}
 <h2 id="announcements">Announcements</h2>

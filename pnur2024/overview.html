@@ -634,6 +634,14 @@ main:focus{outline:none}
 .wide-t{min-width:640px}.page table .visually-hidden{position:absolute}
 @media print{.site-header,.site-footer,.jump,.back{display:none}}
 </style>
+<style id="osn-footer">
+/* Footer, Home link and plain list links in the homepage's style (optimize_site.py) */
+.footer-links{gap:0 24px}
+.foot-link{display:inline-flex;align-items:center;min-height:44px;font-weight:600;color:var(--primary);text-decoration:underline;text-decoration-thickness:1px;text-underline-offset:4px}
+.foot-link:hover{text-decoration-thickness:2px}
+.back{margin:0 0 8px}
+main.page li>a:not([class]){color:var(--primary);font-weight:600;text-decoration-thickness:1px;text-underline-offset:3px}
+</style>
 </head>
 <body>
 <a class="skip-link" href="#main">Skip to content</a>
@@ -650,11 +658,11 @@ main:focus{outline:none}
   </div>
 </header>
 <main class="page" id="main" tabindex="-1">
-<p class="back"><a class="btn outline sm" href="./">&larr; PNUR 2024</a></p>
+<p class="back"><a class="foot-link" href="./">&larr; PNUR 2024</a></p>
 <h1>Course Overview</h1>
 <p>PNUR 2024 Nursing Skills is a <strong>hands-on skills lab</strong>: 13 three-hour labs; Week 14 is exam week, with no lab. You learn the theory before you arrive and spend lab time with your hands on equipment, working through stations and realistic patient scenarios in the electronic health record (EHR).</p>
-<h2>Your instructors</h2><div class="table-wrap"><table class="booktabs wide-t"><caption class="visually-hidden">Your instructors</caption><thead><tr><th scope="col">Name</th><th scope="col">Email</th><th scope="col">Lab groups</th><th scope="col">Best way to reach me</th></tr></thead><tbody><tr><th scope="row">Andrew Lee</th><td>alee@loyalistcollege.com</td><td>Sections 4626 and 4628</td><td>In class or by email</td></tr><tr><th scope="row">Rachel O'Sullivan</th><td>ROSullivan@loyalistcollege.com</td><td>Sections 4627 and 4629</td><td>In class or by email</td></tr></tbody></table></div>
-<h2>How each lab works</h2><div class="table-wrap"><table class="booktabs"><caption class="visually-hidden">How each lab works</caption><thead><tr><th scope="col">Step</th><th scope="col">When</th><th scope="col">What you do</th></tr></thead><tbody>
+<h2>Your instructors</h2><div class="table-wrap" tabindex="0"><table class="booktabs wide-t"><caption class="visually-hidden">Your instructors</caption><thead><tr><th scope="col">Name</th><th scope="col">Email</th><th scope="col">Lab groups</th><th scope="col">Best way to reach me</th></tr></thead><tbody><tr><th scope="row">Andrew Lee</th><td>alee@loyalistcollege.com</td><td>Sections 4626 and 4628</td><td>In class or by email</td></tr><tr><th scope="row">Rachel O'Sullivan</th><td>ROSullivan@loyalistcollege.com</td><td>Sections 4627 and 4629</td><td>In class or by email</td></tr></tbody></table></div>
+<h2>How each lab works</h2><div class="table-wrap" tabindex="0"><table class="booktabs"><caption class="visually-hidden">How each lab works</caption><thead><tr><th scope="col">Step</th><th scope="col">When</th><th scope="col">What you do</th></tr></thead><tbody>
 <tr><td><strong>1. Prepare</strong></td><td>Before lab (about 60–90 minutes)</td><td>Read the assigned sections, review that week's checklists in your printed package, research the medications for the week, and complete the pre-lab quiz or calculation practice. Bring your completed preparation to lab.</td></tr>
 <tr><td><strong>2. Practise</strong></td><td>In lab</td><td>A short huddle (no more than 15 minutes), then rotating skill stations in small groups. You practise each skill several times with a peer using the skill checklist, with your instructor coaching. Use your own printed skill checklist package (copies are not provided in the lab): one person performs the skill, and the checker reads each step aloud and gives feedback before you swap.</td></tr>
 <tr><td><strong>3. Prove</strong></td><td>End of lab</td><td>A short return demonstration or scenario run. Your instructor or a peer checks you against the checklist and records it in the <a href="PNUR_2024_Skills_Checklists.pdf">Weekly Skills Sign-off</a>.</td></tr>
@@ -662,7 +670,7 @@ main:focus{outline:none}
 </tbody></table></div>
 <h2>How you are evaluated</h2>
 <p>Every assessment in this course is pass/fail, as set out in the <a href="PNUR_2024_Course_Outline.pdf">course outline</a>.</p>
-<div class="table-wrap"><table class="booktabs"><caption class="visually-hidden">How you are evaluated</caption><thead><tr><th scope="col">Assessment</th><th scope="col">When</th><th scope="col">To pass</th></tr></thead><tbody>
+<div class="table-wrap" tabindex="0"><table class="booktabs"><caption class="visually-hidden">How you are evaluated</caption><thead><tr><th scope="col">Assessment</th><th scope="col">When</th><th scope="col">To pass</th></tr></thead><tbody>
 <tr><td>Medication Calculation Test 1 (non-parenteral)</td><td>Before Lab 4, on Canvas (outside the lab)</td><td>90% or higher</td></tr>
 <tr><td>Medication Calculation Test 2 (parenteral)</td><td>Before Lab 5, on Canvas (outside the lab)</td><td>90% or higher</td></tr>
 <tr><td>Medication Administration Competency Test</td><td>Lab 7</td><td>Safe, independent medication administration with no critical errors</td></tr>
@@ -704,9 +712,9 @@ main:focus{outline:none}
 <footer class="site-footer">
   <div class="site-footer-inner">
     <div>
-      <strong style="color:var(--primary)">OpenSourceNursing.ca</strong> &mdash; Authored &amp; Maintained by <strong>Andrew Lee, BEd, BN, MN, RN, CCN(C)</strong> &bull; Open Source Nursing.<br>
+      <strong style="color:var(--primary)">OpenSourceNursing.ca</strong>, written and maintained by <strong>Andrew Lee, BEd, BN, MN, RN, CCN(C)</strong>.<br>
       All textbooks, lecture presentations, and clinical tools are licensed under <a href="https://creativecommons.org/licenses/by-nc-sa/4.0/" target="_blank" rel="noopener" style="color:var(--accent-ink)">Creative Commons CC BY-NC-SA 4.0</a>.
-      <div class="footer-links"><a class="btn outline sm" href="../games/">Games</a><a class="btn outline sm" href="../search">Search</a><a class="btn outline sm" href="../errata">Errata &amp; Corrections</a><a class="btn outline sm" href="../accessibility">Accessibility Statement</a><button type="button" class="btn outline sm" id="themeBtn" data-osn-theme>Theme: Auto</button></div>
+      <div class="footer-links"><a class="foot-link" href="../games/">Games</a><a class="foot-link" href="../search">Search</a><a class="foot-link" href="../errata">Errata &amp; Corrections</a><a class="foot-link" href="../accessibility">Accessibility Statement</a><a class="foot-link" href="../privacy">Privacy</a><button type="button" class="btn outline sm" id="themeBtn" data-osn-theme>Theme: Auto</button></div>
     </div>
     <div>Contact: <a href="mailto:andrew@opensourcenursing.ca" style="color:var(--primary);font-weight:700">andrew@opensourcenursing.ca</a></div>
   </div>

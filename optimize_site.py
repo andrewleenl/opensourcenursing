@@ -1038,7 +1038,8 @@ def link_pages(dry):
     for page in sorted(glob.glob("pnur*/*.html")):
         with open(page, encoding="utf-8", newline="") as fh:
             text = fh.read()
-        new = clean_links(text, page.replace("\\", "/"))
+        new = clean_links(site_footer(text), page.replace("\\", "/"))
+        new = new.replace('<div class="table-wrap">', '<div class="table-wrap" tabindex="0">')      # a wide table that scrolls on a phone, for the keyboard
         if new != text:
             n += 1
             if not dry:
@@ -1306,6 +1307,8 @@ def site_footer(text):
     new = foot.group(0).replace("</strong> &mdash; Authored &amp; Maintained by <strong>", "</strong>, written and maintained by <strong>")
     new = new.replace("</strong> &bull; Open Source Nursing.<br>", "</strong>.<br>")
     new = new.replace('<a class="btn outline sm"', '<a class="foot-link"')
+    if 'privacy">' not in new:
+        new = re.sub(r'(<a class="foot-link" href=")((?:\.\./)*)(accessibility">Accessibility Statement</a>)', r'\1\2\3\1\2privacy">Privacy</a>', new)
     text = text.replace(foot.group(0), new)
     text = text.replace('<p class="back"><a class="btn outline sm"', '<p class="back"><a class="foot-link"')
     return text if ".foot-link{" in text and 'id="osn-footer"' not in text else set_block(
@@ -1360,6 +1363,8 @@ def book_footer(text):
                '  <p class="osn-foot-links">' + "".join('<a href="%s">%s</a> ' % x for x in links) +
                '<span class="osn-foot-mail">Contact: <a href="mailto:andrew@opensourcenursing.ca">andrew@opensourcenursing.ca</a></span></p>\n</footer>')
         assert len(links) in (2, 3) and "mailto:" in old, "a footer this step does not know"
+    if 'privacy">' not in new:
+        new = new.replace('<a href="../accessibility">Accessibility Statement</a> ', '<a href="../accessibility">Accessibility Statement</a> <a href="../privacy">Privacy</a> ')
     text = text.replace(old, new)
     text = re.sub(r'(<footer class="osn-footer".*?</footer>)\s*</main>(\s*</div>)?', r"</main>\2\n\1", text, flags=re.S)      # Chapter 36 had it inside the text
     return set_block(text, "osn-foot", '<style id="osn-foot">\n%s</style>\n' % BOOK_FOOTER_CSS, "head-end")
