@@ -4,6 +4,7 @@
 wrangler.jsonc
 wrangler.toml
 package.json
+LICENSE
 package-lock.json
 node_modules
 .env*

@@ -74,7 +74,7 @@ FIGS = {
  "supra_female": dict(title="Female Suprapubic Catheter.png", file="cns09_supra_female.jpg",
    alt="Side view drawing of a suprapubic catheter passing through the skin of the lower abdomen into the bladder.",
    cap="A suprapubic catheter enters the bladder through the abdominal wall, not through the urethra."),
- "supra_clean": dict(title="Cleaning a Suprapubic Catheter.png", file="cns09_supra_clean.jpg",
+ "supra_clean": dict(title="Cleaning a Suprapubic Catheter.png", file="cns09_supra_clean.webp",
    alt="Drawing of gloved hands cleaning the skin around a suprapubic catheter. An arrow shows a circle moving away from the opening. A split dressing is shown beside it.",
    cap="Hold the catheter still, and clean from the opening outward."),
  # 9.8

@@ -30,7 +30,7 @@ FIGS = {
    alt="Drawing of two fingertips placed along the thumb side of another person's wrist, just below the base of the thumb.",
    cap="The radial pulse is on the thumb side of the wrist. Use your fingertips, not your thumb."),
  # 5.3
- "apical_landmarks": dict(photo="cns05_apical_close_photo.jpg", source=dict(kind="Drawing", title="Apical pulse", author="Hilary Tang", place="Vital Sign Measurement Across the Lifespan, 1st Canadian ed. (Toronto Metropolitan University)", url="https://pressbooks.library.torontomu.ca/vitalsign/chapter/apical-pulse/", licence="CC BY 4.0", licence_url="https://creativecommons.org/licenses/by/4.0/"),
+ "apical_landmarks": dict(photo="cns05_apical_close_photo.webp", source=dict(kind="Drawing", title="Apical pulse", author="Hilary Tang", place="Vital Sign Measurement Across the Lifespan, 1st Canadian ed. (Toronto Metropolitan University)", url="https://pressbooks.library.torontomu.ca/vitalsign/chapter/apical-pulse/", licence="CC BY 4.0", licence_url="https://creativecommons.org/licenses/by/4.0/"),
    change="Cropped.",
    alt="Ink and watercolour drawing of the rib cage from the front, with the heart behind the sternum and the left ribs. The spaces between the left ribs are numbered 1 to 5, and a vertical line, labelled midclavicular line, runs down from the middle of the left clavicle. A green circle on the line at the fourth space is labelled apical pulse, infant or young child. A blue circle on the line at the fifth space is labelled apical pulse, adult.",
    cap="The apical site in an adult is the fifth intercostal space at the left midclavicular line (blue circle). In infants and young children it is one space higher (green circle)."),

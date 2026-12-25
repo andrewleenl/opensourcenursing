@@ -23,6 +23,9 @@ Andrew uses Windows 11: always give the exact PowerShell command for anything he
   then run `python optimize_site.py`, which puts them into every chapter. Run it again with `--dry-run`: it should say 0 pages.
 - PDFs: `_tools/medsurg_pdf/page_layout.py` holds what both nursing PDFs share: the navy chapter openers, questions in pairs,
   references in two columns, captions and boxes beside figures. Survival Math has the same look in `Survival_Math/_source/pdf.py`.
+- After a new build of the med-surg PDF, run `python _tools/medsurg_pdf/squeeze_pdf.py` (about two minutes; its first lines say what to install): the file is close to
+  the 25 MiB that Cloudflare allows. Then check the size written on its download buttons (`index.html` and the book's contents page).
+- The largest chapter pictures are WebP (`_redirects` leads the old `.jpg` names there). Save a new large photo as `.webp`.
 - PDF fonts: every font file needs a family name of its own (`font_css()` in `build_medsurg_pdf.py`). Files that share one overwrite
   each other in WeasyPrint, and accented letters come out wrong.
 - "About This Book" in the med-surg chapters is one text: `about()` in `_tools/medsurg_pdf/book_text.py`. `optimize_site.py` puts it in.

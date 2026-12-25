@@ -2,7 +2,7 @@
  {
   "slug": "handprint",
   "commons_title": "Life on one hand.png",
-  "file": "cns02_handprint.jpg",
+  "file": "cns02_handprint.webp",
   "width": 1080,
   "height": 1080,
   "licence": "CC BY-SA 4.0",
@@ -53,7 +53,7 @@
  {
   "slug": "agar",
   "commons_title": "Abklatsch.jpg",
-  "file": "cns02_agar.jpg",
+  "file": "cns02_agar.webp",
   "width": 1600,
   "height": 1529,
   "licence": "CC BY-SA 3.0",
@@ -347,7 +347,7 @@
  {
   "slug": "signs",
   "commons_title": null,
-  "file": "cns02_signs_photo.jpg",
+  "file": "cns02_signs_photo.webp",
   "width": 2432,
   "height": 1035,
   "licence": "Public domain; Public domain; Public domain",

@@ -5,7 +5,7 @@ FIGS = {
    alt="Front and back outlines of a body with coloured, labelled areas where pain from organs can be felt. Heart pain is shown on the left chest and down the left arm, and liver and gall bladder pain on the right side and right upper back.",
    cap="Referred pain. Pain from an organ can be felt somewhere else. Notice the heart: the pain can run down the left arm."),
  # 7.2
- "heat_pad": dict(title="Electric heating pad.jpg", file="cns07_heat_pad_close.jpg", crop=(0.04, 0.155, 0.93, 0.79),
+ "heat_pad": dict(title="Electric heating pad.jpg", file="cns07_heat_pad_close.webp", crop=(0.04, 0.155, 0.93, 0.79),
    alt="Photograph of an electric heating pad in a pale cloth cover, with its cord, plug and hand control, on a wooden floor.",
    cap="An electric heating pad for home use. It stays hot for as long as it is on, so falling asleep with one is a common way to get burned."),
  "water_cover": dict(title="Knitted hot water bottle cover.jpg",
@@ -18,7 +18,7 @@ FIGS = {
  "cold_instant": dict(title="Kältekompresse IMG 1148.JPG", author="Nightflyer",
    alt="Photograph of a sealed, single-use instant cold pack on a table. A drawing on the pack shows a hand squeezing it to start the cooling. Printed warnings appear in several languages.",
    cap="A single-use instant cold pack. Squeezing it starts the cooling. Its label warns against use by people with circulation problems unless a physician supervises."),
- "gel_pack": dict(title="熱さま やわらか アイス枕 (639561342).jpg", file="cns07_gel_pack_close.jpg", crop=(0.0, 0.15, 0.93, 0.87),
+ "gel_pack": dict(title="熱さま やわらか アイス枕 (639561342).jpg", file="cns07_gel_pack_close.webp", crop=(0.0, 0.15, 0.93, 0.87),
    alt="Photo of a soft, flat, blue gel pack lying on a dark wooden floor. The gel inside its clear plastic cover is lumpy, and printing on the cover is in Japanese.",
    cap="A soft cold gel pack. Put a dry cloth between the pack and the skin, every time."),
  "ice_packs": dict(title="Freezer ice packs.jpg",

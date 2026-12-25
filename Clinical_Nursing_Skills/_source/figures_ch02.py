@@ -2,7 +2,7 @@
 # December 21, 2026: pump and sink changed from a drawing and a text chart to Commons photographs (viewed and licence checked).
 AM = "Auckland Museum"
 FIGS = {
- "handprint": dict(title="Life on one hand.png", file="cns02_handprint.jpg",
+ "handprint": dict(title="Life on one hand.png", file="cns02_handprint.webp",
    alt="Photograph of a round culture plate on a dark background. Colonies in white, yellow and orange have grown in the outline of a whole hand.",
    cap="What grew from a child's unwashed hand pressed onto a culture plate. Most of these microorganisms are harmless, but you cannot tell by looking."),
  "pump": dict(title="DAX Clinical Handdesinfektion.jpg", file="cns02_rub_palm.jpg", crop=(0, .14, 1, .79),
@@ -74,7 +74,7 @@ FIGS = {
    change="Cropped, numbered and stacked.",
    alt="Three numbered rows of line drawings. 1, a gloved hand grasps the other glove and peels it off, then a bare finger slides inside the cuff of the second glove and peels it off over the first. 2, a person wearing a mask lifts goggles, and then a face shield, away from the face by the headband with both hands. 3, a person unties a mask behind the head and holds it by the ties, and another person lifts the straps of a respirator over the head.",
    cap="Taking off three pieces without touching a contaminated surface. 1, gloves: glove to glove, then bare fingers inside the cuff. 2, eye protection: hold only the headband or the arms. 3, mask or N95: touch only the ties, loops or straps. In the Ontario order, the gown comes off after the gloves (Table 2.12)."),
- "signs": dict(photo="cns02_signs_photo.jpg", source=[
+ "signs": dict(photo="cns02_signs_photo.webp", source=[
      dict(kind="Signs", title="Contact Precautions", author="Centers for Disease Control and Prevention", prep="from", place="CDC", url="https://www.cdc.gov/infection-control/media/pdfs/contact-precautions-sign-P.pdf", licence="Public domain", licence_url="https://creativecommons.org/publicdomain/mark/1.0/"),
      dict(title="Droplet Precautions", author="Centers for Disease Control and Prevention", prep="from", place="CDC", url="https://www.cdc.gov/infection-control/media/pdfs/droplet-precautions-sign-P.pdf", licence="Public domain", licence_url="https://creativecommons.org/publicdomain/mark/1.0/"),
      dict(title="Airborne Precautions", author="Centers for Disease Control and Prevention", prep="from", place="CDC", url="https://www.cdc.gov/infection-control/media/pdfs/airborne-precautions-sign-P.pdf", licence="Public domain", licence_url="https://creativecommons.org/publicdomain/mark/1.0/")],

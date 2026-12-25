@@ -41,7 +41,7 @@ FIGS = dict(
     fall=lambda: sheet("cns03/cns03_fall_photo.jpg", [photo("fall1", 792, 792, mid=(.5, 0)), photo("fall2", 792, 792, mid=(.5, 0))], 2),
     sling=lambda: save("cns03/cns03_sling_photo.jpg", Image.open(os.path.join(HERE, "photos", "sling.jpg")).convert("RGB")),
     sitstand=lambda: save("cns03/cns03_sitstand_photo.jpg", Image.open(os.path.join(HERE, "photos", "sitstand.jpg")).convert("RGB")),
-    corner=lambda: sheet("cns04/cns04_mitred_corner_photo.jpg", [photo("corner1", 792, 594), photo("corner2", 792, 594), photo("corner3", 792, 594, mid=(.5, .0)), photo("corner4", 792, 594, mid=(.5, .45))], 2),
+    corner=lambda: sheet("cns04/cns04_mitred_corner_photo.webp", [photo("corner1", 792, 594), photo("corner2", 792, 594), photo("corner3", 792, 594, mid=(.5, .0)), photo("corner4", 792, 594, mid=(.5, .45))], 2),
     bed=lambda: sheet("cns04/cns04_occupied_roll_photo.jpg", [photo("bed1", 792, 594), photo("bed2", 792, 594)], 2),
     roll=lambda: sheet("cns17/cns17_roll_photo.jpg", [photo("roll1", 522, 696, mid=(.35, 1)), photo("roll2", 522, 696, mid=(.4, 1)), photo("roll3", 522, 696, mid=(.5, 1))], 3),
     kit=lambda: sheet("cns15/cns15_openkit_photo.jpg", [photo("kit1", 792, 594, (0, .28, 1, 1), mid=(.5, 1)), photo("kit2", 792, 594, mid=(.8, .5)), photo("kit3", 792, 594, mid=(.5, .5)), photo("kit4", 792, 594)], 2),

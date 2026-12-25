@@ -113,6 +113,46 @@
 
 # The old hospital game was replaced by Critical Cues (December 2026); keep old links working.
 /hospital /games/critical-cues/ 301
+# 39 of the largest chapter pictures became WebP files (December 25, 2026); keep links to the old names working.
+/assets/img/cns04/cns04_washcloth.jpg /assets/img/cns04/cns04_washcloth.webp 301
+/assets/img/cns19/cns19_tongueswell.jpg /assets/img/cns19/cns19_tongueswell.webp 301
+/assets/img/cns06/cns06_jvd.jpg /assets/img/cns06/cns06_jvd.webp 301
+/assets/img/cns05/cns05_apical_close_photo.jpg /assets/img/cns05/cns05_apical_close_photo.webp 301
+/assets/img/cns07/cns07_cold_instant.jpg /assets/img/cns07/cns07_cold_instant.webp 301
+/assets/img/cns07/cns07_heat_pad_close.jpg /assets/img/cns07/cns07_heat_pad_close.webp 301
+/assets/img/cns02/cns02_agar.jpg /assets/img/cns02/cns02_agar.webp 301
+/assets/img/cns03/cns03_rollator.jpg /assets/img/cns03/cns03_rollator.webp 301
+/assets/img/cns13/cns13_tst_placing.jpg /assets/img/cns13/cns13_tst_placing.webp 301
+/assets/img/cns12/cns12_barcode_scan.jpg /assets/img/cns12/cns12_barcode_scan.webp 301
+/assets/img/cns09/cns09_supra_clean.jpg /assets/img/cns09/cns09_supra_clean.webp 301
+/assets/img/cns09/cns09_commode.jpg /assets/img/cns09/cns09_commode.webp 301
+/assets/img/cns17/cns17_bays.jpg /assets/img/cns17/cns17_bays.webp 301
+/assets/img/cns15/cns15_redon.jpg /assets/img/cns15/cns15_redon.webp 301
+/assets/img/cns02/cns02_signs_photo.jpg /assets/img/cns02/cns02_signs_photo.webp 301
+/assets/img/cns15/cns15_clean.jpg /assets/img/cns15/cns15_clean.webp 301
+/assets/img/cns18/cns18_callbell.jpg /assets/img/cns18/cns18_callbell.webp 301
+/assets/img/cns14/cns14_syringe_pumps.jpg /assets/img/cns14/cns14_syringe_pumps.webp 301
+/assets/img/cns07/cns07_ice_packs.jpg /assets/img/cns07/cns07_ice_packs.webp 301
+/assets/img/cns04/cns04_denture_clean.jpg /assets/img/cns04/cns04_denture_clean.webp 301
+/assets/img/cns04/cns04_follicle.jpg /assets/img/cns04/cns04_follicle.webp 301
+/assets/img/cns20/cns20_slatespots.jpg /assets/img/cns20/cns20_slatespots.webp 301
+/assets/img/cns07/cns07_gel_pack_close.jpg /assets/img/cns07/cns07_gel_pack_close.webp 301
+/assets/img/cns04/cns04_eye_prosthesis.jpg /assets/img/cns04/cns04_eye_prosthesis.webp 301
+/assets/img/cns07/cns07_nalox.jpg /assets/img/cns07/cns07_nalox.webp 301
+/assets/img/cns15/cns15_alginate.jpg /assets/img/cns15/cns15_alginate.webp 301
+/assets/img/cns02/cns02_handprint.jpg /assets/img/cns02/cns02_handprint.webp 301
+/assets/img/cns10/cns10_worn.jpg /assets/img/cns10/cns10_worn.webp 301
+/assets/img/cns13/cns13_lmwh.jpg /assets/img/cns13/cns13_lmwh.webp 301
+/assets/img/ch27/19227c36812b.jpg /assets/img/ch27/19227c36812b.webp 301
+/assets/img/cns13/cns13_filter_needle.jpg /assets/img/cns13/cns13_filter_needle.webp 301
+/assets/img/cns12/cns12_applicator.jpg /assets/img/cns12/cns12_applicator.webp 301
+/assets/img/cns04/cns04_mitred_corner_photo.jpg /assets/img/cns04/cns04_mitred_corner_photo.webp 301
+/assets/img/cns11/cns11_stool.jpg /assets/img/cns11/cns11_stool.webp 301
+/assets/img/cns11/cns11_lo.jpg /assets/img/cns11/cns11_lo.webp 301
+/assets/img/cns16/cns16_pfmeters.jpg /assets/img/cns16/cns16_pfmeters.webp 301
+/assets/img/cns07/cns07_water_cover.jpg /assets/img/cns07/cns07_water_cover.webp 301
+/assets/img/cns01/cns01_id_band.jpg /assets/img/cns01/cns01_id_band.webp 301
+/assets/img/ch28/13874d390d5f.jpg /assets/img/ch28/13874d390d5f.webp 301
 /hospital/* /games/critical-cues/ 301
 # Cell Yeah! and Patho Pursuit were combined into Rosie's Rounds (December 2026); keep old links working.
 /games/cell-yeah /games/rosies-rounds/ 301

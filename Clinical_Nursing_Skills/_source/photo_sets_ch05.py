@@ -38,7 +38,7 @@ FIGS = dict(
         photo("ch05_tympanic_taken", 792, 594)], 2),
     temp_axillary=lambda: save("cns05/cns05_temp_axillary_photo.jpg", photo("ch05_axillary_taken", 1289, 1000)),
     # The rib cage and its labels, without most of the empty paper around them.
-    apical_landmarks=lambda: save("cns05/cns05_apical_close_photo.jpg", photo("ch05_apical_drawing", 1400, 1329, (.09, .06, .99, .9))),
+    apical_landmarks=lambda: save("cns05/cns05_apical_close_photo.webp", photo("ch05_apical_drawing", 1400, 1329, (.09, .06, .99, .9))),
     # The two people and the table, without the empty space above and below.
     bp_position=bp_position,
     apical_listen=lambda: save("cns05/cns05_apical_listen_photo.jpg", photo("ch05_apical_listen", 1500, 997)),

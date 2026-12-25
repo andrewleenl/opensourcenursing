@@ -88,7 +88,7 @@ def signs():
     cells = [photo("ch02_cdc_sign_" + n, 800, 1035) for n in ("contact", "droplet", "airborne")]
     s = Image.new("RGB", (800 * 3 + GAP * 2, 1035), "white")
     for i, c in enumerate(cells): s.paste(c, (i * (800 + GAP), 0))
-    save("cns02/cns02_signs_photo.jpg", s)
+    save("cns02/cns02_signs_photo.webp", s)
 
 
 FIGS = dict(ppe_order=ppe_order, n95=n95, needle=needle, hamper=hamper, rub=rub, monitor=monitor, doff=doff, signs=signs)
