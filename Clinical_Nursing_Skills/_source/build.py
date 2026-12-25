@@ -11,6 +11,8 @@ the chapter content, titles and paths change. The output sits one level below th
 """
 import html, importlib, json, os, re, sys
 import chart_tables, common, qtypes
+sys.path.insert(0, os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", "..", "_tools"))
+import static_chapter
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 SHELL = os.path.join(HERE, "..", "..", "Medical-Surgical_Nursing", "Ch22_Diabetes.html")
@@ -119,7 +121,7 @@ def main(ch, shell_path=SHELL, out_path=None):
             "pages": pages, "questions": questions, "terms": [{"t": t, "d": d} for t, d in TERMS]}
     js = to_js(data, RAW)
 
-    s = open(shell_path, encoding="utf-8").read()
+    s = static_chapter.take_out(open(shell_path, encoding="utf-8").read())       # without the shell chapter's plain copy
     # The med-surg chapters sit in their own folder since December 2026, so their links start with "../".
     # Put the shell's links back as they are written from the site root: the steps below expect that form.
     s = re.sub(r'\b(href|src)=(\\?")\.\./', r"\1=\2", s).replace("url(../assets/", "url(assets/").replace("register('../sw.js')", "register('sw.js')")
@@ -161,7 +163,6 @@ def main(ch, shell_path=SHELL, out_path=None):
     # visible titles
     s = s.replace(f'<p class="ch">{old_ch}</p>', f'<p class="ch">{new_ch}</p>')
     s = s.replace(old_book, BOOK)
-    s = s.replace('href="index.html#medsurg"', 'href="index.html#cns"')
     # engine: chapter title and home text were written for Chapter 22
     s = s.replace('"Chapter 22: Diabetes Mellitus"', '"Chapter "+M.chapter+": "+M.title')
     s = s.replace('" | Chapter 22: Diabetes Mellitus"', '" | Chapter "+M.chapter+": "+M.title')
@@ -185,13 +186,12 @@ def main(ch, shell_path=SHELL, out_path=None):
     # paths: the chapter sits one folder below the site root
     def fix(m):
         attr, q, v = m.group(1), m.group(2), m.group(3)
-        if re.match(r'(#|https?:|mailto:|data:|\.\./|/|javascript:)', v) or v == "":
+        if re.match(r'(#|https?:|mailto:|data:|\.\.?/|/|javascript:)', v) or v == "":
             return m.group(0)
         return f'{attr}={q}../{v}{q}'
     head, sep, rest = s.partition('<script id="data" type="application/json">')
     head = re.sub(r'\b(href|src)=(["\'])([^"\']*)\2', fix, head)
     head = head.replace('url(assets/', 'url(../assets/')
-    head = head.replace('href="../index.html#cns"', 'href="index.html"')        # "All Chapters" opens this book's contents page
     s = head + sep + rest
     assert "Diabetes" not in re.sub(r'<script id="data".*?</script>', "", s, flags=re.S), "Chapter 22 text left in the shell"
     open(out_path, "w", encoding="utf-8", newline="\n").write(s)

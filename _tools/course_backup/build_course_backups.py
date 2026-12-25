@@ -73,7 +73,7 @@ def site_link(h):
     if h.startswith(("mailto:", "#")): return h
     if "games/patho-pursuit" in h: return "../games/rosies-rounds/"
     if "opensourcenursing.ca" in h:
-        for key, to in (("#medsurg", "../#medsurg"), ("Survival_Math", "../Survival_Math/"), ("/loyalist", "../loyalist.html"), ("critical-cues", "../games/critical-cues/")):
+        for key, to in (("#medsurg", "../Medical-Surgical_Nursing/"), ("Survival_Math", "../Survival_Math/"), ("/loyalist", "../loyalist.html"), ("critical-cues", "../games/critical-cues/")):
             if key in h: return to
         assert h.rstrip("/").endswith("opensourcenursing.ca"), h
         return "../"
@@ -340,7 +340,7 @@ def theory(course):
 <li><a href="{outline}.pdf">Course outline (PDF)</a> or <a href="{outline}.docx">Word version</a></li>
 <li><a href="{MANUAL}">Practical Nursing Program Manual 2026-2027 (PDF)</a></li>
 <li><a href="student-supports.html">Student supports at Loyalist</a></li>
-<li>Course text: <a href="../#medsurg">all chapters online</a> or <a href="{BOOK_PDF}">the whole book (PDF)</a></li>
+<li>Course text: <a href="../Medical-Surgical_Nursing/">all chapters online</a> or <a href="{BOOK_PDF}">the whole book (PDF)</a></li>
 {c["also"]}</ul>
 {COLLEGE}
 <h2 id="instructor">Instructor</h2>

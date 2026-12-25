@@ -67,6 +67,7 @@ import struct
 import sys
 
 sys.path.insert(0, os.path.join(os.path.dirname(os.path.abspath(__file__)), "_tools"))
+import make_medsurg_contents
 import static_chapter
 
 ASSETS = "assets"
@@ -394,7 +395,7 @@ MED_BOOK = "Medical-Surgical Nursing: A Canadian Open Text"
 SM_BOOK = "Survival Math: A Canadian Open Text"
 CNS_BOOK = "Clinical Nursing Skills: A Canadian Open Text"
 BOOK_FOLDERS = ("Survival_Math/", "Clinical_Nursing_Skills/")
-BOOKS = {"med": (MED_BOOK, "/#medsurg"), "sm": (SM_BOOK, "/Survival_Math/"), "cns": (CNS_BOOK, "/Clinical_Nursing_Skills/")}
+BOOKS = {"med": (MED_BOOK, "/Medical-Surgical_Nursing/"), "sm": (SM_BOOK, "/Survival_Math/"), "cns": (CNS_BOOK, "/Clinical_Nursing_Skills/")}
 
 THEME_EARLY = '<script id="osn-theme-early">\n/* Site-wide theme (optimize_site.py): apply the reader\'s saved Light or Dark choice before the page is drawn. */\ntry{var osnT=localStorage.getItem("osn-theme");if(osnT==="light"||osnT==="dark")document.documentElement.setAttribute("data-theme",osnT);}catch(e){}\n</script>\n'
 
@@ -587,7 +588,7 @@ def jsonld_for(page, text):
              "publisher": org,
              "potentialAction": {"@type": "SearchAction", "target": SITE + "/search?q={search_term_string}",
                                  "query-input": "required name=search_term_string"}},
-            {"@type": "Book", "name": MED_BOOK, "url": SITE + "/#medsurg", "bookEdition": "First Edition",
+            {"@type": "Book", "name": MED_BOOK, "url": SITE + "/Medical-Surgical_Nursing/", "bookEdition": "First Edition",
              "inLanguage": "en-CA", "isAccessibleForFree": True, "license": LICENCE_URL,
              "author": author_obj(None), "publisher": org,
              "description": "A free adult medical-surgical nursing textbook written for Canadian practice, with a PowerPoint lecture deck and review questions for every chapter."},
@@ -600,8 +601,8 @@ def jsonld_for(page, text):
              "author": author_obj(None), "publisher": org,
              "description": "167 clinical skills for Canadian RPN and RN students, with the reason and the evidence for every step."},
         ]}
-    if page in ("Survival_Math/index.html", "Clinical_Nursing_Skills/index.html"):
-        name, where = BOOKS["sm" if page.startswith("Survival") else "cns"]
+    if page in ("Survival_Math/index.html", "Clinical_Nursing_Skills/index.html", "Medical-Surgical_Nursing/index.html"):
+        name, where = BOOKS["sm" if page.startswith("Survival") else "cns" if page.startswith("Clinical") else "med"]
         return {"@context": "https://schema.org", "@type": ["Book", "LearningResource"], "name": name,
                 "url": SITE + where, "bookEdition": "First Edition", "inLanguage": "en-CA",
                 "isAccessibleForFree": True, "license": LICENCE_URL, "author": author_obj(None), "publisher": org,
@@ -862,8 +863,9 @@ def practice_bank():
                 used.update((c, x) for x in e["v"])
                 questions.append(e)
     with open("index.html", encoding="utf-8") as fh:
-        for name, title, nums in re.findall(r'\["[IVX]+", "(Unit [IVX]+)", "([^"]+)", \[([\d, ]+)\]', fh.read()):
-            topics.append({"b": 0, "n": name + ": " + title, "c": [where[0, int(x)] for x in nums.split(",")]})
+        home = json.loads(re.search(r"var CH_DATA = (\[.*?\]);", fh.read(), re.S)[1])
+    for name, title, _ in make_medsurg_contents.UNITS:
+        topics.append({"b": 0, "n": "Unit %s: %s" % (name, title), "c": [where[0, x["n"]] for x in home if x["unit"] == name]})
     with open("Clinical_Nursing_Skills/index.html", encoding="utf-8") as fh:
         for part in re.split(r'<h2 class="sm-part">', fh.read())[1:]:
             title, rest = part.split("</h2>", 1)
@@ -1187,7 +1189,7 @@ def sm_figure_text(text):
 def a11y_css(page):
     name = page.rsplit("/", 1)[-1]
     parts = [css for key, css in A11Y_CSS.items() if name.startswith(key)]
-    if page.startswith("Survival_Math/") or page in ("Clinical_Nursing_Skills/index.html", "Clinical_Nursing_Skills/reference.html"):
+    if page.startswith("Survival_Math/") or page in ("Clinical_Nursing_Skills/index.html", "Clinical_Nursing_Skills/reference.html", "Medical-Surgical_Nursing/index.html"):
         parts.append(SM_CSS)
         parts.append("@media (max-width:19em){body :is(p,li,dt,dd,h1,h2,h3,td,th,a){overflow-wrap:anywhere}main dl,main dl>div{display:block!important}}")      # very large text
     if not parts:
@@ -1744,7 +1746,7 @@ def head_words(page):
 
 
 def home_sections(all_pages):
-    """For "Find a chapter" on the homepage: the numbered sections of each med-surg chapter, and the synonyms from search.html
+    """For "Find a chapter" on the book's contents page (and the synonyms alone for "Find a lab test" on the homepage): the numbered sections of each med-surg chapter, and the synonyms from search.html
     that lead to one of them (heart attack = myocardial infarction)."""
     chapters = []
     for page in sorted(p.replace("\\", "/") for p in all_pages):
@@ -1765,8 +1767,9 @@ def home_sections(all_pages):
     same = [g for g in re.findall(r'"([^"]+)"', same) if any(re.search(r"\b%s\b" % re.escape(w), hay) for w in g.lower().split(", "))]
     # everyday words for a section that is named another way; only for finding a chapter
     same += ["epilepsy, seizures", "gallstones, gallbladder", "vertigo, vestibular", "post-op, postoperative", "tube feeding, enteral nutrition", "delegation, delegating"]
-    return '<script id="osn-sections" type="application/json">%s</script>\n' % json.dumps(
-        {"s": chapters, "same": same}, ensure_ascii=False, separators=(",", ":")).replace("</", "<\\/")
+    def block(d):
+        return '<script id="osn-sections" type="application/json">%s</script>\n' % json.dumps(d, ensure_ascii=False, separators=(",", ":")).replace("</", "<\\/")
+    return {"Medical-Surgical_Nursing/index.html": block({"s": chapters, "same": same}), "index.html": block({"same": same})}
 
 
 def book_refs(all_pages):
@@ -2667,7 +2670,7 @@ def site_extras(all_pages, dry):
         if KEEP_BOX.search(text) and 'id="data"' not in text:
             text = set_block(text, "osn-keep", KEEP, "body-end")
         if page.replace("\\", "/").startswith("Medical-Surgical_Nursing/Ch"):
-            text = medsurg_about(text)
+            text = medsurg_about(text).replace('"../index.html#medsurg"', '"./"')      # the book's contents page
         if kind in BOOKS and chapter_data(text):
             text = re.sub(r'(<script[^>]*\bid="data"[^>]*>)(.*?)(</script>)', lambda m: m[1] + raised_digits(m[2]) + m[3], text, count=1, flags=re.S)
             text = set_block(text, "osn-one-h1", ONE_H1, "body-end")
@@ -2706,10 +2709,10 @@ def site_extras(all_pages, dry):
             if auto:
                 text = set_block(text, "osn-chapter-auto-dark", auto, "head-end")
                 done.append("Auto theme follows a dark device")
-        if page in ("Clinical_Nursing_Skills/index.html", "Survival_Math/index.html"):
+        if page in ("Clinical_Nursing_Skills/index.html", "Survival_Math/index.html", "Medical-Surgical_Nursing/index.html"):
             text = set_block(text, "osn-read-list", READ_LIST, "body-end")
-        if page == "index.html":
-            text = set_block(text, "osn-sections", sections, "head-end")
+        if page in sections:
+            text = set_block(text, "osn-sections", sections[page], "head-end")
         if page == "Clinical_Nursing_Skills/reference.html":
             text = set_block(text, "osn-found", FOUND, "body-end")
         if page in ("Clinical_Nursing_Skills/reference.html", "medsurg-competency-map.html"):

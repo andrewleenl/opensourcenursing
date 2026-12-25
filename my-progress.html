@@ -706,7 +706,7 @@ html body main>:last-child{margin-bottom:0}
 <h1 id="mpH" tabindex="-1">My Progress</h1>
 <p class="lead">What this device remembers about your reading, your questions and your practice tests. It is kept in this browser only, and nothing is sent to the website. To carry on with another phone or computer, save it to a file and load the file there.</p>
 <div class="mp">
-<p id="mpNone" hidden>Nothing is saved on this device yet. Open a chapter of <a href="./#medsurg">Medical-Surgical Nursing</a>, <a href="Clinical_Nursing_Skills/">Clinical Nursing Skills</a> or <a href="Survival_Math/">Survival Math</a>, and the pages you read and the questions you answer will be listed here.</p>
+<p id="mpNone" hidden>Nothing is saved on this device yet. Open a chapter of <a href="Medical-Surgical_Nursing/">Medical-Surgical Nursing</a>, <a href="Clinical_Nursing_Skills/">Clinical Nursing Skills</a> or <a href="Survival_Math/">Survival Math</a>, and the pages you read and the questions you answer will be listed here.</p>
 <div id="mpBooks"></div>
 <section id="mpTests" aria-labelledby="mpT" hidden></section>
 <section id="mpMove" aria-labelledby="mpM"><h2 id="mpM">Use another device</h2>
@@ -740,7 +740,7 @@ html body main>:last-child{margin-bottom:0}
    A progress file is this storage, word for word, so that it can be loaded on another device. */
 (function () {
   "use strict";
-  var BOOKS = [["Medical-Surgical Nursing", "./#medsurg"], ["Clinical Nursing Skills", "Clinical_Nursing_Skills/"], ["Survival Math", "Survival_Math/"]];
+  var BOOKS = [["Medical-Surgical Nursing", "Medical-Surgical_Nursing/"], ["Clinical Nursing Skills", "Clinical_Nursing_Skills/"], ["Survival Math", "Survival_Math/"]];
   var CH = JSON.parse(document.getElementById("progress-chapters").textContent).map(function (c) { return { b: c[0], n: c[1], t: c[2], f: c[3], k: c[4], q: c[5] }; });
   var LISTS = ["osn-places", "osn-mixed-seen", "osn-mixed-miss", "osn-test-log"], WHAT = "opensourcenursing.ca progress";
   var books = $("mpBooks"), none = $("mpNone"), tests = $("mpTests"), say = $("mpSay"), ask = $("mpAsk"), pick = $("mpFile"), waiting = null;

@@ -1,6 +1,6 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
-  <url><loc>https://opensourcenursing.ca/</loc><lastmod>2026-12-24</lastmod></url>
+  <url><loc>https://opensourcenursing.ca/</loc><lastmod>2026-12-25</lastmod></url>
   <url><loc>https://opensourcenursing.ca/ehrsim</loc><lastmod>2026-12-24</lastmod></url>
   <url><loc>https://opensourcenursing.ca/ehrsim-fr</loc><lastmod>2026-12-24</lastmod></url>
   <url><loc>https://opensourcenursing.ca/Medical-Surgical_Nursing/Ch01_MedSurg_Nursing_in_Canada</loc><lastmod>2026-12-25</lastmod></url>
@@ -39,6 +39,7 @@
   <url><loc>https://opensourcenursing.ca/Medical-Surgical_Nursing/Ch34_Arthritis_and_Connective_Tissue_Disorders</loc><lastmod>2026-12-25</lastmod></url>
   <url><loc>https://opensourcenursing.ca/Medical-Surgical_Nursing/Ch35_Skin_Wounds_and_Burns</loc><lastmod>2026-12-25</lastmod></url>
   <url><loc>https://opensourcenursing.ca/Medical-Surgical_Nursing/Ch36_Eye_and_Ear_Disorders</loc><lastmod>2026-12-25</lastmod></url>
+  <url><loc>https://opensourcenursing.ca/Medical-Surgical_Nursing/</loc><lastmod>2026-12-25</lastmod></url>
   <url><loc>https://opensourcenursing.ca/Survival_Math/</loc><lastmod>2026-12-23</lastmod></url>
   <url><loc>https://opensourcenursing.ca/Survival_Math/SM01_Start_Here_Find_Plug_Check</loc><lastmod>2026-12-25</lastmod></url>
   <url><loc>https://opensourcenursing.ca/Survival_Math/SM02_Units_and_Conversions</loc><lastmod>2026-12-25</lastmod></url>
@@ -83,13 +84,13 @@
   <url><loc>https://opensourcenursing.ca/Clinical_Nursing_Skills/CNS18_Client_Safety</loc><lastmod>2026-12-25</lastmod></url>
   <url><loc>https://opensourcenursing.ca/Clinical_Nursing_Skills/CNS19_Emergency_Response</loc><lastmod>2026-12-25</lastmod></url>
   <url><loc>https://opensourcenursing.ca/Clinical_Nursing_Skills/CNS20_Lifespan</loc><lastmod>2026-12-25</lastmod></url>
-  <url><loc>https://opensourcenursing.ca/games/</loc><lastmod>2026-12-24</lastmod></url>
+  <url><loc>https://opensourcenursing.ca/games/</loc><lastmod>2026-12-25</lastmod></url>
   <url><loc>https://opensourcenursing.ca/games/critical-cues/</loc><lastmod>2026-12-23</lastmod></url>
   <url><loc>https://opensourcenursing.ca/games/rosies-rounds/</loc><lastmod>2026-12-23</lastmod></url>
   <url><loc>https://opensourcenursing.ca/games/anatomy-cards</loc><lastmod>2026-12-23</lastmod></url>
   <url><loc>https://opensourcenursing.ca/errata</loc><lastmod>2026-12-23</lastmod></url>
   <url><loc>https://opensourcenursing.ca/mixed-practice</loc><lastmod>2026-12-23</lastmod></url>
-  <url><loc>https://opensourcenursing.ca/medsurg-glossary</loc><lastmod>2026-12-23</lastmod></url>
+  <url><loc>https://opensourcenursing.ca/medsurg-glossary</loc><lastmod>2026-12-25</lastmod></url>
   <url><loc>https://opensourcenursing.ca/medsurg-competency-map</loc><lastmod>2026-12-23</lastmod></url>
   <url><loc>https://opensourcenursing.ca/accessibility</loc><lastmod>2026-12-23</lastmod></url>
   <url><loc>https://opensourcenursing.ca/abbreviations</loc><lastmod>2026-12-23</lastmod></url>

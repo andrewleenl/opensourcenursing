@@ -46,7 +46,7 @@
       "name": "Medical-Surgical Nursing",
       "short_name": "Med-Surg",
       "description": "All 36 chapters and their lecture slides",
-      "url": "./#medsurg",
+      "url": "./Medical-Surgical_Nursing/",
       "icons": [
         {
           "src": "icon-192.png?v=3",
