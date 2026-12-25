@@ -549,6 +549,10 @@ main:focus{outline:none}
 @media (max-width:60em){.study{display:flex;flex-wrap:wrap;align-items:center;gap:0 22px}.study h2{color:var(--hero-sub);font-size:.9375rem;font-weight:400}.study ul{display:contents}.study small{display:none}
 .study-link{display:inline-flex;align-items:center;min-height:44px;font-weight:600}.study-link span{text-decoration:underline;text-decoration-thickness:1px;text-underline-offset:4px}}
 @media (max-width:40em){.study{margin-top:6px}}
+.about-duo{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,22rem),1fr));gap:36px clamp(32px,5vw,64px);align-items:start}
+.study h3{margin:0;color:var(--hero-sub);font-size:.9375rem;font-weight:600;line-height:1.3}
+@media (min-width:60.0625em){.study h3{padding:14px 0 4px}}
+@media (max-width:60em){.study h2{flex-basis:100%}.study-group{display:grid;grid-template-columns:4.75rem minmax(0,1fr);flex-basis:100%}.study-group h3{line-height:44px}.study .study-group ul{display:flex;flex-wrap:wrap;gap:0 18px}}
 .topics{display:flex;flex-wrap:wrap;align-items:center;gap:0 22px;margin:10px 0 0;color:#FFFFFF}
 .topics ul{display:contents;list-style:none}
 .topics li{margin:0}
@@ -866,7 +870,7 @@ main>ul:has(>li:first-child>a[href^="#"]:only-child)>li>a{display:inline-flex;al
     <div>
       <strong style="color:var(--primary)">OpenSourceNursing.ca</strong>, written and maintained by <strong>Andrew Lee, BEd, BN, MN, RN, CCN(C)</strong>.<br>
       All textbooks, lecture presentations, and clinical tools are licensed under <a href="https://creativecommons.org/licenses/by-nc-sa/4.0/" target="_blank" rel="noopener" style="color:var(--accent-ink)">Creative Commons CC BY-NC-SA 4.0</a>.
-      <div class="footer-links"><a class="foot-link" href="games/">Games</a><a class="foot-link" href="search">Search</a><a class="foot-link" href="errata">Errata &amp; Corrections</a><a class="foot-link" href="accessibility">Accessibility Statement</a><a class="foot-link" href="privacy">Privacy</a><button type="button" class="btn outline sm" id="themeBtn" data-osn-theme>Theme: Auto</button></div>
+      <div class="footer-links"><a class="foot-link" href="games/">Games</a><a class="foot-link" href="search">Search</a><a class="foot-link" href="errata">Errata &amp; Corrections</a><a class="foot-link" href="accessibility">Accessibility Statement</a><a class="foot-link" href="privacy">Privacy</a><a class="foot-link" href="about">About</a><button type="button" class="btn outline sm" id="themeBtn" data-osn-theme>Theme: Auto</button></div>
     </div>
     <div>Contact: <a href="mailto:andrew@opensourcenursing.ca" style="color:var(--primary);font-weight:700">andrew@opensourcenursing.ca</a></div>
   </div>
@@ -911,23 +915,20 @@ main>ul:has(>li:first-child>a[href^="#"]:only-child)>li>a{display:inline-flex;al
   }
 
   /* On the use of AI: between For instructors and About the author */
-  function renderAiHtml() {
-    return '<section class="home-sec use-note" id="ai" tabindex="-1" aria-labelledby="aiTitle">' +
+  function renderAiHtml() {      /* the whole statement is on about.html */
+    return '<section class="use-note" id="ai" tabindex="-1" aria-labelledby="aiTitle">' +
       '<h2 class="home-h" id="aiTitle">On the use of AI</h2>' +
-      '<p>This site was built with the help of artificial intelligence. I say so plainly, because a resource that asks for your trust should not hide how it was made.</p>' +
-      '<p>A tool can draft a sentence. It cannot stand at a bedside, and it cannot be held to account. Nursing knowledge is earned in practice and owed to patients, and no machine carries that debt. I do. Every chapter, question and simulation here has passed through my judgment as a nurse and a teacher, and its errors are mine alone. Over the coming year and beyond, I am committed to bringing in expert reviewers.</p>' +
-      '<p>AI has let one person build what once took a publisher. I believe that is worth something, so long as the work stays free, open to correction, and clear about its origins. If you find a mistake, tell me. Open work is corrected in the open.</p>' +
+      '<p>This site was built with the help of artificial intelligence. Every chapter, question and simulation here has passed through my judgment as a nurse and a teacher, and its errors are mine alone.</p>' +
+      '<div class="btn-row"><a class="btn outline sm go" href="about#ai">Read the full statement</a></div>' +
     '</section>';
   }
 
   /* About the author, with the CV, at the bottom of the home page */
-  function renderAboutHtml() {
-    return '<section class="home-sec use-note" id="about" tabindex="-1" aria-labelledby="aboutTitle">' +
+  function renderAboutHtml() {      /* the full version, with the CV, is on about.html */
+    return '<section class="use-note" id="about" tabindex="-1" aria-labelledby="aboutTitle">' +
       '<h2 class="home-h" id="aboutTitle">About the author</h2>' +
-      '<p>Andrew Lee, BEd, BN, MN, RN, CCN(C), is a Professor of Nursing at Loyalist College in Belleville, Ontario, where he has taught in the Practical Nursing program since 2018. He is a Registered Nurse with a cardiovascular nursing specialty certification and a background in cardiac and critical care. He writes the textbooks and builds the simulator and games on this site so that cost is never a barrier between a nursing student and safe practice.</p>' +
-      '<div class="btn-row">' +
-        '<a class="btn outline sm go" href="Andrew_Lee_CV.pdf">Curriculum vitae (PDF)</a>' +
-      '</div>' +
+      '<p>Andrew Lee, BEd, BN, MN, RN, CCN(C), is a Registered Nurse and a Professor of Nursing at Loyalist College in Belleville, Ontario.</p>' +
+      '<div class="btn-row"><a class="btn outline sm go" href="about#author">About the author and CV</a></div>' +
     '</section>';
   }
 
@@ -985,9 +986,14 @@ main>ul:has(>li:first-child>a[href^="#"]:only-child)>li>a{display:inline-flex;al
     ['abbreviations', 'Abbreviations', 'What the short forms mean']
   ];
   function studyToolsHtml() {
-    return '<nav class="study" id="study" tabindex="-1" aria-labelledby="studyH"><h2 id="studyH">Study tools</h2><ul>' + STUDY.map(function (s) {
-      return '<li><a class="study-link" href="' + s[0] + '"' + (s[0] === '#labs' ? ' data-action="go-view" data-target="labs"' : '') + '><span>' + s[1] + '</span> <small>' + s[2] + '</small></a></li>';
-    }).join('') + '</ul></nav>';
+    var group = function (id, name, list) {
+      return '<div class="study-group"><h3 id="' + id + '">' + name + '</h3><ul aria-labelledby="' + id + '">' + list.map(function (s) {
+        return '<li><a class="study-link" href="' + s[0] + '"' + (s[0] === '#labs' ? ' data-action="go-view" data-target="labs"' : '') + '><span>' + s[1] + '</span> <small>' + s[2] + '</small></a></li>';
+      }).join('') + '</ul></div>';
+    };
+    var quiz = function (s) { return /practice/.test(s[0]); };
+    return '<nav class="study" id="study" tabindex="-1" aria-labelledby="studyH"><h2 id="studyH">Study tools</h2>' +
+      group('studyP', 'Practise', STUDY.filter(quiz)) + group('studyL', 'Look up', STUDY.filter(function (s) { return !quiz(s); })) + '</nav>';
   }
   function topicLinksHtml() {
     return '<div class="topics"><span class="topics-h" id="topicsH">Popular topics</span><ul aria-labelledby="topicsH">' + TOPICS.map(function (t) {
@@ -1093,8 +1099,7 @@ main>ul:has(>li:first-child>a[href^="#"]:only-child)>li>a{display:inline-flex;al
       '<section class="home-sec" aria-labelledby="toolsTitle"><h2 class="home-h" id="toolsTitle">Simulator and games</h2>' + toolsHtml() + '</section>' +
       renderWhyHtml() +
       renderOpenNoteHtml() +
-      renderAiHtml() +
-      renderAboutHtml();
+      '<div class="home-sec about-duo">' + renderAiHtml() + renderAboutHtml() + '</div>';
   }
 
   /* "Ch. 3, 27, 30" with each number a link to its chapter */
