@@ -19,7 +19,7 @@ import re
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 BLOCK = re.compile(r'<div id="osn-static" class="osn-static">.*?<!--/osn-static--></div>', re.S)
-OURS = re.compile(r'<(style|script) id="osn-static-(?:style|off)">.*?</\1>\n', re.S)
+OURS = re.compile(r'<(style|script) id="osn-static-(?:style|off)">.*?</\1>\r?\n', re.S)
 EARLY = 'document.documentElement.classList.add("osn-js");      /* the plain copy of the chapter stays hidden: _tools/static_chapter.py */\n'
 OFF = '''<script id="osn-static-off">
 /* The plain copy of the chapter is for readers without JavaScript. Here it is set aside, out of reach of the page code below,
@@ -215,9 +215,11 @@ def start_page(D, text):
     h = '<section id="home"><p class="osn-s-tags">%s</p><h1>%s</h1><p>%s</p>' % (
         esc(M["book"]), esc("%s: %s" % (M.get("label") or "Chapter %s" % M["chapter"], M["title"])),
         " · ".join(esc(M[k]) for k in ("author", "org", "version", "licence") if M.get(k)))
+    if M.get("latest"):
+        h += "<p>Last updated: %s</p>" % esc(M["latest"])
     h += "".join("<p>%s</p>" % esc(t) for t in ([intro] if isinstance(intro, str) else intro))
-    if cfg.get("note"):
-        h += "<p>%s</p>" % cfg["note"]
+    if M.get("review"):
+        h += "<p><strong>Clinical review:</strong> %s</p>" % M["review"]["text"]
     if cfg.get("deck"):
         h += '<p><a href="%s" download>Lecture slides (PowerPoint)</a></p>' % htmlmod.escape(cfg["deck"])
     if M.get("outcomes"):

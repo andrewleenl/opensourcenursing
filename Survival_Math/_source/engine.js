@@ -860,12 +860,14 @@ function renderHome(box){
   var first=P[1]?P[1].id:"home",nq=D.questions.length,nt=D.terms.length;
   var h='<div class="osn-open">'+'<p class="osn-kicker">'+esc(M.book)+'</p><h1 class="osn-h1">'+esc(chLabel)+'</h1>'+
     '<p class="osn-by">'+[M.author,M.org,M.version,M.licence].filter(Boolean).map(esc).join(" · ")+'</p>'+
+    (M.latest?'<p class="osn-date">Last updated: '+esc(M.latest)+'</p>':'')+
     '<p class="osn-x-row"><a class="osn-x-btn primary" href="#'+esc(first)+'">Start reading →</a>'+
     (M.tool&&byId[M.tool.id]?'<a class="osn-x-btn" href="#'+esc(M.tool.id)+'">'+esc(M.tool.label)+' tool</a>':'')+
     (byId.practice?'<a class="osn-x-btn" href="#practice">Practice questions</a>':'')+
     (M.sheet&&!byId.summary?'<a class="osn-x-btn" href="'+esc(M.sheet)+'">Formula sheet</a>':'')+
     (byId.summary?'<a class="osn-x-btn" href="#summary">Survival card</a>':'')+(M.gloss?'<a class="osn-x-btn" href="'+esc(M.gloss)+'">Glossary</a>':'')+'</p>';
   (M.intro||[]).forEach(function(t){h+='<p class="osn-lead">'+esc(t)+'</p>';});
+  if(M.review)h+='<p class="osn-note"><strong>Clinical review:</strong> '+M.review.text+'</p>';
   
   if(M.outcomes)h+='<div class="osn-outcomes">'+M.outcomes+'</div>';
   h+='<details class="osn-howto"><summary>How to use this chapter</summary><ul class="osn-how">'+

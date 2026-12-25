@@ -173,7 +173,7 @@ def main(ch, shell_path=SHELL, out_path=None):
     # site tidy: opening page for this chapter
     def cfg(m):
         c = json.loads(m.group(1))
-        c["deck"] = ""; c["intro"] = [INTRO_LINE]; c["note"] = "<strong>Clinical review:</strong> " + common.reviewed(ch)      # from REVIEWER_SIGNOFF.md
+        c["deck"] = ""; c["intro"] = [INTRO_LINE]; c["note"] = ""      # the review note is meta.review, which optimize_site.py fills in (_tools/chapter_record.py)
         return "var CFG = " + json.dumps(c, ensure_ascii=False) + ";"
     s = re.sub(r"var CFG = (\{.*?\});", cfg, s, count=1)
     s = s.replace("<li>Work through the sections in order: each one builds on the normal physiology in the Introduction.</li>",

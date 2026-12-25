@@ -1,0 +1,4 @@
+{
+ "_how": "Outside reviewers of Medical-Surgical Nursing (Ch01 to Ch36) and Survival Math (SM01 to SM15, SMA, SMB). Example: \"Ch06\": [{\"name\": \"Jane Doe, RN, MN\", \"part\": \"Whole chapter\", \"date\": \"2027-03-01\"}]. part is Whole chapter, or Questions and rationales. The author's own review is added by chapter_record.py. Clinical Nursing Skills uses Clinical_Nursing_Skills/_source/REVIEWER_SIGNOFF.md. Run optimize_site.py afterwards.",
+ "chapters": {}
+}

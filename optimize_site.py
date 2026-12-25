@@ -67,6 +67,7 @@ import struct
 import sys
 
 sys.path.insert(0, os.path.join(os.path.dirname(os.path.abspath(__file__)), "_tools"))
+import chapter_record
 import make_medsurg_contents
 import static_chapter
 
@@ -578,6 +579,8 @@ def jsonld_for(page, text):
         }
         if str(M.get("chapter", "")).isdigit():
             obj["position"] = int(M["chapter"])
+        if M.get("latest"):
+            obj["dateModified"] = M["latest"]
         img = meta_content(text, "property", "og:image")
         if img:
             obj["image"] = img
@@ -2707,6 +2710,8 @@ def site_extras(all_pages, dry):
             text = set_block(text, "osn-narrow", NARROW_CSS, "head-end")
         if KEEP_BOX.search(text) and 'id="data"' not in text:
             text = set_block(text, "osn-keep", KEEP, "body-end")
+        if whole:
+            text = chapter_record.put_in(text, page)      # when its words last changed, and who reviewed it
         if page.replace("\\", "/").startswith("Medical-Surgical_Nursing/Ch"):
             text = medsurg_about(text).replace('"../index.html#medsurg"', '"./"')      # the book's contents page
         if kind in BOOKS and chapter_data(text):
@@ -2804,6 +2809,8 @@ def site_extras(all_pages, dry):
                     fh.write(text)
             notes.append("%s: %s" % (page, ", ".join(done + ["site scripts and structured data"])))
             state["pages"] = state.get("pages", 0) + 1
+    if not dry:
+        chapter_record.save()
     if state.get("no_pil"):
         notes.append("share images: install Pillow (python -m pip install pillow) to draw images for new or renamed chapters")
     for step in (build_search, build_practice, build_progress, build_labs, link_pages, update_sitemap):
