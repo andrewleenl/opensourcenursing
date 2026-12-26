@@ -1042,6 +1042,14 @@ if(OSN_PAGE.not.indexOf("osn-pdf") < 0) try{
     var a = document.createElement("a"); a.className = "osn-x-btn osn-pdf"; a.textContent = PDF.name; a.href = PDF.file;
     if(/^chapters\//.test(PDF.file)) a.setAttribute("download", ""); else { a.target = "_blank"; a.rel = "noopener"; }
     first.after(a);
+    /* two or more files go together under one "Downloads" button */
+    var files = [].filter.call(row.querySelectorAll("a.osn-x-btn"), function(x){ return /\.(pdf|pptx)(#|$)/.test(x.getAttribute("href")); });
+    if(files.length < 2) return;
+    var box = document.createElement("details"), s = document.createElement("summary"), list = document.createElement("span");
+    box.className = "osn-dl"; s.className = "osn-x-btn"; s.textContent = "Downloads"; list.className = "osn-dl-list";
+    files.forEach(function(x){ list.append(x); }); box.append(s, list); row.append(box);
+    box.addEventListener("keydown", function(e){ if(e.key === "Escape" && box.open){ box.open = false; s.focus(); } });
+    document.addEventListener("click", function(e){ if(!box.contains(e.target)) box.open = false; });
   }
   draw(); window.addEventListener("hashchange", function(){ setTimeout(draw, 0); setTimeout(draw, 80); });
 })();

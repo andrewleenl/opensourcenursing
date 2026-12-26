@@ -636,9 +636,10 @@ main:focus{outline:none}
 </style>
 <style id="osn-footer">
 /* Footer, Home link and plain list links in the homepage's style (optimize_site.py) */
-.footer-links{gap:0 24px}
-.foot-link{display:inline-flex;align-items:center;min-height:44px;font-weight:600;color:var(--primary);text-decoration:underline;text-decoration-thickness:1px;text-underline-offset:4px}
-.foot-link:hover{text-decoration-thickness:2px}
+.footer-links{gap:8px}
+.foot-link{display:inline-flex;align-items:center;min-height:36px;padding:4px 12px;border:1.5px solid var(--line-strong);border-radius:6px;font-weight:600;color:var(--primary);text-decoration:none}
+.foot-link:hover{border-color:var(--primary);background:var(--primary-soft)}
+@media (max-width:48em),(pointer:coarse){.foot-link{min-height:44px}}
 .back{margin:0 0 8px}
 main.page li>a:not([class]){color:var(--primary);font-weight:600;text-decoration-thickness:1px;text-underline-offset:3px}
 </style>

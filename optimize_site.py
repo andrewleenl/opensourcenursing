@@ -1322,9 +1322,10 @@ def chevrons(text):
 
 
 FOOTER_CSS = """/* Footer, Home link and plain list links in the homepage's style (optimize_site.py) */
-.footer-links{gap:0 24px}
-.foot-link{display:inline-flex;align-items:center;min-height:44px;font-weight:600;color:var(--primary);text-decoration:underline;text-decoration-thickness:1px;text-underline-offset:4px}
-.foot-link:hover{text-decoration-thickness:2px}
+.footer-links{gap:8px}
+.foot-link{display:inline-flex;align-items:center;min-height:36px;padding:4px 12px;border:1.5px solid var(--line-strong);border-radius:6px;font-weight:600;color:var(--primary);text-decoration:none}
+.foot-link:hover{border-color:var(--primary);background:var(--primary-soft)}
+@media (max-width:48em),(pointer:coarse){.foot-link{min-height:44px}}
 .back{margin:0 0 8px}
 main.page li>a:not([class]){color:var(--primary);font-weight:600;text-decoration-thickness:1px;text-underline-offset:3px}
 """
@@ -1619,6 +1620,14 @@ CHAPTER_PDF = r'''<script id="osn-pdf">
     var a = document.createElement("a"); a.className = "osn-x-btn osn-pdf"; a.textContent = PDF.name; a.href = PDF.file;
     if(/^chapters\//.test(PDF.file)) a.setAttribute("download", ""); else { a.target = "_blank"; a.rel = "noopener"; }
     first.after(a);
+    /* two or more files go together under one "Downloads" button */
+    var files = [].filter.call(row.querySelectorAll("a.osn-x-btn"), function(x){ return /\.(pdf|pptx)(#|$)/.test(x.getAttribute("href")); });
+    if(files.length < 2) return;
+    var box = document.createElement("details"), s = document.createElement("summary"), list = document.createElement("span");
+    box.className = "osn-dl"; s.className = "osn-x-btn"; s.textContent = "Downloads"; list.className = "osn-dl-list";
+    files.forEach(function(x){ list.append(x); }); box.append(s, list); row.append(box);
+    box.addEventListener("keydown", function(e){ if(e.key === "Escape" && box.open){ box.open = false; s.focus(); } });
+    document.addEventListener("click", function(e){ if(!box.contains(e.target)) box.open = false; });
   }
   draw(); window.addEventListener("hashchange", function(){ setTimeout(draw, 0); setTimeout(draw, 80); });
 })();
@@ -2624,38 +2633,68 @@ def side_menu(text):
 # ---------------------------------------------------------------- the site menu
 SITE_MENU = [      # name, address from the site folder, and the pages where it is marked as the current part of the site
     ("Textbooks", "./#textbooks", r"(Medical-Surgical_Nursing|Clinical_Nursing_Skills|Survival_Math)/|medsurg-competency-map"),
-    ("Simulator", "ehrsim", None),
-    ("Games", "games/", r"games/"),
-    ("Study tools", "./#study", r"lab-drill|mixed-practice|practice-test|medsurg-glossary|abbreviations|medications|my-progress"),
-    ("For instructors", "instructor-files", r"instructor-files"),
+    ("Practice", "./#study", r"lab-drill|mixed-practice|practice-test|medsurg-glossary|abbreviations|medications|my-progress"),
+    ("Simulator &amp; games", "./#tools", r"games/"),
+    ("Instructors", "instructor-files", r"instructor-files"),
+    ("About", "about", r"about"),
     ("Search", "search", r"search"),
 ]
+SEARCH_ICON = '<svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6.5"/><path d="M15.5 15.5 21 21"/></svg>'
 SITE_MENU_CSS = '''<style id="osn-nav-style">
-/* The site menu under the header (optimize_site.py) */
-.osn-nav{background:var(--surface,#fff);border-bottom:1px solid var(--line,#D5DCE4)}
-.osn-nav>div{box-sizing:border-box;max-width:var(--page-w,1180px);margin:0 auto;padding:0 20px}
-.osn-nav ul{display:flex;flex-wrap:wrap;gap:0 1.75rem;margin:0;padding:0;list-style:none}
-.osn-nav li{margin:0;padding:0;max-width:none}
-.osn-nav a{box-sizing:border-box;display:inline-flex;align-items:center;min-height:44px;padding:3px 0 0;border-bottom:3px solid transparent;color:var(--osn-hdr-title,var(--primary,#1E3A5F));font-weight:600;font-size:.9375rem;line-height:1.2;text-decoration:none}
-.osn-nav a:hover{text-decoration:underline;text-decoration-thickness:2px;text-underline-offset:4px}
-.osn-nav a[aria-current]{border-bottom-color:#B3261E}
+/* The site menu, inside the header (optimize_site.py). A chapter shows it on a wide screen only: its side menu has the same links. */
+header:has(>.osn-nav,>*>.osn-nav){--nav-ink:var(--osn-hdr-title,var(--hdr-title,var(--primary,#1E3A5F)));--nav-red:#B3261E}
+:root[data-theme="dark"] header:has(.osn-nav){--nav-red:#F07B72}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]) header:has(.osn-nav){--nav-red:#F07B72}}
+html .osn-nav.osn-nav{flex:0 0 auto;margin:0 0 0 auto;padding:0;border:0;background:none}
+html .osn-nav ul{display:flex;gap:0 1.35rem;margin:0;padding:0;list-style:none}
+html .osn-nav li{margin:0;padding:0;max-width:none}
+html .osn-nav.osn-nav a{box-sizing:border-box;display:inline-flex;align-items:center;gap:.6rem;min-height:44px;padding:3px 0 0;border:0;border-bottom:3px solid transparent;color:var(--nav-ink);font-weight:600;font-size:.9375rem;line-height:1.2;text-decoration:none;white-space:nowrap}
+html .osn-nav.osn-nav a:hover{text-decoration:underline;text-decoration-thickness:2px;text-underline-offset:4px}
+html .osn-nav.osn-nav a[aria-current]{border-bottom-color:var(--nav-red)}
+.osn-nav svg{flex:none}
 .osn-nav button{display:none}
-body:has(main.sm-wide) .osn-nav>div{max-width:none;padding:0 var(--osn-edge)}
-@media (max-width:48em){
-.osn-nav>div{padding:0 16px}
-.osn-nav.js button{display:flex;align-items:center;gap:.5rem;width:100%;min-height:44px;margin:0;padding:0;border:0;background:none;color:var(--osn-hdr-title,var(--primary,#1E3A5F));font:inherit;font-weight:700;font-size:.9375rem;text-align:left;cursor:pointer}
-.osn-nav button::after{content:"";width:.5em;height:.5em;margin-top:-.2em;border:solid currentColor;border-width:0 2px 2px 0;transform:rotate(45deg)}
-.osn-nav button[aria-expanded=true]::after{margin-top:.25em;transform:rotate(225deg)}
+@media (min-width:60.0625em){.osn-nav .osn-nav-find{justify-content:center;min-width:44px}.osn-nav .osn-nav-find span{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
+header.osn-header:has(>.osn-nav:not(.osn-nav-ch)) .booktitle{display:none!important}}
+@media (max-width:60em){
+header:has(.osn-nav.js) :is(.booktitle){display:none!important}
+html .osn-nav.js button{display:flex;align-items:center;gap:.5rem;min-height:44px;margin:0;padding:.4rem .9rem;border:1.5px solid currentColor;border-radius:6px;background:none;color:var(--nav-ink);font:inherit;font-weight:700;font-size:.9375rem;cursor:pointer}
 .osn-nav.js ul{display:none}
-.osn-nav.js button[aria-expanded=true]+ul{display:block;padding:0 0 .5rem}
-.osn-nav.js a{display:flex;border-bottom:0;border-left:3px solid transparent;padding:0 0 0 .75rem}
-.osn-nav.js a[aria-current]{border-left-color:#B3261E}
+html .osn-nav.js button[aria-expanded=true]+ul{display:block;position:absolute;z-index:95;top:100%;left:0;right:0;padding:.5rem 16px .75rem;border-bottom:3px solid #B3261E;background:var(--surface,var(--osn-hdr-bg,#fff));box-shadow:0 12px 24px rgba(15,23,34,.22)}
+html .osn-nav.js.osn-nav a{display:flex;border-bottom:0;border-left:3px solid transparent;padding:0 0 0 .75rem}
+html .osn-nav.js.osn-nav a[aria-current]{border-left-color:var(--nav-red)}
+html .osn-nav:not(.js,.osn-nav-ch) ul{flex-wrap:wrap}
 }
-:root[data-theme="dark"] .osn-nav a[aria-current]{border-color:transparent;border-bottom-color:#F07B72}
-@media (prefers-color-scheme:dark){:root:not([data-theme="light"]) .osn-nav a[aria-current]{border-color:transparent;border-bottom-color:#F07B72}}
-@media (max-width:48em){:root[data-theme="dark"] .osn-nav.js a[aria-current]{border-color:transparent;border-left-color:#F07B72}}
-@media (max-width:48em) and (prefers-color-scheme:dark){:root:not([data-theme="light"]) .osn-nav.js a[aria-current]{border-color:transparent;border-left-color:#F07B72}}
+html .osn-nav.osn-nav-ch{display:none}
+@media screen and (min-width:75em){html .osn-nav.osn-nav-ch{display:block}
+.osn-header:has(.osn-nav-ch) :is(.book,.osn-book,.booktitle,.book-title,.hdr-book,.bookref,.osn-h-book){display:none!important}
+html body #side.osn-side .portal-nav-row a[data-osn-site]{display:none!important}}
 @media print{.osn-nav{display:none!important}}
+/* One low header, about 60px, on every page with the menu in it. A chapter keeps its own height: its side menu is measured from it. */
+@media screen{
+html .site-header .site-header-inner{flex-wrap:nowrap;padding-top:8px;padding-bottom:8px}
+html .site-header .brand-block{min-width:0}
+html .site-header .brand-mark,html .osn-header:has(>.osn-nav:not(.osn-nav-ch)) .osn-logo-mark{height:44px}
+html .site-header .brand-title,html .osn-header:has(>.osn-nav:not(.osn-nav-ch)) .osn-logo-title{width:240px}
+html .site-header .brand-titles .sub,html .osn-header:has(>.osn-nav:not(.osn-nav-ch)) .osn-tagline.osn-tagline{margin:1px 0 0 1px;font-size:.75rem;line-height:1.3;white-space:nowrap}
+html .osn-header.osn-header:has(>.osn-nav:not(.osn-nav-ch)){padding-top:8px;padding-bottom:8px}
+/* The links at the foot of a page are small buttons */
+html .footer-links{gap:8px;margin:12px 0}
+html .foot-link,html footer.osn-footer.osn-footer .osn-foot-links>a{display:inline-flex;align-items:center;min-height:36px;padding:4px 12px;border:1.5px solid var(--line-strong,#66768A);border-radius:6px;font-weight:600;text-decoration:none}
+html .foot-link:hover,html footer.osn-footer.osn-footer .osn-foot-links>a:hover{border-color:currentColor;background:rgba(127,127,127,.14);text-decoration:none}
+html footer.osn-footer.osn-footer .osn-foot-links{gap:8px}
+}
+@media screen and (max-width:48em),screen and (pointer:coarse){html .foot-link,html footer.osn-footer.osn-footer .osn-foot-links>a{min-height:44px}}
+@media (max-width:40em){html .site-header .brand-titles .sub{display:none}}
+/* Chapters: the files under "Downloads" */
+main .osn-dl{position:relative;display:inline-block;margin:0}
+html main .osn-dl>summary.osn-x-btn{width:auto;list-style:none;cursor:pointer}
+html main .osn-dl>summary::-webkit-details-marker{display:none}
+html main .osn-dl>summary.osn-x-btn::before{content:none}
+html main .osn-dl>summary.osn-x-btn::after{content:"";display:inline-block;width:.45em;height:.45em;margin:0 0 .15em .6em;vertical-align:middle;border:solid currentColor;border-width:0 2px 2px 0;transform:rotate(45deg)}
+main .osn-dl-list{position:absolute;z-index:6;top:calc(100% + 6px);left:0;display:grid;gap:8px;padding:10px;border:1px solid var(--line-strong,#66768A);border-radius:8px;background:var(--surface,var(--card,var(--osn-hdr-bg,#fff)));box-shadow:0 10px 24px rgba(15,23,34,.24);white-space:nowrap}
+main .osn-dl-list>a.osn-x-btn{margin:0;justify-content:flex-start}
+@media (max-width:48em){main .osn-dl[open]{display:block;margin-top:8px}main .osn-dl-list{position:static;width:fit-content;max-width:100%;margin-top:8px;white-space:normal;box-shadow:none}}
+html p.back:has(>.foot-link){margin-bottom:16px}
 </style>
 '''
 SITE_MENU_JS = '''<script>
@@ -2680,28 +2719,47 @@ def book_files(page, text):
     return re.sub(r'(<p class="osn-x-row">.*?)</p>', lambda m: m[1] + '<a class="osn-x-btn" href="../instructor-files#%s">Word and Canvas files</a></p>' % BOOK_FILES[page], text, count=1, flags=re.S)
 
 
-def site_menu(page, text):
-    """The menu of the site on the homepage and every page that is not a chapter. A chapter has a Menu button of its own in the
-    header, so there two links go at the top of the side menu."""
-    if 'id="side"' in text:
-        def row(m):
-            home = re.search(r'<a([^>]*?) href="\.\./(?:index\.html(?:#home)?)?">(?:Platform )?Home</a>', m[0])
-            old = re.sub(r'\s*<a[^>]*data-osn-site[^>]*>[^<]*</a>', "", m[0])
-            links = "".join('<a%s href="%s" data-osn-site>%s</a>' % (home[1], to, name) for name, to in (("Search all books", "../search"), ("Study tools", "../#study")))
-            return re.sub(r"\s*</(?:div|nav)>$", lambda e: links + e[0], old)
-        return re.sub(r'<(div|nav) class="portal-nav-row"[^>]*>.*?</\1>', row, text, count=1, flags=re.S)
-    if not re.search(r'<header class="(?:site-header|osn-header)"', text):
-        return text
+SIDE_LINKS = [("Practice", "../#study"), ("Simulator &amp; games", "../#tools"), ("Instructors", "../instructor-files"), ("About", "../about"), ("Search all books", "../search")]
+
+
+def menu_items(page):
+    """The lines of the site menu, with their addresses as seen from this page."""
     pre, items = rel_prefix(page), []
     for name, to, here in SITE_MENU:
         href = "#" + to.split("#")[1] if page == "index.html" and "#" in to else (pre + to.replace("./", "") if pre else to)
         now = "" if not here or not re.match(here, page) else ' aria-current="%s"' % ("page" if page in (to + ".html", to + "index.html") else "true")
-        items.append('<li><a href="%s"%s>%s</a></li>' % (href, now, name))
+        find = name == "Search"
+        items.append('<li><a%s href="%s"%s>%s</a></li>' % (' class="osn-nav-find"' if find else "", href, now, SEARCH_ICON + "<span>Search</span>" if find else name))
+    return items
+
+
+def site_menu(page, text):
+    """The menu of the site on the homepage and every page that is not a chapter. A chapter has a Menu button of its own in the
+    header, so there the menu shows on a wide screen, and on a smaller one the same links are at the top of the side menu."""
+    if 'id="side"' in text:
+        def row(m):
+            home = re.search(r'<a([^>]*?) href="\.\./(?:index\.html(?:#home)?)?">(?:Platform )?Home</a>', m[0])
+            old = re.sub(r'\s*<a[^>]*data-osn-site[^>]*>[^<]*</a>', "", m[0])
+            links = "".join('<a%s href="%s" data-osn-site>%s</a>' % (home[1], to, name) for name, to in SIDE_LINKS)
+            return re.sub(r"\s*</(?:div|nav)>$", lambda e: links + e[0], old)
+        text = re.sub(r'<(div|nav) class="portal-nav-row"[^>]*>.*?</\1>', row, text, count=1, flags=re.S)
+        text = re.sub(r'<nav class="osn-nav osn-nav-ch".*?</nav>', "", text, flags=re.S)
+        nav = '<nav class="osn-nav osn-nav-ch" aria-label="Site"><ul>%s</ul></nav>' % "".join(menu_items(page))
+        at = text.index("</header>")
+        if text[:at].endswith("</div>") and 'class="osn-header-inner"' in text[at - 1500:at]:      # chapter 36 has a box inside its header
+            at -= len("</div>")
+        text = text[:at] + nav + text[at:]
+        return set_block(text, "osn-nav-style", SITE_MENU_CSS, "head-end")
+    if not re.search(r'<header class="(?:site-header|osn-header)"', text):
+        return text
     nav = ('<nav class="osn-nav" aria-label="Site"><div><button type="button" aria-expanded="false" aria-controls="siteMenu">Menu</button><ul id="siteMenu">%s</ul></div>%s</nav>'
-           % ("".join(items), SITE_MENU_JS))
+           % ("".join(menu_items(page)), SITE_MENU_JS))
     text = re.sub(r'\r?\n<nav class="osn-nav".*?</nav>', "", text, flags=re.S)
-    at = text.index("</header>") + len("</header>")
-    text = text[:at] + "\n" + nav + text[at:]
+    text = re.sub(r'<nav class="osn-nav".*?</nav>', "", text, flags=re.S)
+    at = text.index("</header>")
+    box = re.search(r"\s*</div>\s*$", text[:at]) if 'class="site-header-inner"' in text[:at] else None      # inside the box that holds the logo
+    at = box.start() if box else at
+    text = text[:at] + nav + text[at:]
     return set_block(text, "osn-nav-style", SITE_MENU_CSS, "head-end")
 
 

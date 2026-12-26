@@ -93,9 +93,9 @@ body {
 .site-header-inner {
   max-width: var(--page-w);
   margin: 0 auto;
-  padding: 10px 20px;
+  padding: 8px 20px;
   display: flex;
-  flex-wrap: wrap;
+  flex-wrap: nowrap;
   align-items: center;
   justify-content: space-between;
   gap: 10px 24px;
@@ -300,9 +300,10 @@ table.labs tbody td:nth-child(3) { color: var(--ink); font-weight: 700; }
   font-size: .875rem;
   color: var(--muted);
 }
-.footer-links{display:flex;flex-wrap:wrap;align-items:center;gap:0 24px;margin-top:8px}
-.foot-link{display:inline-flex;align-items:center;min-height:44px;font-weight:600;color:var(--primary);text-decoration:underline;text-decoration-thickness:1px;text-underline-offset:4px}
-.foot-link:hover{text-decoration-thickness:2px}
+.footer-links{display:flex;flex-wrap:wrap;align-items:center;gap:8px;margin:12px 0}
+.foot-link{display:inline-flex;align-items:center;min-height:36px;padding:4px 12px;border:1.5px solid var(--line-strong);border-radius:6px;font-weight:600;color:var(--primary);text-decoration:none}
+.foot-link:hover{border-color:var(--primary);background:var(--primary-soft)}
+@media (max-width:48em),(pointer:coarse){.foot-link{min-height:44px}}
 .site-footer-inner {
   max-width: var(--page-w);
   margin: 0 auto;
@@ -389,15 +390,10 @@ a,button,summary,[role=button]{font-family:"OSN Chevron",var(--osn-font,"Atkinso
 
 /* Every section heading sits on a rule, like a unit heading in the chapter list */
 .home-sec{margin:44px 0 0}
-.keep{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:20px 36px;list-style:none;margin:0;padding:0}
-.keep p{margin:4px 0 0}
-.keep-link{font-size:1.125rem;font-weight:700;line-height:1.35;color:var(--primary);text-decoration:underline;text-decoration-thickness:1px;text-underline-offset:4px}
-.keep-link:hover{text-decoration-thickness:2px}
-.keep .hl-meta{margin-top:6px}
-.keep-note{margin:18px 0 0;font-size:.9375rem;color:var(--muted)}
-.keep-all{display:inline-flex;align-items:center;min-height:44px;padding:0 4px;color:var(--primary);font-weight:600;text-underline-offset:4px}
-.keep-clear{min-height:44px;padding:0 4px;border:0;background:none;color:var(--primary);font:inherit;font-weight:600;text-decoration:underline;text-underline-offset:4px;cursor:pointer}
-@media (max-width:50em){.keep{grid-template-columns:1fr}}
+.keep{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:8px 24px;margin:20px 0 0;padding:10px 0;border-bottom:1px solid var(--line)}
+.keep-at{font-size:.9375rem;line-height:1.45}
+.keep h2{display:inline;margin:0;font-size:inherit;color:var(--primary)}
+.keep .hl-meta{color:var(--muted)}
 .view-back{margin:0 0 4px}
 @media print{.view-back{display:none}}
 /* the dark bands do not print, so their white words turn blue on paper; the search box is left off */
@@ -459,8 +455,8 @@ main a:not([class]){color:var(--accent-ink)}   /* links in running text: never t
 @media (min-width:32.5625em) and (max-width:47.5em){.hl-tools .hl{display:grid;grid-template-columns:232px minmax(0,1fr);grid-template-rows:auto auto 1fr;gap:4px 24px}.hl-tools .hl-shot{grid-row:1/-1;margin:0}}
 @media (max-width:30em){.hl-book{grid-template-columns:116px minmax(0,1fr);gap:0 18px;align-items:start}.hl-book h3{font-size:1.1875rem}.hl-book p{font-size:.9375rem}}
 
-#instructors,#ai,#about,#textbooks,#study{scroll-margin-top:96px}
-#instructors:focus,#ai:focus,#about:focus,#textbooks:focus,#study:focus{outline:none}
+#instructors,#ai,#about,#textbooks,#tools,#study{scroll-margin-top:84px}
+#instructors:focus,#ai:focus,#about:focus,#textbooks:focus,#tools:focus,#study:focus{outline:none}
 .use-note>p{margin:0 0 18px;max-width:75ch}
 .use-note>p:last-child{margin-bottom:0}
 /* Why everything here is free: a full-width band under the tools */
@@ -499,9 +495,10 @@ main a:not([class]){color:var(--accent-ink)}   /* links in running text: never t
 .skip-link:focus{top:12px}
 main:focus{outline:none}
 .site-header a.brand-block{text-decoration:none}
-.footer-links{display:flex;flex-wrap:wrap;align-items:center;gap:0 24px;margin-top:8px}
-.foot-link{display:inline-flex;align-items:center;min-height:44px;font-weight:600;color:var(--primary);text-decoration:underline;text-decoration-thickness:1px;text-underline-offset:4px}
-.foot-link:hover{text-decoration-thickness:2px}
+.footer-links{display:flex;flex-wrap:wrap;align-items:center;gap:8px;margin:12px 0}
+.foot-link{display:inline-flex;align-items:center;min-height:36px;padding:4px 12px;border:1.5px solid var(--line-strong);border-radius:6px;font-weight:600;color:var(--primary);text-decoration:none}
+.foot-link:hover{border-color:var(--primary);background:var(--primary-soft)}
+@media (max-width:48em),(pointer:coarse){.foot-link{min-height:44px}}
 /* The whole card opens the link in its title (class "card-open"). Other links in the card stay on top and work as usual. */
 .hl{position:relative}
 .hl .card-open{color:inherit;text-decoration:none}
@@ -530,28 +527,37 @@ main:focus{outline:none}
 .ch-secs a{display:inline-block;padding:4px 0;font-weight:600;color:var(--primary);text-decoration:underline;text-underline-offset:3px}
 .find-row{display:flex;gap:8px}
 .find-row input{flex:1 1 auto;min-width:0;min-height:44px;padding:10px 12px;font-size:1rem;border:1.5px solid var(--line-strong);border-radius:6px;background:var(--surface);color:var(--ink)}
-.study h2{margin:0;color:#FFFFFF;font-size:1rem;font-weight:700;line-height:1.3}
-.study ul{list-style:none;margin:0;padding:0}
+/* Beside the search box: the three highlights of the site */
+.feat h2{margin:0 0 12px;color:#FFFFFF;font-size:1rem;font-weight:700;line-height:1.3}
+.feat ul{list-style:none;margin:0;padding:0;display:grid;gap:12px}
+.feat li{margin:0}
+.feat a{display:grid;grid-template-columns:112px minmax(0,1fr) auto;gap:0 16px;align-items:center;padding:10px 16px 10px 10px;border:1.5px solid rgba(255,255,255,.38);border-radius:8px;background:rgba(255,255,255,.07);color:#FFFFFF;text-decoration:none}
+.feat a:hover{border-color:#FFFFFF;background:rgba(255,255,255,.14)}
+.feat a::after{content:"";width:8px;height:8px;border-right:2.5px solid currentColor;border-top:2.5px solid currentColor;transform:rotate(45deg)}
+.feat img{display:block;width:112px;height:70px;object-fit:cover;object-position:50% 0;border-radius:4px}
+.feat strong{display:block;font-size:1.0625rem;line-height:1.3}
+.feat small{display:block;margin-top:3px;color:var(--hero-sub);font-size:.875rem;line-height:1.4}
+@media (min-width:60.0625em){.hero:has(.feat){grid-template-columns:minmax(0,1fr) minmax(0,29rem);gap:clamp(36px,5vw,72px);align-items:center}}
+@media (max-width:60em){.feat{margin-top:28px}}
+@media (max-width:30em){.feat a{grid-template-columns:84px minmax(0,1fr) auto;gap:0 12px}.feat img{width:84px;height:60px}}
+/* Study tools: each one is a button */
+.study{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px 20px;list-style:none;margin:0;padding:0}
 .study li{margin:0}
-.study-link{color:#FFFFFF;text-decoration:none}
-.study-link:hover span{text-decoration:underline;text-decoration-thickness:2px;text-underline-offset:4px}
-@media (min-width:60.0625em){.hero:has(.study){grid-template-columns:minmax(0,1fr) minmax(0,25rem);gap:clamp(40px,6vw,88px);align-items:start}
-.study h2{padding-bottom:10px;border-bottom:2px solid rgba(255,255,255,.75)}
-.study li{border-bottom:1px solid rgba(255,255,255,.28)}
-.study-link{display:block;padding:8px 0 9px}.study-link span{display:block;font-weight:700;line-height:1.35}.study-link small{display:block;color:var(--hero-sub);font-size:.875rem;line-height:1.4}}
-@media (max-width:60em){.study{display:flex;flex-wrap:wrap;align-items:center;gap:0 22px}.study h2{color:var(--hero-sub);font-size:.9375rem;font-weight:400}.study ul{display:contents}.study small{display:none}
-.study-link{display:inline-flex;align-items:center;min-height:44px;font-weight:600}.study-link span{text-decoration:underline;text-decoration-thickness:1px;text-underline-offset:4px}}
-@media (max-width:40em){.study{margin-top:6px}}
+.study-link{display:flex;align-items:center;justify-content:space-between;gap:14px;height:100%;padding:12px 16px;border:1.5px solid var(--line-strong);border-radius:8px;background:var(--surface);color:var(--primary);text-decoration:none}
+.study-link:hover{border-color:var(--primary);background:var(--primary-soft)}
+.study-link::after{content:"";flex:none;width:8px;height:8px;border-right:2.5px solid currentColor;border-top:2.5px solid currentColor;transform:rotate(45deg)}
+.study-link strong{display:block;font-size:1.0625rem;line-height:1.35}
+.study-link small{display:block;color:var(--muted);font-size:.875rem;line-height:1.4}
+@media (max-width:60em){.study{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media (max-width:36em){.study{grid-template-columns:1fr;gap:10px}}
 .about-duo{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,22rem),1fr));gap:36px clamp(32px,5vw,64px);align-items:start}
-.study h3{margin:0;color:var(--hero-sub);font-size:.9375rem;font-weight:600;line-height:1.3}
-@media (min-width:60.0625em){.study h3{padding:14px 0 4px}}
-@media (max-width:60em){.study h2{flex-basis:100%}.study-group{display:grid;grid-template-columns:4.75rem minmax(0,1fr);flex-basis:100%}.study-group h3{line-height:44px}.study .study-group ul{display:flex;flex-wrap:wrap;gap:0 18px}}
-.topics{display:flex;flex-wrap:wrap;align-items:center;gap:0 22px;margin:10px 0 0;color:#FFFFFF}
+.topics{display:flex;flex-wrap:wrap;align-items:center;gap:8px;margin:16px 0 0;color:#FFFFFF}
 .topics ul{display:contents;list-style:none}
 .topics li{margin:0}
-.topics-h{font-size:.9375rem;color:var(--hero-sub)}
-.topic-link{display:inline-flex;align-items:center;min-height:44px;color:#FFFFFF;font-size:1rem;font-weight:600;text-decoration:underline;text-decoration-thickness:1px;text-underline-offset:4px}
-.topic-link:hover{text-decoration-thickness:2px}
+.topics-h{margin-right:6px;font-size:.9375rem;color:var(--hero-sub)}
+.topic-link{display:inline-flex;align-items:center;min-height:36px;padding:4px 12px;border:1.5px solid rgba(255,255,255,.5);border-radius:6px;color:#FFFFFF;font-size:.9375rem;font-weight:600;text-decoration:none}
+.topic-link:hover{border-color:#FFFFFF;background:rgba(255,255,255,.14)}
+@media (max-width:48em),(pointer:coarse){.topic-link{min-height:44px}}
 .hero .find .btn{background:#FFFFFF;border-color:#FFFFFF;color:#1E3A5F}
 .hero :focus-visible{outline-color:#FFFFFF}
 :where(main.page a:not([class])){color:var(--primary)}      /* no link in the browser's own blue */
@@ -643,15 +649,15 @@ main:focus{outline:none}
 <style id="osn-logo">
 /* Header logo, drawn in Aseprite. The title has a light and a dark version. */
 .brand-block{gap:14px;min-width:0}
-.brand-mark{display:block;flex:none;height:70px;width:auto}
+.brand-mark{display:block;flex:none;height:44px;width:auto}
 .brand-titles{min-width:0}
-.brand-title{display:block;width:428px;max-width:100%;height:auto}
-.brand-titles .sub{margin:2px 0 0 2px;font-size:.875rem}
+.brand-title{display:block;width:240px;max-width:100%;height:auto}
+.brand-titles .sub{margin:1px 0 0 1px;font-size:.75rem;line-height:1.3;white-space:nowrap}
 .brand-title.on-dark{display:none}
 :root[data-theme="dark"] .brand-title.on-dark{display:block}
 :root[data-theme="dark"] .brand-title.on-light{display:none}
 @media (prefers-color-scheme:dark){:root:not([data-theme="light"]) .brand-title.on-dark{display:block}:root:not([data-theme="light"]) .brand-title.on-light{display:none}}
-@media (max-width:40em){.brand-block{gap:10px}.brand-mark{height:50px}}
+@media (max-width:40em){.brand-block{gap:10px}.brand-mark{height:42px}}
 </style>
 <script id="osn-sections" type="application/json">{"same":["mi, stemi, nstemi, myocardial infarction, heart attack","chf, hf, heart failure","htn, hypertension, high blood pressure","copd, chronic obstructive pulmonary disease","pe, pulmonary embolism, pulmonary embolus","dvt, vte, deep vein thrombosis, venous thromboembolism","uti, urinary tract infection","cauti, catheter-associated urinary tract infection","ards, acute respiratory distress syndrome","aki, acute kidney injury","ckd, chronic kidney disease","cva, stroke","tia, transient ischemic attack","tbi, traumatic brain injury","sci, spinal cord injury","icp, intracranial pressure","gerd, gastroesophageal reflux, acid reflux, heartburn","afib, a-fib, atrial fibrillation","acs, acute coronary syndrome","cad, coronary artery disease","dka, diabetic ketoacidosis","hhs, hyperosmolar hyperglycemic","dic, disseminated intravascular coagulation","siadh, inappropriate antidiuretic hormone","bph, benign prostatic hyperplasia","sle, lupus","ms, multiple sclerosis","tb, tuberculosis","ng, nasogastric","peg, percutaneous endoscopic gastrostomy","tpn, parenteral nutrition","ecg, ekg, electrocardiogram","abg, arterial blood gas","bp, blood pressure","npo, nothing by mouth","sob, shortness of breath, dyspnea","hyperkalemia, high potassium","hyponatremia, low sodium","hypocalcemia, low calcium","hypoglycemia, low blood sugar, low blood glucose","bedsore, bed sore, pressure sore, pressure ulcer, pressure injury","loc, level of consciousness","eol, end of life, end-of-life, palliative","crohn's, crohn’s, crohn","blood clot, thrombus, thrombosis","narcan, naloxone","epipen, adrenaline, epinephrine","activase, alteplase","epilepsy, seizures","gallstones, gallbladder","vertigo, vestibular","post-op, postoperative","tube feeding, enteral nutrition","delegation, delegating"]}</script>
 <style id="osn-site-paper">
@@ -667,31 +673,60 @@ html body main>:last-child{margin-bottom:0}
 @media screen and (max-width:22.5em){main table :is(th,td){padding-left:.25rem!important;padding-right:.25rem!important;-webkit-hyphens:auto;hyphens:auto;overflow-wrap:break-word}main .tbl>table:not(.bk-stack,.bk-stack-s,.qtab,.sm-stack){font-size:.84rem!important}}
 </style>
 <style id="osn-nav-style">
-/* The site menu under the header (optimize_site.py) */
-.osn-nav{background:var(--surface,#fff);border-bottom:1px solid var(--line,#D5DCE4)}
-.osn-nav>div{box-sizing:border-box;max-width:var(--page-w,1180px);margin:0 auto;padding:0 20px}
-.osn-nav ul{display:flex;flex-wrap:wrap;gap:0 1.75rem;margin:0;padding:0;list-style:none}
-.osn-nav li{margin:0;padding:0;max-width:none}
-.osn-nav a{box-sizing:border-box;display:inline-flex;align-items:center;min-height:44px;padding:3px 0 0;border-bottom:3px solid transparent;color:var(--osn-hdr-title,var(--primary,#1E3A5F));font-weight:600;font-size:.9375rem;line-height:1.2;text-decoration:none}
-.osn-nav a:hover{text-decoration:underline;text-decoration-thickness:2px;text-underline-offset:4px}
-.osn-nav a[aria-current]{border-bottom-color:#B3261E}
+/* The site menu, inside the header (optimize_site.py). A chapter shows it on a wide screen only: its side menu has the same links. */
+header:has(>.osn-nav,>*>.osn-nav){--nav-ink:var(--osn-hdr-title,var(--hdr-title,var(--primary,#1E3A5F)));--nav-red:#B3261E}
+:root[data-theme="dark"] header:has(.osn-nav){--nav-red:#F07B72}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]) header:has(.osn-nav){--nav-red:#F07B72}}
+html .osn-nav.osn-nav{flex:0 0 auto;margin:0 0 0 auto;padding:0;border:0;background:none}
+html .osn-nav ul{display:flex;gap:0 1.35rem;margin:0;padding:0;list-style:none}
+html .osn-nav li{margin:0;padding:0;max-width:none}
+html .osn-nav.osn-nav a{box-sizing:border-box;display:inline-flex;align-items:center;gap:.6rem;min-height:44px;padding:3px 0 0;border:0;border-bottom:3px solid transparent;color:var(--nav-ink);font-weight:600;font-size:.9375rem;line-height:1.2;text-decoration:none;white-space:nowrap}
+html .osn-nav.osn-nav a:hover{text-decoration:underline;text-decoration-thickness:2px;text-underline-offset:4px}
+html .osn-nav.osn-nav a[aria-current]{border-bottom-color:var(--nav-red)}
+.osn-nav svg{flex:none}
 .osn-nav button{display:none}
-body:has(main.sm-wide) .osn-nav>div{max-width:none;padding:0 var(--osn-edge)}
-@media (max-width:48em){
-.osn-nav>div{padding:0 16px}
-.osn-nav.js button{display:flex;align-items:center;gap:.5rem;width:100%;min-height:44px;margin:0;padding:0;border:0;background:none;color:var(--osn-hdr-title,var(--primary,#1E3A5F));font:inherit;font-weight:700;font-size:.9375rem;text-align:left;cursor:pointer}
-.osn-nav button::after{content:"";width:.5em;height:.5em;margin-top:-.2em;border:solid currentColor;border-width:0 2px 2px 0;transform:rotate(45deg)}
-.osn-nav button[aria-expanded=true]::after{margin-top:.25em;transform:rotate(225deg)}
+@media (min-width:60.0625em){.osn-nav .osn-nav-find{justify-content:center;min-width:44px}.osn-nav .osn-nav-find span{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
+header.osn-header:has(>.osn-nav:not(.osn-nav-ch)) .booktitle{display:none!important}}
+@media (max-width:60em){
+header:has(.osn-nav.js) :is(.booktitle){display:none!important}
+html .osn-nav.js button{display:flex;align-items:center;gap:.5rem;min-height:44px;margin:0;padding:.4rem .9rem;border:1.5px solid currentColor;border-radius:6px;background:none;color:var(--nav-ink);font:inherit;font-weight:700;font-size:.9375rem;cursor:pointer}
 .osn-nav.js ul{display:none}
-.osn-nav.js button[aria-expanded=true]+ul{display:block;padding:0 0 .5rem}
-.osn-nav.js a{display:flex;border-bottom:0;border-left:3px solid transparent;padding:0 0 0 .75rem}
-.osn-nav.js a[aria-current]{border-left-color:#B3261E}
+html .osn-nav.js button[aria-expanded=true]+ul{display:block;position:absolute;z-index:95;top:100%;left:0;right:0;padding:.5rem 16px .75rem;border-bottom:3px solid #B3261E;background:var(--surface,var(--osn-hdr-bg,#fff));box-shadow:0 12px 24px rgba(15,23,34,.22)}
+html .osn-nav.js.osn-nav a{display:flex;border-bottom:0;border-left:3px solid transparent;padding:0 0 0 .75rem}
+html .osn-nav.js.osn-nav a[aria-current]{border-left-color:var(--nav-red)}
+html .osn-nav:not(.js,.osn-nav-ch) ul{flex-wrap:wrap}
 }
-:root[data-theme="dark"] .osn-nav a[aria-current]{border-color:transparent;border-bottom-color:#F07B72}
-@media (prefers-color-scheme:dark){:root:not([data-theme="light"]) .osn-nav a[aria-current]{border-color:transparent;border-bottom-color:#F07B72}}
-@media (max-width:48em){:root[data-theme="dark"] .osn-nav.js a[aria-current]{border-color:transparent;border-left-color:#F07B72}}
-@media (max-width:48em) and (prefers-color-scheme:dark){:root:not([data-theme="light"]) .osn-nav.js a[aria-current]{border-color:transparent;border-left-color:#F07B72}}
+html .osn-nav.osn-nav-ch{display:none}
+@media screen and (min-width:75em){html .osn-nav.osn-nav-ch{display:block}
+.osn-header:has(.osn-nav-ch) :is(.book,.osn-book,.booktitle,.book-title,.hdr-book,.bookref,.osn-h-book){display:none!important}
+html body #side.osn-side .portal-nav-row a[data-osn-site]{display:none!important}}
 @media print{.osn-nav{display:none!important}}
+/* One low header, about 60px, on every page with the menu in it. A chapter keeps its own height: its side menu is measured from it. */
+@media screen{
+html .site-header .site-header-inner{flex-wrap:nowrap;padding-top:8px;padding-bottom:8px}
+html .site-header .brand-block{min-width:0}
+html .site-header .brand-mark,html .osn-header:has(>.osn-nav:not(.osn-nav-ch)) .osn-logo-mark{height:44px}
+html .site-header .brand-title,html .osn-header:has(>.osn-nav:not(.osn-nav-ch)) .osn-logo-title{width:240px}
+html .site-header .brand-titles .sub,html .osn-header:has(>.osn-nav:not(.osn-nav-ch)) .osn-tagline.osn-tagline{margin:1px 0 0 1px;font-size:.75rem;line-height:1.3;white-space:nowrap}
+html .osn-header.osn-header:has(>.osn-nav:not(.osn-nav-ch)){padding-top:8px;padding-bottom:8px}
+/* The links at the foot of a page are small buttons */
+html .footer-links{gap:8px;margin:12px 0}
+html .foot-link,html footer.osn-footer.osn-footer .osn-foot-links>a{display:inline-flex;align-items:center;min-height:36px;padding:4px 12px;border:1.5px solid var(--line-strong,#66768A);border-radius:6px;font-weight:600;text-decoration:none}
+html .foot-link:hover,html footer.osn-footer.osn-footer .osn-foot-links>a:hover{border-color:currentColor;background:rgba(127,127,127,.14);text-decoration:none}
+html footer.osn-footer.osn-footer .osn-foot-links{gap:8px}
+}
+@media screen and (max-width:48em),screen and (pointer:coarse){html .foot-link,html footer.osn-footer.osn-footer .osn-foot-links>a{min-height:44px}}
+@media (max-width:40em){html .site-header .brand-titles .sub{display:none}}
+/* Chapters: the files under "Downloads" */
+main .osn-dl{position:relative;display:inline-block;margin:0}
+html main .osn-dl>summary.osn-x-btn{width:auto;list-style:none;cursor:pointer}
+html main .osn-dl>summary::-webkit-details-marker{display:none}
+html main .osn-dl>summary.osn-x-btn::before{content:none}
+html main .osn-dl>summary.osn-x-btn::after{content:"";display:inline-block;width:.45em;height:.45em;margin:0 0 .15em .6em;vertical-align:middle;border:solid currentColor;border-width:0 2px 2px 0;transform:rotate(45deg)}
+main .osn-dl-list{position:absolute;z-index:6;top:calc(100% + 6px);left:0;display:grid;gap:8px;padding:10px;border:1px solid var(--line-strong,#66768A);border-radius:8px;background:var(--surface,var(--card,var(--osn-hdr-bg,#fff)));box-shadow:0 10px 24px rgba(15,23,34,.24);white-space:nowrap}
+main .osn-dl-list>a.osn-x-btn{margin:0;justify-content:flex-start}
+@media (max-width:48em){main .osn-dl[open]{display:block;margin-top:8px}main .osn-dl-list{position:static;width:fit-content;max-width:100%;margin-top:8px;white-space:normal;box-shadow:none}}
+html p.back:has(>.foot-link){margin-bottom:16px}
 </style>
 <style id="osn-touch">
 /* Links are at least 44px tall on touch screens, as the accessibility statement says (optimize_site.py).
@@ -722,10 +757,7 @@ main>ul:has(>li:first-child>a[href^="#"]:only-child)>li>a{display:inline-flex;al
         <img class="brand-title on-dark" src="assets/img/logo/osn-title-dark-8bb4c8c0.svg" width="1056" height="102" alt="OpenSourceNursing.ca">
         <span class="sub">Open educational resources for Canadian nursing</span>
       </div>
-    </a>
-  </div>
-</header>
-<nav class="osn-nav" aria-label="Site"><div><button type="button" aria-expanded="false" aria-controls="siteMenu">Menu</button><ul id="siteMenu"><li><a href="#textbooks">Textbooks</a></li><li><a href="ehrsim">Simulator</a></li><li><a href="games/">Games</a></li><li><a href="#study">Study tools</a></li><li><a href="instructor-files">For instructors</a></li><li><a href="search">Search</a></li></ul></div><script>
+    </a><nav class="osn-nav" aria-label="Site"><div><button type="button" aria-expanded="false" aria-controls="siteMenu">Menu</button><ul id="siteMenu"><li><a href="#textbooks">Textbooks</a></li><li><a href="#study">Practice</a></li><li><a href="#tools">Simulator &amp; games</a></li><li><a href="instructor-files">Instructors</a></li><li><a href="about">About</a></li><li><a class="osn-nav-find" href="search"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6.5"/><path d="M15.5 15.5 21 21"/></svg><span>Search</span></a></li></ul></div><script>
 /* On a small screen the menu opens and closes. Without JavaScript the links are simply listed. */
 (function(n){
   var b = n.querySelector("button"); n.classList.add("js");
@@ -735,6 +767,8 @@ main>ul:has(>li:first-child>a[href^="#"]:only-child)>li>a{display:inline-flex;al
   n.querySelector("ul").addEventListener("click", function(e){ if(e.target.closest("a")) set(false); });
 })(document.currentScript.parentNode);
 </script></nav>
+  </div>
+</header>
 
 <!-- MAIN DYNAMIC VIEW CONTAINER -->
 <main class="container" id="mainContainer" tabindex="-1" data-index="assets/search/search-m-2d253ef5c6.json assets/search/search-s-422d540da8.json assets/search/search-c-09e7df30a9.json">
@@ -956,7 +990,7 @@ main>ul:has(>li:first-child>a[href^="#"]:only-child)>li>a{display:inline-flex;al
   }
 
   var TOPICS = ['Sepsis', 'Stroke', 'ECG', 'Diabetes', 'Heart failure', 'Insulin'];
-  /* Beside the search box on a wide screen, and one line of links under it on a small one */
+  /* The Study tools section, under the books and the games */
   var STUDY = [
     ['mixed-practice', 'Mixed Practice', 'Random sets of exam-style questions'],
     ['practice-test', 'Practice Test', 'Timed, and scored by client need'],
@@ -966,14 +1000,19 @@ main>ul:has(>li:first-child>a[href^="#"]:only-child)>li>a{display:inline-flex;al
     ['abbreviations', 'Abbreviations', 'What the short forms mean']
   ];
   function studyToolsHtml() {
-    var group = function (id, name, list) {
-      return '<div class="study-group"><h3 id="' + id + '">' + name + '</h3><ul aria-labelledby="' + id + '">' + list.map(function (s) {
-        return '<li><a class="study-link" href="' + s[0] + '"' + (s[0] === '#labs' ? ' data-action="go-view" data-target="labs"' : '') + '><span>' + s[1] + '</span> <small>' + s[2] + '</small></a></li>';
-      }).join('') + '</ul></div>';
-    };
-    var quiz = function (s) { return /practice/.test(s[0]); };
-    return '<nav class="study" id="study" tabindex="-1" aria-labelledby="studyH"><h2 id="studyH">Study tools</h2>' +
-      group('studyP', 'Practise', STUDY.filter(quiz)) + group('studyL', 'Look up', STUDY.filter(function (s) { return !quiz(s); })) + '</nav>';
+    return '<ul class="study">' + STUDY.map(function (s) {
+      return '<li><a class="study-link" href="' + s[0] + '"' + (s[0] === '#labs' ? ' data-action="go-view" data-target="labs"' : '') + '><span><strong>' + s[1] + '</strong> <small>' + s[2] + '</small></span></a></li>';
+    }).join('') + '</ul>';
+  }
+  /* The three highlights beside the search box: the textbook, the simulator and the clinical judgment game */
+  function highlightsHtml() {
+    return '<nav class="feat" aria-labelledby="featH"><h2 id="featH">Start here</h2><ul>' + [
+      ['medsurg', 'Medical-Surgical_Nursing/', 'Medical-Surgical Nursing', CH_DATA.length + ' chapters with slides and practice questions'],
+      ['sim', 'ehrsim', 'EHR Simulator', '31 scenarios in a simulated hospital chart'],
+      ['game', 'games/critical-cues/', 'Critical Cues', 'A clinical judgment game']
+    ].map(function (f) {
+      return '<li><a class="feat-link" href="' + f[1] + '"><img src="' + SHOTS[f[0]][0] + '" width="112" height="70" alt="" decoding="async"><span><strong>' + f[2] + '</strong> <small>' + f[3] + '</small></span></a></li>';
+    }).join('') + '</ul></nav>';
   }
   function topicLinksHtml() {
     return '<div class="topics"><span class="topics-h" id="topicsH">Popular topics</span><ul aria-labelledby="topicsH">' + TOPICS.map(function (t) {
@@ -1033,7 +1072,7 @@ main>ul:has(>li:first-child>a[href^="#"]:only-child)>li>a{display:inline-flex;al
     math: '1st edition, December 2026'
   };
   var PULL = ['Knowledge that heals belongs to everyone it might help.', 'A barrier between a nursing student and that knowledge is a barrier to safe patient care.'];
-  var LICENCE = 'That is why every resource on OpenSourceNursing.ca is free to read, print and adapt under a <a href="https://creativecommons.org/licenses/by-nc-sa/4.0/" target="_blank" rel="noopener">CC BY-NC-SA 4.0 licence</a>. The site is built to meet AODA and WCAG 2.1 AA accessibility standards.';
+  var LICENCE = 'That is why every resource on OpenSourceNursing.ca is free to read, print and adapt under a <a href="https://creativecommons.org/licenses/by-nc-sa/4.0/" target="_blank" rel="noopener">CC BY-NC-SA 4.0 licence</a>. The site aims to meet WCAG 2.1 AA. The two games do not fully meet it yet: the <a href="accessibility">accessibility statement</a> lists what to use in their place.';
 
   /* The last places this reader stopped, kept on this device by the chapters ("osn-place" in optimize_site.py) */
   var PLACE_BOOKS = { 'Medical-Surgical_Nursing': 'Medical-Surgical Nursing', 'Clinical_Nursing_Skills': 'Clinical Nursing Skills', 'Survival_Math': 'Survival Math' };
@@ -1043,25 +1082,25 @@ main>ul:has(>li:first-child>a[href^="#"]:only-child)>li>a{display:inline-flex;al
     var items = places.filter(function (x) {
       var m = x && /^\/([\w-]+)\/[\w.-]+$/.exec(x.u);
       return m && PLACE_BOOKS[m[1]] && x.p && x.h;
-    }).slice(0, 3).map(function (x) {
-      var book = PLACE_BOOKS[x.u.split('/')[1]];
-      return '<li><a class="keep-link" href="' + esc(x.u + '#' + encodeURIComponent(x.p)) + '">' + esc(x.c + ': ' + x.t) + '</a>' +
-        '<p>' + esc(x.h) + '</p>' +
-        '<p class="hl-meta">' + esc(book) + (x.of ? ' &middot; ' + (+x.n) + ' of ' + (+x.of) + ' pages read' : '') + '</p></li>';
-    }).join('');
-    return items ? '<section class="home-sec" id="keep" aria-labelledby="keepTitle"><h2 class="home-h" id="keepTitle">Continue reading</h2>' +
-      '<ul class="keep">' + items + '</ul>' +
-      '<p class="keep-note">This list is kept on this device only. <a class="keep-all" href="my-progress">See all your progress</a> <button type="button" class="keep-clear" data-action="clear-places">Clear the list</button></p></section>' : '';
+    });
+    if (!items.length) return '';
+    var x = items[0];
+    return '<section class="keep" id="keep" aria-labelledby="keepTitle"><div class="keep-at"><h2 id="keepTitle">Continue reading:</h2> ' + esc(x.c + ': ' + x.t) + ' <span class="hl-meta">' + esc(x.h) +
+      (x.of ? ' &middot; ' + (+x.n) + ' of ' + (+x.of) + ' pages read' : '') + '</span></div>' +
+      '<div class="btn-row"><a class="btn sm go" href="' + esc(x.u + '#' + encodeURIComponent(x.p)) + '">Continue</a>' +
+      '<a class="btn outline sm go" href="my-progress">My progress</a>' +
+      '<button type="button" class="btn outline sm" data-action="clear-places">Clear</button></div></section>';
   }
 
   function renderHomeView() {
     return '<section class="hero" aria-labelledby="heroTitle"><div>' +
         '<h1 id="heroTitle" tabindex="-1">Free Canadian nursing textbooks, lecture slides and clinical tools</h1>' +
         findFormHtml() + topicLinksHtml() +
-      '</div>' + studyToolsHtml() + '</section>' +
+      '</div>' + highlightsHtml() + '</section>' +
       continueHtml() +
       '<section class="home-sec" id="textbooks" tabindex="-1" aria-labelledby="booksTitle"><h2 class="home-h" id="booksTitle">Textbooks</h2>' + booksHtml() + '</section>' +
-      '<section class="home-sec" aria-labelledby="toolsTitle"><h2 class="home-h" id="toolsTitle">Simulator and games</h2>' + toolsHtml() + '</section>' +
+      '<section class="home-sec" id="tools" tabindex="-1" aria-labelledby="toolsTitle"><h2 class="home-h" id="toolsTitle">Simulator and games</h2>' + toolsHtml() + '</section>' +
+      '<section class="home-sec" id="study" tabindex="-1" aria-labelledby="studyTitle"><h2 class="home-h" id="studyTitle">Study tools</h2>' + studyToolsHtml() + '</section>' +
       renderWhyHtml() +
       renderOpenNoteHtml() +
       '<div class="home-sec about-duo">' + renderAiHtml() + renderAboutHtml() + '</div>';
@@ -1215,7 +1254,7 @@ main>ul:has(>li:first-child>a[href^="#"]:only-child)>li>a{display:inline-flex;al
     if (/^#(medsurg|patho)$/.test(window.location.hash)) { window.location.replace('Medical-Surgical_Nursing/'); return; }   /* the old address of the chapter list */
     if (window.location.hash === '#labs') state.view = 'labs';
     else if (window.location.hash === '#home' || window.location.hash === '') state.view = 'home';
-    var part = /^#(textbooks|study|instructors|ai|about)$/.exec(window.location.hash), away = part && state.view !== 'home';   /* a section of the homepage, asked for from another view */
+    var part = /^#(textbooks|tools|study|instructors|ai|about)$/.exec(window.location.hash), away = part && state.view !== 'home';   /* a section of the homepage, asked for from another view */
     if (away) state.view = 'home';
     render();
     if (away) $(part[1]).scrollIntoView();
