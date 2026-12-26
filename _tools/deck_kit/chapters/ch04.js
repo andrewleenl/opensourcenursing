@@ -97,7 +97,7 @@ Biofilms coat catheters, lines and prosthetic joints and protect bacteria, which
 
 Ask: pick one link, and name something you did on your last shift that broke it.` });
   S({ k: "4.3 Additional precautions", t: "Start on symptoms. Do not wait for the lab", max: 20, big: true, body: [
-    { table: [["Precaution", "Examples", "What you add"], ["Contact", "MRSA, VRE, draining wounds, scabies", "Gown and gloves; dedicated or disinfected equipment"], ["Contact plus", "**C. difficile,** norovirus", "Also **soap and water**, and sporicidal cleaning"], ["Droplet", "Influenza, pertussis", "Mask and eye protection within 2 metres"], ["Airborne", "Tuberculosis, measles, varicella", "Fit-tested N95; negative pressure, door closed"]], w: [1.9, 4.2, 5.4], less: 0 },
+    { table: [["Precaution", "Examples", "What you add"], ["Contact", "MRSA, VRE, draining wounds, scabies", "Gown and gloves; dedicated or disinfected equipment"], ["Contact plus", "**C. difficile,** norovirus", "Also **soap and water**, and sporicidal cleaning"], ["Droplet", "Influenza (add contact), pertussis", "Mask and eye protection within 2 metres"], ["Airborne", "Tuberculosis, measles, varicella", "Fit-tested N95; negative pressure, door closed"]], w: [1.9, 4.2, 5.4], less: 0 },
     { box: "safety", h: "Taking PPE off is the higher-risk step", b: "Gloves, gown, **hand hygiene**, eye protection, mask, **hand hygiene**." }], src: "From Table 4.5 of the chapter. On the PPE sequence: Provincial Infectious Diseases Advisory Committee (PIDAC, 2012).",
     n: `These are added to routine practices, which are used with every client, every time, and begin with a point-of-care risk assessment.
 
@@ -105,7 +105,7 @@ Contact also covers carbapenemase-producing Enterobacterales (CPE), and needs a 
 
 Putting PPE on: hand hygiene, gown, mask or respirator, eye protection, then gloves. Follow the sequence posted in your organization.
 
-Quick check (chapter question 20): name the precaution for suspected tuberculosis, a draining MRSA wound, influenza, measles, pertussis and scabies. Airborne, contact, droplet, airborne, droplet, contact.` });
+Quick check (chapter question 20): name the precaution for suspected tuberculosis, a draining MRSA wound, influenza, measles, pertussis and scabies. Airborne, contact, droplet (with contact precautions added), airborne, droplet, contact.` });
   S({ k: "4.3 Clinical safety: C. difficile", t: "The organism alcohol cannot kill", split: .44, max: 22, left: [{ fig: "f7" }], right: [
     { steps: ["New, unexplained diarrhea? **Contact precautions now**", "**Wash, don't just rub**", "**Clean with a sporicide**", "**Question the antibiotics**"] },
     { box: "key", b: "Infection is strongly linked to **previous antibiotic use**." }], src: "Source: Public Health Agency of Canada (2013).",
