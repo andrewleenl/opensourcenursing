@@ -18,7 +18,7 @@ Going Deeper content is required for RN students and optional for PN students. A
     { vit: [["Pain, breathing", "8/10", "6/10 at rest", "bad"], ["Heart rate", "112", "", "bad"], ["Resp. rate", "24", "shallow", "bad"], ["Blood pressure", "158/94"], ["SpO₂ on 2 L/min", "93%"], ["Sedation (POSS)", "1", "awake, alert"]] },
     { p: "Raymond, 66, fell from a ladder. He has **sleep apnea**, and his CPAP machine is **still at home**. He does not take opioids at home." },
     { box: "ask", b: "What type of pain is this? What is it doing to his breathing? What makes an opioid riskier for him?" }],
-    n: `The full picture. Fractures of ribs 4 to 7 on the right, no pneumothorax. Hypertension and a body mass index of 34 kg/m². His daughter Nicole plans to stay overnight. He reaches 500 mL on the incentive spirometer, and breath sounds are diminished at the right base. Temperature 37.3 °C.
+    n: `The full picture. Fractures of ribs 4 to 7 on the right, no pneumothorax. Hypertension and a body mass index of 34 kg/m². His daughter Nicole plans to stay overnight. He reaches 500 mL on the incentive spirometer, and breath sounds are diminished at the right base. Temperature 37.3 °C. The PCA was started at 1300.
 
 Bloodwork: hemoglobin 131 g/L (140 to 180, LOW); creatinine 128 µmol/L (50 to 110, HIGH); eGFR 53 mL/min/1.73 m² (60 or higher, LOW); potassium 4.3 mmol/L (3.5 to 5.1, NORMAL); random glucose 12.4 mmol/L (4.0 to 11.0, HIGH).
 
@@ -104,6 +104,8 @@ Screen on admission, at regular intervals, with each new report of pain, before 
 
 Ask: "Can you take a deep breath, walk to the bathroom, sleep?"
 
+Peak effect, as a guide: about 30 minutes after an intravenous dose and 60 minutes after an oral dose (Ernstmeyer & Christman, 2023). Follow your agency's policy where it differs.
+
 When self-report is limited: first try self-report in a simple form. Then look for causes of pain, such as surgery, fracture or a pressure injury. Observe behaviour with a validated tool, and ask family members who know the person's usual behaviour. When pain is likely, try an analgesic and watch for a change.
 
 PQRSTU: provoking and palliating, quality, region and radiation, severity, timing, understanding and impact. Also ask, without judgment, about over-the-counter products, cannabis and other substances; and about allergies, kidney and liver disease, and sleep apnea.
@@ -126,7 +128,7 @@ Case 2 in the chapter: Elsie Martin, 79, lives with moderate Alzheimer's disease
     { box: "key", b: "Drowsiness usually comes **before** respiratory depression." }], src: "On the scale: Pasero (2009). On sedation and breathing: Jungquist et al. (2020).",
     n: `This is Table 5.7, the Pasero Opioid-Induced Sedation Scale.
 
-At POSS 3, hold or stop opioids, rouse the client, monitor sedation and respiration closely until sedation is 2 or less, and notify the prescriber to reduce the dose and add non-sedating analgesia. At POSS 4, also stimulate, support breathing, call for help and give naloxone [opioid antagonist] per order or protocol.
+At POSS 3, hold or stop opioids, rouse the client, monitor sedation and respiration closely until sedation is less than 3, and notify the prescriber to reduce the dose and add non-sedating analgesia. At POSS 4, also stimulate, support breathing, call for help and give naloxone [opioid antagonist] per order or protocol.
 
 You do not automatically wake a sleeping client for a pain score, but you still check sedation and breathing. Watch rate, depth and regularity for at least a full minute, listen for snoring and note pauses. If you cannot judge these from the bedside, wake the person.
 
@@ -140,7 +142,7 @@ Quick drill: read out five short descriptions and have students hold up fingers 
 
 The Canadian Pain Task Force reported that chronic pain affects Indigenous Peoples, racialized communities, people living in poverty, people who use substances, Veterans, women, sexually and gender diverse people and trauma survivors more than others, and that these groups face more barriers to care.
 
-Clinicians who hold false beliefs about biological differences between racial groups rate pain lower and recommend less treatment (Hoffman et al., 2016).
+In a United States study, white medical students and residents who held false beliefs about biological differences between Black and white people rated a Black patient's pain lower and made less accurate treatment recommendations (Hoffman et al., 2016).
 
 Offer an Elder, Knowledge Keeper or Indigenous patient navigator, and ask open questions. If the client uses traditional medicines, respect the choice, check for interactions or safety concerns, and document.
 
@@ -221,21 +223,21 @@ Later: the acute pain service stops the PCA and gabapentin, his CPAP is brought 
 
 Advanced content, optional for PN students. For postoperative opioid depression, Canadian product monographs describe intravenous increments of 0.1 to 0.2 mg every two to three minutes until breathing is adequate. For suspected overdose, they describe an initial intravenous dose of 0.4 to 2 mg, repeated every two to three minutes if needed.
 
-An infusion may be needed.
+An infusion may be needed. Naloxone is active in the body for only about 30 to 120 minutes, which is shorter than the effect of most opioids (Health Canada, 2026).
 
 In the community, take-home kits are given into the nose or a muscle. Naloxone can begin to work within about two minutes. If there is no response in two to three minutes, more doses can safely be given (Health Canada, 2026). After a dose, check sedation and breathing every few minutes, then watch closely for re-sedation.
 
 Kits are free through pharmacies and harm reduction programs in every province and territory.` });
   S({ k: "5.7 SBAR", t: "Jordan, the RN, calls about Mr. Novak", max: 20, big: true, body: [
-    { table: [["SBAR", "What Jordan says"], ["Situation", "“… He has advancing opioid-induced sedation: POSS 3 and respiratory rate 8.”"], ["Background", "“He is 72, post right hip arthroplasty yesterday, with obstructive sleep apnea and an eGFR of 48. …”"], ["Assessment", "“… I've stopped the PCA. With stimulation he is now POSS 2, respiratory rate 12, SpO₂ 94% on CPAP with 2 L/min. …”"], ["Recommendation", "“I recommend we keep the PCA off … Could you come and assess him within 30 minutes? …”"]], w: [2.2, 9], less: 0 },
+    { table: [["SBAR", "What Jordan says"], ["Situation", "“… He has advancing opioid-induced sedation: POSS 3 and respiratory rate 8.”"], ["Background", "“He is 72, post right hip arthroplasty yesterday, with obstructive sleep apnea and an eGFR of 48. …”"], ["Assessment", "“… I've stopped the PCA. With stimulation he is now POSS 2, respiratory rate 12, SpO₂ 94% on CPAP with 2 L/min. …”"], ["Recommendation", "“I recommend we keep the PCA off … Could you come and assess him now? …”"]], w: [2.2, 9], less: 0 },
     { box: "ask", h: "Your turn", b: "In pairs, give the SBAR for Raymond at 0230." }],
-    n: `Mr. Novak is a different client from Raymond. Before calling, the nurse stopped the PCA, woke him, coached deep breaths, raised the head of the bed, applied his CPAP and called for help.
+    n: `Mr. Novak is a different client from Raymond. Before calling, the nurse stopped the PCA, woke him, coached deep breaths, raised the head of the bed, applied his CPAP and called for help. He roused to voice and his breathing improved with stimulation, so naloxone and a rapid response were not needed yet. If he had not roused, the nurse would have called a rapid response and given naloxone per order.
 
 The full call:
 S: "This is Jordan, RN on 5 West, calling about Mr. Novak in room 12. He has advancing opioid-induced sedation: POSS 3 and respiratory rate 8."
 B: "He is 72, post right hip arthroplasty yesterday, with obstructive sleep apnea and an eGFR of 48. He's on a hydromorphone PCA, 0.2 mg demand, 10-minute lockout, and gabapentin 300 mg was given at 2200."
 A: "He had 12 demand doses in the last 4 hours. I've stopped the PCA. With stimulation he is now POSS 2, respiratory rate 12, SpO₂ 94% on CPAP with 2 L/min. I think he is at risk of respiratory arrest if the opioid continues at this rate."
-R: "I recommend we keep the PCA off, review the dose and the gabapentin, and add continuous capnography. Could you come and assess him within 30 minutes? I have naloxone 0.1 mg IV ready per order if he becomes POSS 4 or his rate drops below 8."` });
+R: "I recommend we keep the PCA off, review the dose and the gabapentin, and add continuous capnography. Could you come and assess him now? I have naloxone 0.1 mg IV ready per order if he becomes POSS 4 or his rate drops below 8."` });
   S({ k: "5.4 Epidurals and nerve blocks", t: "Numb the region, then protect the client", split: .5, max: 22, left: [{ fig: "f6" }], right: [
     { ul: ["Check blood pressure, sedation and breathing", "Check **leg strength** and sensory level", "Check the bladder and the catheter site", "Falls risk **before** the first walk"] },
     { box: "safety", b: "New back pain or leg weakness with an epidural is an **emergency**." }],
@@ -245,7 +247,7 @@ Hold and report: blood pressure below the ordered parameter, a rising block or l
 
 Check the sensory level using ice and the dermatome map in Figure 5.3. Epidural lines are labelled and coloured to prevent wrong-route connections. Agency policy decides which nurse may adjust or stop the infusion.
 
-New back pain, new or increasing leg weakness or numbness, or bladder or bowel change: stop the epidural infusion and notify anesthesia and the MRP immediately. Report platelets below the reference range or an INR above target before catheter insertion or removal.
+New back pain, new or increasing leg weakness or numbness, or bladder or bowel change: stop the epidural infusion and notify anesthesia and the MRP immediately. Report platelets below 150 × 10⁹/L, an INR above 1.1, or any anticoagulant or antiplatelet therapy before catheter insertion or removal.
 
 Peripheral nerve blocks: protect the numb limb from pressure and injury, and plan for pain as a single-shot block wears off. In adults with hip fracture, blocks reduce pain on movement and lower the risk of acute delirium and chest infection (Guay & Kopp, 2020).` });
   S({ k: "5.4 Clinical safety: LAST", t: "Local anesthetic systemic toxicity", max: 22, split: .5, left: [
@@ -273,11 +275,11 @@ Unregulated care providers may be assigned repositioning, comfort measures and r
 
   d.part("Neuropathic and chronic pain");
   S({ k: "5.5 Neuropathic pain", t: "Listen for burning, shooting, electric", split: .5, max: 22, left: [{ fig: "f7" }], right: [
-    { ul: ["**After shingles:** pain three months or more after the rash heals", "**Diabetes:** starts in the toes, worse at night", "**After amputation:** phantom limb pain"] },
+    { ul: ["**After shingles:** pain more than 90 days after the rash began", "**Diabetes:** starts in the toes, worse at night", "**After amputation:** phantom limb pain"] },
     { box: "safety", b: "A client with painful neuropathy may **not feel** a blister or a too-hot bath." }], src: "On diabetic neuropathy: Bril et al. (2018).",
     n: `Neuropathic pain is caused by a lesion or disease of the somatosensory nervous system. The DN4 screens for it.
 
-Postherpetic neuralgia is pain that persists for three months or more after the rash heals. The recombinant zoster vaccine is recommended for adults 50 years and older without contraindications (National Advisory Committee on Immunization, 2018), and strongly for adults 18 and older who are or will be immunocompromised (2025).
+Postherpetic neuralgia is pain that lasts for more than 90 days (about three months) after the rash began. The recombinant zoster vaccine is recommended for adults 50 years and older without contraindications (National Advisory Committee on Immunization, 2018), and strongly for adults 18 and older who are or will be immunocompromised (2025).
 
 Diabetes: Diabetes Canada recommends yearly screening, for example with a 10 g monofilament. Teach daily foot checks, bath water tested with the elbow, and never walking barefoot.
 
@@ -285,9 +287,9 @@ Complex regional pain syndrome: out-of-proportion pain after an injury, with cha
 
 Escalate quickly: rapidly progressing weakness, new bladder or bowel dysfunction or saddle numbness with back pain; shingles affecting the tip of the nose or the eye; new neuropathic pain in a client with known cancer; and foot ulcers or signs of infection in a client with neuropathy.` });
   S({ k: "5.5 Medications for nerve pain", t: "Start low, go slowly, watch sedation", max: 20, big: true, body: [
-    { table: [["Medication [class]", "Watch for", "Safety"], ["Gabapentin, pregabalin [gabapentinoids]", "Sedation, unsteadiness, edema; dose by eGFR", "**Adds to opioid sedation.** Do not stop suddenly"], ["Amitriptyline, nortriptyline [tricyclics]", "Dry mouth, urinary retention, low standing BP", "Avoid amitriptyline in **older adults** if possible"], ["Duloxetine, venlafaxine [SNRIs]", "Nausea, mood, blood pressure", "**Serotonin syndrome** with tramadol, other serotonergic drugs or MAO inhibitors"], ["Lidocaine 5% plaster [local anesthetic]", "Skin under the patch", "Intact skin only; no heat"]], w: [4, 4, 4], less: 0 },
+    { table: [["Medication [class]", "Watch for", "Safety"], ["Gabapentin, pregabalin [gabapentinoids]", "Sedation, unsteadiness, edema; dose by eGFR", "**Adds to opioid sedation.** Do not stop suddenly"], ["Amitriptyline, nortriptyline [tricyclics]", "Dry mouth, urinary retention, low standing BP", "Avoid amitriptyline in **older adults** if possible"], ["Duloxetine, venlafaxine [SNRIs]", "Nausea, mood, blood pressure", "**Serotonin syndrome** with tramadol, other serotonergic drugs or MAO inhibitors"], ["Lidocaine 5% plaster [local anesthetic]; not marketed in Canada", "Skin under the patch", "Intact skin only; no heat"]], w: [4, 4, 4], less: 0 },
     { box: "key", b: "Gabapentinoid plus opioid: **49% higher odds** of opioid-related death in Ontario." }], src: "From Table 5.11 of the chapter. On the odds of death: Gomes et al. (2017).",
-    n: `Gabapentinoids, tricyclics and SNRIs are first-line; tramadol and other opioids are second-line (Moulin et al., 2014). Complete relief is uncommon. These drugs may take two to four weeks to help.
+    n: `Gabapentinoids, tricyclics and SNRIs are first-line; tramadol and other opioids are second-line (Moulin et al., 2014). A 2025 international review keeps the same first-line drugs and moves opioids to third-line (Soliman et al., 2025). Complete relief is uncommon. These drugs may take two to four weeks to help.
 
 Gabapentinoids: hold and report if the client is difficult to rouse or newly confused, especially with opioids.
 
@@ -299,7 +301,9 @@ Tramadol [weak opioid agonist and SNRI] lowers the seizure threshold and can cau
 
 Lidocaine plasters go on for the ordered hours, then off.
 
-High-concentration capsaicin patches are applied by trained staff.` });
+High-concentration capsaicin patches are applied by trained staff.
+
+The lidocaine 5% plaster and the capsaicin 8% patch were not listed in Health Canada's Drug Product Database at the time of writing. Clients in Canada are more likely to use a lidocaine cream or ointment or a low-strength capsaicin cream.` });
   S({ k: "5.6 Chronic pain", t: "A condition in its own right", max: 22, split: .5, left: [
     { stat: "1 in 5", b: "people in Canada live with **chronic pain**" },
     { p: "It lasts or returns for **more than three months**." }], right: [
@@ -322,7 +326,7 @@ Physical dependence is not addiction. Opioid use disorder is a problematic patte
 
 A stable methadone [opioid agonist] dose does not treat acute pain. Stopping opioid agonist therapy in hospital risks withdrawal, uncontrolled pain, leaving against advice and overdose after discharge.
 
-Buprenorphine [partial opioid agonist] combined with naloxone [opioid antagonist] is the preferred first-line treatment for opioid use disorder (Bruneau et al., 2018).
+Buprenorphine [partial opioid agonist], with or without naloxone [opioid antagonist], and methadone are equal first-line treatments for opioid use disorder, with slow-release oral morphine as a second-line option (Yakovenko et al., 2024).
 
 Use multimodal and regional analgesia, involve the acute pain or addiction medicine service, and take a nonjudgmental approach.` });
 
@@ -388,7 +392,7 @@ If a client asks for an Elder or a smudge: welcome the request, contact the Indi
     { box: "teach", h: "Call 911 for", b: "Very hard to wake, slow breathing, or snoring or gurgling sounds." }], right: [{ fig: "walk" }],
     n: `Anti-inflammatories are also taken regularly at first, as directed. The opioid is only for pain they do not control. Check labels: many cold, flu and combination pain products also contain acetaminophen. The adult maximum is 4,000 mg in 24 hours from all sources, and the team may set a lower limit.
 
-Call the surgeon's office or go to the emergency department if pain is suddenly much worse, the wound is red, swollen or draining, a cast feels too tight, or there is new chest pain, calf pain or shortness of breath.
+Call the surgeon's office or go to the emergency department if pain is suddenly much worse, the wound is red or darker than the skin around it, swollen or draining, a cast feels too tight, or there is new chest pain, calf pain or shortness of breath.
 
 Take pain medicine about 30 to 60 minutes before physiotherapy, a walk or a dressing change.
 
@@ -399,5 +403,5 @@ Do not fall asleep on a heating pad. Tell the team if you feel low or hopeless. 
 Closing activity, two minutes: each student writes the two things they will check before every opioid dose. Hear three or four. You are listening for sedation and breathing.
 
 For next time: Case 1 and Case 2 online, and practice questions 5.1 to 5.8.`);
-  d.closing(["American Geriatrics", "Bril", "Bruneau", "Busse", "Canadian Pain Task Force", "Centre for Effective", "Chou", "College of Nurses of Ontario. (2026b)", "College of Nurses of Ontario. (2025)", "Gélinas, C., Harel", "Gomes", "Greenall", "Guay", "Health Canada. (2016)", "Health Canada. (2026", "Health Quality Ontario", "Hoffman", "Institute for Safe", "Jungquist", "Moulin", "National Advisory Committee on Immunization. (2018)", "National Advisory Committee on Immunization. (2025)", "Neal", "Pasero", "Raja", "Registered Nurses", "Strides", "Turpel", "Woolf"]);
+  d.closing(["American Geriatrics", "Bril", "Busse", "Canadian Pain Task Force", "Centre for Effective", "Chou", "College of Nurses of Ontario. (2026b)", "College of Nurses of Ontario. (2025)", "Gélinas, C., Harel", "Gomes", "Greenall", "Guay", "Health Canada. (2016)", "Health Canada. (2026", "Health Quality Ontario", "Hoffman", "Institute for Safe", "Jungquist", "Moulin", "National Advisory Committee on Immunization. (2018)", "National Advisory Committee on Immunization. (2025)", "Neal", "Pasero", "Raja", "Registered Nurses", "Soliman", "Strides", "Turpel", "Woolf", "Yakovenko"]);
 };

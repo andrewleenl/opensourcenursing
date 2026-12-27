@@ -54,7 +54,7 @@ Before this slide, ask chapter question 12.` });
   S({ k: "24.1 Food insecurity and equity", t: "Low income, not a lack of cooking knowledge", max: 21, body: [
     { cards: [{ h: "Who lives with food insecurity", c: "accent4", b: ["**22.9%** of people in the 10 provinces (2023)", "**40.4%** of Black people", "**36.8%** of Indigenous Peoples"] }, { h: "What you can do", c: "accent5", b: ["Ask **in private,** without judgment", "Act on the answer: **social work,** food programs, income supports", "Ask about **traditional foods** and whether family can bring them in"] }], dot: true },
     { box: "teach", h: "Words to use", b: "“Are there times when you run out of food or money for food?”" }], src: "Sources: Fafard St-Germain et al. (2025) and PROOF (2024), for rates.",
-    n: `In northern and remote communities, high food costs and climate-related changes to harvesting weaken access to both store-bought and traditional foods. Involve Indigenous patient navigators where available. Canada's food guide notes that culture and food traditions can be part of healthy eating (Health Canada, 2019).
+    n: `In northern and remote communities, high food costs and climate-related changes to harvesting weaken access to both store-bought and traditional foods. The national surveys leave out people living on First Nations reserves and in some remote northern communities, so the situation for Indigenous communities is likely even worse. Involve Indigenous patient navigators where available. Canada's food guide notes that culture and food traditions can be part of healthy eating (Health Canada, 2019).
 
 Plan for discharge from day one: food access, cooking ability and finances. Social risks such as living alone will not resolve at discharge unless the plan addresses them.
 
@@ -64,11 +64,13 @@ Unintended weight loss in an older adult is not "just aging": report it. A child
     { box: "key", h: "Prolonged vomiting or gastric suction", b: "Loses acid, chloride and potassium: **metabolic alkalosis with low chloride and low potassium**" }], src: "From Table 24.5 of the chapter. On ondansetron: GlaxoSmithKline Inc. (2014).",
     n: `Inspect the vomitus. Undigested food hours after eating suggests gastric outlet obstruction or achalasia. Coffee-ground material is blood altered by acid. Bright red blood signals active upper GI bleeding. Feculent vomitus points to a lower bowel obstruction.
 
-Ondansetron: also hold and notify if the client takes other drugs that prolong the QT interval. In adults 75 and older all IV doses are diluted and infused over at least 15 minutes. Prochlorperazine [phenothiazine antiemetic]: use with caution in older adults with dementia and in Parkinson disease; monitor for sedation, hypotension and extrapyramidal effects.
+Ondansetron: also hold and notify if the client takes other drugs that prolong the QT interval. In adults older than 65, every IV dose is diluted in 50–100 mL and infused over at least 15 minutes, and the first IV dose must not exceed 16 mg, or 8 mg at age 75 and older. Prochlorperazine [phenothiazine antiemetic]: use with caution in older adults with dementia and in Parkinson disease; monitor for sedation, hypotension and extrapyramidal effects.
 
 Volume loss activates aldosterone, so the kidneys excrete potassium and more hydrogen, which keeps the alkalosis going.
 
-Metoclopramide: watch for restlessness (akathisia), dystonia and drowsiness; the risk of tardive dyskinesia rises with longer use.
+Metoclopramide: watch for restlessness (akathisia), dystonia and drowsiness; the risk of tardive dyskinesia rises with longer use. It can worsen Parkinson disease, so it is given cautiously, if at all, to a client who has it.
+
+Domperidone [peripheral dopamine antagonist prokinetic]: before giving, check for a prolonged QTc, heart disease such as heart failure, low potassium or magnesium, and other QT-prolonging drugs. The maximum is 10 mg three times a day, for the shortest time.
 
 Before this slide, ask chapter question 13.` });
   S({ k: "24.2 The mouth", t: "A painful mouth is a fast route to poor intake", split: .56, max: 21, left: [
@@ -82,7 +84,7 @@ Oral mucositis from chemotherapy or head and neck radiation causes painful ulcer
     { box: "safety", h: "New neurological deficit or less alert", b: "**Swallow screen before anything by mouth.** Failed: **NPO, including oral medications,** until the speech-language pathologist's full assessment." }], src: "Source: Heart and Stroke Foundation of Canada (2025), for screening.",
     n: `The screen is done by a trained professional with a valid tool, before medications, food or liquid. Recurrent pneumonia can be the first sign of silent aspiration.
 
-Achalasia: the lower esophageal sphincter fails to relax and peristalsis is lost. Food pools above it. Clients regurgitate undigested food that is not sour and may cough at night. Treatment opens the sphincter: balloon dilation, myotomy or botulinum toxin [neuromuscular blocker] injection.
+Achalasia: the lower esophageal sphincter fails to relax and peristalsis is lost. Food pools above it. Clients regurgitate undigested food that is not sour and may cough at night. Treatment opens the sphincter: balloon dilation, myotomy or botulinum toxin [acetylcholine release inhibitor] injection.
 
 After dilation or myotomy, report immediately: new or worsening chest pain, fever, tachycardia, crepitus in the neck or chest, or shortness of breath. These suggest perforation. The client stays NPO until the team confirms it is safe to start fluids.
 
@@ -114,7 +116,7 @@ Then try chapter question 17, RN level: a 64-year-old with early fullness, weigh
   S({ k: "24.3 Treatment and teaching", t: "Morning pill, smaller meals, bed raised", max: 21, body: [
     { cards: [{ h: "Pantoprazole", c: "accent5", b: ["**In the morning,** before, with or after breakfast. **Swallow whole**", "Long term: low B12 and magnesium, **C. difficile**", "Ask at each encounter: **still needed?**"] }, { h: "Living with reflux", c: "accent3", b: ["Finish eating **2 to 3 hours** before lying down", "**Blocks or a wedge,** not extra pillows", "Quit smoking; lose excess weight"] }], dot: true },
     { box: "teach", h: "Call 911", b: "**Chest pain,** especially if it spreads to the arm, jaw or back, or comes with shortness of breath or sweating" }], src: "Sources: Takeda Canada Inc. (2026), for timing; Farrell et al. (2017), for long-term use.",
-    n: `Pantoprazole [proton pump inhibitor]. Get help right away if food gets stuck, swallowing hurts, weight drops without trying, there is vomiting of blood or coffee grounds, or stools turn black.
+    n: `Pantoprazole [proton pump inhibitor]. For proton pump inhibitors as a class, guidelines advise taking the dose 30 to 60 minutes before the first meal of the day; check this timing when symptoms persist on treatment. Get help right away if food gets stuck, swallowing hurts, weight drops without trying, there is vomiting of blood or coffee grounds, or stools turn black.
 
 Deprescribing is recommended for adults who completed at least four weeks of treatment for heartburn or mild to moderate GERD and whose symptoms are controlled. It does not apply to Barrett esophagus, severe esophagitis or a history of bleeding ulcer.
 
@@ -156,7 +158,7 @@ RN level: chapter question 27, Pavel Novak.` });
     { box: "safety", h: "Black, sticky and tarry, with dizziness or weakness", b: "That may be **bleeding:** get help right away." }], src: "Sources: Fallone et al. (2016), for 14 days; Takeda Canada Inc. (2026), for pantoprazole.",
     n: `This is bismuth quadruple therapy. The other first-line choice is a proton pump inhibitor with amoxicillin [aminopenicillin antibiotic], metronidazole and clarithromycin [macrolide antibiotic]: confirm penicillin allergy status; review clarithromycin for interactions and QT-prolonging drugs. Amoxicillin: report watery diarrhea, which could be C. difficile.
 
-A breath or stool test afterwards confirms that the germ is gone. Proton pump inhibitors, antibiotics and bismuth can cause false-negative results, so they are held first for the period the lab or prescriber specifies.
+A breath or stool test afterwards, at least four weeks after treatment ends, confirms that the germ is gone. Proton pump inhibitors, antibiotics and bismuth can cause false-negative results, so they are held first for the period the lab or prescriber specifies.
 
 Avoid ibuprofen, naproxen and ASA unless the health care provider says they are needed. Acetaminophen is usually a safer choice. Misoprostol [prostaglandin E1 analogue] must not be used in pregnancy.
 
@@ -199,7 +201,7 @@ Restlessness here is reduced blood flow to the brain, not anxiety. The RN has as
 
 Protect the airway when a client is vomiting blood with a reduced level of consciousness: side-lying, suction, call for help. Blood in the airway can kill faster than blood loss. Give oxygen if hypoxemic.
 
-These are for nonvariceal bleeding. After successful endoscopic treatment of a high-risk ulcer: high-dose proton pump inhibitor for three days, usually an IV bolus then an infusion; then by mouth twice daily until day 14, then once daily. Rebleeding is most likely in the first days.
+These are for nonvariceal bleeding. After successful endoscopic treatment of a high-risk ulcer: high-dose proton pump inhibitor for three days, usually an 80 mg IV bolus then an infusion of 8 mg/h; then by mouth twice daily until day 14, then once daily. Rebleeding is most likely in the first days.
 
 Confirm consent for blood products. Send the group and screen early.
 
@@ -215,11 +217,11 @@ RN level: chapter question 31.` });
   S({ dark: true, k: "Gordon Lavoie · that afternoon", t: "Is he getting better?", max: 21, body: [
     { table: [["", "14:30", "15:00", "15:30"], ["Heart rate", "124", "112", "104"], ["Blood pressure", "94/56", "104/62", "112/66"], ["Alertness", "Drowsy, rouses to voice", "Rouses easily, oriented", "Alert and oriented"], ["Urine, past hour", "20 mL", "", "45 mL"], ["Hemoglobin", "", "", "**76 g/L**"]], w: [2.6, 3.4, 3.4, 3], less: 0 },
     { box: "ask", b: "What has improved? What still worries you? How would you explain the hemoglobin?" }],
-    n: `Answers (chapter question 8, RN): perfusion is improving, but the bleeding source has not been treated and hemoglobin is still falling, so close watching continues. Hemoglobin keeps falling for hours after a bleed as fluid moves into the vessels. It was 84 before that. A hemoglobin of 76 g/L is a further drop and is below the 80 g/L transfusion threshold: report it to the provider now and anticipate red cells as ordered.
+    n: `Answers (chapter question 8, RN): perfusion is improving, but the bleeding source has not been treated and hemoglobin is still falling, so close watching continues. Hemoglobin keeps falling for hours after a bleed as fluid moves into the vessels. It was 84 before that. A hemoglobin of 76 g/L is a further drop and is below the 80 g/L transfusion threshold: the provider orders two units of red blood cells.
 
 His breathing rate went from 24 to 18 and SpO₂ from 94 to 97%. He has not vomited since 14:30.
 
-What happened next: endoscopy found a duodenal ulcer with a visible vessel, treated with clips and heat. Biopsies were positive for H. pylori. By day 4 his hemoglobin was 92 and stable for 24 hours, and he was eating a regular diet.` });
+What happened next: endoscopy found a duodenal ulcer with a visible vessel, treated with clips and heat. Biopsies were positive for H. pylori. By day 4, after the two units of red blood cells given on the day of admission, his hemoglobin was 92 and stable for 24 hours, and he was eating a regular diet.` });
   S({ k: "24.5 Scope in practice", t: "The match can change hour by hour", max: 21, body: [
     { table: [["Client", "Typical assignment"], ["**Day 3** after successful endoscopy, stable, eating, on oral medication", "**RPN,** independently"], ["**First 24 hours** after endoscopic therapy, IV proton pump inhibitor infusion", "**RN,** or RPN with ready RN consultation, clear parameters and agency policy"], ["**Active bleeding,** low BP, several units of blood, less alert", "**RN**"]], w: [6.6, 5.4], less: 0 },
     { box: "scope", h: "RPNs consult for", b: "**New bloody or coffee-ground vomit, black or bloody stool;** rising heart rate or falling BP; dizziness or fainting; **any drop in hemoglobin;** new confusion; low urine output; chest pain, shortness of breath; **severe or rigid abdomen**" }], src: "From Table 24.13 and the Scope in Practice box. See also College of Nurses of Ontario (2026b).",
@@ -247,7 +249,7 @@ When cure is not possible, care focuses on relieving dysphagia, nutrition and pa
   S({ k: "24.6 After gastrectomy", t: "No reservoir, no brake: dumping syndrome", split: .6, max: 20, left: [
     { table: [["", "Early", "Late"], ["When", "**Within 1 hour** of a meal", "**1 to 3 hours** after"], ["Why", "Fluid pulled into the bowel", "**Low glucose** after an insulin surge"], ["See", "Cramps, diarrhea, **flushing, palpitations**", "**Sweaty, shaky, hungry,** confused"]], w: [1.4, 4.2, 4.2], less: 0 },
     { box: "teach", h: "Teach", b: "**Six or more small meals. Drinks between meals,** not with them. Protein and higher-fibre foods; limit sweets and juice. After **total** gastrectomy: **vitamin B12 for life**." }], right: [{ fig: "f10" }], src: "From section 24.6 of the chapter. On dumping: Scarpellini et al. (2020).",
-    n: `Late dumping with a glucose below 3.9 mmol/L, if the client can swallow safely: 15 g of fast-acting carbohydrate, preferably glucose tablets, recheck in 15 minutes, and 15 g more if still below 3.9 (Lega et al., 2023). Lying down for a short time after meals can ease early dumping.
+    n: `Late dumping with a glucose below 3.9 mmol/L, if the client can swallow safely: 15 g of fast-acting carbohydrate, preferably glucose tablets, recheck in 15 minutes, and 15 g more if still below 3.9. If the next meal is more than one hour away, a snack with carbohydrate and protein follows (Lega et al., 2023). A client who takes acarbose must use glucose (dextrose), not sucrose (table sugar), because acarbose blocks the breakdown of sucrose. Lying down for a short time after meals can ease early dumping.
 
 B12 deficiency: anemia with large red cells, a smooth sore tongue, and numbness or tingling in the hands and feet. Iron and calcium deficiency follow procedures that bypass the duodenum.
 
@@ -260,7 +262,7 @@ Before this slide, ask chapter questions 25 and 29.` });
     { cards: [{ h: "Know", c: "accent3", b: ["Genes, appetite hormones, environment", "The body **defends its weight** after dieting", "**Weight bias worsens health** on its own"] }, { h: "Do", c: "accent5", b: ["**Ask permission** before discussing weight", "Say “**a person living with obesity**”", "Have the **right-size equipment** ready", "Do **not** blame every symptom on weight"] }], dot: true }], src: "Source: Wharton et al. (2020). On equipment and language: section 24.7.",
     n: `The guideline asks health professionals to recognize their own bias first and to move beyond "eat less, move more." BMI does not show who has complications. Success is measured by the outcomes that matter to the client.
 
-Semaglutide [GLP-1 receptor agonist] slows stomach emptying: this matters whenever a client is fasting for a procedure or receiving sedation. Nausea, vomiting and constipation are common.
+Semaglutide [GLP-1 receptor agonist] slows stomach emptying, so a client may still have a full stomach after the usual fasting period. Before any procedure with sedation or anesthesia, ask whether the client takes one of these drugs, including a weekly injection, and make sure the anesthesia provider or proceduralist knows. Tirzepatide [GIP and GLP-1 receptor agonist] is also approved in Canada for obesity. Nausea, vomiting and constipation are common.
 
 Nurses do not act on stereotypes or assumptions (College of Nurses of Ontario, 2026a).
 
@@ -287,9 +289,9 @@ Then try chapter question 35, RN level.` });
 
 Medications: never crush enteric-coated or extended-release products, and check with the pharmacist before crushing anything. Liquid forms when available, each one separately, flush before, between and after per policy, never into the formula. Use enteral syringes and connectors.
 
-Blocked tube: warm water and gentle pressure, never a stylet. Distension or vomiting: hold the feed, assess, notify. Diarrhea: review medications before blaming the formula.
+Flush with at least 30 mL of water before and after each intermittent feed, and every four hours during a continuous feed. Blocked tube: warm water and gentle pressure, never a stylet. Distension or vomiting: hold the feed, assess, notify. Diarrhea: review medications before blaming the formula.
 
-A jejunostomy tube that falls out is never replaced blindly: cover the site and notify the surgeon. A PEG tube is for long-term feeding: daily site care.
+A jejunostomy tube that falls out is never replaced blindly: cover the site and notify the surgeon. A PEG tube is for long-term feeding: daily site care. If it falls out, cover the site and notify the prescriber at once. In the first four weeks this is an emergency: do not try to put a tube back in. After four weeks a replacement is placed quickly, as ordered, before the tract closes.
 
 Before this slide, ask chapter questions 28 and 34.` });
   S({ k: "24.8 Parenteral nutrition", t: "Never stop it suddenly, never run it faster", split: .6, max: 21, left: [
@@ -304,7 +306,7 @@ RN level: before this slide, ask chapter question 36.` });
     { table: [["", "Before feeds", "Day 1", "Day 2"], ["Phosphate (1.0–1.5)", "1.04", "0.78", "**0.52**"], ["Potassium (3.5–5.1)", "3.6", "3.4", "**3.1**"], ["Magnesium (0.65–1.05)", "0.74", "0.68", "**0.61**"]], w: [4, 2.6, 2.6, 2.6], less: 0 },
     { p: "Lillian, 61, had a total gastrectomy. She lost **12 kg in three months** and took only sips for 10 days before admission. Now she is **weak,** RR 26 and shallow, HR 104, SpO₂ 93%." },
     { box: "ask", b: "What has feeding done to her electrolytes? What do you do first?" }],
-    n: `Her glucose rose from 6.1 to 11.8, high. The feed had been advanced on schedule.
+    n: `Her glucose rose from 6.1 to 11.8, high. The feed was advanced on schedule on Day 1, although her potassium and phosphate had fallen that morning. That was the first warning: a 25% fall in phosphate with a low potassium already met the definition of moderate refeeding syndrome and should have been reported before the feed was advanced. Electrolytes are checked every 12 hours; the table shows the morning results.
 
 Answers, RN level (chapter questions 22 and 23): severe refeeding syndrome. Phosphate has fallen by half, and her breathing muscles are weak. First: notify the prescriber urgently, and expect the feed not to be advanced while IV electrolytes are replaced.
 

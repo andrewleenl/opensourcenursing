@@ -61,7 +61,7 @@ Normal adult values at sea level on room air: pH 7.35 to 7.45; PaCO₂ 35 to 45 
 
 Risk factors. Not modifiable: older age, genetic lung conditions, past lung injury, neuromuscular disease. Modifiable: smoking and vaping, obesity and sleep apnea, immobility and shallow breathing after surgery, opioids, benzodiazepines or alcohol, uncontrolled heart failure or lung disease, and missed vaccines. Social: low income, crowded or poorly ventilated housing, workplace dust and smoke, wildfire smoke, distance from care, and racism in health care that delays care-seeking.
 
-Chronic hypoxemia leads to pulmonary hypertension, right-sided heart failure, extra red cells and clubbing.
+Chronic hypoxemia leads to pulmonary hypertension, right-sided heart failure and extra red cells. Clubbing develops in some chronic lung and heart diseases. COPD alone does not cause it, so report new clubbing.
 
 Ask: a client with carbon monoxide poisoning has an SpO₂ of 98%. Can you trust it? No. Hemoglobin bound to carbon monoxide reads as oxygenated.` });
   S({ k: "12.1 Five mechanisms", t: "How they respond to oxygen is a clue", max: 20, big: true, body: [
@@ -116,7 +116,7 @@ Ask: how many of these risks does Mr. Morin have?` });
     { box: "teach", h: "PCA", b: "**Only the client** presses the button." }], src: "Sources: Nisbet and Mooney-Cotter (2009); Government of Alberta (n.d.).",
     n: `Pulse oximetry measures oxygenation, not ventilation. On oxygen, SpO₂ can stay normal while carbon dioxide rises. By the time saturation falls, the client may be close to respiratory arrest.
 
-Assess sedation and the rate and depth of breathing before and after every opioid dose. Use a validated scale such as the POSS, as your agency directs. Hold the opioid and notify the prescriber for unacceptable sedation, for example frequently drowsy and drifting off during conversation.
+Assess sedation and the rate and depth of breathing before and after every opioid dose. Use a validated scale such as the POSS, as your agency directs. Hold the opioid and notify the prescriber for unacceptable sedation. On the POSS, S, 1 and 2 are acceptable. Level 3 (frequently drowsy, drifts off during conversation) and level 4 (somnolent, little or no response) are unacceptable.
 
 PCA: a client who becomes too sleepy to press it does not get more opioid. That is the pump's built-in safety check. When a family or staff member presses it, that check is lost.
 
@@ -129,13 +129,13 @@ Where capnography is available, a rising end-tidal CO₂ trend or a falling resp
 
 Answers (chapter questions 4 to 9). He is worse. The SpO₂ is above his target and does not measure his breathing. The best explanation is acute hypercapnia from opioid-induced hypoventilation. The most important cue is breathing of 8 a minute with pauses, in a client who needs a loud voice to rouse.
 
-First: pause the PCA and stimulate him to breathe while supporting his airway. Then raise the head of the bed, coach slow deep breaths, reduce the oxygen to bring SpO₂ back to 88 to 92%, and stay with him with continuous monitoring. The RN calls the most responsible provider. Do not remove the oxygen completely.
+First: pause the PCA and stimulate him to breathe while supporting his airway. Then raise the head of the bed, coach slow deep breaths, turn the oxygen down in steps toward 88 to 92%, and stay with him with continuous monitoring. The RN calls the most responsible provider. Do not remove the oxygen completely: stopping it suddenly can cause a rapid, dangerous fall in saturation.
 
-To the UCP (chapter question 3): "Next time the alarm sounds, please come and get me instead of changing his oxygen, so I can assess him."
+To the UCP (chapter question 3): "I'll assess him now. Next time the alarm sounds, please come and get me instead of changing his oxygen."
 
-Blood gas at 2210 on 6 L/min: pH 7.26, PaCO₂ 68 mmHg, bicarbonate 30 mmol/L, PaO₂ 86 mmHg. This is acute-on-chronic respiratory acidosis (chapter question 12).` });
+Blood gas at 2205 on 6 L/min: pH 7.26, PaCO₂ 68 mmHg, bicarbonate 30 mmol/L, PaO₂ 86 mmHg. This is acute-on-chronic respiratory acidosis (chapter question 12).` });
   S({ k: "12.2 Naloxone", t: "He woke up at 2245. Is he safe?", max: 20, big: true, body: [
-    { table: [["Time", "Resp. rate", "POSS", "What happened"], ["2215", "8", "3", "Naloxone 0.1 mg IV given"], ["**2245**", "**16**", "**2**", "Awake and talking, pain 6/10"], ["2315", "13", "2", "SpO₂ 90% on 1 L/min"], ["**2345**", "**9**", "**3**", "**Drowsy again.** No opioid since 2200"]], w: [1.6, 2, 1.6, 7], less: 0 },
+    { table: [["Time", "Resp. rate", "POSS", "What happened"], ["2207", "8", "3", "Naloxone 0.1 mg IV; repeated at 2210"], ["**2245**", "**16**", "**2**", "Awake and talking, pain 6/10"], ["2315", "13", "2", "SpO₂ 90% on 1 L/min"], ["**2345**", "**9**", "**3**", "**Drowsy again.** No opioid since 2200"]], w: [1.6, 2, 1.6, 7], less: 0 },
     { box: "meds", h: "Naloxone [opioid antagonist]", b: "**Small, repeated doses** restore breathing without removing all pain relief. Too much, too fast: severe pain, vomiting, high blood pressure." },
     { box: "ask", b: "What explains 2345? What do you do now?" }], src: "Source: Hikma Canada Limited (2022). Record from Case 1.",
     n: `Answer (chapter question 10): naloxone often wears off sooner than the opioid it reverses, so respiratory depression returns. Keep monitoring sedation and respiratory rate after the client wakes, and repeat the dose per the order or directive.
@@ -148,12 +148,12 @@ Other effects of abrupt full reversal: agitation, tachycardia and, rarely, pulmo
 
 Authority: giving naloxone by injection or inhalation normally requires an order or directive. An emergency exception may apply, depending on the practice environment (College of Nurses of Ontario, n.d.-b).
 
-Next morning: pH 7.36, PaCO₂ 50 mmHg, with a lower-dose PCA and no background infusion, continuous oximetry and capnography, his own CPAP machine, and PCA teaching for both of them.` });
+Next morning: pH 7.36, PaCO₂ 50 mmHg, with a lower PCA dose, continuous oximetry and capnography, his own CPAP machine, and PCA teaching for both of them.` });
 
   d.part("Respiratory failure");
   S({ k: "12.3 Acute respiratory failure", t: "Two types, two problems, two targets", max: 20, big: true, body: [
     { table: [["", "Type 1: hypoxemic", "Type 2: hypercapnic"], ["Blood gas", "PaO₂ **below 60,** PaCO₂ normal or low", "PaCO₂ **above 45** with pH **below 7.35**"], ["Problem", "Oxygen cannot reach the **blood**", "Not enough air **moves**"], ["Think of", "Pneumonia, edema, ARDS, embolism", "COPD flare, opioids, weak muscles, tiring asthma"], ["Usual first target", "**92–96%** for most", "**88–92%** if at risk"]], w: [2.4, 4.9, 4.9], less: 0 },
-    { box: "judgment", b: "Catch the client while they are **still compensating**. When reserve runs out, muscles tire and CO₂ rises." }], src: "Sources: Siemieniuk et al. (2018); O'Driscoll et al. (2017). See Table 12.7 of the chapter.",
+    { box: "judgment", b: "Catch the client while they are **still compensating**. When reserve runs out, muscles tire and CO₂ rises." }], src: "Sources: Beasley et al. (2015); Siemieniuk et al. (2018); O'Driscoll et al. (2017). See Table 12.7 of the chapter.",
     n: `PaO₂ is often low in Type 2 as well.
 
 Acute-on-chronic failure is a sudden worsening in a client whose chronic failure was compensated, common in COPD exacerbations.
@@ -171,9 +171,9 @@ Calculate the score with every set of vital signs. Trust your judgment too: esca
 
 Anticipate a blood gas, chest X-ray and more respiratory support. For acidosis with high carbon dioxide, NIV is usually indicated if the client is not improving with controlled oxygen and medical treatment.` });
   S({ k: "12.3 SBAR", t: "Priya, RN, calls about Mr. Morin", max: 20, big: true, body: [
-    { table: [["SBAR", "What Priya says"], ["Situation", "“… He is very drowsy and his respiratory rate has dropped to 8. I am concerned he has opioid-induced respiratory depression.”"], ["Background", "“He has COPD and sleep apnea. … his prescribed target is 88 to 92 percent. He has a hydromorphone PCA. …”"], ["Assessment", "“… POSS 3. Respiratory rate 8, shallow. SpO₂ 96 percent on 6 litres. … I have paused the PCA, reduced his oxygen …”"], ["Recommendation", "“I would like you to come and assess him now. Please order naloxone per protocol and an arterial blood gas. …”"]], w: [2.6, 9.2], less: 0 },
+    { table: [["SBAR", "What Priya says"], ["Situation", "“… He is very drowsy and his respiratory rate has dropped to 8. I am concerned he has opioid-induced respiratory depression.”"], ["Background", "“He has COPD and sleep apnea. … his prescribed target is 88 to 92 percent. He has a hydromorphone PCA. …”"], ["Assessment", "“… POSS 3. Respiratory rate 8, shallow. SpO₂ 96 percent on 6 litres. … I have paused the PCA, I am turning his oxygen down in steps …”"], ["Recommendation", "“I would like you to come and assess him now. I am giving naloxone now under our opioid reversal directive, and I would like an order for an arterial blood gas. …”"]], w: [2.6, 9.2], less: 0 },
     { box: "ask", h: "Your turn", b: "Who does what next: the nurse, the MRP and the respiratory therapist?" }], src: "From section 12.3 of the chapter.",
-    n: `The rest of the call. Situation: "This is Priya, RN on 5 West. I'm calling about Mr. Daniel Morin in bed 12, 68 years old, day 1 after a laparotomy." Background: "His usual saturation is 89 to 92 percent ... Earlier this evening his oxygen alarm went off at 87 percent, and his wife and the UCP turned his oxygen up from 1 to 6 litres by nasal cannula." Assessment: "He rouses to loud voice but drifts off mid-sentence ... Heart rate 104, blood pressure 156 over 88, skin warm and flushed. I have paused the PCA, reduced his oxygen to bring his saturation back into his 88 to 92 percent target range, and I'm keeping him stimulated." Recommendation: "Should I call the rapid response team while I wait for you?"
+    n: `The rest of the call. Situation: "This is Priya, RN on 5 West. I'm calling about Mr. Daniel Morin in bed 12, 68 years old, day 1 after a laparotomy." Background: "His usual saturation is 89 to 92 percent ... Earlier this evening his oxygen alarm went off at 87 percent, and his wife and the UCP turned his oxygen up from 1 to 6 litres by nasal cannula." Assessment: "He rouses to loud voice but drifts off mid-sentence ... Heart rate 104, blood pressure 156 over 88, skin warm and flushed. I have paused the PCA, I am turning his oxygen down in steps toward his 88 to 92 percent target range, and I'm keeping him stimulated." Recommendation: "Should I call the rapid response team while I wait for you?"
 
 Who does what: you recognize and report the change, start immediate safety actions and monitor the response. The MRP diagnoses and orders treatment. The respiratory therapist manages high-flow oxygen and NIV.
 
@@ -195,7 +195,7 @@ Before this slide, ask chapter question 36: which of four clients would you assi
 
 The In Plain Sight review found widespread Indigenous-specific racism in British Columbia health care, including assumptions that symptoms were caused by alcohol or drug use. Confusion from hypoxemia or CO₂ narcosis mistaken for intoxication delays treatment.
 
-Assess every confused or drowsy client for hypoxemia and hypercapnia before attributing the change to substance use. Support traditional practices, for example smudging alternatives that are safe with oxygen in use.
+Assess every confused or drowsy client for hypoxemia and hypercapnia before attributing the change to substance use. Support traditional practices. For example, plan smudging with the client, the family and the Indigenous health team under the agency's smudging policy. Non-Insured Health Benefits covers oxygen equipment and supplies for eligible First Nations and Inuit clients.
 
 Ask: how might this assumption show up in a handover report? What would you say?` });
 
@@ -228,7 +228,7 @@ Before this slide, ask chapter question 19: a 24-year-old has sudden sharp left 
     { box: "ask", b: "A colleague suggests a sedative so she can sleep. What do you think is happening, and what do you do instead?" }], src: "From the Clinical Judgment box in section 12.4 of the chapter.",
     n: `Answer. Fast breathing, low saturation and crackles cluster together. The confusion is likely delirium from hypoxemia and infection, not "sundowning." Most urgent: hypoxemia from a new pneumonia. Also consider sepsis.
 
-Action: sit her upright, give oxygen to the prescribed target, stay with her rather than giving a sedative, and notify the MRP using SBAR.
+Generate solutions, then act: sit her upright and stay with her rather than giving a sedative. She has no oxygen order, so start oxygen under the agency's medical directive or emergency policy, aim for 92 to 96%, and notify the MRP at once using SBAR for an order and a target.
 
 Evaluate: 30 minutes later her SpO₂ is 94%, respiratory rate 22, and she is calmer and oriented.
 
@@ -261,7 +261,7 @@ Before a radial puncture, assess collateral circulation per agency policy. PaO�
     { vit: [["SpO₂ (oximeter)", "93%"], ["SaO₂ (blood)", "87%", "", "bad"], ["PaO₂", "54", "80–100", "bad"], ["PaCO₂", "31", "35–45", "bad"], ["pH", "7.47", "7.35–7.45", "bad"], ["HCO₃⁻", "23", "22–26"]] },
     { p: "Grace Mensah, 54, is a personal support worker who came from Ghana 20 years ago. RR 28, short phrases. Later that shift, on a mask, she says, “**Everyone keeps telling me my oxygen is fine, but I feel terrible.**”" },
     { box: "ask", b: "Interpret the blood gas. Why do the two saturations differ? What do you say to her?" }],
-    n: `T 38.9 °C, HR 112, BP 118/70, right lower lobe pneumonia. Bicarbonate is in mmol/L. She has no chronic lung disease and is a non-smoker. The RN asked for the blood gas because her work of breathing seemed out of proportion to her saturation.
+    n: `T 38.9 °C, HR 112, BP 118/70, right lower lobe pneumonia. Bicarbonate is in mmol/L. She has no chronic lung disease and is a non-smoker. She has dark brown skin; her lips and the inside of her mouth are pink. The RN asked for the blood gas because her work of breathing seemed out of proportion to her saturation.
 
 Answers (chapter questions 21 to 23 and 25). Uncompensated respiratory alkalosis with hypoxemia. The oximeter is overestimating her saturation, a known bias in people with darker skin. Believe her: tell her that the blood test shows her oxygen is lower than the finger reading, and that you are going to act on how she feels. Give oxygen to her prescribed target of 92 to 96% and interpret SpO₂ with her respiratory rate, work of breathing and mental status.
 
@@ -281,8 +281,8 @@ CT pulmonary angiography is the usual test for pulmonary embolism. A complete bl
   S({ k: "12.6 Oxygen is a drug", t: "Every client on oxygen needs a target", max: 22, body: [
     { cards: [{ h: "92–96%", c: "accent3", b: ["**Most** acutely ill adults", "Some agencies use 94–98%"] }, { h: "88–92%", c: "accent4", b: ["**At risk of high CO₂:** COPD, obesity hypoventilation, neuromuscular disease"] }, { h: "Comfort", c: "accent5", b: ["**End of life:** if it relieves distress"] }], dot: true },
     { box: "safety", b: "Target 88–92%, sitting at 98%? **Turn it down.** Check that the **alarm limits** match the target." },
-    { box: "key", b: "Oxygen treats **hypoxemia,** not breathlessness or anxiety on its own." }], src: "Sources: Siemieniuk et al. (2018); O'Driscoll et al. (2017).",
-    n: `Oxygen has an indication, a dose, a target, expected effects and adverse effects. Too much raised mortality. A panel strongly recommended that acutely ill adult medical clients have oxygen stopped or reduced at a saturation no higher than 96%.
+    { box: "key", b: "Oxygen treats **hypoxemia,** not breathlessness or anxiety on its own." }], src: "Sources: Beasley et al. (2015); Siemieniuk et al. (2018); O'Driscoll et al. (2017).",
+    n: `Oxygen has an indication, a dose, a target, expected effects and adverse effects. The evidence then available linked liberal oxygen to higher mortality, so a panel strongly recommended that acutely ill adult medical clients have oxygen stopped or reduced at a saturation no higher than 96%. A later trial in 16,500 ventilated adults in intensive care did not find that a lower target reduced deaths (Martin et al., 2025). Oxygen is still a drug with an upper limit.
 
 Giving oxygen to clients with acute stroke or myocardial infarction whose saturation is 93% or higher is not recommended.
 
@@ -294,7 +294,7 @@ Write the target in the care plan and give it in handover.
 
 Before this slide, ask chapter question 30: choose the target for six clients.` });
   S({ k: "12.6 Delivery devices", t: "Match the device to the need", max: 20, big: true, body: [
-    { table: [["Device", "Flow", "Oxygen (FiO₂)", "Remember"], ["**Nasal cannula**", "1–6 L/min", "24–44%", "Can eat and talk. Check ears and nares"], ["**Simple mask**", "6–10 L/min", "About 35–50%", "**Never below 6 L/min**"], ["**Venturi mask**", "On the adaptor", "24–60%, **precise**", "For those **at risk of high CO₂.** Keep ports uncovered"], ["**Non-rebreather**", "10–15 L/min or more", "About 60–80%", "**Fill the bag first.** Needs urgent review"], ["**High-flow cannula**", "Up to 60 L/min", "21–100%", "With the respiratory therapist; **continuous monitoring**"]], w: [2.7, 2.6, 2.5, 4.4], less: 0 }], src: "Source: Ernstmeyer and Christman (2021).",
+    { table: [["Device", "Flow", "Oxygen (FiO₂)", "Remember"], ["**Nasal cannula**", "1–6 L/min", "24–44%", "Can eat and talk. Check ears and nares"], ["**Simple mask**", "6–10 L/min", "About 35–50%", "**Never below 6 L/min**"], ["**Venturi mask**", "On the adaptor", "24–60%, **precise**", "For those **at risk of high CO₂.** Keep ports uncovered"], ["**Non-rebreather**", "10–15 L/min or more", "About 60–80%", "**Fill the bag first.** Needs urgent review"], ["**High-flow cannula**", "Up to 60 L/min", "21–100%", "With the respiratory therapist; **continuous monitoring**"]], w: [2.7, 2.6, 2.5, 4.4], less: 0 }], src: "Source: Ernstmeyer and Christman (2023).",
     n: `With low-flow devices, the delivered FiO₂ varies with the breathing pattern. High-flow devices deliver a more precise FiO₂.
 
 Nasal cannula: about 4% per litre. Humidify above 4 L/min or for longer use, per agency policy.
@@ -313,16 +313,16 @@ Activity: put the devices on the desks. Students set each one up and say its low
     { cards: [{ h: "Hazards", c: "accent2", b: ["**Too much** oxygen", "**High CO₂,** and hiding slow breathing", "Collapsed alveoli", "**Fire**", "**Pressure injury:** ears, nose"] }], dot: true }], src: "From section 12.6 of the chapter.",
     n: `Reassess SpO₂, respiratory rate, work of breathing and level of consciousness. A need for more oxygen means assess the client and inform the MRP or the RN. Reduce the flow stepwise. Document with every set of vital signs.
 
-Fire: oxygen makes materials ignite more easily and burn faster and hotter. No smoking or vaping where oxygen is used.
+Fire: oxygen makes materials ignite more easily and burn faster and hotter. No smoking or vaping where oxygen is used. Before transport, check that the portable cylinder is turned on and holds enough oxygen for the trip.
 
 Medications often used alongside. Salbutamol [short-acting beta-2 agonist]: watch heart rate, tremor and potassium with frequent dosing; notify if the heart rate exceeds the ordered parameter or there is a new dysrhythmia. Ipratropium [short-acting muscarinic antagonist]: keep it out of the eyes; report urinary retention or eye pain. Furosemide [loop diuretic]: hold and notify if systolic pressure or potassium is below the ordered parameter; rapid IV doses can harm hearing. Prednisone [corticosteroid]: watch blood glucose and notify for hyperglycemia above the ordered parameters; give with food in the morning; do not stop abruptly after prolonged courses. Hydromorphone is high-alert: check pain, sedation and breathing before and after doses.
 
 Before this slide, ask chapter question 29: put the steps for starting oxygen in order.` });
   S({ k: "12.6 Practice story", t: "“Her numbers looked perfect”", max: 22, body: [
     { vit: [["SpO₂", "99%", "target 88–92%", "bad"], ["Device", "Mask", "non-rebreather"], ["Alertness", "Sleepy", "unusual for her", "bad"], ["Alarm", "Silent", "no high limit", "bad"]] },
-    { p: "Mrs. Kowalski had a COPD flare. Marcus, her RPN, paged the RN. The respiratory therapist changed her to a **28% Venturi mask**. Her carbon dioxide was well above her baseline, and her pH was low." },
-    { box: "ask", b: "Why was consulting the RN the right decision, rather than simply turning the oxygen down?" }], src: "From the Practice Story in section 12.6 of the chapter.",
-    n: `Marcus says: "A client with COPD on high-flow oxygen who is drowsier than usual is outside what I manage on my own, so I paged Jen, the RN."
+    { p: "Mrs. Kowalski had a COPD flare. Marcus, her RPN, paged the RN and began stepping her oxygen down. The respiratory therapist changed her to a **28% Venturi mask**. Her carbon dioxide was well above her baseline, and her pH was low." },
+    { box: "ask", b: "Why did Marcus need to consult the RN as well as start bringing the oxygen down toward the target?" }], src: "From the Practice Story in section 12.6 of the chapter.",
+    n: `Marcus says: "A client with COPD on high-concentration oxygen who is drowsier than usual is outside what I manage on my own, so I paged Jen, the RN, and started stepping her oxygen down toward her target while I stayed with her."
 
 Points for discussion: she was unstable. The drowsiness suggested CO₂ narcosis, she needed a blood gas and possibly non-invasive ventilation, and her care had become complex and unpredictable.
 
@@ -343,12 +343,14 @@ CPAP holds the airway open with one constant pressure. Advanced, optional for PN
   d.part("Airway care and home oxygen");
   S({ k: "12.7 Airway clearance", t: "Oxygen treats the result. This treats the cause", split: .56, max: 22, left: [
     { ul: ["**Sit up,** or lean forward in COPD", "One-sided disease: **healthier lung down,** unless contraindicated", "**Walk early.** Sit in a chair", "**Deep breaths, cough,** splint the incision", "**Treat pain,** so they can breathe deeply"] },
-    { box: "teach", h: "Incentive spirometer", b: "Seal lips, breathe in **slowly,** hold a few seconds, rest." }], right: [{ fig: "f11" }], src: "Source: Restrepo et al. (2011), for incentive spirometry.",
+    { box: "teach", h: "Incentive spirometer", b: "Sit up, seal lips, breathe in **slowly,** hold about 5 seconds, rest. About **10 breaths every hour** while awake." }], right: [{ fig: "f11" }], src: "Sources: Restrepo et al. (2011); Ernstmeyer and Christman (2023), for incentive spirometry.",
     n: `Priorities in order: airway; breathing and ventilation; oxygenation; circulation and oxygen delivery; then treat the cause, teach and plan for discharge.
 
 Upright positions lower the abdominal contents away from the diaphragm. With the healthier lung down, gravity sends more blood to the better-ventilated lung.
 
 The spirometer is used with, not instead of, deep breathing, early mobilization and effective analgesia. Acetaminophen [non-opioid analgesic and antipyretic] alongside opioids lowers the opioid dose and the risk of respiratory depression.
+
+To huff, the client takes a medium-sized breath in, then pushes the air out quickly with the mouth slightly open. Chapter 14 covers pursed-lip breathing.
 
 Suction only when secretions cannot be cleared by coughing. Pre-oxygenate and limit the duration per agency policy. Cluster care and plan rest.
 
@@ -356,10 +358,10 @@ Smoking cessation is respiratory treatment. Ask every client about tobacco, advi
 
 Role play (chapter question 2): teach Mr. Morin and Claire how to use the spirometer.` });
   S({ k: "12.7 Tracheostomy care", t: "Suction when assessment shows a need", max: 22, split: .53, left: [
-    { steps: ["**Pre-oxygenate** per policy", "**80–120 mmHg,** the lowest that works", "Insert with **no suction**; at resistance, pull back 1 cm", "Suction while withdrawing: **10 seconds** at most", "Re-oxygenate. **Three passes** at most"] }], right: [
-    { cards: [{ h: "Always at the bedside", c: "accent3", b: ["**Two spare tubes:** same size, one smaller", "Obturator, spare inner cannula, dilators", "Suction, humidified oxygen, 10 mL syringe"] }], dot: true },
-    { box: "safety", b: "**No routine saline.** Never cut gauze for the dressing." }], src: "Source: Doyle and McCutcheon (2015).",
-    n: `Sterile technique. Apply suction intermittently while rotating and withdrawing the catheter. Reassess breathing and SpO₂, and document. Saline does not loosen secretions; use it only if prescribed. Loose gauze fibres can enter the tube.
+    { steps: ["**Pre-oxygenate** per policy", "**80–120 mmHg,** the lowest that works", "Insert with **no suction,** to the end of the tube; deeper only if needed", "Suction while withdrawing: **10 seconds** at most", "Re-oxygenate. **Three passes** at most"] }], right: [
+    { cards: [{ h: "Always at the bedside", c: "accent3", b: ["**Two spare tubes:** same size, one smaller", "Obturator, spare inner cannula, dilators", "Suction, humidified oxygen, 10 mL syringe", "Manual resuscitation bag with a mask"] }], dot: true },
+    { box: "safety", b: "**No routine saline.** Never cut gauze for the dressing." }], src: "Sources: Doyle and McCutcheon (2015); Blakeman et al. (2022).",
+    n: `Sterile technique. Choose a catheter that fills less than half of the tube's inner width. Go deeper, until you feel resistance and then back about 1 cm, only if shallow suctioning does not clear the secretions (Blakeman et al., 2022). Apply suction intermittently while rotating and withdrawing the catheter. Reassess breathing and SpO₂, and document. Saline does not loosen secretions; use it only if prescribed. Loose gauze fibres can enter the tube.
 
 Signs of need: noisy, gurgling or wheezy breathing, a rising respiratory rate, a falling SpO₂, restlessness or a change in colour.
 
@@ -372,9 +374,9 @@ Report redness, swelling or pus, fever, more or discoloured secretions, food in 
 Scope: suctioning a tracheostomy is a controlled act that RNs and RPNs may initiate when the regulation's conditions are met, they are competent and the setting supports it.` });
   S({ k: "12.7 Clinical safety", t: "The tube is blocked, or it is out", max: 22, split: .46, left: [
     { cards: [{ h: "Warning signs", c: "accent2", b: ["**Sudden distress,** falling SpO₂", "Little or no air through the tube", "Suction catheter **will not pass**", "Tube loose or out", "Bright red or pulsing bleeding"] }], dot: true }], right: [
-    { steps: ["**Call for help** and stay", "Oxygen to the **face and the stoma**", "**Remove the inner cannula.** Plug? Replace it", "Try to **pass a suction catheter**"] },
-    { box: "safety", h: "Completely out?", b: "**Do not force it back in.** Call a trained professional." }], src: "Source: Doyle and McCutcheon (2015).",
-    n: `Call the rapid response or code team per agency policy.
+    { steps: ["**Call for help** and stay", "Oxygen to the **face and the stoma**", "Remove any **speaking valve or cap**", "**Remove the inner cannula.** Plug? Replace it", "Try to **pass a suction catheter**", "Will not pass? **Deflate the cuff**"] },
+    { box: "safety", h: "Completely out?", b: "**Do not force it back in.** Call a trained professional." }], src: "Sources: Doyle and McCutcheon (2015); McGrath et al. (2012).",
+    n: `Call the rapid response or code team per agency policy. Deflating the cuff lets the client breathe around the tube. After a laryngectomy, air cannot reach the lungs through the mouth or nose, so give the oxygen over the stoma; if you are not sure, give it over the face as well.
 
 Advanced, optional for PN students: keep a cuff inflated as ordered, check its pressure once a shift and as needed, and suction above it before deflating it. No swallowing assessment or feeding happens with it inflated. If the tube is completely out and the stoma is less than 7 days old, hold the stoma open with tracheal dilators. If the client is not breathing adequately, cover the stoma and ventilate by bag-valve mask over the mouth and nose with 100% oxygen until the code team arrives. After a laryngectomy, ventilate through the stoma. Reinserting a tube is a controlled act that needs authority, competence and an order or policy.
 
@@ -399,7 +401,7 @@ Before this slide, ask chapter question 35: who meets the criteria on the blood 
 
 No smoking or vaping near the oxygen. Ask visitors not to smoke, and put "No smoking" signs at the door. No petroleum jelly, oily creams or aerosol sprays near the oxygen. Keep the concentrator in an open space, away from heaters and curtains. Pad the tubing over the ears. Use saline gel for a dry nose.
 
-Keep moving, do breathing exercises, use inhalers the way you were shown, and get flu, pneumonia and COVID-19 vaccines.
+Keep moving, do breathing exercises, use inhalers the way you were shown, and get flu, pneumonia and COVID-19 vaccines, and the RSV vaccine if it is recommended.
 
 Use teach-back for when to call and what not to do near oxygen. Offer written materials in the client's preferred language, with interpreters and Indigenous patient navigators where available.
 
@@ -410,5 +412,5 @@ Before this slide, ask chapter question 34: which statements show that the teach
 Closing activity, two minutes: Mr. Morin had an SpO₂ of 96% at his sickest. Write one sentence that explains this to a new classmate.
 
 For next time: Case 1 and Case 2 online, and the practice questions for sections 12.1 to 12.7.`);
-  d.closing(["Abdo", "Centre int", "College of Nurses of Ontario. (2026)", "College of Nurses of Ontario. (n.d.-b)", "College of Respiratory", "Doyle", "Ernstmeyer", "Global", "Government of Alberta", "Gupta", "Health Canada", "Hikma", "Nisbet", "O'Driscoll", "Ontario. (n.d.)", "Ontario Ministry of Health", "Ospina", "Restrepo", "Royal College of Physicians. (2017)", "Sarkar", "Siemieniuk", "Sjoding", "Turpel"]);
+  d.closing(["Abdo", "Beasley", "Blakeman", "Centre int", "College of Nurses of Ontario. (2026)", "College of Nurses of Ontario. (n.d.-b)", "College of Respiratory", "Doyle", "Ernstmeyer", "Global", "Government of Alberta", "Gupta", "Health Canada", "Hikma", "Martin", "McGrath", "Nisbet", "O'Driscoll", "Ontario. (n.d.)", "Ontario Ministry of Health", "Ospina", "Restrepo", "Royal College of Physicians. (2017)", "Sarkar", "Siemieniuk", "Sjoding", "Turpel"]);
 };

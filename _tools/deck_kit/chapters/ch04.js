@@ -97,7 +97,7 @@ Biofilms coat catheters, lines and prosthetic joints and protect bacteria, which
 
 Ask: pick one link, and name something you did on your last shift that broke it.` });
   S({ k: "4.3 Additional precautions", t: "Start on symptoms. Do not wait for the lab", max: 20, big: true, body: [
-    { table: [["Precaution", "Examples", "What you add"], ["Contact", "MRSA, VRE, draining wounds, scabies", "Gown and gloves; dedicated or disinfected equipment"], ["Contact plus", "**C. difficile,** norovirus", "Also **soap and water**, and sporicidal cleaning"], ["Droplet", "Influenza (add contact), pertussis", "Mask and eye protection within 2 metres"], ["Airborne", "Tuberculosis, measles, varicella", "Fit-tested N95; negative pressure, door closed"]], w: [1.9, 4.2, 5.4], less: 0 },
+    { table: [["Precaution", "Examples", "What you add"], ["Contact", "MRSA, VRE, draining wounds, scabies", "Gown and gloves; dedicated or disinfected equipment"], ["Contact plus", "**C. difficile,** norovirus", "Also **soap and water**, and sporicidal cleaning"], ["Droplet", "Influenza (add contact), pertussis", "Mask and eye protection within 2 metres"], ["Airborne", "Tuberculosis, measles, varicella (add contact)", "Fit-tested N95; negative pressure, door closed"]], w: [1.9, 4.2, 5.4], less: 0 },
     { box: "safety", h: "Taking PPE off is the higher-risk step", b: "Gloves, gown, **hand hygiene**, eye protection, mask, **hand hygiene**." }], src: "From Table 4.5 of the chapter. On the PPE sequence: Provincial Infectious Diseases Advisory Committee (PIDAC, 2012).",
     n: `These are added to routine practices, which are used with every client, every time, and begin with a point-of-care risk assessment.
 
@@ -105,7 +105,7 @@ Contact also covers carbapenemase-producing Enterobacterales (CPE), and needs a 
 
 Putting PPE on: hand hygiene, gown, mask or respirator, eye protection, then gloves. Follow the sequence posted in your organization.
 
-Quick check (chapter question 20): name the precaution for suspected tuberculosis, a draining MRSA wound, influenza, measles, pertussis and scabies. Airborne, contact, droplet (with contact precautions added), airborne, droplet, contact.` });
+Quick check (chapter question 20): name the precaution for suspected tuberculosis, a draining MRSA wound, invasive meningococcal disease, measles, pertussis and scabies. Airborne, contact, droplet, airborne, droplet, contact. Some infections need two types: influenza needs droplet and contact precautions, and varicella needs airborne and contact precautions.` });
   S({ k: "4.3 Clinical safety: C. difficile", t: "The organism alcohol cannot kill", split: .44, max: 22, left: [{ fig: "f7" }], right: [
     { steps: ["New, unexplained diarrhea? **Contact precautions now**", "**Wash, don't just rub**", "**Clean with a sporicide**", "**Question the antibiotics**"] },
     { box: "key", b: "Infection is strongly linked to **previous antibiotic use**." }], src: "Source: Public Health Agency of Canada (2013).",
@@ -150,7 +150,7 @@ Ask (chapter question 14): a client with known MRSA colonization is on cefazolin
 
 Vancomycin: infuse over at least 60 minutes and no faster than 10 mg/min (Hikma Canada Ltd., 2023). Rapid infusion can cause flushing, itch and hypotension. Calculation (chapter question 15): 1 g in 200 mL over 2 hours is 100 mL/h.
 
-Ceftriaxone [third-generation cephalosporin]: do not mix with calcium-containing solutions in the same line. Meropenem [carbapenem]: notify for new confusion or seizure activity. In piperacillin-tazobactam, tazobactam is the beta-lactamase inhibitor.
+Ceftriaxone [third-generation cephalosporin]: do not give it at the same time as, or through the same line as, calcium-containing solutions such as Ringer's lactate. In adults the two may follow each other if the line is flushed well between them. Meropenem [carbapenem]: notify for new confusion or seizure activity. In piperacillin-tazobactam, tazobactam is the beta-lactamase inhibitor.
 
 Your stewardship role: first dose on time, good specimens, flag results, prompt a review of IV-to-oral switches and stop dates, and watch for C. difficile diarrhea.` });
 
@@ -188,11 +188,11 @@ Your organization may use a different score or thresholds. Learn them before you
 
 Trend (chapter question 4): over 12 hours his heart rate rose from 96 to 108 and his systolic pressure fell from 132 to 108. Urine fell from 50 to 35 and then 30 mL/h, below 0.5 mL/kg/h, which is 41 mL/h for 82 kg. Urine output is not part of NEWS2.
 
-New or worsening organ dysfunction (chapter question 3): restlessness and disorientation, low urine output, and a respiratory rate of 24 with SpO₂ 94%. Fever, rust-coloured sputum and crackles over the right middle lobe describe the infection, not new organ dysfunction.
+New cues that sepsis may be affecting his organs (chapter question 3): restlessness and disorientation, low urine output, and a respiratory rate that has risen from 20 to 24. Fever, rust-coloured sputum and crackles over the right middle lobe describe the infection, not new organ dysfunction.
 
 Most likely and most dangerous (chapter question 5): sepsis with early organ hypoperfusion arising from his pneumonia. The RPN consults the RN and the most responsible provider now.` });
   S({ k: "4.6 Red flags", t: "What you find, and who you call", max: 20, big: true, body: [
-    { table: [["What you find", "What you do"], ["Respiratory rate 21–24, or new oxygen need", "Full vital signs and score; notify MRP; sepsis screen"], ["**Rate 25 or more, or SpO₂ 91% or less**", "**Rapid response** and MRP; oxygen as ordered or per protocol"], ["**Systolic 90 or less, or MAP below 65 mmHg**", "**Rapid response;** IV access; prepare for fluid and lactate"], ["New confusion or drowsiness", "Urgent review; glucose and SpO₂; protect from falls"], ["Urine below 0.5 mL/kg/h for several hours", "Notify MRP; check the catheter; hourly output"], ["Mottled, cold skin; slow capillary refill", "Urgent review"], ["Temperature 35.0 °C or less, or falling WBC", "Escalate. **Do not be reassured**"]], w: [5, 6.4], less: 0, hot: [2, 3] }], src: "From Table 4.11 of the chapter. The SpO₂ value is for the client's usual target scale. MRP: most responsible provider.",
+    { table: [["What you find", "What you do"], ["Respiratory rate 21–24, or new oxygen need", "Full vital signs and score; notify MRP; sepsis screen"], ["**Rate 25 or more, or SpO₂ 91% or less**", "**Rapid response** and MRP; oxygen as ordered or per protocol"], ["**Systolic 90 or less, or MAP below 65 mmHg**", "**Rapid response;** IV access; prepare for fluid and lactate"], ["New confusion or drowsiness", "Urgent review; glucose and SpO₂; protect from falls"], ["Urine below 0.5 mL/kg/h for several hours", "Notify MRP; check the catheter; hourly output"], ["Mottled, cold skin; slow capillary refill", "Urgent review"], ["Temperature 35.0 °C or less, or falling WBC", "Escalate. **Do not be reassured**"]], w: [5, 6.4], less: 0, hot: [2, 3] }], src: "From Table 4.11 of the chapter. For a client with a prescribed SpO₂ target of 88% to 92%, the value is 83% or less. MRP: most responsible provider.",
     n: `Also in the table: fever in a client who has had chemotherapy in recent weeks. Treat it as an emergency, and notify the MRP immediately.
 
 Position a hypotensive client supine.
@@ -205,7 +205,7 @@ In the history, ask about rigors, a possible source, when they last passed urine
   S({ k: "4.6 Scope in practice", t: "RPN and RN roles as risk rises", max: 22, body: [
     { table: [["Client", "RPN", "RN"], ["Stable local infection", "May provide **full care**", "Available to consult"], ["Rising score, or positive sepsis screen", "**Recognizes, repeats, escalates;** stays involved", "Assesses and **leads** the response with the MRP"], ["Septic shock on vasopressors", "Contributes under RN leadership", "**Primary nurse** until critical care"]], w: [3.4, 4, 4], less: 0 },
     { box: "scope", h: "RPNs consult the RN and notify the MRP", b: "Red-flag vital sign, positive screen, new confusion, or **lactate above 2 mmol/L**." }], src: "From Table 4.14 of the chapter. On scope: College of Nurses of Ontario (2026b).",
-    n: `RNs and RPNs in Ontario are authorized to perform the same controlled acts. Each nurse must have the authority, a supportive practice context and the competence.
+    n: `RNs and RPNs in Ontario are authorized to perform the same five controlled acts. RNs who complete CNO's approved education may also prescribe certain medications and communicate a diagnosis for that purpose. Each nurse must have the authority, a supportive practice context and the competence.
 
 Other consultation triggers: an early warning score at or above the urgent response threshold, urine output below 0.5 mL/kg/h, fever after recent chemotherapy, a client not responding as expected to antimicrobials, or any time you feel uncertain.
 
@@ -233,9 +233,9 @@ Listen for a clear request at the end of each pair's SBAR.` });
 
 Source control, ideally within 6 hours of diagnosis: drain abscesses, remove infected devices, remove dead tissue, repair a perforation.
 
-Fluids: balanced crystalloids such as Ringer's lactate are suggested over 0.9% sodium chloride, except in traumatic brain injury. Use adjusted or ideal body weight when the body mass index is above 30. The suggested MAP range for adults aged 65 or older is 60 to 65 mmHg.
+Fluids: balanced crystalloids such as Ringer's lactate are suggested over 0.9% sodium chloride, except in traumatic brain injury. Use adjusted or ideal body weight when the body mass index is above 30. The suggested MAP range for adults aged 65 or older is 60 to 65 mmHg. That range is a treatment target, not an escalation threshold: a MAP below 65 mmHg in a client with suspected infection is a red flag at every age.
 
-Fluid volume: the guideline suggests at least 30 mL/kg for sepsis-induced hypoperfusion or septic shock.
+Fluid volume: the guideline suggests at least 30 mL/kg for sepsis-induced hypoperfusion or septic shock. Many order sets still follow the Hour-1 bundle, which starts this volume for hypotension or a lactate of 4 mmol/L or more.
 
 After each bolus check blood pressure, heart rate, mental status, capillary refill, urine output, breath sounds and SpO₂. Also notify for rising work of breathing or distended neck veins.
 
@@ -248,9 +248,9 @@ Calculation (chapter question 32): 30 mL/kg for a 70-kg client is 2,100 mL.` });
     { box: "ask", b: "You have orders for oxygen, two sets of blood cultures, an antibiotic, a fluid bolus and a urinary catheter. Put them in order." }],
     n: `Other results: WBC 19.6 (HIGH) with 16% bands; creatinine 141 µmol/L (50 to 110, HIGH), up from 88. Temperature 38.9 °C.
 
-Orders: blood cultures twice; piperacillin-tazobactam 4.5 g IV now; continue azithromycin; Ringer's lactate 30 mL/kg (2,460 mL) in 500 mL boluses with reassessment after each; repeat lactate after initial resuscitation; insert a urinary catheter; titrate oxygen to 92 to 96%.
+Orders: blood cultures twice; piperacillin-tazobactam 4.5 g IV now; continue azithromycin; Ringer's lactate 30 mL/kg (2,460 mL) in 500 mL boluses with reassessment after each; repeat lactate after initial resuscitation; insert a urinary catheter; titrate oxygen to 92 to 96%; hold metformin, furosemide and bisoprolol until the prescriber reassesses him.
 
-Answer (chapter question 7): increase the oxygen first. It takes seconds and does not delay the rest. Then circulation: the first 500 mL bolus, with reassessment because of his heart failure. Cultures are drawn only if they do not delay the antibiotic, which is due within 1 hour. The catheter supports monitoring but is not a first priority.
+Answer (chapter question 7): increase the oxygen first, while a second nurse sets up the first fluid bolus. It takes seconds and does not delay the rest. Then circulation: the first 500 mL bolus, with reassessment because of his heart failure. Cultures are drawn only if they do not delay the antibiotic, which is due within 1 hour. The catheter supports monitoring but is not a first priority.
 
 Ranked priorities (Table 4.13): airway and breathing; circulation and perfusion; time-critical infection treatment; ongoing surveillance; safety and prevention of complications; communication and family support.` });
   S({ dark: true, k: "Mr. Lavoie · 0600", t: "After 2,000 mL of fluid. Is it working?", max: 22, body: [
@@ -262,7 +262,7 @@ Ranked priorities (Table 4.13): airway and breathing; circulation and perfusion;
 What happened next: norepinephrine was started at 0615 through an 18-gauge IV in the right antecubital vein while the ICU team prepared for a central line. By 0700 the MAP was 66 mmHg. Then the skin around the IV site turned pale, cool and slightly swollen. That leads into the next slide.` });
   S({ k: "4.6 Clinical safety: vasopressors", t: "High-alert drugs: small volumes, big effects", split: .42, max: 22, left: [{ fig: "f14" }], right: [
     { steps: ["**Never** flush or give drugs through the vasopressor line", "**Tell the RN at once:** pale, swollen or cool IV site, or a change in BP or rhythm", "**Never stop it abruptly**"] },
-    { box: "deeper", h: "Advanced · optional for PN students", b: "**Extravasation:** stop at that site, leave the cannula in, notify, prepare the antidote." }], src: "Sources: Institute for Safe Medication Practices (2024); Pfizer Canada ULC. (2018).",
+    { box: "deeper", h: "Advanced · optional for PN students", b: "**Extravasation:** stop at that site and restart through another line, leave the cannula in, notify, prepare the antidote." }], src: "Sources: Institute for Safe Medication Practices (2024); Pfizer Canada ULC. (2018).",
     n: `Vasopressors are high-alert medications. Report blanching, swelling or coolness at the IV site, or a change in blood pressure or heart rhythm, to the RN at once.
 
 Every nurse recognizes a MAP that stays below target after fluids, reports it at once, and keeps monitoring.
@@ -318,7 +318,7 @@ Pregnancy and after birth: a higher heart rate, lower blood pressure and higher 
     { p: "Indigenous identity, lower income and lower education are linked to **higher odds** of hospitalization with sepsis." },
     { box: "canada", h: "Not caused by identity", b: "Crowded housing, unsafe water, distance from care, colonization and **racism in health care**." }], right: [
     { steps: ["**Believe** the client's account", "**Examine** your own assumptions", "**Offer** family, an Elder or a navigator", "**Plan** for the client's community"] }], src: "Source: Hennessy et al. (2020).",
-    n: `The cohort linked Census data to hospital records. Visible minority status and functional limitations were also linked to higher odds.
+    n: `The cohort linked 2006 Census data to hospital records for 2006 to 2009. Membership in a racialized group (reported as "visible minority") and functional limitations were also linked to higher odds.
 
 Invasive group A streptococcal disease reached a rate about six times higher among First Nations people in Alberta than in other Albertans by 2017 (Tyrrell et al., 2021).
 
@@ -330,7 +330,7 @@ Chapter question 22: a client says the first thing the nurse asked last time was
   S({ k: "4.7 Recovery", t: "Going home after sepsis", split: .56, max: 22, left: [
     { ul: ["Tired and weak for **weeks to months**", "Poor sleep, memory or mood: **common, and treatable**", "Finish antibiotics exactly as prescribed", "Clean your hands; ask about vaccines"] },
     { box: "teach", h: "Call 911 or go to emergency: “I am worried about sepsis”", b: "Confusion, shaking chills, fast breathing, very little urine, mottled or bluish skin." }], right: [{ fig: "walk" }], src: "On recovery after sepsis: Prescott and Angus (2018).",
-    n: `Post-sepsis syndrome is the cluster of new physical, cognitive and psychological problems after sepsis. Of people who survive to discharge, about half recover, and about one-third die during the following year. Readmission is common, often for new infections.
+    n: `Post-sepsis syndrome is the cluster of new physical, cognitive and psychological problems after sepsis. Of people who survive to discharge, about half recover, about one-third die during the following year, and about one-sixth are left with severe, lasting impairments. Readmission is common, often for new infections.
 
 The full 911 list: confusion or slurred speech, shaking chills or a very high or very low temperature, fast breathing or breathlessness, a fast heartbeat, very little urine, mottled or bluish skin, or a feeling that you might die.
 

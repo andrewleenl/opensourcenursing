@@ -25,13 +25,13 @@ Going Deeper content is required for RN students and optional for PN students.
 We will discuss residential schools, the deaths of children, racism in hospitals and violence against Indigenous women. Take breaks when you need them.
 
 The outcomes in full include how chronic stress, including racism, can lead to disease; how bias turns into missed diagnoses; cultural humility and trauma- and violence-informed care; and interpreters, social needs, escalation, and work divided between RPN and RN.` });
-  S({ dark: true, k: "Daniel · 1430, emergency department", t: "“Probably intoxicated. He smells of alcohol.”", max: 22, body: [
+  S({ dark: true, k: "Daniel · 1500, emergency department", t: "“Probably intoxicated. He smells of alcohol.”", max: 22, body: [
     { vit: [["Temperature", "36.1 °C"], ["Heart rate", "114"], ["Blood pressure", "148/86"], ["Resp. rate", "18"], ["SpO₂, room air", "97%"], ["Glasgow Coma Scale", "13"]] },
-    { p: "Cree man, 56, with **type 2 diabetes**. Drowsy, slurred speech. Skin **pale and wet**, hands **tremulous**. Nothing to eat since 0600." },
+    { p: "Cree man, 56, with **type 2 diabetes**. Drowsy, slurred speech. Skin **cool and wet**, lips and nail beds pale, hands **tremulous**. Nothing to eat since 0600." },
     { box: "ask", b: "A staff member says, “Another one from up north who's had a few.” What does that do to his care? What do you check first?" }],
     n: `Give pairs two minutes. Do not confirm the answer yet; Daniel returns in section 2.5.
 
-Points to draw out (chapter questions 1, 2 and 5): the comment anchors the team on intoxication, prompted by a stereotype. Pale, wet skin, tremor and a heart rate of 114 are adrenergic signs that are not typical of uncomplicated alcohol intoxication. A capillary glucose comes first, because hypoglycemia is dangerous, quick to confirm and quick to treat.
+Points to draw out (chapter questions 1, 2 and 5): the comment anchors the team on intoxication, prompted by a stereotype. Cool, wet skin, tremor and a heart rate of 114 are adrenergic signs that are not typical of uncomplicated alcohol intoxication. A capillary glucose comes first, because hypoglycemia is dangerous, quick to confirm and quick to treat.
 
 His Glasgow Coma Scale is E3, V4, M6. Pupils are 3 mm, equal and reactive.
 
@@ -101,7 +101,7 @@ The Indian Act, first passed in 1876, still defines who the government recognize
 
 Do not read the whole table aloud. Ask one group per column to find the one thing they would do on admission.
 
-Table 2.2 of the chapter has more. Legal relationships: Indian Act status and historic and modern Treaties for First Nations; a land claim agreement for each Inuit region; for Métis, recognition in the Constitution, with self-government agreements emerging. For Inuit clients, book a trained Inuktitut interpreter, and confirm the escort and return travel. For First Nations clients, check NIHB and medical travel early. The client chooses whether to say.` });
+Table 2.2 of the chapter has more. Legal relationships: Indian Act status and historic and modern Treaties for First Nations; a land claim agreement for each Inuit region; for Métis, recognition in the Constitution, with self-government agreements emerging. For Inuit clients, ask which Inuit language or dialect the client speaks and book a trained interpreter for it, and confirm the escort and return travel. For First Nations clients, check NIHB and medical travel early. The client chooses whether to say.` });
   S({ k: "2.3 Treaties and homelands", t: "Whose land, and how far from home?", split: .5, max: 20, left: [{ fig: "f3" }, { p: "**Treaty 6 (1876)** has the “medicine chest” clause." }], right: [{ fig: "f4" }, { p: "In 2024, **40%** of Inuit had travelled outside their community for health care." }], src: "Source: Statistics Canada (2025).",
     n: `The eleven Numbered Treaties were signed between 1871 and 1921. First Nations understand Treaties as sacred, ongoing relationships of sharing, not one-time land sales.
 
@@ -113,7 +113,7 @@ Many First Nations read the medicine chest clause as a Treaty right to health ca
   S({ k: "2.3 Who provides and pays for care", t: "Clients fall into the gaps between governments", max: 24, body: [
     { cards: [{ h: "Provinces, territories", c: "accent3", b: ["Hospital and physician services for **all**"] }, { h: "Federal government", c: "accent3", b: ["**NIHB** for registered First Nations and recognized Inuit"] }, { h: "Indigenous governments", c: "accent3", b: ["More services run by communities"] }] },
     { box: "canada", h: "Jordan's Principle", b: "First Nations children get the services they need **when they need them**. The payment dispute is settled afterward." }], src: "Sources: Indigenous Services Canada (2019, n.d.).",
-    n: `For you, this means that a First Nations child's discharge should never be delayed because no one knows who will pay for a wheelchair, a therapist or a home nursing visit. Help the family submit a request under Jordan's Principle.
+    n: `For you, this means that a First Nations child's discharge should never be delayed because no one knows who will pay for a wheelchair, a therapist or a home nursing visit. Help the family submit a request under Jordan's Principle. Start it as soon as the need is known: since February 2025, every request needs a letter of support that shows how the item meets the child's unmet need (Indigenous Services Canada, 2025).
 
 Requests for Inuit children go through the Inuit Child First Initiative.
 
@@ -130,7 +130,7 @@ Jordan River Anderson, of Norway House Cree Nation, died in hospital without eve
       { h: "Child welfare", c: "accent2", b: ["**53.8%** of children in foster care are Indigenous (2021)."] }], cols: 1 }], src: "Sources: Truth and Reconciliation Commission of Canada (2015a); Passafiume (2025); Statistics Canada (2022).",
     n: `Repeat the content note and slow down. Give the class a moment with the photograph before you speak.
 
-Residential schools ran from the late 19th century until the last federally supported schools closed in the late 1990s. The stated purpose was assimilation. In May 2021, Tk'emlúps te Secwépemc announced that ground-penetrating radar had found what are believed to be the remains of 215 children at the former Kamloops school.
+Residential schools ran from the late 19th century until the last federally supported schools closed in the late 1990s. The stated purpose was assimilation. In May 2021, Tk'emlúps te Secwépemc announced that ground-penetrating radar had found what are believed to be the unmarked graves of children at the former Kamloops school. The first figure given was 215. The report released that July described about 200 places in the ground that strongly suggest burials, which further investigation is needed to confirm.
 
 In the Sixties Scoop, which began in the 1950s and lasted for decades, thousands of Indigenous children were adopted into non-Indigenous homes.
 
@@ -170,16 +170,16 @@ No single person has to intend harm for a policy to cause it.
 
 The 84% comes from the In Plain Sight review. Indigenous-specific racism often assumes that a client is intoxicated, drug-seeking, a poor parent or non-compliant. Institutional, or systemic, racism is built into policies that look neutral, such as discharge plans that assume a car and a phone. Internalized racism: a person absorbs negative stereotypes about their own group.` });
   S({ k: "2.5 Content note: deaths in hospital", t: "Two preventable deaths", max: 22, body: [
-    { cards: [{ h: "Brian Sinclair, Winnipeg, 2008", b: ["A blocked urinary catheter. He waited **34 hours**. No one asked whether he was waiting for care."] },
+    { cards: [{ h: "Brian Sinclair, Winnipeg, 2008", b: ["A blocked urinary catheter. He waited **34 hours**. No nurse or physician assessed him."] },
       { h: "Joyce Echaquan, Joliette, 2020", b: ["She filmed staff making **racist remarks**. She reported palpitations, and was given sedatives."] }] },
-    { box: "canada", h: "Joyce's Principle", b: "Fair access, without discrimination, to health and social services." }], src: "Sources: CTV News (2014); CBC News (2021); Council of the Atikamekw of Manawan and Council of the Atikamekw Nation (2020).",
+    { box: "canada", h: "Joyce's Principle", b: "Fair access, without discrimination, to health and social services." }], src: "Sources: Provincial Court of Manitoba (2014); CBC News (2021); Council of the Atikamekw of Manawan and Council of the Atikamekw Nation (2020).",
     n: `Say their names. Pause.
 
 Then ask the clinical question: which nursing assessment, done on time, could have changed each outcome?
 
 Brian Sinclair's death shows how a person can become invisible when assumptions replace assessment. For Joyce Echaquan, palpitations were a warning sign, and being restrained may have worsened her condition.
 
-Brian Sinclair was 45. No one helped when he vomited. He died of a treatable bladder infection, and the inquest judge found that his death was preventable.
+Brian Sinclair was 45. He spoke to a triage aide when he arrived, but he was never triaged. No nurse or physician assessed him, even after he vomited and other people in the waiting room raised concerns with staff. He died of a treatable bladder infection, and the inquest judge wrote that he did not have to die.
 
 Joyce Echaquan was an Atikamekw mother of seven. Staff wrongly assumed drug withdrawal, and gave sedatives instead of further tests. The coroner found that racism contributed, and that her death could have been prevented.
 
@@ -196,7 +196,7 @@ Ask: go back to Daniel's triage. Which steps have already happened?
 The steps in full. A stereotype is activated by an appearance, an address, a smell of alcohol or a label in the chart. The first explanation that fits becomes the working diagnosis. New findings are bent to fit. A known label hides a new problem. Vital signs, glucose and neurological checks are skipped. The real problem may be hypoglycemia, sepsis, a head injury or a stroke. Repeated vital signs and routine point-of-care testing protect every client.` });
   S({ k: "2.5 Often mislabelled as intoxication", t: "What it could be, and what you do", max: 20, min: 14, big: true, body: [
     { table: [["What you see", "It could be", "What you do"], ["Confused, sweaty, unsteady; diabetes", "Hypoglycemia", "Glucose **immediately**"], ["Drowsy, vomiting, unequal pupils after a fall", "Bleeding in the head", "Glasgow Coma Scale, pupils; notify the MRP **urgently**"], ["Facial droop, arm weakness, speech difficulty", "Stroke", "Stroke screen; time last seen well; stroke protocol"], ["Confusion with fever or hypothermia", "Sepsis", "Full vital signs, sepsis screen; escalate"], ["Deep, rapid breathing, fruity breath", "Diabetic ketoacidosis", "Glucose and ketones; report immediately"], ["Restless, confused, low SpO₂", "Low blood oxygen", "Assess; oxygen per order and protocol; report"]], w: [4.4, 2.8, 5], less: 0 }], src: "MRP: most responsible provider. This is Table 2.4 of the chapter.",
-    n: `This is the most useful table in the chapter. Suggest that students keep a photo of it.
+    n: `This is the most useful table in the chapter. Suggest that students keep a photo of it. Table 2.4 in the chapter has two more rows. Opioid toxicity: slow or shallow breathing and pinpoint pupils; give naloxone [opioid antagonist] per order or directive and stay with the client. Alcohol withdrawal and thiamine deficiency: use a withdrawal scale as ordered, and expect a benzodiazepine and thiamine [vitamin B1].
 
 Try chapter question 29. A 48-year-old man is brought in after an assault and smells of alcohol. At 2100 his Glasgow Coma Scale is 14, pupils equal, glucose 6.2 mmol/L. At 2300 it is 12, he has vomited twice, and the right pupil is 5 mm and sluggish, the left 3 mm and brisk. What is it? (Rising intracranial pressure from bleeding.) What do you do? (Notify the MRP urgently with SBAR, and prepare him for the CT scan. Keep checking the Glasgow Coma Scale and pupils.)
 
@@ -238,7 +238,7 @@ Glucose tablets are preferred. The IV dose is 20 to 50 mL of dextrose 50% [conce
     { vit: [["1530", "6.8", "mmol/L, eating a sandwich"], ["1630", "5.2", "mmol/L"], ["1730", "3.6", "LOW, slightly sweaty", "bad"]] },
     { p: "He was embarrassed to say he had no money for food. Last time, **“they treated me like a drunk.”** He wants to leave so he does not miss his flight." },
     { box: "ask", b: "Is it safe for him to go? What will you do about the medicines, the money, the flight and the trust?" }],
-    n: `Answers (chapter questions 7 and 9). Hold the gliclazide, and clarify tonight's insulin glargine with the prescriber. Tell the prescriber that he could not afford food, so that the regimen can be reviewed. With his consent, contact the Indigenous patient navigator. Ask the navigator or the medical travel office about rebooking the flight and meal support. Teach him to recognize and treat a low, with teach-back.
+    n: `Answers (chapter questions 7 and 9). The low at 1730 is treated with 15 g of glucose tablets and rechecked in 15 minutes (4.4 mmol/L at 1745). Hold the gliclazide, and clarify tonight's insulin glargine with the prescriber. Tell the prescriber that he could not afford food, so that the regimen can be reviewed. With his consent, contact the Indigenous patient navigator. Ask the navigator or the medical travel office about rebooking the flight and meal support. Teach him to recognize and treat a low, with teach-back.
 
 Do not write that he is non-compliant, and do not reassure him that he can leave now.
 
@@ -250,7 +250,7 @@ Insulin glargine: clarify when the client is not eating or has had a recent low.
 
 What the trend shows: gliclazide hypoglycemia is recurring. The MRP orders dextrose 10% at 75 mL/h and overnight observation. A CT scan of his head shows no injury.
 
-What to teach Daniel before he travels, with teach-back: carry your meter, strips and fast-acting sugar in your hand luggage; check more often if you cannot eat on time; know a low (shaky, sweaty, hungry, confused) and treat it with 15 g of fast-acting sugar, then recheck in 15 minutes; wear or carry identification that says you have diabetes; tell the medical travel office if you have no money for food. The people with you should call 911 if you cannot swallow safely or are getting more confused.` });
+What to teach Daniel before he travels, with teach-back: carry your insulin, meter, strips and fast-acting sugar in your hand luggage; check more often if you cannot eat on time; know a low (shaky, sweaty, hungry, confused) and treat it with 15 g of fast-acting sugar, then recheck in 15 minutes; wear or carry identification that says you have diabetes; tell the medical travel office if you have no money for food. The people with you should call 911 if you cannot swallow safely or are getting more confused.` });
   S({ k: "2.5 Warning signs and escalation", t: "When bias changes care, it is a safety event", max: 24, body: [
     { steps: ["**Treat** the immediate clinical risk", "**Speak up** to the charge nurse or MRP", "**Document facts,** not labels", "**File** an incident or safety report", "**Involve** the Indigenous patient navigator"] },
     { box: "safety", h: "A warning sign", b: "Symptoms are put down to intoxication before a basic assessment." }], src: "On speaking up: College of Nurses of Ontario (2026a).",
@@ -291,14 +291,14 @@ The steps in full. 1: What do you believe about this client before you meet them
 Keep routines predictable. You do not need to know a client's history to avoid causing more harm.` });
   S({ k: "2.6 Indigenous understandings of health", t: "Make room for more than one way of healing", split: .34, max: 22, left: [{ fig: "f6" }], right: [
     { cards: [{ h: "Two-Eyed Seeing", c: "accent5", b: ["Indigenous and Western knowledges, used together"] }, { h: "Balance", c: "accent5", b: ["**Teachings differ.** Ask what healing means to this client"] }] },
-    { box: "safety", h: "Smudging and oxygen", b: "**Turn off and remove oxygen** during the smudge. Oxygen feeds a fire. Follow the hospital's policy." }], src: "Source for Two-Eyed Seeing: Bartlett et al. (2012).",
+    { box: "safety", h: "Smudging and oxygen", b: "Nothing is lit where oxygen flows. **Turn off and remove oxygen** only if the client can safely be without it. Follow the hospital's policy." }], src: "Source for Two-Eyed Seeing: Bartlett et al. (2012).",
     n: `Two-Eyed Seeing (Etuaptmumk in Mi'kmaw) is a guiding principle shared by Mi'kmaw Elders Albert and Murdena Marshall. It does not ask you to practise Indigenous medicine; it asks you to make room for it.
 
 The figure is one version of a Cree medicine wheel. Many Nations do not use it at all. Inuit understandings of wellness are grounded in Inuit values and connection to family, land and country food. Métis teachings draw on both First Nations and European roots.
 
 Sacred medicines include sweetgrass, sage, cedar and tobacco. The braid on the title slide is sweetgrass.
 
-Before removing oxygen, check that the client can safely be without it for the smudge.
+Before removing oxygen, check that the client can safely be without it for the smudge, and check SpO₂ before and after. If the client depends on oxygen, do not remove it. Ask the client, the Elder and the Indigenous patient navigator about another way, such as holding the medicine unlit.
 
 A client can receive antibiotics and an Elder's visit or a smudge. Many First Nations describe health as balance among physical, mental, emotional and spiritual dimensions. Work with facilities staff about smoke detectors. Never move or open a medicine bundle or ceremonial item without permission.` });
   S({ k: "2.6 Cultural safety at the bedside", t: "What you see is not always what it means", max: 20, min: 14, body: [
@@ -320,7 +320,7 @@ In each case, the RPN keeps giving care within competence, consults the RN or MR
 
 RPNs care for stable, predictable clients with a low risk of negative outcomes. RNs care for clients who are less stable, less predictable or at higher risk, and coordinate care when several services, jurisdictions or safety risks are involved.
 
-The triggers in full: diaphoretic counts too; a safety risk to a child brings a duty to report; complex discharge includes medical travel, NIHB coverage disputes and Jordan's Principle; discrimination of any kind counts.` });
+The triggers in full: diaphoretic counts too; a safety risk to a child brings a duty to report, which the nurse makes directly to a children's aid society and cannot hand on; complex discharge includes medical travel, NIHB coverage disputes and Jordan's Principle; discrimination of any kind counts.` });
 
   d.part("Care across populations");
   S({ dark: true, k: "2.7 Leah · Travelling south for tuberculosis care", t: "“I want to go home.”", max: 22, body: [
@@ -335,11 +335,11 @@ In 2024 the reported tuberculosis rate among Inuit was 186.9 per 100,000, compar
 
 More about Leah: she is from the Qikiqtani region of Nunavut. Her daughter was not approved as an escort before the flight. As a child, her brother was sent south for tuberculosis treatment and was away for two years. Six weeks of cough and night sweats, and weight down from 51 kg to 45 kg. Smear positive, with a cavity on X-ray. T 38.1 °C, HR 98, RR 22, SpO₂ 93% on room air. Albumin 31 g/L (35 to 50, LOW).` });
   S({ k: "2.7 Tuberculosis and medical travel", t: "Isolate safely, and explain why first", max: 22, body: [
-    { cards: [{ h: "Precautions", c: "accent4", b: ["Door kept closed", "Fit-tested N95", "Explain **before** closing the door"] }, { h: "Medicines", c: "accent5", b: ["Take every dose", "Orange-red urine from rifampin is **expected**"] }, { h: "Report at once", c: "accent2", b: ["Tingling or numbness", "Dark urine, yellow skin or eyes", "Nausea, no appetite"] }], dot: true },
+    { cards: [{ h: "Precautions", c: "accent4", b: ["Door kept closed", "Fit-tested N95", "Explain **before** closing the door"] }, { h: "Medicines", c: "accent5", b: ["Take every dose", "Orange-red urine from rifampin is **expected**"] }, { h: "Report at once", c: "accent2", b: ["Tingling or numbness", "Dark urine, yellow skin or eyes", "Nausea, no appetite", "Blurred vision"] }], dot: true },
     { box: "canada", h: "Medical travel", b: "An escort often depends on **what you document**." }], src: "Sources: B. L. Johnston et al. (2022); J. C. Johnston et al. (2022); sanofi-aventis Canada (2020); Indigenous Services Canada (2019).",
     n: `Drug classes: rifampin [rifamycin antimycobacterial], isoniazid [antimycobacterial], pyridoxine [vitamin B6]. Leah also takes pyrazinamide and ethambutol [antimycobacterials].
 
-Yellow skin or eyes, dark urine, nausea and loss of appetite can mean liver injury.
+Yellow skin or eyes, dark urine, nausea and loss of appetite can mean liver injury. Blurred vision, or trouble telling red from green, can mean injury to the optic nerve from ethambutol; vision and colour vision are tested before treatment starts and every month.
 
 For Leah's escort request, the strongest sentence is that she speaks mainly Inuktitut and faces weeks of complex treatment decisions (chapter question 22).
 
@@ -371,18 +371,18 @@ Ontario's Human Rights Code prohibits discrimination in services, including heal
 
 Activity: give each table one card. What is the first question you would ask that client?
 
-Details for each card. The Interim Federal Health Program gives limited, temporary coverage to some groups; clients without coverage may delay care, so ask without judgment. Ask every client the name and pronouns they use, and record them; ask only clinically relevant questions. With disability, ask "What do you need so I can care for you well?", and remember that new symptoms are not "just the disability". Harm reduction means that care does not depend on abstinence. Of Indigenous people living off reserve, 34.7% were in food-insecure households in 2025. Many First Nations in northern Ontario can be reached only by air or winter road.` });
+Details for each card. The Interim Federal Health Program gives limited, temporary coverage to some groups. Since May 1, 2026, its clients pay $4 for each prescription and 30% of the cost of other supplemental benefits, so ask whether the client can afford to fill the prescription. Clients without coverage may delay care, so ask without judgment. Ask every client the name and pronouns they use, and record them; ask only clinically relevant questions. With disability, ask "What do you need so I can care for you well?", and remember that new symptoms are not "just the disability". Harm reduction means that care does not depend on abstinence. Of Indigenous people living off reserve, 34.7% were in food-insecure households in 2025. Many First Nations in northern Ontario can be reached only by air or winter road.` });
   S({ k: "2.7 Assessment", t: "Social risks stay hidden unless you ask", max: 20, min: 14, big: true, body: [
     { table: [["Domain", "Ask", "If it is a concern"], ["Income", "“Do you ever have difficulty making ends meet at the end of the month?”", "Social work; benefits"], ["Food", "Hunger Vital Sign, two questions", "Dietitian; adjust the diabetes plan"], ["Housing", "“Where will you be staying after you leave the hospital? …”", "Social work; referral"], ["Safety", "“Has anyone hurt you or made you afraid?” **In private**", "Safety planning"], ["Language", "“What language do you prefer for talking about your health?”", "Professional interpreter"], ["Identity", "“Do you identify as First Nations, Inuit or Métis?” **Voluntary**", "Offer the navigator"]], w: [1.6, 6.4, 3.8], less: 0 }], src: "Sources: Brcic et al. (2011); Hager et al. (2010).",
     n: `Ask in private, and explain why: "We ask everyone these questions because they affect health and help us plan care."
 
 The Hunger Vital Sign asks whether food ran out, or the family worried it would, before there was money to buy more.
 
-Escalate to the charge nurse, MRP, social work or Indigenous patient navigator when a client is not eating, cannot afford medications or has no safe place to go; needs an interpreter but is being taught or is consenting without one; is from a remote community and has no escort, confirmed travel or contact with the home nursing station; says they want to leave because they feel disrespected, unsafe or unheard; discloses violence, or a child may be in need of protection; or has asked for an Elder, ceremony or traditional medicine and nothing has been done.
+Escalate to the charge nurse, MRP, social work or Indigenous patient navigator when a client is not eating, cannot afford medications or has no safe place to go; needs an interpreter but is being taught or is consenting without one; is from a remote community and has no escort, confirmed travel or contact with the home nursing station; says they want to leave because they feel disrespected, unsafe or unheard; discloses violence, or a child may be in need of protection (the nurse also reports this directly to a children's aid society); or has asked for an Elder, ceremony or traditional medicine and nothing has been done.
 
-A full sentence to practise: "I ask everyone this, because it affects health and we can sometimes help: do you ever have difficulty making ends meet at the end of the month?" In a Canadian primary care study, this single question identified people living below the low-income cut-off with a sensitivity of 98% (Brcic et al., 2011). If the answer is yes, explain what happens next, and get the client's agreement before you share the information.
+A full sentence to practise: "I ask everyone this, because it affects health and we can sometimes help: do you ever have difficulty making ends meet at the end of the month?" In a Canadian primary care study, this single question identified people living below the low-income cut-off with a sensitivity of 98% and a specificity of 60% (Brcic et al., 2011), so a yes is a reason to ask more, not proof of poverty. If the answer is yes, explain what happens next, and get the client's agreement before you share the information.
 
-The rest of the table. Income: review medication costs. Food: the Hunger Vital Sign has 97% sensitivity. Housing: also ask "Is it safe and stable?" Safety: report only where the law requires it. Identity: say why you ask, and involve who the client wishes. Coverage: ask "Do you have a health card or other coverage?" and "How will you get home?", then use NIHB (Non-Insured Health Benefits), IFHP (Interim Federal Health Program) or provincial programs, or the medical travel office.` });
+The rest of the table. Income: review medication costs. Food: the Hunger Vital Sign has 97% sensitivity and 83% specificity. Housing: also ask "Is it safe and stable?" Safety: report only where the law requires it. Identity: say why you ask, and involve who the client wishes. Coverage: ask "Do you have a health card or other coverage?" and "How will you get home?", then use NIHB (Non-Insured Health Benefits), IFHP (Interim Federal Health Program) or provincial programs, or the medical travel office.` });
   S({ k: "Going deeper · RN required, PN optional", t: "Plenty of cortisol, but cells stop listening", max: 24, body: [
     { steps: ["**Normally,** cortisol blocks NF-κB, a switch for inflammation", "**Under chronic stress,** cells have fewer, less sensitive receptors", "**NF-κB is no longer restrained,** and cytokines rise", "**In the brain:** fatigue, low mood and poor sleep"] },
     { box: "deeper", b: "Depression, chronic pain, heart disease and diabetes often appear together." }],
@@ -399,5 +399,5 @@ Closing activity, two minutes: write down one sentence you will use on your next
 Remind students of the support lines: Hope for Wellness, 1-855-242-3310, and the National Indian Residential School Crisis Line, 1-866-925-4419.
 
 For next time: Case 1, Case 2 and the practice questions online. Chapter 3 is on fluids, electrolytes and acid-base balance.`);
-  d.closing(["Bartlett", "Brcic", "CBC News", "College of Nurses of Ontario. (2026b)", "College of Nurses of Ontario. (2026a)", "Council of the Atikamekw", "Crowshoe", "CTV News", "Curtis", "Hager", "Immigration, Refugees", "Indigenous Services Canada. (2019)", "Indigenous Services Canada. (n.d.)", "Johnston, B. L.", "Johnston, J. C.", "Karliner", "Lega", "McEwen", "Novo Nordisk", "Papps", "Passafiume", "PROOF", "Public Health Agency of Canada. (2018)", "sanofi", "Senate of Canada", "Servier", "Statistics Canada. (2022", "Statistics Canada. (2025", "Truth and Reconciliation Commission of Canada. (2015a)", "Truth and Reconciliation Commission of Canada. (2015b)", "Turpel-Lafond", "Child, Youth and Family"]);
+  d.closing(["Bartlett", "Brcic", "CBC News", "College of Nurses of Ontario. (2026b)", "College of Nurses of Ontario. (2026a)", "Council of the Atikamekw", "Crowshoe", "Curtis", "Hager", "Immigration, Refugees and Citizenship Canada. (2026", "Immigration, Refugees and Citizenship Canada. (n.d.)", "Indigenous Services Canada. (2019)", "Indigenous Services Canada. (2025", "Indigenous Services Canada. (n.d.)", "Johnston, B. L.", "Johnston, J. C.", "Karliner", "Lega", "McEwen", "Novo Nordisk", "Papps", "Passafiume", "PROOF", "Provincial Court of Manitoba", "Public Health Agency of Canada. (2018)", "sanofi", "Senate of Canada", "Servier", "Statistics Canada. (2022", "Statistics Canada. (2025", "Truth and Reconciliation Commission of Canada. (2015a)", "Truth and Reconciliation Commission of Canada. (2015b)", "Turpel-Lafond", "Child, Youth and Family"]);
 };

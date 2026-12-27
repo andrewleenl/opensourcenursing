@@ -43,7 +43,9 @@ Ask: which of these defences are weak in Mr. Doucette?` });
     { box: "safety", b: "Persistent fever, fast breathing, low SpO₂ or focal crackles point to **pneumonia**. They need a provider assessment." }], src: "Sources: National Advisory Committee on Immunization (2026a, 2026b); Public Health Ontario (2024); Ontario Health (2024).",
     n: `ARDS is acute respiratory distress syndrome. RSV is respiratory syncytial virus.
 
-Discoloured sputum alone does not prove bacterial infection.
+Discoloured sputum alone does not prove bacterial infection. Antibiotics do not speed recovery from acute bronchitis and are not recommended (Choosing Wisely Canada, n.d.).
+
+In hospital, use droplet and contact precautions for suspected or confirmed influenza, RSV or COVID-19, and do not wait for the test result (Provincial Infectious Diseases Advisory Committee, 2012).
 
 A typical story: the client starts to recover from influenza, then several days later has a new fever, productive cough and shortness of breath.
 
@@ -71,6 +73,8 @@ Solid lung carries sound well and does not resonate. That is why you hear bronch
 
 Low blood pressure, low urine output or mottled skin: escalate immediately and prepare for cultures, fluids and antibiotics.
 
+In darker skin, mottling and cyanosis are harder to see. Feel for cool skin, check capillary refill, and look at the oral mucosa, tongue, conjunctivae and nail beds. A pulse oximeter can read falsely high in people with darker skin (Chapter 12, section 12.5).
+
 Ask about onset, sputum, chest pain, recent hospital stays or antibiotics, choking with meals, smoking, alcohol, TB contacts and vaccines.
 
 Tests: a chest X-ray showing a new infiltrate with compatible symptoms confirms the diagnosis. Collect a deep-cough sputum specimen, not saliva, ideally before antibiotics. Draw two sets of blood cultures before the first antibiotic dose when this does not delay treatment. Report a very high or very low white cell count, and a lactate above 2.0 mmol/L immediately.
@@ -97,7 +101,7 @@ Chapter question 4: which findings show the body-wide effects of the infection? 
   S({ k: "13.2 Nursing priorities", t: "Oxygen to a target, then watch for sepsis", max: 22, split: .58, left: [
     { steps: ["**Gas exchange:** sit up, oxygen, deep breathing, cough", "**Sepsis:** vital signs, thinking, urine, lactate. **No delay** to the first antibiotic", "**Fluids and fever:** intake and output", "**Rest,** then early walking", "**Teaching** from day one"] },
     { box: "safety", b: "Prescribed target. Do **not** let SpO₂ rise **above 96%**." }], right: [{ fig: "f4" }], src: "Source: Siemieniuk et al. (2018), for the oxygen limit.",
-    n: `These are in ranked order. Hypoxemia is the most immediate threat, but too much oxygen also causes harm.
+    n: `These are in ranked order. Hypoxemia is the most immediate threat, but too much oxygen also causes harm. Clients at risk of retaining carbon dioxide, such as many clients with COPD, are prescribed a lower target range (see Chapter 14).
 
 Give analgesia so the client can breathe deeply and cough. Encourage fluids unless restricted. Suction only when the client cannot clear secretions. Use your agency's early warning score. Give antipyretics for comfort. Older adults lose strength quickly in bed.
 
@@ -108,11 +112,11 @@ Calculation (chapter question 14): ceftriaxone 1 g from a vial at about 100 mg/m
     { table: [["Medication", "Watch", "Hold or notify"], ["**Amoxicillin, ceftriaxone**", "Allergy history, diarrhea", "Hives, wheeze, swelling: **anaphylaxis.** Frequent watery stools"], ["**Azithromycin**", "ECG if at risk, potassium, magnesium", "**Prolonged QTc,** palpitations, fainting"], ["**Levofloxacin**", "QTc, glucose, thinking", "**Tendon pain,** confusion, low or high glucose"], ["**Doxycycline**", "Take **upright** with a full glass of water", "Trouble swallowing, chest pain"], ["**Vancomycin**", "Drug levels, creatinine. Infuse **slowly**", "Rising creatinine. Flushing or upper-body rash: **slow it, notify**"]], w: [3.2, 4.4, 4.6], less: 0 }], src: "From Table 13.7 of the chapter.",
     n: `Classes: amoxicillin [aminopenicillin antibiotic]; ceftriaxone [third-generation cephalosporin]; azithromycin [macrolide antibiotic]; levofloxacin [fluoroquinolone antibiotic]; doxycycline [tetracycline antibiotic]; vancomycin [glycopeptide antibiotic].
 
-Ceftriaxone has a small cross-reactivity with penicillin allergy. Frequent watery stools may be Clostridioides difficile. Separate doxycycline from antacids, iron and calcium, and teach protection from the sun.
+Ceftriaxone has a small cross-reactivity with penicillin allergy. Frequent watery stools may be Clostridioides difficile. Do not give ceftriaxone at the same time through the same line as a calcium-containing fluid such as Ringer's lactate: use a separate line, or flush the line well between them (SteriMax Inc., 2024). Separate doxycycline from antacids, iron and calcium, and teach protection from the sun.
 
 Piperacillin-tazobactam [extended-spectrum penicillin with beta-lactamase inhibitor] is used for hospital-acquired and ventilator-associated pneumonia; the dose is adjusted for kidney function. Check allergies; hold and notify for anaphylaxis.
 
-In hospital, non-severe pneumonia is often treated with ceftriaxone plus azithromycin, or levofloxacin alone. Treatment lasts at least five days and continues until the client is clinically stable (Metlay et al., 2019).` });
+In hospital, non-severe pneumonia is often treated with ceftriaxone plus azithromycin, or levofloxacin alone. For outpatients and for clients in hospital with non-severe pneumonia who become clinically stable, the updated American Thoracic Society guideline suggests fewer than five days of antibiotics, with a minimum of three days. Severe pneumonia is treated for five days or more (Jones et al., 2026).` });
   S({ k: "13.2 Red flags", t: "When pneumonia is getting worse", max: 22, body: [
     { cards: [{ h: "Breathing", c: "accent2", b: ["RR **30 or more**", "**Rising oxygen needs,** or below target", "Rising CO₂, falling pH"] }, { h: "Circulation", c: "accent2", b: ["Systolic **below 90**", "Heart rate keeps climbing", "**Low urine;** lactate above 2"] }, { h: "Also", c: "accent4", b: ["New or worse **confusion,** drowsier", "Sudden pleuritic pain", "**Fever after days** of antibiotics", "Coughing blood"] }], dot: true },
     { box: "safety", b: "**Notify the provider promptly,** or call rapid response or critical care outreach by your agency's criteria." }], src: "From section 13.2 of the chapter.",
@@ -133,14 +137,14 @@ Prepare for: ceftriaxone and azithromycin as soon as possible, within one hour; 
 
 What happened next. Lactate 3.8 fell to 2.6 in three hours, 1.8 the next morning and 1.4 mmol/L at 48 hours. BP 122/70, urine 60 mL/h, and his daughter says he is "back to himself." Crackles and yellow sputum continue: they clear slowly. The lactate is the best single sign that perfusion has recovered (chapter question 9).` });
   S({ k: "13.4 Sepsis", t: "The clock starts when infection is suspected", max: 22, body: [
-    { cards: [{ h: "Probable sepsis, or shock", c: "accent2", b: ["Antimicrobials **immediately,** ideally within **1 hour**"] }, { h: "Possible sepsis, no shock", c: "accent4", b: ["Assess rapidly. Give within **3 hours** if concern persists"] }, { h: "Low perfusion or shock", c: "accent3", b: ["At least **30 mL/kg** IV crystalloid in **3 hours**", "Reassess"] }], dot: true },
+    { cards: [{ h: "Probable sepsis, or shock", c: "accent2", b: ["Antimicrobials **immediately,** ideally within **1 hour**"] }, { h: "Possible sepsis, no shock", c: "accent4", b: ["Assess rapidly. Give within **3 hours** if concern persists"] }, { h: "Low perfusion or shock", c: "accent3", b: ["At least **30 mL/kg** IV crystalloid within **3 hours,** as boluses", "Reassess after each"] }], dot: true },
     { box: "safety", b: "Blood cultures come before the first dose **only when this does not delay it**." },
-    { box: "ask", h: "Work it out", b: "82 kg, 30 mL/kg over 3 hours. What pump rate, in mL/h?" }], src: "Source: Prescott et al. (2026), Surviving Sepsis Campaign.",
+    { box: "ask", h: "Work it out", b: "82 kg, 30 mL/kg. What total volume, in mL?" }], src: "Source: Prescott et al. (2026), Surviving Sepsis Campaign.",
     n: `The guidelines treat these as medical emergencies. The 30 mL/kg is a suggested minimum for sepsis-induced hypoperfusion or septic shock, with further fluid guided by reassessment.
 
 Early cues are subtle: a respiratory rate that keeps rising, new confusion, a heart rate above 100, cool or mottled extremities, falling urine output and a rising lactate.
 
-Answer (chapter question 13): 30 × 82 = 2,460 mL. 2,460 ÷ 3 = 820 mL/h.
+Answer (chapter question 13): 30 × 82 = 2,460 mL. The fluid is given as boluses, with reassessment after each one. The three hours are a time limit for giving this fluid, not an infusion time to run it over.
 
 Advanced, optional for PN students: vasopressors are added in critical care when blood pressure does not respond to fluids.` });
   S({ k: "13.4 SBAR", t: "“She just didn't seem like herself”", max: 20, big: true, body: [
@@ -204,7 +208,7 @@ Before this slide, ask chapter question 11: a client on day 3 after a stroke has
   d.part("Tuberculosis");
   S({ k: "13.5 TB infection or TB disease", t: "Same germ, two very different clients", max: 20, big: true, body: [
     { table: [["", "TB infection", "TB disease"], ["Bacteria", "Alive but **contained**", "**Multiplying**"], ["Feels", "Well", "**Cough over 2 to 3 weeks,** fever, night sweats, weight loss, blood in sputum"], ["Chest X-ray", "Normal or healed", "Often upper lobe, may show a **cavity**"], ["Spreads it?", "**No**", "**It can,** if in the lungs or larynx"], ["Testing", "Skin test or blood test (IGRA)", "X-ray and usually **three sputum** specimens"]], w: [2.2, 3.8, 6.2], less: 0 },
-    { box: "key", b: "TB spreads through the **air**. It does not spread by dishes, surfaces or shaking hands." }], src: "Sources: Public Health Agency of Canada (2022a, 2022b, n.d.-b).",
+    { box: "key", b: "TB spreads through the **air**. It does not spread by dishes, surfaces or shaking hands." }], src: "Sources: Public Health Agency of Canada (2022a, 2022e, n.d.-b).",
     n: `An estimated 5% to 10% of infected people develop TB disease during their lifetime, with the highest risk in the first two years.
 
 How it happens: macrophages engulf the bacilli; T cells help wall them off in a granuloma; if immunity weakens, the bacilli multiply, and the soft centre drains into a bronchus and leaves a cavity full of bacilli. Miliary TB, spread through the blood, is an emergency.
@@ -215,7 +219,7 @@ Skin test: read at 48 to 72 hours. Measure the firm, raised area, not the rednes
 
 Try chapter question 27: 8 mm of induration and 15 mm of redness in a household contact.
 
-Sputum: early morning, mouth rinsed with water, deep cough.
+Sputum: a deep cough, after the mouth is rinsed with water. Early-morning specimens are the convention, but the three specimens can also be collected on the same day, at least one hour apart.
 
 Ask questions privately and without judgment.` });
   S({ k: "13.5 Airborne precautions", t: "Suspect it, isolate it. Do not wait for results", max: 22, split: .54, left: [
@@ -226,7 +230,7 @@ Ask questions privately and without judgment.` });
 
 The room is a single room under negative pressure. Report suspected and confirmed TB; public health leads contact investigation.
 
-Stop airborne precautions only according to agency policy and the Canadian Tuberculosis Standards, which consider the response to treatment and sputum results. Drug-resistant TB needs longer isolation.
+Stop airborne precautions only according to agency policy and the Canadian Tuberculosis Standards. For a client in hospital with drug-susceptible pulmonary TB, the criteria are clinical improvement and at least two weeks of effective treatment and, if the first sputum smears were positive, three consecutive negative sputum smears. Drug-resistant TB needs longer isolation.
 
 Before this slide, ask chapter question 28. Activity: chapter question 33, put the steps of sputum collection in order. Sputum induction is done in an airborne isolation room.` });
   S({ k: "13.5 TB medications", t: "Four drugs, one liver, and the eyes", max: 20, big: true, body: [
@@ -241,7 +245,7 @@ Also hold and notify for nausea and vomiting or new numbness and tingling with i
 
 Directly observed therapy: a health care worker watches each dose. "This is a support, not a punishment."
 
-TB infection is treated with rifapentine plus isoniazid once weekly for three months, or daily rifampin for four months, after TB disease is ruled out (Public Health Agency of Canada, 2022c). After a rifapentine plus isoniazid dose, notify for fever, dizziness, low blood pressure or signs of liver injury.
+TB infection is treated with rifapentine plus isoniazid once weekly for three months, or daily rifampin for four months, after TB disease is ruled out (Public Health Agency of Canada, 2022c). Rifapentine has been supplied in Canada through a Health Canada rule for drugs needed urgently for public health, so 3HP is usually arranged through a TB clinic or public health program. After a rifapentine plus isoniazid dose, notify for fever, dizziness, low blood pressure or signs of liver injury.
 
 Before this slide, ask chapter question 30: three weeks into treatment, which finding needs immediate follow-up?` });
   S({ k: "13.5 Canadian context", t: "TB among Inuit: a health inequity, not biology", max: 22, split: .44, left: [
@@ -249,7 +253,7 @@ Before this slide, ask chapter question 30: three weeks into treatment, which fi
     { stat: "0.4", b: "per 100,000 among **non-Indigenous people born in Canada**" }], right: [
     { box: "canada", h: "Why", b: "Overcrowded housing, food insecurity, poverty, barriers to care, and a colonial history of **forced removal to distant sanatoria**" },
     { cards: [{ h: "Culturally safe care", c: "accent5", b: ["Say **why** isolation is needed and **how long**", "**Interpreter** (Inuktitut), Inuit navigators", "Plan early with the **home community**"] }], dot: true }], src: "Source: Public Health Agency of Canada (n.d.-a).",
-    n: `Rates were also higher among people born outside Canada (17.4 per 100,000) and First Nations (13.5 per 100,000).
+    n: `Rates were also higher among people born outside Canada (17.4 per 100,000) and First Nations (13.5 per 100,000). By number, most TB disease in Canada is in people born outside the country: about 83% of all people with TB disease in 2024.
 
 In 2018, Inuit Tapiriit Kanatami and the Government of Canada committed to eliminating TB across Inuit Nunangat by 2030 (Indigenous Services Canada, 2018).
 
@@ -266,7 +270,7 @@ Role play (chapter question 31): an Inuk client from a small community in Nunavu
 
 Screening uses low-dose CT, not chest X-ray. Harms include false-positive results, radiation and invasive follow-up tests, so shared decision-making is essential. In Ontario, people aged 55 to 80 who have smoked daily for 20 years can be referred to the Ontario Lung Screening Program for a risk assessment (Ontario Health, n.d.).
 
-Five-year net survival falls from 62% at stage 1 to 3% at stage 4 (Canadian Cancer Society, n.d.-a). That is why early detection matters.
+Five-year net survival for non-small cell lung cancer falls from 62% at stage 1 to 3% at stage 4 (Canadian Cancer Society, n.d.-a). That is why early detection matters.
 
 Radon guideline: 200 Bq/m³. Homes above it can be fixed fairly inexpensively. Other risks: second-hand smoke, asbestos and other workplace exposures, air pollution, age, family history, COPD.
 
@@ -293,7 +297,7 @@ Role play (chapter question 24): "They told me the gene results take two weeks. 
     { box: "safety", b: "A **sudden rise** in bright red drainage, falling BP **or** dropping hemoglobin: suspect **bleeding**." }], right: [{ fig: "f9" }], src: "From section 13.7 of the chapter.",
     n: `A lobectomy removes one lobe. A pneumonectomy removes a whole lung.
 
-Atrial fibrillation is a common complication after lung resection. Use multimodal analgesia as prescribed.
+Atrial fibrillation is a common complication after lung resection (Batchelor et al., 2019). Use multimodal analgesia as prescribed. Walking within 24 hours of surgery also helps prevent venous thromboembolism: give the prescribed prophylaxis and report calf pain or swelling.
 
 After a pneumonectomy, there is often no chest tube, or the tube is managed differently, because the empty space slowly fills with fluid. Follow the surgeon's orders for positioning: many avoid placing the client fully on the non-operative side, which would compress the only remaining lung. The remaining lung is vulnerable to fluid overload. Watch for mediastinal shift: tracheal deviation, severe dyspnea and hypotension.
 
@@ -304,6 +308,8 @@ Meet Leah Mercier, 64: day 1 after a right upper lobectomy for stage 1 adenocarc
     { table: [["You see", "It means", "You do"], ["**Continuous bubbling,** water-seal chamber", "**Air leak,** lung or loose connection", "Check connections. New or increasing: **notify promptly**"], ["Gentle bubbling, **suction** chamber (wet)", "Expected", "Keep watching"], ["**No tidaling**", "Lung re-expanded, **or** a kink or clot", "Assess the client **and** the tubing"], ["**Tube pulled out**", "Air can enter the chest", "Sterile dressing per policy; assess breathing; notify **immediately**"]], w: [4, 3.7, 4.5], less: 0 },
     { box: "safety", h: "Do not clamp routinely, for transport or for bubbling", b: "Clamping a tube that drains air can cause a **tension pneumothorax**." }], src: "From the Clinical Safety box in section 13.7 of the chapter.",
     n: `Clamp only on a specific prescriber order or agency procedure.
+
+A dry-suction unit has no water in the suction-control chamber, so nothing bubbles there. An indicator on the unit shows that the suction is at the set level (Ernstmeyer & Christman, 2023).
 
 An air leak with crackling under the skin (subcutaneous emphysema) that is spreading, or with worsening dyspnea, needs prompt notification.
 

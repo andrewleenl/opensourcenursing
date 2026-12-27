@@ -22,7 +22,7 @@ Going Deeper boxes are required for RN students and optional for PN students.` }
     { box: "ask", b: "Which one finding do you report to the anesthesia provider first? What else do you want to know before she goes in?" }],
     n: `Mrs. Martin is a retired school bus driver. She lives with her husband on a farm about two hours from the regional hospital. She is having an elective open right hemicolectomy under general anesthesia, with a thoracic epidural for pain.
 
-She takes metformin [biguanide], empagliflozin [SGLT2 inhibitor] and ramipril [ACE inhibitor]. She held her ramipril yesterday morning as instructed. She was told to stop empagliflozin three days before surgery but forgot. Former smoker, 84 kg, BMI 32, ASA III. She wears hearing aids. Her daughter says her mother "gets mixed up when she's tired."
+She takes metformin [biguanide], empagliflozin [SGLT2 inhibitor] and ramipril [ACE inhibitor]. She held her ramipril yesterday morning as instructed, and her metformin was stopped before surgery as ordered. She was told to stop empagliflozin three days before surgery but forgot. Former smoker, 84 kg, BMI 32, ASA III. She wears hearing aids. Her daughter says her mother "gets mixed up when she's tired."
 
 Sodium, potassium and creatinine are normal. Beta-hydroxybutyrate is 0.2 mmol/L (less than 0.30, NORMAL).
 
@@ -37,7 +37,7 @@ Question 2: document her baseline thinking, keep her hearing aids in until induc
     { box: "key", b: "Expected does not mean ignored. **Watch the trend.**" }], src: "Sources: Desborough (2000); Cusack and Buggy (2020).",
     n: `Cortisol, adrenaline and noradrenaline rise. ADH keeps water, and aldosterone keeps sodium while excreting potassium. Urine output falls for the first day or two, and the client gains fluid weight. Capillaries leak, so a client can be edematous and dry inside the blood vessels at the same time.
 
-The bigger the tissue injury, the bigger the response. Spinal or epidural anesthesia and minimally invasive surgery reduce it most.
+The bigger the tissue injury, the bigger the response, so minimally invasive surgery reduces it. Spinal or epidural anesthesia reduces it another way, by blocking the nerve signals from the injured tissue.
 
 In a smooth recovery the surge fades over several days. Infection, poor perfusion or uncontrolled pain switch it back on.
 
@@ -83,9 +83,11 @@ Glucose: Diabetes Canada suggests a perioperative target of 5.0 to 10.0 mmol/L f
 
 Classes: ramipril [ACE inhibitor]; candesartan [angiotensin II receptor blocker]; metoprolol [beta-1 selective blocker]; apixaban, rivaroxaban [direct oral anticoagulants]; empagliflozin, dapagliflozin [SGLT2 inhibitors]; insulin glargine [long-acting insulin analogue].
 
-Do not start metoprolol within 24 hours before surgery. The hold parameters apply unless the order says otherwise. SGLT2 inhibitors: check ketones if the client is nauseated, vomiting or breathing fast, even when glucose is normal. Insulin is high-alert: check capillary glucose before surgery and as ordered. After apixaban or rivaroxaban is held, it resumes as ordered: 1 day after low-risk and 2 to 3 days after high-risk surgery. Kidney function changes the timing for some agents.
+Do not start metoprolol within 24 hours before surgery. The hold parameters apply unless the order says otherwise. SGLT2 inhibitors: check ketones if the client is nauseated, vomiting or breathing fast, even when glucose is normal. Insulin is high-alert: check capillary glucose before surgery and as ordered. After apixaban or rivaroxaban is held, it resumes as ordered: 1 day after low-risk and 2 to 3 days after high-risk surgery. Dabigatran is held longer when creatinine clearance is below 50 mL/min.
 
-Also in the table. Acetylsalicylic acid (ASA): generally not started or continued only to prevent heart events around surgery, except after a recent coronary stent or before carotid endarterectomy. Never stop dual antiplatelet therapy after a recent stent without cardiology advice. Methadone and buprenorphine-naloxone: continue, and involve the acute pain service early. Cefazolin: given IV only when indicated, timed for the incision; confirm allergy status.
+Also in the table. Acetylsalicylic acid (ASA): generally neither started nor continued when its only purpose is to prevent heart events around surgery. Exceptions: a recent coronary stent, or carotid endarterectomy. Never stop dual antiplatelet therapy after a recent stent without cardiology advice. Methadone and buprenorphine-naloxone: continue, and involve the acute pain service early. Cefazolin: given IV only when indicated, within 60 minutes before the incision; confirm allergy status.
+
+New rows in the table. Clopidogrel: usually stopped 5 days before planned surgery; ticagrelor 3 to 5 days. Warfarin: usually stopped 5 days before; heparin bridging only for clients at high risk of clots. Metformin: stopped for surgery as ordered, and restarted when the client is eating and drinking and kidney function is normal. Semaglutide and dulaglutide slow stomach emptying: tell the anesthesia provider. Long-term prednisone: continue; never stop abruptly.
 
 Back to Mrs. Martin: her empagliflozin was stopped too late. The anesthesiologist reviewed her before surgery went ahead.` });
   S({ k: "7.2 Consent and advocacy", t: "A signature is evidence, not consent", max: 22, body: [
@@ -137,7 +139,7 @@ Drugs to know. Propofol and sevoflurane cause hypotension. Rocuronium can leave 
 
 Local anesthetic toxicity starts with numbness around the mouth, a metallic taste, ringing in the ears and agitation. It can progress to seizures and cardiac arrest.` });
   S({ k: "7.3 Neuraxial anesthesia", t: "Two needles, two different spaces", split: .5, max: 20, left: [{ fig: "f3" }, { p: "**Spinal:** one injection into the fluid around the nerves." }], right: [{ fig: "f4" }, { p: "**Epidural:** a catheter outside the dura, for repeated or continuous doses." }],
-    n: `Spinal: the needle passes below the end of the spinal cord, and local anesthetic mixes with cerebrospinal fluid. Afterward, monitor for hypotension and track the return of movement and sensation in the legs. Headache is another possible effect.
+    n: `Spinal: the needle passes below the end of the spinal cord, and local anesthetic mixes with cerebrospinal fluid. Afterward, monitor for hypotension and track the return of movement and sensation in the legs. A post-dural puncture headache is another possible effect: worse when the client sits or stands, easier lying flat. Report it to the anesthesia provider.
 
 Epidural: the needle stops outside the dura. The picture shows a labour epidural. The same technique provides surgical anesthesia and postoperative analgesia.
 
@@ -165,7 +167,7 @@ Later: acidosis, high potassium, a rising creatine kinase and dark urine.
 
 It can also appear in the PACU, so recovery nurses need to know the signs.
 
-Advanced, optional for PN students: dantrolene [skeletal muscle relaxant; ryanodine receptor antagonist] 2.5 mg/kg IV, repeated until the signs settle. The older formulation is 20 mg vials, each needing 60 mL of sterile water. Try it (chapter question 15): 72 kg needs 180 mg, which is 9 vials. That is why several people work at once.` });
+Advanced, optional for PN students: dantrolene [skeletal muscle relaxant; ryanodine receptor antagonist] 2.5 mg/kg IV, repeated until the signs settle. In Canada it comes as 20 mg vials, each needing 60 mL of sterile water. Try it (chapter question 15): 72 kg needs 180 mg, which is 9 vials. That is why several people work at once.` });
 
   d.part("The first hours");
   S({ k: "7.4 The PACU primary survey", t: "Airway and breathing first", max: 20, big: true, body: [
@@ -206,7 +208,7 @@ POSS 3: unacceptable. Monitor respiratory status and sedation closely until stab
 
 Hold hydromorphone or morphine for POSS 3 or 4 or a respiratory rate below the ordered threshold. Extra caution with sleep apnea, older age and other sedatives. Hydromorphone comes in more than one concentration, including 10 mg/mL. Read the vial before you calculate. Try it (chapter question 23): 0.4 mg from a 2 mg/mL vial is 0.2 mL.
 
-Naloxone: titrate small doses, as ordered.
+Naloxone: titrate small doses, for example 0.1 to 0.2 mg IV every 2 to 3 minutes, as ordered.
 
 Multimodal analgesia comes first. Acetaminophen: count the total daily dose from all sources. Ketorolac or celecoxib: hold and notify for low urine output, a rising creatinine, active bleeding or a history of GI bleed.
 
@@ -233,13 +235,13 @@ Going home the same day: a responsible adult drives the client home and stays ov
     { box: "key", b: "It develops in about **90%** of clients during general anesthesia." }], src: "Source: Hedenstierna and Edmark (2010).",
     n: `Small airways close in the lower lung, the air behind them is absorbed, and alveoli collapse. Blood passes through lung that is not getting air. Secretions pool, and pneumonia can follow.
 
-What you see in the first 24 to 48 hours: a low-grade temperature, reduced breath sounds and fine crackles at the bases, and a modest fall in SpO₂.
+What you see in the first 24 to 48 hours: reduced breath sounds and fine crackles at the bases, and a modest fall in SpO₂. A low-grade temperature is common in the same period, but it comes from the stress response.
 
 Pneumonia usually appears from about day 3: productive cough, rising temperature and white cell count, focal crackles.
 
 Demonstrate the incentive spirometer. The order (chapter question 29): sit upright, breathe out normally away from the device, seal the lips, breathe in slowly and deeply, hold for a few seconds and breathe out slowly, then splint and cough. Teach it before surgery.
 
-Higher risk: chronic lung disease, upper abdominal or chest incisions, smoking, obesity, poor pain control, too much sedation, and language barriers that make teaching harder.` });
+Higher risk: chronic lung disease, upper abdominal or chest incisions, smoking, obesity, poor pain control, too much sedation, and teaching given without an interpreter in a language the client does not use easily.` });
   S({ k: "7.5 Venous thromboembolism", t: "Surgery hits all three corners", split: .5, max: 22, left: [{ fig: "f9" }], right: [
     { steps: ["**Walk:** the best mechanical protection", "**Stockings or compression devices:** right size, skin checks", "**Anticoagulant** on time, as ordered"] },
     { box: "safety", b: "New swelling, pain or warmth in **one calf**: tell the MRP the same shift. Breathing changes too? **Rapid response now.** Do not massage." }], src: "On prophylaxis: Anderson et al. (2019). MRP: most responsible provider.",
@@ -247,7 +249,7 @@ Higher risk: chronic lung disease, upper abdominal or chest incisions, smoking, 
 
 A clot in the popliteal vein or above is more likely to embolize than one in the calf.
 
-Highest risk: major orthopedic, pelvic, abdominal and cancer surgery, and previous VTE. Missed doses of prophylaxis are a risk you can change.
+Highest risk: major orthopedic, pelvic, abdominal and cancer surgery, and previous VTE. Missed doses of prophylaxis are a risk you can change. After hip or knee replacement or hip fracture surgery, prophylaxis continues for 14 to 35 days, so many clients go home on an anticoagulant and need teaching.
 
 Enoxaparin [low-molecular-weight heparin], high-alert: notify if platelets fall by half or more, for active bleeding or for reduced kidney function. Time doses around epidural insertion and removal per protocol. A heparin infusion needs an independent double check. Apixaban and rivaroxaban: confirm timing after surgery and around neuraxial catheters.
 
@@ -278,7 +280,7 @@ Who does what: the RN leads the assessment and starts oxygen under the unit's di
   d.part("Wounds");
   S({ k: "7.6 Surgical site infection", t: "Redness that spreads after day 3", split: .4, max: 22, left: [{ fig: "f14" }], right: [
     { cards: [{ h: "Normal, first 2 or 3 days", c: "accent5", b: ["Mild redness and swelling along the edge"] }, { h: "Notify the surgeon", c: "accent2", b: ["**Spreading** redness, warmth", "Pain that is **increasing**", "Pus or odour"] }], cols: 1, dot: true }], src: "On surgical site infection: Berríos-Torres et al. (2017).",
-    n: `Look at the incision at least once a shift and with every dressing change: redness, swelling, warmth, drainage, odour, and whether the edges are together. If unsure, mark the margins.
+    n: `Look at the incision at least once a shift and with every dressing change: redness, swelling, warmth, drainage, odour, and whether the edges are together. If unsure, mark the margins. On darker skin, inflammation may not look red: look for an area that is darker, purple or greyer than the skin around it, and rely on warmth, firmness, swelling, new pain and drainage.
 
 Culture pus as ordered, not a surface swab of skin. Check temperature, white cell count and glucose.
 
@@ -349,10 +351,10 @@ After an episode, many clients feel frightened or embarrassed. Tell the client a
 
 Practice story: Mr. Okafor, 70, tried to climb out of bed on the second night. The RPN had asked at handover, "Was there anything that worried you?" and had a baseline. The RN found a bladder holding more than 700 mL. After catheterization he settled without a sedative.` });
   S({ k: "7.7 Red flags", t: "What you find, and who you call", max: 20, big: true, body: [
-    { table: [["You find", "You call"], ["Blocked airway, rate below 8, **POSS 4**", "**Rapid response or code,** immediately"], ["Sudden breathlessness, chest pain, low oxygen", "**Rapid response,** now"], ["Falling BP, rising heart rate, bright red drain", "**Rapid response and surgeon,** immediately"], ["Above 38.0 °C with fast heart, low BP or confusion, after day 2", "**Rapid response or MRP,** urgently; sepsis protocol"], ["New back pain with leg weakness or numbness after a spinal or epidural", "**Anesthesia provider,** immediately"], ["Abdominal gush or visible bowel", "**Surgeon,** immediately; moist sterile dressing"], ["Urine below 0.5 mL/kg/h for 6 h; new confusion", "**MRP,** the same shift"]], w: [6.2, 5.6], less: 0 }], src: "From Table 7.18 of the chapter. MRP: most responsible provider.",
+    { table: [["You find", "You call"], ["Blocked airway, rate below 8, **POSS 4**", "**Rapid response or code,** immediately"], ["Sudden breathlessness, chest pain, low oxygen", "**Rapid response,** now"], ["Falling BP, rising heart rate, bright red drain", "**Rapid response and surgeon,** immediately"], ["Above 38.0 °C with fast heart, low BP or confusion, after day 2", "**Rapid response or MRP,** urgently; sepsis protocol"], ["New back pain with leg weakness or numbness after a spinal or epidural", "**Anesthesia provider,** immediately"], ["Abdominal gush or visible bowel", "**Surgeon,** immediately; moist sterile dressing"], ["Urine below 0.5 mL/kg/h for 2 hours in a row; new confusion", "**RN or MRP:** promptly for urine, the same shift for confusion"]], w: [6.2, 5.6], less: 0 }], src: "From Table 7.18 of the chapter. MRP: most responsible provider.",
     n: `Your facility's early warning score and rapid response criteria take precedence over these general thresholds.
 
-Call sooner for low urine output if the client is hypotensive, and urgently for confusion if vital signs are abnormal.
+Call urgently for low urine output if the client is hypotensive, and urgently for confusion if vital signs are abnormal. Check the catheter first, and do not wait for the 6 hours in the definition of acute kidney injury.
 
 Also in the table: SpO₂ falling despite oxygen, and an expanding swelling at the wound. A rising end-tidal carbon dioxide with a fast heart rate and rigidity in the operating room or PACU: call for help and the MH cart, and the anesthesia provider immediately. New leg numbness after neuraxial anesthesia counts too, and needs urgent imaging.
 
@@ -370,7 +372,7 @@ Starting an IV, giving IV medications and changing a care plan depend on orders,
 
 Phase I PACU and circulating roles commonly require extra education and employer authorization.` });
   S({ k: "7.7 Client teaching", t: "Going home: what is normal, what is not", max: 22, body: [
-    { cards: [{ h: "Normal: first week or two", c: "accent5", b: ["Pain that **improves** each day", "Tiredness", "Mild redness at the incision"] }, { h: "Call the surgeon today", c: "accent4", b: ["Spreading redness, pus, **38 °C or higher**", "Swelling, pain or warmth in **one calf**", "Cannot keep fluids down; **no urine for 8 hours**"] }, { h: "Call 911", c: "accent2", b: ["**Sudden** breathlessness, chest pain", "Coughing up blood, fainting", "Wound open with tissue showing; heavy bleeding"] }], dot: true }], src: "From the Patient Education box in section 7.7 of the chapter.",
+    { cards: [{ h: "Normal: first week or two", c: "accent5", b: ["Pain that **improves** each day", "Tiredness", "Mild redness at the incision"] }, { h: "Call the surgeon today", c: "accent4", b: ["Spreading redness or darker colour, pus, **38 °C or higher**", "Swelling, pain or warmth in **one calf**", "Cannot keep fluids down; **no urine for 8 hours**"] }, { h: "Call 911", c: "accent2", b: ["**Sudden** breathlessness, chest pain", "Coughing up blood, fainting", "Wound open with tissue showing; heavy bleeding"] }], dot: true }], src: "From the Patient Education box in section 7.7 of the chapter.",
     n: `Call the surgeon or clinic the same day also for: a bad smell from the wound, pain that is getting worse, warmth in one calf, or no bowel movement or gas for 3 days with a swollen belly. Heavy bleeding means bleeding that does not stop with firm pressure.
 
 Keep doing: walk several times a day, a little further each day. Keep using the breathing device. Drink fluids and eat protein. Keep the incision clean and dry, and do not soak it. Lift nothing heavier than about a full kettle until the surgeon says it is safe. Store opioids safely and return leftover tablets to a pharmacy.

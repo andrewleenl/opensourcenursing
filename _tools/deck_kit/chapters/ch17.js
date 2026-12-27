@@ -60,7 +60,7 @@ Demand rises with a faster rate, a more forceful contraction (pain, fear, stimul
 Step 4 is how an acute coronary syndrome begins.` });
   S({ k: "17.1 Risk factors", t: "Risk is more than personal choices", max: 21, body: [
     { cards: [{ h: "Cannot change", c: "accent3", b: ["Age, male sex, **early** family history", "Inherited high cholesterol", "**South Asian** ancestry"] }, { h: "Can change", c: "accent5", b: ["**Tobacco,** hypertension, diabetes, high LDL", "Inactivity, diet, abdominal obesity"] }, { h: "Social conditions", c: "accent4", b: ["Low income, housing, shift work", "**Far** from cardiac care", "**Racism** and colonialism"] }], dot: true },
-    { box: "canada", b: "Cardiovascular death has been **30% higher** in First Nations men and **76% higher** in First Nations women, at **every** level of income and education." }], src: "Source: Tjepkema et al. (2012), for the comparison with non-Indigenous people.",
+    { box: "canada", b: "From 1991 to 2001, cardiovascular death was **30% higher** in First Nations men and **76% higher** in First Nations women, at **every** level of income and education." }], src: "Source: Tjepkema et al. (2012), for the comparison with non-Indigenous people.",
     n: `Also: in women, risk rises after menopause; past preeclampsia or gestational diabetes; chronic kidney disease, heavy alcohol use and stimulant use.
 
 Early family history: a first-degree male relative before 55 or female relative before 65 (Pearson et al., 2021).
@@ -94,9 +94,9 @@ The right side is what you do first whenever a client reports chest discomfort.`
   S({ k: "17.2 Nitroglycerin", t: "Four checks before the spray", max: 22, body: [
     { cards: [{ h: "In hospital: check, then give", c: "accent2", b: ["Systolic BP **at least 90**", "No **sildenafil** in **24 hours**", "No **tadalafil** in **48 hours**", "No **right ventricular infarction**"] }, { h: "At home: teach", c: "accent5", b: ["**Stop and sit** or lie down", "**One dose** under the tongue. Do not swallow or inhale", "Worse, or not better in **5 minutes: 9-1-1**", "Do **not** drive yourself"] }], dot: true },
     { box: "meds", b: "Expect **headache and flushing**. Keep tablets in the **original glass bottle**." }], src: "Sources: Amsterdam et al. (2014), for the checks; HealthLink BC (2022), for calling 9-1-1.",
-    n: `Nitroglycerin [nitrate vasodilator]. Sildenafil and tadalafil [phosphodiesterase-5 inhibitors]. Ask whether the client takes them and when the last dose was. Together with nitroglycerin they can drop the blood pressure dangerously.
+    n: `Nitroglycerin [nitrate vasodilator]. Sildenafil and tadalafil [phosphodiesterase-5 inhibitors]. Vardenafil [phosphodiesterase-5 inhibitor] must not be combined with nitroglycerin either (Sanofi-aventis Canada Inc., 2021b). Ask whether the client takes them and when the last dose was. Together with nitroglycerin they can drop the blood pressure dangerously.
 
-Check BP before each dose and reassess pain and BP 5 minutes after each dose.
+Each spray gives 0.4 mg. Check BP before each dose and reassess pain and BP 5 minutes after each dose. In hospital, with an order and monitoring, the dose may be repeated twice, 5 to 10 minutes apart, for three doses in all.
 
 Carry it, keep it away from heat and moisture, and replace it by the expiry date. Angina that comes more often, lasts longer, happens with less activity or wakes the client from sleep needs to be seen the same day.
 
@@ -121,14 +121,14 @@ Triggers for a tear: early morning waking, heavy exertion, emotional stress or c
 
 Going Deeper, RN required and PN optional. Type 1 MI: a plaque tears and a clot forms. Type 2 MI: no new clot; supply falls or demand rises, for example in septic shock, severe anemia, rapid atrial fibrillation or hypoxemia. Treat the cause; antithrombotic medications may cause harm.` });
   S({ k: "17.3 What you will see", t: "Each cue has a cause and an action", max: 20, big: true, body: [
-    { table: [["Cue", "Why", "What you do"], ["**Lasting pressure,** spreading", "Ischemic muscle", "Rate it. **ECG within 10 minutes.** Ordered ASA; nitroglycerin **if safe**"], ["**Sweating,** pale, cool, anxious", "Stress response", "Check perfusion. **Stay with the client**"], ["**Nausea, vomiting**", "Vagus nerve", "Ordered antiemetic. Position to **prevent aspiration**"], ["**Breathless,** crackles, low SpO₂", "Left ventricle cannot empty", "Sit upright. Oxygen **only if SpO₂ below 90%**. Report"], ["**Slow pulse,** low BP", "RCA blocked: SA and AV nodes", "Monitor. **Right-sided leads.** Atropine and pacing available"], ["**New murmur**", "Valve support or septum damaged", "**Escalate urgently**"]], w: [3.2, 3.3, 5.7], less: 0 }], src: "From Table 17.6 of the chapter.",
+    { table: [["Cue", "Why", "What you do"], ["**Lasting pressure,** spreading", "Ischemic muscle", "Rate it. **ECG within 10 minutes.** Ordered ASA; nitroglycerin **if safe**"], ["**Sweating,** cool, pale or grey skin, anxious", "Stress response", "Check perfusion. **Stay with the client**"], ["**Nausea, vomiting**", "Vagus nerve", "Ordered antiemetic. Position to **prevent aspiration**"], ["**Breathless,** crackles, low SpO₂", "Left ventricle cannot empty", "Sit upright. Oxygen **only if SpO₂ below 90%**. Report"], ["**Slow pulse,** low BP", "RCA blocked: SA and AV nodes", "Monitor. **Right-sided leads.** Atropine and pacing available"], ["**New murmur**", "Valve support or septum damaged", "**Escalate urgently**"]], w: [3.2, 3.3, 5.7], less: 0 }], src: "From Table 17.6 of the chapter.",
     n: `Typical ACS is like angina but more severe: it lasts longer than 20 minutes, comes at rest, and is not relieved by rest or nitroglycerin. Atropine [anticholinergic].
 
-Many clients present with breathlessness, fatigue, nausea, upper abdominal or back discomfort, or simply feeling unwell.
+Many clients present with breathlessness, fatigue, nausea, upper abdominal or back discomfort, or simply feeling unwell. Chest discomfort is still the most common symptom in both men and women (Heart and Stroke Foundation of Canada, n.d.-a).
 
 Older adults: over 75, ACS often presents as breathlessness, sudden confusion, a fall, fainting or a decline in function. Bleeding risk is higher, so check weight and kidney function before clot-preventing medications.
 
-Young adults: think about stimulant use, familial high cholesterol and, especially in women during pregnancy or after childbirth, a tear in a coronary artery wall. Beta-blockers are avoided in chest pain linked to cocaine.` });
+Young adults: think about stimulant use, familial high cholesterol and a tear in a coronary artery wall. About 9 in 10 people with these tears are women, the average age is about 52, and only about 1 in 20 cases happen around pregnancy or childbirth (Saw et al., 2019). Beta-blockers are avoided in chest pain linked to cocaine.` });
   S({ dark: true, k: "Mrs. Kowalczyk · Case 2", t: "Two days of “indigestion,” no chest pain", max: 22, body: [
     { vit: [["Troponin, 0 h", "48", "less than 14 ng/L", "bad"], ["Troponin, 1 h", "79", "less than 14 ng/L", "bad"], ["Creatinine", "168", "50–110 µmol/L", "bad"], ["Blood pressure", "148/82"], ["SpO₂", "94%", "room air"]] },
     { p: "Margaret Kowalczyk, 71, has diabetes and chronic kidney disease. She is unusually **tired**, and **breathless on the stairs**. ECG: ST **depression** in V4 to V6, no ST elevation." },
@@ -156,6 +156,8 @@ Chapter question 27 asks for the V4 position. Ask it before this slide.` });
     n: `Neighbouring, or contiguous, leads look at the same wall of the heart. The ST segment begins at the J point, where the QRS complex ends.
 
 In the picture, orange boxes mark ST elevation in leads I, aVL and V1 to V5. Blue boxes mark ST depression in II, III and aVF.
+
+ST elevation in leads II, III and aVF means the inferior (bottom) wall, usually supplied by the RCA; this is the pattern that calls for right-sided leads before nitroglycerin.
 
 Pericarditis or a paced rhythm can also raise the ST segment; the prescriber tells them apart.
 
@@ -198,7 +200,7 @@ Reference ranges: potassium 3.5 to 5.1 and magnesium 0.65 to 1.05 mmol/L; creati
     { box: "safety", b: "No ASA with a **true allergy** or **active bleeding**. Ventricular fibrillation is **most likely in the first hours**." }], src: "Sources: Wong et al. (2019), for the ECG and oxygen; Rao et al. (2025), for ASA.",
     n: `Start these together, usually under a protocol or medical directive.
 
-ASA: two 81 mg tablets or one 325 mg tablet (Heart and Stroke Foundation of Canada, n.d.-a). Do not use enteric-coated tablets for the chewed dose. Routine oxygen does not improve outcomes (Byrne et al., 2023). Opioids are high-alert: morphine or fentanyl [opioid agonist]. Have naloxone [opioid antagonist] available. Hold morphine and consult for a respiratory rate below 12, hypotension or oversedation.
+ASA: two 81 mg tablets or one 325 mg tablet (Heart and Stroke Foundation of Canada, n.d.-a). Do not use enteric-coated tablets for the chewed dose. Routine oxygen does not improve outcomes (Byrne et al., 2023). A pulse oximeter can read falsely high in people with darker skin (Chapter 12, section 12.5). Opioids are high-alert: morphine or fentanyl [opioid agonist]. Have naloxone [opioid antagonist] available. Hold morphine and consult for a respiratory rate below 12, hypotension or oversedation.
 
 Keep the history brief: exactly when it started; pattern and relief; previous MI or stents; phosphodiesterase-5 inhibitors; bleeding, stroke and allergies; stimulant use; who is with the client.` });
   S({ k: "17.5 Medications that stop the clot", t: "They all cause bleeding, so check and watch", max: 20, big: true, body: [
@@ -206,7 +208,7 @@ Keep the history brief: exactly when it started; pattern and relief; previous MI
     { box: "safety", h: "High-alert: a second nurse checks independently", b: "**Dose, rate and pump programming.** An error caught in time is a **near miss: correct it and report it.**" }], src: "From Table 17.10 of the chapter. On reporting: College of Nurses of Ontario (2026a).",
     n: `Dual antiplatelet therapy is ASA plus a P2Y12 inhibitor, usually ticagrelor or clopidogrel [P2Y12 inhibitor antiplatelets], usually for at least 12 months unless bleeding risk is high; the cardiology team decides (Bainey et al., 2024; Rao et al., 2025). It is never stopped without the cardiology team. Ticagrelor is taken twice a day; its breathlessness is common and usually mild. Clopidogrel is used with fibrinolysis.
 
-Unfractionated heparin [anticoagulant]: smart pump. Enoxaparin [low-molecular-weight heparin]: adjusted for kidney function and age; do not expel the air bubble; rotate abdominal sites.
+Unfractionated heparin [anticoagulant]: smart pump. Enoxaparin [low-molecular-weight heparin]: adjusted for kidney function and age; do not expel the air bubble when the whole prefilled syringe is the dose; for a part dose from a graduated syringe, expel the air bubble and the extra drug down to the ordered dose first (Sanofi-aventis Canada Inc., 2021a); rotate abdominal sites.
 
 Medications that protect the heart: a beta-blocker by mouth within 24 hours, unless there are signs of heart failure, a risk of cardiogenic shock, bradycardia or heart block; a high-intensity statin early; an ACE inhibitor.
 
@@ -216,7 +218,7 @@ Every nurse caring for a client on IV heparin or nitroglycerin watches for bleed
   S({ dark: true, k: "Mr. Fontaine · freezing rain, no air transport", t: "PCI is about 180 minutes away", max: 21, body: [
     { table: [["From first medical contact to", "Canadian target"], ["12-lead ECG recorded and read", "**10 minutes** or less"], ["PCI, when he arrives at a PCI hospital", "**90 minutes** or less"], ["PCI, diagnosed in the field or at a hospital without PCI", "**120 minutes** or less"], ["Fibrinolysis, when PCI cannot be done within 120 minutes", "**30 minutes** or less"]], w: [8, 4], less: 0 },
     { box: "ask", b: "BP 108/66, pain 5 out of 10, no contraindications on the checklist. Which treatment fits the targets? What happens afterward?" }], src: "Source: Wong et al. (2019).",
-    n: `The earliest arrival in the PCI centre's catheterization lab would be about 180 minutes after first medical contact.
+    n: `His BP rose to 108/66 after an ordered IV bolus of 0.9% sodium chloride. The earliest arrival in the PCI centre's catheterization lab would be about 180 minutes after first medical contact.
 
 PCI is percutaneous coronary intervention. Fibrinolysis uses a clot-dissolving drug such as tenecteplase [thrombolytic (tissue plasminogen activator)]. Primary PCI is preferred when it can meet the targets.
 
@@ -227,8 +229,8 @@ Many people in Canada live hours from a hospital that can do PCI. Know how to ac
 In an NSTEMI or unstable angina the artery is usually not completely blocked. Very high-risk clients, such as those with shock, chest pain that does not settle or life-threatening dysrhythmias, need angiography within 2 hours; a confirmed NSTEMI is considered within 24 hours (Byrne et al., 2023).` });
   S({ k: "17.5 Going deeper · RN required, PN optional", t: "Caring for a client who receives fibrinolysis", max: 21, body: [
     { cards: [{ h: "Before", c: "accent4", b: ["Checklist; the **prescriber confirms**", "**Never** after a bleed in the brain", "Not with **active bleeding**"] }, { h: "Giving it", c: "accent2", b: ["**High-alert,** single bolus by **weight table**", "Draw up **only** the ordered dose; **discard the rest**", "**Independent** double-check"] }, { h: "After", c: "accent5", b: ["**Neurological checks** often; watch for **bleeding**", "Avoid **unnecessary** punctures and IM injections", "ECG at **60–90 minutes**"] }], dot: true },
-    { box: "safety", h: "Sudden severe headache, new weakness or speech change, or less alert", b: "**Stop clot-preventing infusions** per protocol. **Rapid response. Urgent CT.**" }], src: "Sources: Rao et al. (2025), for contraindications; Wong et al. (2019), for the repeat ECG.",
-    n: `Other absolute contraindications: ischemic stroke within 3 months, suspected aortic dissection, a known intracranial tumour or abnormal blood vessel, significant head or facial trauma, and recent major surgery. Severe uncontrolled hypertension is also a reason not to give it.
+    { box: "safety", h: "Sudden severe headache, new weakness or speech change, or less alert", b: "**Stop clot-preventing infusions** per protocol. **Rapid response. Urgent CT.**" }], src: "Sources: Hoffmann-La Roche Limited (2025), for contraindications; Wong et al. (2019), for the repeat ECG.",
+    n: `Other contraindications: a bleeding disorder, ischemic stroke within 3 months, a known intracranial tumour, aneurysm or abnormal blood vessel, suspected aortic dissection, brain or spinal surgery or trauma within 2 months, and severe uncontrolled hypertension. Other recent major surgery is a caution, not a contraindication: the prescriber weighs the risk against the benefit.
 
 Tenecteplase: the 50 mg vial is reconstituted with 10 mL of sterile water, giving 5 mg/mL (Hoffmann-La Roche Limited, 2025). Chapter question 16: 45 mg is 9 mL. A half dose may be considered over age 75 to lower the risk of bleeding in the brain (Wong et al., 2019). Brief reperfusion dysrhythmias are common and usually settle.
 
@@ -246,7 +248,9 @@ If the pain and ST elevation had not settled, he would need urgent rescue PCI. B
     { box: "safety", h: "New chest pain or ST changes", b: "Possible **clot in the stent**: an emergency" }], right: [{ fig: "f8" }], src: "From section 17.5 of the chapter.",
     n: `A catheter passes from the wrist or groin to the heart; a balloon opens the narrowing and a mesh stent holds it open. The wrist is favoured because it bleeds less (Rao et al., 2025).
 
-Kidneys: contrast dye can injure them, especially with chronic kidney disease, diabetes or dehydration. Give fluids as ordered, record intake and output, and follow creatinine. Report a rising creatinine or falling urine output promptly with the potassium result, and check with the prescriber before giving medications that can lower kidney function or raise potassium during an acute illness, such as an ACE inhibitor (McFarlane et al., 2018). Mrs. Kowalczyk's bow-tie is chapter question 22, RN level.
+Kidneys: contrast dye can injure them, especially with chronic kidney disease, diabetes or dehydration. Give fluids as ordered, record intake and output, and follow creatinine. Report a rising creatinine or falling urine output promptly with the potassium result, and check with the prescriber before giving medications that can lower kidney function or raise potassium during an acute illness, such as an ACE inhibitor (McFarlane et al., 2018). Metformin is held at the time of the contrast, or before it, when the eGFR is 30 mL/min/1.73 m² or less or there is an acute kidney injury. It is restarted no sooner than 48 hours later, and only when kidney function is stable and the team has reassessed it (Macdonald et al., 2022). Mrs. Kowalczyk's bow-tie is chapter question 22, RN level.
+
+Before angiography or PCI: ask about an allergy to contrast dye, flag reduced kidney function and metformin use, review which antiplatelet and anticoagulant doses have been given, and record baseline pulses in both arms and legs.
 
 UCPs: tell them not to take BP on that arm and to report at once any bleeding, swelling, numbness, tingling or a cool, pale hand. Assessing the hand stays with you (College of Nurses of Ontario, 2025). Chapter question 21.
 
@@ -312,7 +316,7 @@ Indigenous patient navigators and social workers support travel, culturally appr
     { cards: [{ h: "Every day", c: "accent5", b: ["**Both antiplatelet medicines,** usually for at least a year", "**Never stop** them without your cardiologist", "Walk a little more; **stop smoking**"] }, { h: "Call the same day", c: "accent4", b: ["**Black** or bloody stools, blood in urine", "**Swollen or painful** wrist or groin", "Up **2 kg in 2 days**", "Feeling very **low** or anxious"] }, { h: "Call 9-1-1", c: "accent2", b: ["Discomfort **not relieved 5 minutes** after one nitroglycerin", "**Severe** shortness of breath", "**Fainting,** signs of stroke"] }], dot: true }], src: "From section 17.7. On weight gain: Heart and Stroke Foundation of Canada (n.d.-b).",
     n: `Also call the same day for unusual bruising, new swelling of the legs, or a weight gain of 2.5 kg or more in a week.
 
-Take the statin, beta-blocker and ACE inhibitor too: they protect the heart over the long term, even when you feel well. Do not stop the antiplatelet medicines even for dental work or surgery without talking to your cardiologist. Stopping them early can cause a clot inside the stent. Ask when you can drive, work and resume sexual activity. Eat a heart-healthy diet, keep blood pressure and blood sugar in target, and limit alcohol.
+Take the statin, beta-blocker and ACE inhibitor too: they protect the heart over the long term, even when you feel well. Do not stop the antiplatelet medicines even for dental work or surgery without talking to your cardiologist. Stopping them early can cause a clot inside the stent. Ask when you can drive, work and resume sexual activity. Sex uses about as much energy as climbing two flights of stairs; for most people it is safe again two to eight weeks after a heart attack, and the cardiologist says when (Heart and Stroke Foundation of Canada, n.d.-c). Eat a heart-healthy diet, keep blood pressure and blood sugar in target, and limit alcohol.
 
 Going home safely needs three things: one nitroglycerin dose and then 9-1-1 if not better in 5 minutes, both antiplatelet medicines every day, and a referral to cardiac rehabilitation.
 
@@ -336,17 +340,21 @@ Try chapter question 36: Mr. Laroche, whose ABI is 0.72.` });
     { box: "canada", h: "Screening", b: "Men aged **65 to 80** are offered a **one-time ultrasound** for abdominal aortic aneurysm." }], src: "Sources: Rosenberg et al. (2023); Forbes (n.d.); Canadian Task Force on Preventive Health Care (2017), for screening.",
     n: `Acute limb ischemia is often from an embolus in atrial fibrillation. The sixth P is poikilothermia, coldness. Call the most responsible provider or the rapid response team at once. Transfer must not wait for imaging; about 1 in 5 clients loses the limb.
 
+On darker skin, pallor may show as a grey tone and can be hard to see: compare the two limbs, and check the nail beds, the temperature, the pulses and the capillary refill as well as the colour.
+
 Advanced, optional for PN students: an IV heparin infusion is usually started at diagnosis, and the vascular team reopens the artery within hours.
 
-An abdominal aortic aneurysm is a bulge of more than 3 cm. Most cause no symptoms until they rupture, and more than 80% of people with a rupture die (Kapila et al., 2021). Vascular surgeons also suggest screening for women aged 65 to 80 who have smoked or have cardiovascular disease. A small aneurysm is rechecked every 6 to 12 months; teach not smoking and control of BP and cholesterol.
+An abdominal aortic aneurysm is a bulge of more than 3 cm. Most cause no symptoms until they rupture, and more than 80% of people with a rupture die (Kapila et al., 2021). As an aneurysm grows, some clients notice a pulsing feeling in the upper abdomen, like a second heartbeat. A vascular surgeon usually discusses repair when it reaches 5.0 to 5.5 cm. Vascular surgeons also suggest screening for women aged 65 to 80 who have smoked or have cardiovascular disease. A small aneurysm is rechecked every 6 to 12 months; teach not smoking and control of BP and cholesterol.
 
-Before this slide, ask chapter question 34: Mr. Gill, whose left foot is pale and cold.` });
+Before this slide, ask chapter question 34: Mr. Gill, whose left foot is cold and looks paler and greyer than the right.` });
   S({ k: "17.8 Leg ulcers", t: "No compression until the ABI is known", max: 20, body: [
     { table: [["", "Arterial ulcer", "Venous ulcer"], ["**Where**", "Toes, below the ankle", "Around the ankle"], ["**Wound**", "Deep, small, **punched out,** dry", "Shallow, irregular, **moist**"], ["**Pain**", "Eased with the foot **down**", "Eased by **raising** the legs"], ["**Skin, pulses**", "Cool, shiny, hairless; pulses **weak or absent**", "Swelling, brown staining; pulses **present**"]], w: [1.8, 5, 5], less: 0 },
     { box: "safety", h: "Compression is the main treatment for venous ulcers, but", b: "**up to 25%** of leg ulcers also have arterial disease. High compression needs an **ABI of 0.9 or more** and a trained clinician." }], src: "Sources: Beaumier et al. (2025); Evans et al. (2025).",
     n: `Below 0.9, compression needs a specialist's plan. Below 0.6, no compression is used unless a specialist directs it.
 
 Why venous ulcers form: valves fail or the calf-muscle pump weakens, pressure in the leg veins stays high, fluid leaks into the tissues and the skin breaks down.
+
+On darker skin the staining may look darker, purple or grey compared with the skin nearby.
 
 New swelling of one leg may be a deep vein thrombosis: report it promptly.
 
@@ -359,5 +367,5 @@ Before this slide, ask chapter question 35: Mrs. Okafor's ulcer.` });
 Closing activity, two minutes: in pairs, recite the nitrate safety checks and the reasons an RPN calls an RN.
 
 For next time: Case 1 and Case 2 online, and the practice questions for sections 17.1 to 17.8.`);
-  d.closing(["Abramson", "Amsterdam", "Anand", "Bainey", "Bayer", "Beaumier", "Byrne", "Canadian Task Force", "College of Nurses of Ontario. (2026a)", "College of Nurses of Ontario. (2026b)", "College of Nurses of Ontario. (2025)", "Damluji", "Evans", "Forbes", "Gore", "Grace", "HealthLink", "Heart and Stroke Foundation of Canada. (n.d.-a)", "Heart and Stroke Foundation of Canada. (n.d.-b)", "Hoffmann", "Jain", "Kapila", "McFarlane", "Pearson", "Rana", "Rao", "Rosenberg", "Royal College", "Thygesen", "Tjepkema", "Wong"]);
+  d.closing(["Abramson", "Amsterdam", "Anand", "Bainey", "Bayer", "Beaumier", "Byrne", "Canadian Task Force", "College of Nurses of Ontario. (2026a)", "College of Nurses of Ontario. (2026b)", "College of Nurses of Ontario. (2025)", "Damluji", "Evans", "Forbes", "Gore", "Grace", "HealthLink", "Heart and Stroke Foundation of Canada. (n.d.-a)", "Heart and Stroke Foundation of Canada. (n.d.-b)", "Heart and Stroke Foundation of Canada. (n.d.-c)", "Hoffmann", "Jain", "Kapila", "Macdonald", "McFarlane", "Pearson", "Rana", "Rao", "Rosenberg", "Royal College", "Sanofi-aventis Canada Inc. (2021a)", "Sanofi-aventis Canada Inc. (2021b)", "Saw", "Thygesen", "Tjepkema", "Wong"]);
 };

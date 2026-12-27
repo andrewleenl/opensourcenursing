@@ -101,7 +101,7 @@ Discuss chapter question 14: an 84-year-old client is now incapable of making tr
 
 Code status is one result of the conversation. Asking what matters most shows whether CPR would serve the person's goals.
 
-For people dying at home in Ontario, an expected-death-in-the-home plan records the DNR status, the funeral home and who will pronounce the death (Ontario Health atHome, 2025).
+For people dying at home in Ontario, an expected-death-in-the-home plan records the DNR status, the funeral home and who will pronounce the death (Ontario Health atHome, 2025). It includes a Do Not Resuscitate Confirmation Form, which directs paramedics and firefighters not to start CPR. The family should know where the form is kept and whom to call when death occurs, which is not 911.
 
 Activity, four minutes: in pairs, practise steps 1 to 4. The "client" says, "I just don't want to end up on machines again." Reply with, "Can you tell me more about what happened last time?"` });
   S({ k: "10.2 Medical assistance in dying (MAID)", t: "RNs and RPNs may aid with MAID, not provide it", max: 20, big: true, body: [
@@ -118,8 +118,8 @@ Conscientious objection: do not share your disagreement with the client, work wi
 Role play chapter question 10. Later, Mr. Beaulieu has lost capacity. Louise tells the RPN, "He told me last month he'd thought about MAID. As his power of attorney, I want to request it for him." The best answer is honest and keeps the conversation open: MAID needs his own request and consent, so a substitute decision-maker cannot request it. Then ask what he said and what she is seeing now, which may reveal distress or symptoms to address.` });
   S({ k: "10.2 Scope in practice", t: "When does the RPN call the RN?", max: 22, body: [
     { cards: [{ h: "RPN on their own", c: "accent3", b: ["**Stable symptoms,** established plan", "Expected, gradual decline"] }, { h: "RN involved", c: "accent4", b: ["Rapid or **unexpected change**", "New opioid titration in renal failure"] }], dot: true },
-    { box: "scope", h: "RPNs consult for", b: "Pain or dyspnea **not relieved after two breakthrough doses**; new confusion or myoclonus; RR **below 8** or hard to rouse; new back pain with weak legs or bladder changes; a MAID request" }], src: "From Table 10.5 and the Scope in Practice box in the chapter.",
-    n: `Consult an RN and notify the most responsible provider. The complete list: pain or dyspnea not relieved after two breakthrough doses; new or worsening confusion, agitation or myoclonus; a respiratory rate below 8/min or difficulty rousing; new back pain with leg weakness or bladder changes; a request to hasten death or for MAID; disagreement about goals of care; or signs that death is approaching in a client who has no documented goals of care.
+    { box: "scope", h: "RPNs consult for", b: "Pain or dyspnea **not relieved after two breakthrough doses**; new confusion or myoclonus; new drowsiness or hard to rouse; RR falling or **below 8**; new back pain with weak legs or bladder changes; a MAID request" }], src: "From Table 10.5 and the Scope in Practice box in the chapter.",
+    n: `Consult an RN and notify the most responsible provider. The complete list: pain or dyspnea not relieved after two breakthrough doses; new or worsening confusion, agitation or myoclonus; new drowsiness or difficulty rousing; a respiratory rate that is falling, below the limit in the order or below 8/min; new back pain with leg weakness or bladder changes; a request to hasten death or for MAID; disagreement about goals of care; or signs that death is approaching in a client who has no documented goals of care.
 
 RPN on their own also means that goals of care are documented and agreed, the response to scheduled and PRN medications is predictable, and risk is low. RN involvement also covers multiple interacting symptoms, family conflict, an unclear SDM, suspected spinal cord compression and terminal agitation.
 
@@ -151,11 +151,11 @@ Breakthrough doses are given every 1 to 2 hours as needed by mouth, or every 30 
 
 Usual start for an opioid-naïve adult with moderate to severe pain: morphine [opioid agonist] 5 mg by mouth every 4 hours, with 2.5 to 5 mg every hour as needed. For older or frail clients, 2.5 mg every 4 hours is considered.
 
-There is no ceiling dose for pure opioid agonists in palliative care. The right dose relieves pain with tolerable effects. When pain is stable, the prescriber can raise the daily dose by adding 20% to 30% of the breakthrough doses used in the previous 24 hours, and can convert to a sustained-release form.
+There is no ceiling dose for pure opioid agonists in palliative care. The right dose relieves pain with tolerable effects. If pain is not controlled, the prescriber raises the regular dose by about 25%, or bases the new dose on all the opioid used in the last 24 hours, and sets the breakthrough dose at 10% of the new daily total. Once pain is well controlled, the prescriber can convert to a sustained-release form.
 
 Oxycodone: check whether a combination product contains acetaminophen, and count the total daily acetaminophen dose.
 
-Safety: independent double check per policy. Never confuse mg and mL of a concentrated solution. Hydromorphone is considerably more potent milligram for milligram, so confirm the drug and the concentration.` });
+Safety: independent double check per policy. Never confuse mg and mL of a concentrated solution. Hydromorphone is about five times as potent milligram for milligram, so confirm the drug and the concentration.` });
   S({ k: "10.3 Choosing a route", t: "Cannot swallow? Go under the skin", split: .5, max: 22, left: [
     { ul: ["For a client who **cannot swallow,** is vomiting, or is in the last days", "**45 degrees** suits a very thin client", "An indwelling catheter avoids repeated needles"] },
     { box: "meds", h: "The dose changes too", b: "Morphine **10 mg by mouth** is roughly **5 mg subcutaneous**." }], right: [{ fig: "f1" }], src: "Source: Alberta Health Services (2020).",
@@ -169,7 +169,7 @@ Calculation (chapter question 9): hydromorphone 1 mg SC every 4 hours, with a br
   S({ k: "10.3 Fentanyl patch", t: "Heat makes a patch give more drug", split: .54, max: 22, left: [
     { ul: ["Only for **stable** pain in clients **already used to opioids**", "Old patch off, new patch on, **new site**", "Write **date, time and initials**", "Fold used patches, sticky sides in"] },
     { box: "safety", b: "**No heating pads or hot baths.** Fever also raises absorption." }], right: [{ fig: "f2" }], src: "From section 10.3 and Table 10.6 of the chapter.",
-    n: `Fentanyl [opioid agonist]. Not for opioid-naïve clients or unstable pain. Treat breakthrough pain with a short-acting opioid. Wear one patch only. Assess sedation after application. Effects persist many hours after the patch is removed. Dispose of used patches securely.
+    n: `Fentanyl [opioid agonist]. Not for opioid-naïve clients or unstable pain. Treat breakthrough pain with a short-acting opioid. Wear one patch only. Assess sedation after application. A new patch takes about 12 hours to reach its full effect, and effects persist many hours after the patch is removed. In hospital, dispose of used patches by policy. At home in Ontario, used patches go back to the pharmacy in exchange for new ones.
 
 Recap with chapter question 17: a client going home with a patch lives with two young grandchildren. He says, "I'll put a heating pad over the patch when my back aches at night." What will you teach?
 
@@ -194,9 +194,9 @@ More teaching in the chapter's words: "Needing a higher dose usually happens bec
 Role play: one student is Mr. Beaulieu on admission. The other answers his fear.` });
   S({ dark: true, k: "Mr. Beaulieu · Day 5", t: "“It hurts everywhere now, even my skin”", max: 22, body: [
     { vit: [["Creatinine", "168", "was 96", "bad"], ["Urine", "300 mL", "in 12 hours", "bad"], ["Extra doses", "6", "in 24 hours", "bad"], ["Resp. rate", "18"], ["Calcium", "2.18", "NORMAL"]] },
-    { p: "He takes regular hydromorphone. He has been drinking very little. Overnight he became confused and saw insects on the wall. **His arms jerk.** The sheet hurts his legs." },
+    { p: "He takes regular morphine. He has been drinking very little. Overnight he became confused and saw insects on the wall. **His arms jerk.** The sheet hurts his legs." },
     { box: "ask", b: "He asks for another breakthrough dose. What do you think is happening?" }],
-    n: `A thoracentesis drained 1.2 L and his breathlessness improved. He takes hydromorphone [opioid agonist] 2 mg by mouth every 4 hours, with 1 mg every hour as needed, plus laxatives. No bowel movement for 2 days. Urea 14.2 mmol/L (HIGH), sodium 139 mmol/L (NORMAL). T 36.9 °C, HR 108, BP 112/68, SpO₂ 94% on room air. He is rousable to voice.
+    n: `A thoracentesis drained 1.2 L and his breathlessness improved. He takes morphine [opioid agonist] 10 mg by mouth every 4 hours, with 5 mg every hour as needed, plus laxatives. No bowel movement for 2 days. Urea 14.2 mmol/L (HIGH), sodium 139 mmol/L (NORMAL). T 36.9 °C, HR 108, BP 112/68, SpO₂ 94% on room air. He is rousable to voice.
 
 Let the class list the cues before you go on. Which are new today? (Chapter question 3: the hallucinations and jerking, the pain to light touch, and the low urine output with poor intake.)
 
@@ -206,7 +206,7 @@ The next slide asks what the nurse should do first, and the one after explains t
 
 An RPN who finds new myoclonus or confusion consults the RN and notifies the prescriber.
 
-What happened: by day 7 the myoclonus had gone, he was oriented, and his kidney function was improving (chapter question 8).` });
+What happened: he was rotated from morphine to hydromorphone at a reduced dose and given SC fluids. By day 7 the myoclonus had gone, he was oriented, and his kidney function was improving (chapter question 8).` });
   S({ k: "10.3 Going deeper · RN required, PN optional", t: "When more opioid makes the pain worse", max: 22, split: .5, left: [
     { steps: ["Dehydration or renal failure", "Opioid **breakdown products** build up", "They **excite the nervous system**", "**Jerking, hallucinations, pain to light touch**"] }], right: [
     { box: "deeper", h: "The trap", b: "It looks like uncontrolled pain, so someone gives **more of the same opioid**." },
@@ -225,7 +225,7 @@ Fentanyl and methadone have no active metabolites, so OIN is less likely with th
 
 "Blue lips" means cyanosis.
 
-Naloxone [opioid antagonist]: one 0.4 mg ampoule is diluted to 10 mL with 0.9% sodium chloride and given in small boluses every 2 minutes until breathing is satisfactory. An Ontario guide gives 0.04 mg (1 mL of this dilution) every 5 to 10 minutes (Queen's University Department of Medicine, n.d.). Follow your organization's protocol for the exact dose and interval. It wears off sooner than most opioids, so watch for recurrence.
+Naloxone [opioid antagonist]: one 0.4 mg ampoule is diluted to 10 mL with 0.9% sodium chloride and given in small boluses every 2 minutes until breathing is satisfactory. It is given IV, or SC or IM if there is no IV access. An Ontario guide gives 0.04 mg (1 mL of this dilution) every 5 to 10 minutes (Queen's University Department of Medicine, n.d.). Follow your organization's protocol for the exact dose and interval. It wears off sooner than most opioids, so watch for recurrence.
 
 Naloxone is not used to "wake up" a client who is dying. Decreased consciousness in the last days is usually caused by the dying process, not by opioids.
 
@@ -241,7 +241,7 @@ Also use pursed-lip breathing and pacing. Teach a plan for breathless episodes. 
 
 Opioids titrated to relieve breathlessness do not hasten death when doses are reassessed as the client's condition changes. Nebulized morphine is not recommended. Lorazepam [benzodiazepine] may be added when anxiety is a large part.
 
-Oxygen tubing tethers the client, and high flows dry the mouth.
+An Ontario guide treats a saturation below 90% as hypoxic. Pulse oximeters can read falsely high in people with darker skin. Oxygen tubing tethers the client, and high flows dry the mouth.
 
 Clinical judgment, 0300. Ms. Ahmadi, 74, has a pleural effusion and comfort-focused goals. RR 30, two- to three-word phrases, SpO₂ 91%, dyspnea 9/10, no breakthrough dose for 6 hours. What do you do first? Sit her up, fan, stay and coach slow breathing, give the ordered SC opioid, reassess in 15 to 30 minutes. Notify the physician or NP if two breakthrough doses do not help. Thirty minutes later: RR 22, full sentences, dyspnea 4/10.` });
   S({ k: "10.4 Pleural effusion", t: "Draining the fluid often brings quick relief", split: .52, max: 22, left: [
@@ -260,7 +260,7 @@ The same thinking applies to malignant ascites and paracentesis. Monitor blood p
   S({ k: "10.5 Nausea and vomiting", t: "Find the trigger, then choose the drug", max: 20, big: true, body: [
     { table: [["Trigger", "Think of", "Watch for"], ["**Drugs,** calcium, uremia", "Haloperidol, metoclopramide, ondansetron", "Restlessness, rigidity; constipation (ondansetron)"], ["**Slow stomach,** irritated gut", "Metoclopramide, domperidone", "**Not in complete bowel obstruction**"], ["**Movement**", "Dimenhydrinate, scopolamine", "Sedation, dry mouth, retention, **delirium**"], ["**Raised pressure** in the skull", "Dexamethasone", "High glucose, insomnia, thrush"]], w: [3.6, 4.4, 4.6], less: 0 },
     { box: "key", b: "Constipation is a common, **overlooked** cause of nausea." }], src: "From Table 10.7 of the chapter. On constipation: Cancer Care Ontario (2010b).",
-    n: `Classes: haloperidol [first-generation antipsychotic]; metoclopramide [dopamine antagonist prokinetic]; ondansetron [5-HT3 receptor antagonist antiemetic]; domperidone [peripheral dopamine antagonist]; dimenhydrinate [antihistamine antiemetic]; scopolamine hydrobromide [anticholinergic]; dexamethasone [corticosteroid], also used in bowel obstruction. Restlessness and rigidity are extrapyramidal effects of the dopamine antagonists. Methotrimeprazine and olanzapine act on several receptors and cause sedation and hypotension.
+    n: `Classes: haloperidol [first-generation antipsychotic]; metoclopramide [dopamine antagonist prokinetic]; ondansetron [5-HT3 receptor antagonist antiemetic]; domperidone [peripheral dopamine antagonist]; dimenhydrinate [antihistamine antiemetic]; scopolamine hydrobromide [anticholinergic]; dexamethasone [corticosteroid], also used in bowel obstruction. Restlessness and rigidity are extrapyramidal effects of the dopamine antagonists. Methotrimeprazine and olanzapine act on several receptors and cause sedation and hypotension. Haloperidol, metoclopramide, domperidone and ondansetron can prolong the QT interval. Domperidone: no more than 30 mg a day. Avoid haloperidol in Parkinson disease.
 
 Anxiety, anticipation and smells also trigger nausea. Rule out bowel obstruction before a prokinetic is given.
 
@@ -314,7 +314,7 @@ Use a consistent nurse and gentle reorientation without arguing.
 
 The trial used oral risperidone [atypical antipsychotic] and haloperidol [first-generation antipsychotic]. If an antipsychotic is used for severe agitation, distressing hallucinations or safety concerns, give the lowest effective dose with close monitoring.
 
-Terminal delirium, in the last days, usually cannot be reversed. The focus is comfort, safety and supporting the family.
+Terminal delirium, in the last days, usually cannot be reversed. The focus is comfort, safety and supporting the family. Benzodiazepines can worsen delirium; in the last days, midazolam may be added when an antipsychotic does not control the agitation.
 
 Role play chapter question 28: Paul asks for haloperidol "on a schedule, so she stays calm."
 
@@ -329,14 +329,14 @@ Depression is not a normal part of dying, and it can be treated. Ask, "What has 
 
 His breaths deepen, then become shallower, then pause for 20 seconds: Cheyne–Stokes breathing. These are expected signs that death is near.
 
-Answers (chapter question 11): turn him onto his side with the head of the bed slightly raised. Explain that the sound comes from secretions he can no longer clear and that he is usually not aware of it. Support the smudging and singing. Do not suction deeply. Glycopyrrolate may reduce new secretions, but it cannot dry those already there. Oxygen does not correct this breathing.` });
+Answers (chapter question 11): turn him onto his side with the head of the bed slightly raised. Explain that the sound comes from secretions he can no longer clear and that he is usually not aware of it. Support the smudging and singing. Do not suction deeply, and do not lay him flat on his back. Glycopyrrolate may reduce new secretions, but it cannot dry those already there. Oxygen does not correct this breathing.` });
   S({ k: "10.7 Signs of approaching death", t: "These signs are expected. Say so before they come", max: 20, big: true, body: [
     { table: [["You see", "It means", "You do"], ["Sleeping, **not eating or drinking**", "Falling brain perfusion", "Mouth care. Sips only if able to swallow"], ["**Cool, mottled** knees and feet", "Circulation is failing", "Light blankets, **no heating pads**"], ["**Pauses** in breathing", "Failing brainstem control", "Explain it. No oxygen for this alone"], ["**Gurgling**", "Pooled secretions", "**Turn to the side.** No deep suction"], ["**Restless,** moaning", "Pain, full bladder, constipation or delirium?", "Check bladder and position; breakthrough dose if pain is suspected"]], w: [3.6, 3.7, 4.8], less: 0 }], src: "From Table 10.8 of the chapter.",
     n: `The physiology in order, though it varies: intake stops and reserve is used up; cardiac output falls and vessels in the skin, limbs and kidneys constrict; the skin mottles; the brain loses perfusion; brainstem control of breathing fails; the swallow and cough reflexes are lost. Urine output falls, the pulse is weak and rapid.
 
 Sleeping: reassure the family and switch essential medications to the SC route. Mottling: stop routine vital signs if they no longer guide care, and prepare the family that death may be hours to days away. Cheyne–Stokes breathing is not usually distressing to the client. For gurgling, raise the head slightly and give an ordered anticholinergic if needed. For restlessness, give an ordered sedative for agitation, and notify the prescriber if distress persists.
 
-A Cochrane review found no measure for noisy breathing better than placebo (Wee & Hillier, 2008). Turning the person and explaining the sound to the family matter most.
+A Cochrane review found no measure for noisy breathing better than placebo once it is established (Wee & Hillier, 2008). In a later trial, an anticholinergic started when the dying phase was recognized made noisy breathing less common (van Esch et al., 2021). Turning the person and explaining the sound to the family matter most.
 
 Try chapter question 34: which findings suggest death within hours to days?` });
   S({ k: "10.7 Comfort-focused care", t: "Stop what no longer helps; keep what does", max: 22, body: [
@@ -366,7 +366,7 @@ Activity: in threes, make the call. The listener says what was missing.` });
   S({ k: "10.7 After death", t: "Pronouncing is not the same as certifying", max: 22, body: [
     { cards: [{ h: "Pronounce", c: "accent3", b: ["An opinion that life has ended", "An **expected** death: any nurse with the knowledge, skill and judgment, **if policy allows**"] }, { h: "Certify", c: "accent2", b: ["The legal **certificate**", "**Never RPNs.** RNs in few cases, and **not in a public hospital**"] }, { h: "Care", c: "accent5", b: ["Time with family **first**", "**Ask** about washing, prayer and touch"] }], dot: true },
     { box: "safety", b: "Coroner's case? **Leave tubes and devices in place.**" }], src: "Source: College of Nurses of Ontario (n.d.-a, n.d.-b).",
-    n: `To pronounce: no central pulse, heart sounds or breath sounds, no response to voice or pain, and fixed pupils. Note the time and who was present.
+    n: `To pronounce, follow your organization's policy for the steps and for how long to look and listen: no response to voice or pain, no breathing and no breath sounds, no central pulse and no heart sounds, and pupils fixed and dilated. Note the time and who was present.
 
 Since July 1, 2025, Ontario RNs in the General Class may complete the Medical Certificate of Death only when all of these apply: an established nurse–patient relationship during the last illness; an expected death with a terminal diagnosis documented by a physician or NP; a predictable decline with no unexpected events; and a death that did not result from MAID. Not in public hospitals, and not if the coroner may be involved or a family member raises concerns. When in doubt, do not complete it.
 

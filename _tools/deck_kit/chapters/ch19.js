@@ -20,9 +20,9 @@ Timing for two hours: measurement and causes, about 45 minutes; organ damage and
 Going Deeper boxes are required for RN students and optional for PN students. Advanced boxes are optional for PN students.` });
   S({ dark: true, k: "Mr. Fortier · Case 1, medical unit, day 2, 0800", t: "The monitor reads 192/112", max: 22, body: [
     { vit: [["Blood pressure", "192/112", "", "bad"], ["Heart rate", "96"], ["Resp. rate", "20"], ["SpO₂", "94%", "room air"], ["Temperature", "37.8 °C"]] },
-    { p: "Daniel Fortier, 61, has bronchitis, hypertension and type 2 diabetes. The cuff went on as he **climbed back into bed** after walking to the bathroom. “I've got a **bit of a headache**, but I've had worse.”" },
+    { p: "Daniel Fortier, 61, has influenza and a COPD exacerbation, with hypertension and type 2 diabetes. The cuff went on as he **climbed back into bed** after walking to the bathroom. “I've got a **bit of a headache**, but I've had worse.”" },
     { box: "ask", b: "You are the RPN. What do you do first? What could be raising this number?" }],
-    n: `Long-haul truck driver. Smokes about 15 cigarettes a day; his partner says he snores like a freight train. Home medications: irbesartan/hydrochlorothiazide [ARB/thiazide diuretic single-pill combination] 300/25 mg daily and metformin [biguanide]. Prednisone [corticosteroid] 40 mg daily was started on admission.
+    n: `Long-haul truck driver. Smokes about 15 cigarettes a day; his partner says he snores like a freight train. Home medications: irbesartan/hydrochlorothiazide [ARB/thiazide diuretic single-pill combination] 300/25 mg daily and metformin [biguanide]. Prednisone [corticosteroid] 40 mg daily was started on admission, and his home medications were ordered to continue. He arrived after the morning medication round, so no dose of irbesartan/hydrochlorothiazide was given yesterday.
 
 Answers (chapter questions 1 and 2). First: quickly screen him for signs of organ damage and repeat the reading with the standardized technique; do not treat a number taken just after activity. Contributors: prednisone, walking just before the reading, and possible sleep apnea.` });
 
@@ -126,7 +126,7 @@ The left ventricle thickens and stiffens, so it fills poorly and the client beco
 
 For stroke, also do a neurological check. For breathlessness, consult the RN or provider if SpO₂ is falling or work of breathing increases.
 
-Also in the table: blurred vision or visual loss needs urgent assessment if new with very high pressure; calf pain on walking, relieved by rest, with cool pale feet and weak pulses suggests peripheral artery disease: report non-healing wounds.` });
+Also in the table: blurred vision or visual loss needs urgent assessment if new with very high pressure; calf pain on walking, relieved by rest, with cool, pale feet (in darker skin, a foot that looks grey or ashen beside the other one) and weak pulses suggests peripheral artery disease: report non-healing wounds.` });
   S({ k: "19.4 The brain", t: "Two ways high pressure causes a stroke", split: .42, max: 22, left: [
     { ul: ["**Blocked:** plaque and clots in arteries to the brain", "**Bleeding:** small deep arteries weaken and rupture", "Repeated small injuries add to **vascular dementia**"] },
     { box: "safety", b: "**Do not lower the BP** unless ordered. Stroke protocols set their **own targets**." }], right: [{ fig: "f5" }], src: "Sources: Rabi et al. (2020); Emergency Care BC (2020), for blood pressure in stroke.",
@@ -155,16 +155,18 @@ Evaluate: recheck in the time set by agency policy and the care plan; if pressur
     { table: [["Behaviour", "Aim", "How you help"], ["**Sodium**", "Less than **2,000 mg** a day", "Read labels: breads, mixed dishes, **processed meats**"], ["**Activity**", "**150–300 minutes** a week, moderate aerobic", "Brisk walking counts"], ["**Potassium**", "More fruit and vegetables", "**Not** if at risk of high potassium"], ["**Alcohol**", "Less; **2 or fewer** standard drinks a week is low risk", "Ask how many **per week**"], ["**Tobacco**", "Stop", "Offer **support and referral**"]], w: [2.2, 4.7, 5.1], less: 0 }], src: "Sources: Goupil et al. (2025); Health Canada (2018), for sodium in foods; Paradis et al. (2023), for alcohol.",
     n: `More than 70% of sodium in a Western diet comes from processed foods. Caution with potassium in kidney disease and with ACE inhibitors, ARBs or spironolactone; check potassium before recommending potassium-based salt substitutes. Three to six drinks a week is moderate risk.
 
-Weight loss lowers blood pressure; the waist aim is under 102 cm for men or 88 cm for women (Rabi et al., 2020). Use non-stigmatizing language and small, specific goals.` });
+Eating pattern: the DASH (Dietary Approaches to Stop Hypertension) pattern is vegetables, fruit, whole grains, low-fat dairy and plant protein, with less saturated fat. Calcium and magnesium supplements are not recommended for lowering blood pressure (Rabi et al., 2020).
+
+Weight loss lowers blood pressure; the waist aim is under 102 cm for men or 88 cm for women (Rabi et al., 2020). Lower cut-offs, 90 cm in men and 80 cm in women, are used for people of Asian or South and Central American descent (Punthakee et al., 2018). Use non-stigmatizing language and small, specific goals.` });
   S({ dark: true, k: "Ms. Mensah · Case 2, community health centre", t: "A pharmacy kiosk said 146/92", max: 22, body: [
-    { vit: [["Pharmacy kiosk", "146/92"], ["Office average", "142/90", "", "bad"], ["Home average", "138/86", "one week", "bad"], ["10-year risk", "< 20%"]] },
+    { vit: [["Pharmacy kiosk", "146/92"], ["Office average", "138/88", "", "bad"], ["Home average", "136/86", "one week", "bad"], ["10-year risk", "< 20%"]] },
     { p: "Abena Mensah, 44, feels well. No diabetes, kidney disease or cardiovascular disease. Four or five standard drinks of wine a week; a **food-court lunch** most workdays. She “might still want **one more child**.”" },
     { box: "ask", b: "Does she have hypertension? Does she need medication today? What would you teach first?" }],
     n: `She uses a copper intrauterine device. Her mother had a stroke at 63. Potassium 4.2, creatinine 74, urine albumin-to-creatinine ratio 1.2 and ECG are normal.
 
-Answers (chapter questions 16, 17 and 18). Yes: office and home averages are both 130/80 or higher. She is not at high risk and her home systolic is 130 to 139, so lifestyle change comes first, with reassessment in 3 to 6 months. Teach sodium, activity, alcohol and home monitoring.
+Answers (chapter questions 16, 17 and 18). Yes: office and home averages are both 130/80 or higher. She is not at high risk and both averages are below 140/90, so lifestyle change comes first, with reassessment in 3 to 6 months. Teach sodium, activity, alcohol and home monitoring.
 
-Later her home average is 141/89, and perindopril/indapamide is prescribed. Her wish for another child now matters a great deal: see question 19.` });
+Five months later, despite less salt and more walking, her home average is 144/92, and perindopril/indapamide is prescribed. Her wish for another child now matters a great deal: see question 19.` });
   S({ k: "19.6 Drug therapy", t: "Two drugs in one pill, then step up", split: .56, max: 22, left: [
     { steps: ["**Two first-line drugs,** low dose, ideally **one pill**", "**Increase** the dose", "**Add amlodipine**", "**Add spironolactone,** and/or refer to a specialist"] },
     { p: "First-line: ACE inhibitor **or** ARB; thiazide or thiazide-like diuretic; long-acting dihydropyridine calcium channel blocker." }], right: [
@@ -178,12 +180,18 @@ If an order would combine an ACE inhibitor with an ARB, do not give it: hold the
 
 Calculation, question 24: 12.5 mg from 25 mg scored tablets is half a tablet. Frailty, falls risk, orthostatic hypotension and goals of care may justify a higher target.` });
   S({ k: "19.6 Nursing safety", t: "What to watch for with each drug", max: 19, big: true, body: [
-    { table: [["Drug", "Watch for", "Before you give it, and when to hold"], ["**Ramipril, perindopril**", "Dry cough, high potassium, **angioedema**", "BP. **Hold and notify:** below the ordered parameter, symptomatic low BP, or potassium or creatinine up significantly"], ["**Irbesartan, candesartan**", "Dizziness, high potassium", "As above"], ["**Hydrochlorothiazide, indapamide**", "**Low potassium,** dehydration", "BP. **Report low potassium before the dose.** Give in the morning"], ["**Amlodipine**", "**Ankle swelling,** headache, flushing", "BP. Check for other signs of heart failure"], ["**Spironolactone**", "**High potassium**", "Potassium, creatinine. **Report urine below 30 mL/h**"], ["**Metoprolol**", "Slow pulse, low BP, worse heart failure, wheeze, **hides low glucose**", "**Apical rate** and BP. **Withhold below 60** unless ordered otherwise. **Never stop suddenly**"]], w: [3.1, 3.5, 5.6], less: 0 }], src: "From Table 19.12 of the chapter.",
+    { table: [["Drug", "Watch for", "Before you give it, and when to hold"], ["**Ramipril, perindopril**", "Dry cough, high potassium, **angioedema**", "BP. **Hold and notify:** below the ordered parameter, symptomatic low BP, potassium above the reference range, or creatinine up more than 30% from baseline"], ["**Irbesartan, candesartan**", "Dizziness, high potassium", "As above"], ["**Hydrochlorothiazide, indapamide**", "**Low potassium, low sodium,** gout, dehydration", "BP. **Report low potassium before the dose.** Give in the morning"], ["**Amlodipine**", "**Ankle swelling,** headache, flushing", "BP. Check for other signs of heart failure"], ["**Spironolactone**", "**High potassium**", "Potassium, creatinine. **Report urine below 30 mL/h**"], ["**Metoprolol**", "Slow pulse, low BP, worse heart failure, wheeze, **hides low glucose**", "**Apical rate** and BP. **Withhold below 60** unless ordered otherwise. **Never stop suddenly**"]], w: [3.1, 3.5, 5.6], less: 0 }], src: "From Table 19.12 of the chapter.",
     n: `Classes: ramipril, perindopril [ACE inhibitors]; irbesartan, candesartan [angiotensin II receptor blockers]; hydrochlorothiazide [thiazide diuretic]; indapamide [thiazide-like diuretic]; amlodipine [dihydropyridine calcium channel blocker]; spironolactone [mineralocorticoid receptor antagonist, potassium-sparing diuretic]; metoprolol [beta-1 selective blocker].
 
-ARBs can cause angioedema too, less often. Low potassium increases the risk of dysrhythmias, especially with digoxin. For amlodipine, hold and notify if BP is below the ordered parameter or the client is symptomatic. Nifedipine extended-release is in the same class: do not crush the tablets. High potassium can cause fatal dysrhythmias. For spironolactone take extra care with an ACE inhibitor or ARB, in kidney disease and in older adults; no potassium supplements or salt substitutes unless prescribed. Withhold metoprolol and notify the prescriber; taper it as directed.
+ARBs can cause angioedema too, less often. Low potassium increases the risk of dysrhythmias, especially with digoxin. For amlodipine, hold and notify if BP is below the ordered parameter or the client is symptomatic. Nifedipine extended-release is in the same class: do not crush the tablets, and avoid grapefruit and grapefruit juice, which can as much as double its blood level (Bayer Inc., 2023). Thiazides can also raise uric acid, glucose and calcium: teach the client to report new confusion, nausea, unsteadiness or a painful, swollen joint. High potassium can cause fatal dysrhythmias. For spironolactone take extra care with an ACE inhibitor or ARB, in kidney disease and in older adults; no potassium supplements or salt substitutes unless prescribed. Withhold metoprolol and notify the prescriber; taper it as directed.
 
 When an order has no parameter and you are concerned about a low reading, hold the dose and consult before giving it.
+
+In chronic kidney disease with albuminuria, an ACE inhibitor or ARB is the preferred first drug. Creatinine often rises a little in the first weeks; the drug is continued unless it rises by more than 30% within 4 weeks of starting or of a dose increase (KDIGO CKD Work Group, 2024).
+
+Sick days: with vomiting, diarrhea or poor intake, report to the prescriber before giving ACE inhibitors, ARBs, diuretics or NSAIDs.
+
+Other drugs you will see (Table 19.12): clonidine, diltiazem, verapamil, hydralazine, furosemide. Never stop clonidine suddenly: blood pressure can rebound.
 
 Before this slide, ask chapter question 23.` });
   d.q("q22", { k: "Ms. Mensah · on the phone to the clinic", t: "“A bit puffy this afternoon”", why: [["D", "Lip swelling on an ACE inhibitor suggests **angioedema,** which can progress to airway obstruction"], ["Not A", "Waiting risks a blocked airway"], ["Not B", "Ice does not protect the airway, and she keeps taking the drug"], ["Not C", "It continues the drug that caused the swelling"]],
@@ -207,11 +215,13 @@ Take pills at the same time every day.` });
     { box: "safety", h: "Do not lower the pressure quickly without an order and a plan", b: "No extra doses, no “as needed” medications. The brain, heart and kidneys can **lose their blood flow**." }], src: "Source: Emergency Care BC (2020).",
     n: `A headache in a non-pregnant person, or a nosebleed, is not by itself evidence of organ damage. Do not give immediate-release nifedipine to drop the number quickly without an order and a plan.
 
-Triggers: stopping medication, NSAIDs, decongestants or stimulants, kidney disease, pheochromocytoma.
+The chapter's plain name for urgency is severe hypertension without acute organ damage. The word "urgency" can mislead: this pressure needs a plan, not rapid lowering.
+
+Triggers: stopping medication, NSAIDs, decongestants or stimulants, kidney disease, pheochromocytoma. Look for a cause you can fix while the plan is made: pain, recent exertion, a missed dose of a home medication, or a drug that raises pressure.
 
 Going Deeper, RN required and PN optional: in chronic hypertension the brain gets used to a higher pressure. A sudden drop to a "normal" value can fall below that person's lower limit. Most emergencies are treated by lowering pressure by a controlled 20% to 25% in the first hour. Exceptions include aortic dissection. Chapter question 31.
 
-Advanced, optional for PN students: IV labetalol and other high-alert infusions, titrated by RNs, usually in critical care. Keep the client lying down during IV labetalol and for about 3 hours afterward (Sandoz Canada Inc., 2022). Question 32 is a pump calculation.` });
+Advanced, optional for PN students: IV labetalol and other high-alert infusions, titrated by RNs, usually in critical care. Keep the client lying down during IV labetalol and for about 3 hours afterward (Sandoz Canada Inc., 2022). Question 32 is a pump calculation. In acute ischemic stroke, a client eligible for thrombolysis has pressure lowered and kept below 185/110 mmHg before and during thrombolysis and for the next 24 hours (Heart and Stroke Foundation of Canada, 2022). Question 33.` });
   S({ k: "19.7 Red flags", t: "Severe pressure plus one of these: call now", max: 21, body: [
     { cards: [{ h: "Brain", c: "accent2", b: ["Headache **with** confusion, drowsiness, vomiting", "**Weakness, droop,** speech", "**Seizure**"] }, { h: "Heart and lungs", c: "accent4", b: ["**Chest pain**", "Sudden breathlessness", "Falling **SpO₂**"] }, { h: "Aorta", c: "accent1", b: ["**Tearing** pain", "Arms differ by **more than 20** mmHg"] }, { h: "Eyes, kidneys", c: "accent3", b: ["Blurred or **lost vision**", "**Falling urine,** blood in urine"] }], cols: 4, dot: true },
     { box: "safety", b: "**Rapid response,** or 911 in the community. **No symptoms?** Repeated readings above 180 or 120: notify the provider **promptly**." }], src: "Source: Emergency Care BC (2020).",
@@ -221,11 +231,11 @@ Aortic pain can be in the chest, back or abdomen, with new pulse deficits. Kidne
 
 Do not lower blood pressure in a person with suspected acute ischemic stroke unless ordered.
 
-Then try chapter questions 27 and 30. RN level: question 28, tearing pain between the shoulder blades.` });
+Then try chapter questions 27, 28 and 30. Question 28 is tearing pain between the shoulder blades.` });
   S({ dark: true, k: "Mr. Fortier · 0830, day 2", t: "Urgency or emergency?", max: 22, body: [
     { p: "Standardized average **186/108**. Alert, clear speech, equal grip. No chest pain or change in vision. Potassium **3.3**. His morning medications are due at **0900**. His next vital signs are due at **1200**." },
     { box: "ask", h: "Discuss: you are the RPN", b: ["Can this wait until 1200?", "**Whom** do you call, and what do you ask for?", "What is a **safe goal** for the next several hours?"], dot: true }],
-    n: `Answers (chapter questions 5 and 6). It does not wait. Notify the RN and the provider now with SBAR: the average, no red flags, four missed days, the cold product and ibuprofen, and the morning results, including potassium and creatinine. Ask about restarting his medication, stopping the cold product and ibuprofen, and the potassium. Do not give anything extra to drop the number quickly.
+    n: `Answers (chapter questions 5 and 6). It does not wait. Notify the RN and the provider now with SBAR: the average, no red flags, four missed days, the cold product and ibuprofen, and the morning results, including potassium and creatinine. Ask about his 0900 irbesartan/hydrochlorothiazide, stopping the cold product and ibuprofen, and the potassium. Do not give anything extra to drop the number quickly.
 
 The goal is a gradual fall over hours to days with no new symptoms, not a normal reading within the hour.` });
   S({ dark: true, k: "Mr. Fortier · day 2 to day 3", t: "Is he on track?", max: 21, body: [
@@ -253,11 +263,13 @@ Points to listen for: signs of organ damage mean you never delay escalation to r
 
   d.part("Special populations and equity");
   S({ k: "19.8 Pregnancy", t: "Its own thresholds and medicines", max: 21, body: [
-    { cards: [{ h: "Thresholds", c: "accent3", b: ["**140/90** or higher: hypertension", "**160/110** or higher: **severe,** treat urgently", "**Preeclampsia:** gestational hypertension with new protein in urine, or other adverse conditions in mother or fetus"] }, { h: "Medicines", c: "accent5", b: ["**No ACE inhibitor, no ARB**", "Severe: oral nifedipine, IV hydralazine or IV labetalol", "**Magnesium sulfate** is for seizures, not for BP"] }], dot: true },
-    { box: "safety", h: "Up to 6 weeks after birth", b: "**Severe headache, visual change, upper abdominal pain, breathlessness:** warning signs of preeclampsia" }], src: "Sources: Magee et al. (2014); Magee et al. (2022); Emergency Care BC (2020), for 6 weeks.",
+    { cards: [{ h: "Thresholds", c: "accent3", b: ["**140/90** or higher: hypertension", "**160/110** or higher: **severe,** treat urgently", "**Preeclampsia:** gestational hypertension with new protein in urine, or other adverse conditions in mother or fetus"] }, { h: "Medicines", c: "accent5", b: ["**No ACE inhibitor, no ARB**", "Severe: short-acting oral nifedipine, oral or IV labetalol, IV hydralazine", "**Magnesium sulfate** is for seizures, not for BP"] }], dot: true },
+    { box: "safety", h: "Up to 6 weeks after birth", b: "**Severe headache, visual change, upper abdominal pain, breathlessness:** warning signs of preeclampsia" }], src: "Sources: Magee et al. (2022); Emergency Care BC (2020), for 6 weeks.",
     n: `The diagnosis is based on the average of at least two readings taken at least 15 minutes apart in the same arm. Either value, systolic or diastolic, is enough. Before 20 weeks it is chronic; at or after 20 weeks, gestational.
 
-Fetal heart rate is monitored until pressure is stable. Nifedipine [dihydropyridine calcium channel blocker], hydralazine [direct vasodilator], labetalol [alpha- and beta-adrenergic blocker], magnesium sulfate [anticonvulsant electrolyte].
+Fetal heart rate is monitored continuously until pressure is stable. Pregnancy is the one setting in this chapter where short-acting nifedipine is used to lower pressure quickly. It is given only on an order, and the capsule is swallowed whole. Nifedipine [dihydropyridine calcium channel blocker], hydralazine [direct vasodilator], labetalol [alpha- and beta-adrenergic blocker], magnesium sulfate [anticonvulsant electrolyte].
+
+Ongoing treatment in pregnancy: labetalol, methyldopa [centrally acting alpha-2 adrenergic agonist] or long-acting nifedipine. Treatment starts at 140/90 mmHg and aims for a diastolic pressure of 85 mmHg. A person who takes an ACE inhibitor or ARB and plans a pregnancy is usually changed to another drug first (Magee et al., 2022).
 
 People at increased risk of preeclampsia: low-dose acetylsalicylic acid at bedtime, started before 16 weeks, is recommended.
 
@@ -276,6 +288,8 @@ Before this slide, ask chapter question 29, the order of the steps. After it, tr
 
 Cultural safety is defined by the person receiving care. Reflect on your own assumptions and the power you hold. Follow-up can be by telephone, home monitor, or with nursing station staff. Connect with Indigenous patient navigators and community health representatives.
 
+Ask whether cost keeps the client from filling prescriptions or buying a monitor, and involve the pharmacist or social worker to find drug coverage. Registered First Nations and recognized Inuit clients are covered for prescription drugs and for medical supplies and equipment through the federal Non-Insured Health Benefits program (Indigenous Services Canada, 2026).
+
 Do not assume a client is low-risk because they are young or feel well.
 
 Then try chapter question 36: Ms. Lavallée, in a fly-in community.` });
@@ -285,5 +299,5 @@ Then try chapter question 36: Ms. Lavallée, in a fly-in community.` });
 Closing activity, two minutes: in pairs, name two errors that make a reading falsely high, two drugs to ask about, and two red flags.
 
 For next time: Case 1 and Case 2 online, and the practice questions for sections 19.1 to 19.8.`);
-  d.closing(["Betts", "Chiu", "College of Nurses of Ontario. (2026a)", "College of Nurses of Ontario. (2026b)", "College of Nurses of Ontario. (2025)", "DeGuire", "Emergency Care BC", "Freeman", "Goupil", "Health Canada", "Hulisz", "Kelly", "Magee, L. A., Pels", "Magee, L. A., Smith", "National Council", "Oparil", "Paradis", "Rabi", "Sandoz"]);
+  d.closing(["Bayer", "Betts", "Chiu", "College of Nurses of Ontario. (2026a)", "College of Nurses of Ontario. (2026b)", "College of Nurses of Ontario. (2025)", "DeGuire", "Emergency Care BC", "Freeman", "Goupil", "Health Canada", "Heart and Stroke Foundation of Canada. (2022)", "Hulisz", "Indigenous Services", "Kelly", "Kidney Disease", "Magee", "National Council", "Oparil", "Paradis", "Punthakee", "Rabi", "Sandoz"]);
 };

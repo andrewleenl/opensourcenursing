@@ -96,9 +96,9 @@ Reflect: what cues pointed to withdrawal rather than "behaviour"? He left on a s
 
 Use the Code White or personal alarm when violence occurs or is likely, and report the incident.
 
-Restraint: Ontario's Patient Restraints Minimization Act, 2001 permits physical or chemical restraint only when needed to prevent serious bodily harm. Follow policy, and monitor and reassess any restrained client. After a Code White or restraint, the team debriefs, offers the client a debrief within 72 hours, and revises the care plan.
+Restraint: Ontario's Patient Restraints Minimization Act, 2001 permits physical or chemical restraint only when needed to prevent serious bodily harm. Follow policy, and monitor and reassess any restrained client. After a Code White or restraint, the team debriefs and revises the care plan. One Canadian tool suggests offering the client a debrief within 72 hours.
 
-Discuss chapter question 19: a man who uses fentanyl daily is sweating and yawning. His next withdrawal dose is 2 hours away. He shouts, paces and says, "Nobody here cares if I get sick." What do you do?` });
+Discuss chapter question 19: a man who uses fentanyl daily is sweating and yawning. His next dose of withdrawal medication is 2 hours away. He shouts, paces and says, "Nobody here cares if I get sick." What do you do?` });
 
   d.part("Alcohol withdrawal");
   S({ k: "11.2 Why it happens", t: "A weak brake and an oversized accelerator", max: 22, split: .52, left: [
@@ -113,9 +113,9 @@ Repeated episodes becoming worse is called kindling.
 
 Intoxication itself is dangerous too: at higher levels, alcohol causes stupor, respiratory depression, aspiration and death.` });
   S({ k: "11.2 Timeline", t: "Count the hours from the last drink", max: 20, big: true, body: [
-    { table: [["Usual onset", "Phase", "You see"], ["**6 to 12 h**", "Minor withdrawal", "Tremor, sweating, anxiety, nausea, fast heart rate"], ["**12 to 24 h**", "Hallucinosis", "Sees, feels or hears things, but is **oriented**"], ["**24 to 48 h**", "Seizures", "Generalized, often single or a brief cluster"], ["**48 to 72 h**", "**Delirium tremens**", "**Confusion,** agitation, fever, very fast heart rate, heavy sweating"]], w: [2.2, 3, 7], less: 0 },
-    { box: "safety", b: "A **focal** seizure, one **after 48 hours,** or one with **fever or head trauma** needs another cause ruled out." }], src: "Source: Bayard et al. (2004).",
-    n: `Minor symptoms can start while the blood alcohol level is still measurable. Symptoms in each phase can last several days.
+    { table: [["Usual onset", "Phase", "You see"], ["**6 to 12 h**", "Minor withdrawal", "Tremor, sweating, anxiety, nausea, fast heart rate"], ["**8 to 48 h**", "Seizures", "Generalized, often single or a brief cluster"], ["**12 to 24 h**", "Hallucinosis", "Sees, feels or hears things, but is **oriented**"], ["**48 to 72 h**", "**Delirium tremens**", "**Confusion,** agitation, fever, very fast heart rate, heavy sweating"]], w: [2.2, 3, 7], less: 0 },
+    { box: "safety", b: "A **focal** seizure, one **after 48 hours,** or one with **fever or head trauma** needs another cause ruled out." }], src: "Sources: Bayard et al. (2004); American Society of Addiction Medicine (2020).",
+    n: `Minor symptoms can start while the blood alcohol level is still measurable. Symptoms in each phase can last several days. The risk of a seizure is highest at about 24 hours, and a seizure can come before other clear signs of withdrawal.
 
 Delirium tremens carries a mortality of roughly 1% to 5%. The risk is higher with acute medical illness, daily heavy drinking, and past delirium tremens or withdrawal seizures.
 
@@ -184,7 +184,7 @@ Discuss chapter question 18: which of four clients would you assign to an RPN?` 
     { box: "judgment", b: "An emergency: **reversible if treated early**." }], src: "Source: Galvin et al. (2010).",
     n: `Brain cells need thiamine [vitamin B1] to turn glucose into energy. The body stores only a few weeks' supply. A glucose load suddenly raises the demand and can tip a client into acute injury. Untreated, many survivors develop Korsakoff syndrome: severe difficulty forming new memories, with confabulation. It is often permanent.
 
-Treatment when Wernicke encephalopathy is suspected: 200 mg three times daily, preferably IV, before any carbohydrate. Follow the order set. For low-risk withdrawal, oral thiamine 200 mg daily is advised, but absorption is limited in people who drink heavily.
+Treatment when Wernicke encephalopathy is suspected: the Canadian guideline suggests parenteral thiamine 200 to 300 mg daily for at least 5 days, then oral thiamine. European guidelines recommend a higher dose, 200 mg three times daily, preferably IV, before any carbohydrate. Follow the order set. For low-risk withdrawal, oral thiamine 200 mg daily is advised, but absorption is limited in people who drink heavily.
 
 Case: a 52-year-old with pneumonia drinks about 10 drinks a day. On day two he cannot recall the nurse's name, walks with a wide stance and has jerky eye movements. His CIWA-Ar is 6. What do you do? Check glucose and SpO₂, notify urgently for parenteral thiamine, hold dextrose until thiamine is given unless he is hypoglycemic, and start fall precautions. Also consider hypoglycemia, hypoxemia, head injury and delirium from infection.` });
   S({ k: "11.3 Electrolytes", t: "Feeding can make low levels lower", max: 22, body: [
@@ -199,7 +199,7 @@ Older adults: the same amount of alcohol produces a higher blood level. Withdraw
     { vit: [["Seizure", "90 s"], ["Breathing", "10 / min", "snoring", "bad"], ["SpO₂", "88%", "room air", "bad"], ["Glucose", "3.4", "4.0–11.0", "bad"], ["Orders", "4", "just written"]] },
     { p: "He is drowsy and confused. The orders are lorazepam IV, thiamine 200 mg IV, dextrose IV and magnesium IV." },
     { box: "ask", b: "Put your first three actions in order. Say why each one comes before the next." }],
-    n: `The RPN found him in a generalized tonic-clonic seizure and called for the RN.
+    n: `The RPN had given lorazepam 2 mg by mouth at 0210, 0310 and 0410 under the symptom-triggered order, and by 0510 his CIWA-Ar had fallen from 18 to 9. At 0600 the RPN found him in a generalized tonic-clonic seizure and called for the RN.
 
 Answers (chapter questions 5 to 7). First: turn him onto his side, open his airway, suction as needed and give oxygen, while help is called. The snoring and SpO₂ of 88% are partial airway obstruction. Second: treat the low glucose, with thiamine before or with the dextrose. Then lorazepam to prevent another seizure, once the airway is secure, because a sedative could worsen his breathing.
 
@@ -243,13 +243,13 @@ Points to listen for: a sleeping pill such as lorazepam together with alcohol ad
   d.part("Opioids");
   S({ k: "11.5 The unregulated supply", t: "Nobody knows what is in it", split: .56, max: 22, left: [
     { ul: ["**Fentanyl:** tiny differences can kill", "**Nitazenes:** may need more naloxone"] },
-    { cards: [{ h: "Naloxone does not reverse", c: "accent2", b: ["**Benzodiazepines** mixed into opioids", "**Xylazine:** sedation, slow heart, low blood pressure"] }], dot: true },
-    { box: "canada", b: "In 2025, an average of **15 opioid deaths a day**." }], right: [{ fig: "f6" }], src: "Sources: Public Health Agency of Canada (2025, 2026); Health Canada (2025).",
+    { cards: [{ h: "Naloxone does not reverse", c: "accent2", b: ["**Benzodiazepines** mixed into opioids", "**Xylazine** and **medetomidine:** sedation, slow heart, low blood pressure"] }], dot: true },
+    { box: "canada", b: "In 2025, an average of **15 opioid deaths a day**." }], right: [{ fig: "f6" }], src: "Sources: Public Health Agency of Canada (2025, 2026); Health Canada (2025); Ontario Poison Centre (2026).",
     n: `The picture: two milligrams of fentanyl beside a U.S. one-cent coin, described by the U.S. Drug Enforcement Administration as a lethal dose for most people.
 
 Opioid-related deaths fell 23% in 2025, to 5,608. The crisis is driven mainly by a toxic, unpredictable unregulated supply, not by heroin or diverted prescriptions.
 
-Nitazenes are highly potent synthetic opioids. Larger or repeated naloxone doses may be needed. Xylazine is a veterinary sedative. Its wounds are severe, heal slowly and can appear away from injection sites.
+Nitazenes are highly potent synthetic opioids. Larger or repeated naloxone doses may be needed. Xylazine is a veterinary sedative. Its wounds are severe, heal slowly and can appear away from injection sites. Medetomidine is another veterinary sedative, now found in Ontario's unregulated opioid supply. Its sedation persists after naloxone. Withdrawal can begin within 4 to 6 hours of the last use, with vomiting, tremor, a fast heart rate and severe hypertension: report these signs at once.
 
 Before this slide, ask chapter question 26: after two doses of naloxone he breathes at 12 a minute but stays deeply sedated, heart rate 48, blood pressure 86/50. What is going on? A non-opioid sedative such as xylazine is likely contributing. Keep supporting airway, breathing and circulation.` });
   S({ k: "11.5 and 11.6 Two opposite pictures", t: "Too much opioid, or too little?", max: 20, big: true, body: [
@@ -265,15 +265,15 @@ After a time without opioids, tolerance falls. A return to the usual amount can 
 
 Activity (chapter question 34): sort six clients by the state each one suggests.` });
   S({ k: "11.5 Responding to toxicity", t: "Breathe for them first. Then give naloxone", max: 22, split: .54, left: [
-    { steps: ["**Shout,** firm sternal rub. Call a code or rapid response", "**Open the airway; bag-mask** with oxygen", "**Naloxone,** as ordered", "No pulse? **CPR**", "**Keep watching:** toxicity can return"] }], right: [
+    { steps: ["**Shout,** firm sternal rub. Call a code or rapid response", "**Breathing and pulse** together, 10 seconds. No pulse? **CPR**", "**Open the airway; bag-mask** with oxygen", "**Naloxone,** as ordered", "**Keep watching:** toxicity can return"] }], right: [
     { box: "key", h: "The goal of naloxone", b: "**Adequate breathing,** not full wakefulness" },
     { box: "safety", h: "Too much, too fast", b: "Sudden withdrawal: vomiting, agitation, a fast heart" },
-    { box: "meds", h: "After the last IV or IM dose", b: "Observe for at least **6 hours**" }], src: "Source: Centre intégré universitaire de santé et de services sociaux de la Capitale-Nationale (n.d.).",
-    n: `Suction if needed. Without IV access, give intramuscular or intranasal naloxone [opioid antagonist]. Naloxone is not a substitute for breathing support.
+    { box: "meds", h: "After the last IV or IM dose", b: "Observe for at least **6 hours**" }], src: "Sources: Centre intégré universitaire de santé et de services sociaux de la Capitale-Nationale (n.d.); Heart and Stroke Foundation of Canada (2025).",
+    n: `Suction if needed. Without IV access, give intramuscular or intranasal naloxone [opioid antagonist]. Naloxone is not a substitute for breathing support. If there is no pulse, start CPR: naloxone must not delay or interrupt it. Recheck the pulse often.
 
-The 6 hours come from Quebec's antidote guidance. Naloxone can wear off before the opioid does.
+The 6 hours come from Quebec's antidote guidance. After a sustained-release opioid was swallowed, the observation period is at least 12 hours. Naloxone can wear off before the opioid does.
 
-Take-home kits: nasal spray 4 mg/0.1 mL, one spray in one nostril, a second dose with a new device if there is no response; or 0.4 mg/1 mL for injection into the thigh or upper arm muscle. No prescription is needed in suspected opioid overdose emergencies.
+Take-home kits: nasal spray 4 mg/0.1 mL, one spray in one nostril, and a second dose in the other nostril with a new device if there is no response after 2 to 3 minutes; or 0.4 mg/1 mL for injection into the thigh or upper arm muscle. No prescription is needed in suspected opioid overdose emergencies.
 
 If the client wakes in withdrawal, explain what happened, keep them safe, and notify the prescriber so it can be treated.
 
@@ -307,7 +307,7 @@ Activity: in pairs, make the call.` });
 
 Naloxone in the product discourages injection. Under the tongue, very little is absorbed.
 
-Methadone [opioid agonist] is high-alert: a long, variable half-life causes delayed toxicity, especially in the first week and after dose increases. Check sedation and respiratory rate, and hold for sedation per order and notify. Verify the dose and the last dispensed dose with the community pharmacy. ECG for QTc as ordered. Sedation adds to that of benzodiazepines, alcohol and gabapentinoids.
+Methadone [opioid agonist] is high-alert: a long, variable half-life causes delayed toxicity, especially in the first week and after dose increases. Check sedation and respiratory rate, and hold for sedation per order and notify. Verify the dose and the last dispensed dose with the community pharmacy. Ask whether doses were missed and report them before you give the dose: Canadian guidance has the prescriber lower methadone after 3 missed doses in a row and adjust buprenorphine after 6 or more missed days. ECG for QTc as ordered. Sedation adds to that of benzodiazepines, alcohol and gabapentinoids.
 
 Slow-release oral morphine is second line. Swallow capsules whole unless the product allows sprinkling. Crushing or chewing releases the full dose at once.
 
@@ -334,14 +334,14 @@ Before this slide, ask chapter question 30: what is the best plan the day after 
   d.part("Stimulants, tobacco and cannabis");
   S({ k: "11.7 Stimulant toxicity", t: "Everything runs too fast and too hot", split: .56, max: 22, left: [
     { ul: ["**Agitated,** paranoid, large pupils, **sweating**", "Fast heart, high blood pressure", "**Chest pain?** Treat as a possible heart attack: ECG, call"] },
-    { cards: [{ h: "Do", c: "accent5", b: ["**Quiet room,** few people", "**Take the temperature early.** If high, cool quickly", "**Benzodiazepine** as ordered", "Fluids; watch for **dark urine**"] }], dot: true }], right: [{ fig: "f10" }], src: "Source: O'Malley and O'Malley (2022).",
+    { cards: [{ h: "Do", c: "accent5", b: ["**Quiet room,** few people", "**Take the temperature early.** If high, cool quickly", "**Benzodiazepine** as ordered", "Fluids; watch for **dark urine**"] }], dot: true }], right: [{ fig: "f10" }], src: "Source: Chary (2026a).",
     n: `Cocaine's effects are intense and short. Methamphetamine lasts many hours. The sweating helps you tell this from anticholinergic toxicity, in which the skin is hot and dry.
 
 Heat and exertion break down muscle (rhabdomyolysis). This releases potassium, myoglobin and creatine kinase and injures the kidneys. Monitor the heart rhythm continuously as ordered, report raised potassium, creatinine or creatine kinase, and keep strict intake and output. Dangers: ischemia, aortic dissection, arrhythmia, stroke, seizures.
 
-Notify the provider immediately for a high temperature. Cool with ice packs or a cooling device, remove blankets, and give cool IV fluids as ordered. Watch RR and SpO₂ after a benzodiazepine, especially if opioids may be involved. Struggling against restraint without sedation may add to heat and muscle breakdown. For chest pain, follow acute coronary syndrome protocols as ordered. For a seizure, protect the airway, time it, notify, and give a benzodiazepine as ordered. Check glucose. Never use a urine drug screen alone to make a decision or to judge the client.
+Notify the provider immediately for a high temperature. Cool with ice packs or a cooling device, remove blankets, and give cool IV fluids as ordered. Watch RR and SpO₂ after a benzodiazepine, especially if opioids may be involved. Struggling against restraint without sedation may add to heat and muscle breakdown. Acetaminophen and other antipyretics do not help. For chest pain, follow acute coronary syndrome protocols as ordered. After cocaine, expect a benzodiazepine first, then nitroglycerin if needed; beta-blockers are avoided in cocaine toxicity. For a seizure, protect the airway, time it, notify, and give a benzodiazepine as ordered. Check glucose. Never use a urine drug screen alone to make a decision or to judge the client.
 
-After a binge people "crash," with exhaustion and low mood. Ask directly about thoughts of suicide.
+Stimulant withdrawal is real: symptoms typically start within 24 hours of the last use. After a binge people "crash," with exhaustion and low mood. Ask directly about thoughts of suicide.
 
 Before this slide, ask chapter question 31: temperature 40.1 °C, heart rate 142, creatine kinase 8,400. What do you anticipate?` });
   S({ k: "11.8 Tobacco", t: "Irritable on day one? Think nicotine", split: .56, max: 22, left: [
@@ -352,14 +352,14 @@ Before this slide, ask chapter question 31: temperature 40.1 °C, heart rate 142
 
 Tobacco causes more substance-related deaths in Canada than any other substance. Most of the harm comes from smoke, not from nicotine.
 
-A sample Ontario medical directive starts a 14 mg patch daily for up to 9 cigarettes a day and 21 mg for 10 to 29. Label it with date, time and initials. Check for and remove the old patch with every transdermal drug. With opioid patches such as fentanyl, a patch left on, or a patch exposed to heat, can cause toxicity. Clean, dry, hairless skin. Remove it before MRI if the product contains metal. Ask the prescriber about removing it at night if vivid dreams disturb sleep. Gum: chew and park, and avoid acidic drinks just before use.
+A sample Ontario medical directive starts a 14 mg patch daily for up to 9 cigarettes a day, 21 mg for 10 to 29, and 28 mg (a 21 mg patch plus a 7 mg patch) for 30 or more. Label it with date, time and initials. Check for and remove the old patch with every transdermal drug. With opioid patches such as fentanyl, a patch left on, or a patch exposed to heat, can cause toxicity. Clean, dry, hairless skin. Remove it before MRI if the product contains metal. Ask the prescriber about removing it at night if vivid dreams disturb sleep. Gum: chew and park, and avoid acidic drinks just before use.
 
 The Ottawa Model documents every patient's smoking status, treats in hospital and follows up after discharge. Readmission rates were lower at 30 days and at one year (Mullen et al., 2017).
 
 Before this slide, ask chapter question 35: she smoked 6 a day and has a 21 mg patch. She is nauseated, dizzy and has palpitations.` });
   S({ k: "11.8 Cannabis", t: "Heavy use can cause the vomiting", max: 22, body: [
     { cards: [{ h: "Intoxication", c: "accent4", b: ["Panic, fast heart, psychosis", "**Edibles act late,** so people take more"] }, { h: "Hyperemesis syndrome", c: "accent2", b: ["Repeated vomiting after **heavy, long-term use**", "Only **stopping cannabis** ends it"] }, { h: "Withdrawal", c: "accent3", b: ["Irritable, poor sleep, no appetite", "Usually mild"] }], dot: true },
-    { box: "teach", b: "Ask young adults **directly and privately,** including about vaping and edibles." }], src: "Source: Seabrook and Gilliland (2025).",
+    { box: "teach", b: "Ask every adult **directly and privately,** including about vaping and edibles." }], src: "Sources: Renard (2026); Seabrook and Gilliland (2025).",
     n: `Psychosis is more likely with high-potency products or edibles. Intoxication also causes anxiety and poor coordination.
 
 Hyperemesis syndrome has three phases: nausea and morning discomfort, when people often use more cannabis thinking it will help; intense vomiting and dehydration, when hot showers or baths bring temporary relief; and recovery once cannabis is stopped entirely. Care: fluids, electrolytes, comfort and teaching.
@@ -389,5 +389,5 @@ Discuss chapter question 25: Ms. Thompson has been taking 16 mg daily, but her d
 Closing activity, two minutes: write one label you have heard or used about a client. Rewrite it as something you could chart.
 
 For next time: Case 1 and Case 2 online, and the practice questions for sections 11.1 to 11.8.`);
-  d.closing(["Bayard", "Canadian Centre on Substance", "Canadian Research", "Canadian Substance Use Costs and Harms Scientific Working Group. (2026)", "Centre int", "College of Nurses of Ontario. (2026c)", "College of Nurses of Ontario. (2026b)", "CorHealth", "First Nations", "Galvin", "Health Canada. (2025)", "Health Quality", "Maldonado", "Mullen", "O'Malley", "Ontario Ministry", "Paradis", "Patient Restraints", "Public Health Agency of Canada. (2025)", "Public Health Agency of Canada. (2026", "Seabrook", "Sullivan", "Wood", "Yakovenko"]);
+  d.closing(["American Society of Addiction Medicine", "Bayard", "Canadian Centre on Substance", "Canadian Research", "Canadian Substance Use Costs and Harms Scientific Working Group. (2026)", "Centre int", "Chary, M. (2026a)", "College of Nurses of Ontario. (2026c)", "College of Nurses of Ontario. (2026b)", "CorHealth", "First Nations", "Galvin", "Health Canada. (2025)", "Health Quality", "Heart and Stroke", "Maldonado", "Mullen", "Ontario Ministry", "Ontario Poison", "Paradis", "Patient Restraints", "Public Health Agency of Canada. (2025)", "Public Health Agency of Canada. (2026", "Renard", "Seabrook", "Sullivan", "Wood", "Yakovenko"]);
 };

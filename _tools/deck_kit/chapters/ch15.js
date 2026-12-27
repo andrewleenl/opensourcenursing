@@ -57,7 +57,7 @@ V/Q mismatch is the most common reason hypoxemia responds to oxygen.
 Ask students to name the mechanism for a client on a PCA pump who is hard to rouse. Answer: hypoventilation.` });
   S({ k: "15.1 What you will see", t: "Read the client before the monitor", max: 20, big: true, body: [
     { table: [["Cue", "It means", "What you do"], ["**Fast breathing,** neck muscles, tripod", "Heavier load", "Count a full minute. Sit up. Trend **every 15–30 minutes** when rising"], ["**New restlessness,** confusion", "Low oxygen or early high CO₂", "SpO₂ and **glucose first.** Do not sedate before assessing"], ["SpO₂ falling **despite more oxygen**", "Growing shunt", "Step up the device per order; **call the prescriber**"], ["**Drowsy,** headache, flushed", "CO₂ retained", "Blood gas; review opioids, sedatives"], ["**See-saw breathing**", "Diaphragm tiring", "**Urgent** escalation"], ["**Slow heart rate** in a hypoxic client", "**Pre-arrest**", "**Rapid response**"]], w: [3.8, 3.1, 5.3], less: 0 }], src: "From Table 15.5 of the chapter.",
-    n: `Never wait for cyanosis. It is a late and unreliable sign, especially with anemia or darker skin. Check the lips, tongue and conjunctivae rather than skin alone.
+    n: `Never wait for cyanosis. It is a late and unreliable sign, especially with anemia or darker skin. Check the lips, tongue, conjunctivae, nail beds and palms rather than skin alone.
 
 Rising lactate, cool mottled limbs and low urine output mean that tissues are not getting enough oxygen: report urgently.
 
@@ -118,7 +118,7 @@ A client whose PaCO₂ and pH are not improving, or whose level of consciousness
 
 Before this slide, ask chapter question 11. Mr. Walter Bishop, 70, pulls his mask off: "I can't breathe with that thing on." What do you do? Role play it in pairs: one minute of coaching, holding the mask gently.` });
   S({ k: "15.2 Ventilator alarms", t: "Look at the client, then the screen", max: 20, big: true, body: [
-    { table: [["Alarm", "Think of", "What you do"], ["**High pressure**", "Secretions, biting, kinks, bronchospasm, **pneumothorax**", "Breath sounds and chest symmetry; suction if secretions; check tubing"], ["**Low pressure or volume**", "**Disconnected,** cuff leak, tube moved", "Check connections and tube depth; **bag and call** if the tube may be displaced"], ["**Apnea, low rate**", "Too much sedation, brain change", "Check alertness; backup ventilation; notify"], ["**High rate**", "Pain, fear, delirium, low oxygen, acidosis, fever", "**Find the cause.** Do not just silence"]], w: [2.7, 4.4, 5.1], less: 0 },
+    { table: [["Alarm", "Think of", "What you do"], ["**High pressure**", "Secretions, biting, kinks, bronchospasm, **pneumothorax**", "Breath sounds and chest symmetry; suction if secretions; check tubing"], ["**Low pressure or volume**", "**Disconnected,** cuff leak, tube moved", "Check connections and tube depth; if the tube may be out, **call for help** and bag by **face mask,** not the tube"], ["**Apnea, low rate**", "Too much sedation, brain change", "Check alertness; backup ventilation; notify"], ["**High rate**", "Pain, fear, delirium, low oxygen, acidosis, fever", "**Find the cause.** Do not just silence"]], w: [2.7, 4.4, 5.1], less: 0 },
     { box: "safety", h: "Never silence before you see", b: "Ventilated client **suddenly worse?** Call for help at once." }], src: "From Table 15.8 of the chapter.",
     n: `Report sudden loss of breath sounds on one side immediately. Insert a bite block if the client is biting the tube.
 
@@ -149,11 +149,11 @@ Before this slide, ask chapter question 15: which action prevents ventilator-ass
 
 Answers (chapter question 18). A respiratory rate of 30 with a tripled oxygen requirement. Sepsis injures the lungs from the blood side, through inflammatory chemicals in the circulation: this is an indirect cause of ARDS.
 
-What happened next. High-flow nasal oxygen at 50 L/min, FiO₂ 0.70. Two hours later RR 34 and only two or three words at a time. pH 7.31, PaCO₂ 48, PaO₂ 63 mmHg. New opacities in both lungs, normal left ventricular function on echocardiography, BNP 38 ng/L. She was intubated in the ICU.` });
+What happened next. High-flow nasal oxygen at 50 L/min, FiO₂ 0.70. Two hours later RR 34 and only two or three words at a time. pH 7.22, PaCO₂ 48, PaO₂ 63 mmHg. New opacities in both lungs, normal left ventricular function on echocardiography, BNP 38 ng/L. She was intubated in the ICU.` });
   S({ k: "15.3 ARDS", t: "Leaky lungs that oxygen cannot reach", split: .58, max: 22, left: [
     { steps: ["**Trigger:** pneumonia, aspiration, sepsis, trauma, pancreatitis", "**Leak:** protein-rich fluid floods the alveoli", "**Collapse:** surfactant is lost", "**Shunt:** more oxygen helps little; lungs are stiff"] },
     { box: "safety", b: "Sepsis or pneumonia, and **oxygen needs keep rising**? Escalate **urgently**." }], right: [{ fig: "f5" }], src: "From section 15.3 of the chapter.",
-    n: `ARDS is a widespread inflammatory injury of both lungs, within 1 week of a known insult or new or worsening symptoms, with opacities in both lungs not fully explained by effusions, collapse or nodules, and respiratory failure not fully explained by heart failure or fluid overload (Matthay et al., 2024). It can also be recognized without intubation: hypoxemia on high-flow oxygen at 30 L/min or more, or on NIV or CPAP.
+    n: `ARDS is a widespread inflammatory injury of both lungs, within 1 week of a known insult or new or worsening symptoms, with opacities in both lungs not fully explained by effusions, collapse or nodules, and respiratory failure not fully explained by heart failure or fluid overload (Matthay et al., 2024). It can also be recognized without intubation: a PaO₂ to FiO₂ ratio of 300 or less, or an SpO₂ to FiO₂ ratio of 315 or less when the SpO₂ is 97% or less, on high-flow oxygen at 30 L/min or more, or on NIV or CPAP with at least 5 cmH₂O.
 
 Severity by the PaO₂ to FiO₂ ratio in intubated clients, on PEEP of 5 cmH₂O or more: mild 201 to 300, moderate 101 to 200, severe 100 or less.
 
@@ -170,7 +170,7 @@ Hers fit ARDS: new opacities in both lungs with normal left ventricular function
 
 Ms. Tremblay was extubated on day 9. She needs help to stand and has nightmares about "being trapped." Discuss what you would tell her daughter (chapter question 24).
 
-Advanced, optional for PN students. Tidal volume 4 to 8 mL/kg of predicted body weight and plateau pressure below 30 cmH₂O; prone positioning for more than 12 hours a day in severe ARDS (Qadir et al., 2024). Proning is a planned team procedure, usually with one person dedicated to the airway. Before the turn, check tube security and depth, empty the stomach of feeds as ordered, secure lines, protect the eyes. After the turn, confirm tube position, chest movement and capnography; pad the face, chest, hips and knees. Prepare the family for facial swelling. RN calculation, chapter question 21: 57 kg × 6 mL/kg = 342 mL, not 504 mL.
+Advanced, optional for PN students. Tidal volume 4 to 8 mL/kg of predicted body weight and plateau pressure below 30 cmH₂O; prone positioning for more than 12 hours a day in severe ARDS (Fan et al., 2017; Qadir et al., 2024). Proning is a planned team procedure, usually with one person dedicated to the airway. Before the turn, check tube security and depth, empty the stomach of feeds as ordered, secure lines, protect the eyes. After the turn, confirm tube position, chest movement and capnography; pad the face, chest, hips and knees. Prepare the family for facial swelling. RN calculation, chapter question 21: 57 kg × 6 mL/kg = 342 mL, not 504 mL.
 
 RN level: a client on a neuromuscular blocker cannot move, breathe or signal distress. Confirm deep sedation and analgesia before and throughout paralysis.
 
@@ -188,7 +188,7 @@ An unprovoked clot is much more likely to come back after treatment stops.` });
   S({ k: "15.4 Deep vein thrombosis", t: "One leg swollen? Compare, measure, never massage", split: .66, max: 22, left: [
     { ul: ["**Swelling of one leg,** pain, warmth, redness, edema", "Many hospital DVTs cause **no symptoms**", "Homans' sign is **unreliable**", "Measure both calves at the **same level**", "Check pulses, capillary refill, sensation"] },
     { box: "safety", h: "Whole leg swollen and mottled or discoloured", b: "The **limb** may be at risk. Escalate **urgently**." }], right: [{ fig: "f7" }], src: "Source: BC Ministry of Health (2024), for limb-threatening swelling and testing.",
-    n: `Never massage a leg suspected of having a DVT.
+    n: `Never massage a leg suspected of having a DVT. On darker skin, redness may look darker brown, purple or grey, or may not be visible, so rely on warmth, swelling, firmness, tenderness and a difference in calf size.
 
 Cellulitis, muscle strain and heart failure can look similar, so diagnosis combines probability with testing. Outpatients: the prescriber calculates a Wells score. If DVT is unlikely, a D-dimer is checked. If likely, ultrasound is ordered promptly, and anticoagulation is started if testing will be delayed. Hospitalized clients go straight to imaging, because illness and surgery raise D-dimer. On compression ultrasound, a vein containing clot does not collapse.
 
@@ -267,11 +267,11 @@ Risk classes decide treatment. High risk: unstable. Intermediate-high: normal bl
     { box: "safety", h: "IV heparin: stop and notify", b: "For **bleeding**, or a **platelet fall of more than 30% after day 5**" }], src: "From Table 15.15 of the chapter.",
     n: `CrCl is creatinine clearance in mL/min. Classes: heparin [anticoagulant]; enoxaparin, dalteparin and tinzaparin [low-molecular-weight heparins]; apixaban, rivaroxaban and edoxaban [direct factor Xa inhibitors]; dabigatran [direct thrombin inhibitor]; warfarin [vitamin K antagonist].
 
-For most clients with low-risk PE and for DVT, a direct oral anticoagulant is preferred. Treatment lasts at least 3 months. DOACs should not be prescribed in pregnancy or breastfeeding (Thrombosis Canada, 2026a). Avoid intramuscular injections.
+For most clients with low-risk PE and for DVT, a direct oral anticoagulant is preferred. Treatment lasts at least 3 months. DOACs should not be prescribed in pregnancy or breastfeeding (Thrombosis Canada, 2025b). Avoid intramuscular injections.
 
-Rivaroxaban: caution at CrCl 15 to 30, not recommended below 15. Apixaban: standard dosing not for CrCl below 30. LMWH builds up in kidney failure; rotate abdominal sites.
+Rivaroxaban: caution at CrCl 15 to 30, not recommended below 15. Apixaban: caution at CrCl 15 to 29, not recommended below 15 or on dialysis. LMWH builds up in kidney failure; rotate abdominal sites.
 
-Reversal: protamine sulfate for heparin, given slowly, only partly effective for LMWH; for life-threatening bleeding on apixaban or rivaroxaban, andexanet alfa or prothrombin complex concentrate; idarucizumab for dabigatran. Warfarin with INR above 4.5 but below 10 and no bleeding: hold doses as directed; vitamin K is not routinely needed. Major bleeding needs urgent reversal per protocol.
+Reversal: protamine sulfate for heparin, given slowly, only partly effective for LMWH; for life-threatening bleeding on apixaban or rivaroxaban, prothrombin complex concentrate to aid hemostasis (andexanet alfa is no longer marketed in Canada); idarucizumab for dabigatran. Warfarin with INR above 4.5 but below 10 and no bleeding: hold doses as directed; vitamin K is not routinely needed. Major bleeding needs urgent reversal per protocol.
 
 Dabigatran and edoxaban start only after at least 5 days of LMWH. Before a procedure: stop IV heparin 4 to 6 hours ahead, and give the last once-daily therapeutic LMWH dose 2 days ahead. IV heparin is paused during an alteplase infusion. Vitamin K may be given if the INR is above 10.
 
@@ -286,7 +286,7 @@ Answer (chapter question 7): falling cardiac output from a failing right ventric
 
 Then go to the question on the next slide.` });
   d.q("q6", { k: "15.6 Check your understanding", t: "Which plan should you put in place?", why: [["D", "A drop of more than 40 with signs of shock needs the team now"], ["Not A", "A large, fast bolus can overstretch a failing right ventricle"], ["Not B", "The clot is the problem: anticoagulation continues"], ["Not C", "She is close to fainting. She stays in bed, on a monitor"]],
-    na: `What happened next. She received low-dose alteplase through catheters placed via the right femoral vein. Forty-eight hours later: HR 92, BP 132/80, SpO₂ 95% on 2 L/min, and better right ventricular function. She has been switched to apixaban, and discharge teaching begins.` });
+    na: `What happened next. She was transferred to the ICU. Because she had major surgery 3 days ago, systemic thrombolysis was contraindicated, so she received low-dose alteplase through catheters placed via the right femoral vein. Forty-eight hours later: HR 92, BP 132/80, SpO₂ 95% on 2 L/min, and better right ventricular function. She has been switched to apixaban, and discharge teaching begins.` });
   S({ k: "15.6 Thrombolysis and bleeding", t: "Alteplase breaks down every clot in the body", max: 22, body: [
     { cards: [{ h: "During thrombolysis", c: "accent3", b: ["**Neurological checks,** vital signs often", "**No new punctures,** no IM injections", "Inspect sites, gums, urine, stool", "**Bed rest,** fall precautions"] }, { h: "Any significant bleed", c: "accent4", b: ["**Stop or hold** the anticoagulant", "**Pressure** where possible", "Check **BP and perfusion;** CBC, clotting, creatinine", "Time of the **last dose;** notify"] }], dot: true },
     { box: "safety", h: "Sudden headache, new weakness, speech change, or less alert", b: "**Stop the infusion** and call the provider **immediately**. Major bleeding: the same." }], src: "From section 15.6 of the chapter.",
@@ -328,5 +328,5 @@ Use teach-back. Before this slide, ask chapter question 10: which statement show
 Closing activity, two minutes: write one trend you will check on your next shift that you do not usually check.
 
 For next time: Case 1 and Case 2 online, and the practice questions for sections 15.1 to 15.6.`);
-  d.closing(["Agency for", "Apotex", "BC Ministry", "College of Nurses of Ontario. (2026a)", "College of Nurses of Ontario. (2026b)", "College of Nurses of Ontario. (2025)", "Fowler", "Herridge", "Kline", "Klompas", "Konstantinides", "Matthay", "Mendelson", "Mirabile", "National Collaborating", "Pfizer", "Pun", "Qadir", "Rochwerg", "Shared Health", "Siemieniuk", "Thrombosis Canada. (2025c)", "Thrombosis Canada. (2026a)", "Thrombosis Canada. (2026b)", "Thrombosis Canada. (2026c)", "Toronto"]);
+  d.closing(["Agency for", "Apotex", "BC Ministry", "College of Nurses of Ontario. (2026a)", "College of Nurses of Ontario. (2026b)", "College of Nurses of Ontario. (2025)", "Fan", "Fowler", "Herridge", "Kline", "Klompas", "Konstantinides", "Matthay", "Mendelson", "Mirabile", "National Collaborating", "Pfizer", "Pun", "Qadir", "Rochwerg", "Shared Health", "Siemieniuk", "Thrombosis Canada. (2025b)", "Thrombosis Canada. (2025c)", "Thrombosis Canada. (2026a)", "Thrombosis Canada. (2026b)", "Thrombosis Canada. (2026c)", "Toronto"]);
 };

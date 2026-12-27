@@ -28,7 +28,7 @@ Medications: apixaban [direct oral anticoagulant], last dose 2000 yesterday; fur
 
 Pain 8/10 with any movement. Dry mouth. 4AT 2, Braden 14, 52 kg. Sodium 131 (LOW), urea 11.6 (HIGH), creatinine 128 (HIGH), hemoglobin 112 (LOW). X-ray: displaced right femoral neck fracture.
 
-Answers (chapter questions 1 and 3). Her blood pressure is about 35 to 40 mmHg below her usual systolic. With a dry mouth and raised urea, it suggests volume depletion from hours on the floor. Bisoprolol may be hiding an even faster heart rate. The creatine kinase comes from muscle breakdown, which can injure the kidneys. Pain and bleeding at the fracture also play a part.` });
+Answers (chapter questions 1 and 3). Her blood pressure is about 35 to 40 mmHg below her usual systolic. With a fast heart rate and raised urea, it suggests volume depletion from hours on the floor. Bisoprolol may be hiding an even faster heart rate. The creatine kinase comes from muscle breakdown, which can injure the kidneys. Pain and bleeding at the fracture also play a part.` });
 
   d.part("Illness looks different");
   S({ k: "Introduction", t: "Same pneumonia, different reserve", max: 22, body: [
@@ -43,7 +43,7 @@ In hospital the 88-year-old became delirious, developed a pressure injury on his
 Terms to know. Frailty: a state of increased vulnerability, so that a minor stressor causes a large decline. Geriatric syndromes: common conditions with many causes, such as delirium, falls, incontinence, pressure injury, functional decline and unintended weight loss. Atypical presentation: acute illness that shows up as one of these, or as a vague change, instead of the classic signs.` });
   S({ k: "Normal baseline", t: "What aging changes, and what it means in illness", max: 20, big: true, body: [
     { table: [["System", "Normal change", "In acute illness"], ["Heart", "Stiffer; responds less to adrenaline", "Heart rate **rises less**; poor tolerance of too much or too little fluid"], ["Kidneys", "Filter less", "Drugs build up; dehydration comes quickly"], ["Immune system", "Weaker; **lower usual temperature**", "Infection with little or no fever"], ["Brain", "Less reserve; lighter sleep", "Delirium from minor stressors"], ["Muscle and bone", "Both are lost", "Weak after bed rest; falls and fractures"], ["Skin", "Thinner; slower to heal", "Tears and pressure injuries"]], w: [2.4, 4, 5.4], less: 0 }], src: "From Table 8.2 of the chapter.",
-    n: `The rest of the table. Baroreflex: blunted, so blood pressure drops on standing, especially with diuretics, vasodilators, sedatives or bed rest. Respiratory: stiffer chest wall and weaker cough, so atelectasis, pneumonia and aspiration. Fluid and thirst: less body water and blunted thirst, so high sodium from water deficit; low sodium with thiazide diuretics, SSRIs or too much hypotonic fluid. Gastrointestinal: slower bowel and swallow, so constipation, aspiration and malnutrition. Genitourinary: smaller bladder, enlarged prostate in men, so night-time urgency, and retention with anticholinergic drugs or opioids. Sensory: cataract, macular degeneration and high-frequency hearing loss, so missed instructions are mistaken for confusion.
+    n: `The rest of the table. Baroreflex: blunted, so blood pressure drops on standing, especially with diuretics, vasodilators, sedatives or bed rest. Respiratory: stiffer chest wall and weaker cough, so atelectasis, pneumonia and aspiration. Fluid and thirst: less body water and blunted thirst, so high sodium from water deficit; low sodium with thiazide diuretics, SSRIs or too much hypotonic fluid. Gastrointestinal: slower bowel and swallow, so constipation, aspiration and malnutrition. Genitourinary: smaller bladder, enlarged prostate in men, so night-time urgency, and retention with anticholinergic drugs or opioids. Sensory: a stiffer lens, a smaller pupil, high-frequency hearing loss and less taste and smell, so missed instructions are mistaken for confusion. Cataract and macular degeneration are common diseases, not normal aging.
 
 Most changes are gradual, and other systems make up for them while the person is well.` });
   S({ k: "8.1 The cascade to dependency", t: "How one illness can cost independence", max: 22, body: [
@@ -106,7 +106,7 @@ Haloperidol and quetiapine [antipsychotics]: sedation, falls, aspiration, QT pro
 
 The AGS Beers Criteria list drugs that may be inappropriate (American Geriatrics Society Beers Criteria Update Expert Panel, 2023).
 
-Why levels rise: less body water, less muscle, slower liver, and kidneys that clear less. Gabapentin, enoxaparin, apixaban, metformin and morphine build up unless the dose is adjusted.
+Why levels rise: less body water, less muscle, slower liver, and kidneys that clear less. Gabapentin, enoxaparin, dabigatran, metformin and morphine build up unless the dose is adjusted.
 
 Going Deeper, RN required and PN optional: Cockcroft–Gault. With the same "normal" creatinine of 95 µmol/L, a 50-year-old woman of 70 kg clears about 69 mL/min; a 90-year-old woman of 45 kg clears about 25. Raise a dose that looks wrong with the pharmacist or prescriber.` });
   S({ k: "8.2 Prescribing cascades", t: "Is a drug causing the new symptom?", max: 22, body: [
@@ -147,7 +147,7 @@ Bed rest causes rapid muscle loss, dizziness on standing, atelectasis and pneumo
 
 Chair for every meal unless there is a clear reason not to. Walk to the bathroom instead of using a bedpan or commode when it is safe. Set a daily mobility goal, keep the walking aid, glasses and footwear within reach, and record the distance and help needed. Question a "bed rest" order when the reason is unclear. Ontario's MOVE ON program aimed for three times a day; it increased mobilization and shortened stays.
 
-Clots and collapsed alveoli may present quietly: a little calf swelling blamed on "dependent edema," or new breathlessness, fast heart rate, low SpO₂ or delirium. Prevention: early walking, enough fluid, enoxaparin or heparin when ordered, or, when anticoagulants are not appropriate, compression devices or stockings that fit and are removed daily to inspect the skin.
+Clots and collapsed alveoli may present quietly: a little calf swelling blamed on "dependent edema," or new breathlessness, fast heart rate, low SpO₂ or delirium. Prevention: early walking, enough fluid, and an anticoagulant such as enoxaparin or heparin when ordered. When a client is bleeding or at high risk of bleeding, intermittent pneumatic compression devices are used until an anticoagulant is safe. Stockings, if ordered, must fit and be removed daily to inspect the skin.
 
 The picture shows an incentive spirometer. Many older adults need repeated coaching; leaving it at the bedside is not enough.` });
 
@@ -195,7 +195,7 @@ Benzodiazepines can worsen delirium and should not be used for it, except in alc
     { vit: [["4AT", "10", "was 2", "bad"], ["SpO₂, room air", "90%", "was 93%", "bad"], ["Resp. rate", "22"], ["Sodium", "128", "was 131", "bad"], ["Glucose", "6.8", "NORMAL"]] },
     { p: "She is pulling at her IV and calling for her late husband. **Oxybutynin** and **zopiclone** at 2200. Urinary catheter. **No bowel movement for 3 days.** Crackles at the right base." },
     { box: "ask", b: "How many possible triggers can you find? What did the day shift miss?" }],
-    n: `She had a right hip hemiarthroplasty under spinal anesthesia 30 hours after admission. The day nurse charted "quiet and sleepy, ate little." She cannot name the months backward past October. Hydromorphone 1 mg orally three times since surgery. Glasses and hearing aid still at home. Catheter draining 20 to 30 mL/h of dark urine. Temperature 37.4 °C, heart rate 96, blood pressure 128/70, hemoglobin 94. A 3 cm area of non-blanchable redness over the sacrum, skin intact.
+    n: `She had a right hip hemiarthroplasty under spinal anesthesia 30 hours after she arrived at hospital. The day nurse charted "quiet and sleepy, ate little." She cannot name the months backward past October. Hydromorphone 1 mg orally three times since surgery. Glasses and hearing aid still at home. Catheter draining 20 to 30 mL/h of dark urine. Temperature 37.4 °C, heart rate 96, blood pressure 128/70, hemoglobin 94. A 3 cm area of non-blanchable redness over the sacrum, skin intact.
 
 Answers (chapter questions 5 and 6). The acute change, the fluctuation and the failed attention test point to delirium. Precipitating factors: low sodium, oxybutynin and zopiclone, low oxygen with crackles, constipation and the catheter. Her memory problems came before admission, so they are a predisposing factor. Her glucose is normal.
 
@@ -206,7 +206,7 @@ The redness is a stage 1 pressure injury (chapter question 4).` });
     n: "This is Mrs. Doucette at 0200. Give students a minute to choose, then a minute to compare with a neighbour.",
     na: `Low oxygen is a dangerous trigger that the nurse can address at once, by sitting her up and applying oxygen per protocol.
 
-Then the SBAR. A strong recommendation (chapter question 8): "Please assess her now. Could we stop the oxybutynin and zopiclone, get a chest X-ray and electrolytes, and start a bowel regimen?"
+Then the SBAR. A strong recommendation (chapter question 8): "Please assess her now. Could we stop the oxybutynin, review her zopiclone for a lower dose and a taper, get a chest X-ray and electrolytes, and start a bowel regimen?"
 
 What happened: the catheter came out on postoperative day 2. Lisa brought in her glasses and hearing aid. She sat in a chair for meals and walked with the physiotherapist twice a day. On day 4 her 4AT was 1, she named the months backward, and the sacral redness blanched.` });
   S({ k: "8.4 SBAR", t: "Sam, the RN, calls about Mrs. Abebe", max: 20, big: true, body: [
@@ -278,9 +278,9 @@ Simulation idea: one student lies on the floor beside a bed. The others say each
     { box: "ask", b: "At what time would you have called? What do you say now?" }],
     n: `Mr. Tremblay lives with his wife on a farm in rural Hastings County. He had an ischemic stroke two years ago, with mild left-sided weakness and dysphagia. He was admitted with aspiration pneumonia. He takes apixaban 5 mg twice daily for atrial fibrillation, and tamsulosin at bedtime. GCS: Glasgow Coma Scale.
 
-He should have been reported promptly at 0440, because he struck his head while taking an anticoagulant. Each later row is a further reason to call.
+He was reported promptly at 0440, because he struck his head while taking an anticoagulant, and a CT of the head at 0530 showed no bleeding. The change at 0640 was reported at once, and a repeat CT was ordered. A first scan with no bleeding does not rule out a bleed that develops later.
 
-Answers (chapter question 27): an expanding intracranial hemorrhage. Call the rapid response team or the provider immediately. Have the time of his last apixaban dose ready, and prepare him for an urgent CT of the head. Monitor pupils and level of consciousness.
+Answers (chapter question 27): an expanding intracranial hemorrhage. Call the rapid response team or the provider immediately. Have the time of his last apixaban dose ready, and prepare him for the urgent repeat CT of the head. Monitor pupils and level of consciousness.
 
 Do not give hydromorphone for the headache: it would sedate him and hide a further fall in consciousness.` });
   S({ k: "8.5 Head injury", t: "Fine at first, worse hours or days later", split: .6, max: 22, left: [
@@ -295,7 +295,7 @@ New or worse headache, and unequal or sluggish pupils, both count. Escalation is
 The Canadian CT Head Rule, which helps decide who needs a scan, was not designed for people taking anticoagulants (Stiell et al., 2001).` });
   S({ k: "8.5 Hip fracture", t: "Surgery within 48 hours", split: .56, max: 22, left: [
     { cards: [{ h: "Before", c: "accent3", b: ["**Time of last anticoagulant** dose", "Pain control, often a nerve block", "Delirium screen; float the heels"] }, { h: "After", c: "accent5", b: ["Usually up **the day after surgery**", "**Treat the bones** too"] }], cols: 1, dot: true }], right: [{ fig: "f8" }], src: "Sources: Canadian Institute for Health Information (2024); Ontario Health (2024).",
-    n: `The Canadian benchmark is repair within 48 hours of admission. Delays prolong bed rest and pain and raise the risk of delirium, pressure injury, pneumonia, venous thromboembolism and death.
+    n: `The benchmark is repair within 48 hours. In Ontario the clock starts at the client's first arrival at any hospital, so time in the emergency department and time before a transfer both count. Delays prolong bed rest and pain and raise the risk of delirium, pressure injury, pneumonia, venous thromboembolism and death.
 
 Classic signs: hip or groin pain, inability to bear weight, and a shortened, externally rotated leg. An impacted fracture may allow some walking and can be missed.
 
@@ -342,7 +342,7 @@ Keep the head of the bed at or below 30 degrees when it is safe. Use high-specif
 
 The Braden Scale runs from 6 to 23, and lower scores mean higher risk. A low moisture score calls for a continence and skin-care plan; a low nutrition score calls for a dietitian. Reassess when the condition changes.
 
-Skin tears: control bleeding, gently clean the wound, ease the flap back, cover with a non-adherent, moisture-balancing dressing. The arrow shows the direction of removal. Prevent them with moisturizer, sleeves, padded equipment and safe handling. Flat purple patches (senile purpura) warn that the skin will also tear easily.` });
+Skin tears: control bleeding, gently clean the wound, ease the flap back, cover with a non-adherent, moisture-balancing dressing. The arrow shows the direction of removal. Prevent them with moisturizer, sleeves, padded equipment and safe handling. Flat purple patches (actinic purpura, formerly called senile purpura) warn that the skin will also tear easily.` });
   S({ k: "8.7 Swallowing", t: "Aspiration is often silent", max: 22, split: .5, left: [
     { cards: [{ h: "Look for", c: "accent2", b: ["**New confusion,** fast breathing", "Falling SpO₂, low-grade fever", "**Wet, gurgly voice** or cough at meals"] }], dot: true },
     { box: "safety", b: "Any sign during a meal? **Stop and report.**" }], right: [
@@ -367,7 +367,7 @@ High sodium (above 145 mmol/L) usually reflects a water deficit. Correcting a ch
 
 Offer fluids regularly, unless fluid is restricted for heart failure or hyponatremia.
 
-Clinical safety: older adults with heart failure or chronic kidney disease can be fluid overloaded in their tissues and lungs while their blood volume is low. IV fluid can quickly cause pulmonary edema. Report trends together: weight, intake and output, lung sounds, edema, orthostatic vital signs, sodium, urea and creatinine. Ask for the fluid plan to be reviewed at least daily.` });
+Clinical safety: older adults with heart failure or chronic kidney disease can have too much fluid in their tissues and lungs while too little blood reaches their organs (a low effective circulating volume). IV fluid can quickly cause pulmonary edema. Report trends together: weight, intake and output, lung sounds, edema, orthostatic vital signs, sodium, urea and creatinine. Ask for the fluid plan to be reviewed at least daily.` });
   S({ k: "8.7 Catheters and bowels", t: "Ask every day: does it still need to be in?", split: .56, max: 22, left: [
     { ul: ["Incontinence alone is **not a reason**", "Catheters bring infection, delirium and bed rest", "Out? **Watch voiding;** scan for what is left"] },
     { box: "safety", h: "Bacteria in the urine", b: "Without urinary or systemic signs, keep looking for the cause of confusion." },
@@ -406,9 +406,9 @@ More warning signs: injuries at different stages of healing, delays in seeking c
 
 Share what you find only with the people who need it to keep the client safe. Ontario law allows a hospital to disclose health information without consent when it believes on reasonable grounds that this is necessary to eliminate or reduce a significant risk of serious bodily harm (section 40(1)).
 
-Reporting duties differ by setting and province, so know the rules where you work.
+In Ontario, suspected abuse of a long-term care resident by anyone, or neglect by the home or its staff, with harm or a risk of harm, must be reported immediately to the Director at the Ministry of Long-Term Care. For a retirement home resident, the report goes to the Registrar of the Retirement Homes Regulatory Authority. Other provinces have different rules.
 
-Flat purple patches on the forearms after minor bumps are more likely senile purpura.` });
+Flat purple patches on the forearms after minor bumps are more likely actinic purpura (once called senile purpura).` });
   S({ k: "8.8 Canadian context", t: "History shapes the encounter", max: 22, body: [
     { cards: [{ h: "It may recall past harm", c: "accent4", b: ["**Residential schools,** Indian hospitals, the Sixties Scoop", "Restraint, separation, others deciding"] }, { h: "Culturally safe care", c: "accent5", b: ["Ask **what matters**, and how to address them", "Welcome family and community", "Offer navigators, **traditional medicines** and ceremony, as they wish"] }], dot: true },
     { box: "canada", h: "For every client", b: "Use **professional interpreters**, not family, for clinical conversations. Check your own assumptions about age." }], src: "From the Canadian Context box in section 8.8 of the chapter.",

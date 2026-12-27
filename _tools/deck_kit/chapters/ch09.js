@@ -102,8 +102,8 @@ Older adults: fatigue, weight loss, anemia and confusion may be put down to agin
 
 Discuss chapter question 15: who should be seen first? A 59-year-old who smokes, with six weeks of hoarseness and blood-streaked sputum.` });
   S({ k: "9.4 Screening in Ontario", t: "Screening is for people without symptoms", max: 20, big: true, body: [
-    { table: [["Cancer", "Who", "Test"], ["Breast", "Women, Two-Spirit, trans and nonbinary people **40 to 74**", "Mammogram, at regular intervals"], ["Cervical", "Anyone with a cervix, **25 or older**, who has ever had sexual contact", "**HPV test,** every 5 years for most"], ["Colorectal", "**45 to 74,** average risk", "**FIT** at home, every 2 years"], ["Lung", "**55 to 74,** smoked cigarettes daily for at least 20 years", "Low-dose CT, if a risk assessment confirms"]], w: [2, 6, 4], less: 0 },
-    { box: "safety", b: "A lump, or blood in the stool, is a **symptom**. It needs diagnosis, not screening." }], src: "Sources: Ontario Health (2024a, 2026); Government of Ontario (2026); Ontario Health (Cancer Care Ontario, n.d.-a, n.d.-b).",
+    { table: [["Cancer", "Who", "Test"], ["Breast", "Women, Two-Spirit, trans and nonbinary people **40 to 74**", "Mammogram, at regular intervals"], ["Cervical", "Anyone with a cervix, **25 or older**, who has ever had sexual contact", "**HPV test,** every 5 years for most"], ["Colorectal", "**45 to 74,** average risk", "**FIT** at home, every 2 years"], ["Lung", "**55 to 80,** smoked tobacco daily for at least 20 years", "Low-dose CT, if a risk assessment confirms"]], w: [2, 6, 4], less: 0 },
+    { box: "safety", b: "A lump, or blood in the stool, is a **symptom**. It needs diagnosis, not screening." }], src: "Sources: Ontario Health (n.d., 2024a, 2026); Government of Ontario (2026); Ontario Health (Cancer Care Ontario, n.d.-a, n.d.-b).",
     n: `Other provinces and territories have similar programs with different ages and intervals, so check local criteria.
 
 Breast: people aged 40 to 49 have been able to self-refer since October 8, 2024. No referral is needed. A new lump needs assessment even if a recent screen was normal.
@@ -155,7 +155,7 @@ Surgery is the treatment most likely to cure a solid tumour that has not spread.
 
 Tamoxifen [selective estrogen receptor modulator] also raises the risk of stroke and uterine cancer: report abnormal vaginal bleeding. Hormonal pills are taken for 5 to 10 years, so ask about side effects at every contact. Trastuzumab [HER2-targeted monoclonal antibody]: heart function is tested before and during treatment. Pembrolizumab [PD-1 inhibitor], ipilimumab [CTLA-4 inhibitor].
 
-Chemotherapy to know. Doxorubicin [anthracycline]: heart problems; report dyspnea or edema. Cyclophosphamide [alkylating agent]: encourage fluids. Paclitaxel [taxane]: nerve damage and infusion reactions. Vincristine [vinca alkaloid]: neuropathy, constipation and ileus; little myelosuppression. Fluorouracil and capecitabine [antimetabolites]: diarrhea, mouth sores, hand-foot syndrome. Check the CBC before each cycle; treatment is held when counts are below the protocol threshold.
+Chemotherapy to know. Doxorubicin [anthracycline]: heart problems; report dyspnea or edema. Cyclophosphamide [alkylating agent]: bleeding from the bladder lining (hemorrhagic cystitis), so encourage plenty of fluids and frequent voiding. Paclitaxel [taxane]: nerve damage and infusion reactions. Vincristine [vinca alkaloid]: neuropathy, constipation and ileus; little myelosuppression. Fluorouracil and capecitabine [antimetabolites]: diarrhea, mouth sores, hand-foot syndrome. Check the CBC before each cycle; treatment is held when counts are below the protocol threshold.
 
 Going Deeper, RN required and PN optional: CAR T-cell therapy can cause cytokine release syndrome, which begins with fever and can progress to low blood pressure and hypoxia. Confusion, word-finding difficulty, tremor or seizures may follow (Santomasso et al., 2021). Fever after CAR T-cell therapy can be infection or cytokine release, so both are treated until infection is excluded. These clients may come to any emergency department in the weeks afterward.` });
   S({ k: "9.5 Radiation safety", t: "Time, distance, shielding", max: 22, body: [
@@ -187,7 +187,7 @@ Vincristine [vinca alkaloid] is a high-alert drug. Question any single dose abov
 Discuss chapter question 24: he had cyclophosphamide 12 hours ago at the cancer centre, and his urinal needs emptying. What do you put on?` });
   S({ k: "9.5 Vascular access", t: "Blood return first, and stay with the client", split: .54, max: 22, left: [
     { p: "A **vesicant** can blister and kill tissue if it leaks out of the vein." },
-    { ul: ["**Confirm blood return** before any vesicant", "Aseptic technique, every time", "**Stay** during the infusion"] },
+    { ul: ["**Confirm blood return** before any chemotherapy", "Aseptic technique, every time", "**Stay** during the infusion"] },
     { box: "safety", h: "Watch for", b: "Burning, stinging, swelling, or loss of blood return" }], right: [{ fig: "f9" }], src: "Sources: Pérez Fidalgo et al. (2012); Cancer Care Ontario (2017).",
     n: `The leak is called extravasation. With vincristine, tissue necrosis can appear days to weeks later.
 
@@ -223,7 +223,7 @@ Discuss chapter question 23: which of four clients is the right assignment for t
   S({ k: "9.6 Myelosuppression", t: "Ask: when was your last treatment?", max: 20, big: true, body: [
     { table: [["Low", "You see", "You do"], ["**Neutrophils**", "Often **only a fever**: little pus, redness or swelling", "Hand hygiene; check mouth, skin, line; **nothing rectal**"], ["**Platelets**", "Petechiae, bruises, nosebleeds, black stools", "Soft brush; **no IM injections**; long pressure; prevent falls"], ["**Red cells**", "Fatigue, pallor, fast heart, dyspnea", "Pace activity; watch SpO₂; expect transfusion orders"]], w: [2.2, 4.8, 5.4], less: 0 },
     { box: "key", h: "The nadir", b: "Counts are usually lowest **7 to 14 days** after chemotherapy." }], src: "From Table 9.10 of the chapter. On timing: Canadian Cancer Society (n.d.-c).",
-    n: `White cells and platelets usually begin to fall 7 to 10 days after treatment and recover over 2 to 4 weeks.
+    n: `White cells and platelets usually begin to fall 7 to 10 days after treatment and begin to recover on their own 2 to 4 weeks after treatment.
 
 Chemotherapy stops new cells being made in the marrow. Neutrophils and platelets live the shortest time, so they fall first. Red cells live about four months.
 
@@ -303,11 +303,11 @@ Discuss chapter question 31: a man on pembrolizumab has six watery stools a day,
 
   d.part("Metabolic and structural emergencies");
   S({ k: "9.6 Red flags", t: "Know each emergency by its first cue", max: 20, big: true, body: [
-    { table: [["First cue", "Think", "Rapid response if"], ["**New back pain**", "Spinal cord compression", "**Sudden inability** to move the legs"], ["**Facial swelling**", "Superior vena cava syndrome", "Stridor, severe dyspnea, confusion, fainting"], ["**Confusion with thirst**", "Hypercalcemia", "Reduced consciousness or dysrhythmia"], ["**Falling urine output**", "Tumour lysis syndrome", "**Potassium 6.0 or more,** ECG changes, tetany, seizure"], ["**Fever** after chemotherapy", "Febrile neutropenia", "Systolic below 90, new confusion, mottled skin"]], w: [3.2, 3.6, 5.2], less: 0 },
+    { table: [["First cue", "Think", "Rapid response if"], ["**New back pain**", "Spinal cord compression", "**Sudden inability** to move the legs"], ["**Facial swelling**", "Superior vena cava syndrome", "Stridor, severe dyspnea, confusion, fainting"], ["**Confusion with thirst**", "Hypercalcemia", "Reduced consciousness or dysrhythmia"], ["**Rising potassium,** falling urine output", "Tumour lysis syndrome", "**Potassium 6.0 or more,** ECG changes, tetany, seizure"], ["**Fever** after chemotherapy", "Febrile neutropenia", "Systolic below 90, new confusion, mottled skin"]], w: [3.2, 3.6, 5.2], less: 0 },
     { box: "safety", b: "Any of these first cues in a client with cancer: **notify the provider immediately**." }], src: "From Table 9.11 of the chapter.",
     n: `Rapid response for sepsis also includes a respiratory rate above your agency's threshold and falling urine output. For tumour lysis it also includes any dysrhythmia.
 
-Notify the most responsible provider immediately when: potassium, phosphate, uric acid or creatinine is rising, or urine output is falling despite fluids; total calcium is above 2.50 mmol/L with symptoms, or there is any new confusion; there is any new back pain, leg weakness, numbness or change in bladder or bowel function; there is new facial swelling, or dyspnea when lying flat; or extravasation is suspected, once the infusion has been stopped.
+Notify the most responsible provider immediately when: potassium, phosphate, uric acid or creatinine is rising, or urine output is falling despite fluids; total calcium is above 2.50 mmol/L after correction for albumin, or ionized calcium is high, with symptoms, or there is any new confusion; there is any new back pain, leg weakness, numbness or change in bladder or bowel function; there is new facial swelling, or dyspnea when lying flat; or extravasation is suspected, once the infusion has been stopped.
 
 Who is most at risk. Tumour lysis: leukemia or high-grade lymphoma in the first week. Hypercalcemia: breast, lung, kidney cancer, myeloma, bone metastases. Cord compression: prostate, breast, lung cancer, myeloma. Superior vena cava: lung cancer, lymphoma, central venous catheter.
 
@@ -327,18 +327,18 @@ The evening before, he told the nurse, "My daughter is three. I keep thinking I 
     { steps: ["Dying cells spill **potassium, phosphate** and nucleic acids", "Nucleic acids become **uric acid**", "Crystals injure the **kidneys**", "All three rise further; **calcium falls**"] }], right: [
     { cards: [{ h: "Prevent it", c: "accent5", b: ["**Fluids before** chemotherapy", "Allopurinol, or rasburicase"] }, { h: "Watch", c: "accent3", b: ["Strict intake and output, daily weight", "**Cardiac monitor,** frequent electrolytes"] }], cols: 1, dot: true },
     { box: "safety", b: "**G6PD deficiency?** No rasburicase." }], src: "Source: Wilson and Berns (2014).",
-    n: `High potassium causes dysrhythmias. Low calcium causes tetany and seizures. Hyperkalemia is treated urgently.
+    n: `High potassium causes dysrhythmias. Low calcium causes tetany and seizures. Hyperkalemia is treated urgently: IV calcium to protect the heart when the ECG has changed, regular insulin [short-acting insulin] with dextrose to move potassium into cells for a time, and dialysis if the kidneys cannot clear it.
 
-It is typical from 3 days before to 7 days after chemotherapy begins.
+It usually develops in the first week after chemotherapy begins, and in very fast-growing cancers it can start before any treatment is given.
 
 Fluids: at least 3 L per day unless contraindicated. Allopurinol [xanthine oxidase inhibitor] blocks new uric acid. Rasburicase [recombinant urate oxidase] breaks down uric acid that has already formed and is used for high-risk clients. In glucose-6-phosphate dehydrogenase (G6PD) deficiency it can cause hemolysis and methemoglobinemia.
 
 Discuss chapter question 18: rasburicase has arrived, but Mr. Okafor's G6PD screen is still "in process." What do you do? Hold the dose and contact the prescriber and the laboratory.
 
-Going Deeper, RN required and PN optional: laboratory tumour lysis syndrome is two or more abnormal values within 24 hours, such as potassium 6.0 or higher. It becomes clinical when kidney injury, a dysrhythmia or a seizure is added. IV calcium is reserved for symptomatic hypocalcemia. Dialysis is used when the abnormalities cannot be controlled (Baralo et al., 2023).` });
+Going Deeper, RN required and PN optional: laboratory tumour lysis syndrome is two or more abnormal values within the same 24 hours, from 3 days before to 7 days after chemotherapy begins, such as potassium 6.0 or higher. It becomes clinical when kidney injury, a dysrhythmia or a seizure is added. IV calcium is reserved for symptomatic hypocalcemia and for hyperkalemia with ECG changes. Dialysis is used when the abnormalities cannot be controlled (Baralo et al., 2023).` });
   S({ k: "9.6 Spinal cord compression", t: "“Like sandbags”: the legs he may not get back", max: 22, split: .46, left: [
     { steps: ["**Back pain:** worse lying down, or band-like", "Legs **weak and heavy**", "**Numbness**", "Bladder and bowel control lost"] }], right: [
-    { box: "safety", b: "What clients can do **when treatment starts** is, as a rule, what they keep. Report new back pain **the same day**." },
+    { box: "safety", b: "What clients can do **when treatment starts** is, as a rule, what they keep. Report new back pain **immediately**." },
     { cards: [{ h: "Do now", c: "accent3", b: ["Until the spine is stable: **flat,** aligned, **log-roll**", "Leg strength, sensation, **bladder scan**", "Expect dexamethasone and an urgent MRI"] }], dot: true }], src: "Source: Baralo et al. (2023).",
     n: `Keep the client flat until the spine is known to be stable. Definitive treatment is radiation, surgery or both. Dexamethasone [corticosteroid] is given at once to reduce cord edema. Start a bowel routine, protect the skin and manage pain.
 
@@ -362,9 +362,9 @@ Try chapter question 34: a puffy face each morning and a tight shirt collar.` })
     { cards: [{ h: "Fever is an emergency", c: "accent2", b: ["**Above 38.3 °C,** or above 38.0 °C for over an hour", "Call, or go to emergency. **Say you are on chemotherapy**", "**No acetaminophen or ibuprofen** before you are seen, unless your team says so"] }, { h: "Same day", c: "accent4", b: ["Back pain, weak legs, trouble passing urine", "Swollen face, sore line, **breathlessness**"] }, { h: "At home", c: "accent5", b: ["Soft toothbrush", "Flush **twice**, lid down, **at least 2 days**"] }], dot: true }], src: "From the Patient Education box in section 9.7 of the chapter.",
     n: `Call the number on the fever card or go to the emergency department. Do not take acetaminophen or ibuprofen for the fever before being seen, unless the cancer team has said to.
 
-Also the same day: numbness in the legs, a swollen arm, redness at the line or port, and diarrhea if receiving immunotherapy.
+Also the same day: numbness in the legs, a swollen arm, redness at the line or port, and diarrhea if receiving immunotherapy. If the legs become weak or numb, or the client cannot pass urine, they do not wait: they go to the emergency department.
 
-Call for a nosebleed that will not stop, blood in urine or stool, black stools, or new bruises or tiny red spots. Call if mouth sores stop you eating or drinking, if you vomit more than once, or cannot keep fluids down for a day.
+Call for a nosebleed that will not stop, blood in urine or stool, black stools, or new bruises, or tiny red, purple or dark spots on the skin or inside the mouth. Call if mouth sores stop you eating or drinking, if you vomit more than once, or cannot keep fluids down for a day.
 
 Counts are lowest about one to two weeks after each treatment. Wash hands often, stay away from people who are ill, and follow the food safety advice given. Take anti-nausea medicine as scheduled, even if you feel well.
 
@@ -388,5 +388,5 @@ Prognosis is discussed by the oncology team. Use a 0-to-10 symptom score at leas
 Closing activity, two minutes: cover the slide. In pairs, name the first cue of each emergency, and who you would call.
 
 For next time: Case 1 and Case 2 online, and the practice questions.`);
-  d.closing(["Alberta Health", "Baralo", "Canadian Cancer Society. (2019", "Canadian Cancer Society. (n.d.-c)", "Canadian Cancer Society. (n.d.-d)", "Canadian Cancer Society. (n.d.-e)", "Canadian Cancer Statistics", "Cancer Care Ontario", "Centers for Disease", "College of Nurses", "Government of Ontario", "Health Canada", "Herrstedt", "Kennedy", "Ontario Health. (2024a", "Ontario Health. (2024b)", "Ontario Health. (2026)", "Ontario Health (Cancer Care Ontario). (n.d.-a)", "Ontario Health (Cancer Care Ontario). (n.d.-b)", "Ontario Health (Cancer Care Ontario). (n.d.-d)", "Pérez", "Santomasso", "Schneider", "Taplitz", "Wilson"]);
+  d.closing(["Alberta Health", "Baralo", "Canadian Cancer Society. (2019", "Canadian Cancer Society. (n.d.-c)", "Canadian Cancer Society. (n.d.-d)", "Canadian Cancer Society. (n.d.-e)", "Canadian Cancer Statistics", "Cancer Care Ontario", "Centers for Disease", "College of Nurses", "Government of Ontario", "Health Canada", "Herrstedt", "Kennedy", "Ontario Health. (2024a", "Ontario Health. (2024b)", "Ontario Health. (2026)", "Ontario Health. (n.d.)", "Ontario Health (Cancer Care Ontario). (n.d.-a)", "Ontario Health (Cancer Care Ontario). (n.d.-b)", "Ontario Health (Cancer Care Ontario). (n.d.-d)", "Pérez", "Santomasso", "Schneider", "Taplitz", "Wilson"]);
 };

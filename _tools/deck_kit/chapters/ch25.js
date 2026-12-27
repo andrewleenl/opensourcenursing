@@ -36,8 +36,8 @@ Until C. difficile is ruled out she stays on Contact Precautions, and loperamide
   d.part("Bowel elimination");
   S({ k: "Introduction", t: "What is lost depends on where it is lost", split: .6, max: 20, left: [
     { table: [["Loss", "Expect in the blood work"], ["**Vomiting,** nasogastric suction", "**Low potassium,** low chloride, high bicarbonate"], ["**Small bowel:** watery diarrhea, ileostomy", "**Low sodium,** low bicarbonate, **rising creatinine**"], ["**Colon:** large-volume diarrhea", "**Low potassium**"]], w: [4.4, 5.6], less: 0 },
-    { box: "key", b: "**9 to 10 L** enter the small bowel each day. About **100 mL** of water leaves in stool. A small drop in absorption is a **large loss**." }], right: [{ fig: "f1" }], src: "From Table 25.2 of the chapter. On fluid volumes: Becirevic (2025).",
-    n: `The small bowel absorbs most of it. Only about 1 to 1.5 litres reach the colon, and the colon absorbs nearly all of that. If small-bowel absorption falls by only 10%, almost a litre of extra fluid reaches the colon. An ileostomy removes the colon's reserve.
+    { box: "key", b: "**9 to 10 L** enter the small bowel each day. About **100 mL** of water leaves in stool. A small drop in absorption sends a **large extra load to the colon**." }], right: [{ fig: "f1" }], src: "From Table 25.2 of the chapter. On fluid volumes: Becirevic (2025).",
+    n: `The small bowel absorbs most of it. Only about 1 to 1.5 litres reach the colon, and the colon absorbs nearly all of that. If small-bowel absorption falls by only 10%, almost a litre of extra fluid reaches the colon. When the load is more than the colon can absorb, or the colon is inflamed or has been removed, the client has diarrhea. An ileostomy removes the colon's reserve.
 
 The terminal ileum absorbs vitamin B12 and takes back bile salts: disease or removal can cause B12 deficiency and diarrhea.
 
@@ -58,7 +58,9 @@ In older adults skin turgor is unreliable, so trend the other signs. Children be
   S({ k: "25.1 Clostridioides difficile", t: "Act when the diarrhea starts, not when the result comes", max: 21, body: [
     { cards: [{ h: "Right away", c: "accent2", b: ["**Contact Precautions:** gown and gloves", "**Single room,** dedicated toilet or commode", "**Soap and water:** alcohol does not kill spores", "**Hold loperamide**"] }, { h: "Treatment", c: "accent3", b: ["Prescriber stops the causing antibiotic **if possible**", "**Oral** vancomycin or fidaxomicin", "**IV vancomycin does not treat it**", "It often **comes back:** report diarrhea"] }], dot: true },
     { box: "safety", h: "Fewer stools can be a bad sign", b: "With **more distension, more pain, a faster heart rate:** ileus or **toxic megacolon**. Notify the provider immediately." }], src: "Sources: Provincial Infectious Diseases Advisory Committee (2013), for precautions; Loo et al. (2018) and Johnson et al. (2021), for treatment.",
-    n: `Vancomycin [glycopeptide antibiotic]; fidaxomicin [macrocyclic antibiotic]. No sink close by? Use alcohol-based hand rub, then wash at the first sink you reach. Keep equipment in the room and clean with a product that kills spores.
+    n: `Vancomycin [glycopeptide antibiotic]; fidaxomicin [macrocyclic antibiotic]. Wash at a staff hand-washing sink, not the client's sink, which contaminates your hands again. No staff sink close by? Use alcohol-based hand rub, then wash at the first staff sink you reach. Keep equipment in the room and clean with a product that kills spores.
+
+Continue Contact Precautions until the client has had no diarrhea for at least 48 hours, and stop them only in consultation with infection prevention and control.
 
 Test only new, unexplained unformed stool. Do not retest to check for cure: the test can stay positive.
 
@@ -101,14 +103,14 @@ Laparoscopic appendectomy is standard; some adults with uncomplicated disease ar
 
 Before this slide, ask chapter question 18.` });
   S({ k: "25.2 Red flags", t: "When the abdomen says call now", max: 20, big: true, body: [
-    { table: [["You find", "Think", "Do"], ["**Rigid abdomen,** rebound, pain with any movement", "Peritonitis, perforation", "**Notify immediately. NPO**"], ["**HR above 100 with systolic below 100,** new confusion, or RR above 22", "Sepsis or shock", "**Rapid response** per agency criteria"], ["**Lactate above 2.0** with pain far worse than the exam", "Bowel ischemia, sepsis", "**Notify urgently**"], ["**Swollen, vomiting, no gas**", "Obstruction", "**NPO,** notify"], ["**Tender, firm hernia** that will not go back", "Trapped or strangulated", "**Do not push it back.** Notify urgently"], ["**Urine below 0.5 mL/kg/h** for 2 hours or more", "Low volume, kidney injury", "Notify"]], w: [5.4, 3, 3.6], less: 0 }], src: "From Table 25.6 of the chapter.",
+    { table: [["You find", "Think", "Do"], ["**Rigid abdomen,** rebound, pain with any movement", "Peritonitis, perforation", "**Notify immediately. NPO**"], ["**HR above 100 with systolic 100 or less;** new confusion; or RR 22 or more", "Sepsis or shock", "**Rapid response** per agency criteria"], ["**Lactate above 2.0** with pain far worse than the exam", "Bowel ischemia, sepsis", "**Notify urgently**"], ["**Swollen, vomiting, no gas**", "Obstruction", "**NPO,** notify"], ["**Tender, firm hernia** that will not go back", "Trapped or strangulated", "**Do not push it back.** Notify urgently"], ["**Urine below 0.5 mL/kg/h** for 2 hours or more", "Low volume, kidney injury", "Notify"]], w: [5.4, 3, 3.6], less: 0 }], src: "From Table 25.6 of the chapter.",
     n: `Peritonitis: fluid shifts out of the blood into the abdomen, so the client becomes hypovolemic without visible loss. The client lies very still. Older adults and clients on corticosteroids or immunosuppressants may have very few signs.
 
-Expect IV fluids, prompt broad-spectrum antibiotics, analgesia, oxygen, a nasogastric tube, and surgery or drainage. For suspected sepsis, start the sepsis pathway, establish IV access, and obtain cultures and lactate as ordered. The hernia row also applies when there is redness or vomiting. High-pitched or absent bowel sounds go with obstruction.
+Expect IV fluids, prompt broad-spectrum antibiotics, analgesia, oxygen, a nasogastric tube, and surgery or drainage. For suspected sepsis, start the sepsis pathway, establish IV access, and obtain cultures and lactate as ordered. Any one of the three findings in the sepsis row is enough. The hernia row also applies when there is redness (or skin that is darker, purple or grey compared with the skin nearby) or vomiting. High-pitched or absent bowel sounds go with obstruction.
 
 Antibiotics: confirm allergies, draw ordered cultures before the first dose without delaying it, give the first dose promptly, and watch for new diarrhea, which could be C. difficile.
 
-Opioids: hold and notify if the client is hard to rouse or the respiratory rate falls below 10. Keep naloxone available. Ondansetron can lengthen the QT interval: check potassium and magnesium.
+Opioids: hold and notify for a POSS score of 3 or 4 (drifting off to sleep during conversation, or hard to rouse) or a respiratory rate below 10. Keep naloxone available. Ondansetron can lengthen the QT interval: check potassium and magnesium.
 
 RN level: chapter question 19, which client first?` });
 
@@ -139,7 +141,7 @@ RN level: chapter question 13.` });
   S({ k: "25.3 Medications", t: "Four rules that prevent harm", max: 21, body: [
     { table: [["Drug", "The rule"], ["**prednisone** [corticosteroid]", "**Never stop suddenly** after prolonged use. Hides fever and peritonitis"], ["**infliximab, adalimumab** [TNF inhibitor biologic]", "**Fever or active infection: hold, notify.** Tuberculosis and hepatitis B screening first. No live vaccines"], ["**methotrexate** [antimetabolite]", "**Once a week.** Daily doses by mistake have caused deaths. Not in pregnancy"], ["**IV potassium chloride** [electrolyte replacement]", "**Never by push**"]], w: [4.8, 7.2], less: 0 },
     { box: "teach", h: "Teach", b: "Take maintenance medicine **even when well**. Avoid ibuprofen and naproxen. Say you take a biologic **before any vaccine**." }], src: "From Table 25.9 and the rules in section 25.3.",
-    n: `Azathioprine and methotrexate: regular complete blood count and liver enzymes. Azathioprine [antimetabolite immunosuppressant]: hold and notify for fever, sore throat or a very low white cell count. Mesalamine [5-aminosalicylate]: monitor creatinine from time to time; report worsening bloody diarrhea. Monitor glucose, blood pressure, mood and infection on prednisone. Watch for infusion reactions with infliximab.
+    n: `Azathioprine and methotrexate: regular complete blood count and liver enzymes. Azathioprine [antimetabolite immunosuppressant]: hold and notify for fever, sore throat or a very low white cell count. Mesalamine [5-aminosalicylate]: monitor creatinine from time to time; report worsening bloody diarrhea; not recommended for Crohn's disease. Table 25.9 also lists vedolizumab and ustekinumab, and the tablets tofacitinib and upadacitinib [Janus kinase inhibitors], which raise the risk of infections such as shingles, and of blood clots. Monitor glucose, blood pressure, mood and infection on prednisone. Watch for infusion reactions with infliximab.
 
 Same day help: six or more bloody stools a day, fever, fast heartbeat, dizziness, or not passing urine. Emergency: severe or constant belly pain, a swollen hard belly, vomiting with no stool or gas, heavy bleeding, or fever with chills on a biologic.
 
@@ -157,7 +159,7 @@ Diverticular bleeding is sudden, usually painless, bright red or maroon.
 
 Confirm penicillin allergy history before amoxicillin–clavulanate, and report watery diarrhea three or more times a day. Metronidazole: no alcohol. Acetaminophen can hide a developing abscess, so check the temperature before each dose, and add up acetaminophen from all sources, because too much damages the liver. Psyllium only after the attack has resolved.
 
-Return to emergency for fever above 38 °C, pain getting worse, not keeping fluids down, or air or stool in the urine. High fibre comes later, slowly.
+Return to emergency for fever above 38 °C, pain getting worse, not keeping fluids down, or air or stool in the urine. High fibre comes later, slowly. Clients do not need to avoid nuts, corn, popcorn or berries with small seeds.
 
 RN level, before this slide: chapter question 20.` });
 
@@ -195,7 +197,7 @@ Answer (chapter question 7, RN): constant pain with new guarding suggests strang
 
 Points to listen for in the SBAR (chapter question 8). S: name, room, bowel obstruction, the change at 20:00. B: Crohn's disease, previous resection, on methylprednisolone. A: constant pain 8/10, guarding, vital signs, lactate; worried about strangulation. R: "Please assess her within the next 30 minutes. Should I prepare her for the operating room?"
 
-Five days later she was walking, drinking and passing gas. The social worker helped her apply for provincial drug coverage.` });
+That night she had urgent surgery: the narrowed segment of ileum was removed and the ends were joined. Five days after surgery she was walking, eating a light diet and passing gas. The social worker helped her apply for provincial drug coverage.` });
   S({ k: "25.5 Practice story · SBAR", t: "“It's not draining anymore, and she looks worse”", max: 21, big: true, body: [
     { table: [["SBAR", "What the nurses said to the surgical resident"], ["Situation", "“Mrs. D. in room 412, day 2 of a small bowel obstruction, has new guarding, more distension and a heart rate of 112.”"], ["Background", "“Two previous abdominal operations. Her drainage has almost stopped since 0300, and the tube is patent.”"], ["Assessment", "“Temperature 38.1 °C, BP 104/62, urine output 20 mL/h. I'm worried about strangulation.”"], ["Recommendation", "“Please assess her now. Would you like an urgent lactate? We are keeping her NPO.”"]], w: [2.6, 9.2], less: 0 },
     { box: "ask", b: "Less drainage could have looked like good news. What would you have done first if the tube had not been patent?" }], src: "From the Practice Story in section 25.5.",
@@ -215,7 +217,7 @@ After repair also report fever, increasing redness or swelling, and new vomiting
 
 Before this slide, ask chapter questions 31 and 32.` });
   S({ k: "25.5 Scope in practice", t: "Decide by the client, not the task", max: 20, body: [
-    { table: [["RPN may care for independently", "RN care, or RPN and RN together"], ["Established colostomy, formed output; stable inflammatory bowel disease", "**New ileostomy, rising output;** acute severe colitis"], ["Expected recovery after laparoscopic appendectomy, stable vital signs", "Small bowel obstruction **managed without surgery**"], ["Routine bowel care, scheduled pouch change", "**IV potassium,** biologic infusion reactions, **fulminant C. difficile**"]], w: [6, 6], less: 0 },
+    { table: [["RPN may care for independently", "RN care, or RPN and RN together"], ["Established colostomy, formed output; stable inflammatory bowel disease", "**New ileostomy, rising output;** acute severe colitis"], ["Expected recovery after laparoscopic appendectomy, stable vital signs", "Small bowel obstruction **managed without surgery**"], ["Stable client: routine bowel care, scheduled pouch change", "Client on **IV potassium,** reacting to a biologic infusion, or with **fulminant C. difficile**"]], w: [6, 6], less: 0 },
     { box: "scope", h: "RPNs consult for", b: "**Distension, rigidity;** tube drainage that stops or turns brown; ileostomy **above 1.5 L a day or rising;** **dusky stoma;** HR above 100, falling BP, low urine; potassium out of range; **fever on a biologic;** six or more bloody stools a day" }], src: "From Table 25.15 and the Scope in Practice box. See also College of Nurses of Ontario (2026b).",
     n: `Consult the RN or the most responsible provider promptly. In full: new or worsening distension, rigidity or rebound tenderness; drainage that stops suddenly or turns brown and smells of stool; ileostomy output of more than 1.5 L in 24 hours or rising day over day; a stoma that is dusky, black or sinks below the skin; urine below 0.5 mL/kg/h; new fever on a biologic or immunosuppressant; six or more bloody stools a day.
 
@@ -233,13 +235,13 @@ The stool is liquid on the right, so a tumour there blocks late.
 
 Risk: older age; a parent, sibling or child with colorectal cancer; inherited syndromes; previous adenomas; long-standing inflammatory bowel disease in the colon. Diet, alcohol, smoking, obesity and inactivity can change.
 
-A family history of colorectal cancer also calls for investigation when there is bleeding.` });
+A family history of colorectal cancer changes how the client is screened: see the next slide.` });
   S({ k: "25.6 Screening in Ontario", t: "Average risk: a home test every 2 years from 45", split: .6, max: 20, left: [
     { cards: [{ h: "Average risk", c: "accent5", b: ["**FIT every 2 years, age 45 to 74**", "No diet or medication changes"] }, { h: "Increased risk", c: "accent4", b: ["**Colonoscopy every 5 years,** from **age 40** or **10 years before** the youngest relative's diagnosis, whichever is first"] }], cols: 1, dot: true },
-    { box: "key", h: "Abnormal FIT", b: "**Colonoscopy within 8 weeks.** It does not mean cancer." }], right: [{ fig: "f8" }], src: "Source: Government of Ontario (2026).",
-    n: `FIT means fecal immunochemical test. It is for people with no symptoms. The starting age changed from 50 to 45 on July 1, 2026. Each province sets its own ages.
+    { box: "key", h: "Abnormal FIT", b: "**Colonoscopy within 8 weeks.** It does not mean cancer." }], right: [{ fig: "f8" }], src: "Source: Government of Ontario (2026a).",
+    n: `FIT means fecal immunochemical test. It is for people with no symptoms. The starting age changed from 50 to 45 on July 1, 2026. Each province sets its own ages. The national recommendation, made in 2016, is to screen from age 50 to 74.
 
-Average risk: no parent, sibling or child with colon cancer, or only one, diagnosed at 60 or older. Increased risk: one diagnosed before 60, or two or more at any age.
+Average risk: no parent, sibling or child with colon cancer, or only one, diagnosed at 60 or older; and no personal history of colon cancer, polyps that need follow-up by colonoscopy, ulcerative colitis or Crohn's disease of the colon. Increased risk: one diagnosed before 60, or two or more at any age.
 
 Colonoscopy teaching: clear fluids, the preparation in two doses, no iron tablets, an escort home. Afterwards watch for bleeding and perforation: severe abdominal pain, distension, fever.
 
@@ -255,7 +257,7 @@ Cultural safety is defined by whether the client feels safe. Experiences of raci
   S({ k: "25.6 After bowel resection", t: "Watch the join, the fluids and the legs", max: 21, body: [
     { steps: ["**Leak and bleeding.** A leak usually appears **several days** after surgery", "**Fluids and kidneys,** above all with a new ileostomy", "**Pain control that spares opioids**", "**Walk early,** deep breathing, clot prevention as ordered", "**Eat and drink early** as tolerated; stoma teaching, support"] },
     { box: "safety", h: "A leak: escalate immediately", b: "**Fever, fast heart rate, worsening pain,** a bowel that stops again, **new confusion,** drain output like pus or stool" }], src: "From section 25.6 of the chapter.",
-    n: `Surgery is the main treatment that can cure. A low anterior resection keeps the anus, often with a temporary ileostomy to protect the join. If the sphincter is involved, the colostomy is permanent.
+    n: `Surgery is the main treatment that can cure. A low anterior resection keeps the anus, often with a temporary ileostomy to protect the join. If the sphincter is involved, the rectum and anus are removed (an abdominoperineal resection) and the colostomy is permanent.
 
 Fluorouracil and capecitabine [antimetabolites]: high-alert, hazardous drugs: independent double-checks, safe handling and disposal. Monitor for diarrhea, mucositis, neutropenia and hand–foot syndrome; doses are held per oncology protocol. Four or more stools a day above the client's usual, or any bloody diarrhea: report the same day.
 
@@ -267,7 +269,7 @@ Before this slide, ask chapter question 29.` });
   S({ k: "25.7 Types of ostomy", t: "The further along, the thicker the output", split: .56, max: 21, left: [
     { ul: ["**Ileostomy:** liquid to paste-like, flows **most of the time;** enzymes burn skin", "**Ascending colostomy:** liquid", "**Descending or sigmoid:** formed"] },
     { box: "teach", h: "Pouching", b: "Barrier **close to the stoma,** not touching. Empty at **one-third to one-half full**. **Change at once** if it leaks, burns or itches; do not tape over a leak." }], right: [{ fig: "f9" }], src: "From section 25.7 of the chapter.",
-    n: `A transverse colostomy gives semi-formed output. An end stoma has one opening; a loop stoma is usually temporary.
+    n: `A transverse colostomy gives semi-formed output. An end stoma has one opening; a loop stoma is usually temporary. An internal pouch (ileoanal pouch, or J-pouch) is not a stoma: the surgeon makes a pouch from the end of the ileum and joins it to the anus, so the client passes stool through the anus.
 
 Everyone who is going to have an ostomy, or lives with one, should have access to a nurse specialized in wound, ostomy and continence, NSWOC (Registered Nurses' Association of Ontario, 2019). The site is marked before planned surgery where the client can see it, away from folds and scars.
 
@@ -275,8 +277,10 @@ Measure the stoma at each change in the early weeks. Clean with warm water and d
 
 With an ileostomy: chew well, add high-fibre foods slowly, no laxatives. Enteric-coated and extended-release tablets may pass through undissolved.` });
   S({ k: "25.7 Stoma assessment", t: "Red and moist is healthy", max: 21, body: [
-    { table: [["Look at", "Expected", "Act on"], ["**Colour**", "**Beefy red** or deep pink", "**Dusky, purple, black: notify the surgeon immediately.** Pale: possible anemia"], ["**Size**", "Swollen, then shrinks over weeks", "Suddenly larger, or **sinking below skin**"], ["**Edge**", "Stitches intact", "Pulling away from the skin: report"], ["**Skin**", "Intact", "Red, wet, painful: leaking; refit"], ["**Output**", "Colostomy: often none for a few days. Ileostomy: within 24–48 h", "**None, with cramps and vomiting. Ileostomy above 1.5 L in 24 h**"]], w: [1.8, 4.6, 5.6], less: 0 }], src: "From Table 25.18 of the chapter.",
-    n: `Assess the stoma and the skin around it every shift. A little bleeding from the surface during cleaning is normal; bleeding that continues is not. Prolapse and retraction both need NSWOC assessment. No output with distension, cramps and vomiting suggests obstruction.
+    { table: [["Look at", "Expected", "Act on"], ["**Colour**", "**Beefy red** or deep pink", "**Dusky, purple, black: notify the surgeon immediately.** Pale: possible anemia"], ["**Size**", "Swollen, then shrinks over weeks", "Suddenly larger, or **sinking below skin**"], ["**Edge**", "Stitches intact", "Pulling away from the skin: report"], ["**Skin**", "Intact", "Wet, painful, red or darker than nearby skin: leaking; refit"], ["**Output**", "Colostomy: often none for a few days. Ileostomy: within 24–48 h", "**None, with cramps and vomiting. Ileostomy above 1.5 L in 24 h**"]], w: [1.8, 4.6, 5.6], less: 0 }], src: "From Table 25.18 of the chapter.",
+    n: `Assess the stoma and the skin around it every shift. A little bleeding from the surface during cleaning is normal; bleeding that continues is not. Prolapse and retraction both need NSWOC assessment. No output with distension, cramps and vomiting suggests obstruction. An established ileostomy puts out about 600 to 1,200 mL in 24 hours.
+
+Colour change is harder to see on darker skin, so also ask about pain, burning and itch, and feel for warmth and firmness. Damaged skin may look darker than the skin nearby, purple or grey.
 
 Teach the client with an ileostomy to go to emergency if: the stoma turns dark purple or black, no output for 6 hours with cramps or vomiting, cannot keep fluids down, or feeling faint.
 
@@ -308,12 +312,12 @@ Then try the calculation, chapter question 27.` });
 Next: anxiety and depression, body image, intimacy, work, travel, and religious or cultural practices around toileting and prayer. Offer Ostomy Canada Society peer support and community NSWOC follow-up. Teach safe lifting to help prevent a hernia beside the stoma.` });
   S({ k: "25.8 Anorectal disorders", t: "Common, painful and hard to talk about", split: .6, max: 20, left: [
     { table: [["Condition", "Clue", "Care"], ["**Hemorrhoids**", "Internal: **painless** bright red blood", "Fibre, fluids, sitz baths"], ["**Fissure**", "**Tearing pain** with stool; can last hours", "Fibre, softeners, sitz baths"], ["**Abscess**", "**Constant throbbing,** worse sitting", "**Must be drained:** notify"]], w: [2.6, 4, 3.4], less: 0 },
-    { box: "safety", h: "Urgent with an abscess", b: "**Weak immunity or diabetes, spreading redness, crackling skin** or signs of sepsis" }], right: [{ fig: "f11" }], src: "From section 25.8 of the chapter.",
+    { box: "safety", h: "Urgent with an abscess", b: "**Weak immunity or diabetes, spreading redness or darkening, crackling skin** or signs of sepsis" }], right: [{ fig: "f11" }], src: "From section 25.8 of the chapter.",
     n: `A clot in an external hemorrhoid is a sudden, very painful bluish lump: analgesia, sitz baths, prompt referral. Do not put bleeding down to hemorrhoids when alarm features are present, no source is seen, or bleeding continues after treatment. Alarm features: weight loss, a change in bowel habit, anemia, abdominal pain, new bleeding after age 50, and a family history of colorectal cancer.
 
 The urgent box is about possible necrotizing soft tissue infection. Each of these in a client with an anorectal abscess calls for urgent assessment. Antibiotics alone do not cure an abscess. A fissure off to the side, one of several, or not healing: report it.
 
-Nitroglycerin rectal ointment [nitrate vasodilator]: headache is common, check blood pressure, never with sildenafil or similar drugs, apply with a glove or finger cot. Topical diltiazem has fewer side effects.
+Nitroglycerin rectal ointment [nitrate vasodilator]: headache is common, check blood pressure, never with sildenafil or similar drugs, apply with a glove or finger cot. Topical diltiazem has fewer side effects. Neither ointment is marketed ready-made in Canada, so a pharmacy compounds it: check the strength on the label.
 
 After surgery: heavy bleeding, fever or chills, severe pain not controlled, or unable to pass urine: call the surgeon or go to emergency. Ask matter-of-fact questions and give privacy.
 
@@ -324,5 +328,5 @@ Then try chapter question 36, RN level.` });
 Closing activity, two minutes: in pairs, one student says "the drainage has slowed down"; the other names three things to check before calling it good news.
 
 For next time: Case 1 and Case 2 online, and the practice questions for sections 25.1 to 25.8.`);
-  d.closing(["Alberta Health", "Becirevic", "Bitton", "College of Nurses of Ontario. (2026b)", "College of Nurses of Ontario. (2025)", "College of Nurses of Ontario. (2026a)", "Crockett", "Crohn's and Colitis", "Di Saverio", "Government of Ontario", "HerniaSurge", "Jamal", "Johnson", "Loo", "Ontario Health", "Peery", "Provincial Infectious", "Registered Nurses", "ten Broek", "Vogel"]);
+  d.closing(["Alberta Health", "Becirevic", "Bitton", "College of Nurses of Ontario. (2026b)", "College of Nurses of Ontario. (2025)", "College of Nurses of Ontario. (2026a)", "Crockett", "Crohn's and Colitis Canada. (2023)", "Di Saverio", "Government of Ontario. (2026a)", "HerniaSurge", "Jamal", "Johnson", "Loo", "Ontario Health", "Peery", "Provincial Infectious", "Registered Nurses", "ten Broek", "Vogel"]);
 };
