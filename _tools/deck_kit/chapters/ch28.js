@@ -237,7 +237,7 @@ UCPs: a UCP whose competence has been confirmed may help with toileting and reco
 
 Incontinence is a leading reason older adults move into long-term care, and clients rarely raise it (National Institute on Ageing, 2023).
 
-Check: a bladder diary for two to three days, a post-void residual before treating anything as urge incontinence, urinalysis, medications, function and environment, skin, and bowels.
+Check: a bladder diary for two to three days, a post-void residual before treating anything as urge incontinence, urinalysis when leakage is new or comes with urinary symptoms, medications, function and environment, skin, and bowels.
 
 Rule out reversible causes: infection, constipation, medications, retention and delirium. Protect the skin and prevent falls. Do not use a catheter to manage incontinence. Reduce evening fluids for nocturia, but do not restrict fluids overall.
 
@@ -264,19 +264,19 @@ Key point from the chapter: do a bladder scan before a catheter, before calling 
   S({ k: "28.6 Benign prostatic hyperplasia", t: "The gland squeezes the urethra", split: .5, max: 21, left: [
     { cards: [{ h: "Voiding symptoms", c: "accent3", b: ["Hesitancy, **weak stream,** straining, dribbling"] }, { h: "Storage symptoms", c: "accent4", b: ["Frequency, urgency, **nocturia**"] }], cols: 1, dot: true },
     { box: "key", b: "Treat by **how bothersome** the symptoms are, **not prostate size alone**. Mild symptoms need no medication." },
-    { box: "teach", b: "**Cold remedies and antihistamines** can trigger retention. **Cannot pass urine? Emergency department.**" }], right: [{ fig: "f7" }], src: "From section 28.6 of the chapter. On treatment: Nickel et al. (2018).",
+    { box: "teach", b: "**Cold remedies and antihistamines** can trigger retention. **Cannot pass urine? Emergency department.**" }], right: [{ fig: "f7" }], src: "From section 28.6 of the chapter. On treatment: Elterman et al. (2022).",
     n: `BPH is a non-cancerous growth. A hormone, DHT, drives growth, and tight smooth muscle adds to the squeeze. Storage symptoms come from the thickened, irritable bladder.
 
 Complications: retention, repeated infections, bladder stones, blood in the urine, hydronephrosis and chronic kidney disease. Worsening symptoms, retention, infection or a rising PSA need specialist assessment. Assessment covers symptoms, a digital rectal examination, urinalysis, post-void residual and creatinine. BPH feels smooth, firm, rubbery and evenly enlarged; a hard or lumpy area raises the question of cancer. Your part: explain, drape, confirm that he agrees, and give him privacy.
 
 Teach: drink less in the evening, limit caffeine and alcohol, void again after a short wait, treat constipation, and check with a pharmacist before cold remedies. Seek care the same day for fever, flank pain or visible blood in the urine.` });
   S({ k: "28.6 Medications", t: "Days for one class, months for the other", max: 20, big: true, body: [
-    { table: [["Medication", "Watch, hold or question"], ["**tamsulosin** [alpha-1 adrenergic antagonist]: works in **days to two weeks**", "BP **lying, then sitting or standing**. **Hold and consult:** symptomatic drop on standing, systolic below the stated limit, fainting. Tell the **cataract** surgeon"], ["**finasteride** [5-alpha-reductase inhibitor]: works in **3 to 6 months**", "**Roughly halves PSA**. Anyone who is or may become pregnant must **not handle crushed or broken tablets**. Libido, erection problems"], ["**tadalafil** [phosphodiesterase-5 inhibitor]", "**Never with nitrates,** including a spray. Not recommended with an alpha-blocker for BPH"], ["**oxybutynin** [antimuscarinic]", "**Not without a documented residual.** Hold and consult: residual rising, new difficulty voiding"]], w: [5, 7.4], less: 0 }], src: "From Table 28.9: Nickel et al. (2018); Organon Canada Inc. (2023); Eli Lilly Canada Inc. (2016).",
+    { table: [["Medication", "Watch, hold or question"], ["**tamsulosin** [alpha-1 adrenergic antagonist]: works in **days to two weeks**", "BP **lying, then sitting or standing**. **Hold and consult:** symptomatic drop on standing, systolic below the stated limit, fainting. Tell the **cataract** surgeon"], ["**finasteride** [5-alpha-reductase inhibitor]: works in **3 to 6 months**", "**Roughly halves PSA**. Anyone who is or may become pregnant must **not handle crushed or broken tablets**. Libido, erection problems"], ["**tadalafil** [phosphodiesterase-5 inhibitor]", "**Never with nitrates,** including a spray. Not recommended with an alpha-blocker for BPH"], ["**oxybutynin** [antimuscarinic]", "**Not without a documented residual.** Hold and consult: residual rising, new difficulty voiding"]], w: [5, 7.4], less: 0 }], src: "From Table 28.9: Elterman et al. (2022); Organon Canada Inc. (2023); Eli Lilly Canada Inc. (2016).",
     n: `Tamsulosin is given at the same time each day. Teach the client to rise in stages, and to sit or lie down if dizzy or weak. Caution with sildenafil and similar medications. Doxazosin and terazosin need the dose increased in steps, with blood pressure monitoring, and carry a higher risk of low blood pressure after the first dose. Alpha-blockers cause floppy iris syndrome during cataract surgery.
 
 Finasteride and dutasteride shrink the gland; a trial of at least 6 months is usually needed. A PSA that does not fall, or that rises on treatment, needs urology review. Men should not donate blood during treatment; after dutasteride, not until at least 6 months after the last dose (GlaxoSmithKline Inc., 2026). The client tells anyone who orders a PSA test.
 
-Oxybutynin is high-alert in this population: monitor for confusion in older adults.
+Use oxybutynin with great caution in this population: monitor for confusion in older adults.
 
 Before this slide, ask chapter question 31.` });
   S({ k: "28.6 After TURP", t: "Subtract the irrigation from the output", split: .56, max: 21, left: [
@@ -314,7 +314,7 @@ Before this slide, ask chapter question 35.` });
   S({ k: "28.7 Prostate cancer · practise in pairs", t: "“Should I get my PSA tested?”", max: 20, big: true, body: [
     { table: [["Diagnosed", "Die of it", "Alive five years after diagnosis"], ["About **1 in 9** men", "About **1 in 34** men", "**91%**"]], w: [4, 4, 4.2], less: 0 },
     { cards: [{ h: "Canadian Task Force on Preventive Health Care", c: "accent4", b: ["Recommends **against** PSA screening: judges that **harms outweigh benefits**"] }, { h: "Canadian Urological Association", c: "accent3", b: ["Suggests **offering** it to men expected to live more than **10 years,** after a **shared decision**"] }], dot: false },
-    { box: "ask", h: "Role play", b: "A client, 58, has no urinary symptoms and no family history. He asks you the question above. What do you say?" }], src: "Sources: Canadian Cancer Society (2026), for rates; Bell et al. (2014); Mason et al. (2022).",
+    { box: "ask", h: "Role play", b: "A client, 58, has no urinary symptoms and no family history. He asks you the question above. What do you say?" }], src: "Sources: Canadian Cancer Society (2023, 2026), for rates; Bell et al. (2014); Mason et al. (2022).",
     n: `Before this slide, ask chapter question 36. Points to listen for: Canadian experts disagree; weigh the benefits and harms so that he can decide with his provider. Presenting either position as settled fact misrepresents the evidence.
 
 Explain that PSA also rises with BPH and prostatitis, and that finding a cancer is not the same as benefiting from finding it. Harms: false alarms, biopsies with a risk of bleeding and infection, finding cancers that would never have caused harm, and incontinence and erectile dysfunction after treatment. The Association suggests usually from age 50, or 45 for men at higher risk. Ask whether he takes a 5-alpha-reductase inhibitor, which roughly halves the result.
@@ -336,5 +336,5 @@ Close by linking the sections: an enlarged prostate narrows the outlet, urine is
 Closing activity, two minutes: in pairs, name the one assessment from today that you would do before a catheter, before calling leakage incontinence, and before an antimuscarinic. It is the bladder scan.
 
 For next time: Case 1 and Case 2 online, and the practice questions for sections 28.1 to 28.7.`);
-  d.closing(["AA Pharma", "Asimakopoulos", "Bell", "Bhindi", "Bhojani", "Canadian Cancer", "Canadian Nurses Association & Infection", "Choosing Wisely", "College of Nurses of Ontario. (2026b)", "College of Nurses of Ontario. (2025)", "Eli Lilly", "Frejuk", "Fresenius Kabi Canada Ltd. (2023)", "Fresenius Kabi Canada Ltd. (2026)", "GlaxoSmithKline", "Halbgewachs", "Kassouf", "Lee, J. Y.", "Mason", "National Institute on Ageing", "Nickel", "Occupational Cancer", "Organon", "Public Health Agency", "Public Health Ontario. (2019a)", "Public Health Ontario. (2019b)", "Registered Nurses"]);
+  d.closing(["AA Pharma", "Asimakopoulos", "Bell", "Bhindi", "Bhojani", "Canadian Cancer Society. (2023)", "Canadian Cancer Society. (2026)", "Canadian Nurses Association & Infection", "Choosing Wisely", "College of Nurses of Ontario. (2026b)", "College of Nurses of Ontario. (2025)", "Eli Lilly", "Elterman", "Frejuk", "Fresenius Kabi Canada Ltd. (2023)", "Fresenius Kabi Canada Ltd. (2026)", "GlaxoSmithKline", "Halbgewachs", "Kassouf", "Lee, J. Y.", "Mason", "National Institute on Ageing", "Occupational Cancer", "Organon", "Public Health Agency", "Public Health Ontario. (2019a)", "Public Health Ontario. (2019b)", "Registered Nurses"]);
 };

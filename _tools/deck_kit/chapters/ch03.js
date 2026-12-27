@@ -32,7 +32,7 @@ The bathroom: have her sit on the edge of the stretcher first, then help her to 
 
 More about her: there is a norovirus outbreak in the home. She has hypertension and mild cognitive impairment, and takes hydrochlorothiazide [thiazide diuretic] and ramipril [ACE inhibitor]. She has eaten and drunk very little. Respiratory rate 22. Capillary refill 3 seconds, flat neck veins at 30 degrees, no edema, lungs clear. Her last void was a small amount of dark amber urine about 9 hours ago. She is oriented to person only; her baseline is person and place.
 
-The earlier weight, 55.0 kg, was two weeks ago.` });
+The earlier weight, 55.0 kg, was four days ago, before she became ill.` });
 
   d.part("How the body keeps its balance");
   S({ k: "Introduction · Tonicity", t: "Water follows solute", split: .52, max: 22, left: [{ fig: "f2" }], right: [
@@ -60,7 +60,7 @@ Low albumin is seen in liver disease and malnutrition.` });
     { box: "key", b: "Drugs that block the RAAS **raise serum potassium**." }],
     n: `The body defends two separate targets: concentration (osmolality) and circulating volume. When they conflict, as in severe hypovolemia, the body protects volume, even at the cost of a falling sodium.
 
-ADH: too little effect causes large volumes of dilute urine, as in diabetes insipidus. Too much, as in SIADH, the syndrome of inappropriate antidiuretic hormone secretion, retains water and dilutes the serum sodium.
+ADH: too little effect causes large volumes of dilute urine, as in arginine vasopressin deficiency or resistance, which were called diabetes insipidus until 2022. Too much, as in SIADH, the syndrome of inappropriate antidiuretic hormone secretion, retains water and dilutes the serum sodium.
 
 RAAS and drugs: ramipril [ACE inhibitor] and spironolactone [mineralocorticoid receptor antagonist, potassium-sparing diuretic] block this system and raise serum potassium. Vomiting and diuretics drive it and lower serum potassium.
 
@@ -124,7 +124,7 @@ Causes: heart failure, cirrhosis, kidney failure and IV fluids. Look also for di
   S({ k: "3.1 From pathophysiology to the bedside", t: "What the cue means, and what you do", max: 20, min: 14, big: true, body: [
     { table: [["What you find", "Why", "What you do"],
       ["Blood pressure drops 20 mmHg on sitting", "Low preload", "**Assist with all transfers;** report; expect IV isotonic fluid"],
-      ["Weight down 3 kg in 10 days", "About 3 L lost", "Weigh daily, same scale; strict intake and output"],
+      ["Weight down 3 kg in 3 days", "About 3 L lost", "Weigh daily, same scale; strict intake and output"],
       ["New confusion, older adult", "Brain cells shrink; less perfusion", "Delirium screen; **sodium and glucose**; fall precautions"],
       ["Crackles, falling SpO₂, orthopnea", "Fluid in the alveoli", "**Sit upright;** oxygen per order; slow or pause IV fluid per policy; **notify urgently**"],
       ["Weight up 2 kg in 2 days, heart failure", "Sodium and water retention", "Report; review sodium, fluids and diuretic"]], w: [4, 3, 5.4], less: 0 }], src: "From Table 3.5 of the chapter.",
@@ -154,11 +154,11 @@ What to watch. Furosemide: weight, intake and output, blood pressure, potassium,
 
 Nursing priorities in order: support perfusion and oxygenation; prevent injury, with help for every transfer and dangling before standing; measure accurately; give and monitor therapy; protect skin and comfort; teach self-management.
 
-Also teach: follow the salt and fluid limits your team has given you. If you have vomiting or diarrhea and cannot keep fluids down, ask your team whether to hold your water pill for that day.
+Also teach: follow the salt and fluid limits your team has given you. If you have vomiting or diarrhea and cannot keep fluids down, ask your team whether to hold your water pill, and any other pills on your sick-day list, for that day.
 
 Try it: one student teaches daily weights in one minute. The other listens for the same time, the same scale and the numbers.
 
-Your full list. Systolic blood pressure falls, or a postural drop causes dizziness or syncope. Urine output is below the threshold in the order or care plan, or there is no urine for several hours despite fluids. New or worse confusion, reduced level of consciousness, or seizure. New crackles, harder breathing or a falling SpO₂ during IV therapy. Shock: cool mottled skin, rapid weak pulse, hypotension.
+Your full list. Systolic blood pressure falls, or a postural drop causes dizziness or syncope. Urine output is below 0.5 mL/kg/h (about 30 mL/h in an adult) or below the threshold in the order or care plan, or there is no urine for several hours despite fluids. New or worse confusion, reduced level of consciousness, or seizure. New crackles, harder breathing or a falling SpO₂ during IV therapy. Shock: cool mottled skin, rapid weak pulse, hypotension.
 
 The client's full plan. Weigh after you urinate and before breakfast, on the same scale, in similar clothing, and write it down. Call the clinic or family doctor if you gain or lose 2 kg (4 lb) or more in 2 days, or 2.5 kg (5 lb) or more in a week. Call 9-1-1 if you are struggling to breathe, have chest pain, or cannot lie down because of breathlessness.` });
   S({ k: "3.2 IV solutions", t: "Tonicity decides where the fluid goes", max: 20, min: 14, big: true, body: [
@@ -193,7 +193,7 @@ Hypertonic or vein-irritating solutions and long-term therapy may need a central
 
 The unregulated care provider can measure and record intake and output and report the totals. The nurse interprets them (chapter question 19).
 
-Before: also vital signs, edema, urine output, latest electrolytes and creatinine. Check the solution, volume, rate, additives and expiry, and inspect the bag for leaks, cloudiness or particles. During: use a pump for all medicated, electrolyte-containing or rate-critical infusions; look at the site for redness, swelling, coolness and pain; check vital signs and lung sounds after every bolus.
+Before: also vital signs, edema, urine output, latest electrolytes and creatinine. Check the solution, volume, rate, additives and expiry, and inspect the bag for leaks, cloudiness or particles. During: use a pump for all medicated, electrolyte-containing or rate-critical infusions; look at the site for redness or darkening, warmth, swelling, coolness and pain; check vital signs and lung sounds after every bolus.
 
 Wrong fluid? Do not hang it, and report the near miss. Never bypass the pump's dose-error-reduction software. Pain, nausea, surgery and many drugs raise ADH, so question a hypotonic maintenance order when sodium is falling.
 
@@ -275,10 +275,10 @@ More on the mechanism: cells lose solutes within about two days, and the solutes
 3% sodium chloride for severe symptoms (advanced): 150 mL IV over 20 minutes, then a sodium check, repeated twice if needed until sodium has risen by 5 mmol/L. High-alert: pump only, a closely monitored setting, independent double-checks and hourly urine output. Stop the 3% saline and notify if sodium rises toward the 24-hour limit.` });
   S({ k: "3.3 Hypernatremia: above 145 mmol/L", t: "Someone could not get to water", max: 22, body: [
     { cards: [{ h: "Why it happens", c: "accent4", b: ["Could not **sense thirst, ask or reach**"] }, { h: "What you see", c: "accent2", b: ["Confusion, twitching, seizures, coma"] }, { h: "What helps", c: "accent5", b: ["**Oral water** if conscious and able; IV free water"] }] },
-    { box: "safety", h: "Correct it gradually", b: "Chronic, or unknown duration: over **48 hours**, falling no more than about **0.25 mmol/L per hour**." }], src: "Source: Lewis (2025b).",
+    { box: "safety", h: "Correct it gradually", b: "Chronic, or unknown duration: over **48 hours**, falling no more than **0.5 mmol/L per hour** and about **10 mmol/L in 24 hours**." }], src: "Sources: Lewis (2025b); Braun et al. (2015).",
     n: `Older adults who depend on others for drinks are at particular risk.
 
-Hypernatremia that has developed within the last 24 hours can be corrected over the next 24 hours. For chronic or unknown duration, serum osmolality is lowered no faster than 0.5 mmol/kg per hour. Sodium makes up about half of measured osmolality, so this works out to about 0.25 mmol/L of sodium per hour.
+Hypernatremia that has developed within the last 24 hours can be corrected over the next 24 hours. For chronic or unknown duration, it is corrected over 48 hours, to avoid cerebral edema. The serum sodium should fall by no more than 0.5 mmol/L per hour, and by no more than about 10 mmol/L in 24 hours.
 
 IV fluids are used for severe hypernatremia or when the client is vomiting or confused.
 
@@ -286,7 +286,7 @@ Rapid shrinkage can tear small brain vessels.
 
 Ask: name three things you can do on an ordinary shift to prevent this. Drinks within reach, drinks offered often, help with drinking.
 
-Other causes: burns, sweating, vomiting, loop diuretics, diabetes insipidus, and concentrated tube feeds without enough free water. Other signs: irritability and brisk reflexes as brain cells shrink, and signs of hypovolemia when water and sodium have both been lost. IV free water is dextrose 5% in water or 0.45% sodium chloride. Volume is restored too, if the client is hypovolemic.
+Other causes: burns, sweating, vomiting, loop diuretics, arginine vasopressin deficiency or resistance (formerly called diabetes insipidus), and concentrated tube feeds without enough free water. Other signs: irritability and brisk reflexes as brain cells shrink, and signs of hypovolemia when water and sodium have both been lost. IV free water is dextrose 5% in water or 0.45% sodium chloride. Volume is restored too, if the client is hypovolemic.
 
 Fever, diarrhea and hyperglycemia are causes too. A client who can sense thirst will be thirsty. Gradual correction avoids cerebral edema.` });
   S({ dark: true, k: "Mrs. Kowalski · Case 1, stage 2", t: "Her results are back. What do you see?", max: 20, body: [
@@ -308,7 +308,7 @@ Potassium 3.0 with flattened T waves and U waves: hypokalemia, which raises the 
 
 We interpret her blood gas in the last part of the class.
 
-Her other results: chloride 125 mmol/L (96 to 106, HIGH); serum bicarbonate 15 mmol/L (23 to 29, LOW); glucose 5.8 mmol/L (normal); urine specific gravity 1.032 (1.003 to 1.030, HIGH). The ECG shows sinus tachycardia at 112. Arterial blood gas, for later: pH 7.29 (LOW), PaCO₂ 31 mmHg (LOW), HCO₃⁻ 15 mmol/L (LOW), PaO₂ 82 mmHg (NORMAL). Creatinine was 70 two months ago.` });
+Her other results: chloride 127 mmol/L (96 to 106, HIGH); serum bicarbonate 15 mmol/L (23 to 29, LOW); glucose 5.8 mmol/L (normal); urine specific gravity 1.032 (1.003 to 1.030, HIGH). The ECG shows sinus tachycardia at 112. Arterial blood gas, for later: pH 7.29 (LOW), PaCO₂ 31 mmHg (LOW), HCO₃⁻ 15 mmol/L (LOW), PaO₂ 82 mmHg (NORMAL). Creatinine was 70 two months ago.` });
   S({ dark: true, k: "Mrs. Kowalski · Case 1, stage 3", t: "The RPN calls the RN over", max: 20, big: true, body: [
     { table: [["SBAR", "What the RPN says"], ["Situation", "“Mrs. Kowalski in room 8 is hypotensive at 84/52 sitting, heart rate 112, and she hasn't voided since she arrived three hours ago.”"], ["Background", "“… Sodium 152, potassium 3.0, creatinine more than double her baseline.”"], ["Assessment", "“I think she's still volume depleted and her kidneys are under-perfused. …”"], ["Recommendation", "“Can you assess her with me now? …”"]], w: [2.2, 9], less: 0 },
     { box: "ask", b: "The orders include a saline bolus and a potassium infusion. In what order do you give them, and why?" }],
@@ -325,14 +325,14 @@ The main orders: 0.9% sodium chloride 500 mL IV over 15 minutes, then reassess; 
   d.part("Potassium");
   S({ k: "3.4 Hypokalemia: below 3.5 mmol/L", t: "Muscles weaken and the heart becomes irritable", split: .5, max: 20, left: [{ fig: "f8" }], right: [
     { table: [["Look at", "Low potassium"], ["Causes", "**Diuretics,** diarrhea, vomiting, low magnesium"], ["Muscle", "Weakness, cramps, constipation"], ["Heart", "Dysrhythmias, especially with **digoxin**"], ["Treatment", "**Oral** when possible; IV if severe"]], w: [1.7, 4.6], less: 0 },
-    { box: "key", b: "**Hard to correct while magnesium stays low.**" }], src: "On causes and treatment: Lewis (2025c).",
+    { box: "key", b: "**Hard to correct while magnesium stays low.**" }], src: "On causes and treatment: Lewis (2025d).",
     n: `Almost all of the body's potassium is inside cells. Small changes in serum potassium have large effects on the heart.
 
-Mild hypokalemia, 3.0 to 3.4 mmol/L, rarely causes symptoms. Severe hypokalemia, below 2.5 mmol/L, causes ECG changes or severe symptoms.
+Mild hypokalemia, 3.0 to 3.4 mmol/L, rarely causes symptoms. Moderate hypokalemia, 2.5 to 2.9 mmol/L, generally causes muscle weakness. Severe hypokalemia, below 2.5 mmol/L, causes ECG changes or severe symptoms.
 
 Digoxin [cardiac glycoside] and potassium compete for the same site on the sodium-potassium pump, so hypokalemia raises the risk of digoxin toxicity. A client taking digoxin with a falling potassium needs prompt attention. Hold digoxin and clarify when potassium is abnormal.
 
-Escalate a potassium below 3.0 mmol/L in a client taking digoxin or with heart disease, or below 2.5 mmol/L in anyone.
+Escalate a potassium below 3.0 mmol/L in a client taking digoxin or with heart disease, or below 2.8 mmol/L in anyone.
 
 Oral potassium: give with food and a full glass of water. Clarify if potassium is above range or urine output is low.
 
@@ -355,7 +355,7 @@ Why this slide exists: accidental IV administration of concentrated potassium ch
 
 Values between the laboratory's upper limit, 5.1 mmol/L, and 5.5 mmol/L still deserve attention in a client at risk.
 
-Red flags: any ECG change attributed to potassium, a new dysrhythmia, or a heart rate below the parameter in the order; a potassium of 6.5 mmol/L or more, or 6.0 mmol/L or more with symptoms or an ECG change; ascending weakness or breathing muscle weakness. Urgent provider notification or rapid response.
+Red flags: any ECG change attributed to potassium, a new dysrhythmia, or a heart rate below the parameter in the order; a potassium of 6.0 mmol/L or more, which needs urgent notification and a 12-lead ECG; 6.5 mmol/L or more, or any symptoms or ECG change, which is treated as an emergency; ascending weakness or breathing muscle weakness. Urgent provider notification or rapid response.
 
 Compare with the low-potassium ECG we just saw: U waves and ST depression in low potassium; peaked T waves, flat P waves and a wide QRS in high potassium.
 
@@ -379,7 +379,7 @@ Follow the timing of monitoring in your agency's protocol. Have emergency equipm
 
 Emergency treatment of hyperkalemia needs RN involvement or RN care.
 
-Doses and details. Calcium: 30 mL of 10% calcium gluconate over 10 minutes; it works within minutes; use a large vein, because leakage harms tissue. If glucose is below 7.0 mmol/L before treatment, follow the insulin with 10% dextrose at 50 mL/h for 5 hours. Salbutamol 10 to 20 mg by nebulizer is an add-on, never given on its own. Remove: a potassium binder such as sodium zirconium cyclosilicate; a loop diuretic if the client is overloaded and the kidneys respond; dialysis for severe hyperkalemia in kidney failure.
+Doses and details. Calcium: 30 mL of 10% calcium gluconate over 10 minutes; some order sets start with 10 mL of 10% (1 g) and repeat it if the ECG has not improved, so follow your agency's order set. It works within minutes, but its effect lasts only 30 to 60 minutes, so further doses may be needed. Use a large vein, because leakage harms tissue. If glucose is below 7.0 mmol/L before treatment, follow the insulin with 10% dextrose at 50 mL/h for 5 hours. Salbutamol 10 to 20 mg by nebulizer is an add-on, never given on its own. Remove: a potassium binder such as sodium zirconium cyclosilicate (sodium polystyrene sulfonate, an older binder, takes hours to days and is never the only treatment in an emergency); a loop diuretic if the client is overloaded and the kidneys respond; dialysis for severe hyperkalemia in kidney failure.
 
 Checks in moderate or severe hyperkalemia: potassium at least 1, 2, 4, 6 and 24 hours after treatment begins. Glucose at 0, 30, 60, 90, 120, 180, 240, 300 and 360 minutes. Escalate at once if blood glucose falls below range after insulin and dextrose.
 
@@ -411,7 +411,7 @@ The dietitian met with him and his daughter, who does most of the cooking, to fi
   d.part("Calcium, phosphate and magnesium");
   S({ k: "3.5 Hypocalcemia", t: "Nerves fire on their own", split: .42, max: 20, left: [{ fig: "f11" }], right: [
     { table: [["Look at", "Low calcium"], ["Causes", "Thyroid or parathyroid **surgery**, kidney disease, low magnesium"], ["Early", "**Tingling** around the mouth, fingers and toes"], ["Signs", "**Trousseau's** and **Chvostek's**"], ["Severe", "**Laryngospasm,** seizures, long QT"]], w: [1.5, 5], less: 0 },
-    { box: "meds", b: "Life-threatening: **IV calcium gluconate, slowly,** with cardiac monitoring." }], src: "On causes and treatment: Fong and Khan (2012). On the bedside signs: Lewis (2025d).",
+    { box: "meds", b: "Life-threatening: **IV calcium gluconate, slowly,** with cardiac monitoring." }], src: "On causes and treatment: Fong and Khan (2012). On the bedside signs: Lewis (2025e).",
     n: `Low ionized calcium lowers the threshold at which nerve and muscle membranes fire. Severe, sustained contraction is called tetany.
 
 Both bedside signs can also be positive in hypomagnesemia. Replace magnesium if it is also low.
@@ -470,7 +470,7 @@ Faster, deeper breathing removes CO₂, the acid side; slower breathing retains 
 
 Do one together on the board: pH 7.28, PaCO₂ 58, HCO₃⁻ 25. Acidemic. PaCO₂ high. HCO₃⁻ normal. The PaCO₂ matches: respiratory acidosis. The other value has not moved: uncompensated. For example, acute opioid oversedation.
 
-The numbers and rules. pH below 7.35 is acidemic, above 7.45 is alkalemic. PaCO₂ 35 to 45 mmHg; high is respiratory acid. HCO₃⁻ 22 to 26 mmol/L; low is metabolic acid. ROME: in respiratory disorders pH and PaCO₂ move in opposite directions; in metabolic disorders pH and HCO₃⁻ move in the same direction. No compensation: pH abnormal, other value still normal. Partial: pH abnormal, other value has moved in the opposite direction. Full: pH normal, both values abnormal. Compare PaO₂ and SaO₂ with the client's target.` });
+The numbers and rules. pH below 7.35 is acidemic, above 7.45 is alkalemic. PaCO₂ 35 to 45 mmHg; high is respiratory acid. HCO₃⁻ 22 to 26 mmol/L; low is metabolic acid. ROME: in respiratory disorders pH and PaCO₂ move in opposite directions; in metabolic disorders pH and HCO₃⁻ move in the same direction. No compensation: pH abnormal, other value still normal. Partial: pH abnormal, other value has moved outside its range in the same direction as the primary value (both low or both high). If PaCO₂ and HCO₃⁻ have moved in opposite ways, suspect a mixed disorder. Full: pH normal, both values abnormal. Compare PaO₂ and SaO₂ with the client's target.` });
   S({ k: "3.6 Try it", t: "Name the disorder and the compensation", max: 24, body: [
     { table: [["Client", "pH", "PaCO₂ (mmHg)", "HCO₃⁻ (mmol/L)", "Your answer"], ["A", "7.33", "62", "32", ""], ["B", "7.25", "28", "12", ""], ["C", "7.52", "47", "36", ""], ["D", "7.50", "29", "23", ""], ["E", "7.37", "55", "31", ""]], w: [1.3, 1.5, 2.2, 2.4, 5], less: 0 },
     { box: "ask", h: "In pairs, five minutes", b: "Use steps 1 to 5, in order, and say them aloud." }],
@@ -487,7 +487,7 @@ Then ask them to suggest a client who might have each result.` });
 The values: A 7.33 / 62 / 32. B 7.25 / 28 / 12. C 7.52 / 47 / 36. D 7.50 / 29 / 23, with hyperventilation. E 7.37 / 55 / 31, on the acid side of 7.40.` });
   S({ k: "3.6 The anion gap", t: "Why has the bicarbonate fallen?", max: 22, body: [
     { quote: "Anion gap = Na⁺ − (Cl⁻ + HCO₃⁻)          Normal: 5–12 mmol/L" },
-    { cards: [{ h: "Raised: an acid was added", c: "accent2", b: ["Lactic acidosis, ketoacidosis, kidney failure, toxins"] }, { h: "Normal: bicarbonate was lost", c: "accent5", b: ["Diarrhea, ileostomy", "**Mrs. Kowalski:** 152 − (125 + 15) = **12**"] }] },
+    { cards: [{ h: "Raised: an acid was added", c: "accent2", b: ["Lactic acidosis, ketoacidosis, kidney failure, toxins"] }, { h: "Normal: bicarbonate was lost", c: "accent5", b: ["Diarrhea, ileostomy", "**Mrs. Kowalski:** 152 − (127 + 15) = **10**"] }] },
     { box: "deeper", b: "If PaCO₂ is higher than expected, there is a **second problem**: the client may be tiring." }], src: "On the normal anion gap: Medical Council of Canada (2020). On expected compensation: Berend et al. (2014).",
     n: `A low albumin lowers the anion gap and can hide a raised one, because albumin is the main unmeasured anion.
 
@@ -511,7 +511,7 @@ RN content, in metabolic acidosis: expected PaCO₂ = (1.5 × HCO₃⁻) + 8, pl
 
 Respiratory acidosis is often a breathing problem you can see and act on before the blood gas returns. Naloxone can wear off before the opioid does, so repeat dosing may be needed. It can also cause abrupt withdrawal and severe pain in opioid-dependent clients; titrate as ordered.
 
-Clients with chronic respiratory acidosis from COPD have a high baseline PaCO₂ with a compensated pH, so the prescriber and team set their oxygen targets.
+Clients with chronic respiratory acidosis from COPD have a high baseline PaCO₂ with a compensated pH, so the prescriber and team set their oxygen targets, usually an SpO₂ of 88 to 92%. Pulse oximeters can read falsely high in people with darker skin, so read the SpO₂ together with the client's breathing and level of consciousness.
 
 Potassium: acidosis raises it, and correcting acidosis lowers it.
 
@@ -529,29 +529,29 @@ One more red flag: a PaCO₂ higher than expected for a metabolic acidosis. The 
 
 Nursing priorities: airway and breathing first; find and treat the cause; watch potassium closely; protect safety, because confusion, weakness and tetany increase fall and aspiration risk; and reassess after each intervention.
 
-Teaching for vomiting or diarrhea that won't stop: sip an oral rehydration solution often in small amounts, because plain water alone does not replace the salts you lose. Ask your pharmacist or care team about pausing water pills or blood pressure pills while you are sick. Get help the same day if you cannot keep fluids down for more than a day, pass very little urine, feel dizzy when you stand, have muscle cramps or weakness, notice your heart racing or skipping, or become confused.
+Teaching for vomiting or diarrhea that won't stop: sip an oral rehydration solution often in small amounts, because plain water alone does not replace the salts you lose. Ask your pharmacist or care team about pausing water pills or blood pressure pills while you are sick. Some diabetes pills and anti-inflammatory pain relievers are paused too. Get help the same day if you cannot keep fluids down for more than a day, pass very little urine, feel dizzy when you stand, have muscle cramps or weakness, notice your heart racing or skipping, or become confused.
 
 The breathing pattern is called Kussmaul respirations. In alkalosis more calcium binds to albumin, so ionized calcium falls, which causes tingling and spasm.
 
 The escalation list in full: a pH on your agency's critical value list, or a rising PaCO₂ in a drowsy client; a respiratory rate below the order parameter, or a falling level of consciousness, with opioids or sedatives; Kussmaul breathing with hypotension or confusion; a dysrhythmia with an acid-base disorder and abnormal potassium.` });
   d.part("Wrap-up");
-  S({ dark: true, k: "Mrs. Kowalski · Case 1, stage 4", t: "Better at 24 hours. Then, at 36 hours…", max: 20, body: [
-    { cards: [{ h: "At 24 hours", c: "accent5", b: ["Blood pressure 118/68, oriented to person and place", "Sodium 152, now **147 mmol/L**"] }, { h: "At 36 hours", c: "accent2", b: ["**Short of breath,** fine crackles at both bases", "IV still at 75 mL/h, and drinking well"] }] },
+  S({ dark: true, k: "Mrs. Kowalski · Case 1, stage 4", t: "Better at 24 hours. Then, at 60 hours…", max: 20, body: [
+    { cards: [{ h: "At 24 hours", c: "accent5", b: ["Blood pressure 118/68, oriented to person and place", "Sodium 152, now **147 mmol/L**"] }, { h: "At 60 hours", c: "accent2", b: ["**Short of breath,** fine crackles at both bases", "IV still at 75 mL/h, and drinking 1.5 L a day"] }] },
     { vit: [["Resp. rate", "26", "was 22", "bad"], ["SpO₂, room air", "90%", "was 95%", "bad"], ["Weight", "55.8 kg", "admission 52.0"]] },
     { box: "ask", b: "Was her sodium corrected at a safe speed? What are your first three actions now?" }],
-    n: `Sodium (chapter question 7): it fell 5 mmol/L in 24 hours, about 0.2 mmol/L per hour. That is within the limit of about 0.25.
+    n: `Sodium (chapter question 7): it fell 5 mmol/L in 24 hours, about 0.2 mmol/L per hour. That is within the limits of 0.5 mmol/L per hour and about 10 mmol/L in 24 hours.
 
-At 36 hours (chapter question 8): fluid volume excess with pulmonary congestion. Raise the head of the bed to high Fowler's position. Apply oxygen according to the order or protocol. Slow the IV to the minimum rate allowed by policy, and notify the prescriber using SBAR. Furosemide needs an order.
+At 60 hours (chapter question 8): fluid volume excess with pulmonary congestion. Raise the head of the bed to high Fowler's position. Apply oxygen according to the order or protocol. Slow the IV to the minimum rate allowed by policy, and notify the prescriber using SBAR. Furosemide needs an order.
 
 Outcome: her breathing settled and her crackles cleared within two hours. She went home to long-term care on day 5 with a hydration plan, her ramipril restarted, and her hydrochlorothiazide stopped pending review by her primary care provider.
 
-The lesson: IV fluid that helped on day one can cause harm by day two, especially once the client is drinking well. Ask every day whether the IV is still needed.
+The lesson: IV fluid that helped on day one can cause harm by day three, especially once the client is drinking well. Ask every day whether the IV is still needed.
 
-At 24 hours: 114/66 sitting, heart rate 86, urine 35 to 45 mL/h. Sodium 152, 151, 149, 148, 147 mmol/L. Potassium 3.8 mmol/L, creatinine 92 µmol/L, weight 54.6 kg. At 36 hours: heart rate 98, blood pressure 132/74.` });
+At 24 hours: 114/66 sitting, heart rate 86, urine 35 to 45 mL/h. Sodium 152, 151, 149, 148, 147 mmol/L. Potassium 3.8 mmol/L, creatinine 92 µmol/L, weight 53.4 kg. Her IV was then changed to dextrose 5% in 0.45% sodium chloride at 75 mL/h, about 35 mL/kg/day. At 60 hours: heart rate 98, blood pressure 132/74.` });
   d.takeaways(`These seven points are word for word from the chapter summary.
 
 Closing activity, two minutes: each student writes one value they will always check before giving one of today's drugs. Potassium before furosemide or digoxin. Urine output before IV potassium. Glucose with insulin for hyperkalemia. Hear three or four.
 
 For next time: Case 1, Case 2 and the practice questions online. The bow-tie, ordering and matching questions are good practice for the exam formats.`);
-  d.closing(["BC Coroners", "Berend", "Cancer Care Ontario", "College of Nurses of Ontario. (2026)", "da Silva", "Fong", "Heart and Stroke", "Indigenous Services Canada", "Institute for Safe Medication Practices Canada. (n.d.)", "Institute for Safe Medication Practices Canada. (2005)", "Lewis, J. L., III. (2025b)", "Lewis, J. L., III. (2025c)", "Lewis, J. L., III. (2025d)", "Medical Council", "National Institute for Health", "NSW", "Royal College", "Society for Endocrinology", "Spasovski", "UK Kidney", "Volkert"]);
+  d.closing(["BC Coroners", "Berend", "Braun", "Cancer Care Ontario", "College of Nurses of Ontario. (2026)", "da Silva", "Fong", "Heart and Stroke", "Indigenous Services Canada", "Institute for Safe Medication Practices Canada. (n.d.)", "Institute for Safe Medication Practices Canada. (2005)", "Lewis, J. L., III. (2025b)", "Lewis, J. L., III. (2025d)", "Lewis, J. L., III. (2025e)", "Medical Council", "National Institute for Health", "NSW", "Royal College", "Society for Endocrinology", "Spasovski", "UK Kidney", "Volkert"]);
 };

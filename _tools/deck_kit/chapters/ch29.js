@@ -42,7 +42,7 @@ Biopsy shows invasive ductal carcinoma, estrogen and progesterone receptor–pos
     { box: "key", h: "Every client of reproductive age", b: "**Pelvic pain or abnormal bleeding? Check a pregnancy test.**" }], right: [{ fig: "f2" }], src: "From the introduction to the chapter.",
     n: `In the picture, focus on the hormone curves and on the uterine cycle at the bottom. Estrogen builds the lining up; a surge of LH releases the egg at about mid-cycle; progesterone then steadies the lining. If there is no pregnancy, both hormones fall after about 14 days and the lining is shed.
 
-Normal baseline: a cycle of 24 to 38 days and bleeding of up to 8 days (Singh et al., 2018). Hemoglobin 120 to 160 g/L (female), 140 to 180 g/L (male). Ferritin 20 to 200 µg/L.
+Normal baseline: a cycle of 24 to 38 days and bleeding of up to 8 days (Singh et al., 2018). Hemoglobin 120 to 160 g/L (female), 140 to 180 g/L (male). Ferritin 20 to 200 µg/L; a value below 30 µg/L shows iron deficiency.
 
 Menopause is confirmed after 12 months without a period and without another cause, at a mean age of 51 years. Any bleeding after menopause is abnormal.` });
   S({ k: "29.1 Abnormal uterine bleeding", t: "Iron stores empty before the hemoglobin falls", max: 21, body: [
@@ -66,12 +66,12 @@ Do not put bleeding after menopause down to fragile or dry tissue without invest
 
 Before this slide, ask chapter question 14, and question 16 (RN): which of four clients does the RN assess first?` });
   S({ k: "29.1 Medications", t: "Reduce the bleeding, replace the iron", max: 20, big: true, body: [
-    { table: [["Medication", "Check, hold or report"], ["**tranexamic acid** [antifibrinolytic]", "**Past clot in a vein? Report before the first dose.** Heavy days only"], ["**ibuprofen, naproxen** [NSAID]", "With food. **Hold and consult:** kidney impairment, past GI bleeding, anticoagulant"], ["**ethinyl estradiol–levonorgestrel** [combined hormonal contraceptive]", "**Report before giving:** smoker over 35, **migraine with aura,** hypertension, past clot in a vein"], ["**ferrous fumarate** [oral iron supplement]", "Away from calcium, tea, antacids. Dark stools expected"], ["**iron sucrose** [intravenous iron]", "**High-alert. Stop and notify:** low BP, wheeze, rash"]], w: [5, 7.4], less: 0 }], src: "From Table 29.3 of the chapter. On tranexamic acid: Pfizer Canada ULC (2026).",
-    n: `Teach the signs of a clot: swelling in one leg, chest pain, sudden shortness of breath. Seek urgent care for soaking a pad every hour, passing large clots or feeling faint.
+    { table: [["Medication", "Check, hold or report"], ["**tranexamic acid** [antifibrinolytic]", "**Past clot in a vein? Report before the first dose.** Heavy days only"], ["**ibuprofen, naproxen** [NSAID]", "With food. **Hold and consult:** kidney impairment, past GI bleeding, anticoagulant"], ["**ethinyl estradiol–levonorgestrel** [combined hormonal contraceptive]", "**Report before giving:** smoker over 35, **migraine with aura,** hypertension, past clot in a vein"], ["**ferrous fumarate** [oral iron supplement]", "Away from calcium, tea, antacids. Dark stools expected"], ["**iron sucrose** [intravenous iron]", "**Infusion reactions. Stop and notify:** low BP, wheeze, rash"]], w: [5, 7.4], less: 0 }], src: "From Table 29.3 of the chapter. On tranexamic acid: Pfizer Canada ULC (2026).",
+    n: `Also report the use of a hormonal contraceptive: with tranexamic acid, the two together may raise the risk of a clot further. Teach the signs of a clot: swelling in one leg, chest pain, sudden shortness of breath. Seek urgent care for soaking a pad every hour, passing large clots or feeling faint.
 
 The levonorgestrel-releasing intrauterine system [progestin intrauterine system] thins the lining: pregnancy is excluded before insertion, irregular spotting is expected at first, and pelvic pain with fever or foul discharge is reported.
 
-Iron can also cause constipation. Recheck hemoglobin and ferritin as ordered. Monitor iron sucrose according to agency policy.
+Iron can also cause constipation. Recheck hemoglobin and ferritin as ordered. Monitor iron sucrose during and after the infusion according to agency policy.
 
 If medication fails: endometrial ablation destroys the lining of the uterus, and hysterectomy removes the uterus.
 
@@ -122,7 +122,7 @@ Pain: acetaminophen with an NSAID as ordered; hydromorphone [opioid agonist] for
 
 Ask what the surgery means to the client. Loss of fertility, relief, fear about cancer and questions about sexuality can all be present.` });
   S({ k: "29.2 When to escalate", t: "After a hysterectomy: notify, or call the team", max: 20, big: true, body: [
-    { table: [["Notify the most responsible provider promptly", "Call the rapid response team"], ["Bleeding that **soaks a pad in an hour**", "**Heart rate rising with systolic falling** below the ordered parameter"], ["**No void within 6 to 8 hours** of catheter removal, or per the surgeon's orders", "**Rigid, swelling abdomen**"], ["**Above 38.0 °C** with pelvic pain or foul discharge", "**Sudden shortness of breath or chest pain**"], ["**Swelling in one leg;** pain not controlled by ordered analgesia", "**New confusion** or a drop in level of consciousness"]], w: [6.2, 6], less: 0 },
+    { table: [["Notify the most responsible provider promptly", "Call the rapid response team"], ["Bleeding that **soaks a pad in an hour**", "**Heart rate rising with blood pressure falling,** even if still above the ordered parameter"], ["**No void within 6 to 8 hours** of catheter removal, or per the surgeon's orders", "**Rigid, swelling abdomen**"], ["**Above 38.0 °C** with pelvic pain or foul discharge", "**Sudden shortness of breath or chest pain**"], ["**Swelling in one leg;** pain not controlled by ordered analgesia", "**New confusion** or a drop in level of consciousness"]], w: [6.2, 6], less: 0 },
     { box: "meds", h: "enoxaparin [low-molecular-weight heparin] and hydromorphone [opioid agonist]: high-alert", b: "**Double-check** where policy requires. Before enoxaparin: **kidney function and platelets reviewed?** After each opioid dose: **sedation and respiratory rate**." }], src: "From the Clinical Safety box in section 29.2.",
     n: `Going home: light spotting or brownish discharge for a few weeks and tiredness are expected. Walk every day. Avoid heavy lifting and place nothing in the vagina until the surgeon confirms healing, commonly about six weeks. If the ovaries were removed, hot flashes can start within days.
 
@@ -148,7 +148,7 @@ Before this slide, ask chapter questions 19 and 20.` });
   S({ k: "29.3 Medications", t: "Three antibiotics, because each covers different bacteria", max: 21, body: [
     { table: [["Medication", "Treats", "Teach, hold or report"], ["**ceftriaxone** [third-generation cephalosporin], IM, one dose", "Gonorrhea", "**Penicillin or cephalosporin allergy? Hold and notify** if past anaphylaxis. Observe after"], ["**doxycycline** [tetracycline antibiotic], 14 days", "Chlamydia", "**Pregnancy test negative.** Full glass of water, upright. **Away from iron, calcium, antacids.** Sun protection"], ["**metronidazole** [nitroimidazole antibiotic], 14 days", "Anaerobes", "**No alcohol. Report numbness or tingling**"]], w: [4.4, 1.9, 6.2], less: 0 },
     { box: "teach", b: "**Finish all 14 days. Partners tested and treated,** even without symptoms. **Return in 2 to 3 days,** sooner if worse." }], src: "From Table 29.6. Source: Public Health Agency of Canada (2026b).",
-    n: `For treatment at home: ceftriaxone 500 mg IM once, plus doxycycline 100 mg by mouth twice daily and metronidazole 500 mg by mouth twice daily, both for 14 days. After the injection, observe for rash, wheeze or hypotension. Avoid alcohol during metronidazole and afterward, as the pharmacist directs.
+    n: `For treatment at home: ceftriaxone 500 mg IM once, plus doxycycline 100 mg by mouth twice daily and metronidazole 500 mg by mouth twice daily, both for 14 days. If lidocaine is the diluent, also ask about allergy to local anesthetics; a solution mixed with lidocaine is never given intravenously. After the injection, observe for rash, wheeze or hypotension. Avoid alcohol during metronidazole and afterward, as the pharmacist directs.
 
 Avoid sex until everyone has finished treatment. Condoms lower the chance of another infection. An intrauterine device is not removed only because of PID; if it is to be removed, wait until at least two antibiotic doses have been given.
 
@@ -223,34 +223,34 @@ Tests: diagnostic mammogram and ultrasound; core needle biopsy (check for antico
 
 About 1 in 10 breast cancers are triple-negative, but about 1 in 5 in women diagnosed under 40 and in Black women (Statistics Canada, 2025). Men can have breast cancer: report any firm lump beneath the nipple in a man.` });
   S({ dark: true, k: "Adaeze Okafor · after a left modified radical mastectomy", t: "The dressing is dry. Is she all right?", max: 20, big: true, body: [
-    { table: [["", "2 hours", "4 hours"], ["Heart rate", "84", "**112**"], ["Blood pressure", "128/76", "**104/62**"], ["Respiratory rate", "16", "**22**"], ["Pain", "3", "**6, “tight”**"], ["Drain", "30 mL over 2 hours, serosanguineous", "**140 mL in the past hour, bright red**"], ["Site", "Flat, soft; dressing dry", "**Firm swelling** under the flap; dressing dry"], ["Appearance", "Drowsy, pink, warm", "**Pale, cool hands, restless**"]], w: [2.8, 4.6, 5], less: 0 },
+    { table: [["", "2 hours", "4 hours"], ["Heart rate", "84", "**112**"], ["Blood pressure", "128/76", "**104/62**"], ["Respiratory rate", "16", "**22**"], ["Pain", "3", "**6, “tight”**"], ["Drain", "30 mL over 2 hours, serosanguineous", "**140 mL in the past hour, bright red**"], ["Site", "Flat, soft; dressing dry", "**Firm swelling** under the flap; dressing dry"], ["Appearance", "Drowsy; warm hands; lips and nail beds their usual colour", "**Restless; cool hands; nail beds and conjunctivae paler**"]], w: [2.8, 4.6, 5], less: 0 },
     { box: "ask", b: "The order says to call the surgeon if systolic falls below 90. Hers is 104. Do you wait?" }],
     n: `SpO₂ 97%, then 96%. She had her first dose of enoxaparin two hours after arrival.
 
 Answers (chapter questions 3 to 5): no. The rising heart rate is holding the pressure up, so a reading above the parameter does not mean she is stable. The changes that matter are the heart rate, the drain and the firm swelling. Most likely she is bleeding into the surgical site faster than the drain removes the blood. The dressing stays dry because the blood collects under intact skin.
 
-Five minutes after the first report: heart rate 118, blood pressure 98/58, and the resident has not arrived. Stay with her and have the surgeon called again now (chapter question 7).` });
+Five minutes after the first report: heart rate 118, blood pressure 98/58, and the resident has not arrived. Stay with her and have a colleague call the rapid response team and the surgeon now (chapter question 7).` });
   S({ k: "29.6 After breast surgery", t: "Look, feel, read the drain, trend the numbers", max: 20, big: true, body: [
-    { cards: [{ h: "Notify the surgeon promptly", c: "accent4", b: ["**Swelling, firmness or bruising** spreading", "Drain **suddenly more, bright red, or clots;** or **stopped** with new swelling", "**Above 38.0 °C** with redness or pus", "**Any change in the flap:** colour, warmth, refill"] }, { h: "Call the rapid response team", c: "accent2", b: ["**Hematoma growing quickly, with** heart rate rising and systolic falling below the ordered parameter", "**Tense swelling, dusky skin flaps**", "**Sudden shortness of breath or chest pain**"] }], dot: true },
+    { cards: [{ h: "Notify the surgeon promptly", c: "accent4", b: ["**Swelling, firmness or bruising** spreading", "Drain **suddenly more, bright red, or clots;** or **stopped** with new swelling", "**Above 38.0 °C** with redness or pus", "**Any change in the flap:** colour, warmth, refill"] }, { h: "Call the rapid response team", c: "accent2", b: ["**Hematoma growing quickly,** heart rate rising and blood pressure falling, **even if still above the ordered parameter**", "**Tense swelling, dusky skin flaps**", "**Sudden shortness of breath or chest pain**"] }], dot: true },
     { box: "safety", h: "While help is coming", b: "**Stay. Mark the edge** of the swelling. Vital signs **every five minutes. Hold the next anticoagulant** until there are orders. **Keep fasting. Low blood pressure? Keep in bed. No heat. No pressure bandage** unless the surgeon directs it." }], src: "From section 29.6 of the chapter.",
     n: `Expect orders for a group and screen and a second large-bore IV. Pressure does not control a bleeding vessel under the flaps, and heat widens blood vessels.
 
 Priorities in order: bleeding and hematoma; a working drain, with the bulb compressed, emptied and recorded each shift; the flap after reconstruction; pain, nausea and breathing; arm and shoulder movement; infection and adjustment.
 
-Flap: pale and cool suggests too little arterial blood; dusky and swollen with fast refill suggests blocked venous drainage. Either can destroy the flap within hours.
+Flap: pale and cool suggests too little arterial blood; dusky and swollen with fast refill suggests blocked venous drainage. Either can destroy the flap within hours. On darker skin, colour change is harder to see: rely more on temperature, firmness, capillary refill and the Doppler signal.
 
 Going home: empty the bulb at the same times each day, squeeze it flat before closing the plug, and write down amount and colour. Go to the emergency department if the area swells quickly or becomes tense; the drain suddenly fills with bright red blood; fever with a red, hot wound; one leg swollen and painful; chest pain or sudden shortness of breath.
 
 Before this slide, ask chapter question 6 (RN).` });
   S({ k: "29.6 SBAR", t: "Report the trend, not only the number", max: 20, big: true, body: [
     { table: [["", "What the nurse says about Ms. Okafor"], ["**Situation**", "“… four hours after a left modified radical mastectomy. Her left chest wall is **swelling** and her **drain output has changed**.”"], ["**Background**", "“She is 58, no anticoagulants at home, received her **first dose of enoxaparin … two hours ago**. One closed-suction drain.”"], ["**Assessment**", "“… **140 mL of bright red blood in the last hour** … Heart rate is **112, up from 84;** blood pressure **104/62, down from 128/76** … **I think she is bleeding into the surgical site.**”"], ["**Recommendation**", "“**I need you to assess her now.** … the next enoxaparin dose is on hold pending orders …”"]], w: [2.8, 9.4], less: 0 }], src: "From section 29.6 of the chapter.",
-    n: `Full assessment: "The drain put out 30 mL of serosanguineous fluid in the first two hours and 140 mL of bright red blood in the last hour. The area under the lateral flap is firm and larger than an hour ago." She is also pale.
+    n: `Full assessment: "The drain put out 30 mL of serosanguineous fluid in the first two hours and 140 mL of bright red blood in the last hour. The area under the lateral flap is firm and larger than an hour ago." Her nail beds and conjunctivae are pale and her hands are cool.
 
 Full recommendation: "I have marked the edge of the swelling, the next enoxaparin dose is on hold pending orders, and I'm repeating vital signs every five minutes. Should we notify the surgeon and draw a complete blood count and group and screen?"
 
 An RPN reports to the charge RN, who then calls the surgical resident.
 
-Outcome: she was treated urgently that evening. The next morning her heart rate was 82, her chest wall was flat and soft, the drain had produced 40 mL in 8 hours, and her hemoglobin was 104, unchanged on two samples. Ask what best shows the bleeding is controlled (chapter question 8).` });
+Outcome: she returned to the operating room that evening, where the bleeding vessel was tied off and the hematoma was removed, and she received one unit of red blood cells. The next morning her heart rate was 82, her chest wall was flat and soft, the drain had produced 40 mL in 8 hours, and her hemoglobin was 104, unchanged on two samples. Ask what best shows the bleeding is controlled (chapter question 8).` });
   S({ k: "29.6 Scope in practice", t: "Stable first day, or not yet predictable?", max: 20, big: true, body: [
     { cards: [{ h: "RPN practice fits", c: "accent5", b: ["**First day after** mastectomy or hysterectomy: **stable, expected drainage, pain controlled**", "PID: **no fever, improving** on oral antibiotics", "**Pessary care,** stable resident"] }, { h: "RN care", c: "accent3", b: ["**First hours** after flap reconstruction", "Suspected **hematoma, sepsis, abscess**", "**Sudden scrotal pain**"] }], dot: true },
     { box: "scope", h: "RPNs consult the RN now for", b: "**Drain** change in volume or colour. **New swelling** at a site. **Vital signs outside** ordered parameters. **Pain increasing. Flap** colour or temperature change. **Positive pregnancy test** with pelvic pain. **New confusion.** Distress about a new diagnosis that needs **more than reinforcement**." }], src: "From the Scope in Practice box in section 29.6. See also College of Nurses of Ontario (2026b).",
@@ -258,7 +258,7 @@ Outcome: she was treated urgently that evening. The next morning her heart rate 
 
 RPNs also reinforce teaching that has already been started. RN care fits any client whose outcome is not yet predictable. When a client becomes less predictable, the RPN consults and the RN may take over care. Each nurse remains accountable for their own actions.
 
-Before this slide, ask chapter question 9: who is assigned to Ms. Okafor on the first day after surgery?` });
+Before this slide, ask chapter question 9: who is assigned to Ms. Okafor on the second day after surgery, after more than 24 hours of stable findings?` });
   S({ k: "29.6 Endocrine therapy", t: "Five to ten years of endocrine therapy", max: 21, body: [
     { table: [["Medication", "Watch, hold or report"], ["**tamoxifen** [selective estrogen receptor modulator]", "**Hold and notify:** one swollen leg, chest pain, sudden shortness of breath, new neurological signs. **Report abnormal vaginal bleeding**"], ["**anastrozole, letrozole, exemestane** [aromatase inhibitor]", "**Bone loss,** aches: fall and fracture risk. Works only if the **ovaries are not making estrogen**"], ["**goserelin, leuprolide** [GnRH agonist]", "**Injections on schedule:** a late dose lets the ovaries restart. **Confirm contraception**"]], w: [4.6, 7.8], less: 0 },
     { box: "ask", h: "Ask at every visit", b: "“**How many doses did you miss last month,** and what got in the way?”" }], src: "From Table 29.9. Source: Canadian Cancer Society (2024a).",
@@ -279,7 +279,7 @@ In one large study, blood draws, injections and blood pressure measurements in t
 Teach: light activities from the first day, and shoulder exercises daily once the team says to start.
 
 Before this slide, ask chapter question 32.` });
-  S({ dark: true, k: "Adaeze Okafor · first morning after surgery · practise in pairs", t: "“I can't look at it yet”", max: 23, body: [
+  S({ dark: true, k: "Adaeze Okafor · the morning she goes home · practise in pairs", t: "“I can't look at it yet”", max: 23, body: [
     { quote: "I can't look at it yet. Do I have to see it before I go home?", by: "Ms. Okafor says this quietly while the nurse empties her drain." },
     { box: "ask", h: "Role play", b: "What do you say? Swap roles, then compare. Which words gave her a choice?" }],
     n: `Points to listen for (chapter question 10): she decides when to look, and the nurse offers to be with her. Do not press her, do not promise that it looks better than she expects, and do not pass the decision to her daughter.
@@ -288,7 +288,7 @@ The chapter's priority: let the client choose when to look at the surgical site,
 
   d.part("Male reproductive health");
   S({ k: "29.7 Sudden scrotal pain", t: "Torsion or epididymitis? Think torsion first", max: 21, body: [
-    { table: [["", "Testicular torsion", "Epididymitis"], ["**Onset**", "**Sudden,** often waking the client", "**Gradual,** hours to days"], ["**Nausea, vomiting**", "**Common**", "Uncommon"], ["**Fever, pain on urination, discharge**", "Absent", "**Often present**"], ["**Testis**", "**High or sideways**", "Normal position; tender behind"], ["**Cremasteric reflex**", "**Absent**", "Usually present"], ["**Treatment**", "**Operating room within hours**", "**Antibiotics**"]], w: [3.8, 4.4, 4.2], less: 0 },
+    { table: [["", "Testicular torsion", "Epididymitis"], ["**Onset**", "**Sudden,** often waking the client", "**Gradual,** hours to days"], ["**Nausea, vomiting**", "**Common**", "Uncommon"], ["**Fever, pain on urination, discharge**", "Absent", "**Often present**"], ["**Testis**", "**High or sideways**", "Normal position; tender behind"], ["**Cremasteric reflex**", "**Usually absent**", "Usually present"], ["**Treatment**", "**Operating room within hours**", "**Antibiotics**"]], w: [3.8, 4.4, 4.2], less: 0 },
     { box: "key", b: "The features **overlap**. If torsion **cannot be ruled out,** manage as torsion." }], src: "From Table 29.10 and section 29.7 of the chapter.",
     n: `In torsion the spermatic cord twists: the veins block first, then the artery. The cremasteric reflex is the normal rise of the testis when the inner thigh on the same side is stroked. Torsion pain may be felt in the lower abdomen.
 
@@ -308,7 +308,7 @@ Ask the class: which observations made the RPN doubt the triage impression?
 Before this slide, ask chapter question 36.` });
   S({ k: "29.7 Testicular cancer", t: "A painless, firm lump, mostly ages 15 to 35", split: .56, max: 21, left: [
     { ul: ["One of the **most curable** cancers", "**Risks:** undescended testis, parent or sibling with it, previous cancer in the other testis", "Ultrasound and blood tumour markers, then **removal through the groin**"] },
-    { box: "key", h: "Nursing priorities", b: "**Offer sperm banking** before chemotherapy, radiation or further surgery. **Body image. Years of follow-up.**" }], right: [{ fig: "f15" }], src: "From section 29.7. Sources: Canadian Cancer Society (2021, 2026c, 2026e).",
+    { box: "key", h: "Nursing priorities", b: "**Offer sperm banking** before chemotherapy, radiation or further surgery. **Body image. Years of follow-up.**" }], right: [{ fig: "f15" }], src: "From section 29.7. Sources: Canadian Cancer Society (2021, 2026b, 2026e).",
     n: `The lump is within the testis, or the testis has become larger, harder or heavier. The epididymis, felt as a soft, cord-like structure along the back of each testis, is normal; it is spelled "Epididymus" on the figure.
 
 The testis is not removed through a cut in the scrotum when cancer is suspected, because that may let cancer cells spread into the lymph vessels. One healthy testis normally keeps up testosterone and fertility, and a prosthesis can be placed.
@@ -331,5 +331,5 @@ Before this slide, ask chapter question 35.` });
 Closing activity, two minutes: in pairs, name two situations from today in which a dry dressing or pad would have misled you, and what you would check instead.
 
 For next time: Case 1 and Case 2 online, and the practice questions for sections 29.1 to 29.7.`);
-  d.closing(["Allaire", "Canadian Cancer Society. (2021)", "Canadian Cancer Society. (2024a)", "Canadian Cancer Society. (2026c)", "Canadian Cancer Society. (2026e)", "Canadian Partnership", "Chen", "College of Nurses of Ontario. (2026b)", "Domes", "Ferguson", "Government of Ontario", "Jina", "Klarenbach", "National Advisory", "Ontario Health. (2024", "Pfizer", "Public Health Agency of Canada. (2026b)", "Ringdahl", "Singh, S., Best", "Singh, S. S.", "Statistics Canada", "Yuksel"]);
+  d.closing(["Allaire", "Canadian Cancer Society. (2021)", "Canadian Cancer Society. (2024a)", "Canadian Cancer Society. (2026b)", "Canadian Cancer Society. (2026e)", "Canadian Partnership", "Chen", "College of Nurses of Ontario. (2026b)", "Domes", "Ferguson", "Government of Ontario", "Jina", "Klarenbach", "National Advisory", "Ontario Health. (2024", "Pfizer", "Public Health Agency of Canada. (2026b)", "Ringdahl", "Singh, S., Best", "Singh, S. S.", "Statistics Canada", "Yuksel"]);
 };

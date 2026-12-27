@@ -80,12 +80,12 @@ Priorities: daily weight, intake and output and diuretics as prescribed; space a
 
 Report the same day: the weight gain, more pillows, increasing edema, dizziness on standing, or potassium or creatinine outside the expected range.` });
   S({ k: "18.2 The four pillars", t: "HFrEF: four classes that lower the risk of death", max: 19, big: true, body: [
-    { table: [["Pillar", "Check first", "Hold and notify the prescriber if"], ["**1. Sacubitril-valsartan** (or ramipril, or candesartan)", "BP lying and standing, potassium, creatinine", "**Dizzy with low BP;** potassium above the set range; creatinine up **more than about 30%,** or up with **less urine**. **Lip, tongue or face swelling: stop, call for help**"], ["**2. Bisoprolol** or carvedilol", "**Apical rate,** BP", "**Slow rate or low BP with symptoms,** new heart block, acute decompensation. **Never stop abruptly**"], ["**3. Spironolactone** or eplerenone", "**Potassium,** creatinine", "Potassium **5.6 or higher**"], ["**4. Dapagliflozin** or empagliflozin", "Fluid status, BP", "**Vomiting, diarrhea, not eating or drinking,** or fasting for surgery"]], w: [3.4, 2.9, 5.9], less: 0 }], src: "From Table 18.7 of the chapter.",
+    { table: [["Pillar", "Check first", "Hold and notify the prescriber if"], ["**1. Sacubitril-valsartan** (or ramipril, or candesartan)", "BP lying and standing, potassium, creatinine", "**Dizzy with low BP;** potassium above the set range; creatinine up **more than about 30%,** or up with **less urine**. **Lip, tongue or face swelling: stop, call for help**"], ["**2. Bisoprolol** or carvedilol", "**Apical rate,** BP", "**Slow rate or low BP with symptoms,** new heart block, shock or severe low output. **Never stop abruptly**"], ["**3. Spironolactone** or eplerenone", "**Potassium,** creatinine", "Potassium **5.6 or higher**"], ["**4. Dapagliflozin** or empagliflozin", "Fluid status, BP", "**Vomiting, diarrhea, not eating or drinking,** or fasting for surgery"]], w: [3.4, 2.9, 5.9], less: 0 }], src: "From Table 18.7 of the chapter.",
     n: `These are for HFrEF. Each lowers the risk of death and hospital admission, and Canadian guidelines recommend starting all four as soon as possible after diagnosis (McDonald et al., 2021). They work slowly, over months.
 
 Classes: sacubitril-valsartan [angiotensin receptor-neprilysin inhibitor], ramipril [ACE inhibitor], candesartan [angiotensin II receptor blocker]; bisoprolol [beta-1 selective blocker], carvedilol [non-selective beta-blocker with alpha-1 blocking activity]; spironolactone and eplerenone [mineralocorticoid receptor antagonists, potassium-sparing diuretics]; dapagliflozin and empagliflozin [SGLT2 inhibitors].
 
-A smaller creatinine rise without a fall in urine output is expected. RAAS blockers are not used in pregnancy. Expect tiredness for the first weeks after each beta-blocker increase; follow the prescriber's parameters.
+A smaller creatinine rise without a fall in urine output is expected. RAAS blockers are not used in pregnancy. Expect tiredness for the first weeks after each beta-blocker increase; follow the prescriber's parameters. In acute decompensation the usual beta-blocker is generally continued unless the client is in shock or has severe low output.
 
 For pillar 3, potassium and creatinine are checked within about 1 week of starting or changing the dose. Report a rising creatinine. Generally avoided when the eGFR is below 30. SGLT2 inhibitors are not used in type 1 diabetes.
 
@@ -168,7 +168,7 @@ His other orders: furosemide 80 mg IV now, BiPAP if his breathing does not impro
   S({ dark: true, k: "Mr. Castonguay · flow sheet", t: "Is the treatment working?", max: 20, body: [
     { table: [["", "Breathing", "Fluid", "Potassium"], ["**Day 1, 0900**", "RR 30, **86%** on room air", "Up 3.2 kg at home", "**5.3**"], ["**Day 1, 1500**", "RR 22, **94%** on 3 L/min; crackles at the bases", "Urine **1,900 mL**", "4.4"], ["**Day 2, 0600**", "RR 20, **95%** on 2 L/min", "**Down 1.6 kg**", "**3.4**"], ["**Day 4, 0600**", "RR 18, **95%** on room air", "0.5 kg above dry weight", "4.2"]], w: [2.2, 4.6, 3.2, 1.8], less: 0 },
     { box: "ask", b: "Which findings show improvement? Which one is a harm of the treatment? What must happen before he goes home?" }],
-    n: `Potassium reference 3.5 to 5.1 mmol/L. Urine output is for the 6 hours after the furosemide.
+    n: `Potassium reference 3.5 to 5.1 mmol/L. Urine output is for the 6 hours after the furosemide. Weights: 90.2 kg at 1100 on day 1, his first hospital weight; 88.6 kg on day 2; 88.0 kg on day 4. His dry weight is 87.5 kg.
 
 Answer (chapter question 7): urine output, breathing, crackles limited to the bases and weight loss show improvement. The potassium of 3.4 on day 2 is an adverse effect of the diuresis; it was replaced as ordered. Spironolactone was restarted on day 4.
 
@@ -226,7 +226,7 @@ Before this slide, ask chapter question 18: the INR is 1.8, the target 3.0, and 
 
 Less often the child has jerky movements they cannot control (Sydenham chorea) or a rash. There is no single test: a throat swab, antistreptolysin O titre, CRP, ECG and echocardiogram, with the Jones criteria. Limit exertion while the heart is inflamed. For joint pain give the prescribed anti-inflammatory, naproxen [NSAID] or ASA [salicylate; anti-inflammatory], and keep the child safe during chorea. ASA is avoided in children with a viral illness unless a specialist directs it.
 
-Penicillin V [penicillin antibiotic]; benzathine penicillin G [long-acting penicillin antibiotic]. With lasting valve damage, prevention continues for 10 years after the last episode or until age 40, whichever is longer, and sometimes for life (Armstrong, 2010).
+Penicillin V [penicillin antibiotic]; benzathine penicillin G [long-acting penicillin antibiotic]. Long-term prevention is an intramuscular injection of benzathine penicillin G every 4 weeks (every 3 weeks in some high-risk situations) or daily oral penicillin. With lasting valve damage, prevention continues for 10 years after the last episode or until age 40, whichever is longer, and sometimes for life (Armstrong, 2010).
 
 Known rheumatic heart disease with new breathlessness, palpitations, an irregular pulse, coughing up blood or signs of stroke needs urgent assessment. A client with it needs specialist review before and during pregnancy.
 
@@ -250,7 +250,7 @@ Answers (chapter questions 20 and 21): right-sided infective endocarditis, with 
   S({ k: "18.6 What you will see", t: "Infected clumps on the valve break off", split: .56, max: 20, left: [
     { table: [["Cue", "Why"], ["**Fever,** chills, night sweats", "Bacteria in the blood"], ["**New murmur,** crackles", "The valve is destroyed and leaks"], ["Pain on **breathing in,** blood in sputum", "Emboli to the **lungs**"], ["Weakness, speech change, severe headache", "Embolus or bleed in the **brain**"], ["Flank pain, blood in urine", "Emboli to **kidney or spleen**"]], w: [3.8, 3.4], less: 0 },
     { box: "safety", b: "Older adult, or already on antibiotics? Fever can be **mild or absent**." }], right: [{ fig: "f8" }], src: "From Table 18.10 of the chapter.",
-    n: `The picture shows Janeway lesions: painless, flat red spots on the palms and soles. Osler's nodes are tender bumps on the pads of the fingers and toes. Look also for splinter hemorrhages under the nails and petechiae inside the eyelids. Inspect the hands, feet, nails and eyes, and document.
+    n: `The picture shows Janeway lesions: painless, flat red spots on the palms and soles. On darker skin they can look purple, grey or darker than the skin nearby instead of red. Osler's nodes are tender bumps on the pads of the fingers and toes. Look also for splinter hemorrhages under the nails and petechiae inside the eyelids. Inspect the hands, feet, nails and eyes, and document.
 
 At risk: an artificial valve, previous endocarditis, valve or congenital heart disease, injecting drugs, poor oral health, long-term IV lines or hemodialysis access. Right-sided endocarditis sends emboli to the lungs; left-sided sends them to the brain, spleen, kidneys and limbs. Without treatment it is almost always fatal.
 
@@ -278,7 +278,7 @@ All three culture sets grew methicillin-susceptible Staphylococcus aureus, and t
     { box: "safety", h: "Go to emergency for", b: "**Fever,** chills, new shortness of breath, **chest pain,** sudden weakness, trouble speaking or a **severe headache**" }], src: "From section 18.6 of the chapter. On the rise in Ontario: Weir et al. (2019).",
     n: `Endocarditis related to injection drug use has risen sharply in Ontario. Many people leave before treatment is finished, usually because of untreated withdrawal, uncontrolled pain or feeling judged.
 
-Opioid agonist therapy: methadone [opioid agonist] or buprenorphine-naloxone [partial opioid agonist with opioid antagonist]. Offer harm-reduction supplies, a naloxone [opioid antagonist] kit and information about supervised consumption services.
+Opioid agonist therapy: methadone [opioid agonist] or buprenorphine-naloxone [partial opioid agonist with opioid antagonist]. Offer harm-reduction supplies, a naloxone [opioid antagonist] kit and information about local harm-reduction services, such as supervised consumption services where they are available.
 
 Plan home or outpatient IV therapy with the client; do not assume what they can manage. Also teach: finish every dose, never use the line to inject anything else, and tell us right away if the site becomes red, swollen or painful.` });
 

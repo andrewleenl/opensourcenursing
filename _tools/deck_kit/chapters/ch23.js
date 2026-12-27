@@ -44,7 +44,7 @@ Water-soluble hormones act within seconds to minutes. Cortisol and thyroid hormo
 
 Cortisol peaks in the early morning and is lowest around midnight. Timing the specimen is a nursing responsibility.
 
-Going Deeper, RN required and PN optional: thyroxine has a half-life of about one week, so TSH is rechecked several weeks after a dose change, not days later.` });
+Going Deeper, RN required and PN optional: thyroxine has a half-life of about one week, so TSH is rechecked 4 to 6 weeks after a dose change, not days later.` });
   S({ k: "Introduction and 23.1", t: "Read the results in pairs", max: 21, body: [
     { table: [["TSH", "Free T4", "Usual meaning"], ["**High**", "**Low**", "**Primary hypothyroidism:** the thyroid is failing"], ["High", "Normal", "Subclinical hypothyroidism"], ["**Low**", "**High**", "**Hyperthyroidism**"], ["Low", "Normal", "Subclinical hyperthyroidism"], ["Low or normal", "Low", "**Pituitary or hypothalamus,** or severe other illness"]], w: [2.6, 2.4, 7], less: 0 },
     { box: "key", h: "The rule for every axis", b: "**Opposite directions:** the target gland is the problem. **Same direction:** look higher up, to the pituitary." }], src: "From Tables 23.2 and 23.5 of the chapter.",
@@ -78,7 +78,7 @@ Complications of too much: atrial fibrillation and stroke, heart failure, osteop
   S({ k: "23.2 Levothyroxine", t: "Empty stomach, same time, every day", max: 21, body: [
     { cards: [{ h: "Teach", c: "accent5", b: ["With **water, 30 to 60 minutes before breakfast,** or at bedtime well after supper", "**4 hours apart** from calcium, iron and antacids", "Better over **weeks.** Usually for life", "**Pregnant or planning?** Tell the provider right away"] }, { h: "Before you give it", c: "accent3", b: ["**Apical pulse;** ask about chest pain and palpitations", "**Hold and notify:** new chest pain or palpitations, **resting** rate above the agency's parameter, new irregular rhythm"] }], dot: true },
     { box: "safety", h: "Older adults and heart disease", b: "**Start low, go slowly.** A sudden rise in metabolism can bring on **angina or a dysrhythmia**." }], src: "Source: Jonklaas et al. (2014), for timing and starting low. Hold rules from section 23.2.",
-    n: `Levothyroxine [thyroid hormone] replaces the missing T4. TSH is rechecked several weeks after each dose change, and after a brand or formulation change. Too much shows as palpitations, tremor, insomnia, heat intolerance and weight loss; over years, atrial fibrillation and bone loss.
+    n: `Levothyroxine [thyroid hormone] replaces the missing T4. TSH is rechecked 4 to 6 weeks after each dose change, and after a brand or formulation change. Too much shows as palpitations, tremor, insomnia, heat intolerance and weight loss; over years, atrial fibrillation and bone loss.
 
 The dose usually needs to go up in pregnancy, with closer monitoring.
 
@@ -87,7 +87,7 @@ Get help right away for chest pain, a racing or irregular heartbeat, or being ve
 Before this slide, ask chapter question 11: breakfast is at 08:00; when do you schedule the dose? Then question 12, a calculation: 0.15 mg from 75 mcg tablets is 2 tablets.` });
   S({ k: "23.3 Treating Graves disease", t: "Three treatments, one choice made together", max: 21, body: [
     { cards: [{ h: "Antithyroid drug", c: "accent3", b: ["**Methimazole** for most", "Works over **several weeks**", "**Propylthiouracil:** first trimester, storm, or a reaction to methimazole"] }, { h: "Radioactive iodine", c: "accent4", b: ["Shrinks the gland over **weeks to months**", "**Never in pregnancy or breastfeeding**", "Most then need levothyroxine"] }, { h: "Surgery", c: "accent5", b: ["Rapid and definitive", "Thyroid levels **normal first**", "Levothyroxine **for life**"] }], dot: true },
-    { box: "safety", h: "On an antithyroid drug: fever, sore throat or mouth ulcers", b: "**Hold the next dose** until a CBC is reviewed; **notify the same shift**. Jaundice, dark urine or right upper abdominal pain: **hold, notify urgently**." }], src: "Source: Ross et al. (2016), for treatment. Red flags from section 23.3.",
+    { box: "safety", h: "On an antithyroid drug: fever, sore throat or mouth ulcers", b: "**Notify immediately. Hold the next dose** until an urgent CBC with differential is reviewed. Jaundice, dark urine or right upper abdominal pain: **hold, notify urgently**." }], src: "Source: Ross et al. (2016), for treatment. Red flags from section 23.3.",
     n: `At home: stop the medicine and get a blood test the same day. In hospital, follow agency policy on holding until the CBC is reviewed. Also hold methimazole and report a rash. The danger is agranulocytosis, a severe drop in neutrophils, usually early in treatment. Propylthiouracil carries a higher risk of severe liver injury. Methimazole is avoided in the first trimester. Baseline CBC and liver tests come before the first dose.
 
 A beta-blocker such as propranolol [non-selective beta-blocker] slows the heart and eases tremor meanwhile. Hold for a heart rate or systolic pressure below agency parameters, or new wheeze. Use with caution in asthma. It can mask hypoglycemia. Potassium iodide before surgery: report a rash or other signs of iodine sensitivity.
@@ -118,7 +118,7 @@ Hoarseness from the breathing tube is common. After total thyroidectomy, levothy
     { box: "safety", b: "**Do not wait for the SpO₂ to fall.** Stridor and a swelling neck are enough to act on." }], src: "From the Clinical Safety box in section 23.3.",
     n: `Blood collects in a closed space around the trachea. Within minutes pressure can compress the airway and make intubation difficult.
 
-The agency's post-thyroidectomy airway protocol may include keeping suture or staple removal equipment at the bedside, so the responding team can open the wound.` });
+Follow the agency's post-thyroidectomy airway protocol. Current guidance is to keep an emergency box at the bedside with what the responding team needs to open the wound, and emergency airway equipment ready on the unit.` });
   d.q("q11", { k: "Prioritize · RN", t: "Whom do you assess first?", why: [["C", "A tight neck and new trouble swallowing suggest an **expanding hematoma**"], ["Not A", "Constipation is **expected** in hypothyroidism and not urgent"], ["Not B", "Needs lubrication and comfort. **Vision loss** would be urgent"], ["Not D", "Mild high calcium with fatigue is **expected** and stable"]],
     n: `Give students 30 seconds alone, then ask for a show of hands before anyone explains.`,
     na: `Airway threats come first. A hematoma can obstruct the airway within minutes. Ask: what would you do in the next 60 seconds? Stay, call the rapid response and the surgeon, sit the client upright, apply oxygen.` });
@@ -164,7 +164,7 @@ Before this slide, ask chapter question 18.` });
 
 Answers (chapter questions 4 and 5): loss of parathyroid hormone after gland injury or removal. The urgent concern is laryngospasm, seizure or a ventricular dysrhythmia from a further fall in ionized calcium. Her neck is soft, so this is not a hematoma.
 
-SBAR, points to listen for. S: new symptoms since 05:00, day 1 after total thyroidectomy. B: Graves disease; ionized calcium 0.96, PTH 0.4, magnesium 0.58, QTc 498; airway clear. A: symptomatic, results and ECG changed, could get worse quickly. R: come now; treatment orders; how often to recheck bloodwork.
+SBAR, points to listen for. S: tingling in her lips and fingertips since 05:00, a hand cramp, positive Trousseau and Chvostek signs, day 1 after total thyroidectomy. B: Graves disease; ionized calcium 0.96, PTH 0.4, magnesium 0.58, QTc 498; airway clear. A: symptomatic hypocalcemia with a prolonged QT interval, could get worse quickly. R: come now; treatment orders; how often to recheck bloodwork.
 
 RN level, chapter question 6: why magnesium as well as calcium?` });
   S({ k: "23.4 Low calcium", t: "Tingling comes before the spasm", split: .52, max: 21, left: [
@@ -243,9 +243,9 @@ He is drowsy with a glucose of 3.3, which is Level 3 hypoglycemia: dextrose at o
   S({ k: "23.5 Adrenal crisis", t: "Hydrocortisone first, results later", max: 21, body: [
     { steps: ["**Hydrocortisone 100 mg IV or IM** immediately", "**IV fluid** resuscitation", "**Low glucose:** treat at once, recheck in 15 minutes", "**Continue** hydrocortisone, 200 mg over 24 hours", "**Look for the trigger:** gastroenteritis, infection, surgery, a missed dose"] },
     { box: "safety", h: "Think of it", b: "**Unexplained low BP, low glucose, vomiting or confusion** in anyone on long-term glucocorticoids: “could this be adrenal crisis?”" }], src: "Source: Bornstein et al. (2016), for doses.",
-    n: `Hydrocortisone [corticosteroid] by continuous infusion or divided doses. Draw cortisol and ACTH before the first dose only if it will not delay treatment.
+    n: `Hydrocortisone [corticosteroid] is given on an order or a directive: call a rapid response or the most responsible provider at once and have it ready. It continues by continuous infusion or divided doses. Check capillary glucose first. Draw cortisol and ACTH before the first dose only if it will not delay treatment.
 
-Glucose, drowsy or confused with IV access: 10 to 25 g, which is 20 to 50 mL of 50% dextrose, IV over 1 to 3 minutes (Lega et al., 2023).
+Low glucose with drowsiness or confusion, with IV access: 10 to 25 g, which is 20 to 50 mL of 50% dextrose, IV over 1 to 3 minutes (Lega et al., 2023).
 
 Expect hypotension that responds poorly to fluids alone, vomiting, abdominal pain, confusion, fever, low sodium and low glucose; in primary disease, high potassium.
 
@@ -268,9 +268,9 @@ The plan: the injectable hydrocortisone kit and who can use it, the steroid emer
     { cards: [{ h: "Suspect it", c: "accent4", b: ["**Headache, sweating, palpitations** in episodes", "**High BP,** constant or in episodes", "Often mistaken for **panic attacks**"] }, { h: "After the tumour is out", c: "accent3", b: ["**Low BP** and **low glucose**", "Watch both closely for **24 to 48 hours**"] }], dot: true },
     { box: "safety", h: "Before surgery", b: "**Alpha-blocker first,** 7 to 14 days. A **beta-blocker given first** can trigger a **hypertensive crisis:** clarify the order." },
     { box: "safety", h: "Hands off", b: "**No deep abdominal palpation:** pressure on the tumour can release a surge." }], src: "Source: Lenders et al. (2014).",
-    n: `A tumour of the adrenal medulla that secretes catecholamines. Alpha-blockers: phenoxybenzamine, doxazosin. If a beta-blocker is given first, the beta-2 widening of vessels is lost, and catecholamines act on alpha receptors unopposed. A beta-blocker is added only after adequate alpha-blockade, if needed for tachycardia. A high-sodium diet and generous fluids refill blood volume.
+    n: `A tumour of the adrenal medulla that secretes catecholamines. Alpha-blockers: doxazosin or, where it can be obtained, phenoxybenzamine. If a beta-blocker is given first, the beta-2 widening of vessels is lost, and catecholamines act on alpha receptors unopposed. A beta-blocker is added only after adequate alpha-blockade, if needed for tachycardia. A high-sodium diet and generous fluids refill blood volume.
 
-Test: plasma free metanephrines, lying down, or a complete 24-hour urine. About one-third are inherited, so genetic testing is considered.
+Test: plasma free metanephrines, lying down for at least 30 minutes before the draw, or a complete 24-hour urine. About one-third are inherited, so genetic testing is considered.
 
 Call a rapid response for very high blood pressure with severe headache, chest pain, visual changes, confusion or signs of stroke, and for hypotension or shock after removal. Removal of both adrenal glands means lifelong replacement.
 

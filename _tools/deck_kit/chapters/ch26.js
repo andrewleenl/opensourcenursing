@@ -50,10 +50,10 @@ Reference ranges in this chapter: ALT 5 to 35 U/L, AST 7 to 40, ALP 40 to 160, t
 
 Then try chapter question 15.` });
   S({ k: "26.1 Jaundice", t: "Before, in or after the liver", max: 20, body: [
-    { table: [["Type", "What goes wrong", "What you will find"], ["**Before the liver**", "Too many red cells break down", "Urine and stool colour normal. ALT, AST, ALP usually normal"], ["**In the liver**", "Damaged cells cannot process bilirubin", "ALT and AST high; urine may be dark"], ["**After the liver**", "**Bile cannot drain**", "**Dark urine, pale stools, itching.** Bilirubin and ALP high"]], w: [2.8, 4.2, 5], less: 0 },
+    { table: [["Type", "What goes wrong", "What you will find"], ["**Before the liver**", "Too many red cells break down", "No bilirubin in the urine; stools not pale. ALT, AST, ALP usually normal"], ["**In the liver**", "Damaged cells cannot process bilirubin", "ALT and AST high; urine may be dark"], ["**After the liver**", "**Bile cannot drain**", "**Dark urine, pale stools, itching.** Bilirubin and ALP high"]], w: [2.8, 4.2, 5], less: 0 },
     { box: "safety", h: "Report", b: "**Dark urine with pale stools** needs prompt imaging, **especially painless jaundice in an older adult**." },
     { box: "key", h: "Look in natural light", b: "Check the **sclera and inside the mouth:** skin tone can hide jaundice." }], src: "From Table 26.3 of the chapter.",
-    n: `Before the liver: hemolysis or a transfusion reaction. In the liver: hepatitis or cirrhosis. After the liver: a stone in the common bile duct, or cancer in the head of the pancreas.
+    n: `Before the liver: hemolysis. In the liver: hepatitis or cirrhosis. After the liver: a stone in the common bile duct, or cancer in the head of the pancreas.
 
 A long blockage also causes a rising INR, because bile is needed to absorb vitamin K. Look for bruising, use bleeding precautions and report INR trends. Give phytonadione [vitamin K] as prescribed, IV doses slowly, and note whether the INR improves.
 
@@ -94,7 +94,7 @@ Hepatitis D infects only people who also have hepatitis B, so preventing B preve
 
 Acute hepatitis may cause no symptoms, or fatigue, nausea, right upper quadrant discomfort, dark urine and jaundice.
 
-Care: routine practices, with extra precautions for hepatitis A and E when the client is incontinent or has poor hygiene. Rest, nutrition, fluids, and no alcohol or drugs that can harm the liver. Everyone with chronic hepatitis B needs lifelong monitoring. After exposure to hepatitis B: immune globulin.` });
+Care: routine practices, with contact precautions for hepatitis A and E when the client is incontinent or cannot manage their own hygiene. Rest, nutrition, fluids, and no alcohol or drugs that can harm the liver. Everyone with chronic hepatitis B needs lifelong monitoring. After exposure to hepatitis B: immune globulin.` });
   S({ k: "26.2 Hepatitis B markers", t: "Three results tell you the status", max: 20, body: [
     { table: [["HBsAg", "Anti-HBc", "Anti-HBs", "Likely status", "Do"], ["Negative", "Negative", "Negative", "**Never infected, not immune**", "**Offer vaccination**"], ["Negative", "Negative", "**Positive**", "Immune from **vaccination**", "No action needed"], ["Negative", "**Positive**", "**Positive**", "Immune after **past infection**", "**Tell the prescriber** before treatment that suppresses immunity"], ["**Positive**", "**Positive**", "Negative", "**Infected now**", "Report to public health; link to care; vaccinate contacts"]], w: [1.7, 1.7, 1.7, 3.3, 4], less: 0 },
     { box: "canada", h: "Canadian guidance", b: "**Screen all adults 18 and older once.** Vaccinate **all infants,** ideally at birth." }], src: "Sources: Coffin et al. (2018), for the markers; Osiowy et al. (2025), for screening and vaccination.",
@@ -117,7 +117,7 @@ RN level, before this slide: chapter question 20.` });
   S({ k: "26.3 Steatotic liver disease", t: "Fat in the liver, usually with no symptoms", max: 20, body: [
     { cards: [{ h: "Metabolic (MASLD)", c: "accent3", b: ["Excess weight, **type 2 diabetes,** high BP, abnormal lipids", "**MASH:** with inflammation; it scars the liver", "Gradual weight loss, good control"] }, { h: "Alcohol-related", c: "accent4", b: ["Ask everyone, with **AUDIT-C**", "Ask about the **last drink** and past withdrawal", "**CIWA-Ar** protocol for withdrawal"] }], dot: true },
     { box: "meds", h: "Thiamine [vitamin B1]", b: "Give **before or with fluids that contain glucose**." },
-    { box: "safety", h: "Report promptly", b: "**Fast-worsening jaundice, fever, tender enlarged liver** with heavy drinking: alcohol-associated hepatitis can be fatal" }], src: "Sources: Rinella, Lazarus, et al. (2023), for the terms; Jophlin et al. (2024), for alcohol care.",
+    { box: "safety", h: "Report promptly", b: "**Fast-worsening jaundice, fever, tender enlarged liver** with heavy drinking: alcohol-associated hepatitis can be fatal" }], src: "Sources: Rinella et al. (2023), for the terms; Jophlin et al. (2024), for alcohol care.",
     n: `MASLD is metabolic dysfunction-associated steatotic liver disease; MASH is metabolic dysfunction-associated steatohepatitis. It is usually found through mildly raised enzymes or an ultrasound. It affects an estimated 10 million Canadians (Liver Canada, 2025). In MASLD, heart and metabolic disease cause more deaths than liver disease does.
 
 Not drinking is the most effective treatment for alcohol-related liver disease. Stop tobacco, vaccinate against hepatitis A and B, and review medications and supplements.
@@ -140,7 +140,7 @@ How ascites forms: high pressure pushes fluid out, low albumin cannot hold it in
 
 Transplant is the only cure for decompensated cirrhosis.` });
   S({ k: "26.4 What you will see", t: "Read the belly, the skin and the hands", split: .62, max: 20, left: [
-    { table: [["Cue", "Do"], ["**Swollen abdomen,** bulging flanks", "**Weigh daily,** same scale; measure girth at marked points; watch breathing"], ["**Bruising,** low platelets", "Bleeding precautions; **avoid IM injections** when platelets are low"], ["**Flapping hands,** confusion, sleep reversed", "**Assess orientation every shift;** look for a trigger; keep safe"]], w: [4, 6], less: 0 },
+    { table: [["Cue", "Do"], ["**Swollen abdomen,** bulging flanks", "**Weigh daily,** same scale; measure girth at marked points; watch breathing"], ["**Bruising,** low platelets", "Bleeding precautions; **avoid IM injections** when platelets are low or the INR is high"], ["**Flapping hands,** confusion, sleep reversed", "**Assess orientation every shift;** look for a trigger; keep safe"]], w: [4, 6], less: 0 },
     { box: "key", b: "**Family often notices confusion first.** Listen without judgment." }], right: [{ fig: "f4" }], src: "From Table 26.6 of the chapter.",
     n: `The picture shows tense ascites, dilated veins on the abdominal wall where portal blood is rerouted, and scattered bruises.
 
@@ -154,7 +154,7 @@ Nutrition: do not restrict protein; small, frequent meals and a late-evening sna
 
 Chapter question 4: what do you say to a wife who is frightened and angry about the drinking?` });
   S({ k: "26.4 Red flags in cirrhosis", t: "Call now, or notify the same shift", max: 20, big: true, body: [
-    { box: "safety", h: "Rapid response or most responsible provider, immediately", b: ["**Vomiting blood,** coffee-ground emesis, **black stools,** or a sudden fall in hemoglobin", "**Falling level of consciousness,** unprotected airway, new seizures", "**Fever, abdominal pain or unexplained worsening** with ascites", "**Urine below 0.5 mL/kg/h for 6 hours,** or creatinine **up 26.5 or more in 48 hours**", "**Systolic below 90,** or a new, rising heart rate"] },
+    { box: "safety", h: "Rapid response or most responsible provider, immediately", b: ["**Vomiting blood,** coffee-ground emesis, **black stools,** or a sudden fall in hemoglobin", "**Falling level of consciousness,** unprotected airway, new seizures", "**Fever, abdominal pain or unexplained worsening** with ascites", "**Urine below 0.5 mL/kg/h or falling hour by hour,** or creatinine **up 26.5 or more in 48 hours**", "**Systolic below 90,** or a new, rising heart rate"] },
     { box: "key", h: "Prescriber, same shift", b: "New asterixis or confusion. **Fewer than two bowel movements a day** on lactulose. Potassium **below 3.5 or above 5.0**. Sodium **falling below 130**. Rapid weight loss on diuretics." }], src: "From the Clinical Safety box in section 26.4. On kidney injury: Kidney Disease: Improving Global Outcomes (2012).",
     n: `Creatinine is in µmol/L; potassium and sodium are in mmol/L. Low blood pressure or a rising heart rate matters even more in a client taking a beta-blocker or a diuretic.
 
@@ -203,7 +203,7 @@ Going Deeper: SBP is diagnosed when ascitic fluid neutrophils exceed 0.25 × 10�
 
 RN level: before this slide, chapter question 10; afterwards, the calculation in question 11.` });
   S({ k: "26.4 Medications", t: "Check the hold limits before every dose", max: 20, body: [
-    { table: [["Medication", "Hold and clarify when"], ["**spironolactone** [potassium-sparing diuretic]", "**Potassium above 5.0,** rising creatinine, low sodium with symptoms, active bleeding"], ["**furosemide** [loop diuretic]", "**Low BP, potassium below 3.5,** acute kidney injury, encephalopathy, active bleeding"], ["**carvedilol, propranolol, nadolol** [non-selective beta-blocker]", "**Systolic below 90,** slow heart rate with symptoms, acute kidney injury, bleeding with shock"], ["**lactulose** [osmotic laxative]", "**More than 3 to 4 loose stools a day,** dehydration"], ["**rifaximin** [rifamycin antibiotic]", "Severe diarrhea"]], w: [4.8, 7.2], less: 0 }], src: "From Table 26.7 of the chapter.",
+    { table: [["Medication", "Hold and clarify when"], ["**spironolactone** [potassium-sparing diuretic]", "**Potassium above 5.0,** rising creatinine, low sodium with symptoms, active bleeding"], ["**furosemide** [loop diuretic]", "**Low BP, potassium below 3.5,** acute kidney injury, encephalopathy, active bleeding"], ["**carvedilol, propranolol, nadolol** [non-selective beta-blocker]", "**Systolic below 90,** slow heart rate with symptoms, acute kidney injury, suspected or active variceal bleeding"], ["**lactulose** [osmotic laxative]", "**More than 3 to 4 loose stools a day,** dehydration"], ["**rifaximin** [rifamycin antibiotic]", "Severe diarrhea"]], w: [4.8, 7.2], less: 0 }], src: "From Table 26.7 of the chapter.",
     n: `Monitor weight, potassium, sodium and creatinine with spironolactone; weight, potassium, creatinine and blood pressure with furosemide. Too much furosemide can trigger encephalopathy and kidney injury. Beta-blockers: heart rate, blood pressure and sodium; use with caution when sodium is below 130 mmol/L. Carvedilol also blocks alpha-1. Too much lactulose causes dehydration and low potassium.
 
 RN drugs, used mainly for unstable clients. Octreotide: hold and clarify for a slow heart rate. Ceftriaxone: allergy or anaphylaxis. Albumin 25%: signs of fluid overload or pulmonary edema.
@@ -284,7 +284,7 @@ Answers (chapter question 25, RN): the blood is more concentrated, the kidneys r
 Then try chapter question 27: put the steps in order.` });
   S({ k: "26.7 First 48 hours", t: "Fluid, breathing, pain, then early food", max: 21, body: [
     { steps: ["**Circulation:** IV fluids as prescribed; vital signs and urine **hourly early on**", "**Breathing:** failure can come from inflammation or **too much fluid**", "**Pain:** opioid with sedation and breathing checks", "**Glucose, calcium, potassium**", "**Feed early:** low-fat solids within **24 to 48 hours** if mild, as tolerated"] },
-    { box: "safety", h: "Rapid response or most responsible provider, immediately", b: "**Systolic below 90. Rising oxygen need or respiratory distress. Urine below 0.5 mL/kg/h for 6 hours,** rising creatinine. **New confusion.** Lactate above 2. **Fever with jaundice.**" }], src: "From section 26.7 of the chapter. On fluids and feeding: Tenner et al. (2024).",
+    { box: "safety", h: "Rapid response or most responsible provider, immediately", b: "**Systolic below 90. Rising oxygen need or respiratory distress. Urine below 0.5 mL/kg/h or falling hour by hour,** rising creatinine. **New confusion.** Lactate above 2. **Fever with jaundice.**" }], src: "From section 26.7 of the chapter. On fluids and feeding: Tenner et al. (2024).",
     n: `Guidance suggests moderately aggressive lactated Ringer's [isotonic crystalloid] rather than normal saline. Watch closely for overload, especially with heart or kidney disease. Hold and clarify fluids for crackles, a rising oxygen need, or edema with signs of overload.
 
 Hydromorphone: high-alert; hold for increasing sedation or a respiratory rate below the limit in the order. Insulin: high-alert, independent double-check as policy requires. Hold and clarify for a low capillary glucose, and follow the hypoglycemia protocol.
@@ -316,7 +316,7 @@ Before this slide, ask chapter question 33.` });
   S({ k: "26.8 Pancreatic cancer", t: "Often found late", max: 21, body: [
     { stat: "12%", b: "**5-year net survival,** largely because the disease is usually found **after it has spread**" },
     { cards: [{ h: "Head of the pancreas", c: "accent2", b: ["**Painless jaundice,** dark urine, pale stools, itching"] }, { h: "Body and tail", c: "accent4", b: ["Silent, then **pain through to the back** or weight loss"] }, { h: "General signs", c: "accent3", b: ["Weight loss, fatigue, no appetite", "**New diabetes**"] }], dot: true },
-    { box: "safety", h: "Report", b: "**Painless jaundice in an older adult needs prompt imaging.**" }], src: "Source: Canadian Cancer Society (n.d.-c, n.d.-d). Other points from section 26.8.",
+    { box: "safety", h: "Report", b: "**Painless jaundice in an older adult needs prompt imaging.**" }], src: "Source: Canadian Cancer Society (n.d.-b, n.d.-c). Other points from section 26.8.",
     n: `Risk: older age, smoking, excess body weight, diabetes, chronic pancreatitis, family history. New diabetes may be an early sign. CT makes the diagnosis and biopsy confirms it. Look also for signs of deep vein thrombosis.
 
 Supportive care: a stent placed during ERCP relieves jaundice and itching; report jaundice, dark urine or pale stools that do not improve. Opioids, and for some clients a nerve block, for pain. Pancrelipase for poor digestion. Early referral to palliative care, and support for family caregivers.
@@ -344,5 +344,5 @@ Avoid false reassurance, changing the subject to the pain plan, or telling the c
 Closing activity, two minutes: in pairs, one student names a condition from today; the other says where the blockage or the injury is, and the first thing to report.
 
 For next time: Case 1 and Case 2 online, and the practice questions for sections 26.1 to 26.8.`);
-  d.closing(["Banks", "BGP Pharma", "Biggins", "Canadian Cancer Society. (n.d.-a)", "Canadian Cancer Society. (n.d.-c)", "Canadian Cancer Society. (n.d.-d)", "Challacombe", "Coffin", "College of Nurses of Ontario. (2026b)", "College of Nurses of Ontario. (2025)", "College of Nurses of Ontario. (2026a)", "de Franchis", "Health Canada. (2015)", "Health Canada. (2016)", "HealthLink BC. (2023a)", "HealthLink BC. (2023b)", "Jophlin", "Kidney Disease", "Liver Canada", "Miura", "O'Kane", "Ontario Health", "Osiowy", "Rinella", "Shah", "Singal", "Tenner", "Vilstrup"]);
+  d.closing(["Banks", "BGP Pharma", "Biggins", "Canadian Cancer Society. (n.d.-a)", "Canadian Cancer Society. (n.d.-b)", "Canadian Cancer Society. (n.d.-c)", "Challacombe", "Coffin", "College of Nurses of Ontario. (2026b)", "College of Nurses of Ontario. (2025)", "College of Nurses of Ontario. (2026a)", "de Franchis", "Health Canada. (2015)", "Health Canada. (2016)", "HealthLink BC. (2023a)", "HealthLink BC. (2023b)", "Jophlin", "Kidney Disease", "Liver Canada", "Miura", "O'Kane", "Ontario Health", "Osiowy", "Rinella", "Shah", "Singal", "Tenner", "Vilstrup"]);
 };

@@ -28,7 +28,7 @@ Going Deeper boxes are required for RN students and optional for PN students. Ad
     { vit: [["Heart rate", "124", "", "bad"], ["Blood pressure", "96/58", "", "bad"], ["Resp. rate", "30", "deep, regular", "bad"], ["Temperature", "37.9 °C"], ["SpO₂", "98%", "room air"], ["Glucose meter", "HI", "above its range", "bad"]] },
     { quote: "I haven't taken my long-acting insulin for two nights because I wasn't eating and figured I'd go low.", by: "Aiden, 19, type 1 diabetes for 6 years" },
     { box: "ask", b: "Which findings worry you most? His roommate asks what is wrong, so he can text Aiden's parents. What do you say?" }],
-    n: `He takes insulin glargine 22 units at bedtime and insulin lispro with meals. Dry mucous membranes, a fruity odour on his breath, diffuse abdominal tenderness. Oriented to person and place. Weight 68 kg.
+    n: `He takes insulin glargine 22 units at bedtime and insulin lispro with meals. Dry mucous membranes, a fruity odour on his breath, diffuse abdominal tenderness. Oriented to person, place and time. Weight 68 kg.
 
 Points to listen for: deep, rapid breathing; a fast heart rate with low blood pressure; drowsiness; a meter reading above its range; missed basal insulin during illness. We return to his results later.
 
@@ -54,7 +54,7 @@ LADA, latent autoimmune diabetes in adults, is a slow autoimmune form often mist
 
 Soon after a type 1 diagnosis, insulin needs often fall for weeks to months. This honeymoon phase is temporary: insulin should not be stopped.
 
-Pregnancy: screen all pregnant people without known diabetes at 24 to 28 weeks, earlier when the risk of undiagnosed type 2 diabetes is high (Feig et al., 2018). After gestational diabetes, glucose testing continues.
+Pregnancy: screen all pregnant people without known diabetes at 24 to 28 weeks, earlier when the risk of undiagnosed type 2 diabetes is high (Feig et al., 2018). The preferred approach is a 50 g glucose challenge test, then a 75 g oral glucose tolerance test if it is abnormal. After gestational diabetes, a 75 g test is done between 6 weeks and 6 months after the birth, with periodic testing afterward.
 
 Before this slide, ask chapter question 15: which client most likely has type 1?` });
   S({ k: "22.1 Diagnosis", t: "Four tests can diagnose diabetes", max: 21, body: [
@@ -79,15 +79,17 @@ What you do: intake and output; mucous membranes and orthostatic vital signs; da
 
 In the history, ask how lows are recognized and treated, and whether any low needed another person's help. Ask about vision, numb or burning feet, foot wounds, dizziness on standing, drug coverage, food security, cultural practices and mood. Check injection sites for lumps.` });
   S({ k: "22.2 and 22.3 Treatment", t: "Replace insulin, or help it work", max: 21, body: [
-    { cards: [{ h: "Type 1", c: "accent2", b: ["**Basal** insulin plus **mealtime** insulin", "Or an **insulin pump**", "**Glucose sensor** if they will wear it"] }, { h: "Type 2", c: "accent3", b: ["**Healthy behaviour** from diagnosis", "**Metformin** first for most people", "**SGLT2 inhibitor or GLP-1 agonist** for heart or kidney disease", "Insulin **right away** if ketosis or severe symptoms"] }], dot: true },
-    { box: "key", b: "Usual A1C target for most adults: **7.0% or lower,** individualized, while avoiding lows" }], src: "Sources: McGibbon et al. (2018); Lipscombe et al. (2018); Shah et al. (2024); Imran et al. (2018).",
+    { cards: [{ h: "Type 1", c: "accent2", b: ["**Automated insulin delivery** preferred: a pump linked to a sensor", "Or **basal** plus **mealtime** insulin, or a pump", "With a **glucose sensor**"] }, { h: "Type 2", c: "accent3", b: ["**Healthy behaviour** from diagnosis", "**Metformin** first for most people", "**SGLT2 inhibitor or GLP-1 agonist** for heart or kidney disease", "Insulin **right away** if ketosis or severe symptoms"] }], dot: true },
+    { box: "key", b: "Usual A1C target for most adults: **7.0% or lower,** individualized, while avoiding lows" }], src: "Sources: Halperin et al. (2025); Lipscombe et al. (2018); Shah et al. (2024); Imran et al. (2018).",
     n: `Premixed insulins are generally unsuitable in type 1. Healthy behaviour change is matched to culture, preferences and resources.
 
-Sensor (continuous glucose monitoring) use for type 1: recommended for adults who will wear it nearly every day; it helps people who do not feel their lows.
+Type 1: automated insulin delivery (AID) is now the preferred treatment for people who are willing and able to wear and operate the devices (Halperin et al., 2025). When AID is not possible or not chosen, a sensor (continuous glucose monitoring) is recommended with injections or a pump; it helps people who do not feel their lows.
 
 Type 2: medication is added if targets are not reached within 3 months of behaviour change. If A1C is more than 1.5% above target at diagnosis, a second agent starts together with metformin. The SGLT2 inhibitor or GLP-1 agonist with proven benefit is recommended for cardiovascular disease or high risk, heart failure or chronic kidney disease, even if A1C is at target. Insulin is also started for a hyperosmolar state or weight loss from hyperglycemia, and may be tapered later. Some people achieve remission.
 
-Vascular protection: blood pressure control, a statin for most adults, and an ACE inhibitor or ARB when albuminuria, or chronic kidney disease with hypertension, is present.
+Activity goal: at least 150 minutes of aerobic exercise a week plus at least two sessions of resistance exercise.
+
+Vascular protection: blood pressure control to below 130/80 mmHg, a statin for most adults, and an ACE inhibitor or ARB when albuminuria, or chronic kidney disease with hypertension, is present.
 
 Going Deeper, RN required and PN optional: ketone production depends on the ratio of insulin to glucagon at the liver, not on glucose. Even a little insulin keeps it in check, which is why DKA is uncommon in type 2.` });
   S({ k: "22.3 Equity and cultural safety", t: "Build the relationship before the plan", max: 21, body: [
@@ -95,7 +97,7 @@ Going Deeper, RN required and PN optional: ketone production depends on the rati
     { box: "ask", b: "Mrs. Linklater, 54: “My mother lost her leg to sugar diabetes. The doctors just told her what to do and never listened.” Your reply?" }], src: "Sources: Public Health Agency of Canada (2019), for rates; Crowshoe et al. (2018), for care.",
     n: `Before this slide, ask chapter question 22: Mrs. Linklater.
 
-The lowest income group is compared with the highest. The other comparison groups: First Nations off reserve and Métis adults with non-Indigenous adults; South Asian and Black adults with White adults. The Agency states that the inequities experienced by First Nations, Inuit and Métis peoples are a direct result of colonial policies, including residential schools. Diabetes Canada recommends screening Indigenous peoples earlier and more often.
+The lowest income group is compared with the highest. The other comparison groups: First Nations off reserve and Métis adults with non-Indigenous adults; South Asian and Black adults with White adults. The burden is highest among First Nations people living on reserve: an age-standardized rate of 17.2%, compared with 5.0% in the general population (Crowshoe et al., 2018). The Agency states that the inequities experienced by First Nations, Inuit and Métis peoples are a direct result of colonial policies, including residential schools. Diabetes Canada recommends screening Indigenous peoples earlier and more often.
 
 Points to listen for: ask to hear more about her mother's experience and what matters most to her. Avoid promises, blame and a list of rules.
 
@@ -108,11 +110,11 @@ A plain-language picture for teaching: insulin is like a key; in type 2 diabetes
     { box: "safety", b: "Sensor **low,** or **does not match** the symptoms? **Confirm with a finger-stick.**" }], right: [{ fig: "f3" }], src: "From section 22.4 of the chapter.",
     n: `Sugar on the skin falsely raises the reading. A1C is measured about every 3 months while therapy is being adjusted.
 
-The sensor measures tissue fluid, which lags behind blood glucose.
+The sensor measures tissue fluid, which lags behind blood glucose. Sensor reports give the time in range, the share of readings between 3.9 and 10.0; the usual goal is more than 70%.
 
 Capillary readings become unreliable in severe acidosis and shock, when laboratory plasma glucose is needed (Goguen & Gilbert, 2018).` });
   S({ k: "22.4 Insulin", t: "Know the peak: that is when lows happen", max: 20, big: true, body: [
-    { table: [["Type", "Examples", "Onset", "Peak", "Lasts"], ["**Rapid** (clear)", "aspart, lispro, glulisine", "9–20 min", "1–2 h", "3–5 h"], ["**Short** (clear)", "regular", "30 min", "2–3 h", "About 6.5 h"], ["**Intermediate** (cloudy)", "NPH", "1–3 h", "**5–8 h**", "Up to 18 h"], ["**Long** (clear)", "glargine, detemir, degludec", "About 90 min", "None pronounced", "16 to over 30 h"]], w: [3, 3.8, 1.8, 2, 1.8], less: 0 },
+    { table: [["Type", "Examples", "Onset", "Peak", "Lasts"], ["**Rapid** (clear)", "aspart, lispro, glulisine", "9–20 min", "1–2 h", "3–5 h"], ["**Short** (clear)", "regular", "30 min", "2–3 h", "About 6.5 h"], ["**Intermediate** (cloudy)", "NPH", "1–3 h", "**5–8 h**", "Up to 18 h"], ["**Long** (clear)", "glargine, degludec", "About 90 min", "None pronounced", "About 24 to over 30 h"]], w: [3, 3.8, 1.8, 2, 1.8], less: 0 },
     { cards: [{ h: "Rapid", c: "accent2", b: ["Give when the **meal is ready.** Not eating? **Hold** the mealtime dose, notify"] }, { h: "Long", c: "accent3", b: ["**Never mix.** Usually **continues when NPO;** prescriber reviews the dose"] }] }], src: "Source: Diabetes Canada (n.d.-a). Values are estimates and vary between people.",
     n: `Faster-acting aspart starts in about 4 minutes and is given at the start of the meal. Regular insulin is given about 30 minutes before meals and is the only insulin given intravenously in most protocols. NPH: roll gently; when mixed with regular in one syringe, draw up the clear insulin first; its peak can cause lows in the afternoon or overnight. Degludec lasts about 42 hours. Premixed insulins need regular meals.
 
@@ -132,12 +134,14 @@ Then try chapter questions 17 and 20: Mr. Okafor's lispro and the wrong clear pe
     { box: "safety", h: "Pump: no long-acting reserve", b: "If delivery stops, glucose rises and **ketones build within a few hours**." }], right: [{ fig: "f4" }], src: "From section 22.4 of the chapter.",
     n: `The lumps are lipohypertrophy, a rubbery swelling of fat tissue that causes unexplained highs and lows. Chapter question 19: Ms. Nair. The pen or vial in use can stay at room temperature for the period the manufacturer states.
 
-A pump uses only rapid-acting insulin. A kinked or dislodged cannula, an empty reservoir or a pump failure stops it. In hospital a client may keep managing their own pump only if they are alert, able to do so safely, and policy allows it.
+Sites and technique: abdomen, outer thighs and buttocks. A 4 mm pen needle suits every body size and goes in at 90 degrees. Prime the pen before each dose, and count slowly to 10 before taking the needle out.
 
-Young adults: ask who manages the diabetes at home, whether they have an adult diabetes team, and whether cost has become a barrier. Diabetes distress affects about one in three people with diabetes (Robinson et al., 2023).` });
+A pump uses only rapid-acting insulin. A kinked or dislodged cannula, an empty reservoir or a pump failure stops it. Many pumps now work with a sensor as an automated insulin delivery system: an algorithm raises, lowers or stops the basal insulin. The cautions are the same. In hospital a client may keep managing their own pump only if they are alert, able to do so safely, and policy allows it.
+
+Young adults: ask who manages the diabetes at home, whether they have an adult diabetes team, and whether cost has become a barrier.` });
   S({ k: "22.4 Non-insulin agents", t: "What to watch, and when to hold", max: 19, big: true, body: [
     { table: [["Class and example", "Watch for", "Hold or stop, and consult"], ["**metformin** [biguanide]", "GI upset, low B12; rare lactic acidosis", "**eGFR below 30:** contraindicated. Dehydrating illness; contrast per policy"], ["**gliclazide** [sulfonylurea]", "**Hypoglycemia,** weight gain", "**NPO, not eating** or glucose low"], ["**empagliflozin** [SGLT2 inhibitor]", "Yeast and urine infection, dehydration, **DKA with near-normal glucose**", "Acute illness with poor intake, or dehydration. **At least 3 days before surgery** or long fasting"], ["**semaglutide** [GLP-1 agonist]", "Nausea, vomiting, dehydration", "Report **severe persistent abdominal pain**"], ["**sitagliptin** [DPP-4 inhibitor]", "Generally well tolerated", "Most need a lower dose if eGFR is reduced"], ["**pioglitazone** [thiazolidinedione]", "Edema, weight gain, fractures", "**Avoid in heart failure**"]], w: [3.7, 4, 4.6], less: 0 }], src: "From Table 22.7 of the chapter. On SGLT2 inhibitors before surgery: Health Canada (2024).",
-    n: `Metformin: give with meals; check eGFR at least yearly.
+    n: `Metformin: give with meals; check eGFR at least yearly. The maximum is 1,000 mg a day if eGFR is 30 to below 45. Contrast policies differ: some agencies hold metformin only when the eGFR is 30 or lower or the client has acute kidney injury.
 
 Sulfonylureas: the risk of lows rises with age, kidney disease and missed meals. In older adults gliclazide or glimepiride is preferred over glyburide.
 
@@ -164,7 +168,7 @@ Before this slide, ask chapter question 13.` });
   d.part("When glucose is too high");
   S({ k: "22.5 Hyperglycemic emergencies", t: "DKA is acid, HHS is extremely dry", max: 21, body: [
     { table: [["", "DKA", "HHS"], ["Typical client", "**Type 1,** often younger; or on an SGLT2 inhibitor", "**Older adult, type 2,** often with infection"], ["Onset", "Hours to a day or two", "**Days to weeks**"], ["Glucose", "Usually 14.0 or higher", "Typically **34.0 or higher**"], ["pH, bicarbonate", "**pH 7.30 or lower,** 15 or lower", "Little or no acidosis, near normal"], ["Ketones", "**High**", "Absent or mild"], ["Osmolality", "Usually 320 or lower", "**Above 320**"], ["Mental status", "Alert to drowsy; coma if severe", "**Confusion,** seizures or coma common"]], w: [2.6, 4.8, 4.8], less: 0 }], src: "Source: Goguen and Gilbert (2018).",
-    n: `The DKA values are typical, not absolute: there are no universally agreed criteria. The anion gap is above 12 in DKA. The fluid deficit is large in DKA and larger in HHS.
+    n: `The DKA values are typical, not absolute: there are no universally agreed criteria. A 2024 international consensus report does set criteria, and it judges recovery by blood ketones with the pH or bicarbonate, not by the anion gap, so follow your agency's order set (Umpierrez et al., 2024). The anion gap is above 12 in DKA. The fluid deficit is large in DKA and larger in HHS.
 
 Why HHS has little ketoacidosis: enough insulin remains to block fat breakdown. Without nausea and breathlessness to bring the person in early, fluid loss continues for days.
 
@@ -189,7 +193,7 @@ Before this slide, ask chapter question 3, RN level: why is Aiden's potassium hi
     { vit: [["Glucose", "31.2", "4.0–11.0", "bad"], ["Arterial pH", "7.08", "7.35–7.45", "bad"], ["Bicarbonate", "8", "23–29", "bad"], ["Potassium", "5.6", "3.5–5.1", "bad"], ["Anion gap", "25", "5–12", "bad"], ["Ketones", "6.8", "below 0.30", "bad"]] },
     { p: "Sodium 131, low. Creatinine 128, high. Orders: IV 0.9% sodium chloride, **regular insulin infusion,** **potassium per protocol,** cardiac monitor." },
     { box: "ask", b: "What is the first priority? In what order do these orders happen, and what do you check before the insulin starts?" }],
-    n: `Ketones means capillary beta-hydroxybutyrate. PaCO₂ 22, urea 9.8, chloride 98.
+    n: `Ketones means capillary beta-hydroxybutyrate. PaCO₂ 28, urea 9.8, chloride 98.
 
 Answers (chapter questions 4 and 5, RN): the priority is severe fluid volume deficit reducing perfusion. Fluids first, confirm that potassium is at least 3.3 mmol/L, then start insulin.
 
@@ -207,8 +211,8 @@ In DKA, keep the client NPO at first and give an antiemetic as ordered. Position
 
 Look for the trigger: fever, cough, dysuria, a wound or chest pain. Obtain cultures and ECG as ordered.` });
   S({ k: "22.5 Infusions · Advanced · optional for PN students", t: "Fluids, potassium, insulin, then dextrose", max: 21, body: [
-    { steps: ["**Fluids first:** 0.9% sodium chloride as ordered", "**Potassium at least 3.3** before insulin. Below that: **withhold insulin,** replace", "**Regular insulin** at 0.1 units/kg/h. **Glucose every hour**", "**Glucose reaches 14.0:** add dextrose, **keep the insulin running**", "**Anion gap closed** and eating: give basal insulin and **keep the infusion running** for an overlap period"] },
-    { box: "safety", b: "Potassium chloride in a **DKA protocol:** no more than **40 mmol/h,** and only with **continuous cardiac monitoring**. On a **general unit** by peripheral line: much lower, **often 10 mmol/h**." }], src: "Sources: Goguen and Gilbert (2018); BC Emergency Medicine Network (n.d.), for the overlap.",
+    { steps: ["**Fluids first:** 0.9% sodium chloride as ordered", "**Potassium at least 3.3** before insulin. Below that: **withhold insulin,** replace", "**Regular insulin** at 0.1 units/kg/h. **Glucose every hour**", "**Glucose reaches 14.0:** add dextrose, **keep the insulin running**", "**Anion gap closed** and eating: give basal insulin and **keep the infusion running** for 1 to 2 hours"] },
+    { box: "safety", b: "Potassium chloride in a **DKA protocol:** no more than **40 mmol/h,** and only with **continuous cardiac monitoring**. On a **general unit** by peripheral line: much lower, **often 10 mmol/h**." }], src: "Sources: Goguen and Gilbert (2018); BC Emergency Medicine Network (n.d.) and Umpierrez et al. (2024), for the overlap.",
     n: `Fluids: 1 to 2 L/h if in shock; otherwise about 500 mL/h for 4 hours, then 250 mL/h for 4 hours. Once hypotension is corrected, usually 0.45% sodium chloride with potassium chloride. Older adults and those with heart or kidney failure need individualized rates and close assessment for fluid overload.
 
 If potassium is normal or low, add potassium chloride to the IV fluid, 10 to 40 mmol/L. If it is above 5.0 to 5.5, add potassium once it falls into that range and urine output is established.
@@ -270,7 +274,7 @@ At 0325 (chapter question 25): offer a snack with 15 g of carbohydrate and a pro
 
 RN level, chapter question 28: with an A1C of 6.4% and a Level 3 low, recommend stopping gliclazide and choosing a drug with a lower risk of lows.
 
-If time allows, compare with Mr. K. in the Clinical Judgment box.` });
+If time allows, compare with Mr. K. in the Clinical Judgment box: he is awake but cannot swallow safely and has no IV access, so he is given glucagon.` });
   S({ k: "22.6 Teaching", t: "Carry sugar, tell people, check before driving", max: 21, body: [
     { cards: [{ h: "Every day", c: "accent5", b: ["Carry **15 g of fast-acting sugar**", "Wear **diabetes identification**", "**Below 3.9: 15 g,** wait 15 minutes, check. Still below 3.9: **15 g more**"] }, { h: "Family and friends", c: "accent3", b: ["Know how to give **glucagon**", "**On their side, call 911**", "**Nothing in the mouth** if they cannot swallow"] }, { h: "Driving", c: "accent2", b: ["Check **before,** then at least **every 4 hours**", "**Below 4.0: do not drive**", "After a low: **5.0 or higher and 40 minutes**"] }], dot: true },
     { box: "teach", h: "A low at the wheel", b: "**Pull over, remove the keys,** treat it." }], src: "Sources: Lega et al. (2023), for glucagon; Houlden et al. (2018), for driving.",
@@ -283,7 +287,7 @@ Driving: every 4 hours on longer drives, or use a continuous glucose monitor. Af
     { cards: [{ h: "Eyes", c: "accent3", b: ["Vision is **often normal** at first", "**Sudden vision loss:** report promptly"] }, { h: "Kidneys", c: "accent4", b: ["First sign: **albumin in the urine**", "**Avoid NSAIDs.** Lows are more likely"] }, { h: "Nerves", c: "accent5", b: ["Numb or burning, from the **toes up**", "Dizzy on standing, slow stomach"] }, { h: "Heart and vessels", c: "accent2", b: ["Leading cause of **death**", "Heart attack **may have no chest pain**"] }], cols: 2, dot: true }], right: [{ fig: "f8" }], src: "From section 22.7 of the chapter. On cause of death: Houlden (2018).",
     n: `Retinopathy: capillaries leak, then close; fragile new vessels can bleed or pull the retina away. Macular edema can occur at any stage. Treatment: injections into the eye and laser.
 
-Kidney disease: eGFR below 60 and/or an albumin-to-creatinine ratio of 2.0 or higher on at least 2 of 3 samples over 3 months. Exercise, fever, urinary infection and menstruation can falsely raise the ratio: chapter question 33. Treatment: glucose and BP control, an ACE inhibitor or an ARB for hypertension or albuminuria, but not both, and an SGLT2 inhibitor when appropriate. Monitor potassium and creatinine after an ACE inhibitor or ARB starts.
+Kidney disease: eGFR below 60 and/or an albumin-to-creatinine ratio of 2.0 or higher on at least 2 of 3 samples over 3 months. Exercise, fever, urinary infection and menstruation can falsely raise the ratio: chapter question 33. Treatment: glucose and BP control, an ACE inhibitor or an ARB for hypertension or albuminuria, but not both, and an SGLT2 inhibitor when appropriate. In type 2 diabetes with albuminuria that continues, finerenone may be added, with potassium monitoring. Monitor potassium and creatinine after an ACE inhibitor or ARB starts.
 
 Autonomic neuropathy also causes resting tachycardia, bowel, bladder and erectile problems, and hypoglycemia unawareness.
 
@@ -301,13 +305,13 @@ Inlow's 60-second Diabetic Foot Screen, a validated Canadian tool, gives a risk 
 
 Foot ulcers affect up to 25% of people with diabetes in their lifetime, and about 85% of diabetes-related amputations are preceded by one (Diabetes Canada, 2024).
 
-Report spreading redness, new warmth, swelling or fever at once. A warm, red, swollen numb foot may also be acute Charcot neuroarthropathy, which needs months of immobilization. Antibiotics are not needed for uninfected neuropathic ulcers, but deep infections need prompt surgical debridement (Embil et al., 2018).
+Report spreading redness, new warmth, swelling or fever at once. On dark skin, redness may look purple, grey-brown or simply darker than the skin around it: compare the two feet, and rely on warmth, swelling, firmness and drainage as well as colour. A warm, red, swollen numb foot may also be acute Charcot neuroarthropathy, which needs months of immobilization. Antibiotics are not needed for uninfected neuropathic ulcers, but deep infections need prompt surgical debridement (Embil et al., 2018).
 
 Before this slide, ask chapter questions 26 and 27: Harold's foot on day 3.` });
   S({ k: "22.7 Foot care teaching", t: "Look every day, act the same day", split: .6, max: 21, left: [
     { ul: ["**Look** at feet and legs daily: soles and between toes", "**Wash, dry between the toes.** Moisturizer elsewhere only", "Test bath water with **hand or elbow**", "**Never barefoot.** Check inside shoes", "**No home treatment** of corns, calluses, warts or wounds"] },
     { box: "safety", h: "See a provider the same day", b: "Any **new sore, blister, swelling, warmth, redness or pain** in the foot or leg" }], right: [{ fig: "f10" }], src: "Source: Embil et al. (2018).",
-    n: `Use a mirror or ask someone to help if the person cannot see their feet. Wear well-fitting shoes and socks. See a foot care specialist for corns, calluses, ingrown toenails, warts or wounds.
+    n: `Use a mirror or ask someone to help if the person cannot see their feet. Wear well-fitting shoes and socks. See a foot care specialist for corns, calluses, ingrown toenails, warts or wounds. Trim toenails straight across. No hot water bottle or electric blanket on the feet.
 
 The picture shows ischemic ulcers on the toes of an 80-year-old with type 2 diabetes and heart failure.
 
@@ -328,13 +332,13 @@ Critically ill clients: 6.0 to 10.0. IV insulin: check glucose every 1 to 2 hour
 
 RN and RPN calculation, chapter question 36: 60 g ÷ 10 = 6 units; (12.4 − 8.0) ÷ 2.0 = 2.2, rounded down to 2; total 8 units.` });
   S({ k: "22.8 Scope in practice", t: "Stable with the RPN, unstable with the RN", max: 21, body: [
-    { cards: [{ h: "Well suited to RPN care", c: "accent5", b: ["Established **type 2, stable** glucose", "Routine oral agents or **scheduled** insulin", "**Eating predictably**"] }, { h: "Requires RN care", c: "accent3", b: ["**DKA, HHS,** IV insulin", "**Recurrent or unexplained** severe lows", "**Rapid change** in sepsis or on high-dose steroids", "New diagnosis, **full insulin teaching plan**"] }], dot: true },
-    { box: "scope", h: "RPNs consult promptly for", b: "Glucose **below 4.0** not responding to the first treatment, any **Level 3 low;** glucose **persistently above target or “HI”;** **ketones;** vomiting or **not eating** on insulin or a sulfonylurea; new confusion, chest pain or low BP; a **worse foot wound**" }], src: "From the Scope in Practice box in section 22.8. See also College of Nurses of Ontario (2026c).",
+    { cards: [{ h: "Well suited to RPN care", c: "accent5", b: ["Established **type 2, stable** glucose", "Routine oral agents or **scheduled** insulin", "**Eating predictably**"] }, { h: "Requires RN care", c: "accent3", b: ["**DKA, HHS,** IV insulin", "**Recurrent or unexplained** severe lows", "**Rapid change** in sepsis or on high-dose steroids", "New diagnosis with **unstable glucose** or **complex learning needs**"] }], dot: true },
+    { box: "scope", h: "RPNs consult promptly for", b: "Glucose **below 3.9** not responding to the first treatment, any **Level 3 low;** glucose **persistently above target or “HI”;** **ketones;** vomiting or **not eating** on insulin or a sulfonylurea; new confusion, chest pain or low BP; a **worse foot wound**" }], src: "From the Scope in Practice box in section 22.8. See also College of Nurses of Ontario (2026c).",
     n: `Glucose above target means persistently above. Also consult for Kussmaul breathing, a new foot wound or signs of infection, and any uncertainty about an insulin order or pump. The consultation is with the RN and/or the most responsible provider. Any client whose condition becomes less predictable moves to RN care.
 
 In DKA or HHS an RPN may contribute, for example with capillary glucose checks and comfort care, while the RN manages the insulin infusion, the potassium protocol and ongoing assessment.
 
-Unregulated care providers may do capillary glucose checks where policy allows. Say exactly which results to report right away; the nurse interprets them (College of Nurses of Ontario, 2025).
+In Ontario, pricking the skin for a capillary glucose check is a controlled act (a procedure below the dermis). Unregulated care providers may do it only when an authorized health professional has delegated the act and agency policy supports this. Say exactly which results to report right away; the nurse interprets every result (College of Nurses of Ontario, 2025, 2026c).
 
 Then try chapter question 35: Ms. Thompson.` });
   S({ k: "22.8 Practice story · SBAR", t: "“Her numbers didn't fit”", max: 20, big: true, body: [
@@ -349,7 +353,7 @@ Her bicarbonate was 13 and her anion gap 22. She went to step-down for an insuli
     { p: "Aiden looks away. “I can't believe I let this happen. Everyone's going to think I'm an idiot.”" },
     { cards: [{ h: "Before he goes, he can", c: "accent3", b: ["**Name each medication,** dose, timing and purpose", "**Show** his injection technique", "Treat a **low,** explain **glucagon**"] }, { h: "And he has", c: "accent5", b: ["A **sick-day plan**", "Daily **foot checks**", "Supplies he **can afford,** follow-up booked"] }], dot: true },
     { box: "ask", h: "Role play in pairs", b: "What do you say first? Then use teach-back for his sick-day plan." }],
-    n: `Points to listen for (chapter question 12): acknowledge the feeling and ask what has been hardest. Do not reassure too quickly, lecture or change the subject. Let the diabetes team know, so that distress can be assessed and supported.
+    n: `Points to listen for (chapter question 12): acknowledge the feeling and ask what has been hardest. Do not reassure too quickly, lecture or change the subject. Let the diabetes team know, so that distress can be assessed and supported. Diabetes distress affects about one in three people with diabetes (Robinson et al., 2023).
 
 Teach-back: "Can you show me how you'll treat a low at home?" Listen for: he never stops his basal insulin when sick, checks glucose more often and checks ketones, and knows when to go to emergency. He should also know his target range and when to call for help.
 
@@ -362,5 +366,5 @@ Protect his privacy: check with him first about what he wants shared (College of
 Closing activity, two minutes: in pairs, one student names a glucose reading and a client; the other says what to do first. Then swap.
 
 For next time: Case 1 and Case 2 online, and the practice questions for sections 22.1 to 22.8.`);
-  d.closing(["Alberta", "BC Emergency", "Blanchette", "College of Nurses of Ontario. (2026b)", "College of Nurses of Ontario. (2026c)", "College of Nurses of Ontario. (2025)", "College of Nurses of Ontario. (2026a)", "Crowshoe", "Diabetes Canada. (2024)", "Diabetes Canada. (n.d.-a)", "Diabetes Canada. (n.d.-b)", "Ekoé", "Embil", "Feig", "Goguen", "Health Canada", "Houlden, R. L. (2018)", "Houlden, R. L., Berard", "Imran", "Kasprzak", "Koczmara", "Lega", "Lipscombe", "Malcolm", "McGibbon", "Meneilly", "Public Health Agency", "Punthakee", "Robinson", "Shah"]);
+  d.closing(["Alberta", "BC Emergency", "Blanchette", "College of Nurses of Ontario. (2026b)", "College of Nurses of Ontario. (2026c)", "College of Nurses of Ontario. (2025)", "College of Nurses of Ontario. (2026a)", "Crowshoe", "Diabetes Canada. (2024)", "Diabetes Canada. (n.d.-a)", "Diabetes Canada. (n.d.-b)", "Ekoé", "Embil", "Feig", "Goguen", "Halperin", "Health Canada", "Houlden, R. L. (2018)", "Houlden, R. L., Berard", "Imran", "Kasprzak", "Koczmara", "Lega", "Lipscombe", "Malcolm", "Meneilly", "Public Health Agency", "Punthakee", "Robinson", "Shah", "Umpierrez"]);
 };

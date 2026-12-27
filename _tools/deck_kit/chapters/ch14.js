@@ -13,7 +13,7 @@ COPD is chronic obstructive pulmonary disease.
 
 Timing for two hours: how obstruction works, about 15 minutes; asthma, about 40; COPD, about 50; bronchiectasis and cystic fibrosis, about 15.` });
   S({ k: "Learning outcomes", t: "By the end of this chapter you will be able to", max: 24, body: [{ steps: ["Explain why **breathing out** is slow in four diseases", "Interpret **spirometry, peak flow** and blood gases", "Recognize a **worsening** attack and escalate", "Give **inhalers and controlled oxygen** safely", "Tell **RPN and RN** accountabilities apart", "Teach in a **culturally safe,** practical way"], cols: 2 }],
-    n: `In full, the chapter asks you to: explain how narrowed airways, lost elastic recoil and retained mucus slow exhalation, and compare the four diseases; interpret spirometry, peak expiratory flow, pulse oximetry and arterial blood gases in SI units; recognize a silent chest, a rising PaCO₂ and a falling level of consciousness, and escalate with SBAR; apply Canadian Thoracic Society recommendations; differentiate RPN and RN accountabilities by authority, competence, context and the client's complexity, predictability and risk; and plan teaching that addresses smoking, housing, exposures and access to care.
+    n: `In full, the chapter asks you to: explain how narrowed airways, lost elastic recoil and retained mucus slow exhalation, and compare the four diseases; interpret spirometry, peak expiratory flow, pulse oximetry and arterial blood gases in Canadian reporting units; recognize a silent chest, a rising PaCO₂ and a falling level of consciousness, and escalate with SBAR; apply current Canadian and international recommendations; differentiate RPN and RN accountabilities by authority, competence, context and the client's complexity, predictability and risk; and plan teaching that addresses smoking, housing, exposures and access to care.
 
 Going Deeper boxes are required for RN students and optional for PN students. Advanced boxes are optional for PN students.` });
   S({ dark: true, k: "Mr. Fraser · Case 1, emergency department", t: "Four days into a cold", max: 22, body: [
@@ -88,7 +88,7 @@ Wheeze is a poor guide to severity, because air must move to produce it.
 Social determinants: damp or crowded housing with mould, low income that limits access to controller medication, and limited access to primary care. Low socioeconomic status is among the factors that raise the risk of exacerbations.` });
   S({ k: "14.2 Long-term treatment", t: "A reliever alone leaves the inflammation untreated", max: 22, body: [
     { cards: [{ h: "Lower risk, very mild or mild", c: "accent3", b: ["As-needed salbutamol, **or** daily low-dose ICS, **or** as-needed budesonide-formoterol"] }, { h: "Mild, higher risk", c: "accent4", b: ["**Stop** the reliever-only plan", "Daily ICS, or as-needed budesonide-formoterol"] }, { h: "Still not controlled", c: "accent2", b: ["Check **adherence and technique**", "Then **step up**"] }], dot: true },
-    { box: "safety", b: "**Never** a long-acting beta-2 agonist **alone** in asthma. Always with an inhaled corticosteroid (ICS)." }], src: "Sources: Yang et al. (2021); Global Initiative for Asthma (2025).",
+    { box: "safety", b: "**Never** a long-acting beta-2 agonist **alone** in asthma. Always with an inhaled corticosteroid (ICS)." }], src: "Sources: Yang et al. (2021); Global Initiative for Asthma (2026).",
     n: `This is the Canadian Thoracic Society approach for people aged 12 and older. Budesonide-formoterol is an inhaled corticosteroid with a fast long-acting beta-2 agonist. A daily ICS comes with an as-needed reliever. Budesonide-formoterol is preferred when the client still does not take a daily ICS despite education. Step up means a daily ICS and long-acting beta-2 agonist combination, adding montelukast, or a higher ICS dose. Severe asthma may need biologic agents.
 
 Overuse of short-acting relievers is linked to more exacerbations and higher mortality. Asthma is an inflammatory disease, so clients need an ICS-containing treatment.
@@ -118,7 +118,7 @@ Teaching steps with a spacer: shake the puffer and attach it. Breathe out gently
 Activity: bring placebo devices if you have them. First ask chapter question 31, put the steps in order, then have students teach each other.` });
   S({ k: "14.2 Written action plan", t: "Green, yellow, red: know your zone", split: .6, max: 21, left: [
     { cards: [{ h: "Green: you feel well", c: "accent5", b: ["Take your controller **as usual**"] }, { h: "Yellow: symptoms or more reliever use", c: "accent4", b: ["Follow your **yellow-zone steps.** Call your provider"] }, { h: "Red: call 911", c: "accent2", b: ["Reliever not helping, cannot speak in full sentences, **blue or grey** lips or nails, drowsy or confused"] }], cols: 1, dot: false }], right: [{ fig: "f6" }], src: "From the Patient Education box in section 14.2 of the chapter.",
-    n: `Every client with asthma should have a written action plan based on symptoms, peak flow or both. Personal best is measured when asthma is well controlled.
+    n: `Every client with asthma should have a written action plan based on symptoms, peak flow or both. Personal best is measured when asthma is well controlled. Each reading is the highest of three blows. On a peak-flow plan, green is 80 to 100% of personal best, yellow is 60 to 80% and red is below 60% (Asthma Canada, n.d.). In the red zone, the client calls 911 and keeps taking the reliever as the plan says while waiting.
 
 Yellow symptoms: coughing, wheezing, waking at night, or using your reliever more often. If you need your reliever more than twice a week, your asthma is not under control: call your health care provider.
 
@@ -135,7 +135,7 @@ Going Deeper, RN required and PN optional: doubling the ICS dose during a flare 
 
 Answers (chapter questions 16 to 18). Severe: words only, hunched forward, RR above 30, HR above 120, SpO₂ below 90%. Do not wait for a peak flow to grade it. Hypoxemia and anxiety drive fast breathing, so PaCO₂ falls: respiratory alkalosis with hypoxemia.
 
-First action: repeated salbutamol, with oxygen titrated to an SpO₂ of 93 to 95%. Not 100%, and no lorazepam.
+First action: repeated salbutamol, with oxygen titrated to an SpO₂ of 92 to 95%. Not 100%, and no lorazepam.
 
 Worrying history: only a reliever, three salbutamol inhalers in 6 months, no ICS, and an emergency visit last spring.` });
   S({ k: "14.3 Judging severity", t: "Listen to how the client talks (adults and adolescents)", max: 20, big: true, body: [
@@ -145,11 +145,11 @@ Worrying history: only a reliever, three salbutamol inhalers in 6 months, no ICS
 
 Begin treatment while you assess. Do not delay treatment to complete the assessment.
 
-Ask every client about the risks for asthma-related death: a previous near-fatal attack needing intubation or intensive care; hospital or emergency care for asthma in the past year; current or recent oral corticosteroids; no ICS; overuse of a reliever; poor adherence or no written plan; psychiatric illness or psychosocial problems; and food allergy. Any client can have a severe attack, including clients whose asthma is usually mild.` });
+Ask every client about the risks for asthma-related death: a previous near-fatal attack needing intubation or intensive care; hospital or emergency care for asthma in the past year; current or recent oral corticosteroids; no ICS; overuse of a reliever, especially more than one inhaler a month; poor adherence or no written plan; psychiatric illness or psychosocial problems; and food allergy. Any client can have a severe attack, including clients whose asthma is usually mild.` });
   S({ k: "14.3 The first hour", t: "Open the airway, calm the swelling", max: 22, split: .62, left: [
-    { steps: ["**Salbutamol** every 20 minutes for the first hour", "**Oxygen** to **93–95%** in adults", "**Prednisone** by mouth, within the first hour", "**Severe?** Add ipratropium", "**Not responding?** IV magnesium sulfate is considered"] }], right: [
+    { steps: ["**Salbutamol** every 20 to 30 minutes for the first hour", "**Oxygen** if SpO₂ is below 92%; target **92–95%**", "**Prednisone** by mouth, within the first hour", "**Severe?** Add ipratropium", "**Not responding?** IV magnesium sulfate is considered"] }], right: [
     { box: "teach", h: "Watch", b: "Speech, alertness, breathing and SpO₂ at least **every 15 minutes** until improving. Heart rate, potassium, glucose" },
-    { box: "safety", h: "No sedatives", b: "Agitation is often a sign of **low oxygen**. Sedation can stop breathing." }], src: "Source: Global Initiative for Asthma (2025), for the treatment steps.",
+    { box: "safety", h: "No sedatives", b: "Agitation is often a sign of **low oxygen**. Sedation can stop breathing." }], src: "Source: Global Initiative for Asthma (2026), for the treatment steps.",
     n: `Salbutamol by puffer with a spacer works as well as a nebulizer for most clients. If the client cannot swallow, methylprednisolone [corticosteroid] is given intravenously. High-flow, uncontrolled oxygen offers no benefit and may worsen outcomes. Ipratropium bromide [short-acting muscarinic antagonist] opens the airways through a different receptor.
 
 Never give sedatives or anxiolytics to an agitated client with acute asthma unless the team is preparing to manage the airway.
@@ -164,7 +164,7 @@ Advanced, optional for PN students: the adult magnesium sulfate dose is a single
     { box: "ask", b: "Improving or getting worse? What do you do in the next minute?" }],
     n: `She has had three treatments of salbutamol with ipratropium, and oral prednisone. pH is now 7.36. Potassium is 3.3 mmol/L (3.5 to 5.1, LOW).
 
-Answers (chapter questions 19 and 20). She is deteriorating. A PaCO₂ back in the normal range in a client who is still working hard means the muscles are failing. Activate the rapid response team, stay with her, keep her upright, titrate oxygen toward 93 to 95%, and report with SBAR. Report the potassium. Do not lay her down, do not stop salbutamol, do not sedate.
+Answers (chapter questions 19 and 20). She is deteriorating. A PaCO₂ back in the normal range in a client who is still working hard means the muscles are failing. Activate the rapid response team, stay with her, keep her upright, titrate oxygen toward 92 to 95%, and report with SBAR. Report the potassium. Do not lay her down, do not stop salbutamol, do not sedate.
 
 Example call from the chapter: "I am concerned about respiratory failure. I need someone to assess now."
 
@@ -190,7 +190,7 @@ Other risks: second-hand smoke, cannabis smoking, workplace dusts and fumes, woo
 
 Alpha-1 antitrypsin deficiency: consider targeted testing when COPD is diagnosed before age 65 or with fewer than 20 pack-years (Marciniuk et al., 2012). It can also cause liver disease. Try chapter question 23.
 
-High risk of exacerbations: 2 or more moderate, or 1 or more severe, in the past year (Bourbeau et al., 2023).` });
+High risk of exacerbations: 2 or more moderate, or 1 or more severe, in the past year (Bourbeau et al., 2023). The Global Initiative for Chronic Obstructive Lung Disease (2026) sets the bar lower: one moderate exacerbation in the past year.` });
   S({ k: "14.4 What you will see", t: "Each sign points back to trapped air", max: 20, big: true, body: [
     { table: [["Cue", "Why", "What you do"], ["**Breathless on exertion**", "Air trapping", "Score it; teach pursed lips and pacing"], ["**Productive cough**", "Big mucous glands, damaged cilia", "Check amount and colour daily; huff cough"], ["**Tripod position**", "Flat diaphragm", "Over-bed table, pillows"], ["**Weight loss**", "Breathing burns energy", "Small, frequent, high-calorie, high-protein meals"], ["**Ankle swelling,** raised neck veins", "Right heart failing", "Daily weight, intake and output. **Report new edema**"], ["**Morning headache,** drowsy", "**CO₂ retained** overnight", "Blood gas as ordered. **Avoid sedatives**"]], w: [3.4, 3.4, 5.4], less: 0 }], src: "From Table 14.6 of the chapter.",
     n: `Score breathlessness with the mMRC scale or the COPD Assessment Test (CAT). Encourage fluids unless restricted. More purulent sputum suggests infection. Increasing accessory muscle use signals fatigue. Do not interrupt pursed-lip breathing: the back-pressure splints small airways open.
@@ -224,10 +224,10 @@ Involve family and community supports when the client wishes. Understand that so
 Before this slide, ask chapter question 36. Mr. Daniel Martin, 63, says, "Tobacco is also part of our ceremonies. Every nurse just tells me to quit." What do you say?` });
   S({ k: "14.5 Living with stable COPD", t: "Quitting slows the decline. Exercise eases breathlessness", max: 22, body: [
     { cards: [{ h: "Stop smoking", c: "accent2", b: ["The **single most effective** step", "Counselling **plus** medication works best"] }, { h: "Pulmonary rehabilitation", c: "accent5", b: ["Supervised exercise and teaching", "Less breathless, **better life**"] }, { h: "Vaccines and self-care", c: "accent3", b: ["Influenza, pneumococcal, COVID-19, **RSV** for some", "Action plan, pursed lips"] }], dot: true },
-    { box: "key", b: "Each flare-up **speeds the loss** of lung function. Preventing them matters as much as treating them." }], src: "Sources: Global Initiative for Chronic Obstructive Lung Disease (2025); Bourbeau et al. (2023).",
+    { box: "key", b: "Each flare-up **speeds the loss** of lung function. Preventing them matters as much as treating them." }], src: "Sources: Global Initiative for Chronic Obstructive Lung Disease (2026); Bourbeau et al. (2023).",
     n: `Medicines that help people quit: nicotine replacement therapy [smoking cessation agent], varenicline [nicotinic receptor partial agonist], bupropion [aminoketone antidepressant]. Ask every client about smoking and vaping at every encounter, and offer help, not judgment.
 
-RSV vaccination programs are strongly recommended for adults 75 and older, for adults 65 to 74 at increased risk of severe disease, and for adults 18 and older who live in nursing homes or other chronic care facilities (National Advisory Committee on Immunization, 2026).
+RSV vaccination programs are strongly recommended for adults 75 and older, for adults 65 to 74 at increased risk of severe disease, and for adults 18 and older who live in nursing homes or other chronic care facilities or who use home oxygen (National Advisory Committee on Immunization, 2026).
 
 Rehabilitation, with the right medications, is the best option for relieving symptoms.` });
   S({ k: "14.5 COPD medications", t: "Long-acting every day, short-acting for rescue", max: 20, big: true, body: [
@@ -243,7 +243,7 @@ Going Deeper, RN required and PN optional: treatment steps up from LAMA or LABA,
   S({ k: "14.5 COPD flare-up: red flags", t: "Call early. These clients tire", max: 22, body: [
     { cards: [{ h: "Breathing", c: "accent2", b: ["RR **above 30,** see-saw breathing", "SpO₂ **below target** despite oxygen, or needing more"] }, { h: "CO₂ rising", c: "accent4", b: ["New **drowsiness,** confusion, headache, **flapping tremor**", "**pH 7.35 or less with PaCO₂ above 45**"] }, { h: "Something else", c: "accent3", b: ["Low BP, new dysrhythmia, chest pain", "**One-sided** pain, absent breath sounds"] }], dot: true },
     { box: "safety", b: "**Notify the provider promptly, or call rapid response.** Also if NIV brings no improvement in **1 to 2 hours**." }], src: "From section 14.5 of the chapter. On the blood gas threshold: Rochwerg et al. (2017).",
-    n: `An exacerbation is dyspnea, cough and/or sputum that worsens over less than 14 days, usually triggered by a respiratory infection or air pollution. Increasing accessory muscle use is also a red flag. NIV is noninvasive ventilation. Worsening acidosis on NIV also signals the need for intensive care review.
+    n: `An exacerbation is dyspnea, cough and/or sputum that worsens over less than 14 days, usually triggered by a respiratory infection or air pollution. Increasing accessory muscle use is also a red flag, and so is a respiratory rate that slows in a client who is becoming drowsy. NIV is noninvasive ventilation. Worsening acidosis on NIV also signals the need for intensive care review.
 
 Heart failure, pneumonia, pulmonary embolism, pneumothorax and acute coronary syndrome can mimic or accompany an exacerbation.
 
@@ -251,7 +251,7 @@ Compare with the client's baseline, which may already include a low SpO₂ and c
   S({ k: "14.5 What to do", t: "Controlled oxygen first, then open the airways", max: 22, split: .58, left: [
     { steps: ["**Oxygen** to **88–92%**", "**Salbutamol,** with or without ipratropium", "**Prednisone** 40 mg daily, 5 days", "**Antibiotics,** 5 days, if criteria met", "**Bilevel NIV** for acute respiratory acidosis"] }], right: [
     { box: "safety", h: "Nebulizer trap", b: "At risk of high CO₂? Drive it with **compressed air**, not oxygen. Give oxygen separately by nasal prongs." },
-    { box: "key", h: "On NIV, watch", b: "Mask fit, **skin**, alertness, repeat blood gases" }], src: "Sources: O'Driscoll et al. (2017); Global Initiative for Chronic Obstructive Lung Disease (2025).",
+    { box: "key", h: "On NIV, watch", b: "Mask fit, **skin**, alertness, repeat blood gases" }], src: "Sources: O'Driscoll et al. (2017); Global Initiative for Chronic Obstructive Lung Disease (2026).",
     n: `The 88 to 92% target is for clients with COPD or other risk factors for CO₂ retention, pending blood gas results. Most other acutely ill adults: 94 to 98%. Venturi masks or low-flow nasal prongs allow precise titration.
 
 Antibiotic criteria: more purulent sputum together with more dyspnea or sputum volume, or a need for ventilatory support.
@@ -269,7 +269,7 @@ Before this slide, ask chapter question 33: how do you give the ordered nebulize
     { box: "ask", b: "What went wrong at 1100? Which numbers looked reassuring, and were not?" }],
     n: `PaCO₂ is in mmHg (35 to 45) and bicarbonate in mmol/L (22 to 26). PaO₂ 88 mmHg. His oxygen was increased after he told a staff member he still felt breathless. The chest X-ray shows no consolidation and no pneumothorax.
 
-Answers (chapter questions 3 to 5). His oxygen went above his target, and carbon dioxide has built up. The SpO₂ of 97% and the "better" respiratory rate of 14 were warnings. Signs of CO₂ retention: drowsiness, flapping tremor, headache and the falling respiratory rate. The blood gas is acute-on-chronic respiratory acidosis: the high bicarbonate reflects chronic compensation, the low pH a new rise in CO₂.
+Answers (chapter questions 3 to 5). His oxygen went above his target, and carbon dioxide has built up. The SpO₂ of 97% and the "better" respiratory rate of 14 were warnings. Cues that his ventilation is failing: drowsiness, flapping tremor, headache and the falling respiratory rate. The blood gas is acute-on-chronic respiratory acidosis: the high bicarbonate reflects chronic compensation, the low pH a new rise in CO₂.
 
 Now ask what the plan should be. The next slide is the question.` });
   d.q("q6", { k: "14.5 Check your understanding", t: "Which plan of care is best?", why: [["B", "Oxygen back to target, and help now, treat the most dangerous problem"], ["Not A", "Never stop oxygen in a client who is hypoxemic"], ["Not C", "Corticosteroids act over hours; waiting delays help"], ["Not D", "6 L/min keeps him above target while he gets drowsier"]],
@@ -310,14 +310,14 @@ Role play (chapter question 25): "I feel like I'm suffocating. I'm scared I'm go
   S({ k: "14.6 Bronchiectasis", t: "Mucus stays, and each infection makes it worse", split: .58, max: 21, left: [
     { steps: ["Mucus is **not cleared**", "**Infection** settles in", "**Inflammation** digests the wall", "Airways **widen,** and more mucus pools"] },
     { box: "teach", h: "Break the cycle", b: "**Airway clearance** once or twice daily, fluids, vaccines, a sputum diary" },
-    { box: "safety", h: "More than a few tablespoons of blood", b: "**Emergency.** Bleeding side down if known; support the airway." }], right: [{ fig: "f11" }], src: "From section 14.6 of the chapter. On airway clearance: Polverino et al. (2017).",
+    { box: "safety", h: "More than a few tablespoons of blood", b: "**Emergency.** Bleeding side down if known; support the airway." }], right: [{ fig: "f11" }], src: "From section 14.6 of the chapter. On airway clearance: Chalmers et al. (2025); Polverino et al. (2017).",
     n: `The hallmark is a chronic cough with large volumes of sputum, often daily. High-resolution CT confirms the diagnosis. Report small streaks of blood in sputum.
 
 Causes include past severe infection, cystic fibrosis, immune deficiency and COPD. In many adults, no single cause is found.
 
-Airway clearance is for clients with a chronic productive cough or trouble coughing up sputum, taught by a respiratory therapist or physiotherapist. Exacerbations are treated with 14 days of antibiotics guided by previous cultures. Long-term antibiotics are for three or more exacerbations a year. Inhaled corticosteroids are not routine unless the client also has asthma or COPD.
+Airway clearance is for most clients, and above all for those with a chronic productive cough or trouble coughing up sputum, taught by a respiratory therapist or physiotherapist. Exacerbations are treated with 14 days of antibiotics guided by previous cultures. Long-term antibiotics are for clients at high risk of exacerbations (Chalmers et al., 2025); the earlier guideline set this at three or more exacerbations a year. Inhaled corticosteroids are not routine unless the client also has asthma or COPD.
 
-The photograph shows clubbing in a 51-year-old man with chronic heart disease and emphysema. Clubbing is common in bronchiectasis and cystic fibrosis.` });
+The photograph shows clubbing in a 51-year-old man with chronic heart disease and emphysema. Clubbing is common in bronchiectasis, cystic fibrosis and lung cancer. It is not caused by COPD alone.` });
   S({ k: "14.6 Cystic fibrosis", t: "One faulty channel, many organs", max: 22, body: [
     { cards: [{ h: "What happens", c: "accent3", b: ["Chloride channel fails: **thick, sticky** mucus", "Lungs, **pancreas,** bowel, liver, sinuses"] }, { h: "Finding it", c: "accent4", b: ["**Newborn screening** in all provinces", "Sweat chloride **60 mmol/L or higher** is consistent with CF"] }, { h: "Care", c: "accent5", b: ["Airway clearance **daily**", "**Enzymes with every meal and snack**", "CFTR modulators, with fat"] }], dot: true },
     { box: "safety", b: "People with CF **should not share rooms** or close spaces with others who have CF." }], src: "From section 14.6 of the chapter. On sweat chloride: Farrell et al. (2017).",
@@ -343,5 +343,5 @@ Ask: which two of these diseases share the same core problem, failed mucociliary
 Closing activity, two minutes: tell your partner the oxygen target for Ms. Sandhu and the oxygen target for Mr. Fraser, and why they differ.
 
 For next time: Case 1 and Case 2 online, and the practice questions for sections 14.1 to 14.6.`);
-  d.closing(["Baxter", "Bourbeau", "College of Nurses of Ontario. (2026a)", "College of Nurses of Ontario. (2026b)", "College of Respiratory", "Cystic", "Farrell", "Global Initiative for Asthma. (2025)", "Global Initiative for Asthma. (2026)", "Global Initiative for Chronic", "Health Canada", "Mantra", "Marciniuk", "National Advisory", "O'Driscoll", "Ospina", "Polverino", "Rochwerg", "Yang"]);
+  d.closing(["Asthma Canada", "Baxter", "Bourbeau", "Chalmers", "College of Nurses of Ontario. (2026a)", "College of Nurses of Ontario. (2026b)", "College of Respiratory", "Cystic", "Farrell", "Global Initiative for Asthma. (2025)", "Global Initiative for Asthma. (2026)", "Global Initiative for Chronic", "Health Canada", "Mantra", "Marciniuk", "National Advisory", "O'Driscoll", "Ospina", "Polverino", "Rochwerg", "Yang"]);
 };

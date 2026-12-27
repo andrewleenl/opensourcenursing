@@ -66,9 +66,9 @@ Who is at risk: older age, CKD, diabetes, heart failure, liver disease, previous
 
 Going Deeper, RN required and PN optional: stage by whichever measure gives the higher stage. Stage 1: 1.5 to 1.9 times baseline, or up 26.5 or more. Stage 2: 2.0 to 2.9 times. Stage 3: 3.0 times or more, 353.6 or more, or dialysis started. Urine output has its own limits for each stage. RN question: chapter question 12.` });
   S({ k: "27.1 Causes", t: "Before, in or after the kidney", max: 20, body: [
-    { table: [["", "What is happening", "Common causes"], ["**Prerenal**", "**Too little blood** reaches healthy kidneys", "Vomiting, bleeding, sepsis, heart failure; the triple whammy when short of fluid"], ["**Intrarenal**", "The **tissue is injured**", "**Acute tubular necrosis** from long low BP; gentamicin; muscle breakdown"], ["**Postrenal**", "**Urine cannot drain**", "Enlarged prostate, **blocked catheter,** retention from drugs"]], w: [2, 4, 6], less: 0 },
+    { table: [["", "What is happening", "Common causes"], ["**Prerenal**", "**Too little blood** reaches healthy kidneys", "Vomiting, bleeding, sepsis, heart failure; the triple whammy when short of fluid"], ["**Intrarenal**", "The **tissue is injured**", "**Acute tubular necrosis** from long low BP or sepsis; gentamicin; muscle breakdown"], ["**Postrenal**", "**Urine cannot drain**", "Enlarged prostate, **blocked catheter,** retention from drugs"]], w: [2, 4, 6], less: 0 },
     { box: "key", h: "First two checks when urine falls", b: "**Is the catheter draining? What does the bladder scan show?** Postrenal is the easiest form to reverse." }], src: "From Table 27.3 and section 27.2 of the chapter.",
-    n: `Prerenal is the most common pattern in hospital and reverses if blood flow is restored quickly. If low blood flow continues, tubular cells begin to die and it becomes acute tubular necrosis, ATN. ATN often recovers. In recovery, clients can pass large volumes of dilute urine; the danger shifts to dehydration and low potassium, magnesium and sodium.
+    n: `Prerenal AKI and ATN are the two most common patterns in hospital. Prerenal AKI reverses if blood flow is restored quickly. If low blood flow continues, tubular cells begin to die and it becomes acute tubular necrosis, ATN. ATN often recovers. In recovery, clients can pass large volumes of dilute urine; the danger shifts to dehydration and low potassium, magnesium and sodium.
 
 Anticholinergic and opioid drugs can cause retention. After a blockage is relieved, urine volumes can be very large, so keep measuring.
 
@@ -88,7 +88,7 @@ Report a pericardial friction rub immediately: dialysis may be needed. For edema
 
 Ask about fluid losses and intake, every medication including non-prescription NSAIDs and herbal products, recent contrast, surgery or low blood pressure, a long time on the floor after a fall, and a weak stream or suprapubic fullness. Find the baseline creatinine.
 
-Two more dangers: drugs cleared by the kidney build up, such as low-molecular-weight heparins and morphine, and AKI raises the risk of infection. Sepsis is the most common cause of death in hospitalized clients with AKI.` });
+Two more dangers: drugs cleared by the kidney build up, such as low-molecular-weight heparins and opioids, and AKI raises the risk of infection. Morphine and codeine are best avoided in kidney failure; hydromorphone is started at a reduced dose. Sepsis is the most common cause of death in hospitalized clients with AKI.` });
   S({ k: "27.3 Hyperkalemia", t: "Potassium can stop the heart without warning", split: .52, max: 20, left: [
     { box: "safety", h: "An emergency is any one of", b: ["**Weakness, paralysis, ECG change or dysrhythmia**", "Potassium **above 6.5**", "**Above 5.5** with significant kidney impairment **and** ongoing tissue breakdown or potassium absorption, such as a GI bleed"] },
     { ul: ["Tall, **peaked T waves** come first", "Then P waves are lost and the **QRS widens**", "**A normal ECG does not rule it out**"] }], right: [{ fig: "f3" }], src: "Source: Emergency Care BC (2022).",
@@ -100,17 +100,17 @@ A hemolyzed sample is common, so a redraw is ordered. ECG changes make it an eme
 
 Report peaked T waves immediately. Expect cardiac monitoring and urgent treatment.` });
   S({ dark: true, k: "Walter Mercier · day 3, 1000, after 1 L of fluid", t: "His blood pressure is better. Is he?", max: 21, body: [
-    { table: [["", "Day 2, 0700", "Day 3, 1000"], ["Weight", "80.4 kg", "**83.1 kg**"], ["Blood pressure", "96/58", "124/72"], ["SpO₂", "95% room air", "**92% on 2 L/min**"], ["Lungs", "Clear", "**Crackles at both bases**"], ["Urine", "110 mL in 8 hours", "**15–20 mL/h** for 12 hours"], ["Potassium", "5.4", "**6.4, peaked T waves**"]], w: [3.6, 4.2, 4.2], less: 0 },
+    { table: [["", "Day 2, 0700", "Day 3, 1000"], ["Weight", "80.4 kg", "**82.4 kg**"], ["Blood pressure", "96/58", "124/72"], ["SpO₂", "95% room air", "**92% on 2 L/min**"], ["Lungs", "Clear", "**Crackles at both bases**"], ["Urine", "110 mL in 8 hours", "**15–20 mL/h** for 12 hours"], ["Potassium", "5.4", "**6.4, peaked T waves**"]], w: [3.6, 4.2, 4.2], less: 0 },
     { box: "ask", b: "Name every problem you see. Which one do you treat first, and why?" }],
     n: `Creatinine 284, urea 21.4, bicarbonate 17, sodium 133. Urine sodium 52, with muddy brown casts. 2+ pitting edema of both ankles. On day 2 he took in 2,450 mL and passed 430 mL.
 
-Answers (chapter questions 4 to 7): he has fluid volume excess; 2.7 kg is about 2.7 L. Hyperkalemia with peaked T waves is the priority, then oxygenation and fluid overload. RN level: this is now acute tubular necrosis. Start continuous cardiac monitoring, sit him upright, adjust oxygen as ordered, and report with SBAR. No more boluses, and have his enoxaparin dose reviewed with the prescriber or pharmacist before it is given.
+Answers (chapter questions 4 to 7): he is retaining fluid; 2.0 kg is about 2 L, which matches an intake about 2 L above his urine output. Hyperkalemia with peaked T waves is the priority, then oxygenation and fluid overload. RN level: this is now acute tubular necrosis. Start continuous cardiac monitoring, sit him upright, adjust oxygen as ordered, and report with SBAR. No more boluses, and have his enoxaparin dose reviewed with the prescriber or pharmacist before it is given.
 
 Save this for after chapter question 9: one hour after insulin and dextrose his potassium was 5.6, but his glucose was 3.4 with sweating and tremor. Treat the low glucose immediately per protocol.` });
   S({ k: "27.4 Treating hyperkalemia", t: "Protect the heart, shift, then remove", max: 20, body: [
     { table: [["Step", "Medication, as ordered", "Watch"], ["**1. Protect**", "**calcium gluconate** [calcium salt] IV over 2–3 minutes", "**Cardiac monitor;** IV site for leakage. **Does not lower potassium**"], ["**2. Shift**", "**regular insulin** [short-acting insulin] IV with **dextrose 50%**", "**Glucose every hour for 6 hours.** Lasts about 2 hours; potassium can rise again"], ["**3. Remove**", "**Potassium binder,** furosemide if suitable, **dialysis**", "Potassium, urine output, weight, BP"]], w: [2, 5, 5.2], less: 0 },
     { box: "safety", h: "IV insulin is high-alert", b: "**Independent double-check** per agency policy. **Low glucose can appear several hours later.**" }], src: "From Table 27.6 of the chapter: Emergency Care BC (2022) and UK Kidney Association (2026).",
-    n: `Usual orders in the chapter: calcium gluconate 10%, 10 mL (1 g), over 2 to 3 minutes, may be repeated after 5 minutes if ECG changes persist. Question it in hypercalcemia or if the client takes digoxin [cardiac glycoside]. Regular insulin 10 units IV with 50 mL of dextrose 50%, then dextrose 10% as ordered; the dextrose 50% bolus may be held if glucose is above 13.9 mmol/L. Recheck potassium at 1 and 2 hours.
+    n: `Usual orders in the chapter: calcium gluconate 10%, 10 mL (1 g), over 2 to 3 minutes, may be repeated after 5 minutes if ECG changes persist. Question it in hypercalcemia. If the client takes digoxin [cardiac glycoside], tell the prescriber before giving it: the monograph lists digoxin as a contraindication and says that, if calcium is still considered necessary, it is given slowly in small amounts with close ECG monitoring. Regular insulin 10 units IV, drawn up only in an insulin syringe marked in units, with 50 mL of dextrose 50%, then dextrose 10% as ordered; the dextrose 50% bolus may be held if glucose is above 13.9 mmol/L. Recheck potassium at 1 and 2 hours.
 
 Added shift treatments: salbutamol [short-acting beta-2 agonist] 20 mg by nebulizer can cause tremor and a faster heart rate, and beta-blockers can block its effect; sodium bicarbonate only if metabolic acidosis is present. Question bicarbonate in fluid overload or high sodium, and never mix it with calcium in the same line.
 
@@ -169,9 +169,9 @@ Teach the red flags. He calls his health care provider or goes to the emergency 
     { box: "key", b: "**Diabetes and hypertension** cause most of it. Test people at risk with **both** a urine ACR and an eGFR." }], src: "Source: KDIGO CKD Work Group (2024). eGFR in mL/min/1.73 m².",
     n: `ACR is the albumin-to-creatinine ratio. Other markers: persistent blood in the urine, an abnormality on imaging such as polycystic kidneys, or a kidney transplant. G1 and G2 count as CKD only if a marker of damage is present. A single low eGFR during an acute illness does not diagnose CKD.
 
-Albuminuria: A1 below 3 mg/mmol, A2 3 to 30, A3 above 30. More albumin means a higher risk of kidney failure, heart disease and death at every GFR.
+Albuminuria: A1 below 3 mg/mmol, A2 3 to 30, A3 above 30. More albumin means a higher risk of kidney failure, heart disease and death at every GFR. For people with diabetes, Diabetes Canada counts albuminuria from 2.0 mg/mmol, when at least 2 of 3 samples over at least 3 months are abnormal (Tobe et al., 2025).
 
-Diabetes accounts for about 36% of kidney failure in Canada (Kidney Foundation of Canada, 2022).
+Diabetes accounts for about 36% of kidney failure in Canada (Kidney Foundation of Canada, 2022a).
 
 Going Deeper, RN required and PN optional: the Kidney Failure Risk Equation uses age, sex, eGFR and urine ACR to predict 2-year and 5-year risk.
 
@@ -200,6 +200,8 @@ Then try chapter question 23: Anita's results.` });
     { box: "key", h: "A small early change is expected", b: "A small rise in creatinine after an ACE inhibitor or ARB, or a small dip in eGFR after an SGLT2 inhibitor. **Creatinine up more than 30% within 4 weeks** of starting or increasing an ACE inhibitor or ARB: **report it**." }], src: "Sources: Goupil et al. (2025), for blood pressure; KDIGO CKD Work Group (2024), for medicines and food.",
     n: `SGLT2 means sodium–glucose cotransporter 2. They can be started when eGFR is 20 or higher. Salt substitutes are usually potassium chloride; avoid them unless the kidney team approves. Bananas, orange juice and potatoes are high in potassium. Adults with G3 to G5: 0.8 g of protein per kg a day, with referral to a kidney dietitian.
 
+Type 2 diabetes with CKD: Diabetes Canada recommends an ACE inhibitor or ARB first. An SGLT2 inhibitor, subcutaneous semaglutide [GLP-1 receptor agonist] and finerenone can be added (Tobe et al., 2025).
+
 Priorities in order: find dangerous changes; support targets; keep medications safe; manage symptoms; prepare early for kidney failure; address equity and mental health.
 
 Clients receive all routine vaccines, plus pneumococcal and hepatitis B. Hepatitis B is a higher dose, with a blood test afterwards.
@@ -213,7 +215,7 @@ Before this slide, ask chapter question 28.` });
 
 Darbepoetin: hemoglobin in g/L, checked weekly after starting or changing the dose until stable. Higher levels raise the risks of stroke, clots and hypertension.
 
-Finerenone: potassium above the prescriber's limit, commonly 5.5. Atorvastatin: unexplained muscle pain or weakness; dark urine with it is possible rhabdomyolysis. Iron sucrose: suspended during active infection; watch for hypersensitivity. Sodium zirconium cyclosilicate adds sodium: watch for edema. Phosphate binders: separate from levothyroxine and quinolones. NSAIDs are generally avoided in CKD.
+Finerenone: started only when potassium is 4.8 mmol/L or less; hold or question at a potassium above the prescriber's limit, commonly 5.5. Semaglutide: report vomiting or diarrhea with poor fluid intake, because dehydration can worsen kidney function. Atorvastatin: unexplained muscle pain or weakness; dark urine with it is possible rhabdomyolysis. Iron sucrose: suspended during active infection; watch for hypersensitivity. Sodium zirconium cyclosilicate adds sodium: watch for edema. Phosphate binders: separate from levothyroxine and quinolones. NSAIDs are generally avoided in CKD, and so are antacids and laxatives that contain magnesium or aluminum and enemas that contain phosphate, unless the kidney team prescribes them.
 
 Before this slide, ask chapter question 22, and question 31 (RN).` });
   S({ k: "27.7 Sick-day plan", t: "Cannot keep fluids down? Pause the SADMANS", max: 21, body: [
@@ -236,9 +238,9 @@ Then try chapter question 30.` });
 
 Points to listen for (chapter question 24): acknowledge what matters to her, the drive and her work, and explore options that fit her life, including home-based ones, before recommending anything.
 
-Later: a large hernia and previous abdominal surgery made peritoneal dialysis unsuitable. She chose a satellite unit 30 km from home and is being assessed for transplant.` });
+Later: a large hernia and previous abdominal surgery made peritoneal dialysis unsuitable. She chose a satellite unit 30 km from home, plans to ask about home hemodialysis training once her fistula is working well, and is being assessed for transplant.` });
   S({ k: "27.8 Four options", t: "No option is right for everyone", max: 20, big: true, body: [
-    { table: [["", "Hemodialysis, in centre", "Peritoneal dialysis", "Transplant", "Conservative"], ["Where", "Usually **3 times a week, 4–5 hours**", "**Home,** daily or overnight", "Surgery, then clinic", "Home, community, palliative"], ["Food, fluid", "**Most** restricted", "Usually less", "**Least** restricted", "By comfort"], ["Main risks", "Low BP, access infection or clot, **high potassium between sessions**", "**Peritonitis,** hernia, high glucose", "**Rejection, infection,** cancer", "Uremic symptoms; shorter survival for some"]], w: [1.7, 3.2, 2.6, 2.4, 2.5], less: 0 },
+    { table: [["", "Hemodialysis, in centre or home", "Peritoneal dialysis", "Transplant", "Conservative"], ["Where", "Usually **3 times a week, 4–5 hours;** or at home after training","**Home,** daily or overnight", "Surgery, then clinic", "Home, community, palliative"], ["Food, fluid", "**Most** restricted", "Usually less", "**Least** restricted", "By comfort"], ["Main risks", "Low BP, access infection or clot, **high potassium between sessions**", "**Peritonitis,** hernia, high glucose", "**Rejection, infection,** cancer", "Uremic symptoms; shorter survival for some"]], w: [1.7, 3.2, 2.6, 2.4, 2.5], less: 0 },
     { box: "key", h: "When dialysis starts", b: "**Symptoms or complications,** or eGFR about **6**, whichever comes first. Planning begins **months to years earlier**." }], src: "From Table 27.11 of the chapter. On starting: Nesrallah et al. (2014).",
     n: `Dialysis is not started simply because eGFR has reached G5. Symptoms or complications: uremic symptoms, or fluid overload, hyperkalemia or acidosis that do not respond to treatment. The client's preferences are part of the decision.
 
@@ -251,7 +253,7 @@ Your role: explain each option in plain language, explore what matters most, and
     { box: "safety", h: "Never on the access arm", b: "**Blood pressures, blood draws, IVs,** tight sleeves, jewellery" }], right: [{ fig: "f7" }], src: "From the Clinical Safety box in section 27.8.",
     n: `A thrill is a buzzing vibration; a bruit is a continuous whooshing sound. A lost thrill or bruit may signal a clot, which often needs treatment within hours to save the access. Post a sign.
 
-Check for infection: redness, warmth, drainage, fever. Check for steal syndrome: a cold, pale, painful or numb hand. After dialysis, check for bleeding from the needle sites.
+Check for infection: redness, warmth, drainage, fever. Check for steal syndrome: a cold, pale, painful or numb hand. After dialysis, check for bleeding from the needle sites. In darker skin, redness may look darker, purple or grey, and a pale hand may look grey: compare with the other arm and feel for warmth, swelling and tenderness.
 
 A fistula takes weeks to months to grow strong enough. A dialysis catheter is accessed by trained staff with strict asepsis; never use it for routine infusions or blood sampling unless agency policy specifically allows it.
 
@@ -259,7 +261,7 @@ Before this slide, ask chapter question 25.` });
   S({ k: "27.8 Hemodialysis complications", t: "Fluid pulled off faster than it can refill", max: 21, body: [
     { cards: [{ h: "BP drops, cramps", c: "accent2", b: ["**Lie the client flat**", "**Reduce or pause** fluid removal", "**Saline as ordered**", "Review intake and dry weight"] }, { h: "First sessions", c: "accent4", b: ["**Headache, nausea, restless, confused,** rarely seizures", "Disequilibrium: **brief, gentle** first treatments"] }], dot: true },
     { box: "safety", h: "Emergencies", b: "**A disconnected line with hemorrhage. Air embolism. High potassium after a missed session.**" }], src: "From section 27.8 of the chapter.",
-    n: `Intradialytic hypotension is most likely after a large weight gain between sessions. Disequilibrium is most likely when urea is very high and is removed quickly.
+    n: `Intradialytic hypotension is most likely after a large weight gain between sessions. Early warnings are dizziness, nausea and painful cramps. Teach the client to limit sodium and fluid between sessions. Disequilibrium is most likely when urea is very high and is removed quickly.
 
 Access problems: clotting, narrowing, infection and bleeding. Heparin is usually given to stop clotting in the machine.
 
@@ -295,5 +297,5 @@ Conservative kidney management is planned, active care: medications that protect
 Closing activity, two minutes: in pairs, one student names a number from today, such as 0.5, 6.5 or 1 kg; the other says what it means and what to do.
 
 For next time: Case 1 and Case 2 online, and the practice questions for sections 27.1 to 27.8.`);
-  d.closing(["Astellas", "Cheung", "College of Nurses of Ontario. (2026b)", "College of Nurses of Ontario. (2025)", "College of Nurses of Ontario. (2026a)", "Diabetes Canada. (n.d.)", "Emergency Care BC", "Goupil", "Kidney Disease: Improving Global Outcomes (KDIGO) Acute", "Kidney Disease: Improving Global Outcomes (KDIGO) CKD Work", "Kidney Foundation of Canada. (2022)", "Lapi", "Li, P. K.", "Macdonald", "Nesrallah", "Samuel", "UK Kidney", "University Health"]);
+  d.closing(["Astellas", "Cheung", "College of Nurses of Ontario. (2026b)", "College of Nurses of Ontario. (2025)", "College of Nurses of Ontario. (2026a)", "Diabetes Canada. (n.d.)", "Emergency Care BC", "Goupil", "Kidney Disease: Improving Global Outcomes (KDIGO) Acute", "Kidney Disease: Improving Global Outcomes (KDIGO) CKD Work", "Kidney Foundation of Canada. (2022a)", "Lapi", "Li, P. K.", "Macdonald", "Nesrallah", "Samuel", "Tobe", "UK Kidney", "University Health"]);
 };

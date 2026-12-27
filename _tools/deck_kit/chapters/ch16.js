@@ -124,9 +124,11 @@ Assuming that an alarm is false is the more dangerous error. If the client is un
 
 Monitoring is meant for clients at risk of a life-threatening dysrhythmia, such as recent cardiac arrest, new AF with a rapid rate or high-grade AV block. Document a labelled strip as often as your facility requires and whenever the rhythm changes.
 
+Five-electrode placement: white and black just below each clavicle near the shoulder, green and red below the rib cage on each side of the abdomen, brown at the V1 position, on clean, dry skin (WisTech Open, 2023b).
+
 Try chapter question 16.` });
   S({ k: "16.3 Waves and intervals", t: "Five large boxes make one second", split: .5, max: 22, left: [
-    { table: [["Look for", "Normal"], ["Small box, large box", "**0.04 s** and **0.20 s**"], ["**P wave:** atria", "Small, rounded, upright in lead II"], ["**PR interval**", "**0.12–0.20 s** (3–5 small boxes)"], ["**QRS:** ventricles", "**Less than 0.12 s**"], ["**ST segment**", "Level with the baseline"], ["**T wave:** recovery", "Peaked: high potassium"]], w: [2.7, 3.4], less: 0 }], right: [{ fig: "f8" }, { box: "safety", b: "Electrical activity **never proves** that the heart is pumping. **Feel for a pulse.**" }], src: "Sources: Queen's University (n.d.); WisTech Open (2023).",
+    { table: [["Look for", "Normal"], ["Small box, large box", "**0.04 s** and **0.20 s**"], ["**P wave:** atria", "Small, rounded, upright in lead II"], ["**PR interval**", "**0.12–0.20 s** (3–5 small boxes)"], ["**QRS:** ventricles", "**Less than 0.12 s**"], ["**ST segment**", "Level with the baseline"], ["**T wave:** recovery", "Peaked: high potassium"]], w: [2.7, 3.4], less: 0 }], right: [{ fig: "f8" }, { box: "safety", b: "Electrical activity **never proves** that the heart is pumping. **Feel for a pulse.**" }], src: "Sources: Queen's University (n.d.); WisTech Open (2023a).",
     n: `ECG paper moves at 25 mm per second. A QRS of 0.12 seconds or wider suggests a ventricular origin or abnormal conduction through the ventricles (American Heart Association, 2025c).
 
 ST elevation or depression may indicate ischemia or injury. Flattened T waves and prominent U waves suggest low potassium.
@@ -136,7 +138,7 @@ The QT interval runs from the start of the QRS complex to the end of the T wave.
 Confirm perfusion with a pulse, a blood pressure and the client's appearance.` });
   S({ k: "16.3 A systematic approach", t: "Read every strip the same way", max: 22, body: [
     { steps: ["**Rate:** QRS in 6 seconds × 10", "**Regular?** Compare the R-to-R intervals", "**P waves:** one before every QRS? A QRS after each?", "**PR interval:** constant, longer, or random?", "**QRS width:** narrow or wide?", "**QT/QTc:** any QT-prolonging drugs?", "**ST and T:** compare with earlier tracings", "**Name it, then assess the client**"], cols: 2 },
-    { fig: "f9" }], src: "Source: WisTech Open (2023), for the 6-second method.",
+    { fig: "f9" }], src: "Source: WisTech Open (2023a), for the 6-second method.",
     n: `Measure; do not estimate.
 
 The strip shows eight complexes in 6 seconds: 80 per minute. Normal sinus rhythm: 60 to 100 per minute, regular, an upright P wave before every QRS, PR interval 0.12 to 0.20 seconds and a narrow QRS.
@@ -171,14 +173,14 @@ Modified Valsalva: semi-reclined, strain for 15 seconds, for example by blowing 
 
 Why AF happens: hypertension, valve disease, heart failure, obesity and sleep apnea stretch the atria. Stretched atria scar and conduct slowly. Rapid triggers, often near the pulmonary veins, start chaotic wavelets, and the atria quiver at 400 or more a minute. Each episode causes more remodelling, which is why AF tends to become persistent.
 
-Patterns: paroxysmal, longer than 30 seconds and ending within 7 days; persistent, more than 7 days but less than 1 year; permanent, continuous AF in which the client and team have decided not to pursue sinus rhythm (Andrade et al., 2020).
+Patterns: paroxysmal, longer than 30 seconds and ending within 7 days; persistent, more than 7 days but less than 1 year; long-standing persistent, 1 year or longer with rhythm control still being pursued; permanent, continuous AF in which the client and team have decided not to pursue sinus rhythm (Andrade et al., 2020).
 
 Before the next slide, ask chapter question 4: name Mr. Sinclair's rhythm.` });
   S({ dark: true, k: "Mr. Sinclair · his results", t: "Irregularly irregular, 140, no P waves", max: 22, body: [
     { vit: [["Potassium", "3.2", "3.5–5.1", "bad"], ["Magnesium", "0.58", "0.65–1.05", "bad"], ["NT-proBNP", "1,620", "125 or less", "bad"], ["Troponin I", "28, then 30", "45 or less"], ["TSH", "2.1", "0.4–4.8"]] },
     { p: "Fine crackles at both bases. Neck veins 4 cm above the sternal angle. Ankle edema, cool feet. He **cannot say when it began**." },
     { box: "ask", b: "What is the rhythm? Which findings show that his heart is not keeping up? What do you address first?" }],
-    n: `Potassium and magnesium in mmol/L, NT-proBNP and troponin in ng/L, TSH in mIU/L. Capillary refill 3 seconds. Creatinine 96, hemoglobin 141.
+    n: `Potassium and magnesium in mmol/L, NT-proBNP and troponin in ng/L, TSH in mIU/L. Capillary refill 5 seconds. Creatinine 96, hemoglobin 141.
 
 Answers. Rhythm, question 4: atrial fibrillation with rapid ventricular response. Congestion or low output, question 3: crackles, raised neck veins, high NT-proBNP and slow refill with cool feet. First problem, question 5, RN level: low cardiac output with lung congestion caused by the rapid rate. Stroke risk and electrolytes come next, and both are treated the same day.` });
   S({ k: "16.4 Treating atrial fibrillation", t: "Prevent stroke, control symptoms, treat risks", max: 22, body: [
@@ -197,7 +199,7 @@ Apply it: Mr. Sinclair is 74 with hypertension and diabetes. He needs an anticoa
     { table: [["Medication", "Check, and when to hold", "Remember"], ["**Metoprolol, bisoprolol**", "Apical rate and BP before **each dose**; hold and report per parameters", "IV is **high-alert**. **Never stop abruptly**. May mask low glucose"], ["**Diltiazem**", "Apical rate, BP, edema", "Avoid in **reduced ejection fraction**"], ["**Digoxin**", "Apical pulse for a **full minute**; trough level, potassium, creatinine", "**Hold and report** if toxic (nausea, visual halos) or if the pulse is below the prescribed parameter"], ["**Amiodarone**", "**Continuous** monitoring during IV loading; BP, heart rate, QTc", "IV is **high-alert**. Long term: **thyroid, liver, lungs**"], ["**Apixaban**", "Kidney function, hemoglobin, bleeding", "**High-alert**. Missed doses lose protection. No routine INR"], ["**Warfarin**", "**INR,** hemoglobin, bleeding", "Keep vitamin K intake **consistent**"]], w: [2.6, 4.7, 4.9], less: 0 }], src: "From Table 16.7 of the chapter. High-alert list: Institute for Safe Medication Practices (2024).",
     n: `Classes: metoprolol, bisoprolol [beta-1 selective blocker]; diltiazem [non-dihydropyridine calcium channel blocker]; digoxin [cardiac glycoside]; amiodarone [class III antiarrhythmic]; apixaban [direct oral anticoagulant (factor Xa inhibitor)]; warfarin [vitamin K antagonist anticoagulant].
 
-Hold parameters are commonly a low heart rate or systolic BP. If there are none, clarify with the prescriber. Watch for heart failure and bronchospasm with beta-blockers. Digoxin toxicity is more likely with low potassium, reduced kidney function and older age; it can also cause new dysrhythmias. Amiodarone causes phlebitis in a peripheral vein and has many interactions, including with warfarin and digoxin. Diltiazem has many drug interactions, and warfarin has many drug and food interactions. Anticoagulants: tell all providers and dentists before procedures.
+Hold parameters are commonly an apical rate below 60 per minute or a low systolic BP. If there are none, clarify with the prescriber; until then, a common rule is to hold a beta-blocker or digoxin and call when the apical rate is below 60 (WisTech Open, 2020). Watch for heart failure and bronchospasm with beta-blockers. Digoxin toxicity is more likely with low potassium, reduced kidney function and older age; it can also cause new dysrhythmias. Amiodarone causes phlebitis in a peripheral vein and has many interactions, including with warfarin and digoxin. Long term, teach sun protection (photosensitivity, blue-grey skin) and regular eye examinations, and report vision changes (JAMP Pharma Corporation, 2022). Diltiazem has many drug interactions, and warfarin has many drug and food interactions. Anticoagulants: tell all providers and dentists before procedures.
 
 Ejection fraction above 40%: a beta-blocker or diltiazem first. 40% or lower: a beta-blocker.
 
@@ -210,7 +212,7 @@ RN practice: chapter question 13, the bow-tie on Mr. Kowalski, who has nausea an
     n: `Metoprolol is given over 2 minutes and may repeat every 5 minutes. An echocardiogram is booked for the next morning.
 
 Answer (chapter question 7, RN level): the cardioversion. Its onset is uncertain, and he has had no anticoagulation. A shock could dislodge a clot from the atrium. The next slide gives the rule.` });
-  S({ k: "16.4 Cardioversion safety", t: "Longer than 48 hours, or not sure? Not yet", max: 22, body: [
+  S({ k: "16.4 Cardioversion safety", t: "Not sure when it began? Not yet", max: 22, body: [
     { cards: [{ h: "Before", c: "accent4", b: ["At least **3 weeks** of therapeutic anticoagulation", "**or** a **TEE** that shows no clot"] }, { h: "After", c: "accent5", b: ["Anticoagulant for **at least 4 weeks**", "Then according to **CHADS-65**"] }], dot: true },
     { box: "safety", h: "Shock or drug: ask when it began", b: "Either kind of cardioversion can **dislodge a clot** from the atrium. **Ask when the symptoms began.**" },
     { box: "meds", h: "Mr. Sinclair, 22 hours later", b: "Resting heart rate **84 to 96**, BP 118/72, SpO₂ 96%, potassium 4.3. The team chose rate control first." }], src: "Source: Andrade et al. (2020).",
@@ -220,7 +222,9 @@ His flow sheet: day 1, 1000, rate 138, BP 106/70. 1400, rate 116, BP 110/70. 220
 
 His ejection fraction is 45%, with an enlarged left atrium and no significant valve disease. Next: the arrhythmia clinic and a sleep study.
 
-Going Deeper, RN required and PN optional: early cardioversion without three weeks of anticoagulation or a TEE is reserved for nonvalvular AF with a clear onset within 12 hours and no recent stroke or TIA, or onset 12 to 48 hours earlier with a CHADS₂ score of 0 or 1. Catheter ablation is recommended when symptoms continue despite drugs.` });
+Early cardioversion without three weeks of anticoagulation or a TEE is reserved for nonvalvular AF with a clear onset within 12 hours and no recent stroke or TIA, or onset 12 to 48 hours earlier with a CHADS₂ score of 0 or 1. Treat an uncertain onset as longer than 48 hours. Mr. Sinclair's score is at least 2.
+
+Going Deeper, RN required and PN optional: catheter ablation is recommended when symptoms continue despite drugs.` });
   S({ k: "16.4 Practice story and SBAR", t: "“Her pulse didn't match the monitor”", max: 20, big: true, body: [
     { p: "The machine said 88. The RPN counted **132 at the apex** and **96 at the wrist**, and asked the RN to see Mrs. D. with them." },
     { table: [["SBAR", "What was said"], ["Situation", "“… She has new-onset atrial fibrillation with a ventricular rate of about 130.”"], ["Background", "“She's 81, admitted yesterday with left lower lobe pneumonia … She's not anticoagulated.”"], ["Assessment", "“BP 102/64, apical 132 and irregular, radial 96 … She's stable for now, but her pressure is soft. Her potassium this morning was 3.4 …”"], ["Recommendation", "“Could you assess her within 30 minutes? … Should we discuss anticoagulation, since she's over 65?”"]], w: [2.6, 9.2], less: 0 },
@@ -231,10 +235,12 @@ More of the call: SpO₂ 93% on 2 L, temperature 38.2 °C, alert with no chest p
 
 Points to listen for: new AF and its rapid rate would have been missed, and so would the need for anticoagulation. Consultation was needed because the rhythm was new, the deficit was large and the blood pressure was borderline.` });
   S({ k: "16.4 Client teaching and red flags", t: "Living with atrial fibrillation", max: 22, body: [
-    { cards: [{ h: "Every day", c: "accent5", b: ["Blood thinner at the **same times**", "**Never two doses** to catch up, unless told to", "**Check your pulse;** know your target", "Cut down on **alcohol;** treat sleep apnea"] }, { h: "Call the same day", c: "accent4", b: ["**Black** or bloody stools, blood in urine, vomiting blood", "Nosebleed that **will not stop,** unusual bruising", "Pulse stays **fast,** or very **slow**"] }, { h: "Call 911", c: "accent2", b: ["**Sudden face, arm or speech** changes", "Chest pain", "Severe shortness of breath", "**Fainting**"] }], dot: true }], src: "From the Patient Education box in section 16.4 of the chapter.",
+    { cards: [{ h: "Every day", c: "accent5", b: ["Blood thinner at the **same times**", "**Never two doses** to catch up, unless told to", "**Check your pulse;** know your target", "Cut down on **alcohol;** treat sleep apnea"] }, { h: "Emergency department", c: "accent4", b: ["**Vomiting or coughing blood**", "**Black** or bloody stools, blood in urine", "Bleeding that **will not stop**", "Head injury or another serious injury"] }, { h: "Call 911", c: "accent2", b: ["**Sudden face, arm or speech** changes", "Sudden **severe headache**", "Chest pain, severe shortness of breath", "**Fainting**"] }], dot: true }], src: "From the Patient Education box in section 16.4 of the chapter; Thrombosis Canada (2024), for bleeding.",
     n: `"Your heart's upper chambers are quivering instead of squeezing. That can let small clots form, which is why the blood thinner matters even on days you feel well."
 
 If you miss a dose, follow your medication sheet or ask your pharmacist.
+
+Call the health care provider the same day for nosebleeds or bleeding gums that keep coming back, unusual bruising, or a heart rate that stays fast or becomes very slow.
 
 In hospital, the nurse's red flags are: any sign of instability caused by the rhythm, call the rapid response team and prepare for synchronized cardioversion. New facial droop, arm weakness or speech change, activate the stroke protocol immediately. A wide-complex, very fast irregular rhythm, notify the provider urgently, because AV nodal blocking drugs can be dangerous. Bleeding on an anticoagulant, including a falling hemoglobin or severe headache, hold the next dose and notify the provider.
 
@@ -254,7 +260,7 @@ Before this slide, ask chapter question 31 (RN level): an unresponsive client wi
   S({ k: "16.5 Cardiac arrest rhythms", t: "No pulse: which ones do you shock?", max: 20, big: true, left: [{ fig: "f18" }, { box: "safety", h: "Shock: VF and pulseless VT", b: "**Defibrillate as soon as possible,** then CPR for 2 minutes. Epinephrine 1 mg **after the first shocks fail,** every 3–5 minutes. Then amiodarone or lidocaine" }], right: [{ fig: "f20" }, { box: "scope", h: "Do not shock: asystole and PEA", b: "CPR and epinephrine 1 mg **as soon as possible,** every 3–5 minutes. Find the cause. Flat line? **Check the client, leads, gain and a second lead**" }], src: "Source: American Heart Association (2025b).",
     n: `Pulseless electrical activity, PEA, is any organized rhythm on the monitor, even sinus rhythm, in a client with no pulse.
 
-Epinephrine [alpha- and beta-adrenergic agonist] is a high-alert IV drug: flush after each push. For VF or pulseless VT that continues after shocks: amiodarone 300 mg IV or IO, then 150 mg, or lidocaine [class IB antiarrhythmic] 1 to 1.5 mg/kg, then 0.5 to 0.75 mg/kg. Lidocaine toxicity causes confusion, tinnitus, numbness around the mouth and seizures, especially in older adults and liver disease. Try IV access first; intraosseous, IO, is reasonable if IV fails.
+Epinephrine [alpha- and beta-adrenergic agonist] is a high-alert IV drug: for IV or IO use, take the 0.1 mg/mL prefilled syringe (1 mg in 10 mL), not the undiluted 1 mg/mL ampoule meant for intramuscular use. Flush after each push. For VF or pulseless VT that continues after shocks: amiodarone 300 mg IV or IO, then 150 mg, or lidocaine [class IB antiarrhythmic] 1 to 1.5 mg/kg, then 0.5 to 0.75 mg/kg. Lidocaine toxicity causes confusion, tinnitus, numbness around the mouth and seizures, especially in older adults and liver disease. Try IV access first; intraosseous, IO, is reasonable if IV fails.
 
 Reversible causes, the H's and T's: hypovolemia, hypoxia, hydrogen ion (acidosis), low or high potassium, hypothermia; tension pneumothorax, tamponade, toxins, and pulmonary or coronary thrombosis.
 
@@ -273,7 +279,7 @@ Canadian context: bystander CPR rates range from 42% to 72% across Canada, and b
 Practise it: assign the five roles and run a two-minute mock code.` });
   S({ k: "16.5 Torsades de pointes", t: "A long QT can twist into arrest", split: .52, max: 21, left: [{ fig: "f19" }, { box: "safety", h: "Treatment", b: "**IV magnesium sulfate** first, even when magnesium is normal. **Stop all QT-prolonging drugs.** Pulseless or unstable: **unsynchronized shock**" }], right: [
     { cards: [{ h: "Who is at risk?", c: "accent4", b: ["**QTc above 500 ms**", "Haloperidol, ondansetron, azithromycin, sotalol, amiodarone: worst when **combined** or by **rapid IV**", "**Low** potassium or magnesium", "Older, female, heart disease"] }], dot: true }], src: "Sources: Drew et al. (2010); American Heart Association (2025e), for the shock.",
-    n: `Magnesium sulfate [electrolyte replacement]: watch for flushing and hypotension with rapid infusion; monitor deep tendon reflexes and breathing with repeated doses. Correct potassium too.
+    n: `Magnesium sulfate [electrolyte replacement]: 2 g IV, repeated if needed. A QTc above 500 ms, or a rise of 60 ms or more from baseline, calls for prompt action. Watch for flushing and hypotension with rapid infusion; monitor deep tendon reflexes and breathing with repeated doses. Correct potassium too.
 
 Classes: haloperidol [first-generation antipsychotic], ondansetron [5-HT3 receptor antagonist antiemetic], azithromycin [macrolide antibiotic], sotalol [class III antiarrhythmic (beta-blocker)], amiodarone [class III antiarrhythmic].
 
@@ -288,7 +294,7 @@ RN practice: chapter question 33. Ask it before this slide.` });
     { box: "ask", b: "What is the trend? When would you have called?" }],
     n: `Mrs. Meekis speaks Anishininiimowin (Oji-Cree) and English. Her daughter Sharon travelled with her. On arrival the nurse asked how she would like to be addressed, whether she wanted Sharon at the bedside, and offered the Indigenous patient navigator and an interpreter. She accepted both. Hypertension and type 2 diabetes; ramipril [ACE inhibitor] 5 mg daily and metoprolol [beta-1 selective blocker] 25 mg twice daily. SpO₂ 95%, potassium 4.6.
 
-Answer (chapter question 22, RN level): her slow heart rate is now lowering her perfusion. Points to listen for: heart rate and pressure fall at every reading, and by 0100 she is drowsy. Do not wait for 0100: her arrival strip showed Mobitz II, which is reported immediately, with pacing pads applied or at the bedside.
+Answer (chapter question 22, RN level): her slow heart rate is now lowering her perfusion. Points to listen for: heart rate and pressure fall at every reading, and by 0100 she is drowsy. Her arrival strip showed Mobitz II, which is reported immediately. In the case, monitoring is started and pacing pads are at the bedside from admission, and the nurse reports the trend at 0100, when hypotension and new drowsiness first appear.
 
 The blocks that match her strips are on the next two slides. On arrival: P waves regular at 84, PR interval constant at 0.18 seconds in conducted beats, some P waves suddenly not followed by a QRS, QRS 0.14 seconds. At 0300: P waves regular at 88, wide QRS regular at 36, PR intervals that vary randomly.` });
   S({ k: "16.6 The lower-risk blocks", t: "Late, or later and later until one drops", max: 21, left: [{ fig: "f22" }, { ul: ["PR **longer than 0.20 s,** always the same", "Every P is conducted", "No symptoms: **monitor,** review drugs"] }], right: [{ fig: "f23" }, { ul: ["PR **lengthens,** then a QRS is dropped", "Beats come in **groups**", "Often short-lived. **Observe;** treat if symptoms"] }], src: "From section 16.6 of the chapter.",
@@ -331,7 +337,7 @@ Older adults: look for duplicate rate-slowing drugs, including beta-blocker eye 
 
 Recommended initial synchronized energies: 200 J for AF and atrial flutter; 100 J for narrow-complex tachycardia and monomorphic VT. The Canadian Cardiovascular Society recommends at least 150 J for AF.
 
-Anticoagulation: for AF or flutter lasting longer than 48 hours or of uncertain onset, three weeks of documented therapeutic anticoagulation or a TEE excluding clot; the four weeks afterward are for AF. Check the digoxin level if relevant. Sedation, for example with midazolam [benzodiazepine] and fentanyl [opioid agonist], is given by an authorized provider whenever feasible. If markers are missing or fall on T waves, choose a lead with a tall R wave. Check that no one is touching the client or the bed.
+Anticoagulation: for AF or flutter, three weeks of documented therapeutic anticoagulation or a TEE excluding clot, unless the client meets the criteria for early cardioversion in section 16.4; the four weeks afterward are for AF. Check the digoxin level if relevant. Sedation, for example with midazolam [benzodiazepine] and fentanyl [opioid agonist], is given by an authorized provider whenever feasible. If markers are missing or fall on T waves, choose a lead with a tall R wave. Check that no one is touching the client or the bed.
 
 Before this slide, ask chapter question 35 (RN level).` });
   S({ k: "16.7 Permanent pacemakers", t: "A spike should be followed by a beat", split: .6, max: 21, left: [
@@ -345,15 +351,15 @@ When you assign a UCP to help with washing or dressing, explain the arm restrict
 
 Mrs. Meekis had a DDD pacemaker inserted. On day 2 some ventricular spikes were not followed by a QRS, and she felt lightheaded again. Before this slide, ask chapter question 27 (RN level).` });
   S({ k: "16.7 Going home with a device", t: "Cards, magnets, driving and shocks", max: 21, body: [
-    { cards: [{ h: "Pacemaker or ICD", c: "accent5", b: ["**Carry the device card**", "Phones and magnets **away** from it", "Wound red or draining, **fever:** call the clinic"] }, { h: "Private driving", c: "accent3", b: ["New pacemaker, or ICD for primary prevention: **1 week**", "ICD, secondary prevention: **3 months**", "After an appropriate shock: **3 months**"] }, { h: "If the ICD shocks", c: "accent2", b: ["**One shock,** feel well: rest, call the clinic", "**More than one in 24 hours,** unwell, chest pain or faint: **911**"] }], dot: true },
+    { cards: [{ h: "Pacemaker or ICD", c: "accent5", b: ["**Carry the device card**", "Phones and magnets **away** from it", "Wound swollen, warm, changing colour or draining, or **fever:** call the clinic"] }, { h: "Private driving", c: "accent3", b: ["New pacemaker, or ICD for primary prevention: **1 week**", "ICD, secondary prevention: **3 months**", "After an appropriate shock: **3 months**"] }, { h: "If the ICD shocks", c: "accent2", b: ["**One shock,** feel well: rest, call the clinic", "**More than one in 24 hours,** unwell, chest pain or faint: **911**"] }], dot: true },
     { box: "teach", b: "The device clinic sets the shock plan. The cardiology team confirms the exact driving period." }], src: "Source: Canadian Cardiovascular Society (2023), for driving.",
     n: `An ICD is an implantable cardioverter-defibrillator. It treats VT and VF automatically: rapid pacing first, then a shock if needed. Secondary prevention means after cardiac arrest or sustained VT. Primary prevention is for clients at high risk of sudden death. A shock feels like a sudden, hard kick in the chest. Anxiety and depression are common afterward: offer support. Someone touching the client may feel a tingle but will not be harmed.
 
 Near the end of life, discuss turning off the shock function as part of goals-of-care planning.
 
-Keep the home monitor plugged in near the bed. Avoid lifting the arm on the device side above the shoulder, and heavy lifting with it, for the time the team specifies.
+Call the device clinic right away for dizziness or light-headedness, a very slow, very fast or fluttering heartbeat, new shortness of breath, or hiccups that will not stop (HealthLink BC, 2022). Keep the home monitor plugged in near the bed. Avoid lifting the arm on the device side above the shoulder, and heavy lifting with it, for the time the team specifies.
 
-Commercial drivers face stricter rules, and some provinces require reporting (Elsevier, 2024). Tell staff about the device before MRI or surgery. Call 911 for fainting, chest pain, severe shortness of breath, new weakness or trouble speaking.
+Commercial drivers face stricter rules (Elsevier, 2024). In Ontario, physicians, nurse practitioners and optometrists must report certain high-risk conditions to the Ministry of Transportation (Ministry of Transportation, 2019). Tell staff about the device before MRI or surgery. Call 911 for fainting, chest pain, severe shortness of breath, new weakness or trouble speaking.
 
 After catheter ablation: check the access site and distal pulses. Watch for bleeding, stroke and tamponade (falling BP, rising heart rate, distended neck veins).
 
@@ -383,5 +389,5 @@ The In Plain Sight review documented widespread stereotyping and discrimination 
 Closing activity, two minutes: from memory, write the five signs of instability. Then check them against the first takeaway.
 
 For next time: Case 1 and Case 2 online, and the practice questions for sections 16.1 to 16.7.`);
-  d.closing(["American Heart Association. (2025a)", "American Heart Association. (2025b)", "American Heart Association. (2025c)", "American Heart Association. (2025d)", "American Heart Association. (2025e)", "American Red Cross", "Andrade", "Appelboam", "Atzema", "Betts", "Canadian Cardiovascular Society. (n.d.)", "Canadian Cardiovascular Society. (2023)", "College of Nurses of Ontario. (2026)", "College of Nurses of Ontario. (2025)", "Doyle", "Drew", "Elsevier", "Heart and Stroke Foundation of Canada. (n.d.)", "Heart and Stroke Foundation of Canada. (2024)", "Heart and Stroke Foundation of Canada. (2025)", "Institute for Safe", "Medical Council", "Queen", "Royal College", "Sandau", "Turpel", "WisTech"]);
+  d.closing(["American Heart Association. (2025a)", "American Heart Association. (2025b)", "American Heart Association. (2025c)", "American Heart Association. (2025d)", "American Heart Association. (2025e)", "American Red Cross", "Andrade", "Appelboam", "Atzema", "Betts", "Canadian Cardiovascular Society. (n.d.)", "Canadian Cardiovascular Society. (2023)", "College of Nurses of Ontario. (2026)", "College of Nurses of Ontario. (2025)", "Doyle", "Drew", "Elsevier", "Heart and Stroke Foundation of Canada. (n.d.)", "Heart and Stroke Foundation of Canada. (2024)", "Heart and Stroke Foundation of Canada. (2025)", "Institute for Safe Medication Practices. (2024)", "Medical Council", "Queen", "Royal College", "Sandau", "Thrombosis Canada", "Turpel", "WisTech Open. (2023a)"]);
 };

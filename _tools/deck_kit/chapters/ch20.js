@@ -85,7 +85,7 @@ Canadian context: more than a third of young children in First Nations and Inuit
     { box: "safety", h: "Notify the provider promptly", b: "Chest pain, fainting, a **new or sustained fast heart rate at rest,** new or worse breathlessness, low BP, **active bleeding** or a **falling hemoglobin**. **Shock:** rapid response." }], src: "From section 20.1 of the chapter.",
     n: `Oral iron: ferrous sulfate, fumarate or gluconate [oral iron supplement]. Ideally an hour before a meal; with a small snack if it upsets the stomach. Also separate it from levothyroxine and from tetracycline or fluoroquinolone antibiotics. Reticulocytes rise in 1 to 2 weeks.
 
-Dark green or black is expected. Sticky, tar-like stools with red blood are not: get help right away. Notify the prescriber of abdominal pain with oral iron: it may be bleeding rather than an iron effect.
+Dark green or black is expected. Sticky, tar-like stools or red blood in the stool are not: get help right away. Notify the prescriber of abdominal pain with oral iron: it may be bleeding rather than an iron effect.
 
 IV iron [intravenous iron]: vital signs before, during and after; watch for hypersensitivity and leakage at the site; anaphylaxis equipment available; caution in active infection.
 
@@ -93,7 +93,7 @@ Call a rapid response for hemorrhagic shock or myocardial ischemia. Transfuse on
 
 Then try chapter question 11.` });
   S({ dark: true, k: "Ms. Lindqvist · Stage 2, more information", t: "Naproxen, twice a day for three months", max: 21, body: [
-    { vit: [["Lying", "112/64"], ["Standing", "96/58", "dizzy", "bad"], ["Heart rate, standing", "124", "", "bad"], ["Stool blood test", "Positive", "", "bad"]] },
+    { vit: [["Lying", "112/64"], ["Standing", "96/58", "dizzy", "bad"], ["Heart rate, standing", "124", "", "bad"], ["Stool", "Black", "tarry, on rectal examination", "bad"]] },
     { p: "She took over-the-counter **naproxen** for her knees “because the arthritis has been so bad this year.” The provider holds apixaban and naproxen, starts IV **pantoprazole,** books gastroscopy and orders **one unit** of red cells **over 3 hours**." },
     { box: "ask", b: "What is the priority problem? Why only one unit, and why so slowly?" }],
     n: `ECG: atrial fibrillation at 106 with no acute ischemic changes. Troponin is within normal limits.
@@ -149,7 +149,7 @@ Compare hemoglobin with the client's own baseline: many adults with HbSS live we
 Points to listen for: dehydration, cold and stress as triggers; start the analgesia in his plan now, without waiting for laboratory results. The next slide gives the time standard. Chapter question 19.` });
   S({ k: "20.3 What to do first", t: "Treat the pain within the hour", split: .5, max: 21, left: [
     { stat: "30 min", b: "from triage, or **60 minutes from arrival,** to the first dose of analgesia" },
-    { ul: ["Opioid **promptly,** repeated until controlled", "**Acetaminophen and an NSAID** regularly", "Fluids, **warmth, no cold packs,** spirometry"] }], right: [
+    { ul: ["Opioid **promptly,** repeated until controlled", "**Acetaminophen and an NSAID** regularly", "Fluids **to maintenance needs,** warmth, **no cold packs,** spirometry"] }], right: [
     { box: "meds", h: "Opioids are high-alert", b: ["**Check the vial strength**", "IV dose **very slowly**", "**Hold and notify:** excessive sedation or a falling respiratory rate", "**Naloxone** available"], dot: true },
     { box: "safety", b: "Escalate **chest pain, falling SpO₂, fever** or **neurologic change** at once." }], src: "Sources: Ontario Health (2023); Beck et al. (2022); Sandoz Canada Inc. (2024), for IV rate and strengths.",
     n: `Follow the client's individualized plan. Reassess pain and sedation often after each dose, with respiratory rate and SpO₂. Normal vital signs or no swelling do not mean the pain is less real.
@@ -208,9 +208,9 @@ Going Deeper, RN required and PN optional: the 4Ts score weighs the degree of th
   S({ k: "20.4 Inherited disorders", t: "Hemophilia and von Willebrand disease", split: .52, max: 21, left: [
     { cards: [{ h: "Hemophilia A and B", c: "accent4", b: ["Factor **VIII or IX** missing", "**Joints, muscles,** brain"] }, { h: "Von Willebrand", c: "accent3", b: ["Most **common**", "**Heavy periods,** often missed"] }], dot: true },
     { box: "safety", h: "A warm, swollen, painful joint in hemophilia", b: "**Factor first,** as ordered and as soon as possible. **Then** rest, ice, compression, elevation. No NSAIDs or ASA." }], right: [{ fig: "f8" }], src: "From section 20.4 of the chapter.",
-    n: `Hemophilia A and B mainly affect males; carriers may have bleeding symptoms of their own. A negative family history does not rule it out. The aPTT is prolonged; PT and platelets are normal. Severe disease is factor activity below 1% (Canada's Drug Agency, n.d.).
+    n: `Hemophilia A and B mainly affect males; carriers may have bleeding symptoms of their own. A negative family history does not rule it out. The aPTT is prolonged; PT and platelets are normal. Each son of a carrier mother has a 50% chance of having hemophilia. Severe disease is factor activity below 1% (Srivastava et al., 2020).
 
-The most dangerous bleed is in the head, even after minor trauma. Deep muscle bleeds can cause compartment syndrome. Regular factor concentrate or subcutaneous emicizumab prevents bleeds. Arrange physiotherapy after the bleed.
+The most dangerous bleed is in the head, even after minor trauma. Deep muscle bleeds can cause compartment syndrome. Regular factor concentrate or, in hemophilia A, subcutaneous emicizumab prevents bleeds. Arrange physiotherapy after the bleed.
 
 Von Willebrand disease affects men and women equally. Treatments: desmopressin [vasopressin analogue], tranexamic acid [antifibrinolytic] and von Willebrand factor concentrates. Desmopressin can cause water retention and low sodium: limit fluids as ordered and monitor sodium.
 
@@ -240,7 +240,7 @@ Cytarabine [antimetabolite chemotherapy] is high-alert and hazardous: independen
   S({ k: "20.5 Febrile neutropenia", t: "Fever may be the only sign", split: .5, max: 21, left: [
     { box: "key", h: "The definition", b: ["Temperature **above 38.3 °C,** or **above 38.0 °C for more than 1 hour**", "Chemotherapy in the past month", "Neutrophils **below 0.5**"], dot: true },
     { box: "teach", h: "Prevention", b: "**Hand hygiene** by everyone. Line care, mouth care, food safety, no sick visitors." }], right: [
-    { steps: ["**Assess at once** and notify", "**Blood cultures**", "**IV antibiotics,** without waiting for results", "Watch for **sepsis**"] },
+    { steps: ["**Assess at once** and notify", "**Blood cultures**", "**IV antibiotics within 1 hour,** without waiting for results", "Watch for **sepsis**"] },
     { box: "safety", b: "**No rectal** temperatures or medications. **Teach clients:** no acetaminophen for a fever before calling for advice." }], src: "Sources: Alberta Health Services (2014); Health PEI (2025); Public Health Agency of Canada (2012), for hand hygiene.",
     n: `The neutrophil count is in × 10⁹/L. Neutrophils make pus, redness and swelling, so there may be very few local signs.
 
@@ -295,7 +295,7 @@ RN level: chapter question 27, which client to assess first.` });
   S({ k: "20.7 Blood components", t: "Four components, four different rules", max: 20, body: [
     { table: [["Component", "Given for", "How long"], ["**Red cells**", "Symptomatic anemia, acute blood loss", "Usually **1.5–2 hours,** up to 4 if at risk of overload"], ["**Platelets**", "Bleeding or prevention when platelets are low. **Never refrigerate**", "About **60 minutes**"], ["**Plasma**", "Bleeding with several factors low", "Usually **30 minutes to 2 hours**"], ["**Cryoprecipitate**", "**Low fibrinogen** with bleeding", "**10–30 minutes**"]], w: [2.6, 5.2, 4.4], less: 0 },
     { box: "key", h: "Red cells, platelets and plasma", b: "**50 mL/h for the first 15 minutes.** Each unit is finished **within 4 hours of issue**." }], src: "From Table 20.14 of the chapter. On times and rates: O'Reilly (2020).",
-    n: `Platelets are also given before a procedure or for poor platelet function. Plasma is also given before a procedure with multiple factor deficiencies; it is frozen, so thawing takes time.
+    n: `Platelets are also given before a procedure or for poor platelet function. Plasma is also given before a procedure with multiple factor deficiencies; it is frozen, so thawing takes time. For low fibrinogen, fibrinogen concentrate, a plasma protein product, is now the preferred product (Callum et al., 2023).
 
 Canadian Blood Services collects, tests and distributes blood everywhere except Quebec, where Héma-Québec runs the system.
 
@@ -321,14 +321,14 @@ A capable client makes their own treatment decision, and their refusal must be r
 
 Ms. Abebe (chapter question 36): respect the refusal, document the discussion, and work with her on acceptable alternatives such as iron, an ESA, tranexamic acid and limiting blood draws. Her husband does not decide: she is capable. Her wish still stands if she later becomes drowsy.
 
-In a true emergency, when the client cannot consent and no substitute decision-maker is available, agency policy guides treatment unless the team knows of a prior expressed wish.` });
+In a true emergency, when the client cannot consent and no substitute decision-maker is available, Ontario's Health Care Consent Act, 1996 allows treatment without consent (CNO, 2025a), unless the team knows of a prior expressed wish.` });
   S({ k: "20.7 Giving blood safely", t: "Check, start slowly and stay", split: .58, max: 21, left: [
     { steps: ["**Order and consent**", "**Vital signs** within 30 minutes before; dedicated line", "Collect the unit **only when ready**", "**Bedside check** with the client: name, ID number, ABO and Rh, unit number, expiry, bag", "**50 mL/h for 15 minutes.** Stay, or observe closely", "**Repeat vital signs** at 15 minutes; increase the rate **only if there is no reaction**"] }], right: [
-    { box: "safety", h: "Never in the line", b: "**Medications** or **dextrose**. Use 0.9% sodium chloride and a **170–260 micron** filter." },
+    { box: "safety", h: "Never in the line", b: "**Medications,** dextrose or any IV solution other than **0.9% sodium chloride**. Use a **170–260 micron** filter." },
     { box: "scope", h: "When a UCP takes vital signs", b: "Say **when,** and **what to report right away**. You assess." }], src: "Sources: O'Reilly (2020); College of Nurses of Ontario (2025b), for unregulated care providers.",
     n: `Most ABO-incompatible transfusions are caused by clerical errors (Laureano et al., 2022). If possible, ask the client to state and spell their name and give their date of birth. Follow your agency's rule for a second checker or electronic identification. Check special requirements such as irradiated units, and assess first for fever, rash, dyspnea or crackles.
 
-IV: 20 to 22 gauge for routine adult transfusions; 16 to 18 gauge for rapid. Stay for the first 5 to 15 minutes. Treat any change within 6 hours of transfusion as a possible adverse event and report it. Document times, unit number, volume and vital signs.
+IV: 20 to 22 gauge for routine adult transfusions; 16 to 18 gauge for rapid. Stay for the first 5 to 15 minutes. Treat any change within 6 hours of transfusion as a possible adverse event and report it. Circulatory overload can appear up to 12 hours after the transfusion. Document times, unit number, volume and vital signs.
 
 RN calculation, question 34: 290 mL over 3 hours. 12.5 mL runs in the first 15 minutes; 277.5 mL over 2.75 hours is 101 mL/h.
 

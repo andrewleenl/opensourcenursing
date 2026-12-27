@@ -37,17 +37,19 @@ Do not reveal what happens next.` });
   S({ k: "Introduction", t: "Two arms that work together", max: 22, body: [
     { cards: [{ h: "Innate: fast, not specific", c: "accent3", b: ["Skin and mucous membranes", "**Neutrophils,** macrophages, mast cells", "Acts within **minutes to hours**"] }, { h: "Adaptive: slower, specific, remembers", c: "accent5", b: ["**B cells** make antibodies", "**CD4 helper T cells** coordinate it all", "**CD8 T cells** kill infected cells"] }], dot: true },
     { table: [["Test", "Typical adult range"], ["Absolute neutrophil count (ANC)", "3.0–5.8 × 10⁹/L"], ["CD4 count", "500–2,000 × 10⁶/L"]], w: [6, 6], less: 0 }], src: "Sources: Royal College of Physicians and Surgeons of Canada (2018), for the ANC; Medical Council of Canada (2020), for the CD4 count.",
-    n: `Infection risk climbs once the neutrophil count is below 1.5 and becomes likely below 0.5 (Canadian Cancer Society, n.d.). A CD4 count of 200 or lower defines AIDS. Ranges vary between laboratories.
+    n: `Infection risk climbs once the neutrophil count is below 1.5 and becomes likely below 0.5 (Canadian Cancer Society, n.d.). A CD4 count below 200 defines AIDS. Ranges vary between laboratories.
 
 Lymph nodes enlarge when they respond to infection or cancer, so palpate the cervical, axillary and inguinal nodes. The spleen defends against blood-borne bacteria, especially encapsulated organisms.
 
 Each disease in this chapter is a failure of control: a failure to respond, a misdirected response, or loss of the CD4 cells at the centre.` });
   S({ k: "21.1 Memory", t: "The second meeting is faster and stronger", split: .42, max: 21, left: [
-    { ul: ["**First exposure:** days to weeks to peak", "**Next time:** sooner, higher, longer", "This is how **vaccines** protect", "It is also why **allergic reactions** often get worse"] },
+    { ul: ["**First exposure:** days to weeks to peak", "**Next time:** sooner, higher, longer", "This is how **vaccines** protect", "It is also why an **allergic reaction** needs an earlier exposure"] },
     { box: "meds", h: "Live vaccines", b: "Generally **withheld** in severe immunosuppression. **Check first.**" }], right: [{ fig: "f2" }], src: "From section 21.1 of the chapter.",
     n: `Memory B and T cells are already waiting at the second exposure. Without enough helper cells, B cells make weaker antibody responses and cytotoxic T cells are poorly activated. This is the core of HIV infection.
 
 Active immunity comes from the person's own response: infection or vaccination, slow to start, long-lasting. Passive immunity uses ready-made antibodies: across the placenta, in breast milk, or by injection such as rabies immune globulin; immediate, but it wanes.
+
+Live vaccines include measles–mumps–rubella, varicella, rotavirus, live attenuated influenza, yellow fever, oral typhoid and BCG; the recombinant zoster vaccine is not live. The severity of the next allergic reaction cannot be predicted from the last one.
 
 Live vaccines are withheld or timed carefully in advanced HIV, high-intensity immunosuppression and transplant recipients. Inactivated vaccines are safe but may produce weaker responses. Check the immunization guidance and the client's treatment with the prescriber or pharmacist.` });
 
@@ -58,14 +60,16 @@ Live vaccines are withheld or timed carefully in advanced HIV, high-intensity im
 
 Drug examples: tacrolimus [calcineurin inhibitor immunosuppressant], methotrexate [antimetabolite], infliximab [TNF inhibitor biologic], rituximab [anti-CD20 monoclonal antibody].
 
+No working spleen: a lifelong risk of sudden, overwhelming bloodstream infection. These clients need pneumococcal, meningococcal and Haemophilus influenzae type b vaccines, at least two weeks before a planned splenectomy.
+
 Older adults: immune function declines with age. Pneumonia or a urinary infection may show only as new confusion, falls or reduced intake. Up-to-date immunization and a low threshold for assessment protect them.` });
   S({ k: "21.2 Recognizing infection", t: "The usual signs may be missing", split: .5, max: 21, left: [
     { ul: ["No pus, little redness, **maybe no fever**", "**Small changes matter:** a modest temperature rise, new fatigue, cough, mild confusion, a slight drop in BP", "Check mouth, skin folds, perineum, lines, wounds, lungs, urine", "**Trend,** and escalate early"] }], right: [
-    { box: "safety", h: "Febrile neutropenia is an emergency", b: ["**Notify immediately**", "**Blood cultures,** without delaying antibiotics", "**IV antibiotics** as fast as possible", "**No rectal** temperatures or medications"], dot: true },
-    { box: "scope", h: "UCP, stable client", b: "Report **38.0 °C or higher** right away. **You** assess." }], src: "Sources: Alberta Health Services (2014), for febrile neutropenia; College of Nurses of Ontario (2025), for unregulated care providers.",
+    { box: "safety", h: "Febrile neutropenia is an emergency", b: ["**Notify immediately**", "**Blood cultures,** without delaying antibiotics", "**IV antibiotics** as fast as possible, within **1 hour** of triage", "**No rectal** temperatures or medications"], dot: true },
+    { box: "scope", h: "UCP, stable client", b: "Report **38.0 °C or higher** right away. **You** assess." }], src: "Sources: Alberta Health Services (2014), for febrile neutropenia; Taplitz et al. (2018), for the 1-hour target; College of Nurses of Ontario (2025), for unregulated care providers.",
     n: `Fever, redness and pus are made by the immune response itself. A client on high-dose prednisone may have a perforated bowel with only mild tenderness.
 
-Definition in adults receiving cancer treatment: a temperature higher than 38.3 °C, or higher than 38.0 °C for more than one hour, with chemotherapy in the past month and a neutrophil count below 0.5. It needs an immediate complete blood count. Monitor for sepsis.
+Definition in adults receiving cancer treatment: a temperature higher than 38.3 °C, or higher than 38.0 °C for more than one hour, with chemotherapy in the past month and a neutrophil count below 0.5, or below 1.0 and expected to fall below 0.5 within 48 hours. It needs an immediate complete blood count. Monitor for sepsis.
 
 Priorities in order: recognize infection early; prevent it, with hand hygiene, standard precautions, aseptic line care and removing devices as soon as they are not needed; protect nutrition and skin; give growth factors and antimicrobials on time; teach. Tell the UCP exactly which findings to report.
 
@@ -86,7 +90,9 @@ Then try chapter questions 11 and 18.` });
   S({ k: "21.4 Hives and angioedema", t: "Swelling of the tongue is an airway emergency", split: .55, max: 21, left: [
     { cards: [{ h: "Hives", c: "accent3", b: ["Raised, **itchy** wheals", "Each wheal usually fades within **24 hours**"] }, { h: "Angioedema", c: "accent2", b: ["Deeper: lips, tongue, eyelids", "**Tight or painful,** less itch"] }], dot: true },
     { box: "meds", h: "New lip or tongue swelling on an ACE inhibitor", b: "**Hold the dose. Urgent airway assessment.** Report to the prescriber **at once,** even after years on the drug." }], right: [{ fig: "f4" }], src: "Sources: Cardona et al. (2020); Bausch Health, Canada Inc. (2021).",
-    n: `ACE inhibitor angioedema comes from bradykinin, not histamine. It usually has no hives and does not respond to antihistamines, corticosteroids or epinephrine in the usual way. It needs airway protection and specialist therapies. The product monograph directs that the drug be stopped immediately.
+    n: `On darker skin the redness of hives may not show: look in good light, feel for raised areas and ask about itch.
+
+ACE inhibitor angioedema comes from bradykinin, not histamine. It usually has no hives and does not respond to antihistamines, corticosteroids or epinephrine in the usual way. It needs airway protection and specialist therapies. The product monograph directs that the drug be stopped immediately.
 
 Allergic rhinitis: avoid the allergen; intranasal corticosteroid; a less sedating antihistamine such as cetirizine. Diphenhydramine [first-generation antihistamine] raises the risk of confusion, urinary retention and falls in older adults, so question its routine use.
 
@@ -127,7 +133,7 @@ Document times, update the allergy record and report the drug reaction.
 
 No response to repeated IM doses: escalate to the critical care team at once and keep reassessing.
 
-Advanced, optional for PN students: an epinephrine infusion titrated by critical care.` });
+Advanced, optional for PN students: an epinephrine infusion titrated by critical care. For a client on a beta-blocker who does not respond well to epinephrine, the team may also give glucagon, although the evidence is very limited.` });
   S({ k: "21.4 Clinical safety", t: "Five epinephrine traps", max: 21, body: [
     { table: [["Trap", "Do this instead"], ["**Wrong route:** pushed IV", "**IM,** anterolateral thigh"], ["**Wrong strength:** 0.1 mg/mL is for cardiac arrest", "**1 mg/mL** for IM. Read the label aloud, **confirm with a colleague**"], ["**Delay:** waiting for an antihistamine to work", "Give it **now** under the order or directive"], ["**Posture:** sitting or standing them up", "Keep a hypotensive client **lying down**"], ["**Going home too soon**", "Follow observation orders, teach **return precautions**"]], w: [5.4, 6.6], less: 0 }], src: "From the Clinical Safety box in section 21.4.",
     n: `Epinephrine [alpha- and beta-adrenergic agonist] is a high-alert medication. An undiluted 1 mg/mL dose pushed IV can cause severe hypertension, ventricular dysrhythmias and myocardial infarction. IV epinephrine is used only by critical care teams on continuous cardiac monitoring.
@@ -163,7 +169,7 @@ Before you perform an activity, check your authority, your competence and the co
 
 Check the expiry date and keep it at room temperature, not in the car. Read food labels every time, wear medical identification, and tell every provider and pharmacist.
 
-Every client discharged after anaphylaxis should receive a prescription for an auto-injector and a referral to an allergist or immunologist. In Canada they come as 0.15 mg, 0.3 mg and 0.5 mg.
+Every client discharged after anaphylaxis should receive a prescription for an auto-injector and a referral to an allergist or immunologist. In Canada auto-injectors are now marketed in 0.15 mg and 0.3 mg doses; the 0.5 mg device was recalled and is no longer marketed. A 2 mg epinephrine nasal spray is authorized for people who weigh 30 kg or more. Teach the device the client actually has.
 
 Children: 0.01 mg/kg. The 0.15 mg device is suggested for a child under 15 kg when no lower dose is available. Infants may have no hives: watch for irritability, drowsiness and vomiting after a new food.
 
@@ -177,6 +183,8 @@ Before this slide, ask chapter question 17. Then try question 8.` });
     n: `About 10% of people report a penicillin allergy. Either an intolerance was mislabelled, or IgE-mediated allergy faded over time.
 
 Low risk: the label can usually be corrected or removed. Intermediate: referral for allergy assessment, skin testing and supervised challenge. High: Stevens-Johnson syndrome, toxic epidermal necrolysis or DRESS (drug reaction with eosinophilia and systemic symptoms) needs strict avoidance of beta-lactams, and skin testing is contraindicated.
+
+Cross-reactivity between penicillins and cephalosporins is low and depends mainly on a shared side chain; cefazolin has a unique side chain (Jeimy et al., 2020). Do not assume that every cephalosporin is unsafe: clarify, document, and let the prescriber and pharmacist choose.
 
 MRSA is methicillin-resistant Staphylococcus aureus.
 
@@ -198,7 +206,7 @@ Then try chapter question 15.` });
   S({ k: "21.5 Tuberculin skin test", t: "Measure the firm part, not the redness", split: .48, max: 21, left: [
     { ul: ["**Intradermal,** inner forearm: a pale wheal **6 to 10 mm**", "Read at **48 to 72 hours**", "**Palpate** and record **millimetres,** even 0"] },
     { box: "key", h: "Positive", b: "**5 mm** or more: HIV, recent close contact, some X-ray changes. **10 mm** or more: most others" }], right: [{ fig: "f7" }], src: "Source: Campbell et al. (2022).",
-    n: `The test uses a delayed, type IV reaction on purpose. Dose: 0.1 mL, 5 tuberculin units. The X-ray change is fibronodular disease. Recent close contact means contact with a person who has infectious TB.
+    n: `The test uses a delayed, type IV reaction on purpose. Dose: 0.1 mL, 5 tuberculin units. The X-ray change is fibronodular disease. Recent close contact means contact with a person who has infectious TB. The 5 mm threshold also applies before an organ transplant or treatment with a TNF inhibitor or other immunosuppressive drug, and in stage 4 or 5 chronic kidney disease.
 
 A positive test shows infection, not active disease, so further evaluation is always needed. Severe immunosuppression can cause a false-negative.
 
@@ -213,7 +221,7 @@ Before this slide, ask chapter question 12: 7 mm of induration and 15 mm of redn
 
 Points to listen for: the marked drop in SpO₂ with exertion, diffuse infiltrates and thrush. Offer an HIV test as part of the workup. Chapter question 19. She agrees to the test; results come later.` });
   S({ k: "21.6 Pathophysiology", t: "HIV enters the CD4 cell and stays", split: .5, max: 21, left: [
-    { steps: ["**Attaches** to the CD4 receptor and enters", "**Reverse transcriptase** copies RNA into DNA", "**Integrase** puts it into the cell's own DNA: **permanent**", "**Protease** finishes new virus", "**CD4 cells are lost**"] },
+    { steps: ["**Attaches** to the CD4 receptor and enters", "**Reverse transcriptase** copies RNA into DNA", "**Integrase** puts it into the cell's own DNA: **permanent**", "**Protease** finishes new virus", "Result: **CD4 cells are lost**"] },
     { box: "meds", b: "Each **enzyme** is a drug target." }], right: [{ fig: "f8" }], src: "From section 21.6 of the chapter.",
     n: `Reverse transcriptase makes frequent errors, producing many slightly different viruses. This is the root of drug resistance.
 
@@ -221,8 +229,8 @@ Going Deeper, RN required and PN optional: some infected CD4 cells rest with the
 
 HIV is carried in blood, semen, pre-seminal fluid, rectal fluid, vaginal fluid and breast milk. It is not transmitted by saliva, sweat, tears, casual contact, dishes, toilets or insects.` });
   S({ k: "21.6 Natural history", t: "Viral load is the speed, CD4 is the damage", split: .4, max: 21, left: [
-    { ul: ["**Acute:** viral load surges; most infectious", "**Latency:** years of few symptoms, **CD4 slowly falls**", "**AIDS:** CD4 **200 or lower,** or a defining infection or cancer"] },
-    { box: "key", h: "With treatment", b: "Viral load falls below detection. CD4 recovers. Life expectancy is **near normal**." }], right: [{ fig: "f9" }], src: "From section 21.6 of the chapter. On the AIDS definition: National Library of Medicine (n.d.).",
+    { ul: ["**Acute:** viral load surges; most infectious", "**Latency:** years of few symptoms, **CD4 slowly falls**", "**AIDS:** CD4 **below 200,** or a defining infection or cancer"] },
+    { box: "key", h: "With treatment", b: "Viral load falls below detection. CD4 recovers. Life expectancy is **near normal**." }], right: [{ fig: "f9" }], src: "From section 21.6 of the chapter. On the AIDS definition: Centers for Disease Control and Prevention (1992).",
     n: `The graph shows untreated infection: the red line is viral load, the blue line the CD4 count. CD4 is in × 10⁶/L, the same number as cells per cubic millimetre. Without treatment, death usually follows within a few years of reaching AIDS.
 
 With effective therapy started early, most people never reach the AIDS stage. Recovery is slower and may be incomplete when treatment starts at a very low count.
@@ -241,7 +249,7 @@ Then try chapter questions 30 and 32.` });
   S({ k: "21.7 Prevention", t: "PrEP before, PEP within 72 hours, U=U when suppressed", max: 21, body: [
     { cards: [{ h: "PrEP", c: "accent3", b: ["Daily tablet **before** exposure", "HIV, kidney and STI checks"] }, { h: "PEP", c: "accent2", b: ["**Within 72 hours;** sooner is better", "**28 days,** after a moderate- or high-risk exposure"] }, { h: "U=U", c: "accent5", b: ["On treatment, viral load **stays suppressed**", "**No sexual transmission**"] }], dot: true },
     { box: "safety", h: "Needlestick", b: "**Rinse under running water, wash gently** with soap and water. **Report immediately,** following the employer's protocol." }], src: "Sources: Tan et al. (2025), for PrEP and PEP; Public Health Agency of Canada (2021), for U=U; Canadian Centre for Occupational Health and Safety (2024).",
-    n: `PrEP is pre-exposure prophylaxis: daily tenofovir disoproxil fumarate/emtricitabine 300/200 mg is one highly effective option for people at increased risk. HIV testing is needed before starting and regularly while taking it.
+    n: `PrEP is pre-exposure prophylaxis: daily tenofovir disoproxil fumarate/emtricitabine 300/200 mg is one highly effective option for people at increased risk. Other options are on-demand dosing, daily tenofovir alafenamide/emtricitabine and long-acting injectable cabotegravir. HIV testing is needed before starting and regularly while taking it.
 
 U=U: undetectable equals untransmittable. Treatment is prevention. Condoms still protect against other sexually transmitted infections. Prenatal testing and treatment in pregnancy prevent most transmission to the infant.
 
@@ -254,7 +262,7 @@ Then try chapter questions 31 and 35. RN level: question 34.` });
 
 Brain infections include cryptococcal meningitis and cerebral toxoplasmosis; neck stiffness may be absent. Use seizure precautions.
 
-Prophylaxis against Pneumocystis starts when CD4 is below 200 or with a history of oropharyngeal candidiasis: sulfamethoxazole-trimethoprim, one double-strength tablet daily. Check which strength is ordered and supplied. Chapter question 28.
+Prophylaxis against Pneumocystis starts when CD4 is below 200: sulfamethoxazole-trimethoprim, one double-strength tablet daily. Treatment of the pneumonia itself lasts 21 days, with a corticosteroid added when the PaO₂ on room air is below 70 mmHg. Check which strength is ordered and supplied. Chapter question 28.
 
 RN level: question 36, which client to assess first.` });
   S({ dark: true, k: "Ms. Petrov · results", t: "“No one can ever find out.”", max: 22, body: [
@@ -273,7 +281,7 @@ At 22:00 her SpO₂ is 88% at rest: apply oxygen first, to her prescribed target
     { box: "teach", b: "“Many people find it hard to take medicine every day; **how many doses have you missed** in the past week?”" }], src: "From Table 21.16 and section 21.8. See also Panel on Antiretroviral Guidelines for Adults and Adolescents (n.d.).",
     n: `Start as soon as possible after diagnosis, whatever the CD4 count. Most first regimens pair an integrase inhibitor with two nucleoside reverse transcriptase inhibitors, often as one daily tablet. Check the viral load about 4 weeks after starting, then regularly: a rising load suggests missed doses or resistance.
 
-Bictegravir: take antacids and calcium, iron or magnesium supplements at least 2 hours apart, or together with food (Gilead Sciences Canada, Inc., 2025). Never stop or omit hepatitis B-active drugs without the prescriber. Abacavir hypersensitivity: fever, rash, gut or respiratory symptoms in the first weeks. Rilpivirine needs a meal and no proton-pump inhibitor. Boosters also affect anticoagulants.
+Bictegravir: take antacids and calcium, iron or magnesium supplements at least 2 hours apart, or together with food (Gilead Sciences Canada, Inc., 2025). Dolutegravir: take it 2 hours before or 6 hours after them; with food, it can be taken at the same time as calcium or iron (ViiV Healthcare ULC, 2024). Never stop or omit hepatitis B-active drugs without the prescriber. Abacavir hypersensitivity: fever, rash, gut or respiratory symptoms in the first weeks. Rilpivirine needs a meal and no proton-pump inhibitor. Boosters also affect anticoagulants.
 
 For candidiasis: fluconazole [azole antifungal] has many drug interactions; monitor liver enzymes and the QT interval. Nystatin suspension: swish and hold in the mouth before swallowing.
 
@@ -302,7 +310,7 @@ It is more likely when treatment starts at a very low CD4 count. Most IRIS is ma
 Going Deeper, RN required and PN optional: for most opportunistic infections, therapy starts within about two weeks of starting treatment for the infection. Cryptococcal meningitis is the exception: waiting until about five weeks after diagnosis improved survival (Boulware et al., 2014).` });
   S({ k: "21.8 Stigma and equity", t: "Stigma keeps people from care", max: 21, body: [
     { cards: [{ h: "What you do", c: "accent5", b: ["Say “**person living with HIV**”", "**Same precautions** as for every client. No extra gowns or signs just for HIV", "**Protect confidentiality** in talk, records, handover", "**Correct** colleagues' outdated fears"] }, { h: "Culturally safe care", c: "accent3", b: ["The client defines **what is safe**", "**Indigenous-led** programs, Elders if wished", "**Low-barrier and self-testing** in remote areas"] }], dot: true },
-    { box: "canada", b: "New diagnoses in 2023 with race or ethnicity reported: **27.6% Black** people, **19.6% Indigenous** Peoples, far above their share of the population. The causes are **colonization, racism and unequal access,** not individual failings." }], src: "Source: Public Health Agency of Canada (2024d), for 2023.",
+    { box: "canada", b: "New diagnoses in 2023 with race or ethnicity reported: **27.6% Black** people, **19.6% Indigenous** Peoples, far above their share of the population. The causes are **colonization, racism and unequal access,** not individual failings." }], src: "Source: Public Health Agency of Canada (2024b), for 2023.",
     n: `The percentages are of diagnoses for which race or ethnicity was reported; the Agency cautions that the data are incomplete.
 
 HIV is reportable in every province and territory. Beyond that, the client controls who learns their status. Share health information only for therapeutic reasons and only as privacy law and standards allow (College of Nurses of Ontario, 2026a). Partner notification can be done by the client, by public health or jointly.
@@ -320,5 +328,5 @@ Points to listen for: exertional desaturation, thrush, weight loss and no respon
 Closing activity, two minutes: in pairs, one student describes a client with anaphylaxis and the other states the first three actions. Then swap.
 
 For next time: Case 1 and Case 2 online, and the practice questions for sections 21.1 to 21.8.`);
-  d.closing(["Alberta", "Bausch", "Boulware", "Campbell", "Canadian Cancer", "Canadian Centre", "Cardona", "CATIE. (2024", "CATIE. (2025)", "College of Nurses of Ontario. (2026c)", "College of Nurses of Ontario. (2025)", "College of Nurses of Ontario. (2026a)", "Gilead", "Li, L", "McCullagh", "Medical Council", "National Library", "Ontario HIV", "Panel on Antiretroviral", "Public Health Agency of Canada. (2013)", "Public Health Agency of Canada. (2021", "Public Health Agency of Canada. (2024d)", "Royal College", "Shaker", "Tan"]);
+  d.closing(["Alberta", "Bausch", "Boulware", "Campbell", "Canadian Cancer", "Canadian Centre", "Cardona", "CATIE. (2024", "CATIE. (2025)", "Centers for Disease", "College of Nurses of Ontario. (2026c)", "College of Nurses of Ontario. (2025)", "College of Nurses of Ontario. (2026a)", "Gilead", "Jeimy, S., Ben", "Li, L", "McCullagh", "Medical Council", "Ontario HIV", "Panel on Antiretroviral", "Public Health Agency of Canada. (2013)", "Public Health Agency of Canada. (2021", "Public Health Agency of Canada. (2024b)", "Royal College", "Shaker", "Tan", "Taplitz", "ViiV"]);
 };

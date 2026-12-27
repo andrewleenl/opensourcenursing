@@ -48,7 +48,7 @@ Try it: what is the MAP at 92/48? 48 plus one-third of 44, about 63 mmHg.` });
 
   d.part("Recognizing deterioration");
   S({ k: "6.1 Reading the trend", t: "Deterioration is a trend, not a number", max: 20, big: true, body: [
-    { table: [["What changes", "What it can mean", "What you do"], ["**Respiratory rate** climbing", "Often the first sign: acidosis, low oxygen, pain, fever", "**Count** 30 to 60 seconds; report the trend"], ["**Heart rate** climbing", "Falling stroke volume", "Look for bleeding or fluid loss; shock index"], ["**New confusion**, restlessness", "Poor brain perfusion, low oxygen, low glucose", "Check **glucose and SpO₂**; escalate"], ["**Urine** below 0.5 mL/kg/h", "Poor kidney perfusion", "Check for a blocked catheter or retention; report"], ["**“Something is wrong”**", "Can come before the numbers change", "Full vital signs; escalate if concerned"]], w: [3.2, 4.2, 4.4], less: 0 }], src: "From section 6.1 and Table 6.4 of the chapter.",
+    { table: [["What changes", "What it can mean", "What you do"], ["**Respiratory rate** climbing", "Often the first sign: acidosis, low oxygen, pain, fever", "**Count** a full 60 seconds; report the trend"], ["**Heart rate** climbing", "Falling stroke volume", "Look for bleeding or fluid loss; shock index"], ["**New confusion**, restlessness", "Poor brain perfusion, low oxygen, low glucose", "Check **glucose and SpO₂**; escalate"], ["**Urine** below 0.5 mL/kg/h", "Poor kidney perfusion", "Check for a blocked catheter or retention; report"], ["**“Something is wrong”**", "Can come before the numbers change", "Full vital signs; escalate if concerned"]], w: [3.2, 4.2, 4.4], less: 0 }], src: "From section 6.1 and Table 6.4 of the chapter.",
     n: `Compare every set with the client's baseline and the previous few sets.
 
 Failure to rescue is death after a complication that could have been recognized and treated. Common causes: a respiratory rate that was estimated, values not compared with earlier ones, a busy shift, and doubt about whether a finding is bad enough to call.
@@ -59,7 +59,7 @@ Beta-blockers, pacemakers and older age blunt the heart rate.
 
 Older adults: a "normal" blood pressure can be a large drop for someone whose usual systolic is 160 mmHg. Children: hypotension is a late, pre-arrest sign. Pregnancy: a client may lose a lot of blood before vital signs change; after 20 weeks, use left lateral tilt rather than lying flat.` });
   S({ k: "6.1 Peripheral perfusion", t: "Ten seconds at the bedside", split: .54, max: 22, left: [{ fig: "f4" }], right: [
-    { ul: ["Press until it blanches, then release", "More than about **2 to 3 seconds** is slow", "Feel for **cool, clammy** skin", "Look for **mottling**, often at the knees first"] },
+    { ul: ["Press until it blanches, then release", "More than **2 seconds** is slow", "Feel for **cool, clammy** skin", "Look for **mottling**, often at the knees first"] },
     { box: "safety", b: "A cold finger with a poor waveform gives an SpO₂ you **cannot trust**." }],
     n: `Slow refill with cool, mottled or clammy skin tells you the body is shutting down blood flow to the periphery.
 
@@ -72,19 +72,19 @@ Activity: students test their own capillary refill now, then again after holding
     { cards: [{ h: "Score 5 or 6, or 3 in one sign", c: "accent4", b: ["**Urgent** response"] }, { h: "Score 7 or more", c: "accent2", b: ["**Emergency** response"] }] },
     { ul: ["**New confusion** scores 3 on its own", "**Shock index** = heart rate ÷ systolic. **Above 0.9** is a warning"] },
     { box: "judgment", b: "Worried about a client with a low score? **Escalate anyway.**" }], src: "On NEWS2: Royal College of Physicians (2017, 2020). On the shock index: Padkins et al. (2024).",
-    n: `These are NEWS2 thresholds. Several Canadian centres use the Hamilton Early Warning Score (HEWS). Learn the tool your hospital uses.
+    n: `These are NEWS2 thresholds. NEWS2 is for adults aged 16 or older who are not pregnant; use your hospital's pediatric and obstetric early warning tools for children and pregnant clients. Several Canadian centres use the Hamilton Early Warning Score (HEWS). Learn the tool your hospital uses.
 
 A guessed respiratory rate gives false reassurance.
 
 NEWS2 has a separate SpO₂ scale for clients with a prescribed target of 88 to 92%. A threshold can be changed for one client only after the team assesses and documents it.
 
-Shock index example: a heart rate of 108 and a systolic pressure of 112 give 0.96, while each number still looks acceptable. Ontario's massive hemorrhage recommendations list a shock index of more than 1.0 to 1.4 among the triggers for a massive hemorrhage protocol (Ontario Regional Blood Coordinating Network, 2025).
+Shock index example: a heart rate of 108 and a systolic pressure of 112 give 0.96, while each number still looks acceptable. Ontario's massive hemorrhage recommendations list the shock index, with a cut-off between 1.0 and 1.4, among the triggers for a massive hemorrhage protocol (Ontario Regional Blood Coordinating Network, 2025).
 
 qSOFA predicts outcome in suspected infection. It is not recommended on its own as a screening test.
 
 Try it: work out the shock index for Mr. Thibault at 0200. It is 98 divided by 124, below 0.9.` });
   S({ k: "6.1 and 6.3 Escalation", t: "Who to call, and how fast", max: 20, big: true, body: [
-    { table: [["Notify the MRP promptly", "Call rapid response now"], ["NEWS2 5 or 6, or 3 in one sign", "**NEWS2 7 or more**"], ["Shock index above 0.9", "**Systolic 90 or less, or MAP below 65 mmHg**"], ["Lactate above range, up to 4.0 mmol/L", "**Lactate above 4.0 mmol/L**"], ["Urine below 0.5 mL/kg/h for 2 hours", "**New confusion** or drowsiness"], ["RPN consults the RN", "**Rate 25 or more, or 8 or less;** SpO₂ below target on oxygen"]], w: [5, 6.4], less: 0 },
+    { table: [["Notify the MRP promptly", "Call rapid response now"], ["NEWS2 5 or 6, or 3 in one sign not listed at right", "**NEWS2 7 or more**"], ["Shock index above 0.9", "**Systolic 90 or less, or MAP below 65 mmHg**"], ["Lactate above range, or above 2 in suspected infection, up to 4.0 mmol/L", "**Lactate above 4.0 mmol/L**"], ["Urine below 0.5 mL/kg/h for 2 hours", "**New confusion** or drowsiness"], ["RPN consults the RN", "**Rate 25 or more, or 8 or less;** SpO₂ below target on oxygen"]], w: [5, 6.4], less: 0 },
     { box: "safety", b: "**You never need permission** to call when criteria are met, or when you are seriously concerned." }], src: "From Table 6.10 of the chapter. MRP: most responsible provider.",
     n: `Left column: use SBAR, expect assessment within 60 minutes (Royal College of Physicians, 2020), and increase vital signs to at least hourly.
 
@@ -92,7 +92,7 @@ Right column: stay with the client, monitor continuously, and prepare IV access,
 
 Also in Table 6.10. Stridor, facial or tongue swelling, wheeze, or hypotension after a new drug, blood product or allergen: treat as anaphylaxis. Hypotension with distended neck veins and absent breath sounds on one side, or muffled heart sounds: suspect tension pneumothorax or tamponade, and call the response team or a code immediately. Unresponsive, no normal breathing, or no pulse: call a code blue and start CPR.
 
-New confusion scores 3 on NEWS2, and it is also a reason to call the response team now.` });
+New confusion scores 3 on NEWS2, and it is also a reason to call the response team now. If a finding fits more than one row of the table, follow the more urgent row.` });
   S({ k: "6.1 SBAR", t: "Priya, the charge nurse, calls about Mrs. Leblanc", max: 20, big: true, body: [
     { table: [["SBAR", "What Priya says"], ["Situation", "“… I'm calling about Marie Leblanc in room 612, day 2 after a laparoscopic bowel resection. …”"], ["Background", "“She's 78 … Her usual blood pressure is in the 140s. …”"], ["Assessment", "“Heart rate 104 up from 88, blood pressure 118/76 down from 142/80, respiratory rate 24 … I'm worried about sepsis …”"], ["Recommendation", "“I'd like the team to assess her now. …”"]], w: [2.2, 9], less: 0 },
     { box: "ask", h: "Your turn", b: "Which single finding should have triggered escalation, even if every other vital sign had been normal?" }],
@@ -126,7 +126,7 @@ When a client becomes unstable, care is often transferred to an RN, or the RN wo
 
 The distributive column describes early septic shock: preload is low to normal, and cardiac output is often normal or high once fluids are given. The skin is cool and mottled later. Vasopressors are part of treatment. Neurogenic shock is the third distributive form.
 
-Obstructive neck veins are distended in tension pneumothorax, tamponade and massive pulmonary embolism; they may be flat if the client is also hypovolemic.
+Obstructive neck veins are distended in tension pneumothorax, tamponade and massive pulmonary embolism; they may be flat if the client is also hypovolemic. Ventricular filling (preload) is still low in obstructive shock: the ventricles cannot fill even though the neck veins are distended.
 
 Risks across all types: older age, frailty, chronic heart, lung, kidney or liver disease, immunosuppression, recent surgery or devices, beta-blockers and anticoagulants. Long transport times, poverty, language barriers and racism can delay care.` });
   S({ k: "6.2 Stages", t: "The window is before the pressure falls", split: .5, max: 22, left: [
@@ -137,7 +137,7 @@ Treatment that starts while compensation still holds is much more likely to reve
 
 In the cell: oxygen falls below demand; cells switch to anaerobic metabolism and make lactate; ion pumps fail and potassium leaks out; capillaries leak; organs fail.
 
-Lactate: above 2.5 mmol/L is above the reference interval. Above 4.0 mmol/L is critical in many Canadian laboratories. It also rises with liver failure, seizures, intense exercise, an epinephrine infusion or metformin toxicity. A falling lactate over the first hours is reassuring.
+Lactate: above 2.5 mmol/L is above the reference interval. Above 4.0 mmol/L is critical in many Canadian laboratories. In a client with suspected infection, a lactate above 2 mmol/L already counts as abnormal and is reported. It also rises with liver failure, seizures, intense exercise, an epinephrine infusion or metformin toxicity. A falling lactate over the first hours is reassuring.
 
 Complications: acute kidney injury, acute respiratory distress syndrome, disseminated intravascular coagulation with clotting and bleeding at once, and failure of the liver, gut, heart and brain.` });
   S({ k: "6.3 Assessment", t: "ABCDE: find it, treat it, move on", split: .56, max: 22, left: [
@@ -157,6 +157,8 @@ Insert an indwelling catheter only when ordered and when hourly measurement is t
     n: `These are the five traps in the chapter's Clinical Safety box.
 
 Pacemakers and spinal cord injury also blunt a fast heart rate. A heart rate of 90 in a client taking metoprolol [beta-1 selective blocker] may represent a large sympathetic effort.
+
+Pulse oximeters can also read falsely high in people with darker skin (Chapter 12, section 12.5), so read the number together with the respiratory rate, work of breathing and mental status.
 
 A drowsy client may also be retaining carbon dioxide.
 
@@ -266,7 +268,7 @@ Salbutamol for wheeze that persists despite epinephrine. Avoid sedating antihist
 
 Anaphylaxis can occur without skin signs. Beta-blockers can blunt the response to epinephrine.
 
-Observation: up to 15% of reactions are biphasic, returning 1 to 48 hours later. Admit for at least 24 hours if severe, if more than two doses were needed, or if a drug was the cause. Document the allergy and report the reaction.` });
+Observation: up to 15% of reactions are biphasic, returning 1 to 48 hours later. A mild reaction that settled after one dose is monitored for 2 hours from its onset; a client who needed two doses is monitored for 6 hours or overnight. Admit for at least 24 hours if severe, if more than two doses were needed, or if a drug was the cause. Document the allergy and report the reaction.` });
   d.q("q23", { k: "6.7 Check your understanding", t: "Who needs more teaching?", why: [["D", "Symptoms can return. Call 911 after using the auto-injector, even if you feel better"], ["Not A", "Correct: carry two, and check the expiry dates"], ["Not B", "Correct: it works through clothing"], ["Not C", "Correct: every provider needs to know"]],
     n: "Read the question aloud. Remind students that they are looking for the statement that is wrong.", na: `The home plan: carry two auto-injectors. Use one at the first sign of trouble breathing, throat tightness, tongue swelling, faintness, or hives with vomiting. Call 911. Lie down with your legs raised, or sit up if breathing is hard. Do not stand or walk until help arrives. If symptoms do not improve in 5 to 15 minutes, use the second one. Review the plan every year.
 
@@ -285,7 +287,7 @@ Chapter 4 covers sepsis in full.` });
   S({ k: "6.7 Neurogenic shock", t: "Low pressure with a slow heart", max: 24, body: [
     { cards: [{ h: "What you see", c: "accent4", b: ["**Hypotension with bradycardia**", "**Warm, dry, pink** skin below the injury", "Poor temperature control"] }, { h: "What you do", c: "accent3", b: ["Spinal precautions; protect the airway", "Report low pressure or slow pulse **at once**", "Neck injury: atropine at the bedside for suctioning and turning"] }], dot: true },
     { box: "safety", b: "In a hypotensive trauma client, look for **bleeding first**." }], src: "Source: Dave et al. (2023).",
-    n: `Most often follows spinal cord injury in the cervical or upper thoracic cord, especially above T6. Vessels below the injury dilate, and the heart loses its sympathetic input.
+    n: `Most often follows spinal cord injury in the cervical or upper thoracic cord, especially above T6. Vessels below the injury dilate, and the heart loses its sympathetic input. In darker skin the pink colour may not show, so rely on the warmth and dryness.
 
 It is different from spinal shock, the temporary loss of all reflexes, sensation and movement below the injury.
 
@@ -296,8 +298,8 @@ Prevent hypothermia, pressure injuries and venous thromboembolism.
 Chapter question 31: a 23-year-old man with a C5 injury, blood pressure 84/48, heart rate 46, warm dry skin. Neurogenic shock.` });
   S({ k: "6.7 Canadian context", t: "Assumptions can turn illness into shock", max: 22, split: .5, left: [
     { stat: "34 hours", b: "Brian Sinclair, of Sagkeeng First Nation, waited unattended in an emergency department in 2008. He died of a **treatable** bladder infection." }], right: [
-    { steps: ["**Ask,** don't assume", "**Vital signs and glucose** for every confused client", "Involve **family** as the client wishes", "Offer an **Indigenous patient navigator**"] }], src: "Sources: Lett (2013); Turpel-Lafond (2020).",
-    n: `Brian Sinclair was 45. Systemic racism, nursing shortages and a culture of indifference were among the factors discussed at the inquest.
+    { steps: ["**Ask,** don't assume", "**Vital signs and glucose** for every confused client", "Involve **family** as the client wishes", "Offer an **Indigenous patient navigator**"] }], src: "Sources: Preston (2014); Turpel-Lafond (2020).",
+    n: `Brian Sinclair was 45. Emergency department staff and security officers told the inquest that they had assumed he was intoxicated, homeless or already seen. The inquest report found that these assumptions were incorrect, and recommended ongoing cultural safety training for all health care workers.
 
 In British Columbia, the In Plain Sight review found widespread Indigenous-specific racism in health care, including in emergency departments.
 
@@ -314,6 +316,8 @@ Chapter question 35: a colleague says, "He probably just needs to sleep it off."
     n: `The seventh priority in the table is to document and hand over: times of recognition, escalation, interventions and responses.
 
 A non-rebreather mask needs 10 to 15 L/min and a reservoir bag that stays inflated. A client who needs one needs urgent assessment by the team.
+
+Tilting the whole bed head-down (the Trendelenburg position) is not recommended for shock.
 
 Fluids are drugs. After each bolus reassess heart rate, blood pressure, MAP, urine output, capillary refill, mental status, breath sounds and oxygen need. New crackles, a rising respiratory rate and oxygen need, distended neck veins or peripheral edema: report before giving more.
 
@@ -334,7 +338,7 @@ A rising lactate is another sign of too much vasoconstriction.
 
 Advanced content, optional for PN students. If norepinephrine leaks into the tissue: stop the infusion at that site, leave the catheter in to aspirate, and notify the prescriber for antidote orders such as phentolamine. Norepinephrine is the first-line vasopressor in septic shock. For a peripheral infusion, use a large, well-functioning vein above the wrist and check the site often.
 
-Try it (chapter question 34): arterial line 92/48. MAP is about 63 mmHg. Below a target of 65. For adults aged 65 or older, the 2026 guidelines suggest 60 to 65 mmHg.` });
+Try it (chapter question 34): cuff reading 92/48. MAP is about 63 mmHg. Below a target of 65. For adults aged 65 or older, the 2026 guidelines suggest 60 to 65 mmHg.` });
   S({ k: "6.8 Recovery", t: "Surviving shock is the start of recovery", split: .55, max: 22, left: [
     { ul: ["Weakness and tiredness for **weeks or months**", "Trouble with sleep, memory or mood", "A little more activity **each day**", "Bring a medication list to every visit"] },
     { box: "teach", h: "Fever with shivering, confusion or fast breathing?", b: "Get help right away, and ask: “I had sepsis before. **Could this be sepsis?**”" }], right: [{ fig: "walk" }], src: "On follow-up after sepsis: Prescott et al. (2026).",
@@ -351,5 +355,5 @@ Families: offer a quiet place and regular updates in plain language. Acknowledge
 Closing activity, two minutes: each student writes the sentence they will use to call for help when the numbers look fine but the client does not. Hear three or four.
 
 For next time: Case 1 and Case 2 online, and practice questions 6.1 to 6.8.`);
-  d.closing(["Abrams", "American College of Surgeons", "College of Nurses of Ontario. (2026b)", "Dave", "Institute for Safe", "Konstantinides", "Lett", "Li, L", "Ontario Regional", "Padkins", "Prescott", "Royal College of Physicians. (2017)", "Royal College of Physicians. (2020)", "Thrombosis Canada", "Turpel", "van Diepen", "Vincent"]);
+  d.closing(["Abrams", "American College of Surgeons", "College of Nurses of Ontario. (2026b)", "Dave", "Institute for Safe", "Konstantinides", "Li, L", "Ontario Regional", "Padkins", "Prescott", "Preston", "Royal College of Physicians. (2017)", "Royal College of Physicians. (2020)", "Thrombosis Canada. (2020)", "Turpel", "van Diepen", "Vincent"]);
 };
