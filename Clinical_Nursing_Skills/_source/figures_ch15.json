@@ -149,22 +149,22 @@
  },
  {
   "slug": "clean",
-  "commons_title": "US Navy 030401-N-4182M-001 Ensign Rachel Edelson, N.C., cleans the surgical wound of a coalition patient in one of the wards aboard the Military Sealift Command (MSC) hospital ship USNS Comfort (T-AH 20).jpg",
-  "file": "cns15_clean.webp",
-  "width": 1189,
-  "height": 1410,
-  "licence": "Public domain",
-  "licence_url": null,
-  "author": "Journalist Seaman Erica Mater, U.S. Navy",
-  "change": "Cropped.",
-  "crop": [
-   0,
-   0.06,
-   1,
-   1
-  ],
-  "alt": "Photograph of a nurse in gloves kneeling beside a client's lower leg. A long incision, closed with dark stitches, runs down the shin. One gloved hand holds a folded gauze against the skin beside the lower part of the incision, and the other steadies the foot. An old bloodstained dressing lies on a pad beside the foot.",
-  "caption": "Cleaning a closed incision with clean gloves and gauze. Clean from the cleanest part outward: first along the incision line, from the centre to each end, then beside it, then farther out in straight lines. Around a drain, start beside the drain and circle outward. One gauze, one stroke, then throw it away."
+  "commons_title": null,
+  "file": "cns15_clean_strokes_photo.jpg",
+  "width": 1600,
+  "height": 896,
+  "licence": "CC BY 4.0",
+  "author": "Glynda Rees Doyle and Jodie Anita McCutcheon",
+  "source": {
+   "kind": "Photos",
+   "title": "Cleanse wound; Cleanse around drain (Checklist 33)",
+   "url": "https://opentextbc.ca/clinicalskills/chapter/4-2-simple-dressing-change/",
+   "author": "Glynda Rees Doyle and Jodie Anita McCutcheon",
+   "place": "Clinical Procedures for Safer Patient Care",
+   "licence": "CC BY 4.0",
+   "licence_url": "https://creativecommons.org/licenses/by/4.0/"
+  },
+  "change": "Cropped and placed in two rows."
  },
  {
   "slug": "incision",

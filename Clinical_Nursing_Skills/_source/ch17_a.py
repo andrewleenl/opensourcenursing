@@ -14,7 +14,7 @@ INTRO = '''<p><strong>Perioperative</strong> means all the time around an operat
 ''' + table("Table 17.2 Consent for an operation in Ontario", ["Person", "Does", "Does not"], [
  ("Surgeon (or the person who proposes the treatment)", "Decides if the client is capable of this decision. Explains the nature of the operation, the benefits, the main risks and side effects, the other options, and what happens without it. Answers questions", "Hand this task to a nurse who only has the form"),
  ("Anesthesiologist", "Explains the anesthetic and its risks, and gets consent for it", "Rely on the consent for the operation alone"),
- ("Nurse", "Checks that consent is there, and that it matches the operation and the side. Asks the client to say it in their own words. Witnesses a signature if policy allows it. Calls the surgeon if there is doubt", "Explain the operation for the first time, or push a client who hesitates to sign"),
+ ("Nurse", "Checks that consent is there, and that it matches the operation and the side. Checks for consent to blood products, or a refusal. Asks the client to say it in their own words. Witnesses a signature if policy allows it. Calls the surgeon if there is doubt", "Explain the operation for the first time, or push a client who hesitates to sign"),
  ("Client", "Agrees, refuses, or changes their mind at any time, even on the stretcher. Has a trained interpreter if English is a barrier", "Lose that right by signing a form"),
 ], "Sources: <em>Health Care Consent Act, 1996</em>, ss. 10, 11; CNO ({y:consent}); University Health Network (2026) for the interpreter. A witness confirms only who signed. In an emergency, or when a client is not capable, other rules apply (Section 1.3).") + '''
 <h2 id="changed">What has changed</h2>
@@ -25,7 +25,7 @@ INTRO = '''<p><strong>Perioperative</strong> means all the time around an operat
  ("Dentures, glasses and hearing aids taken away early", "Keep them until the last moment, and give them back at once (Busse et al., 2025)", "17.1"),
  ("Stockings for every client", "Stockings add little for clients who also get a blood thinner (Shalhoub et al., 2020), and are not used after a stroke (Heart and Stroke Foundation of Canada, 2022)", "17.3"),
  ("Bed rest on the day of surgery", "Up in a chair the same day, if safe (Healthcare Excellence Canada, 2023)", "17.5"),
- ("Coughing hard every hour, for everyone", "Deep breaths and walking for all. Coughing for clients with mucus to clear (Strickland et al., 2013)", "17.5"),
+ ("Coughing hard every hour, for everyone", "Deep breaths and walking for all. Coughing for clients with mucus to clear (Strickland et al., 2013). The Canadian pathway for bowel surgery still encourages coughing exercises for all (Healthcare Excellence Canada, 2023), so follow your agency's plan", "17.5"),
  ("Waiting for bowel sounds before any food", "Early food is safe for most clients, also after bowel and gynecologic surgery (Charoenkwan et al., 2024; Healthcare Excellence Canada, 2023)", "17.2"),
  ("Cleaning or changing every new incision each day", "Leave the first dressing for 48 hours if it is dry (NICE, 2020; Tecson et al., 2025)", "17.6"),
 ]) + '''

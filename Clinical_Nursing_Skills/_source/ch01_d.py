@@ -2,13 +2,13 @@ from common import ref, about, link
 
 SUMMARY = '''<h2 id="takeaways">Key takeaways</h2>
 <ol class="takeaways">
-<li><strong>The routine comes with every skill.</strong> Before: check the plan, clean your hands, introduce yourself, identify, explain, obtain consent, give privacy, raise the bed. After: bed low, brakes on, call bell in reach, hands clean, document.</li>
+<li><strong>The routine comes with every skill.</strong> Before: check the plan and the risk, clean your hands, put on any PPE, introduce yourself, give privacy, identify, explain, obtain consent, raise the bed. After: gloves off and hands clean, bed low, brakes on, call bell in reach, hands clean again, document.</li>
 <li><strong>Two identifiers, every time.</strong> Ask the client to <em>tell</em> you their name and date of birth, then match them to the band and the order. A room number is never an identifier. If something does not match, stop.</li>
 <li><strong>Consent is a conversation.</strong> Explain the treatment, its benefits, risks and alternatives, and what may happen without it. Check with teach-back. A client can refuse or change their mind at any time.</li>
 <li><strong>There is no minimum age of consent in Ontario.</strong> Capacity depends on the decision and can change.</li>
 <li><strong>Ask how the client wants to communicate.</strong> Face a client who is hard of hearing. Say who you are to a client who is blind. Book a sign language interpreter for consent.</li>
 <li><strong>Ask four questions before you act:</strong> authority, context, competence, client. One "no" or "not sure" means stop and consult.</li>
-<li><strong>In a hospital, every controlled act needs an order or directive.</strong> Elsewhere, competent RNs and RPNs may initiate the procedures listed in the regulation.</li>
+<li><strong>In a hospital, the controlled acts that nurses are authorized to do need an order or directive.</strong> The law has a few exceptions, such as a routine bladder scan (Section 9.3) and first aid in an emergency (Chapter 19). Elsewhere, competent RNs and RPNs may initiate the procedures listed in the regulation. Any other controlled act must be delegated to you.</li>
 <li><strong>Assign the task, and keep the thinking.</strong> Check that the person can do it, say what to call you about, and follow up.</li>
 <li><strong>Document facts, promptly, under your own login.</strong> Never in advance, never for someone else, never by deleting the original.</li>
 <li><strong>Open only the records you need.</strong> Curiosity is not a reason.</li>
@@ -26,7 +26,7 @@ CASE = '''
 <p>Mrs. Harpreet Gill has not been able to pass urine for 8 hours, and her bladder is full. The nurse practitioner orders an indwelling urinary catheter. Mrs. Gill looks worried and says, "No, no, pain." Her 15-year-old grandson, who is visiting, offers to translate.</p>
 <div class="qslot" data-qids="q2,q3"></div>
 <h3 class="stage">Stage 3 · 1420, something has changed</h3>
-<p>Mrs. Gill is now drowsy and opens her eyes only when spoken to. Her blood pressure is 88/52 (132/76 this morning), heart rate 118, respirations 24, temperature 38.4 °C and SpO₂ 91% on room air. Tessa has called the RN to the bedside and is phoning the physician.</p>
+<p>Mrs. Gill is now drowsy and opens her eyes only when spoken to. Her blood pressure is 88/52 (132/76 this morning), heart rate 118, respirations 24, temperature 38.4 °C and SpO₂ 91% on room air. Tessa has called the RN to the bedside. The RN is calling the rapid response team, and Tessa is phoning the physician.</p>
 <div class="qslot" data-qids="q4"></div>
 <h3 class="stage">Stage 4 · 1600, catching up</h3>
 <p>Mrs. Gill has been treated for sepsis and is more awake. Tessa sits down to finish her charting. She realizes that she did not record walking Mrs. Gill to the chair at 1130.</p>
@@ -64,7 +64,7 @@ Q = [
   opts=["\"Mrs. Gill had a hip fracture repaired two days ago. She has high blood pressure and arthritis, and she has had trouble passing urine today.\"",
         "\"Sorry to bother you. Mrs. Gill in room 412 is not quite herself today, and I thought that you would want to know about it.\"",
         "\"Could I get an order for oxygen and some IV fluid for the lady with the hip? Her pressure is a bit low.\"",
-        "\"This is Tessa Osei, RPN, 4 West, about Harpreet Gill, born April 2, 1945. Her pressure is 88/52, and she is hard to rouse.\""],
+        "\"This is Tessa Osei, RPN, 4 West, about Harpreet Gill, born April 2, 1944. Her pressure is 88/52, and she is newly drowsy.\""],
   ans=["d"],
   rat="<strong>D is correct.</strong> The Situation comes first: who is calling, from where, about whom (two identifiers), and the problem in one sentence. The listener knows at once that this is urgent (Müller et al., 2018). <strong>A:</strong> it starts with background. The low blood pressure has not been mentioned. <strong>B:</strong> it is vague, and it uses a room number to identify the client. <strong>C:</strong> it asks for treatment without saying who is calling, who the client is, or how bad things are."),
  dict(id="q5", n=5, tag="Core", level="Applying", multi=False, skill=["1.5"],
@@ -82,7 +82,7 @@ Q = [
         "Ask an RN to do it, as an RN may start this care in a hospital",
         "Irrigate it now, as only the packing needs an order"],
   ans=["b"],
-  rat="<strong>B is correct.</strong> The regulation lets competent RPNs initiate wound irrigation and packing in some settings. In a hospital, an order or directive is always needed, under the <em>Public Hospitals Act</em> (CNO, {y:scope}). <strong>A:</strong> this ignores the setting. <strong>C:</strong> the hospital rule applies to RNs as well. <strong>D:</strong> irrigating below the dermis is also a controlled act (O. Reg. 275/94)."),
+  rat="<strong>B is correct.</strong> The regulation lets competent RPNs initiate wound irrigation and packing in some settings. In a hospital, this care needs an order or directive, under the <em>Public Hospitals Act</em> (CNO, {y:scope}). <strong>A:</strong> this ignores the setting. <strong>C:</strong> the hospital rule applies to RNs as well. <strong>D:</strong> irrigating below the dermis is also a controlled act (O. Reg. 275/94)."),
  dict(id="q7", n=7, tag="Core", level="Applying", multi=False, skill=["1.3"],
   stem="A 14-year-old in a community clinic agrees to a wound treatment, and can explain it, its risks and what may happen without it. The parent is not there. What should the nurse do?",
   opts=["Wait until a parent can come in and sign the form",
@@ -102,7 +102,7 @@ Q = [
  dict(id="q9", n=9, tag="Core", level="Applying", multi=True, skill=["1.1"],
   stem="A nurse has finished helping a client in bed to wash, and is about to leave the room. Which actions belong in the after-care routine? Select all that apply.",
   opts=["Raise all the side rails before leaving the bedside",
-        "Lower the bed all the way, and check the brakes",
+        "Lower the bed to the height in the care plan, and check the brakes",
         "Put the call bell where the client can reach and use it",
         "Chart the next set of vital signs ahead of time",
         "Clean hands on leaving the client's space"],
@@ -171,17 +171,17 @@ Q = [
         "Levothyroxine 75 mcg PO daily",
         "Furosemide 40.0 mg PO QD",
         "Heparin 5000 U subcut every 12 hours",
-        "Insulin glargine 10 units subcut at 2200"],
+        "Insulin glargine 10 units subcut daily at 2200"],
   ans=["b", "e"],
-  rat="<strong>B and E are correct.</strong> They use \"mcg\", \"units\" and \"daily\", or give a time. <strong>A:</strong> there is no zero before the decimal point. If the point is missed, it reads as 125 mg. <strong>C:</strong> 40.0 can be read as 400, and QD can be mistaken for QOD or four times a day. <strong>D:</strong> U can be read as a zero, which makes 50 000 (Institute for Safe Medication Practices Canada [ISMP Canada], 2006)."),
- dict(id="n8", n=18, tag="RN", level="Analyzing", multi=False, skill=["1.3"],
-  stem="An RN proposes a wound treatment, and finds that the client, who has delirium, is not capable of deciding about it. His brother is the highest-ranked substitute. The client says, \"I do not want my brother deciding for me.\" What should the RN do?",
+  rat="<strong>B and E are correct.</strong> They use \"mcg\", \"units\" and \"daily\". <strong>A:</strong> there is no zero before the decimal point. If the point is missed, it reads as 125 mg. <strong>C:</strong> 40.0 can be read as 400, and QD can be mistaken for QOD or four times a day. <strong>D:</strong> U can be read as a zero, which makes 50 000 (Institute for Safe Medication Practices Canada [ISMP Canada], 2025)."),
+ dict(id="n8", n=18, tag="Core", level="Analyzing", multi=False, skill=["1.3"],
+  stem="A nurse proposes a wound treatment, and finds that the client, who has delirium, is not capable of deciding about it. His brother is the highest-ranked substitute. The client says, \"I do not want my brother deciding for me.\" What should the nurse do?",
   opts=["Ask the brother to explain the finding to the client",
         "Go ahead, and chart that the brother has agreed to it",
         "Tell the client that he can apply to the Consent and Capacity Board",
         "Make the decision for the client until he is able to decide"],
   ans=["c"],
-  rat="<strong>C is correct.</strong> The RN finds out why he is unhappy, and tells him that he can ask the Board to review the finding, or to appoint a representative of his choice (CNO, {y:consent}). Delirium also changes, so the RN checks his capacity again, and asks whether the treatment can wait. <strong>A:</strong> this duty belongs to the nurse who made the finding. <strong>B:</strong> going ahead ignores what he just said, and his right to a review. <strong>D:</strong> nurses do not act as substitute decision-makers for their clients (CNO, {y:conduct})."),
+  rat="<strong>C is correct.</strong> The nurse finds out why he is unhappy, and tells him that he can ask the Board to review the finding, or to appoint a representative of his choice (CNO, {y:consent}). Delirium also changes, so the nurse checks his capacity again, and asks whether the treatment can wait. <strong>A:</strong> this duty belongs to the nurse who made the finding. <strong>B:</strong> going ahead ignores what he just said, and his right to a review. If he plans to apply, the treatment must wait, unless it is an emergency (<em>Health Care Consent Act, 1996</em>, s. 18). <strong>D:</strong> nurses do not act as substitute decision-makers for their clients (CNO, {y:conduct})."),
  dict(id="w1", tag="Core", level="Applying", multi=False, skill=["1.3"],
   stem="A client signed the consent for a feeding tube last night. This morning, the supplies are at the bedside. The client is alert and says, “I've changed my mind. I don't want it.” What should the nurse do next?",
   opts=["Stop, ask what changed, and tell the practitioner who proposed the tube",
@@ -205,7 +205,7 @@ Q = [
         "“Please help Mr. Hall to wash. He tires fast. Stop and call me if he is short of breath, and tell me how his heels look.”",
         "“You did a dressing for someone last month, so could you do Mrs. Lee's abdominal wound and chart it?”"],
   ans=["c"],
-  rat="<strong>C is correct.</strong> It names the client and the task, gives the risk, says when to stop and call, and asks for a report. The nurse then follows up (CNO, n.d.). <strong>A</strong> is incorrect: helping her to walk is a fair task, but deciding whether she is safe alone is an assessment, and that is the nurse's. <strong>B</strong> is incorrect: it does not say what to do or what to watch for, so a warning sign can be missed. <strong>D</strong> is incorrect: one dressing on another client does not show competence for this one. The nurse has not assessed the wound, and an open wound below the skin may be a controlled act."),
+  rat="<strong>C is correct.</strong> It names the client and the task, gives the risk, says when to stop and call, and asks for a report. The nurse then follows up (CNO, n.d.-e). <strong>A</strong> is incorrect: helping her to walk is a fair task, but deciding whether she is safe alone is an assessment, and that is the nurse's. <strong>B</strong> is incorrect: it does not say what to do or what to watch for, so a warning sign can be missed. <strong>D</strong> is incorrect: one dressing on another client does not show competence for this one. The nurse has not assessed the wound, and an open wound below the skin may be a controlled act."),
  dict(id="w4", tag="Core", level="Applying", multi=False, skill=["1.3"],
   stem="A client who is Deaf and uses American Sign Language is booked for surgery tomorrow. The surgeon is on the way to explain it and obtain consent. The client's daughter signs well and offers to help. What should the nurse do?",
   opts=["Ask the daughter to interpret, and record her name and relationship in the chart",
@@ -219,17 +219,33 @@ Q = [
   opts=["It is a privacy breach, because people in the town could work out who the client is",
         "It is acceptable, because the group is private and only has nursing students in it",
         "It is acceptable, because the post has no name, no photo and no hospital",
-        "It would be acceptable if the student added that the family is doing well"],
+        "It is a privacy breach only if someone in the group shares it outside the class"],
   ans=["a"],
-  rat="<strong>A is correct.</strong> The age, the place and a rare injury point to one person, so the story identifies the client without a name (CNO, {y:social}). The student should take it down, and tell the instructor and the agency's privacy office. <strong>B</strong> is incorrect: anyone in the group can copy or repeat it, and classmates have no reason to know. <strong>C</strong> is incorrect: taking out the name is not enough. <strong>D</strong> is incorrect: that adds more private information."),
+  rat="<strong>A is correct.</strong> The age, the place and a rare injury point to one person, so the story identifies the client without a name (CNO, {y:social}). The student should take it down, and tell the instructor and the agency's privacy office. <strong>B</strong> is incorrect: anyone in the group can copy or repeat it, and classmates have no reason to know. <strong>C</strong> is incorrect: taking out the name is not enough. <strong>D</strong> is incorrect: the breach happened when the student posted it. Sharing it further would make the harm worse."),
+ dict(id="w6", tag="Core", level="Analyzing", multi=False, skill=["1.6"],
+  stem="A nurse phoned the resident 10 minutes ago about a client with fast breathing. No one has called back. The client's SpO₂ was 93% then, and is 87% on oxygen now. What should the nurse do?",
+  opts=["Phone the resident again, and give them another 10 minutes to reply",
+        "Call the rapid response team, and stay with the client",
+        "Chart the call, and take a full set of vital signs in 30 minutes",
+        "Ask the charge nurse to raise the delay with the resident at rounds"],
+  ans=["b"],
+  rat="<strong>B is correct.</strong> The client is getting worse, and the first call has had no answer, so the nurse goes to someone who can come now (CNO, {y:scope}; Section 19.1). <strong>A:</strong> a second call is fine, but waiting another 10 minutes is not. <strong>C:</strong> charting does not bring help, and 30 minutes is too long for a client whose oxygen is falling. <strong>D:</strong> the delay should be reported, but after the client is safe."),
+ dict(id="w7", tag="Core", level="Applying", multi=False, skill=["1.3"],
+  stem="On the day of discharge, a client says to the nurse, “You understand me better than my family does. Can I have your phone number, so that we can keep in touch?” Which reply is best?",
+  opts=["“I can't give out my own number, but here is the clinic's number for any questions.”",
+        "“Yes, but please use it only for health questions, and keep it between the two of us.”",
+        "“I can't give out my own number, but you can send me a friend request online.”",
+        "“You can write yours down for me, and I will call you once you are settled at home.”"],
+  ans=["a"],
+  rat="<strong>A is correct.</strong> It is kind and clear, and it gives the client a professional way to get help. Sharing a personal number crosses a boundary, and may break the employer's policy (CNO, n.d.-a). <strong>B</strong> is incorrect: the client could rely on the nurse at any hour, and keeping a secret with a client is a sign that a line is being crossed (CNO, n.d.-d). <strong>C</strong> is incorrect: a friend request opens the nurse's private life to the client, and turns the relationship into a personal one. <strong>D</strong> is incorrect: calling the client privately is the same step, with the nurse taking it. A follow-up call belongs in the plan of care, from the agency's phone."),
 ]
 
-PRACTICE_QIDS = ["n1", "q9", "n2", "q7", "n8", "q6", "n3", "q10", "q8", "n7", "n5", "n4", "n6", "w1", "w2", "w3", "w4", "w5"]
+PRACTICE_QIDS = ["n1", "q9", "n2", "q7", "n8", "q6", "n3", "q10", "q8", "n7", "n5", "n4", "n6", "w1", "w2", "w3", "w4", "w5", "w6", "w7"]
 
 TERMS = [
  ("accountability", "The obligation to answer for your own decisions and actions."),
  ("alcohol-based hand rub", "A product with alcohol used to clean hands that are not visibly soiled."),
- ("authority", "The legal right to perform an activity, through legislation and an order, directive or initiation."),
+ ("authority", "The legal right to perform an activity, through legislation and an order, a directive, initiation or delegation."),
  ("capacity", "The ability to understand the information that matters to a decision and to appreciate its likely consequences. Presumed unless there are reasonable grounds to doubt it."),
  ("competence", "The knowledge, skill and judgment to perform an activity safely and to manage its outcomes."),
  ("context", "The setting in which care is given, including employer policy, equipment, resources and available help."),
@@ -249,12 +265,14 @@ TERMS = [
  ("objective information", "What can be observed or measured, such as swelling or blood pressure."),
  ("person-specific identifier", "Information that belongs to one person, such as full name, date of birth or health card number."),
  ("personal health information", "Information that identifies a person and relates to their health or health care, including the fact that they are a client."),
+ ("professional boundaries", "The limits that keep the nurse-client relationship professional and focused on the client's needs."),
  ("read-back", "Repeating an order or result to the person who gave it, to confirm that it was recorded correctly."),
  ("SBAR", "Situation, Background, Assessment, Recommendation: a structure for reporting a concern."),
  ("scope of practice", "The activities that nurses are educated and legally authorized to perform."),
  ("subjective information", "What the client or family reports, such as pain or nausea."),
  ("substitute decision-maker", "The person who makes a treatment decision for someone who is not capable of making it."),
  ("teach-back", "Asking the client to explain in their own words, to check how well you explained."),
+ ("therapeutic nurse-client relationship", "A professional relationship, built on trust, respect and empathy, that serves only the client's needs."),
  ("unauthorized access", "Viewing or using personal health information without consent or legal permission; also called snooping."),
 ]
 
@@ -263,9 +281,20 @@ REFS = [
  'Alberta Health Services. (2024). <em>Tips to communicate with a person with hearing challenges</em>. ' + link("https://www.albertahealthservices.ca/assets/info/hpsp/if-hpsp-ca-hearing-challenges.pdf"),
  'CNIB. (n.d.-a). <em>Step-by-step: A how-to manual for guiding someone who is blind or partially sighted</em>. Retrieved December 22, 2026, from ' + link("https://cnib.ca/sites/default/files/2022-01/Step-By-Step%20Guide_ENG_0.pdf"),
  'CNIB. (n.d.-b). <em>Vision loss etiquette 101</em>. Retrieved December 22, 2026, from ' + link("https://cdn.halifax.ca/media/75095"),
- 'College of Nurses of Ontario. (n.d.). <em>Working with unregulated care providers</em>. Retrieved December 22, 2026, from ' + link("https://cno.org/standards-learning/ask-practice/working-with-unregulated-care-providers"),
+ 'College of Nurses of Ontario. (n.d.-a). <em>Case scenarios: Navigating boundaries in client care</em>. Retrieved December 28, 2026, from ' + link("https://cno.org/standards-learning/practice-support/practice-support-faqs/case-scenarios-navigating-boundaries-client-care"),
+ 'College of Nurses of Ontario. (n.d.-b). <em>Determining who is a patient</em>. Retrieved December 28, 2026, from ' + link("https://cno.org/standards-learning/practice-support/practice-support-faqs/determining-who-is-a-patient"),
+ 'College of Nurses of Ontario. (n.d.-c). <em>Providing care to a sexual partner</em>. Retrieved December 28, 2026, from ' + link("https://cno.org/standards-learning/practice-support/practice-support-faqs/providing-care-to-a-sexual-partner"),
+ 'College of Nurses of Ontario. (n.d.-d). <em>Understanding boundaries in the nurse-client relationship</em>. Retrieved December 28, 2026, from ' + link("https://cno.org/standards-learning/practice-support/practice-support-faqs/understanding-boundaries-nurse-client-relationship"),
+ 'College of Nurses of Ontario. (n.d.-e). <em>Working with unregulated care providers</em>. Retrieved December 22, 2026, from ' + link("https://cno.org/standards-learning/ask-practice/working-with-unregulated-care-providers"),
  'College of Nurses of Ontario. ({y:council}, October 14). <em>Council approves changes to the Scope of Practice and Medication standards</em>. ' + link("https://cno.org/news/council-approves-changes-scope-of-practice-and-medication-standards"),
- ref("hcca"), ref("phipa"), ref("reg275"), ref("hh"), ref("bccampus"), ref("dnu"),
+ 'College of Nurses of Ontario. ({y:ucp}). <em>Working with unregulated care providers</em> [Practice guideline]. ' + link("https://www.cno.org/globalassets/docs/prac/41014_workingucp.pdf"),
+ '<em>Accessible Canada Act</em>, S.C. 2019, c. 10. ' + link("https://laws-lois.justice.gc.ca/eng/acts/A-0.6/"),
+ 'Fernando, S. M., Fox-Robichaud, A. E., Rochwerg, B., Cardinal, P., Seely, A. J. E., Perry, J. J., McIsaac, D. I., Tran, A., Skitch, S., Tam, B., Hickey, M., Reardon, P. M., Tanuseputro, P., &amp; Kyeremanteng, K. (2019). Prognostic accuracy of the Hamilton Early Warning Score (HEWS) and the National Early Warning Score 2 (NEWS2) among hospitalized patients assessed by a rapid response team. <em>Critical Care, 23</em>(1), Article 60. ' + link("https://doi.org/10.1186/s13054-019-2355-3"),
+ 'General, O. Reg. 329/04. (2004). Under <em>Personal Health Information Protection Act, 2004</em>, S.O. 2004, c. 3, Sched. A. ' + link("https://www.ontario.ca/laws/regulation/040329"),
+ 'Ontario Hospital Association. (2023). <em>A practical guide to mental health and the law in Ontario</em> (4th ed.). ' + link("https://www.oha.com/Legislative%20and%20Legal%20Issues%20Documents1/A%20Practical%20Guide%20to%20Mental%20Health%20and%20the%20Law,%20Fourth%20Edition,%202023.pdf"),
+ 'Provincial Infectious Diseases Advisory Committee. (2025). <em>Routine practices and additional precautions in all health care settings</em> (3rd ed., revised June 2025). Public Health Ontario. ' + link("https://www.publichealthontario.ca/-/media/Documents/B/2012/bp-rpap-healthcare-settings.pdf"),
+ ref("hcca"), ref("phipa"), ref("reg275"), ref("hh"), ref("bccampus"),
+ 'Institute for Safe Medication Practices Canada. (2025). Do not use: Dangerous abbreviations, symbols, and dose designations – 2025 update. <em>ISMP Canada Safety Bulletin, 25</em>(5). ' + link("https://ismpcanada.ca/wp-content/uploads/ISMPCSB2025-i5-Do-Not-Use.pdf"),
  'Accreditation Canada. (2020). <em>Required organizational practices: 2021 handbook</em>. Vitalité Health Network. ' + link("https://vitalitenb.ca/images/files/documents/medecins/2021_rop_handbook.pdf"),
  'Adelman, J. S., Kalkut, G. E., Schechter, C. B., Weiss, J. M., Berger, M. A., Reissman, S. H., Cohen, H. W., Lorenzen, S. J., Burack, D. A., &amp; Southern, W. N. (2013). Understanding and preventing wrong-patient electronic orders: A randomized controlled trial. <em>Journal of the American Medical Informatics Association, 20</em>(2), 305–310. ' + link("https://doi.org/10.1136/amiajnl-2012-001055"),
  'College of Nurses of Ontario. ({y:social}). <em>Social media: Reflect before you post</em>. ' + link("https://cno.org/standards-learning/educational-tools/social-media-reflect-before-you-post"),

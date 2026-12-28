@@ -33,21 +33,21 @@
  {
   "slug": "temp_probes",
   "commons_title": null,
-  "file": "cns05_temp_probes_photo.jpg",
-  "width": 1600,
-  "height": 528,
+  "file": "cns05_probe_oral_photo.jpg",
+  "width": 1400,
+  "height": 933,
   "licence": "CC BY 4.0",
   "author": "Jennifer L. Lapum, Margaret Verkuyl, Wendy Garcia, Oona St-Amant and Andy Tan",
   "source": {
-   "kind": "Photos",
-   "title": "Oral thermometer; Rectal thermometer",
+   "kind": "Photo",
+   "title": "Oral thermometer",
    "author": "Jennifer L. Lapum, Margaret Verkuyl, Wendy Garcia, Oona St-Amant and Andy Tan",
    "place": "Vital Sign Measurement Across the Lifespan, 1st Canadian ed. (Toronto Metropolitan University)",
    "url": "https://pressbooks.library.torontomu.ca/vitalsign/chapter/oral-temperature/",
    "licence": "CC BY 4.0",
    "licence_url": "https://creativecommons.org/licenses/by/4.0/"
   },
-  "change": "Cropped, numbered and placed side by side."
+  "change": "Cropped."
  },
  {
   "slug": "temp_oral",
@@ -168,20 +168,22 @@
  {
   "slug": "apical_listen",
   "commons_title": null,
-  "file": "cns05_apical_listen_photo.jpg",
-  "width": 1500,
-  "height": 997,
-  "licence": "CC BY 4.0",
-  "author": "Jennifer L. Lapum, Margaret Verkuyl, Wendy Garcia, Oona St-Amant and Andy Tan",
+  "file": "cns05_apex_photo.jpg",
+  "width": 988,
+  "height": 800,
+  "licence": "Public domain",
+  "author": "Bill Larned, U.S. Navy",
   "source": {
    "kind": "Photo",
-   "title": "Female client re-positioning her breast in order to auscultate the apical pulse",
-   "author": "Jennifer L. Lapum, Margaret Verkuyl, Wendy Garcia, Oona St-Amant and Andy Tan",
-   "place": "Vital Sign Measurement Across the Lifespan, 1st Canadian ed. (Toronto Metropolitan University)",
-   "url": "https://pressbooks.library.torontomu.ca/vitalsign/chapter/apical-pulse/",
-   "licence": "CC BY 4.0",
-   "licence_url": "https://creativecommons.org/licenses/by/4.0/"
-  }
+   "title": "Aboard USNS Mercy- examination of an indonesian man",
+   "author": "Bill Larned, U.S. Navy",
+   "prep": "via",
+   "place": "Wikimedia Commons",
+   "url": "https://commons.wikimedia.org/wiki/File:Aboard_USNS_Mercy-_examination_of_an_indonesian_man.jpg",
+   "licence": "Public domain",
+   "licence_url": "https://creativecommons.org/publicdomain/mark/1.0/"
+  },
+  "change": "Cropped."
  },
  {
   "slug": "breaths",

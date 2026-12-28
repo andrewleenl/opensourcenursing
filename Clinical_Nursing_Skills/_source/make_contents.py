@@ -150,7 +150,7 @@ def main():
         "</ul>",
         "<p><strong>RPN and RN students</strong> learn the same skills and the same critical steps. RN students also need the RN Focus boxes and the questions marked RN: clients who are complex, less predictable or at higher risk, and assigning care.</p>",
         "<p><strong>This is an Ontario book.</strong> Its laws, scope of practice and competencies are Ontario’s. Elsewhere in Canada the steps and the evidence still apply, but check your own regulator’s rules wherever you see a Scope in Practice box.</p>",
-        "<p><strong>What is not here:</strong> 12-lead electrocardiograms and telemetry, implanted port access, parenteral nutrition, subcutaneous infusions (hypodermoclysis), eye and ear irrigation, casts, splints and bandaging, mental status and suicide risk screening, and admission, transfer and discharge as a process.</p>",
+        "<p><strong>What is not here:</strong> implanted port access, ear irrigation, putting on casts, splints and bandages, a full mental status examination, and admission and transfer as a process. <strong>Taught inside another skill:</strong> the 12-lead electrocardiogram and heart monitors (Section 6.4), cast care (6.7), dementia and aphasia (6.9), flushing an eye (12.6), fluid under the skin (14.3), parenteral nutrition (14.11), suicide and abuse (18.6), and going home (1.6).</p>",
         "<p>Policies and products differ between agencies. When this book and your agency’s policy differ, follow the policy, and ask why.</p>",
         '</section>',
     ]

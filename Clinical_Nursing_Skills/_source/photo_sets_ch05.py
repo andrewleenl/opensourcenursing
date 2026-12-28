@@ -27,10 +27,8 @@ FIGS = dict(
         photo("ch05_cuff_sizes", 792, 528),
         photo("ch05_cuff_artery", 792, 528)], 2),
     # The photos below are from Vital Sign Measurement Across the Lifespan (Toronto Metropolitan University, CC BY 4.0).
-    # 1, electronic thermometer with the blue (oral and axillary) probe; 2, the same device with the red (rectal) probe.
-    temp_probes=lambda: sheet("cns05/cns05_temp_probes_photo.jpg", [
-        photo("ch05_probe_oral", 792, 528),
-        photo("ch05_probe_rectal", 792, 528, mid=(.5, .3))], 2),
+    # The blue (oral and axillary) probe only. ch05_probe_rectal.jpg is not used: its holder is red but the probe has a blue button.
+    temp_probes=lambda: save("cns05/cns05_probe_oral_photo.jpg", photo("ch05_probe_oral", 1400, 933)),
     temp_oral=lambda: save("cns05/cns05_temp_oral_photo.jpg", photo("ch05_oral_taken", 1500, 1000)),
     # 1, a tympanic thermometer with a probe cover on; 2, the top of the ear pulled up and back.
     temp_tympanic=lambda: sheet("cns05/cns05_temp_tympanic_photo.jpg", [
@@ -41,7 +39,7 @@ FIGS = dict(
     apical_landmarks=lambda: save("cns05/cns05_apical_close_photo.webp", photo("ch05_apical_drawing", 1400, 1329, (.09, .06, .99, .9))),
     # The two people and the table, without the empty space above and below.
     bp_position=bp_position,
-    apical_listen=lambda: save("cns05/cns05_apical_listen_photo.jpg", photo("ch05_apical_listen", 1500, 997)),
+    apical_listen=lambda: save("cns05/cns05_apex_photo.jpg", photo("ch05_apex_navy", 988, 800, (.464, .685, .7, .97))),  # the chest only, no faces
     bp_auto_seated=lambda: save("cns05/cns05_bp_auto_seated_photo.jpg", photo("ch05_bp_automatic", 1500, 962)),
 )
 

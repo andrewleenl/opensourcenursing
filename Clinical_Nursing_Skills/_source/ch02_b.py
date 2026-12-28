@@ -98,7 +98,7 @@ WASH = skill_open(
 <li>Two or more clients, or staff, with new vomiting or diarrhea. This may be the start of an outbreak. Tell the nurse in charge and infection prevention and control right away.</li>
 </ul>
 <h2 id="{ID}-document">Documentation example</h2>
-''' + doc("2026-02-08 1310. Assisted client to wash hands with soap and water at bedside basin after loose stool x1 (brown, watery, about 200 mL). Client understands to ask for help to wash hands after each use of commode. Charge nurse N. Haddad, RN, informed of loose stool. ——— A. Student, PN student")
+''' + doc("2026-02-08 1310. New loose stool x1 (brown, watery, about 200 mL). Contact precautions started 1300: sign posted, gown and gloves at door, dedicated commode. Assisted client to sink in room to wash hands with soap and running water. Client understands to ask for help to wash hands after each use of commode. Charge nurse N. Haddad, RN, and infection prevention and control (IPAC) informed 1305. ——— A. Student, PN student")
 
 PCRA = skill_open(
  '<p>A point-of-care risk assessment (PCRA) is a quick set of questions you ask yourself before every contact with a client or their environment: What am I about to do? What could I be exposed to? What do I need to stop it? It takes a few seconds. It is how routine practices, the basic precautions used with every client, become the right precautions for <em>this</em> task with <em>this</em> person (Provincial Infectious Diseases Advisory Committee [PIDAC], 2025b).</p>',
@@ -108,22 +108,22 @@ PCRA = skill_open(
 {{tab:pcra}}
 <h2 id="{ID}-steps">Steps</h2>
 ''' + steps("Table 2.9 Point-of-care risk assessment and routine practices (★ critical step)", [
- (False, "Complete the before-care routine (Section 1.1).", "Sets up safe care.", "Section 1.1"),
  (False, "Read the health record, the handover and any sign on the door.", "Known infections and test results tell you part of the risk, but not all of it.", "PIDAC (2025b)"),
  (False, "Before each contact, think through the task. How much contact will there be with blood, body fluids, secretions, excretions, mucous membranes or broken skin?", "The task decides the exposure. The same client may need nothing for one task and a full set for the next.", "PIDAC (2025b)"),
- (False, "Look at and listen to the client. Is there a new cough, fever, diarrhea, vomiting, rash or draining wound? Can the client follow directions and cover a cough?", "Symptoms are your warning when there is no diagnosis yet.", "PIDAC (2025b)"),
+ (False, "From the doorway, look at and listen to the client. Is there a new cough, fever, diarrhea, vomiting, rash or draining wound? Can the client follow directions and cover a cough? Ask about recent travel, contact with someone who is sick, and any outbreak.", "Symptoms are your warning when there is no diagnosis yet. Travel or contact may point to measles, tuberculosis or a new virus.", "PIDAC (2025a, 2025b)"),
  (True, "Hands at risk? Plan for gloves (<a href=\"#fig-glovetypes\">{{ref:glovetypes}}</a>).", "Gloves are for contact with blood, body fluids, secretions, excretions, mucous membranes, broken skin and contaminated items.", "PIDAC (2025b)"),
- (True, "Eyes, nose or mouth at risk, or within 2 metres of a coughing client? Plan for a mask <strong>and</strong> eye protection.", "The mucous membranes of the face are a way in. Your own glasses do not count as eye protection.", "PIDAC (2025b)"),
+ (True, "Eyes, nose or mouth at risk, or within 2 metres of a coughing client? Plan for a mask <strong>and</strong> eye protection (together, facial protection).", "The mucous membranes of the face are a way in. Your own glasses do not count as eye protection.", "PIDAC (2025b)"),
  (False, "Skin or clothing at risk? Plan for a long-sleeved gown.", "Keeps your arms and uniform clean.", "PIDAC (2025b)"),
  (True, "Symptoms that could mean an infection? Start additional precautions now (Section 2.7).", "Waiting for a laboratory result gives the infection time to spread.", "PIDAC (2025b)"),
- (False, "Clean your hands, put on what you chose (Section 2.4), and set up the space with the sharps container and waste within reach.", "You cannot fetch something with contaminated gloves on.", "PIDAC (2025b); Standard nursing practice"),
- (False, "Offer a coughing client tissues, a mask if they can tolerate it, and a way to clean their hands.", "Stopping droplets at the source protects everyone in the room.", "PIDAC (2025b)"),
+ (False, "Complete your before-care routine (Section 1.1).", "Sets up safe care. You have done its risk assessment. Clean your hands and put on what you chose (Section 2.4) when the routine says so.", "Section 1.1"),
+ (False, "Set up the space before you start, with the sharps container and waste within reach.", "You cannot fetch something with contaminated gloves on.", "PIDAC (2025b); Standard nursing practice"),
+ (False, "Offer a coughing client tissues, a way to clean their hands, and a mask if they can tolerate it. Never put a mask on a child under 2, or on anyone who cannot take it off without help.", "Stopping droplets at the source protects everyone in the room.", "PIDAC (2025b); Public Health Ontario (2026)"),
  (True, "Reassess as you work. Change gloves and clean your hands when you move from a dirty site to a clean one, and take gloves off as soon as the task is done.", "Contaminated gloves spread microorganisms to the client, the equipment and you.", "PIDAC (2025b)"),
  (False, "Clean and disinfect shared equipment, such as a blood pressure cuff or glucose meter, before the next client.", "Equipment carries microorganisms between clients just as hands do.", "PIDAC (2025b)"),
  (False, "Complete the after-care routine (Section 1.1). Report new symptoms, and document.", "The next person needs to know what you found.", "PIDAC (2025b)"),
 ]) + '''
 <h2 id="{ID}-shared">Cleaning a shared item between clients</h2>
-<p>A quick swipe is not enough. A disinfectant works only on a clean surface, and only if it has time to act. These steps are for items that touch intact skin, such as a blood pressure cuff, stethoscope, oximeter probe, thermometer, scale, wheelchair or walker, and for pumps and poles (PIDAC, 2026):</p>
+<p>A quick swipe is not enough. A disinfectant works only on a clean surface, and only if it has time to act. These steps are for items that touch intact skin, such as a blood pressure cuff, stethoscope, oximeter probe, skin or ear thermometer with a new cover, scale, wheelchair or walker, and for pumps and poles (PIDAC, 2026):</p>
 <ol>
 <li><strong>Do it right after use</strong>, before the item goes back on the shelf or to the next client. Put on gloves if the item is soiled or the product label says so.</li>
 <li><strong>Clean first.</strong> Wipe off anything that you can see. Some products clean and disinfect in one step. The label tells you.</li>
@@ -132,15 +132,18 @@ PCRA = skill_open(
 <li>Take off your gloves, and clean your hands.</li>
 </ol>
 <p>Use a product that your agency supplies and that the maker of the item allows. Hand rub is for skin, and is not a surface disinfectant (PIDAC, 2026). After a client with <em>C. difficile</em>, use a sporicide (Section 2.7). Items that touch mucous membranes or broken skin need more than this. Send them for reprocessing, or throw them out if they are for single use.</p>
+<p><strong>A glucose meter</strong> may carry blood that you cannot see. Give each client their own if you can. Share only a meter that its maker allows to be used for more than one client. If the label says that it is for one person, or the maker does not say how to disinfect it between clients, <strong>do not share it</strong>. If you do share one, wear gloves, and clean and disinfect it after every use, as the maker directs. Never share a lancing device (PHAC, 2013; PIDAC, 2026).</p>
+<p><strong>Clean up a spill of blood or body fluid</strong> right away, and keep people off the area until it is dry. Put on gloves, and add a gown, a mask and eye protection if it could splash. Wipe up the spill with disposable towels. Disinfect the whole area for the time on the label, and wipe it again. Take off your gloves, and clean your hands (PIDAC, 2026).</p>
 <h2 id="{ID}-examples">What would you wear?</h2>
 ''' + table("Table 2.10 Matching protection to the task, for a client with no signs of infection", ["Task", "Gloves", "Mask and eye protection", "Gown"], [
  ["Taking blood pressure on healthy skin", "No", "No", "No"],
  ["Helping with a wash, skin intact", "No, except for genital area and broken skin", "No", "No"],
  ["Emptying a urinary drainage bag", "Yes", "If splashing is likely", "If splashing is likely"],
- ["Cleaning up loose stool", "Yes", "If splashing is likely", "If clothing may be soiled"],
- ["Suctioning secretions from the airway", "Yes", "Yes", "If spraying or soiling is likely"],
+ ["Cleaning up stool", "Yes", "If splashing is likely", "If clothing may be soiled"],
+ ["Suctioning the mouth", "Yes", "Yes", "If spraying or soiling is likely"],
+ ["Open deep suctioning of the airway", "Yes", "Yes. An N95 in place of the mask if your risk assessment or your agency says so", "Yes"],
  ["Mouth care for a client who may cough or spit", "Yes", "Yes", "If clothing may be soiled"]],
- "These are examples that apply the questions from PIDAC (2025b). Your own assessment at the bedside comes first. New diarrhea or a new cough also means additional precautions.") + '''
+ "These are examples that apply the questions from PIDAC (2025b). The row on deep suctioning is from PIDAC (2025a): do it in a single room with the door closed whenever you can (Section 2.7). Your own assessment at the bedside comes first. New diarrhea or a new cough also means additional precautions.") + '''
 {{fig:glovetypes}}
 ''' + box("judge", "More gloves are not more safety", '''<p>It is tempting to put on gloves for everything. Gloves are not needed for contact with healthy, intact skin, such as taking a blood pressure, bathing or dressing a client (PIDAC, 2025b). Gloves worn "just in case" are often worn too long, and they travel from the client to the curtain, the keyboard and the next task. They can also make a person feel untouchable. Use them when the assessment says so, and take them off as soon as the need ends.</p>''') + box("life", "The same questions, different answers", '''<ul>
 <li><strong>Infants and toddlers:</strong> expect splashes. Diapers, spit-up, drool and sudden movement all raise the risk. Coughs are harder to contain, so plan for face protection sooner.</li>
@@ -152,7 +155,8 @@ PCRA = skill_open(
 <p>Report new symptoms that may mean an infection as soon as you see them, along with the precautions you have already started.</p>
 ''' + sbar("\"This is Amara Boateng, RPN, on 3 East, about Mr. Viktor Petrenko in room 12. He has a new cough and a temperature of 38.6 °C.\"",
  "\"He is 77 and was admitted 4 days ago with heart failure. He shares the room with one other client. His wife visited on Tuesday with a cold.\"",
- "\"He is short of breath when he talks. Oxygen saturation is 92% on room air. I am worried about a respiratory infection.\"",
+ "\"He is short of breath when he talks. His heart rate is 102, and his respirations are 24. Oxygen saturation is 92% on room air. I am worried about a respiratory infection.\"",
  "\"I have started droplet and contact precautions and given him a mask. Would you come and assess him, and tell me whether to collect a swab? I will call infection control about his roommate.\"") + '''
 <h2 id="{ID}-document">Documentation example</h2>
-''' + doc("2026-02-13 1425. New productive cough since 1200. T 38.6 °C, HR 102, RR 24, SpO₂ 92% RA. Droplet and contact precautions started at 1415; mask, tissues and hand rub given. Client understands reason for precautions. Dr. L. Osman and infection prevention and control (IPAC) notified at 1420. Roommate moved to room 15 by charge nurse. ——— A. Boateng, RPN")
+''' + doc("2026-02-13 1425. New productive cough since 1200. Short of breath when speaking. T 38.6 °C, HR 102, RR 24, SpO₂ 92% RA. Droplet and contact precautions started at 1415; mask, tissues and hand rub given. Client understands reason for precautions. Dr. L. Osman and infection prevention and control (IPAC) notified at 1420. Dr. Osman to assess by 1445; swab ordered. IPAC to follow up exposed contacts. ——— A. Boateng, RPN") + '''
+<p>The roommate's exposure and move are charted in his own record, and not here. One client's health information never goes in another client's record.</p>'''

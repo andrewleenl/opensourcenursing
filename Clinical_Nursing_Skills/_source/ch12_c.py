@@ -20,23 +20,23 @@ ORAL = skill_open(
 <p>Crushing changes how fast a medication works. In one Canadian report, a nurse crushed a <strong>slow-release</strong> hydromorphone tablet and tried to give it through a feeding tube. Crushing a slow-release tablet can release a large amount of medication all at once (ISMP Canada, 2013). In a Toronto case, slow-release oxycodone was crushed for a woman who could not swallow well after a stroke. She took in a 12-hour dose at once, and was found unresponsive (Cornish, 2005).</p>
 <p>A <strong>Do Not Crush list</strong> names products that must not be altered. Use the one that your own hospital or pharmacy keeps, because it matches the products on your shelves (Cornish, 2005). No list is complete, and new products come out all the time. So the rule is simple: <strong>check with pharmacy before you split, crush or open anything</strong> (ISMP Canada, 2013).</p>
 ''' + table("Table 12.12 Oral forms, and whether they can be altered", ["Form", "What you may see on the label", "Split, crush or open?"], [
- ["Modified release", "ER, XR, SR, LA, CR, XL; “extended”, “slow”, “long-acting”", "<strong>Do not crush or chew.</strong> The full dose could come out at once."],
- ["Enteric-coated", "EC; “enteric”", "<strong>Do not crush or chew.</strong> The coat protects the medication from the stomach, or the stomach from the medication."],
+ ["Modified release", "ER, XR, XL, SR, CR, CD, XC, LA or “Contin”; “extended”, “slow”, “long-acting”", "<strong>Do not crush or chew.</strong> The full dose could come out at once. Split only if pharmacy confirms that this product can be split."],
+ ["Enteric-coated", "EC; “enteric”", "<strong>Do not split, crush or chew.</strong> The coat protects the medication from the stomach, or the stomach from the medication."],
  ["Sublingual or buccal", "SL; “under the tongue”", "<strong>Do not crush.</strong> See Section 12.4."],
  ["Hazardous medication", "A cytotoxic or hazardous symbol", "<strong>Do not crush, split or open.</strong> The dust can harm you."],
  ["Irritating to the mouth or throat", "“Swallow whole with a full glass of water”", "<strong>Do not crush.</strong> It can cause ulcers."],
  ["Capsule", "Powder or small beads inside", "Ask. Some may be opened, but the beads must never be crushed."],
  ["Plain, scored tablet", "A line across the tablet", "It can often be split on the line. Confirm with pharmacy."],
  ["Orally disintegrating tablet", "ODT", "Place it on the tongue. No water is needed. Do not push it through the foil."],
-], "Compiled from Cornish (2005), ISMP Canada (2013) and TRU (2018). Letters on a label are not standard, and some long-acting products have none.") + '''
+], "Compiled from Cornish (2005), ISMP Canada (2013) and TRU (2018). Letters on a label are not standard, and some long-acting products have none. Always check.") + '''
 <h2 id="{ID}-steps">Steps: tablets and capsules</h2>
 ''' + steps("Table 12.13 Giving tablets and capsules (★ critical step)", [
  (False, "Do the routine in Table 12.6, with the first two checks.", "Sets up safe care.", "Section 12.1"),
  (False, "Keep each dose in its package until you are at the bedside.", "The label stays with the medication.", TRU),
+ (True, "Confirm two identifiers. Do the assessment that each medication needs. Explain each one.", "This is the last point at which you can hold the dose.", "ISMP Canada (2008); Accreditation Canada (2020), for identifiers; " + BC),
  (True, "Check that the client is awake and can swallow, and that they are allowed to take things by mouth.", "A sleepy client, or one with poor swallowing, can choke or aspirate.", "Heart and Stroke Foundation of Canada (2025); Section 6.10"),
  (True, "Help the client to sit upright. If they cannot sit, use a side-lying position.", "Both positions lower the risk of aspiration.", "Heart and Stroke Foundation of Canada (2021), for sitting upright; " + TRU),
- (False, "Confirm two identifiers. Explain each medication. Do the assessment that each one needs.", "This is the last point at which you can hold the dose.", BC),
- (False, "Do the third check. Open the package over the cup. Do not touch the medication with bare hands.", "Touch spreads germs, and some medications go through your skin.", CRTO + "; " + RPNAS + "; " + TRU),
+ (True, "Do the third check. Open the package over the cup. Do not touch the medication with bare hands.", "Touch spreads germs, and some medications go through your skin.", CRTO + "; " + RPNAS + "; " + TRU),
  (True, "<strong>Do not crush, split or open anything until pharmacy has said that you can.</strong> Then crush each medication alone. Mix it with a <strong>small</strong> amount of soft food, and give it at once.", "A crushed slow-release opioid can give a 12-hour dose at once. And if the client stops halfway through a large bowl, you cannot know the dose.", "ISMP Canada (2013); Cornish (2005)"),
  (False, "Offer a sip of water first. Then give one tablet at a time, or as the client prefers, with enough water.", "A dry tablet can stick in the esophagus and burn it.", TRU + "; " + SNP),
  (False, "Suggest that the client keeps the head level or tips it slightly forward. Do not tip it back.", "A head that is tipped back opens the path to the airway.", "Section 8.1"),
@@ -47,13 +47,18 @@ ORAL = skill_open(
 <p>With a liquid, the danger is the number. In one Canadian case, a baby was prescribed 2 mL of an antibiotic. The caregiver read the wrong scale on the syringe and gave 2 teaspoons, which is 10 mL: five times the dose (ISMP Canada, 2011). Use millilitres only.</p>
 {{tab:measure}}
 ''' + steps("Table 12.15 Measuring and giving a liquid (★ critical step)", [
+ (False, "Do steps 1 to 7 of Table 12.6, with the first two checks.", "Sets up safe care.", "Section 12.1"),
  (True, "Read the <strong>strength</strong> on the label: how many milligrams in how many millilitres? Work out the volume, and check that it makes sense.", "The same liquid can come in several strengths. A dose written only in millilitres hides this.", "ISMP Canada (2021)"),
  (False, "Shake a suspension well, unless the label says not to.", "The medication settles. Without shaking, the first doses are weak and the last ones are strong.", TRU + "; product label"),
  (True, "Choose the tool. For small or exact doses, use an <strong>oral syringe</strong> marked in mL. <strong>Never use a syringe that fits a needle or an IV line.</strong>", "An oral liquid in an injection syringe can be injected by mistake. People have died this way.", "CRTO (2022); U (2001), in an ISMP Canada column"),
- (False, "With a cup: put it on a hard, level surface. Bend down so that your eye is level with the line (<a href=\"#fig-medcup\">{{ref:medcup}}</a>). Read the <strong>lowest part of the curve</strong> (the meniscus).", "Looking from above gives the wrong volume.", "Alberta Health Services (AHS, 2023c)"),
- (False, "Pour with the label facing your palm. Put the cap upside down on the table. Do not pour extra back into the bottle.", "The label stays readable, and the inside of the cap stays clean.", "AHS (2023c); " + SNP),
+ (False, "With a cup: put the bottle cap upside down on the table, and pour with the label facing your palm.", "The label stays readable, and the inside of the cap stays clean.", "Alberta Health Services (AHS, 2023c); " + SNP),
+ (False, "Put the cup on a hard, level surface. Bend down so that your eye is level with the line (<a href=\"#fig-medcup\">{{ref:medcup}}</a>), and read the <strong>lowest part of the curve</strong> (the meniscus). Do not pour extra back into the bottle.", "Looking from above gives the wrong volume.", "AHS (2023c); " + SNP),
  (False, "With a syringe: draw up past the line, push out the air, then read at the edge of the plunger that touches the liquid.", "A bubble takes the place of medication.", SNP),
- (False, "Do the third check at the bedside. Sit the client up. Give a syringe dose slowly into the side of the mouth, <strong>between the gum and the cheek</strong>, and wait for each swallow.", "Liquid squirted at the back of the throat can go into the airway.", ORN + "; Section 20.6"),
+ (False, "<strong>Label the cup or syringe before you put it down:</strong> client, medication, strength, dose, volume and time. On a syringe, add “for oral use only”. If you prepare the dose at the bedside, keep the bottle beside you instead.", "No one can tell what is in a cup or a syringe by looking at it. You also need the label for the third check.", "ISMP Canada (2018), for labelling every syringe and container; " + SNP),
+ (False, "Complete your before-care routine (Section 1.1).", "Sets up safe care.", "Section 1.1"),
+ (True, "<strong>Confirm two identifiers</strong> against the MAR, ask about allergies, and do the <strong>third check</strong>: your label against the MAR.", "Nothing later will show that the dose went to someone else.", "ISMP Canada (2008); Accreditation Canada (2020); CRTO (2022), for allergies and the third check"),
+ (True, "Sit the client up. Check that they are awake, can swallow, and are allowed to take things by mouth. If they have a dysphagia plan, check that it allows this liquid.", "Thin liquids can be harder to swallow safely than tablets.", "Heart and Stroke Foundation of Canada (2021), for sitting upright; Heart and Stroke Foundation of Canada (2025); Sections 6.10 and 8.2"),
+ (False, "Give a syringe dose slowly into the side of the mouth, <strong>between the gum and the cheek</strong>, and wait for each swallow.", "Liquid squirted at the back of the throat can go into the airway.", ORN + "; Section 20.6"),
  (False, "Rinse the cup with a little water and offer that too, if the label and the client's fluid limit allow it.", "Thick liquids cling to the cup.", SNP),
  (False, "Document the dose in <strong>milligrams</strong> as ordered, and the volume if policy asks. Count the fluid if intake is measured.", "“5 mL” alone does not tell anyone the dose.", CNOD + "; ISMP Canada (2021)")]) + '''
 {{fig:medcup}}
@@ -94,23 +99,32 @@ SUBL = skill_open(
 {{fig:nitro_spray}}
 <h2 id="{ID}-steps">Steps</h2>
 ''' + steps("Table 12.16 Giving a sublingual or buccal medication (★ critical step)", [
+ (True, "If the client has <strong>new chest pain, call for help before you give the dose</strong>. Stay with the client.", "New chest pain may be a heart attack. Help should be on the way while you treat the pain.", "Heart and Stroke Foundation of Canada (n.d.)"),
  (False, "Do the routine in Table 12.6, with three checks and two identifiers.", "The checks are the same for every route.", BC),
- (True, "For nitroglycerin, ask whether the client has used a medication for <strong>erectile dysfunction or pulmonary hypertension</strong>, such as sildenafil, tadalafil, vardenafil or riociguat. If so, do not give it. Call the prescriber.", "Together, they can cause a life-threatening drop in blood pressure.", NTG),
- (True, "For nitroglycerin, check blood pressure and pain first. Ask the client to <strong>sit or lie down</strong>.", "It lowers blood pressure quickly, and the client can faint.", NTG + "; MyHealth.Alberta.ca (2024d)"),
+ (True, "For nitroglycerin, ask whether the client has used a medication for <strong>erectile dysfunction or pulmonary hypertension</strong>, such as sildenafil, tadalafil, vardenafil or riociguat. If so, ask which one and when, <strong>do not give it</strong>, and call the prescriber.", "Together, they can cause a life-threatening drop in blood pressure.", NTG),
+ (True, "For nitroglycerin, ask the client to <strong>sit or lie down</strong>. Check blood pressure, heart rate and pain. If the systolic pressure or heart rate is outside the limits in the order or directive, <strong>do not give it, and get help</strong>.", "It lowers blood pressure quickly, and the client can faint. Ontario paramedics, for example, need a systolic pressure of at least 100 mmHg and a heart rate of 60 to 159.", NTG + "; Ontario Ministry of Health (2025), for the limits; MyHealth.Alberta.ca (2024d)"),
  (False, "Look in the mouth. If it is dry, offer a sip of water before the dose. Choose an area with no sores.", "A tablet needs moisture to dissolve.", SNP),
  (False, "Put on gloves if you will place it yourself. Many clients can do this part.", "Gloves protect you from saliva and from the medication.", TRU),
  (False, "<strong>Sublingual:</strong> ask the client to lift the tongue, and place the tablet under it. <strong>Buccal:</strong> place it between the cheek and the gum (<a href=\"#fig-sublingual\">{{ref:sublingual}}</a>).", "The lining is thin here, with many blood vessels close to the surface.", TRU),
+ (False, "If you wore gloves, take them off and clean your hands.", "Used gloves spread germs.", SNP),
  (False, "Ask the client to let it dissolve. <strong>No chewing, no swallowing, and no food or drink</strong> until it is gone.", "If it is swallowed, it may not work.", "MyHealth.Alberta.ca (2024d); " + TRU),
  (False, "For a spray (<a href=\"#fig-nitro_spray\">{{ref:nitro_spray}}</a>): do not shake it, unless the label says to. Spray onto or under the tongue, and close the mouth right away. Tell the client not to breathe it in.", "The maker says not to shake this pump spray. Other sprays may differ.", "Sanofi-aventis Canada (2021)"),
  (True, "Stay with the client. After nitroglycerin, recheck pain and blood pressure within 5 minutes. <strong>If the pain is worse or no better, get urgent help.</strong>", "Chest pain that does not ease may be a heart attack.", NTG + "; MyHealth.Alberta.ca (2024d)"),
  (False, "Document the time of each dose, the pain score and the vital signs. Help the client to stand slowly.", "The times guide the next dose, and dizziness can last.", CNOD)]) + box("safety", "Chest pain and nitroglycerin: when to call", '''<p>Teaching has changed, and sources differ. Alberta's public advice is to call 911 if the pain is worse, or is not getting better, <strong>within 5 minutes of one dose</strong> (MyHealth.Alberta.ca, 2024d). The product monograph for one spray allows 1 or 2 sprays, repeated twice at 5- to 10-minute intervals, and says to get emergency help if the pain goes on (Sanofi-aventis Canada, 2021).</p>
-<p>In a hospital, new chest pain is an emergency from the start. Call for help, stay with the client, and follow the order or protocol. Outside a hospital, teach the plan that the client's own prescriber gave them. If there is none, teach one dose, 5 minutes, then 911.</p>''') + box("teach", "Storing nitroglycerin", '''<ul>
+<p>In a hospital, new chest pain is an emergency from the start. Call for help, stay with the client, and follow the order or directive. Outside a hospital, teach the plan that the client's own prescriber gave them. If there is none, teach one dose, 5 minutes, then 911.</p>
+<p><strong>Acetylsalicylic acid (ASA):</strong> after calling 911, a person with signs of a heart attack chews and swallows one 325 mg or two 81 mg tablets, unless they are allergic or cannot take it (Heart and Stroke Foundation of Canada, n.d.). In a hospital, follow the order or directive.</p>''') + box("teach", "Storing nitroglycerin", '''<ul>
 <li>Keep tablets in their own dark glass container, tightly closed, away from heat and moisture. Do not put them in a pill organizer.</li>
 <li>Check the expiry date. Old tablets may not work.</li>
 <li>Prime a new spray as the label says, and prime it again if it has not been used for a while.</li>
 <li>A headache or a tingling feeling under the tongue is common.</li>
 </ul>
-<p>(MyHealth.Alberta.ca, 2024d; Sanofi-aventis Canada, 2021)</p>''') + box("life", "sublingual and buccal doses", '''<ul>
+<p>(MyHealth.Alberta.ca, 2024d; Sanofi-aventis Canada, 2021)</p>''') + box("teach", "Buprenorphine-naloxone under the tongue", '''<p>This medication treats opioid use disorder. The way it is taken decides whether it works, and it affects the teeth: severe decay and tooth loss have been reported. The Canadian label gives these steps (Pharmascience, 2023):</p>
+<ul>
+<li>Place the tablet under the tongue. Once it is there, do not move it. Never cut, crush, chew or swallow it.</li>
+<li>No food, drink or swallowing until it is gone. Stay with the client until then.</li>
+<li>When it has dissolved, take a sip of water, swish it gently around the teeth and gums, and swallow.</li>
+<li>Wait at least <strong>one hour</strong> before brushing the teeth. See a dentist regularly.</li>
+</ul>''') + box("life", "sublingual and buccal doses", '''<ul>
 <li><strong>Children:</strong> a young child may swallow or spit out the dose. Some buccal rescue medications for seizures are made for this reason as a liquid that goes inside the cheek.</li>
 <li><strong>Older adults:</strong> a dry mouth slows the medication. Take out dentures that press on a buccal tablet. Falls are more likely after nitroglycerin.</li>
 <li><strong>Clients with confusion:</strong> a tablet may be chewed or swallowed. Stay, and ask about another form.</li>
@@ -119,7 +133,7 @@ SUBL = skill_open(
 <p>Report chest pain right away. Also report a fall in blood pressure, fainting, a severe headache, sores where the tablet sits, or a tablet that was swallowed.</p>
 ''' + sbar("This is Noor, RPN on 5 East. I need you now for Mr. Petrov in bed 7. He has chest pain that has not settled with nitroglycerin.",
  "He is 71, in with pneumonia, and has a history of angina. He has an order for nitroglycerin 0.4 mg SL PRN.",
- "The pain began at 1410: pressure, 6/10, into the left arm. I gave one dose at 1412. At 1417 the pain is still 6/10. BP 134/80, heart rate 92, SpO₂ 95% on room air. He is pale.",
- "I have called the rapid response team, and a 12-lead ECG is being done now. Please come. May I give a second dose now?") + '''
+ "The pain began at 1410: pressure, 6/10, into the left arm. The charge nurse has been with us since 1411. I gave one dose at 1412. At 1417 the pain is still 6/10. BP 134/80, heart rate 92, SpO₂ 95% on room air. He is pale.",
+ "A 12-lead ECG was done at 1416, and we have sent it to you. I have now called the rapid response team. Please come. May I give a second dose now?") + '''
 <h2 id="{ID}-doc">Documentation example</h2>
-''' + doc("2026-09-13 1412 Nitroglycerin spray 0.4 mg, 1 spray under tongue, for chest pressure 6/10 radiating to left arm, onset 1410. BP before 142/84, HR 90. Sitting in bed. Client has not taken sildenafil or a similar medication. 1417 Pain 6/10, BP 134/80, HR 92. Rapid response called 1417; Dr. Amani at bedside 1420. ECG done 1421. — N. Barakat, RPN")
+''' + doc("2026-09-13 1410 New chest pressure 6/10 radiating to left arm. Sitting in bed. Charge nurse called to bedside 1411, 12-lead ECG requested. BP 142/84, HR 90. Client has not taken sildenafil or a similar medication. 1412 Nitroglycerin spray 0.4 mg, 1 spray under tongue. 1416 ECG done and sent to Dr. Amani. 1417 Pain 6/10, BP 134/80, HR 92. Rapid response called and Dr. Amani phoned 1417; Dr. Amani at bedside 1420. — N. Barakat, RPN")

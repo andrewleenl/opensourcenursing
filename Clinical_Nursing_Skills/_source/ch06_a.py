@@ -4,7 +4,7 @@ from common import outcomes
 OUTCOMES = outcomes(6)      # the outcomes and their competency numbers are in competencies.json
 
 INTRO = '''<p>Machines can give you numbers. They cannot tell you that a client is paler than this morning, that a calf has become tight, or that a person who was joking yesterday cannot follow a sentence today. You find these things with your eyes, your hands, your ears and your questions. Nurses are with clients more than anyone else on the team, so nurses are often the first to notice a change.</p>
-<p>This chapter covers ten assessment skills. Vital signs are in Chapter 5, pain scales in Chapter 7, wounds in Chapter 15, what to do when a client gets worse in Chapter 19, and newborns and children in Chapter 20.</p>
+<p>This chapter covers ten assessment skills, and some of the care that goes with them. Vital signs are in Chapter 5, pain scales in Chapter 7, wounds in Chapter 15, what to do when a client gets worse in Chapter 19, and newborns and children in Chapter 20.</p>
 ''' + box("canada", "What the evidence says about familiar habits", '''<ul>
 <li><strong>Bowel sounds tell you little.</strong> When doctors listened to recordings, they identified a blocked bowel only 22% of the time (Felder et al., 2014). Passing gas, passing stool, nausea, pain and swelling of the abdomen tell you more.</li>
 <li><strong>Clear lungs on auscultation do not rule out disease.</strong> In a meta-analysis of 34 studies, the stethoscope picked up only 37% of cases of acute lung disease (Arts et al., 2020).</li>

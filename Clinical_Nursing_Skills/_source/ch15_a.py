@@ -14,7 +14,7 @@ INTRO = '''<p>A nurse changes a dressing, and writes "wound looks good". The nex
 <h2 id="law">Is this wound care a controlled act?</h2>
 <p>In Ontario, a <strong>controlled act</strong> is a task that can harm people if the wrong person does it. Wound care can be one. It depends on <strong>depth</strong>. The line is the <strong>dermis</strong>, the deep layer of the skin, or the surface of a mucous membrane.</p>
 ''' + table("Table 15.2 Wound care and the law in Ontario", ["Wound", "Controlled act?", "What you need"], [
-  ("Not below the dermis: a skin tear, a scrape, a closed incision that is dry", "No", "Competence, the care plan, and agency policy. Employers often still ask for an order or protocol."),
+  ("Not below the dermis: a shallow skin tear, a scrape, a closed incision that is dry", "No", "Competence, the care plan, and agency policy. Employers often still ask for an order or protocol."),
   ("Below the dermis, or below a mucous membrane", "Yes: cleansing, soaking, irrigating, probing, debriding, packing and dressing", "In a hospital: always an order or directive. In some settings outside hospitals: an order, or a nurse who may initiate."),
   ("Sutures and staples", "They go through the dermis, and removal is not on the list that nurses may initiate", "An order or directive, in every setting"),
  ], "Sources: CNO ({y:scope}); O. Reg. 275/94, ss. 14, 15, 15.1. Deciding that a depth counts as \"below the dermis\" takes an assessment. If you are not sure, treat it as a controlled act.") + '''

@@ -30,14 +30,15 @@ INTRO = '''<p>A laboratory can only test what it receives. If the specimen is fr
 <p><strong>Who may order the test.</strong> A laboratory or specimen collection centre works from a requisition. The regulation names who may sign one, including physicians, dentists, midwives and nurse practitioners. RPNs and general class RNs are not on that list (O. Reg. 45/22, ss. 17, 18). So a nurse collects under an order, or under a directive that an authorized prescriber has approved.</p>
 <p><strong>Point-of-care tests are different.</strong> RPNs and RNs are exempt from the laboratory licensing rules when they perform a test with a device that Health Canada has authorized for point-of-care use, and when they collect the specimen for it (O. Reg. 45/22, s. 27). That removes the need for a laboratory licence. It does not remove the need for an order when the collection is a controlled act, or for your employer's training and quality checks.</p>
 <h2 id="every-specimen">Six rules for every specimen</h2>
-{{tab:label}}
 <ol>
 <li><strong>Know why.</strong> Ask what the result will change. A test that nobody needs can still cause harm: a false positive leads to antibiotics, worry and more tests.</li>
 <li><strong>Collect before the antibiotic,</strong> if that is possible and safe. Do not delay treatment for a client who may have sepsis.</li>
-<li><strong>Use two identifiers,</strong> and have the client say them: "Please tell me your full name and date of birth." Compare with the wristband and the requisition. If anything does not match, stop until it is sorted out (Simundic et al., 2018).</li>
+<li><strong>Use two identifiers,</strong> and have the client say them: "Please tell me your full name and date of birth." Compare with the wristband and the requisition. If anything does not match, stop until it is sorted out (Simundic et al., 2018). No wristband, or the client cannot speak? See Section 1.1.</li>
 <li><strong>Label the container at the bedside, right after you collect, before you step away.</strong> Full name, a second identifier, the date and time, who collected it, and the source. Put the label on the container, not on the lid.</li>
 <li><strong>Protect yourself and the people who carry it.</strong> Gloves, a lid that is closed tightly, a biohazard bag, and the paper in the outside pocket.</li>
 <li><strong>Send it now.</strong> A specimen is alive. Germs grow or die, and cells break down, while it sits on the counter. If it must wait, know whether it goes in the fridge.</li></ol>
+<p>At the bedside, work in this order:</p>
+{{tab:label}}
 ''' + box("safety", "Before or after? The labelling debate", '''<p>You may see labels printed and stuck on first. Here is what the sources say.</p>
 <ul>
 <li>The joint European and Latin American guideline says that labelling must be done <strong>in the presence of the client</strong>. It leaves the choice of before or after to each institution (Simundic et al., 2018).</li>

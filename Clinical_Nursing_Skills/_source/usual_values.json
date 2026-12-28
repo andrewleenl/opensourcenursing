@@ -1,6 +1,6 @@
 {
- "about": "Tables of Appendix E that gather values from several sections. Every row names its sections, and 'find' holds words that must stand in those sections (text or figure description): check_book.py fails if a chapter changes and the row does not. Adult laboratory ranges come from the one source in 'reference'.",
- "reference": "Medical Council of Canada. (2020). <em>List of normal lab values</em>. Retrieved December 20, 2026, from <a href=\"https://mcc.ca/examinations-assessments/resources-to-help-with-exam-prep/normal-lab-values/\">https://mcc.ca/examinations-assessments/resources-to-help-with-exam-prep/normal-lab-values/</a>",
+ "about": "Tables of Appendix E that gather values from several sections. Every row names its sections, and 'find' holds words that must stand in those sections (text or figure description): check_book.py fails if a chapter changes and the row does not. Adult laboratory ranges are the same as in Medical-Surgical Nursing: A Canadian Open Text (SI_LABS in the site's index.html) and come from the sources in 'reference'. Change both books together.",
+ "reference": "Royal College of Physicians and Surgeons of Canada. (2018). <em>Internal medicine: Appendix A: Clinical laboratory tests – reference values</em>. <a href=\"https://web.archive.org/web/20200327140058/http://www.royalcollege.ca/rcsite/documents/ibd/internal-medicine-appendix-a-clinical-laboratory-tests-reference-values-e.pdf\">https://web.archive.org/web/20200327140058/http://www.royalcollege.ca/rcsite/documents/ibd/internal-medicine-appendix-a-clinical-laboratory-tests-reference-values-e.pdf</a><br>Medical Council of Canada. (2020). <em>List of normal lab values</em>. Retrieved December 20, 2026, from <a href=\"https://mcc.ca/examinations-assessments/resources-to-help-with-exam-prep/normal-lab-values/\">https://mcc.ca/examinations-assessments/resources-to-help-with-exam-prep/normal-lab-values/</a>",
  "tables": [
   {"caption": "Children at rest: heart rate and breathing by age", "head": ["Age", "Heartbeats a minute", "Breaths a minute"],
    "note": "The same values are in Table 20.15. For newborns, see the next table.",
@@ -23,7 +23,7 @@
    "note": "Many agencies treat below 4.0 mmol/L. Follow your agency's protocol.",
    "rows": [
     {"c": ["Below 3.9 mmol/L", "Alert value for people who take insulin, or pills that raise insulin: treat now"], "s": ["11.1", "13.4", "19.7"], "find": ["below 3\\.9 mmol/L"], "each": true},
-    {"c": ["3.0 to 3.9 mmol/L", "Level 1 hypoglycemia"], "s": ["19.7"], "find": ["Level 1 is 3\\.0 to 3\\.9"]},
+    {"c": ["Below 3.9 and down to 3.0 mmol/L", "Level 1 hypoglycemia"], "s": ["19.7"], "find": ["Level 1 is below 3\\.9 and down to 3\\.0"]},
     {"c": ["Below 3.0 mmol/L", "Level 2 hypoglycemia"], "s": ["19.7"], "find": ["Level 2 is below 3\\.0"]},
     {"c": ["Any value, when the person needs someone else's help", "Level 3 hypoglycemia"], "s": ["19.7"], "find": ["Level 3 means that the person needs someone else.s help"]},
     {"c": ["5.0 to 8.0 mmol/L before meals; under 10.0 mmol/L at other times", "Usual targets in hospital for most clients who are not critically ill"], "s": ["11.1"], "find": ["5\\.0 to 8\\.0 mmol/L before meals, and under 10\\.0 mmol/L"]},
@@ -44,15 +44,15 @@
     {"c": ["Adults after a cardiac arrest, once the reading is reliable", "90 to 98%"], "s": ["19.2"], "find": ["hold 90 to 98%"]},
     {"c": ["Children", "Report a saturation under 92%, or under the child's target"], "s": ["20.5"], "find": ["saturation under 92% or under the child.s target"]}]},
   {"caption": "Adult laboratory values used in the steps and questions", "head": ["Test", "Usual adult range", "In this book", "Section"], "lab": true,
-   "note": "Usual ranges: Medical Council of Canada (2020), taken mostly from Ontario laboratories. Every laboratory prints its own range beside the result: use that one.",
+   "note": "Usual ranges: Royal College of Physicians and Surgeons of Canada (2018), except lactate: Medical Council of Canada (2020). <em>Medical-Surgical Nursing: A Canadian Open Text</em> uses the same ranges. Every laboratory prints its own range beside the result: use that one.",
    "rows": [
     {"c": ["Potassium", "3.5 to 5.1 mmol/L", "Check it before you give potassium. By vein, in general no more than 10 mmol/h"], "s": ["14.4"], "find": ["no more than 10 mmol/h", "last potassium"]},
-    {"c": ["Phosphate", "0.81 to 1.58 mmol/L", "Falls in refeeding syndrome"], "s": ["8.6"], "find": ["phosphate"]},
-    {"c": ["Magnesium", "0.74 to 1.03 mmol/L", "Falls in refeeding syndrome; often low with a high-output ileostomy"], "s": ["8.6", "10.5"], "find": ["[Mm]agnesium"], "each": true},
-    {"c": ["Creatinine", "Women 22 to 75 µmol/L; men 49 to 93 µmol/L", "A rise means that insulin and enoxaparin last longer"], "s": ["13.7", "19.7"], "find": ["creatinine"], "each": true},
-    {"c": ["Hemoglobin", "Women 115 to 155 g/L; men 125 to 170 g/L", "A fall after surgery or an injection can mean bleeding"], "s": ["13.8", "14.12"], "find": ["hemoglobin"], "each": true},
-    {"c": ["Platelets", "130 to 380 × 10⁹/L", "Below 100, or falling fast, on a low molecular weight heparin: hold the dose and report"], "s": ["13.7"], "find": ["platelet count below 100"]},
-    {"c": ["INR, no blood thinner", "0.9 to 1.2", "Above 2.0, ask before you put in a nasogastric tube"], "s": ["8.4"], "find": ["INR \\(a blood clotting test\\) above 2\\.0"]},
+    {"c": ["Phosphate", "1.0 to 1.5 mmol/L", "Falls in refeeding syndrome"], "s": ["8.6"], "find": ["phosphate"]},
+    {"c": ["Magnesium", "0.65 to 1.05 mmol/L", "Falls in refeeding syndrome; often low with a high-output ileostomy"], "s": ["8.6", "10.5"], "find": ["[Mm]agnesium"], "each": true},
+    {"c": ["Creatinine", "50 to 110 µmol/L", "A rise means that insulin and enoxaparin last longer"], "s": ["13.7", "19.7"], "find": ["creatinine"], "each": true},
+    {"c": ["Hemoglobin", "Women 120 to 160 g/L; men 140 to 180 g/L", "A fall after surgery or an injection can mean bleeding"], "s": ["13.8", "14.12"], "find": ["hemoglobin"], "each": true},
+    {"c": ["Platelets", "150 to 400 × 10⁹/L", "Below 100, or falling fast, on a low molecular weight heparin: hold the dose and report"], "s": ["13.7"], "find": ["platelet count below 100"]},
+    {"c": ["INR, no blood thinner", "0.9 to 1.1", "Above 2.0, ask before you put in a nasogastric tube"], "s": ["8.4"], "find": ["INR \\(a blood clotting test\\) above 2\\.0"]},
     {"c": ["Lactate", "0.5 to 2.5 mmol/L", "A level that does not fall in sepsis: call again"], "s": ["19.1"], "find": ["A lactate that does not fall means"]}]}
  ]
 }

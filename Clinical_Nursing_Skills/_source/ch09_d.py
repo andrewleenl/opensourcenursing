@@ -8,7 +8,7 @@ SUMMARY = '''<h2 id="takeaways">Key takeaways</h2>
 <li><strong>Pads never replace help to the toilet.</strong> New incontinence has a cause. Look for it, and scan.</li>
 <li><strong>Scan before you catheterize.</strong> Aim until the bladder is centred, and follow the volumes in the order.</li>
 <li><strong>Catheterization is a controlled act.</strong> In hospital it always needs an order or directive. Ask for consent, and stop when the client says stop.</li>
-<li><strong>Sterile technique, smallest size, no force.</strong> Do not test the balloon.</li>
+<li><strong>Sterile technique, smallest size, no force.</strong> Do not test the balloon. Blood at the opening or a pelvic injury means stop and call first.</li>
 <li><strong>Female urethra:</strong> keep holding the labia. If the catheter goes into the vagina, leave it there as a marker and use a new one.</li>
 <li><strong>Male urethra:</strong> in to the Y, see urine, then fill the balloon. Pain means stop. Return the foreskin.</li>
 <li><strong>Closed, secured, below the bladder, off the floor.</strong> Soap and water is enough for daily care.</li>
@@ -22,7 +22,7 @@ SUMMARY = '''<h2 id="takeaways">Key takeaways</h2>
 CASE = '''
 <p class="case-intro">This case follows one client over two days in an Ontario hospital. Work through the stages in order, and answer each stage's question using only what is known at that point. The unit uses the voiding plan in Section 9.8 as its medical directive.</p>
 <h3 class="stage">Stage 1 · Day 1, 0800, the catheter question</h3>
-<p>Ramesh Pillai, 78, broke his hip 2 days ago and had it repaired yesterday morning. A 16 Fr indwelling catheter was put in before surgery. He is awake, comfortable and stable. He sat in a chair last evening. He has an enlarged prostate and takes tamsulosin. The chart does not give a current reason for the catheter. Lindiwe Moyo, RPN, asks the night nurse, who says, "It saves him getting up. He would be wet all day without it."</p>
+<p>Ramesh Pillai, 78, had his right knee replaced yesterday morning. A 16 Fr indwelling catheter was put in before surgery. He is awake, comfortable and stable. He sat in a chair last evening. He has an enlarged prostate and takes tamsulosin. The chart does not give a current reason for the catheter. Lindiwe Moyo, RPN, asks the night nurse, who says, "It saves him getting up. He would be wet all day without it."</p>
 <div class="qslot" data-qids="q1"></div>
 <h3 class="stage">Stage 2 · 1000, removal</h3>
 <p>Mr. Pillai meets the directive, and agrees to have the catheter out. The chart says that the balloon was filled with 10 mL. Lindiwe attaches an empty syringe to the balloon port. After a minute, 4 mL of water has run into it, and then the flow stops.</p>
@@ -31,7 +31,7 @@ CASE = '''
 <p>The balloon emptied fully, and the catheter came out easily at 1010. Mr. Pillai has not voided. He shifts in the chair and says that he is full and "needs to go, but nothing comes". Lindiwe has helped him to stand with his walker at the toilet, with privacy and the tap running. The bladder scan shows 455 mL and 462 mL. His last bowel movement was 4 days ago.</p>
 <div class="qslot" data-qids="q3"></div>
 <h3 class="stage">Stage 4 · 1440, the full bladder</h3>
-<p>The RN, Catrin Vaughan, catheterizes Mr. Pillai with a 14 Fr intermittent catheter. It passes easily. The urine is clear, and 500 mL has drained so far. It is still flowing. A student who is watching says, "Should we clamp it now? I was taught never to take more than 500."</p>
+<p>The RN, Catrin Vaughan, catheterizes Mr. Pillai with a 14 Fr intermittent catheter. He takes a low dose of an anticoagulant to prevent clots, so she first checks that the directive covers him and that the prescriber knows. She uses plenty of lubricant. The catheter passes easily. The urine is clear, and 500 mL has drained so far. It is still flowing. A student who is watching says, "Should we clamp it now? I was taught never to take more than 500."</p>
 <div class="qslot" data-qids="q4"></div>
 <h3 class="stage">Stage 5 · Day 2, 1100, cloudy urine</h3>
 <p>Mr. Pillai had a bowel movement in the evening. He has voided 3 times since, and his last two scans were 70 and 55 mL. This morning his daughter Meera looks at the urinal. "It's cloudy, and it smells. He must have an infection. Can you send it to the lab?" He has no burning, urgency, pain or fever. He is alert, and his vital signs are normal.</p>
@@ -81,7 +81,7 @@ Q = [
         "\"Cloudy urine is normal at his age. There is nothing to watch for.\""],
   ans=["b"],
   rat="<strong>B is correct.</strong> Change in how urine looks or smells, without symptoms, is not a reason to test. Offer fluids, explain the signs to look for, and check him again (Choosing Wisely Canada, 2025; Public Health Ontario, 2019). <strong>A</strong> is incorrect: treating bacteria without symptoms does not help, and can harm. <strong>C</strong> is incorrect: a dipstick is often positive in older adults without infection. <strong>D</strong> is incorrect: there <em>is</em> something to watch for. He had a catheter within the last 2 days, so fever, pain or new burning would matter."),
- dict(id="q6", tag="RN", level="Analyzing", skill=["9.7"], multi=False,
+ dict(id="q6", tag="Core", level="Analyzing", skill=["9.7"], multi=False,
   stem="A client with a T3 spinal cord injury and an indwelling catheter has a sudden pounding headache and a flushed face. The blood pressure is 152/90. The usual is 98/60. What should the nurse do first?",
   opts=["Give acetaminophen, and take the blood pressure again in 30 minutes",
         "Lay the client flat with the legs raised, and call for help",
@@ -96,7 +96,7 @@ Q = [
         "Fill the balloon to hold it, then wait for the urine to start",
         "Advance it further until it stops or urine appears"],
   ans=["b"],
-  rat="<strong>B is correct.</strong> With a full bladder and no urine, the catheter is probably in the vagina. Left there, it marks the wrong opening. A new sterile catheter goes in just in front of it (SHA, 2025). <strong>A</strong> is incorrect: the catheter is contaminated, and wiping does not make it sterile. <strong>C</strong> is incorrect: a balloon is never filled before urine is seen. <strong>D</strong> is incorrect: pushing further in the vagina causes injury and will not reach the bladder."),
+  rat="<strong>B is correct.</strong> Urine usually appears after about 5 to 7.5 cm. With a full bladder and no urine at 8 cm, the catheter is probably in the vagina. Left there, it marks the wrong opening. A new sterile catheter goes in just in front of it (SHA, 2025). <strong>A</strong> is incorrect: the catheter is contaminated, and wiping does not make it sterile. <strong>C</strong> is incorrect: a balloon is never filled before urine is seen. <strong>D</strong> is incorrect: pushing further in the vagina causes injury and will not reach the bladder."),
  dict(id="q8", tag="Core", level="Applying", skill=["9.6"], multi=False,
   stem="Urine starts to flow when a catheter has been passed 18 cm into a male urethra. Several centimetres are still outside. What is the next step?",
   opts=["Advance the catheter until the Y reaches the tip of the penis",
@@ -126,7 +126,7 @@ Q = [
  dict(id="n1", type="matrix", tag="Core", level="Analyzing", skill=["9.1", "9.2"],
   stem="Which choice fits each client best? Choose one for each row.",
   rows=["Walks a few steps with one person, but gets dizzy on the long walk to the bathroom",
-        "Has a new spinal injury, and is logrolled by 3 people",
+        "Has a new spinal injury, and is logrolled by 4 people",
         "Must stay in bed, and lifts the hips easily with no back or hip injury",
         "Is in bed on the first night after a hip repair, and cannot lift the hips"],
   cols=["Commode", "Regular bedpan", "Fracture pan"],
@@ -172,9 +172,17 @@ Q = [
         "Report to the prescriber that the client has urinary retention"],
   ans=["b"],
   rat="<strong>B is correct.</strong> Two hours without a void is not yet a problem in a client who is comfortable and has had little to drink. The directive gives the bladder 4 hours, and the scan then shows what is in it (Choosing Wisely Canada, 2019). Check sooner if pain or fullness starts. <strong>A</strong> is incorrect: a new indwelling catheter brings back the risk of infection, with no sign that it is needed. <strong>C</strong> is incorrect: there is no scan result and no symptom that calls for a catheter. <strong>D</strong> is incorrect: nothing shows retention yet."),
+ dict(id="w2", tag="Core", level="Applying", multi=False, skill=["9.4"],
+  stem="A nurse is catheterizing a client for a scan of 520 mL. The client agreed to it, is alert, and understands why it is needed. With the catheter 3 cm in, the client says, \"Stop. I don't want this.\" What should the nurse do?",
+  opts=["Finish quickly, because the client agreed to it before the start",
+        "Hold the catheter still, and explain why it has to be done",
+        "Take it out, and ask the substitute decision-maker to agree",
+        "Take it out, cover the client, and ask what would help"],
+  ans=["d"],
+  rat="<strong>D is correct.</strong> A client can withdraw consent at any time, even halfway through (CNO, {y:consent}). The nurse stops, covers the client, and then talks about what happened and the other choices. The bladder is still full, so the nurse also tells the prescriber and keeps checking for pain. <strong>A</strong> is incorrect: the earlier consent ended when the client said stop. <strong>B</strong> is incorrect: explaining helps, but only after the catheter is out. Holding it in place carries on with something the client has refused. <strong>C</strong> is incorrect: a substitute decides only for a client who is not able to decide, and this client is able."),
 ]
 
-PRACTICE_QIDS = ["q6", "q7", "q8", "q9", "q10", "n1", "n2", "n3", "n4", "n5", "w1"]
+PRACTICE_QIDS = ["q6", "q7", "q8", "q9", "q10", "n1", "n2", "n3", "n4", "n5", "w1", "w2"]
 
 TERMS = [
  ("asymptomatic bacteriuria", "Bacteria in the urine of a person who has no symptoms of infection. It is common with a catheter, and usually is not treated."),
@@ -202,7 +210,7 @@ TERMS = [
  ("post-void residual (PVR)", "The urine left in the bladder right after voiding."),
  ("prompted voiding", "Regularly asking a person if they need the toilet, helping them to go, and praising success."),
  ("suprapubic catheter", "A catheter that enters the bladder through the wall of the lower abdomen."),
- ("trial of void", "Removing a catheter and checking whether the person can empty the bladder."),
+ ("trial of void (TOV)", "Removing a catheter and checking whether the person can empty the bladder."),
  ("urinary retention", "Not being able to empty the bladder, fully or at all."),
 ]
 
@@ -237,6 +245,7 @@ REFS = [
  'Leslie, S. W., Sajjad, H., &amp; Sharma, S. (2026). Prevention of inappropriate self-extraction of Foley catheters. In <em>StatPearls</em>. StatPearls Publishing. ' + link("https://www.ncbi.nlm.nih.gov/books/NBK482270/"),
  'London Health Sciences Centre. (2023). <em>Standards for fluid balance monitoring</em>. Critical Care Trauma Centre. ' + link("https://www.lhsc.on.ca/critical-care-trauma-centre/standards-for-fluid-balance-monitoring"),
  'Mackenzie Health. (2023). <em>Adult in-patient in and out bladder catheterization post bladder scan medical directive</em>. ' + link("https://www.ppno.ca/wp-content/uploads/2023/05/Adult-In-Patient-In-and-Out-Bladder-Catheterization-Post-Bladder-Scan-Medical-Directive.pdf"),
+ 'Meneses, V., Parenti, S., Burns, H., &amp; Adams, R. (2020). Latex allergy guidelines for people with spina bifida. <em>Journal of Pediatric Rehabilitation Medicine, 13</em>(4), 601–609. ' + link("https://doi.org/10.3233/PRM-200741"),
  'Mitchell, B., Curryer, C., Holliday, E., Rickard, C. M., &amp; Fasugba, O. (2021). Effectiveness of meatal cleaning in the prevention of catheter-associated urinary tract infections and bacteriuria: An updated systematic review and meta-analysis. <em>BMJ Open, 11</em>(6), Article e046817. ' + link("https://doi.org/10.1136/bmjopen-2020-046817"),
  'Nova Scotia Health. (2026). <em>Clinical practice supports: Nursing skills and procedures: Urinary catheters</em>. ' + link("https://library.nshealth.ca/Clinical-Practice-Nursing/Urinary-Catheters"),
  NSW + ', Canadian Nurse Continence Advisors, Urology Nurses of Canada, &amp; Infection Prevention and Control Canada. (2020). <em>Clean intermittent urethral catheterization in adults: Canadian best practice recommendations for nurses</em>. ' + link("https://ipac-canada.org/wp-content/uploads/2025/03/Clean-Intermittent-Urethral-Catheterization-Adults-for-Nurses-BPR-May2020.pdf"),
@@ -259,6 +268,7 @@ REFS = [
  'Schachter, C. L., Stalker, C. A., Teram, E., Lasiuk, G. C., &amp; Danilkewich, A. (2009). <em>Handbook on sensitive practice for health care practitioners: Lessons from adult survivors of childhood sexual abuse</em>. Public Health Agency of Canada. ' + link("https://cdho.org/wp-content/uploads/2023/07/sensitivepractice.pdf"),
  'Shepherd, A. J., Mackay, W. G., &amp; Hagen, S. (2017). Washout policies in long-term indwelling urinary catheterisation in adults. <em>Cochrane Database of Systematic Reviews, 2017</em>(3), Article CD004012. ' + link("https://doi.org/10.1002/14651858.CD004012.pub5"),
  'Victoria Department of Health. (2026). <em>Falls</em> [Older people in hospital]. State Government of Victoria. ' + link("https://www.health.vic.gov.au/older-people-in-hospital/falls-mobility-and-self-care/falls"),
+ 'WorkSafeNB. (n.d.). <em>Practical techniques for client handling: Turning client to side</em>. Retrieved December 27, 2026, from ' + link("https://www.worksafenb.ca/media/60403/turning-client-to-side.pdf"),
  'Wu, M.-Y., Chang, J.-R., Lee, Y.-K., Lin, P.-C., &amp; Tsai, T.-Y. (2022). The effect and safety of rapid and gradual urinary decompression in urine retention: A systematic review and meta-analysis. <em>Medicina, 58</em>(10), Article 1441. ' + link("https://doi.org/10.3390/medicina58101441"),
  'Zou, M., Lu, R., Jiang, Y., Liu, P., Tian, B., Liang, Y., Wang, X., &amp; Jiang, L. (2023). Association between toileting and falls in older adults admitted to the emergency department and hospitalised: A cross-sectional study. <em>BMJ Open, 13</em>(6), Article e065544. ' + link("https://doi.org/10.1136/bmjopen-2022-065544"),
  'European Association of Urology Nurses. (2016). <em>Male external catheters in adults: Urinary catheter management</em> [Guideline]. ' + link("https://nurses.uroweb.org/guidelines/male-external-catheters-in-adults-urinary-catheter-management"),

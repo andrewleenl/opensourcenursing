@@ -111,7 +111,14 @@ def nph_vial():
     """A vial of NPH insulin with an insulin syringe (biologycorner on Flickr), as it is."""
     plain("ch13_nph_vial.jpg", "cns13/cns13_nph_vial_photo.jpg")
 
-FIGS = dict(syringes=syringes, mixing=mixing, ztrack=ztrack, angles=angles, safety_needles=safety_needles, nph_vial=nph_vial)
+def vg_hand_drawing():
+    """Left, gluteus medius from the side; right, the hand on the hip with the marked site."""
+    m = Image.open(os.path.join(HERE, "photos", "ch13_vg_muscle.jpg")).convert("RGB").crop((1330, 1600, 2830, 3100))
+    p = Image.open(os.path.join(HERE, "photos", "ch13_vg_marked.jpg")).convert("RGB").crop((20, 240, 670, 890))
+    sheet("cns13/cns13_vg_muscle_hand_photo.jpg", [m.resize((650, 650), Image.LANCZOS), p], 2, numbers=False)
+
+
+FIGS = dict(vg_hand_drawing=vg_hand_drawing, syringes=syringes, mixing=mixing, ztrack=ztrack, angles=angles, safety_needles=safety_needles, nph_vial=nph_vial)
 
 if __name__ == "__main__":
     for k in (sys.argv[1:] or FIGS): FIGS[k]()

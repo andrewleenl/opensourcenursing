@@ -4,8 +4,8 @@ from lib import steps, box, table, doc, sbar, skill_open
 AED = skill_open('''<p>An <strong>automated external defibrillator</strong> (AED) reads the heart rhythm. If the rhythm is one that a shock can stop, it tells you to give the shock. The shock does not start a silent heart. It stops an electrical storm, so that the heart can find its own beat again. Each minute without a shock lowers the chance that it will work by about 10% (Schlesinger, 2024a). The AED talks you through the steps. Your skill is to place the pads well, keep everyone clear, and lose almost no time from cardiopulmonary resuscitation (CPR).</p>{{fig:aedopen}}''',
 "anyone may use an AED in an emergency",
 '''<ul>
-<li>Applying electricity for defibrillation is a <strong>controlled act</strong> (O. Reg. 107/96, s. 1). The emergency exception in section 29 (1) (a) of the <em>Regulated Health Professions Act, 1991</em> covers first aid. Registered nurses (RNs), registered practical nurses (RPNs), students and the public may all use an AED in an emergency.</li>
-<li>With a <strong>manual</strong> defibrillator, a person reads the rhythm and chooses the energy. That needs extra training and an employer policy. Some hospital machines also have an AED setting. Learn how to turn it on.</li>
+<li>Applying electricity for defibrillation is a <strong>controlled act</strong> (O. Reg. 107/96, s. 1), and it is not one of the five that nurses are authorized to perform. The emergency exception in section 29 (1) (a) of the <em>Regulated Health Professions Act, 1991</em> covers first aid and temporary help. Registered nurses (RNs), registered practical nurses (RPNs), students and the public may all use an AED in an emergency.</li>
+<li>With a <strong>manual</strong> defibrillator, a person reads the rhythm and chooses the energy. Nurses who are expected to do this need delegation, with an order or a directive, as well as extra training (CNO, n.d.). Your agency sets this up in advance. Some hospital machines also have an AED setting. Learn how to turn it on.</li>
 <li>Check the AED on the schedule that your agency sets, and sign the log.</li>
 </ul>''',
 ["AED with a charged battery, and pads that have not expired", "Spare pads, and child pads or a child key", "Towel, razor and scissors (often in a small pouch on the case)", "Gloves"]) + '''
@@ -50,10 +50,10 @@ AED = skill_open('''<p>An <strong>automated external defibrillator</strong> (AED
 <p>Report the time of the collapse, the time of the first shock, the number of shocks, and any sign of life. Report an AED that failed, a missing part or a skin burn as an incident. Keep the AED for the team: its memory holds the rhythm.</p>
 ''' + sbar("\"I'm Wren Fontaine, RPN in the dialysis clinic. We have a cardiac arrest, and one shock has been given.\"",
 "\"Mr. Ignace Cardinal, 59. He was halfway through dialysis when he went limp at 1032. Full code.\"",
-"\"CPR since 1032, first shock at 1035. He moved his arm at 1037. He is breathing 14 a minute, with a pulse of 92. He has not opened his eyes.\"",
+"\"Dialysis is stopped and clamped. CPR since 1032, first shock at 1035. He moved his arm at 1037. He is breathing 14 a minute, with a pulse of 92. He has not opened his eyes.\"",
 "\"The pads are still on. Please take over the airway. The dialysis nurse is beside you and can give you this morning's potassium.\"") + '''
 <h2 id="{ID}-doc">Documentation example</h2>
-''' + doc("1032 Went limp in dialysis chair. No response, no normal breathing, no pulse. Chair laid flat. Code called, CPR started 1032. 1034 AED on. Nitroglycerin patch removed from L chest, skin wiped. Pads R upper chest and L side of chest. 1035 shock advised, all clear, 1 shock given, CPR resumed at once. 1037 moving L arm, RR 14, P 92 regular. Recovery position, pads left on. Oxygen 15 L/min by non-rebreather, SpO₂ 97%. 1038 code team arrived, care handed over. Skin under pads intact. AED removed from service for download and new pads. ——— W. Fontaine, RPN")
+''' + doc("1032 Went limp in dialysis chair. No response, no normal breathing, no pulse. Chair laid flat. Code called, CPR started 1032. Dialysis nurse stopped dialysis and clamped the lines. 1034 AED on. Nitroglycerin patch removed from L chest, skin wiped. Pads R upper chest and L side of chest. 1035 shock advised, all clear, 1 shock given, CPR resumed at once. 1037 moving L arm, RR 14, P 92 regular. Recovery position, pads left on. Oxygen 15 L/min by non-rebreather, SpO₂ 97%. 1038 code team arrived, care handed over. Skin under pads intact. AED removed from service for download and new pads. ——— W. Fontaine, RPN")
 
 CHOKE = skill_open('''<p><strong>Choking</strong> is a foreign body, most often food, that blocks the airway. A partly blocked airway lets air past, and the person coughs. A fully blocked airway is silent, and the person can lose consciousness within minutes. The skill is to tell the two apart, then to push air up from below the object with back blows and thrusts. If the person goes limp, the treatment becomes cardiopulmonary resuscitation (CPR).</p>
 {{fig:backblow}}''',
@@ -91,7 +91,7 @@ CHOKE = skill_open('''<p><strong>Choking</strong> is a foreign body, most often 
 <ul>
 <li><strong>Heart &amp; Stroke (2025):</strong> 5 back blows, then 5 abdominal thrusts. This chapter follows it.</li>
 <li><strong>Canadian Red Cross (2025):</strong> any two of back blows, abdominal thrusts and chest thrusts, up to 5 of each.</li>
-<li><strong>Older courses:</strong> abdominal thrusts alone.</li>
+<li><strong>Older Heart &amp; Stroke courses:</strong> abdominal thrusts alone.</li>
 </ul>
 <p>All of them agree on what matters: act fast, change methods if one fails, and start CPR if the person goes limp. Use what your course and your employer teach, and do not stop to argue about the order.</p>''') + box("safety", "suction \"anti-choking\" devices", '''<p>You may see plunger-like devices for sale that promise to suck out food. The international first aid experts still make <strong>no recommendation</strong> about them (Djärv et al., 2025). In the United States, the regulator (Food and Drug Administration, 2026) has authorized one device, stops many others at the border, and says that a device is only a second option when back blows and thrusts have failed. Finding and unpacking one costs time. No Health Canada position was found when this chapter was written. Hospital suction with a Yankauer tip is for what you can see, and it must not go blindly down the throat (Section 16.4).</p>''') + box("life", "babies, children and older adults", '''<ul>
 <li><strong>Baby under 1 year:</strong> lay the baby face down along your forearm, with the head lower than the body, and support the jaw. Give 5 back blows. Turn the baby face up on your thigh, head still low, and give 5 chest thrusts with the <strong>heel of one hand</strong> on the lower half of the breastbone, about one each second. <strong>Never give a baby abdominal thrusts</strong>: they can injure the liver. If the baby goes limp, start CPR (HSFC, 2025a, 2025d).</li>
@@ -106,7 +106,7 @@ CHOKE = skill_open('''<p><strong>Choking</strong> is a foreign body, most often 
 </ul>''') + '''
 <h2 id="{ID}-report">What to report</h2>
 <p>Report at once: any severe choking, even if it cleared, and noisy breathing, a new cough, drooling, pain in the belly or chest, or a low SpO₂ after it. Over the next days, report a fever, a wet cough or fast breathing, which can mean that food went into the lungs.</p>
-''' + sbar("\"This is Oriane Desrosiers, RPN at Lakeview long-term care. A resident choked at lunch. The food is out, but his SpO₂ is 90%.\"",
+''' + sbar("\"This is Oriane Desrosiers, RPN at the long-term care home. A resident choked at lunch. The food is out, but his SpO₂ is 90%.\"",
 "\"Mr. Baldeep Sohal, 81, had a stroke in May. He is on minced food. He was given a piece of sausage by mistake at 1215.\"",
 "\"He went silent and grey. I gave 5 back blows and 4 abdominal thrusts, and a piece about 3 centimetres long came out. He is awake. Respirations 26, coarse sounds at the right base, and his belly is sore.\"",
 "\"911 was called, and the paramedics are on the way. I think he needs to be seen in emergency, for aspiration and for injury from the thrusts. Do you agree? I'm holding food, and I've put oxygen on under the directive.\"") + '''

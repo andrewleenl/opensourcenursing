@@ -6,7 +6,7 @@ N89 = "NICE (2018)"
 AN = "Moore et al. (2013)"
 COV = "Covidien (2013)"
 SSN = "Scottish Stroke Nurses Forum (2014)"
-TC = "Thrombosis Canada (2026b)"
+TC = "Thrombosis Canada (2026c)"
 NN = "Norfolk and Norwich University Hospitals (n.d.)"
 
 STOCK = skill_open('''<p>A blood clot in a deep vein, usually in the leg, is a <strong>deep vein thrombosis (DVT)</strong>. If a piece breaks off and travels to the lungs, it is a <strong>pulmonary embolism (PE)</strong>. Together they are called <strong>venous thromboembolism (VTE)</strong>. Surgery and lying still both raise the risk.</p>
@@ -20,10 +20,10 @@ STOCK = skill_open('''<p>A blood clot in a deep vein, usually in the leg, is a <
 <li><strong>Stockings alone do work.</strong> In 20 trials, mostly of surgery, DVT was found in 9% of legs or clients with stockings and 21% without (Sachdeva et al., 2018). Many trials were old. They found clots with a scan, and most of those clots gave no signs.</li>
 <li><strong>Added to a blood thinner, they do little.</strong> In a British trial of 1,905 clients having planned surgery, VTE occurred in 1.7% with a blood thinner alone and 1.4% with a blood thinner and stockings. The blood thinner alone was not worse (Shalhoub et al., 2020).</li>
 <li><strong>After a stroke, they do harm.</strong> Thigh-length stockings did not prevent DVT, and 5% of clients had skin breaks, blisters or dead skin, instead of 1% (CLOTS Trials Collaboration, 2009). Canadian and British guidelines both say not to use them after a stroke (Heart and Stroke Foundation of Canada, 2022; NICE, 2018).</li>
-<li><strong>In Canada</strong>, a blood thinner is preferred for most clients at risk after general surgery. For clients who bleed easily, compression devices are the first choice. Knee-length stockings are for when there is no device (Thrombosis Canada, 2026b).</li></ul>
+<li><strong>In Canada</strong>, a blood thinner is preferred for most clients at risk after general surgery. For clients who bleed easily, compression devices are the first choice. Knee-length stockings are for when there is no device (Thrombosis Canada, 2026c).</li></ul>
 <p>So if a client has both a blood thinner and stockings, it is fair to ask, "Do we still need these?" Walking and the blood thinner matter more.</p>
 {{fig:kneethigh}}
-''' + box("safety", "Check these before the stockings go on", '''<p>Do not apply stockings, and call the prescriber, if the client has (Lim &amp; Davies, 2014; NICE, 2018; Thrombosis Canada, 2026b):</p>
+''' + box("safety", "Check these before the stockings go on", '''<p>Do not apply stockings, and call the prescriber, if the client has (Lim &amp; Davies, 2014; NICE, 2018; Thrombosis Canada, 2026c):</p>
 <ul>
 <li><strong>Poor arterial blood flow in the legs</strong>, known or suspected, or a bypass graft in the leg. Signs: no foot pulses, cold pale feet, pain in the calf when walking, or sores on the toes</li>
 <li><strong>Loss of feeling</strong> in the feet or legs (neuropathy), for example from diabetes. The client will not feel a stocking that is too tight</li>
@@ -43,8 +43,8 @@ STOCK = skill_open('''<p>A blood clot in a deep vein, usually in the leg, is a <
  (False, "Ease the foot in. <strong>The heel sits in the heel pocket (<a href=\"#fig-heel\">{{ref:heel}}</a>).</strong> The toe opening lies under the toes.", "A turned heel puts the tightest part in the wrong place.", NN),
  (False, "Draw the stocking up, a little at a time, over the ankle and calf. Do not pull hard at the top.", "Pulling stretches the top, and it then slips and bunches.", NN),
  (True, "Smooth out every wrinkle (<a href=\"#fig-folds\">{{ref:folds}}</a>). <strong>Never roll or fold the top down.</strong>", "A roll acts like a tight band around the leg. It can stop the blood flow and cause sores.", "Lim &amp; Davies (2014), for the harm from a poor fit; NHS Learning Hub (n.d.); Nova Scotia Health (2025), for not folding the top; Norfolk and Norwich University Hospitals (n.d.)"),
- (False, "Knee length ends below the knee. Too long means the wrong size.", "The wrong size presses or slips.", "Lim &amp; Davies (2014), for the harm from a poor fit; NHS Learning Hub (n.d.)"),
- (True, "<strong>Check the toes after a few minutes, and again each shift:</strong> colour, warmth, feeling and movement. Pain, numbness, or blue or pale toes: take it off now, and report.", "A stocking that felt fine can become too tight as the leg swells.", N89 + "; " + POL),
+ (False, "Knee length ends below the knee. Thigh length ends at the fold of the buttock. Too long means the wrong size.", "The wrong size presses or slips.", "Lim &amp; Davies (2014), for the harm from a poor fit; NHS Learning Hub (n.d.)"),
+ (True, "<strong>Check the toes after a few minutes, and again each shift:</strong> colour, warmth, feeling and movement. Pain, numbness, cold toes or a change in colour: take it off now, and report.", "A stocking that felt fine can become too tight as the leg swells. On brown and black skin, look at the nail beds and soles, and compare both feet.", N89 + "; " + POL),
  (False, "Put non-slip socks or shoes over them. Teach: day and night, no rolling, call if it hurts, do not cross the legs.", "The fabric is slippery on a smooth floor.", NN + "; NHS Learning Hub (n.d.)"),
  (True, "<strong>Take them off every day</strong> to wash and look at the skin, for 30 minutes at most. Look 2 or 3 times a day, mainly at the heels and over bones, if the client moves little, has poor skin or has lost feeling.", "Pressure injuries hide under stockings. Nobody sees them until the stocking comes off.", N89 + "; " + NN),
  (False, "Measure again if a leg swells. Put on a clean pair when they are dirty. Ask each day if the client still needs them. Complete your after-care routine (Section 1.1), and document.", "The size changes with the leg.", N89),
@@ -62,7 +62,7 @@ STOCK = skill_open('''<p>A blood clot in a deep vein, usually in the leg, is a <
 <li><strong>Older adults:</strong> thin skin, poor arteries and weak hands are all more common. Look at the heels twice a day or more. Someone has to be able to put the stockings on at home (<a href="#fig-frame">{{ref:frame}}</a> shows one aid), or they will not be worn.</li>
 <li><strong>Long-term care:</strong> old orders stay on the chart for years. Ask what the stockings are for.</li></ul>''') + '''
 <h2 id="{ID}-report">What to report</h2>
-<ul><li><strong>Right away:</strong> toes that are cold, blue, pale or numb after you take the stocking off; a new swollen, warm or painful calf; sudden shortness of breath or chest pain.</li>
+<ul><li><strong>Right away:</strong> toes that stay cold, numb or a different colour after you take the stocking off; a new swollen, warm or painful calf; sudden shortness of breath or chest pain.</li>
 <li><strong>Before you apply them:</strong> missing foot pulses, loss of feeling, broken skin, severe swelling.</li>
 <li><strong>The same shift:</strong> marks or blisters; no size that fits; a client who will not wear them.</li></ul>
 ''' + sbar("\"Hello, Dr. Lindqvist. This is Farrah, RPN on the surgical unit, about Mr. Tremblay-Roy. I have not put on his stockings.\"",
@@ -80,7 +80,7 @@ SCD = skill_open('''<p>A <strong>sequential compression device (SCD)</strong> is
 <h2 id="{ID}-evidence">What the evidence says</h2>
 <ul>
 <li><strong>With a blood thinner or without.</strong> Both together prevent more clots in the legs than a blood thinner alone, and here the evidence is strong. Adding a blood thinner to a device also seems to help, but it causes more bleeding (Kakkos et al., 2022).</li>
-<li><strong>High risk of bleeding.</strong> A device is the first choice when a blood thinner is not safe yet (Thrombosis Canada, 2026b). American hematologists also prefer a device to stockings, with very low certainty (Anderson et al., 2019).</li>
+<li><strong>High risk of bleeding.</strong> A device is the first choice when a blood thinner is not safe yet (Thrombosis Canada, 2026c). American hematologists also prefer a device to stockings, with very low certainty (Anderson et al., 2019).</li>
 <li><strong>After a stroke.</strong> For clients at high risk, the Canadian guideline starts thigh-length sleeves or a blood thinner on the day of admission. The sleeves stop when the client walks alone, goes home, is harmed by them, or after 30 days (Heart and Stroke Foundation of Canada, 2022).</li>
 <li><strong>Time on the legs.</strong> Aim for at least 18 hours a day (Gould et al., 2012). In one hospital study, the mean was 12.9 hours (Davis et al., 2024).</li>
 <li><strong>Falls.</strong> In a review of reported falls, 0.45% had to do with an SCD, so they are rare. But 69% of those happened when the client was trying to get to the toilet (Boelig et al., 2011).</li></ul>
@@ -88,15 +88,15 @@ SCD = skill_open('''<p>A <strong>sequential compression device (SCD)</strong> is
 ''' + box("safety", "Do not start the pump, and call the prescriber, if", '''<ul>
 <li><strong>the client has, or may have, a clot in the leg now:</strong> new swelling, pain or warmth in one calf. Squeezing could push the clot toward the lungs</li>
 <li>arterial blood flow is poor: no foot pulses, cold feet, sores on the toes</li>
-<li>feeling in the legs is lost</li>
+<li>feeling in the legs is lost, and the prescriber does not know. Numbness is expected after a spinal or epidural, and after some strokes. Then apply the device as ordered, and look at the skin more often</li>
 <li>there is severe swelling, or fluid in the lungs from heart failure</li>
 <li>the skin under the sleeve is broken, infected or newly grafted, or the leg has a swollen, tight muscle compartment</li></ul>
-<p>Sources: Covidien (2013), the manual of one common pump; Moore et al. (2013); Thrombosis Canada (2026b). The manual lists loss of feeling and infection as reasons for caution, and not as a complete bar. Let the prescriber decide. Read the manual of your own pump.</p>''') + '''
+<p>Sources: Covidien (2013), the manual of one common pump; Moore et al. (2013); Thrombosis Canada (2026c). The manual lists loss of feeling and infection as reasons for caution, and not as a complete bar. Let the prescriber decide. Read the manual of your own pump.</p>''') + '''
 <h2 id="{ID}-steps">Steps</h2>
 ''' + steps("Table 17.15 Applying a sequential compression device (★ critical step)", [
  (False, "Complete your before-care routine (Section 1.1), with two identifiers.", "Sets up safe care.", "Section 1.1"),
  (False, "Check the order. Explain the squeezing and the noise. Ask for consent.", "People who know what to expect keep the device on.", AN),
- (True, "<strong>Check both legs first:</strong> pulses, colour, warmth, feeling, movement, skin. <strong>Is one calf swollen, warm or sore?</strong> Then stop, and call.", "You need a baseline, and you must not squeeze a leg with a clot.", COV + "; " + AN + "; " + TC),
+ (True, "<strong>Check both legs first:</strong> pulses, colour, warmth, feeling, movement, swelling and skin. <strong>Any reason in the box above</strong>, such as a swollen or sore calf, no foot pulse or broken skin: stop, and call the prescriber.", "Squeezing can move a clot, or harm a leg with poor blood flow. You also need a baseline.", COV + "; " + AN + "; " + TC),
  (False, "Measure as the maker says, and choose the sleeve. Knee length is usual.", "One size does not fit all. Knee length works as well as thigh length after surgery. After a stroke, use thigh length.", AN + "; Heart and Stroke Foundation of Canada (2022)"),
  (False, "Hang the pump on the footboard. Plug it in. Run the cord and tubing where nobody walks.", "The pump must not fall, and nobody may trip.", COV),
  (False, "Lay the open sleeve under the bare leg or thin stocking. Follow the marks for the ankle and the back of the knee. Leave the kneecap free.", "The air chambers squeeze in the right order only if the sleeve is in the right place.", "The maker's instructions"),
@@ -119,11 +119,11 @@ SCD = skill_open('''<p>A <strong>sequential compression device (SCD)</strong> is
 <li><strong>Older adults:</strong> confusion and night trips to the toilet make falls more likely. Offer the toilet often. If a client keeps pulling the sleeves off or gets up alone, report it. The device may now do more harm than good.</li>
 <li><strong>Larger legs:</strong> extra-large sleeves exist. Do not close a small one with tape.</li></ul>''') + '''
 <h2 id="{ID}-report">What to report</h2>
-<ul><li><strong>Right away:</strong> sudden shortness of breath, chest pain or low oxygen (call the rapid response team); a new swollen, warm or painful calf (pump off, sleeves off that leg); a cold, pale or numb foot; growing pain in the calf.</li>
+<ul><li><strong>Right away:</strong> sudden shortness of breath, chest pain or low oxygen (call the rapid response team); a new swollen, warm or painful calf (pump off, sleeves off that leg); a foot that is cold, numb or a different colour; growing pain in the calf.</li>
 <li><strong>The same shift:</strong> broken skin, no sleeve that fits, a device that was off for hours, or a client who refuses.</li></ul>
 ''' + sbar("\"This is Renaud, RN on 3 South. Ms. Iwasaki has a new swollen left calf. I have turned off her compression device.\"",
  "\"She had spine surgery 2 days ago. She has no blood thinner because of the bleeding risk. The device has been on both legs.\"",
  "\"The left calf is 3 cm bigger than the right, warm and sore. She is breathing well: rate 16, oxygen 97% on room air.\"",
  "\"Please see her now, and order an ultrasound if you agree. She is staying in bed with the sleeves off until I hear from you.\"") + '''
 <h2 id="{ID}-doc">Documentation example</h2>
-''' + doc("1600 Knee-length SCD applied both legs as ordered. Before: pedal pulses 2+ and equal, feet warm, feeling and movement intact, skin whole, calves equal and soft. Two fingers fit at top and bottom of each sleeve. One full cycle watched, both sleeves fill, no pain. Alarms on. Taught to call before getting up; client repeated back. 1830 Off 20 min to walk to bathroom with 1 assist, back on, cycle seen. 2400 Skin check: no marks. On 7 h 10 min of 8 h. ——— R. Gauthier, RN")
+''' + doc("1600 Knee-length SCD applied both legs as ordered. Before: pedal pulses 2+ and equal, feet warm, feeling and movement intact, skin whole, calves equal and soft. Two fingers fit at top and bottom of each sleeve. One full cycle watched, both sleeves fill, no pain. Alarms on. Taught to call before getting up; client repeated back. 1830 Off 20 min to walk to bathroom with 1 assist, back on, cycle seen. 2400 Skin check: no marks. On 7 h 40 min of 8 h. ——— R. Gauthier, RN")

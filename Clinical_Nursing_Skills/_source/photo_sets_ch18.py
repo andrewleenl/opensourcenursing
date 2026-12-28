@@ -31,7 +31,11 @@ def recovery():
             photo("ch18_recovery_done", 900, 640, (.08, .24, .87, .96), mid=(.5, 1))], 2)
 
 
-SETS = dict(room=room, zones=zones, recovery=recovery)
+def quick_tie():
+    sheet("cns18/cns18_tie_photo.jpg", [photo("ch18_tie1", 522, 500, mid=(.3, .5)), photo("ch18_tie2", 522, 500, mid=(.4, .5)), photo("ch18_tie3", 522, 500, mid=(.3, .5))], 3, numbers=False)
+
+
+SETS = dict(quick_tie=quick_tie, room=room, zones=zones, recovery=recovery)
 
 if __name__ == "__main__":
     for k in sys.argv[1:] or SETS: SETS[k]()

@@ -56,7 +56,7 @@ null,
 "\"Mrs. Gill had a hip fracture repaired two days ago. She has high blood pressure and arthritis, and she has had trouble passing urine today.\"",
 "\"Sorry to bother you. Mrs. Gill in room 412 is not quite herself today, and I thought that you would want to know about it.\"",
 "\"Could I get an order for oxygen and some IV fluid for the lady with the hip? Her pressure is a bit low.\"",
-"\"This is Tessa Osei, RPN, 4 West, about Harpreet Gill, born April 2, 1945. Her pressure is 88/52, and she is hard to rouse.\""
+"\"This is Tessa Osei, RPN, 4 West, about Harpreet Gill, born April 2, 1944. Her pressure is 88/52, and she is newly drowsy.\""
 ],
 null,
 null,
@@ -107,7 +107,7 @@ null,
 "Q1-07": [
 [
 "Raise all the side rails before leaving the bedside",
-"Lower the bed all the way, and check the brakes",
+"Lower the bed to the height in the care plan, and check the brakes",
 "Put the call bell where the client can reach and use it",
 "Chart the next set of vital signs ahead of time",
 "Clean hands on leaving the client's space"
@@ -249,7 +249,7 @@ null,
 "Levothyroxine 75 mcg PO daily",
 "Furosemide 40.0 mg PO QD",
 "Heparin 5000 U subcut every 12 hours",
-"Insulin glargine 10 units subcut at 2200"
+"Insulin glargine 10 units subcut daily at 2200"
 ],
 null,
 null,
@@ -399,7 +399,39 @@ null,
 "It is a privacy breach, because people in the town could work out who the client is",
 "It is acceptable, because the group is private and only has nursing students in it",
 "It is acceptable, because the post has no name, no photo and no hospital",
-"It would be acceptable if the student added that the family is doing well"
+"It is a privacy breach only if someone in the group shares it outside the class"
+],
+null,
+null,
+null,
+null,
+null,
+[
+"a"
+]
+],
+"Q1-24": [
+[
+"Phone the resident again, and give them another 10 minutes to reply",
+"Call the rapid response team, and stay with the client",
+"Chart the call, and take a full set of vital signs in 30 minutes",
+"Ask the charge nurse to raise the delay with the resident at rounds"
+],
+null,
+null,
+null,
+null,
+null,
+[
+"b"
+]
+],
+"Q1-25": [
+[
+"“I can't give out my own number, but here is the clinic's number for any questions.”",
+"“Yes, but please use it only for health questions, and keep it between the two of us.”",
+"“I can't give out my own number, but you can send me a friend request online.”",
+"“You can write yours down for me, and I will call you once you are settled at home.”"
 ],
 null,
 null,
@@ -481,7 +513,7 @@ null,
 "Go for medical assessment right away",
 "Tell the assessor that he may not be protected against hepatitis B",
 "Have someone else ask Mr. Nguyen for consent to testing",
-"Wait for Mr. Nguyen's test results before he goes to be assessed"
+"Complete an incident report before the end of the day"
 ],
 null,
 null,
@@ -492,15 +524,16 @@ null,
 "a",
 "c",
 "d",
-"e"
+"e",
+"f"
 ]
 ],
 "Q2-06": [
 [
-"The technique was good, and nothing more is needed",
-"The product contains too much alcohol",
-"Hands should be slightly wet before the product goes on",
-"Too little product was used. Clean the hands again"
+"Apply more product, and rub for the full 30 seconds",
+"Wash with soap and water before the next client",
+"Put on clean gloves before touching anything else",
+"Go straight to the next client, with no more cleaning"
 ],
 null,
 null,
@@ -514,7 +547,7 @@ null,
 "Q2-07": [
 [
 "Go in, keep the visit short, and stay 2 metres from the client",
-"Stay out, and try a new respirator",
+"Stay out, and try a new respirator of the same model and size",
 "Go in, and hold the respirator to the face with one gloved hand",
 "Tape the lower edge, and wear a medical mask over the top"
 ],
@@ -563,7 +596,7 @@ null,
 [
 "Emptying a urinary drainage bag",
 "Taking a blood pressure on healthy skin",
-"Cleaning a client after loose stool",
+"Cleaning a client after a bowel movement",
 "Helping a client with intact skin to put on a sweater",
 "Changing a dressing on an open wound"
 ],
@@ -605,9 +638,9 @@ null,
 [
 "Clean hands, and take off the eye protection",
 "Take off the gloves",
-"Leave the room, close the door, and take off the N95",
+"Leave the room, close the door, clean hands, and take off the N95",
 "Take off the gown",
-"Clean hands for the second time"
+"Clean hands again"
 ],
 null,
 null,
@@ -703,8 +736,8 @@ null
 [
 "One pair of clean gloves, as for any other client's urine",
 "An N95 respirator, and one pair of clean gloves",
-"Two pairs of gloves, and a protective gown",
-"A thin isolation gown, and no gloves"
+"Two pairs of chemotherapy-tested gloves, and a protective gown",
+"One pair of vinyl gloves, and a thin isolation gown"
 ],
 null,
 null,
@@ -872,7 +905,7 @@ null,
 [
 "Sits alone, follows directions, stands on both legs, and takes small steps with a little help",
 "Follows directions, sits alone, holds on with one hand, and can put only part of the weight on the legs",
-"Can stand on both legs, but is newly confused and pushes staff away",
+"Calm and stands on both legs, but is newly confused and cannot follow directions",
 "Alert and calm, with no weight-bearing allowed on either leg"
 ],
 [
@@ -949,7 +982,8 @@ null,
 ],
 [
 "crutches",
-"toes of the good leg"
+"toes of the good leg",
+"toes of both feet"
 ]
 ],
 "Set each handgrip level with the [[1]]. Leave a gap of about [[2]] between the top pad and the armpit. The weight goes on the [[3]]. To go <em>down</em> a step, the [[4]] go first.",
@@ -962,10 +996,10 @@ null,
 ],
 "Q3-14": [
 [
-"Hold the arm firmly at that point for 2 minutes to stretch it",
-"Stop at that point, lower the arm, and report the change",
-"Go on slowly until the arm reaches its full range",
-"Switch to faster, smaller movements to loosen the joint"
+"Hold the knee firmly at that point for 2 minutes, to stretch it further",
+"Carry on within that range as planned, and compare it again next time",
+"Stop the exercises for today, and call the prescriber about the knee",
+"Switch to faster, smaller movements, to loosen the joint a little more"
 ],
 null,
 null,
@@ -1061,7 +1095,7 @@ null
 "Q3-18": [
 [
 "Find four people who are strong enough to lift the client by hand",
-"Check that the bed, the lift, the sling and the commode are wide enough, and rated for the client's weight",
+"Check the size and weight limit of the bed, lift, sling and commode",
 "Lay the bed flat, so that it is easier to slide the client across",
 "Plan to weigh the client on the scale in the hallway, before the client goes to the room"
 ],
@@ -1072,6 +1106,22 @@ null,
 null,
 [
 "b"
+]
+],
+"Q3-19": [
+[
+"Raise the head of the stretcher, so that the client can see the staff",
+"Move the pump and the drainage bag back to the frame of the bed",
+"Ask the client to reach across and hold on to the stretcher rail",
+"Push on the bed and on the stretcher, to check that neither one rolls"
+],
+null,
+null,
+null,
+null,
+null,
+[
+"d"
 ]
 ],
 "Q4-01": [
@@ -1113,7 +1163,7 @@ null,
 "Keep pressure off any thick or hard section of hair",
 "Soak his feet for 10 minutes before nail care",
 "Put moisturizer on the heels and soles, but not between the toes",
-"Ask for a foot care nurse or chiropodist to treat the toenails"
+"Cut the thick toenails straight across with his own clippers"
 ],
 null,
 null,
@@ -1123,8 +1173,7 @@ null,
 [
 "b",
 "c",
-"e",
-"f"
+"e"
 ]
 ],
 "Q4-04": [
@@ -1396,6 +1445,45 @@ null,
 "b"
 ]
 ],
+"Q4-17": [
+[
+"The legs and feet, and between the toes",
+"The genital area, and then the anal area",
+"The arms and hands, and then the chest and abdomen",
+"The eyes, with water only",
+"The back, with the client on their side",
+"The face, ears and neck"
+],
+null,
+null,
+null,
+null,
+null,
+[
+"d",
+"f",
+"c",
+"a",
+"e",
+"b"
+]
+],
+"Q4-18": [
+[
+"Keep going gently, and finish as quickly as possible",
+"Explain that saying yes to the bath includes this part",
+"Leave the room, and send another nurse to finish the care",
+"Stop, cover the client, and ask what would help"
+],
+null,
+null,
+null,
+null,
+null,
+[
+"d"
+]
+],
 "Q5-01": [
 [
 "Count the radial pulse again for 15 seconds, and chart the average",
@@ -1568,10 +1656,10 @@ null,
 ],
 "Q5-11": [
 [
-"Let the cuff down by 2 mmHg per beat from 132, and listen for the first sound",
-"Let the cuff down, wait at least 1 minute, inflate to 162 mmHg and listen",
-"Record 132 mmHg as the systolic pressure, and listen only for the diastolic",
-"Inflate straight on to 200 mmHg, then let the cuff down slowly and listen"
+"Help the client to lie down again, and call the prescriber about the fall",
+"Go for the walk as planned, and chart the three sets of vital signs",
+"Keep the client in the chair until the pulse has come back to 72",
+"Cancel the walk, and repeat all three sets of vital signs in 1 hour"
 ],
 null,
 null,
@@ -1722,6 +1810,22 @@ null,
 "d"
 ]
 ],
+"Q5-18": [
+[
+"Give the dose, because the order sets no lower limit for the pulse",
+"Count the radial pulse, and give the dose if that rate is 60 or higher",
+"Hold the dose, and tell the prescriber now about the rate and rhythm",
+"Hold the dose, and count the pulse again when the next one is due"
+],
+null,
+null,
+null,
+null,
+null,
+[
+"c"
+]
+],
 "Q6-01": [
 [
 "Ankle swelling with a 2 mm pit on both sides, which she has had for years",
@@ -1780,7 +1884,7 @@ null,
 "Start low on her back, go side to side on bare skin, and let her rest",
 "Start at the top of her back as usual, and work down without stopping",
 "Listen through the gown at the front, and let her lie still",
-"Leave the lungs for now, and wait until her oxygen level has come up"
+"Leave the lungs for the physician to check, and let the oxygen work"
 ],
 null,
 null,
@@ -1885,7 +1989,7 @@ null,
 "Check for anything that could hide a response, such as deafness or a breathing tube",
 "Speak to the client, and then shout",
 "Chart the eye, verbal and motor scores, and then the total",
-"Press on a fingertip, building up the pressure slowly",
+"Press on the side of a fingertip for 1 to 2 seconds",
 "Watch for eye opening, speech and movement without speaking or touching"
 ],
 null,
@@ -2044,7 +2148,7 @@ null,
 "Say the day and the place at each visit, and keep a clock in view",
 "Keep a urinary catheter in until discharge, to save trips to the bathroom",
 "Ask the team which night checks can wait, so that the client can sleep",
-"Help the client to get up and walk as soon as the plan allows it"
+"Keep the client resting in bed for the first few days after surgery"
 ],
 null,
 null,
@@ -2054,8 +2158,7 @@ null,
 [
 "a",
 "c",
-"e",
-"f"
+"e"
 ]
 ],
 "Q6-18": [
@@ -2072,6 +2175,22 @@ null,
 null,
 [
 "b"
+]
+],
+"Q6-19": [
+[
+"A client who speaks slowly, and says that he misses his wife, who died last spring",
+"A client who talks fast and changes topics, as her daughter says that she always does",
+"A client who has heard a voice for years, and says that it now tells him to pull out his IV",
+"A client who gives short answers, looks at the floor, and asks for her sister to be there"
+],
+null,
+null,
+null,
+null,
+null,
+[
+"c"
 ]
 ],
 "Q7-01": [
@@ -2092,10 +2211,10 @@ null,
 ],
 "Q7-02": [
 [
-"Remind her to press the button 5 to 10 minutes before she coughs or gets up",
+"Tell her to save the button for when the pain is at its worst",
 "Show her how to hold a pillow over the incision, so that coughing hurts less",
 "Ask her to use slow breathing and music in place of the PCA from now on",
-"Offer music that she chooses while she rests",
+"Offer music that she chooses, along with her pain medication",
 "Score her pain only at rest, because that score is already below her goal",
 "Raise the head of the bed and bend her knees slightly, to ease the pull on the incision"
 ],
@@ -2105,7 +2224,6 @@ null,
 null,
 null,
 [
-"a",
 "b",
 "d",
 "f"
@@ -2272,10 +2390,10 @@ null,
 ],
 "Q7-10": [
 [
-"Remove the pack, let the skin warm, report it",
-"Finish the 20 minutes, and chart the numbness",
-"Add a second cloth, and look again in 10 minutes",
-"Swap it for a warm pack until the colour is back"
+"Leave the pack on, and look again in 5 minutes",
+"Take the pack off, and report a cold injury",
+"Swap it for a warm pack until the feeling is back",
+"Wrap the pack on firmly, and finish the 20 minutes"
 ],
 null,
 null,
@@ -2308,7 +2426,7 @@ null,
 [
 "Ask for a pain score, at rest and with a cough",
 "Say the client's name, and score the sedation",
-"Decide if the opioid can safely continue",
+"Check the pump against the order with a second nurse, and trace the line",
 "Count the breaths for a full minute, with no touch",
 "Chart breathing, sedation, oxygen, pain and PCA totals"
 ],
@@ -2320,8 +2438,8 @@ null,
 [
 "d",
 "b",
-"a",
 "c",
+"a",
 "e"
 ]
 ],
@@ -2412,6 +2530,22 @@ null,
 "b"
 ]
 ],
+"Q7-18": [
+[
+"Age 34, with a wrist repair, migraines, and opioids after an earlier surgery",
+"Age 45, with a knee repair, a nerve block, and regular acetaminophen",
+"Age 72, with a hip repair, sleep apnea, and no opioid use before today",
+"Age 50, with a shoulder repair, high cholesterol, and a history of falls"
+],
+null,
+null,
+null,
+null,
+null,
+[
+"c"
+]
+],
 "Q8-01": [
 [
 "Start with the juice, and watch closely for coughing",
@@ -2461,7 +2595,7 @@ null,
 "Flush the tube with 30 mL of water while they wait for the result",
 "Record the pH, the look of the fluid and the mark of 57 cm",
 "Push in air and listen over the stomach for a second check",
-"Ask for the X-ray to be read soon, and say that the noon doses may be late"
+"Ask for the X-ray to be read now, and for a safe way to give levodopa on time"
 ],
 null,
 null,
@@ -2521,10 +2655,10 @@ null,
 ],
 "Q8-07": [
 [
-"Stir the powder into the thickened juice, and give it right away",
-"Hold the dose, and ask the pharmacist for a safe way to give it",
-"Mix the powder with plain water, and give it in small sips",
-"Mix the powder with juice, and add twice the usual thickener"
+"Hold the dose, and ask the prescriber for another laxative",
+"Give the drink now, in small sips, and watch each swallow",
+"Add half a scoop more thickener, and wait before giving it",
+"Discard the drink, and mix the powder with plain water"
 ],
 null,
 null,
@@ -2623,7 +2757,7 @@ null,
 "Q8-13": [
 [
 "Raise the legs, and measure the ankles and the weight each morning",
-"Call the prescriber today, and ask about the feed rate and phosphate",
+"Call the prescriber now, and ask about the feed rate and phosphate",
 "Call the dietitian, and ask for a higher feed rate from today",
 "Repeat the blood test in 48 hours, and leave the feed as it is"
 ],
@@ -2689,7 +2823,7 @@ null
 "Q8-15": [
 [
 "Hydromorphone controlled-release capsule, 6 mg every 12 hours, by enteral tube",
-"Acetaminophen liquid, 650 mg, when needed for pain, by enteral tube",
+"Acetaminophen liquid, 650 mg every 6 hours when needed for pain, by enteral tube",
 "Furosemide immediate-release tablet, 40 mg daily, by enteral tube",
 "Enteric-coated ASA tablet, 81 mg daily, by enteral tube",
 "Amoxicillin liquid, 500 mg every 8 hours, by enteral tube"
@@ -2944,7 +3078,7 @@ null,
 null,
 [
 "Walks a few steps with one person, but gets dizzy on the long walk to the bathroom",
-"Has a new spinal injury, and is logrolled by 3 people",
+"Has a new spinal injury, and is logrolled by 4 people",
 "Must stay in bed, and lifts the hips easily with no back or hip injury",
 "Is in bed on the first night after a hip repair, and cannot lift the hips"
 ],
@@ -3086,6 +3220,22 @@ null,
 null,
 [
 "b"
+]
+],
+"Q9-17": [
+[
+"Finish quickly, because the client agreed to it before the start",
+"Hold the catheter still, and explain why it has to be done",
+"Take it out, and ask the substitute decision-maker to agree",
+"Take it out, cover the client, and ask what would help"
+],
+null,
+null,
+null,
+null,
+null,
+[
+"d"
 ]
 ],
 "Q10-01": [
@@ -3270,11 +3420,11 @@ null,
 [],
 null,
 [
-"Pulse falls from 80 to 44, and the client looks pale",
+"Pulse falls from 80 to 44, and a client with no spinal cord injury looks pale",
 "Pounding headache in a client with a T3 spinal cord injury",
 "Blood pressure 84/50. It was 122/74 before the check",
 "Flushed, sweating face, and blood pressure 168/94 in a client whose usual is 100/60",
-"The client needs to lie flat"
+"Pulse 52 and blood pressure 176/96, in a client with a T4 spinal cord injury"
 ],
 [
 "Vagal response",
@@ -3287,7 +3437,7 @@ null,
 1,
 0,
 1,
-0
+1
 ]
 ],
 "Q10-12": [
@@ -3311,7 +3461,7 @@ null,
 "Chart that he was offered a laxative, and review the plan when the pneumonia is treated",
 "Ask his caregiver to come in every second morning, and chart the result each time",
 "Ask for polyethylene glycol, and give it until stool passes without help",
-"Ask the charge nurse today for a nurse who is competent to do his routine"
+"Ask the charge nurse today for a competent nurse, and get an order for his routine"
 ],
 null,
 null,
@@ -3442,6 +3592,22 @@ null,
 null,
 [
 "a"
+]
+],
+"Q10-19": [
+[
+"Raise the bag a little, so that the rest of the fluid runs in sooner",
+"Take the tip out, and help the client to walk to the toilet",
+"Ask the client to hold still, and keep the fluid at the same rate",
+"Clamp the tubing, lower the bag, and ask for slow breaths"
+],
+null,
+null,
+null,
+null,
+null,
+[
+"d"
 ]
 ],
 "Q11-01": [
@@ -3707,10 +3873,10 @@ null,
 ],
 "Q11-14": [
 [
-"Assess her for symptoms, and report the findings together with the result",
+"Report the result with these findings, and carry on with her usual care",
 "Call the prescriber today, and ask for an antibiotic that the report marks “S”",
 "Send a second midstream specimen, and compare the two results next week",
-"File the report, and tell the family that most people of her age have bacteria"
+"Dip her urine every morning, and call if the nitrite pad stays positive"
 ],
 null,
 null,
@@ -3818,10 +3984,10 @@ null,
 ],
 "Q12-02": [
 [
-"Crush it to a fine powder, and mix it with one small spoon of pudding",
-"Split it in half, and give her the two halves one at a time with water",
+"Open it, crush the beads to a powder, and mix them with one spoon of pudding",
+"Open it, and stir the beads into a full bowl of applesauce for her to eat slowly",
 "Leave it at the bedside, and come back after breakfast to see that it is gone",
-"Hold it, and ask pharmacy and the prescriber for another form"
+"Hold it, and ask pharmacy if it may be opened or if she needs another form"
 ],
 null,
 null,
@@ -3991,7 +4157,7 @@ null,
 ],
 "Q12-13": [
 [
-"“Yes, if you show me the empty package and the count sheet, so I can check the math.”",
+"“Yes, if you show me the empty syringe and the count sheet, so I can check the math.”",
 "“Yes, but I will write “late entry” beside my name to keep the record honest.”",
 "“I didn't see that, so I can't sign. Let's report it to the charge nurse now.”",
 "“I can't sign, but the student was in the room with you, so they could be the witness.”"
@@ -4081,7 +4247,7 @@ null,
 "opts": [
 "Remove both patches, and support his breathing",
 "Remove the older patch only, and let him sleep",
-"Give naloxone as the order or protocol allows",
+"Give naloxone as the order or directive allows",
 "Give glucose gel inside the cheek",
 "Warm the new patch to seal its edges"
 ],
@@ -4176,7 +4342,7 @@ null,
 "Draw up 6 units of regular insulin",
 "Push 14 units of air into the NPH vial",
 "Draw up NPH insulin until the syringe reads 20 units",
-"Roll the NPH vial until it is evenly milky",
+"Roll the NPH vial until it is evenly milky, then scrub both stoppers",
 "Push 6 units of air into the regular insulin vial"
 ],
 null,
@@ -4196,7 +4362,7 @@ null,
 [
 "Use a 1 mL tuberculin syringe if there is no insulin syringe on the unit",
 "Check the date on which each vial was opened",
-"Ask a second nurse to check the vials and the syringe alone",
+"Ask a second nurse for an independent check of the order, the vials and the dose",
 "Make sure that the tray is coming before giving the dose",
 "Push 2 units back into the NPH vial if the syringe reads 22 units"
 ],
@@ -4245,7 +4411,7 @@ null,
 ],
 "Q13-05": [
 [
-"Ask her to relax the leg, and inject more slowly",
+"Ask him to relax the leg, and inject more slowly",
 "Pull the needle back 1 cm, and give the rest of the dose",
 "Aspirate, and carry on if there is no blood in the syringe",
 "Take the needle out now, and do not inject any more"
@@ -4318,7 +4484,7 @@ null,
 "Q13-10": [
 [
 "Chart 10 units as given, because the button was pressed down",
-"Change the cartridge or needle, and give the other 3 units, because only 7 went in",
+"Change the cartridge and needle, prime, and give 3 units, because only 7 went in",
 "Dial 10 units again, because the first dose did not work",
 "Give nothing more, because the window is often wrong"
 ],
@@ -4491,7 +4657,7 @@ null,
 "Use the needle that comes in the kit for this site and this client's weight",
 "Ask about stiffness, restlessness and dizziness since the last dose",
 "Give it without asking for consent, since the client agreed last month",
-"Book the next injection before the client leaves"
+"Rub the site firmly for a minute after the needle is out"
 ],
 null,
 null,
@@ -4501,8 +4667,23 @@ null,
 [
 "a",
 "c",
-"d",
-"f"
+"d"
+]
+],
+"Q13-20": [
+[
+"Stay, check his breathing, and have a colleague call the prescriber",
+"Tell him that it is anxiety, and dim the lights to help him settle",
+"Hold his head straight, and massage the neck until it loosens",
+"Chart it as an expected effect, and look at him again in an hour"
+],
+null,
+null,
+null,
+null,
+null,
+[
+"a"
 ]
 ],
 "Q14-01": [
@@ -4576,7 +4757,7 @@ null,
 [
 "Slow the blood, and take a full set of vital signs",
 "Flush the blood in the tubing through, then run saline",
-"Stop the blood, and keep the vein open with saline in new tubing",
+"Stop the blood, and run saline through new tubing",
 "Call the doctor, and ask if the blood should go on"
 ],
 null,
@@ -4833,10 +5014,10 @@ null
 ],
 "Q14-18": [
 [
-"Press start again, and see if the alarm comes back",
-"Flush the catheter firmly with 10 mL of saline",
-"Look at the site, and trace the line for a clamp or kink",
-"Raise the pressure limit on the pump, and press start"
+"Take the catheter out, and start a new IV in the other arm",
+"Leave the pump off, and call the prescriber for a new order",
+"Start the pump again, and look at the site in 15 minutes",
+"Raise the pressure limit on the pump, and then start it again"
 ],
 null,
 null,
@@ -4851,7 +5032,7 @@ null,
 [
 "Slow the pump to 25 mL/h, so that the bag lasts until the new one comes",
 "Let the bag finish, flush the lumen with saline, and lock it until the new bag comes",
-"Call the prescriber now for an order for a dextrose solution at the same rate, and check the glucose",
+"Call the prescriber now for a dextrose order at the same rate, and test the glucose",
 "Hang 0.9% sodium chloride at 80 mL/h, and run the new bag faster when it comes"
 ],
 null,
@@ -4861,6 +5042,22 @@ null,
 null,
 [
 "c"
+]
+],
+"Q14-20": [
+[
+"Stop, release the tourniquet, and take the needle out",
+"Take the needle out, and then release the tourniquet",
+"Pull the needle back a little, and try a flatter angle",
+"Fill the tubes quickly, and check the hand afterward"
+],
+null,
+null,
+null,
+null,
+null,
+[
+"a"
 ]
 ],
 "Q15-01": [
@@ -4933,8 +5130,8 @@ null,
 ],
 "Q15-05": [
 [
-"Remove the foam, count 2 pieces, clean the wound, and call for orders",
-"Plug in the pump, and restart it at 125 mmHg until the next planned change",
+"Take out the 2 pieces of foam, irrigate, cover with moist gauze, and call for orders",
+"Plug in the pump, and restart it at 125 mmHg until the next planned dressing change",
 "Restart it at 150 mmHg for the first hour, and then go back to 125 mmHg",
 "Patch the film with a second layer, and restart the pump at 125 mmHg"
 ],
@@ -5237,7 +5434,7 @@ null,
 "Collect three separate TB samples, at least 1 hour apart",
 "Pour the three TB samples together into one jar",
 "Wear a fit-tested N95 respirator in his room",
-"Put a sample in the specimen fridge if it must wait for more than 1 hour"
+"Leave a sample at room temperature if it must wait for more than 1 hour"
 ],
 null,
 null,
@@ -5247,8 +5444,7 @@ null,
 [
 "b",
 "c",
-"e",
-"f"
+"e"
 ]
 ],
 "Q16-03": [
@@ -5301,10 +5497,10 @@ null,
 ],
 "Q16-06": [
 [
-"Leave the mask and the flow as they are, and check the SpO₂ again at the next round",
-"Change to nasal prongs at 3 L/min, then check the SpO₂ over the next 5 minutes",
-"Add a humidifier bottle, and ask about dryness in the nose and mouth",
-"Tighten the strap, and tape over the side holes to raise the concentration"
+"Turn the simple mask down to 3 L/min, then check the SpO₂ over the next 5 minutes",
+"Leave the mask and the flow as they are, and go on with the planned SpO₂ checks",
+"Turn the simple mask up to 8 L/min before the client next gets up for a walk",
+"Change to a non-rebreather mask at 15 L/min, and call the RRT for a review"
 ],
 null,
 null,
@@ -5501,11 +5697,27 @@ null,
 "b"
 ]
 ],
+"Q16-16": [
+[
+"Raise the oxygen to a target of 94 to 98%, and call if the next blood gas is no better",
+"Take the oxygen off, and ask for a blood gas on room air in 30 minutes",
+"Record this as the client's usual carbon dioxide, and repeat the blood gas in 1 hour",
+"Keep the oxygen at 88 to 92%, and call now about noninvasive ventilation"
+],
+null,
+null,
+null,
+null,
+null,
+[
+"d"
+]
+],
 "Q17-01": [
 [
 "Write down the times, and carry on with the rest of the checklist",
 "Tell the anesthesia team about both drugs and her stomach symptoms now",
-"Tell her that the operation is cancelled, and that she can eat breakfast",
+"Tell her that the operation is postponed, and call her sister to take her home",
 "Give her an antacid from the unit's stock, and check on her again in 30 minutes"
 ],
 null,
@@ -5750,10 +5962,10 @@ null
 ],
 "Q17-14": [
 [
-"A thin, dry line that is slightly darker than the skin on both sides",
-"A hot, firm area beside the line, with more pain than yesterday",
-"A firm ridge that can be felt under the whole line, with no drainage and little pain",
-"No redness anywhere, with staples that are all in place"
+"Report the firm ridge to the surgeon now as a likely infection",
+"Chart the findings as expected, and look again at the next check",
+"Mark the edge of the darker line, and check it every hour for spread",
+"Put a warm compress on the ridge, and feel it again in the afternoon"
 ],
 null,
 null,
@@ -5776,7 +5988,7 @@ null,
 ],
 [
 "Expected",
-"Report now"
+"Report"
 ],
 null,
 null,
@@ -5949,7 +6161,7 @@ null,
 [],
 null,
 [
-"A lap tray that the client cannot open",
+"A lap tray that keeps a client in the chair, and that the client cannot open",
 "A locked unit that the client may not leave",
 "A sedative given because a client wanders at night",
 "A lap belt that the client can open, and knows how to open"
@@ -6187,7 +6399,8 @@ null,
 "A resident of a long-term care home has a slap mark, and says that a visitor did it",
 "A man of 45 tells the nurse that his partner pushed him last week, and he wants no help",
 "A resident of a retirement home says that a staff member takes money from her purse",
-"A woman of 78 who lives in her own home says that her son shouts at her"
+"A mother says that her partner hits her, and that he also hits their son of 5",
+"A client says that a physiotherapist touched her sexually during a treatment"
 ],
 null,
 null,
@@ -6197,7 +6410,73 @@ null,
 [
 "a",
 "b",
-"d"
+"d",
+"e",
+"f"
+]
+],
+"Q18-22": [
+[
+"Release the belt, and check that he is breathing",
+"Let him rest, and check him again in 15 minutes",
+"Tighten the belt, so that he cannot slide further",
+"Phone the physician to ask for a new belt order"
+],
+null,
+null,
+null,
+null,
+null,
+[
+"a"
+]
+],
+"Q18-23": [
+[
+"Dim the lights, and leave the client alone to settle down",
+"Go through every step of the surgery, to give the facts",
+"Stay, use short sentences, and breathe slowly with the client",
+"Tell the client firmly that there is no reason to be afraid"
+],
+null,
+null,
+null,
+null,
+null,
+[
+"c"
+]
+],
+"Q18-24": [
+[
+"Treat the wrist, and chart that the neck has no mark",
+"Tell the prescriber now about the pressure on his neck",
+"Ask the husband to come in and give his side of it",
+"Give him helpline numbers, and let him go home to rest"
+],
+null,
+null,
+null,
+null,
+null,
+[
+"b"
+]
+],
+"Q18-25": [
+[
+"Score the withdrawal, and ask the prescriber for treatment now",
+"Tell the client that leaving now would be against medical advice",
+"Wait for the result of a drug test before anyone calls the prescriber",
+"Give naloxone, in case there is still fentanyl in the client's body"
+],
+null,
+null,
+null,
+null,
+null,
+[
+"a"
 ]
 ],
 "Q19-01": [
@@ -6239,7 +6518,7 @@ null,
 "Give epinephrine 0.5 mg IM into the middle of the outer thigh",
 "Help her into the chair beside the bed to ease the wheeze",
 "Lay her flat with her legs raised, unless it makes her breathing worse",
-"Plan a second dose of epinephrine in 5 minutes if she is not better"
+"Plan a second dose of epinephrine in 20 minutes if she is not better"
 ],
 null,
 null,
@@ -6249,8 +6528,7 @@ null,
 [
 "b",
 "c",
-"e",
-"f"
+"e"
 ]
 ],
 "Q19-04": [
@@ -6548,7 +6826,7 @@ null,
 "Put more gauze on top, and press harder",
 "Lift the gauze to find where the blood comes from",
 "Leave to get a tourniquet from the supply room",
-"Wrap the arm loosely, and take the blood pressure"
+"Wrap the leg loosely, and take the blood pressure"
 ],
 null,
 null,
@@ -6910,6 +7188,22 @@ null,
 null,
 [
 "d"
+]
+],
+"Q20-20": [
+[
+"5 out of 10",
+"6 out of 10",
+"7 out of 10",
+"8 out of 10"
+],
+null,
+null,
+null,
+null,
+null,
+[
+"b"
 ]
 ]
 }

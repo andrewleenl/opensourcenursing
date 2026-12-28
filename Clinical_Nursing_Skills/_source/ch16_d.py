@@ -7,7 +7,7 @@ SUMMARY = '''<h2 id="takeaways">Key takeaways</h2>
 <li><strong>Oxygen is a medication.</strong> It needs an order or directive, and a target range with a top and a bottom.</li>
 <li><strong>Targets:</strong> 92 to 96% for most adults in Alberta, and 94 to 98% in the British and American guidelines. Use <strong>88 to 92%</strong> for a client at risk of carbon dioxide retention. Follow the order.</li>
 <li><strong>Change the oxygen, then stay 5 minutes.</strong> Never stop it suddenly. A rising oxygen need is an alarm.</li>
-<li><strong>Simple mask: never under 5 L/min. Venturi: the flow printed on the adapter. Non-rebreather: the bag stays full.</strong></li>
+<li><strong>Simple mask: never under 5 L/min. Venturi: the flow printed on the adapter. Non-rebreather: the bag stays at least two-thirds full on a breath in.</strong></li>
 <li><strong>Fire:</strong> no smoking, no vaping, no flames, no oily products.</li>
 <li><strong>Sleep apnea: CPAP on for every sleep, and that includes naps.</strong> Oxygen does not replace it.</li>
 <li><strong>Breathe deeply, cough, huff and walk.</strong> The incentive spirometer is a reminder, not the treatment. Treat pain first.</li>
@@ -56,9 +56,9 @@ Q = [
         "Collect three separate TB samples, at least 1 hour apart",
         "Pour the three TB samples together into one jar",
         "Wear a fit-tested N95 respirator in his room",
-        "Put a sample in the specimen fridge if it must wait for more than 1 hour"],
-  ans=["b", "c", "e", "f"],
-  rat="<strong>B, C, E and F are correct.</strong> <strong>B</strong> and <strong>E:</strong> suspected TB needs airborne precautions: an isolation room and a fit-tested N95 for staff (Provincial Infectious Diseases Advisory Committee [PIDAC], 2025b). <strong>C:</strong> three samples can be collected on the same day, at least 1 hour apart (Behr et al., 2022). <strong>F:</strong> a sample that waits for more than 1 hour is kept at 2 to 8 °C (Public Health Ontario [PHO], 2026). <strong>A</strong> is incorrect: tap water can hold harmless relatives of TB and give a false positive (PHO, 2026). He rinses only for the bacterial culture. <strong>D</strong> is incorrect: the laboratory does not test pooled samples (PHO, 2026)."),
+        "Leave a sample at room temperature if it must wait for more than 1 hour"],
+  ans=["b", "c", "e"],
+  rat="<strong>B, C and E are correct.</strong> <strong>B</strong> and <strong>E:</strong> suspected TB needs airborne precautions: an isolation room and a fit-tested N95 for staff (Provincial Infectious Diseases Advisory Committee [PIDAC], 2025b). <strong>C:</strong> three samples can be collected on the same day, at least 1 hour apart (Behr et al., 2022). <strong>A</strong> is incorrect: tap water can hold harmless relatives of TB and give a false positive (Public Health Ontario [PHO], 2026). He rinses only for the bacterial culture. <strong>D</strong> is incorrect: the laboratory does not test pooled samples (PHO, 2026). <strong>F</strong> is incorrect: a sample that waits for more than 1 hour is kept at 2 to 8 °C (PHO, 2026)."),
  dict(id="q3", skill=["16.1"], tag="Core", level="Applying", multi=False,
   stem="What should the nurse do first?",
   opts=["Give the ordered pain medication, then help him to cough with a pillow",
@@ -75,7 +75,7 @@ Q = [
         "Follow the tubing from his chest to the unit, and look for a kink"],
   ans=["d"],
   rat="<strong>D is correct.</strong> Drainage and tidaling stopped when he moved to the chair, so he may be sitting on the tube, or it may be kinked. Check the simple cause first. If there is no kink, call the prescriber, because the tube may be blocked. <strong>A</strong> is incorrect: this is stripping. It can create very high suction in the chest, and it has no proven benefit (Doyle &amp; McCutcheon, 2015). <strong>B</strong> is incorrect: clamping stops all drainage and can trap air (London Health Sciences Centre, 2023). <strong>C</strong> is incorrect: a lung that has filled again also stops tidaling, but steady drainage that ends suddenly points to a blockage."),
- dict(id="q5", skill=["16.8"], tag="RN", level="Analyzing", multi=False,
+ dict(id="q5", skill=["16.8"], tag="Core", level="Analyzing", multi=False,
   stem="What should the nurse do first?",
   opts=["Phone the physician for advice before you touch the open tube",
         "Put the open end of the chest tube 2 cm under the sterile water",
@@ -84,13 +84,13 @@ Q = [
   ans=["b"],
   rat="<strong>B is correct.</strong> Water over the end makes a new seal at once: air can still leave, but it cannot go in (London Health Sciences Centre, 2023). Then call for help, clean the ends and connect a new unit. <strong>A</strong> is incorrect: air can go into his chest with every breath while you talk. Make the seal first, stay with him, and then call. <strong>C</strong> is incorrect: he has an air leak. A clamp that stays on can trap air and cause a tension pneumothorax (London Health Sciences Centre, 2023). Some texts allow a clamp for a moment during the change (Doyle &amp; McCutcheon, 2015), but not a long wait. <strong>D</strong> is incorrect: the tube is still in place and he still needs it. Removing it needs an order."),
  dict(id="p1", skill=["16.2"], tag="Core", level="Applying", multi=False,
-  stem="A client with no lung disease is on a simple face mask at 3 L/min. The target is 92 to 96%, and the SpO₂ is 94%. What should the nurse do?",
-  opts=["Leave the mask and the flow as they are, and check the SpO₂ again at the next round",
-        "Change to nasal prongs at 3 L/min, then check the SpO₂ over the next 5 minutes",
-        "Add a humidifier bottle, and ask about dryness in the nose and mouth",
-        "Tighten the strap, and tape over the side holes to raise the concentration"],
+  stem="A client with no lung disease has been on a simple face mask at 6 L/min for an hour. The target is 92 to 96%. The SpO₂ has stayed at 94%, and the breathing is easy. The client asks if the oxygen needs to change. What should the nurse do?",
+  opts=["Turn the simple mask down to 3 L/min, then check the SpO₂ over the next 5 minutes",
+        "Leave the mask and the flow as they are, and go on with the planned SpO₂ checks",
+        "Turn the simple mask up to 8 L/min before the client next gets up for a walk",
+        "Change to a non-rebreather mask at 15 L/min, and call the RRT for a review"],
   ans=["b"],
-  rat="<strong>B is correct.</strong> A simple mask must run at 5 L/min or more. Below that, the client breathes in carbon dioxide that stays in the mask (Alberta Health Services, 2026). At 3 L/min, nasal prongs are the right device. Watch for 5 minutes after any change (O'Driscoll et al., 2017). <strong>A</strong> is incorrect: the number is fine, but the device is not safe at this flow. <strong>C</strong> is incorrect: humidity is not needed at low flow, and it does not solve the problem. <strong>D</strong> is incorrect: the holes let carbon dioxide out."),
+  rat="<strong>B is correct.</strong> The SpO₂ is steady in the middle of the target range, the client is comfortable, and 6 L/min is a safe flow for this mask. Nothing needs to change now. Explain this, and go on checking. After 4 to 8 hours at the top of the range, a stable client can go down one step (Alberta Health Services, 2026). <strong>A</strong> is incorrect: a simple mask must run at 5 L/min or more. Below that, the client breathes in carbon dioxide that stays in the mask (Alberta Health Services, 2026). A lower flow needs nasal prongs. <strong>C</strong> is incorrect: oxygen is titrated to the range, not above it as a reserve. <strong>D</strong> is incorrect: a non-rebreather is for serious low oxygen, and this client does not have it."),
  dict(id="p2", skill=["16.3"], tag="Core", level="Analyzing", multi=False,
   stem="A client with asthma has a personal best peak flow of 400 L/min. Their plan has zones at 80% and 60%. Today's three blows are 210, 230 and 225 L/min. What should the nurse conclude?",
   opts=["Green zone: the three blows are close together, which shows good control",
@@ -104,7 +104,7 @@ Q = [
   opts=["12 French", "14 French", "16 French", "Any size that slides in easily"],
   ans=["a"],
   rat="<strong>A is correct.</strong> The catheter should fill no more than half of the inside of the tube (Blakeman et al., 2022). Half of 8 mm is 4 mm. One French is about 0.33 mm, so 4 mm is 12 French. The shortcut gives the same answer: 8 × 1.5 = 12. <strong>B</strong> and <strong>C</strong> are incorrect: they are about 4.7 mm and 5.3 mm wide. Air cannot get past them easily, so the suction pulls air out of the lungs. <strong>D</strong> is incorrect: a catheter can slide in and still leave too little room for air."),
- dict(id="p4", skill=["16.6"], tag="RN", level="Analyzing", multi=False,
+ dict(id="p4", skill=["16.6"], tag="Core", level="Analyzing", multi=False,
   stem="A client with a cuffed tracheostomy suddenly cannot breathe. The upper airway is open. Help is on the way, and oxygen is on the face and the neck. The nurse takes out the inner cannula, but a suction catheter still will not pass. What is the next step?",
   opts=["Push the catheter harder until it breaks through the plug",
         "Attach a breathing bag to the tube, and squeeze it firmly",
@@ -156,8 +156,16 @@ Q = [
         "Keep the CPAP in the closet until the client settles for the night"],
   ans=["b"],
   rat="<strong>B is correct.</strong> The throat can close in any sleep, and opioids make this more likely. A client who normally uses CPAP goes on using it after surgery (Holt et al., 2019). <strong>A</strong> is incorrect: with oxygen on, the SpO₂ can look good while the breathing slows and carbon dioxide rises. <strong>C</strong> is incorrect: oxygen does not replace CPAP, and it can hide the problem. <strong>D</strong> is incorrect: a nap carries the same risk as the night, and most serious events happen in the first 24 hours (Chaudhry et al., 2024)."),
+ dict(id="n6", tag="RN", level="Analyzing", multi=False, skill=["16.2"],
+  stem="A client with severe COPD is on a 28% Venturi mask, and the SpO₂ is 90%. After an hour of treatment, the pH has gone from 7.29 to 7.27, and the PaCO₂ from 66 to 70 mmHg. The client wakes only to touch. What should the RN do?",
+  opts=["Raise the oxygen to a target of 94 to 98%, and call if the next blood gas is no better",
+        "Take the oxygen off, and ask for a blood gas on room air in 30 minutes",
+        "Record this as the client's usual carbon dioxide, and repeat the blood gas in 1 hour",
+        "Keep the oxygen at 88 to 92%, and call now about noninvasive ventilation"],
+  ans=["d"],
+  rat="<strong>D is correct.</strong> The PaCO₂ is high, and the pH is still under 7.35 after more than 30 minutes of treatment. This is when noninvasive ventilation is started (O'Driscoll et al., 2017). The SpO₂ is in the right range. <strong>A</strong> is incorrect: more oxygen can raise the carbon dioxide further. <strong>B</strong> is incorrect: the SpO₂ can fall fast. <strong>C</strong> is incorrect: the low, falling pH shows new trouble."),
 ]
-PRACTICE_QIDS = ["p1", "n1", "p2", "n2", "n3", "p3", "p4", "p5", "n4", "n5"]
+PRACTICE_QIDS = ["p1", "n1", "p2", "n2", "n3", "p3", "p4", "p5", "n4", "n5", "n6"]
 
 TERMS = list({
  "Acid-fast bacilli (AFB)": "Bacteria, such as the ones that cause tuberculosis, that hold on to a special stain. The name of the laboratory test for them.",
@@ -170,6 +178,7 @@ TERMS = list({
  "Deep suction": "Suction in which the catheter goes past the end of the tube until it touches the airway.",
  "FiO₂": "The fraction of inspired oxygen: how much of the air that a person breathes in is oxygen. Room air is 0.21, or 21%.",
  "Haldane effect": "Oxygen pushes carbon dioxide off hemoglobin and into the blood.",
+ "Heat and moisture exchanger (HME)": "A small filter on the end of a tracheostomy tube. It keeps the warmth and water of each breath out, and gives them back on the next breath in.",
  "Huff": "A long, strong breath out with the mouth open. It moves mucus with less effort than a cough.",
  "Hypoxemia": "Too little oxygen in the blood.",
  "Incentive spirometer": "A hand-held device that shows how deep a breath in is.",
@@ -224,8 +233,10 @@ REFS = [
  'Forrester, J. D. (2026, May). Hemothorax. In <em>Merck manual: Professional version</em>. Merck &amp; Co. ' + link("https://www.merckmanuals.com/en-ca/professional/injuries-poisoning/thoracic-trauma/hemothorax"),
  ref("reg275"),
  'Global Initiative for Asthma. (2026). <em>Asthma management and prevention for adults, adolescents and children 6–11 years: A summary guide for healthcare providers</em>. ' + link("https://ginasthma.org/wp-content/uploads/2026/07/GINA-Summary-Guide-2026-WEB-WMS.pdf"),
+ 'Gould, E. (2021). <em>Tracheostomy tube reference guide</em>. UC Davis Health. ' + link("https://health.ucdavis.edu/otolaryngology/specialty/Tracheostomy_Tube_Reference_Guide.pdf"),
  'Health Canada. (2014). <em>Health Canada warns of fire risk to oxygen therapy patients from e-cigarettes</em> [Consumer product update]. ' + link("https://recalls-rappels.canada.ca/en/alert-recall/consumer-product-update-health-canada-warns-fire-risk-oxygen-therapy-patients"),
  'Health Canada. (2022). <em>Pulse oximeters: For health care providers</em>. Government of Canada. ' + link("https://www.canada.ca/en/health-canada/services/drugs-medical-devices/pulse-oximeters/health-care-providers.html"),
+ 'Hospital for Sick Children. (2020). <em>Suction machines, catheters and depth</em>. AboutKidsHealth. ' + link("https://www.aboutkidshealth.ca/suction-machines-catheters-and-depth"),
  'London Health Sciences Centre. (2023). <em>Standard of care: Respiratory monitoring</em>. Critical Care Trauma Centre. ' + link("https://www.lhsc.on.ca/critical-care-trauma-centre/standard-of-care-respiratory-monitoring"),
  'McGill University Health Centre. (2025). <em>Caring for your chest drain</em> [Patient guide]. ' + link("https://muhc.ca/sites/default/files/micro/thoracic-surgery/EN_Chest_Tubes_May_2025.pdf"),
  'McGrath, B. A., Bates, L., Atkinson, D., &amp; Moore, J. A. (2012). Multidisciplinary guidelines for the management of tracheostomy and laryngectomy airway emergencies. <em>Anaesthesia, 67</em>(9), 1025–1041. ' + link(D + "10.1111/j.1365-2044.2012.07217.x"),
@@ -236,6 +247,7 @@ REFS = [
  'MyHealth.Alberta.ca. (2026). <em>Deep breathing, coughing, and moving after surgery</em>. ' + link("https://myhealth.alberta.ca/Alberta/Pages/deep-breathing-coughing-after-surgery.aspx"),
  'Holt, N. R., Downey, G., &amp; Naughton, M. T. (2019). Perioperative considerations in the management of obstructive sleep apnoea. <em>Medical Journal of Australia, 211</em>(7), 326–332. ' + link("https://doi.org/10.5694/mja2.50326"),
  'National Tracheostomy Safety Project. (2013). <em>Comprehensive tracheostomy care</em>. ' + link("https://www.tracheostomy.org.uk/storage/files/Comprehensive%20Tracheostomy%20Care.pdf"),
+ 'NHS Greater Glasgow and Clyde. (2019). <em>Chest drain guideline</em> (Version 3) [Clinical guideline]. ' + link("https://rightdecisions.scot.nhs.uk/media/1862/chest-drain-guideline.pdf"),
  'NHS Greater Glasgow and Clyde. (2022). <em>Care of patients with a tracheostomy or laryngectomy</em> (Version 3) [Clinical guideline]. ' + link("https://rightdecisions.scot.nhs.uk/media/2668/668-care-of-patients-with-a-tracheostomy.pdf"),
  'Nova Scotia Health. (2026). <em>Tracheostomy care at home</em> [Patient and family guide]. ' + link("https://www.nshealth.ca/sites/default/files/documents/0244-2026.06.02.pdf"),
  'O\'Driscoll, B. R., Howard, L. S., Earis, J., &amp; Mak, V. (2017). British Thoracic Society guideline for oxygen use in adults in healthcare and emergency settings. <em>BMJ Open Respiratory Research, 4</em>(1), Article e000170. ' + link(D + "10.1136/bmjresp-2016-000170"),
@@ -252,9 +264,10 @@ REFS = [
  'Seegobin, R. D., &amp; van Hasselt, G. L. (1984). Endotracheal cuff pressure and tracheal mucosal blood flow: Endoscopic study of effects of four large volume cuffs. <em>British Medical Journal, 288</em>(6422), 965–968. ' + link(D + "10.1136/bmj.288.6422.965"),
  'Siemieniuk, R. A. C., Chu, D. K., Kim, L. H.-Y., Güell-Rous, M.-R., Alhazzani, W., Soccal, P. M., Karanicolas, P. J., Farhoumand, P. D., Siemieniuk, J. L. K., Satia, I., Irusen, E. M., Refaat, M. M., Mikita, J. S., Smith, M., Cohen, D. N., Vandvik, P. O., Agoritsas, T., Lytvyn, L., &amp; Guyatt, G. H. (2018). Oxygen therapy for acutely ill medical patients: A clinical practice guideline. <em>BMJ, 363</em>, Article k4169. ' + link(D + "10.1136/bmj.k4169"),
  'Sjoding, M. W., Dickson, R. P., Iwashyna, T. J., Gay, S. E., &amp; Valley, T. S. (2020). Racial bias in pulse oximetry measurement. <em>New England Journal of Medicine, 383</em>(25), 2477–2478. ' + link(D + "10.1056/NEJMc2029240"),
- 'Sydney Children\'s Hospitals Network. (2025). <em>Chest drains</em> (Practice guideline No. 2015-9017, Version 5.1). ' + link("https://resources.schn.health.nsw.gov.au/policies/policies/pdf/2015-9017.pdf"),
+ 'Sydney Children\'s Hospitals Network. (2026). <em>Chest drains</em> (Practice guideline No. 2015-9017, Version 6.0). ' + link("https://resources.schn.health.nsw.gov.au/policies/policies/pdf/2015-9017.pdf"),
  'Unified Referral and Intake System. (2015). <em>Caring for children that require oral and/or nasal suctioning in a community program</em> (2nd ed., revised). Government of Manitoba. ' + link("https://www.edu.gov.mb.ca/k12/specedu/uris/cpg/suctioning/clinical-practice-guidelines.pdf"),
  'WA Country Health Service. (2019). <em>Airway suctioning: Clinical practice standard</em>. Government of Western Australia. ' + link("https://www.wacountry.health.wa.gov.au/~/media/WACHS/Documents/About-us/Policies/Airway-Suctioning-Clinical-Practice-Standard.pdf"),
+ 'WA Country Health Service. (2025). <em>Chest drain management guideline</em> (Version 3.01). Government of Western Australia. ' + link("https://www.wacountry.health.wa.gov.au/~/media/WACHS/Documents/About-us/Policies/Chest-Drain-Management-Guideline.PDF"),
  'Wallen, M. A., Morrison, A. L., Gillies, D., O\'Riordan, E., Bridge, C., &amp; Stoddart, F. (2004). Mediastinal chest drain clearance for cardiac surgery. <em>Cochrane Database of Systematic Reviews</em>, Article CD003042.pub2. ' + link(D + "10.1002/14651858.CD003042.pub2"),
  'Wu, H., Wu, Y., Shen, W., Shi, J., Zhu, Y., Xu, Y., Shen, H., &amp; Ding, L. (2024). Risk factor evaluation of cuff pressure of &gt;30 cmH<sub>2</sub>O to stop air leakage during mechanical ventilation: A prospective observational study. <em>Nursing Open, 11</em>(6), Article e2187. ' + link(D + "10.1002/nop2.2187"),
 ]

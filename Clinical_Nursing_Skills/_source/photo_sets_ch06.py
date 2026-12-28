@@ -37,7 +37,7 @@ FIGS = dict(
     lungs_front=lambda: save("cns06/cns06_lungs_front_photo.jpg", whole("ch06_lungs_front", 1200)),
     # The side view with its labels, without the white margin.
     lungs_side=lambda: save("cns06/cns06_lungs_side_photo.jpg", whole("ch06_lungs_side", 1200, (20 / 1545, 190 / 2000, 1510 / 1545, 1810 / 2000))),
-    heart_areas=lambda: save("cns06/cns06_heart_areas_photo.jpg", whole("ch06_heart_areas", 1400, (0, .2, 1, 1))),
+    heart_areas=lambda: save("cns06/cns06_heart_ribs_photo.jpg", photo("ch06_heart_ribs", 1166, 980, (0, .085, 1, .925))),
     # 1, dorsalis pedis (BCIT DSC_2314, the near foot); 2, posterior tibial (BCIT DSC_2315, the far foot).
     pulse_sites=lambda: sheet("cns06/cns06_pulse_sites_photo.jpg", [
         photo("ch06_pedal", 792, 594, (0, .34, .72, 1), mid=(.3, .5)),

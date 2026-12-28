@@ -18,6 +18,7 @@ CNO = {
  "virtual": ("2026", "Virtual care"),
  "social": ("2026", "Social media: Reflect before you post"),
  "deathcert": ("2025", "Decision tree for registered nurses"),
+ "ucp": ("2025", "Working with unregulated care providers"),
  "maid": ("2025", "Guidance on nurses' roles in medical assistance in dying"),
 }
 # New versions that will replace the ones above. check_book.py reports a problem from the date given, until "done" is True.

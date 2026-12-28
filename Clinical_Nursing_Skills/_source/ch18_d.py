@@ -21,35 +21,35 @@ SUMMARY = '''<h2 id="takeaways">Key takeaways</h2>
 <li><strong>Applying one:</strong> never face down, nothing on the chest or neck, strap to the part of the frame that moves with the client, quick release, and fit as the maker says.</li>
 <li><strong>In Ontario long-term care,</strong> the law says: check at least every hour, release at least every 2 hours, reassess at least every 8 hours. In a hospital, your policy sets the times.</li>
 <li><strong>Seizure:</strong> time it, protect the head, turn the client to the side, and stay. Put nothing in the mouth. Do not hold the client down.</li>
-<li><strong>At 5 minutes, a seizure is an emergency.</strong> Call the team, and give the ordered benzodiazepine.</li>
-<li><strong>Ask about alcohol on admission.</strong> Shaking, sweating and a fast pulse a day later may be withdrawal, and it can kill.</li>
-<li><strong>De-escalation:</strong> one person talks, 2 arm's lengths, a way out for both, short sentences, real choices, clear limits. If you do not feel safe, leave and call for help.</li>
+<li><strong>At 5 minutes, a seizure is an emergency.</strong> Call the team, if you have not yet, and give the ordered benzodiazepine.</li>
+<li><strong>Ask about alcohol and opioids on admission.</strong> Shaking, sweating and a fast pulse a day later may be alcohol withdrawal, and it can kill. Yawning, goose bumps and large pupils point to opioid withdrawal: ask for treatment the same day.</li>
+<li><strong>De-escalation:</strong> one person talks, 2 arm's lengths, a way out for both, short sentences, real choices, clear limits. If you do not feel safe, leave and call for help. If there is a weapon, call code silver, and do not go back.</li>
 <li><strong>Worried about suicide? Ask in plain words.</strong> If the answer is yes, or you are not sure, stay with the client and get help.</li>
-<li><strong>Worried about abuse? Ask when you are alone with the client.</strong> You must report harm to a child, or to a person who lives in a long-term care or retirement home.</li>
+<li><strong>Worried about abuse? Ask when you are alone with the client.</strong> You must report harm to a child, or to a person who lives in a long-term care or retirement home. Report sexual abuse by a health professional to that person's College. For a nurse, that is CNO.</li>
 <li><strong>Report every fall, every restraint and every threat.</strong> Then ask what you will change today.</li></ol>'''
 
-CASE = '''<p class="case-intro">Fiorella Bianchi is 84, and she came in with pneumonia. She takes apixaban for an irregular heartbeat, and a diuretic. Today, zopiclone was ordered to help her sleep. She has never fallen before, so her fall score on admission says "low risk". She lives with her son, Dario. Adaeze Okoye, RPN, and Luc Deschamps, RN, share her care on a medical unit.</p>
+CASE = '''<p class="case-intro">Fiorella Bianchi is 84. Until this morning she lived with her son, Dario. Today she moved into an Ontario long-term care home. She takes apixaban for an irregular heartbeat, and a diuretic. Zopiclone was ordered today to help her sleep. She has never fallen before, so her fall score on admission says "low risk". Adaeze Okoye, RPN, looks after her in the home. From Stage 3 on she is in hospital, where her nurse is Luc Deschamps, RN.</p>
 
 <h3 class="stage">Stage 1 · 2030, day 1</h3>
 <p>Adaeze is settling Mrs. Bianchi for the night. The evening dose of the diuretic was given at 2000. Mrs. Bianchi says, "I get up three times a night, but I don't like to bother anyone." She holds on to the furniture when she walks. Lying down, her blood pressure is 134/72. After one minute of standing, it is 110/64, and she is dizzy.</p>
 <div class="qslot" data-qids="q1"></div>
 
 <h3 class="stage">Stage 2 · 0410, day 3</h3>
-<p>The plan worked for two nights. Tonight the unit is short of staff, and the 0400 toilet round is late. Adaeze finds Mrs. Bianchi on the floor beside her bed. Nobody saw her fall. She is awake, her breathing is easy, and there is no blood. She says, "My groin hurts. Just help me up, I need the toilet."</p>
+<p>The plan worked for two nights. Tonight the home is short of staff, and the 0400 toilet round is late. Adaeze finds Mrs. Bianchi on the floor beside her bed. Nobody saw her fall. She is awake, her breathing is easy, and there is no blood. She says, "My groin hurts. Just help me up, I need the toilet."</p>
 <div class="qslot" data-qids="q2"></div>
 
-<h3 class="stage">Stage 3 · 2200, day 5</h3>
-<p>Scans showed a broken right hip and a very small subdural bleed. Apixaban was stopped. The hip was repaired yesterday, and a neurosurgeon is watching the bleed. The repeat scan today showed no change. Tonight, Mrs. Bianchi is confused, and her delirium screen is positive. She picks at her intravenous line and at her urinary catheter. Dario says, "Tie her hands and put all the rails up, before she hurts herself."</p>
+<h3 class="stage">Stage 3 · 2200, day 5, in hospital</h3>
+<p>An ambulance took Mrs. Bianchi to hospital. Scans showed a broken right hip and a very small subdural bleed. Apixaban was stopped. The hip was repaired yesterday, and a neurosurgeon is watching the bleed. The repeat scan today showed no change. Tonight, Mrs. Bianchi is confused, and her delirium screen is positive. She picks at her intravenous line and at her urinary catheter. Dario says, "Tie her hands and put all the rails up, before she hurts herself."</p>
 <div class="qslot" data-qids="q3"></div>
 
 <h3 class="stage">Stage 4 · 2215</h3>
-<p>Luc explains why he does not want to use restraints. Dario's voice rises. "You people let her fall! Who is in charge here?" He is pacing at the foot of the bed, and his fists are tight. He has not threatened anyone. A nurse and a personal support worker come to the door.</p>
+<p>Luc explains why he does not want to use restraints. Dario's voice rises. "First they let her fall, and now this! Who is in charge here?" He is pacing at the foot of the bed, and his fists are tight. He has not threatened anyone. A nurse and a personal support worker come to the door.</p>
 <div class="qslot" data-qids="q4"></div>
 
 <h3 class="stage">Stage 5 · 1112, day 6</h3>
-<p>The catheter is out, the line is capped and covered with a sleeve, and Mrs. Bianchi knows her son again. Then Dario calls out. Her left arm is jerking. Within seconds, her whole body stiffens and shakes. Adaeze notes the time, 1112, turns her to the side, and calls the rapid response team. Oxygen is on. Her glucose is 6.8 mmol/L. There is an order for intravenous lorazepam for a seizure that lasts 5 minutes or more. Luc is in the room, with the dose ready. It is now 1117, and she is still shaking.</p>
+<p>The catheter is out, the line is capped and covered with a sleeve, and Mrs. Bianchi knows her son again. Then Dario calls out. Her left arm is jerking. Within seconds, her whole body stiffens and shakes. Nadine Roy, RPN, notes the time, 1112, turns her to the side, and calls the rapid response team. Oxygen is on. Her glucose is 6.8 mmol/L. There is an order for intravenous lorazepam for a seizure that lasts 5 minutes or more. Luc is in the room, with the dose ready. It is now 1117, and she is still shaking.</p>
 <div class="qslot" data-qids="q5"></div>
-<p><strong>What happened next.</strong> The shaking stopped 2 minutes after the lorazepam. The scan showed that the bleed had grown a little, and the team started an antiseizure medication. She went to rehabilitation on day 16, without a restraint at any point. At the huddle after the fall, the unit moved the toilet round to the top of the night assignment sheet. Dario asked if he could tell the story at orientation. He does it twice a year.</p>
+<p><strong>What happened next.</strong> The shaking stopped 2 minutes after the lorazepam. The scan showed that the bleed had grown a little, and the team started an antiseizure medication. She went to rehabilitation on day 16, without a restraint at any point, and later back to the home. The home had reported the fall to the Ministry (Section 18.2). At the huddle after the fall, its staff moved the toilet round to the top of the night assignment sheet. Dario asked if he could tell the story at orientation for new staff. He does it twice a year.</p>
 '''
 
 Q = [
@@ -60,7 +60,7 @@ Q = [
         "Turn on the bed alarm, and answer it as soon as it rings",
         "Ask her to use a bedpan tonight, and to stay in bed"],
   ans=["b"],
-  rat="<strong>B is correct.</strong> She has four clear reasons to fall: she gets up often at night, she is unsteady, her blood pressure drops when she stands, and she has a new sleeping pill with a late diuretic. Actions that match the reasons are what guidelines advise, because a score cannot predict a fall (Montero-Odasso et al., 2022; NICE, 2025). <strong>A</strong> is incorrect: the risk is tonight, and a score should not overrule what you can see. <strong>C</strong> is incorrect: the alarm rings when she is already up and dizzy. It does not meet her need. <strong>D</strong> is incorrect: staying in bed makes her weaker, and she can walk to the toilet with help."),
+  rat="<strong>B is correct.</strong> She has four clear reasons to fall: she gets up often at night, she is unsteady, her blood pressure drops when she stands, and she has a new sleeping pill with a late diuretic. Actions that match the reasons are what guidelines advise, because a score cannot predict a fall (Montero-Odasso et al., 2022; NICE, 2025). In long-term care, treat every resident as being at high risk (Montero-Odasso et al., 2022). <strong>A</strong> is incorrect: the risk is tonight, and a score should not overrule what you can see. <strong>C</strong> is incorrect: the alarm rings when she is already up and dizzy. It does not meet her need. <strong>D</strong> is incorrect: staying in bed makes her weaker, and she can walk to the toilet with help."),
  dict(id="q2", tag="Core", level="Applying", skill=["18.2"],
   stem="What should Adaeze do first?",
   opts=["Help her to sit up slowly against the side of the bed",
@@ -135,7 +135,7 @@ Q = [
         "Give the ordered sedative first, and then release one hand",
         "Correct the note to describe what he did"],
   ans=["b"],
-  rat="<strong>B is correct.</strong> An emergency allows a restraint only while immediate action is needed to prevent serious bodily harm. If that danger has passed, the reason has gone (<em>Patient Restraints Minimization Act, 2001</em>, s. 6; CNO, n.d.). Check his breathing and alertness as well, because sudden quiet can be a warning. <strong>A</strong> is incorrect: an order does not create a reason. <strong>C</strong> is incorrect: sedating a calm person replaces one restraint with another. <strong>D</strong> is incorrect: never change another person's note. Add your own facts later, report that the order is missing, and raise the question of bias. Black clients are restrained more often than white clients (CMPA, 2024)."),
+  rat="<strong>B is correct.</strong> An emergency allows a restraint only while immediate action is needed to prevent serious bodily harm. If that danger has passed, the reason has gone (<em>Patient Restraints Minimization Act, 2001</em>, s. 6; CNO, n.d.-a). Check his breathing and alertness as well, because sudden quiet can be a warning. <strong>A</strong> is incorrect: an order does not create a reason. <strong>C</strong> is incorrect: sedating a calm person replaces one restraint with another. <strong>D</strong> is incorrect: never change another person's note. Add your own facts later, report that the order is missing, and raise the question of bias. Black clients are restrained more often than white clients (CMPA, 2024)."),
  dict(id="n1", tag="Core", level="Applying", skill=["18.2"], type="order",
   stem="You find a client on the floor of the hallway. Nobody saw the fall. Put your actions in order.",
   opts=["Move the client with the equipment that fits the injury",
@@ -147,19 +147,19 @@ Q = [
   rat="<strong>The order is E, B, D, A, C.</strong> <strong>E:</strong> moving can turn a small injury into a large one, so the client keeps still. <strong>B:</strong> life comes before limbs. <strong>D:</strong> look for injuries that decide how to move the client. <strong>A:</strong> only now choose the lift. Use flat-lifting equipment for a possible hip fracture, and wait for a trained team if the neck may be injured. <strong>C:</strong> the huddle comes last, and it prevents the next fall (Fraser Health, 2021; RCP, 2025b)."),
  dict(id="n2", tag="Core", level="Understanding", skill=["18.3", "18.4"], type="matrix",
   stem="Choose the best name for each measure.",
-  rows=["A lap tray that the client cannot open",
+  rows=["A lap tray that keeps a client in the chair, and that the client cannot open",
         "A locked unit that the client may not leave",
         "A sedative given because a client wanders at night",
         "A lap belt that the client can open, and knows how to open"],
   cols=["Physical restraint", "Chemical restraint", "Environmental restraint", "Not a restraint"], ans=[0, 2, 1, 3],
-  rat="<strong>1, Physical:</strong> it limits movement, and the client cannot undo it. <strong>2, Environmental:</strong> it controls where the person can go. <strong>3, Chemical:</strong> the drug controls behaviour, and does not treat an illness (CNO, n.d.). <strong>4, Not a restraint:</strong> a device is not a restraint if the person can release it with both body and mind (<em>Fixing Long-Term Care Act, 2021</em>, s. 34). The purpose and the client decide, not the object."),
+  rat="<strong>1, Physical:</strong> it is there to limit movement, and the client cannot undo it. <strong>2, Environmental:</strong> it controls where the person can go. <strong>3, Chemical:</strong> the drug controls behaviour, and does not treat an illness (CNO, n.d.-a). <strong>4, Not a restraint:</strong> a device is not a restraint if the person can release it with both body and mind (<em>Fixing Long-Term Care Act, 2021</em>, s. 34). The purpose and the client decide, not the object."),
  dict(id="n3", tag="Core", level="Applying", skill=["18.4"], type="cloze",
   stem="You work on a hospital ward. Complete the rule for an emergency.",
   text="A nurse may apply a restraint before there is an order only if [[1]]. Then the nurse must [[2]].",
   drops=[["the family asks for it", "serious harm is about to happen", "two nurses agree to it"],
          ["renew it every 8 hours", "ask for an as-needed order", "get an order right away"]],
   ans=[1, 2],
-  rat="<strong>Blank 1: serious harm is about to happen. Blank 2: get an order right away.</strong> The common-law duty allows action when it is immediately necessary to prevent serious bodily harm (<em>Patient Restraints Minimization Act, 2001</em>, s. 6). The physician or another authorized prescriber is called at once (Nova Scotia Health, 2026b). <strong>A family's request</strong> or <strong>a second nurse's agreement</strong> does not replace the danger. An <strong>as-needed order</strong> is never right for a physical restraint. The <strong>8 hours</strong> belong to the reassessment in long-term care."),
+  rat="<strong>Blank 1: serious harm is about to happen. Blank 2: get an order right away.</strong> The common-law duty allows action when it is immediately necessary to prevent serious bodily harm (<em>Patient Restraints Minimization Act, 2001</em>, s. 6). The physician, or another person whom the law allows to order it, is called at once (Nova Scotia Health, 2026b). <strong>A family's request</strong> or <strong>a second nurse's agreement</strong> does not replace the danger. An <strong>as-needed order</strong> is never right for a physical restraint. The <strong>8 hours</strong> belong to the reassessment in long-term care."),
  dict(id="n4", tag="Core", level="Applying", skill=["18.5"], type="calc",
   stem="A child who weighs 22 kg has had a seizure for 5 minutes. The order is: midazolam 0.5 mg/kg inside the cheek, to a maximum of 10 mg. The solution contains 5 mg/mL. How many millilitres do you give?",
   ans=["2"], unit="mL", tol=0,
@@ -174,12 +174,12 @@ Q = [
   ans=["b", "d"],
   rat="<strong>B and D are correct.</strong> If a person tells you to move back, do it at once. Short sentences and silence give an upset person time to take it in (Richmond et al., 2012). <strong>A</strong> is incorrect: a person who feels trapped may fight. Keep the way out open for both of you. <strong>C</strong> is incorrect: he cannot take in long explanations now. <strong>E</strong> is incorrect: only one person talks. Colleagues stay near, quiet and ready to help."),
  dict(id="n6", tag="RN", level="Analyzing", skill=["18.2"], type="bowtie",
-  data="<p><strong>Client:</strong> 79 years, takes warfarin. Found on the floor 6 hours ago, and nobody saw the fall. No wound. The first checks were normal.</p><table><tr><th>Time</th><th>GCS</th><th>Pain in the head</th><th>Other</th></tr><tr><td>0200</td><td>15</td><td>2/10</td><td>Chatting</td></tr><tr><td>0400</td><td>15</td><td>4/10</td><td>Wants to sleep</td></tr><tr><td>0600</td><td>14</td><td>6/10</td><td>Nausea</td></tr><tr><td>0700</td><td>13</td><td>8/10</td><td>Vomited twice</td></tr></table>",
+  data="<p><strong>Client:</strong> 79 years, takes warfarin. Found on the floor 6 hours ago, and nobody saw the fall. No wound. The first checks were normal. No opioid or sedative has been given since the fall.</p><p>Selected checks from the flow sheet:</p><table><tr><th>Time</th><th>GCS</th><th>Pain in the head</th><th>Other</th></tr><tr><td>0200</td><td>15</td><td>2/10</td><td>Chatting</td></tr><tr><td>0400</td><td>15</td><td>4/10</td><td>Wants to sleep</td></tr><tr><td>0600</td><td>14</td><td>6/10</td><td>Nausea</td></tr><tr><td>0700</td><td>13</td><td>8/10</td><td>Vomited twice</td></tr></table>",
   stem="Choose the most likely problem, the two actions that come first, and the two findings to follow most closely.",
   groups=[{"label": "Actions to take", "opts": ["Give the ordered opioid, and let the client rest", "Call the rapid response team, and ask for an urgent CT scan", "Repeat the checks in 4 hours, as scheduled", "Hold the next warfarin dose until it is reviewed"], "ans": ["b", "d"]},
           {"label": "Problem", "opts": ["Bleeding inside the skull", "Normal tiredness at night", "A stomach infection", "An opioid effect"], "ans": ["a"]},
           {"label": "What to monitor", "opts": ["Daily weight", "Urine colour", "GCS and pupils", "Breathing and vital signs"], "ans": ["c", "d"]}],
-  rat="<strong>Problem: A, bleeding inside the skull.</strong> A falling GCS, a growing headache and vomiting in a client on a blood thinner are strong reasons for a CT scan, even without a wound (Clinical Excellence Commission [CEC], 2026). <strong>Tiredness</strong> or <strong>a stomach infection</strong> does not explain the whole trend, and no <strong>opioid</strong> has been given. <strong>Actions: B and D.</strong> The client is getting worse now. Blood thinners, sedatives and opioids are held until the physician has reviewed them (Fraser Health, 2021). <strong>A</strong> is wrong, because an opioid hides the signs. <strong>C</strong> is wrong, because the next change may be the last one. <strong>Monitor: C and D.</strong> They show first if the pressure on the brain is growing and if the airway is at risk (Section 6.6)."),
+  rat="<strong>Problem: A, bleeding inside the skull.</strong> A falling GCS, a growing headache and vomiting in a client on a blood thinner are strong reasons for a CT scan, even without a wound (Clinical Excellence Commission [CEC], 2026). <strong>Tiredness</strong> or <strong>a stomach infection</strong> does not explain the whole trend, and no <strong>opioid</strong> has been given. <strong>Actions: B and D.</strong> The time to call was 0600, when the GCS first dropped. The client is getting worse now. Blood thinners, sedatives and opioids are held until the physician has reviewed them (Fraser Health, 2021). <strong>A</strong> is wrong, because an opioid hides the signs. <strong>C</strong> is wrong, because the next change may be the last one. <strong>Monitor: C and D.</strong> They show first if the pressure on the brain is growing and if the airway is at risk (Section 6.6)."),
  dict(id="w1", tag="Core", level="Applying", multi=False, skill=["18.5"],
   stem="A client with epilepsy has been having a tonic-clonic seizure for 1 minute. Help is on the way. The order is for IV lorazepam if a seizure lasts 5 minutes or more. The drug is now at the bedside. What should the nurse do?",
   opts=["Give the lorazepam now, and then watch the client's breathing",
@@ -218,19 +218,54 @@ Q = [
         "A resident of a long-term care home has a slap mark, and says that a visitor did it",
         "A man of 45 tells the nurse that his partner pushed him last week, and he wants no help",
         "A resident of a retirement home says that a staff member takes money from her purse",
-        "A woman of 78 who lives in her own home says that her son shouts at her"],
-  ans=["a", "b", "d"],
-  rat="<strong>A, B and D are correct.</strong> <strong>A:</strong> anyone who has reasonable grounds to suspect harm to a child under 16 must report it to a children's aid society. <strong>B</strong> and <strong>D:</strong> abuse of a person who lives in a long-term care or retirement home must be reported, and that includes misuse of money and harm by a visitor (Community Legal Education Ontario, 2019). <strong>C</strong> is incorrect: there is no general duty to report violence between adult partners (CNO, 2026). <strong>E</strong> is incorrect: the law does not require a report when an older adult lives at home. For C and E, the nurse still listens, asks about safety and offers help."),
+        "A mother says that her partner hits her, and that he also hits their son of 5",
+        "A client says that a physiotherapist touched her sexually during a treatment"],
+  ans=["a", "b", "d", "e", "f"],
+  rat="<strong>A, B, D, E and F are correct.</strong> <strong>A</strong> and <strong>E:</strong> anyone who has reasonable grounds to suspect harm to a child under 16 must report it to a children's aid society (<em>Child, Youth and Family Services Act, 2017</em>, s. 125). In E, the report is about the son. <strong>B</strong> and <strong>D:</strong> abuse of a person who lives in a long-term care or retirement home must be reported, and that includes misuse of money and harm by a visitor (Community Legal Education Ontario, 2019). <strong>F:</strong> a nurse who has good reason to believe that a regulated health professional sexually abused a client must report it to that person's College (College of Physiotherapists of Ontario, 2026). <strong>C</strong> is incorrect: there is no general duty to report violence between adult partners (CNO, 2026). The nurse still listens, asks about safety and offers help."),
+ dict(id="w6", tag="Core", level="Analyzing", multi=False, skill=["18.4"],
+  stem="A hospital client is in ordered wrist restraints and a waist belt. He was shouting, and now he is suddenly quiet. He has slid down, and the belt is across his chest. What should the nurse do first?",
+  opts=["Release the belt, and check that he is breathing",
+        "Let him rest, and check him again in 15 minutes",
+        "Tighten the belt, so that he cannot slide further",
+        "Phone the physician to ask for a new belt order"],
+  ans=["a"],
+  rat="<strong>A is correct.</strong> A client who suddenly goes quiet may be dying, and not calming. When a client slides down, the belt can press on the chest or neck and stop the breathing (Bellenger et al., 2018). If he is not breathing normally, call the code team. <strong>B</strong> is incorrect: 15 minutes may be too late. <strong>C</strong> is incorrect: it adds pressure. <strong>D</strong> is incorrect: free him first, and then call."),
+ dict(id="w7", tag="Core", level="Applying", multi=False, skill=["18.6"],
+  stem="A client who has had panic attacks before is waiting for surgery. Suddenly the client is shaking, breathes fast and says, \"I'm losing control.\" There is no chest pain. Vital signs, oxygen saturation, glucose and an ECG were checked, and the team found no other cause. What should the nurse do now?",
+  opts=["Dim the lights, and leave the client alone to settle down",
+        "Go through every step of the surgery, to give the facts",
+        "Stay, use short sentences, and breathe slowly with the client",
+        "Tell the client firmly that there is no reason to be afraid"],
+  ans=["c"],
+  rat="<strong>C is correct.</strong> Other causes have been looked for, and this is a panic attack. A calm nurse who stays, speaks in short sentences and helps to slow the breathing makes the attack easier to bear (HealthLink BC, 2023a). It usually passes in 5 to 20 minutes (HealthLink BC, 2023b). <strong>A</strong> is incorrect: a quiet place can help, but being left alone adds to the fear. <strong>B</strong> is incorrect: a client in a panic attack cannot take in long explanations. Talk about the surgery later. <strong>D</strong> is incorrect: the fear is real, and arguing with it does not make it stop."),
+ dict(id="w8", tag="Core", level="Analyzing", multi=False, skill=["18.6"],
+  stem="A client of 29 has a sprained wrist. When he is alone with the nurse, he says, \"My husband choked me last night. It was only for a few seconds, and I feel fine.\" There is no mark on his neck. What should the nurse do first?",
+  opts=["Treat the wrist, and chart that the neck has no mark",
+        "Tell the prescriber now about the pressure on his neck",
+        "Ask the husband to come in and give his side of it",
+        "Give him helpline numbers, and let him go home to rest"],
+  ans=["b"],
+  rat="<strong>B is correct.</strong> About half of people who have been strangled have no mark on the skin (Faculty of Forensic &amp; Legal Medicine, 2024). Pressure on the neck can tear an artery and cause a stroke later (Victoire et al., 2022). He needs to be examined before he leaves. The nurse also believes him, and asks whether it is safe to go home. <strong>A</strong> is incorrect: clear skin does not rule out an injury. <strong>C</strong> is incorrect: confronting a partner can put the client in danger (Government of Ontario, 2026a). <strong>D</strong> is incorrect: the numbers are useful, but he needs an examination and a talk about safety first."),
+ dict(id="w9", tag="Core", level="Applying", multi=False, skill=["18.5"],
+  stem="A client came in yesterday with an infected arm. Today the client is yawning, sweating and restless, with goose bumps, a runny nose and large pupils, and says, \"I use fentanyl every day. I can't stay here like this.\" Breathing is normal. What should the nurse do first?",
+  opts=["Score the withdrawal, and ask the prescriber for treatment now",
+        "Tell the client that leaving now would be against medical advice",
+        "Wait for the result of a drug test before anyone calls the prescriber",
+        "Give naloxone, in case there is still fentanyl in the client's body"],
+  ans=["a"],
+  rat="<strong>A is correct.</strong> These are signs of opioid withdrawal. A scale such as the COWS shows how severe it is, and the prescriber can order treatment today. Poorly treated withdrawal is linked with clients leaving before their care is finished (BCCSU et al., 2023). <strong>B</strong> is incorrect: it may be true, but it is a warning, and does nothing for the withdrawal. <strong>C</strong> is incorrect: the signs and the client's own words are enough to act on. <strong>D</strong> is incorrect: naloxone is for slow breathing. Here it would make the withdrawal worse (Section 19.6)."),
 ]
 
-PRACTICE_QIDS = ["q6", "n1", "q7", "n2", "q8", "n3", "q9", "n4", "n5", "q10", "n6", "w1", "w2", "w3", "w4", "w5"]
+PRACTICE_QIDS = ["q6", "n1", "q7", "n2", "q8", "n3", "q9", "n4", "n5", "q10", "n6", "w1", "w2", "w3", "w4", "w5", "w6", "w7", "w8", "w9"]
 
 TERMS = [
  ("Absence seizure", "A generalized seizure with a blank stare for a few seconds. It is most common in children."),
  ("Benzodiazepine", "A group of drugs that calm the brain, such as lorazepam and midazolam. It is the first treatment for a seizure that does not stop. It can slow breathing."),
  ("Chemical restraint", "A drug that is given to control behaviour or movement, and not to treat an illness."),
  ("CIWA-Ar", "A scale that scores ten signs of alcohol withdrawal. It guides how often to check and when to give medication."),
+ ("Code silver", "The usual name in Ontario hospitals for an emergency call about a person with a weapon. It warns people to stay away. Do not go to help."),
  ("Code white", "The usual name in Ontario hospitals for an emergency call about a violent person. Check your own agency's codes."),
+ ("COWS", "Clinical Opiate Withdrawal Scale: a scale that scores 11 signs of opioid withdrawal."),
  ("Common-law duty", "A duty that comes from court decisions. It lets a caregiver restrain a person when immediate action is needed to prevent serious bodily harm."),
  ("Critical incident", "In Ontario hospitals, an unintended event during treatment that leads to death or serious harm, and that is not mainly due to the illness or a known risk."),
  ("De-escalation", "Using words, voice and body position to help an upset person to regain control."),
@@ -243,11 +278,14 @@ TERMS = [
  ("Flat-lifting equipment", "Equipment that lifts a client from the floor while they stay lying flat. It is used when a hip or pelvis may be broken."),
  ("Focal seizure", "A seizure that starts in one part of the brain. Consciousness may be preserved or impaired."),
  ("Functional/dissociative seizure", "A real, involuntary event that looks like an epileptic seizure, but is not caused by abnormal electrical activity."),
+ ("Harm reduction", "Care that makes substance use less dangerous, such as naloxone kits and clean supplies, whether or not the person stops."),
  ("Hip protector", "Underwear with a firm or soft shield over each hip bone, which spreads the force of a fall."),
  ("Huddle", "A short team meeting right after an event, to find out what happened and what to change."),
  ("Least restraint", "Using every other choice first, and then the smallest restraint for the shortest time."),
  ("Morse Fall Scale", "A scored fall risk tool that many hospitals use. It does not reliably predict who will fall."),
  ("Multifactorial assessment", "A check for many causes of falls, such as balance, blood pressure, medications, thinking, vision and toileting."),
+ ("Panic attack", "Sudden, intense fear with a racing heart, fast breathing and other body signs. A heart attack can feel the same, so check first."),
+ ("Personal assistance services device (PASD)", "In Ontario long-term care, a device that helps a resident with an everyday activity, such as a meal tray."),
  ("Physical restraint", "A device, or a person's hold, that limits movement and that the client cannot remove."),
  ("Positional asphyxia", "Death or collapse because the position of the body stops a person from breathing."),
  ("Post-ictal phase", "The recovery time after a seizure. The client may be sleepy, confused, sore or weak."),
@@ -269,6 +307,8 @@ RD = "Retrieved December 19, 2026, from "
 REFS = [
  ref("rn"), ref("scope"), ref("rpn"), ref("consent"), ref("hcca"),
  'Accreditation Canada. (2020). <em>Required organizational practices: 2021 handbook</em>. Vitalité Health Network. ' + link("https://vitalitenb.ca/images/files/documents/medecins/2021_rop_handbook.pdf"),
+ 'American Society of Addiction Medicine. (2020). The ASAM clinical practice guideline on alcohol withdrawal management. <em>Journal of Addiction Medicine, 14</em>(3S), 1–72. ' + doi("10.1097/ADM.0000000000000668"),
+ 'Better Health Channel. (2026). <em>Epilepsy: First aid and safety</em>. State Government of Victoria. ' + link("https://www.betterhealth.vic.gov.au/health/conditionsandtreatments/epilepsy-first-aid-and-safety"),
  'Anderson, O., Boshier, P. R., &amp; Hanna, G. B. (2012). ' + coch(2012, 1, "Interventions designed to prevent healthcare bed-related injuries in patients.", "CD008931.pub3"),
  'Bellenger, E. N., Ibrahim, J. E., Lovell, J. J., &amp; Bugeja, L. (2018). The nature and extent of physical restraint–related deaths in nursing homes: A systematic review. <em>Journal of Aging and Health, 30</em>(7), 1042–1061. ' + doi("10.1177/0898264317704541"),
  'Beniczky, S., Trinka, E., Wirrell, E., Abdulla, F., Al Baradie, R., Alonso Vanegas, M., Auvin, S., Singh, M. B., Blumenfeld, H., Bogacz Fressola, A., Caraballo, R., Carreno, M., Cendes, F., Charway, A., Cook, M., Craiu, D., Ezeala-Adikaibe, B., Frauscher, B., French, J., . . . Cross, J. H. (2025). Updated classification of epileptic seizures: Position paper of the International League Against Epilepsy. <em>Epilepsia, 66</em>(6), 1804–1823. ' + doi("10.1111/epi.18338"),
@@ -279,11 +319,19 @@ REFS = [
  '<em>Child, Youth and Family Services Act, 2017</em>, S.O. 2017, c. 14, Sched. 1. ' + link("https://www.ontario.ca/laws/statute/17c14"),
  'Clinical Excellence Commission. (2026). <em>Post falls management guide</em> (Version 2.0). New South Wales Health. ' + link("https://cec.health.nsw.gov.au/__data/assets/pdf_file/0003/258465/Post-Falls-Management-Guide.pdf"),
  'College of Nurses of Ontario. (2026, June 10). <em>Dear CNO: Duty to report</em>. ' + link("https://cno.org/news/dear-cno-duty-to-report"),
- 'College of Nurses of Ontario. (n.d.). <em>Understanding restraints</em>. ' + RD + link("https://cno.org/standards-learning/educational-tools/understanding-restraints"),
+ 'College of Nurses of Ontario. (n.d.-a). <em>Understanding restraints</em>. ' + RD + link("https://cno.org/standards-learning/educational-tools/understanding-restraints"),
  'College of Physicians and Surgeons of Ontario. (2023, June). Adopt least restraint principles. <em>Dialogue</em>. ' + link("https://dialogue.cpso.on.ca/articles/adopt-least-restraint-principles"),
+ 'College of Physiotherapists of Ontario. (2026, February 18). <em>The importance of mandatory reporting</em>. ' + link("https://collegept.org/2026/02/18/the-importance-of-mandatory-reporting/"),
+ 'College of Nurses of Ontario. (n.d.-b). <em>Who must file a report and when</em>. Retrieved December 28, 2026, from ' + link("https://cno.org/protect-the-public/file-a-report/reporting-guide/legal-obligations"),
  'Alberta Health Services. (2018). <em>Alcohol withdrawal, adult inpatient orders</em> (Form 21050). ' + link("https://www.albertahealthservices.ca/frm-21050.pdf"),
  'British Columbia Centre on Substance Use. (2019). <em>Provincial guideline for the clinical management of high-risk drinking and alcohol use disorder</em>. ' + link("https://www.bccsu.ca/wp-content/uploads/2021/01/AUD-Guideline.pdf"),
+ 'Alberta Health Services. (2020). <em>Resources on proper application of restraint: For emergency departments/urgent care centres</em>. ' + link("https://www.albertahealthservices.ca/assets/info/hp/hpsp/if-hp-hpsp-prov-restraint-proper-app-restraint-ed-ucc.pdf"),
+ 'British Columbia Centre on Substance Use, BC Ministry of Health, &amp; BC Ministry of Mental Health and Addiction. (2023). <em>A guideline for the clinical management of opioid use disorder</em>. ' + link("https://www.bccsu.ca/wp-content/uploads/2025/09/BC-OUD-Treatment-Guideline_2023-Update2.pdf"),
+ 'HealthLink BC. (2023a). <em>Helping someone during a panic attack</em>. ' + link("https://www.healthlinkbc.ca/healthwise/helping-someone-during-panic-attack"),
+ 'HealthLink BC. (2023b). <em>Panic attacks and panic disorder</em>. ' + link("https://www.healthlinkbc.ca/healthwise/panic-attacks-and-panic-disorder"),
+ 'Lakeridge Health. (n.d.). <em>Health and safety</em>. Retrieved December 28, 2026, from ' + link("https://www.lh.ca/patients-visitors/plan-your-stay/health-and-safety/"),
  'Community Legal Education Ontario. (2019). <em>Elder abuse: The hidden crime</em>. ' + link("https://www.cleo.on.ca/en/publications/elderab/all"),
+ 'Community Legal Education Ontario. (2025). <em>Residents’ Bill of Rights: Your rights if you live in a long-term care home</em>. ' + link("https://www.cleo.on.ca/en/publications/everyres/24-restraints"),
  'Faculty of Forensic &amp; Legal Medicine. (2024). <em>Guidelines for clinical management of non-fatal strangulation in acute and emergency care services</em>. ' + link("https://www.rightdecisions.scot.nhs.uk/media/peobucoy/non-fatal-strangulation.pdf"),
  'Government of Ontario. (2026a). <em>Information about elder abuse</em>. ' + link("https://ontario.ca/page/information-about-elder-abuse"),
  'Government of Ontario. (2026b). <em>Connect with supports for survivors of violence</em>. ' + link("https://www.ontario.ca/page/get-help-if-you-are-experiencing-violence"),
@@ -310,6 +358,7 @@ REFS = [
  'Hingray, C., Popkirov, S., Kozlowska, K., Pretorius, C., Sarudiansky, M., El-Hage, W., Zhou, D., Ertan, D., LaFrance, W. C., Reuber, M., &amp; ILAE Functional/Dissociative Seizures Task Force. (2025). Functional/dissociative seizures: Proposal for a new diagnostic label and definition by the ILAE task force. <em>Epilepsia, 66</em>(11), 4162–4182. ' + doi("10.1111/epi.18574"),
  'Hospital Management, R.R.O. 1990, Reg. 965. (1990). Under <em>Public Hospitals Act</em>, R.S.O. 1990, c. P.40. ' + link(ONT + "regulation/900965"),
  'International Federation of Red Cross and Red Crescent Societies. (2020). <em>International first aid, resuscitation, and education guidelines 2020</em>. ' + link("https://www.ifrc.org/sites/default/files/2022-02/EN_GFARC_GUIDELINES_2020.pdf"),
+ 'Jain, V., Chari, R., Maslovitz, S., Farine, D., Maternal Fetal Medicine Committee, Bujold, E., Gagnon, R., Basso, M., Bos, H., Brown, R., Cooper, S., Gouin, K., McLeod, N. L., Menticoglou, S., Mundle, W., Pylypjuk, C., Roggensack, A., &amp; Sanderson, F. (2015). Guidelines for the management of a pregnant trauma patient. <em>Journal of Obstetrics and Gynaecology Canada, 37</em>(6), 553–571. ' + doi("10.1016/S1701-2163(15)30232-2"),
  'Jazayeri, D., Heng, H., Slade, S. C., Seymour, B., Lui, R., Volpe, D., Jones, C., &amp; Morris, M. E. (2021). Benefits and risks of non-slip socks in hospitals: A rapid review. <em>International Journal for Quality in Health Care, 33</em>(2), Article mzab057. ' + doi("10.1093/intqhc/mzab057"),
  'Jones, K. J., Crowe, J., Allen, J. A., Skinner, A. M., High, R., Kennel, V., &amp; Reiter-Palmon, R. (2019). The impact of post-fall huddles on repeat fall rates and perceptions of safety culture: A quasi-experimental evaluation of a patient safety demonstration project. <em>BMC Health Services Research, 19</em>, Article 650. ' + doi("10.1186/s12913-019-4453-y"),
  'Kamel, G. (2021). <em>Rapport d\'enquête concernant le décès de Joyce Echaquan</em> [Report on the inquest into the death of Joyce Echaquan] (2020-00275). Bureau du coroner du Québec. ' + link("https://www.coroner.gouv.qc.ca/fileadmin/contenu/Enqu%C3%AAtes_publiques/Joyce_Echaquan/2020-EP00275-9.pdf"),

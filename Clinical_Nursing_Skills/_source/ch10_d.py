@@ -2,15 +2,15 @@ from common import ref, about, link
 
 SUMMARY = '''<h2 id="takeaways">Key takeaways</h2>
 <ol class="takeaways">
-<li><strong>Timing and position come first:</strong> 15 to 30 minutes after a meal, feet on a low stool, knees above the hips.</li>
+<li><strong>Timing and position come first:</strong> 15 to 30 minutes after a meal, feet on a low stool, knees above the hips. With hip precautions, use a raised seat and no stool.</li>
 <li><strong>Every client on a regular opioid needs a bowel plan from day 1.</strong> Docusate alone is not a plan.</li>
 <li><strong>Liquid stool after days of nothing may be overflow</strong> around an impaction. It may also be an infection. Assess before you treat.</li>
-<li><strong>Do the rectal safety screen every time:</strong> low platelets or white cells, obstruction, unexplained pain, bleeding, recent surgery, heart problems, spinal cord injury, allergy.</li>
+<li><strong>Do the rectal safety screen every time:</strong> low platelets or white cells, obstruction, unexplained pain (before a laxative, also vomiting or fever), bleeding, recent surgery, heart problems, spinal cord injury, allergy.</li>
 <li><strong>Suppository:</strong> left side, past the sphincter, against the wall, not in the stool. Which end goes first matters less.</li>
-<li><strong>Phosphate enema:</strong> at most one in 24 hours. Not in kidney disease, heart problems, dehydration or children under 2 without a prescriber. Call if nothing comes out in 30 minutes.</li>
+<li><strong>Phosphate enema:</strong> at most one in 24 hours. Never in a child under 2 years. In kidney disease, heart problems or dehydration, do not give it, and call the prescriber. With no urge after 5 minutes, the client tries to empty the bowel. Call if nothing comes out in 30 minutes.</li>
 <li><strong>Enema:</strong> no more than 10 cm deep in an adult, low and slow, and never against resistance.</li>
 <li><strong>Removing stool by hand:</strong> one finger, plenty of lubricant, no hooking, and stop when the client says stop.</li>
-<li><strong>Faint with a slow pulse: lay them flat. Headache with high blood pressure in a spinal cord injury at T6 or above: sit them up.</strong></li>
+<li><strong>Faint, with a slow pulse and low blood pressure: lay them flat. Headache with high blood pressure in a spinal cord injury at T6 or above: sit them up.</strong></li>
 <li><strong>A healthy stoma is pink to red, moist and shiny.</strong> Pale, dusky, purple, brown or black means call now.</li>
 <li><strong>Barrier opening 1 to 2 mm bigger than the stoma.</strong> Empty the pouch at one-third full.</li>
 <li><strong>Ileostomy:</strong> over 1200 mL in 24 hours, call. No output with cramps, call. Nothing goes into the stoma, and no laxatives.</li>
@@ -20,7 +20,7 @@ SUMMARY = '''<h2 id="takeaways">Key takeaways</h2>
 CASE = '''
 <p class="case-intro">This case follows one client through 3 weeks in an Ontario hospital. Work through the stages in order, and answer each stage's question using only what is known at that point.</p>
 <h3 class="stage">Stage 1 · Day 6, 0900, "diarrhea"</h3>
-<p>Soledad Reyes, 79, broke her hip and had surgery 6 days ago. She takes hydromorphone every 4 hours, and docusate. The record shows no formed stool since she was admitted. This morning she has leaked small amounts of brown liquid stool three times. Her abdomen is full, and she does not want breakfast. She has had no antibiotics since the day of surgery. The night nurse charted "diarrhea x 3" and suggests asking for loperamide, a drug that slows the bowel. Her nurse is Rajiv Herrera, RPN.</p>
+<p>Soledad Reyes, 79, broke her ankle and had surgery 6 days ago. She takes hydromorphone every 4 hours, and docusate. The record shows no formed stool since she was admitted. This morning she has leaked small amounts of brown liquid stool three times. Her abdomen is full, and she does not want breakfast. She has had no antibiotics since the day of surgery. The night nurse charted "diarrhea x 3" and suggests asking for loperamide, a drug that slows the bowel. Her nurse is Rajiv Herrera, RPN.</p>
 <div class="qslot" data-qids="q1"></div>
 <h3 class="stage">Stage 2 · 1030, an order</h3>
 <p>Rajiv has the client on contact precautions until infection is ruled out. With an order, he does a digital rectal examination, and finds a large mass of hard stool. The order set on the chart includes "sodium phosphate enema, 1, rectally, as needed". Ms. Reyes has stage 4 chronic kidney disease and takes a diuretic. Her mouth is dry.</p>
@@ -52,7 +52,7 @@ Q = [
         "Give it after two glasses of water, to protect her kidneys",
         "Hold it, and ask for another product, as phosphate could build up"],
   ans=["d"],
-  rat="<strong>D is correct.</strong> She has kidney disease and signs of dehydration, and she is older. Phosphate can build up to a fatal level. Eight of 11 older adults in one report had received a standard dose, and five of the 11 died (Ori et al., 2012). <strong>A</strong> is incorrect: the label also says not to use it in kidney disease or dehydration without asking a doctor (U.S. Food and Drug Administration, 2023). <strong>B</strong> is incorrect: a smaller dose is not what was ordered, and is still absorbed. <strong>C</strong> is incorrect: water by mouth does not remove the risk."),
+  rat="<strong>D is correct.</strong> She has kidney disease and signs of dehydration, and she is older. Phosphate can build up to a fatal level. In one report of 11 older adults, eight had received 250 mL, a standard dose at that hospital, and five of the 11 died (Ori et al., 2012). <strong>A</strong> is incorrect: the label also says not to use it in kidney disease or dehydration without asking a doctor (U.S. Food and Drug Administration, 2023). <strong>B</strong> is incorrect: a smaller dose is not what was ordered, and is still absorbed. <strong>C</strong> is incorrect: water by mouth does not remove the risk."),
  dict(id="q3", tag="Core", level="Applying", multi=False, skill=["10.4"],
   stem="What should Rajiv do right away?",
   opts=["Take his finger out, lay her flat, check her blood pressure and call for help",
@@ -110,7 +110,7 @@ Q = [
         "A client with new, severe pain in the lower right abdomen and no diagnosis",
         "A client whose phosphate enema from 6 hours ago did not work, with a second one ordered"],
   ans=["a", "c", "d", "e"],
-  rat="<strong>A, C, D and E are correct.</strong> <strong>A:</strong> enemas are avoided with very low white cells (BC Cancer, 2018). <strong>C</strong> suggests a bowel obstruction, and the bowel could tear. <strong>D:</strong> laxatives and enemas are not used for pain that has no known cause (U.S. Food and Drug Administration, 2023). <strong>E:</strong> more than one phosphate enema in 24 hours can be harmful, even if the first did not work. The first one may still be inside. <strong>B</strong> is incorrect: this is the usual reason for an enema, after simpler measures."),
+  rat="<strong>A, C, D and E are correct.</strong> <strong>A:</strong> enemas are avoided with very low white cells (BC Cancer, 2018). <strong>C</strong> suggests a bowel obstruction, and the bowel could tear. <strong>D:</strong> laxatives and enemas are not used when there is abdominal pain that has no known cause (Health Canada, 2009). <strong>E:</strong> more than one phosphate enema in 24 hours can be harmful, even if the first did not work. The first one may still be inside. <strong>B</strong> is incorrect: this is the usual reason for an enema, after simpler measures."),
  dict(id="n3", type="order", tag="Core", level="Applying", skill=["10.3"],
   stem="A nurse gives a ready-to-use enema to an adult. Put these steps in order, from first to last.",
   opts=["Insert the tip gently toward the navel, as the client breathes out",
@@ -123,13 +123,13 @@ Q = [
   rat="<strong>C, E, A, D, F, B.</strong> The safety screen comes first, because the answer may be not to give the enema at all. The left side lets the fluid follow the curve of the bowel, and no tip is ever inserted while a client sits or stands (Alberta Health Services, 2023). Slow squeezing limits cramps. The client then holds the fluid so that it can work. Help with the walk to the toilet prevents a fall, and looking at the result tells you whether the fluid came out."),
  dict(id="n4", type="matrix", tag="Core", level="Analyzing", skill=["10.4"],
   stem="During a rectal check, a client suddenly feels unwell. For each finding, choose the problem that it fits best.",
-  rows=["Pulse falls from 80 to 44, and the client looks pale",
+  rows=["Pulse falls from 80 to 44, and a client with no spinal cord injury looks pale",
         "Pounding headache in a client with a T3 spinal cord injury",
         "Blood pressure 84/50. It was 122/74 before the check",
         "Flushed, sweating face, and blood pressure 168/94 in a client whose usual is 100/60",
-        "The client needs to lie flat"],
-  cols=["Vagal response", "Autonomic dysreflexia"], ans=[0, 1, 0, 1, 0],
-  rat="<strong>Vagal response (1, 3 and 5):</strong> the pulse and the blood pressure fall, so the client is pale and faint. Lying flat brings blood back to the brain. <strong>Autonomic dysreflexia (2 and 4):</strong> a spinal cord injury at T6 or above, a pounding headache, flushing, and a systolic pressure more than 20 mmHg above usual. This client sits up with the legs down (Krassioukov et al., 2021). In both, take the finger out and call for help. The blood pressure tells you which way to move the bed."),
+        "Pulse 52 and blood pressure 176/96, in a client with a T4 spinal cord injury"],
+  cols=["Vagal response", "Autonomic dysreflexia"], ans=[0, 1, 0, 1, 1],
+  rat="<strong>Vagal response (1 and 3):</strong> the pulse and the blood pressure fall, so the client is pale and faint. Lying flat brings blood back to the brain. <strong>Autonomic dysreflexia (2, 4 and 5):</strong> a spinal cord injury at T6 or above, a pounding headache, flushing, and a systolic pressure more than 20 mmHg above usual. This client sits up with the legs down (Krassioukov et al., 2021). The pulse can be slow in both problems (Royal College of Nursing, 2026). In both, take the finger out and call for help. The blood pressure tells you which way to move the bed."),
  dict(id="p2", tag="Core", level="Applying", multi=False, skill=["10.4"],
   stem="During bowel care, a client with a T4 spinal cord injury says, \"My head is pounding.\" His face is flushed and sweaty. What should the nurse do first?",
   opts=["Stop, and sit him up with his legs down", "Stop, lay him flat, and raise his legs on two pillows",
@@ -141,9 +141,9 @@ Q = [
   opts=["Chart that he was offered a laxative, and review the plan when the pneumonia is treated",
         "Ask his caregiver to come in every second morning, and chart the result each time",
         "Ask for polyethylene glycol, and give it until stool passes without help",
-        "Ask the charge nurse today for a nurse who is competent to do his routine"],
+        "Ask the charge nurse today for a competent nurse, and get an order for his routine"],
   ans=["d"],
-  rat="<strong>D is correct.</strong> For this client, removal of stool is routine, necessary care. Missing it risks impaction, incontinence and autonomic dysreflexia, which is sometimes seen with injuries a little below T6 (Alberta Health Services, 2022). A nurse who is not competent must find one who is (Royal College of Nursing, 2026). <strong>A</strong> is incorrect: the care is needed now, whatever the reason for the admission. <strong>B</strong> is incorrect: family may help if they and the client wish, but the hospital is responsible for his care. <strong>C</strong> is incorrect: he cannot empty his bowel on his own, so this would cause incontinence and skin damage."),
+  rat="<strong>D is correct.</strong> For this client, removal of stool is routine, necessary care. Missing it risks impaction, incontinence and autonomic dysreflexia, which is sometimes seen with injuries a little below T6 (Alberta Health Services, 2022). A nurse who is not competent must find one who is (Royal College of Nursing, 2026). In a hospital, this care always needs an order or directive (Section 10.4). <strong>A</strong> is incorrect: the care is needed now, whatever the reason for the admission. <strong>B</strong> is incorrect: family may help if they and the client wish, but the hospital is responsible for his care. <strong>C</strong> is incorrect: he cannot empty his bowel on his own, so this would cause incontinence and skin damage."),
  dict(id="n5", type="calc", tag="Core", level="Applying", skill=["10.5"],
   stem="A client had a loop ileostomy 4 days ago. In the last 24 hours, the pouch was emptied of 310 mL, 280 mL, 345 mL, 260 mL and 225 mL. What was the total output, in mL?",
   ans=["1420"], unit="mL", tol=0,
@@ -177,8 +177,16 @@ Q = [
         "Remove the stool by hand with a gloved, lubricated finger"],
   ans=["a"],
   rat="<strong>A is correct.</strong> Bisacodyl takes 15 to 60 minutes to act, and mild cramps are expected (Alberta Health Services, 2022). At 20 minutes, the drug needs time, and the client needs a quick way to get help to the toilet. <strong>B</strong> is incorrect: a second dose is not ordered, and the first may still work. <strong>C</strong> is incorrect: an enema may be the next step, but it is too early to say that this one failed. <strong>D</strong> is incorrect: removing stool by hand can injure the bowel, and nothing shows that it is needed."),
+ dict(id="w2", tag="Core", level="Applying", multi=False, skill=["10.3"],
+  stem="A nurse is giving a large-volume saline enema. After about 300 mL, the client says, \"I'm cramping.\" The abdomen is soft, and the pulse has not changed. What should the nurse do first?",
+  opts=["Raise the bag a little, so that the rest of the fluid runs in sooner",
+        "Take the tip out, and help the client to walk to the toilet",
+        "Ask the client to hold still, and keep the fluid at the same rate",
+        "Clamp the tubing, lower the bag, and ask for slow breaths"],
+  ans=["d"],
+  rat="<strong>D is correct.</strong> Cramps are common while the bowel stretches. Stopping the flow and breathing slowly help the client to relax (Martelli, n.d.). When the cramps pass, the nurse opens the clamp again and runs the fluid more slowly. <strong>A</strong> is incorrect: a higher bag means more pressure and more cramps. <strong>B</strong> is incorrect: cramps alone are not a reason to end the enema. Severe pain, bleeding, a hard abdomen or dizziness would be. <strong>C</strong> is incorrect: the fluid keeps stretching the bowel."),
 ]
-PRACTICE_QIDS = ["n1", "p1", "n2", "p4", "n3", "n4", "p2", "p5", "n5", "n6", "p3", "n7", "w1"]
+PRACTICE_QIDS = ["n1", "p1", "n2", "p4", "n3", "n4", "p2", "p5", "n5", "n6", "p3", "n7", "w1", "w2"]
 
 TERMS = list({
  "Anal verge": "The outer edge of the anus. Putting an instrument, hand or finger beyond it is a controlled act in Ontario.",
@@ -206,23 +214,28 @@ TERMS = list({
 def doi(d): return link("https://doi.org/" + d)
 REFS = [
  'Abd-el-Maeboud, K. H., el-Naggar, T., el-Hawi, E. M. M., Mahmoud, S. A. R., &amp; Abd-el-Hay, S. (1991). Rectal suppository: Commonsense and mode of insertion. <em>The Lancet, 338</em>(8770), 798–800. ' + doi("10.1016/0140-6736(91)90676-g"),
+ 'Alberta Health Services. (2020). <em>Precautions after hip surgery</em>. ' + link("https://www.albertahealthservices.ca/assets/about/scn/ahs-scn-bjh-hf-movement-precautions.pdf"),
  'Alberta Health Services. (2022). <em>Guidelines: Bowel management for patients with neurogenic bowel dysfunction</em>. ' + link("https://albertahealthservices.ca/assets/about/scn/ahs-scn-nrv-spinal-cord-injury-neurogenic-bowel-dysfunction-management.pdf"),
  'Alberta Health Services. (2023). <em>Medication assistance activity sheet: Rectal medication</em>. ' + link("https://www.albertahealthservices.ca/assets/info/seniors/if-sen-med-assist-activity-sheet-rectal.pdf"),
  'BC Cancer. (2018). <em>Symptom management guidelines: Constipation</em>. ' + link("http://www.bccancer.bc.ca/nursing-site/Documents/3.%20Constipation.pdf"),
+ 'Bokova, E., Svetanoff, W. J., Lopez, J. J., Levitt, M. A., &amp; Rentea, R. M. (2023). State of the art bowel management for pediatric colorectal problems: Anorectal malformations. <em>Children, 10</em>(5), Article 846. ' + doi("10.3390/children10050846"),
  'Bradshaw, A., &amp; Price, L. (2007). Rectal suppository insertion: The reliability of the evidence as a basis for nursing practice. <em>Journal of Clinical Nursing, 16</em>(1), 98–103. ' + doi("10.1111/j.1365-2702.2005.01519.x"),
  'Brady, R. R. W., Sheard, D., Howard, K., Vestergaard, M., Boisen, E. B., Mather, R., Ainsworth, R., Hansen, H. D., &amp; Ajslev, T. A. (2025). The prevalence of leakage, peristomal skin complications and impact on quality of life in the first year following stoma surgery. <em>Nursing Reports, 15</em>(3), Article 107. ' + doi("10.3390/nursrep15030107"),
  'Choosing Wisely Canada. (2024). <em>Palliative care</em>. ' + link("https://choosingwiselycanada.org/recommendation/palliative-care/"),
  ref("rn"), ref("scope"), ref("rpn"),
  ref("consent"), ref("documentation"), ref("medication"),
+ 'Crompton, J., Osagie-Clouard, L., &amp; Patel, A. (2020). Do hip precautions after posterior-approach total hip arthroplasty affect dislocation rates? A systematic review of 7 studies with 6,900 patients. <em>Acta Orthopaedica, 91</em>(6), 687–692. ' + doi("10.1080/17453674.2020.1795598"),
  'Dhoonmoon, L., Nair, H. K. R., Abbas, Z., Andrews, E., McConnie, S., Pearson, J., Waheed, M., &amp; Wijeyaratne, M. (2023). <em>Wound care and skin tone: Signs, symptoms and terminology for all skin tones</em>. Wounds International. ' + link("https://woundsinternational.com/wp-content/uploads/2023/05/MULTI23_CD_SkinTones_WINT-web.pdf"),
  ref("bccampus"),
  'Ernstmeyer, K., &amp; Christman, E. (Eds.). (2023). Checklist for rectal medication administration. In <em>Nursing skills</em> (2nd ed.). WisTech Open. ' + link("https://wtcs.pressbooks.pub/nursingskills/chapter/15-5-checklist-for-rectal-medication-administration/"),
  'General, O. Reg. 246/22. (2022). Under <em>Fixing Long-Term Care Act, 2021</em>, S.O. 2021, c. 39, Sched. 1. ' + link("https://www.ontario.ca/laws/regulation/220246"),
  ref("reg275"),
+ 'Health Canada. (2009). <em>Laxatives: General</em> [Labelling standard]. Government of Canada. ' + link("https://www.canada.ca/en/health-canada/services/drugs-health-products/drug-products/applications-submissions/guidance-documents/nonprescription-drugs-labelling-standards/laxatives-labelling-standards-non-prescription-drugs.html"),
  'HealthLink BC. (2022). <em>Bowel disease: Caring for your ostomy</em>. ' + link("https://www.healthlinkbc.ca/healthwise/bowel-disease-caring-your-ostomy"),
  'KITE Research Institute. (2021). <em>Can-SCIP guideline</em> [Canadian spinal cord injury practice guideline]. University Health Network. Retrieved December 19, 2026, from ' + link("https://kite-uhn.com/can-scip/en"),
  'Krassioukov, A., Linsenmeyer, T. A., Beck, L. A., Elliott, S., Gorman, P., Kirshblum, S., Vogel, L., Wecht, J., &amp; Clay, S. (2021). Evaluation and management of autonomic dysreflexia and other autonomic dysfunctions: Preventing the highs and lows. <em>Topics in Spinal Cord Injury Rehabilitation, 27</em>(2), 225–290. ' + doi("10.46292/sci2702-225"),
  'Lewis, S. J., &amp; Heaton, K. W. (1997). Stool form scale as a useful guide to intestinal transit time. <em>Scandinavian Journal of Gastroenterology, 32</em>(9), 920–924. ' + doi("10.3109/00365529709011203"),
+ 'London Health Sciences Centre. (n.d.). <em>Using the toilet</em>. Retrieved December 27, 2026, from ' + link("https://www.lhsc.on.ca/joint-replacement-surgery/using-the-toilet"),
  'Martelli, M. E. (n.d.). Enema administration. In <em>Gale encyclopedia of nursing and allied health</em>. Encyclopedia.com. Retrieved December 19, 2026, from ' + link("https://www.encyclopedia.com/medicine/encyclopedias-almanacs-transcripts-and-maps/enema-administration-0"),
  'Miller, D., Pearsall, E., Johnston, D., Frecea, M., &amp; McKenzie, M. (2017). Executive summary: Enhanced recovery after surgery: Best practice guideline for care of patients with a fecal diversion. <em>Journal of Wound, Ostomy and Continence Nursing, 44</em>(1), 74–77. ' + doi("10.1097/WON.0000000000000297"),
  'Modi, R. M., Hinton, A., Pinkhas, D., Groce, R., Meyer, M. M., Balasubramanian, G., Levine, E., &amp; Stanich, P. P. (2019). Implementation of a defecation posture modification device: Impact on bowel movement patterns in healthy subjects. <em>Journal of Clinical Gastroenterology, 53</em>(3), 216–219. ' + doi("10.1097/MCG.0000000000001143"),

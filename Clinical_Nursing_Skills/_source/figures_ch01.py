@@ -27,7 +27,7 @@ FIGS = {
    cap="Scanning the identification band at the bedside. The scanner adds a check. It does not replace asking the client."),
  "clock24": dict(title="Clockface graphic, without hands, with arabic numerals (1-12+13-24), white.svg", file="cns01_clockface.svg",
    alt="A clock face without hands. The outer ring shows the usual hours, 1 to 12. The inner ring shows the matching hours from 13 to 24, so 1 is beside 13, 6 is beside 18 and 12 is beside 24.",
-   cap="The 24-hour clock. The outer numbers are the usual clock, and the inner numbers are the hours after noon. From 1:00 a.m. to 11:59 a.m., write 0100 to 1159. Noon is 1200. From 1:00 p.m., add 12 to the hour: 2:00 p.m. is 1400. Midnight is 0000, or 2400 as your agency directs."),
+   cap="The 24-hour clock. The outer numbers are the usual clock, and the inner numbers are the hours after noon. From 1:00 a.m. to 11:59 a.m., write 0100 to 1159. From 12:01 a.m. to 12:59 a.m., write 0001 to 0059, so 12:30 a.m. is 0030. Noon is 1200. From 1:00 p.m., add 12 to the hour: 2:00 p.m. is 1400. Midnight is 0000, or 2400 as your agency directs."),
  "nurses_station": dict(title="Fiona Stanley Hospital gnangarra-13.jpg",
    alt="Photograph of an empty ward reception desk with three computer screens behind it, open to a wide hospital corridor with handrails.",
    cap="A ward desk beside a public corridor. Anyone who walks past can read an unlocked screen or a paper left on the counter."),

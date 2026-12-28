@@ -49,7 +49,7 @@ FIGS = {
      dict(title="U.S. Soldiers ... log roll their patient to check for further injuries during a mass casualty exercise 130512-A-WI517-036", author="SPC Vang Seng Thao, U.S. Army", place="Wikimedia Commons", url="https://commons.wikimedia.org/wiki/File:U.S._Soldiers_with_Charlie_Company,_426th_Brigade_Support_Battalion,_1st_Brigade_Combat_Team,_101st_Airborne_Division_log_roll_their_patient_to_check_for_further_injuries_during_a_mass_casualty_exercise_130512-A-WI517-036.jpg", licence="Public domain", licence_url="https://en.wikipedia.org/wiki/Public_domain")],
    change="Cropped, numbered and placed side by side.",
    alt="Two numbered photos of a logroll during a military trauma exercise in an exam room. 1, four gloved team members lean over a client lying on the side on a stretcher; their hands are at the shoulder, the hip and the thigh. 2, a team member at the head of the stretcher cradles the client's head and neck with one arm and steadies the shoulder with a gloved hand, while the client lies turned on the side.",
-   cap="A logroll in a training exercise. 1, the team turns the client as one unit, with hands at the shoulder, hip and legs, so that the back can be checked. 2, the person at the head keeps the head and neck in line with the body and gives every command. Use at least three people."),
+   cap="A logroll in a training exercise. 1, the team turns the client as one unit, with hands at the shoulder, hip and legs, so that the back can be checked. 2, the person at the head keeps the head and neck in line with the body and gives every command. Use at least three people to roll and hold the client, and one more to check the back."),
  # 3.5 Dangling
  # 3.6 Transfer
  "belt": dict(title="Ceinture de marche.jpg",

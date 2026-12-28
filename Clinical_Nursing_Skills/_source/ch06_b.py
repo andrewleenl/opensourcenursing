@@ -36,7 +36,7 @@ TECH = skill_open(
  "Based on Lapum and Hughes (2024).") + '''
 {{fig:cyanosis}}
 ''' + box("safety", "When not to press", '''<ul>
-<li>Do not press on a calf that may have a clot (Sutham et al., 2020), or on an injured or very painful abdomen.</li>
+<li>Do not press on a calf that may have a clot (Sutham et al., 2020), or on an injured, rigid or very painful abdomen.</li>
 <li>If you see or feel a pulsing lump in the abdomen, leave the rest of the examination to the physician or nurse practitioner (Section 6.5).</li>
 <li>Never press on both carotid arteries in the neck at once. This can cut the blood flow to the brain (Ernstmeyer &amp; Christman, 2023).</li>
 <li>Do not move the neck or back if there may be a spinal injury.</li>
@@ -65,7 +65,7 @@ H2T = skill_open(
  (False, "<strong>Head and neck.</strong> Look at the face for drooping, and at the pupils for size and shape. Look at the lips and the inside of the mouth. Look at the neck veins with the head of the bed at 30 to 45 degrees.", "Shows stroke signs, colour, dryness and fluid overload.", TMU),
  (True, "<strong>Chest.</strong> Count the breathing and look at the effort.", "A change in breathing is an early sign that a client is getting worse. A rate of 25 or more, or 8 or less, scores 3.", "RCP (2017)"),
  (False, "Listen to the lungs (Section 6.3) and the heart (Section 6.4). Take the vital signs.", "These show how well the lungs and heart are working.", "RCP (2017)"),
- (True, "If the client uses oxygen, trace the tubing from the client to the source, and check the flow.", "Oxygen that is turned on may not be reaching the client.", "RCP (2017)"),
+ (True, "If the client uses oxygen, trace the tubing from the client to the source, and check the flow.", "Oxygen that is turned on may not be reaching the client.", "O'Driscoll et al. (2017)"),
  (False, "<strong>Abdomen.</strong> Look, listen, then feel (Section 6.5). Ask about appetite, nausea, the last bowel movement, gas, and urine.", "Finds constipation, a full bladder, and a bowel that is not working.", ORN),
  (False, "<strong>Arms and hands.</strong> Compare the warmth, colour, radial pulses, capillary refill and grip of the two sides. Look at intravenous (IV) sites.", "Shows blood flow, strength and IV problems.", ORN),
  (False, "<strong>Legs and feet.</strong> Take off the socks. Compare the warmth, colour, foot pulses, swelling and strength of the two sides. Ask about calf pain. Do not squeeze or rub the calves.", "Shows poor blood flow, fluid overload, a possible clot, and early heel damage.", ORN + "; Sutham et al. (2020)"),
@@ -92,14 +92,14 @@ H2T = skill_open(
 <p>Call for emergency help for an airway problem, severe trouble breathing, chest pain, stroke signs, a client who is hard to wake, or heavy bleeding. Report any other new finding to the charge nurse, physician or nurse practitioner, within the time your agency sets.</p>
 ''' + sbar("\"This is Rosalind, RN on 5 South. I am calling about Femi Olawale, date of birth March 2, 1951. He is newly confused and is breathing fast.\"",
  "\"He had bowel surgery 3 days ago. Yesterday he was oriented and walking in the hall.\"",
- "\"On my 0800 assessment he does not know where he is. His respiratory rate is 26, oxygen saturation 91% on room air, heart rate 112 and temperature 38.4 °C. There are crackles at the right base that were not there last night.\"",
- "\"I think that he may have a chest infection or sepsis. Can you see him within 15 minutes? Would you like me to start oxygen and draw blood?\"") + '''
+ "\"On my 0800 assessment he does not know where he is. His respiratory rate is 26, oxygen saturation 91% on room air, blood pressure 98/56, heart rate 112 and temperature 38.4 °C. His NEWS2 is 14. There are crackles at the right base that were not there last night.\"",
+ "\"I think that he has sepsis, perhaps from his chest. I have called the rapid response team, and I have started oxygen by the directive. Please come now. Do you want blood cultures, a lactate, fluids and antibiotics?\"") + '''
 <h2 id="{ID}-doc">Documentation example</h2>
-''' + doc("2026-07-19 0750. Awake, oriented to person, place and time. Speech clear, face symmetrical. Pain 2/10 at incision. Respirations easy, 16/min. Good air entry to both bases, no added sounds. Heart sounds S1 and S2 heard, rhythm regular. Abdomen soft, not distended; passed gas at 0700, last stool 2026-07-18. Urine clear yellow, voiding on own. Hands and feet warm, pulses equal, capillary refill 2 s. No leg swelling or calf pain. Sacrum and heels intact, no pain or colour change. IV left forearm: site clean, no pain, running at 75 mL/h. Bed low, call bell in reach. ——— R. Castellano, RN")
+''' + doc("2026-07-19 0750. Awake, oriented to person, place and time. Speech clear, face symmetrical. Pupils equal, 3 mm. Neck veins flat at 30 degrees. Pain 2/10 at incision. Vital signs on flow sheet. Respirations easy, 16/min. Good air entry to both bases, no added sounds. Heart sounds S1 and S2 heard, rhythm regular. Abdomen soft, not distended; passed gas at 0700, last stool 2026-07-18. Urine clear yellow, voiding on own. Hands and feet warm, pulses equal, capillary refill 2 s. Grips and foot pushes strong and equal. No leg swelling or calf pain. Sacrum and heels intact, no pain or colour change. IV left forearm: site clean, no pain, running at 75 mL/h. Bed low, call bell in reach. ——— R. Castellano, RN")
 
 RESP = skill_open(
  '<p>A focused respiratory assessment answers two questions: is this client breathing well enough now, and is it getting better or worse? You look at the breathing, listen at set points, and compare the two lungs.</p>{{fig:lungs_back}}',
- "Order and authority", SCOPE + "Starting oxygen needs an order or a directive in hospital (Section 16.2). If a client has severe trouble breathing, call for help first and finish the assessment later.</p>",
+ "Order and authority", SCOPE + "Starting oxygen needs an order or a directive in every setting (Section 16.2). If a client has severe trouble breathing, call for help first and finish the assessment later.</p>",
  ["Stethoscope and wipes", "Pulse oximeter (Section 5.9)", "Watch or clock that shows seconds", "Drape or blanket", "Tissues and gloves if the client is coughing up sputum", "Mask and eye protection if your risk assessment calls for them (Section 2.3)"]) + '''
 <h2 id="{ID}-steps">Steps</h2>
 ''' + steps("Table 6.9 Respiratory assessment (★ critical step)", [
@@ -109,7 +109,7 @@ RESP = skill_open(
  (True, "Count the breathing for a full minute (Section 5.5). Look at the depth, the rhythm, and the work: shoulders lifting, skin pulling in between the ribs, nostrils flaring, lips pursed.", "Hard work to breathe can come before the oxygen level falls. A rate of 25 or more calls for an urgent review.", "RCP (2017); " + ORN),
  (True, "Measure the oxygen saturation (SpO₂), and note any oxygen in use. Do not rely on the number alone, above all in a client with dark skin.", "Pulse oximeters can read higher than the true level in people with darker skin. If the client looks worse than the number, believe the client.", "Health Canada (2022); Section 5.9"),
  (False, "Help the client to sit up with arms crossed in front. If they cannot sit, turn them to one side and then the other. Drape the front of the chest.", "Opens the chest and moves the shoulder blades apart.", ORN),
- (False, "Look at the chest for shape, scars, drains and equal movement.", "One side that moves less may not be filling with air.", ORN),
+ (False, "Look at the chest for shape, scars, drains and equal movement. Check that the trachea is in the midline. Near a chest tube or an injury, feel gently for crackling under the skin.", "One side that moves less may not be filling with air. Crackling is trapped air. A trachea pushed to one side, with severe breathlessness, is an emergency (Section 16.8).", ORN),
  (False, "Ask the client to breathe in and out through the mouth, a little deeper than usual. Place the diaphragm firmly on bare skin. Listen to one full breath in and out at each point.", "Nose breathing adds noise. Some sounds come only at the end of the breath in, and others only on the breath out.", ORN + "; " + TMU),
  (False, "Start on the back. Go from side to side at each level, from top to bottom (<a href=\"#fig-lungs_back\">{{ref:lungs_back}}</a>). Stay off the shoulder blades and the spine.", "Comparing the same level on each side shows you a difference. Bone blocks sound.", TMU),
  (False, "Listen to the sides (<a href=\"#fig-lungs_side\">{{ref:lungs_side}}</a>), then the front (<a href=\"#fig-lungs_front\">{{ref:lungs_front}}</a>), starting above the clavicles. Ask a client with large breasts to move them aside.", "The right middle lobe can be heard only from the front and the side. Breast tissue hides sound.", TMU),
@@ -140,7 +140,7 @@ RESP = skill_open(
 ''' + sbar("\"This is Navid, RPN on 2 West. Beatriz Figueiredo, date of birth July 19, 1944, is more short of breath than she was an hour ago.\"",
  "\"She has heart failure. Her weight is up 2 kg since Thursday, and she missed this morning's furosemide because she was at a test.\"",
  "\"She is sitting up, breathing 28 times a minute, with SpO₂ 89% on room air. I hear new fine crackles in the lower half of both lungs at the back. Both ankles are swollen.\"",
- "\"I think that fluid is building up. Please come and see her now. May I start oxygen by the directive, and should I give the furosemide?\"") + '''
+ "\"I think that fluid is building up. I have started oxygen by the directive, and she is now at 93% on 2 L/min. Please come and see her now. Should I give the furosemide that she missed?\"") + '''
 <h2 id="{ID}-doc">Documentation example</h2>
 ''' + doc("2026-07-21 1420. States \"a little short of breath\" walking to bathroom, none at rest. Speaking in full sentences. Respirations 20/min, regular, no use of accessory muscles. SpO₂ 94% on room air. Good air entry to left lung. Decreased air entry at right base at the back, with coarse crackles on breath in; unchanged after cough. Cough producing thick yellow sputum. Sitting at 60 degrees, deep breathing taught and shown back. Findings reported to Dr. Nakamura at 1430. ——— N. Rahimi, RPN")
 
@@ -175,11 +175,11 @@ CARD = skill_open(
 {{fig:heart_areas}}
 {{fig:jvd}}
 ''' + table("Table 6.12 Extra heart sounds", ["Sound", "What you hear", "What it may mean"], [
- ["S3", "Just after S2: \"lub-dub-dah\"", "Too much fluid, as in heart failure. Can be normal in pregnancy."],
+ ["S3", "Just after S2: \"lub-dub-dah\"", "Too much fluid, as in heart failure. Can be normal in pregnancy and in healthy young adults."],
  ["S4", "Just before S1: \"ta-lub-dub\"", "A stiff ventricle, or coronary artery disease"],
  ["Murmur", "A whoosh or blowing between the sounds", "Rough blood flow, often through a valve that is narrow or leaks. Some are harmless. <strong>A new one is reported.</strong>"],
  ["Pericardial rub", "Scratching or creaking, like leather, that goes on when the client holds their breath", "Inflamed sac around the heart"]],
- "Based on Ernstmeyer and Christman (2023).") + box("deeper", "Two names for the same place?", '''<p>You will see small differences between books. Some place the tricuspid area at the fourth space, some at the fourth to fifth. Some teach you to start at the apex and work up. These differences do not matter. What matters is that you listen at every area, in the same order each time, and chart the place where you heard something: "whooshing sound between S1 and S2, loudest in the second space, right of the sternum".</p>''') + box("life", "The heart at different ages", '''<ul>
+ "Based on Ernstmeyer and Christman (2023), and Shahmohammadi et al. (2022).") + box("deeper", "Two names for the same place?", '''<p>You will see small differences between books. Some place the tricuspid area at the fourth space, some at the fourth to fifth. Some teach you to start at the apex and work up. These differences do not matter. What matters is that you listen at every area, in the same order each time, and chart the place where you heard something: "whooshing sound between S1 and S2, loudest in the second space, right of the sternum".</p>''') + box("life", "The heart at different ages", '''<ul>
 <li><strong>Infants and children:</strong> the heart beats faster, and the apex is higher and closer to the midline (Section 5.3). Many healthy children have a soft, harmless murmur, but any murmur that is not already known is reported.</li>
 <li><strong>Pregnancy:</strong> blood volume rises. A soft murmur or an S3 may be normal. It is still reported if it is new.</li>
 <li><strong>Older adults:</strong> irregular rhythms and valve disease are common. Ask, "Has anyone told you that you have a murmur or an irregular heartbeat?"</li>

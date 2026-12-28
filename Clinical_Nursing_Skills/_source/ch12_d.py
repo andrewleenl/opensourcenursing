@@ -10,9 +10,9 @@ SUMMARY = '''<h2 id="takeaways">Key takeaways</h2>
 <li><strong>Controlled substances:</strong> count together, sign at once, and never sign for waste that you did not watch.</li>
 <li><strong>Do not crush</strong> long-acting, enteric-coated, sublingual or hazardous products. Ask pharmacy before you split, crush or open anything.</li>
 <li><strong>Measure liquids in millilitres,</strong> with an oral syringe or a medicine cup at eye level. Never use an injection syringe or a kitchen spoon.</li>
-<li><strong>Nitroglycerin:</strong> sit down first, ask about sildenafil-type medications, and get urgent help if the pain is no better in 5 minutes.</li>
+<li><strong>Nitroglycerin:</strong> sit down first, check blood pressure and heart rate, ask about sildenafil-type medications, and get urgent help if the pain is no better in 5 minutes.</li>
 <li><strong>Patch:</strong> find the old one first, fold it, lock it away, choose a new site, press, and record. No heat.</li>
-<li><strong>Eye:</strong> one drop in the lower pouch, at least 5 minutes between drops, drops before ointment. Press on the inner corner after a beta blocker drop. <strong>Ear:</strong> warm the bottle and straighten the canal. <strong>Nose:</strong> opposite hand, and aim away from the septum.</li>
+<li><strong>Eye:</strong> one drop in the lower pouch, at least 5 minutes between drops (10 for timolol), drops before ointment. Before timolol, ask about asthma, COPD and heart problems, and count the heart rate. Press on the inner corner after a beta blocker drop. <strong>Ear:</strong> warm the bottle and straighten the canal. <strong>Nose:</strong> opposite hand, and aim away from the septum.</li>
 <li><strong>Chemical in an eye: flush now,</strong> with the nearest clean water, and ask questions while it runs.</li>
 <li><strong>MDI: slow breath, with a spacer, one puff at a time. DPI: fast breath, no spacer.</strong> Rinse and spit after a corticosteroid.</li>
 <li><strong>Ask about cost, traditional medicines and language.</strong> A medication that the client cannot pay for, or does not understand, does not work.</li>
@@ -25,14 +25,14 @@ CASE = '''
 <h3 class="stage">Stage 1 · Tuesday 0845, the band will not scan</h3>
 <p>Ottilie Hallgren, 76, came in yesterday with pneumonia. She also has chronic obstructive pulmonary disease (COPD), high blood pressure and long-standing back pain. She takes nine medications. Mikael Stroud, a practical nursing student, prepares her 0900 doses with his instructor, Ms. Adeyinka. At the bedside, the barcode on her wristband will not scan, because it is wet and torn. A spare band with her name is taped to the desk. A co-worker says, "We all just scan that one."</p>
 <div class="qslot" data-qids="q1"></div>
-<h3 class="stage">Stage 2 · 0910, a tablet that she cannot swallow</h3>
-<p>With a new band, the scan works. One of her tablets is a long-acting opioid: hydromorphone, controlled release, every 12 hours for her back pain. She swallows water well, but she gags on this tablet. "The other nurse mashed it in my pudding," she says. Her pain is 4/10, and she is wide awake.</p>
+<h3 class="stage">Stage 2 · 0910, a capsule that she cannot swallow</h3>
+<p>With a new band, the scan works. One of her medications is a long-acting opioid: a hydromorphone controlled-release capsule, every 12 hours for her back pain. She swallows water and soft food well, but she gags on this capsule. "The other nurse opened it and mashed it in my pudding," she says. Her pain is 4/10, and she is wide awake.</p>
 <div class="qslot" data-qids="q2"></div>
 <h3 class="stage">Stage 3 · 0930, "I have used a puffer for years"</h3>
 <p>She also has a corticosteroid metered-dose inhaler, 2 puffs. Mikael asks her to show him. She does not shake it. She puts it into her spacer, presses twice, and takes one quick breath, which makes the spacer whistle. She breathes out right away, and reaches for her tea.</p>
 <div class="qslot" data-qids="q3"></div>
 <h3 class="stage">Stage 4 · Saturday 0900, where is the patch?</h3>
-<p>On Wednesday, her prescriber changed the tablet to a fentanyl patch. It went on at 0900 that day, so it is due to be changed now. The record says "left upper back". Mikael and Ms. Adeyinka look there, and find only a faint square mark on the skin. Ms. Hallgren is awake, with a pain score of 3/10 and respirations of 16.</p>
+<p>On Wednesday, her prescriber changed the capsule to a fentanyl patch. Before the first patch, the prescriber, the pharmacist and the nurse reviewed her COPD and her pneumonia, her daily opioid dose, and how often to check her sedation and breathing. The patch went on at 0900 that day, so it is due to be changed now. The record says "left upper back". Mikael and Ms. Adeyinka look there, and find only a faint square mark on the skin. Ms. Hallgren is awake, with a pain score of 3/10 and respirations of 16.</p>
 <div class="qslot" data-qids="q4"></div>
 <h3 class="stage">Stage 5 · Sunday 1005, the wrong amount</h3>
 <p>Her antibiotic is now a liquid: amoxicillin 500 mg by mouth every 8 hours. The label says 250 mg/5 mL. At 1000 Mikael gave 5 mL. While he documents, he sees that 5 mL is only 250 mg. She has had half of her dose. She says that she feels fine.</p>
@@ -50,12 +50,12 @@ Q = [
   rat="<strong>B is correct.</strong> A nurse verifies the name and a second identifier before a dose (BC College of Nurses and Midwives [BCCNM], 2026a), and a new band repairs the cause, so that the scan protects her next time. <strong>A</strong> is incorrect: scanning a spare band proves only that the desk has a band. It is one of the workarounds described by Koppel et al. (2008), and workarounds go with more errors (van der Veen et al., 2018). <strong>C</strong> is incorrect: overriding a scan nine times removes the safeguard and leaves the torn band in place. <strong>D</strong> is incorrect: asking her to say her name is right, but it is only one identifier."),
  dict(id="q2", n=2, tag="Core", level="Analyzing", multi=False, skill=["12.3"],
   stem="What is the safest action?",
-  opts=["Crush it to a fine powder, and mix it with one small spoon of pudding",
-        "Split it in half, and give her the two halves one at a time with water",
+  opts=["Open it, crush the beads to a powder, and mix them with one spoon of pudding",
+        "Open it, and stir the beads into a full bowl of applesauce for her to eat slowly",
         "Leave it at the bedside, and come back after breakfast to see that it is gone",
-        "Hold it, and ask pharmacy and the prescriber for another form"],
+        "Hold it, and ask pharmacy if it may be opened or if she needs another form"],
   ans=["d"],
-  rat="<strong>D is correct.</strong> A controlled-release opioid must be swallowed whole. She needs another form, and she also needs her pain treated without a long delay. Mikael reports that it may have been crushed before. <strong>A</strong> is incorrect: a small spoon is right for a tablet that may be crushed, but crushing this one can release 12 hours of hydromorphone at once (Cornish, 2005; Institute for Safe Medication Practices Canada [ISMP Canada], 2013). <strong>B</strong> is incorrect: splitting also destroys the slow-release design. <strong>C</strong> is incorrect: an empty cup does not show who took it, and an opioid is never left at the bedside."),
+  rat="<strong>D is correct.</strong> Some capsules may be opened, and some may not, so pharmacy checks this product first. The label of one Canadian brand lets the nurse open the capsule and sprinkle all of the beads on one tablespoon of applesauce or custard. The client swallows it right away without chewing, and then rinses the mouth (Purdue Pharma, 2023). If she cannot do that, she needs another form. Call now, because her pain needs treatment too. Mikael also reports that an earlier dose may have been crushed. <strong>A</strong> is incorrect: crushing the beads can release 12 hours of hydromorphone at once (Cornish, 2005; Institute for Safe Medication Practices Canada [ISMP Canada], 2013). <strong>B</strong> is incorrect: no one has checked that this capsule may be opened. If she stops halfway through the bowl, no one knows how much she took, and she may chew the beads. <strong>C</strong> is incorrect: an empty cup does not show who took it, and an opioid is never left at the bedside."),
  dict(id="q3", n=3, tag="Core", level="Evaluating", multi=True, skill=["12.9"],
   stem="Which parts of her technique should he correct? Select all that apply.",
   opts=["She did not shake the inhaler",
@@ -72,7 +72,7 @@ Q = [
         "Search her skin, bed and clothes, assess her, and report that the patch is missing",
         "Wait one day before they apply a new patch, in case part of the old dose is still in her"],
   ans=["c"],
-  rat="<strong>C is correct.</strong> The patch may have moved to another part of her body, stuck to someone else, or been taken. A missing patch calls for an incident report (ISMP Canada, 2016a). <strong>A</strong> is incorrect: a new site is right, but if the old patch is still on her, she would get a double dose (Alberta Health Services [AHS], 2021). <strong>B</strong> is incorrect: no one removed it, so this would be a false record. <strong>D</strong> is incorrect: waiting leaves her without pain relief and does nothing to find the patch. Once they have searched and called the prescriber, they can plan the next dose."),
+  rat="<strong>C is correct.</strong> The patch may have moved to another part of her body, stuck to someone else, or been taken. A missing patch calls for an incident report (ISMP Canada, 2016a). Assessing her means sedation and breathing first. With COPD, even a usual dose of an opioid can weaken her drive to breathe (Teva Canada, 2022), and no one knows how much fentanyl she is getting. <strong>A</strong> is incorrect: a new site is right, but if the old patch is still on her, she would get a double dose (Alberta Health Services [AHS], 2021). <strong>B</strong> is incorrect: no one removed it, so this would be a false record. <strong>D</strong> is incorrect: waiting leaves her without pain relief and does nothing to find the patch. Once they have searched and called the prescriber, they can plan the next dose."),
  dict(id="q5", n=5, tag="Core", level="Evaluating", multi=False, skill=["12.1", "12.3"],
   stem="What should Mikael do first?",
   opts=["Assess her, and tell his instructor and her nurse what happened",
@@ -101,16 +101,16 @@ Q = [
  dict(id="n1", n=8, tag="Core", level="Applying", type="calc", skill=["12.3"],
   stem="Cephalexin 375 mg PO is ordered. The label on the bottle says 250 mg/5 mL. How many millilitres will the nurse draw up in the oral syringe?",
   ans=["7.5"], unit="mL", tol=0,
-  rat="<strong>7.5 mL.</strong> Find the strength of 1 mL: 250 mg ÷ 5 mL = 50 mg/mL. Then 375 mg ÷ 50 mg/mL = <strong>7.5 mL</strong>. Check: 375 mg is one and a half times 250 mg, so the volume must be one and a half times 5 mL. An oral syringe is the right tool, because a medicine cup has no line for 7.5 mL that can be read well, and a syringe that fits a needle must never be used (U, 2001)."),
+  rat="<strong>7.5 mL.</strong> Find the strength of 1 mL: 250 mg ÷ 5 mL = 50 mg/mL. Then 375 mg ÷ 50 mg/mL = <strong>7.5 mL</strong>. Check: 375 mg is one and a half times 250 mg, so the volume must be one and a half times 5 mL. An oral syringe is the right tool, because it measures a small volume more exactly than a medicine cup, even if the cup has a line for 7.5 mL. A syringe that fits a needle must never be used (U, 2001)."),
  dict(id="n2", n=9, tag="Core", level="Applying", type="calc", skill=["12.1", "12.3"],
   stem="Levothyroxine 0.075 mg PO daily is ordered. The unit has 25 mcg tablets. How many tablets make one dose?",
   ans=["3"], unit="tablets", tol=0,
   rat="<strong>3 tablets.</strong> Put both amounts in the same unit first: 0.075 mg × 1000 = 75 mcg. Then 75 mcg ÷ 25 mcg = <strong>3 tablets</strong>. Moving the decimal point the wrong number of places would give 0.3 or 30 tablets, and neither makes sense. A dose that needs many tablets is a reason to stop and recheck."),
- dict(id="n3", n=10, tag="RN", level="Analyzing", type="calc", skill=["12.10", "12.1"],
+ dict(id="n3", n=10, tag="Core", level="Analyzing", type="calc", skill=["12.10", "12.1"],
   data="<table><thead><tr><th scope=\"col\">Time</th><th scope=\"col\">Acetaminophen given</th></tr></thead><tbody><tr><th scope=\"row\">0200</th><td>650 mg suppository, for fever</td></tr><tr><th scope=\"row\">0800</th><td>2 tablets of 500 mg PO</td></tr><tr><th scope=\"row\">1400</th><td>650 mg suppository, for fever</td></tr></tbody></table>",
   stem="It is 2000. A client has fever again, and asks for something for a headache too. The orders set a limit of 3 g of acetaminophen in 24 hours, by all routes together. How many more milligrams may the client have before 0200?",
   ans=["700"], unit="mg", tol=0,
-  rat="<strong>700 mg.</strong> Add every dose, from every route: 650 mg + (2 × 500 mg) + 650 mg = 2300 mg. The limit is 3 g = 3000 mg. Then 3000 mg − 2300 mg = <strong>700 mg</strong>. One 650 mg dose fits, but two tablets of 500 mg do not. The trap is to count only the tablets, or only the suppositories. The RN also looks at why the fever keeps coming back, and calls."),
+  rat="<strong>700 mg.</strong> Add every dose, from every route: 650 mg + (2 × 500 mg) + 650 mg = 2300 mg. The limit is 3 g = 3000 mg. Then 3000 mg − 2300 mg = <strong>700 mg</strong>. One 650 mg dose fits, but two tablets of 500 mg do not. The trap is to count only the tablets, or only the suppositories. The nurse also calls the prescriber, because the fever keeps coming back."),
  dict(id="p3", n=11, tag="Core", level="Evaluating", multi=False, skill=["12.7"],
   stem="A nurse is teaching a parent to give ear drops to a 2-year-old with an ear canal infection. Which statement shows that the parent understands?",
   opts=["“I will warm the bottle in my hand, and pull her ear lobe gently down and back.”",
@@ -129,13 +129,13 @@ Q = [
   ans=["c", "e", "a", "d", "b"],
   rat="<strong>The order is C, E, A, D, B.</strong> Timolol can slow the heart and tighten the airways, so the assessment comes first (<strong>C</strong>). Drops go in before ointment (<strong>E</strong>), because ointment keeps drops out (MyHealth.Alberta.ca, 2024a). Pressing on the corner right away (<strong>A</strong>) keeps the drop out of the blood (Apotex, 2023). Then wait (<strong>D</strong>), so that the drop is absorbed before the ointment covers the eye (<strong>B</strong>)."),
  dict(id="p4", n=13, tag="Core", level="Applying", multi=False, skill=["12.2"],
-  stem="A co-worker says, “I wasted half a tablet of oxycodone an hour ago, when you were busy. Can you sign as my witness?” What is the best response?",
-  opts=["“Yes, if you show me the empty package and the count sheet, so I can check the math.”",
+  stem="A co-worker says, “I wasted half a syringe of hydromorphone an hour ago, when you were busy. Can you sign as my witness?” What is the best response?",
+  opts=["“Yes, if you show me the empty syringe and the count sheet, so I can check the math.”",
         "“Yes, but I will write “late entry” beside my name to keep the record honest.”",
         "“I didn't see that, so I can't sign. Let's report it to the charge nurse now.”",
         "“I can't sign, but the student was in the room with you, so they could be the witness.”"],
   ans=["c"],
-  rat="<strong>C is correct.</strong> A witness watches the waste in real time (Canadian Society of Hospital Pharmacists Ontario Branch et al., 2022). An unwitnessed waste is a discrepancy, and it must be reported. <strong>A</strong> and <strong>B</strong> are incorrect: a signature says “I saw it”. An empty package does not show where the half tablet went, and “late entry” does not change what the nurse did not see. <strong>D</strong> is incorrect: many agencies do not let students sign for waste (Unity Health Toronto, 2021), and being in the room is not the same as watching."),
+  rat="<strong>C is correct.</strong> A witness watches the waste in real time (Canadian Society of Hospital Pharmacists Ontario Branch et al., 2022). An unwitnessed waste is a discrepancy, and it must be reported. <strong>A</strong> and <strong>B</strong> are incorrect: a signature says “I saw it”. An empty syringe does not show where the rest of the dose went, and “late entry” does not change what the nurse did not see. <strong>D</strong> is incorrect: many agencies do not let students sign for waste (Unity Health Toronto, 2021), and being in the room is not the same as watching."),
  dict(id="n5", n=14, tag="Core", level="Analyzing", type="matrix", skill=["12.3", "12.4"],
   stem="A client can swallow pudding but not whole tablets. For each medication, decide what the nurse should do.",
   rows=["Plain, scored metoprolol tablet, 50 mg", "Enteric-coated pantoprazole tablet", "Slow-release morphine tablet", "Nitroglycerin sublingual tablet", "Methotrexate tablet"],
@@ -157,9 +157,9 @@ Q = [
   ans=[1, 1, 2],
   rat="<strong>Left hand; up and outward, toward the right eye; breathe in gently.</strong> With the opposite hand, the spray points away from the septum without effort (Kelleher, 2016). In one study of people with nosebleeds from a steroid spray, 78% of the bleeds were on the same side as the hand that held the bottle (Benninger, 2008). Spraying up the middle or inward hits the septum. A hard sniff pulls the medication into the throat. The nurse also asks her to stop the spray and call the prescriber if the bleeding goes on."),
  dict(id="n7", n=17, tag="RN", level="Creating", type="bowtie", skill=["12.5", "12.2"],
-  data="<p>A client of 80, with pain from spinal fractures, had a fentanyl patch changed at 0800. At 1600 the RN finds the new patch on the left chest and an older one on the upper back. The client opens his eyes when shaken, and falls asleep again. Respirations 8, SpO₂ 88% on room air, pupils small. Blood glucose 6.2 mmol/L.</p>",
+  data="<p>A client of 80, with pain from spinal fractures, had a fentanyl patch changed at 0800. At 1600 the RN finds the new patch on the right upper arm and an older one on the left flank. The client opens his eyes when shaken, and falls asleep again. Respirations 9 and shallow, SpO₂ 87% on room air, pupils small. Blood glucose 6.2 mmol/L.</p>",
   stem="Complete the diagram: choose one condition, two actions to take now, and two things to monitor.",
-  groups=[dict(label="Actions to take now", opts=["Remove both patches, and support his breathing", "Remove the older patch only, and let him sleep", "Give naloxone as the order or protocol allows", "Give glucose gel inside the cheek", "Warm the new patch to seal its edges"], ans=["a", "c"]),
+  groups=[dict(label="Actions to take now", opts=["Remove both patches, and support his breathing", "Remove the older patch only, and let him sleep", "Give naloxone as the order or directive allows", "Give glucose gel inside the cheek", "Warm the new patch to seal its edges"], ans=["a", "c"]),
           dict(label="Condition", opts=["Stroke", "Opioid toxicity", "Low blood sugar", "Normal sleep after pain relief"], ans=["b"]),
           dict(label="Monitor", opts=["Sedation and respirations for at least 24 hours", "Blood glucose every 15 minutes", "Return of sedation as the naloxone wears off", "Strength of both hands every hour", "Skin under the new patch every shift"], ans=["a", "c"])],
   rat="<strong>Condition: opioid toxicity.</strong> Two patches, deep sedation, slow breathing and small pupils point to it. His glucose is normal. <strong>Actions:</strong> take off both patches, open the airway and support breathing, call for help, and give naloxone. Removing only the older patch leaves a source of fentanyl in place, and heat increases absorption (Teva Canada, 2022). <strong>Monitor:</strong> fentanyl goes on entering the blood from the skin after the patch is gone, so the monograph asks for at least 24 hours of monitoring, and naloxone wears off sooner than the fentanyl does (Teva Canada, 2022). More naloxone may be needed (Section 19.6)."),
@@ -199,13 +199,13 @@ TERMS = list({
  "Diversion": "Taking or sending a medication away from the client or place it was meant for.",
  "Dry powder inhaler (DPI)": "A device that gives powder when the client breathes in quickly and deeply.",
  "Electronic medication administration record (eMAR)": "The computer version of the record of ordered and given medications.",
- "Enteric-coated": "Covered with a layer that does not dissolve in the stomach. Do not crush.",
+ "Enteric-coated": "Covered with a layer that does not dissolve in the stomach. Do not split, crush or chew.",
  "High-alert medication": "A medication that can cause serious harm if there is a mistake.",
  "Independent double check": "A second person checks the work without being told what to expect.",
  "Medication reconciliation": "Comparing what a client really takes with what is ordered, and fixing the differences.",
  "Meniscus": "The curve at the top of a liquid. Read the lowest part.",
  "Metered-dose inhaler (MDI)": "A pressurized device that gives a set dose as a mist. Also called a puffer.",
- "Modified release": "Made to release a medication slowly or later. Do not crush or chew.",
+ "Modified release": "Made to release a medication slowly or later. Do not crush or chew. Do not split, unless pharmacy confirms that you can.",
  "Nasolacrimal occlusion": "Pressing on the inner corner of the closed eye, so that a drop does not drain into the nose.",
  "Near miss": "An error that was caught before it reached the client.",
  "Ophthalmic": "For the eye.",
@@ -246,6 +246,7 @@ REFS = [
  'Benninger, M. S. (2008). Epistaxis and its relationship to handedness with use of intranasal steroid spray. <em>Ear, Nose &amp; Throat Journal, 87</em>(8), 463–465. ' + link("https://pubmed.ncbi.nlm.nih.gov/18712695/"),
  'Benninger, M. S., Hadley, J. A., Osguthorpe, J. D., Marple, B. F., Leopold, D. A., Derebery, M. J., &amp; Hannley, M. (2004). Techniques of intranasal steroid use. <em>Otolaryngology–Head and Neck Surgery, 130</em>(1), 5–24. ' + link(D + "10.1016/S0194-5998(03)02085-0"),
  'Brady, C. J. (2025). <em>How to irrigate the eye and do eyelid eversion</em>. MSD Manual Professional Edition. ' + link("https://www.msdmanuals.com/professional/eye-disorders/how-to-do-eye-procedures/how-to-irrigate-the-eye-and-do-eyelid-eversion"),
+ 'Canadian Centre for Occupational Health and Safety. (2024). <em>First aid for chemical exposures</em>. ' + link("https://www.ccohs.ca/oshanswers/chemicals/firstaid.html"),
  'Canadian Lung Association. (n.d.-a). <em>Diskus inhaler</em>. Retrieved December 19, 2026, from ' + link("https://www.lung.ca/reduce-symptoms-lung-disease/how-use-your-inhaler/diskus-inhaler/"),
  'Canadian Lung Association. (n.d.-b). <em>How to use your puffer</em>. Retrieved December 19, 2026, from ' + link("https://www.lung.ca/reduce-symptoms-lung-disease/how-use-your-inhaler/how-use-your-puffer/"),
  'Canadian Patient Safety Institute &amp; Institute for Safe Medication Practices Canada. (2017). <em>Medication reconciliation in acute care: Getting started kit</em> (Version 4). ' + link("https://www.ismp-canada.org/download/MedRec/MedRec-AcuteCare-GSK-EN.pdf"),
@@ -278,6 +279,7 @@ REFS = [
  'Health Canada. (2016). <em>Let\'s talk about acetaminophen</em>. ' + link("https://www.healthycanadians.gc.ca/publications/drugs-products-medicaments-produits/let-s-talk-acetaminophen-parlons-acetaminophene/alt/pub-eng.pdf"),
  'Health Canada. (2019). <em>Module 1: Overview of Vanessa\'s Law and reporting requirements</em>. ' + link("https://www.canada.ca/en/health-canada/services/drugs-health-products/medeffect-canada/adverse-reaction-reporting/mandatory-hospital-reporting/education/module-1.html"),
  ref("hcca"),
+ 'Heart and Stroke Foundation of Canada. (n.d.). <em>Heart attack</em>. Retrieved December 27, 2026, from ' + link("https://www.heartandstroke.ca/heart-disease/conditions/heart-attack"),
  'Heart and Stroke Foundation of Canada. (2021). <em>Taking action for optimal community and long-term stroke care: Section 3.3, nutrition and swallowing</em> [Slides]. ' + link("https://heartandstroke.ca/-/media/1-stroke-best-practices/tacls/tacls-swallowingnutrition-april20"),
  'Heart and Stroke Foundation of Canada. (2025). <em>Canadian stroke best practice recommendations: Stroke rehabilitation, section 6. Swallowing (dysphagia), nutrition and oral care</em>. ' + link("https://www.strokebestpractices.ca/recommendations/stroke-rehabilitation-delivery/6-swallowing-nutrition-and-oral-care"),
  'Hospital for Sick Children. (2013). <em>Ciprodex ear drops: How to put in</em>. AboutKidsHealth. ' + link("https://www.aboutkidshealth.ca/ciprodex-ear-drops-how-to-put-in"),
@@ -296,6 +298,7 @@ REFS = [
  IS + '(2016c). <em>Frequently asked questions: Range dose orders</em>. ' + link("https://www.ismp-canada.org/download/ocil/FAQ-prescriber-orders-range-doses.pdf"),
  IS + '(2017). Acetaminophen: Preventing harm through safe use. <em>ISMP Canada Safety Bulletin, 17</em>(4), 1–7. ' + link("https://www.ismp-canada.org/download/safetyBulletins/2017/ISMPCSB2017-04-Acetaminophen.pdf"),
  IS + '(2018, November 21). Do not use a syringe for a topical product: A focus on chlorhexidine disinfectant solutions. <em>ISMP Canada Safety Bulletin, 18</em>(9). ' + link("https://www.ismp-canada.org/download/safetyBulletins/2018/ISMPCSB2018-i9-Chlorhexidine.pdf"),
+ IS + '(2019, April 10). You asked us: Checking medication expiry dates. <em>SafeMedicationUse Newsletter</em>. ' + link("https://safemedicationuse.ca/newsletter/expirydates.html"),
  IS + '(2021, November 11). Lack of pediatric formulations: A call to action. <em>ISMP Canada Safety Bulletin, 21</em>(10). ' + link("https://ismpcanada.ca/wp-content/uploads/2022/01/ISMPCSB2021-i10-Pediatric-Formulations-1.pdf"),
  IS + '(2023, December 19). Pre-pouring medications: A risky approach. <em>ISMP Canada Safety Bulletin, 23</em>(12). ' + link("https://ismpcanada.ca/wp-content/uploads/ISMPCSB2023-i12-Pre-Pouring.pdf"),
  IS + '(2024). High-alert medications. <em>ISMP Canada Safety Bulletin, 24</em>(1). ' + link("https://ismpcanada.ca/wp-content/uploads/ISMPCSB2024-i1-High-Alert-Medications.pdf"),
@@ -317,9 +320,13 @@ REFS = [
  'Novartis Pharmaceuticals Canada. (2017). <em>Ciprodex (ciprofloxacin and dexamethasone otic suspension)</em> [Product monograph]. ' + link("https://pdf.hres.ca/dpd_pm/00041611.PDF"),
  'O\'Driscoll, B. R., Howard, L. S., Earis, J., &amp; Mak, V. (2017). British Thoracic Society guideline for oxygen use in adults in healthcare and emergency settings. <em>BMJ Open Respiratory Research, 4</em>(1), Article e000170. ' + link(D + "10.1136/bmjresp-2016-000170"),
  'Ontario College of Pharmacists. (2026). <em>Controlled Substances Regulations</em>. ' + link("https://ocpinfo.com/pharmacy-professionals/controlled-substances-regulations/"),
+ 'Ontario Ministry of Health. (2025). <em>Advanced life support patient care standards</em> (Version 5.4) [In effect June 2, 2025]. ' + link("https://www.ontario.ca/files/2025-04/moh-advanced-life-support-als-patient-care-standards-pcs-5.4-en-2025-04-23.pdf"),
+ 'Pharmascience. (2023). <em>pms-Buprenorphine-Naloxone (buprenorphine and naloxone sublingual tablet)</em> [Product monograph]. ' + link("https://pdf.hres.ca/dpd_pm/00072741.PDF"),
  'Poon, E. G., Keohane, C. A., Yoon, C. S., Ditmore, M., Bane, A., Levtzion-Korach, O., Moniz, T., Rothschild, J. M., Kachalia, A. B., Hayes, J., Churchill, W. W., Lipsitz, S., Whittemore, A. D., Bates, D. W., &amp; Gandhi, T. K. (2010). Effect of bar-code technology on the safety of medication administration. <em>New England Journal of Medicine, 362</em>(18), 1698–1707. ' + link(D + "10.1056/NEJMsa0907115"),
  'Provincial Infectious Diseases Advisory Committee. (2013). <em>Best practices for cleaning, disinfection and sterilization of medical equipment/devices in all health care settings</em> (3rd ed.). Public Health Ontario. ' + link("https://www.publichealthontario.ca/-/media/Documents/B/2013/bp-cleaning-disinfection-sterilization-hcs.pdf"),
  'Provincial Infectious Diseases Advisory Committee. (2025). <em>Best practices for the prevention of acute respiratory infection transmission in all health care settings</em> (2nd rev.). Public Health Ontario. ' + link("https://www.publichealthontario.ca/-/media/Documents/A/24/acute-respiratory-infection-transmission.pdf"),
+ 'Public Health Ontario. (2025). <em>Adverse event following immunization reporting for health care providers in Ontario</em>. ' + link("https://www.publichealthontario.ca/-/media/Documents/A/2016/aefi-reporting-overview.pdf"),
+ 'Purdue Pharma. (2023). <em>Hydromorph Contin (hydromorphone hydrochloride controlled release capsules)</em> [Product monograph]. ' + link("https://pdf.hres.ca/dpd_pm/00072279.PDF"),
  'Registered Psychiatric Nurses Association of Saskatchewan. (2024). <em>Medication administration: Guideline for registered psychiatric nurses</em>. Retrieved December 19, 2026, from ' + link("https://web.archive.org/web/20250808150651/https://rpnas.com/wp-content/uploads/2024/09/RPNAS-Medication-Administration-WEB-1.pdf"),
  'Sandoz Canada. (2023). <em>T-Lo and Timolol Maleate-EX (timolol maleate)</em> [Product monograph]. ' + link("https://pdf.hres.ca/dpd_pm/00073920.PDF"),
  'Sanofi-aventis Canada. (2021). <em>Nitrolingual Pumpspray (nitroglycerin sublingual spray)</em> [Product monograph]. ' + link("https://pdf.hres.ca/dpd_pm/00061931.PDF"),

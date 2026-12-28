@@ -128,19 +128,20 @@
  {
   "slug": "heart_areas",
   "commons_title": null,
-  "file": "cns06_heart_areas_photo.jpg",
-  "width": 1400,
-  "height": 1120,
-  "licence": "CC BY 4.0",
-  "author": "Meredith Pomietlo for Chippewa Valley Technical College",
+  "file": "cns06_heart_ribs_photo.jpg",
+  "width": 1166,
+  "height": 980,
+  "licence": "CC BY-SA 3.0",
+  "author": "Theodore Dimitriou, adapted from works by Jmarchn and Jeroen Hut",
   "source": {
-   "kind": "Photos",
-   "title": "Anteriopoterior View of Major Precordial Areas",
-   "author": "Meredith Pomietlo for Chippewa Valley Technical College",
-   "place": "Nursing Skills, 2nd ed. (Open RN)",
-   "url": "https://wtcs.pressbooks.pub/nursingskills/chapter/9-3-cardiovascular-assessment/",
-   "licence": "CC BY 4.0",
-   "licence_url": "https://creativecommons.org/licenses/by/4.0/"
+   "kind": "Drawing",
+   "title": "Cardiac Auscultation PNG",
+   "author": "Theodore Dimitriou, adapted from works by Jmarchn and Jeroen Hut",
+   "prep": "via",
+   "place": "Wikimedia Commons",
+   "url": "https://commons.wikimedia.org/wiki/File:Cardiac_Auscultation_PNG.png",
+   "licence": "CC BY-SA 3.0",
+   "licence_url": "https://creativecommons.org/licenses/by-sa/3.0/"
   },
   "change": "Cropped."
  },

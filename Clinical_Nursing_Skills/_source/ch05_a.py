@@ -3,13 +3,13 @@ from common import outcomes
 
 OUTCOMES = outcomes(5)      # the outcomes and their competency numbers are in competencies.json
 
-INTRO = '''<p>Vital signs are temperature, pulse, respirations, blood pressure and oxygen saturation. They are the skill you will repeat most often in your career, and one of the most powerful. Many clients who become critically ill show changes in their vital signs first. Someone has to measure them accurately, notice the change and act on it. That person is usually a nurse.</p>
+INTRO = '''<p>Vital signs are temperature, pulse, respirations, blood pressure and oxygen saturation. They are the skill you will repeat most often in your career, and one of the most powerful. Many clients who become critically ill show changes in their vital signs first. Someone has to measure them accurately, notice the change and act on it. That person is usually a nurse. Many units assess pain at the same time (Section 7.1).</p>
 <p>The numbers are only as good as the technique. An arm that hangs at the client's side can add 6.5 mmHg to a systolic blood pressure (Liu et al., 2024). A breathing rate that is guessed rather than counted can hide a client who is getting worse. This chapter teaches how to get each number right, and what to do with it.</p>
 ''' + table("Table 5.2 Usual resting values for a healthy adult", ["Vital sign", "Usual range", "Keep in mind"], [
  ["Temperature, oral", "35.7 to 37.4 °C (Geneva et al., 2019)", "Each route has its own range (Table 5.4). In this book, 38.0 °C or higher is a fever. Temperature is lowest in the early morning."],
  ["Pulse", "60 to 100 beats per minute (Ernstmeyer &amp; Christman, 2023)", "Often lower in people who are very fit or who take medications such as beta blockers"],
  ["Respirations", "12 to 20 breaths per minute (Royal College of Physicians [RCP], 2017)", "Some texts use 10 to 20. A rate that is climbing is a warning, even below 20."],
- ["Blood pressure", "Below 130/80 mmHg (Goupil et al., 2025)", "In Canada, 130/80 mmHg or higher, confirmed, is now called hypertension"],
+ ["Blood pressure", "About 95/60 to 129/79 mmHg (Goupil et al., 2025; Lapum et al., 2021)", "In Canada, 130/80 mmHg or higher, confirmed, is now called hypertension. Some healthy people are usually below 95/60. A systolic of 90 or lower, or a fall of 20 or more from the client's usual level, needs a check now (Section 5.6)."],
  ["Oxygen saturation (SpO₂)", "94% to 100% on room air (Ernstmeyer &amp; Christman, 2023)", "Some clients with long-term lung disease have a target of 88% to 92%, set by the prescriber"]],
  "These ranges are a starting point. The most useful comparison is the client's own baseline. Children's values are in Chapter 20.") + box("canada", "What has changed, and what you may still see", '''<ul>
 <li><strong>Hypertension now starts at 130/80 mmHg.</strong> Hypertension Canada changed the definition in 2025, from 140/90 mmHg in most office measurements (Goupil et al., 2025).</li>

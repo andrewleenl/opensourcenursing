@@ -14,7 +14,7 @@ INTRO = '''<p>Washing, brushing teeth, combing hair and making a bed can look li
 </ul>''') + '''
 
 <h2 id="dignity">Intimate care, dignity and trauma</h2>
-<p>Being washed by a stranger is hard for many people. Some clients have lived through sexual violence or abuse, and you will often not know. Canadian research with survivors shows that being touched, undressing, and feeling powerless can bring back the fear of the original event (Schachter et al., 2009). Use the same careful approach with <em>everyone</em>, so that no one has to explain why they need it:</p>
+<p>Being washed by a stranger is hard for many people. Some clients have lived through sexual violence or abuse, and you will often not know. Canadian research with survivors shows that being touched, undressing, and feeling powerless can bring back the fear of the original event (Schachter et al., 2009). Use the same careful approach with <em>everyone</em>, so that no one has to explain why they need it. This is called <strong>trauma-informed care</strong>:</p>
 <ul>
 <li><strong>Ask, do not assume.</strong> "How do you like to wash? Which parts would you like to do yourself?" Ask whether the client would prefer a caregiver of a certain gender, and whether they would like someone with them.</li>
 <li><strong>Get consent for each part.</strong> Agreeing to have the back washed is not agreeing to perineal care. Say what comes next, and wait for a yes.</li>

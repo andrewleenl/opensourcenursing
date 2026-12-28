@@ -50,6 +50,8 @@ Andrew answered every open question in this file and in `QUESTIONS.md`, one at a
   - Also fixed: 17 sentences on when an RPN consults an RN now cite the entry-to-practice competencies beside the standard (RPN competency 3, "recognizes when to seek assistance and guidance"; RN competencies 5.1 and 5.3). The triggers in those sentences (unstable, hard to predict) are the book's teaching, and no CNO document that was read states them. Section 19.5 no longer says that the standard asks for a directive and a kit. Section 6.1 now says that an RPN may tell a client a diagnosis only under delegation.
   - Left out on purpose: the rules for aesthetic services, and the assessment that a nurse practitioner must do before an order.
 - [x] **CNO *Medication* standard, March 1, 2027.** Done on December 23. You provided it and said that you have permission. It was read against the 51 places that cite it. Its only new content is on aesthetic services, so no sentence changed; the book now cites it as CNO (2026), in effect March 1, 2027.
+- [x] **Competency map, December 28, 2026.** Decided: correct it. Chapter 1 has nine outcomes: 7 (duties after a finding of incapacity) and 8 (therapeutic relationship and boundaries) are for RNs and RPNs, and 9 is the RN outcome. Chapter 18, outcome 9 also maps to suicide prevention and reporting (RN 1.20, 2.11; RPN 30, 32).
+- [x] **Hydromorphone in the Chapter 12 case, December 28, 2026.** Decided: a controlled-release capsule, as sold in Canada, not a tablet.
 
 ## Evidence
 

@@ -82,7 +82,12 @@ def gloving():
     save("cns15/cns15_gloving_photo.jpg", s)
 
 
-FIGS = dict(jp=jp, gloving=gloving, old_dressing=old_dressing, wound_ruler=wound_ruler, pack_change=pack_change, measure=measure, field=field, suture=suture, tissue=tissue, infection=infection, evisceration=evisceration, npwt=npwt)
+def clean():
+    """The centre of the incision, one end, the other end, and the drain. The hands are cropped out: they have no gloves."""
+    sheet("cns15/cns15_clean_strokes_photo.jpg", [photo("ch15_clean_centre", 792, 440, (.14, .305, .735, .805)), photo("ch15_clean_end1", 792, 440, (.155, .405, .765, .92)), photo("ch15_clean_end2", 792, 440, (.155, .30, .75, .80)), photo("ch15_clean_drain", 792, 440, (.32, .53, .745, .885))], 2, numbers=False)
+
+
+FIGS = dict(clean=clean, jp=jp, gloving=gloving, old_dressing=old_dressing, wound_ruler=wound_ruler, pack_change=pack_change, measure=measure, field=field, suture=suture, tissue=tissue, infection=infection, evisceration=evisceration, npwt=npwt)
 
 if __name__ == "__main__":
     for k in (sys.argv[1:] or FIGS): FIGS[k]()

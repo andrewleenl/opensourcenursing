@@ -115,9 +115,9 @@ FIGS = {
  "deltoid_cdc": ("IM injection site in the deltoid muscle.svg", "cns13_deltoid_cdc.svg", "Centers for Disease Control and Prevention", "PD", 300, 225,
    "Diagram of the shoulder showing the acromion process, scapula, humerus and the deltoid muscle as a shaded triangle, with the injection site at its centre above the level of the armpit.",
    "Deltoid landmarks. Stay in the centre of the triangle: too high risks the shoulder joint and bursa; too low risks the radial nerve."),
- "vg_hand_drawing": ("Injection Sites Intramuscular Hip.png", "cns13_vg_hand_drawing_trim.jpg", "BruceBlaus", "BYSA4", 1024, 664,
-   "Two drawings of the side of the hip. Left: the gluteal muscles with the front of the hipbone and the large bone at the hip labelled. Right: a hand placed with its palm on the large bone at the hip and fingers spread toward the front of the hipbone, outlining a V.",
-   "Finding the ventrogluteal site. The heel of the hand rests on the greater trochanter (large bone at the hip), the index finger points to the anterior superior iliac spine (front of the hipbone), and the middle finger spreads toward the iliac crest. Inject into the centre of the V."),
+ "vg_hand_drawing": (None, "cns13_vg_muscle_hand_photo.jpg", None, "PHOTO", 1316, 650,
+   "Two pictures. Left: a model of the pelvis from the side, with one red muscle that spreads over the outer side of the hip bone and narrows to a point at the top of the thigh bone. Right: a photograph of a client lying on the right side, seen from the shoulders to the thighs. A hand lies on the left hip with the fingers toward the client's waist. The index and middle fingers are spread in a V, and an X is marked on the skin between them.",
+   "The ventrogluteal site. Left: the target muscle, gluteus medius (red), on a right hip with the front of the body to the right. It runs from the outer side of the hip bone to the greater trochanter, the bony point at the top of the thigh bone. The gluteus minimus, which lies under it and is also part of the site, is not shown. Right: a right hand on a client's left hip. The heel of the hand rests on the greater trochanter, the index finger points to the anterior superior iliac spine (the front point of the hip bone), and the middle finger spreads back toward the iliac crest. Inject at the X, in the centre of the V."),
  "vl_drawing": ("Injection Sites Intramuscular Thigh Adult.png", "cns13_vl_drawing.jpg", "BruceBlaus", "BYSA4", 940, 656,
    "Drawing of an adult's pelvis and thighs from the front with a box over the front and outer side of each thigh, from below the hip to above the knee. Lines divide each box into thirds. The outer part of the middle third is labelled vastus lateralis, and on one thigh it is blue.",
    "The vastus lateralis site: the outer (lateral) middle third of the thigh. The box is split into thirds, and the blue part shows where to inject. This is also the site for epinephrine in anaphylaxis."),
@@ -132,6 +132,12 @@ BCIT = "Glynda Rees Doyle and Jodie Anita McCutcheon"
 BY4 = "https://creativecommons.org/licenses/by/4.0/"
 BYSA4 = "https://creativecommons.org/licenses/by-sa/4.0/"
 PHOTO = {
+ "vg_hand_drawing": dict(source=[
+   dict(kind="Images", title="Gluteus medius muscle07", author="BodyParts3D/Anatomography, Database Center for Life Science", prep="via", place="Wikimedia Commons",
+        url="https://commons.wikimedia.org/wiki/File:Gluteus_medius_muscle07.png", licence="CC BY-SA 2.1 JP", licence_url="https://creativecommons.org/licenses/by-sa/2.1/jp/"),
+   dict(title="Ventrogluteal Site (Injection Site Image1)", author="Meredith Pomietlo for Chippewa Valley Technical College", place="Nursing Skills, 2nd ed. (Open RN)",
+        url="https://wtcs.pressbooks.pub/nursingskills/chapter/18-6-administering-intramuscular-medications/", licence="CC BY 4.0", licence_url=BY4)],
+   change="Cropped and placed side by side."),
  "insulin_vs_tb": dict(source=[
    dict(kind="Photos", title="Insulin syringe white background", author="Wesalius", prep="via", place="Wikimedia Commons",
         url="https://commons.wikimedia.org/wiki/File:Insulin_syringe_white_background.jpg", licence="CC BY 4.0", licence_url=BY4),
@@ -179,10 +185,10 @@ ORIG = {"syringe_parts":(1024,768),"needle_cap":(1464,600),"bevel":(4272,2848),
  "pen_labelled":(3210,769),"pen_needles":(4032,3024),"mix_pen":(1500,1500),"mixed_unmixed":(4032,3024),
  "id_injection":(1024,860),"tst_placing":(2000,1312),"tst_drawing":(1500,1500),
  "tst_reading":(1776,1146),"sc_sites":(768,1024),"sc_angles":(1024,768),"pinch":(1024,768),
- "sc_bcit":(1024,634),"lmwh":(3024,1428),"vg_hand_drawing":(1024,664),"vl_drawing":(940,656),
+ "sc_bcit":(1024,634),"lmwh":(3024,1428),"vl_drawing":(940,656),
  "diluent":(2655,2045),}
 # the part of a picture that the book uses: left, top, right, bottom, from 0 to 1 (the same numbers are in figures_ch13.json)
-CROP = {"withdraw_dose": (0.2, 0.045, 0.915, 0.876), "sc_sites": (0.1, 0.02, 0.92, 0.735), "sc_iac": (0.037, 0.161, 0.93, 0.899), "im_iac": (0.0, 0.168, 0.881, 0.883), "vg_hand_drawing": (0.0, 0.084, 0.99, 0.926), "pinch": (0.11, 0.0, 0.86, 0.738), "sc_angles": (0.08, 0.06, 0.98, 0.685), "roll_bottle": (0.03, 0.13, 0.9, 0.738), "bevel": (0.37, 0.375, 1.0, 1.0), "syringe_parts": (0.02, 0.18, 0.99, 0.83), "diluent": (.05, .10, 1, .935)}
+CROP = {"withdraw_dose": (0.2, 0.045, 0.915, 0.876), "sc_sites": (0.1, 0.02, 0.92, 0.735), "sc_iac": (0.037, 0.161, 0.93, 0.899), "im_iac": (0.0, 0.168, 0.881, 0.883), "pinch": (0.11, 0.0, 0.86, 0.738), "sc_angles": (0.08, 0.06, 0.98, 0.685), "roll_bottle": (0.03, 0.13, 0.9, 0.738), "bevel": (0.37, 0.375, 1.0, 1.0), "syringe_parts": (0.02, 0.18, 0.99, 0.83), "diluent": (.05, .10, 1, .935)}
 MAXSIDE = 1600
 def dims(slug):
     f = FIGS[slug]

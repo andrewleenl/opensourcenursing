@@ -110,8 +110,8 @@ def crosswalk():
     return {"rn": sorted(rn.items(), key=lambda x: [int(v) for v in x[0][1].split(".")]), "rpn": sorted(rpn.items())}
 
 ROLES = dict(zip("123456789", "Clinician Professional Communicator Collaborator Coordinator Leader Advocate Educator Scholar".split()))
-NOT_HERE = ("No learning outcome in this book meets the competencies below, so a program has to teach and assess them somewhere else. Some of them, such as giving care without judgment, "
-            "run through every chapter, but the book does not assess them.")
+NOT_HERE = ("No learning outcome in this book meets the competencies below, so a program has to teach and assess them in full somewhere else. Some of them, such as giving care without judgment, "
+            "run through every chapter without an outcome of their own. The book teaches parts of others: delegation in Section 1.4, social media in Section 1.5, going home in Section 1.6, and medical assistance in dying in Section 20.8.")
 # Andrew approves this wording (punch list 3.3). Source: CNO, Academic Reference Group newsletter, October 2026.
 REVISION = ("The national entry-level competencies for RNs and RPNs were revised in 2026. The College of Nurses of Ontario says that the revised versions take effect in Ontario in September 2027. "
             "The outcomes in this edition are mapped to the versions in effect now: the 2019 list for RNs and the 2023 list for RPNs. In the revised RPN list the competencies are grouped by role, as they are for RNs, so the RPN numbers will change.")

@@ -11,7 +11,7 @@ INTRO = '''<p>Oxygen is one of the most common treatments in a hospital, and peo
 <li><strong>Incentive spirometers do little on their own.</strong> Walking, pain relief, deep breathing and coughing matter more (Restrepo et al., 2011).</li>
 <li><strong>No routine saline down a tracheostomy.</strong> It can lower the oxygen level, and it is not needed as a routine (Blakeman et al., 2022).</li>
 <li><strong>Shallow suction first.</strong> Pushing the catheter in until it hits the airway is now a second choice (Blakeman et al., 2022).</li>
-<li><strong>Do not strip or milk chest tubes, and do not clamp them as a habit</strong> (Asciak et al., 2023; Doyle &amp; McCutcheon, 2015; London Health Sciences Centre, 2023; Sydney Children's Hospitals Network, 2025).</li>
+<li><strong>Do not strip or milk chest tubes, and do not clamp them as a habit</strong> (Asciak et al., 2023; Doyle &amp; McCutcheon, 2015; London Health Sciences Centre, 2023; Sydney Children's Hospitals Network, 2026).</li>
 </ul>''') + '''
 <h2 id="authority">Who may do what</h2>
 <p>A <strong>controlled act</strong> is a procedure that the law limits to certain professions, because it can do harm. Three of the controlled acts authorized to nursing matter here (College of Nurses of Ontario [CNO], {y:scope}):</p>

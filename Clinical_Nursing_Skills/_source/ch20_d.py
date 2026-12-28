@@ -207,8 +207,13 @@ Q = [
         "“Thank you for telling me. What has been hardest for you tonight?”"],
   ans=["d"],
   rat="<strong>D is correct.</strong> It keeps the client talking, and finds out about pain, fear or other needs that can be helped now. Next, the nurse gives facts if the client wants them, tells the prescriber the same day, and charts the client's words. <strong>A</strong> is incorrect: a nurse may object, but does not tell the client so (CNO, {y:maid}). <strong>B</strong> is incorrect: it closes the talk, and leaves the client alone with it. <strong>C</strong> is incorrect: only a physician or nurse practitioner decides who is eligible (CNO, {y:maid})."),
+ dict(id="w4", tag="Core", level="Applying", multi=False, skill=["20.1"],
+  stem="One minute after birth, a baby has a heart rate of 124, slow and irregular breaths, and arms and legs that bend a little. The baby grimaces when touched. The body is pink, and the hands and feet are blue. What is the Apgar score?",
+  opts=["5 out of 10", "6 out of 10", "7 out of 10", "8 out of 10"],
+  ans=["b"],
+  rat="<strong>B is correct.</strong> Heart rate over 100 is 2. Slow, irregular breathing is 1, some bending is 1, a grimace is 1, and blue hands and feet are 1. 2 + 1 + 1 + 1 + 1 = 6 (MSD Manual, n.d.). <strong>A</strong> is incorrect: it gives the heart rate only 1, but that is for a rate under 100. <strong>C</strong> is incorrect: it gives one sign 2 instead of 1. Often this is colour, but blue hands and feet earn 1. <strong>D</strong> is incorrect: it gives full marks to two signs that earn 1. The team does not wait for the score to help the baby to breathe, and scores again at 5 minutes."),
 ]
-PRACTICE_QIDS = ["q6", "n5", "n2", "n3", "n6", "n1", "q10", "q7", "q8", "q9", "n4", "w1", "w2", "w3"]
+PRACTICE_QIDS = ["q6", "n5", "n2", "n3", "n6", "n1", "q10", "q7", "q8", "q9", "n4", "w1", "w2", "w3", "w4"]
 
 TERMS = [
  ("Apgar score", "a score from 0 to 10 for a newborn's heart rate, breathing, tone, response and colour, at 1 and 5 minutes"),
@@ -259,6 +264,13 @@ REFS = [
  cps("Altit, G., Hamilton, D., &amp; O'Brien, K.", "2024", "Skin-to-skin care (SSC) for term and preterm infants", "Position statement", "skin-to-skin-care"),
  'American College of Obstetricians and Gynecologists. (2015). Committee Opinion No. 644: The Apgar score. <em>Obstetrics &amp; Gynecology, 126</em>(4), e52–e55. ' + doi("10.1097/AOG.0000000000001108"),
  'Association of Ontario Midwives. (2024). <em>Prevention and management of postpartum hemorrhage</em> (Clinical Practice Guideline No. 17). ' + link("https://ontariomidwives.ca/sites/default/files/2024-06/CPG-Postpartum%20Hemorrhage-2024-PUB.pdf"),
+ 'Association of Ontario Midwives. (n.d.). <em>Eye prophylaxis</em>. ' + GOT.replace("19", "27") + link("https://www.ontariomidwives.ca/eye-prophylaxis-0"),
+ 'Alberta Health Services. (2024). <em>Nutrition guideline: Healthy infants and young children: Safe preparation and handling of infant formula</em>. ' + link("https://www.albertahealthservices.ca/assets/info/nutrition/if-nfs-ng-healthy-infants-infant-formula-safe-preparation-handling.pdf"),
+ 'Health Canada. (2025, June 27). <em>Preparing and handling powdered infant formula</em>. Government of Canada. ' + link("https://www.canada.ca/en/health-canada/services/milk-infant-formula/preparing-handling-powdered-infant-formula.html"),
+ 'Institut national de santé publique du Québec. (2026, December 18). Fever. In <em>From tiny tot to toddler</em>. ' + link("https://www.inspq.qc.ca/en/tiny-tot/child/care-health/common-problems/fever"),
+ 'Interior Health. (2025, April). <em>Identification of newborns</em> (Policy AH1600). ' + link("https://www.interiorhealth.ca/sites/default/files/policies/admin/AH%20-%20Patient_Client%20-%20%20Relations_Care/ah1600-identification-of-newborns.pdf"),
+ 'London Health Sciences Centre. (2025). <em>Indigenous healing and cultural practices</em> [Policy]. ' + link("https://www.lhsc.on.ca/media/14288/download"),
+ 'Medicines and Healthcare products Regulatory Agency. (2018, January 17). <em>Parents and carers advised to inspect Buccolam oral syringes before use</em>. GOV.UK. ' + link("https://www.gov.uk/government/news/parents-and-carers-advised-to-inspect-buccolam-oral-syringes-before-use"),
  'Bereavement Authority of Ontario. (n.d.). <em>Family-led death care</em>. ' + GOT + link("https://thebao.ca/for-consumers/family-led-death-care/"),
  'Blundon, E. G., Gallagher, R. E., &amp; Ward, L. M. (2020). Electrophysiological evidence of preserved hearing at the end of life. <em>Scientific Reports, 10</em>(1), Article 10336. ' + link("https://doi.org/10.1038/s41598-020-67234-9"),
  'Bonafide, C. P., Brady, P. W., Keren, R., Conway, P. H., Marsolo, K., &amp; Daymont, C. (2013). Development of heart and respiratory rate percentile curves for hospitalized children. <em>Pediatrics, 131</em>(4), e1150–e1157. ' + doi("10.1542/peds.2012-2443"),
@@ -278,7 +290,11 @@ REFS = [
  '<em>Coroners Act</em>, R.S.O. 1990, c. C.37. ' + link(ONT + "statute/90c37"),
  cps("Coughlin, K. W.", "2018", "Medical decision-making in paediatrics: Infancy to adolescence", "Position statement", "medical-decision-making-in-paediatrics-infancy-to-adolescence"),
  'Dennis, C.-L., Jackson, K., &amp; Watson, J. (2014). ' + coch("2014", 12, "Interventions for treating painful nipples among breastfeeding women.", "CD007366.pub2"),
- 'Department of Justice Canada. (2026, October 27). <em>Canada’s medical assistance in dying (MAID) law</em>. ' + link("https://www.justice.gc.ca/eng/cj-jp/ad-am/bk-di.html"),
+ 'Department of Justice Canada. (2026a, October 27). <em>Canada’s medical assistance in dying (MAID) law</em>. ' + link("https://www.justice.gc.ca/eng/cj-jp/ad-am/bk-di.html"),
+ 'Department of Justice Canada. (2026b, October 27). <em>History of MAID in Canada</em>. ' + link("https://justice.gc.ca/eng/cj-jp/ad-am/history-historique.html"),
+ 'Parliament of Canada. (2026). <em>C-41: Medical Assistance in Dying Safeguards Act</em>. LEGISinfo. Retrieved December 28, 2026, from ' + link("https://www.parl.ca/LegisInfo/en/bill/45-1/C-41"),
+ 'MSD Manual. (n.d.). <em>Apgar score</em> [Table]. MSD Manual Professional Version. Retrieved December 28, 2026, from ' + link("https://www.msdmanuals.com/professional/multimedia/table/apgar-score"),
+ 'AboutKidsHealth. (2022). <em>Hearing testing in newborns to 3 years</em>. The Hospital for Sick Children. ' + link("https://www.aboutkidshealth.ca/hearing-testing-in-newborns-to-3-years"),
  'Dietitians of Canada, &amp; Canadian Paediatric Society. (2014). <em>A health professional\'s guide for using the WHO growth charts for Canada</em>. ' + link("https://www.dietitians.ca/DietitiansOfCanada/media/Documents/WHO%20Growth%20Charts/2014-A-Health-Professionals-Guide-to-Using-the-Charts.pdf"),
  'Dionne, J. M., Harris, K. C., Benoit, G., Feber, J., Poirier, L., Cloutier, L., Nakhla, M., Rabi, D. M., Daskalopoulou, S. S., &amp; Fournier, A. (2017). Hypertension Canada’s 2017 guidelines for the diagnosis, assessment, prevention, and treatment of pediatric hypertension. <em>Canadian Journal of Cardiology, 33</em>(5), 577–585. ' + doi("10.1016/j.cjca.2017.03.007"),
  'Douglas, P. (2023). Does the Academy of Breastfeeding Medicine\'s Clinical Protocol #36 “The mastitis spectrum” promote overtreatment and risk worsened outcomes for breastfeeding families? Commentary. <em>International Breastfeeding Journal, 18</em>, Article 51. ' + doi("10.1186/s13006-023-00588-8"),

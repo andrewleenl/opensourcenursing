@@ -12,7 +12,7 @@ def coch(y, issue, title, art):
 SUMMARY = '''<h2 id="takeaways">Key takeaways</h2>
 <ol class="takeaways">
 <li><strong>The surgeon gets the consent. You check it.</strong> If the client is unsure or the words do not match, the client stays with you until the surgeon has settled it.</li>
-<li><strong>Fasting:</strong> a meal, milk or formula 6 hours; breast milk 4 hours; clear fluids 2 hours, or 1 hour for children. Follow the order for this client.</li>
+<li><strong>Fasting:</strong> a meal, milk, formula or fortified breast milk 6 hours; breast milk with nothing added 4 hours; clear fluids 2 hours, or 1 hour for children. Follow the order for this client.</li>
 <li><strong>Ask for the last dose of every medicine.</strong> Say it out loud to the anesthesia team: blood thinners, insulin, SGLT2 inhibitors and GLP-1 drugs.</li>
 <li><strong>Never shave.</strong> Glasses, hearing aids and dentures stay until the last moment.</li>
 <li><strong>After surgery:</strong> airway, breathing, circulation, sedation, then the dressing and <strong>under the client</strong>.</li>
@@ -22,7 +22,7 @@ SUMMARY = '''<h2 id="takeaways">Key takeaways</h2>
 <li><strong>Stockings and compression devices need an order</strong> and a circulation check. Never put a stocking on a leg with poor blood flow. Never squeeze a leg that may have a clot.</li>
 <li><strong>Stockings:</strong> measure both legs, heel in the pocket, no rolling or folding, off every day to look at the skin.</li>
 <li><strong>Compression device:</strong> two fingers fit, alarms on, off to walk, and straight back on. Aim for 18 hours or more a day.</li>
-<li><strong>First time up:</strong> assess in bed, splint, roll, sit, wait, stand. Go back a step if the client is dizzy.</li>
+<li><strong>First time up:</strong> assess in bed, splint, roll, sit, wait, stand, wait. If the client is dizzy, lie them back down.</li>
 <li><strong>Incision:</strong> look for any change in colour and feel for heat and firmness, on every skin colour. Infection often shows after the client goes home.</li>
 <li><strong>Ask, and do not assume:</strong> sacred items stay close if it is safe, plans for removed tissue are made before surgery, and consent has a trained interpreter.</li>
 <li><strong>If an incision opens:</strong> stay, call, head low, knees bent, cover with sterile gauze wet with sterile saline, nothing by mouth.</li>
@@ -58,7 +58,7 @@ Q = [
   stem="What should Danielle and Stefan do first?",
   opts=["Write down the times, and carry on with the rest of the checklist",
         "Tell the anesthesia team about both drugs and her stomach symptoms now",
-        "Tell her that the operation is cancelled, and that she can eat breakfast",
+        "Tell her that the operation is postponed, and call her sister to take her home",
         "Give her an antacid from the unit's stock, and check on her again in 30 minutes"],
   ans=["b"],
   rat="<strong>B is correct.</strong> Semaglutide slows the stomach, so food can still be there after a normal fast, and her nausea and fullness make that more likely (Health Canada, n.d.). Health Canada (2024) also advises stopping SGLT2 inhibitors at least 3 days before surgery, and she took hers yesterday. The anesthesia team needs both facts before she leaves the unit. <strong>A:</strong> her fasting times are right, but the usual times do not make her safe. <strong>C:</strong> only the surgeon and the anesthesiologist can postpone the operation. <strong>D:</strong> a drug needs an order, and the wait hides the problem."),
@@ -79,7 +79,7 @@ Q = [
         "Check her abdomen, her urine and any drains",
         "Keep the IV open, and repeat her vital signs every few minutes"],
   ans=["b", "c", "e", "f"],
-  rat="<strong>B, C, E and F are correct.</strong> Her pulse has gone from 80 to 112, with fast breathing, restlessness and thirst. Together, these point to bleeding. Blood runs down and collects under the client (Bowen et al., 2024a), and a dry dressing does not rule it out. Report the trend early, because the blood pressure may fall late. <strong>A:</strong> restlessness can be a sign of low blood flow or low oxygen, and an opioid would hide it and could slow her breathing. <strong>D:</strong> she may need to go back to the operating room, so give nothing by mouth until the surgeon decides."),
+  rat="<strong>B, C, E and F are correct.</strong> Her pulse has gone from 80 to 112, with fast breathing, restlessness and thirst. Together, these point to bleeding. Blood runs down and collects under the client (Bowen et al., 2024a), and a dry dressing does not rule it out. Report the trend early, because the blood pressure may fall late. She is now unstable, so Stefan, an RPN, also calls the RN, who works with him or takes over (CNO, {y:rpn}, {y:scope}). <strong>A:</strong> restlessness can be a sign of low blood flow or low oxygen, and an opioid would hide it and could slow her breathing. <strong>D:</strong> she may need to go back to the operating room, so give nothing by mouth until the surgeon decides."),
  dict(id="q4", skill=["17.5"], n=4, tag="Core", level="Applying", multi=False,
   stem="What should Danielle do first?",
   opts=["Help her to lie back down, and call Stefan",
@@ -130,13 +130,13 @@ Q = [
   ans=["c"],
   rat="<strong>C is correct.</strong> New weakness with new back pain can mean blood or infection pressing on the spinal cord. The Canadian guidelines say that any change in neurologic status or new back pain must be investigated immediately (Dobson et al., 2026), because delay can mean lasting paralysis (Yentis et al., 2020). <strong>A:</strong> four hours is far too long to wait. <strong>B:</strong> treating the pain hides the sign and loses time. <strong>D:</strong> this is not a problem of muscle strength. Agency policy says whether the nurse also stops the epidural pump while waiting."),
  dict(id="q10", skill=["17.6"], n=10, tag="Core", level="Analyzing", multi=False,
-  stem="A client with dark brown skin is 6 days past abdominal surgery. Which finding at the incision is the strongest sign of infection?",
-  opts=["A thin, dry line that is slightly darker than the skin on both sides",
-        "A hot, firm area beside the line, with more pain than yesterday",
-        "A firm ridge that can be felt under the whole line, with no drainage and little pain",
-        "No redness anywhere, with staples that are all in place"],
+  stem="A client with dark brown skin is 6 days past abdominal surgery. The edges meet, and the staples are in place. The line is thin, dry and slightly darker than the skin on both sides. A firm ridge can be felt under the whole line. The skin beside it is soft, and no warmer than elsewhere. Pain is 2 out of 10, and it was 4 yesterday. Temperature is 36.8 °C. What should the nurse do?",
+  opts=["Report the firm ridge to the surgeon now as a likely infection",
+        "Chart the findings as expected, and look again at the next check",
+        "Mark the edge of the darker line, and check it every hour for spread",
+        "Put a warm compress on the ridge, and feel it again in the afternoon"],
   ans=["b"],
-  rat="<strong>B is correct.</strong> Heat, firmness and growing pain are signs that you can find on any skin colour (Dhoonmoon et al., 2023; Tecson et al., 2025). <strong>A:</strong> a thin, darker line is expected on dark skin. <strong>C:</strong> this is a healing ridge, and is a good sign from day 5 to 9. <strong>D:</strong> lack of redness does not rule infection out on dark skin. In a large database, surface infections were recorded less often in Black clients, probably because the early signs were missed (Yi et al., 2026)."),
+  rat="<strong>B is correct.</strong> Every finding is expected on day 6. The firm ridge is a healing ridge of new collagen, felt from about day 5 to 9, and pain that goes down each day is a good sign (Tecson et al., 2025). On dark skin, a thin, darker line is expected too. <strong>A:</strong> infection would give heat, firmness that spreads beside the line, or growing pain. These are signs that you can find on any skin colour (Dhoonmoon et al., 2023). <strong>C:</strong> a line that is thin and close to the edge is not spreading. Hourly checks are for a new bruise or swelling. <strong>D:</strong> the ridge is healing tissue, and it needs no treatment. <strong>Do not wait</strong> if the skin gets hot or firm, or the pain grows. Lack of redness does not rule infection out: in a large database, surface infections were recorded less often in Black clients, probably because the early signs were missed (Yi et al., 2026)."),
  dict(id="n1", n=11, tag="Core", level="Applying", type="calc", skill=["17.2"],
   stem="A client who weighs 78 kg has a urinary catheter after surgery. The order says to report urine output below 0.5 mL/kg/h. What is the lowest hourly amount, in mL, that you do not have to report?",
   ans=["39"], unit="mL", tol=0,
@@ -151,11 +151,11 @@ Q = [
   ans=["b", "e", "c", "a", "d"],
   rat="<strong>B, E, C, A, D.</strong> Assess first, because a client who is very sleepy, has low blood pressure or has a weak leg after a nerve block should not start (Healthcare Excellence Canada, 2023). Rolling with the pillow spares the incision. Sitting gives the blood pressure time to settle, and a fall in pressure shows within 3 minutes of standing (Freeman et al., 2011). Look again in the chair, because movement can start a bleed or open a wound."),
  dict(id="n3", n=13, tag="Core", level="Analyzing", type="matrix", skill=["17.6"],
-  stem="It is day 4 after abdominal surgery. The incision is closed with staples. Is each finding expected on this day, or does it need a report now?",
+  stem="It is day 4 after abdominal surgery. The incision is closed with staples. Is each finding expected on this day, or does it need a report?",
   rows=["Mild swelling close to the line", "A sudden gush of thin pink fluid", "Edges that meet along the whole line",
         "Skin beside the line that is hotter and firmer than yesterday", "Pain that went from 3 to 6 since yesterday"],
-  cols=["Expected", "Report now"], ans=[0, 1, 0, 1, 1],
-  rat="<strong>Expected: 1 and 3.</strong> Mild swelling is normal in days 1 to 5, and the surface should be sealed by about day 4 (Tecson et al., 2025). <strong>Report now: 2, 4 and 5.</strong> A gush of thin fluid can mean that the deep layers have opened under closed skin (Davis, 2022; Downey, 2020). Heat, firmness and pain that grow point to infection on any skin colour (Dhoonmoon et al., 2023; Ontario Health, 2023)."),
+  cols=["Expected", "Report"], ans=[0, 1, 0, 1, 1],
+  rat="<strong>Expected: 1 and 3.</strong> Mild swelling is normal in days 1 to 5, and the surface should be sealed by about day 4 (Tecson et al., 2025). <strong>Report: 2, 4 and 5.</strong> Report the gush right away. It can mean that the deep layers have opened under closed skin (Davis, 2022; Downey, 2020). Heat, firmness and pain that grow point to infection on any skin colour (Dhoonmoon et al., 2023; Ontario Health, 2023). Report them the same shift, or right away with a fever, a fast pulse or confusion."),
  dict(id="n4", n=14, tag="RN", level="Analyzing", type="bowtie", skill=["17.2", "17.1"],
   data='''<p><strong>Day 1 after bowel surgery, 1000.</strong> The client is 61 and has type 2 diabetes. The last empagliflozin tablet was the day before surgery. The client has had only sips of water since then.</p>
 <table><caption>Findings since last evening</caption><thead><tr><th scope="col">Finding</th><th scope="col">2000</th><th scope="col">1000</th></tr></thead><tbody>
@@ -227,10 +227,12 @@ TCG = "https://thrombosiscanada.ca/hcp/practice/clinical_guides?language=en-ca&a
 
 REFS = [
  ref("rn"), ref("scope"), ref("rpn"), ref("consent"), ref("hcca"),
+ 'Accreditation Canada. (2020). <em>Required organizational practices: 2021 handbook</em>. Vitalité Health Network. ' + link("https://vitalitenb.ca/images/files/documents/medecins/2021_rop_handbook.pdf"),
  'Aggarwal, A. N., Agarwal, R., Dhooria, S., Prasad, K. T., Sehgal, I. S., &amp; Muthu, V. (2023). Impact of fingernail polish on pulse oximetry measurements: A systematic review. <em>Respiratory Care, 68</em>(9), 1271–1280. ' + doi("10.4187/respcare.10399"),
  'Alberta Health Services. (2009). <em>Safe surgery checklist</em> (Version 8). ' + link("https://www.albertahealthservices.ca/assets/about/scn/ahs-scn-surg-ssc-checklist.pdf"),
  'Alberta Health Services. (2022). <em>Surgical site verification and marking procedure</em>. ' + link("https://www.albertahealthservices.ca/assets/about/scn/ahs-scn-surg-surgical-site-veri-and-mark-procedure.pdf"),
  'Aldecoa, C., Bettelli, G., Bilotta, F., Sanders, R. D., Aceto, P., Audisio, R., Cherubini, A., Cunningham, C., Dabrowski, W., Forookhi, A., Gitti, N., Immonen, K., Kehlet, H., Koch, S., Kotfis, K., Latronico, N., MacLullich, A. M. J., Mevorach, L., Mueller, A., . . . Spies, C. D. (2024). Update of the European Society of Anaesthesiology and Intensive Care Medicine evidence-based and consensus-based guideline on postoperative delirium in adult patients. <em>European Journal of Anaesthesiology, 41</em>(2), 81–108. ' + doi("10.1097/EJA.0000000000001876"),
+ 'American Society of Anesthesiologists. (2021). <em>Guidelines for neuraxial analgesia or anesthesia in obstetrics</em>. ' + link("https://www.asahq.org/~/media/sites/asahq/files/public/resources/standards-guidelines/guidelines-for-neuraxial-anesthesia-in-obstetrics.pdf"),
  'Anderson, D. R., Morgano, G. P., Bennett, C., Dentali, F., Francis, C. W., Garcia, D. A., Kahn, S. R., Rahman, M., Rajasekhar, A., Rogers, F. B., Smythe, M. A., Tikkinen, K. A. O., Yates, A. J., Baldeh, T., Balduzzi, S., Brożek, J. L., Ikobaltzeta, I. E., Johal, H., Neumann, I., . . . Dahm, P. (2019). American Society of Hematology 2019 guidelines for management of venous thromboembolism: Prevention of venous thromboembolism in surgical hospitalized patients. <em>Blood Advances, 3</em>(23), 3898–3944. ' + doi("10.1182/bloodadvances.2019000975"),
  'Arevalo-Rodriguez, I., Ciapponi, A., Roqué i Figuls, M., Muñoz, L., &amp; Bonfill Cosp, X. (2016). Posture and fluids for preventing post-dural puncture headache. <em>Cochrane Database of Systematic Reviews, 2016</em>(3), Article CD009199. ' + link("https://doi.org/10.1002/14651858.CD009199.pub3"),
  'Boden, I., Reeve, J., Jernås, A., Denehy, L., &amp; Fagevik Olsén, M. (2024). Preoperative physiotherapy prevents postoperative pulmonary complications after major abdominal surgery: A meta-analysis of individual patient data. <em>Journal of Physiotherapy, 70</em>(3), 216–223. ' + doi("10.1016/j.jphys.2024.02.012"),
@@ -276,6 +278,7 @@ REFS = [
  'Kindel, T. L., Wang, A. Y., Wadhwa, A., Schulman, A. R., Sharaiha, R. Z., Kroh, M., Ghanem, O. M., Levy, S., Joshi, G. P., &amp; LaMasters, T. (2025). Multi-society clinical practice guidance for the safe use of glucagon-like peptide-1 receptor agonists in the perioperative period. <em>Surgical Endoscopy, 39</em>(1), 180–183. ' + doi("10.1007/s00464-024-11263-2"),
  'Kristensen, P., Ramsgaard Jensen, A., Hvarregaard, N., Desirée Kjaersgaard, E., &amp; Holte, K. (2026). Fascial dehiscence despite declared adoption of European Hernia Society guidelines: A retrospective study following laparotomy. <em>Hernia, 30</em>(1), Article 380. ' + doi("10.1007/s10029-026-03886-2"),
  'Lee, L. A., Caplan, R. A., Stephens, L. S., Posner, K. L., Terman, G. W., Voepel-Lewis, T., &amp; Domino, K. B. (2015). Postoperative opioid-induced respiratory depression: A closed claims analysis. <em>Anesthesiology, 122</em>(3), 659–665. ' + doi("10.1097/ALN.0000000000000564"),
+ 'Legrand, M., Falcone, J., Cholley, B., Charbonneau, H., Delaporte, A., Lemoine, A., Garot, M., Joosten, A., Meistelman, C., Cheron-Leroy, D., Rives, J.-P., Pastene, B., Dewitte, A., Sigaut, S., Danguy des Deserts, M., Truc, C., Boisson, M., Lasocki, S., Cuvillon, P., . . . Gayat, E. (2024). Continuation vs discontinuation of renin-angiotensin system inhibitors before major noncardiac surgery: The Stop-or-Not randomized clinical trial. <em>JAMA, 332</em>(12), 970–978. ' + doi("10.1001/jama.2024.17123"),
  'Lim, C. S., &amp; Davies, A. H. (2014). Graduated compression stockings. <em>Canadian Medical Association Journal, 186</em>(10), E391–E398. ' + doi("10.1503/cmaj.131281"),
  'London Health Sciences Centre. (n.d.). <em>Delirium care: Preparing for surgery</em>. Retrieved December 19, 2026, from ' + link("https://www.lhsc.on.ca/delirium-care/preparing-for-surgery"),
  'London Health Sciences Centre. (2023). <em>Standards for fluid balance monitoring</em>. Critical Care Trauma Centre. ' + link("https://www.lhsc.on.ca/critical-care-trauma-centre/standards-for-fluid-balance-monitoring"),
@@ -288,6 +291,7 @@ REFS = [
  'National Institute for Health and Care Excellence. (2018). <em>Venous thromboembolism in over 16s: Reducing the risk of hospital-acquired deep vein thrombosis or pulmonary embolism</em> (NG89, updated 2019). ' + link("https://www.nice.org.uk/guidance/ng89"),
  'National Institute for Health and Care Excellence. (2020). <em>Surgical site infections: Prevention and treatment</em> (NICE guideline NG125; original work published 2019). ' + link("https://www.nice.org.uk/guidance/ng125"),
  'NHS Learning Hub. (n.d.). <em>Procedure guideline: Step-by-step guide to measuring and applying antiembolism stockings</em>. Retrieved December 19, 2026, from ' + link("https://content.learninghub.nhs.uk/content/4e5202f5-5c43-44d4-8ab7-ae2ebc20a512/story_content/external_files/Procedure%20guideline%20Step-by-step%20guide%20to%20measuring%20and%20applying%20AES.pdf"),
+ 'Niagara Health. (2017). <em>Consent or refusal for transfusion of blood components and/or products</em> (Form 900055, version 5). ' + link("https://www.niagarahealth.on.ca/files/CONS3900055ConsentorRefusalforTransfusionofBloodComponentsandorProductsv5Fillable.pdf"),
  'Norfolk and Norwich University Hospitals. (n.d.). <em>Anti-embolism stockings: A patient\'s guide</em>. Retrieved December 19, 2026, from ' + link("https://www.nnuh.nhs.uk/publication/download/anti-embolism-stockings-6"),
  'Norman, G., Shi, C., Goh, E. L., Murphy, E. M., Reid, A., Chiverton, L., Stankiewicz, M., &amp; Dumville, J. C. (2022). ' + coch(2022, 4, "Negative pressure wound therapy for surgical wounds healing by primary closure.", "CD009261.pub7"),
  'Nova Scotia Health. (2025). <em>Gradient compression stockings</em> [Patient and family guide]. ' + link("https://www.nshealth.ca/sites/default/files/documents/2055-2025.07.22.pdf"),
@@ -308,7 +312,9 @@ REFS = [
  'Team, V., Gethin, G., Ivory, J. D., Crawford, K., Bouguettaya, A., &amp; Weller, C. D. (2019). Ankle brachial pressure index and compression application: Review summary. <em>Wound Practice and Research, 27</em>(2), 74–77. ' + doi("10.33235/wpr.27.2.74-77"),
  'Tecson, A., Lewis, K., Somayaji, R., Arsenault, A., Fry, N. J., &amp; Kuhnke, J. L. (2025). Best practice recommendations for the prevention and management of surgical wound complications. ' + WCED + doi("10.56885/PULG8219"),
  'Thrombosis Canada. (2026a). <em>DOACs: Perioperative management</em> [Clinical guide, version October 13, 2026]. ' + link(TCG + "PERIOPERATIVEMANAGEMENTOFPATIE"),
- 'Thrombosis Canada. (2026b). <em>Thromboprophylaxis: Non-orthopedic surgery</em> [Clinical guide, version July 22, 2026]. ' + link(TCG + "THROMBOPROPHYLAXISAFTERNONORTH"),
+ 'Thrombosis Canada. (2026b). <em>Perioperative management of antiplatelet therapy</em> [Clinical guide, version July 11, 2026]. ' + link(TCG + "95"),
+ 'Thrombosis Canada. (2026c). <em>Thromboprophylaxis: Non-orthopedic surgery</em> [Clinical guide, version July 22, 2026]. ' + link(TCG + "THROMBOPROPHYLAXISAFTERNONORTH"),
+ 'Thrombosis Canada. (2026d). <em>Warfarin: Perioperative management</em> [Clinical guide, version June 24, 2026]. ' + link(TCG + "PERIOPERATIVEMANAGEMENTOFPATIE_1"),
  'Toon, C. D., Sinha, S., Davidson, B. R., &amp; Gurusamy, K. S. (2015). ' + coch(2015, 7, "Early versus delayed post-operative bathing or showering to prevent wound complications.", "CD010075.pub3"),
  'University Health Network. (2016). <em>Paracentesis order set</em> (Form D-6902). ' + link("https://www.uhn.ca/UHNReferrals/Paracentesis_Order_Set.pdf"),
  'University Health Network. (2026). <em>Interpretation services</em> (Policy 3.40.011). ' + link("https://www.uhn.ca/corporate/AboutUHN/Governance_Leadership/Policies/Documents/3.40.011_Interpretation_Translation_Services.pdf"),
@@ -317,6 +323,7 @@ REFS = [
  'Vila, H., Smith, R. A., Augustyniak, M. J., Nagi, P. A., Soto, R. G., Ross, T. W., Cantor, A. B., Strickland, J. M., &amp; Miguel, R. V. (2005). The efficacy and safety of pain management before and after implementation of hospital-wide pain management standards: Is patient safety compromised by treatment based solely on numerical pain ratings? <em>Anesthesia &amp; Analgesia, 101</em>(2), 474–480. ' + doi("10.1213/01.ANE.0000155970.45321.A8"),
  'Webster, J., &amp; Osborne, S. (2015). ' + coch(2015, 2, "Preoperative bathing or showering with skin antiseptics to prevent surgical site infection.", "CD004985.pub5"),
  'Winnipeg Regional Health Authority. (2023). <em>Respecting use of traditional medicines &amp; sacred tobacco in Indigenous ceremonies</em>. ' + link("https://wrha.mb.ca/files/indigenous-health-traditional-medicines-and-sacred-tobacco.pdf"),
+ 'Woodcock, T., Barker, P., Daniel, S., Fletcher, S., Wass, J. A. H., Tomlinson, J. W., Misra, U., Dattani, M., Arlt, W., &amp; Vercueil, A. (2020). Guidelines for the management of glucocorticoids during the peri-operative period for patients with adrenal insufficiency: Guidelines from the Association of Anaesthetists, the Royal College of Physicians and the Society for Endocrinology UK. <em>Anaesthesia, 75</em>(5), 654–663. ' + doi("10.1111/anae.14963"),
  'Yentis, S. M., Lucas, D. N., Brigante, L., Collis, R., Cowley, P., Denning, S., Fawcett, W. J., &amp; Gibson, A. (2020). Safety guideline: Neurological monitoring associated with obstetric neuraxial block 2020. <em>Anaesthesia, 75</em>(7), 913–919. ' + doi("10.1111/anae.14993"),
  'Yi, V. N., Tang, R., &amp; Jung, J. J. (2026). Are superficial surgical site infections underrecognized in Black patients? A NSQIP database analysis. <em>Surgical Endoscopy, 40</em>(3), 2230–2237. ' + doi("10.1007/s00464-025-12500-y"),
  'Zeitz, K., &amp; McCutcheon, H. (2002). Policies that drive the nursing practice of postoperative observations. <em>International Journal of Nursing Studies, 39</em>(8), 831–839. ' + doi("10.1016/S0020-7489(02)00024-X"),

@@ -17,7 +17,7 @@ TEXT = r"""
 ## 01 scope_decision Table 1.11
 = Can I do this activity for this client, here and now? One "no" means stop and consult
 ^ Question | Ask yourself
-1. Authority | Is it a controlled act? If so, do I have an order or directive, or may I initiate it in this setting?
+1. Authority | Is it a controlled act? If so, do I have an order or directive, was it delegated to me, or may I initiate it in this setting? If not, does an exception in the law apply, such as an emergency?
 2. Context | Does my employer's policy allow it here? Are the equipment, the time and the help I may need available?
 3. Competence | Do I have the knowledge, skill and judgment, including for what could go wrong?
 4. Client | Does the client's condition call for it now, and have I obtained informed consent?
@@ -47,7 +47,7 @@ Could my eyes, nose or mouth be splashed or sprayed, or is a coughing client wit
 Could my skin or clothing be splashed or soiled? | Gown
 Is there a known infection, or a symptom that could mean one (new cough, fever, diarrhea, rash, draining wound)? | Additional precautions (Section 2.7)
 All four "no" | Clean hands only
-* Ask again before every contact, and whenever something changes.
+* Ask again before every contact, and whenever something changes. Ask too about recent travel, contact with someone who is sick, and any outbreak.
 ## 02 precautions Table 2.15
 = Contact, droplet and airborne precautions compared
 ^ Type | How it spreads | What you wear | The room
@@ -137,9 +137,10 @@ Foreskin | If it moves back easily, draw it back, wash, rinse and dry, then <str
 ## 05 temp_route Table 5.3
 = Which temperature route for this adult?
 ^ Question | Yes | No
-1. Is the client awake, able to follow directions, and able to keep the lips closed around a probe? No tube, face mask, mouth surgery or mouth injury? | <strong>Oral.</strong> Hot or cold drink, gum or smoking? Wait, or change route | Go to question 2
-2. Is one ear clear: no infection, drainage, surgery or heavy wax? | <strong>Tympanic</strong> | <strong>Axillary</strong>, on dry, bare skin, high in the armpit
-3. Does the reading not fit how the client looks, or does treatment depend on an exact temperature? | Repeat it with another route, then ask about a core method | Record the reading and the route
+1. Does the client have a tube in the mouth, a face mask, or mouth surgery or injury? | Go to question 3 | Go to question 2
+2. Is the client awake, able to follow directions, and able to keep the lips closed around a probe? | <strong>Oral.</strong> Hot or cold drink, gum or smoking? Wait, or change route | Go to question 3
+3. Is one ear clear: no infection, drainage, surgery or heavy wax? | <strong>Tympanic</strong> | <strong>Axillary</strong>, on dry, bare skin, high in the armpit
+4. Does the reading not fit how the client looks, or does treatment depend on an exact temperature? | Repeat it with another route, then ask about a core method | Record the reading and the route
 * A rectal temperature is the closest at the bedside. It is a controlled act: you need an order or the authority to initiate it.
 ## 05 deficit Table 5.9
 = Why a pulse deficit happens: the same heartbeats, counted in two places for the same 60 seconds
@@ -155,6 +156,8 @@ Normal (eupnea) | Even and quiet, 12 to 20 a minute
 Fast (tachypnea) | More than 20 a minute
 Slow (bradypnea) | Fewer than 12 a minute
 Cheyne–Stokes | Grows, fades, then stops, in cycles
+Kussmaul | Deep and regular, and often fast, as in diabetic ketoacidosis
+Biot | Groups of deep breaths with sudden stops, as in injury to the brainstem
 No breathing (apnea) | Call for help at once
 ## 05 two_step Table 5.15
 = The two-step method, with example numbers
@@ -189,12 +192,12 @@ Height: feet | Shoes off, feet together, heels on the floor
 Height: body | Head, upper back, buttocks and heels touch the rod
 Height: head | Looking straight ahead, ears and eyes level
 Height: reading | Headpiece level, pressing the hair flat. The client breathes in and holds while you read
-Waist | Halfway between the lowest rib and the top of the hip bone
+Waist | Halfway between the lowest rib and the top of the hip bone, at the end of a normal breath out
 ## 05 ews_ladder Table 5.26
 = The higher the NEWS2 score, the faster the response
 ^ Score | How often to monitor | Who responds
 0 | Vital signs at least every 12 hours | Routine monitoring
-1 to 4 | At least every 4 to 6 hours | Tell the RN, who assesses and decides
+1 to 4 | At least every 4 to 6 hours | The nurse responsible for the client assesses, and decides how often to check. An RPN consults the RN if the score is new or rising, or if the client is not stable
 3 in one sign | At least every hour | Urgent review by the medical team
 5 or 6 | At least every hour | <strong>Urgent:</strong> review by a clinician skilled in acute illness
 7 or more | Continuous monitoring | <strong>Emergency:</strong> critical care or rapid response team, now
@@ -237,7 +240,7 @@ Waist | Halfway between the lowest rib and the top of the hip bone
 2. Poor attention | Loses track, cannot do a focus task | Yes
 3. Muddled thinking | Rambling, not logical | Either 3 or 4
 4. Changed alertness | Drowsy, or very restless | Either 3 or 4
-* In our own words, from Inouye et al. (1990). Positive? Tell the provider today. A positive screen is not a diagnosis. A quiet, sleepy client can have delirium too.
+* In our own words, from Inouye et al. (1990). Positive? Tell the physician or nurse practitioner now. A positive screen is not a diagnosis. A quiet, sleepy client can have delirium too.
 ## 06 swallow Table 6.27
 = Before anything goes in the mouth after a stroke: no food, fluid or pills until the screen is passed
 ^ What you find | What you do
@@ -253,7 +256,7 @@ Yes: self-report | Words: none, mild, moderate, severe | When numbers are hard
 Yes: self-report | Faces scale | From about 4 or 5 years of age
 No: observe behaviour | FLACC | Children 2 months to 7 years
 No: observe behaviour | PAINAD | Adults with advanced dementia
-No: observe behaviour | The tool your unit uses | For example, for a critically ill client
+No: observe behaviour | The tool your unit uses | For example, the Critical-Care Pain Observation Tool (CPOT) for a critically ill adult
 * If the client cannot report: look for a cause, ask family what is usual, treat, and watch. Never use pulse, blood pressure or breathing rate alone to decide whether pain is real.
 ## 07 numeric_line Table 7.5
 = Ask for a number at rest, and again with movement: an example
@@ -270,15 +273,15 @@ Before | Check that the skin is intact. Put a dry cover or towel between the pac
 By 5 minutes | First look at the skin
 20 minutes | Pack off. Look again
 40 minutes | Still red? Report it, and keep checking the skin
-* Heat feels painful just above 43 °C, and burns at 44 °C in the deep layer of the skin. The gap is only about 1 °C, so a client who cannot feel or report heat has no warning.
+* Heat feels painful just above 43 °C, and burns start at 44 °C in the deep layer of the outer skin. A burn depends on how hot the skin gets and for how long. A client who cannot feel or report heat gets no warning.
 ## 07 cold Table 7.12
 = Cold: short time on, longer time off
 ^ Point | Details
-Preferred pattern | 20 minutes on, 2 hours off, so that the skin can warm up
+Preferred pattern | 20 minutes on at most, 2 hours off, so that the skin can warm up
 Shortest rest | At least twice as long as the treatment: 20 minutes on, 40 minutes off
-Adjust the time | Hand or finger, about 5 minutes. Thick muscle, up to 20 minutes
+Adjust the time | Hand or finger, about 5 minutes. Little fat or a nerve close to the skin (ankle, elbow, side of the knee), 10 to 15 minutes. Thick muscle, up to 20 minutes
 Every time | A dry cloth between the pack and the skin. No tight elastic wrap over the pack
-Take it off now | Skin very pale, blue-black or blistered. Raised, itchy welts. Shivering or goose bumps. New burning pain or lasting numbness
+Take it off now | Skin very pale, grey, blue-black, hard, waxy or blistered. Raised, itchy welts. Shivering or goose bumps. New burning pain or lasting numbness
 ## 07 sedation Table 7.15
 = Sedation: act before breathing fails
 ^ What you find | What it looks like | What you do
@@ -334,7 +337,7 @@ IV antibiotic | 100 | |
 = Is this tube safe to use?
 ^ Situation | What must be true | Then
 New tube, placed blindly | An X-ray shows the whole tube, a qualified person has read it, and the result is in the record | Mark the tube at the nostril. Record the cm. Safe to use
-Tube already confirmed by X-ray | Check every time before use, and every 4 hours during a continuous feed: mark still at the nostril, same length; tube not coiled in the mouth; client breathing as usual; pH 5.5 or lower, if policy says so | All as expected: safe to use
+Tube already confirmed by X-ray | Check every time before use, every 4 hours during a continuous feed, and after vomiting, retching, hard coughing or trouble breathing, after the client is repositioned or moved to another unit, and whenever the tape is loose: mark still at the nostril, same length; tube not coiled in the mouth; client breathing as usual; pH 5.5 or lower, if policy says so | All as expected: safe to use
 Anything different, or any doubt | – | Do not use. Ask for an X-ray
 * Never use air and a stethoscope, or bubbles in water, to check a tube.
 ## 08 tube_out Table 8.24
@@ -365,7 +368,7 @@ Symptoms: pain, fullness, urge but cannot void, leaking, small voids. Scan now |
 No symptoms. Scan from 3 hours after the last void | 500 mL or more | Intermittent catheterization, as ordered
  | 300 to 499 mL | Help the client to void. Scan again soon
  | Under 300 mL | Keep watching. Is the client drinking enough?
-* Based on the panel findings of Chrouser et al. (2024). Follow the order or directive when it gives different volumes. Urine output under 35 mL/h: call the prescriber. This is not retention.
+* Based on the panel findings of Chrouser et al. (2024). Follow the order or directive when it gives different volumes. Urine output under 0.5 mL/kg/h (35 mL/h at 70 kg), with little urine on the scan: call the prescriber. This is not retention.
 ## 09 male_balloon Table 9.16
 = Why a catheter in a penis goes in to the Y before the balloon is filled
 ^ Way | Catheter | Balloon | Result
@@ -380,18 +383,21 @@ Suspect it | Pounding headache, flushing or sweating above the injury, blurred v
 2 | Loosen everything tight | Clothing, stockings, straps, leg bag, binder
 3 | Check blood pressure and pulse every 1 to 2 minutes | Keep going until the client is stable
 4 | Find the cause: check the bladder <strong>first</strong> | Kink? Full bag? Blocked? No catheter: full bladder?
-5 | Then the bowel, then the skin | Constipation, pressure injury, ingrown nail, tight shoe
-6 | 150 mmHg or more, or no cause found | Fast-acting medication as ordered. Emergency care
+5 | Still 150 mmHg or more after the bladder is checked | Get fast-acting medication ordered and given <strong>now</strong>, before the client is laid flat or the rectum is examined. The prescriber may also want it before a catheter is put in or changed
+6 | Then the bowel, then the skin | Constipation (lidocaine jelly first), pressure injury, ingrown nail, tight shoe
+7 | No cause found, or the pressure does not settle | Emergency care
 * Based on the 2020 clinical practice guideline (Krassioukov et al., 2021). Do not press on the bladder. It can push the blood pressure higher.
 ## 09 void_trial Table 9.21
 = After the catheter is out: an example of a voiding plan for an adult medical unit
 ^ What happens within 4 hours | Scan | What to do
 The client voids: measure, then scan | Under 100 mL | After 2 voids in a row, stop scanning
- | 100 to 400 mL | Scan again after the next void
+ | 300 to 400 mL, with pain or fullness | This may be retention. Help the client to void again, and call the prescriber about catheterizing now
+ | 100 to 299 mL, or up to 400 mL with no symptoms | Scan again after the next void. If there are symptoms, look for another cause
  | Over 400 mL | Treat constipation, get moving, catheterize once*
-The client cannot void: scan | 400 mL or less | Why is output low? Offer fluids if allowed. Tell the prescriber
+The client cannot void: scan | 300 to 400 mL, with pain or fullness | This may be retention. Help the client to void, and call the prescriber about catheterizing now
+ | Under 300 mL, or up to 400 mL with no symptoms | Help the client to void, and scan again soon. If there is little urine, why is output low? Offer fluids if allowed. Tell the prescriber
  | Over 400 mL | Treat constipation, get moving, catheterize once*
-* *Intermittent catheterization, under the order or directive. Do not put the indwelling catheter back. Reassess sooner than 4 hours if there is pain. Adapted from the Sunnybrook directive in the Choosing Wisely Canada toolkit (2019). Use the volumes and times in your client's own order.
+* *Intermittent catheterization, under the order or directive. Do not put the indwelling catheter back. Reassess sooner than 4 hours if there is pain. Adapted from the Sunnybrook directive in the Choosing Wisely Canada toolkit (2019). That directive scans a client who can void only if there is discomfort, urgency or incontinence. This plan scans every client, because retention can be painless. The rows for pain or fullness follow Table 9.11. Use the volumes and times in your client's own order.
 ## 10 causes Table 10.3
 = Why is this client constipated? Start with the medication list
 ^ Look at | Examples
@@ -404,13 +410,13 @@ The client cannot void: scan | 400 mL or less | Why is output low? Offer fluids 
 Knees | Level with the hips | Higher than the hips
 Back | Straight up | Lean forward, back straight, feet flat on the stool
 Straining | More | Less
-* Use a stool only if the client can sit steadily. Stay within reach of anyone who could fall.
+* Use a stool only if the client can sit steadily and has no hip precautions. Stay within reach of anyone who could fall.
 ## 10 enema_bag Table 10.10
 = The parts of a large-volume enema set
 ^ Part | What to know
 Bag, with a scale in mL | Holds the ordered amount of warm solution. Used once and thrown out
 Tubing | Run fluid through first, to clear the air
-Clamp | Closed until the tip is in place
+Clamp | Closed until the tip is in place. Then open it slowly
 Tip | Lubricate its whole length
 Height of the bag | Height is pressure. Start at hip level. Go no higher than 30 cm above the hip, unless a high enema is ordered
 ## 10 lax_caution Table 10.11
@@ -424,12 +430,12 @@ Warnings | More than one enema in 24 hours; no fluid out after 30 minutes | Can 
 ## 10 ad Table 10.14
 = Spinal cord injury at T6 or above: the first five actions for autonomic dysreflexia
 ^ Order | What to do
-What you may see | Sudden, pounding headache. Sweating or flushing above the injury. Goose bumps, stuffy nose, blurred vision, anxiety. Systolic pressure more than 20 mmHg above the client's usual. It can also be silent, so check the pressure
+What you may see | Sudden, pounding headache. Sweating or flushing above the injury. Goose bumps, stuffy nose, blurred vision, anxiety. A slow or fast pulse. Systolic pressure more than 20 mmHg above the client's usual. It can also be silent, so check the pressure
 1 | Stop. Take your finger out
 2 | Sit them up, legs down
 3 | Loosen clothing, binders and straps
 4 | Call for help. Take the blood pressure every 1 to 2 minutes
-5 | Find the cause: bladder first (full, or a blocked catheter), then bowel
+5 | Find the cause: bladder first (full, or a blocked catheter). If the systolic pressure is still 150 mmHg or more, get it treated before anyone examines the rectum. Then check the bowel (Section 9.7)
 * Missed bowel care is itself a common cause. Keep the client's usual routine going, in hospital too.
 ## 10 output Table 10.17
 = Ileostomy output in 24 hours: how much is too much?
@@ -449,7 +455,7 @@ Little or none, with cramps | Think blockage
 4. Label now | In front of the client, before you step away. Date, time, your ID
 5. Match | Label, requisition and band all say the same person
 6. Bag and send | Specimen inside, paper in the outside pocket. Right temperature
-* Never carry empty containers that already have a label, or full containers that do not. If the label is missing or wrong, do not guess. Collect a new specimen.
+* Never carry empty containers that already have a label, or full containers that do not. The one exception is a 24-hour urine container, labelled at the start (Section 11.5). If the label is missing or wrong, do not guess. Collect a new specimen.
 ## 11 tubes Table 11.5
 = Order of draw for blood tubes
 ^ Order | Container | Additive | Used for
@@ -463,7 +469,7 @@ Little or none, with cramps | Think blockage
 ## 11 day Table 11.12
 = A 24-hour urine collection starts and ends with an empty bladder
 ^ When | What to do
-0700, day 1 | Empty the bladder. <strong>Throw this one away.</strong> Write the start time
+0700, day 1 | Empty the bladder. <strong>Throw this one away.</strong> Label the jug, with the start time
 Day and night | Save every drop in the container. Keep it cold
 0700, day 2 | Empty the bladder. <strong>Save this one.</strong> Write the end time
 Missed one, or spilled one | Tell the lab. Most often, start again with a new container
@@ -484,7 +490,7 @@ Strength | 160 mg / 5 mL (32 mg/mL) | How much is in each mL. The total in the b
 Total volume | 100 mL | How much the bottle holds
 Directions and storage | Shake well before use. Store at 15 °C to 30 °C | How to prepare and keep it
 Drug Identification Number | DIN 00000000 | 8 digits, on every medication approved for sale in Canada
-Lot number and expiry date | LOT A1234, EXP 2027-08 | Do not use it after this date
+Lot number and expiry date | LOT A1234, EXP 2027-08 | Do not use it after this date. A month alone means its last day (ISMP Canada, 2019)
 * Order: 480 mg. 480 mg ÷ 32 mg/mL = 15 mL. Does it make sense?
 ## 12 idc Table 12.9
 = Independent means two people and two separate answers
@@ -506,9 +512,9 @@ Oral syringe, marked in mL | Small doses | At the edge of the plunger that touch
 Care area | – | Medicine
 Fluid or drug | 0.9% sodium chloride IV | 0.9% sodium chloride
 Rate | 125 mL/h | 125 mL/h
-Volume to be infused (VTBI) | 125 mL/h × 8 h = 1,000 mL | 1,000 mL
-Time | 8 hours | 8 h 0 min
-* Before you press Start: right care area and drug, rate matches the order, volume is not more than the bag holds, and the time makes sense. 1,000 typed for 100.0, or mL/h typed as mg/h, can be fatal. Read the screen aloud, one field at a time, against the order and the bag label. A drug library warning means stop and check, not press again. Then trace the line, open the clamps and watch the drip chamber for the first drops.
+Volume to be infused (VTBI) | 125 mL/h × 8 h = 1,000 mL | 950 mL
+Time | 8 hours | 7 h 36 min
+* The bag holds 1,000 mL. The VTBI is set a little lower, so that the pump warns you before the bag is empty. Before you press Start: right care area and drug, rate matches the order, volume is less than the bag holds, and the time makes sense. 1,000 typed for 100.0, or mL/h typed as mg/h, can be fatal. Read the screen aloud, one field at a time, against the order and the bag label. A drug library warning means stop and check, not press again. Then trace the line, open the clamps and watch the drip chamber for the first drops.
 ## 14 gravity Table 14.11
 = One order, two sets: 125 mL/h by gravity
 ^ Point | Macrodrip, 20 drops make 1 mL | Microdrip, 60 drops make 1 mL
@@ -558,12 +564,12 @@ After the unit | Keep watching for at least 30 minutes. Reactions can start up t
 ## 14 reaction Table 14.30
 = Suspected transfusion reaction: do these in order
 ^ Order | What to do
-1. Stop | Stop the transfusion
+1. Stop | Stop the transfusion. If breathing, blood pressure or the airway is in danger, call the emergency team now, and have a second person do rows 4 and 5
 2. Keep the IV open | 0.9% sodium chloride and new tubing. Do not flush the blood in the line into the client
 3. Vital signs | And oxygen saturation. Stay with the client
 4. Check the name | Armband against the blood label and the papers
 5. Check the unit | Unit number and blood group against the papers
-6. Call | The prescriber. Call the emergency team if breathing, blood pressure or airway is in danger
+6. Call | The prescriber. Stay with the client
 7. Blood bank | Report every reaction. Keep the bag and tubing
 8. Document | Signs, times, volume given, who you called
 * Fever, chills, hives, itching, breathing trouble, low or high blood pressure, back or chest pain, red urine, or "I feel that something is wrong": think reaction, and stop first.
@@ -589,7 +595,8 @@ Getting it out | All the fluid must come out. No known end to the wound? Do not 
 = Match the dressing to the moisture
 ^ Drainage | Dressing | What it does
 Dry | Hydrogel | Adds water
-A little | Hydrocolloid or clear film | Keeps moisture in
+None, in a shallow wound | Clear film | Keeps moisture in, but holds no fluid
+A little | Hydrocolloid | Keeps moisture in, and holds a little fluid
 Moderate | Foam | Soaks up and cushions
 A lot | Alginate or gelling fibre, plus a cover | Holds a lot of fluid
 Too wet: white, soggy skin around the wound, or leaks | One that holds more, or change it sooner | –
@@ -600,13 +607,13 @@ Too dry: the dressing sticks, and it hurts to remove | Soak it off. One that hol
 ^ Step | How
 1. Breathe in slowly | Sit up, shoulders loose. Fill from the bottom of the ribs
 2. Hold and support | Hold for about 3 seconds. Press a pillow firmly on the incision
-3. Cough | Lean forward a little. Two or three short, sharp coughs
+3. Cough | Lean forward a little. Two or three firm coughs in a row
 4. Or huff | Mouth open, a long, strong "haaa", like fogging a mirror. It hurts less and tires the client less
 ## 16 zones Table 16.9
 = Peak flow zones from the client's own best: an example with a best of 400 L/min
 ^ Zone | Share of personal best | Example | What it means
 Green | 80 to 100% | 320 to 400 L/min | Keep to the plan
-Yellow | 60 to 80% | 240 to 320 L/min | Asthma is getting worse. Follow the yellow steps
+Yellow | 60 to 79% | 240 to 319 L/min | Asthma is getting worse. Follow the yellow steps
 Red | Below 60% | Below 240 L/min | Danger. Follow the red steps and get help now
 * 400 × 0.80 = 320 L/min, and 400 × 0.60 = 240 L/min. Some plans start the red zone below 50%. Use the numbers on the client's own plan.
 ## 16 trach_emerg Table 16.14
@@ -619,7 +626,7 @@ Red | Below 60% | Below 240 L/min | Danger. Follow the red steps and get help no
 5. Pass a suction catheter | It passes: the tube is open. Suction. It does not pass: the tube is blocked or out of place
 6. Still blocked: deflate the cuff | Air may now pass around the tube to the mouth
 7. Not better: the tube comes out | A trained person removes it. Give oxygen to the face and the stoma
-* Drawn from the National Tracheostomy Safety Project algorithm (McGrath et al., 2012). After removal of the voice box (laryngectomy), the neck stoma is the <strong>only</strong> airway. Give oxygen and rescue breaths at the stoma. A mask on the face does nothing.
+* Drawn from the National Tracheostomy Safety Project algorithm (McGrath et al., 2012). After removal of the voice box (laryngectomy), the neck stoma is the <strong>only</strong> airway. Give oxygen and rescue breaths at the stoma. A mask on the face does nothing. <strong>If you are not sure which kind of stoma it is, give oxygen to the face and to the stoma</strong> (NTSP, 2013).
 ## 16 depth Table 16.16
 = Depth and size: the two choices that prevent most harm from suction
 ^ Choice | What to do
@@ -627,6 +634,7 @@ Shallow: use this first | To the measured length of the tracheostomy tube, no fu
 Deep: only if shallow fails | Until it touches, then back. It can injure the airway
 Size: half or less | Half the inside diameter of the tube, or less, so that air gets past
 Worked example | Inside diameter 8 mm. Half is 4 mm. 1 Fr is about 0.33 mm, so 4 mm is 12 Fr: use 12 Fr or less
+* The size printed on a tube is not always its inside diameter, and an inner cannula narrows it (Gould, 2021). Check the package or the maker's chart.
 ## 16 seal Table 16.18
 = What the water seal tells you (turn suction off briefly if the order allows)
 ^ What you see | What it means
@@ -645,8 +653,8 @@ Does not move | A kink, a clot, a clamp, or a lung that is full again. Look at t
 ## 17 fasting Table 17.4
 = When to stop eating and drinking before anesthesia: the shortest times for a planned procedure
 ^ What | Stop
-Solid food, milk, infant formula | 6 hours before
-Breast milk | 4 hours before
+Solid food, infant formula, other milk, or breast milk with anything added to it (fortified) | 6 hours before
+Breast milk with nothing added | 4 hours before
 Clear fluids, adults | 2 hours before
 Clear fluids, infants and children | 1 hour before
 * Source: Dobson et al. (2026). These are not targets: going without fluids for much longer does no good. The order for this client decides. Clear fluids are water, juice without pulp, black tea or coffee, and clear carbohydrate drinks. Slow stomach emptying, trouble swallowing, bowel blockage or a GLP-1 drug may need a different plan: tell the anesthesia team.
@@ -710,23 +718,24 @@ Too loose | The whole hand fits | It slips down and does not squeeze well
 ^ Step | What to check or do
 1. Lying | Pain, sedation, blood pressure and pulse, leg strength
 2. Edge of the bed | 1 to 2 minutes or more. Dizzy? Colour? Blood pressure?
-3. Stand | Beside the bed, walker in reach. Blood pressure again
+3. Stand | Beside the bed for 1 to 3 minutes the first time, walker in reach. Blood pressure again
 4. Chair | A short time, a few times a day
 5. Walk | A few steps, then farther each time
 Do not start, or stop, if | Hard to wake, or confused in a new way. Severe pain, nausea or vomiting. Very fast pulse, low blood pressure, short of breath, low oxygen. A leg is weak or numb after a nerve block
-Dizzy or grey on the edge of the bed | Lie the client back down, legs up. Check blood pressure, pulse and the incision. Think of bleeding, fluids, pain and drugs. Report it, and try again later
+Dizzy or grey, sitting or standing | Lie the client back down, legs up. Check blood pressure, pulse and the incision. Think of bleeding, fluids, pain and drugs. Report it, and try again later
 ## 17 days Table 17.21
 = When to expect trouble at the incision
 ^ Days after surgery | What tends to happen
 First 48 hours | The first dressing stays on
-First days | Slight swelling and colour near the edges, then less. A firm ridge forms under the closed incision
+First days | Slight swelling and colour near the edges, then less
+5 to 9 | A firm healing ridge can be felt under the closed incision
 4 to 10 | If the edges come apart: half of cases were on these days, with day 7 in the middle
 After day 4 | If infection starts: often now, with day 9 or 10 in the middle. It can start up to 30 days after surgery, or later with an implant
 * The days come from studies of abdominal surgery (Kristensen et al., 2026; Martin et al., 2018) and from Canadian wound guidance (Tecson et al., 2025). Every client and every operation differs. Most clients are at home by then, so teach them what to look for.
 ## 18 afterfall Table 18.6
 = After a fall: assess before you move
 ^ What you find | What you do
-First, always | Stay. Call for help. Say, "Keep still." Check airway, breathing, circulation, alertness and bleeding, then head, neck, spine, hips and limbs
+First, always | Stay. Call for help. Say, "Keep still." Check airway, breathing, circulation, alertness and bleeding, then neck and spine, head, hips and limbs
 Not stable | Call the code team, or 911
 Neck or spine | Hold the head still. Wait for a trained team
 Hip, pelvis or leg | Do not stand or sit them up. Use a flat lift
@@ -754,9 +763,9 @@ Do not | Hold the client down | It can injure the client, and you
 = The seizure clock: act by the minute
 ^ Time | What to do
 First 5 minutes | Time it. Protect. Side-lying. Call for help. Suction and oxygen ready. Check glucose as soon as you safely can. Get the ordered rescue medication to the bedside
-At 5 minutes: emergency | Call the code or rapid response team, or 911. Give the benzodiazepine that is ordered, or in the directive or seizure plan. Then watch the breathing: it can slow down
+At 5 minutes: emergency | Call the code or rapid response team, or 911, if you have not called yet. Give the ordered benzodiazepine. Then watch the breathing: it can slow down
 Still going | If the first dose has not worked in 5 to 10 minutes, a second dose is usual, if it is ordered. Next: medication by vein, and a search for the cause
-* Do not wait for 5 minutes if it is a first seizure, the client is pregnant or injured, breathing is in trouble, or a second seizure starts before full recovery.
+* Do not wait for 5 minutes to <strong>call</strong> the rapid response team, or 911, if it is a first seizure, the client is pregnant or injured, breathing is in trouble, or a second seizure starts before full recovery. Give the <strong>drug</strong> when the order says. If the client is getting worse, ask for an order now.
 ## 18 stance Table 18.21
 = Where to stand: your body talks first
 ^ Point | What to do
@@ -781,7 +790,7 @@ Before the chain | Prevention and preparedness: see the decline, call early, kno
 ## 19 ladder Table 19.4
 = How fast, and who? Four levels of calling for help, with NEWS2 as the example
 ^ Level | When | What to do
-Something is changing | NEWS2 of 1 to 4, or a small worry | Tell the RN or nurse in charge. Check more often
+Something is changing | NEWS2 of 1 to 4, or a small worry | The nurse responsible assesses, and decides how often to check. An RPN consults the RN if the score is new or rising, or if the client is not stable
 Urgent review now | NEWS2 of 5 or 6, or 3 points in one sign | Call the prescriber. Check at least every hour. Ask: sepsis?
 Rapid response team | NEWS2 of 7 or more, or any team criterion, or you are very worried | Call the team number. Stay. Monitor without a break
 Code blue | Unresponsive and not breathing normally | Call the code. Start CPR. Get the AED
@@ -801,9 +810,9 @@ Door and other clients | Clears space, guides the team
 ## 19 bls Table 19.8
 = Adult basic life support for nurses: the whole sequence
 ^ Step | What to do
-1. Safe? | Look around. Gloves
+1. Safe? | Look around. Gloves, if they are within reach
 2. Unresponsive? | Tap the shoulders. Shout, "Are you OK?"
-3. Call | Code button, or 911. Send for the AED
+3. Call | Code button, or 911. Send for the AED. Protective equipment on. Client flat, CPR release pressed
 4. Breath and pulse | Both, 10 seconds at most. Gasping is not breathing
 Breathing normally, with a pulse | Recovery position if it is safe. Watch the breathing
 Pulse, not breathing normally | 1 breath every 6 seconds. Check the pulse every 2 minutes. Opioid possible? Naloxone
@@ -824,7 +833,7 @@ Adult, or child over 1 year | 5 back blows, then 5 abdominal thrusts
 Late pregnancy, or your arms do not reach around | 5 back blows, then 5 chest thrusts
 Baby under 1 year | 5 back blows, then 5 chest thrusts. Never abdominal thrusts
 Goes limp | Start CPR with 30 compressions. Look in the mouth before the breaths
-* Repeat 5 and 5 until the object comes out. Back blows now come first for everyone. This changed in Canada in October 2025.
+* Repeat 5 and 5 until the object comes out. Back blows first is new in the Heart &amp; Stroke guidelines of October 2025.
 ## 19 position Table 19.18
 = Position in anaphylaxis: lie down, and stay down
 ^ Client | Position | Why
@@ -836,9 +845,9 @@ Pregnant | On the <strong>left</strong> side | Takes the womb off the large bloo
 ## 19 epitime Table 19.19
 = After the first dose of epinephrine: the next hours
 ^ When | What to do
-0 minutes: dose 1 | Outer thigh, IM. Lie down. Call. Write the time
-5 minutes: dose 2 | If signs stay or come back. Other thigh if you can
-10 minutes: dose 3 | Still not better: IV fluid, oxygen, physician now
+0 minutes: dose 1 | Outer thigh, IM. Lie down. Call. Write the time. Oxygen if blue or short of breath
+5 minutes: dose 2 | If signs stay or come back. Other thigh if you can. Oxygen for everyone now. Still in shock: expect IV fluid
+10 minutes: dose 3 | Still not better: critical care now
 Hours | Go to hospital, even when feeling well. Watch for hours
 Up to 48 hours | A second wave can come without a new trigger. Keep 2 devices close
 * Epinephrine first. Antihistamines and steroids never replace it, and never delay it.
@@ -849,13 +858,15 @@ Up to 48 hours | A second wave can come without a new trigger. Keep 2 devices cl
 2 | Naloxone, while the breaths go on | AED as soon as it arrives
 3 | Check the pulse every 2 minutes | Naloxone, only if CPR does not stop for it
 4 | Breathe for them until they breathe well | Go on until help takes over
-* Signs: will not wake, slow or no breathing, snoring or gurgling, blue or grey lips. Shout their name, rub the breastbone, call the code or 911, and open the airway. No better in 2 to 3 minutes? Another dose, and keep breathing for them. The goal is good breathing, not a wide-awake person. Naloxone wears off before many opioids do.
+* Signs: will not wake, slow or no breathing, snoring or gurgling, blue or grey lips. Shout their name, shake the shoulders, squeeze the trapezius muscle, call the code or 911, stop any opioid pump, and open the airway. No better in 2 to 3 minutes? Another dose, and keep breathing for them. The goal is good breathing, not a wide-awake person. Naloxone wears off before many opioids do.
 ## 19 hypo Table 19.24
 = Low blood sugar: can they swallow safely?
 ^ Client | What to give | Level
-Awake, can treat themselves | 15 g of fast sugar by mouth | Level 1: 3.0 to 3.9 mmol/L. Level 2: below 3.0 mmol/L
+Awake, can treat themselves | 15 g of fast sugar by mouth | Level 1: below 3.9, down to 3.0 mmol/L. Level 2: below 3.0 mmol/L
 Needs help, can swallow | 20 g of fast sugar by mouth. Call for help | Level 3: confused or drowsy, at any number
-Cannot swallow, or will not wake | <strong>Nothing by mouth.</strong> Glucagon or IV glucose. Call the team or 911. On the side, airway open. Awake again? Sugar by mouth | Level 3
+Awake, but NPO | <strong>Nothing by mouth on your own decision.</strong> Follow the directive for NPO clients: usually IV glucose, or glucagon if no IV can be started. Call the prescriber now | Any level
+Awake, on thickened fluids | No juice, pop or sugar in water. The form of sugar that the care plan or directive names: 15 g, or 20 g if they need help | Any level
+Cannot swallow, or will not wake | <strong>Nothing by mouth.</strong> IV glucose if there is a working IV, or glucagon if there is not. Call the team or 911. On the side, airway open. Awake again? Sugar by mouth | Level 3
 * Low is below 3.9 mmol/L, or signs with no meter. Test again in 15 minutes. Still below 3.9? Give 15 g more, and repeat until it is 3.9 mmol/L or higher. Then have the next meal if it is due. If the meal is more than 1 hour away, have a snack with 15 g of carbohydrate and some protein. Ask why it happened.
 ## 20 nbranges Table 20.2
 = A healthy full-term newborn at rest in the first day, and when to call
@@ -872,7 +883,7 @@ Tone | Limbs bent, moves all four, wakes to feed | Floppy, very stiff, jerking, 
 Pass | 95% or more in the hand and the foot, and a difference of 3% or less | A pass does not rule out every heart problem
 Repeat | 90% to 94%, or a difference of more than 3% | Repeat in 1 hour. The third time, it is a fail
 Fail | Under 90% in the hand or the foot | Call now
-* Source: Narvey et al. (2017). The baby is warm, awake and calm. Do not use the left hand. Use a soft wrap-around sensor made for newborns, never a finger clip. A baby who looks ill needs help, not a screen.
+* Source: Narvey et al. (2017). The baby is warm, awake and calm. Do not use the left hand. Use a soft wrap-around sensor made for newborns, never a finger clip. These numbers are only for this screen. Otherwise, or if the baby looks ill, use Table 20.2: under 92%, call now.
 ## 20 growth Table 20.8
 = Reading a growth chart: one dot is a number, and several dots show growth
 ^ Pattern | What it means
@@ -896,9 +907,9 @@ Alba | Cream, from about day 10
 ^ Age | Wet diapers | Stools
 Day 1 | 1 or more | 1 or more, black and sticky
 Days 2 to 3 | 2 to 3 | 1 or more, black to green-brown
-Days 3 to 5 | 3 to 5 | 3 to 4, changing to yellow
+Day 4 | 3 to 5 | 3 to 4, changing to yellow
 Days 5 to 7 | 4 to 6 | 3 to 6, yellow, soft, seedy
-* Source: PHAC (2019). A day later than this is a reason to look at a feed, not a reason to frighten the parent. Call the provider for fewer than this, orange or brick-red stains after day 3, a baby too sleepy to feed, or a baby who is yellow.
+* Source: PHAC (2019), where the rows overlap on days 3 and 5. Fewer than this, or orange or brick-red stains after day 3: watch a full feed now, and tell the provider the same day. Call right away if the baby is also too sleepy to feed, or is yellow.
 ## 20 pedranges Table 20.15
 = Resting heart rate and breathing rate by age
 ^ Age | Heartbeats a minute | Breaths a minute
@@ -966,14 +977,14 @@ True urine output | = 450 mL
 3. Care for the body | Only when you know who is in charge. Is it a coroner's case? Ask before you move, wash or remove anything | The nurse
 Stop: tell the coroner | Violence, accident, fall, overdose or suicide. Sudden and unexpected. Possible negligence or malpractice. During or after pregnancy, and linked to it. Every death in a long-term care home | The coroner decides
 Also call, within 1 hour | Trillium Gift of Life Network, 1-877-363-8456, if the person was 79 or younger, in a designated hospital | You do not raise donation with the family
-* Sources: CNO (n.d.); <em>Coroners Act</em>, s. 10; Trillium Gift of Life Network (2026). These are common examples, not the whole list in the law.
+* Sources: CNO (n.d.); <em>Coroners Act</em>, s. 10; Trillium Gift of Life Network (2026b). These are common examples, not the whole list in the law.
 ## 20 twopaths Table 20.30
 = Two paths for care of the body: decide which one before you touch anything
 ^ Expected death, no coroner | Coroner's case, or not sure
 Family may help, and may take time | Do not wash or change clothes
-Lay flat, one pillow under the head | Do not remove tubes, lines or drains
+Any defibrillator off first. Lay flat, one pillow under the head | Do not remove tubes, lines or drains
 Close the eyes. Dentures in | Do not empty or throw out anything
-Remove tubes and lines, as policy says | Do not tidy the room or the bed
+Remove or clamp tubes and lines, as policy says | Do not tidy the room or the bed
 Wash, dress, clean pads | Stop the pumps, and leave them connected
 Follow the family's faith and customs | Cover with a clean sheet
 ID band on wrist or ankle | Wait for the coroner's instructions

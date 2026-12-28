@@ -261,22 +261,21 @@
  },
  {
   "slug": "latch",
-  "commons_title": "Breastfeeding - Incorrect vs Correct Latch-On.png",
-  "file": "cns20_latch_trim.jpg",
-  "width": 993,
-  "height": 507,
-  "licence": "CC BY-SA 4.0",
-  "licence_url": "https://creativecommons.org/licenses/by-sa/4.0",
-  "author": "BruceBlaus",
-  "change": "Cropped.",
-  "crop": [
-   0.0,
-   0.15,
-   0.97,
-   0.81
-  ],
-  "alt": "Two drawings of a baby at the breast, from the side. On the left, labelled incorrect latch-on, the lower lip is tucked in. On the right, labelled correct latch-on, the mouth is wide open, the lower lip turns out, and the chin touches the breast.",
-  "caption": "Look at the lower lip and the chin. A good latch has a wide mouth, the lower lip turned out, and the chin in the breast."
+  "commons_title": null,
+  "file": "cns20_latch_steps_photo.jpg",
+  "width": 1299,
+  "height": 733,
+  "licence": "Public domain",
+  "author": "U.S. Department of Agriculture, WIC Breastfeeding Support",
+  "source": {
+   "kind": "Drawings",
+   "title": "Steps to a Good Latch (Figure 20.10)",
+   "author": "U.S. Department of Agriculture, WIC Breastfeeding Support",
+   "place": "Maternal-Newborn Nursing (OpenStax)",
+   "url": "https://openstax.org/books/maternal-newborn-nursing/pages/20-1-physiologic-changes-during-the-postpartum-period",
+   "licence": "Public domain",
+   "licence_url": "https://creativecommons.org/publicdomain/mark/1.0/"
+  }
  },
  {
   "slug": "express",

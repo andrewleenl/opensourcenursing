@@ -11,7 +11,7 @@ SUMMARY = '''<h2 id="takeaways">Key takeaways</h2>
 <li><strong>Irrigate only if you can see the base.</strong> Use a 30 or 35 mL syringe with an 18 or 19 gauge tip, held about 10 to 15 cm away. What goes in must come out.</li>
 <li><strong>Pack loosely, in one piece, with a tail.</strong> Count out, count in, and write both down. No wet-to-dry gauze.</li>
 <li><strong>Match the dressing to the drainage.</strong> Keep dry, stable eschar dry when blood flow is poor.</li>
-<li><strong>Drains: empty, wipe, flatten, plug.</strong> A round bulb has no suction. Sudden bright red drainage is bleeding until proven otherwise.</li>
+<li><strong>Drains: look often. Empty, wipe, flatten, plug.</strong> A round bulb has no suction. Sudden bright red drainage is bleeding until proven otherwise.</li>
 <li><strong>Sutures and staples need an order.</strong> Take out every second one first, and stop if the edges open.</li>
 <li><strong>Evisceration:</strong> call for help, knees bent, moist sterile cover, nothing by mouth. Do not push anything back in.</li>
 <li><strong>NPWT:</strong> check the foam, film, tube, pump and canister. Bright red blood: pump off, leave the dressing, press, call. Never leave sealed foam without suction for more than 2 hours.</li>
@@ -74,12 +74,12 @@ Q = [
   rat="<strong>A, C and E are correct.</strong> <strong>A:</strong> in some settings outside hospitals, competent RPNs may initiate this care when the conditions in the regulation are met and the employer allows it (O. Reg. 275/94, s. 15.1). <strong>C:</strong> a wound is irrigated only when its end is known (BCPNSWC, 2015; WRHA, 2026). <strong>E:</strong> packing that cannot be found must be reported, so that the wound can be examined (Tecson et al., 2025). <strong>B</strong> is incorrect: in a hospital, an order or directive is always needed (CNO, {y:scope}). <strong>D</strong> is incorrect: tight packing hurts and slows healing. It should be loose, and touch every wall. <strong>F</strong> is incorrect: since July 1, 2023, the list is the same for RNs and RPNs."),
  dict(id="q5", tag="Core", level="Analyzing", skill=["15.9"],
   stem="What should Nadia do?",
-  opts=["Remove the foam, count 2 pieces, clean the wound, and call for orders",
-        "Plug in the pump, and restart it at 125 mmHg until the next planned change",
+  opts=["Take out the 2 pieces of foam, irrigate, cover with moist gauze, and call for orders",
+        "Plug in the pump, and restart it at 125 mmHg until the next planned dressing change",
         "Restart it at 150 mmHg for the first hour, and then go back to 125 mmHg",
         "Patch the film with a second layer, and restart the pump at 125 mmHg"],
   ans=["a"],
-  rat="<strong>A is correct.</strong> The pump has been off for more than 4 hours. The maker says never to leave the dressing in place for more than 2 hours without active therapy: take it out, irrigate the wound, and put on new foam or another dressing, as the prescriber decides (KCI, 2007). The foam is counted, so that none is left behind. <strong>B</strong> is incorrect: this would put suction on foam that has held warm, wet fluid for hours, and nobody would have seen the wound. <strong>C</strong> is incorrect: nobody ordered 150 mmHg, and it does not make up for lost time. <strong>D</strong> is incorrect: the film is still sealed. The battery was the problem. Nadia also teaches the family to plug the pump in at night, and gives them a number to call."),
+  rat="<strong>A is correct.</strong> The pump has been off for more than 4 hours. The maker says never to leave the dressing in place for more than 2 hours without active therapy: take it out, irrigate the wound, and put on new foam or another dressing, as the prescriber decides (KCI, 2007). The foam is counted, so that none is left behind. A moist dressing covers the wound while Nadia waits for orders. <strong>B</strong> is incorrect: this would put suction on foam that has held warm, wet fluid for hours, and nobody would have seen the wound. <strong>C</strong> is incorrect: nobody ordered 150 mmHg, and it does not make up for lost time. <strong>D</strong> is incorrect: the film is still sealed. The battery was the problem. Nadia also teaches the family to plug the pump in at night, and gives them a number to call."),
  dict(id="p1", tag="Core", level="Applying", skill=["15.6"],
   stem="A client with poor circulation has a hard, dry, black patch on the left heel. It is firmly attached. There is no redness, softness or drainage. Which care is best?",
   opts=["Apply a hydrogel once a day to soften the patch",
@@ -87,7 +87,7 @@ Q = [
         "Soak the heel in warm water twice a day, and dry it well",
         "Cover it with a hydrocolloid, and change it once a week"],
   ans=["b"],
-  rat="<strong>B is correct.</strong> Dry, stable eschar on a limb with poor blood flow acts as a natural cover. It is kept dry, and not removed (BCPNSWC, 2015; Norton et al., 2025). <strong>A</strong>, <strong>C</strong> and <strong>D</strong> are incorrect: each one adds or traps moisture. The eschar softens, germs get in, and there is not enough blood flow to heal the open wound underneath. If it becomes soft, wet or smelly, or the edge changes colour, report it the same day."),
+  rat="<strong>B is correct.</strong> Dry, stable eschar on a limb with poor blood flow acts as a natural cover. It is kept dry, and not removed (BCPNSWC, 2015; Norton et al., 2025). <strong>A</strong>, <strong>C</strong> and <strong>D</strong> are incorrect: each one adds or traps moisture. The eschar softens, germs get in, and there is not enough blood flow to heal the open wound underneath. If it becomes soft, wet or smelly, or the edge changes colour or feels hot, report it right away."),
  dict(id="p2", tag="Core", level="Applying", skill=["15.2"],
   stem="A nurse has put on the first sterile glove. How should the nurse pick up the second one?",
   opts=["With the bare hand, by the folded edge of the cuff",
@@ -210,6 +210,7 @@ TERMS = list({
  "Primary intention": "Healing of a wound whose edges have been closed.",
  "Secondary intention": "Healing of a wound that is left open, and fills from the bottom up.",
  "Serosanguineous": "Thin and pink: a mix of clear fluid and blood.",
+ "Skin tear": "A wound made by a bump, a pull, rough handling or tape, often with a flap of skin still attached.",
  "Slough": "Soft, yellow, tan or grey dead tissue on a wound.",
  "Sterile field": "An area free of living germs, from which sterile supplies are used.",
  "Strike-through": "Fluid soaking through a drape or dressing, which gives germs a path.",
@@ -232,6 +233,7 @@ REFS = [
  'Centre intégré de santé et de services sociaux des Laurentides. (2021). <em>Information about V.A.C. therapy (ActiV.A.C.)</em> [Patient education sheet]. ' + link("https://www.santelaurentides.gouv.qc.ca/fileadmin/internet/cisss_laurentides/A_propos_de_nous/Documentation/Depliants_Feuillets/ANGLAIS/en_pub_the__rapie_par_pression_ne__gative__Acti_V.A.C_.pdf"),
  ref("rn"), ref("scope"), ref("rpn"),
  'Dalstrom, D. J., Venkatarayappa, I., Manternach, A. L., Palcic, M. S., Heyse, B. A., &amp; Prayson, M. J. (2008). Time-dependent contamination of opened sterile operating-room trays. <em>The Journal of Bone and Joint Surgery, 90</em>(5), 1022–1025. ' + doi("10.2106/JBJS.G.00689"),
+ 'Deb, S., Leis, J. A., &amp; Mason, S. A. (2024). Necrotizing soft-tissue infections caused by invasive group A <em>Streptococcus</em>. <em>CMAJ, 196</em>(38), E1291. ' + doi("10.1503/cmaj.240267"),
  'Dhoonmoon, L., Nair, H. K. R., Abbas, Z., Andrews, E., McConnie, S., Pearson, J., Waheed, M., &amp; Wijeyaratne, M. (2023). <em>Wound care and skin tone: Signs, symptoms and terminology for all skin tones</em>. Wounds International. ' + link("https://woundsinternational.com/wp-content/uploads/2023/05/MULTI23_CD_SkinTones_WINT-web.pdf"),
  'Dumville, J. C., Gray, T. A., Walter, C. J., Sharp, C. A., Page, T., Macefield, R., Blencowe, N., Milne, T. K., Reeves, B. C., &amp; Blazeby, J. (2016). ' + coch(2016, 12, "Dressings for the prevention of surgical site infection.", "CD003091.pub4"),
  'Ernstmeyer, K., &amp; Christman, E. (Eds.). (2023). <em>Nursing skills</em> (2nd ed.). WisTech Open. ' + link("https://wtcs.pressbooks.pub/nursingskills/"),
@@ -247,6 +249,7 @@ REFS = [
  'KCI. (2007). <em>V.A.C. therapy safety information</em> (330270 Rev B). ' + link("https://mail.uhms.org/images/Manufacturers-Notices/kci_vac_safety_information.pdf"),
  'National Institute for Health and Care Excellence. (2020). <em>Surgical site infections: Prevention and treatment</em> (NICE guideline NG125; original work published 2019). ' + link("https://www.nice.org.uk/guidance/ng125"),
  'NHS Borders. (2025, February 27). <em>Suture and staple removal</em>. Right Decisions. ' + link("https://www.rightdecisions.scot.nhs.uk/nhs-borders-clinical-guidelines/nursing/suture-and-staple-removal"),
+ 'Nokaneng, E., Heerschap, C., Thayer, D., Ousey, K., Holloway, S., LeBlanc, K., Netsch, D., Vance, H., Emmons, K. R., &amp; Woo, K. (2025). <em>Best practice recommendations for the prevention and management of skin tears in aged skin</em> (2nd ed.). Wounds International. ' + link("https://woundsinternational.com/wp-content/uploads/2025/05/ISTAP25_CD_Skin-tears_WINT_web.pdf"),
  'Norman, G., Shi, C., Goh, E. L., Murphy, E. M., Reid, A., Chiverton, L., Stankiewicz, M., &amp; Dumville, J. C. (2022). ' + coch(2022, 4, "Negative pressure wound therapy for surgical wounds healing by primary closure.", "CD009261.pub7"),
  'Norman, G., Westby, M. J., Rithalia, A. D., Stubbs, N., Soares, M. O., &amp; Dumville, J. C. (2018). ' + coch(2018, 6, "Dressings and topical agents for treating venous leg ulcers.", "CD012583.pub2"),
  'Norton, L., Parslow, N., Ho, C., O\'Sullivan-Drombolis, D., Rogers, A., Parsons, A., &amp; Moss, L. (2025). Best practice recommendations for the prevention and management of pressure injuries. ' + WCED + doi("10.56885/GRYI5585"),
@@ -265,6 +268,7 @@ REFS = [
  'Sault College. (n.d.). Measurement. In <em>Skin and wound care for health care professionals</em>. eCampusOntario. Retrieved December 19, 2026, from ' + link("https://ecampusontario.pressbooks.pub/skinandwoundcare/chapter/measurement/"),
  'Solventum. (2026a). <em>Application guide: Dressing application reference guide</em> (US_70-2013-1353-6). ' + link("https://assets.solventum.com/is/content/mmmspinco/msd-actwc-vac-therapy-dressing-app-guide-gbl-us-70-2013-1353-6pdf"),
  'Solventum. (2026b). <em>Using Solventum ActiV.A.C. therapy at home</em> (US_EN_70-2013-1924-4). ' + link("https://www.solventum.com/content/dam/public/language-masters/en/msb/document/2021/vac-therapy-patient-guide-slim-brochure-ms-npwt-en-us.pdf"),
+ 'Southern Health-Santé Sud. (2022, December 12). <em>Negative pressure wound therapy (NPWT)</em> (Policy CLI.4110.PL.026). ' + link("https://staffnet.southernhealth.ca/wp-content/uploads/Negative-Pressure-Wound-Therapy-Policy.pdf"),
  'Tecson, A., Lewis, K., Somayaji, R., Arsenault, A., Fry, N. J., &amp; Kuhnke, J. L. (2025). Best practice recommendations for the prevention and management of surgical wound complications. ' + WCED + doi("10.56885/PULG8219"),
  'Thompson Rivers University. (2018). <em>Clinical procedures for safer patient care</em>. BCcampus. ' + link("https://pressbooks.bccampus.ca/clinicalproceduresforsaferpatientcaretrubscn/"),
  'Toon, C. D., Lusuku, C., Ramamoorthy, R., Davidson, B. R., &amp; Gurusamy, K. S. (2015). ' + coch(2015, 9, "Early versus delayed dressing removal after primary closure of clean and clean-contaminated surgical wounds.", "CD010259.pub3"),

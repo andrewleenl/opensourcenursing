@@ -46,7 +46,7 @@ INTRO = '''<p>Nurses give injections every day. An injection puts a medication p
 <li><strong>Multi-dose vials</strong> are for one client whenever possible. Write the client's name and the date you first opened it. Discard it after 28 days, or when the manufacturer says, whichever comes first. Discard any open vial that has no date.</li>
 <li><strong>Insulin pens</strong> are for one client only, even with a new needle (Berard et al., 2020).</li>
 </ul>
-<p>Never recap, bend or break a used needle (PIDAC, 2026). Set off the safety device (<a href="#fig-safety_needles">{{ref:safety_needles}}</a>), and drop the needle into a sharps container right where you are (<a href="#fig-sharps_wall">{{ref:sharps_wall}}</a>). Before you start, check that you can see the container, reach it, and that it has room (Berard et al., 2020). If you are stuck by a needle, act at once: follow Section 2.8.</p>
+<p>Never recap, bend or break a used needle (PIDAC, 2026). Set off the safety device (<a href="#fig-safety_needles">{{ref:safety_needles}}</a>), and drop the needle into a sharps container right where you are (<a href="#fig-sharps_wall">{{ref:sharps_wall}}</a>). Keep a clean needle capped until you inject. If you must cover it again, use a one-handed scoop: lay the cap on a hard surface, and slide the needle in (Ernstmeyer &amp; Christman, 2023). Before you start, check that you can see the container, reach it, and that it has room (Berard et al., 2020). If you are stuck by a needle, act at once: follow Section 2.8.</p>
 {{fig:sharps_wall}}
 {{fig:safety_needles}}
 
@@ -55,8 +55,8 @@ INTRO = '''<p>Nurses give injections every day. An injection puts a medication p
 <ul>
 <li><strong>Allergies.</strong> Ask about latex too, if the stopper or the equipment contains it.</li>
 <li><strong>The product.</strong> Check the expiry date. Look at it: is it clear or cloudy, as it should be? Are there bits in it, or a change of colour? For a multi-dose vial, check the date it was opened.</li>
-<li><strong>What the medication needs you to assess.</strong> Check the blood glucose and the meal before insulin. Look for bleeding before a blood thinner.</li>
-<li><strong>High-alert medications.</strong> Insulin and heparin can cause severe harm in error. Many agencies ask for an <strong>independent double check</strong>. A second nurse checks the order, the product and the dose alone, without being told the answer (ISMP Canada, 2005). See Section 12.2, and follow your agency's list.</li>
+<li><strong>What the medication needs you to assess.</strong> Check the blood glucose before insulin, and the meal before mealtime insulin. Look for bleeding before a blood thinner.</li>
+<li><strong>High-alert medications.</strong> Insulin, heparin and opioids can cause severe harm in error. Many agencies ask for an <strong>independent double check</strong>. A second nurse checks the order, the product and the dose alone, without being told the answer (ISMP Canada, 2005). See Section 12.2, and follow your agency's list.</li>
 </ul>
 ''' + box("safety", "units are not millilitres", '''<p>ISMP Canada described a nurse who drew up 0.68 mL of regular insulin in a tuberculin syringe. The order was for 6.8 units. The right volume was 0.068 mL, so the client's dose was ten times too high (Koczmara et al., 2004). Insulin is measured in units, in an insulin syringe or a pen. Write "units" in full. Never write "U": it can look like a zero.</p>''') + '''
 
@@ -65,7 +65,7 @@ INTRO = '''<p>Nurses give injections every day. An injection puts a medication p
 <p>Pain matters. A person who fears needles may avoid care. These methods have evidence behind them:</p>
 <ul>
 <li><strong>For vaccines in children:</strong> do not aspirate. Give the most painful vaccine last. Hold the young child, or let the parent breastfeed. Children 3 years and older, and adults, sit up. Offer a numbing cream before the visit. Say what will happen (PHAC, 2026b).</li>
-<li><strong>For adults:</strong> press firmly on the site just before an intramuscular injection, and use the ventrogluteal site rather than the dorsogluteal site. Both reduced pain in a systematic review (Ayinde et al., 2021).</li>
+<li><strong>For adults:</strong> press firmly on the site for a few seconds before you clean it for an intramuscular injection, and use the ventrogluteal site rather than the dorsogluteal site. Both reduced pain in a systematic review (Ayinde et al., 2021).</li>
 <li>A relaxed muscle, a dry site and a quick, smooth insertion also help.</li>
 </ul>
 
@@ -73,11 +73,11 @@ INTRO = '''<p>Nurses give injections every day. An injection puts a medication p
 <p>To <strong>aspirate</strong> is to pull back on the plunger after the needle is in, to look for blood. You may still see it taught. The evidence does not support it at the deltoid, ventrogluteal and vastus lateralis sites. It makes the injection slower and more painful (Sisson, 2015). Do not aspirate before vaccines (PHAC, 2026b). It is not needed for subcutaneous injections such as insulin and heparin (Doyle &amp; McCutcheon, 2015). If a product monograph or agency policy asks you to aspirate for one drug, follow it.</p>
 
 <h2 id="routine">Before and after every injection</h2>
-<p>Every skill in this chapter starts and ends with the same routine (Section 1.1). For an injection, it includes:</p>
+<p>Prepare and label the dose first, in a clean, quiet place (Table 12.6, steps 1 to 9). Then go to the client. Every injection starts and ends at the bedside with the same routine (Section 1.1). It includes:</p>
 <ol>
-<li><strong>Before:</strong> check the order and the medication. Clean your hands. Gather the equipment, and put a sharps container within reach. Introduce yourself, and identify the client with two identifiers. Explain the injection, and ask for consent. Give privacy. Position the client, and raise the bed to a safe height.</li>
+<li><strong>Before:</strong> bring the labelled dose and the equipment, and put a sharps container within reach. Clean your hands. Introduce yourself, and identify the client with two identifiers. Do the third check: your label against the MAR. Explain the injection, and ask for consent. Give privacy. Position the client, and raise the bed to a safe height.</li>
 <li><strong>Gloves:</strong> do a point-of-care risk assessment (Section 2.3). Wear clean gloves if you might touch blood, if the skin on your hands is broken, or if agency policy asks for them. The <em>Canadian Immunization Guide</em> does not ask for gloves for most vaccines (PHAC, 2026b). Gloves never replace hand hygiene.</li>
-<li><strong>After:</strong> discard the sharp where you stand. Take off your gloves and clean your hands. Leave the client safe, with the call bell in reach. Watch for the effect, and for a reaction. After a vaccine, the client stays for at least 15 minutes (PHAC, 2026b).</li>
+<li><strong>After:</strong> discard the sharp where you stand. Take off your gloves and clean your hands. Leave the client safe, with the call bell in reach. Watch for the effect, and for a reaction. On darker skin, redness can be hard to see: compare with the skin nearby, and feel for heat, swelling and firmness (Section 6.1). After a vaccine, the client stays for at least 15 minutes (PHAC, 2026b). Tell them to call if they have a reaction later, because you may have to report it (Section 13.8).</li>
 </ol>
 <p>Chart every injection right after you give it: the medication, dose, route, <strong>site</strong>, time and your name. The site helps the next nurse to rotate sites, and to find the cause of a later reaction.</p>
 '''

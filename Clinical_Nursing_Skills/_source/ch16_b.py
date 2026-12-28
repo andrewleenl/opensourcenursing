@@ -40,9 +40,9 @@ BREATHING = skill_open('''<p>After surgery, pain, opioids and lying still make p
 <h2 id="{ID}-report">What to report</h2>
 <p>Report at once: new shortness of breath, a breathing rate that keeps rising, SpO₂ below the target, chest pain, fresh blood in the mucus, or an incision that opens or leaks after a cough. Report the same shift: a fever, thick yellow or green mucus, or a client who cannot do the exercises because of pain.</p>
 ''' + sbar("\"This is Priyanka, RPN on 4 East. I'm calling about Mr. Desmond Tull in bed 6. He can't take a deep breath because of pain, and his oxygen need is going up.\"",
-"\"He had an open bowel resection yesterday. He has oral hydromorphone as needed, and he last had it 5 hours ago.\"",
-"\"His pain is 8 out of 10 when he coughs. His respirations are 24 and shallow. His SpO₂ was 95% on room air this morning. It is 91% now. The breath sounds are quiet at both bases. I think he is getting atelectasis because his pain is not controlled.\"",
-"\"I'd like you to come and assess him now. Can we review a regular dose for pain, and start oxygen under the directive with a target of 92 to 96%?\"") + '''
+"\"He had an open bowel resection yesterday. He has oral hydromorphone as needed. His last dose was 5 hours ago, so I gave him one just now.\"",
+"\"He is alert. His pain is 8 out of 10 when he coughs. His respirations are 24 and shallow. His SpO₂ was 95% on room air this morning. It is 91% now. The breath sounds are quiet at both bases. I think he is getting atelectasis because his pain is not controlled.\"",
+"\"I've started oxygen under the directive, with a target of 92 to 96%. I'd like you to come and assess him now. Can we review a regular dose for pain?\"") + '''
 <h2 id="{ID}-doc">Documentation example</h2>
 ''' + doc("1015 Pain 3/10 at rest, 4/10 with cough, 40 min after oral analgesic. Sitting in chair. 10 slow deep breaths with 3-second hold, then 3 coughs with pillow over abdominal incision. Small amount of thin white mucus. Incentive spirometer 1,250 mL (1,000 mL at 0800). Resp 18, SpO₂ 95% on room air. Breath sounds quieter at both bases, improved after cough. No dizziness. Incision dry, edges together. Client says they will do a set every hour while awake; return demonstration correct. Walked 20 m with one-person assist. ——— P. Sandhar, RPN")
 
@@ -62,7 +62,8 @@ OXYGEN = skill_open('''<p>Oxygen therapy treats <strong>hypoxemia</strong>, whic
  ("Most adults", "94 to 98%", "British Thoracic Society (BTS) (O'Driscoll et al., 2017); American Association for Respiratory Care (Piraino et al., 2022)"),
  ("Most acutely ill adults", "90 to 94%. <strong>No higher than 96%</strong>", "BMJ guideline panel (Siemieniuk et al., 2018)"),
  ("At risk of carbon dioxide retention", "<strong>88 to 92%</strong>", "All four guidelines"),
- ("Critical illness, such as shock or cardiac arrest", "Start with a reservoir mask at 15 L/min, then titrate down", "BTS (O'Driscoll et al., 2017)"),
+ ("Critical illness, such as shock, in a client who <strong>is breathing</strong>", "Start with a reservoir mask at 15 L/min, then titrate down", "BTS (O'Driscoll et al., 2017)"),
+ ("Cardiac arrest, or a client who is <strong>not breathing, or only gasping</strong>", "Not a reservoir mask: it does not breathe for the client. Call a code. Give breaths with a <strong>bag-valve-mask and oxygen</strong>, with CPR if there is no pulse", "Sections 19.2 and 19.6"),
 ], "The target in your client's order comes first. These ranges are for adults.") + '''
 <h3>Who is at risk of holding on to carbon dioxide?</h3>
 <p>People with moderate or severe COPD, especially if they have had high carbon dioxide before. Others are people with severe obesity and slow, shallow breathing, muscle weakness, or major chest wall deformity. Only a small number of people with COPD are sensitive (CRTO, 2022). Do not guess from the diagnosis. Ask: is there a target in the order, an oxygen alert card, or a blood gas result?</p>
@@ -75,9 +76,10 @@ OXYGEN = skill_open('''<p>Oxygen therapy treats <strong>hypoxemia</strong>, whic
  ("Simple mask", "5 to 10 L/min. The concentration changes with breathing.", "<strong>Never under 5 L/min</strong>: the client breathes their own carbon dioxide again."),
  ("Venturi mask", "A fixed 24 to 50%. Each adapter has its own flow, for example 24% at 2 L/min and 28% at 4 L/min.", "Best when the exact amount matters, as in COPD. <strong>Read the flow printed on the adapter.</strong> Keep the air windows open."),
  ("Non-rebreather (reservoir) mask", "High concentration. Usually 10 to 15 L/min, enough to keep the bag at least two-thirds full on a breath in.", "For serious low oxygen. A short-term device, and a reason to call for help now."),
+ ("Tracheostomy mask (collar)", "Sits over the tube in the neck. The concentration is set on the nebulizer or heated humidifier. A Venturi adapter can be used for a short trip.", "Always with humidity (Section 16.6). Keep it over the tube, and keep water in the tubing away from the client."),
  ("Heated high-flow nasal oxygen", "10 to 60 L/min, 30 to 100%", "Needs special training, an RRT and close monitoring."),
 ], "Sources: Alberta Health Services (2026); CRTO (2022); O'Driscoll et al. (2017). Venturi flows and colours differ between makers.") + '''
-<p>Nasal prongs and simple masks are <strong>low-flow</strong> devices. Room air mixes in with every breath. A client who breathes fast and hard pulls in more air and gets a lower concentration, so a chart that says "2 litres is 28%" is only a rough guess. A Venturi mask mixes air and oxygen in a fixed ratio at a high total flow.</p>
+<p>Nasal prongs and simple masks are <strong>low-flow</strong> devices. Room air mixes in with every breath. A client who breathes fast and hard pulls in more air and gets a lower concentration, so any chart of the <strong>FiO₂</strong> is only a rough guess: 24 to 44% with prongs, 35 to 50% with a simple mask, and 60 to 80% with a non-rebreather (Ernstmeyer &amp; Christman, 2023b). A Venturi mask mixes air and oxygen in a fixed ratio at a high total flow.</p>
 {{fig:prongs}}
 {{fig:venturi}}
 {{fig:nrb}}
@@ -94,17 +96,23 @@ OXYGEN = skill_open('''<p>Oxygen therapy treats <strong>hypoxemia</strong>, whic
  (False, "Fit the device. <strong>Prongs:</strong> check that the nostrils are not blocked. Curve down (<a href=\"#fig-prongs\">{{ref:prongs}}</a>), tubing over the ears, snug under the chin.", "Prongs work less well when mucus or another tube blocks the nose.", "Alberta Health Services (2026)"),
  (True, "<strong>Simple mask:</strong> never under 5 L/min.", "A low flow means the client breathes in their own carbon dioxide.", "Alberta Health Services (2026)"),
  (True, "<strong>Venturi:</strong> flow as printed (<a href=\"#fig-venturi\">{{ref:venturi}}</a>).", "The adapter needs at least the flow printed on it to give its concentration.", "Alberta Health Services (2026)"),
- (True, "<strong>Non-rebreather:</strong> fill the bag first (<a href=\"#fig-nrb\">{{ref:nrb}}</a>), then keep it from collapsing on a breath in.", "A flat bag means the client breathes in their own carbon dioxide.", "Alberta Health Services (2026)"),
+ (True, "<strong>Non-rebreather:</strong> fill the bag first (<a href=\"#fig-nrb\">{{ref:nrb}}</a>), then keep it at least two-thirds full on a breath in.", "A flat bag means the client breathes in their own carbon dioxide.", "Alberta Health Services (2026)"),
  (False, "Stay and watch the SpO₂ for <strong>at least 5 minutes</strong> after you start or change oxygen. Look at the client as well.", "It takes a few minutes for the saturation to settle.", "O'Driscoll et al. (2017)"),
- (True, "<strong>Below the range?</strong> Check the device, the tubing and the position.", "The cause may be simple.", "Alberta Health Services (2026)"),
- (False, "Then go up one step.", "Small steps show how much the client needs.", "Alberta Health Services (2026)"),
+ (True, "<strong>Below the range?</strong> Quickly check the device, the tubing and the position, and go up one step (see under this table) if it is still low. In distress, go up first and check second.", "The cause may be simple. If not, the client needs more oxygen.", "Alberta Health Services (2026); O'Driscoll et al. (2017)"),
  (True, "If the need keeps rising, call the RN, the RRT or the rapid response team.", "A rising oxygen need is a warning sign, even if the SpO₂ looks fine.", "Alberta Health Services (2026)"),
- (True, "<strong>Above the range, or at the top of it for 4 to 8 hours, and stable?</strong> Go down one step. Watch for 5 minutes again.", "Extra oxygen adds risk and hides a client who is getting worse.", "O'Driscoll et al. (2017); Alberta Health Services (2026)"),
+ (True, "<strong>Above the range, go down one step now</strong> (see under this table). If the client is stable, also go down one step after 4 to 8 hours at the top of the range. Watch for 5 minutes again.", "Extra oxygen adds risk and hides a client who is getting worse.", "O'Driscoll et al. (2017); Alberta Health Services (2026)"),
  (False, "<strong>Stopping:</strong> step down to 1 to 2 L/min first. Stop when the SpO₂ is in range on two checks in a row. Watch for 5 minutes on room air, and check again at 1 hour.", "Most people who will need oxygen again show it early.", "O'Driscoll et al. (2017)"),
  (False, "Protect the skin: look at the ears, cheeks and nose every shift. Pad the tubing. Use water-based products on dry lips and nose. Offer mouth care (Section 4.3).", "Tubing causes pressure injuries. Oxygen is dry.", "Agency policy; Bauters et al. (2016)"),
  (True, "Teach fire safety to the client and visitors: no smoking or vaping, no flames, no oily products.", "Things burn faster and hotter in oxygen.", "Ontario Office of the Fire Marshal (2026)"),
  (False, "Do the after-care routine. Document the device, the flow, the target, the SpO₂ and the response.", "An SpO₂ means nothing without the oxygen that it took.", "Standard nursing practice"),
 ]) + '''
+<h3>How big is one step?</h3>
+<p>This is an example, from the British flow chart for hospital wards (O'Driscoll et al., 2017). Your order or directive comes first, and it says how high you may go. Wait at least 5 minutes at each step. If the SpO₂ drops suddenly or the client is in distress, do not wait: go up, and call.</p>
+<ul>
+<li><strong>Most adults:</strong> nasal prongs at 1 L/min, then 2, then 4. Next, prongs or a simple mask at 5 to 6 L/min. Then a simple mask at 7 to 10 L/min. The last step is a non-rebreather mask at 15 L/min, <strong>with a call for urgent help</strong>.</li>
+<li><strong>At risk of carbon dioxide retention:</strong> a Venturi mask at 24%, then 28%, then 35%, then 40%, each at the flow printed on its adapter. If you have only prongs, start at 1 L/min, then 2. If 28% or 2 L/min does not bring the SpO₂ up to 88%, call the prescriber or RRT now, because the client needs a blood gas. Keep titrating to 88 to 92% while you wait.</li>
+<li><strong>Going down:</strong> take the same steps in the other direction. From a simple mask at 5 L/min, change to prongs. Never turn the mask lower.</li>
+</ul>
 {{fig:flowmeter}}
 <h3>Is a humidifier needed?</h3>
 <p>Not at low flow. The CRTO (2022) does not call for humidity below 4 L/min, and the BTS does not require it for low-flow oxygen or for short-term high flow (O'Driscoll et al., 2017). The American guideline says to consider it above 4 L/min (Piraino et al., 2022), and some Ontario hospitals add a bubble bottle at that point. Do not put one on a reservoir mask. A client with a tracheostomy is different: they <strong>always</strong> need humidity (Section 16.6).</p>
@@ -115,11 +123,12 @@ OXYGEN = skill_open('''<p>Oxygen therapy treats <strong>hypoxemia</strong>, whic
 <li>140 L ÷ 4 L/min = 35 minutes at 4 L/min</li>
 </ul>
 {{fig:cylinder}}
-''' + box("rn", "the blood gas comes back", '''<p>You are the nurse in charge of a client who may hold on to carbon dioxide. An arterial blood gas tells you what the oximeter cannot: the <strong>pH</strong> and the <strong>carbon dioxide (PaCO₂)</strong>. Write on the request how much oxygen the client was on. Compare with earlier results. Then act on the pattern. The numbers here are from the British Thoracic Society (O'Driscoll et al., 2017).</p>
+''' + box("rn", "the blood gas comes back", '''<p>You are the nurse in charge of a client who may hold on to carbon dioxide. An arterial blood gas tells you what the oximeter cannot: the <strong>pH</strong> and the <strong>carbon dioxide (PaCO₂)</strong>. Write on the request how much oxygen the client was on. Compare with earlier results. Then act on the pattern. Usual adult values are pH 7.35 to 7.45, PaCO₂ 35 to 45 mmHg, bicarbonate 22 to 26 mmol/L and PaO₂ 80 to 100 mmHg. The actions for high carbon dioxide are from the British Thoracic Society (O'Driscoll et al., 2017).</p>
 <ul>
 <li><strong>PaCO₂ over 45 mmHg and pH under 7.35:</strong> carbon dioxide is rising faster than the body can adjust. This is an emergency. Call the prescriber and the RRT now. Titrate to 88 to 92%, and do not stop the oxygen suddenly. If the pH stays low for more than 30 minutes after the first treatment, expect <strong>noninvasive ventilation</strong>: a tight mask joined to a machine that supports each breath. Ask early where the client should be looked after.</li>
-<li><strong>PaCO₂ over 45 mmHg and pH 7.35 or higher:</strong> the client has probably lived with high carbon dioxide for a long time. Keep the target at 88 to 92%. Expect another gas in 30 to 60 minutes.</li>
+<li><strong>PaCO₂ over 45 mmHg and pH 7.35 or higher:</strong> the client has probably lived with high carbon dioxide for a long time. A high bicarbonate supports this. Keep the target at 88 to 92%. Expect another gas in 30 to 60 minutes.</li>
 <li><strong>Both normal:</strong> the prescriber may raise the target to 94 to 98%, unless the client has needed a ventilator for high carbon dioxide before or usually runs lower. This needs a new order. Carbon dioxide can still rise, so expect another gas in 30 to 60 minutes.</li>
+<li><strong>pH under 7.35 with a normal or low PaCO₂:</strong> the cause is not the lungs. Think of diabetic ketoacidosis, kidney failure or sepsis, and call now.</li>
 </ul>
 <p>A normal SpO₂ does not rule out any of these. Between gases, watch the breathing rate, the level of alertness and the work of breathing, and say the trend out loud when you call: "At 1000 he was chatting. Now he wakes only to touch."</p>''') + '''
 ''' + box("safety", "fire, and the petroleum jelly question", '''<p>Oxygen does not burn. It makes everything else burn faster and hotter, and it soaks into clothes, hair and bedding. The Ontario Office of the Fire Marshal (2026) says: no smoking of any kind in a home with oxygen, including cannabis and e-cigarettes; no candles, matches or lighters; and at least 1.5 metres between oxygen and stoves or heaters. Do not use electric shavers or hair dryers near it. Health Canada (2014) has also warned about burns from e-cigarettes during oxygen therapy. If a client will not stop smoking, do not argue at the bedside. Report it as a danger to everyone in the building.</p>
@@ -137,15 +146,16 @@ OXYGEN = skill_open('''<p>Oxygen therapy treats <strong>hypoxemia</strong>, whic
 <li><strong>Oxygen does not replace it</strong> (Holt et al., 2019). Oxygen can keep the SpO₂ up while the breathing slows and carbon dioxide rises. If oxygen is ordered as well, ask the respiratory therapist to connect it.</li>
 <li><strong>Raise the head of the bed, or turn the client to the side,</strong> unless an order says not to. Avoid flat on the back.</li>
 <li><strong>Watch the client asleep.</strong> Count the breathing for a full minute, listen for snoring that stops and starts, and check sedation before every opioid dose (Section 7.5). Ask for continuous oximetry if it is not ordered.</li>
+<li><strong>Protect yourself.</strong> Within 2 metres while the machine runs, wear a medical mask, eye protection, a gown and gloves (PIDAC, 2025a). Ask about your agency's rule for home machines.</li>
 <li><strong>Fit and skin:</strong> the mask should seal without being tight. Look at the bridge of the nose for redness at each check. Remove it at once if the client vomits or cannot take it off alone. A client who cannot remove a full face mask needs close watching.</li>
 </ul>
 <p><strong>Call for help right away</strong> if the client is hard to wake, breathes slowly, or stops breathing for long pauses. Wake them, open the airway, and follow Section 19.6 if they had an opioid. If a client refuses the machine, find out why (a dry mouth, a leak, fear), try to fix it, and tell the prescriber.</p>
 <h2 id="{ID}-report">What to report</h2>
-<p><strong>Call the rapid response team</strong> (Section 19.1) or 911 in the community for: severe distress, blue or grey lips, new confusion or drowsiness, or an SpO₂ that stays below the target after you raise the oxygen. <strong>Call the RN, RRT or prescriber now</strong> for an oxygen need that keeps rising, any client who needs a non-rebreather mask, or a drop of 3% or more from a steady SpO₂. In a client at risk of carbon dioxide retention, headache, flushed skin, drowsiness or a flapping hand tremor can mean that carbon dioxide is rising.</p>
+<p><strong>Call the rapid response team</strong> (Section 19.1) or 911 in the community for: severe distress, blue or grey lips, new confusion or drowsiness, or an SpO₂ that stays below the target after you raise the oxygen. <strong>Call the RN, RRT or prescriber now</strong> for an oxygen need that keeps rising, any client who needs a non-rebreather mask, or a drop of 3% or more from a steady SpO₂. In a client at risk of carbon dioxide retention, headache, warm or flushed skin, drowsiness or a flapping hand tremor can mean that carbon dioxide is rising.</p>
 ''' + sbar("\"This is Tobias, RPN on 5 West. Mrs. Corazon Ilagan in bed 12 needs more and more oxygen, and I need you to see her now.\"",
 "\"She is 74, day 2 with pneumonia. She has no COPD. Her order is oxygen to keep the SpO₂ at 92 to 96%.\"",
 "\"At 0800 she was 94% on 2 litres by nasal prongs. At 1000 she needed 4 litres. Now she is 89% on 6 litres, breathing at 28, and she can only say a few words at a time. Her pulse is 112. I checked the tubing and sat her up.\"",
-"\"I've called the RRT. I am switching her to a non-rebreather mask under the directive. Please come now, and tell me if you want the rapid response team as well.\"") + '''
+"\"I've called the rapid response team and the RRT. I am switching her to a non-rebreather mask under the directive. Please come to the bedside now.\"") + '''
 <h2 id="{ID}-doc">Documentation example</h2>
 ''' + doc("0930 Resp 24, speaking in full sentences, mild use of neck muscles. SpO₂ 89% on room air, good signal, warm finger. Breath sounds: crackles right base. Head of bed at 45 degrees. Oxygen started by nasal prongs at 2 L/min per order; target 92–96%. 0935 SpO₂ 93%, resp 20, says breathing is easier. Skin behind ears intact, tubing padded. Client and daughter told: no smoking, no flames, no oily lip products; daughter repeated these back. 1035 SpO₂ 94% on 2 L/min. Dr. A. Whitford informed of new oxygen need. ——— T. Bergeron, RPN")
 

@@ -87,8 +87,8 @@ FIGS = {
    alt="Drawing of an implanted port under the skin of the upper chest. Labels show the port, the place where the catheter enters a vein below the collarbone, and the end of the catheter near the heart.",
    cap="An implanted port sits fully under the skin. A trained nurse reaches it through the skin with a special non-coring needle."),
  "picc_check": dict(title="PICC omläggning.jpg",
-   alt="Photograph of an upper arm with a PICC under a clear bordered dressing. A round antiseptic patch sits where the catheter enters the skin. The catheter is marked with numbers along its length, and a white strip holds it in place. Writing on the dressing gives the date and 3 cm outside the skin. Two lumens with white clamps and caps lead off to the left.",
-   cap="A PICC after a dressing change. Check the site under the antiseptic patch, the length outside the skin against the last record (here, 3 cm), the securement, the caps and clamps on each lumen, and that the dressing is dry, sealed and dated."),
+   alt="Photograph of an upper arm with a PICC under a clear bordered dressing. A round antiseptic patch sits where the catheter enters the skin. The catheter is marked with numbers along its length, and a white strip holds it in place. Writing on the dressing gives the date and 3 cm outside the skin. Three lumens, each with a white clamp, lead off to the left.",
+   cap="A PICC after a dressing change. Count the lumens: this PICC has three, and each one needs its own check and flush. Check the site under the antiseptic patch, the length outside the skin against the last record (here, 3 cm), the securement, the caps and clamps on each lumen, and that the dressing is dry, sealed and dated."),
  # 14.12
  "blood_bag": dict(title="Blausen 0086 Blood Bag.png", file="cns14_blood_bag_cut.jpg", crop=(0, 0, 1, 0.888), author="Blausen Medical Communications, Inc.",
    alt="Drawing of a bag of red blood cells. The label shows the collection date, unit number, expiry date, bar codes and the blood group B, Rh positive.",

@@ -37,8 +37,18 @@
     "rpn": "41, 64, 65, 79"
    },
    {
-    "outcome": "Carry out the duties that follow a finding that a client is not capable, and change the assignment when the client's needs outgrow it.",
-    "rn": "Collaborator 4.4; Coordinator 5.1, 5.3; Advocate 7.10, 7.12, 7.13",
+    "outcome": "Carry out the duties that follow a finding that a client is not capable of consenting to a treatment.",
+    "rn": "Advocate 7.10, 7.12, 7.13",
+    "rpn": "27, 36"
+   },
+   {
+    "outcome": "Keep the nurse-client relationship therapeutic, and act when a professional boundary is at risk.",
+    "rn": "Professional 2.6; Communicator 3.3",
+    "rpn": "6, 20"
+   },
+   {
+    "outcome": "Judge capacity again when it changes from hour to hour, and change the assignment when the client's needs outgrow it.",
+    "rn": "Collaborator 4.4; Coordinator 5.1, 5.3; Advocate 7.12",
     "rpn": "RN outcome",
     "rn_focus": [
      "1.3",
@@ -78,7 +88,7 @@
     "rpn": "51, 58"
    },
    {
-    "outcome": "Recognize when contact, droplet or airborne precautions are needed, start them, and report.",
+    "outcome": "Recognize when contact, droplet or airborne precautions are needed, start them, and report. Protect yourself from body fluids after chemotherapy.",
     "rn": "Clinician 1.27; Communicator 3.8",
     "rpn": "41, 51, 64"
    },
@@ -292,7 +302,7 @@
     "rpn": "37"
    },
    {
-    "outcome": "Find the heart listening areas, identify S1 and S2, and report sounds that are not expected.",
+    "outcome": "Find the heart listening areas, identify S1 and S2, report sounds that are not expected, record a 12-lead ECG, and respond to a monitor alarm.",
     "rn": "Clinician 1.2",
     "rpn": "37"
    },
@@ -307,17 +317,17 @@
     "rpn": "37, 60"
    },
    {
-    "outcome": "Assess the neurovascular status of a limb, and act on the early signs of compartment syndrome.",
+    "outcome": "Assess the neurovascular status of a limb, act on the early signs of compartment syndrome, and care for a new cast.",
     "rn": "Clinician 1.2, 1.7",
     "rpn": "37, 60"
    },
    {
-    "outcome": "Assess peripheral pulses, capillary refill and edema, and recognize a possible blocked vein or artery.",
+    "outcome": "Assess peripheral pulses, capillary refill and edema, recognize a possible blocked vein or artery, and check the site and the limb after an angiogram.",
     "rn": "Clinician 1.2",
     "rpn": "37"
    },
    {
-    "outcome": "Screen for delirium with a validated tool, and act on a positive result.",
+    "outcome": "Prevent delirium, screen for it with a validated tool, act on a positive result, and adapt how you talk with a client who has dementia or aphasia.",
     "rn": "Clinician 1.2, 1.4",
     "rpn": "37, 41"
    },
@@ -721,7 +731,7 @@
     "rpn": "37, 45"
    },
    {
-    "outcome": "Change the dressing on a PICC or other central line, and flush it.",
+    "outcome": "Change the dressing on a PICC or other central line, flush it, and give parenteral nutrition safely.",
     "rn": "Clinician 1.10, 1.27",
     "rpn": "45, 58"
    },
@@ -929,14 +939,14 @@
     "rpn": "45, 51, 58"
    },
    {
-    "outcome": "Keep a client safe during and after a seizure, and act at 5 minutes.",
+    "outcome": "Keep a client safe during and after a seizure, act at 5 minutes, and recognize alcohol withdrawal early.",
     "rn": "Clinician 1.8, 1.9",
     "rpn": "45, 51, 60"
    },
    {
-    "outcome": "De-escalate an agitated person, protect yourself, and report violence at work.",
-    "rn": "Clinician 1.24; Professional 2.14; Communicator 3.4",
-    "rpn": "59, 67"
+    "outcome": "De-escalate an agitated person, protect yourself, ask about suicide and abuse in plain words, and report violence and abuse.",
+    "rn": "Clinician 1.20, 1.24; Professional 2.11, 2.14; Communicator 3.4",
+    "rpn": "30, 32, 59, 67"
    },
    {
     "outcome": "Lead the checks when a client changes after a fall, and decide at each check whether a restraint is still justified.",
@@ -950,7 +960,7 @@
   ],
   "19": [
    {
-    "outcome": "Recognize a client who is getting worse, and call the rapid response team in time.",
+    "outcome": "Recognize a client who is getting worse, call the rapid response team in time, and act in the first minutes of a stroke, heavy bleeding or a fire.",
     "rn": "Clinician 1.9",
     "rpn": "41, 60"
    },
@@ -1048,7 +1058,6 @@
  },
  "not_addressed": {
   "rpn": {
-   "6": "Start, keep and end the therapeutic nurse-client relationship",
    "7": "Give care without judgment",
    "10": "Reflect on your practice and keep learning",
    "11": "Bring evidence into your practice",
@@ -1059,14 +1068,11 @@
    "16": "Keep up with trends in health care",
    "17": "Respond to professional misconduct",
    "19": "Tell the regulator, the associations and the unions apart",
-   "20": "Keep professional boundaries",
    "22": "Respect the values and beliefs of others",
    "23": "Use ethical frameworks to work through a conflict or dilemma",
    "24": "Respond to the Truth and Reconciliation Commission's Calls to Action",
    "28": "Meet the duty to provide care",
    "29": "Practise by law, standards, ethics and policy",
-   "30": "Follow mandatory reporting laws",
-   "32": "Meet the duty to report",
    "34": "Respond to a client's request for health information",
    "39": "Research clinical data and respond to it",
    "43": "Identify nursing diagnoses",
@@ -1094,20 +1100,16 @@
    "1.17": "Use epidemiology in plans of care",
    "1.18": "Give recovery-oriented mental health and addiction care",
    "1.19": "Bring mental health promotion into care",
-   "1.20": "Bring suicide prevention into care",
    "1.21": "Bring the health sciences into practice",
    "1.22": "Bring nursing science, social sciences and research into plans of care",
    "2.2": "Show professional presence, honesty and respect",
    "2.3": "Use judgment with agency policy, or when there is none",
-   "2.6": "Keep professional boundaries",
    "2.7": "Identify and work through ethical issues",
    "2.8": "Use social media and technology with professional judgment",
    "2.9": "Meet the requirements of self-regulation, with a learning plan",
    "2.10": "Be fit to practise",
-   "2.11": "Meet the duty to report",
    "2.12": "Tell the regulator, the associations and the unions apart",
    "3.2": "Listen actively to the client's experience and goals",
-   "3.3": "Build trusting and therapeutic relationships",
    "3.5": "Adapt communication through relational practice",
    "3.6": "Use technology to support communication",
    "4.2": "Start collaboration for safe transitions between settings",

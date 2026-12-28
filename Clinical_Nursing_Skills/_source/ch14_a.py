@@ -13,13 +13,13 @@ INTRO = '''<p>An intravenous (IV) line goes straight into the blood. That is why
 <li><strong>Never dilute a drug in a flush syringe.</strong> The label on that syringe still says "saline" (Institute for Safe Medication Practices [ISMP], 2015).</li>
 <li><strong>The arm on the side of breast surgery is not banned forever.</strong> A fistula arm is (Section 14.1).</li>
 </ul>
-<p>Ontario has its own guideline. The Registered Nurses' Association of Ontario makes nine recommendations on vascular access. They cover teaching clients, hands-on education for staff, blood samples, a daily review of each peripheral device, tools that show the veins, and pain management (Buchanan et al., 2024). This chapter also uses two guidelines from the World Health Organization [WHO] (2024, 2026).</p>''') + '''
+<p>Ontario has its own guideline. The Registered Nurses' Association of Ontario makes nine recommendations on vascular access. They cover teaching clients, hands-on education for staff, blood samples, a daily review of each peripheral device, tools that show the veins, and pain management (Buchanan et al., 2024). Canada also has a national guideline, the <em>Canadian Vascular Access and Infusion Therapy Guidelines</em> (Canadian Vascular Access Association, 2024). It is sold and not free, so this chapter does not quote it. Ask if your library or unit has a copy. This chapter also uses two guidelines from the World Health Organization [WHO] (2024, 2026).</p>''') + '''
 <h2 id="law">Who may do what</h2>
 <p>Putting a needle or catheter into a vein is a procedure below the dermis. Giving a fluid or drug through it is giving a substance by injection. Both are controlled acts, so both need authority (CNO, {y:scope}; O. Reg. 275/94, s. 14). Table 14.2 shows where that authority comes from. ''' + INITIATE + '''</p>
 ''' + table("Table 14.2 Authority for IV skills in Ontario", ["Skill", "Hospital", "Outside a hospital"], [
  ("Start a peripheral IV", "Order or directive, always.", "Order or directive, <strong>or</strong> a competent RN or RPN may initiate it, only with 0.9% sodium chloride, only to get access and keep it open, and only when the person needs medical attention and waiting is likely to harm them (ss. 15 and 15.1)."),
  ("Take a blood sample from a vein", "Order or directive, always.", "Order or directive, always. Blood sampling is not on the initiation list."),
- ("Fluids, IV medications, flushes", "Order, directive or approved protocol.", "Order, directive or approved protocol."),
+ ("Fluids, IV medications, flushes", "Order or directive.", "Order or directive."),
  ("Blood transfusion", "Order, and informed consent.", "Order, and informed consent."),
  ("Look at an IV, stop a problem infusion, remove a peripheral IV", "Not a controlled act. Know why the IV is there before you take it out.", "Same."),
 ], "Sources: CNO ({y:scope}); O. Reg. 275/94, ss. 14 to 15.1. An employer can allow less than the law allows, and never more.") + '''

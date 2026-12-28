@@ -22,7 +22,7 @@ INTRO = '''<p>Passing urine is private. Most people have done it alone, behind a
 <li>accurate hourly urine output in a client who is critically ill</li>
 <li>certain operations, for as short a time as possible</li>
 <li>an open wound over the sacrum or perineum in a client who is incontinent</li>
-<li>a long period lying still because of injury, such as an unstable spine or a broken pelvis</li>
+<li>a long period lying still because of injury, such as an unstable spine, or a broken pelvis once an injury to the urethra has been ruled out</li>
 <li>comfort at the end of life, if the client wants it.</li>
 </ul>
 <p>These are <strong>not</strong> reasons: incontinence alone, immobility alone, taking a diuretic, confusion, a busy shift, or a urine specimen from a client who can void (SHA, 2025). Table 9.2 gives other choices.</p>
@@ -46,7 +46,7 @@ INTRO = '''<p>Passing urine is private. Most people have done it alone, behind a
 <p>This chapter uses <strong>female</strong> and <strong>male</strong> only to describe the length and path of the urethra, because catheter technique depends on them. They do not tell you the client's gender. A transgender man may have a vulva, and a transgender woman may have a penis. Ask everyone the same respectful questions: "What name and pronouns do you use? What words do you use for this part of your body? Have you had any surgery on your genitals, bladder or prostate?"</p>
 <p>Genital surgery can change the urethra. It is shorter after a <strong>vaginoplasty</strong> (surgery to create a vagina), and the prostate usually remains. After surgery that lengthens the urethra to create a penis, narrowing (stricture) and openings to the skin (fistulas) are common problems, and can appear years later (Jackson et al., 2024). If the client has had this surgery, do not go ahead on your own. Talk to the prescriber or urology first.</p>
 ''' + box("scope", "The legal picture in three lines", '''<ol>
-<li><strong>Bedpans, toileting, catheter care and external catheters</strong> are not controlled acts.</li>
+<li><strong>Bedpans, toileting, catheter care and sheath catheters</strong> are not controlled acts. For an external device on a vulva, see Section 9.9.</li>
 <li><strong>Catheterization is a controlled act:</strong> putting an instrument beyond the opening of the urethra. In a hospital it always needs an order or directive. Elsewhere, a competent RN or RPN may initiate it, for a purpose that the regulation names (Section 9.4).</li>
 <li><strong>Bladder scanning uses ultrasound, which is also controlled.</strong> Since January 1, 2026, RNs and RPNs may use it without an order for routine nursing assessment (O. Reg. 107/96, s. 7.14). See Section 9.3.</li>
 </ol>''')

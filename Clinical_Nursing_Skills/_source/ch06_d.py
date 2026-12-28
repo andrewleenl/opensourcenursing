@@ -9,7 +9,7 @@ SUMMARY = '''<h2 id="takeaways">Key takeaways</h2>
 <li><strong>Clear lungs do not rule out disease.</strong> Stridor and absent air entry are emergencies.</li>
 <li><strong>S1 is the mitral and tricuspid valves closing. S2 is the aortic and pulmonic valves closing.</strong> Report any new sound or rhythm.</li>
 <li><strong>Bowel sounds tell you little.</strong> Ask about gas, stool, nausea and pain, and look at the whole client. A rigid abdomen, or a pulsing lump with pain, fainting or low blood pressure, is an emergency.</li>
-<li><strong>Chart the GCS in three parts.</strong> Write NT, never 1, for a part that cannot be tested. A drop of 1 point that lasts is a reason to call.</li>
+<li><strong>Chart the GCS in three parts.</strong> Write NT, never 1, for a part that cannot be tested. Report any drop at once. A total of 8 or less is an emergency.</li>
 <li><strong>Pain out of proportion, or pain when you move the fingers or toes, is compartment syndrome until proven otherwise.</strong> A pulse does not rule it out.</li>
 <li><strong>Keep a limb with possible compartment syndrome at heart level,</strong> and get the cast or dressing opened.</li>
 <li><strong>Never massage a calf that may have a clot,</strong> and do not test for Homans' sign.</li>
@@ -32,7 +32,7 @@ CASE = '''
 <p>She had an emergency fasciotomy on Monday night. The leg is warm, and she can move her toes. The morning report was "quiet, resting nicely". Her daughter Ewa says, "Mom has been asleep since I came in. When she wakes up she stops in the middle of a sentence. This is not my mother." The hearing aids are in the drawer.</p>
 <div class="qslot" data-qids="q3"></div>
 <h3 class="stage">Stage 4 · Tuesday 1430, looking for the cause</h3>
-<p>Her 4AT score is 8. Her respiratory rate is 24, and her oxygen saturation is 90% on room air. The physician is on the way. Tariq wants to listen to her lungs. She can sit forward with help, but gets tired after three or four deep breaths.</p>
+<p>Her 4AT score is 8. Her respiratory rate is 24, and her oxygen saturation was 90% on room air. Tariq has started oxygen by the directive, and it is now 93%. The physician is on the way. Tariq wants to listen to her lungs. She can sit forward with help, but gets tired after three or four deep breaths.</p>
 <div class="qslot" data-qids="q4"></div>
 <h3 class="stage">Stage 5 · Thursday 0900, a new finding</h3>
 <p>After treatment for fluid in her lungs, Mrs. Kowalczyk is clear-headed again, and asks for her crossword. During the morning assessment, the calf of her <em>left</em> leg, the one that was not injured, is warm and sore. It measures 4 cm more than it did yesterday. She says, "Could you rub it for me, dear? It feels like a cramp."</p>
@@ -71,9 +71,9 @@ Q = [
   opts=["Start low on her back, go side to side on bare skin, and let her rest",
         "Start at the top of her back as usual, and work down without stopping",
         "Listen through the gown at the front, and let her lie still",
-        "Leave the lungs for now, and wait until her oxygen level has come up"],
+        "Leave the lungs for the physician to check, and let the oxygen work"],
   ans=["a"],
-  rat="<strong>A is correct.</strong> When a client is short of breath or tires easily, start at the bases, so that the most important area is heard before they are exhausted (Ernstmeyer &amp; Christman, 2023). Bare skin and side-to-side comparison always apply. <strong>B</strong> is incorrect: she tires after a few breaths, and the bases would be missed. <strong>C</strong> is incorrect: cloth makes false sounds, and most of the lower lobes can be heard only from the back. <strong>D</strong> is incorrect: the saturation shows that there is a problem. What he hears helps the physician to find the cause."),
+  rat="<strong>A is correct.</strong> When a client is short of breath or tires easily, start at the bases, so that the most important area is heard before they are exhausted (Ernstmeyer &amp; Christman, 2023). Bare skin and side-to-side comparison always apply. <strong>B</strong> is incorrect: she tires after a few breaths, and the bases would be missed. <strong>C</strong> is incorrect: cloth makes false sounds, and most of the lower lobes can be heard only from the back. <strong>D</strong> is incorrect: oxygen and listening go together. What he hears helps the physician to find the cause."),
  dict(id="q5", skill=["6.8"], tag="Core", level="Applying", multi=False,
   stem="What should Tariq do about the left calf?",
   opts=["Rub the calf gently, and offer a warm pack to ease the cramp",
@@ -121,10 +121,10 @@ Q = [
   opts=["Check for anything that could hide a response, such as deafness or a breathing tube",
         "Speak to the client, and then shout",
         "Chart the eye, verbal and motor scores, and then the total",
-        "Press on a fingertip, building up the pressure slowly",
+        "Press on the side of a fingertip for 1 to 2 seconds",
         "Watch for eye opening, speech and movement without speaking or touching"],
   ans=["a", "e", "b", "d", "c"],
-  rat="<strong>The order is A, E, B, D, C:</strong> check, observe, stimulate, rate (Teasdale, 2015). Looking for barriers comes first, so that deafness is not scored as a brain injury. Watching comes before speaking, because eyes that are already open score 4 and eyes that open to your voice score 3. Sound comes before pressure, and pressure is used only if sound gets no response. The three parts are charted with the total, because the same total can mean very different things."),
+  rat="<strong>The order is A, E, B, D, C:</strong> check, observe, stimulate, rate (Teasdale, 2015). Looking for barriers comes first, so that deafness is not scored as a brain injury. Watching comes before speaking, because eyes that are already open score 4 and eyes that open to your voice score 3. Sound comes before pressure. Pressure is used only if sound and a touch on the shoulder get no response, and it is brief (Cook et al., 2025). The three parts are charted with the total, because the same total can mean very different things."),
  dict(id="q6", skill=["6.6"], tag="Core", level="Analyzing", multi=False,
   stem="A client opens the eyes only when the nurse speaks loudly, talks in sentences but thinks that it is 1998, and reaches up to push the nurse's hand away from the trapezius muscle. The client does not follow requests. Which score should the nurse chart?",
   opts=["E2 V4 M5 = 11/15", "E3 V3 M4 = 10/15", "E3 V4 M6 = 13/15", "E3 V4 M5 = 12/15"],
@@ -148,7 +148,7 @@ Q = [
   groups=[dict(label="Actions to take now", opts=["Warm the foot with a heating pad", "Call the vascular team or the rapid response team", "Look for the pulse with a Doppler, and check the groin", "Raise the leg on two pillows"], ans=["b", "c"]),
           dict(label="Most likely problem", opts=["Deep vein thrombosis", "Normal effect of lying flat", "Nerve pain from diabetes", "Blocked artery in the leg"], ans=["d"]),
           dict(label="What to monitor", opts=["Feeling and movement in the toes", "Ankle size with a tape measure", "Pulse, warmth and pain in both feet", "Depth of pitting in the shin"], ans=["a", "c"])],
-  rat="<strong>The likely problem is a blocked artery.</strong> Within 2 hours the pulse has gone, the foot has turned cold and the toes are numb, on one side only. Acute limb ischemia threatens the limb in a very short time (Olinic et al., 2019). <strong>Act now:</strong> call the team, use a Doppler, and look at the groin for bleeding or swelling. Heat can burn a numb foot, and raising the leg above the heart lowers its blood flow (ACI, 2026). <strong>Monitor</strong> feeling, movement, pulse, warmth and pain, and compare with the other foot. A clot in a vein makes a leg warm and swollen, not cold. <strong>The trap is the last row.</strong> \"Colour good\" is weak evidence in dark skin: in one study, surgeons saw poor blood flow in 23% of Black volunteers and 93% of white volunteers (Polfer et al., 2018)."),
+  rat="<strong>The likely problem is a blocked artery.</strong> Within 2 hours the pulse has gone, the foot has turned cold and the toes are numb, on one side only. The time to call was 1400, when the pulse and the warmth first dropped. Acute limb ischemia threatens the limb in a very short time (Olinic et al., 2019). <strong>Act now:</strong> call the team, use a Doppler, and look at the groin for bleeding or swelling. Heat can burn a numb foot, and raising the leg above the heart lowers its blood flow (ACI, 2026). <strong>Monitor</strong> feeling, movement, pulse, warmth and pain, and compare with the other foot. A clot in a vein makes a leg warm and swollen, not cold. <strong>The trap is the last row.</strong> \"Colour good\" is weak evidence in dark skin: in one study, surgeons saw poor blood flow in 23% of Black volunteers and 93% of white volunteers (Polfer et al., 2018)."),
  dict(id="n5", skill=["6.9"], tag="RN", level="Evaluating", type="cloze",
   data='<table><caption>A client, 81, with delirium from an infection</caption><thead><tr><th scope="col">Time</th><th scope="col">What happened</th></tr></thead><tbody><tr><th scope="row">0900</th><td>Very drowsy. Cannot say what the feeding tube is for. The son, who is the substitute decision-maker, consents to it.</td></tr><tr><th scope="row">1500</th><td>Awake. Explains in his own words what the tube does, and what may happen without it. Says, \"No. I do not want it.\"</td></tr><tr><th scope="row">1530</th><td>The RN is asked to insert the tube.</td></tr></tbody></table>',
   stem="Complete the sentence about what the RN should do.",
@@ -173,9 +173,9 @@ Q = [
         "Say the day and the place at each visit, and keep a clock in view",
         "Keep a urinary catheter in until discharge, to save trips to the bathroom",
         "Ask the team which night checks can wait, so that the client can sleep",
-        "Help the client to get up and walk as soon as the plan allows it"],
-  ans=["a", "c", "e", "f"],
-  rat="<strong>A, C, E and F are correct.</strong> A broken hip and an age of 65 or older both put a client at risk, so prevention starts on the first day. Seeing and hearing well, orientation, sleep without interruptions and walking are all part of it (Ontario Health, 2021). <strong>B</strong> is incorrect: sedatives are a common cause of delirium (CCSMH, 2024). Use quiet and low light first. <strong>D</strong> is incorrect: a catheter with no clear reason should come out. A toileting routine is better (Ontario Health, 2021)."),
+        "Keep the client resting in bed for the first few days after surgery"],
+  ans=["a", "c", "e"],
+  rat="<strong>A, C and E are correct.</strong> A broken hip and an age of 65 or older both put a client at risk, so prevention starts on the first day. Seeing and hearing well, orientation and sleep without interruptions are all part of it (Ontario Health, 2021). <strong>B</strong> is incorrect: sedatives are a common cause of delirium (CCSMH, 2024). Use quiet and low light first. <strong>D</strong> is incorrect: a catheter with no clear reason should come out. A toileting routine is better (Ontario Health, 2021). <strong>F</strong> is incorrect: walking helps to prevent delirium, so help the client to get up as soon as the plan allows it (Ontario Health, 2021)."),
  dict(id="w2", tag="Core", level="Analyzing", multi=False, skill=["6.8"],
   stem="Two hours after a cardiac catheterization through the right groin, a client says that their lower back aches and that they feel sweaty. The dressing is dry, and the groin is soft. Blood pressure was 128/74 mmHg and is now 88/50 mmHg. What should the nurse do first?",
   opts=["Help the client to turn on their side, and give the ordered acetaminophen for the back pain",
@@ -184,9 +184,17 @@ Q = [
         "Take off the dressing, and put on a thicker pressure dressing"],
   ans=["b"],
   rat="<strong>B is correct.</strong> Low blood pressure, sweating and back pain after a groin puncture can mean bleeding behind the abdomen. In one study, 92% of clients with this bleed had low blood pressure (Farouque et al., 2005). The site can look normal. <strong>A</strong> is incorrect: lying still can make a back ache, but it does not explain the fall in blood pressure. <strong>C</strong> is incorrect: the client is unstable now, and 15 minutes is too long. <strong>D</strong> is incorrect: the bleeding is inside, so a new dressing does nothing and loses time."),
+ dict(id="w3", tag="Core", level="Analyzing", multi=False, skill=["6.9"],
+  stem="During morning care, a nurse does a quick mental status check with four clients. Which client needs the nurse to stay and call for help now?",
+  opts=["A client who speaks slowly, and says that he misses his wife, who died last spring",
+        "A client who talks fast and changes topics, as her daughter says that she always does",
+        "A client who has heard a voice for years, and says that it now tells him to pull out his IV",
+        "A client who gives short answers, looks at the floor, and asks for her sister to be there"],
+  ans=["c"],
+  rat="<strong>C is correct.</strong> The voice is not new, but what it says has changed. A voice that tells a client to do something harmful is a safety risk, and the risk is higher if the client believes that it is real (Ernstmeyer &amp; Christman, 2025). Stay, ask what he hears, and call for help. <strong>A</strong> is incorrect as the first priority: sadness after a death is expected. Ask about his mood, sleep and appetite, and ask directly about suicide (Section 18.6). <strong>B</strong> is incorrect: this is her usual way of talking. A new change would be reported. <strong>D</strong> is incorrect: eye contact varies with culture, and she may be shy or worried. Her sister may help."),
 ]
 
-PRACTICE_QIDS = ["q10", "n1", "q8", "q7", "n2", "q6", "n3", "q9", "n4", "n5", "n6", "w1", "w2"]
+PRACTICE_QIDS = ["q10", "n1", "q8", "q7", "n2", "q6", "n3", "q9", "n4", "n5", "n6", "w1", "w2", "w3"]
 
 TERMS = [
  ("4AT", "A free, 2-minute test for delirium. A score of 4 or more means possible delirium."),
@@ -208,9 +216,11 @@ TERMS = [
  ("dysphagia", "Difficulty swallowing."),
  ("fasciotomy", "Surgery that opens the tissue around a muscle to release pressure."),
  ("Glasgow Coma Scale (GCS)", "A scale of eye, verbal and motor responses, used to measure level of consciousness. Totals run from 3 to 15."),
+ ("hallucination", "Seeing, hearing or feeling something that is not there. It feels real to the person."),
  ("inspection", "Looking at the client in a planned and careful way."),
  ("localizing", "Bringing a hand up to the place where pressure is applied. A motor score of 5 on the GCS."),
  ("murmur", "A whooshing or blowing sound between the heart sounds."),
+ ("muscle strength scale", "A grade for each limb, from 0 (no contraction) to 5 (full strength)."),
  ("neurovascular assessment", "A check of the nerves and blood supply of a limb."),
  ("palpation", "Using touch to assess."),
  ("paresthesia", "Tingling, prickling or numbness."),
@@ -249,9 +259,11 @@ REFS = [
  'Cvach, M. M., Biggs, M., Rothwell, K. J., &amp; Charles-Hudson, C. (2013). Daily electrode change and effect on cardiac monitor alarms: An evidence-based practice approach. <em>Journal of Nursing Care Quality, 28</em>(3), 265–271. ' + link("https://doi.org/10.1097/NCQ.0b013e31827993bc"),
  'Emergency Health Services. (2019). <em>Clinical practice guideline 6228.03: Chest pain</em>. Government of Nova Scotia. ' + link("https://novascotia.ca/dhw/ehs/documents/CPG/EHS6228.03%20Chest%20Pain.pdf"),
  'Ernstmeyer, K., &amp; Christman, E. (Eds.). (2023). <em>Nursing skills</em> (2nd ed.). Open RN. ' + link("https://wtcs.pressbooks.pub/nursingskills/"),
+ 'Ernstmeyer, K., &amp; Christman, E. (Eds.). (2025). <em>Nursing mental health and community concepts</em> (2nd ed.). WisTech Open. ' + link("https://wtcs.pressbooks.pub/nursingmhcc/"),
  'Farouque, H. M. O., Tremmel, J. A., Raissi Shabari, F., Aggarwal, M., Fearon, W. F., Ng, M. K. C., Rezaee, M., Yeung, A. C., &amp; Lee, D. P. (2005). Risk factors for the development of retroperitoneal hematoma after percutaneous coronary intervention in the era of glycoprotein IIb/IIIa inhibitors and vascular closure devices. <em>Journal of the American College of Cardiology, 45</em>(3), 363–368. ' + link("https://doi.org/10.1016/j.jacc.2004.10.042"),
  'Felder, S., Margel, D., Murrell, Z., &amp; Fleshner, P. (2014). Usefulness of bowel sound auscultation: A prospective evaluation. <em>Journal of Surgical Education, 71</em>(5), 768–773. ' + link(D + "10.1016/j.jsurg.2014.02.003"),
  'Fernando, S. M., Tran, A., Cheng, W., Rochwerg, B., Strauss, S. A., Mutter, E., McIsaac, D. I., Kyeremanteng, K., Kubelik, D., Jetty, P., Nagpal, S. K., Thiruganasambandamoorthy, V., Roberts, D. J., &amp; Perry, J. J. (2022). Accuracy of presenting symptoms, physical examination, and imaging for diagnosis of ruptured abdominal aortic aneurysm: Systematic review and meta-analysis. <em>Academic Emergency Medicine, 29</em>(4), 486–496. ' + link(D + "10.1111/acem.14475"),
+ 'Fresenius Kabi Canada. (2024). <em>Iodixanol injection</em> [Product monograph]. ' + link("https://pdf.hres.ca/dpd_pm/00078039.PDF"),
  'Global Initiative for Asthma. (2026). <em>Asthma management and prevention for adults, adolescents and children 6–11 years: A summary guide for healthcare providers</em>. ' + link("https://ginasthma.org/wp-content/uploads/2026/07/GINA-Summary-Guide-2026-WEB-WMS.pdf"),
  'Goodacre, S., Sutton, A. J., &amp; Sampson, F. C. (2005). Meta-analysis: The value of clinical assessment in the diagnosis of deep venous thrombosis. <em>Annals of Internal Medicine, 143</em>(2), 129–139. ' + link(D + "10.7326/0003-4819-143-2-200507190-00012"),
  'Guidelines and Protocols Advisory Committee. (2024). <em>Venous thromboembolism: Diagnosis and management</em>. Government of British Columbia. ' + link("https://www2.gov.bc.ca/assets/gov/health/practitioner-pro/bc-guidelines/vte-guideline.pdf"),
@@ -260,9 +272,11 @@ REFS = [
  'Heart and Stroke Foundation of Canada. (2020). <em>Taking action for optimal community and long-term stroke care (TACLS): Swallowing and nutrition</em> [Slides]. ' + link("https://www.strokebestpractices.ca/resources/professional-resources/tacls"),
  'Heart and Stroke Foundation of Canada. (2022). <em>Canadian stroke best practice recommendations: Acute stroke management</em> (7th ed., update 2022, with a 2025 interim update on thrombectomy). ' + link("https://www.strokebestpractices.ca/recommendations/acute-stroke-management"),
  'Inouye, S. K., van Dyck, C. H., Alessi, C. A., Balkin, S., Siegal, A. P., &amp; Horwitz, R. I. (1990). Clarifying confusion: The Confusion Assessment Method. <em>Annals of Internal Medicine, 113</em>(12), 941–948. ' + link(D + "10.7326/0003-4819-113-12-941"),
+ 'Jirous, S., Bernat, I., Slezak, D., Miklik, R., &amp; Rokyta, R. (2020). Post-procedural radial artery occlusion and patency detection using duplex ultrasound vs. the reverse Barbeau test. <em>European Heart Journal Supplements, 22</em>(Suppl. F), F23–F29. ' + link(D + "10.1093/eurheartj/suaa095"),
  'Kagan, A., Black, S. E., Duchan, J. F., Simmons-Mackie, N., &amp; Square, P. (2001). Training volunteers as conversation partners using “Supported Conversation for Adults with Aphasia” (SCA): A controlled trial. <em>Journal of Speech, Language, and Hearing Research, 44</em>(3), 624–638. ' + link("https://doi.org/10.1044/1092-4388(2001/051)"),
  'Lapum, J., &amp; Hughes, M. (2024). <em>Introduction to health assessment for the nursing professional</em> (Canadian ed.). Toronto Metropolitan University Pressbooks. ' + link("https://pressbooks.library.torontomu.ca/assessmentnursingmain/"),
  'Lederle, F. A., &amp; Simel, D. L. (1999). Does this patient have abdominal aortic aneurysm? <em>JAMA, 281</em>(1), 77–82. ' + link(D + "10.1001/jama.281.1.77"),
+ 'London Health Sciences Centre. (2000). <em>Procedure: Removal of femoral arterial catheters</em> (reviewed January 17, 2025). Critical Care Trauma Centre. ' + link("https://www.lhsc.on.ca/critical-care-trauma-centre/procedure-removal-of-femoral-arterial-catheters"),
  'MacLullich, A. (2026). <em>4AT delirium detection test: Complete clinical user guide</em>. The 4AT. ' + link("https://www.the4at.com/userguide"),
  'Massey, R. L. (2012). Return of bowel sounds indicating an end of postoperative ileus: Is it time to cease this long-standing nursing tradition? <em>MEDSURG Nursing, 21</em>(3), 146–150.',
  'Melbye, H., Garcia-Marcos, L., Brand, P., Everard, M., Priftis, K., &amp; Pasterkamp, H. (2016). Wheezes, crackles and rhonchi: Simplifying description of lung sounds increases the agreement on their classification: A study of 12 physicians\' classification of lung sounds from video recordings. <em>BMJ Open Respiratory Research, 3</em>(1), Article e000136. ' + link(D + "10.1136/bmjresp-2016-000136"),
@@ -274,6 +288,7 @@ REFS = [
  'NHS Borders. (n.d.). <em>12 lead ECG</em> (Clinical guidelines). Right Decisions. Retrieved December 22, 2026, from ' + link("https://www.rightdecisions.scot.nhs.uk/nhs-borders-clinical-guidelines/cardiology/12-lead-ecg/"),
  'Nova Scotia Health. (2026, December 11). <em>Clinical practice supports: Radial compression devices</em>. ' + link("https://library.nshealth.ca/Clinical-Practice-Nursing/Radial-Compression"),
  'NSW Agency for Clinical Innovation. (2026). <em>Neurovascular assessment: Clinical practice guide</em>. ' + link("https://aci.health.nsw.gov.au/__data/assets/pdf_file/0004/458185/ACI-MSK-Neurovascular-assessment.pdf"),
+ 'O\'Driscoll, B. R., Howard, L. S., Earis, J., &amp; Mak, V. (2017). British Thoracic Society guideline for oxygen use in adults in healthcare and emergency settings. <em>BMJ Open Respiratory Research, 4</em>(1), Article e000170. ' + link(D + "10.1136/bmjresp-2016-000170"),
  'Olinic, D.-M., Stanek, A., Tătaru, D.-A., Homorodean, C., &amp; Olinic, M. (2019). Acute limb ischemia: An update on diagnosis and management. <em>Journal of Clinical Medicine, 8</em>(8), Article 1215. ' + link(D + "10.3390/jcm8081215"),
  'Ontario Health. (2021). <em>Delirium: Care for adults</em> [Quality standard]. ' + link("https://www.ontariohealth.ca/content/dam/ontariohealth/documents/filter-list/qs/qs-delirium-quality-standard-en.pdf"),
  'Ouyang, M., Boaden, E., Arima, H., Lavados, P. M., Billot, L., Hackett, M. L., Olavarría, V. V., Muñoz-Venturelli, P., Song, L., Rogers, K., Middleton, S., Pontes-Neto, O. M., Lee, T.-H., Watkins, C., Robinson, T., &amp; Anderson, C. S. (2020). Dysphagia screening and risks of pneumonia and adverse outcomes after acute stroke: An international multicenter study. <em>International Journal of Stroke, 15</em>(2), 206–215. ' + link(D + "10.1177/1747493019858778"),
@@ -284,6 +299,7 @@ REFS = [
  'Royal College of Physicians. (2017). <em>National Early Warning Score (NEWS) 2: Standardising the assessment of acute-illness severity in the NHS</em> (Updated report of a working party). ' + link("https://www.rcp.ac.uk/resources/national-early-warning-score-news-2/"),
  'Sartelli, M., Chichom-Mefire, A., Labricciosa, F. M., Hardcastle, T., Abu-Zidan, F. M., Adesunkanmi, A. K., Ansaloni, L., Bala, M., Balogh, Z. J., Beltrán, M. A., Ben-Ishay, O., Biffl, W. L., Birindelli, A., Cainzos, M. A., Catalini, G., Ceresoli, M., Che Jusoh, A., Chiara, O., Coccolini, F., . . . Catena, F. (2017). The management of intra-abdominal infections from a global perspective: 2017 WSES guidelines for management of intra-abdominal infections. <em>World Journal of Emergency Surgery, 12</em>, Article 29. ' + link(D + "10.1186/s13017-017-0141-6"),
  'Schriger, D. L., &amp; Baraff, L. (1988). Defining normal capillary refill: Variation with age, sex, and temperature. <em>Annals of Emergency Medicine, 17</em>(9), 932–935. ' + link(D + "10.1016/S0196-0644(88)80675-9"),
+ 'Shahmohammadi, M., Huberts, W., Luo, H., Westphal, P., Cornelussen, R. N., Prinzen, F. W., &amp; Delhaas, T. (2022). Hemodynamics-driven mathematical model of third heart sound generation. <em>Frontiers in Physiology, 13</em>, Article 847164. ' + link(D + "10.3389/fphys.2022.847164"),
  'Sneed, N. V., &amp; Hollerbach, A. D. (1992). Accuracy of heart rate assessment in atrial fibrillation. <em>Heart &amp; Lung, 21</em>(5), 427–433.',
  'HealthLink BC. (2023). <em>Cast care tips</em>. ' + link("https://www.healthlinkbc.ca/healthwise/cast-care-tips"),
  'Hôpital Montfort. (2016). <em>Caring for your cast</em>. ' + link("https://hopitalmontfort.com/sites/default/files/2026-03/A_Prendre%20soin%20de%20votre%20pla%CC%82tre_en_web.pdf"),

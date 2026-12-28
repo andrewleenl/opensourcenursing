@@ -4,7 +4,7 @@ SUMMARY = '''<h2 id="takeaways">Key takeaways</h2>
 <ol class="takeaways">
 <li><strong>Hygiene is assessment.</strong> A bath is your best chance to see the skin, hear the breathing and talk with the client.</li>
 <li><strong>Ask before every part of intimate care.</strong> Consent to a bath is not consent to perineal care. Stop when the client says or shows stop.</li>
-<li><strong>Measure the water.</strong> Aim for 38 to 43 °C for an adult, and check it again when you change it.</li>
+<li><strong>Measure the water.</strong> Aim for 38 to 43 °C for an adult, but below 37 °C for feet with diabetes, poor circulation or loss of feeling. Check it again when you change it.</li>
 <li><strong>Wash from clean to less clean,</strong> and the perineal area from front to back. Always return the foreskin.</li>
 <li><strong>The toothbrush helps to prevent pneumonia in hospital. The rinse does not.</strong> Chlorhexidine is no longer recommended as routine mouth care on a ventilator.</li>
 <li><strong>An unconscious client lies on their side, with suction on and tested.</strong> Never put your fingers between the teeth.</li>
@@ -12,25 +12,25 @@ SUMMARY = '''<h2 id="takeaways">Key takeaways</h2>
 <li><strong>Hair belongs to the client.</strong> Ask how they care for it, and never cut or remove it without consent. Use an electric shaver when there is a bleeding risk.</li>
 <li><strong>Diabetic feet:</strong> look every day, do not soak, dry between the toes, and leave the toenails to someone with foot care training.</li>
 <li><strong>Nothing goes into the ear canal.</strong> A missing hearing aid or flat battery can look like confusion.</li>
-<li><strong>Roll linen, do not shake it,</strong> and change your gloves before you touch the clean sheets.</li>
+<li><strong>Roll linen, do not shake it.</strong> Take off your gloves and clean your hands before you touch the clean sheets.</li>
 <li><strong>In dark skin, feel for warmth, firmness and pain.</strong> Do not wait for redness.</li>
 <li><strong>A Braden total is a guide.</strong> Act on each low part, whatever the total. Turn, tilt to 30°, float the heels, and never massage over bone.</li>
 </ol>
 '''
 
 CASE = '''
-<p class="case-intro">This case follows one client through a day shift in an Ontario hospital. Work through the stages in order, and answer each stage's question using only what is known at that point.</p>
+<p class="case-intro">This case follows one client through a day shift in an Ontario long-term care home. Work through the stages in order, and answer each stage's question using only what is known at that point.</p>
 <h3 class="stage">Stage 1 · 0745, the morning skin check</h3>
-<p>Winston Clarke, 74, came in 2 days ago with a stroke that left his right side weak. He has type 2 diabetes, and takes apixaban for atrial fibrillation. He has dark brown skin, wears his hair in long locs, and has a lower denture. The night notes say "skin intact, no redness". As Jia Li, RPN, turns him for his bath, he winces. The skin over his sacrum is not open. It looks slightly darker than the skin beside it, and it is warmer and firmer.</p>
+<p>Winston Clarke, 74, lives in the home. Two days ago he had a small stroke that left his right side weak. He was treated in hospital, and came back last night. He has type 2 diabetes, and takes apixaban for atrial fibrillation. He has dark brown skin, wears his hair in long locs, and has a lower denture. The night notes say "back from hospital, skin intact, no redness". As Jia Li, the RPN on his unit, turns him for his bath, he winces. The skin over his sacrum is not open. It looks slightly darker than the skin beside it, and it is warmer and firmer.</p>
 <div class="qslot" data-qids="q1"></div>
 <h3 class="stage">Stage 2 · 0900, mouth care</h3>
-<p>Mr. Clarke has become very drowsy, and opens his eyes only briefly when he is called. The RN has assessed him and called the physician, and he is being watched closely. He is not to have anything by mouth. His mouth is dry, with sticky secretions and old food in the right cheek.</p>
+<p>Mr. Clarke is very drowsy, and opens his eyes only briefly when he is called. The RN on duty has assessed him and called the physician. His vital signs, glucose and neurological checks have not changed. At 0800 he had the first dose of a new pain medication. The physician thinks that it is the cause, and has stopped it. He is being watched closely, and will go back to hospital if he gets worse or does not wake up soon. He is not to have anything by mouth. His mouth is dry, with sticky secretions and old food in the right cheek.</p>
 <div class="qslot" data-qids="q2"></div>
 <h3 class="stage">Stage 3 · 1130, the family arrives</h3>
-<p>He is more awake now, and a scan shows no new bleeding. His daughter Simone says, "Dad is so proud of how he looks. Can he have a shave? And someone said that his hair might have to come off." His toenails are long and thick. The skin of his feet is dry but whole.</p>
+<p>He is wide awake now, and his neurological checks are still unchanged. His daughter Simone says, "Dad is so proud of how he looks. Can he have a shave? And someone said that his hair might have to come off." His toenails are long and thick. The skin of his feet is dry but whole.</p>
 <div class="qslot" data-qids="q3"></div>
 <h3 class="stage">Stage 4 · 1300, the turning plan</h3>
-<p>His Braden score is 13. The low parts are mobility, moisture, and friction and shear. He is on a pressure-redistribution mattress, and can lie flat without trouble. Jia Li is writing the plan for the afternoon.</p>
+<p>His Braden score is 13. The low parts are mobility, moisture, and friction and shear. He cannot turn without help. He is on a pressure-redistribution mattress, and can lie flat without trouble. Jia Li is writing the plan for the afternoon.</p>
 <div class="qslot" data-qids="q4"></div>
 <h3 class="stage">Stage 5 · 1500, sharing the work</h3>
 <p>A personal support worker, Emeka, will bathe Mr. Clarke and make his bed tomorrow morning. Jia Li is giving him the assignment.</p>
@@ -53,7 +53,7 @@ Q = [
         "Swab his mouth with chlorhexidine in place of brushing",
         "Hold his jaw open with two gloved fingers, and brush"],
   ans=["a"],
-  rat="<strong>A is correct.</strong> He cannot protect his airway. On his side, with the face turned down, fluid runs out of the mouth, and suction removes what pools (Wener &amp; Yakiwchuk, 2018). <strong>B</strong> is incorrect: he is too drowsy to rinse, and nothing by mouth is allowed. <strong>C</strong> is incorrect: brushing removes plaque, and chlorhexidine does not replace it (Klompas et al., 2022). <strong>D</strong> is incorrect: he could bite. Use a mouth prop."),
+  rat="<strong>A is correct.</strong> He cannot protect his airway. On his side, with the face turned down, fluid runs out of the mouth, and suction removes what pools (Wener &amp; Yakiwchuk, 2018). His lower denture comes out first, because he is so drowsy that it could slip and choke him (Section 4.5). <strong>B</strong> is incorrect: he is too drowsy to rinse, and nothing by mouth is allowed. <strong>C</strong> is incorrect: brushing removes plaque, and chlorhexidine does not replace it (Klompas et al., 2022). <strong>D</strong> is incorrect: he could bite. Use a mouth prop."),
  dict(id="q3", tag="Core", level="Applying", skill=["4.6", "4.7"], multi=True,
   stem="Which actions should be part of Mr. Clarke's hair, shaving and foot care? Select all that apply.",
   opts=["Cut the locs short before checking the back of his head",
@@ -61,9 +61,9 @@ Q = [
         "Keep pressure off any thick or hard section of hair",
         "Soak his feet for 10 minutes before nail care",
         "Put moisturizer on the heels and soles, but not between the toes",
-        "Ask for a foot care nurse or chiropodist to treat the toenails"],
-  ans=["b", "c", "e", "f"],
-  rat="<strong>B, C, E and F are correct.</strong> <strong>B:</strong> he takes apixaban, and an electric shaver is less likely to cut him (Hamilton Health Sciences, 2014). <strong>C:</strong> hair that the client lies on can cause a pressure injury (NPIAP et al., 2026). <strong>E</strong> and <strong>F:</strong> lotion between the toes keeps the skin wet, and thick nails in a client with diabetes need someone with foot care training (Diabetes Canada, n.d.; Embil et al., 2018). <strong>A</strong> is incorrect: hair is never cut without consent, and the scalp can be checked by parting the locs. <strong>D</strong> is incorrect: people with diabetes should not soak their feet."),
+        "Cut the thick toenails straight across with his own clippers"],
+  ans=["b", "c", "e"],
+  rat="<strong>B, C and E are correct.</strong> <strong>B:</strong> he takes apixaban, and an electric shaver is less likely to cut him (Hamilton Health Sciences, 2014). <strong>C:</strong> hair that the client lies on can cause a pressure injury (NPIAP et al., 2026). <strong>E:</strong> moisturizer prevents cracks, but between the toes it keeps the skin wet (Diabetes Canada, n.d.). <strong>A</strong> is incorrect: hair is never cut without consent, and the scalp can be checked by parting the locs. <strong>D</strong> is incorrect: people with diabetes should not soak their feet. <strong>F</strong> is incorrect: he has diabetes and takes an anticoagulant, and the nails are thick. Straight across is the right shape, but the cutting needs someone with foot care training, such as a foot care nurse or a chiropodist (Embil et al., 2018)."),
  dict(id="q4", tag="Core", level="Applying", skill=["4.10"], multi=False,
   stem="Which turning plan is best for Mr. Clarke this afternoon?",
   opts=["Every 4 hours, from his back to his full side at 90 degrees",
@@ -71,7 +71,7 @@ Q = [
         "Every 2 hours, from his side to sitting up in bed on a ring cushion",
         "Every 3 hours, with a massage over the sacrum at each turn"],
   ans=["b"],
-  rat="<strong>B is correct.</strong> Every 2 to 3 hours is suggested for most clients at risk on a suitable mattress. His skin already shows damage, so the shorter time and no time on the sacrum make sense. A 30° tilt clears both the sacrum and the hip bone (NPIAP et al., 2026). <strong>A</strong> is incorrect: 4 hours is too long for him, and lying at 90° loads the hip bone. <strong>C</strong> is incorrect: the time is right, but sitting up in bed loads the sacrum and adds shear, and ring cushions should not be used (Norton et al., 2025). <strong>D</strong> is incorrect: massage does not prevent pressure injury, and rubbing can harm damaged skin (NICE, 2014)."),
+  rat="<strong>B is correct.</strong> Every 2 to 3 hours is suggested for most clients at risk on a suitable mattress. His skin already shows damage, so the shorter time and no time on the sacrum make sense. A 30° tilt clears both the sacrum and the hip bone (NPIAP et al., 2026). In a long-term care home, the law also sets 2 hours as the longest gap for a resident who depends on staff to turn (O. Reg. 246/22, s. 55). <strong>A</strong> is incorrect: 4 hours is too long for him, and lying at 90° loads the hip bone. <strong>C</strong> is incorrect: the time is right, but sitting up in bed loads the sacrum and adds shear, and ring cushions should not be used (Norton et al., 2025). <strong>D</strong> is incorrect: massage does not prevent pressure injury, and rubbing can harm damaged skin (NICE, 2014)."),
  dict(id="q5", tag="Core", level="Analyzing", skill=["4.1", "4.10"], multi=False,
   stem="Which statement by Jia Li shows the best understanding of her responsibility when she assigns this care?",
   opts=["\"Please do the bath and the skin assessment, and update his Braden score while you are there.\"",
@@ -89,7 +89,7 @@ Q = [
   ans=["b"],
   rat="<strong>B is correct.</strong> A foreskin that is left drawn back can tighten behind the head of the penis. This is paraphimosis, an emergency that can cut off the blood supply (Shenot, 2025). <strong>A</strong> and <strong>C</strong> are incorrect: both leave the foreskin back, and cream is not needed there. <strong>D</strong> is incorrect: every stroke needs a clean section, and the anal area is washed last with a separate cloth."),
  dict(id="q7", tag="Core", level="Analyzing", skill=["4.10"], multi=False,
-  stem="A client has a Braden total of 19. Sensory perception, moisture, activity and nutrition are all scored 4. Mobility is 2, and friction and shear is 1. She slides down in bed and cannot lift herself. What should the nurse do?",
+  stem="A client has a Braden total of 19. Sensory perception, moisture and nutrition are all scored 4. Activity is 3. Mobility is 2, and friction and shear is 2. She slides down in bed and needs help to move back up. What should the nurse do?",
   opts=["Record that she is not at risk, and repeat the scale when it is due",
         "Change the mobility score to 1, and record the lower total",
         "Ask the wound care nurse whether prevention is needed, and wait",
@@ -158,6 +158,16 @@ Q = [
         "An alternating air mattress, with no turning while it is running"],
   ans=["b"],
   rat="<strong>B is correct.</strong> The client had 10 minutes to settle and did not, so full turns are not tolerated now. Small, frequent shifts take some pressure off, and a trial turn at least every 8 hours shows when full turns can start again (NPIAP et al., 2026). <strong>A</strong> is incorrect: it repeats a turn that drops the blood pressure as well as the oxygen. <strong>C</strong> is incorrect: it could be days, and poor blood flow makes the skin more likely to break down. <strong>D</strong> is incorrect: a better surface may help, but no surface replaces moving the client."),
+ dict(id="n7", tag="Core", level="Applying", skill=["4.1"], type="order",
+  stem="A nurse is giving a complete bed bath. In what order should the nurse wash these areas?",
+  opts=["The legs and feet, and between the toes",
+        "The genital area, and then the anal area",
+        "The arms and hands, and then the chest and abdomen",
+        "The eyes, with water only",
+        "The back, with the client on their side",
+        "The face, ears and neck"],
+  ans=["d", "f", "c", "a", "e", "b"],
+  rat="<strong>The order is D, F, C, A, E, B:</strong> from clean areas to less clean areas (Christianson &amp; Morris, 2024). <strong>D</strong> and <strong>F:</strong> the eyes come first, before there is any soap on the cloth, and then the rest of the face. <strong>C</strong> and <strong>A:</strong> next come the arms, the front of the body and the legs, one part at a time. <strong>E:</strong> the far side is guarded before the client rolls for the back. <strong>B:</strong> the genital and anal areas come last, with fresh water and cloths, because they have the most bacteria."),
  dict(id="n5", tag="Core", level="Analyzing", skill=["4.7"], type="bowtie",
   data="<p><strong>Home visit, 1000:</strong> client with type 2 diabetes and no feeling below the ankles. New sore, 1 cm, under the left big toe joint, with cloudy drainage. Redness reaches 3 cm from the edge. The left foot is warmer than the right. Temperature 37.8 °C. Client says, \"It does not hurt, so I went for my walk.\"</p>",
   stem="Choose the most likely condition, the two actions that come first, and the two findings that best show whether it is getting worse.",
@@ -172,10 +182,18 @@ Q = [
         "Add cool water, and measure until it is 38 to 43 °C",
         "Add cool water until it feels right on the nurse's wrist"],
   ans=["c"],
-  rat="<strong>C is correct.</strong> The range for anyone 13 or older is 38 to 43 °C, and it is measured (AHS, 2025a). If your agency sets a lower limit, use that. <strong>A</strong> is incorrect: this client cannot feel a burn coming. Comfort is checked after the temperature is safe. <strong>B</strong> is incorrect: 46 °C is too hot for any part of the body, and the legs have the least feeling. <strong>D</strong> is incorrect: a wrist is a guess, not a measurement."),
+  rat="<strong>C is correct.</strong> The range for anyone 13 or older is 38 to 43 °C, and it is measured (AHS, 2025a). If your agency sets a lower limit, use that. This is the range for washing the body. For feet with loss of feeling, use fresh water below 37 °C (Schaper et al., 2023; Section 4.7). <strong>A</strong> is incorrect: this client cannot feel a burn coming. Comfort is checked after the temperature is safe. <strong>B</strong> is incorrect: 46 °C is too hot for any part of the body, and the legs have the least feeling. <strong>D</strong> is incorrect: a wrist is a guess, not a measurement."),
+ dict(id="n8", tag="Core", level="Applying", skill=["4.2"], multi=False,
+  stem="A client agreed to a full bed bath. When the nurse begins perineal care, the client goes silent, stiffens and looks away. What should the nurse do first?",
+  opts=["Keep going gently, and finish as quickly as possible",
+        "Explain that saying yes to the bath includes this part",
+        "Leave the room, and send another nurse to finish the care",
+        "Stop, cover the client, and ask what would help"],
+  ans=["d"],
+  rat="<strong>D is correct.</strong> Consent is needed for each part of care (CNO, {y:consent}). A client can take it back at any time (Section 1.3), also without words. Silence, stiffness and looking away can be signs that touch has brought back a past trauma (Schachter et al., 2009). Stopping and covering the client gives control back. Then the nurse can offer choices: another caregiver, a later time, or a cloth to wash alone. <strong>A</strong> is incorrect: speed does not make unwanted touch right. <strong>B</strong> is incorrect: agreeing to a bath is not agreeing to perineal care. <strong>C</strong> is incorrect: a different caregiver may be the answer, but the client decides, and should not be left uncovered and alone in distress."),
 ]
 
-PRACTICE_QIDS = ["n6", "q6", "n3", "q8", "n5", "n2", "q9", "n1", "q7", "q10", "n4"]
+PRACTICE_QIDS = ["n6", "q6", "n3", "q8", "n5", "n2", "q9", "n1", "q7", "q10", "n4", "n7", "n8"]
 
 TERMS = [
  ("aspiration", "Breathing fluid, food or saliva into the airway or lungs."),
@@ -202,7 +220,6 @@ TERMS = [
  ("30-degree tilt", "A side-lying position, turned about 30 degrees from flat, that keeps weight off the sacrum and the hip bone."),
  ("thrush", "A yeast (Candida) infection of the mouth, often seen as white patches."),
  ("trauma-informed care", "Care that assumes anyone may have lived through trauma, and offers safety, choice and control."),
- ("undermining", "Tissue loss under the edge of a wound, so that the wound is wider than it looks."),
  ("unregulated care provider", "A worker who gives care but is not a member of a regulated health profession, such as a personal support worker."),
  ("unstageable pressure injury", "A full-thickness pressure injury whose depth is hidden by slough or eschar."),
 ]
@@ -236,6 +253,7 @@ REFS = [
  'Groven, F. M. V., Zwakhalen, S. M. G., Odekerken-Schröder, G., Joosten, E. J. T., &amp; Hamers, J. P. H. (2017). How does washing without water perform compared to the traditional bed bath: A systematic review. <em>BMC Geriatrics, 17</em>(1), Article 31. ' + link("https://doi.org/10.1186/s12877-017-0425-4"),
  'Hamilton Health Sciences. (2014). <em>Apixaban</em> [Patient education booklet, PD 7585]. ' + link("https://hamiltonhealthsciences.ca/wp-content/uploads/2019/08/DrugCardBookletApixaban-trh.pdf"),
  'Health and Safety Executive. (n.d.). <em>Scalding and burning</em>. Retrieved December 22, 2026, from ' + link("https://www.hse.gov.uk/healthServices/scalding-burning.htm"),
+ 'Health Canada. (2004). <em>Contact lenses</em>. ' + link("https://www.canada.ca/en/health-canada/services/healthy-living/your-health/medical-information/contact-lenses.html"),
  'Health Canada. (2024). <em>Factsheet: Button batteries</em>. ' + link("https://www.canada.ca/en/health-canada/services/household-products/battery-safety/resources/factsheet-button-batteries.html"),
  'Health Sense Ai. (n.d.). <em>Braden Scale</em>. Retrieved December 20, 2026, from ' + link("https://www.bradenscale.com/"),
  'Heart and Stroke Foundation of Canada. (n.d.). <em>Anticoagulants</em>. Retrieved December 19, 2026, from ' + link("https://www.heartandstroke.ca/heart-disease/treatments/medications/anticoagulants"),
@@ -259,8 +277,10 @@ REFS = [
  'Provincial Infectious Diseases Advisory Committee. (2025b). <em>Routine practices and additional precautions in all health care settings</em> (3rd ed., 4th revision). Public Health Ontario. ' + link("https://www.publichealthontario.ca/-/media/Documents/B/2012/bp-rpap-healthcare-settings.pdf"),
  'Provincial Infectious Diseases Advisory Committee. (2026). <em>Infection prevention and control for clinical office practice</em> (2nd rev.; content current to June 2013). Public Health Ontario. ' + link("https://www.publichealthontario.ca/-/media/documents/B/2013/bp-clinical-office-practice.pdf"),
  'Registered Nurses\' Association of Ontario. (2024). <em>Pressure injury management: Risk assessment, prevention and treatment</em> (4th ed.) [Guideline summary]. Guideline Central. ' + link("https://guidelinecentral.com/guideline/4108782"),
+ '<em>Regulated Health Professions Act, 1991</em>, S.O. 1991, c. 18. ' + link("https://www.ontario.ca/laws/statute/91r18"),
  'Royal Children\'s Hospital Melbourne. (2024). <em>Log roll</em> [Nursing guideline]. ' + link("https://rch.org.au/rchcpg/hospital_clinical_guideline_index/Log_Roll"),
  'Schachter, C. L., Stalker, C. A., Teram, E., Lasiuk, G. C., &amp; Danilkewich, A. (2009). <em>Handbook on sensitive practice for health care practitioners: Lessons from adult survivors of childhood sexual abuse</em>. Public Health Agency of Canada. ' + link("https://cdho.org/wp-content/uploads/2023/07/sensitivepractice.pdf"),
+ 'Schaper, N. C., van Netten, J. J., Apelqvist, J., Bus, S. A., Fitridge, R., Game, F., Monteiro-Soares, M., &amp; Senneville, E. (2023). <em>Practical guidelines on the prevention and management of diabetes-related foot disease: IWGDF 2023 update</em>. International Working Group on the Diabetic Foot. ' + link("https://iwgdfguidelines.org/wp-content/uploads/2023/07/IWGDF-2023-01-Practical-Guidelines.pdf"),
  'Schwartz, S. R., Magit, A. E., Rosenfeld, R. M., Ballachanda, B. B., Hackell, J. M., Krouse, H. J., Lawlor, C. M., Lin, K., Parham, K., Stutz, D. R., Walsh, S., Woodson, E. A., Yanagisawa, K., &amp; Cunningham, E. R. (2017). Clinical practice guideline (update): Earwax (cerumen impaction). <em>Otolaryngology–Head and Neck Surgery, 156</em>(S1), S1–S29. ' + link("https://doi.org/10.1177/0194599816671491"),
  'Shenot, P. J. (2025). <em>Phimosis and paraphimosis</em>. Merck Manual Professional Version. ' + link("https://www.merckmanuals.com/en-ca/professional/genitourinary-disorders/penile-and-scrotal-disorders/phimosis-and-paraphimosis"),
  'Sloane, P. D., Hoeffer, B., Mitchell, C. M., McKenzie, D. A., Barrick, A. L., Rader, J., Stewart, B. J., Talerico, K. A., Rasin, J. H., Zink, R. C., &amp; Koch, G. G. (2004). Effect of person-centered showering and the towel bath on bathing-associated aggression, agitation, and discomfort in nursing home residents with dementia: A randomized, controlled trial. <em>Journal of the American Geriatrics Society, 52</em>(11), 1795–1804. ' + link("https://doi.org/10.1111/j.1532-5415.2004.52501.x"),
@@ -269,6 +289,7 @@ REFS = [
  'Welch, L., &amp; Roberts-Turner, R. (2026). Inclusive scalp and hair care in nursing practice. <em>American Journal of Nursing, 126</em>(12), 32–37. ' + link("https://doi.org/10.1097/AJN.0000000000000411"),
  'Wener, M. E., &amp; Yakiwchuk, C. P. (2018). <em>Daily mouth care: Special considerations</em>. University of Manitoba. ' + link("https://umanitoba.ca/dentistry/sites/dentistry/files/2021-06/Special-Considerations-Jan-2018.pdf"),
  'White, N. M., Russo, P. L., Matterson, G., Browne, K., Cheng, A. C., Kiernan, M., Tehan, P. E., Stewardson, A. J., Graves, N., Madhuvu, A., Rawson, H., Sim, J., Dawson, S., McDonagh, J., Marshall, C., Orr, E., Johnson, D., Thevarajan, I., Sharma, P., . . . Mitchell, B. G. (2026). Effectiveness of oral care for the prevention of non-ventilator hospital-acquired pneumonia (HAPPEN): A multicentre, stepped-wedge, cluster-randomised trial in Australia. <em>The Lancet Infectious Diseases, 26</em>(10), 1022–1030. ' + link("https://doi.org/10.1016/S1473-3099(26)00235-5"),
+ 'VISION Research Unit. (n.d.). <em>Contact lens guide</em>. University of Liverpool. Retrieved December 27, 2026, from ' + link("https://www.liverpool.ac.uk/media/livacuk/iphs/researchgroups/visonresearch/Contact,lens,guide.pdf"),
  'WorkSafeNB. (n.d.). <em>Practical techniques for client handling: Turning client to side</em>. Retrieved December 20, 2026, from ' + link("https://www.worksafenb.ca/media/60403/turning-client-to-side.pdf"),
  'Canadian Paediatric Society. (2019). <em>Pinkeye (conjunctivitis)</em>. Caring for Kids. ' + link("https://caringforkids.cps.ca/handouts/pinkeye"),
  'Dave, S., Afshar, K., Braga, L. H., &amp; Anderson, P. (2018). Canadian Urological Association guideline on the care of the normal foreskin and neonatal circumcision in Canadian infants (full version). <em>Canadian Urological Association Journal, 12</em>(2), E76–E99. ' + link("https://doi.org/10.5489/cuaj.5033"),

@@ -63,7 +63,7 @@ FIGS = {
      dict(title="Honey spoon", author="Fæ", prep="via", place="Wikimedia Commons", url="https://commons.wikimedia.org/wiki/File:Honey_spoon.jpg", licence="CC BY-SA 3.0", licence_url="https://creativecommons.org/licenses/by-sa/3.0/")],
    change="Cropped, numbered and placed side by side.",
    alt="Four photos. 1, a bottle of glucose tablets. 2, a cup of apple juice seen from above. 3, bowls of single packets of white and brown sugar. 4, a spoon of honey over a jar. Each gives 15 grams of fast sugar as: 4 glucose tablets of 4 grams; 150 millilitres of juice or regular pop; 15 millilitres or 3 packets of sugar dissolved in water; 15 millilitres of honey.",
-   cap="Fifteen grams, four ways: 1, four glucose tablets of 4 g; 2, 150 mL of juice or regular pop; 3, 15 mL (3 packets) of sugar in water; 4, 15 mL of honey. Diet pop does nothing. Milk, orange juice and gel are slower, and with acarbose only glucose works well. Read the label."),
+   cap="Fifteen grams, four ways: 1, four glucose tablets of 4 g; 2, 150 mL of juice or regular pop; 3, 15 mL (3 packets) of sugar in water; 4, 15 mL of honey. Diet pop does nothing. Milk, orange juice and gel are slower. With acarbose, use glucose tablets, or honey or milk if there are none. Read the label."),
  "cubes": dict(title="Sugar cubes V1.jpg",
    alt="Close-up photograph of a pile of white sugar cubes.",
    cap="Five sugar cubes also give 15 g. Cubes vary in size, so count grams when you can."),

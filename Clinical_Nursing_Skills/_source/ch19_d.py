@@ -17,8 +17,8 @@ SUMMARY = '''<h2 id="takeaways">Key takeaways</h2>
 <li><strong>AED:</strong> on first, bare and dry chest, pad 2 under the left armpit, oxygen 1 metre away, and back to compressions at once.</li>
 <li><strong>Choking:</strong> a strong cough is left alone. Otherwise 5 back blows, then 5 abdominal thrusts. Chest thrusts in late pregnancy and for babies. Limp: CPR, and no blind finger sweep.</li>
 <li><strong>Anaphylaxis: epinephrine first</strong>, 0.01 mg/kg up to 0.5 mg, into the outer thigh. Again in 5 minutes. Lie flat, and do not stand.</li>
-<li><strong>Opioids: breathe for them first</strong>, then naloxone, again every 2 to 3 minutes. The goal is breathing, not waking.</li>
-<li><strong>Low sugar:</strong> can they swallow? 15 g, or 20 g if they are confused. Test in 15 minutes. If they cannot swallow: nothing by mouth, glucagon or IV glucose.</li>
+<li><strong>Opioids:</strong> stop the pump. <strong>Breathe for them first</strong>, then naloxone, again every 2 to 3 minutes. The goal is breathing, not waking.</li>
+<li><strong>Low sugar:</strong> can they swallow? 15 g, or 20 g if they are confused. Test in 15 minutes. If they cannot swallow: nothing by mouth. Give IV glucose, or glucagon if there is no IV. If they are NPO, follow the directive for NPO clients.</li>
 <li><strong>Know each client's code status</strong> at the start of the shift. DNR never means "do not treat".</li>
 <li><strong>Afterwards:</strong> times on paper, a short debrief, a full cart, and care for each other.</li>
 </ol>
@@ -67,9 +67,9 @@ Q = [
         "Give epinephrine 0.5 mg IM into the middle of the outer thigh",
         "Help her into the chair beside the bed to ease the wheeze",
         "Lay her flat with her legs raised, unless it makes her breathing worse",
-        "Plan a second dose of epinephrine in 5 minutes if she is not better"],
-  ans=["b", "c", "e", "f"],
-  rat="<strong>B, C, E and F are correct.</strong> <strong>B:</strong> take the trigger away, and keep the vein for fluid. <strong>C:</strong> 0.01 mg/kg for 82 kg is more than the maximum, so the dose is 0.5 mg IM in the thigh (Public Health Agency of Canada [PHAC], 2026a). <strong>E:</strong> flat with the legs raised keeps blood in the heart. If it makes her breathing worse, she can sit up in bed with her legs out straight. <strong>F:</strong> the dose is repeated every 5 minutes while signs last. <strong>A</strong> is incorrect: nothing comes before epinephrine, and sedating antihistamines should be avoided (Abrams et al., 2024). <strong>D</strong> is incorrect: standing, or sitting with the legs down, can empty the heart and be fatal."),
+        "Plan a second dose of epinephrine in 20 minutes if she is not better"],
+  ans=["b", "c", "e"],
+  rat="<strong>B, C and E are correct.</strong> <strong>B:</strong> take the trigger away, and keep the vein for fluid, which goes through new tubing. <strong>C:</strong> 0.01 mg/kg for 82 kg is more than the maximum, so the dose is 0.5 mg IM in the thigh (Public Health Agency of Canada [PHAC], 2026a). <strong>E:</strong> flat with the legs raised keeps blood in the heart. If it makes her breathing worse, she can sit up in bed with her legs out straight. <strong>A</strong> is incorrect: nothing comes before epinephrine, and sedating antihistamines should be avoided (Abrams et al., 2024). <strong>D</strong> is incorrect: standing, or sitting with the legs down, can empty the heart and be fatal. <strong>F</strong> is incorrect: 20 minutes is too long to wait. The dose is repeated every 5 minutes while signs last."),
  dict(id="q4", tag="Core", level="Applying", skill=["19.4"],
   stem="What should Ludivine do next?",
   opts=["Give 5 abdominal thrusts, with a fist just above the navel",
@@ -118,7 +118,7 @@ Q = [
         "Glucagon 1 mg IM, and then a snack",
         "Glucose tablets, 15 g, and a new test in 15 minutes"],
   ans=["d"],
-  rat="<strong>D is correct.</strong> Acarbose stops the gut from splitting table sugar, so he needs glucose itself (Strides Pharma Canada, 2026). The dose is 15 g, with a new test in 15 minutes (Lega et al., 2023). <strong>A</strong> is incorrect: table sugar works for many clients, but not with acarbose. <strong>B</strong> is incorrect: milk is slow, and the sugar in the cookies is table sugar. <strong>C</strong> is incorrect: he can swallow, so he does not need glucagon."),
+  rat="<strong>D is correct.</strong> Acarbose stops the gut from splitting table sugar, so he needs glucose itself (Strides Pharma Canada, 2026). The dose is 15 g, with a new test in 15 minutes (Lega et al., 2023). <strong>A</strong> is incorrect: table sugar works for many clients, but not with acarbose. <strong>B</strong> is incorrect: milk is slow, and it is only a second choice, for when there are no glucose tablets. The sugar in the cookies is table sugar. <strong>C</strong> is incorrect: he can swallow, so he does not need glucagon."),
  dict(id="p5", tag="Core", level="Analyzing", skill=["19.4"],
   stem="A long-term care resident has a DNR order. At supper she starts to choke, and she cannot cough or speak. What should the nurse do?",
   opts=["Give comfort care, and call her family to the bedside",
@@ -149,7 +149,7 @@ Q = [
   ans=["0.25"], unit="mL", tol=0,
   rat="<strong>0.25 mL.</strong> Dose: 0.01 mg/kg × 25 kg = 0.25 mg. This is below the maximum of 0.5 mg. Volume: 0.25 mg ÷ 1 mg/mL = 0.25 mL. It matches Table 19.20 (PHAC, 2026b). Read the label aloud first. The 0.1 mg/mL syringe on the crash cart is for IV use in cardiac arrest, and it is the wrong product (Institute for Safe Medication Practices Canada [ISMP Canada], 2017)."),
  dict(id="n4", tag="Core", level="Analyzing", skill=["19.6"], type="cloze",
-  stem="A man was found in a washroom, breathing 5 a minute. He had breaths, and naloxone 4 mg into the nose. He now breathes 14 a minute, deeply and evenly. His SpO₂ is 96% and his pulse is 48. He does not wake when you rub his breastbone. Complete the sentence.",
+  stem="A man was found in a washroom, breathing 5 a minute. He had breaths, and naloxone 4 mg into the nose. He now breathes 14 a minute, deeply and evenly. His SpO₂ is 96% and his pulse is 48. He does not wake when you squeeze his trapezius muscle. Complete the sentence.",
   text="The nurse should [[1]], because the most likely reason that he is still asleep is [[2]].",
   drops=[["give more naloxone now", "hold naloxone and watch him", "start chest compressions"],
          ["a sedative, not an opioid", "too little naloxone", "a cardiac arrest"]],
@@ -185,13 +185,13 @@ Q = [
   ans=["d"],
   rat="<strong>D is correct.</strong> The sugar needs about 15 minutes to work, so a test or a second dose at 5 minutes is too soon. Test at 1025, and give another 15 g if the result is still below 3.9 mmol/L (Lega et al., 2023). Stay, because the client could get worse. <strong>A</strong> and <strong>B</strong> are incorrect: more sugar before the test can swing the glucose high for hours. <strong>C</strong> is incorrect: glucagon is for a client who cannot swallow safely or will not wake."),
  dict(id="w2", tag="Core", level="Applying", multi=False, skill=["19.1"],
-  stem="A nurse finds a client with bright red blood pouring from a dialysis fistula in the arm. The nurse presses hard on it with gauze and calls out for help. In less than a minute, the gauze is soaked. What should the nurse do next?",
+  stem="A nurse finds a client with bright red blood pouring from a fresh incision in the lower leg. The nurse presses hard on it with gauze and calls out for help. In less than a minute, the gauze is soaked. What should the nurse do next?",
   opts=["Put more gauze on top, and press harder",
         "Lift the gauze to find where the blood comes from",
         "Leave to get a tourniquet from the supply room",
-        "Wrap the arm loosely, and take the blood pressure"],
+        "Wrap the leg loosely, and take the blood pressure"],
   ans=["a"],
-  rat="<strong>A is correct.</strong> Leave the soaked gauze in place, add more, and press harder (Canadian Red Cross, 2025). <strong>B</strong> is incorrect: lifting the gauze takes the pressure away. <strong>C</strong> is incorrect: the client could bleed to death while the nurse is gone. Send someone else, and keep pressing. <strong>D</strong> is incorrect: a loose wrap does not stop the bleeding, and the blood pressure can wait until someone else can take it."),
+  rat="<strong>A is correct.</strong> Leave the soaked gauze in place, add more, and press harder (Canadian Red Cross, 2025). A dialysis fistula is the exception: it needs two fingers on the exact place, and not a thick pad. <strong>B</strong> is incorrect: lifting the gauze takes the pressure away. <strong>C</strong> is incorrect: the client could bleed to death while the nurse is gone. Send someone else, and keep pressing. <strong>D</strong> is incorrect: a loose wrap does not stop the bleeding, and the blood pressure can wait until someone else can take it."),
  dict(id="w3", tag="Core", level="Applying", multi=False, skill=["19.1"],
   stem="At 0630, a client on a surgical unit wakes with a weak left arm and slurred speech. The night nurse says that the client was well at 2300 and asleep at 0300. Blood glucose is 5.9 mmol/L. What should the nurse report as the time when the client was last well?",
   opts=["0630, because this is when the signs were first seen",
@@ -232,9 +232,11 @@ TERMS = list({
 
 ILC = "2025 International Liaison Committee on Resuscitation consensus on science with treatment recommendations"
 REFS = [
+ 'AboutKidsHealth. (2025). <em>Bleeding: First aid</em>. The Hospital for Sick Children. ' + link("https://www.aboutkidshealth.ca/bleeding-first-aid"),
  'Abrams, E. M., Alqurashi, W., Fischer, D. A., Vander Leek, T. K., &amp; Ellis, A. K. (2024). Anaphylaxis. <em>Allergy, Asthma &amp; Clinical Immunology, 20</em>(S3), Article 62. ' + link(D + "10.1186/s13223-024-00926-3"),
  'ALK-Abelló. (2026). <em>neffy (epinephrine nasal spray)</em> [Product monograph]. Health Canada Drug Product Database. ' + link(DPD + "00084260.PDF"),
  'Amphastar Pharmaceuticals. (2024). <em>Baqsimi (glucagon nasal powder)</em> [Product monograph]. Health Canada Drug Product Database. ' + link(DPD + "00074561.PDF"),
+ 'BC Renal. (2020). <em>Bleeding fistula or graft: What to do</em> [Patient teaching tool]. ' + link("https://www.bcrenal.ca/resource-gallery/Documents/Vascular_Access_for_Hemodialysis-Bleeding_Fistula_or_Graft.pdf"),
  f'Bray, J. E., Smyth, M. A., Perkins, G. D., Cash, R. E., Chung, S. P., Considine, J., Dainty, K. N., Dassanayake, V., Debaty, G., Dewan, M., Dicker, B., Dodge, N., Folke, F., Ikeyama, T., Hansen, C. M., Johnson, N. J., Lukas, G., Lagina, A., Masterson, S., . . . Olasveengen, T. M. (2025). Basic life support: {ILC}. <em>Circulation, 152</em>(16_suppl_1), S34–S71. ' + link(D + "10.1161/cir.0000000000001364"),
  'British Columbia Emergency Health Services. (n.d.). <em>PR06: High performance CPR</em>. BCEHS Handbook. Retrieved December 19, 2026, from ' + link("https://handbook.bcehs.ca/clinical-practice-guidelines/pr-clinical-procedure-guide/pr06-high-performance-cpr/"),
  'Canadian Centre on Substance Use and Addiction. (2026). <em>Medetomidine in Canada: Emerging trends, risks and responses</em> (Substance Use Trends in Canada, Issue 8). ' + link("https://ccsa.ca/sites/default/files/2026-06/CCENDU-Issue-8-en_1.pdf"),
@@ -243,8 +245,10 @@ REFS = [
  'Canadian Red Cross. (2018). <em>Basic life support field guide</em>. ' + link("https://cdn.redcross.ca/prodmedia/crc/documents/BLS_FG_D_EN_20180724.pdf"),
  'Canadian Red Cross. (2025). <em>First aid &amp; CPR</em> [Learner guide]. ' + link("https://cdn.redcross.ca/prodmedia/crc/azure/documents/first-aid-program-2025/fa_cpr_learner_guide_en.pdf"),
  'Chiefs of Ontario. (2025, October 6). <em>First Nations people in Ontario disproportionately affected by opioid crisis, new report shows</em> [News release]. ' + link("https://chiefs-of-ontario.org/first-nations-people-in-ontario-disproportionately-affected-by-opioid-crisis-new-report-shows/"),
+ 'College of Nurses of Ontario. (n.d.). <em>Forms of energy</em>. Retrieved December 28, 2026, from ' + link("https://www.cno.org/standards-learning/educational-tools/forms-of-energy"),
  ref("rn"), ref("scope"), ref("rpn"), ref("documentation"),
  'Controlled Acts, O. Reg. 107/96. (1996). Under <em>Regulated Health Professions Act, 1991</em>, S.O. 1991, c. 18. ' + link("https://www.ontario.ca/laws/regulation/960107"),
+ 'Cook, N., Trout, R., Waterhouse, C., Braine, M., Barrett, C., Brennan, P., Teasdale, G., Hansen, O. A., Caponnetto, V., Santana, P. R. C., Küçükakgün, H., Lynch, C., Shepherd, A., Tulek, Z., &amp; Wahl, Z. (2025). The Glasgow Coma Scale: An international standard for education and practice with adults. <em>British Journal of Neuroscience Nursing, 21</em>(Suppl. 1c), S1–S36. ' + link(D + "10.12968/bjnn.2025.21.Sup1c.S1"),
  f'Djärv, T., Douma, M. J., Carlson, J. N., Singletary, E. M., Berry, D. C., Bradley, R. N., Cassan, P., Chang, W.-T., Charlton, N. P., Cimpoesu, D., Goolsby, C. A., Lim, S. H., Pek, J. H., Klaassen, B., Kule, A., Laermans, J., Macneil, F., Martinez-Mejias, A., Meyran, D., . . . Williamson, F. (2025). First aid: {ILC}. <em>Circulation, 152</em>(16_suppl_1), S250–S282. ' + link(D + "10.1161/cir.0000000000001358"),
  'Dunne, C. L., Cirone, J., Blanchard, I. E., Holroyd-Leduc, J., Wilson, T. A., Sauro, K., &amp; McRae, A. D. (2024). Evaluation of basic life support interventions for foreign body airway obstructions: A population-based cohort study. <em>Resuscitation, 201</em>, Article 110258. ' + link(D + "10.1016/j.resuscitation.2024.110258"),
  'Ellis, A. K., Hossenbaccus, L., Linton, S., Botting, H., Badawod, E., Burrows, A., &amp; Garvey, S. (2025). Biphasic anaphylaxis in a Canadian tertiary care centre: An evaluation of incidence and risk factors from electronic health records and telephone interviews. <em>Allergy, Asthma &amp; Clinical Immunology, 21</em>(1), Article 7. ' + link(D + "10.1186/s13223-024-00919-2"),
@@ -256,7 +260,8 @@ REFS = [
  '<em>Good Samaritan Drug Overdose Act</em>, S.C. 2017, c. 4.',
  'Government of Ontario. (2026). <em>Ontario take-home naloxone kit programs</em>. ' + link("https://www.ontario.ca/page/ontario-take-home-naloxone-programs"),
  'Halperin, I. J., Wicklow, B., Amed, S., Chambers, A., Courage, C., Cummings, E., Kirkland, P., MacKay, D., Nakhla, M., Punthakee, Z., Ryan, P. M., Sawatsky, L., Senior, P. A., Sidhu, B. S., &amp; Weisman, A. (2025). Glycemic management across the lifespan for people with type 1 diabetes: A clinical practice guideline. <em>Canadian Journal of Diabetes, 49</em>(1), 5–18. ' + link(D + "10.1016/j.jcjd.2025.01.001"),
- 'Health Canada. (2026). <em>About the Good Samaritan Drug Overdose Act</em>. Government of Canada. ' + link("https://www.canada.ca/en/health-canada/services/opioids/about-good-samaritan-drug-overdose-act.html"),
+ 'Health Canada. (2026a). <em>About the Good Samaritan Drug Overdose Act</em>. Government of Canada. ' + link("https://www.canada.ca/en/health-canada/services/opioids/about-good-samaritan-drug-overdose-act.html"),
+ 'Health Canada. (2026b). <em>Naloxone</em>. Government of Canada. ' + link("https://www.canada.ca/en/health-canada/services/opioids/naloxone.html"),
  ref("hcca"),
  'Heart and Stroke Foundation of Canada. (2022). <em>Canadian stroke best practice recommendations: Acute stroke management</em> (7th ed., update 2022, with a 2025 interim update on thrombectomy). ' + link("https://www.strokebestpractices.ca/recommendations/acute-stroke-management"),
  'Heart and Stroke Foundation of Canada. (2025a). <em>Highlights of the 2025 American Heart Association guidelines for CPR and ECC: Heart and Stroke Foundation of Canada edition</em>. ' + link(HSF + "GuidelinesHighlightsEN2025"),
@@ -266,18 +271,23 @@ REFS = [
  'Heart and Stroke Foundation of Canada. (2025e). <em>2025 interim training materials: Heartsaver student workbook changes</em>. ' + link(HSF + "Guidelines2025InterimHeartsaverStudentWorkbookEN"),
  'Heart and Stroke Foundation of Canada. (2025f). <em>2025 interim training materials: PEARS provider manual changes</em>. ' + link(HSF + "Guidelines2025InterimPEARSProviderManualEN"),
  'Holland Bloorview Kids Rehabilitation Hospital. (n.d.). <em>Emergency preparedness</em>. Retrieved December 22, 2026, from ' + link("https://www.hollandbloorview.ca/node/17736"),
+ 'Houlden, R. L., Berard, L., Lakoff, J. M., Woo, V., &amp; Yale, J.-F. (2018). Diabetes and driving. <em>Canadian Journal of Diabetes, 42</em>(Suppl. 1), S150–S153. ' + link(D + "10.1016/j.jcjd.2017.10.018"),
  'Institute for Safe Medication Practices Canada. (2017). Epinephrine use for anaphylaxis: A multi-incident analysis. <em>ISMP Canada Safety Bulletin, 17</em>(6). ' + link("https://ismpcanada.ca/wp-content/uploads/ISMPCSB2017-06-EpinephrineAnaphylaxis.pdf"),
+ 'Kingston Health Sciences Centre. (2019). <em>Medical directive 15-01: Oral management of hypoglycemia in patients with diabetes (adult): Self-learning guide</em> (4th ed.). ' + link("https://kingstonhsc.ca/media/15060/download"),
  'Lega, I. C., Yale, J.-F., Chadha, A., Paty, B., Roscoe, R., Snider, M., Steier, J., Bajaj, H. S., Barnes, T., Gilbert, J., Honshorst, K., Kim, J., Lewis, J., MacDonald, B., MacKay, D., Mansell, K., Senior, P., Rabi, D., &amp; Sherifali, D. (2023). Hypoglycemia in adults. <em>Canadian Journal of Diabetes, 47</em>(7), 548–559. ' + link(D + "10.1016/j.jcjd.2023.08.003"),
  'London Health Sciences Centre. (n.d.). <em>Fire response and evacuation review</em> [Learning module]. Retrieved December 22, 2026, from ' + link("https://medicalaffairs.lhsc.on.ca/fire/files/Fire%20Learning%20-%20PARTIALLY%20ACCESSIBLE.pdf"),
  'Maharaj, R., Raffaele, I., &amp; Wendon, J. (2015). Rapid response systems: A systematic review and meta-analysis. <em>Critical Care, 19</em>(1), Article 254. ' + link(D + "10.1186/s13054-015-0973-y"),
  'McGaughey, J., Fergusson, D. A., Van Bogaert, P., &amp; Rose, L. (2021). Early warning systems and rapid response systems for the prevention of patient deterioration on acute adult hospital wards. <em>Cochrane Database of Systematic Reviews, 2021</em>(11), Article CD005529. ' + link(D + "10.1002/14651858.CD005529.pub3"),
  'McLane, P., Bill, L., Healy, B., Barnabe, C., Plume, T. B., Bird, A., Colquhoun, A., Holroyd, B. R., Janvier, K., Louis, E., Rittenbach, K., Curtin, K. D., Fitzpatrick, K. M., Mackey, L., MacLean, D., &amp; Rosychuk, R. J. (2024). Leaving emergency departments without completing treatment among First Nations and non–First Nations patients in Alberta: A mixed-methods study. <em>Canadian Medical Association Journal, 196</em>(15), E510–E523. ' + link(D + "10.1503/cmaj.231019"),
  'Miles, I., Koh, J. J., &amp; Bach, P. (2026). Medetomidine in the unregulated drug supply. <em>Canadian Medical Association Journal, 198</em>(26), E1019–E1020. ' + link(D + "10.1503/cmaj.260399"),
+ 'NHS Highland. (2025). <em>Naloxone and managing opioid complications (Guidelines)</em>. Right Decisions. ' + link("https://www.rightdecisions.scot.nhs.uk/tam-treatments-and-medicines-nhs-highland/adult-therapeutic-guidelines/acute-pain/naloxone-and-managing-opioid-complications-guidelines/"),
+ 'North York General Hospital. (n.d.). <em>Emergency codes</em>. Retrieved December 28, 2026, from ' + link("https://nygh.on.ca/patients-and-visitors/visitor-information/emergency-codes"),
  'Ontario Ministry of Health. (2023). <em>Basic life support patient care standards</em> (Version 3.4). ' + link("https://files.ontario.ca/moh_2/moh-standards-basic-life-support-patient-care-standards-v3-4-en-2023-03-10.pdf"),
  'Prescott, H. C., Antonelli, M., Alhazzani, W., Møller, M. H., Alshamsi, F., Azevedo, L. C. P., Belley-Cote, E., De Waele, J., Derde, L., Dionne, J. C., Evans, L., Gershengorn, H. B., Hodgson, C. L., Honarmand, K., Kesecioglu, J., McIntyre, L., Mer, M., Nunnally, M. E., Oczkowski, S. J. W., . . . Coopersmith, C. M. (2026). Surviving Sepsis Campaign: International guidelines for management of sepsis and septic shock 2026. <em>Critical Care Medicine, 54</em>(4), 725–812. ' + link(D + "10.1097/ccm.0000000000007075"),
  'Provincial Infectious Diseases Advisory Committee. (2025). <em>Best practices for the prevention of acute respiratory infection transmission in all health care settings</em> (2nd rev.). Public Health Ontario. ' + link("https://www.publichealthontario.ca/-/media/Documents/A/24/acute-respiratory-infection-transmission.pdf"),
  'Public Health Agency of Canada. (2026a). Anaphylaxis and other acute reactions following vaccination. In <em>Canadian immunization guide: Part 2, vaccine safety</em>. Government of Canada. ' + link("https://www.canada.ca/en/public-health/services/publications/healthy-living/canadian-immunization-guide-part-2-vaccine-safety/page-4-early-vaccine-reactions-including-anaphylaxis.html"),
  'Public Health Agency of Canada. (2026b). <em>Dosage of intramuscular epinephrine (1 mg/mL) solution, by age or weight</em>. Government of Canada. ' + link("https://www.canada.ca/en/public-health/services/publications/vaccines-immunization/dosage-intramuscular-epinephrine-solution-age-weight.html"),
+ 'Regional Municipality of Durham. (2026). <em>Lakeview Manor: Code red fire safety plan</em>. ' + link("https://www.durham.ca/media/jkmlugtz/code-red-lvm-2026.pdf"),
  '<em>Regulated Health Professions Act, 1991</em>, S.O. 1991, c. 18. ' + link("https://www.ontario.ca/laws/statute/91r18"),
  'Resuscitation Council UK. (2025a). <em>Adult advanced life support guidelines</em>. ' + link(RC + "adult-advanced-life-support-guidelines"),
  'Resuscitation Council UK. (2025b). <em>Adult basic life support guidelines</em>. ' + link(RC + "adult-basic-life-support-guidelines"),
@@ -291,7 +301,9 @@ REFS = [
  'Soh, L., Ling, R. R., Chua, W. L., Aw, J. J., Robertson, N., Saripalli, K. R., Sharp, D., Zhao, S., Jones, D., &amp; Subramaniam, A. (2026). Prevalence, treatment, and outcomes of sepsis during rapid response team calls: A systematic review and meta-analysis. <em>Critical Care and Resuscitation, 28</em>(1), Article 100172. ' + link(D + "10.1016/j.ccrj.2026.100172"),
  'Strides Pharma Canada. (2026). <em>Acarbose tablets</em> [Product monograph]. Health Canada Drug Product Database. ' + link(DPD + "00084907.PDF"),
  'Stroke Services BC. (2026). <em>Position statement: FAST VAN</em>. Provincial Health Services Authority. ' + link("https://www.phsa.ca/Stroke-Services-Site/Documents/FAST%20VAN%20Position%20Statement_2026%20FINAL.pdf"),
+ 'Toronto Public Health. (n.d.). <em>Overdose prevention, recognition and response training</em>. City of Toronto. Retrieved December 28, 2026, from ' + link("https://www.toronto.ca/wp-content/uploads/2020/08/95b7-Overdose-Prevention-Recognition-and-Response-Training.pdf"),
  'Turpel-Lafond, M. E. (2020). <em>In plain sight: Addressing Indigenous-specific racism and discrimination in B.C. health care</em> [Full report]. ' + link("https://engage.gov.bc.ca/app/uploads/sites/613/2020/11/In-Plain-Sight-Full-Report-2020.pdf"),
+ 'University Hospitals Birmingham NHS Foundation Trust. (2026). <em>Emergency bleeding from an arteriovenous fistula (AVF) or arteriovenous graft (AVG)</em> [Patient leaflet]. ' + link("https://www.uhb.nhs.uk/media/2ozdwpeg/emergency-bleeding-from-an-arteriovenous-fistula-or-arteriovenous-graft-renal-pi.pdf"),
  'Viatris Specialty. (2026). <em>EpiPen and EpiPen Jr (epinephrine auto-injectors)</em> [Prescribing information]. Health Canada Drug Product Database. ' + link(DPD + "00084800.PDF"),
 ]
 ABOUT = about(19, "Emergency response", 14)

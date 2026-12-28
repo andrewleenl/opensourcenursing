@@ -14,7 +14,6 @@
  "cns06_commboard_photo.jpg": 340,
  "cns06_cyanosis.jpg": 800,
  "cns06_ecg_leads.jpg": 400,
- "cns06_heart_areas_photo.jpg": 390,
  "cns06_lungs_back_photo.jpg": 440,
  "cns06_lungs_front_photo.jpg": 440,
  "cns06_lungs_side_photo.jpg": 490,
@@ -43,6 +42,7 @@
  "cns16_zones_large_photo.jpg": 480,
  "cns19_aedpads_photo.jpg": 560,
  "cns20_bf_positions_photo.jpg": 560,
+ "cns20_latch_steps_photo.jpg": 620,
  "cns20_cbi_margin_photo.jpg": 460,
  "cns20_skin_pair_photo.jpg": 560
 }

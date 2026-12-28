@@ -23,7 +23,7 @@ FIGS = {
    cap="An adjustable Venturi adapter. The maker prints the flow beside each concentration. Set both. Never cover the air windows."),
  "nrb": dict(title="Non Rebreather Mask.JPG",
    alt="Photograph of a clear oxygen mask with a green elastic strap. A large, flat, clear reservoir bag hangs below the mask.",
-   cap="A non-rebreather mask. Fill the bag before the mask goes on, and keep it full."),
+   cap="A non-rebreather mask. Fill the bag before the mask goes on. It should stay at least two-thirds full on a breath in."),
  "flowmeter": dict(photo="cns16_flowmeter_photo.jpg", source=dict(kind="Photos", title="Oxygen Regulator3I3A1063", author="Deanna Hoyord, Chippewa Valley Technical College", place="Nursing Skills, 2nd ed. (Open RN)", url="https://wtcs.pressbooks.pub/nursingskills/chapter/11-3-oxygenation-equipment/", licence="CC BY 4.0", licence_url="https://creativecommons.org/licenses/by/4.0/"), change="Cropped, numbered and placed side by side.",
    alt="Two photos. 1, a flow meter plugged into a wall oxygen outlet. Green labels on the outlet and on the meter say OXYGEN, USE NO OIL. A clear tube numbered up to 15 stands above a black control knob, with a green tubing adapter below. 2, a close-up of the tube: a small steel ball floats with its middle on the line marked 2.",
    cap="Read the middle of the ball, at eye level. This meter is set to 2 L/min. Read the label on the meter and on the outlet too: medical air meters look alike."),
@@ -65,7 +65,7 @@ FIGS = {
    cap="A soft neck band with hook-and-loop ends holds this tube. Look at the skin under the band on every side."),
  "ties": dict(photo="cns16_ties_photo.jpg", source=[dict(kind="Photos", title="Velcro ties", url="https://opentextbc.ca/clinicalskills/chapter/10-6-tracheostomies/", **BCC), dict(title="Cotton twill ties", url="https://opentextbc.ca/clinicalskills/chapter/10-6-tracheostomies/", **BCC)], change="Cropped, numbered and placed side by side.",
    alt="Two close-up photos of a manikin's neck with a tracheostomy tube resting on a pre-cut gauze dressing. 1, a white Velcro holder is fastened to one side of the flange. 2, white cotton twill ties are threaded through the flange and tied at the side of the neck, and a gloved hand rests beside them.",
-   cap="Two ways to hold the tube: a Velcro holder (1) and cotton twill ties (2). With either one, change the ties with two people. The tube is most likely to come out during the change."),
+   cap="Two ways to hold the tube: a Velcro holder (1) and cotton twill ties (2). With either one, change the ties with two people. The tube can easily come out during the change."),
  # 16.7
  "closedsuct": dict(title="Tracheotomy tube with integrated suction tube, suction tube extended.png", file="cns16_closedsuct.jpg",
    alt="Photograph of a tracheostomy tube joined to a closed suction system. A thin catheter in a clear plastic sleeve runs through a connector and out of the end of the tracheostomy tube. A blue control valve is at the other end.",

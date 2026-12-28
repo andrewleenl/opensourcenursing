@@ -9,6 +9,7 @@ INTRO = '''<p>Helping people move is one of the most common things that nurses d
 <li>In Ontario, employers must take every reasonable precaution to protect workers, under the <em>Occupational Health and Safety Act</em>. For client handling, the province expects each client's mobility to be assessed and documented, lifts and slings to be inspected before use, and the manufacturer's instructions to be followed (Government of Ontario, 2022).</li>
 <li>Equipment in hospitals and long-term care homes must be suitable for its use, inspected immediately before use, maintained as the manufacturer directs, and operated by a trained worker (Health Care and Residential Facilities, O. Reg. 67/93, s. 44).</li>
 <li>You have duties as well: use the equipment that your employer requires, and report broken equipment and hazards (<em>Occupational Health and Safety Act</em>, s. 28).</li>
+<li>You may refuse work that is likely to endanger you. In hospitals and long-term care homes, you may not refuse a danger that is a normal part of the work, or when refusing would directly endanger a client (<em>Occupational Health and Safety Act</em>, s. 43; Ontario Nurses' Association, 2025; see Section 18.6).</li>
 <li>Students follow the same rules. If you have not been trained on a lift, you do not operate it.</li>
 </ul>''') + '''
 

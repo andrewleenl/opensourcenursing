@@ -259,5 +259,25 @@
    "licence_url": "https://creativecommons.org/licenses/by/2.0/"
   },
   "change": "Cropped, and the barcodes blurred."
+ },
+ {
+  "slug": "quick_tie",
+  "commons_title": null,
+  "file": "cns18_tie_photo.jpg",
+  "width": 1598,
+  "height": 500,
+  "licence": "Public domain",
+  "author": "Markus Bärlocher",
+  "source": {
+   "kind": "Photos",
+   "title": "Slipstek-1; Slipstek-3; Slipstek",
+   "author": "Markus Bärlocher",
+   "prep": "via",
+   "place": "Wikimedia Commons",
+   "url": "https://commons.wikimedia.org/wiki/File:Slipstek.jpg",
+   "licence": "Public domain",
+   "licence_url": "https://creativecommons.org/publicdomain/mark/1.0/"
+  },
+  "change": "Cropped and placed side by side."
  }
 ]

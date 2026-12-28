@@ -2,7 +2,7 @@ from common import ref, about, link
 
 SUMMARY = '''<h2 id="takeaways">Key takeaways</h2>
 <ol class="takeaways">
-<li><strong>Label after you collect, at the bedside, in front of the client.</strong> Never carry an empty container that has a label, or a full one that does not.</li>
+<li><strong>Label after you collect, at the bedside, in front of the client.</strong> Never carry an empty container that has a label, or a full one that does not. Only a 24-hour urine container is labelled at the start.</li>
 <li><strong>No label means a new specimen.</strong> Do not guess whose it is.</li>
 <li><strong>Drawing blood for tests always needs an order or directive.</strong> The venipuncture that nurses may initiate in some settings is only for starting an IV line with saline.</li>
 <li><strong>Glucose: wash the finger with soap and water, and dry it.</strong> Use the side of the pad, a new lancet, and no hard squeezing. Clean the meter after every client.</li>
@@ -52,7 +52,7 @@ Q = [
         "Clean with an antiseptic, then press the swab into the black patch",
         "Clean with saline, then sweep the swab across the whole wound bed"],
   ans=["a"],
-  rat="<strong>A is correct.</strong> This is the Levine technique: clean, choose the cleanest part of the wound bed, and press and turn over 1 cm² to bring up fluid (International Wound Infection Institute [IWII], 2022). <strong>B</strong> is incorrect: pus on the surface holds germs that may not be causing the infection. <strong>C</strong> is incorrect: an antiseptic can kill the germs that should grow, and dead tissue is not sampled. <strong>D</strong> is incorrect: a sweep picks up slough and surface germs. The Levine technique was more accurate than other swab methods (Gardner et al., 2006)."),
+  rat="<strong>A is correct.</strong> This is the Levine technique: clean, choose the cleanest part of the wound bed, and press and turn over 1 cm² to bring up fluid (International Wound Infection Institute [IWII], 2022). <strong>B</strong> is incorrect: pus on the surface holds germs that may not be causing the infection. <strong>C</strong> is incorrect: an antiseptic can kill the germs that should grow, and dead tissue is not sampled. <strong>D</strong> is incorrect: a sweep picks up slough and surface germs. The Levine technique was more accurate than other swab methods (Gardner et al., 2006). For a foot ulcer in diabetes, tissue is preferred (Senneville et al., 2024), but a swab is what was ordered."),
  dict(id="q3", n=3, tag="Core", level="Evaluating", multi=False, skill=["11.2"],
   stem="What is Gwen's best response?",
   opts=["“I'm sorry about your aunt. I'll dip it now, and we will all know for sure.”",
@@ -78,7 +78,7 @@ Q = [
         "Send both to the laboratory, with a note that explains what happened",
         "Match each one to its client by comparing it with the charted stools"],
   ans=["b"],
-  rat="<strong>B is correct.</strong> Nobody can know whose they are. Loose stool can be collected again, so there is no reason to guess. A mix-up could leave one client untreated, and treat another for nothing. The event is reported so that the unit can learn from it, and the student is supported, not shamed. <strong>A</strong> is incorrect: “almost sure” is how results reach the wrong chart. <strong>C</strong> is incorrect: the laboratory rejects specimens that have no label (PHO, 2026e). <strong>D</strong> is incorrect: colour is not an identifier. The fix is simple: label it beside the client, before answering the next call. In an emergency, take the container with you or discard it."),
+  rat="<strong>B is correct.</strong> Nobody can know whose they are. Loose stool can be collected again, so there is no reason to guess. A mix-up could leave one client untreated, and treat another for nothing. The event is reported so that the unit can learn from it, and the student is supported, not shamed. <strong>A</strong> is incorrect: “almost sure” is how results reach the wrong chart. <strong>C</strong> is incorrect: the laboratory rejects specimens that have no label (PHO, 2026e). <strong>D</strong> is incorrect: colour is not an identifier. The fix is simple: label it beside the client, before answering the next call. If you are called to an emergency before you can label it, discard it and collect again later."),
  dict(id="p1", n=6, tag="Core", level="Applying", multi=False, skill=["11.7"],
   stem="A nurse has an order for a nasopharyngeal swab. How should the swab be inserted?",
   opts=["Up along the bridge of the nose, until the client's eyes begin to water",
@@ -142,13 +142,13 @@ Q = [
   ans=[2, 0, 3, 1],
   rat="<strong>Worms:</strong> the vial with fixative keeps the parasites in shape, so that they can be seen under a microscope (PHO, 2026d). <strong><em>C. difficile</em>:</strong> an empty, dry, sterile container, because liquid spoils the test (PHO, 2026a). <strong>Pinworm:</strong> it has its own kit, and the stool vial for parasites is not meant to find it (PHO, 2026d). <strong><em>Salmonella</em>:</strong> transport liquid protects the bacteria on the way (PHO, 2026c). Other laboratories use other kits, so check the test directory first."),
  dict(id="n5", n=14, tag="RN", level="Evaluating", multi=False, skill=["11.3", "11.4"],
-  stem="An RN in long-term care receives a urine culture report for a resident of 84 who has no catheter: more than 100 million <em>E. coli</em> per litre. An agency nurse sent the urine when it looked cloudy. The resident is eating, walking and talking as usual. What should the RN do?",
-  opts=["Assess her for symptoms, and report the findings together with the result",
+  stem="An RN in long-term care receives a urine culture report for a resident of 84 who has no catheter: more than 100 million <em>E. coli</em> per litre. An agency nurse sent the urine when it looked cloudy. The RN assesses the resident: no fever, no burning, urgency or pain, and eating, walking and talking as usual. What should the RN do?",
+  opts=["Report the result with these findings, and carry on with her usual care",
         "Call the prescriber today, and ask for an antibiotic that the report marks “S”",
         "Send a second midstream specimen, and compare the two results next week",
-        "File the report, and tell the family that most people of her age have bacteria"],
+        "Dip her urine every morning, and call if the nitrite pad stays positive"],
   ans=["a"],
-  rat="<strong>A is correct.</strong> The report names a germ, and the client decides what it means. If she has no symptoms, this is asymptomatic bacteriuria, and in a long-term care resident it is not treated (Nicolle et al., 2019). The prescriber needs both facts to make that decision. <strong>B</strong> is incorrect: an antibiotic brings risks, and no benefit, without an infection. <strong>C</strong> is incorrect: the second result would not change anything. <strong>D</strong> is incorrect: bacteria are common at her age, but nobody has assessed her, and the prescriber does not know. The RN also speaks with the team about why cloudy urine is not a reason to test."),
+  rat="<strong>A is correct.</strong> The report names a germ, and the client decides what it means. She has no symptoms, so this is asymptomatic bacteriuria, and in a long-term care resident it is not treated (Nicolle et al., 2019). The prescriber needs the result and the findings together. Nothing else changes, unless symptoms start. <strong>B</strong> is incorrect: an antibiotic brings risks, and no benefit, without an infection. <strong>C</strong> is incorrect: the second result would not change anything. <strong>D</strong> is incorrect: strips are not used to look for infection in long-term care, and bacteria that live there will keep the pad positive (Choosing Wisely Canada, n.d.). The RN also speaks with the team about why cloudy urine is not a reason to test."),
  dict(id="n6", n=15, tag="Core", level="Analyzing", multi=False, skill=["11.7"],
   stem="A 4-year-old has an order for a throat swab. She is leaning forward, drooling, and makes a harsh sound when she breathes in. What should the nurse do?",
   opts=["Have her parent hold her firmly, and take the swab as fast as possible",
@@ -226,6 +226,7 @@ REFS = [
  ref("reg275"),
  'General, O. Reg. 45/22. (2022). Under <em>Laboratory and Specimen Collection Centre Licensing Act</em>, R.S.O. 1990, c. L.1. ' + link("https://www.ontario.ca/laws/regulation/220045"),
  'Geng, V., Lurvink, H., Pearce, I., &amp; Vahr Lauridsen, S. (2024). <em>Indwelling catheterisation in adults: Urethral and suprapubic</em>. European Association of Urology Nurses. ' + link("https://nurses.uroweb.org/guidelines/indwelling-catheterisation-in-adults-urethral-and-suprapubic"),
+ 'Goguen, J., &amp; Gilbert, J. (2018). Hyperglycemic emergencies in adults. <em>Canadian Journal of Diabetes, 42</em>(Suppl. 1), S109–S114. ' + doi("10.1016/j.jcjd.2017.10.013"),
  'Government of Ontario. (2026). <em>Colon cancer testing and prevention</em>. ' + link("https://www.ontario.ca/page/colon-cancer-testing-and-prevention"),
  'Haalboom, M., Blokhuis-Arkes, M. H. E., Beuk, R. J., Klont, R., Guebitz, G., Heinzle, A., &amp; van der Palen, J. (2018). Wound swab and wound biopsy yield similar culture results. <em>Wound Repair and Regeneration, 26</em>(2), 192–199. ' + doi("10.1111/wrr.12629"),
  'Hawkesbury and District General Hospital. (2021). <em>24 hour urine sample: Home collection instructions for patients</em>. ' + link("https://hgh.ca/wp-content/uploads/2021/10/24-hour-Urine-Sample-Instructions-for-Patients-7-oct-2021.pdf"),
@@ -240,6 +241,7 @@ REFS = [
  'Leung, F., Arnoldo, S. K., Beriault, D. R., Brinc, D., &amp; Yip, P. (2022). <em>Biochemistry and haematology critical values policies across the GTA</em>. LMP Quality Council, University of Toronto. ' + link("https://lmp.utoronto.ca/db-resource/biochemistry-and-haematology-critical-values-policies-across-gta"),
  'Llor, C., Moragas, A., Aguilar-Sánchez, M., García-Sangenís, A., Monfà, R., &amp; Morros, R. (2023). Best methods for urine sample collection for diagnostic accuracy in women with urinary tract infection symptoms: A systematic review. <em>Family Practice, 40</em>(1), 176–182. ' + doi("10.1093/fampra/cmac058"),
  'Malcolm, J., Halperin, I., Miller, D. B., Moore, S., Nerenberg, K. A., Woo, V., &amp; Yu, C. H. (2018). In-hospital management of diabetes. <em>Canadian Journal of Diabetes, 42</em>(Suppl. 1), S115–S123. ' + doi("10.1016/j.jcjd.2017.10.014"),
+ 'Medicines and Healthcare products Regulatory Agency. (2007). Extraneal and products that contain (or are metabolised to) maltose, xylose, or galactose: False blood glucose readings. <em>Drug Safety Update, 1</em>(1), 4. ' + link("https://www.gov.uk/drug-safety-update/extraneal-and-products-that-contain-or-are-metabolised-to-maltose-xylose-or-galactose-false-blood-glucose-readings"),
  'Mehta, V. (2025). How to swab a throat for testing. In <em>Merck manual professional version</em>. ' + link("https://www.merckmanuals.com/en-ca/professional/ear-nose-and-throat-disorders/how-to-do-throat-procedures/how-to-swab-a-throat-for-testing"),
  'MyHealth.Alberta.ca. (2026, July 23). <em>Checking your blood glucose (sugar) level while you\'re in the hospital</em>. ' + link("https://myhealth.alberta.ca/alberta/Pages/blood-glucose-hospital.aspx"),
  'Nicolle, L. E., Gupta, K., Bradley, S. F., Colgan, R., DeMuri, G. P., Drekonja, D., Eckert, L. O., Geerlings, S. E., Köves, B., Hooton, T. M., Juthani-Mehta, M., Knight, S. L., Saint, S., Schaeffer, A. J., Trautner, B., Wullt, B., &amp; Siemieniuk, R. (2019). Clinical practice guideline for the management of asymptomatic bacteriuria: 2019 update by the Infectious Diseases Society of America. <em>Clinical Infectious Diseases, 68</em>(10), e83–e110. ' + doi("10.1093/cid/ciy1121"),
@@ -248,6 +250,7 @@ REFS = [
  pidac("2025a", "Best practices for the prevention of acute respiratory infection transmission in all health care settings", PH + "-/media/Documents/A/24/acute-respiratory-infection-transmission.pdf", " (2nd rev.)"),
  pidac("2025b", "Routine practices and additional precautions in all health care settings", PH + "-/media/Documents/B/2012/bp-rpap-healthcare-settings.pdf", " (3rd ed., revised June 2025)"),
  pidac("2026", "Infection prevention and control for clinical office practice", PH + "-/media/documents/B/2013/bp-clinical-office-practice.pdf", " (2nd rev.; content current to June 2013)"),
+ pho("2024, June", "Antibiotic resistant organism (ARO) risk factor-based screening guidance for all health care settings: Screening checklists", "-/media/Documents/A/24/antibiotic-resistant-organism-risk-factor-screening-guide.pdf"),
  pho("2025a, June 19", "Large swab throat collection for viral PCR", "en/Laboratory-Services/Kit-Test-Ordering-Instructions/Large-Swab-Throat-Viral-PCR"),
  pho("2025b, June 19", "Nasopharyngeal collection for viral PCR", "en/Laboratory-Services/Kit-Test-Ordering-Instructions/Nasopharyngeal-Viral-PCR"),
  pho("2026a, December 18", "</em>Clostridioides difficile<em>: Antigen, PCR, susceptibility, and typing", "en/Laboratory-Services/Test-Information-Index/Clostridium-difficile"),
@@ -255,7 +258,11 @@ REFS = [
  pho("2026c", "Enteric bacteriology / protozoa PCR", "en/Laboratory-Services/Kit-Test-Ordering-Instructions/Faeces-Enteric-Bacteriology-Kit"),
  pho("2026d", "Enteric parasite microscopy", "fr/Laboratory-Services/Kit-Test-Ordering-Instructions/Parasitology-Kit"),
  pho("2026e", "Specimen acceptance and submission requirements", "en/Laboratory-Services/Specimen-Acceptance-Criteria"),
+ pho("2026f, August 19", "</em>Chlamydia trachomatis/Neisseria gonorrhoeae <em>(CT/NG): Nucleic acid amplification testing (NAAT)", "en/Laboratory-Services/Test-Information-Index/Chlamydia-trachomatis-NAAT-Swabs"),
+ pho("2026g, September 8", "Pinworm ova", "en/Laboratory-Services/Kit-Test-Ordering-Instructions/Pinworm-Kit"),
  'Sagkal Midilli, T., Ergın, E., Baysal, E., &amp; Arı, Z. (2019). Comparison of glucose values of blood samples taken in three different ways. <em>Clinical Nursing Research, 28</em>(4), 436–455. ' + doi("10.1177/1054773817719379"),
+ 'Sauve, L., Forrester, A. M., &amp; Top, K. A. (2021). <em>Group A streptococcal (GAS) pharyngitis: A practical guide to diagnosis and treatment</em> (reaffirmed November 24, 2026). Canadian Paediatric Society. ' + link("https://cps.ca/documents/position/group-a-streptococcal"),
+ 'Senneville, É., Albalawi, Z., van Asten, S. A., Abbas, Z. G., Allison, G., Aragón-Sánchez, J., Embil, J. M., Lavery, L. A., Alhasan, M., Oz, O., Uçkay, I., Urbančič-Rovan, V., Xu, Z.-R., &amp; Peters, E. J. G. (2024). IWGDF/IDSA guidelines on the diagnosis and treatment of diabetes-related foot infections (IWGDF/IDSA 2023). <em>Diabetes/Metabolism Research and Reviews, 40</em>(3), Article e3687. ' + doi("10.1002/dmrr.3687"),
  'Simundic, A.-M., Bölenius, K., Cadamuro, J., Church, S., Cornes, M. P., van Dongen-Lases, E. C., Eker, P., Erdeljanovic, T., Grankvist, K., Guimaraes, J. T., Hoke, R., Ibarz, M., Ivanov, H., Kovalevskaya, S., Kristensen, G. B. B., Lima-Oliveira, G., Lippi, G., von Meyer, A., Nybo, M., . . . Vermeersch, P. (2018). Joint EFLM-COLABIOCLI recommendation for venous blood sampling. <em>Clinical Chemistry and Laboratory Medicine, 56</em>(12), 2015–2038. ' + doi("10.1515/cclm-2018-0602"),
  'Sinai Health. (n.d.). <em>24 hour urine collection instructions</em>. Retrieved December 19, 2026, from ' + link("https://sinaihealth.ca/media/21181/download"),
  'Sullivan, C. B., Schwalje, A. T., Jensen, M., Li, L., Dlouhy, B. J., Greenlee, J. D., &amp; Walsh, J. E. (2020). Cerebrospinal fluid leak after nasal swab testing for coronavirus disease 2019. <em>JAMA Otolaryngology–Head &amp; Neck Surgery, 146</em>(12), 1179–1181. ' + doi("10.1001/jamaoto.2020.3579"),

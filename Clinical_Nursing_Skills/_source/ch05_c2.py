@@ -57,16 +57,17 @@ HWB = skill_open(
 ''' + steps("Table 5.22 Measuring height, weight and waist (★ critical step)", [
  (False, "Complete the before-care routine (Section 1.1).", "Sets up safe care.", "Section 1.1"),
  (False, "Ask permission to measure, explain why it is needed, and do it in private. Do not say the number aloud where others can hear.", "Many people have felt shamed in health care because of their size. Asking first is a national recommendation.", "Wharton et al. (2020)"),
- (False, "Check the scale's weight limit. Use a chair, bed or lift scale if the client cannot stand steadily on their own.", "Scales are small, raised and easy to fall from.", "Standard nursing practice"),
+ (True, "Check the scale's weight limit. Use a chair, bed or lift scale if the client cannot stand steadily on their own.", "Scales are small, raised and easy to fall from.", "Seca (2024)"),
  (False, "Zero the scale. Ask the client to remove shoes, heavy clothing, and items in their pockets.", "Shoes and a coat can add more than a kilogram.", CH),
+ (False, "Help the client onto the scale. Stay within reach until they have stepped off it.", "People can fall as they step on or off.", "Seca (2024)"),
  (True, "Ask the client to stand still in the centre of the scale, not holding on. Read the weight in <strong>kilograms</strong>. Check that the display is not in pounds.", "Holding on lowers the weight. In one Canadian case, a weight in pounds was charted as kilograms. The client got about double the dose of a blood thinner, which contributed to a bleed in the brain.", "ISMP Canada (2016); " + CH),
  (False, "For height: have the client stand with the feet together and the heels, buttocks, upper back and head against the measure, looking straight ahead (Table 5.23).", "Slouching or looking up changes the height.", CH),
  (False, "Ask for a deep breath in and hold. Lower the headpiece onto the top of the head, pressing the hair flat, and read at eye level (<a href=\"#fig-stadiometer\">{{ref:stadiometer}}</a>).", "A deep breath straightens the spine.", CH),
- (False, "For waist: stand beside the client. Find the lowest rib and the top of the hip bone. Put the tape level around the body halfway between them, on bare skin, snug but not pressing in.", "The usual trouser line is too low. Measuring in the same place every time makes the numbers comparable.", "Health Canada (2016)"),
+ (False, "For waist: stand beside the client. Find the lowest rib and the top of the hip bone. Put the tape level around the body halfway between them, on bare skin, snug but not pressing in. Read it at the end of a normal breath out.", "The usual trouser line is too low. Measuring in the same place every time makes the numbers comparable.", "Health Canada (2016); " + CH),
  (False, "Compare the weight with the last one. If it has changed by more than 2 kg and you cannot explain it, reweigh before you record it.", "A large sudden change is either an error or an important finding.", "Standard nursing practice"),
  (False, "Calculate BMI if it is needed: weight in kilograms divided by height in metres squared.", "BMI compares weight with height.", "Health Canada (2016)"),
  (False, END + ". Help with clothes and shoes. Clean the scale. Record the weight in kg, the type of scale and what the client wore.", "The next weight must be taken in the same way.", "PIDAC (2026); CNO ({y:documentation})"),
-]) + '''
+]) + '''<p class="small">Source note: No Ontario or Canadian source was found in December 2026 for step 3. The directions of a maker of medical scales (Seca, 2024) are cited instead.</p>
 {{tab:height}}
 {{fig:stadiometer}}
 <h2 id="{ID}-daily">Daily weights</h2>
@@ -118,10 +119,10 @@ EWS = skill_open(
 ''' + steps("Table 5.27 Scoring and escalating with an early warning score (★ critical step)", [
  (False, "Complete the before-care routine (Section 1.1).", "Sets up safe care.", "Section 1.1"),
  (False, "Measure every sign yourself, now. Count the respirations for 60 seconds.", "A score built on guessed or old numbers is false, and it looks official.", RCP + "; Drummond et al. (2020)"),
- (False, "Check alertness and confusion. Ask the client, or someone who knows them, \"Are you (or they) more confused than usual?\" If you do not know, assume that confusion is new.", "New confusion scores 3 on its own. It can come from infection, low oxygen or low blood pressure.", "RCP (2017, 2020)"),
- (False, "Use SpO₂ scale 1 unless an order says scale 2.", "Using scale 2 by mistake hides low oxygen.", RCP),
+ (True, "Check alertness and confusion. Ask the client, or someone who knows them, \"Are you (or they) more confused than usual?\" If you do not know, assume that confusion is new.", "New confusion scores 3 on its own, and no later step finds it if you miss it. It can come from infection, low oxygen or low blood pressure.", "RCP (2017, 2020)"),
+ (True, "Use SpO₂ scale 1 unless an order says scale 2.", "Using scale 2 by mistake can take up to 3 points off a client with low oxygen.", RCP),
  (False, "Add the points, including 2 for oxygen. Check the sum, or let the electronic record do it.", "Adding errors are common when scores are done by hand.", "Vandervliet et al. (2021)"),
- (False, "Compare the score with the last one. For a total of 1 to 4, an RN assesses the client and decides how often to check.", "A climb from 1 to 4 matters, even though both are in the same band.", RCP + "; Vandervliet et al. (2021)"),
+ (False, "Compare the score with the last one. For a total of 1 to 4, the nurse responsible for the client assesses them and decides how often to check. An RPN consults the RN if the score is new or rising, or if the client is not stable. Follow your agency's policy.", "A climb from 1 to 4 matters, even though both are in the same band.", RCP + "; Vandervliet et al. (2021); agency policy"),
  (True, "Look at the client. If you are worried, escalate, even if the score is low.", "The score supports clinical judgment and does not replace it.", RCP),
  (True, "<strong>3 points in one sign:</strong> tell the RN and arrange an urgent review. Check at least every hour.", "One very abnormal sign can mean danger, even when the total is low.", RCP),
  (True, "<strong>Total 5 or 6:</strong> call for an urgent review now. Check at least every hour. Ask yourself, \"Could this be sepsis?\"", "Five points is the level at which the risk of serious illness rises and prompt treatment matters.", RCP),
@@ -132,7 +133,7 @@ EWS = skill_open(
 ]) + '''
 ''' + box("deeper", "What the response times mean", '''<p>NEWS2 comes with a <em>minimum</em> rate of checking (RCP, 2017): every 12 hours for a score of 0, every 4 to 6 hours for 1 to 4, every hour for 5 or 6 or for a 3 in one sign, and continuous monitoring for 7 or more. Guidance added in 2020 suggests that a client who scores 5 or 6 be assessed within 60 minutes, and one who scores 7 or more within 30 minutes (RCP, 2020). Your agency may ask for a faster response. Some scores used in Canada add other signs or use other cut-offs, so do not carry numbers from one tool to another.</p>''') + box("rn", "When the client is unstable and the score does not tell you enough", '''<ul>
 <li><strong>Decide who should have this client.</strong> A rising score means that the client is more complex and less predictable. With the RPN, decide whether to consult, to share the care or to take it over (CNO, {y:rn}, {y:scope}; Vandervliet et al., 2021). Say out loud who is responsible now. Then look at the whole assignment, so that someone can stay with this client.</li>
-<li><strong>Look for what hides a high score.</strong> Read the trend and the medication list, not only the total. A client who takes a beta blocker can go from 148 to 108 systolic with a pulse of 88. The total is low, and the client may be bleeding.</li>
+<li><strong>Look for what hides a high score.</strong> Read the trend and the medication list, not only the total. A client who takes a beta blocker can go from 156 to 112 systolic with a pulse of 80. The total is low, and the client may be bleeding.</li>
 <li><strong>Know how often the score is wrong.</strong> A study in two Ottawa hospitals looked at 5491 clients seen by a rapid response team. A NEWS2 of 5 or more picked out about 85% of those who later died in hospital, so it missed about 15%. About half of those who survived also scored 5 or more (Fernando et al., 2019). A low score does not clear a client. A high score starts your assessment and does not finish it.</li>
 <li><strong>Know the goals of care before the call.</strong> If the client's plan limits treatment, tell the team at the start, and ask what would help this client most.</li>
 </ul>''') + box("safety", "When the score can mislead", '''<ul>
