@@ -2,6 +2,17 @@
  "about": "Change log of the book, newest first. Add an entry for every build that changes a chapter, then run python book_log.py stamp. See book_log.py.",
  "entries": [
   {
+   "date": "2026-12-27",
+   "rows": [
+    [
+     "Clinical Skills, Chapter 13",
+     "Section 13.4, mixing two insulins, step 2",
+     "Insulin detemir is no longer named among the insulins that are not mixed with NPH, because it is no longer sold in Canada."
+    ]
+   ],
+   "build": "cf89dce5af570427"
+  },
+  {
    "date": "2026-12-23",
    "rows": [
     [

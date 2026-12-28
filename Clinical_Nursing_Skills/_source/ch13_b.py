@@ -127,7 +127,7 @@ MIX = skill_open(
 <p>The order in this example is regular insulin 6 units and NPH insulin 14 units. The total is 20 units. <a href="#fig-mixing">{{ref:mixing}}</a> shows the same four steps with other doses.</p>
 ''' + steps("Table 13.7 Mixing two insulins in one syringe (★ critical step)", [
  (False, "Complete your before-care routine (Section 1.1).", "Sets up safe care.", "Section 1.1"),
- (True, "<strong>Read both labels. Check that these two can be mixed.</strong>", "Many insulins look alike, and mix-ups have been reported. Glargine, detemir, degludec and the rapid insulin Fiasp are not mixed with NPH.", "Sanofi-aventis Canada (2021a); " + NSH),
+ (True, "<strong>Read both labels. Check that these two can be mixed.</strong>", "Many insulins look alike, and mix-ups have been reported. Glargine, degludec and the rapid insulin Fiasp are not mixed with NPH.", "Sanofi-aventis Canada (2021a); " + NSH),
  (True, "Check the expiry date, the date opened, and the look: regular is clear, and NPH is cloudy.", "Insulin that is old or looks wrong may not work.", "Sanofi-aventis Canada (2021a); " + NSH),
  (True, "<strong>Check the blood glucose, and find out when the client will eat.</strong> Regular insulin needs a meal within 30 minutes.", "Mealtime insulin with no meal causes low blood glucose.", NOVO),
  (False, "Roll the NPH vial between your palms, and tip it, until it is evenly milky. Do not shake it hard (<a href='#fig-roll_bottle'>{{ref:roll_bottle}}</a>). Do not use it if clumps stay.", "NPH settles. If it is not mixed, the dose will be too weak or too strong.", FIT + "; " + LILLY),

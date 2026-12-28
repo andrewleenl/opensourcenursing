@@ -176,7 +176,7 @@ def build(shell):
     ("Check", "<p>Regular insulin can be mixed with NPH.</p><p>A 0.3 mL insulin syringe holds 30 units, so 22 units fits.</p><p>Follow your agency’s double-check policy for each insulin.</p>"),
     ("Give", give("Draw up clear to 8, then cloudy to 22. Give 22 units.")),
 ], cards=oc("insulin NPH 14 units and insulin regular 8 units subcut before breakfast"))}
-{box("clinical-safety", "What can be mixed with NPH?", f"<p>Only some clear insulins. Regular can. So can some brands of rapid-acting insulin, but not all ({INS_CITE}). Ask pharmacy if you are not sure.</p><p>Never mix a long-acting insulin, such as glargine, detemir or degludec, with any insulin. These are clear too, but “clear before cloudy” is not for them. Read the name. Do not go by how it looks.</p><p>Mix only from vials. Never use a syringe to take insulin out of a pen or a pen cartridge.</p>")}
+{box("clinical-safety", "What can be mixed with NPH?", f"<p>Only some clear insulins. Regular can. So can some brands of rapid-acting insulin, but not all ({INS_CITE}). Ask pharmacy if you are not sure.</p><p>Never mix a long-acting insulin, such as glargine or degludec, with any insulin. These are clear too, but “clear before cloudy” is not for them. Read the name. Do not go by how it looks.</p><p>Mix only from vials. Never use a syringe to take insulin out of a pen or a pen cartridge.</p>")}
 {box("clinical-judgment", "Insulin that comes mixed", "<p>Some pens and vials hold two insulins already mixed, such as 30/70. The order is for the total number of units. There is nothing to add. Mix it gently first, because it is cloudy.</p>")}"""
 
     assert 60 / 12 == 5 and (13.5 - 6) / 2.5 == 3
