@@ -18,7 +18,7 @@ exports.build = d => {
 
 The picture shows a healthy brain on the left and a brain with severe Alzheimer disease on the right, with a shrunken cortex and hippocampus and enlarged ventricles.
 
-The chapter has two groups of conditions with one nursing logic. In trauma, we prevent the second injury. In chronic disease, we preserve function, give medications on time, prevent crises and support the person and family.
+The chapter has two groups of conditions with one nursing logic, and ends with seizures. In trauma, we prevent the second injury. In chronic disease, we preserve function, give medications on time, prevent crises and support the person and family.
 
 We follow Margaret Chen, 72, who fell down four stairs, and Liam Bouchard, 19, who dove into shallow water.
 
@@ -34,7 +34,7 @@ Going Deeper content is required for RN students and optional for PN students. A
 
 Plan: admission to the surgical unit, neurological checks every hour, a repeat CT in 6 hours, and apixaban held.
 
-Answer (chapter question 1): her use of apixaban. Anticoagulation lets a small bleed keep expanding over hours, so an alert older adult can deteriorate later.` });
+Answer (chapter question 1): her use of apixaban. Anticoagulation lets a small bleed keep expanding over hours, so an alert older adult can deteriorate later. Record the time of the last dose and ask about reversal as soon as the bleed is found.` });
 
   d.part("Traumatic brain injury");
   S({ k: "Introduction", t: "Stable for hours, then worse within minutes", max: 22, body: [
@@ -69,7 +69,7 @@ Chronic subdural is seen especially in older adults on anticoagulants or who use
 
 Intracerebral: expansion is most likely early and in clients on anticoagulants; discuss reversal with the prescriber as a priority.` });
   S({ k: "32.1 Basilar skull fracture", t: "Clear fluid from the nose: let it drain", split: .58, max: 21, left: [
-    { ul: ["**Raccoon eyes:** bruising around the eyes", "**Battle's sign:** bruising behind the ear", "**Clear fluid** from the nose or ear; blood behind the eardrum", "Signs **often take hours** to appear"] },
+    { ul: ["**Raccoon eyes:** bruising around the eyes", "**Battle's sign:** bruising behind the ear", "**Clear fluid** from the nose or ear; blood behind the eardrum", "Signs **often take hours** to appear; in darker skin, look for **swelling and tenderness**"] },
     { box: "safety", b: "**No nasal suctioning. No nasogastric tube. No packing. No nose-blowing.** Sterile gauze under the nose, and **report it**." }], right: [{ fig: "f4" }], src: "From section 32.1 and Table 32.3.",
     n: `The fracture can tear the dura and let cerebrospinal fluid leak, with a risk of meningitis: monitor temperature and watch for signs of meningitis.
 
@@ -99,7 +99,7 @@ Collars and breathing-tube ties must not press on the jugular veins. If the spin
 
 Phenytoin [hydantoin anticonvulsant] is recommended to reduce early seizures, within 7 days, but not late ones. Many Canadian centres use levetiracetam [anticonvulsant].
 
-For mild to moderate injury, tranexamic acid [antifibrinolytic] given within 3 hours reduces deaths from head injury (CRASH-3 Trial Collaborators, 2019). Document the time of injury precisely.
+For mild to moderate injury with bleeding on CT, tranexamic acid [antifibrinolytic] given within 3 hours may reduce deaths from head injury. The benefit was seen in a subgroup of one large trial, so its use follows local protocol (CRASH-3 Trial Collaborators, 2019). Document the time of injury precisely.
 
 Report a serum sodium below 135, PaO₂ below 80, or PaCO₂ outside 35 to 45 unless a different target is ordered.` });
   S({ k: "Going deeper · RN required, PN optional", t: "Same pressure in the skull, less blood to the brain", max: 21, body: [
@@ -113,7 +113,7 @@ An external ventricular drain measures the pressure and drains fluid. Clients wi
 
 Advanced, optional for PN students: the chapter covers ventilation, osmotic therapy and drain levelling. Then try chapter question 10 (RN).` });
   S({ k: "32.2 Red flags and escalation", t: "Act long before Cushing's triad", split: .62, max: 20, left: [
-    { box: "safety", h: "Notify the provider urgently; rapid response or code by criteria", b: ["**GCS down 2 or more,** or motor score down 1", "**New unequal, dilated or non-reactive pupil**", "**New weakness or posturing. Seizure**", "**Cushing's triad**", "**SpO₂ or systolic pressure** below target", "**Sudden change in drain output**"], dot: true },
+    { box: "safety", h: "Notify the provider urgently; rapid response or code by criteria", b: ["**Any drop in GCS,** above all 2 or more", "**New unequal, dilated or non-reactive pupil**", "**New weakness or posturing. Seizure**", "**Cushing's triad**", "**SpO₂ or systolic pressure** below target", "**Sudden change in drain output**"], dot: true },
     { box: "key", b: "A **falling level of consciousness** is the **most sensitive** sign. Cushing's triad is **pre-terminal**." }], right: [{ fig: "f7" }], src: "From section 32.2 of the chapter.",
     n: `Notify the most responsible provider urgently, and call a rapid response team or code according to your organization's criteria.
 
@@ -137,13 +137,13 @@ Answers (chapter questions 2 to 4): first, stay with her, call the rapid respons
 
 Mannitol: in-line filter, because crystals form. Monitor blood pressure, urine output and serum osmolality; confirm the local hold parameters before each dose. Diuresis can cause hypotension, which lowers perfusion pressure.
 
-Do not hold the levetiracetam. If phenytoin is used instead, give it only with sodium chloride 0.9% at the ordered rate, and watch the IV site, blood pressure and rhythm. Neurological checks at least every 15 minutes while she waits.
+Do not hold the levetiracetam. If phenytoin is used instead, give it only with sodium chloride 0.9% at the ordered rate, never faster than 50 mg/min, and watch the IV site, blood pressure and rhythm. Neurological checks at least every 15 minutes while she waits.
 
 Day 2: report the sodium of 129, which draws water into brain cells. Pass on her question about apixaban; it is not urgent. Before this slide, ask chapter questions 5 to 8 (RN). For question 5: the hematoma is still expanding and has used up the brain's compensatory reserve.` });
   S({ k: "32.2 Concussion and going home", t: "Rest a day or two, then build up slowly", max: 21, body: [
-    { steps: ["**Brief rest,** 24 to 48 hours. **No alcohol or recreational drugs. No driving** until cleared", "**Slowly add activity** that does not bring on or worsen symptoms", "**Thinking problems at 4 weeks?** Referral for specialized assessment"], cols: 1 },
-    { box: "safety", h: "Go to the emergency department right away, or call 911", b: "**Headache that worsens or will not go away. Vomiting more than once. Increasing drowsiness. Confusion, slurred speech. Weakness or numbness. Seizure. Clear fluid or blood from nose or ears.**" }], src: "Source: Ontario Neurotrauma Foundation (2018). Warning signs from the Patient Education box.",
-    n: `Most adults recover within days to weeks. The referral for persistent thinking problems is ideally before 3 months.
+    { steps: ["**Relative rest,** 24 to 48 hours: light walking is fine, little screen time. **No alcohol or recreational drugs. No driving** until cleared", "**Slowly add activity** that does not bring on or worsen symptoms", "**Symptoms for more than 1 month?** Consider referral for specialized assessment"], cols: 1 },
+    { box: "safety", h: "Go to the emergency department right away, or call 911", b: "**Headache that worsens or will not go away. Vomiting more than once. Increasing drowsiness. Confusion, slurred speech. Weakness or numbness. Seizure. Clear fluid or blood from nose or ears.**" }], src: "Sources: Marshall et al. (2023); Parachute (2024). Warning signs from the Patient Education box.",
+    n: `Most adults recover within a month. Relative rest is not bed rest: usual activities at home and light walking are fine.
 
 Driving waits until symptoms clear and the health care provider agrees. A family member or friend should stay with the client for the first 24 hours. Strange behaviour and being hard to wake are also emergency signs.
 
@@ -166,13 +166,13 @@ Risk of dysreflexia applies to any injury at or above T6, not only T1 to T6. Bla
 
 The neurological level is the lowest segment with normal sensation and movement on both sides. The ASIA Impairment Scale runs from A, complete, to E, normal (Rupp et al., 2021). Landmarks: C6 thumb, T4 nipple line, T10 umbilicus, L4 knee.
 
-Swelling can move the level up by one or two segments in the first days, so recheck it often and report any rise. In Canada, falls in older adults are now a leading cause (Fallah et al., 2023).` });
+Swelling can move the level up by one or two segments in the first days, so recheck it often and report any rise. In Canada, falls in older adults are now a leading cause (Thorogood et al., 2023).` });
   S({ k: "32.3 At the scene and on arrival", t: "Protect the spine until injury is excluded", max: 21, body: [
     { cards: [{ h: "Restrict motion if there is", c: "accent2", b: ["A **mechanism** that could injure the spine", "**Neck pain or tenderness**", "A **neurological deficit**", "**Altered consciousness or intoxication**"] }, { h: "Canadian C-Spine Rule: image if", c: "accent3", b: ["**Age 65 or older**", "**Dangerous mechanism:** diving, or a fall from 1 metre or five stairs or more", "**Tingling** in the arms or legs"] }], dot: true },
     { box: "safety", b: "**One person holds the head in neutral** while another applies the collar. **Log roll.** Never assume low blood pressure is neurogenic **until bleeding is excluded**." }], src: "Source: Stiell et al. (2001b), for the C-Spine Rule. Other points from section 32.3.",
-    n: `The Canadian C-Spine Rule applies to alert, stable adult trauma clients with a GCS of 15. A high-speed or rollover collision is also a dangerous mechanism. If there is no high-risk factor, a client who can actively turn the neck 45 degrees to the left and right may not need imaging.
+    n: `The Canadian C-Spine Rule applies to alert, stable adult trauma clients with a GCS of 15. A high-speed or rollover collision is also a dangerous mechanism. If there is no high-risk factor, look for a low-risk factor that makes it safe to test movement: a simple rear-end collision, sitting up in the emergency department, walking at any time since the injury, neck pain that came on later, or no midline neck tenderness. If none is present, the client needs imaging and the neck is not moved. If one is present, a client who can actively turn the neck 45 degrees to the left and right does not need imaging.
 
-CT shows fractures; MRI shows swelling, bleeding or compression of the cord. A low hemoglobin or a lactate above 2.0 mmol/L points to bleeding from other injuries.` });
+CT shows fractures; MRI shows swelling, bleeding or compression of the cord. A falling hemoglobin or a rising lactate points to bleeding from other injuries. An early hemoglobin can be normal while a client is bleeding, so follow the trend.` });
   S({ k: "32.3 Incomplete cord syndromes", t: "Follow the tracts to predict the loss", max: 19, big: true, body: [
     { table: [["Syndrome", "Pattern of loss", "Nursing focus"], ["**Central cord**", "**Arms weaker than legs,** hands most", "**Fall prevention,** hand therapy"], ["**Brown-Séquard**", "**Same side:** movement, position sense. **Opposite side:** pain, temperature", "Protect the skin on the **side without pain sensation**"], ["**Anterior cord**", "Movement, pain and temperature. **Position sense kept**", "**Pressure injury prevention**"], ["**Conus medullaris, cauda equina**", "**Flaccid bladder and bowel, saddle numbness,** leg weakness that is often uneven", "Intermittent catheterization. **Cauda equina compression is a surgical emergency**"]], w: [2.8, 5, 4.6], less: 0 }], src: "From Table 32.8 of the chapter.",
     n: `Movement and position sense travel on the same side of the cord. Pain and temperature fibres cross soon after they enter it.
@@ -183,7 +183,7 @@ New saddle numbness with urinary retention: call the rapid response team or the 
 
 Before this slide, ask chapter questions 11 and 13.` });
   S({ k: "32.3 Three kinds of shock", t: "Slow heart and warm skin: neurogenic", max: 20, big: true, body: [
-    { table: [["", "Spinal shock", "Neurogenic shock", "Hemorrhagic shock"], ["**What is lost**", "**Reflexes,** tone, sensation", "**Sympathetic tone**", "**Blood volume**"], ["**Blood pressure**", "May be normal", "**Low**", "**Low**"], ["**Heart rate**", "Variable", "**Slow**", "**Fast**"], ["**Skin below the injury**", "Flaccid, no reflexes", "**Warm, dry, flushed**", "**Cool, pale, clammy**"], ["**Treatment**", "Supportive: skin, bladder, bowel", "**Fluids, then vasopressors**", "**Control bleeding;** blood products"]], w: [2.8, 3.2, 3.4, 3.4], less: 0 },
+    { table: [["", "Spinal shock", "Neurogenic shock", "Hemorrhagic shock"], ["**What is lost**", "**Reflexes,** tone, sensation", "**Sympathetic tone**", "**Blood volume**"], ["**Blood pressure**", "May be normal", "**Low**", "**Low**"], ["**Heart rate**", "Variable", "**Slow**", "**Fast**"], ["**Skin below the injury**", "Flaccid, no reflexes", "**Warm and dry** (may look flushed)", "**Cool and clammy** (may look pale or grey)"], ["**Treatment**", "Supportive: skin, bladder, bowel", "**Fluids, then vasopressors**", "**Control bleeding;** blood products"]], w: [2.8, 3.2, 3.4, 3.4], less: 0 },
     { box: "safety", b: "**Suctioning, turning and low oxygen** can trigger severe bradycardia or asystole." }], src: "From Table 32.9 and section 32.3.",
     n: `Neurogenic shock follows injuries at or above about T6. The client also tends to lose body heat.
 
@@ -198,27 +198,27 @@ Before this slide, ask chapter question 14 (RN).` });
     { box: "ask", b: "What is failing? When should someone have called? What do you do now?" }],
     n: `Liam dove from a dock into shallow water. He had surgical decompression within 24 hours. On day 1 his BP was 82/46, heart rate 48, skin warm, dry and flushed, with a normal hemoglobin and lactate: neurogenic shock (chapter question 14, RN).
 
-Answers (chapter question 18, RN): his breathing muscles are failing. The vital capacity fell steadily while the respiratory rate climbed, and the gas shows respiratory acidosis with low oxygen. Stay with him and call the rapid response or critical care team now for airway and ventilation support. More oxygen alone does not correct hypoventilation. The falling vital capacity was reportable hours earlier: a low SpO₂ and a high PaCO₂ are late signs.
+Answers (chapter question 18, RN): his breathing muscles are failing. The vital capacity fell steadily while the respiratory rate climbed, and the gas shows respiratory acidosis with low oxygen. Stay with him, notify the intensivist and respiratory therapist now, and prepare for intubation and ventilation. More oxygen alone does not correct hypoventilation. The falling vital capacity was reportable hours earlier: a low SpO₂ and a high PaCO₂ are late signs. After a cervical injury, a vital capacity below 15 mL/kg is a marker of the need for mechanical ventilation.
 
-Norepinephrine is high-alert: a central line is preferred, leaking into tissue causes tissue death, it is never given as a bolus, and the rate is lowered gradually rather than stopped abruptly.
+Norepinephrine is high-alert: check the concentration on the bag; a central line is preferred, leaking into tissue causes tissue death, it is never given as a bolus, and the rate is lowered gradually rather than stopped abruptly.
 
 Then try question 16 (RN), the norepinephrine rate.` });
   S({ k: "32.4 Acute care", t: "Breathing, blood pressure, clots", max: 20, big: true, body: [
     { cards: [{ h: "Breathing", c: "accent2", b: ["**Forced vital capacity:** report a **downward trend**", "**Assisted cough,** incentive spirometry"] }, { h: "Blood pressure", c: "accent3", b: ["Report **hypotension, bradycardia, a rising level**", "Sitting up: **raise slowly,** stockings, binder"] }, { h: "Clots", c: "accent4", b: ["**May not feel calf pain**", "Look for **one swollen leg,** warmth, unexplained fever"] }], dot: true },
     { box: "safety", h: "Call rapid response or the provider urgently", b: "**Rising level. Falling vital capacity, weak cough. SpO₂ below target. PaCO₂ above 45. Low MAP or symptomatic bradycardia. One swollen leg or sudden breathlessness. Saddle numbness with retention.**" }], src: "From section 32.4 of the chapter.",
-    n: `Surgical decompression within 24 hours is recommended as a treatment option for adults (Kwon et al., 2024). High-dose methylprednisolone [corticosteroid] is no longer routine (Fehlings et al., 2017). Signs of dysreflexia that do not resolve when the trigger is removed are also a red flag, as are a rising respiratory rate and new accessory muscle use.
+    n: `Surgical decompression within 24 hours is recommended as a treatment option for adults (Fehlings et al., 2024). High-dose methylprednisolone [corticosteroid] is no longer routine (Fehlings et al., 2017). Signs of dysreflexia that do not resolve when the trigger is removed are also a red flag, as are a rising respiratory rate and new accessory muscle use.
 
 Midodrine [alpha-1 adrenergic agonist] for orthostatic hypotension: check lying and sitting pressure, hold for a high lying systolic pressure as ordered, and do not give it to a client who will lie flat after the dose.
 
 Enoxaparin [low-molecular-weight heparin] is high-alert: verify the dose against weight and kidney function, watch platelets, and hold and clarify before spinal surgery or with new bleeding.
 
-Advanced, optional for PN students: the guideline suggests a mean arterial pressure of at least 75 to 80 mmHg, without actively raising it above 90 to 95, for 3 to 7 days.
+Advanced, optional for PN students: the guideline suggests a mean arterial pressure of at least 75 to 80 mmHg, without actively raising it above 90 to 95, for 3 to 7 days (Kwon et al., 2024).
 
 Before this slide, ask chapter question 17 (RN).` });
   S({ k: "32.4 Autonomic dysreflexia", t: "A “normal” pressure can be a crisis", max: 21, body: [
     { stat: "20 to 40 mmHg", b: "**above the client's own baseline** systolic pressure, in adults. Usual resting systolic with an injury at T6 or above: often only **90 to 110**" },
     { cards: [{ h: "Above the injury", c: "accent2", b: ["**Pounding headache**", "**Flushed, sweating**", "Stuffy nose, blurred vision"] }, { h: "Below the injury", c: "accent3", b: ["**Pale, goosebumps**", "The trigger: most often a **full bladder** or a **full bowel**"] }], dot: true }], src: "Source: Emergency Care BC (2021).",
-    n: `It affects people with injuries at or above T6, although it has been reported with injuries as low as T8 to T12. It usually appears after spinal shock resolves and can recur for life. Untreated, it can cause stroke, seizures and death. In children and adolescents the rise is 15 to 20 mmHg. The heart rate may be slow or fast.
+    n: `It affects people with injuries at or above T6, although it has been reported with injuries as low as T8 to T12. It usually appears after spinal shock resolves and can recur for life. Untreated, it can cause stroke, seizures and death. In children and adolescents the rise is 15 to 20 mmHg. In darker skin, flushing and pallor may not show: rely on the sweating, goosebumps, headache and blood pressure. The heart rate may be slow or fast.
 
 Why it happens: a strong stimulus below the injury triggers a sympathetic surge. The brain's calming signals cannot pass down through the injured cord.
 
@@ -227,11 +227,11 @@ Practice story: Jordan, with a C6 injury, had a pressure of 142/88. His usual is
     n: `Give students 30 seconds alone, then a show of hands. His face and neck are flushed and sweaty, and his skin is pale with goosebumps below the nipple line. Heart rate is 52.`,
     na: `The low urine volume makes a blocked or kinked catheter likely. The RPN stays with him and calls for help. Then try chapter question 20: what can the RPN ask the unregulated care provider to do?` });
   S({ k: "32.4 Clinical safety", t: "Dysreflexia: stay, sit them up, find the cause", max: 19, big: true, body: [
-    { steps: ["**Stay. Call for help. Sit upright,** legs lowered if possible", "**Loosen** clothing, binder, stockings, leg-bag straps", "**Blood pressure every 2 to 5 minutes**", "**Bladder first:** kinks, blockage. No catheter? Catheterize, with **lidocaine jelly**", "Still high? **Bowel:** lidocaine jelly, wait, gently check for and **remove stool**", "**Other triggers:** pressure injury, tight shoes, ingrown toenail"], cols: 2 },
-    { box: "meds", h: "Systolic stays at 150 or above, or no cause found: medication as ordered", b: "**nifedipine** is **swallowed, never under the tongue**. **No nitroglycerin within 24 hours** of sildenafil or a similar drug." }], src: "Source: Emergency Care BC (2021).",
-    n: `The lidocaine jelly [local anesthetic] is 2%, applied 2 minutes before catheterizing, to avoid a new painful stimulus. Irrigate gently or replace an indwelling catheter as ordered. Other triggers include sunburn, fracture, menstruation or labour, and sexual activity. Medication is also given if the cause cannot be removed.
+    { steps: ["**Stay. Call for help. Sit upright,** legs lowered if possible", "**Loosen** clothing, binder, stockings, leg-bag straps", "**Blood pressure every 2 to 5 minutes**", "**Bladder first:** kinks, blockage. No catheter? Catheterize, with **lidocaine jelly**", "Still **150 or higher? Medication first.** Then **bowel:** lidocaine jelly, wait 2 minutes, gently **remove stool**", "**Other triggers:** pressure injury, tight shoes, ingrown toenail"], cols: 2 },
+    { box: "meds", h: "Systolic still 150 or above after the bladder check, or no cause found: medication as ordered", b: "**nifedipine** is **swallowed, never under the tongue**. **No nitroglycerin within 24 hours** of sildenafil or vardenafil, or **48 hours** of tadalafil." }], src: "Sources: Emergency Care BC (2021); for tadalafil, Eli Lilly Canada Inc. (2016).",
+    n: `The lidocaine jelly [local anesthetic] is 2%, applied 2 minutes before catheterizing, to avoid a new painful stimulus. Irrigate gently or replace an indwelling catheter as ordered. Other triggers include sunburn, fracture, menstruation or labour, and sexual activity. Medication comes before the bowel check, because that check is itself a stimulus. It is also given if the cause cannot be removed.
 
-Options: nitroglycerin spray [nitrate vasodilator], nifedipine [dihydropyridine calcium channel blocker], or captopril [ACE inhibitor]. Sildenafil is a phosphodiesterase-5 inhibitor. Watch for hypotension after the trigger is removed.
+Options: nitroglycerin spray [nitrate vasodilator], nifedipine [dihydropyridine calcium channel blocker], or captopril [ACE inhibitor]. Sildenafil, vardenafil and tadalafil are phosphodiesterase-5 inhibitors: ask every client about them before nitroglycerin. Watch for hypotension after the trigger is removed.
 
 Monitor for at least 2 hours after the episode resolves, document the episode and its cause, and notify the most responsible provider.
 
@@ -240,7 +240,7 @@ Teaching: carry a wallet card with your usual blood pressure. Sit up, loosen, ch
     { table: [["", "What the nurse does and teaches"], ["**Bladder**", "**Intermittent catheterization every 4 to 6 hours,** keeping each volume below the ordered amount"], ["**Bowel**", "**Same time every day:** fibre, fluids, suppository, stimulation. Constipation can trigger dysreflexia"], ["**Skin**", "Turn **at least every 2 hours**. In a wheelchair, **shift weight every 15 to 30 minutes**. Check twice a day"], ["**Spasms**", "**baclofen** [skeletal muscle relaxant, GABA-B agonist]: **never stop abruptly**"], ["**Mood**", "**Listen, name the feeling, invite more.** No false reassurance"]], w: [2, 10.4], less: 0 }], src: "From section 32.4. On therapeutic communication: College of Nurses of Ontario (2026a).",
     n: `During spinal shock the bladder is flaccid, so an indwelling catheter is used at first. Report cloudy, foul-smelling or bloody urine, fever or new spasms. Paralytic ileus is common in the first days: keep the client NPO until bowel sounds return.
 
-Bowel program: docusate [stool softener], bisacodyl [stimulant laxative], and digital stimulation or manual removal, depending on the injury. Hold for loose stools.
+Bowel program: polyethylene glycol 3350 [osmotic laxative], bisacodyl [stimulant laxative], and digital stimulation or manual removal, depending on the injury. Hold for loose stools.
 
 While the spine is unstable, turn by log rolling. Inspect the skin at every turn, including the back of the head under a collar.
 
@@ -251,7 +251,7 @@ Peer mentors who live with spinal cord injury can help. Before this slide, ask c
   d.part("Chronic neurological disease");
   S({ k: "32.5 Multiple sclerosis", t: "Damaged insulation, slower signals", split: .56, max: 21, left: [
     { ul: ["The immune system damages **myelin and axons** in the brain, cord and optic nerves", "**Painful, blurred vision in one eye.** Double vision, numbness, weakness, spasticity, bladder problems", "**Fatigue** is the most common symptom"] },
-    { box: "canada", b: "Canada has **one of the highest rates** in the world. About **three-quarters** of those affected are women." }], right: [{ fig: "f11" }], src: "Source: MS Canada (2024), for Canadian rates. Other points from section 32.5.",
+    { box: "canada", b: "About **290 of every 100,000** people aged 20 and older live with it. **7 in 10** are women." }], right: [{ fig: "f11" }], src: "Source: Public Health Agency of Canada (2024), for Canadian rates. Other points from section 32.5.",
     n: `In the picture, the myelin is intact on the left and thin and broken on the right.
 
 It usually begins in young adults. The most common form at diagnosis is relapsing-remitting: attacks lasting at least 24 hours, followed by full or partial recovery. Other courses are secondary progressive, primary progressive and clinically isolated syndrome. Axon loss is permanent and causes progressive disability.
@@ -264,7 +264,7 @@ Nursing priorities: safety and mobility, fatigue and heat, bladder and bowel, sa
     { box: "teach", b: "Stay cool; no hot tubs. New symptoms **more than 24 hours: call the MS team**. **Urgent care:** fever on a drug that weakens immunity, new confusion or vision loss, trouble swallowing or breathing." }], src: "From section 32.5 of the chapter.",
     n: `A corticosteroid speeds recovery but does not change long-term disability. During the course, monitor capillary glucose, blood pressure, mood and sleep.
 
-Disease-modifying therapies reduce how often relapses happen (McGinley et al., 2021). Many suppress the immune system: review vaccines before starting, watch for infection and track blood tests. Fingolimod [sphingosine-1-phosphate receptor modulator] can cause bradycardia with the first dose, so the heart rate is monitored. Natalizumab [integrin-blocking monoclonal antibody] carries a risk of a rare brain infection: report new confusion or vision change urgently. Interferon beta-1a [immunomodulator]: liver enzymes, blood count, rotate injection sites.
+Disease-modifying therapies reduce how often relapses happen (McGinley et al., 2021). Many suppress the immune system: review vaccines before starting, watch for infection and track blood tests. Fingolimod [sphingosine-1-phosphate receptor modulator] can cause bradycardia with the first dose, so the heart rate is monitored, and it calls for effective contraception. Ask about pregnancy plans before any of these drugs. Natalizumab [integrin-blocking monoclonal antibody] carries a risk of a rare brain infection: report new confusion or vision change urgently. Interferon beta-1a [immunomodulator]: liver enzymes, blood count, rotate injection sites.
 
 For spasticity, baclofen or tizanidine [alpha-2 adrenergic agonist muscle relaxant]: taper, do not stop abruptly. Oxybutynin [antimuscarinic] can cause retention and confusion in older adults.
 
@@ -306,7 +306,7 @@ Then try chapter question 27, a tablet calculation.` });
     { box: "safety", b: "**Quiet nasal voice, weak cough, short breath count, falling vital capacity: call now.** High PaCO₂ is a **late** sign." }], src: "From Table 32.13 and section 32.7.",
     n: `Both cause severe weakness and threaten the airway: assess breathing and swallowing, and call for help. Cholinergic crisis is uncommon with usual doses. Atropine is kept ready to counter severe muscarinic effects.
 
-The clinical judgment example: a 34-year-old with generalized myasthenia gravis is admitted with pneumonia and started on IV azithromycin [macrolide antibiotic]. By evening her voice is quieter and nasal, she coughs when drinking, and she can count to only 12 on one breath. This is impending myasthenic crisis. Keep her NPO and upright, measure vital capacity, review the antibiotic, and call the most responsible provider now, not at morning rounds. If values keep falling, call the rapid response team.
+The clinical judgment example: a 34-year-old with generalized myasthenia gravis is admitted with pneumonia and started on IV azithromycin [macrolide antibiotic]. By evening her voice is quieter and nasal, she coughs when drinking, and she can count to only 12 on one breath. This is impending myasthenic crisis. Keep her NPO and upright, measure vital capacity, review the antibiotic, and call the most responsible provider now, not at morning rounds. A vital capacity below 20 mL/kg is a red flag that calls for critical care assessment. If values keep falling, call the rapid response team.
 
 The client calls 911 for trouble breathing, being unable to swallow saliva, or a voice that becomes very weak.
 
@@ -314,15 +314,15 @@ Before this slide, ask chapter questions 26 and 28 (RN).` });
   S({ k: "32.7 A common confusion", t: "Myasthenia gravis or Guillain–Barré syndrome?", max: 20, big: true, body: [
     { table: [["", "Myasthenia gravis", "Guillain–Barré syndrome"], ["**Site**", "Neuromuscular junction", "**Peripheral nerves** and roots"], ["**Course**", "Chronic, comes and goes", "**Sudden,** progressing over days to weeks"], ["**Pattern**", "**Eyes, voice, swallowing** first; tires with use", "Usually even weakness **rising from the legs**"], ["**Reflexes, sensation**", "**Normal**", "Reflexes **reduced or absent**; tingling, pain"], ["**Autonomic**", "Not typical", "**Pressure swings, dysrhythmias**"]], w: [2.8, 4.6, 5], less: 0 },
     { box: "key", h: "Shared priority", b: "**Serial forced vital capacity, swallowing assessment, early escalation.**" }], src: "From Table 32.14 of the chapter.",
-    n: `Guillain-Barré syndrome is the most common cause of sudden flaccid paralysis worldwide. It often follows an infection, most often of the upper respiratory tract. Most people do well with immunotherapy, but some are left with disability, and some die (Shahrizaila et al., 2021).
+    n: `Guillain-Barré syndrome is the most common cause of sudden flaccid paralysis worldwide. It often follows an infection, most often of the upper respiratory tract; the best-known organism is Campylobacter jejuni. Most people do well with immunotherapy, but some are left with disability, and some die (Shahrizaila et al., 2021).
 
-Both are treated with immune globulin or plasma exchange.
+Both are treated with immune globulin or plasma exchange. In Guillain-Barré syndrome, corticosteroids have not been shown to help. Monitor heart rhythm, blood pressure, pain, bladder and bowel, and prevent clots and pressure injuries. About 80% of people walk independently by 6 months (Leonhard et al., 2019).
 
 Then try chapter question 30, which compares multiple sclerosis, Parkinson disease and myasthenia gravis.` });
   S({ k: "32.8 Three progressive diseases", t: "Plan early, with the whole family", max: 19, big: true, body: [
     { table: [["", "What you see", "Nursing priorities"], ["**ALS**", "Weakness, wasting, twitching **and** spasticity. Death usually from **respiratory failure**", "**Breathing:** non-invasive ventilation. **Swallowing and nutrition:** discuss a **feeding tube while breathing still allows it**. Communication aids early"], ["**Huntington**", "**Chorea,** slurred speech, trouble swallowing. **Depression** often years earlier", "**Ask directly about suicide.** High-calorie food **with swallowing precautions,** calm routine, safe room"], ["**Alzheimer**", "**Memory, then language and judgment**", "**Know the baseline.** Sudden change? **Suspect delirium**"]], w: [2, 4.8, 5.6], less: 0 },
     { box: "canada", b: "**Rural, remote and northern** clients may travel far for specialists: help **coordinate virtual and home care**." }], src: "From section 32.8 of the chapter.",
-    n: `ALS is amyotrophic lateral sclerosis. 80% of people die within 2 to 5 years of diagnosis (ALS Society of Canada, 2025). Up to 50% develop changes in thinking or behaviour. Riluzole [glutamate release inhibitor] may modestly slow it. The Canadian recommendations stress specialized team care, nutrition, breathing, palliative care and caregiver support (Shoesmith et al., 2020). Support the person's choices about life-sustaining treatment.
+    n: `ALS is amyotrophic lateral sclerosis. About 80% of people die within 2 to 5 years of diagnosis (ALS Society of Canada, n.d.). Up to 50% develop changes in thinking or behaviour. Riluzole [glutamate release inhibitor] may modestly slow it. The Canadian recommendations stress specialized team care, nutrition, breathing, palliative care and caregiver support (Shoesmith et al., 2020). Support the person's choices about life-sustaining treatment.
 
 Huntington disease: each child of an affected parent has a 50% chance of inheriting the gene (Huntington Society of Canada, n.d.). Offer genetic counselling. Tetrabenazine [vesicular monoamine transporter 2 inhibitor] reduces chorea but can worsen depression: monitor mood closely. Restraints do not stop chorea.
 
@@ -346,7 +346,7 @@ Look first for a reversible cause: low glucose, low sodium or calcium, a head in
 
 Before this slide, ask chapter question 34.` });
   S({ k: "32.9 Status epilepticus", t: "Five minutes is an emergency", max: 20, big: true, body: [
-    { cards: [{ h: "Rapid response or code, by your criteria", c: "accent2", b: ["**Longer than 5 minutes**", "**A second seizure before recovery,** however short", "**Trouble breathing or waking;** not back to usual in **5 to 10 minutes**", "**Injury** during the seizure"] }, { h: "What is given", c: "accent3", b: ["**First, a benzodiazepine:** IV **lorazepam**; no IV access, IM **midazolam**", "**Then an antiseizure drug for every client,** even if the seizure has stopped"] }], dot: true },
+    { cards: [{ h: "Rapid response or code, by your criteria", c: "accent2", b: ["**Longer than 5 minutes**", "**A second seizure before recovery,** however short", "**Trouble breathing or waking;** awareness **not improving** in **5 to 10 minutes**", "**Injury** during the seizure"] }, { h: "What is given", c: "accent3", b: ["**First, a benzodiazepine:** IV **lorazepam**; no IV access, IM **midazolam**", "**Then an antiseizure drug for every client,** even if the seizure has stopped"] }], dot: true },
     { box: "safety", b: "**Benzodiazepines slow breathing.** Suction, oxygen and bag-valve mask ready. Watch **breathing and SpO₂** after each dose. **Never stop antiseizure drugs suddenly,** even when NPO." }], src: "Sources: Emergency Care BC (2023); Epilepsy Ontario (n.d.-a, n.d.-e); Sandoz Canada (2023).",
     n: `Report every seizure to the prescriber. If the person is unresponsive and not breathing normally after the seizure, call a code and start CPR.
 
@@ -373,5 +373,5 @@ Before this slide, ask chapter question 36.` });
 Closing activity, two minutes: in pairs, one person is a client with a C6 injury and a pounding headache; the other says out loud what they do, in order.
 
 For next time: Case 1 and Case 2 online, and the practice questions for sections 32.1 to 32.9.`);
-  d.closing(["ALS Society", "Alzheimer Society", "Bausch", "Carney", "College of Nurses of Ontario. (2026b)", "College of Nurses of Ontario. (2025)", "College of Nurses of Ontario. (2026a)", "CRASH-3", "Emergency Care BC. (2021", "Emergency Care BC. (2023", "Epilepsy Ontario. (n.d.-a)", "Epilepsy Ontario. (n.d.-b)", "Epilepsy Ontario. (n.d.-c)", "Epilepsy Ontario. (n.d.-e)", "Epilepsy Ontario. (n.d.-f)", "Fallah", "Fehlings", "Grimes", "Guidelines and Protocols", "Huntington Society", "Kwon", "McGinley", "MS Canada", "Narayanaswami", "Ontario Neurotrauma", "Public Health Agency of Canada. (2020)", "Public Health Agency of Canada. (2025", "Rupp", "Salaheen", "Sandoz Canada. (2023)", "Shahrizaila", "Sheikh", "Shoesmith", "Stiell, I. G., Wells, G. A., Vandemheen, K., ", "Stiell, I. G., Wells, G. A., Vandemheen, K. L.", "Zeiler"]);
+  d.closing(["ALS Society", "Alzheimer Society", "Bausch", "Carney", "College of Nurses of Ontario. (2026b)", "College of Nurses of Ontario. (2025)", "College of Nurses of Ontario. (2026a)", "CRASH-3", "Eli Lilly", "Emergency Care BC. (2021", "Emergency Care BC. (2023", "Epilepsy Ontario. (n.d.-a)", "Epilepsy Ontario. (n.d.-b)", "Epilepsy Ontario. (n.d.-c)", "Epilepsy Ontario. (n.d.-e)", "Epilepsy Ontario. (n.d.-f)", "Fehlings, M. G., Tetreault", "Fehlings, M. G., Wilson", "Grimes", "Guidelines and Protocols", "Huntington Society", "Kwon", "Leonhard", "Marshall", "McGinley", "Narayanaswami", "Parachute", "Public Health Agency of Canada. (2020)", "Public Health Agency of Canada. (2024", "Public Health Agency of Canada. (2025", "Rupp", "Salaheen", "Sandoz Canada. (2023)", "Shahrizaila", "Sheikh", "Shoesmith", "Stiell, I. G., Wells, G. A., Vandemheen, K., ", "Stiell, I. G., Wells, G. A., Vandemheen, K. L.", "Thorogood", "Zeiler"]);
 };

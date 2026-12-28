@@ -54,7 +54,7 @@ The macula, at the centre of the retina, gives sharp central and colour vision. 
 
 Ask about glasses and the last eye examination. Make sure aids are present and used in hospital.
 
-Canadian context: routine eye examinations are covered differently in each province and territory. After Ontario removed coverage for most adults aged 20 to 64, use of eye care fell among socially disadvantaged adults (Jin et al., 2012). Missing glasses may reflect cost rather than choice, so ask.` });
+Canadian context: routine eye examinations are covered differently in each province and territory. After Ontario removed coverage for most adults aged 20 to 64, use of eye care fell among socially disadvantaged adults (Jin et al., 2012). OHIP still covers a yearly eye examination for adults with certain conditions, including diabetes (Government of Ontario, 2026b). Missing glasses may reflect cost rather than choice, so ask.` });
   S({ k: "36.1 Visual acuity", t: "The vital sign of the eye", split: .64, max: 21, left: [
     { ul: ["**Check it first** in any eye complaint, **except a chemical splash**", "**One eye at a time,** at 6 m, wearing distance glasses", "**6/6 (20/20)** is normal", "Cannot read the top letter? **Count fingers, hand movement, light**", "**Pinhole helps?** Likely a refractive error, not eye disease"] },
     { box: "safety", h: "Report", b: "**New drop of two or more lines. Hazy cornea. Fixed mid-dilated pupil.** Dull red reflex. Pupil that **widens** when the light swings to it." }], right: [{ fig: "f5" }], src: "From section 36.1 and Table 36.2 of the chapter.",
@@ -76,6 +76,8 @@ Viral conjunctivitis, the most common type in adults, is highly contagious and r
 
 Very heavy, rapidly returning pus in a sexually active adult raises concern for gonococcal infection, which needs urgent treatment.
 
+On darker skin, redness may look purple, grey or darker brown, so feel for swelling, warmth and tenderness.
+
 A stye usually heals in one to two weeks with warm compresses; do not squeeze it. Pain on eye movement, a bulging eye or reduced vision suggests orbital cellulitis, an emergency.
 
 Before this slide, ask chapter question 12.` });
@@ -83,6 +85,8 @@ Before this slide, ask chapter question 12.` });
     { cards: [{ h: "Bacterial keratitis: an emergency", c: "accent2", b: ["Pain, redness, light sensitivity, **reduced vision**", "**Remove the lens;** keep it and its case", "**Do not patch the eye**", "**Same-day ophthalmology** assessment"] }, { h: "Corneal abrasion", c: "accent4", b: ["Sharp pain, tearing, feeling of something in the eye", "Usually heals in **1 to 3 days**", "**Topical antibiotic** and pain control"] }], dot: true },
     { box: "safety", b: "**Never send anesthetic eye drops home.** Repeated use delays healing and can damage the cornea." }], src: "From section 36.2 of the chapter.",
     n: `The biggest risk factor for bacterial keratitis is contact lens wear, especially sleeping or swimming in lenses or cleaning them with tap water. Bacteria such as Pseudomonas aeruginosa can erode through the cornea within a day or two.
+
+Shingles on the forehead, eyelid or tip of the nose needs urgent eye assessment and antivirals.
 
 Fluorescein [ophthalmic diagnostic dye] shows a corneal defect glowing green under blue light. Remove contact lenses first.
 
@@ -104,7 +108,7 @@ Before this slide, ask chapter question 14.` });
     { box: "safety", b: "**Falls and medication errors.** Brighter light, clear path, night light, large-print labels." }], right: [{ fig: "f9" }], src: "Source: Canadian Ophthalmological Society Cataract Surgery Clinical Practice Guideline Expert Committee (2008), for surgery.",
     n: `In the simulated view, the whole scene is hazy, as if seen through a frosted window. No single area is missing.
 
-Damaged lens proteins clump and scatter light. Causes and risks: age, ultraviolet light, smoking, diabetes, long-term corticosteroids, eye injury. An older adult who suddenly reads without glasses may have a developing cataract.
+Damaged lens proteins clump and scatter light. Causes and risks: age, ultraviolet light, smoking, diabetes, long-term corticosteroids, eye injury. An older adult who suddenly reads without glasses may have a nuclear cataract, in the centre of the lens.
 
 Surgery is a day procedure. The surgeon breaks up the lens with ultrasound, suctions it out and places an artificial lens. Ask about alpha-1 blockers such as tamsulosin [alpha-1 adrenergic antagonist] and tell the surgical team. The surgeon decides about anticoagulants and antiplatelets, so clients should not stop them on their own.
 
@@ -116,11 +120,15 @@ Before this slide, ask chapter question 17.` });
 
 Usual drops: an antibiotic such as moxifloxacin [fluoroquinolone antibiotic] and an anti-inflammatory such as prednisolone acetate [corticosteroid], tapered over several weeks. Wash hands first and wait a few minutes between drops.
 
+For about two weeks, or as long as the surgeon advises: no heavy lifting, sports, swimming or eye makeup.
+
+Weeks, months or years later, the capsule that holds the new lens can turn cloudy. Laser treatment clears it (National Eye Institute, 2024).
+
 Before surgery, confirm the operative eye and review medications and allergies.
 
 Before this slide, ask chapter question 13. Then use teach-back: ask a partner to say when they would call.` });
   S({ k: "36.4 Two kinds of glaucoma", t: "One is silent, one is an emergency", max: 20, big: true, body: [
-    { table: [["", "Primary open-angle", "Acute angle-closure"], ["**What happens**", "Drainage slowly **resists**", "The iris suddenly **blocks the angle**"], ["**Onset**", "**Over years,** both eyes", "**Over hours,** usually one eye"], ["**Symptoms**", "**None until late;** then side vision goes", "**Severe eye pain, headache, halos, vomiting**"], ["**Signs**", "Optic disc cupping; pressure often raised", "**Red eye, hazy cornea, fixed mid-dilated pupil**"], ["**Treatment**", "**Lifelong** drops, laser or surgery", "**Lower the pressure fast,** then **laser iridotomy;** the other eye too if its angle is narrow"]], w: [2.2, 4.6, 5.6], less: 0 },
+    { table: [["", "Primary open-angle", "Acute angle-closure"], ["**What happens**", "Drainage slowly **resists**", "The iris suddenly **blocks the angle**"], ["**Onset**", "**Over years,** both eyes", "**Over hours,** usually one eye"], ["**Symptoms**", "**None until late;** then side vision goes", "**Severe eye pain, headache, halos, vomiting**"], ["**Signs**", "Optic disc cupping; pressure often raised", "**Red eye, hazy cornea, fixed mid-dilated pupil**"], ["**Treatment**", "**Laser or lifelong drops;** surgery if these do not control it", "**Lower the pressure fast,** then **laser iridotomy;** the other eye too if its angle is narrow"]], w: [2.2, 4.6, 5.6], less: 0 },
     { box: "safety", b: "**Vision lost to glaucoma does not come back.** Never press on an eye to feel its pressure." }], src: "From Table 36.6. Sources: Canadian Ophthalmological Society (2009); Gedde et al. (2021).",
     n: `Glaucoma is progressive damage to the optic nerve. Raised pressure is the main risk factor and the only one treatment can change, but some people develop glaucoma with a pressure in the normal range.
 
@@ -129,11 +137,13 @@ Open-angle risks: older age, family history, African ancestry, high pressure, th
 In angle closure, about half of fellow eyes can have an acute attack within five years, so the other eye is treated if its angle is narrow.` });
   S({ k: "36.4 Open-angle glaucoma", t: "Use the drops even when your eyes feel fine", split: .62, max: 20, left: [
     { table: [["Drop", "Know this"], ["**Latanoprost** [prostaglandin analogue]", "**Once daily.** A light-coloured iris may **darken permanently;** darker eyelid skin, longer lashes"], ["**Timolol** [beta-adrenergic blocker]", "**Slow heart, wheeze.** Check apical pulse and breathing. **Hold and consult** for symptomatic bradycardia, heart block, new wheeze"]], w: [3, 5], less: 0 },
-    { box: "safety", h: "Timolol: check the history before giving", b: "**Bronchospasm, asthma now or in the past, COPD, sinus bradycardia, second- or third-degree heart block:** contraindications." },
+    { box: "safety", h: "Timolol: check the history before giving", b: "**Bronchospasm, asthma now or in the past, COPD, sinus bradycardia, second- or third-degree heart block, overt heart failure:** contraindications." },
     { box: "teach", b: "**Every day, for life.** Keep the drops going **in hospital**." }], right: [{ fig: "f10" }], src: "Sources: Harasymowycz et al. (2016); Sandoz Canada (2024).",
-    n: `In the simulated view, the centre is clear and the edges are gone. Because the loss is gradual and painless, as many as half of people with glaucoma in high-income countries do not know they have it (MacIver et al., 2017).
+    n: `In the simulated view, the centre is clear and the edges are gone. Because the loss is gradual and painless, as many as half of people with glaucoma in high-income countries do not know they have it (MacIver et al., 2019).
 
-A history of asthma counts too. Timolol can also mask hypoglycemia. Report eye pain or inflammation with latanoprost.
+Treatment can also begin with selective laser trabeculoplasty. In a large trial, about three-quarters of the laser group needed no drops at three years (Gazzard et al., 2019).
+
+The monograph also lists sick sinus syndrome and cardiogenic shock as contraindications to timolol. A history of asthma counts too. Timolol can also mask hypoglycemia. Report eye pain or inflammation with latanoprost.
 
 Missing doses for several days can raise the pressure. Ask clients to bring their own drops or make sure they are ordered. Teach: link the drops to a daily habit; press on the inside corner for one to two minutes; tell every provider and pharmacist. Clients with field loss need fall prevention.
 
@@ -142,7 +152,9 @@ Before this slide, ask chapter questions 15 (RN) and 16.` });
     { cards: [{ h: "Anticholinergic effects", c: "accent2", b: ["**Dimenhydrinate, diphenhydramine**", "**Ipratropium** by nebulizer, atropine, scopolamine, amitriptyline"] }, { h: "Adrenergic", c: "accent4", b: ["**Phenylephrine** drops or nasal spray", "Epinephrine, **nebulized salbutamol**"] }, { h: "Sulfonamide-related", c: "accent6", b: ["**Topiramate, hydrochlorothiazide**", "Can close **both eyes**"] }], dot: true },
     { box: "ask", h: "Ask first", b: "**Have you ever been told you have narrow angles? Had angle closure, or laser treatment to the iris?**" },
     { box: "safety", b: "Not contraindicated for everyone. **New eye pain or halos afterward is an emergency.**" }], src: "Sources: Ah-kee et al. (2015); Lai & Gangwani (2012).",
-    n: `Most people who have an acute attack did not know their angles were narrow. Classes: dimenhydrinate [antihistamine antiemetic], diphenhydramine [first-generation antihistamine], ipratropium [short-acting muscarinic antagonist], atropine and scopolamine [anticholinergic], amitriptyline [tricyclic antidepressant], phenylephrine [alpha-1 adrenergic agonist], epinephrine [alpha- and beta-adrenergic agonist], salbutamol [short-acting beta-2 agonist], topiramate [anticonvulsant], hydrochlorothiazide [thiazide diuretic].
+    n: `Most people who have an acute attack did not know their angles were narrow, so a "no" does not rule out risk. Think of clients who are older, female or far-sighted, are of Inuit or East Asian ancestry, or have a family history. Give nebulized ipratropium by mouthpiece or with a mask that fits well (AA Pharma, 2023).
+
+Classes: dimenhydrinate [antihistamine antiemetic], diphenhydramine [first-generation antihistamine], ipratropium [short-acting muscarinic antagonist], atropine and scopolamine [anticholinergic], amitriptyline [tricyclic antidepressant], phenylephrine [alpha-1 adrenergic agonist], epinephrine [alpha- and beta-adrenergic agonist], salbutamol [short-acting beta-2 agonist], topiramate [anticonvulsant], hydrochlorothiazide [thiazide diuretic].
 
 The first two groups dilate the pupil. Sulfonamide-related drugs work differently. Treat a new red eye in a client who recently received one of these drugs as a possible emergency too. A laser iridotomy protects only against pupillary-block closure in that eye.
 
@@ -150,7 +162,7 @@ Dilating drops for an eye examination: warn about blurred near vision and glare 
   S({ dark: true, k: "Leah Arnatsiaq · 23:05", t: "Compare the two eyes", max: 21, body: [
     { table: [["", "Right eye", "Left eye"], ["**Look**", "Red, most around the cornea; **cornea hazy**", "Not affected"], ["**Pupil**", "**5 mm, does not react**", "3 mm, brisk"], ["**Vision with glasses**", "**Counts fingers at 1 metre**", "6/9 on a near card"], ["**Pressure at 23:10**", "**56 mmHg**", "16 mmHg"]], w: [3.6, 5, 3.6], less: 0 },
     { p: "**Rainbow rings** around the lights. Face symmetric, strength equal, speech clear. Glucose 6.4 mmol/L." },
-    { box: "ask", b: "Which findings point to the eye, not to migraine or stroke? Give your SBAR in 30 seconds." }],
+    { box: "ask", b: "Which findings come from the eye itself, not from migraine or stroke? Give your SBAR in 30 seconds." }],
     n: `Answers (chapter questions 2 to 4). The fixed pupil, hazy cornea with redness around it, and halos point inside the eye. Headache and vomiting do not separate this from migraine. The most likely explanation is acute angle closure, brought on by dimenhydrinate in an eye with a narrow angle: far-sightedness, dim light and an anticholinergic effect.
 
 Expect: drugs to lower the pressure quickly, ondansetron [5-HT3 receptor antagonist antiemetic], analgesia, and no more dimenhydrinate. Turn the lights up, because dim light dilates the pupil.
@@ -159,20 +171,22 @@ Listen in the SBAR for: the time, one red painful eye, the pupil, the cornea, th
   S({ k: "36.4 Treating acute angle closure", t: "Lower the pressure now; laser comes after", max: 20, big: true, body: [
     { steps: ["**Notify the most responsible provider immediately**", "**Pressure-lowering drugs as ordered,** without delay", "**Analgesic, and ondansetron** for vomiting", "**Laser iridotomy** is the definitive treatment"], cols: 2 },
     { table: [["Drug", "Watch for"], ["**Acetazolamide** [carbonic anhydrase inhibitor]", "**Low potassium, falling bicarbonate:** report before repeat doses. **Do not give** with low sodium or potassium, kidney or adrenal failure, or metabolic acidosis"], ["**Pilocarpine** [cholinergic agonist, miotic]", "Given **once pressure starts to fall**. Poor night vision: falls"], ["**Mannitol IV** [osmotic diuretic]", "**High-alert** in heart and kidney failure. **Hold and notify:** signs of fluid overload, very low urine output, significant electrolyte imbalance"]], w: [4.2, 8], less: 0 }], src: "From Table 36.7. Sources: Gedde et al. (2021); AA Pharma (2025).",
-    n: `Timolol and brimonidine [alpha-2 adrenergic agonist] drops are given with acetazolamide. Check for asthma, COPD, bradycardia and heart block before timolol.
+    n: `Timolol and brimonidine [alpha-2 adrenergic agonist] drops are given with acetazolamide. Check for asthma, COPD, bradycardia, heart block and heart failure before timolol. In a client with COPD, remind the provider before orders are written: acetazolamide can also worsen acidosis in chronic lung disease. Brimonidine: dry mouth, drowsiness; not with MAO inhibitors.
 
-Acetazolamide: tingling of the fingers and lips is expected; check the monograph in cirrhosis; caution in sulfonamide allergy and in emphysema. Monitor creatinine too. Mannitol: check for crystals and use an in-line filter; monitor intake and output, electrolytes, lung sounds and blood pressure. Pilocarpine: report flashes or floaters.
+Acetazolamide: tingling of the fingers and lips is expected; cirrhosis can also be a contraindication, so confirm the order for a client with liver disease; caution in sulfonamide allergy and in emphysema. Monitor creatinine too. Mannitol: check for crystals and use an in-line filter; monitor intake and output, electrolytes, lung sounds and blood pressure. Pilocarpine: report flashes or floaters.
 
 Going Deeper, RN required and PN optional: acetazolamide makes the kidney lose bicarbonate and keep chloride, which causes a non-anion-gap metabolic acidosis, and it increases potassium loss. Mannitol expands circulating volume first, which can bring on pulmonary edema in heart failure.
 
 Before this slide, ask chapter question 5 (RN).` });
-  S({ dark: true, k: "Leah Arnatsiaq · 03:00 to 06:00", t: "Is it working, and who will interpret?", max: 21, body: [
+  S({ dark: true, k: "Leah Arnatsiaq · 03:00 to 07:00", t: "Is it working, and who will interpret?", max: 21, body: [
     { table: [["", "23:10", "00:40", "03:00"], ["**Right eye pressure**", "56", "41", "**19 mmHg**"], ["**Pain**", "9", "7", "**2**"], ["**Right pupil**", "5 mm, fixed", "5 mm, fixed", "**4 mm, sluggish**"], ["**Cornea**", "Hazy", "Hazy", "**Clearing**"]], w: [3.4, 2.8, 2.8, 3.2], less: 0 },
     { p: "She has new **tingling** in her fingers and lips. Later that morning, the laser is planned. Mary says, “I usually translate for my mom, so I can do it.”" },
     { box: "ask", b: "What shows the eye is recovering? What does the tingling mean? What do you say to Mary?" }],
-    n: `Answers (chapter questions 6 to 8; 8 is RN): the falling pressure, the reacting pupil and the clearing cornea show recovery. Tingling is an expected adverse effect of acetazolamide. At 05:00 her potassium was 3.3 mmol/L and bicarbonate 19 mmol/L, both low, and chloride 110 mmol/L, high. Acetazolamide made her kidneys lose bicarbonate and potassium but keep chloride. Report the results before any repeat dose.
+    n: `Answers (chapter questions 6 to 8; 8 is RN): the falling pressure, the reacting pupil and the clearing cornea show recovery. Tingling is an expected adverse effect of acetazolamide. At 07:00 her potassium was 3.3 mmol/L and bicarbonate 19 mmol/L, both low, and chloride 110 mmol/L, high. Acetazolamide made her kidneys lose bicarbonate and potassium but keep chloride. Report the results before any repeat dose.
 
 To Mary: "Thank you. I will book a qualified Inuktitut medical interpreter, and you are welcome to stay with her for support."
+
+Mary's help was needed at 23:00, in the first minutes. Consent needs the interpreter.
 
 Canadian context: Inuit have the highest reported rates of angle-closure glaucoma in the world, linked to shallower front chambers of the eye (Wojciechowski et al., 2003). In Greenland, screening and preventive iridotomy helped cut the share of blindness it caused from 64% to 9% over 37 years (Johnson & Foster, 2005). Explain why you are checking a pupil, ask what matters to the client, and arrange follow-up eye care close to home.
 
@@ -186,7 +200,7 @@ Wet macular degeneration is treated with repeated anti-VEGF injections such as r
 
 For intermediate disease, a high-dose supplement slowed progression. The current formula replaces beta-carotene with lutein and zeaxanthin, because beta-carotene was linked to lung cancer in former smokers (Age-Related Eye Disease Study 2 Research Group, 2013).
 
-Some people with significant vision loss see silent images they know are not real: Charles Bonnet syndrome. Reassure them that the eye disease causes this, not a mental illness. Images with confusion, voices or smells do not fit and are reported promptly (Canadian Association of Optometrists, 2023).
+Some people with significant vision loss see silent images they know are not real: Charles Bonnet syndrome. Reassure them that the eye disease causes this, not a mental illness. Images with confusion, voices or smells do not fit and are reported promptly (Canadian Association of Optometrists, 2023b).
 
 Then try chapter question 28.` });
   S({ k: "36.5 Diabetic retinopathy", t: "No symptoms until it is advanced", max: 21, body: [
@@ -194,7 +208,7 @@ Then try chapter question 28.` });
     { box: "canada", b: "**Retinal cameras can go to the community,** so only people who need treatment travel. **Ask: when was your last eye screening?**" }], src: "Source: Altomare et al. (2018).",
     n: `Clients with diabetes who are planning a pregnancy are screened before conception, in the first trimester, as needed during pregnancy and in the first year after birth (Feig et al., 2018).
 
-Rates of diabetes are higher in many Indigenous communities. People in rural and remote areas, those without eye care coverage and those facing food insecurity face more barriers. Programs developed in partnership with First Nations communities have been well received (Kim & Driver, 2015).
+Rates of diabetes are higher in many Indigenous communities because of the lasting effects of colonization (Crowshoe et al., 2018). People in rural and remote areas, those without eye care coverage and those facing food insecurity face more barriers. Programs developed in partnership with First Nations communities have been well received (Kim & Driver, 2015).
 
 Ask the class: your client with diabetes says, "My eyes are fine." What do you say?` });
   S({ k: "36.5 Retinal detachment", t: "Flashes, floaters, then a curtain", max: 21, body: [
@@ -214,6 +228,8 @@ Before this slide, ask chapter questions 27 and 31.` });
 
 A brief loss that resolves is called amaurosis fugax. Retinal ischemia counts as a transient ischemic attack (Heart and Stroke Foundation of Canada, 2022). Either event signals a high risk of further stroke.
 
+Over 50? Also ask about a new headache, scalp tenderness and jaw pain on chewing. These suggest giant cell arteritis: report immediately and expect corticosteroids to start right away (Chapter 34).
+
 Compare with retinal detachment, which is also painless but brings flashes, floaters and a spreading shadow.
 
 Before this slide, ask chapter question 29 (RN).` });
@@ -222,19 +238,11 @@ Before this slide, ask chapter question 29 (RN).` });
     { box: "safety", b: "**Never neutralize a chemical** with an acid or alkali. Check vision **after** irrigation." }], src: "Sources: Royal Victorian Eye and Ear Hospital (2021); Canadian Centre for Occupational Health and Safety (2024).",
     n: `Alkalis such as lye, oven cleaner, lime and cement are especially destructive because they penetrate deep into the eye.
 
-In hospital, use at least 1 litre of normal saline or Hartmann's solution. Anesthetic drops make irrigation tolerable but must not delay it. Turn out the lids and sweep under them for particles. Notify ophthalmology.
+In hospital, use at least 1 litre of normal saline or lactated Ringer's solution. Anesthetic drops make irrigation tolerable but must not delay it. Turn out the lids and sweep under them for particles. Notify ophthalmology.
 
 An irregular pupil or leaking clear fluid after trauma suggests a ruptured globe. Vomiting raises the pressure in the eye. Blood in the front chamber after blunt trauma also needs ophthalmology.
 
 Before this slide, ask chapter question 30: oven cleaner in the eye.` });
-  S({ k: "36.5 Scope in practice", t: "How stable, and how predictable?", max: 20, big: true, body: [
-    { cards: [{ h: "Well suited to RPN care", c: "accent5", b: ["**Stable chronic glaucoma** on established drops", "**On schedule** after day cataract surgery", "Older adult who needs **hearing aid care**"] }, { h: "RN care, or close RPN and RN collaboration", c: "accent3", b: ["**New eye or ear emergency;** gas in the eye", "**IV acetazolamide or mannitol**", "**Aminoglycoside** with changing levels or kidneys", "**Vertigo,** stroke not ruled out"] }], dot: true },
-    { box: "scope", h: "RPN consults for", b: "**Sudden loss of vision or hearing. Painful red eye, halos, abnormal pupil. Flashes, floaters, curtain. Splash or injury** (flush a splash first). **Vertigo with any neurologic sign. New tinnitus, hearing change or unsteadiness on an ototoxic drug. More pain or worse vision after eye surgery. Any change that makes care less predictable.**" }], src: "From the Scope in Practice box. See also College of Nurses of Ontario (2025, 2026).",
-    n: `Before taking on any activity, each nurse confirms their authority, their competence and a practice context that supports it. Consultation is not a hand-off: the RPN continues to care for the client while the RN or provider is engaged.
-
-Unregulated care providers: routine hearing aid care for a stable client can be assigned. Before assigning, the nurse confirms that the provider is competent to do it safely for this client, knows when to ask for help, and knows when and to whom to report whistling, a sore ear or an aid that does not work. Assessment, planning and evaluation stay with the nurse.
-
-Then try chapter question 32.` });
 
   d.part("The ear");
   S({ k: "Introduction · 36.6", t: "Is sound blocked, or is the nerve damaged?", split: .6, max: 20, left: [
@@ -258,7 +266,7 @@ Acute otitis media often follows a cold. The Eustachian tube blocks, fluid colle
 
 Adults usually receive pain relief and an antibiotic such as amoxicillin [aminopenicillin antibiotic]: check for penicillin allergy first; hold and report rash, hives or breathing difficulty. Pain and fever should improve within 48 to 72 hours. Healthy children six months and older without severe symptoms may be watched, with good pain control and a plan to start antibiotics if the child does not improve within 48 hours.
 
-Urgent: swelling, redness and tenderness behind the ear with the ear pushed forward suggests mastoiditis. Infection can also spread into the skull, causing meningitis or brain abscess. Fluid without infection usually clears over weeks. Chronic foul-smelling discharge may be a cholesteatoma, which needs surgery.` });
+Urgent: swelling, redness and tenderness behind the ear with the ear pushed forward suggests mastoiditis. Infection can also spread into the skull, causing meningitis or brain abscess. Fluid without infection usually clears over weeks. Chronic foul-smelling discharge may be a cholesteatoma, which needs surgery. After ear surgery: no nose blowing, cough and sneeze with the mouth open, keep water out, no flying until the surgeon agrees (Nova Scotia Health, 2024).` });
   S({ k: "36.7 The outer ear", t: "Swimmer's ear, wax and ear drops", split: .62, max: 20, left: [
     { ul: ["**Otitis externa:** pain when the **ear or tragus is moved.** Antibiotic **drops;** keep the ear dry", "**Wax:** soften, then remove. **No cotton swabs**", "**Ear drops:** **warm the bottle** in your hand; affected ear up; stay down a few minutes"] },
     { box: "safety", b: "**No irrigation** if the drum may be perforated, or with ear tubes or past ear surgery." },
@@ -267,7 +275,9 @@ Urgent: swelling, redness and tenderness behind the ear with the ear pushed forw
 
 The older adult with diabetes and severe pain may have necrotizing otitis externa, an infection spreading into the skull base that needs IV antibiotics.
 
-Carbamide peroxide [cerumenolytic] softens wax. Do not use it if the eardrum may be perforated or the ear is painful or draining. Follow the prescriber's order and agency policy for irrigation.
+If the eardrum is perforated or has a tube, avoid drops that can harm the inner ear, such as those with an aminoglycoside.
+
+Carbamide peroxide [cerumenolytic] softens wax. Do not use it if the eardrum may be perforated or the ear is painful or draining. Follow the prescriber's order and agency policy for irrigation, and use water at body temperature.
 
 Removing impacted wax can noticeably improve hearing. In an older adult with delirium, it removes one source of sensory deprivation.` });
   d.q("q16", { k: "Rajinder Gill · Case 2, admission", t: "Answers that do not fit the questions", why: [["C", "He has **known hearing loss.** Restore his aids, then assess"], ["Not A", "It labels him before a **reversible barrier** is removed"], ["Not B", "Shouting **distorts** speech. **Rephrase,** do not repeat"], ["Not D", "It **bypasses a capable adult**"]],
@@ -280,7 +290,7 @@ Give students 30 seconds alone, then a show of hands.`,
     { box: "safety", h: "Aminoglycoside: hold the next dose and notify for", b: "**Trough above target. Rising creatinine. New tinnitus, hearing loss, unsteadiness, or a bouncing room.**" }], src: "From Table 36.11. Sources: Garraghan & Fallon (2015); Selimoglu (2007).",
     n: `Ask about ringing, fullness, muffled hearing, dizziness, unsteadiness and whether the room bounces when walking. Balance damage may cause no vertigo. An older client who becomes unsteady on gentamicin may be labelled deconditioned.
 
-The trough target is commonly below 1 mg/L for extended-interval dosing; targets vary between hospitals. Draw levels at the right time and watch urine output. The Canadian monograph calls for hearing tests at baseline and weekly during longer courses, and advises avoiding IV loop diuretics with gentamicin (Sandoz Canada, 2026). Furosemide: hearing damage is more likely above 4 mg/min with large doses in clients with low blood protein, severe kidney impairment or other ototoxic drugs (Marcan Pharmaceuticals, 2024).
+The trough target is commonly below 1 mg/L for extended-interval dosing; targets vary between hospitals. If ototoxicity occurs, the usual step is to stop the drug and change to one that does not harm the ear. Draw levels at the right time and watch urine output. The Canadian monograph calls for hearing tests at baseline and weekly during longer courses, and advises avoiding IV loop diuretics with gentamicin (Sandoz Canada, 2026). Furosemide: hearing damage is more likely above 4 mg/min with large doses in clients with low blood protein, severe kidney impairment or other ototoxic drugs (Marcan Pharmaceuticals, 2024).
 
 Going Deeper, RN required and PN optional: hair cells take up the drug and do not regenerate. Risk rises with total dose, duration and kidney impairment.
 
@@ -290,6 +300,8 @@ Before this slide, ask chapter question 23 (RN). Then try question 24.` });
     { p: "He also hears **ringing in both ears.**" },
     { box: "ask", b: "The next gentamicin dose is due now. What do you do? How do you keep him safe?" }],
     n: `Answer (chapter question 20, RN, a bow-tie): this is gentamicin toxicity affecting the inner ears and kidneys. Hold the gentamicin and notify the prescriber of the level, creatinine and symptoms. Stay with him whenever he walks and put falls precautions in place. Keep his hearing aids in. Monitor hearing, tinnitus and balance every shift, and the level, creatinine and urine output.
+
+The rising creatinine on day 2 was an earlier warning: hold and notify, even with the level in target.
 
 His fever is falling, so the infection is responding, but that does not make the next dose safe.
 
@@ -301,7 +313,7 @@ Then try questions 19 (RN), 21, 22, 25 and 26. Question 26: changes can still ap
     { box: "safety", b: "**Prevent falls:** help with all walking, rise slowly, call bell and urinal in reach." }], src: "From Table 36.12. Sources: Basura et al. (2020); Bhattacharyya et al. (2017).",
     n: `BPPV means benign paroxysmal positional vertigo. Loose crystals move in a semicircular canal. Treatment is a repositioning procedure such as the Epley manoeuvre, not routine suppressant drugs.
 
-Ménière's disease: the hearing loss is low- to mid-frequency. Keep a diary of triggers. In an attack, sit or lie down and fix the eyes on a point. No driving, ladders or machinery if an attack is coming or medicine causes drowsiness. Betahistine [histamine analogue]: not with active or past peptic ulcer disease or with pheochromocytoma; caution in asthma.
+Ménière's disease: the hearing loss is low- to mid-frequency. Keep a diary of triggers, such as salty food, caffeine and alcohol. In an attack, sit or lie down and fix the eyes on a point. No driving, ladders or machinery if an attack is coming or medicine causes drowsiness. Betahistine [histamine analogue]: not with active or past peptic ulcer disease or with pheochromocytoma; caution in asthma.
 
 Dimenhydrinate: short-term only; risk of delirium and urinary retention in older adults; not with narrow-angle glaucoma (Sandoz Canada, 2025).
 
@@ -331,7 +343,7 @@ Role play: a client says, "It's just wax." Listen for: when it started, one ear 
     { box: "canada", b: "**Eldridge v. British Columbia (1997):** failing to provide sign language interpreters where needed in hospital care **violated the Charter**." }], src: "Sources: Accessible Canada Act (2019); Eldridge v. British Columbia (Attorney General) (1997).",
     n: `Offer the interpreter for admission, consent, teaching, changes in condition and discharge. Family may not know medical words, may filter bad news, and put privacy at risk. For a client whose first language is ASL, written English may be a second language.
 
-In 2022, 64.7% of Canadians with a hearing disability reported a communication barrier (Statistics Canada, 2026). Cost is another barrier: 23% needed a hearing aid but did not have one, most often because of cost (Statistics Canada, 2025).
+In 2022, 64.7% of Canadians with a hearing disability reported a communication barrier (Statistics Canada, 2026). Cost is another barrier: 23% needed a hearing aid but did not have one, most often because of cost (Statistics Canada, 2025). Ontario's Assistive Devices Program pays 75%, up to $500 for each side, for people who qualify (Government of Ontario, 2026a).
 
 Use teach-back: ask the client to explain in their own words. "Do you understand?" almost always gets a yes. Document communication needs and devices on the care plan and at handover.
 
@@ -354,6 +366,14 @@ Before this slide, ask chapter question 36.` });
 Vision and hearing loss are well-recognized risk factors for delirium and falls in hospitalized older adults. Clean glasses, working hearing aids, good lighting, a night light and a call bell within reach are among the simplest and most effective prevention measures. At night, keep the path clear and the bed in the low position. Check for ear wax too, and screen for delirium.
 
 Untreated hearing and vision loss are also modifiable risk factors for dementia (Livingston et al., 2024), so referrals at discharge have lasting value.` });
+  S({ k: "36.8 Scope in practice", t: "How stable, and how predictable?", max: 20, big: true, body: [
+    { cards: [{ h: "Well suited to RPN care", c: "accent5", b: ["**Stable chronic glaucoma** on established drops", "**On schedule** after day cataract surgery", "Older adult who needs **hearing aid care**"] }, { h: "RN care, or close RPN and RN collaboration", c: "accent3", b: ["**New eye or ear emergency;** gas in the eye", "**IV acetazolamide or mannitol**", "**Aminoglycoside** with changing levels or kidneys", "**Vertigo,** stroke not ruled out"] }], dot: true },
+    { box: "scope", h: "RPN consults for", b: "**Sudden loss of vision or hearing. Painful red eye, halos, abnormal pupil. Flashes, floaters, curtain. Splash or injury** (flush a splash first). **Vertigo with any neurologic sign. New tinnitus, hearing change or unsteadiness on an ototoxic drug. More pain or worse vision after eye surgery. Any change that makes care less predictable.**" }], src: "From the Scope in Practice box. See also College of Nurses of Ontario (2025, 2026).",
+    n: `Before taking on any activity, each nurse confirms their authority, their competence and a practice context that supports it. Consultation is not a hand-off: the RPN continues to care for the client while the RN or provider is engaged.
+
+Unregulated care providers: routine hearing aid care for a stable client can be assigned. Before assigning, the nurse confirms that the provider is competent to do it safely for this client, knows when to ask for help, and knows when and to whom to report whistling, a sore ear or an aid that does not work. Assessment, planning and evaluation stay with the nurse.
+
+Then try chapter question 32.` });
   S({ k: "36.8 SBAR", t: "“Communicating well with family”", max: 21, big: true, body: [
     { table: [["", "What the RPN said to the RN team lead"], ["**Situation**", "“Ms. Gagnon in 14 is **Deaf and uses LSQ**.”"], ["**Background**", "“Her **son has been interpreting** since admission, **including her consent**.”"], ["**Assessment**", "“This morning I **could not assess her pain or bowel function** in writing. She's stable, but she has discharge teaching today and I'm worried she **won't understand her wound care or warning signs**.”"], ["**Recommendation**", "“I'd like to book a **video interpreter for this morning** and an **in-person interpreter for discharge teaching,** and **flag her language** on the care plan.”"]], w: [2.8, 9.4], less: 0 }], src: "From the Practice Story in section 36.8.",
     n: `Léa Gagnon, 52, is the day after a laparoscopic cholecystectomy. Her teenage son had been interpreting, and the night note said "communicating well with family."
@@ -367,5 +387,5 @@ Ask: why might she have shared less with her son interpreting? Which parts of he
 Closing activity, two minutes: in pairs, each person names one eye or ear finding they will act on the same hour, and says whom they would call.
 
 For next time: Case 1 and Case 2 online, and the practice questions for sections 36.1 to 36.8.`);
-  d.closing(["AA Pharma", "Accessible Canada", "Age-Related Eye Disease Study 2", "Ah-kee", "Altomare", "Azari", "Basura", "Bhattacharyya", "Canadian Association of Opt", "Canadian Centre for Occ", "Canadian Ophthalmological Society Cataract", "Canadian Ophthalmological Society Glaucoma", "Chandrasekhar", "College of Nurses of Ontario. (2026)", "College of Nurses of Ontario. (2025)", "Eldridge", "Feig", "Garraghan", "Gedde", "Harasymowycz", "Heart and Stroke", "Jin", "Johnson", "Kim", "Lai", "Le Saux", "Livingston", "Mac Grory", "MacIver", "Marcan", "Rosenfeld", "Royal Victorian", "Sandoz Canada. (2024)", "Sandoz Canada. (2025)", "Sandoz Canada. (2026)", "Schwartz", "Selimoglu", "Statistics Canada. (2015", "Statistics Canada. (2025)", "Statistics Canada. (2026", "Wojciechowski"]);
+  d.closing(["AA Pharma. (2023)", "AA Pharma. (2025)", "Accessible Canada", "Age-Related Eye Disease Study 2", "Ah-kee", "Altomare", "Azari", "Basura", "Bhattacharyya", "Canadian Association of Optometrists. (2023b)", "Canadian Centre for Occ", "Canadian Ophthalmological Society Cataract", "Canadian Ophthalmological Society Glaucoma", "Chandrasekhar", "College of Nurses of Ontario. (2026)", "College of Nurses of Ontario. (2025)", "Crowshoe", "Eldridge", "Feig", "Garraghan", "Gazzard", "Gedde", "Government of Ontario. (2026a)", "Government of Ontario. (2026b)", "Harasymowycz", "Heart and Stroke", "Jin", "Johnson", "Kim", "Lai", "Le Saux", "Livingston", "Mac Grory", "MacIver", "Marcan", "National Eye Institute", "Nova Scotia Health", "Rosenfeld", "Royal Victorian", "Sandoz Canada. (2024)", "Sandoz Canada. (2025)", "Sandoz Canada. (2026)", "Schwartz", "Selimoglu", "Statistics Canada. (2015", "Statistics Canada. (2025)", "Statistics Canada. (2026", "Wojciechowski"]);
 };

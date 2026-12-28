@@ -343,5 +343,5 @@ Vaccination: one dose of a 20- or 21-valent pneumococcal conjugate vaccine is re
 Closing activity, two minutes: each student writes the one finding they will never again put down to "just tired" or "just dementia". Hear three or four.
 
 For next time: Case 1 and Case 2 online, and practice questions 4.1 to 4.7.`);
-  d.closing(["Angus", "College of Nurses of Ontario. (2026b)", "Freifeld", "Health Canada", "Hennessy", "Hikma", "Institute for Safe Medication Practices", "National Advisory", "Norman", "Pfizer", "Prescott, H. C., & Angus", "Prescott, H. C., Antonelli", "Provincial Infectious Diseases Advisory Committee. (2012)", "Public Health Agency", "Royal College of Physicians. (2017)", "Singer", "Stevens", "Taplitz", "Tyrrell"]);
+  d.closing(["Angus", "College of Nurses of Ontario. (2026b)", "Freifeld", "Health Canada", "Hennessy", "Hikma", "Institute for Safe Medication Practices", "National Advisory", "Norman", "Pfizer", "Prescott, H. C., & Angus", "Prescott, H. C., Antonelli", "Provincial Infectious Diseases Advisory Committee. (2012)", "Public Health Agency of Canada. (2013)", "Royal College of Physicians. (2017)", "Singer", "Stevens", "Taplitz", "Tyrrell"]);
 };

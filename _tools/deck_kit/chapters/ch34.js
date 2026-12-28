@@ -79,7 +79,7 @@ Before this slide, ask chapter question 12.` });
 
 Classes: ramipril [ACE inhibitor], losartan [angiotensin II receptor blocker], hydrochlorothiazide [thiazide diuretic].
 
-Naproxen [NSAID] and celecoxib [COX-2 selective NSAID] are avoided in chronic kidney disease, heart failure, active ulcer and the third trimester. Naproxen is also avoided with anticoagulants. Monitor creatinine, blood pressure, edema and stool colour.
+Naproxen [NSAID] and celecoxib [COX-2 selective NSAID] are avoided in chronic kidney disease, heart failure and active ulcer. In pregnancy they are avoided from about 20 weeks unless the health care provider advises it, and never used from 28 weeks (Health Canada, 2021). Naproxen is also avoided with anticoagulants. Monitor creatinine, blood pressure, edema and stool colour.
 
 Teaching: "Check with your pharmacist before taking anti-inflammatory pills, especially if you take blood pressure pills or water pills or have kidney or stomach problems."` });
   S({ k: "34.1 After joint replacement", t: "Often home within a day or two: teach early", split: .6, max: 20, left: [
@@ -88,6 +88,8 @@ Teaching: "Check with your pharmacist before taking anti-inflammatory pills, esp
     n: `In the picture, a metal piece caps the end of the femur, and a tray with a plastic insert sits on the tibia.
 
 Clients often go home within a day or two. Teach them to continue the prescribed clot prevention after discharge, and to report fever, increasing pain, or drainage from the incision.
+
+Usual hip precautions after a posterior approach: no bending past 90 degrees, no crossing the legs, no turning the leg inward. Sudden severe hip pain with a shortened, rotated leg suggests dislocation: notify the surgeon immediately. Chapter 33, section 33.6 has more.
 
 Unstable means falling SpO₂, a systolic pressure below 90 mmHg, or a change in level of consciousness.
 
@@ -128,6 +130,10 @@ Report a new hot joint, a mild temperature rise or a rising heart rate promptly 
 
 Hydroxychloroquine: at or below 5.0 mg/kg of real body weight a day; the risk to the eyes rises with kidney disease and tamoxifen [selective estrogen receptor modulator]. Leflunomide [conventional synthetic DMARD]: teratogenic with a very long half-life, so a washout is needed before conception; watch ALT, CBC and blood pressure; report rising ALT or infection. Tofacitinib [Janus kinase inhibitor]: watch CBC, lipids and ALT, clot and cardiovascular risk, and shingles; report infection or signs of a clot. Tocilizumab: also ALT and lipids. Planned surgery is another reason a biologic may be held, per the prescriber.
 
+Prednisone for 3 to 4 weeks or more, above about 4 to 6 mg daily: the adrenal glands may not make enough cortisol. Doses must not be missed, and stress doses may be needed in serious illness or surgery (Beuschlein et al., 2024). Low BP with vomiting, severe fatigue or new confusion suggests adrenal crisis, an emergency.
+
+Sulfasalazine [conventional synthetic DMARD]: CBC and ALT every 2 weeks for the first 3 months; not for clients allergic to sulfonamides or salicylates. Adalimumab can reactivate hepatitis B.
+
 Prednisone for more than 3 months in the past year at more than 5 mg daily calls for a bone health assessment (Morin et al., 2023). Recombinant zoster vaccine [recombinant subunit vaccine] is strongly recommended for adults 18 and older who are or will be immunocompromised (National Advisory Committee on Immunization, 2025).
 
 Before this slide, ask chapter question 16 (RN).` });
@@ -136,8 +142,10 @@ Before this slide, ask chapter question 16 (RN).` });
     na: `The prescriber can also decide whether to hold this week's dose while infection is being ruled out. The error was caught before it reached Darlene, so it is a near miss and is reported through the organization's reporting system.` });
   S({ k: "34.2 Clinical safety", t: "Methotrexate is once a week", max: 21, body: [
     { box: "safety", b: "Daily dosing errors have caused **deaths**. If a client has been taking it daily: **immediate medical attention**." },
-    { cards: [{ h: "You", c: "accent3", b: ["**Confirm the dose day** with the client and the record", "The order should **name the day,** but not Monday: it can be misread as “morning”", "**2.5 mg tablets:** up to **8 together** on one day"] }, { h: "The client", c: "accent5", b: ["**Same day each week;** on the calendar", "Blood tests; **little alcohol; reliable birth control**", "**Ask before any new medicine,** including antibiotics"] }], dot: true }], src: "Sources: Eugia Pharma Inc. (2026); Institute for Safe Medication Practices Canada (2015).",
-    n: `The weekly dose for rheumatoid arthritis is not ordinarily more than 20 mg. An order that is unclear or inappropriate must be followed up with the prescriber (College of Nurses of Ontario, 2026b).
+    { cards: [{ h: "You", c: "accent3", b: ["**Confirm the dose day** with the client and the record", "The order should **name the day,** but not Monday: it can be misread as “morning”", "Tablets are **2.5 mg or 10 mg: read the strength** every time"] }, { h: "The client", c: "accent5", b: ["**Same day each week;** on the calendar", "Blood tests; **little alcohol; reliable birth control**", "**Ask before any new medicine,** including antibiotics"] }], dot: true }], src: "Sources: Eugia Pharma Inc. (2026); Health Canada (2026); Institute for Safe Medication Practices Canada (2015).",
+    n: `The weekly dose for rheumatoid arthritis is not ordinarily more than 20 mg, taken together on the one day. That is 8 tablets of 2.5 mg but only 2 tablets of 10 mg. Eight of the 10 mg tablets would be 80 mg, four times the dose. Work out the number of tablets from the strength on the label; never assume it. Methotrexate is a hazardous drug: wear gloves and follow the facility handling policy.
+
+An order that is unclear or inappropriate must be followed up with the prescriber (College of Nurses of Ontario, 2026b).
 
 Folic acid reduces mouth ulcers and nausea. Avoid trimethoprim-sulfamethoxazole [sulfonamide antibiotic combination], which raises methotrexate toxicity. Methotrexate can harm a developing baby.
 
@@ -187,6 +195,8 @@ Before this slide, ask chapter question 17.` });
 
 Triggers: a sudden rise or fall in urate, dehydration, alcohol, a large meal, surgery or acute illness. Hydrochlorothiazide, furosemide [loop diuretic], low-dose ASA [antiplatelet] and cyclosporine [calcineurin inhibitor] reduce urate excretion.
 
+On darker skin, redness may be hard to see: feel for warmth and swelling, and compare with the other side.
+
 Joint fluid shows needle-shaped, negatively birefringent crystals. Gram stain and culture are always sent, because crystals and infection can coexist. Serum urate may be normal during a flare.
 
 Gout is often seen as self-inflicted, and embarrassment can keep people from care (Liddle et al., 2015). Genes and kidney function play a large part.
@@ -206,9 +216,11 @@ Classes: amlodipine [dihydropyridine calcium channel blocker], linagliptin [DPP-
     { cards: [{ h: "Goal 1: end the flare", c: "accent2", b: ["Start **early:** low-dose **colchicine,** an **NSAID** or a **corticosteroid,** chosen by kidney function and other illnesses", "Ice, rest, elevation, **bed cradle**"] }, { h: "Goal 2: lower the urate", c: "accent5", b: ["**Allopurinol,** low and slow, to **below about 360 µmol/L**", "**Keep taking it during a flare**", "**Flare prevention** for the first months"] }], dot: true },
     { box: "safety", h: "Stop allopurinol and report immediately", b: "**New rash, fever or mouth sores:** the reaction can be **life-threatening**." },
     { box: "meds", h: "Hold colchicine and report", b: "**Diarrhea or vomiting.** Dangerous with some drugs, **such as clarithromycin;** overdose **can be fatal**." }], src: "Sources: FitzGerald et al. (2020); JAMP Pharma Corporation (2024); Odan Laboratories Ltd. (2016).",
-    n: `Colchicine [antigout anti-inflammatory] works best in the first hours; use a lower dose in kidney and liver disease. Clarithromycin [macrolide antibiotic] is one of the strong CYP3A4 or P-glycoprotein inhibitors that are dangerous with colchicine.
+    n: `Colchicine [antigout anti-inflammatory] works best in the first hours. Low dose means 1.2 mg at the first sign, then 0.6 mg one hour later, not repeated for at least 3 days; it is unsafe to keep taking doses until diarrhea starts. Use a lower dose in kidney and liver disease. Clarithromycin [macrolide antibiotic] is one of the strong CYP3A4 or P-glycoprotein inhibitors that are dangerous with colchicine.
 
-Allopurinol [xanthine oxidase inhibitor] is the preferred first drug, even in moderate to severe kidney disease. It starts at 100 mg daily or less, lower in kidney disease. Long-term therapy is for clients with tophi, X-ray damage, or two or more flares a year. High urate without symptoms is not treated. Test for HLA-B*58:01 first in people of Southeast Asian descent and African American people. There is a dangerous interaction with azathioprine [antimetabolite immunosuppressant].
+Allopurinol [xanthine oxidase inhibitor] is the preferred first drug, even in moderate to severe kidney disease. It starts at 100 mg daily or less, lower in kidney disease. Long-term therapy is for clients with tophi, X-ray damage, or two or more flares a year. It is also considered after a first flare with kidney disease of stage 3 or higher, a serum urate above about 535 µmol/L or kidney stones. High urate without symptoms is not treated. Test for HLA-B*58:01 first in people of Han Chinese, Korean, Thai or other Southeast Asian ancestry and in Black people. There is a dangerous interaction with azathioprine [antimetabolite immunosuppressant].
+
+Febuxostat [xanthine oxidase inhibitor] is the second choice, when allopurinol does not work well enough, is not tolerated or is not suitable. It is not recommended with ischemic heart disease or heart failure, because the risk of cardiovascular death is higher (Health Canada, 2019). Never with azathioprine.
 
 Early flares mean the crystals are dissolving, not that the drug is failing. Teach plenty of water, and less beer, spirits and sweet drinks. Flank pain with blood in the urine: possible urate stone.
 
@@ -221,6 +233,8 @@ Before this slide, ask chapter questions 19 (RN), 24 and 26. Then try question 2
     n: `The damage occurs if appropriate antibiotics are not started within 24 to 48 hours of onset. Staphylococcus aureus is the most common cause. Bacteria arrive through the blood or by direct entry.
 
 Older adults and clients taking corticosteroids or biologics may have little or no fever.
+
+On darker skin, redness may not show: look for warmth, swelling, tight skin and pain on movement, and compare with the other side.
 
 Any suddenly hot, swollen joint with fever or inability to move it: notify the most responsible provider urgently. Fever or wound drainage at a prosthetic joint: notify the surgeon promptly.
 
@@ -236,7 +250,7 @@ Gram-positive cocci: vancomycin [glycopeptide antibiotic] plus a cephalosporin, 
 
 Prescribers usually hold methotrexate and biologics during active infection.
 
-Hydromorphone [opioid agonist] is high-alert: 2 mg/mL is the usual injection, and 10 mg/mL is only for opioid-tolerant clients. Confusing them can cause overdose and death. Give IV doses very slowly, and hold for increasing sedation or slowed breathing.
+Hydromorphone [opioid agonist] is high-alert: regular strength is 1 mg/mL or 2 mg/mL, and high-potency products, 10 mg/mL and stronger, are only for opioid-tolerant clients. Confusing them can cause overdose and death. Give IV doses very slowly, and hold for increasing sedation or slowed breathing.
 
 Teach the client to finish the antibiotics and to report signs that infection is returning.
 
@@ -248,7 +262,7 @@ Before this slide, ask chapter question 32. Then try question 28 (RN), a hydromo
 
 Answers (chapter questions 5 to 9; 6 to 9 are RN): infection of the knee with sepsis comes first. The cocci are most likely Staphylococcus aureus, so the joint will likely need drainage as well as antibiotics. Joint fluid has already been collected, so draw the blood cultures, then start antibiotics immediately. Fluids can run at the same time. Give analgesia promptly, but not ahead of sepsis treatment. Do not wait for the orthopedic consultation.` });
   S({ k: "34.5 SBAR", t: "“His steroids may be hiding a fever”", max: 20, big: true, body: [
-    { table: [["", "What the nurse says"], ["**Situation**", "“Mr. K. in room 412 has a **new hot, swollen left knee** and his heart rate is up.”"], ["**Background**", "“He has RA on **methotrexate and prednisone 10 mg daily,** admitted yesterday with a UTI.”"], ["**Assessment**", "“**T 37.7, HR 108, BP 112/68.** I'm concerned about **septic arthritis and early sepsis,** and his steroids may be hiding a fever.”"], ["**Recommendation**", "“Can you **assess him within 30 minutes?** Would you like a **lactate, blood cultures and CBC** now, and should we **hold tonight's methotrexate** dose?”"]], w: [2.8, 9.4], less: 0 }], src: "From the Clinical Judgment box in section 34.5.",
+    { table: [["", "What the nurse says"], ["**Situation**", "“Mr. K. in room 412 has a **new hot, swollen left knee** and his heart rate is up.”"], ["**Background**", "“He has RA on **methotrexate and prednisone 10 mg daily,** admitted yesterday with a UTI.”"], ["**Assessment**", "“**T 37.7, HR 108, BP 112/68.** I'm concerned about **septic arthritis and early sepsis,** and his steroids may be hiding a fever.”"], ["**Recommendation**", "“Can you **assess him within 30 minutes** and decide about **aspirating the knee before any new antibiotic?** Would you like a **lactate, blood cultures and CBC** now? His **weekly methotrexate is due today;** should we **hold it?**”"]], w: [2.8, 9.4], less: 0 }], src: "From the Clinical Judgment box in section 34.5.",
     n: `Mr. K. is 64 and takes methotrexate 20 mg weekly. The RPN noticed the knee on day two and reported to the RN, and together they called the provider.
 
 RA is rheumatoid arthritis; UTI is urinary tract infection.
@@ -277,9 +291,9 @@ Before home, listen for: antibiotics arranged close to home and finishing the co
   S({ k: "34.5 Lyme disease", t: "An expanding red rash after time outdoors", split: .6, max: 20, left: [
     { ul: ["**3 to 30 days:** erythema migrans in about **70%,** often with fever, fatigue, aches", "**Weeks:** several rashes, facial palsy, meningitis, **heart block**", "**Months:** one or a few **large joints,** often the knee, sometimes surprisingly painless"] },
     { box: "teach", h: "Prevent", b: "**Light, long clothing. DEET or icaridin. Full-body tick check.** Remove ticks promptly: **fine-point tweezers,** close to the skin, **slowly straight out**. **Expanding rash: be seen early.**" }], right: [{ fig: "f13" }], src: "Sources: Region of Peel Public Health (2024); Public Health Agency of Canada (2025, 2026a).",
-    n: `In the picture, a darker red centre has a paler ring and an outer red ring: the bull's-eye pattern. Not every rash looks like this.
+    n: `In the picture, a darker red centre has a paler ring and an outer red ring: the bull's-eye pattern. Not every rash looks like this. On darker skin it may look like a bruise, so look for any expanding patch.
 
-A typical rash after possible tick exposure is a clinical diagnosis: blood tests are not needed. Doxycycline [tetracycline antibiotic] is the preferred antibiotic for adults and children, and a single dose may be offered after a higher-risk tick bite (Ontario Health, 2023). Take it upright with a full glass of water and avoid sun. It is not used in pregnancy or breastfeeding. Lyme arthritis needs a longer course.
+A typical rash after possible tick exposure is a clinical diagnosis: blood tests are not needed. Lyme arthritis is different: it is confirmed with a two-step antibody blood test, which is positive by that stage. Doxycycline [tetracycline antibiotic] is the preferred antibiotic for adults and children. A single dose can be considered after a bite if the tick was attached for more than 24 hours, was removed within the past 72 hours and came from an area where more than 20% of ticks are infected, and if doxycycline is not contraindicated (Ontario Health, 2023). Take it upright with a full glass of water and avoid sun. It is not used in pregnancy or breastfeeding. Lyme arthritis needs a longer course.
 
 Reported cases almost doubled between 2022 and 2023 (Public Health Agency of Canada, n.d.). Areas of highest risk include southern Manitoba, Ontario, Quebec, New Brunswick, Nova Scotia and parts of southern British Columbia (Public Health Agency of Canada, 2026b).
 
@@ -288,14 +302,14 @@ Before this slide, ask chapter question 27.` });
   d.part("Connective tissue disorders");
   S({ k: "34.6 Lupus", t: "It can affect almost any organ", split: .6, max: 21, left: [
     { ul: ["**Immune complexes** lodge in kidneys, skin, joints and linings", "**Fatigue, butterfly rash, sun sensitivity,** mouth ulcers, painful joints", "**Chest pain on breathing;** seizures or psychosis; clots", "**About 90%** are women; **flares** and quieter periods"] },
-    { box: "key", b: "**CRP is often normal** in active lupus. **Fever with a high CRP: look for infection first**." }], right: [{ fig: "f14" }], src: "Source: Arthritis Society Canada (n.d.-b), for the percentage. Other points from section 34.6.",
+    { box: "key", b: "**CRP is often normal** in active lupus. **Fever with a high CRP: look for infection first**." }], right: [{ fig: "f14" }], src: "Source: Arthritis Society Canada (n.d.-c), for the percentage. Other points from section 34.6.",
     n: `The picture gathers the common signs; do not read every label. Ask the class to find three that a nurse could notice without a lab test.
 
 A positive antinuclear antibody (ANA) alone does not mean lupus: many people without it test positive. Anti-dsDNA and anti-Sm are highly specific. Complement C3 and C4 fall when disease is active.
 
 Triggers: ultraviolet light, smoking, some medications and infections. Some drugs, such as hydralazine [direct vasodilator], can cause a lupus that usually resolves when the drug is stopped.
 
-Infection and cardiovascular disease are leading causes of death. Invisible symptoms such as fatigue are often dismissed.` });
+Infection and cardiovascular disease are leading causes of death. Invisible symptoms such as fatigue are often dismissed. On darker skin the butterfly rash may look violet or be hard to see.` });
   S({ k: "34.6 Lupus nephritis", t: "“My shoes don't fit” is data", max: 20, big: true, body: [
     { cards: [{ h: "Amira, 26, over two days", c: "accent4", b: ["Ankles: **new pitting edema.** Weight **up 2 kg**", "BP **118/72 to 148/94.** Urine **foamy**", "Creatinine **68 to 104 µmol/L**"] }, { h: "Report the same day", c: "accent2", b: ["**New edema**", "**Foamy urine**", "**Rising BP**", "**Falling urine output**"] }], dot: true },
     { box: "safety", h: "Rapid response or most responsible provider, immediately", b: "**Seizure, new confusion, psychosis, focal neurological signs.**" },
@@ -312,7 +326,7 @@ Before this slide, ask chapter question 29.` });
     { box: "teach", b: "**Sunscreen every day. Vaccinations, but ask before a live one. Plan pregnancy with the team.** Call **911** for a **seizure, sudden weakness or trouble speaking**." }], src: "From Table 34.14 and section 34.6. Guideline: Fanouriakis et al. (2024).",
     n: `Hydroxychloroquine is advised for all people with lupus unless contraindicated, at a target of 5 mg/kg of real body weight a day. Stopping it triggers flares. Ramipril reduces protein loss in the urine; report rising potassium or a systolic pressure below the ordered parameter, and watch for angioedema.
 
-Cyclophosphamide: watch CBC, urine for blood, and fluid balance; it can damage the bladder, cause infertility and lead to infection. Azathioprine [antimetabolite immunosuppressant]: watch CBC and ALT; dangerous interaction with allopurinol. IV methylprednisolone [corticosteroid] may be given in pulses.
+Cyclophosphamide: watch CBC, urine for blood, and fluid balance; it can damage the bladder, cause infertility and lead to infection. Azathioprine [antimetabolite immunosuppressant]: watch CBC and ALT; dangerous interaction with allopurinol. Mycophenolate and azathioprine are hazardous drugs too: follow the facility handling policy. IV methylprednisolone [corticosteroid] may be given in pulses.
 
 Pregnancy: higher rates of pre-eclampsia, pregnancy loss and preterm birth. Disease is controlled first; mycophenolate and ramipril are changed in advance. Adolescents face body image changes from steroids and the move to adult care.
 
@@ -335,7 +349,7 @@ Nifedipine [dihydropyridine calcium channel blocker] for Raynaud phenomenon: ext
     { box: "key", b: "In renal crisis, **do not hold the ACE inhibitor** for falling BP or rising creatinine **without discussing it with the prescriber**." }], src: "Source: Mouthon et al. (2014). BP checks and the ACE inhibitor caution from the Clinical Safety box in section 34.7.",
     n: `The ACE inhibitor is the treatment that preserves kidney function. Other antihypertensives are added if needed. High-dose corticosteroids are avoided where possible. Captopril [ACE inhibitor]: monitor blood pressure often, creatinine and potassium; watch for angioedema and high potassium; it is teratogenic.
 
-About 43% of cases also show damage to small vessels that breaks down red cells and lowers the platelet count.
+Some clients also have damage to small vessels that breaks down red cells and lowers the platelet count.
 
 Teach home blood pressure monitoring, and to report a sustained rise from baseline, a new headache or less urine immediately.
 
@@ -357,6 +371,8 @@ Before this slide, ask chapter question 34.` });
     n: `In the picture, the fingertips are pale in the top panels and dusky purple and red in the bottom panels, in a man with lupus.
 
 Sjögren syndrome may occur alone or with rheumatoid arthritis or lupus. Review medications that worsen dryness, such as anticholinergics. Pilocarpine [cholinergic agonist, miotic]: watch for sweating, flushing, a slow heart rate or wheeze; use caution in asthma and heart disease.
+
+On darker skin, look for the pale and dusky phases of Raynaud phenomenon at the fingertips, nail beds and palms.
 
 During a Raynaud attack: move somewhere warm and run the hands under warm, not hot, water.` });
 
@@ -394,5 +410,5 @@ Before this slide, ask chapter question 36.` });
 Closing activity, two minutes: in pairs, one person describes a hot joint, foamy urine or a new headache in one sentence; the other says how fast to report it and to whom.
 
 For next time: Case 1 and Case 2 online, and the practice questions for sections 34.1 to 34.8.`);
-  d.closing(["Arthritis Society Canada. (n.d.-b)", "Bannuru", "Barnabe", "College of Nurses of Ontario. (2026b)", "College of Nurses of Ontario. (2026c)", "College of Nurses of Ontario. (2025)", "College of Nurses of Ontario. (2026a)", "Denton", "Earwood", "Eugia", "Fanouriakis", ...d.book.refs.filter(r => /^Fitzcharles/.test(r)), "FitzGerald", "Hazlewood", "HealthLink", "Institute for Safe", "JAMP", "Liddle", "Mariette", "Marmor", "Maz", "Morin", "Mouthon", "National Advisory", "Odan", "Ontario Health", "Public Health Agency of Canada. (2025)", "Public Health Agency of Canada. (2026a)", "Public Health Agency of Canada. (2026b)", "Public Health Agency of Canada. (n.d.)", "Ramiro", "Region of Peel", "Singer"]);
+  d.closing(["Arthritis Society Canada. (n.d.-c)", "Bannuru", "Barnabe, C., Jones", "Beuschlein", "College of Nurses of Ontario. (2026b)", "College of Nurses of Ontario. (2026c)", "College of Nurses of Ontario. (2025)", "College of Nurses of Ontario. (2026a)", "Denton", "Earwood", "Eugia", "Fanouriakis", ...d.book.refs.filter(r => /^Fitzcharles/.test(r)), "FitzGerald", "Hazlewood", "Health Canada. (2019", "Health Canada. (2021", "Health Canada. (2026", "HealthLink", "Institute for Safe", "JAMP", "Liddle", "Mariette", "Marmor", "Maz", "Morin", "Mouthon", "National Advisory", "Odan", "Ontario Health", "Public Health Agency of Canada. (2025)", "Public Health Agency of Canada. (2026a)", "Public Health Agency of Canada. (2026b)", "Public Health Agency of Canada. (n.d.)", "Ramiro", "Region of Peel", "Singer"]);
 };

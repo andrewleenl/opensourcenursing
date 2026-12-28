@@ -110,6 +110,7 @@ def tag(kind, name, code):
 def expand(text):
     if CODE not in text and "data-src=" not in text:
         return text
+    text = text.replace("\r\n", "\n")          # Git can give a chapter Windows line ends after a merge or a branch switch
     text = HINT.sub("", text)
     page = PAGE.search(text)
     lines = dict(re.findall(r'^"([\w.-]+)":(.*?),?$', page[1], re.M)) if page else {}

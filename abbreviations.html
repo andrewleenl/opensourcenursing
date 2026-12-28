@@ -644,25 +644,6 @@ main:focus{outline:none}
 .back{margin:0 0 8px}
 main.page li>a:not([class]){color:var(--primary);font-weight:600;text-decoration-thickness:1px;text-underline-offset:3px}
 </style>
-<style id="glossary-style">
-html{scroll-behavior:auto!important}
-.gl-tools{position:sticky;top:var(--gl-top,0);z-index:2;margin:1.2rem 0;padding:12px 0;background:var(--bg);border-bottom:2px solid var(--primary)}
-.gl-tools label{display:block;margin-bottom:6px;font-weight:700;color:var(--primary)}
-.gl-tools input{width:100%;min-height:44px;padding:10px 12px;font-size:1rem;border:1.5px solid var(--line-strong);border-radius:6px;background:var(--surface);color:var(--ink)}
-.gl-tools p{margin:6px 0 0;color:var(--muted)}
-.gl-az{display:flex;flex-wrap:wrap;margin:6px 0 0 -8px}
-.gl-az a{min-width:29px;padding:6px 5px;text-align:center;font-weight:600;color:var(--primary);text-underline-offset:4px}
-.page .gl h2{margin:2rem 0 .3rem;scroll-margin-top:calc(var(--gl-top,0px) + var(--gl-h,175px) + 8px)}
-.gl dl{margin:0}
-.gl dl>div{padding:.7rem 0;border-bottom:1px solid var(--line)}
-.gl dt{font-weight:700;color:var(--primary)}
-.gl dd{margin:.15rem 0 0;line-height:1.55}
-.gl dd span{color:var(--muted);white-space:nowrap}
-.gl [hidden]{display:none!important}
-.page .lead a,.gl a{color:var(--primary);font-weight:600;text-underline-offset:3px}
-@media (max-width:40em){.gl-az,.gl-tools label{display:none}.gl-tools{padding:8px 0}}
-@media print{.gl-tools{display:none}.gl{columns:2;font-size:9pt}.gl dl>div{break-inside:avoid;padding:3pt 0}}
-</style>
 <style id="osn-site-paper">
 @media print{
 html body .site-footer{margin:12pt 0 0;padding:5pt 0 0;border:0;border-top:.75pt solid #999;background:none;color:#333;font-size:8.5pt;line-height:1.4;break-inside:avoid}
@@ -743,6 +724,25 @@ html body #labTable .lab-ch{display:inline-flex;align-items:center;justify-conte
 main>ul:has(>li:first-child>a[href^="#"]:only-child)>li>a{display:inline-flex;align-items:center;min-height:44px}
 }
 </style>
+<style id="glossary-style">
+html{scroll-behavior:auto!important}
+.gl-tools{position:sticky;top:var(--gl-top,0);z-index:2;margin:1.2rem 0;padding:12px 0;background:var(--bg);border-bottom:2px solid var(--primary)}
+.gl-tools label{display:block;margin-bottom:6px;font-weight:700;color:var(--primary)}
+.gl-tools input{width:100%;min-height:44px;padding:10px 12px;font-size:1rem;border:1.5px solid var(--line-strong);border-radius:6px;background:var(--surface);color:var(--ink)}
+.gl-tools p{margin:6px 0 0;color:var(--muted)}
+.gl-az{display:flex;flex-wrap:wrap;margin:6px 0 0 -8px}
+.gl-az a{min-width:29px;padding:6px 5px;text-align:center;font-weight:600;color:var(--primary);text-underline-offset:4px}
+.page .gl h2{margin:2rem 0 .3rem;scroll-margin-top:calc(var(--gl-top,0px) + var(--gl-h,175px) + 8px)}
+.gl dl{margin:0}
+.gl dl>div{padding:.7rem 0;border-bottom:1px solid var(--line)}
+.gl dt{font-weight:700;color:var(--primary)}
+.gl dd{margin:.15rem 0 0;line-height:1.55}
+.gl dd span{color:var(--muted);white-space:nowrap}
+.gl [hidden]{display:none!important}
+.page .lead a,.gl a{color:var(--primary);font-weight:600;text-underline-offset:3px}
+@media (max-width:40em){.gl-az,.gl-tools label{display:none}.gl-tools{padding:8px 0}}
+@media print{.gl-tools{display:none}.gl{columns:2;font-size:9pt}.gl dl>div{break-inside:avoid;padding:3pt 0}}
+</style>
 </head>
 <body>
 <a class="skip-link" href="#main">Skip to content</a>
@@ -768,7 +768,7 @@ main>ul:has(>li:first-child>a[href^="#"]:only-child)>li>a{display:inline-flex;al
   </div>
 </header>
 <main class="page" id="main" tabindex="-1">
-<p class="back"><a class="foot-link" href="./">‹ Home</a></p>
+<p class="back"><a class="foot-link" href="./">&lsaquo; Home</a></p>
 <h1>Abbreviations</h1>
 <p class="lead">What the abbreviations in the three textbooks mean, and where to read about them. In your own charting, use only those your agency allows: some are <a href="Clinical_Nursing_Skills/CNS01_Foundations#s01-5">never safe for medications</a>.</p>
 <div class="gl-tools" role="search"><label for="glFind">Find an abbreviation</label>
@@ -842,7 +842,7 @@ main>ul:has(>li:first-child>a[href^="#"]:only-child)>li>a{display:inline-flex;al
 <div><dt>CDI</dt><dd>Clostridioides difficile infection <span>(<a href="Medical-Surgical_Nursing/Ch25_Lower_Gastrointestinal_Disorders#s25-1" title="25.1 Altered Bowel Elimination">Medical-Surgical Nursing 25.1</a>)</span></dd></div>
 <div><dt>CF</dt><dd>cystic fibrosis <span>(<a href="Medical-Surgical_Nursing/Ch14_Obstructive_Lung_Disease#s14-6" title="14.6 Bronchiectasis and Cystic Fibrosis">Medical-Surgical Nursing 14.6</a>)</span></dd></div>
 <div><dt>CFS</dt><dd>Clinical Frailty Scale <span>(<a href="Medical-Surgical_Nursing/Ch08_Older_Adults_in_Acute_Care#s8-3" title="8.3 Frailty, Sarcopenia and Hospital-Associated Disability">Medical-Surgical Nursing 8.3</a>)</span></dd></div>
-<div><dt>CGM</dt><dd>continuous glucose monitoring <span>(<a href="Medical-Surgical_Nursing/Ch22_Diabetes#s22-2" title="22.2 Type 1 Diabetes">Medical-Surgical Nursing 22.2</a>)</span></dd></div>
+<div><dt>CGM</dt><dd>continuous glucose monitoring <span>(<a href="Medical-Surgical_Nursing/Ch22_Diabetes#s22-4" title="22.4 Pharmacologic Management">Medical-Surgical Nursing 22.4</a>)</span></dd></div>
 <div><dt>CIWA-Ar</dt><dd>Clinical Institute Withdrawal Assessment for Alcohol, revised <span>(<a href="Medical-Surgical_Nursing/Ch11_Substance_Use_in_Acute_Care#s11-2" title="11.2 Alcohol Intoxication and Alcohol Withdrawal Syndrome">Medical-Surgical Nursing 11.2</a>)</span></dd></div>
 <div><dt>CK</dt><dd>creatine kinase <span>(<a href="Medical-Surgical_Nursing/Ch11_Substance_Use_in_Acute_Care#s11-7" title="11.7 Stimulant Toxicity">Medical-Surgical Nursing 11.7</a>)</span></dd></div>
 <div><dt>CKD</dt><dd>chronic kidney disease <span>(<a href="Medical-Surgical_Nursing/Ch27_Acute_Kidney_Injury_and_Chronic_Kidney_Disease#s27-5" title="27.5 CKD: What It Is and Why It Happens">Medical-Surgical Nursing 27.5</a>)</span></dd></div>
@@ -1101,7 +1101,7 @@ main>ul:has(>li:first-child>a[href^="#"]:only-child)>li>a{display:inline-flex;al
 <div><dt>UTI</dt><dd>urinary tract infection <span>(<a href="Medical-Surgical_Nursing/Ch28_Urinary_Tract_and_Prostate_Disorders#s28-1" title="28.1 Urinary Tract Infection: Cystitis and Pyelonephritis">Medical-Surgical Nursing 28.1</a>)</span></dd></div>
 </dl></section>
 <section aria-labelledby="gl-v"><h2 id="gl-v">V</h2><dl>
-<div><dt>VAP</dt><dd>ventilator-associated pneumonia <span>(<a href="Medical-Surgical_Nursing/Ch13_Lower_Respiratory_Infections_and_Lung_Cancer#s13-3" title="13.3 Hospital-Acquired, Ventilator-Associated and Aspiration Pneumonia">Medical-Surgical Nursing 13.3</a>)</span></dd></div>
+<div><dt>VAP</dt><dd>ventilator-associated pneumonia <span>(<a href="Medical-Surgical_Nursing/Ch15_Acute_Respiratory_Failure_and_Pulmonary_Embolism#s15-2" title="15.2 Ventilatory Support">Medical-Surgical Nursing 15.2</a>)</span></dd></div>
 <div><dt>VF</dt><dd>ventricular fibrillation <span>(<a href="Medical-Surgical_Nursing/Ch16_Cardiac_Assessment_and_Dysrhythmias#s16-5" title="16.5 Ventricular Dysrhythmias and Cardiac Arrest">Medical-Surgical Nursing 16.5</a>)</span></dd></div>
 <div><dt>VRE</dt><dd>vancomycin-resistant enterococci <span>(<a href="Medical-Surgical_Nursing/Ch04_Inflammation_Infection_Sepsis#s4-3" title="4.3 Infection and the Host">Medical-Surgical Nursing 4.3</a>)</span></dd></div>
 <div><dt>VT</dt><dd>ventricular tachycardia <span>(<a href="Medical-Surgical_Nursing/Ch16_Cardiac_Assessment_and_Dysrhythmias#s16-5" title="16.5 Ventricular Dysrhythmias and Cardiac Arrest">Medical-Surgical Nursing 16.5</a>)</span></dd></div>

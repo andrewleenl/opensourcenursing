@@ -83,7 +83,7 @@ The Act covers only hospital and physician services. Medically necessary inpatie
 In remote and isolated First Nations communities, nurses are the main providers of primary, urgent and emergency care. Clients from rural and northern communities may arrive after a long transfer, far from family. Plan early for travel home and follow-up.` });
   S({ k: "1.2 Equity, cultural safety and Indigenous health", t: "Cultural safety is defined by the client", max: 24, body: [
     { steps: ["**Ask** how the client wishes to be addressed, and who to involve", "**Offer** a professional interpreter, not family", "**Welcome** navigators, Elders and traditional practices", "**Examine** your own assumptions"] },
-    { box: "canada", h: "Joyce's Principle", b: "Fair access to care, without discrimination." }], src: "Sources: Canadian Institute for Health Information (2024); Council of the Atikamekw of Manawan & Council de la Nation Atikamekw (2020); Indigenous Services Canada (n.d.-b); College of Nurses of Ontario (2026a).",
+    { box: "canada", h: "Joyce's Principle", b: "Fair access to care, without discrimination." }], src: "Sources: Canadian Institute for Health Information (2024); Council of the Atikamekw of Manawan et al. (2020); Indigenous Services Canada (n.d.-b); College of Nurses of Ontario (2026a).",
     n: `In September 2020, Joyce Echaquan, an Atikamekw woman, died in a Quebec hospital after recording staff making degrading comments to her. The coroner's inquest concluded that racism and prejudice from staff contributed to her death. Her Nation created Joyce's Principle.
 
 This content can be painful for some students. Say so before you begin, and allow people to step out.
@@ -142,7 +142,7 @@ Threats to oxygen and perfusion cause harm within minutes. A potential problem c
     na: "Unstable clients and acute changes come first. Ask: who could help with the other three while you are with this client?" });
   S({ k: "1.4 Early warning scores and escalation", t: "NEWS2: the score sets the response", max: 20, big: true, body: [
     { table: [["Score", "Monitor at least", "Response"], ["0", "Every 12 hours", "Continue routine monitoring"], ["1–4", "Every 4–6 hours", "A nurse (RN or RPN) assesses, and decides whether to monitor more often or escalate"], ["3 in any one sign", "Every hour", "A nurse informs the medical team, who review urgently"], ["5–6", "Every hour", "**Urgent:** a nurse informs the medical team at once; review by a clinician competent in acute illness"], ["7 or more", "Continuously", "**Emergency:** team with critical care and airway skills"]], w: [2.1, 2.3, 7], hot: [4, 5], less: 0 },
-    { box: "judgment", h: "Three habits", b: "Watch **trends**. Count breaths for a **full 30 to 60 seconds**. Take the client's words seriously." }], src: "Source: Royal College of Physicians (2017). Always follow your agency's version and escalation policy.",
+    { box: "judgment", h: "Three habits", b: "Watch **trends**. Count breaths for a **full 60 seconds**. Take the client's words seriously." }], src: "Source: Royal College of Physicians (2017). Always follow your agency's version and escalation policy.",
     n: `NEWS2 scores seven things: respiratory rate, oxygen saturation, use of supplemental oxygen, systolic blood pressure, pulse, level of consciousness (including new confusion) and temperature.
 
 At a score of 5 or 6, care continues where the client can be closely monitored.

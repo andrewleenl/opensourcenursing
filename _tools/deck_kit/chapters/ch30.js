@@ -68,8 +68,8 @@ A GCS of 8 or lower is commonly used to define severe brain injury (Carney et al
 The GCS-Pupils score subtracts the number of pupils that do not react to light (0, 1 or 2) from the GCS total. A GCS of 6 with one non-reactive pupil is a GCS-P of 5 (Brennan et al., 2018).` });
   S({ k: "30.1 Glasgow Coma Scale", t: "Same steps every time, so scores match", split: .58, max: 21, left: [
     { steps: ["**Check** for anything that interferes", "**Observe** before you speak or touch", "**Stimulate in steps:** normal voice, louder voice, then pressure", "**Rate the best response** for each part"] }], right: [
-    { box: "key", h: "Cannot be tested?", b: "Write **“V = NT, intubated”**. A score of 1 means the client **tried and could not respond**." },
-    { box: "safety", h: "Pressure", b: "**Trapezius squeeze.** Never rub the sternum hard enough to bruise. **Stop at the best response.**" }], src: "From section 30.1 of the chapter.",
+    { box: "key", h: "Cannot be tested?", b: "Write **“V = NT, intubated”**. A score of 1 means **nothing interfered** and the client **still did not respond**." },
+    { box: "safety", h: "Pressure", b: "**Trapezius squeeze.** Not a sternal rub: it can bruise. **Stop at the best response.**" }], src: "From section 30.1 of the chapter.",
     n: `Things that interfere: an endotracheal tube or tracheostomy, swollen eyelids, sedatives or neuromuscular blockers, hearing loss, a language barrier, aphasia, or a spinal cord injury.
 
 A trapezius squeeze is central pressure, so it shows whether the client localizes. A fingertip stimulus can trigger a spinal reflex that looks purposeful.
@@ -88,10 +88,12 @@ Her glucose is 6.2 mmol/L and SpO₂ 95%. The nurse reports to the most responsi
 
 NICE (National Institute for Health and Care Excellence, 2023) lists signs that need urgent reassessment by the supervising doctor. They include a sustained drop of even one point lasting 30 minutes or more, with greater weight given to a drop in the motor score; three or more points in eye or verbal response; or two or more points in motor response. In practice, report any downward change in GCS, any new pupil abnormality and any new weakness promptly.` });
   S({ k: "30.2 Pupils", t: "One pupil that is newly larger is an emergency", split: .56, max: 21, left: [
-    { ul: ["In dim light: **size in mm, shape, equal, reaction**", "**Both** pupils should constrict to light in one eye", "A swelling mass squeezes **cranial nerve III** on the **same side:** sluggish, then dilated and oval, then **fixed**"] },
+    { ul: ["In dim light: **size in mm, shape, equal, reaction**", "The **lit pupil** constricts, and so does **the other one**", "A swelling mass squeezes **cranial nerve III** on the **same side:** sluggish, then dilated and oval, then **fixed**"] },
     { box: "safety", h: "Drowsy, with a new one-sided dilated or sluggish pupil?", b: "**Escalate immediately.**" },
-    { box: "key", h: "Ask about", b: "**Eye drops, eye surgery, a prosthetic eye,** a long-standing difference" }], right: [{ fig: "f5" }], src: "From section 30.2 and Table 30.4 of the chapter.",
-    n: `The numbered steps in the picture: 1, light is shone on one eye only; 2, signals reach both sides of the midbrain; 3, both sides are stimulated; 4, the right and left oculomotor nerves constrict both pupils.
+    { box: "key", h: "Check the chart, but do not delay", b: "**Eye drops, eye surgery, a prosthetic eye,** a long-standing difference" }], right: [{ fig: "f5" }], src: "From section 30.2 and Table 30.4 of the chapter.",
+    n: `Constriction of the lit pupil is the direct response; constriction of the other pupil is the consensual response. Normal pupils are round, equal and usually 2 to 5 mm across.
+
+The numbered steps in the picture: 1, light is shone on one eye only; 2, signals reach both sides of the midbrain; 3, both sides are stimulated; 4, the right and left oculomotor nerves constrict both pupils.
 
 Both pupils fixed and dilated: emergency response; review recent medications such as atropine [anticholinergic], and support the airway and circulation. Small pinpoint pupils on both sides: damage to the pons or an opioid effect. Check the respiratory rate and recent opioid doses, for example hydromorphone [opioid agonist], and consider naloxone [opioid antagonist] per protocol.
 
@@ -103,7 +105,7 @@ Then try chapter question 12.` });
     { box: "safety", h: "Report immediately", b: "**Withdrawal to posturing, or flexion to extension**" }], right: [{ fig: "f6" }], src: "From section 30.2 and Table 30.4 of the chapter.",
     n: `The neuro check includes level of consciousness and GCS, pupils, strength of all four limbs, and vital signs, repeated at the ordered frequency.
 
-Grade strength from 0 to 5: 0 is no contraction, 3 is movement against gravity but not resistance, and 5 is full strength. Grasping can be a reflex, so always ask the client to let go as well. For drift, both arms are held straight out, palms up, eyes closed, for 20 to 30 seconds; a weak arm drifts down and turns palm-down. Report new drift as a focal deficit, and assess speech and face for signs of stroke.
+Grade strength from 0 to 5: 0 is no contraction, 1 a visible contraction, 2 movement but not against gravity, 3 movement against gravity but not resistance, 4 movement against some resistance, and 5 full strength. Grasping can be a reflex, so always ask the client to let go as well. For drift, both arms are held straight out, palms up, eyes closed, for 20 to 30 seconds; a weak arm drifts down and turns palm-down. Report new drift as a focal deficit, and assess speech and face for signs of stroke.
 
 Going from localizing to flexion or extension posturing needs immediate escalation; protect the airway. The Babinski sign is normal in infants. Report a new finding.
 
@@ -115,7 +117,7 @@ Vital signs change late in raised ICP. Papilledema, a swollen optic disc seen by
     { box: "safety", h: "The rule does not apply to", b: "**Anticoagulant or bleeding disorder. Under 16. GCS below 13. Obvious open skull fracture.** Assess and image on clinical grounds." }], src: "From Table 30.5. Source: Stiell et al. (2001).",
     n: `Minor head injury here means blunt trauma with loss of consciousness, amnesia or disorientation, and a GCS of 13 to 15. Non-contrast CT is the first imaging test for almost every acute neurologic change.
 
-Signs of a basal skull fracture: blood behind the eardrum, "raccoon eyes," cerebrospinal fluid leaking from the ear or nose, and bruising behind the ear (Battle sign). With these signs, avoid nasal tubes and nasotracheal suctioning. Report any clear fluid leaking from the nose or ear.
+Signs of a basal skull fracture: blood behind the eardrum, "raccoon eyes," cerebrospinal fluid leaking from the ear or nose, and bruising behind the ear (Battle sign). On darker skin, the bruise may show as an area darker than the skin nearby; compare both sides and feel for swelling and tenderness. With these signs, avoid nasal tubes and nasotracheal suctioning. Report any clear fluid leaking from the nose or ear.
 
 A client taking an anticoagulant is managed more cautiously, because even a small bleed can keep expanding.
 
@@ -123,7 +125,7 @@ Before this slide, ask chapter question 13.` });
   S({ k: "30.3 Clinical safety", t: "Lumbar puncture: has the imaging been reviewed?", max: 21, body: [
     { fig: "f7" },
     { box: "safety", h: "Confirm with the provider before it begins, if there is", b: "**Decreased consciousness, a new focal deficit, papilledema or a recent seizure.** Removing fluid from below can pull brain tissue **down onto the medulla**." }], src: "From the Clinical Safety box in section 30.3.",
-    n: `Lumbar CSF drainage is contraindicated in a client with a mass lesion, such as a brain tumour, or with non-communicating hydrocephalus. Imaging usually comes first when raised ICP is suspected. The herniation this can cause is called tonsillar.
+    n: `Lumbar CSF drainage is contraindicated in a client with a mass lesion, such as a brain tumour, or with non-communicating hydrocephalus. Imaging usually comes first when raised ICP is suspected. The herniation this can cause is called tonsillar. In suspected bacterial meningitis, imaging must not delay treatment: blood samples are taken and the prescribed antibiotics are given first. Tell the provider about an anticoagulant, a prolonged INR or a low platelet count.
 
 Afterward, check the site for leakage or bleeding, monitor neurologic status, and watch for a headache that worsens on sitting up and eases on lying flat.
 
@@ -198,13 +200,13 @@ Infants and young children: a tense or bulging fontanelle, irritability, poor fe
 Before this slide, ask chapter question 29.` });
   S({ k: "30.6 Brain herniation", t: "Tissue shifts to where the pressure is lower", split: .56, max: 20, big: true, left: [
     { table: [["Type", "Key signs at the bedside"], ["**Uncal**", "**Dilated pupil on the side of the lesion,** then falling consciousness, weakness **usually opposite**"], ["**Central**", "Steady decline, **small then mid-size pupils,** cyclic breathing, posturing"], ["**Tonsillar**", "**Stiff neck, Cushing triad,** irregular breathing, then **apnea and cardiac arrest**"], ["**Upward**", "Rapid decline, vomiting, abnormal eye movements"]], w: [1.8, 5.6], less: 0 }], right: [{ fig: "f10" }], src: "From Table 30.11 of the chapter.",
-    n: `In the picture, follow the arrows. Uncal: over the edge of the tentorium. Central: straight down. Tonsillar: through the opening at the base of the skull. Cingulate: under the midline fold. Transcalvarial: out through a skull defect.
+    n: `In the picture, follow the arrows. Uncal: over the edge of the tentorium. Central: straight down. Tonsillar: through the opening at the base of the skull. Cingulate (subfalcine): under the midline fold; it is the most common type and shows as midline shift on CT. Transcalvarial: out through a skull defect.
 
 Upward herniation can be triggered by draining cerebrospinal fluid from above too quickly.
 
 Students do not need to name the type to act. A new pupil change, posturing or the Cushing triad calls for an immediate response whatever the type.` });
   S({ k: "30.6 When to escalate", t: "A downward trend is never just charted", max: 19, big: true, body: [
-    { table: [["Finding", "Who to call"], ["**Sustained 1-point drop in GCS,** especially motor. New or worse **headache, vomiting, confusion or agitation**", "**Most responsible provider, immediately, with SBAR.** Prepare for urgent CT"], ["Drop of **2 or more in motor,** or **3 or more in eye or verbal.** New **unequal or sluggish pupil,** new **limb weakness, seizure**", "**Rapid response team** or agency emergency pathway. **Stay.** Airway equipment"], ["**Fixed dilated pupil, posturing, Cushing triad, irregular breathing or apnea. GCS 8 or lower** with loss of airway reflexes", "**Code or rapid response, immediately.** Support airway and breathing"]], w: [7, 5.4], less: 0 }], src: "From Table 30.12. Source: National Institute for Health and Care Excellence (2023), for the 2- and 3-point drops.",
+    { table: [["Finding", "Who to call"], ["**Any 1-point drop in GCS,** especially motor. New or worse **headache, vomiting, confusion or agitation**", "**Most responsible provider, immediately, with SBAR.** Prepare for urgent CT"], ["Drop of **2 or more in motor,** or **3 or more in eye or verbal.** New **unequal or sluggish pupil,** new **limb weakness, seizure**", "**Rapid response team** or agency emergency pathway. **Stay.** Airway equipment"], ["**Fixed dilated pupil, posturing, Cushing triad, irregular breathing or apnea. GCS 8 or lower, or loss of airway reflexes**", "**Code or rapid response, immediately.** Support airway and breathing"]], w: [7, 5.4], less: 0 }], src: "From Table 30.12. Source: National Institute for Health and Care Excellence (2023), for the 2- and 3-point drops.",
     n: `Follow your agency's policy. Increase the frequency of neuro checks as ordered. For the last row, anticipate emergency osmotherapy, brief hyperventilation by the airway team, and emergency imaging or surgery.
 
 A spontaneous drop of one point or more in the motor score, a new pupil change, a new focal motor deficit, or signs of herniation or the Cushing triad each calls for an immediate provider response (Hawryluk et al., 2019).
@@ -217,7 +219,7 @@ Then try chapter question 32 (RN): which of four clients does the nurse assess f
 
 Answers (chapter questions 3 to 7, RN): the falling GCS, the widening pulse pressure (80 to 102), the slowing heart rate and the new arm drift. The left mass is pressing on the left oculomotor nerve and the motor pathway: early uncal herniation. Stay with him and call for help: activate the rapid response team and notify neurosurgery immediately using SBAR. Keep the head of the bed at 30 degrees with the head and neck midline, bring airway and suction equipment, and increase checks as ordered. Harmful: lowering the blood pressure without a provider's assessment, lying flat, D5W, or waiting an hour.
 
-At 1745, a bolus of 3% sodium chloride [hyperosmolar crystalloid] is given. At 1805: E2 V2 M4 (8), left pupil 6 mm and non-reactive, 186/64, heart rate 50, respirations 10 and irregular, SpO₂ 92%. Ask: is it working? No (question 8, RN). He needs airway protection and emergency surgery now.` });
+At 1745, a bolus of 3% sodium chloride [hyperosmolar crystalloid] is given. At 1805: E2 V2 M4 (8), left pupil 6 mm and non-reactive, 186/64, heart rate 50, respirations 10 and irregular, SpO₂ 92% on room air. Ask: is it working? No (question 8, RN). He needs oxygen, airway protection and emergency surgery now.` });
   S({ k: "30.6 SBAR", t: "Say what changed, and what you need", max: 19, big: true, body: [
     { table: [["", "What the nurse says about Joan Fraser, 81"], ["**Situation**", "“Her **level of consciousness has dropped** and her **right pupil has changed** since the 1400 check.”"], ["**Background**", "“… admitted this morning with a **right subdural hematoma** after a fall. She takes **warfarin** …”"], ["**Assessment**", "“Her GCS has gone from **E4 V5 M6 (15) at 1400 to E3 V4 M5 (12) now** … she has a **new left arm drift** … I am worried that the bleed is getting bigger.”"], ["**Recommendation**", "“**I need you to see her now. I have called a rapid response.** What do you want done before you arrive …?”"]], w: [2.8, 9.4], less: 0 }], src: "From the Clinical Judgment box in section 30.6.",
     n: `The nurse, Priya, is an RN on a neurosurgical step-down unit and calls the neurosurgery resident.
@@ -252,7 +254,7 @@ Fentanyl [opioid agonist] is high-alert: independent double check for infusions,
     { box: "safety", h: "Emergency treatment", b: "**Longer than 5 minutes,** or **repeats without recovery** in between" }], src: "Sources: Canadian Epilepsy Alliance (n.d.); London Health Sciences Centre (n.d.).",
     n: `The chapter's escalation table also lists a seizure as a reason to call the rapid response team or follow the agency emergency pathway.
 
-The Brain Trauma Foundation recommends phenytoin [hydantoin anticonvulsant] to reduce early seizures in the first 7 days after severe brain injury (Carney et al., 2017). Infuse phenytoin slowly with cardiac monitoring; check blood pressure and rhythm during IV loading, follow phenytoin levels, and watch for purple-glove syndrome and drug interactions. Levetiracetam [anticonvulsant] IV: dilute the dose in 100 mL and infuse over 15 minutes (PENDOPHARM, 2021). Watch for mood changes.
+After a moderate or severe traumatic brain injury, an anticonvulsant may be ordered for 7 days or less to prevent early seizures. When one is used, levetiracetam [anticonvulsant] is suggested over phenytoin [hydantoin anticonvulsant] (Frontera et al., 2024). The older Brain Trauma Foundation guideline recommended phenytoin (Carney et al., 2017). Infuse phenytoin no faster than 50 mg per minute in adults, with cardiac monitoring, and only with 0.9% sodium chloride; check blood pressure and rhythm during IV loading, follow phenytoin levels, and watch for purple-glove syndrome and drug interactions. Levetiracetam IV: dilute the dose in 100 mL and infuse over 15 minutes (PENDOPHARM, 2021). Watch for mood changes.
 
 Before this slide, ask chapter question 22. Question 25 is a dose calculation.` });
   S({ dark: true, k: "Daniel Okafor · Case 2, day 2", t: "The headache is better, but he feels “wired”", max: 21, body: [
@@ -294,7 +296,7 @@ Before this slide, ask chapter question 33 (RN). Then try question 34 (RN).` });
   S({ k: "30.8 External ventricular drain", t: "Clamp before you move, unclamp after", split: .58, max: 20, big: true, left: [
     { steps: ["**Clamp** as agency policy directs", "**Move** the client", "**Re-level** to the **tragus** of the ear", "**Unclamp,** and document both times"] },
     { box: "safety", h: "Report at once", b: "**Drop in consciousness. Cloudy or bloody CSF. Leakage at the site.**" },
-    { box: "safety", h: "Never", b: "**Flush the drain or change its height**" }], right: [{ fig: "f13" }], src: "From the Clinical Safety box and section 30.8 of the chapter.",
+    { box: "safety", h: "Never", b: "**Flush the drain,** or change its **prescribed height** without an order" }], right: [{ fig: "f13" }], src: "From the Clinical Safety box and section 30.8 of the chapter.",
     n: `The drain sits in a lateral ventricle. It measures ICP and drains cerebrospinal fluid (CSF) by gravity into the drip chamber on the pole. The neurosurgeon prescribes the height.
 
 Left open while the client sits up or moves, it can drain a large volume in minutes. Left clamped afterward, ICP rises silently. Never leave a drain clamped longer than ordered. Confirm the drain's status aloud at every transfer, transport and handover.
@@ -305,12 +307,12 @@ Advanced, optional for PN students: the zero reference is levelled at the start 
 
 Before this slide, ask chapter question 30 (RN). Then try question 31 (RN).` });
   S({ dark: true, k: "Harold Mercer · intensive care, postoperative day 1", t: "Which result means stop and call?", max: 20, big: true, body: [
-    { table: [["", "0600", "1000", "1400"], ["ICP (mmHg)", "16", "15", "16"], ["CPP (mmHg)", "68", "67", "66"], ["Serum sodium (135–145)", "149", "153", "157"], ["Serum osmolality (285–295)", "306", "312", "318"], ["Drain", "11 mL/h, blood-tinged", "9 mL/h, light pink", "9 mL/h, light pink"]], w: [3.9, 2.9, 2.9, 2.9], less: 0 },
+    { table: [["", "0600", "1000", "1400"], ["ICP (mmHg)", "16", "15", "16"], ["CPP (mmHg)", "68", "67", "66"], ["Serum sodium (135–145)", "149", "153", "157"], ["Serum osmolality (285–295)", "308", "316", "324"], ["Drain", "11 mL/h, blood-tinged", "9 mL/h, light pink", "9 mL/h, light pink"]], w: [3.9, 2.9, 2.9, 2.9], less: 0 },
     { p: "3% sodium chloride is running. The order: **hold and notify** if sodium reaches **155 mmol/L** or osmolality reaches **320 mmol/kg**." },
     { box: "ask", b: "What do you do at 1400?" }],
-    n: `That evening he had a craniotomy to remove the hematoma, and an external ventricular drain was placed. During a sedation break he opens his eyes to voice and obeys commands with both hands: E3 VT M6.
+    n: `That evening he had a craniotomy to remove the hematoma, and an external ventricular drain was placed. During a sedation break he opens his eyes to voice and obeys commands with both hands: E3 M6, with V = NT (intubated).
 
-Answer (chapter question 10, RN): sodium of 157 has passed the limit. Hold the infusion and notify the prescriber. The osmolality is high, as expected, but has not reached its limit. An ICP of 16 is below the usual treatment threshold, and the drainage is expected.` });
+Answer (chapter question 10, RN): sodium of 157 and osmolality of 324 have both passed their limits. Hold the infusion and notify the prescriber. Ask as well whether the infusion is still the right plan: the chapter's tiers advise doses as needed rather than scheduled infusions. An ICP of 16 is below the usual treatment threshold, a CPP of 66 is within the usual target, and the drainage is expected.` });
 
   d.part("Clients and families");
   S({ dark: true, k: "Harold Mercer · postoperative day 1 · practise in pairs", t: "“Is he out of the woods now?”", max: 23, body: [
@@ -341,5 +343,5 @@ Before this slide, ask chapter question 35 (RN).` });
 Closing activity, two minutes: in pairs, give a one-sentence report of a client whose GCS has dropped, using E, V and M.
 
 For next time: Case 1 and Case 2 online, and the practice questions for sections 30.1 to 30.8.`);
-  d.closing(["Brennan", "Canadian Epilepsy", "Carney", "College of Nurses of Ontario. (2026b)", "College of Nurses of Ontario. (2025)", "Halton", "Hawryluk", "Lafrance", "Lasry", "Lee, E.", "London Health Sciences Centre. (n.d.)", "Margetis", "National Advisory", "National Institute", "Ota", "PENDOPHARM", "Pharmascience", "Pinto", "Province of British Columbia", "Roberts", "Shemie", "Stiell", "Teasdale", "Trillium", "Zeiler"]);
+  d.closing(["Brennan", "Canadian Epilepsy", "Carney", "College of Nurses of Ontario. (2026b)", "College of Nurses of Ontario. (2025)", "Frontera", "Halton", "Hawryluk", "Lafrance", "Lasry", "Lee, E.", "London Health Sciences Centre. (n.d.)", "Margetis", "National Advisory", "National Institute for Health and Care Excellence. (2023)", "Ota", "PENDOPHARM", "Pharmascience", "Pinto", "Province of British Columbia", "Roberts", "Shemie", "Stiell", "Teasdale, G., & Jennett", "Trillium", "Zeiler"]);
 };

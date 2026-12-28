@@ -53,11 +53,15 @@ Older adults: the epidermis thins, the layers separate more easily under shear, 
 
 Moisture damage or pressure damage? Moisture-associated damage is diffuse, shiny and irregular, often in skin folds, and starts at the surface. It needs moisture control and a barrier product. Pressure injury starts from the inside, over bone, has a more defined shape, and needs offloading. Moisture damage, adhesive injuries and skin tears are not staged as pressure injuries.
 
+Skin tears: type 1, no skin lost; type 2, part of the flap lost; type 3, the whole flap lost. Rinse gently, ease a viable flap back, and cover with a non-adherent or silicone foam dressing for about five days. No adhesive strips, sutures or staples (Varga et al., 2025).
+
 Before this slide, ask chapter question 10.` });
   S({ k: "35.1 Naming what you see", t: "One word that tells the next nurse a lot", max: 21, body: [
     { table: [["Term", "What it means", "Example"], ["**Macule, patch**", "**Flat** change in colour", "Freckle; vitiligo"], ["**Papule, plaque**", "**Raised, solid**", "Mole; psoriasis plaque"], ["**Vesicle, bulla**", "Raised, **clear fluid**", "Shingles; burn blister"], ["**Erosion**", "Part of the epidermis lost; **no scar**", "Ruptured vesicle"], ["**Ulcer**", "Epidermis and at least part of the dermis lost; **scars**", "Venous ulcer; pressure injury"]], w: [3, 5.4, 4], less: 0 },
     { box: "key", b: "In each pair, the first is **under 1 cm** and the second is **1 cm or larger**." }], src: "From Table 35.3 of the chapter.",
-    n: `A nodule is a raised, solid lesion that extends deeper. Scale is flakes of dead keratin; crust is dried serum, blood or pus. A keloid is a scar that extends beyond the original wound.
+    n: `Primary lesions arise directly from the disease; secondary lesions, such as an erosion, ulcer, scale, crust, fissure or scar, develop later. Petechiae and purpura do not blanch: think of low platelets or meningococcal infection.
+
+A nodule is a raised, solid lesion that extends deeper. Scale is flakes of dead keratin; crust is dried serum, blood or pus. A keloid is a scar that extends beyond the original wound.
 
 For every lesion, document its type, size, shape, colour compared with the client's own skin, distribution, surface features, and warmth or swelling.
 
@@ -82,6 +86,8 @@ A healable chronic wound that is not 20% to 40% smaller by week 4 is considered 
 
 Assess at the first visit, at every dressing change, and in full at least weekly. Measure length head to toe, width at right angles and depth with a sterile swab. Use the clock method for tunnels and undermining. Describe the tissue, exudate, odour after cleansing, edges and pain.
 
+Cleanse with sterile saline, sterile water or potable tap water; do not scrub. Antiseptics can damage healthy tissue, so in a healable wound use them short term and with caution (Orsted et al., 2025).
+
 Check perfusion before any sharp debridement on a leg or foot.` });
   S({ k: "35.2 Wound infection", t: "Three or more signs: surface, or deep?", max: 20, body: [
     { cards: [{ h: "NERDS: surface", c: "accent4", b: ["**N**on-healing", "**E**xudate increase", "**R**ed, easily bleeding tissue", "**D**ebris", "**S**mell"] }, { h: "STONEES: deep and surrounding", c: "accent2", b: ["**S**ize increasing. **T**emperature up around the wound", "Bone (**o**s) felt or seen. **N**ew breakdown", "**E**xudate. **E**rythema or edema. **S**mell"] }], dot: true },
@@ -97,15 +103,15 @@ Bone felt with a probe raises concern for osteomyelitis, which is confirmed by f
 
 Hydrocolloid also supports autolytic debridement; avoid it with heavy exudate and in wounds that need frequent inspection. Antimicrobials include silver, cadexomer iodine [topical antiseptic], polyhexamethylene biguanide [topical antiseptic] and honey; avoid prolonged use without reassessment.
 
-Gauze is for packing or covering when other products are unavailable. Do not use it dry-to-wet: it removes healthy tissue and causes pain.
+Gauze is for packing or covering when other products are unavailable. Do not use it wet-to-dry, where moist gauze dries in the wound and is pulled off: it removes healthy tissue and causes pain.
 
 Quick quiz: heavy drainage from a cavity? Alginate or gelling fibre. Dry wound with slough? Hydrogel.` });
   S({ k: "35.2 Negative pressure therapy", t: "Collapsed foam means it is working", split: .64, max: 20, left: [
-    { ul: ["**Hissing, raised foam or a leak alarm:** the **seal has failed**", "Check the **prescribed pressure and mode every shift;** protect the skin around the wound", "**No suction, and it cannot be restored promptly?** Remove the foam; moist dressing"] },
-    { box: "safety", h: "Bright red drainage or a sudden large volume", b: "**Stop the therapy. Apply pressure. Notify the prescriber immediately.** Caution with **anticoagulants**." }], right: [{ fig: "f3" }], src: "From section 35.2 of the chapter.",
+    { ul: ["**Hissing, raised foam or a leak alarm:** the **seal has failed**", "Check the **prescribed pressure and mode every shift;** protect the skin around the wound", "**No suction for 2 hours in a day?** Remove the foam; moist dressing"] },
+    { box: "safety", h: "Bright red drainage or a sudden large volume", b: "**Stop the therapy. Apply pressure. Notify the prescriber immediately.** Caution with **anticoagulants**." }], right: [{ fig: "f3" }], src: "Source: 3M (2023), for the 2-hour limit. Other points from section 35.2.",
     n: `In the picture, a strip of black foam lies along a midline incision under a clear drape. The pouch beside it is a colostomy.
 
-Suction removes exudate, reduces edema and stimulates granulation tissue. Measure and describe canister drainage. Foam left without suction traps exudate and bacteria; follow the manufacturer's guidance when removing it.
+Suction removes exudate, reduces edema and stimulates granulation tissue. Measure and describe canister drainage. Foam left without suction traps exudate and bacteria; follow the manufacturer's guidance when removing it. Two hours in a day is one major manufacturer's limit.
 
 Not used over untreated osteomyelitis, cancer in the wound, exposed blood vessels or organs, or wounds full of dead tissue.
 
@@ -168,7 +174,7 @@ Before this slide, ask chapter question 12. Then try question 16.` });
     { box: "ask", b: "What does she need today to heal? Name three things that are not a dressing." }],
     n: `Rose lives in a long-term care home. T 37.4 °C, heart rate 88, BP 128/72, RR 20, white cells 8.2, CRP 18. Reference ranges: albumin 35 to 50 g/L, hemoglobin 120 to 160 g/L, A1C 4.8 to 6.0%. There is moderate serous exudate, and she grimaces when touched near the wound.
 
-Listen for: offloading with a turning schedule and support surface; a dietitian referral and protein supplements between meals (chapter question 19); prompt continence care and a barrier product; glucose control; pain relief before turns.
+Listen for: offloading with a turning schedule and support surface; a dietitian referral and protein supplements between meals (chapter question 19), because every client with a pressure injury needs nutrition support; her low albumin mainly reflects inflammation and illness, not diet; prompt continence care and a barrier product; glucose control; pain relief before turns.
 
 The next slide asks students to stage the wound.` });
   d.q("q17", { k: "Check your understanding", t: "Stage Rose's wound", why: [["C", "**Fat is visible,** and no muscle, tendon or bone is exposed or felt"], ["Not A", "Stage 2 has **no visible fat or slough**"], ["Not B", "Stage 4 needs **exposed or palpable** deeper structures"], ["Not D", "**70% of the base is visible,** so its depth can be seen"]],
@@ -196,11 +202,11 @@ Brown staining comes from iron left by red cells; it can look almost black on da
 
 Before this slide, ask chapter question 13.` });
   S({ k: "35.4 Clinical safety", t: "Assess the leg before you compress it", split: .62, max: 20, left: [
-    { table: [["Ankle–brachial index", "What it means"], ["**Above 0.9**", "High compression may be used **if other findings agree**"], ["**Below 0.6**", "Severe arterial disease: **compression contraindicated. Report**"], ["**Below 0.5**", "**Also contraindicated: notify the prescriber.** Vascular referral expedited"], ["**Above 1.4**", "**Falsely high:** stiff vessels. Report"]], w: [2.8, 5], less: 0 },
+    { table: [["Ankle–brachial index", "What it means"], ["**Above 0.9 to 1.4**", "High compression may be used **if other findings agree**"], ["**0.6 to 0.9**", "**No high compression.** Vascular assessment first. Report"], ["**Below 0.6**", "**Compression contraindicated: hold, notify.** Below 0.5: also expedite vascular referral"], ["**Above 1.4**", "**Falsely high:** stiff vessels. Report"]], w: [2.8, 5], less: 0 },
     { box: "safety", h: "Remove compression if the toes become", b: "**Pale, blue, cold, numb or more painful.**" }], right: [{ fig: "f6" }], src: "Source: Evans et al. (2025).",
     n: `In the picture, a shallow ulcer sits above the ankle, with dark brown to black staining around it.
 
-The index divides the ankle systolic pressure by the brachial systolic pressure. When it is unreliable, as in diabetes with stiff vessels, a toe pressure is used: below 30 mmHg means severe disease.
+The index divides the ankle systolic pressure by the brachial systolic pressure. When it is unreliable, as in diabetes with stiff vessels, a toe pressure is used: below 30 mmHg means severe disease. From 0.6 to 0.9, arterial disease is likely: any compression, usually inelastic, comes only after a full vascular assessment.
 
 Compression is the first-line treatment for a venous ulcer, and it continues for life, with garments once the edema is controlled. Recurrence is between two and 30 times more likely in people who do not consistently wear it. Raise the legs above the heart several times a day and exercise the calves.
 
@@ -213,7 +219,7 @@ Before this slide, ask chapter question 14.` });
     { box: "teach", b: "**Look at both feet daily.** Test water with the **elbow**. **No lotion between the toes**. **Never cut corns** yourself." }], right: [{ fig: "f8" }], src: "Source: Embil et al. (2018). Foot care from section 35.4.",
     n: `In the picture, a thick rim of callus surrounds a round ulcer on the sole.
 
-Every person with diabetes has a foot examination at least once a year, and more often at high risk. A wound that probes to bone suggests osteomyelitis.
+Every person with diabetes has a foot examination at least once a year, and more often at high risk. A wound that probes to bone suggests osteomyelitis. Warmth, redness and swelling in a numb foot may be cellulitis or acute Charcot neuroarthropathy: notify promptly.
 
 More teaching: dry well between the toes; wear socks and well-fitting shoes indoors and out; feel inside shoes first. Get help the same day for a blister, cut or sore that is red, warm, swollen, draining or smells, or a toe that changes colour. With fever or feeling unwell, go to the emergency department.
 
@@ -223,11 +229,13 @@ Before this slide, ask chapter question 15.` });
 
   d.part("Infection, psoriasis, cancer");
   S({ k: "35.5 Cellulitis", t: "Mark the edge, with the date and time", split: .6, max: 21, left: [
-    { ul: ["**Spreading redness,** warmth, swelling; edges **poorly defined**", "Enters through a **break in the skin,** often tiny", "**Red streaks** toward the groin or armpit: lymph spread", "**Antibiotic** after an **allergy check;** raise the limb"] },
+    { ul: ["**Spreading redness,** warmth, swelling. On darker skin, **feel for warmth and firmness**", "Enters through a **break in the skin,** often tiny", "**Red streaks** toward the groin or armpit: lymph spread", "**Antibiotic** after an **allergy check;** raise the limb"] },
     { box: "key", b: "Redness may look **slightly worse at first** after antibiotics start. Judge the whole picture: **pain, temperature, heart rate, the marked edge**." }], right: [{ fig: "f9" }], src: "Sources: Stevens et al. (2014); Alberta Health Services (2026a).",
-    n: `In the picture, a black line drawn on the skin follows the edge of the redness.
+    n: `In the picture, a black line drawn on the skin follows the edge of the redness, which is poorly defined in cellulitis. When redness is hard to see, mark the edge of the warmth and swelling.
 
-Mild non-purulent cellulitis: an oral antibiotic such as cephalexin [first-generation cephalosporin]. Moderate to severe: IV cefazolin [first-generation cephalosporin]. A severe penicillin allergy needs assessment first. An abscess starts with drainage. If there are risk factors for resistant Staphylococcus, sulfamethoxazole-trimethoprim [sulfonamide antibiotic combination] may be used: watch potassium and creatinine, hold and notify for rash or mucosal blistering, and watch for an interaction with warfarin.
+Mild non-purulent cellulitis: an oral antibiotic such as cephalexin [first-generation cephalosporin]. Moderate to severe: IV cefazolin [first-generation cephalosporin]. A severe penicillin allergy needs assessment first. An abscess starts with drainage. If there are risk factors for resistant Staphylococcus, sulfamethoxazole-trimethoprim [sulfonamide antibiotic combination] may be used: watch potassium and creatinine, hold and notify at once for rash or mucosal blistering, and watch for interactions with warfarin and methotrexate.
+
+Painful, blistering or peeling skin with sores in the mouth, eyes or genitals, usually three to four weeks after a new drug, suggests Stevens–Johnson syndrome or toxic epidermal necrolysis. Hold the drug and notify the prescriber at once (Yeung et al., 2026).
 
 Blood cultures are not needed in mild cases. They are recommended with systemic toxicity, immunosuppression, extensive disease, immersion injuries or animal bites, and when the client appears septic or has a temperature of 38.5 °C or higher, chills, red streaks, a raised lactate or a WBC above 15 × 10⁹/L. Treating edema, athlete's foot and eczema reduces recurrence.` });
   S({ k: "35.5 Necrotizing soft tissue infection", t: "Pain that does not match the skin", max: 21, body: [
@@ -239,7 +247,7 @@ Uncomplicated cellulitis improves or at least stabilizes on antibiotics. Reasses
 
 Before this slide, ask chapter question 24 (RN), a bow-tie.` });
   S({ k: "35.5 Herpes zoster (shingles)", t: "Pain first, then a band on one side", split: .6, max: 20, left: [
-    { ul: ["**Burning or stabbing pain,** then **grouped blisters** in one dermatome", "**Antiviral within 72 hours** of the rash; still started later if the **eye** is involved", "**Cover the lesions.** Non-immune staff should **not** care for these clients"] },
+    { ul: ["**Burning or stabbing pain,** then **grouped blisters** in one dermatome", "**Antiviral within 72 hours** of the rash; started later if the **eye** is involved", "**Cover the lesions.** Non-immune staff should **not** care for these clients"] },
     { box: "safety", b: "**Forehead, eyelid or tip of the nose:** vision is at risk. **Urgent eye assessment**." },
     { box: "canada", b: "**Recombinant vaccine, 2 doses: age 50 and older,** or **18 and older** if they are or will be immunocompromised." }], right: [{ fig: "f10" }], src: "Sources: MacFadden & Gold (2012); Alberta Health Services (2026b); Public Health Agency of Canada (2025a).",
     n: `In the picture, small red bumps and blisters form a band on one side of the trunk.
@@ -248,7 +256,7 @@ Valacyclovir [antiviral; nucleoside analogue]: encourage fluids, reduce the dose
 
 People who have never had chickenpox or the vaccine can catch chickenpox from the lesions. Localized: cover and use contact precautions by agency policy. Disseminated zoster, or any zoster in an immunocompromised client: airborne and contact precautions until all lesions have crusted and dried (Provincial Infectious Diseases Advisory Committee, 2025).
 
-Postherpetic neuralgia is pain that persists for months after the rash heals.
+Postherpetic neuralgia, the most frequent complication, is pain that persists for months after the rash heals. In Ontario the vaccine is publicly funded for people aged 65 to 70 (City of Toronto, 2025).
 
 Before this slide, ask chapter question 27. Then try question 28.` });
   S({ k: "35.5 Psoriasis", t: "Skin cells that arrive too soon", split: .6, max: 20, left: [
@@ -260,7 +268,7 @@ Psoriasis is a chronic, immune-mediated disease. Skin cells reach the surface in
 
 Clobetasol [very potent topical corticosteroid]: limit duration and area; avoid the face and skin folds unless directed; watch for skin thinning. Calcipotriol [topical vitamin D analogue]: do not exceed the weekly amount.
 
-Methotrexate [conventional synthetic DMARD] is high-alert and teratogenic. Hold and notify for infection, mouth ulcers or low counts. Adalimumab [TNF inhibitor biologic]: screen for tuberculosis and hepatitis B first, no live vaccines, hold and notify with active infection or fever.
+Methotrexate [conventional synthetic DMARD] is high-alert and teratogenic. Hold and notify for infection, mouth ulcers or low counts. Question an order for sulfamethoxazole-trimethoprim. Pregnancy is ruled out first, and women and men both use effective birth control. Folic acid only if prescribed. Adalimumab [TNF inhibitor biologic]: screen for tuberculosis and hepatitis B first, no live vaccines, hold and notify with active infection or fever.
 
 Before this slide, ask chapter question 29.` });
   S({ k: "35.6 Melanoma", t: "The mole that is changing", split: .62, max: 21, left: [
@@ -276,10 +284,10 @@ Document size, colour and location, with the client's consent to photography if 
 
 Before this slide, ask chapter question 31.` });
   S({ k: "35.6 Other skin cancers and sun safety", t: "A sore that does not heal", split: .6, max: 20, left: [
-    { cards: [{ h: "Refer for assessment", c: "accent2", b: ["**Basal cell:** pearly bump; may ulcerate, bleed and crust", "**Squamous cell:** firm, scaly or crusted; can spread to nodes", "**Old scar or chronic wound** that changes"] }, { h: "Teach", c: "accent5", b: ["**UV Index 3 or higher:** protect, even when cloudy", "**SPF 30 or more,** broad spectrum, water resistant; again **at least every 2 hours**", "Hat, shade, sunglasses. **No tanning beds**"] }], cols: 1, dot: true }], right: [{ fig: "f12" }], src: "Sources: Government of Canada (2026); Health Canada (2026); Canadian Cancer Society (n.d.-a), for sun safety. Other points from section 35.6.",
+    { cards: [{ h: "Refer for assessment", c: "accent2", b: ["**Basal cell:** pearly bump, often **brown or black on darker skin**; may ulcerate, bleed", "**Squamous cell:** firm, scaly or crusted; can spread to nodes", "**Old scar or chronic wound** that changes"] }, { h: "Teach", c: "accent5", b: ["**UV Index 3 or higher:** protect, even when cloudy", "**SPF 30 or more,** broad spectrum, water resistant; again **at least every 2 hours**", "Hat, shade, sunglasses. **No tanning beds**"] }], cols: 1, dot: true }], right: [{ fig: "f12" }], src: "Sources: Government of Canada (2026); Health Canada (2026); Canadian Cancer Society (n.d.-a), for sun safety. Other points from section 35.6.",
     n: `The picture shows an ulcerated basal cell carcinoma on the face.
 
-Basal cell carcinoma is the most common skin cancer. It grows slowly and very rarely spreads, but if neglected it can invade cartilage and bone. Squamous cell carcinoma often develops from rough, scaly patches called actinic keratoses. A chronic ulcer that changes character should be biopsied.
+Basal cell carcinoma is the most common skin cancer. It grows slowly and very rarely spreads, but if neglected it can invade cartilage and bone. Squamous cell carcinoma often develops from rough, scaly patches called actinic keratoses. A chronic ulcer that changes character should be biopsied. Squamous cell carcinoma is the most common skin cancer in Black people, more often on skin that gets little sun (Hermann, 2026). Pigmented basal cell carcinoma: Ramji (2017).
 
 Reapply sunscreen at least every 2 hours, and more often after swimming, sweating or towelling off. Check your skin once a month, including scalp, soles, between the toes and nails.
 
@@ -292,6 +300,8 @@ Before this slide, ask chapter question 30.` });
     { table: [["Depth", "Looks like", "Feels like", "Heals"], ["**Superficial**", "Red, dry, **no blisters**", "Painful", "In days. **Not counted** in burn size"], ["**Superficial partial**", "Red, **moist, thin blisters;** blanches", "**Very painful**", "About **2 to 3 weeks**"], ["**Deep partial**", "**Mottled** red and white; thick blisters", "Pinprick **reduced or absent;** pressure felt", "Slow; **scars;** may need surgery"], ["**Full**", "**White, leathery, brown or charred;** dry", "**No pain at the site**", "Needs **excision and grafting**"]], w: [2, 3.4, 2, 2.8], less: 0 },
     { box: "key", b: "Burns can **deepen over the first few days. Reassess**." }], right: [{ fig: "f14" }], src: "From Table 35.12 of the chapter.",
     n: `The picture uses the older terms: first degree is superficial, second degree is partial-thickness, and third degree is full-thickness.
+
+On darker skin a superficial burn may look purple, brown or simply darker: judge by dryness, pain and the absence of blisters.
 
 A full-thickness burn does not hurt at the site because its nerve endings are destroyed. A deeper injury goes through the skin into fascia, muscle or bone.
 
@@ -307,7 +317,9 @@ Before this slide, ask chapter question 26, a matrix.` });
 
 TBSA means total body surface area. High voltage is 1,000 volts or more. Children aged 14 or younger or under 30 kg may also benefit from burn centre care.
 
-Scalds cause about half of Canadian emergency visits for burns. Fire, burn and carbon monoxide injuries and deaths are higher among First Nations people than non-Indigenous people. Prevention: working smoke alarms, water heaters not set too high, and no smoking near home oxygen.
+Scalds cause about half of Canadian emergency visits for burns. Fire death rates are about five times as high among First Nations people as among non-Indigenous people, and highest among Inuit. The causes lie in living conditions: inadequate housing, homes without smoke detectors, underfunded fire services and poverty (Kumar, 2021). Prevention: working smoke alarms, water heaters not set too high, and no smoking near home oxygen.
+
+If the story does not match the burn, consider abuse or neglect, and know your duty to report.
 
 Before this slide, ask chapter questions 33 and 34.` });
   S({ k: "35.7 First aid and primary survey", t: "Stop the burning, then A to E", max: 20, big: true, body: [
@@ -323,20 +335,20 @@ Before this slide, ask chapter question 25, an ordering question.` });
   S({ k: "35.7 Smoke and carbon monoxide", t: "The pulse oximeter is lying", max: 21, body: [
     { cards: [{ h: "Suspect inhalation injury", c: "accent2", b: ["**Enclosed space;** facial burns; singed facial or nasal hair", "**Soot** in the mouth or nose; carbon-stained sputum", "**Hoarse voice, stridor, wheeze**"] }, { h: "Suspect carbon monoxide", c: "accent4", b: ["**Headache, nausea, confusion,** seizures", "**SpO₂ can read 98% to 100%** while tissues are starved", "Request a **carboxyhemoglobin** level"] }], dot: true },
     { box: "safety", b: "Rescued from a fire or enclosed space: **100% oxygen by non-rebreather mask now**. Continue until the **level is normal and symptoms have resolved**." }], src: "Source: MSD Manual Professional Version (2025), for carbon monoxide. Other points from section 35.7.",
-    n: `Carbon monoxide binds to hemoglobin far more tightly than oxygen, and a standard oximeter cannot tell the two apart. The half-life falls from about 4.5 hours on room air to about 1.5 hours on 100% oxygen.
+    n: `Carbon monoxide binds to hemoglobin far more tightly than oxygen, and a standard oximeter cannot tell the two apart. The half-life falls from about 4.5 hours on room air to about 1.5 hours on 100% oxygen. Hyperbaric oxygen may be considered for severe poisoning and in pregnancy. Suspect cyanide poisoning when shock and acidosis persist despite fluids and oxygen, with a lactate above 8 mmol/L (Trauma New Brunswick, 2025).
 
 Heat swells the upper airway and can block it within hours. A normal early chest X-ray does not rule out inhalation injury. Hoarseness, stridor, drooling, trouble swallowing or harder breathing: call the rapid response team or anesthesia immediately.
 
 Before this slide, ask chapter question 32 (RN).` });
   S({ k: "35.7 Burn shock and fluids", t: "Urine output is your guide, every hour", max: 20, big: true, body: [
     { cards: [{ h: "Why", c: "accent2", b: ["**Capillaries leak everywhere** in the first hours", "May look **stable on arrival,** then deteriorate"] }, { h: "Who", c: "accent4", b: ["Adults: **over 20%** TBSA", "Under 10 or over 50 years: **over 10%**"] }, { h: "Target", c: "accent5", b: ["Adults **0.5 mL/kg/h**", "Children **1 mL/kg/h**"] }], dot: true },
-    { box: "safety", b: "**Below target for 2 hours in a row: report.** Too little fluid deepens the burn and harms the kidneys. Too much causes **pulmonary edema and compartment syndrome**." },
-    { box: "deeper", h: "Advanced · optional for PN students", b: "**Parkland: 4 mL × kg × % TBSA** over 24 hours. **Half in the first 8 hours from the injury,** half over the next 16." }], src: "Sources: Wallace et al. (2025); Hettiaratchy & Papini (2004), for the Parkland formula.",
-    n: `Fluid: lactated Ringer's [isotonic crystalloid] or another balanced salt solution, started as soon as possible. A formula is only a starting point; adjust to the response. Also watch mental status, vital signs, pulses, capillary refill and blood gases.
+    { box: "safety", b: "**Below target for 2 hours in a row, or well above it: report.** Too little fluid deepens the burn and harms the kidneys. Too much causes **pulmonary edema and compartment syndrome**." },
+    { box: "deeper", h: "Advanced · optional for PN students", b: "**Parkland: 4 mL × kg × % TBSA** over 24 hours, **half in the first 8 hours from the injury**. Newer adult start: **2 mL**." }], src: "Sources: Wallace et al. (2025); Hettiaratchy & Papini (2004), for Parkland; Cartotto et al. (2024), for 2 mL.",
+    n: `Fluid: lactated Ringer's [isotonic crystalloid] or another balanced salt solution, started as soon as possible. A formula is only a starting point; adjust to the response. The American Burn Association now recommends starting adults at 2 mL × kg × % TBSA, half the Parkland amount. Use the formula your burn protocol names. One Canadian protocol aims for 30 to 50 mL an hour in adults (Trauma New Brunswick, 2025). Also watch mental status, vital signs, pulses, capillary refill and blood gases.
 
 Worked example, Advanced: 70 kg, 30%, injured at 1400, arriving at 1600. 4 × 70 × 30 = 8,400 mL. Half, 4,200 mL, is due by 2200. If no fluid was given before arrival, that is 700 mL an hour for 6 hours. Then about 263 mL an hour for 16 hours. Urine target 35 mL an hour. Children also receive maintenance fluid.
 
-Going Deeper, RN required and PN optional: dark red or brown urine suggests myoglobin or hemoglobin and calls for a higher urine target, by order.
+Going Deeper, RN required and PN optional: dark red or brown urine suggests myoglobin or hemoglobin and calls for a higher urine target, by order, for example 75 to 100 mL an hour in an adult with an electrical injury.
 
 Then try chapter question 6 (RN).` });
   S({ dark: true, k: "Lucas Bergeron · Case 1, noon", t: "What is he telling you, hour by hour?", max: 21, body: [
@@ -351,7 +363,7 @@ Later: on day 3 his perfusion is restored, but he has new crackles and SpO₂ 90
   S({ k: "35.7 Red flags in burn care", t: "Airway, circulation, limb, infection, heart", max: 20, big: true, body: [
     { box: "safety", h: "Rapid response team or anesthesia, immediately", b: "**Hoarse voice, stridor, drooling, trouble swallowing, harder breathing, carbon-stained sputum.**" },
     { box: "life", h: "Notify urgently: a burn that goes all the way around", b: "**Limb:** more pain, tightness, cool skin, slow refill, numbness, lost pulse. **Chest:** shallow breathing, rising airway pressures. May need **escharotomy**." },
-    { box: "scope", h: "Notify the most responsible provider", b: "**Urine below target for 2 hours; dark red or brown urine. Rising heart rate, falling BP, new confusion.** **Fever or low temperature,** sudden high glucose, change in wound colour, **graft loss. Any dysrhythmia** after an electrical injury." }], src: "From section 35.7 of the chapter.",
+    { box: "scope", h: "Notify the most responsible provider", b: "**Urine below target for 2 hours, or well above it; dark red or brown urine. Rising heart rate, falling BP, new confusion.** **Fever or low temperature,** sudden high glucose, change in wound colour, **graft loss. Any dysrhythmia** after an electrical injury." }], src: "From section 35.7 of the chapter.",
     n: `Full-thickness eschar cannot stretch. As swelling builds beneath it, pressure can cut off circulation in a limb or restrict breathing. An escharotomy is a surgical incision through the eschar that releases it.
 
 Infections cause most burn deaths; sepsis and multiple organ failure are the main causes of death (Jeschke et al., 2020). Feeding intolerance and rising heart and respiratory rates are other cues.
@@ -373,5 +385,5 @@ Before this slide, ask chapter question 36.` });
 Closing activity, two minutes: in pairs, each person names one skin finding they will never again walk past, and says whom they would tell.
 
 For next time: Case 1 and Case 2 online, and the practice questions for sections 35.1 to 35.7.`);
-  d.closing(["Alberta Health Services. (2026a)", "Alberta Health Services. (2026b)", "Canadian Cancer Society. (n.d.-a)", "Canadian Institute", "College of Nurses of Ontario. (2026)", "College of Nurses of Ontario. (2025)", "Embil", "Eugia", "Evans", "Government of Canada", "Health Canada", "Hettiaratchy", "Institute for Safe", "Jeschke", "MacFadden", "MSD", "National Pressure Injury Advisory Panel. (2016)", "National Pressure Injury Advisory Panel, European", "Norton", "Nova Scotia", "Provincial Infectious", "Public Health Agency of Canada. (2025a)", "Public Health Agency of Canada. (2025b)", "Sandoz", "Sibbald", "Stevens", "Wallace"]);
+  d.closing(["3M", "Alberta Health Services. (2026a)", "Alberta Health Services. (2026b)", "Canadian Cancer Society. (n.d.-a)", "Canadian Institute", "Cartotto", "City of Toronto", "College of Nurses of Ontario. (2026)", "College of Nurses of Ontario. (2025)", "Embil", "Eugia", "Evans", "Government of Canada", "Health Canada", "Hermann", "Hettiaratchy", "Institute for Safe", "Jeschke", "Kumar", "MacFadden", "MSD Manual Professional Version. (2025)", "National Pressure Injury Advisory Panel. (2016)", "National Pressure Injury Advisory Panel, European", "Norton", "Nova Scotia", "Orsted", "Provincial Infectious", "Public Health Agency of Canada. (2025a)", "Public Health Agency of Canada. (2025b)", "Ramji", "Sandoz", "Sibbald", "Stevens", "Trauma New Brunswick", "Varga", "Wallace", "Yeung"]);
 };

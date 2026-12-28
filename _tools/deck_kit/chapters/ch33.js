@@ -46,8 +46,8 @@ The lower leg has four compartments and the forearm has three.
 From about the mid-30s, old bone is removed faster than new bone is made, and the drop in estrogen at menopause speeds this loss.` });
   S({ k: "33.1 Sprains and strains", t: "When a “simple sprain” is something more", max: 20, big: true, body: [
     { table: [["Grade", "What is torn", "What you see"], ["**I, mild**", "Fibres stretched", "Joint is **stable**"], ["**II, moderate**", "**Partial** tear", "Swelling, bruising, some loss of function"], ["**III, severe**", "**Complete** tear", "Marked swelling, **unstable joint, cannot bear weight** or use the limb"]], w: [2.4, 3.2, 6.8], less: 0 },
-    { cards: [{ h: "RICE", c: "accent5", b: ["**Rest. Ice,** wrapped, **15 to 20 minutes.** Snug **compression. Elevate** above the heart"] }, { h: "Suspect a fracture", c: "accent2", b: ["Tender over the **ankle bones or outer midfoot,** or cannot take **four steps**"] }], dot: false }], src: "From section 33.1 of the chapter.",
-    n: `A sprain is an injury to a ligament. A strain is an injury to a muscle or its tendon. Expect an X-ray for a suspected fracture.
+    { cards: [{ h: "RICE", c: "accent5", b: ["**Rest. Ice,** wrapped, **15 to 20 minutes.** Snug **compression. Elevate** above the heart"] }, { h: "Suspect a fracture", c: "accent2", b: ["Tender at the **back edge or tip of an ankle bone,** or at the **outer or inner midfoot,** or cannot take **four steps**"] }], dot: false }], src: "From section 33.1 of the chapter.",
+    n: `A sprain is an injury to a ligament. A strain is an injury to a muscle or its tendon. Expect an X-ray for a suspected fracture. The signs on the slide are the Ottawa Ankle Rules. The midfoot points are the base of the fifth metatarsal (outer) and the navicular bone (inner). The four steps count both right after the injury and at the assessment.
 
 Acetaminophen [non-opioid analgesic and antipyretic] or a short course of ibuprofen [NSAID] relieves pain. Teach the client to take ibuprofen with food, and not to use it if they have been told to avoid anti-inflammatories.
 
@@ -90,17 +90,17 @@ Healing needs a blood supply, stillness and good nutrition. It is slower with ol
 
 Teaching example (chapter question 24): Daniel says he is "smoking more than ever". Acknowledge the stress, explain that smoking slows bone and wound healing, and offer help to cut down or quit.` });
   S({ k: "33.2 The neurovascular check", t: "Seven checks, always against the other side", max: 19, big: true, body: [
-    { table: [["Check, beyond the injury", "Expected", "Report"], ["**Colour**", "Pink, same as the other side", "**Pale, mottled, blue**"], ["**Temperature**", "Warm", "**Cooler** than the other side"], ["**Capillary refill**", "Under about **3 seconds**", "**Slow**"], ["**Pulses**", "Present and equal", "**Weak or absent:** a **late** sign in compartment syndrome"], ["**Sensation**", "Normal and equal", "**Numbness, tingling, burning**"], ["**Movement**", "Full, without pain", "**Weak, cannot move, or severe pain on gentle stretch** of fingers or toes"], ["**Pain**", "Controlled and easing", "**Out of proportion, or rising despite analgesia**"]], w: [3.4, 3.6, 5.6], less: 0 }], src: "From Table 33.5 of the chapter.",
-    n: `Repeat the check as often as ordered, and after every cast, splint or reduction. Use a Doppler if you cannot feel a pulse.
+    { table: [["Check, beyond the injury", "Expected", "Report"], ["**Colour**", "Pink, or the client's usual colour; same as the other side", "**Pale, mottled, blue;** grey or ashen on dark skin"], ["**Temperature**", "Warm", "**Cooler** than the other side"], ["**Capillary refill**", "Under about **3 seconds**", "**Slow**"], ["**Pulses**", "Present and equal", "**Weak or absent:** a **late** sign in compartment syndrome"], ["**Sensation**", "Normal and equal", "**Numbness, tingling, burning**"], ["**Movement**", "Full, without pain", "**Weak, cannot move, or severe pain on gentle stretch** of fingers or toes"], ["**Pain**", "Controlled and easing", "**Out of proportion, or rising despite analgesia**"]], w: [3.4, 3.6, 5.6], less: 0 }], src: "From Table 33.5 of the chapter.",
+    n: `Repeat the check as often as ordered, and after every cast, splint or reduction. Use a Doppler if you cannot feel a pulse. On dark skin, redness may look purple, dark brown or grey, or may not show at all: compare the two sides, and rely on warmth, swelling, firmness and pain.
 
 Practise in pairs: do all seven checks on a partner's forearm and hand, and say each finding out loud.
 
 For an older adult who fell, ask what happened just before. Dizziness, palpitations, a blackout or new confusion point to a medical cause that must be treated too.` });
   S({ k: "33.2 Emergency care", t: "Splint it as you find it", max: 21, body: [
     { steps: ["**Airway, breathing, circulation.** Direct pressure on bleeding", "**Immobilize in the position found,** with the joints above and below", "**Rings, watches, tight clothing off** before swelling starts", "**Neurovascular check;** repeat after splinting"], cols: 2 },
-    { box: "safety", h: "Open fracture", b: "**Sterile dressing. Never push the bone back in. IV antibiotics as early as possible, ideally within an hour of the injury.** Tetanus vaccine." },
+    { box: "safety", h: "Open fracture", b: "**Sterile dressing. Never push the bone back in. IV antibiotics as early as possible, ideally within an hour of the injury.** Tetanus booster if the last dose was **five or more years ago**." },
     { box: "key", b: "**Do not straighten the limb. Never test for grating** on purpose." }], src: "Sources: Coombs et al. (2022), for antibiotics; Public Health Agency of Canada (2026), for tetanus.",
-    n: `Tetanus immune globulin is also given if the client's tetanus immunization history is unknown or incomplete.
+    n: `If the client's tetanus immunization history is unknown or incomplete (fewer than three doses), expect both the vaccine and tetanus immune globulin.
 
 Cefazolin [first-generation cephalosporin] is the usual example. Clarify the order if the client reports a severe penicillin or cephalosporin allergy.
 
@@ -144,13 +144,13 @@ Internal fixation uses plates, screws, wires or a nail inside the bone. The clie
 
 Before this slide, ask chapter question 15.` });
   S({ k: "33.3 Medications", t: "Know when to hold", max: 19, big: true, body: [
-    { table: [["Medication", "Hold and notify"], ["**hydromorphone, morphine** [opioid agonist] · **high-alert**", "**Becoming more sedated,** hard to rouse, or respiratory rate **under 10**"], ["**ibuprofen, celecoxib, ketorolac** [NSAID]", "**Creatinine rising, urine output falling,** or suspected gut bleeding"], ["**enoxaparin** [low-molecular-weight heparin] · **high-alert**", "**Active bleeding,** or platelets down **50% or more** from baseline"], ["**rivaroxaban** [direct oral anticoagulant (factor Xa inhibitor)] · **high-alert**", "**Bleeding.** Dose depends on **kidney function**"]], w: [6.4, 6], less: 0 },
+    { table: [["Medication", "Hold and notify"], ["**hydromorphone, morphine** [opioid agonist] · **high-alert**", "**Becoming more sedated,** hard to rouse, or respiratory rate **under 10**"], ["**ibuprofen, celecoxib, ketorolac** [NSAID]", "**Creatinine rising, urine output falling,** or suspected gut bleeding"], ["**enoxaparin** [low-molecular-weight heparin] · **high-alert**", "**Active bleeding,** or platelets down **more than 30%** from baseline"], ["**rivaroxaban** [direct oral anticoagulant (factor Xa inhibitor)] · **high-alert**", "**Bleeding.** Not recommended if creatinine clearance is **below 15 mL/min**"]], w: [6.4, 6], less: 0 },
     { box: "key", b: "**Combine** scheduled **acetaminophen,** often a **nerve block,** and a short-acting opioid for **severe** pain." }], src: "From Table 33.6 and section 33.3. Pain plan: Ontario Health (2024).",
     n: `Check sedation level and respiratory rate before and after each opioid dose. Naloxone [opioid antagonist] must be available. If the client is hard to rouse or breathing under 10 a minute: hold the opioid, stay, keep rousing them, notify the prescriber at once, have naloxone ready, give oxygen as ordered or as protocol allows, and call a rapid response if your criteria are met. Avoid giving an opioid with other sedating medications.
 
-NSAIDs: use only when safe for the client, with caution in older adults and with anticoagulants. Acetaminophen: count all sources, including combination products, and do not exceed the prescribed maximum daily dose; the risk to the liver is higher with heavy alcohol use or low body weight.
+NSAIDs: use only when safe for the client, with caution in older adults and with anticoagulants. Acetaminophen: count all sources, including combination products, and do not exceed the prescribed maximum daily dose. The adult maximum from all sources is 4 g in 24 hours; the risk to the liver is higher with heavy alcohol use or low body weight.
 
-Enoxaparin 40 mg subcutaneously once daily is a usual preventive dose. A platelet fall of 50% or more suggests heparin-induced thrombocytopenia. Timing around spinal or epidural anesthesia follows protocol. Rivaroxaban 10 mg once daily is a usual preventive dose after joint replacement. ASA is used in some plans; clarify if the client takes another medication that affects clotting.
+Enoxaparin 40 mg subcutaneously once daily is a usual preventive dose; it is lowered when creatinine clearance is under 30 mL/min. A platelet fall of more than 30% suggests heparin-induced thrombocytopenia. Timing around spinal or epidural anesthesia follows protocol. Rivaroxaban 10 mg once daily is a usual preventive dose after joint replacement. It is not adjusted for kidney function, but it is used with caution when creatinine clearance is 15 to 29 mL/min. ASA is used in some plans; clarify if the client takes another medication that affects clotting.
 
 Opioids constipate: give sennosides [stimulant laxative] and polyethylene glycol 3350 [osmotic laxative] as ordered, and hold for diarrhea. No stool and a swollen abdomen: assess for obstruction.
 
@@ -192,7 +192,7 @@ Clients who cannot report pain, for example sedated, intubated, delirious or wit
   S({ k: "33.4 What to do first", t: "Loosen, level, call", max: 20, big: true, body: [
     { steps: ["**Loosen or remove anything tight,** as ordered or as protocol allows", "**Limb at heart level.** Not higher", "**Notify the surgeon urgently** with SBAR", "**Nothing by mouth.** Oxygen, BP support as ordered", "**Reassess at least every 15 to 30 minutes** until the surgeon comes"], cols: 2 },
     { box: "safety", b: "**Do not simply give more opioid:** it hides the warning sign. **Ice and waiting delay care.** Treatment is **emergency fasciotomy**." },
-    { box: "deeper", b: "**Delta pressure = diastolic BP minus compartment pressure.** With 124/76 and 52: **76 − 52 = 24. A value of 30 or less** supports the diagnosis." }], src: "Sources: British Orthopaedic Association (n.d.); Campagne (2025), for delta pressure.",
+    { box: "deeper", b: "**Delta pressure = diastolic BP minus compartment pressure.** With 124/76 and 48: **76 − 48 = 28. A value of 30 or less** supports the diagnosis." }], src: "Sources: British Orthopaedic Association (n.d.); Campagne (2025a), for delta pressure.",
     n: `Raising the limb high lowers the blood pressure that reaches the compartment. Document the times and findings.
 
 In a fasciotomy the surgeon cuts the fascia to release the pressure. The wound is left open and closed or skin-grafted days later. Late treatment can leave permanent nerve damage, contracture, kidney injury or amputation.
@@ -213,7 +213,7 @@ Before this slide, ask chapter question 35.` });
     { box: "safety", h: "After a long-bone or pelvic fracture, in the first days", b: "**New fast breathing, falling SpO₂ or new confusion: oxygen as ordered, and escalate at once.**" }], src: "Source: Shaikh (2009). Escalation from section 33.4.",
     n: `Droplets of fat from the bone marrow enter the blood, block small vessels and inflame the lungs and brain. It affects a small number of people, usually 24 to 72 hours after the injury, most often after a fracture of the femur or pelvis or after an intramedullary nail.
 
-The rash usually appears within 24 to 36 hours and fades within a week. Do not wait for it. Fever, a fast heart rate and a falling platelet count are common.
+The rash usually appears within 24 to 36 hours and fades within a week. It is seen in only about 20 to 50% of clients. Do not wait for it. Fever, a fast heart rate and a falling platelet count are common.
 
 Care is supportive, with oxygen and, if needed, a ventilator. Fixing long-bone fractures early lowers the risk.
 
@@ -221,7 +221,7 @@ Before this slide, ask chapter question 25 (RN): Marc Tremblay, 35 hours after f
   S({ k: "33.4 Hidden bleeding, broken-down muscle", t: "Look for the shock you cannot see", max: 20, big: true, body: [
     { table: [["", "Bleeding from pelvis or femur", "Muscle breakdown (rhabdomyolysis)"], ["**Why**", "Large volume, **no blood to be seen**", "Muscle **crushed,** or hours **without blood flow**"], ["**Cues**", "**Fast heart rate, narrowing pulse pressure, cool skin, restlessness, falling urine**", "**Tea-coloured urine,** falling output, **very high creatine kinase,** rising **potassium** and creatinine"], ["**Do**", "Report early. IV access; fluids and blood as ordered", "Notify. Large IV fluid volumes **as ordered,** strict intake and output, **heart monitoring**"]], w: [1.4, 5.4, 5.8], less: 0 },
     { box: "safety", b: "The signs of hidden bleeding come **before the blood pressure falls**. **Call a rapid response** if your criteria are met." }], src: "From section 33.4 of the chapter.",
-    n: `Daniel's next morning (chapter question 23, RN): tea-coloured urine, 20 mL an hour for two hours, creatine kinase 9,400, potassium 5.6 and creatinine 132. This is rhabdomyolysis with developing acute kidney injury. Two days later his urine is 80 mL an hour and clear yellow.
+    n: `Daniel's next morning, after an emergency fasciotomy during the night (chapter question 23, RN): tea-coloured urine, 20 mL an hour for two hours, creatine kinase 9,400, potassium 5.6 and creatinine 132. This is rhabdomyolysis with developing acute kidney injury. Two days later his urine is 80 mL an hour and clear yellow.
 
 Osteomyelitis is infection of bone after an open fracture, surgery or a pin site. Diabetes and smoking raise the risk. Report increasing pain, redness, swelling, drainage and fever, collect a culture as ordered, and give antibiotics on time.
 
@@ -247,14 +247,14 @@ Before surgery: support the leg in a position of comfort, do not let the client 
 
 Transfusion is expected only when the client has symptoms or a hemoglobin below 80 g/L.
 
-Oxygen saturation below target, new fast breathing or chest pain: think of pulmonary embolism, fat embolism, pneumonia or fluid overload, and call a rapid response if your criteria are met. Sudden severe hip pain with a shortened or rotated leg after an arthroplasty: suspect dislocation, keep the client still and notify the surgeon.` });
+Oxygen saturation below target, new fast breathing or chest pain: think of pulmonary embolism, fat embolism, pneumonia or fluid overload, and call a rapid response if your criteria are met. Sudden severe hip pain with a shortened leg, or a leg turned inward or outward, after an arthroplasty: suspect dislocation, keep the client still and notify the surgeon.` });
   S({ dark: true, k: "Lucie Gagnon · first night after surgery", t: "Picking at the sheets", max: 19, big: true, body: [
     { table: [["", "18:00", "23:00", "03:00", "04:00"], ["SpO₂, resp. rate", "95%, 16", "94%, 18", "93%, 20", "**91%, 22**"], ["Heart rate", "88", "94", "100", "**108**"], ["Behaviour", "Drowsy, calm", "Restless, grimacing", "Picking at sheets", "**Trying to climb out of bed, then drowsy**"], ["Urine", "Not yet voided", "50 mL", "None", "**None; scan 720 mL**"], ["Given", "None", "lorazepam, hydromorphone", "hydromorphone", "None"]], w: [2.4, 2.2, 2.8, 2.4, 3], less: 0 },
     { p: "At 04:30: hemoglobin **86** g/L, down from 104 before surgery." },
     { box: "ask", b: "What is wrong with her thinking? List the causes you can find. What do you treat first?" }],
     n: `She had a hemiarthroplasty about 25 hours after first arriving at hospital. She was already muddled the afternoon before, with a positive Confusion Assessment Method (CAM) screen. Lorazepam 0.5 mg was given at 22:00, and hydromorphone 1 mg at 23:00 and 03:00.
 
-Answers (chapter questions 4 to 8; 5 and 6 are RN): an acute change in attention that comes and goes is most likely delirium with treatable causes: low oxygen, a full bladder, pain, and a benzodiazepine plus two opioid doses. Oxygen first, as ordered, and assess her breathing. Then an in-and-out catheter by protocol or order for the retention, and report the falling hemoglobin. Ask the prescriber to review the lorazepam and the hydromorphone dose, assess pain with a tool for clients who cannot rate it, reorient her, and involve her daughter. No restraints, no bed rest, and do not stop all analgesia.` });
+Answers (chapter questions 4 to 8; 5 and 6 are RN): an acute change in attention that comes and goes is most likely delirium with treatable causes: low oxygen, a full bladder, pain, and a benzodiazepine plus two opioid doses. Oxygen first, as ordered, and assess her breathing. Then an in-and-out catheter by protocol or order for the retention, and report the falling hemoglobin. Ask the prescriber to review the lorazepam and the hydromorphone dose, assess pain with a behaviour-based tool such as PAINAD, because she cannot rate it, reorient her, and involve her daughter. No restraints, no bed rest, and do not stop all analgesia.` });
   S({ k: "33.5 Delirium", t: "Quiet is not always tired", max: 21, body: [
     { cards: [{ h: "Look for the cause first", c: "accent2", b: ["**Oxygen saturation**", "**Pain**", "**The bladder**", "**The medication list**", "**Then report**"] }, { h: "Prevent it", c: "accent5", b: ["**Glasses and hearing aids** on; reorient often", "Protect **sleep;** fluids and food; bowels and bladder", "**Avoid restraints**"] }], dot: true },
     { box: "key", b: "**About one in four** older adults develops it after hip fracture surgery. **Ask the family:** they often notice first." }], src: "Source: Hu et al. (2026), for the rate. Other points from the Lifespan box in section 33.5.",
@@ -266,7 +266,7 @@ Consent: report delirium before consent is sought. Capacity is judged for each d
 
 Then try chapter question 3.` });
   S({ k: "33.5 Preventing the next fracture", t: "Treat the bones, not only the break", max: 19, big: true, body: [
-    { table: [["Medication", "What to teach and watch"], ["**alendronate, risedronate** [bisphosphonates]", "On waking, **full glass of plain water, at least 30 minutes before food,** drink or other medicines. **Stay upright 30 minutes**"], ["**zoledronic acid** [bisphosphonate]", "Yearly IV, **no less than 15 minutes**. Check hydration and **creatinine;** hold and notify if kidney function is impaired"], ["**denosumab** [RANKL inhibitor monoclonal antibody]", "Every **6 months**. Check **calcium. Never miss a dose** or stop without a plan"], ["**vitamin D, calcium**", "Calcium **from food first**"]], w: [4.8, 7.6], less: 0 },
+    { table: [["Medication", "What to teach and watch"], ["**alendronate, risedronate** [bisphosphonates]", "Usually **once a week,** on waking, with a **full glass of plain water, at least 30 minutes before food,** drink or other medicines. **Stay upright 30 minutes**"], ["**zoledronic acid** [bisphosphonate]", "Yearly IV, **no less than 15 minutes**. Check hydration, **creatinine and calcium;** hold and notify if kidney function is impaired or calcium is low"], ["**denosumab** [RANKL inhibitor monoclonal antibody]", "Every **6 months**. Check **calcium. Never miss a dose** or stop without a plan"], ["**vitamin D, calcium**", "Calcium **from food first**"]], w: [4.8, 7.6], less: 0 },
     { box: "canada", b: "Ontario's standard: a **fracture-risk assessment and an offer of medication before discharge** after a hip fracture." }], src: "From Table 33.8. Standard: Ontario Health (2024).",
     n: `Many people are never assessed or treated for osteoporosis after a fracture (Public Health Agency of Canada, 2020). Osteoporosis Canada recommends treatment after a hip or spine fracture, with exercise, fall prevention and enough calcium and vitamin D (Morin et al., 2023).
 
@@ -292,7 +292,7 @@ Before this slide, ask chapter question 29.` });
     { box: "teach", h: "Common precautions after a posterior approach to the hip", b: "**Do not bend past 90 degrees, cross the legs, or turn the leg inward.** Always **check the surgeon's orders**." }], right: [{ fig: "f16" }], src: "From section 33.6. Clot prevention: Carrier et al. (2025).",
     n: `In the X-ray, the metal stem sits inside the femur and ends in a ball that sits in the cup.
 
-The most common reason for joint replacement is severe osteoarthritis. Before surgery, anticoagulants and some anti-inflammatories are held as directed. A hemiarthroplasty replaces only the ball. A new knee is usually more painful in the first weeks than a new hip; ice and elevation help.
+The most common reason for joint replacement is severe osteoarthritis. Before surgery, anticoagulants and some anti-inflammatories are held as directed. A hemiarthroplasty replaces only the ball. A new knee is usually more painful in the first weeks than a new hip; ice and elevation help. Raise the whole leg, and do not leave a pillow or roll under the knee at rest: the knee can heal in a bent position.
 
 Clients usually stand and walk with physiotherapy on the day of surgery or the next morning. Compression sleeves are worn in bed. Infection prevention: antibiotics around the time of surgery, sterile dressing technique, glucose control and hand hygiene.
 
@@ -300,24 +300,26 @@ Teach the precautions with equipment: a raised toilet seat, a pillow between the
 
 Before this slide, ask chapter question 28.` });
   S({ k: "33.6 Complications", t: "A pop, a shorter leg, a foot that will not lift", max: 20, big: true, body: [
-    { table: [["Complication", "Cues", "Action"], ["**Hip dislocation**", "**Sudden severe pain, a “pop”,** short, rotated leg", "**Keep still,** support the leg, neurovascular check, **notify the surgeon**"], ["**Infected joint**", "More pain, **drainage, redness, fever**", "**Report early;** culture as ordered"], ["**Bleeding**", "Swollen wound, **falling hemoglobin,** dizziness, fast heart rate", "**Report;** transfuse only as ordered"], ["**Nerve injury**", "**Foot drop,** numb top of the foot", "Compare with before surgery; **notify;** protect the foot"]], w: [2.6, 5, 5], less: 0 },
+    { table: [["Complication", "Cues", "Action"], ["**Hip dislocation**", "**Sudden severe pain, a “pop”,** short leg, usually **turned inward**", "**Keep still,** support the leg, neurovascular check, **notify the surgeon**"], ["**Infected joint**", "More pain, **drainage, redness, fever**", "**Report early;** culture as ordered"], ["**Bleeding**", "Swollen wound, **falling hemoglobin,** dizziness, fast heart rate", "**Report;** transfuse only as ordered"], ["**Nerve injury**", "**Foot drop,** numb top of the foot", "Compare with before surgery; **notify;** protect the foot"]], w: [2.6, 5, 5], less: 0 },
     { box: "safety", b: "**Sudden breathlessness or chest pain:** suspect a pulmonary embolism. **Call a rapid response.**" }], src: "From Table 33.9 of the chapter.",
     n: `A new swollen, painful calf is also reported now.
 
-Dislocation happens when the new ball is levered out of the cup before the soft tissue has healed. After the hip is put back, repeat the neurovascular checks.
+Dislocation happens when the new ball is levered out of the cup before the soft tissue has healed. The usual dislocation is posterior: the leg is shortened and turned inward. An anterior dislocation turns it outward. After a hip fracture the leg is shortened and turned outward. After the hip is put back, repeat the neurovascular checks.
 
 Before this slide, ask chapter questions 26 and 27. Question 27 is Mr. Reid, day 2 after a knee replacement: which findings are expected?` });
   S({ k: "33.6 SBAR", t: "Mr. Bernard, 03:00, day 2 after a knee replacement", max: 19, big: true, body: [
     { table: [["", "What the RN said to the provider"], ["**Situation**", "“… day 2 after a left TKA. He has **new shortness of breath, right-sided chest pain on breathing in and low oxygen saturation** … I'm concerned about a **pulmonary embolism**.”"], ["**Background**", "“He's 68 with hypertension and obesity. He's on **enoxaparin … 40 mg daily** for prevention; tonight's dose was given at **2100**.”"], ["**Assessment**", "“**Heart rate 118, respiratory rate 26,** blood pressure 132/84, **saturation 89% on room air** and 94% on 4 L. His **left calf is larger** than the right and tender. I've called the **rapid response team**.”"], ["**Recommendation**", "“I'd like you to **assess him now**. Do you want a **CT pulmonary angiogram,** an ECG and bloods …?”"]], w: [2.8, 9.4], less: 0 }], src: "From the Practice Story in section 33.6.",
     n: `TKA is total knee arthroplasty. The RPN sat him up, started oxygen as protocol allows, asked the RN to come right away, and stayed with him while the RN called.
 
-His saturation had been 96% all evening and his heart rate in the 80s. The RN also asked whether to hold the next enoxaparin dose. The CT confirmed a pulmonary embolism, and treatment was started within the hour.
+His saturation had been 96% all evening and his heart rate in the 80s. The RN also asked whether to start treatment-dose anticoagulation now or after the scan. The CT confirmed a pulmonary embolism, and treatment was started within the hour.
 
 Ask the class: which cues told the RPN that this client now needed the RN? What would have been lost by waiting to recheck in an hour? Listen for: how fast he changed from his own baseline, no longer predictable, and delay in treating an emergency.` });
   S({ k: "33.7 Amputation", t: "Shape the limb, keep the joint straight", max: 20, big: true, body: [
     { cards: [{ h: "Residual limb", c: "accent3", b: ["Watch for **bleeding;** tourniquet available, **by policy**", "**Figure-of-eight** wrap, **never in circles;** firmest at the end", "Report **dusky, cool edges** early"] }, { h: "Prevent contracture", c: "accent5", b: ["**Above the knee:** no pillow under the limb **once the first swelling has settled;** lie **face down** each day, if tolerated", "**Below the knee:** keep the **knee straight** at rest"] }], dot: true },
     { box: "canada", b: "Leg amputations linked to diabetes are **far more common in very remote communities and the lowest-income neighbourhoods**." }], src: "Source: Canadian Institute for Health Information (2024), for where amputations are most common. Other points from section 33.7.",
     n: `In Canada, most leg amputations are linked to peripheral arterial disease and diabetes. A below-knee amputation is preferred whenever blood flow allows, because keeping the knee makes walking with an artificial leg much easier.
+
+An RPN consults the RN for sudden bleeding, dusky or cool wound edges, signs of infection, new confusion, or pain that keeps rising despite analgesia.
 
 Circular turns act as a tourniquet. Avoid tight dressings and protect the limb from pressure. Low-molecular-weight heparin continues until discharge, including during inpatient rehabilitation (Carrier et al., 2025).
 
@@ -351,5 +353,5 @@ Cast: keep it dry, cover it with a sealed plastic bag for showers, and put nothi
 Closing activity, two minutes: in pairs, one person is a client with a new leg cast and rising pain; the other says out loud what they check and whom they call.
 
 For next time: Case 1 and Case 2 online, and the practice questions for sections 33.1 to 33.7.`);
-  d.closing(["British Orthopaedic", "Campagne", "Canadian Institute", "Carrier", "College of Nurses of Ontario. (2025)", "College of Nurses of Ontario. (2026)", "Coombs", "Hu, Y.", "Leslie", "Limakatso", "Morin", "Ontario Health", "Osteoporosis Canada. (n.d.-a)", "Pechar", "Public Health Agency of Canada. (2020)", "Public Health Agency of Canada. (2026)", "Sandoz", "Shaikh"]);
+  d.closing(["British Orthopaedic", "Campagne, D. (2025a)", "Canadian Institute", "Carrier", "College of Nurses of Ontario. (2025)", "College of Nurses of Ontario. (2026)", "Coombs", "Hu, Y.", "Leslie", "Limakatso", "Morin", "Ontario Health", "Osteoporosis Canada. (n.d.-a)", "Pechar", "Public Health Agency of Canada. (2020)", "Public Health Agency of Canada. (2026)", "Sandoz", "Shaikh"]);
 };

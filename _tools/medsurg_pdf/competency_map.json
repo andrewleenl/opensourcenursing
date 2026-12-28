@@ -48,7 +48,7 @@
    "rpn": "Ethical Practice 24; Legal Practice 36"
   },
   {
-   "outcome": "Recognize interpersonal, institutional and systemic racism in clinical settings, including the mental shortcuts (anchoring, stereotyping, diagnostic overshadowing) that turn bias into missed diagnoses.",
+   "outcome": "Recognize interpersonal, institutional (systemic) and internalized racism in clinical settings, including the mental shortcuts (anchoring, stereotyping, diagnostic overshadowing) that turn bias into missed diagnoses, and rule out dangerous causes such as hypoglycemia, with first treatment of a low glucose, before accepting intoxication as the explanation.",
    "rn": "Clinician 1.9; Professional 2.5; Advocate 7.1",
    "rpn": "Ethical Practice 21; Foundations of Practice 60"
   },
@@ -422,7 +422,7 @@
    "rpn": "Foundations of Practice 41, 61"
   },
   {
-   "outcome": "Interpret spirometry, peak expiratory flow, pulse oximetry and arterial blood gas results in SI units, and link each abnormal finding to its cause.",
+   "outcome": "Interpret spirometry, peak expiratory flow, pulse oximetry and arterial blood gas results in Canadian reporting units, and link each abnormal finding to its cause.",
    "rn": "Clinician 1.4, 1.6",
    "rpn": "Foundations of Practice 39, 53"
   },
@@ -432,7 +432,7 @@
    "rpn": "Foundations of Practice 56, 60"
   },
   {
-   "outcome": "Apply current Canadian Thoracic Society recommendations to give, monitor and teach inhaled, oral and intravenous respiratory medications and controlled oxygen safely.",
+   "outcome": "Apply current Canadian and international recommendations to give, monitor and teach inhaled, oral and intravenous respiratory medications and controlled oxygen safely.",
    "rn": "Clinician 1.11, 1.20; Professional 2.13",
    "rpn": "Foundations of Practice 58, 62; Professional Practice 18"
   },
@@ -570,7 +570,7 @@
    "rpn": "Foundations of Practice 46, 51; Collaborative Practice 68"
   },
   {
-   "outcome": "Recognize valve disease, rheumatic fever, infective endocarditis, myocarditis, pericarditis and cardiac tamponade, and give safe care for each, including care of a client with a mechanical valve.",
+   "outcome": "Recognize valve disease, rheumatic fever, infective endocarditis, myocarditis, the cardiomyopathies, pericarditis and cardiac tamponade, and give safe care for each, including care of a client with a mechanical valve.",
    "rn": "Clinician 1.9, 1.27",
    "rpn": "Foundations of Practice 56, 60"
   },

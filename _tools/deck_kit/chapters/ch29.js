@@ -331,5 +331,5 @@ Before this slide, ask chapter question 35.` });
 Closing activity, two minutes: in pairs, name two situations from today in which a dry dressing or pad would have misled you, and what you would check instead.
 
 For next time: Case 1 and Case 2 online, and the practice questions for sections 29.1 to 29.7.`);
-  d.closing(["Allaire", "Canadian Cancer Society. (2021)", "Canadian Cancer Society. (2024a)", "Canadian Cancer Society. (2026b)", "Canadian Cancer Society. (2026e)", "Canadian Partnership", "Chen", "College of Nurses of Ontario. (2026b)", "Domes", "Ferguson", "Government of Ontario", "Jina", "Klarenbach", "National Advisory", "Ontario Health. (2024", "Pfizer", "Public Health Agency of Canada. (2026b)", "Ringdahl", "Singh, S., Best", "Singh, S. S.", "Statistics Canada", "Yuksel"]);
+  d.closing(["Allaire", "Canadian Cancer Society. (2021)", "Canadian Cancer Society. (2024a)", "Canadian Cancer Society. (2026b)", "Canadian Cancer Society. (2026e)", "Canadian Partnership Against Cancer. (n.d.)", "Chen", "College of Nurses of Ontario. (2026b)", "Domes", "Ferguson", "Government of Ontario", "Jina", "Klarenbach", "National Advisory", "Ontario Health. (2024", "Pfizer", "Public Health Agency of Canada. (2026b)", "Ringdahl", "Singh, S., Best", "Singh, S. S.", "Statistics Canada", "Yuksel"]);
 };

@@ -191,7 +191,9 @@ class Deck {
   q(id, o) { const x = this.book.q(id); x.stem = x.stem.replace(/^\*\*Stage[^*]*\*\*\s*/, ""); if (o.order) { const L = [...o.order]; x.right = [...x.right].map(l => "ABCDEF"[L.indexOf(l)]).sort().join(""); x.opts = L.map(l => x.opts["ABCDEF".indexOf(l)]); }
     const note = `This is question ${x.n} of the chapter${x.tag === "RN" ? " (RN level)" : ""}.`;
     return this.question(Object.assign({}, x, o, { n: (o.n ? o.n + "\n\n" : "") + note, na: o.na || "" })); }
-  takeaways(T, n) { if (typeof T === "string") { n = T; T = this.book.takeaways; } if (!T.length) throw new Error("The chapter has no takeaways list"); this.slide({ k: "Summary", t: "Key takeaways", n, dark: true, body: [{ steps: T, cols: 2 }], max: 20, min: 14, long: true }); }
+  takeaways(T, n) { if (typeof T === "string") { n = T; T = this.book.takeaways; } if (!T.length) throw new Error("The chapter has no takeaways list"); const put = (t, X, n, at = 1) => this.slide({ k: "Summary", t, n, dark: true, body: [{ steps: X, cols: 2, from: X.map((_, i) => i + at) }], max: 20, min: 14, long: true }), m = Math.ceil(T.length / 2);
+    if (T.join(" ").split(/\s+/).length > 265) { put("Key takeaways", T.slice(0, m), n); put("Key takeaways, continued", T.slice(m), "The rest of the points from the chapter summary, word for word.", m + 1); }   // a long list takes two slides
+    else put("Key takeaways", T, n); }
   // refs: full references, or the first words of references in the chapter's own list
   closing(refs, n1, n2) {
     n1 = n1 || "These are the sources named on the slides. The full reference list, with links, is on the References page of the chapter at opensourcenursing.ca.";
@@ -201,7 +203,7 @@ class Deck {
     const half = r => { let a = 0, t = r.reduce((x, y) => x + y.length + 40, 0) / 2, i = 0; while (a < t) a += r[i++].length + 40; return [r.slice(0, i), r.slice(i)]; };
     const put = (R, t) => { const [a, b] = half(R); this.slide({ k: "Sources", t, n: n1, left: [{ p: a }], right: [{ p: b }], max: 14, min: 10.5, long: true }); };
     const size = refs.join("").length + refs.length * 45, all = (R, i = 0) => R.forEach((r, k) => put(r, i + k ? "References, continued" : "References"));
-    if (size > 9000) { const each = (size - refs.length * 5) / 3, page = [[], [], []]; let sum = 0; for (const r of refs) { page[Math.min(2, Math.floor(sum / each))].push(r); sum += r.length + 40; } all(page); }
+    if (size > 8600) { const each = (size - refs.length * 5) / 3, page = [[], [], []]; let sum = 0; for (const r of refs) { page[Math.min(2, Math.floor(sum / each))].push(r); sum += r.length + 40; } all(page); }
     else all(size > 4300 ? half(refs) : [refs]);
     const C = [...this.used].map(k => this.figs[k]).map(f => `**${f.n ? "Figure " + f.n : f.cap.split(/[.:]/)[0]}:** ${f.full}`), many = C.length > 14, last = many ? half(C)[1] : C, [c, d] = half(last);
     if (many) { const [x, y] = half(half(C)[0]); this.slide({ k: "Sources", t: "Picture credits", n: n2, left: [{ p: x }], right: [{ p: y }], max: 14, min: 10.5, long: true }); }
