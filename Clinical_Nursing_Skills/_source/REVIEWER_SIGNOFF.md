@@ -685,7 +685,7 @@ Totals: 185 steps tables, 850 starred steps, 380 questions.
 | 16.3 Peak Flow Measurement | Table 16.8 Measuring peak flow | 964 | 12 | 2 | [ ] | |
 | 16.4 Oropharyngeal (Yankauer) Suctioning | Table 16.10 Oropharyngeal suction with a Yankauer | 968 | 14 | 4 | [ ] | |
 | 16.5 Nasopharyngeal Suctioning | Table 16.11 Nasopharyngeal suction of an adult | 973 | 18 | 6 | [ ] | |
-| 16.6 Tracheostomy Care | Table 16.12 Tracheostomy care with an inner cannula | 979 | 14 | 5 | [ ] | |
+| 16.6 Tracheostomy Care | Table 16.12 Tracheostomy care with an inner cannula | 978 | 14 | 5 | [ ] | |
 | 16.7 Tracheostomy Suctioning | Table 16.15 Open suction of a tracheostomy in an adult | 985 | 17 | 7 | [ ] | |
 | 16.8 Monitoring a Chest Drainage System | Table 16.17 Monitoring a chest drainage system | 991 | 15 | 6 | [ ] | |
 | 16.9 Collecting a Sputum Specimen | Table 16.22 Collecting a sputum specimen by coughing | 999 | 16 | 5 | [ ] | |

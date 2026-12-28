@@ -425,6 +425,11 @@
      "The long-acting hydromorphone in the case is now a capsule, the form sold in Canada. The rationale now says that one brand's label lets a nurse open the capsule and sprinkle the beads on one tablespoon of applesauce or custard, to swallow at once without chewing."
     ],
     [
+     "Clinical Skills, Chapter 12",
+     "Section 12.2, text before Table 12.11; Table 12.11 step 5",
+     "The section now says that federal rules name who may destroy a controlled substance in a hospital and who may witness it, and that agency policy sets who does each part."
+    ],
+    [
      "Clinical Skills, Chapter 13",
      "Introduction; Tables 13.3, 13.4, 13.6, 13.7, 13.8, 13.9, 13.11 and 13.13; equipment lists; Summary",
      "Prepare and label an injection before the bedside routine. Then, with the client, confirm two identifiers and do the third check. The tables put the bedside routine before the preparation."
@@ -575,6 +580,11 @@
      "Never put a mask on a child under 2, or on anyone who cannot take it off without help. The step did not give this limit."
     ],
     [
+     "Clinical Skills, Chapter 16",
+     "Section 16.6; old Figure 16.17",
+     "A photo of a tube worn with a neck band was taken out, because it may show a laryngectomy and not a tracheostomy. The later figures in the chapter have new numbers."
+    ],
+    [
      "Clinical Skills, Chapter 17",
      "Section 17.1, evidence, Table 17.4 and Infants and children; Summary",
      "Breast milk with a fortifier added needs 6 hours of fasting. Only breast milk with nothing added is 4 hours. The table gave 4 hours for all breast milk."
@@ -716,6 +726,11 @@
     ],
     [
      "Clinical Skills, Chapter 20",
+     "Section 20.8, Tables 20.28 and 20.29; lifespan box",
+     "An expected death in a long-term care home is no longer listed under \"Stop\". The home still reports every death to the coroner, and its policy says when care of the body may start."
+    ],
+    [
+     "Clinical Skills, Chapter 20",
      "Figure 20.16",
      "The old Figure 20.16 showed a shallow latch as correct. The new drawings show a deep latch, with the chin in the breast."
     ],
@@ -840,7 +855,7 @@
     "Q19-19": "The stem is now a leg incision, not a fistula, and option D says leg. The key did not change. The rationale was read again.",
     "Q20-20": "New question on scoring an Apgar. The key is B: 2 + 1 + 1 + 1 + 1 = 6. The rationale explains all four options."
    },
-   "build": "6839e55113cb88e3"
+   "build": "74345d4462789525"
   },
   {
    "date": "2026-12-27",

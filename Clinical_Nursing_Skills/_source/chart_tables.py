@@ -975,7 +975,8 @@ True urine output | = 450 mL
 1. Pronounce | Say that death has occurred | Expected death: an RN or RPN who is competent, if the employer's policy allows it
 2. Certify | Sign the medical certificate of death | Physician or NP. An RN only in set cases, never in a hospital. Never an RPN
 3. Care for the body | Only when you know who is in charge. Is it a coroner's case? Ask before you move, wash or remove anything | The nurse
-Stop: tell the coroner | Violence, accident, fall, overdose or suicide. Sudden and unexpected. Possible negligence or malpractice. During or after pregnancy, and linked to it. Every death in a long-term care home | The coroner decides
+Stop: tell the coroner | Violence, accident, fall, overdose or suicide. Sudden and unexpected. Possible negligence or malpractice. During or after pregnancy, and linked to it | The coroner decides
+In a long-term care home | The home reports every death to the coroner, also an expected one. Follow the home's policy on when care of the body may start. If you are not sure, wait and ask | The person in charge of the home reports it
 Also call, within 1 hour | Trillium Gift of Life Network, 1-877-363-8456, if the person was 79 or younger, in a designated hospital | You do not raise donation with the family
 * Sources: CNO (n.d.); <em>Coroners Act</em>, s. 10; Trillium Gift of Life Network (2026b). These are common examples, not the whole list in the law.
 ## 20 twopaths Table 20.30
