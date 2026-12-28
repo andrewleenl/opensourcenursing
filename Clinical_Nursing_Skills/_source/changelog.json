@@ -840,7 +840,7 @@
     "Q19-19": "The stem is now a leg incision, not a fistula, and option D says leg. The key did not change. The rationale was read again.",
     "Q20-20": "New question on scoring an Apgar. The key is B: 2 + 1 + 1 + 1 + 1 = 6. The rationale explains all four options."
    },
-   "build": "9c2c730074d55d4f"
+   "build": "6839e55113cb88e3"
   },
   {
    "date": "2026-12-27",
@@ -1809,6 +1809,11 @@
      "Clinical Skills, Chapter 10",
      "Questions",
      "New question: 10-19. Options reworded or corrected in 10-11, 10-13. The answer key changed in 10-11."
+    ],
+    [
+     "Clinical Skills, Chapter 13",
+     "Section 13.4, mixing two insulins, step 2",
+     "Insulin detemir is no longer named among the insulins that are not mixed with NPH, because it is no longer sold in Canada."
     ],
     [
      "Clinical Skills, Chapter 13",
