@@ -20,7 +20,10 @@
 
      The two pages of the section (faculty/index.html and faculty/sign-in.html) are ordinary pages of the site.
 
+   The reviewer form's address, /api/review, also comes here and is answered by review.js.
    The rest of the site never runs this file: its pages are served directly, as before. */
+
+import { REVIEW, review } from './review.js';
 
 const AREA = '/faculty';
 const HOME = '/faculty/';
@@ -39,6 +42,7 @@ export default {
   async fetch(request, env) {
     const url = new URL(request.url);
     const path = url.pathname;
+    if (path === REVIEW) return review(request, env, url);
     // Anything else that reaches this file (an address with no page, for example) is answered by the site as usual
     if (path !== AREA && !path.startsWith(AREA + '/')) return env.ASSETS.fetch(request);
     try {
