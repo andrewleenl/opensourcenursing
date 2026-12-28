@@ -65,7 +65,7 @@ Older adults: a "normal" blood pressure can be a large drop for someone whose us
 
 The photo shows the test on the toe of a training manikin. You can use a fingertip or a nail bed.
 
-Mottling is a patchy, lace-like purple discolouration that usually starts around the knees and spreads outward as perfusion worsens. In shock it is an ominous sign. Lace-like patterns also have chronic and harmless causes, so interpret it with the rest of your assessment.
+Mottling is a patchy, lace-like purple discolouration that usually starts around the knees and spreads outward as perfusion worsens. In shock it is an ominous sign. In darker skin it may look darker, purple or grey, or be hard to see, so rely as well on skin temperature, clamminess and capillary refill. Lace-like patterns also have chronic and harmless causes, so interpret it with the rest of your assessment.
 
 Activity: students test their own capillary refill now, then again after holding something cold.` });
   S({ k: "6.1 Early warning scores", t: "Let the score call for help. Never let it stop you", max: 22, body: [
@@ -176,7 +176,7 @@ Ask: which of these five have you heard on a unit?` });
 
 Two large-bore IVs, 16 or 18 gauge, as ordered. In hemorrhage, limit initial crystalloid to about 1 L and move early to blood.
 
-Bleeding that is not massive: red cells to keep hemoglobin above 70 g/L, higher with ischemic heart disease (Thrombosis Canada, 2020). Massive bleeding: massive hemorrhage protocol, with red cells at the bedside within 10 minutes of activation, and temperature above 36 °C. Watch for low ionized calcium from citrate.
+Bleeding that is not massive: red cells to keep hemoglobin above 70 g/L, higher with ischemic heart disease (Thrombosis Canada, 2020). For stomach or duodenal bleeding that is not from varices, a guideline suggests a threshold of 80 g/L. Massive bleeding: massive hemorrhage protocol, with red cells at the bedside within 10 minutes of activation, and temperature above 36 °C. Watch for low ionized calcium from citrate.
 
 Tranexamic acid [antifibrinolytic]: as soon as possible and within 3 hours of injury or protocol activation. Not routine for gastrointestinal bleeding.
 
@@ -266,9 +266,9 @@ Position for comfort if the client is vomiting or in respiratory distress. A pre
 
 Salbutamol for wheeze that persists despite epinephrine. Avoid sedating antihistamines such as diphenhydramine. Glucocorticoids do not prevent biphasic reactions. No response to 2 or 3 doses and fluids: escalate to the critical care response team.
 
-Anaphylaxis can occur without skin signs. Beta-blockers can blunt the response to epinephrine.
+Anaphylaxis can occur without skin signs. In darker skin, flushing and the redness of hives can be hard to see, so look and feel for raised wheals and swelling. Beta-blockers can blunt the response to epinephrine.
 
-Observation: up to 15% of reactions are biphasic, returning 1 to 48 hours later. A mild reaction that settled after one dose is monitored for 2 hours from its onset; a client who needed two doses is monitored for 6 hours or overnight. Admit for at least 24 hours if severe, if more than two doses were needed, or if a drug was the cause. Document the allergy and report the reaction.` });
+Observation: up to 15% of reactions are biphasic, returning 1 to 48 hours later. A mild reaction that settled after one dose, with no symptoms for at least 1 hour, is monitored for 2 hours from its onset. A client who needed two doses, has severe or poorly controlled asthma, or lives alone or far from emergency care is monitored for 6 hours or overnight. Admit for at least 24 hours if severe, if more than two doses were needed, or if a drug was the cause. Document the allergy and report the reaction.` });
   d.q("q23", { k: "6.7 Check your understanding", t: "Who needs more teaching?", why: [["D", "Symptoms can return. Call 911 after using the auto-injector, even if you feel better"], ["Not A", "Correct: carry two, and check the expiry dates"], ["Not B", "Correct: it works through clothing"], ["Not C", "Correct: every provider needs to know"]],
     n: "Read the question aloud. Remind students that they are looking for the statement that is wrong.", na: `The home plan: carry two auto-injectors. Use one at the first sign of trouble breathing, throat tightness, tongue swelling, faintness, or hives with vomiting. Call 911. Lie down with your legs raised, or sit up if breathing is hard. Do not stand or walk until help arrives. If symptoms do not improve in 5 to 15 minutes, use the second one. Review the plan every year.
 
@@ -312,7 +312,7 @@ Chapter question 35: a colleague says, "He probably just needs to sleep it off."
   d.part("Care across all types");
   S({ k: "6.8 Ranked priorities", t: "The same order for every type of shock", max: 22, body: [
     { steps: ["**Airway and breathing:** open, suction, oxygen to target", "**Call for help,** then fluids, blood or drugs as ordered for the type", "**Find and treat the cause**", "**Monitor:** vital signs at least every 15 minutes, hourly urine, lactate", "**Prevent** complications", "**Comfort,** explain, involve the family"], cols: 2 },
-    { box: "key", b: "Hypotensive? Flat with legs raised, **unless** there is pulmonary edema or respiratory distress." }], src: "From Table 6.18 of the chapter.",
+    { box: "key", b: "Hypotensive? Flat, legs raised. **Side-lying** if vomiting or drowsy. **Sit up** if breathless." }], src: "From Table 6.18 of the chapter.",
     n: `The seventh priority in the table is to document and hand over: times of recognition, escalation, interventions and responses.
 
 A non-rebreather mask needs 10 to 15 L/min and a reservoir bag that stays inflated. A client who needs one needs urgent assessment by the team.

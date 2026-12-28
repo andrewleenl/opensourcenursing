@@ -116,7 +116,7 @@ Ask: how many of these risks does Mr. Morin have?` });
     { box: "teach", h: "PCA", b: "**Only the client** presses the button." }], src: "Sources: Nisbet and Mooney-Cotter (2009); Government of Alberta (n.d.).",
     n: `Pulse oximetry measures oxygenation, not ventilation. On oxygen, SpO₂ can stay normal while carbon dioxide rises. By the time saturation falls, the client may be close to respiratory arrest.
 
-Assess sedation and the rate and depth of breathing before and after every opioid dose. Use a validated scale such as the POSS, as your agency directs. Hold the opioid and notify the prescriber for unacceptable sedation. On the POSS, S, 1 and 2 are acceptable. Level 3 (frequently drowsy, drifts off during conversation) and level 4 (somnolent, little or no response) are unacceptable.
+Assess sedation and the rate and depth of breathing before and after every opioid dose. Use a validated scale such as the POSS, as your agency directs. Hold the opioid and notify the prescriber for unacceptable sedation. On the POSS, S, 1 and 2 are acceptable. Level 3 (frequently drowsy, drifts off during conversation) and level 4 (somnolent, little or no response) are unacceptable. At level 4, stop the opioid, call for help, stay with the client, support breathing and give naloxone per order or directive.
 
 PCA: a client who becomes too sleepy to press it does not get more opioid. That is the pump's built-in safety check. When a family or staff member presses it, that check is lost.
 
@@ -250,7 +250,7 @@ Do not use a finger probe on a limb with a blood pressure cuff or arterial line,
     { box: "ask", h: "Try it", b: "pH **7.26**, PaCO₂ **68**, HCO₃⁻ **30**, PaO₂ **86** on 6 L/min" },
     { box: "safety", h: "After a radial puncture", b: "**Firm pressure** for several minutes, longer with anticoagulants. Check the site and hand." },
     { box: "key", b: "Record the **device and flow**." }], src: "From section 12.5 of the chapter.",
-    n: `This is Mr. Morin's blood gas from 2210. Low pH with high PaCO₂: respiratory acidosis. The bicarbonate is raised, because he retains carbon dioxide from COPD, but the pH is still low. So it is acute-on-chronic respiratory acidosis.
+    n: `This is Mr. Morin's blood gas from 2205. Low pH with high PaCO₂: respiratory acidosis. The bicarbonate is raised, because he retains carbon dioxide from COPD, but the pH is still low. So it is acute-on-chronic respiratory acidosis.
 
 If the pH is back in the normal range, compensation is complete.
 
@@ -263,7 +263,7 @@ Before a radial puncture, assess collateral circulation per agency policy. PaO�
     { box: "ask", b: "Interpret the blood gas. Why do the two saturations differ? What do you say to her?" }],
     n: `T 38.9 °C, HR 112, BP 118/70, right lower lobe pneumonia. Bicarbonate is in mmol/L. She has no chronic lung disease and is a non-smoker. She has dark brown skin; her lips and the inside of her mouth are pink. The RN asked for the blood gas because her work of breathing seemed out of proportion to her saturation.
 
-Answers (chapter questions 21 to 23 and 25). Uncompensated respiratory alkalosis with hypoxemia. The oximeter is overestimating her saturation, a known bias in people with darker skin. Believe her: tell her that the blood test shows her oxygen is lower than the finger reading, and that you are going to act on how she feels. Give oxygen to her prescribed target of 92 to 96% and interpret SpO₂ with her respiratory rate, work of breathing and mental status.
+Answers (chapter questions 21 to 23 and 25). Uncompensated respiratory alkalosis with hypoxemia. The oximeter is overestimating her saturation, a known bias in people with darker skin. Believe her: tell her that the blood test shows her oxygen is lower than the finger reading, and that you are going to act on how she feels. Give oxygen to her prescribed target of 92 to 96% and interpret SpO₂ with her respiratory rate, work of breathing and mental status. Because her oximeter reads higher than her blood gas, ask the provider whether her target should be raised or guided by blood gases.
 
 If her muscles tire, carbon dioxide rises and oxygen falls further.` });
   S({ k: "12.5 Other tests", t: "Each test answers a different question", split: .56, max: 22, left: [

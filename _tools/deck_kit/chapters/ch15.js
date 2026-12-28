@@ -57,7 +57,7 @@ V/Q mismatch is the most common reason hypoxemia responds to oxygen.
 Ask students to name the mechanism for a client on a PCA pump who is hard to rouse. Answer: hypoventilation.` });
   S({ k: "15.1 What you will see", t: "Read the client before the monitor", max: 20, big: true, body: [
     { table: [["Cue", "It means", "What you do"], ["**Fast breathing,** neck muscles, tripod", "Heavier load", "Count a full minute. Sit up. Trend **every 15–30 minutes** when rising"], ["**New restlessness,** confusion", "Low oxygen or early high CO₂", "SpO₂ and **glucose first.** Do not sedate before assessing"], ["SpO₂ falling **despite more oxygen**", "Growing shunt", "Step up the device per order; **call the prescriber**"], ["**Drowsy,** headache, flushed", "CO₂ retained", "Blood gas; review opioids, sedatives"], ["**See-saw breathing**", "Diaphragm tiring", "**Urgent** escalation"], ["**Slow heart rate** in a hypoxic client", "**Pre-arrest**", "**Rapid response**"]], w: [3.8, 3.1, 5.3], less: 0 }], src: "From Table 15.5 of the chapter.",
-    n: `Never wait for cyanosis. It is a late and unreliable sign, especially with anemia or darker skin. Check the lips, tongue, conjunctivae, nail beds and palms rather than skin alone.
+    n: `Never wait for cyanosis. It is a late and unreliable sign, especially with anemia or darker skin. Check the lips, tongue, conjunctivae, nail beds and palms rather than skin alone. An oximeter can also read falsely high in darker skin: if the client looks worse than the number, act on the client and ask about a blood gas.
 
 Rising lactate, cool mottled limbs and low urine output mean that tissues are not getting enough oxygen: report urgently.
 
@@ -238,7 +238,7 @@ Try chapter question 27: a 44-year-old in a walk-in clinic.` });
     { box: "ask", b: "Why does this fit PE better than worsening pneumonia?" }], src: "From the Clinical Judgment box in section 15.5; SBAR structure after Toronto Rehabilitation Institute & Canadian Patient Safety Institute (2010).",
     n: `Mr. Peter Haldane, 71, was admitted 3 days ago with pneumonia, which was improving. He woke "short of breath and scared."
 
-Points to listen for: a sudden setback while his pneumonia was improving, new hypoxemia and tachycardia, no new chest findings, active cancer, no medication prophylaxis and a swollen calf.
+Points to listen for: a sudden setback while his pneumonia was improving, new hypoxemia and tachycardia, no new chest findings, active cancer, no medication prophylaxis and a swollen calf. His platelet count had recovered from 42 to 96 × 10⁹/L, above the usual limit of 50 for prophylaxis, but the dalteparin was never restarted.
 
 More of the call: "Saturation 93% now on 4 litres by nasal prongs. Chest is clear." "Would you like a CT pulmonary angiogram, ECG, troponin, BNP, blood gas and creatinine? Should we start anticoagulation? His platelet count this morning was 96."
 
@@ -317,7 +317,7 @@ Signs of bleeding: black or bloody stools, blood in urine, vomiting blood, sever
 Before this slide, ask chapter question 35: which client is most appropriate to assign to an RPN?` });
   S({ k: "15.6 Client teaching", t: "Going home on a blood thinner", max: 22, body: [
     { cards: [{ h: "Every day", c: "accent5", b: ["**Same time,** exactly as prescribed", "**Never double** a dose", "Do not stop without asking", "**Ask before** ibuprofen, ASA, herbal products"] }, { h: "Emergency department", c: "accent4", b: ["**Black** or bloody stools, blood in urine", "Bleeding that **will not stop**", "A **head injury**"] }, { h: "Call 911", c: "accent2", b: ["New or worse breathlessness, chest pain, **fainting,** coughing blood", "**Sudden severe headache**", "Weak on one side, trouble speaking"] }], dot: true }], src: "From the Patient Education box in section 15.6 of the chapter. See also Thrombosis Canada (2024).",
-    n: `ASA is acetylsalicylic acid [antiplatelet, salicylate]; ibuprofen [NSAID]. If you miss a dose, follow the instructions your pharmacist gave you. Take rivaroxaban with food. Treatment usually lasts at least 3 months. Tell every health care provider, dentist and pharmacist. Avoid contact sports; walking is encouraged. Call the same day for nosebleeds or gum bleeding that keeps coming back, unusual bruising, or a new swollen, painful leg.
+    n: `ASA is acetylsalicylic acid [antiplatelet, salicylate]; ibuprofen [NSAID]. If you miss a dose, follow the instructions your pharmacist gave you. Take rivaroxaban with food. Treatment usually lasts at least 3 months. Tell every health care provider, dentist and pharmacist. Avoid contact sports; walking is encouraged. Vomiting blood is also a reason to go to the emergency department. Call the same day for nosebleeds or gum bleeding that keeps coming back, unusual bruising, or a new swollen, painful leg.
 
 What to expect: most people feel much better within a month and close to normal within 3 to 6 months. Almost half of PE survivors report lasting breathlessness on exertion (Mendelson et al., 2026). Still short of breath a few months from now? Tell your provider.
 

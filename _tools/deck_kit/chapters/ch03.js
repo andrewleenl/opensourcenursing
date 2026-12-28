@@ -320,7 +320,7 @@ The other orders: oral rehydration solution as tolerated, sodium and potassium e
 
 The full call. S: "Mrs. Kowalski in room 8 is hypotensive at 84/52 sitting, heart rate 112, and she hasn't voided since she arrived three hours ago." B: "She's 81, admitted with norovirus gastroenteritis, on hydrochlorothiazide and ramipril. Sodium 152, potassium 3.0, creatinine more than double her baseline." A: "I think she's still volume depleted and her kidneys are under-perfused. She's more confused than her baseline." R: "Can you assess her with me now? The orders include a fluid bolus and a potassium infusion."
 
-The main orders: 0.9% sodium chloride 500 mL IV over 15 minutes, then reassess; premixed potassium chloride 20 mmol in 1000 mL 0.9% sodium chloride at 75 mL/h once urine output is confirmed; then dextrose 5% in 0.45% sodium chloride, at a rate set after the next sodium; hold hydrochlorothiazide and ramipril.` });
+The main orders: a second bolus of 0.9% sodium chloride, 500 mL IV over 15 minutes, then reassess (she had her first 500 mL in the emergency department); premixed potassium chloride 20 mmol in 1000 mL 0.9% sodium chloride at 75 mL/h once urine output is confirmed; then dextrose 5% in 0.45% sodium chloride, at a rate set after the next sodium; hold hydrochlorothiazide and ramipril.` });
 
   d.part("Potassium");
   S({ k: "3.4 Hypokalemia: below 3.5 mmol/L", t: "Muscles weaken and the heart becomes irritable", split: .5, max: 20, left: [{ fig: "f8" }], right: [
@@ -377,7 +377,7 @@ Insulin is high-alert. Hypoglycemia can occur hours later, so scheduled glucose 
 
 Follow the timing of monitoring in your agency's protocol. Have emergency equipment and calcium available when potassium is high.
 
-Emergency treatment of hyperkalemia needs RN involvement or RN care.
+Emergency treatment of hyperkalemia needs RN involvement or RN care. If the RN is not immediately available, the RPN calls the provider or the rapid response team directly.
 
 Doses and details. Calcium: 30 mL of 10% calcium gluconate over 10 minutes; some order sets start with 10 mL of 10% (1 g) and repeat it if the ECG has not improved, so follow your agency's order set. It works within minutes, but its effect lasts only 30 to 60 minutes, so further doses may be needed. Use a large vein, because leakage harms tissue. If glucose is below 7.0 mmol/L before treatment, follow the insulin with 10% dextrose at 50 mL/h for 5 hours. Salbutamol 10 to 20 mg by nebulizer is an add-on, never given on its own. Remove: a potassium binder such as sodium zirconium cyclosilicate (sodium polystyrene sulfonate, an older binder, takes hours to days and is never the only treatment in an emergency); a loop diuretic if the client is overloaded and the kidneys respond; dialysis for severe hyperkalemia in kidney failure.
 

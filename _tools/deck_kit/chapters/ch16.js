@@ -74,7 +74,7 @@ Low potassium makes cells more excitable and promotes dysrhythmias. High potassi
   S({ k: "16.1 Health history and assessment", t: "Ask, look, then count for a full minute", split: .66, max: 22, left: [
     { cards: [{ h: "Ask", c: "accent3", b: ["**Fainted** with no warning, on exertion or lying down? **Red flag**", "Palpitations: sudden start and stop?"] }, { h: "Look", c: "accent5", b: ["Alert or confused? Pale, sweating?", "Neck veins at **45°:** more than **3 cm** above the sternal angle"] }], dot: true },
     { box: "key", h: "Irregular pulse?", b: "Count **apically for 60 seconds** while a colleague counts the radial pulse. Apical minus radial is the **pulse deficit**." }], right: [{ fig: "f3" }], src: "Source: Doyle & McCutcheon (2015), for neck veins.",
-    n: `Altered mentation is one of the earliest signs that a rhythm is reducing brain perfusion.
+    n: `Altered mentation is one of the earliest signs that a rhythm is reducing brain perfusion. In darker skin, look for pallor and cyanosis in the conjunctivae, inside the lips and mouth, the nail beds and the palms; the skin may look grey or ashen. Rely as much on skin temperature, moisture and capillary refill as on colour.
 
 Other history: dyspnea, number of pillows, swelling; stroke or TIA symptoms; all medications and substances, including alcohol, caffeine, cannabis and stimulants. Sudden start and stop suggests SVT, irregular fluttering suggests AF, and a skip then a thump suggests premature beats. Red flag fainting may mean a dangerous bradycardia or ventricular tachycardia.
 

@@ -86,7 +86,7 @@ A person with macular degeneration may walk safely along a hallway because side 
 
 Mrs. Doucette's glasses and hearing aid are still at home. Who will ask Lisa to bring them?` });
   S({ k: "8.1 Red flags", t: "What you find, and what you do", max: 20, big: true, body: [
-    { table: [["You find", "You do"], ["**Sudden** drowsiness, agitation or change in consciousness", "Airway, breathing, SpO₂, **glucose**; notify the MRP immediately"], ["Systolic BP **below 90,** or **40 or more** below usual", "Rapid response or urgent review; hold BP drugs and diuretics pending review"], ["Respiratory rate **25 or more,** or SpO₂ below target", "Sit up; oxygen per order; urgent review or rapid response"], ["New weakness, facial droop or speech change", "**Stroke protocol** immediately; time last known well"], ["Head strike on an **anticoagulant**", "Neurological checks; notify promptly; expect urgent CT"], ["Urine below 0.5 mL/kg/h for 6 h, or no void for 8 h with a palpable bladder", "Bladder scan; notify the provider"]], w: [5.6, 6.2], less: 0 }], src: "From Table 8.5 of the chapter. MRP: most responsible provider.",
+    { table: [["You find", "You do"], ["**Sudden** drowsiness, agitation or change in consciousness", "Airway, breathing, SpO₂, **glucose**; notify the MRP immediately"], ["Systolic BP **below 90,** or **40 or more** below usual", "Rapid response or urgent review; hold BP drugs and diuretics pending review"], ["Respiratory rate **25 or more,** or SpO₂ below target", "Sit up; oxygen per order; urgent review or rapid response"], ["New weakness, facial droop or speech change", "**Stroke protocol** immediately; time last known well"], ["Head strike on an **anticoagulant**", "Neurological checks; notify promptly; expect urgent CT"], ["Urine below 0.5 mL/kg/h for **2 h in a row**, or no void for 8 h with a palpable bladder", "Bladder scan; notify the provider"]], w: [5.6, 6.2], less: 0 }], src: "From Table 8.5 of the chapter. MRP: most responsible provider.",
     n: `Because older adults have little reserve, they can move from "a bit off" to critically ill quickly. Combine any early warning score with what you see and what the family tells you.
 
 Call the rapid response team if the client is hard to rouse or vital signs meet criteria. For a suspected stroke, activate the stroke protocol or rapid response.
@@ -98,9 +98,9 @@ Possible causes. Change in consciousness: delirium from sepsis, low oxygen, low 
     { table: [["Medication", "Why it is risky", "When to hold, or what to do"], ["Zopiclone, lorazepam", "Delirium, falls, hip fracture; slow breathing with opioids", "Drowsy or **newly confused**"], ["Diphenhydramine, oxybutynin", "Confusion, retention, constipation", "Ask the prescriber for an **alternative**; review the reason"], ["Hydromorphone, morphine", "Sedation, slow breathing. **High-alert**", "Hard to rouse, or rate below the agency threshold (often 10)"], ["Furosemide", "Dehydration, night-time falls", "Systolic below 90 or **potassium below 3.5**"], ["Bisoprolol", "**Hides** a fast heart rate", "Heart rate below 50 or systolic below 90"], ["Insulin, gliclazide", "Low glucose looks like confusion. **High-alert**", "Fasting or not eating: hold or adjust per order"]], w: [3.4, 4.2, 4.6], less: 0 }], src: "From Table 8.6 of the chapter. Hold parameters are common examples: follow the order and agency policy.",
     n: `Classes: zopiclone [non-benzodiazepine hypnotic]; lorazepam [benzodiazepine]; diphenhydramine [first-generation antihistamine]; oxybutynin [antimuscarinic]; hydromorphone, morphine [opioid agonists]; furosemide [loop diuretic]; bisoprolol [beta-1 selective blocker]; insulin [antidiabetic hormone]; gliclazide [sulfonylurea].
 
-Zopiclone and lorazepam: taper long-term use, do not stop abruptly. A benzodiazepine is still appropriate for alcohol withdrawal. Hydromorphone and morphine are high-alert: independent double-check per policy. Check the pain score and sedation score before and after each dose, plus respiratory rate and SpO₂. Opioids: start low and go slow, scheduled acetaminophen as the base, bowel regimen from the first dose. Morphine builds up in kidney impairment. Bisoprolol: check the apical heart rate and blood pressure before giving. Do not stop abruptly unless ordered.
+Zopiclone and lorazepam: taper long-term use, do not stop abruptly. The zopiclone dose for an older adult should not exceed 5 mg. A benzodiazepine is still appropriate for alcohol withdrawal. Hydromorphone and morphine are high-alert: independent double-check per policy. Check the pain score and sedation score before and after each dose, plus respiratory rate and SpO₂. Opioids: start low and go slow, scheduled acetaminophen as the base, bowel regimen from the first dose. Morphine builds up in kidney impairment. Bisoprolol: check the apical heart rate and blood pressure before giving. Do not stop abruptly unless ordered.
 
-Apixaban and warfarin are high-alert too: watch for bleeding, hemoglobin and creatinine, and INR for warfarin. Falls are not by themselves a reason to stop an anticoagulant. That is a prescriber decision.
+Apixaban and warfarin are high-alert too: watch for bleeding, hemoglobin and creatinine, and INR for warfarin. Ibuprofen, naproxen and ketorolac: question the order if the client has kidney impairment or heart failure, or takes an anticoagulant. Falls are not by themselves a reason to stop an anticoagulant. That is a prescriber decision.
 
 Haloperidol and quetiapine [antipsychotics]: sedation, falls, aspiration, QT prolongation, and a higher death rate in people with dementia. Avoid haloperidol in Parkinson disease and Lewy body dementia.
 
@@ -242,7 +242,7 @@ Warning signs of aggression: pacing, a louder or changed voice, swearing, glarin
 
 Restraints may be physical, chemical (drugs given to control behaviour) or environmental (locked doors). They do not reliably prevent falls or injuries. They increase agitation, delirium, pressure injuries and serious injury, including strangulation.
 
-Alternatives: treat the cause, family or a trained sitter, a low bed with floor mats, regular toileting, hiding IV lines, removing unneeded devices. If a restraint is used, it is the least restrictive option for the shortest possible time. Monitor and reassess often, and document. Health Care Consent Act rules apply when restraint is part of a plan of treatment.
+Alternatives: treat the cause, family or a trained sitter, a low bed with floor mats, regular toileting, hiding IV lines, removing unneeded devices. If a restraint is used, it is the least restrictive option for the shortest possible time. Monitor and reassess often, and document. Fasten ties with a quick-release knot to a part of the bed frame that moves with the client, never to a bed rail. Check circulation, skin and breathing, and release at regular intervals. Health Care Consent Act rules apply when restraint is part of a plan of treatment.
 
 Choosing Wisely Canada (2017) recommends against antipsychotics as the first choice for behavioural symptoms of dementia.` });
 
@@ -303,14 +303,14 @@ Fractures inside the capsule can cut off the blood supply to the femoral head, s
 
 Before surgery: scheduled acetaminophen, cautious opioid doses, fluid and electrolyte balance. Delirium screening within 8 hours of arrival is an Ontario quality measure. A long lie causes dehydration, hypothermia, pressure damage and muscle breakdown that can injure the kidneys.
 
-After surgery: weight bearing as tolerated unless the surgeon orders otherwise. Prevent delirium, clots, pneumonia, pressure injury, constipation and retention. Dislocation precautions depend on the surgical approach and orders.
+After surgery: weight bearing as tolerated unless the surgeon orders otherwise. Prevent delirium, clots, pneumonia, pressure injury, constipation and retention. Dislocation precautions depend on the surgical approach and orders. Sudden severe hip pain, a shortened and rotated leg and inability to move it suggest dislocation: keep the client in bed and notify the surgeon.
 
 A person with a hip or spine fragility fracture is at high risk, and treatment is recommended: alendronate or zoledronic acid [bisphosphonates] (Morin et al., 2023).` });
   S({ k: "8.5 Client teaching", t: "Going home after a hip fracture", max: 22, split: .5, left: [
     { cards: [{ h: "Every day", c: "accent5", b: ["Alendronate **on waking**, full glass of plain water, **30 minutes** before food or pills; stay upright", "Walker or cane **every time** you walk", "Sit a minute before standing", "Night lights on, rugs gone"] }], dot: true }], right: [
     { box: "safety", h: "Call 911", b: "You fall and **hit your head** while on a blood thinner" },
     { box: "teach", h: "Call your provider", b: "The leg is more swollen, red or painful; the wound leaks or opens; you have a fever" }], src: "From the Patient Education box in section 8.5 of the chapter.",
-    n: `At least 30 minutes before food or other medicines.
+    n: `At least 30 minutes before food or other medicines, and stay upright for at least 30 minutes afterward.
 
 Call 911 for a head strike on a blood thinner especially if there is then a headache, vomiting, drowsiness, confusion or weakness.
 
@@ -338,7 +338,7 @@ Back to Mrs. Doucette: 3 cm of non-blanchable redness, skin intact. What stage? 
     { box: "safety", h: "Skin tear", b: "Ease a viable flap back. Non-adherent dressing with an **arrow**. **No adhesive strips.**" }], right: [{ fig: "f10" }], src: "Sources: Bergstrom et al. (1987); LeBlanc et al. (2018).",
     n: `The sacrum, coccyx and heels are the most common sites in hospitalized older adults. Red marks show lying on the back; blue marks show side-lying.
 
-Keep the head of the bed at or below 30 degrees when it is safe. Use high-specification foam for at-risk clients, or a powered surface for higher risk. The surface adds to repositioning; it does not replace it. Avoid layers of pads. Involve the dietitian. Check under tubing, masks, catheters, splints and stockings at least each shift.
+Keep the head of the bed at or below 30 degrees when it is safe. Use high-specification foam for at-risk clients, or a powered surface for higher risk. The surface adds to repositioning; it does not replace it. Avoid layers of pads. Do not massage or rub reddened skin over a bony prominence, because this damages fragile tissue. Involve the dietitian. Check under tubing, masks, catheters, splints and stockings at least each shift.
 
 The Braden Scale runs from 6 to 23, and lower scores mean higher risk. A low moisture score calls for a continence and skin-care plan; a low nutrition score calls for a dietitian. Reassess when the condition changes.
 

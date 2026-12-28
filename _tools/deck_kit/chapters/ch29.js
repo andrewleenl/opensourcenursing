@@ -215,7 +215,7 @@ Before this slide, ask chapter question 31.` });
   S({ k: "29.6 Breast lumps", t: "No new lump is assumed to be benign", max: 21, body: [
     { cards: [{ h: "Most lumps are not cancer", c: "accent5", b: ["**Fibrocystic changes:** tender before a period", "**Fibroadenoma:** smooth, firm, moves freely"] }, { h: "Suspicious", c: "accent2", b: ["**Painless, hard, irregular,** does not move freely", "**Dimpling,** nipple pulled in, **pitted skin**", "**Bloody discharge** from one nipple; axillary lump"] }], dot: true },
     { box: "key", h: "Screening in Ontario: ages 40 to 74, for people without symptoms", b: "**A client with a lump needs diagnostic assessment,** not a screening appointment." }], src: "From section 29.6 of the chapter. On screening: Ontario Health (2024).",
-    n: `Pain does not rule out cancer. Mastitis is infection: a hot, red, painful area with fever.
+    n: `Pain does not rule out cancer. Mastitis is infection: a hot, red, painful area with fever. On darker skin it may look darker, purple or grey-brown. Inflammatory breast cancer can look the same, usually without a lump: report promptly if the signs do not clear with antibiotics.
 
 In Ontario, women, Two-Spirit, trans and non-binary people aged 40 to 74 can book a screening mammogram without a referral; those aged 40 to 49 are encouraged to decide with a provider first. Routine, structured breast self-examination is not taught as a screening test (Klarenbach et al., 2018). Clients are encouraged to know how their breasts normally look and feel, and to report any change promptly.
 
@@ -237,7 +237,7 @@ Five minutes after the first report: heart rate 118, blood pressure 98/58, and t
 
 Priorities in order: bleeding and hematoma; a working drain, with the bulb compressed, emptied and recorded each shift; the flap after reconstruction; pain, nausea and breathing; arm and shoulder movement; infection and adjustment.
 
-Flap: pale and cool suggests too little arterial blood; dusky and swollen with fast refill suggests blocked venous drainage. Either can destroy the flap within hours. On darker skin, colour change is harder to see: rely more on temperature, firmness, capillary refill and the Doppler signal.
+Flap: pale and cool suggests too little arterial blood; dusky and swollen with fast refill suggests blocked venous drainage. Either can destroy the flap within hours. On darker skin, colour change is harder to see: rely more on temperature, firmness, capillary refill and the Doppler signal. For infection on darker skin, look for an area that is darker, purple or grey-brown, and feel for warmth, firmness and tenderness.
 
 Going home: empty the bulb at the same times each day, squeeze it flat before closing the plug, and write down amount and colour. Go to the emergency department if the area swells quickly or becomes tense; the drain suddenly fills with bright red blood; fever with a red, hot wound; one leg swollen and painful; chest pain or sudden shortness of breath.
 
@@ -290,7 +290,7 @@ The chapter's priority: let the client choose when to look at the surgical site,
   S({ k: "29.7 Sudden scrotal pain", t: "Torsion or epididymitis? Think torsion first", max: 21, body: [
     { table: [["", "Testicular torsion", "Epididymitis"], ["**Onset**", "**Sudden,** often waking the client", "**Gradual,** hours to days"], ["**Nausea, vomiting**", "**Common**", "Uncommon"], ["**Fever, pain on urination, discharge**", "Absent", "**Often present**"], ["**Testis**", "**High or sideways**", "Normal position; tender behind"], ["**Cremasteric reflex**", "**Usually absent**", "Usually present"], ["**Treatment**", "**Operating room within hours**", "**Antibiotics**"]], w: [3.8, 4.4, 4.2], less: 0 },
     { box: "key", b: "The features **overlap**. If torsion **cannot be ruled out,** manage as torsion." }], src: "From Table 29.10 and section 29.7 of the chapter.",
-    n: `In torsion the spermatic cord twists: the veins block first, then the artery. The cremasteric reflex is the normal rise of the testis when the inner thigh on the same side is stroked. Torsion pain may be felt in the lower abdomen.
+    n: `In torsion the spermatic cord twists: the veins block first, then the artery. The cremasteric reflex is the normal rise of the testis when the inner thigh on the same side is stroked. A reflex that is present does not rule out torsion. Torsion pain may be felt in the lower abdomen.
 
 Torsion is more common under age 20 but also occurs in adults. Epididymitis is the most common cause of scrotal pain in adults; chlamydia and gonorrhea are the usual causes in sexually active clients. For an STI cause: ceftriaxone 500 mg IM once plus doxycycline 100 mg twice daily for 10 to 14 days; when bowel bacteria are also likely, levofloxacin is used in place of doxycycline. Reassess after 48 hours. Partners are notified, tested and treated. Supportive care: scrotal support, cold packs and ibuprofen.
 

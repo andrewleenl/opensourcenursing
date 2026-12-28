@@ -64,11 +64,11 @@ Before this slide, ask chapter question 28.` });
     { stat: "4000 mg", b: "**Maximum adult dose in 24 hours** on Canadian non-prescription labels" },
     { cards: [{ h: "Before any dose", c: "accent5", b: ["Add up **every active order**", "Add what was taken **at home** in the last 24 hours"] }, { h: "Ask for a lower limit", c: "accent4", b: ["**Chronic liver disease, heavy alcohol use**", "**Low body weight, malnutrition**"] }], dot: true },
     { box: "safety", h: "Reported an overdose, but looks well?", b: "**Immediate assessment. Report at once.** The antidote, **acetylcysteine,** works best when started early." }], src: "Source: Health Canada (2016), for dosing. Other points from section 26.1.",
-    n: `Accidental overdose often happens with several products that each contain acetaminophen [non-opioid analgesic and antipyretic]: a combination opioid, a cold remedy and a regular pain reliever. In hospital the same risk arises when an as-needed order and a combination product are both active. Clarify the lower daily limit with the prescriber.
+    n: `Accidental overdose often happens with several products that each contain acetaminophen [non-opioid analgesic and antipyretic]: a combination opioid, a cold remedy and a regular pain reliever. In hospital the same risk arises when an as-needed order and a combination product are both active. Clarify the lower daily limit with the prescriber. For people with cirrhosis the usual limit is 2000 mg in 24 hours.
 
 Acetaminophen is the leading cause of serious liver injury in Canada (Health Canada, 2015). A small part of each dose becomes a toxic by-product that glutathione neutralizes. Fasting, malnutrition and chronic heavy alcohol use lower glutathione.
 
-The first hours can be symptom-free or bring only nausea. Teach clients to read ingredient lists. Children under 12 are dosed by weight, not age, when the weight is known, with the dosing device supplied.
+The first hours can be symptom-free or bring only nausea. Record the product, amount and time taken. Expect a blood level at least 4 hours after the overdose, and acetylcysteine started without waiting for the results; it protects the liver best within 10 hours. Teach clients to read ingredient lists. Children under 12 are dosed by weight, not age, when the weight is known, with the dosing device supplied.
 
 Before this slide, ask chapter question 17.` });
   S({ k: "26.1 Check your understanding", t: "How much acetaminophen in 24 hours?", max: 21, body: [
@@ -197,7 +197,7 @@ Before this slide, ask chapter question 8, then chapter question 9 (RN).` });
     { box: "deeper", h: "Going deeper · RN required, PN optional", b: "During albumin 25%: **new crackles, rising respiratory rate, falling SpO₂** mean **fluid overload**. Stop the infusion and notify." }], src: "From section 26.4 of the chapter. On treatment: Biggins et al. (2021).",
     n: `Spontaneous bacterial peritonitis, SBP, is infection of the ascitic fluid, usually from gut bacteria. The sodium limit is about 2 g, or 90 mmol, a day. Spironolactone [mineralocorticoid receptor antagonist, potassium-sparing diuretic]; furosemide [loop diuretic].
 
-Albumin [colloid volume expander] prevents a drop in blood pressure and kidney injury.
+Albumin [colloid volume expander] prevents a drop in blood pressure and kidney injury. It is a blood product: follow your hospital's policy, including consent.
 
 Going Deeper: SBP is diagnosed when ascitic fluid neutrophils exceed 0.25 × 10⁹/L. Michel's count was 0.62. Albumin doses: 6 to 8 g for every litre removed when more than 5 L is drained; in SBP, 1.5 g/kg on day 1 and 1 g/kg on day 3. Low sodium is corrected slowly, about 4 to 6 mmol/L in 24 hours, to avoid brain injury.
 
@@ -222,7 +222,7 @@ Then try chapter question 16. RN level, before this slide: chapter question 21.`
     { box: "safety", h: "Emergency department or 911", b: "**Vomiting blood** or coffee grounds. **Black stools.** **Confused or very sleepy.** Fever or new belly pain. Very little urine." }], src: "From the Patient Education box in section 26.4.",
     n: `Weigh after voiding and before breakfast. Call the clinic if weight goes up by the amount the team gives you. Do not cut out protein unless the liver team says so. Family members should watch for confusion.
 
-Lactulose protects the brain. Ibuprofen and naproxen [NSAIDs] can harm the kidneys and cause bleeding.
+Lactulose protects the brain. Ibuprofen and naproxen [NSAIDs] can harm the kidneys and cause bleeding. The acetaminophen limit is usually no more than 2000 mg a day.
 
 Ask about hepatitis A and B, influenza and pneumococcal vaccines, and keep the liver ultrasound appointments every 6 months.
 
@@ -254,7 +254,7 @@ Before this slide, ask chapter question 31.` });
   S({ k: "26.6 Biliary care", t: "Find sepsis and blockage early", max: 21, body: [
     { cards: [{ h: "Cholecystitis", c: "accent3", b: ["IV fluids, pain relief, antibiotics", "**Gallbladder out,** usually same admission", "**Shoulder-tip pain** from gas is common"] }, { h: "Duct stone: ERCP", c: "accent4", b: ["Afterwards watch for **pain, bleeding, pancreatitis**", "**Black stools with a rising heart rate:** act now"] }], dot: true },
     { box: "safety", h: "Rapid response or most responsible provider, immediately", b: "**Shaking chills and jaundice, low BP, new confusion,** lactate above 2 or falling urine: **cholangitis with sepsis**. Severe pain to the back with rising lipase. **Sudden rigid abdomen.**" }], src: "From section 26.6 of the chapter.",
-    n: `ERCP is endoscopic retrograde cholangiopancreatography. Draw blood cultures before antibiotics when ordered, and report a high INR before any procedure. Confirm NPO status and consent.
+    n: `ERCP is endoscopic retrograde cholangiopancreatography. Afterwards, also monitor the airway and gag reflex, as after any upper endoscopy. Draw blood cultures before antibiotics when ordered, and report a high INR before any procedure. Confirm NPO status and consent.
 
 In acute cholangitis, antibiotics are started at once. In moderate or severe cholangitis, or when antibiotics are not working, infected bile must be drained (Miura et al., 2018), usually by ERCP.
 
@@ -270,7 +270,7 @@ Before this slide, ask chapter question 29.` });
 
 Other causes: very high triglycerides, some medications, ERCP. Lipase does not show severity, so it is not used to track recovery or decide when the client can eat.
 
-Also watch for high blood glucose, crackles, and a positive Chvostek or Trousseau sign. For signs of low calcium, check the calcium, start cardiac monitoring if it is low and replace it as prescribed. Assess breathing every 1 to 4 hours, keep the head of the bed up and escalate early. Bluish colour around the umbilicus (Cullen sign) or on the flanks (Grey Turner sign) is uncommon but a sign of severe disease: escalate.
+Also watch for high blood glucose, crackles, and a positive Chvostek or Trousseau sign. For signs of low calcium, check the calcium, start cardiac monitoring if it is low and replace it as prescribed. Assess breathing every 1 to 4 hours, keep the head of the bed up and escalate early. Bluish colour around the umbilicus (Cullen sign) or on the flanks (Grey Turner sign) is uncommon but a sign of severe disease: escalate. On darker skin, look for a patch that is darker, purple or grey compared with the skin nearby, and feel for tenderness or firmness.
 
 Before this slide, ask chapter question 23.` });
   S({ dark: true, k: "Priya Sharma · Case 2, severe pain after a large meal", t: "Is she getting enough fluid?", max: 21, body: [
@@ -285,7 +285,7 @@ Then try chapter question 27: put the steps in order.` });
   S({ k: "26.7 First 48 hours", t: "Fluid, breathing, pain, then early food", max: 21, body: [
     { steps: ["**Circulation:** IV fluids as prescribed; vital signs and urine **hourly early on**", "**Breathing:** failure can come from inflammation or **too much fluid**", "**Pain:** opioid with sedation and breathing checks", "**Glucose, calcium, potassium**", "**Feed early:** low-fat solids within **24 to 48 hours** if mild, as tolerated"] },
     { box: "safety", h: "Rapid response or most responsible provider, immediately", b: "**Systolic below 90. Rising oxygen need or respiratory distress. Urine below 0.5 mL/kg/h or falling hour by hour,** rising creatinine. **New confusion.** Lactate above 2. **Fever with jaundice.**" }], src: "From section 26.7 of the chapter. On fluids and feeding: Tenner et al. (2024).",
-    n: `Guidance suggests moderately aggressive lactated Ringer's [isotonic crystalloid] rather than normal saline. Watch closely for overload, especially with heart or kidney disease. Hold and clarify fluids for crackles, a rising oxygen need, or edema with signs of overload.
+    n: `Guidance suggests moderately aggressive lactated Ringer's [isotonic crystalloid] rather than normal saline. That means no more than about 1.5 mL/kg/h to start, with a 10 mL/kg bolus first if the client is low on fluid; larger volumes caused more overload and worked no better. Watch closely for overload, especially with heart or kidney disease. Hold and clarify fluids for crackles, a rising oxygen need, or edema with signs of overload.
 
 Hydromorphone: high-alert; hold for increasing sedation or a respiratory rate below the limit in the order. Insulin: high-alert, independent double-check as policy requires. Hold and clarify for a low capillary glucose, and follow the hypoglycemia protocol.
 

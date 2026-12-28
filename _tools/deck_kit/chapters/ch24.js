@@ -70,7 +70,7 @@ Volume loss activates aldosterone, so the kidneys excrete potassium and more hyd
 
 Metoclopramide: watch for restlessness (akathisia), dystonia and drowsiness; the risk of tardive dyskinesia rises with longer use. It can worsen Parkinson disease, so it is given cautiously, if at all, to a client who has it.
 
-Domperidone [peripheral dopamine antagonist prokinetic]: before giving, check for a prolonged QTc, heart disease such as heart failure, low potassium or magnesium, and other QT-prolonging drugs. The maximum is 10 mg three times a day, for the shortest time.
+Domperidone [peripheral dopamine antagonist prokinetic]: before giving, check for a prolonged QTc, heart disease such as heart failure, low potassium or magnesium, and other QT-prolonging drugs. Hold and notify if any is present. It is not given in suspected GI bleeding, obstruction or perforation. The maximum is 10 mg three times a day, for the shortest time.
 
 Before this slide, ask chapter question 13.` });
   S({ k: "24.2 The mouth", t: "A painful mouth is a fast route to poor intake", split: .56, max: 21, left: [
@@ -112,7 +112,7 @@ Assess aspiration risk with regurgitation, especially at night.` });
 
 After a barium swallow, encourage fluids and watch for constipation.
 
-Then try chapter question 17, RN level: a 64-year-old with early fullness, weight loss and anemia.` });
+Then try chapter question 17, RN level: a 64-year-old with early fullness, weight loss and anemia. Early fullness is a sign of gastric cancer and is reported in the same way as the alarm features.` });
   S({ k: "24.3 Treatment and teaching", t: "Morning pill, smaller meals, bed raised", max: 21, body: [
     { cards: [{ h: "Pantoprazole", c: "accent5", b: ["**In the morning,** before, with or after breakfast. **Swallow whole**", "Long term: low B12 and magnesium, **C. difficile**", "Ask at each encounter: **still needed?**"] }, { h: "Living with reflux", c: "accent3", b: ["Finish eating **2 to 3 hours** before lying down", "**Blocks or a wedge,** not extra pillows", "Quit smoking; lose excess weight"] }], dot: true },
     { box: "teach", h: "Call 911", b: "**Chest pain,** especially if it spreads to the arm, jaw or back, or comes with shortness of breath or sweating" }], src: "Sources: Takeda Canada Inc. (2026), for timing; Farrell et al. (2017), for long-term use.",
@@ -184,7 +184,7 @@ Whole blood is lost, so the concentration does not change at first. It falls ove
 
 Going Deeper, RN required and PN optional: shock index is heart rate divided by systolic pressure. As heart rate rises from 88 to 118 and systolic pressure falls from 128 to 102, it climbs from 0.69 to 1.16. The rising trend shows that compensation is being used up.
 
-Inspect emesis and stool yourself. Measure orthostatic vital signs only if the client is stable and it is safe.` });
+Inspect emesis and stool yourself. On dark skin, look for pallor in the conjunctivae, the inside of the lips and mouth, the nail beds and the palms. Measure orthostatic vital signs only if the client is stable and it is safe.` });
   S({ dark: true, k: "Gordon Lavoie · one hour after admission", t: "“I feel like I'm going to pass out”", max: 21, body: [
     { vit: [["Heart rate", "122", "was 108", "bad"], ["Blood pressure", "96/58", "was 112/68", "bad"], ["Hemoglobin", "84", "was 98", "bad"], ["Lactate", "3.1", "0.5–2.5", "bad"], ["Urine", "20 mL", "past hour", "bad"], ["SpO₂", "94%", "room air", "bad"]] },
     { p: "He vomits about **300 mL of coffee-ground material streaked with bright red blood**. He is restless; his skin is cool and clammy. Then he retches again and is **drowsier than 15 minutes ago**. One 20-gauge IV." },

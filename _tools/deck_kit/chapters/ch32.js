@@ -97,7 +97,7 @@ A client with a falling GCS travels to CT with a nurse who can manage the airway
 
 Collars and breathing-tube ties must not press on the jugular veins. If the spine is not yet cleared, use reverse Trendelenburg and keep time flat short. The usual fluid is isotonic sodium chloride 0.9% [isotonic crystalloid].
 
-Phenytoin [hydantoin anticonvulsant] is recommended to reduce early seizures, within 7 days, but not late ones. Many Canadian centres use levetiracetam [anticonvulsant].
+An anticonvulsant may be ordered for 7 days or less to reduce early seizures; it does not prevent late ones. When one is used, levetiracetam [anticonvulsant] is suggested over phenytoin [hydantoin anticonvulsant] (Frontera et al., 2024).
 
 For mild to moderate injury with bleeding on CT, tranexamic acid [antifibrinolytic] given within 3 hours may reduce deaths from head injury. The benefit was seen in a subgroup of one large trial, so its use follows local protocol (CRASH-3 Trial Collaborators, 2019). Document the time of injury precisely.
 
@@ -359,7 +359,7 @@ Advanced, optional for PN students: IV lorazepam is given no faster than 2 mg/mi
 Before this slide, ask chapter question 35 (RN).` });
   S({ k: "32.9 Living with seizures", t: "Going home: what the person needs to know", max: 21, body: [
     { cards: [{ h: "Every day", c: "accent5", b: ["Medication **on time.** Do not **skip, double or stop** doses", "**Protect sleep.** Ask about alcohol", "Keep a **seizure diary**"] }, { h: "Until it is cleared", c: "accent4", b: ["**No driving, no swimming,** nothing that would put you or others at risk"] }], dot: true },
-    { box: "teach", h: "Teach family and friends first aid. Call 911 for", b: "**A seizure over 5 minutes. A second before recovery. Not back to usual 5 to 10 minutes after it stops. Trouble breathing or waking. An injury.**" }], src: "Sources: Emergency Care BC (2023); Epilepsy Ontario (n.d.-a, n.d.-e).",
+    { box: "teach", h: "Teach family and friends first aid. Call 911 for", b: "**A seizure over 5 minutes. A second before recovery. Not improving toward usual 5 to 10 minutes after it stops. Trouble breathing or waking. An injury.**" }], src: "Sources: Emergency Care BC (2023); Epilepsy Ontario (n.d.-a, n.d.-e).",
     n: `Clearance comes from the health care provider. If a dose is missed or the supply is running out, the person asks the pharmacist or prescriber. Someone who may be dependent on alcohol gets medical advice before cutting down, because withdrawal can cause seizures.
 
 The diary holds the date, time, length and recovery, with sleep, missed doses and illness. The medication helps many people control their seizures but may not stop every one.
@@ -373,5 +373,5 @@ Before this slide, ask chapter question 36.` });
 Closing activity, two minutes: in pairs, one person is a client with a C6 injury and a pounding headache; the other says out loud what they do, in order.
 
 For next time: Case 1 and Case 2 online, and the practice questions for sections 32.1 to 32.9.`);
-  d.closing(["ALS Society", "Alzheimer Society", "Bausch", "Carney", "College of Nurses of Ontario. (2026b)", "College of Nurses of Ontario. (2025)", "College of Nurses of Ontario. (2026a)", "CRASH-3", "Eli Lilly", "Emergency Care BC. (2021", "Emergency Care BC. (2023", "Epilepsy Ontario. (n.d.-a)", "Epilepsy Ontario. (n.d.-b)", "Epilepsy Ontario. (n.d.-c)", "Epilepsy Ontario. (n.d.-e)", "Epilepsy Ontario. (n.d.-f)", "Fehlings, M. G., Tetreault", "Fehlings, M. G., Wilson", "Grimes", "Guidelines and Protocols", "Huntington Society", "Kwon", "Leonhard", "Marshall", "McGinley", "Narayanaswami", "Parachute", "Public Health Agency of Canada. (2020)", "Public Health Agency of Canada. (2024", "Public Health Agency of Canada. (2025", "Rupp", "Salaheen", "Sandoz Canada. (2023)", "Shahrizaila", "Sheikh", "Shoesmith", "Stiell, I. G., Wells, G. A., Vandemheen, K., ", "Stiell, I. G., Wells, G. A., Vandemheen, K. L.", "Thorogood", "Zeiler"]);
+  d.closing(["ALS Society", "Alzheimer Society", "Bausch", "Carney", "College of Nurses of Ontario. (2026b)", "College of Nurses of Ontario. (2025)", "College of Nurses of Ontario. (2026a)", "CRASH-3", "Eli Lilly", "Emergency Care BC. (2021", "Emergency Care BC. (2023", "Epilepsy Ontario. (n.d.-a)", "Epilepsy Ontario. (n.d.-b)", "Epilepsy Ontario. (n.d.-c)", "Epilepsy Ontario. (n.d.-e)", "Epilepsy Ontario. (n.d.-f)", "Fehlings, M. G., Tetreault", "Fehlings, M. G., Wilson", "Frontera", "Grimes", "Guidelines and Protocols", "Huntington Society", "Kwon", "Leonhard", "Marshall", "McGinley", "Narayanaswami", "Parachute", "Public Health Agency of Canada. (2020)", "Public Health Agency of Canada. (2024", "Public Health Agency of Canada. (2025", "Rupp", "Salaheen", "Sandoz Canada. (2023)", "Shahrizaila", "Sheikh", "Shoesmith", "Stiell, I. G., Wells, G. A., Vandemheen, K., ", "Stiell, I. G., Wells, G. A., Vandemheen, K. L.", "Thorogood", "Zeiler"]);
 };

@@ -100,7 +100,7 @@ Before this slide, ask chapter question 11.` });
 
 Do not drop onto the sensitive cornea. The client does not squeeze the eye. Ointment goes along the lower sac from inner to outer corner and blurs vision for a while. Write the opening date on each bottle and follow the label and agency policy for discard dates.
 
-Prednisolone acetate [corticosteroid]: shake well and taper exactly as prescribed; long-term use raises eye pressure.
+Prednisolone acetate [corticosteroid]: shake well and taper exactly as prescribed; long-term use raises eye pressure. Corticosteroid drops are contraindicated while the corneal surface is infected, so teach clients not to use leftover drops on a red eye.
 
 Before this slide, ask chapter question 14.` });
   S({ k: "36.3 Cataract", t: "A cloudy lens, a hazy world", split: .58, max: 21, left: [
@@ -290,7 +290,7 @@ Give students 30 seconds alone, then a show of hands.`,
     { box: "safety", h: "Aminoglycoside: hold the next dose and notify for", b: "**Trough above target. Rising creatinine. New tinnitus, hearing loss, unsteadiness, or a bouncing room.**" }], src: "From Table 36.11. Sources: Garraghan & Fallon (2015); Selimoglu (2007).",
     n: `Ask about ringing, fullness, muffled hearing, dizziness, unsteadiness and whether the room bounces when walking. Balance damage may cause no vertigo. An older client who becomes unsteady on gentamicin may be labelled deconditioned.
 
-The trough target is commonly below 1 mg/L for extended-interval dosing; targets vary between hospitals. If ototoxicity occurs, the usual step is to stop the drug and change to one that does not harm the ear. Draw levels at the right time and watch urine output. The Canadian monograph calls for hearing tests at baseline and weekly during longer courses, and advises avoiding IV loop diuretics with gentamicin (Sandoz Canada, 2026). Furosemide: hearing damage is more likely above 4 mg/min with large doses in clients with low blood protein, severe kidney impairment or other ototoxic drugs (Marcan Pharmaceuticals, 2024).
+The trough target is commonly below 1 mg/L for extended-interval dosing; targets vary between hospitals. If ototoxicity occurs, the usual step is to stop the drug and change to one that does not harm the ear. Draw levels at the right time and watch urine output. The Canadian monograph calls for hearing tests at baseline and weekly during longer courses, and advises avoiding IV loop diuretics with gentamicin (Sandoz Canada, 2026). If both are ordered, confirm with the prescriber that this is intended before giving the furosemide. Furosemide: hearing damage is more likely above 4 mg/min with large doses in clients with low blood protein, severe kidney impairment or other ototoxic drugs (Marcan Pharmaceuticals, 2024).
 
 Going Deeper, RN required and PN optional: hair cells take up the drug and do not regenerate. Risk rises with total dose, duration and kidney impairment.
 

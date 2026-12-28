@@ -136,7 +136,7 @@ Then try chapter questions 17 and 20: Mr. Okafor's lispro and the wrong clear pe
 
 Sites and technique: abdomen, outer thighs and buttocks. A 4 mm pen needle suits every body size and goes in at 90 degrees. Prime the pen before each dose, and count slowly to 10 before taking the needle out.
 
-A pump uses only rapid-acting insulin. A kinked or dislodged cannula, an empty reservoir or a pump failure stops it. Many pumps now work with a sensor as an automated insulin delivery system: an algorithm raises, lowers or stops the basal insulin. The cautions are the same. In hospital a client may keep managing their own pump only if they are alert, able to do so safely, and policy allows it.
+A pump uses only rapid-acting insulin. A kinked or dislodged cannula, an empty reservoir or a pump failure stops it. Many pumps now work with a sensor as an automated insulin delivery system: an algorithm raises, lowers or stops the basal insulin. The cautions are the same. In hospital a client may keep managing their own pump only if they are alert, able to do so safely, and policy allows it. Some procedures, such as radiology, may need the pump removed: check the manufacturer's instructions and agency policy.
 
 Young adults: ask who manages the diabetes at home, whether they have an adult diabetes team, and whether cost has become a barrier.` });
   S({ k: "22.4 Non-insulin agents", t: "What to watch, and when to hold", max: 19, big: true, body: [
@@ -326,7 +326,7 @@ Then try chapter question 34: Mr. Rivera.` });
     { box: "safety", b: "**Tube or IV feeding stopped?** Its insulin is still working. **Dextrose IV fluids or an insulin change** per protocol; notify the prescriber." }], src: "Source: Malcolm et al. (2018).",
     n: `A sliding scale alone waits for glucose to rise and then reacts. In type 1 diabetes it leaves the client without basal insulin and can cause DKA in hospital.
 
-NPO: hold oral agents as ordered. SGLT2 inhibitors stop at least 3 days before surgery or long fasting, with monitoring for DKA afterward (Health Canada, 2024). Metformin and sulfonylureas are commonly held on the day of surgery. Keep oral or IV glucose available, especially off the unit.
+NPO: hold oral agents as ordered. SGLT2 inhibitors stop at least 3 days before surgery or long fasting, with monitoring for DKA afterward (Health Canada, 2024). Metformin and sulfonylureas are commonly held on the day of surgery. The metformin monograph says to stop it 2 days before, so follow the order and agency protocol. Keep oral or IV glucose available, especially off the unit.
 
 Critically ill clients: 6.0 to 10.0. IV insulin: check glucose every 1 to 2 hours until stable. Prednisone [corticosteroid] raises glucose most in the afternoon and evening; insulin must be reduced as the steroid is tapered.
 

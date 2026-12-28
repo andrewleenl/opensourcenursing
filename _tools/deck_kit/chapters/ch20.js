@@ -135,7 +135,7 @@ Recognizing hemolysis of any cause: high reticulocytes, LDH and indirect bilirub
 Other hemolytic anemias: warm autoimmune, treated first with a corticosteroid; G6PD deficiency, triggered by infection, fava beans, primaquine or rasburicase; thalassemia trait, a mild microcytic anemia in which iron does not help and can cause harm over time.` });
   S({ k: "20.3 Acute complications", t: "Several of these can kill within hours", max: 19, big: true, body: [
     { table: [["Complication", "Cues", "What you do"], ["**Acute chest syndrome**", "Chest pain, fever, cough, fast breathing or **falling SpO₂;** new infiltrate", "**Escalate immediately.** Oxygen for hypoxemia, cultures, antibiotics; prepare for transfusion"], ["**Stroke**", "**Sudden** weakness, speech change, facial droop, seizure, severe headache", "**Stroke protocol;** urgent transfusion"], ["**Fever, sepsis**", "Fever, chills, lethargy", "Cultures and antibiotics **within 30 minutes** of arrival"], ["**Splenic sequestration**", "Mainly young children: **rapidly enlarging** spleen, pallor, falling Hb, shock", "**Emergency:** fluids and transfusion"], ["**Aplastic crisis**", "Profound fatigue, **very low reticulocytes**", "Transfusion support, droplet precautions"], ["**Priapism**", "Painful erection for several hours", "**Urgent urology** referral, analgesia, hydration"]], w: [2.8, 4.6, 4.8], less: 0 }], src: "From Table 20.7 of the chapter. On fever: Beck et al. (2022).",
-    n: `Do not wait for the blood culture if it is delayed: give the antibiotics.
+    n: `Do not wait for the blood culture if it is delayed: give the antibiotics. The 30-minute target is a paediatric one (Beck et al., 2022).
 
 Acute chest syndrome is a leading cause of death. It also needs incentive spirometry and analgesia. The stroke transfusion is often an exchange transfusion. Aplastic crisis is caused by parvovirus B19.
 
@@ -152,11 +152,11 @@ Points to listen for: dehydration, cold and stress as triggers; start the analge
     { ul: ["Opioid **promptly,** repeated until controlled", "**Acetaminophen and an NSAID** regularly", "Fluids **to maintenance needs,** warmth, **no cold packs,** spirometry"] }], right: [
     { box: "meds", h: "Opioids are high-alert", b: ["**Check the vial strength**", "IV dose **very slowly**", "**Hold and notify:** excessive sedation or a falling respiratory rate", "**Naloxone** available"], dot: true },
     { box: "safety", b: "Escalate **chest pain, falling SpO₂, fever** or **neurologic change** at once." }], src: "Sources: Ontario Health (2023); Beck et al. (2022); Sandoz Canada Inc. (2024), for IV rate and strengths.",
-    n: `Follow the client's individualized plan. Reassess pain and sedation often after each dose, with respiratory rate and SpO₂. Normal vital signs or no swelling do not mean the pain is less real.
+    n: `Follow the client's individualized plan. Reassess pain and sedation often after each dose, with respiratory rate and SpO₂. Pulse oximeters can read falsely high in people with darker skin, so a normal SpO₂ does not rule out hypoxemia. Normal vital signs or no swelling do not mean the pain is less real.
 
 Rapid IV injection of an opioid increases the risk of hypotension and respiratory depression. Avoid meperidine: its metabolite can cause seizures. Give a regular laxative. Hold ibuprofen or ketorolac [NSAIDs] and notify for kidney impairment, bleeding or gastrointestinal symptoms. Acetaminophen can mask fever.
 
-Long term, hydroxyurea [antimetabolite] raises fetal hemoglobin. Hold and notify for neutropenia or thrombocytopenia per protocol; it is a hazardous drug and needs contraception counselling. Children receive extra pneumococcal and meningococcal vaccines and daily penicillin in early childhood. Ask about penicillin allergy; alternatives are available.
+Long term, hydroxyurea [antimetabolite] raises fetal hemoglobin. Hold and notify for neutropenia or thrombocytopenia per protocol; it is a hazardous drug and needs contraception counselling. Children receive extra pneumococcal and meningococcal vaccines and daily penicillin in early childhood. Adults also need pneumococcal, meningococcal, Haemophilus influenzae type b and yearly influenza vaccines. Ask about penicillin allergy; alternatives are available.
 
 Calculation, chapter question 14: hydromorphone 1.5 mg from 2 mg/mL is 0.75 mL.` });
   S({ k: "20.3 Anti-racist care", t: "Believe the client's pain", max: 22, body: [
@@ -184,7 +184,7 @@ He is given one unit of red cells as part of his treatment and recovers over fiv
   S({ k: "20.4 Bleeding precautions", t: "Low platelets: protect skin, mouth and brain", split: .55, max: 21, left: [
     { ul: ["**Soft toothbrush,** electric razor", "**No** IM injections, rectal temperatures or suppositories", "**No ASA or NSAIDs** unless hematology approves", "Hold pressure **longer** on puncture sites", "Skin and mouth check **every shift**"] },
     { box: "safety", h: "New headache, vomiting or confusion", b: "Possible **bleeding in the brain:** neurologic assessment, **rapid response**" }], right: [{ fig: "f7" }], src: "From Table 20.9 and the patient teaching in section 20.4.",
-    n: `Petechiae are pinpoint, flat spots that do not blanch. Thrombocytopenia is a platelet count below 150.
+    n: `Petechiae are pinpoint, flat spots that do not blanch. On darker skin they may look darker, purple or grey: check the conjunctivae, the inside of the mouth and the palms. Thrombocytopenia is a platelet count below 150.
 
 Anticipate urgent CT and factor or platelet replacement if a brain bleed is suspected.
 
@@ -198,8 +198,8 @@ Then try chapter question 16.` });
     na: `This pattern suggests heparin-induced thrombocytopenia with thrombosis. Hold the heparin and notify the prescriber urgently, because a non-heparin anticoagulant is needed (May & Cuker, 2024). The next slide explains why.` });
   S({ k: "20.4 Heparin-induced thrombocytopenia", t: "Platelets fall, but the danger is clotting", max: 22, body: [
     { steps: ["Heparin binds a **platelet protein**", "About **5 or more days** later, antibodies form", "Platelets clump and are removed: the **count falls**", "**Clots form:** DVT, PE, cold limb, stroke"], cols: 2 },
-    { box: "safety", h: "Platelets down more than 50%, or a new clot", b: "**Hold all heparin, including flushes.** Notify the prescriber **at once**. Do not wait for test results to stop heparin." },
-    { box: "meds", h: "Then", b: "A **non-heparin anticoagulant** such as argatroban. **No warfarin** in the acute phase." }], src: "Sources: May and Cuker (2024); Apotex Inc. (2026), for warfarin.",
+    { box: "safety", h: "Platelets down more than 30%, or a new clot", b: "**Hold all heparin, including flushes.** Notify the prescriber **at once**. Do not wait for test results to stop heparin." },
+    { box: "meds", h: "Then", b: "A **non-heparin anticoagulant** such as argatroban. **No warfarin** in the acute phase." }], src: "Sources: Thrombosis Canada (2026), for the 30% fall; May and Cuker (2024); Apotex Inc. (2026), for warfarin.",
     n: `A fall within 1 day can happen if the client has been exposed to heparin recently. The fall is measured from the highest count after heparin was started.
 
 Stopping all heparin also means removing heparin locks and heparin-coated catheters. Stopping alone does not stop the clotting, so argatroban [direct thrombin inhibitor] is started. Warfarin started while the count is still falling can cause limb ischemia and gangrene; it may be started only once the count has recovered to 150 or more. Platelet transfusion is generally avoided. Update the allergy record so heparin is never given again.
@@ -238,7 +238,7 @@ Oozing from multiple sites or a falling fibrinogen, especially in acute promyelo
 
 Cytarabine [antimetabolite chemotherapy] is high-alert and hazardous: independent double check; hold and notify for new ataxia or slurred speech. CML: imatinib [tyrosine kinase inhibitor] works as long as it is taken consistently.` });
   S({ k: "20.5 Febrile neutropenia", t: "Fever may be the only sign", split: .5, max: 21, left: [
-    { box: "key", h: "The definition", b: ["Temperature **above 38.3 °C,** or **above 38.0 °C for more than 1 hour**", "Chemotherapy in the past month", "Neutrophils **below 0.5**"], dot: true },
+    { box: "key", h: "The definition", b: ["Temperature **above 38.3 °C,** or **above 38.0 °C for more than 1 hour**", "Chemotherapy in the past month", "Neutrophils **below 0.5,** or below 1.0 and expected to fall below 0.5 within 48 hours"], dot: true },
     { box: "teach", h: "Prevention", b: "**Hand hygiene** by everyone. Line care, mouth care, food safety, no sick visitors." }], right: [
     { steps: ["**Assess at once** and notify", "**Blood cultures**", "**IV antibiotics within 1 hour,** without waiting for results", "Watch for **sepsis**"] },
     { box: "safety", b: "**No rectal** temperatures or medications. **Teach clients:** no acetaminophen for a fever before calling for advice." }], src: "Sources: Alberta Health Services (2014); Health PEI (2025); Public Health Agency of Canada (2012), for hand hygiene.",
@@ -328,7 +328,7 @@ In a true emergency, when the client cannot consent and no substitute decision-m
     { box: "scope", h: "When a UCP takes vital signs", b: "Say **when,** and **what to report right away**. You assess." }], src: "Sources: O'Reilly (2020); College of Nurses of Ontario (2025b), for unregulated care providers.",
     n: `Most ABO-incompatible transfusions are caused by clerical errors (Laureano et al., 2022). If possible, ask the client to state and spell their name and give their date of birth. Follow your agency's rule for a second checker or electronic identification. Check special requirements such as irradiated units, and assess first for fever, rash, dyspnea or crackles.
 
-IV: 20 to 22 gauge for routine adult transfusions; 16 to 18 gauge for rapid. Stay for the first 5 to 15 minutes. Treat any change within 6 hours of transfusion as a possible adverse event and report it. Circulatory overload can appear up to 12 hours after the transfusion. Document times, unit number, volume and vital signs.
+IV: 20 to 22 gauge for routine adult transfusions; 16 to 18 gauge for rapid. Stay for the first 5 to 15 minutes. Recheck vital signs at 15 minutes and when the unit is finished, and more often if the client is unstable or at risk of overload. Treat any change within 6 hours of transfusion as a possible adverse event and report it. Circulatory overload can appear up to 12 hours after the transfusion. Document times, unit number, volume and vital signs.
 
 RN calculation, question 34: 290 mL over 3 hours. 12.5 mL runs in the first 15 minutes; 277.5 mL over 2.75 hours is 101 mL/h.
 
@@ -372,5 +372,5 @@ Unregulated care providers may take routine vital signs when assigned. Assessing
 Closing activity, two minutes: in pairs, one student names a cue from today and the other gives the first action. Then swap.
 
 For next time: Case 1 and Case 2 online, and the practice questions for sections 20.1 to 20.7.`);
-  d.closing(["Alberta", "Apotex", "Beck", "Choosing Wisely Canada. (n.d.)", "Choosing Wisely Canada. (2020)", "Christofides", "College of Nurses of Ontario. (2025a)", "College of Nurses of Ontario. (2026)", "College of Nurses of Ontario. (2025b)", "Cooper", "Durgam", "Gerber", "Government of Canada", "Health PEI", "Horizon", "Howard", "KDIGO", "Laureano", "May", "Neunert", "Northern Health", "Ontario Health", "O'Reilly", "Public Health Agency of Canada. (2012)", "Rajkumar", "Sandoz", "Shared Health Manitoba. (2026a)", "Shared Health Manitoba. (2026b)", "Silverstein"]);
+  d.closing(["Alberta", "Apotex", "Beck", "Choosing Wisely Canada. (n.d.)", "Choosing Wisely Canada. (2020)", "Christofides", "College of Nurses of Ontario. (2025a)", "College of Nurses of Ontario. (2026)", "College of Nurses of Ontario. (2025b)", "Cooper", "Durgam", "Gerber", "Government of Canada", "Health PEI", "Horizon", "Howard", "KDIGO", "Laureano", "May", "Neunert", "Northern Health", "Ontario Health", "O'Reilly", "Public Health Agency of Canada. (2012)", "Rajkumar", "Sandoz", "Shared Health Manitoba. (2026a)", "Shared Health Manitoba. (2026b)", "Silverstein", "Thrombosis Canada. (2026)"]);
 };

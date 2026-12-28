@@ -310,7 +310,7 @@ For an older client who becomes agitated when restraints are mentioned (chapter 
 
 What did the team assume at the time?
 
-A "yes" is not reliable agreement: slow down, and use open questions and a support person. For a label, document objective findings and raise it with the team. A client who wants to leave may feel disrespected: involve the navigator, and make sure they know they can return. Explain any limits on visitors respectfully. For distress, use the least restrictive option and involve family.` });
+A "yes" is not reliable agreement: slow down, and use open questions and a support person. For a label, document objective findings and raise it with the team. A client who wants to leave may feel disrespected: involve the navigator, and make sure they know they can return. If they still choose to go, check that they understand the risks, through an interpreter if needed, and tell the MRP, at once if capacity is in doubt. Explain any limits on visitors respectfully. For distress, use the least restrictive option and involve family.` });
   S({ k: "2.6 Scope in practice", t: "Every nurse, and when an RPN consults", max: 22, body: [
     { cards: [{ h: "RPN consultation triggers", c: "accent4", b: ["Confused, drowsy or glucose below 3.9 mmol/L, cause not clear", "Changes blamed on intoxication before assessment", "Violence disclosed, or risk to a child", "Wants to leave and may lack capacity", "Complex discharge", "Any complaint of racism"] }], dot: true },
     { box: "scope", b: "Cultural safety is expected of **every** nurse." }], src: "Sources: College of Nurses of Ontario (2026a, 2026b); Child, Youth and Family Services Act, 2017.",

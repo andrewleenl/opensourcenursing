@@ -91,7 +91,7 @@ Social determinants: damp or crowded housing with mould, low income that limits 
     { box: "safety", b: "**Never** a long-acting beta-2 agonist **alone** in asthma. Always with an inhaled corticosteroid (ICS)." }], src: "Sources: Yang et al. (2021); Global Initiative for Asthma (2026).",
     n: `This is the Canadian Thoracic Society approach for people aged 12 and older. Budesonide-formoterol is an inhaled corticosteroid with a fast long-acting beta-2 agonist. A daily ICS comes with an as-needed reliever. Budesonide-formoterol is preferred when the client still does not take a daily ICS despite education. Step up means a daily ICS and long-acting beta-2 agonist combination, adding montelukast, or a higher ICS dose. Severe asthma may need biologic agents.
 
-Overuse of short-acting relievers is linked to more exacerbations and higher mortality. Asthma is an inflammatory disease, so clients need an ICS-containing treatment.
+Overuse of short-acting relievers is linked to more exacerbations and higher mortality. Asthma is an inflammatory disease, so almost every client needs an ICS-containing treatment. The guidelines differ on one point: the Canadian Thoracic Society still accepts as-needed salbutamol alone for very mild, well-controlled, lower-risk asthma; the Global Initiative for Asthma (2026) does not recommend it. Both agree that a client at higher risk must not be left on salbutamol alone.
 
 Lifespan. Young children: a spacer with a correctly sized face mask; teach the caregiver, and monitor growth. Pregnancy: uncontrolled asthma is a greater risk than the usual controller medications; encourage clients to continue their ICS. Older adults: often mislabelled as COPD or heart failure; choose a device they can actually use.` });
   S({ k: "14.2 Medications", t: "What to teach, and what to watch", max: 20, big: true, body: [
@@ -150,7 +150,7 @@ Ask every client about the risks for asthma-related death: a previous near-fatal
     { steps: ["**Salbutamol** every 20 to 30 minutes for the first hour", "**Oxygen** if SpO₂ is below 92%; target **92–95%**", "**Prednisone** by mouth, within the first hour", "**Severe?** Add ipratropium", "**Not responding?** IV magnesium sulfate is considered"] }], right: [
     { box: "teach", h: "Watch", b: "Speech, alertness, breathing and SpO₂ at least **every 15 minutes** until improving. Heart rate, potassium, glucose" },
     { box: "safety", h: "No sedatives", b: "Agitation is often a sign of **low oxygen**. Sedation can stop breathing." }], src: "Source: Global Initiative for Asthma (2026), for the treatment steps.",
-    n: `Salbutamol by puffer with a spacer works as well as a nebulizer for most clients. If the client cannot swallow, methylprednisolone [corticosteroid] is given intravenously. High-flow, uncontrolled oxygen offers no benefit and may worsen outcomes. Ipratropium bromide [short-acting muscarinic antagonist] opens the airways through a different receptor.
+    n: `If the client also has signs of anaphylaxis, intramuscular epinephrine [alpha- and beta-adrenergic agonist] is given first, and the bronchodilator follows at once. Salbutamol by puffer with a spacer works as well as a nebulizer for most clients. If the client cannot swallow, methylprednisolone [corticosteroid] is given intravenously. High-flow, uncontrolled oxygen offers no benefit and may worsen outcomes. Ipratropium bromide [short-acting muscarinic antagonist] opens the airways through a different receptor.
 
 Never give sedatives or anxiolytics to an agitated client with acute asthma unless the team is preparing to manage the airway.
 
@@ -168,7 +168,7 @@ Answers (chapter questions 19 and 20). She is deteriorating. A PaCO₂ back in t
 
 Example call from the chapter: "I am concerned about respiratory failure. I need someone to assess now."
 
-After IV magnesium and continued treatment, she improved over the next 12 hours.` });
+After IV magnesium and continued treatment, she was moved to the intensive care unit. She improved over the next 12 hours without needing intubation and stepped down to the medical unit. Discharge was planned two days later.` });
   S({ k: "14.3 Clinical safety", t: "Quiet can be dangerous", max: 24, body: [
     { table: [["You notice", "It can mean"], ["The wheeze **fades,** but the client still struggles", "**Too little air** is moving to make a sound"], ["The client becomes **quiet or drowsy**", "**CO₂ is building up;** exhaustion"], ["PaCO₂ is **back to normal,** but the client still works hard", "The **muscles are failing**"]], w: [6.4, 5.8], less: 0 },
     { box: "safety", h: "Any one of these", b: "Call **rapid response or emergency** now. Do **not** wait for blood gas results." }], src: "From the Clinical Safety box in section 14.3 of the chapter.",
@@ -277,7 +277,7 @@ Now ask what the plan should be. The next slide is the question.` });
 
 On day 4 he is on 1 L/min by nasal prongs during activity and room air at rest, SpO₂ 89 to 91%, and walking in the hall. Discharge planning: a triple-therapy inhaler, pulmonary rehabilitation, smoking-cessation support, an action plan and assessment for home oxygen.
 
-Care on NIV (chapter question 7): keep him upright, check mask fit and the skin of the nose and cheeks, and monitor consciousness, respiratory rate and SpO₂ closely. No sedative at bedtime.` });
+Care on NIV (chapter question 7): keep him upright, check mask fit and the skin of the nose and cheeks, and monitor consciousness, respiratory rate and SpO₂ closely. No sedative at bedtime. Tell the team at once if he vomits, cannot clear secretions, cannot tolerate the mask or becomes less alert: NIV may no longer be safe, and intubation may be needed.` });
   S({ k: "14.5 Clinical safety", t: "A high SpO₂ can be a warning", max: 22, body: [
     { cards: [{ h: "Too much oxygen can", c: "accent2", b: ["Send blood back to **poorly ventilated** alveoli", "Make hemoglobin **carry less CO₂**", "In some clients, **slow the breathing**"] }, { h: "Above target in a client who retains CO₂?", c: "accent5", b: ["**Reduce** oxygen toward the target", "Check for **drowsiness**", "**Escalate;** blood gas"] }], dot: true },
     { box: "safety", b: "**Never withhold oxygen** from a client who is hypoxemic. With COPD or another risk of CO₂ retention, titrate it to **88–92%**." }], src: "Source: O'Driscoll et al. (2017).",

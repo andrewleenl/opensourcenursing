@@ -62,7 +62,7 @@ New confusion scores the same as responding only to voice. A systolic pressure o
 
 Ask: Mr. Peters is 81. Which early sign of trouble would you watch for? (New confusion. Keep that answer in mind for tonight.)
 
-Older adults may show confusion, a fall or loss of appetite rather than fever or pain. Younger adults may keep a normal blood pressure even with major blood loss. Take a pale (ashen or grey on darker skin), anxious, restless young adult seriously.
+Older adults may show confusion, a fall or loss of appetite rather than fever or pain. New confusion or drowsiness is decompensation, even when it is the first thing you notice. Younger adults may keep a normal blood pressure even with major blood loss. Take a pale (ashen or grey on darker skin), anxious, restless young adult seriously.
 
 In 2025, 19.5% of people in Canada were aged 65 or older (Statistics Canada, 2025). On admission, assess cognition, function, mobility, skin and social supports.
 
@@ -151,7 +151,7 @@ Canadian hospitals use NEWS2 or similar tools, such as the Hamilton Early Warnin
 
 Trends matter: a heart rate of 98 means something different if it was 72 four hours ago.
 
-Try it: count a partner's breathing for a full 30 seconds without telling them.
+Try it: count a partner's breathing for a full 60 seconds without telling them.
 
 At 7 or more, consider transfer to a higher level of care. "I feel like something is wrong" is a cue.
 

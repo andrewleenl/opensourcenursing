@@ -208,7 +208,7 @@ The likely cause is an alcohol withdrawal seizure: generalized, about 34 hours a
 By POD 3: CIWA-Ar 3, heart rate 84, sleeping and oriented. He would like to "cut way back" and asks about medications that might help.` });
   S({ k: "11.4 Liver disease", t: "Cirrhosis: lost function, and blocked blood", split: .56, max: 20, left: [
     { cards: [{ h: "The liver stops working", c: "accent4", b: ["Low albumin: **edema, ascites**", "Fewer clotting factors: **bleeding**", "Toxins reach the brain: **flapping hands, confusion**"] }, { h: "Blood cannot get through", c: "accent2", b: ["**Varices** in the esophagus", "Large spleen: **low platelets**"] }], cols: 1, dot: true }], right: [{ fig: "f4" }], src: "From section 11.4 of the chapter. Chapter 26 has the detail.",
-    n: `The picture shows palmar erythema. The failing liver clears estrogen poorly, which also contributes to spider angiomas.
+    n: `The picture shows palmar erythema. On darker skin, palmar redness and spider angiomas may not show, so ask whether the palms or skin have changed. Look for jaundice in the sclera and on the hard palate. The failing liver clears estrogen poorly, which also contributes to spider angiomas.
 
 Care: weigh daily, measure abdominal girth and intake and output, and use bleeding precautions: a soft toothbrush, an electric razor, and no IM injections when possible.
 
@@ -220,7 +220,7 @@ The heart: cardiomyopathy, high blood pressure and atrial fibrillation. Tachycar
   S({ k: "11.4 Variceal bleed", t: "Vomiting blood with cirrhosis: call at once", split: .54, max: 22, left: [
     { steps: ["**Call for help** immediately", "**Protect the airway:** on the side if drowsy and vomiting", "**Two large-bore IVs**", "Expect blood, drugs, endoscopy"] },
     { box: "safety", b: "**No nasogastric tube** unless specifically ordered." }], right: [{ fig: "f5" }], src: "From the Clinical Safety box in section 11.4 of the chapter.",
-    n: `Suspect a bleed in a client with cirrhosis who vomits blood or coffee-ground material, passes black tarry stool, or becomes newly tachycardic, hypotensive, pale or confused.
+    n: `Suspect a bleed in a client with cirrhosis who vomits blood or coffee-ground material, passes black tarry stool, or becomes newly tachycardic, hypotensive, pale (on darker skin, check the conjunctivae and inside the lips) or confused.
 
 Anticipate a type and crossmatch, blood products, vasoactive medication, antibiotics and urgent endoscopy as ordered. Low platelets and a raised INR increase the bleeding risk.
 
@@ -234,7 +234,7 @@ Before this slide, ask chapter question 16: 300 mL of bright red blood, heart ra
 
 Drinking less is better for health. During pregnancy, no alcohol is the only safe option.
 
-Offer referral to ongoing alcohol use disorder care.
+Offer referral to ongoing alcohol use disorder care. Naltrexone, a first-line medicine, must not be given to a client who takes any opioid, because it can bring on sudden withdrawal.
 
 Role play with chapter question 9. Mr. Martin says, "A sleeping pill with a few beers at night should be fine once I'm home." What do you say?
 
@@ -257,7 +257,7 @@ Before this slide, ask chapter question 26: after two doses of naloxone he breat
     { box: "safety", h: "Sedation usually comes first", b: "Falls asleep mid-sentence? **Hold the next opioid and notify,** even if the respiratory rate is acceptable." }], src: "From Table 11.7 and the Clinical Safety box in section 11.5 of the chapter.",
     n: `Heart rate and blood pressure are low or normal in toxicity and high in withdrawal.
 
-Opioids blunt the breathing centre's response to carbon dioxide. Rising carbon dioxide deepens sedation, which slows breathing further. On supplemental oxygen, SpO₂ may stay normal while carbon dioxide rises. End-tidal CO₂ monitoring detects this earlier. Benzodiazepines, gabapentinoids, antihistamines and alcohol multiply the risk.
+Opioids blunt the breathing centre's response to carbon dioxide. Rising carbon dioxide deepens sedation, which slows breathing further. On supplemental oxygen, SpO₂ may stay normal while carbon dioxide rises. SpO₂ can also read falsely high in people with darker skin; look for grey or bluish lips, gums, tongue and nail beds. End-tidal CO₂ monitoring detects this earlier. Benzodiazepines, gabapentinoids, antihistamines and alcohol multiply the risk.
 
 Withdrawal is measured with the COWS, 11 items scored by the nurse: 5 to 12 mild, 13 to 24 moderate, 25 to 36 moderately severe, more than 36 severe. Rate an item only if it seems related to withdrawal.
 
@@ -286,7 +286,7 @@ Simulation (chapter question 33): slumped in a chair, blue lips, pinpoint pupils
     { box: "ask", b: "What has caused this? She has left hospital twice before. What would you say to her right now?" }],
     n: `On day 2 she was found on the bathroom floor: respirations 4 with gurgling, blue lips, pinpoint pupils, pulse 52. She was ventilated and given naloxone. She has gooseflesh and dilated pupils. She left hospital twice before "because of dope sickness."
 
-Answers (chapter questions 22 and 23): naloxone pushed the opioid off her receptors, which precipitated withdrawal. The best response: "What you're feeling can be treated today, and the team is ready to start. What would help you stay?" It names the problem, offers treatment and gives her a choice.
+Answers (chapter questions 22 and 23): naloxone pushed the opioid off her receptors, which precipitated withdrawal. The best response: "What you're feeling can be treated today, and the team is ready to start. What would help you stay?" It names the problem, offers treatment and gives her a choice. If you doubt her capacity, for example from intoxication, delirium or low oxygen, stay with her and notify the provider urgently. If she is capable and still leaves, explain the risks without threats, offer a naloxone kit and follow-up, and document.
 
 She stayed. In week 5 she is stable on buprenorphine-naloxone 16 mg daily, and her wound is healing.` });
   S({ k: "11.5 SBAR", t: "After an overdose on the unit", max: 20, big: true, body: [

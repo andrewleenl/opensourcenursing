@@ -243,7 +243,7 @@ Blood cultures are not needed in mild cases. They are recommended with systemic 
     { box: "safety", b: "It spreads along the fascia **faster than it shows on the skin**. **Do not wait** to see whether the antibiotic works." }], src: "Source: Stevens et al. (2014). Nursing actions from section 35.5.",
     n: `The chapter's example: a 54-year-old with diabetes, four hours after the first IV antibiotic. Pain 10 out of 10, dusky tense skin, a new dark blister and crepitus. Heart rate 96 to 124, BP 132/78 to 96/58.
 
-Uncomplicated cellulitis improves or at least stabilizes on antibiotics. Reassess vital signs, mental status, urine output and the limb until the client is in the operating room.
+Uncomplicated cellulitis improves or at least stabilizes on antibiotics. Crackling does not always develop, so its absence does not rule this infection out. Reassess vital signs, mental status, urine output and the limb until the client is in the operating room.
 
 Before this slide, ask chapter question 24 (RN), a bow-tie.` });
   S({ k: "35.5 Herpes zoster (shingles)", t: "Pain first, then a band on one side", split: .6, max: 20, left: [
@@ -252,7 +252,7 @@ Before this slide, ask chapter question 24 (RN), a bow-tie.` });
     { box: "canada", b: "**Recombinant vaccine, 2 doses: age 50 and older,** or **18 and older** if they are or will be immunocompromised." }], right: [{ fig: "f10" }], src: "Sources: MacFadden & Gold (2012); Alberta Health Services (2026b); Public Health Agency of Canada (2025a).",
     n: `In the picture, small red bumps and blisters form a band on one side of the trunk.
 
-Valacyclovir [antiviral; nucleoside analogue]: encourage fluids, reduce the dose in kidney impairment, and watch for confusion and kidney injury, especially in older adults. Gabapentin [gabapentinoid anticonvulsant] for nerve pain: sedation, dizziness and falls; check respiratory status if combined with opioids; reduce the dose in kidney impairment; do not stop abruptly.
+Valacyclovir [antiviral; nucleoside analogue]: encourage fluids, reduce the dose in kidney impairment, and watch for confusion and kidney injury, especially in older adults. It is also started after 72 hours in an immunocompromised client while new vesicles are forming. Gabapentin [gabapentinoid anticonvulsant] for nerve pain: sedation, dizziness and falls; check respiratory status if combined with opioids; reduce the dose in kidney impairment; do not stop abruptly.
 
 People who have never had chickenpox or the vaccine can catch chickenpox from the lesions. Localized: cover and use contact precautions by agency policy. Disseminated zoster, or any zoster in an immunocompromised client: airborne and contact precautions until all lesions have crusted and dried (Provincial Infectious Diseases Advisory Committee, 2025).
 
@@ -268,7 +268,7 @@ Psoriasis is a chronic, immune-mediated disease. Skin cells reach the surface in
 
 Clobetasol [very potent topical corticosteroid]: limit duration and area; avoid the face and skin folds unless directed; watch for skin thinning. Calcipotriol [topical vitamin D analogue]: do not exceed the weekly amount.
 
-Methotrexate [conventional synthetic DMARD] is high-alert and teratogenic. Hold and notify for infection, mouth ulcers or low counts. Question an order for sulfamethoxazole-trimethoprim. Pregnancy is ruled out first, and women and men both use effective birth control. Folic acid only if prescribed. Adalimumab [TNF inhibitor biologic]: screen for tuberculosis and hepatitis B first, no live vaccines, hold and notify with active infection or fever.
+Methotrexate [conventional synthetic DMARD] is high-alert and teratogenic. Hold and notify for infection, mouth ulcers or low counts. Question an order for sulfamethoxazole-trimethoprim, and check with the prescriber or pharmacist before NSAIDs are taken. Pregnancy is ruled out first, and women and men both use effective birth control during treatment and for a time afterward that the prescriber sets. Folic acid only if prescribed. Adalimumab [TNF inhibitor biologic]: screen for tuberculosis and hepatitis B first, no live vaccines, hold and notify with active infection or fever.
 
 Before this slide, ask chapter question 29.` });
   S({ k: "35.6 Melanoma", t: "The mole that is changing", split: .62, max: 21, left: [

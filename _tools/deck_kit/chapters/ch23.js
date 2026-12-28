@@ -110,7 +110,7 @@ Advanced, optional for PN students. Storm: propylthiouracil or methimazole, then
     { box: "key", b: "Some **hoarseness** is common. **Weak, breathy and persisting** suggests nerve injury." }], right: [{ fig: "f6" }], src: "From section 23.3 of the chapter.",
     n: `The parathyroid glands and the recurrent laryngeal nerves lie within millimetres of the surgical field. Injury to both nerves can block the airway.
 
-Low parathyroid function is the most common complication after surgery on both sides of the thyroid (Orloff et al., 2018). Monitor calcium and PTH as ordered.
+Low parathyroid function is the most common complication after surgery on both sides of the thyroid (Orloff et al., 2018). Calcium may not reach its lowest point until 24 to 72 hours after surgery, often after the client has gone home. Monitor calcium and PTH as ordered.
 
 Hoarseness from the breathing tube is common. After total thyroidectomy, levothyroxine is started and continued for life.` });
   S({ k: "23.3 Clinical safety", t: "A swelling neck is an airway emergency", max: 22, body: [
@@ -180,7 +180,7 @@ Before this slide, ask chapter question 3: which of Amira's findings come from l
     { box: "key", h: "Wrong product in your hand?", b: "**Do not hang it.** Get the right one and **report the near miss**." }], src: "Sources: NHS Lanarkshire Area Drug and Therapeutics Committee (2025), for the calcium products; College of Nurses of Ontario (2026b), for reporting. Other checks from section 23.4.",
     n: `Calcium gluconate [calcium salt]. Independent double check if your agency requires one. Stop and report bradycardia, hypotension or IV site swelling. Recheck calcium at the ordered intervals: overcorrection harms the kidneys.
 
-Magnesium sulfate IV [electrolyte replacement]: hold and report loss of reflexes or slowed breathing. Infusion-rate errors cause toxicity.
+Magnesium sulfate IV [electrolyte replacement]: hold and report loss of reflexes or slowed breathing. Infusion-rate errors cause toxicity. It is a high-alert medication: follow the agency's independent double check.
 
 Mild low calcium after surgery: oral calcium carbonate, with calcitriol when PTH is low.
 
@@ -210,7 +210,7 @@ Primary aldosteronism, too much aldosterone, is a common and rarely looked for c
   S({ k: "23.5 Cushing syndrome", t: "Too much cortisol thins skin, muscle and bone", split: .56, max: 21, left: [
     { ul: ["Most common cause: **glucocorticoid drugs**", "Round face, **thin arms and legs,** purple striae", "**High glucose, high BP,** low potassium", "Weak muscles, **fractures**"] },
     { box: "safety", h: "Infection can hide", b: "**Do not rely on fever.** Inspect wounds and lines closely; report **subtle** redness, drainage or pain." }], right: [{ fig: "f11" }], src: "From section 23.5 of the chapter.",
-    n: `Ask about every form of glucocorticoid: tablets, inhalers, joint injections, creams and over-the-counter products.
+    n: `Ask about every form of glucocorticoid: tablets, inhalers, joint injections, creams and over-the-counter products. On darker skin, striae may look darker than the skin nearby, and facial redness may not show: look for fullness.
 
 Nursing priorities: prevent and detect infection early, control glucose and blood pressure, protect fragile skin, prevent falls and fractures, support body image and mood.
 
@@ -235,7 +235,7 @@ In older adults crisis may present as falls, confusion or "failure to thrive." H
     { box: "ask", b: "Why is his pressure still low after a litre of fluid? What does he need now, before any result comes back?" }],
     n: `His first BP was 84/50. RR 22, SpO₂ 95%, creatinine 132, abdomen tender.
 
-Answers (chapter questions 22 and 23): adrenal crisis from interrupted glucocorticoid therapy with a suppressed axis. Give hydrocortisone 100 mg IV now, without waiting for the cortisol result.
+Answers (chapter questions 22 and 23): adrenal crisis from interrupted glucocorticoid therapy with a suppressed axis. Give the ordered hydrocortisone 100 mg IV now, without waiting for the cortisol result.
 
 His normal potassium fits: aldosterone is largely preserved when the cause is a steroid drug.
 
@@ -268,7 +268,7 @@ The plan: the injectable hydrocortisone kit and who can use it, the steroid emer
     { cards: [{ h: "Suspect it", c: "accent4", b: ["**Headache, sweating, palpitations** in episodes", "**High BP,** constant or in episodes", "Often mistaken for **panic attacks**"] }, { h: "After the tumour is out", c: "accent3", b: ["**Low BP** and **low glucose**", "Watch both closely for **24 to 48 hours**"] }], dot: true },
     { box: "safety", h: "Before surgery", b: "**Alpha-blocker first,** 7 to 14 days. A **beta-blocker given first** can trigger a **hypertensive crisis:** clarify the order." },
     { box: "safety", h: "Hands off", b: "**No deep abdominal palpation:** pressure on the tumour can release a surge." }], src: "Source: Lenders et al. (2014).",
-    n: `A tumour of the adrenal medulla that secretes catecholamines. Alpha-blockers: doxazosin or, where it can be obtained, phenoxybenzamine. If a beta-blocker is given first, the beta-2 widening of vessels is lost, and catecholamines act on alpha receptors unopposed. A beta-blocker is added only after adequate alpha-blockade, if needed for tachycardia. A high-sodium diet and generous fluids refill blood volume.
+    n: `A tumour of the adrenal medulla that secretes catecholamines. Alpha-blockers: doxazosin or, where it can be obtained, phenoxybenzamine. If a beta-blocker is given first, the beta-2 widening of vessels is lost, and catecholamines act on alpha receptors unopposed. A beta-blocker is added only after adequate alpha-blockade, if needed for tachycardia. Metoclopramide, morphine, tricyclic antidepressants and glucocorticoids can also trigger an episode. A high-sodium diet and generous fluids refill blood volume.
 
 Test: plasma free metanephrines, lying down for at least 30 minutes before the draw, or a complete 24-hour urine. About one-third are inherited, so genetic testing is considered.
 
@@ -303,7 +303,7 @@ RN level: before this slide, ask chapter question 35.` });
     { box: "safety", b: "**Vomiting, seizure or reduced consciousness** with low sodium: **rapid response**" }], src: "From Table 23.21 of the chapter.",
     n: `AVP means arginine vasopressin, another name for antidiuretic hormone, ADH. In 2022 central diabetes insipidus was renamed AVP deficiency, because the old name was confused with diabetes mellitus and clients were harmed (Arima et al., 2022).
 
-AVP deficiency: a client who can drink usually keeps sodium near normal. A sedated, confused or NPO client quickly becomes hypernatremic. After desmopressin [vasopressin analogue], drinking large volumes by habit can drop the sodium: teach drinking to thirst.
+AVP deficiency: a client who can drink usually keeps sodium near normal. A sedated, confused or NPO client quickly becomes hypernatremic. After desmopressin [vasopressin analogue], drinking large volumes by habit can drop the sodium: teach drinking to thirst. In known AVP deficiency, do not omit or delay a dose: if the client is NPO or the product is not available, notify the prescriber and pharmacy right away.
 
 SIADH causes: brain disorders, pneumonia, small cell lung cancer, selective serotonin reuptake inhibitors, carbamazepine, pain and nausea after surgery. Older adults may show unsteadiness, falls and inattention. Use seizure precautions and daily weights.
 

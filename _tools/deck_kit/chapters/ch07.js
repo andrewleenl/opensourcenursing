@@ -251,7 +251,7 @@ A clot in the popliteal vein or above is more likely to embolize than one in the
 
 Highest risk: major orthopedic, pelvic, abdominal and cancer surgery, and previous VTE. Missed doses of prophylaxis are a risk you can change. After hip or knee replacement or hip fracture surgery, prophylaxis continues for 14 to 35 days, so many clients go home on an anticoagulant and need teaching.
 
-Enoxaparin [low-molecular-weight heparin], high-alert: notify if platelets fall by half or more, for active bleeding or for reduced kidney function. Time doses around epidural insertion and removal per protocol. A heparin infusion needs an independent double check. Apixaban and rivaroxaban: confirm timing after surgery and around neuraxial catheters.
+Enoxaparin [low-molecular-weight heparin], high-alert: notify if platelets fall by more than 30%, for active bleeding or for reduced kidney function. Time doses around epidural insertion and removal per protocol. A heparin infusion needs an independent double check. Apixaban and rivaroxaban: confirm timing after surgery and around neuraxial catheters.
 
 After a short laparoscopic gallbladder operation, routine drug prophylaxis is not suggested unless the client has other risk factors, such as previous VTE, an inherited clotting disorder or cancer.` });
   S({ k: "7.5 Deep vein thrombosis and embolism", t: "Compare the legs. Then watch the breathing", split: .36, max: 22, left: [{ fig: "f10" }], right: [
@@ -345,7 +345,7 @@ Day 3: she follows the conversation, and her delirium screen is negative (questi
 
 Use a validated tool such as the Confusion Assessment Method, compared with the client's known baseline.
 
-Avoid benzodiazepines and anticholinergic antiemetics such as dimenhydrinate.
+Avoid benzodiazepines and anticholinergic antiemetics such as dimenhydrinate. Restraints can make agitation and delirium worse and are a last resort. An antipsychotic does not treat the cause; it is kept for severe distress or immediate risk of harm.
 
 After an episode, many clients feel frightened or embarrassed. Tell the client and family that delirium is common after surgery, has physical causes and is usually temporary. Invite them to talk about it.
 

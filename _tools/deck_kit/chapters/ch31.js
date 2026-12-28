@@ -298,9 +298,9 @@ People the client wants involved may include extended family or an Elder. Past e
 Before this slide, ask chapter question 36.` });
   S({ k: "31.7 Going home after a stroke", t: "When to call 9-1-1, and when to call us", max: 21, body: [
     { box: "safety", h: "Call 9-1-1 immediately. Do not wait to see if it passes", b: "**Any FAST sign. Sudden severe headache. Sudden confusion. Loss of balance or vision. Seizure.**" },
-    { box: "scope", h: "Call your health care provider the same day", b: "**New bleeding. Fever or cough with trouble swallowing. New leg swelling.**" },
+    { box: "scope", h: "Call your health care provider the same day", b: "**Minor new bleeding, such as the gums. Fever or cough with trouble swallowing. New leg swelling.**" },
     { box: "teach", h: "Every day", b: "**All pills, even when you feel well.** Check blood pressure. Follow your **diet texture and drink thickness**. **Do not drive** until assessed. **Low mood is treatable: tell us.**" }], src: "From the Patient Education box and section 31.7.",
-    n: `Do not stop or skip doses without talking to the health care provider. If cost is a problem, there may be coverage programs. With an anticoagulant: a soft toothbrush, an electric razor, and report black stools, blood in the urine, or a fall with a blow to the head.
+    n: `Do not stop or skip doses without talking to the health care provider. If cost is a problem, there may be coverage programs. With an anticoagulant: a soft toothbrush and an electric razor. Go to the emergency department for black stools, blood in the urine, or a fall with a blow to the head.
 
 Sit upright to eat and for 30 minutes after. Driving rules differ by province or territory, so direct clients to their health care provider and licensing authority. Caregivers' own health and support belong in the plan.` });
   d.part("Wrap-up");

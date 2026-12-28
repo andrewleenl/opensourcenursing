@@ -186,7 +186,7 @@ Posterior leads V7 to V9 go around the left side of the back; ST elevation of at
     { box: "key", h: "Also flag", b: "Reduced **kidney function**, low **hemoglobin or platelets**, low **potassium or magnesium**" }], src: "Sources: Thygesen et al. (2019); Byrne et al. (2023), for rapid pathways.",
     n: `Rapid pathways test high-sensitivity troponin at presentation and again 1 or 2 hours later. A late sample can make the pathway unusable. The upper limit depends on the test; for one widely used troponin T test it is about 14 ng/L (Gore et al., 2014). Always use your own laboratory's limit.
 
-Repeat the ECG whenever symptoms change or return and at protocol intervals: a STEMI can develop within minutes.
+Repeat the ECG whenever symptoms change or return and at protocol intervals: a STEMI can develop within minutes. Chest pain is not always ACS: sudden, severe tearing chest or back pain with unequal arm pressures suggests aortic dissection. Report it at once.
 
 Troponin also rises in sepsis, pulmonary embolism, fast heart rhythms, stroke and kidney failure.
 

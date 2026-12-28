@@ -120,7 +120,7 @@ In hospital, non-severe pneumonia is often treated with ceftriaxone plus azithro
   S({ k: "13.2 Red flags", t: "When pneumonia is getting worse", max: 22, body: [
     { cards: [{ h: "Breathing", c: "accent2", b: ["RR **30 or more**", "**Rising oxygen needs,** or below target", "Rising CO₂, falling pH"] }, { h: "Circulation", c: "accent2", b: ["Systolic **below 90**", "Heart rate keeps climbing", "**Low urine;** lactate above 2"] }, { h: "Also", c: "accent4", b: ["New or worse **confusion,** drowsier", "Sudden pleuritic pain", "**Fever after days** of antibiotics", "Coughing blood"] }], dot: true },
     { box: "safety", b: "**Notify the provider promptly,** or call rapid response or critical care outreach by your agency's criteria." }], src: "From section 13.2 of the chapter.",
-    n: `Lactate is in mmol/L. The provider is the most responsible provider. Sudden pleuritic pain matters most with diminished breath sounds. New hemoptysis is also on the list.
+    n: `Lactate is in mmol/L. The laboratory range goes up to 2.5, so a result above 2 can be printed as normal and still need reporting. The provider is the most responsible provider. Sudden pleuritic pain matters most with diminished breath sounds. New hemoptysis is also on the list.
 
 Fever that persists or returns, worsening pleuritic pain, absent breath sounds and dullness suggest empyema: pus in the pleural space. Antibiotics reach it poorly, so it usually needs a chest tube and sometimes surgery (chapter question 15). A lung abscess causes weeks of fever, weight loss and large amounts of foul-smelling sputum.
 
@@ -133,7 +133,7 @@ Going Deeper, RN required and PN optional: the A–a gradient tells you whether 
     { box: "ask", b: "What is happening? What is your first action? Name four orders you should be ready for." }],
     n: `Answers (chapter questions 6 to 8). Septic shock: vasodilation and capillary leak are lowering tissue perfusion. The priority is to call the rapid response team and notify the provider using SBAR.
 
-Prepare for: ceftriaxone and azithromycin as soon as possible, within one hour; blood cultures before the first dose if this does not delay it; an IV crystalloid bolus; oxygen to the prescribed target without letting SpO₂ rise above 96%. Do not hold the antibiotics to wait for sputum results.
+Prepare for: ceftriaxone and azithromycin as soon as possible, within one hour; blood cultures before the first dose if this does not delay it; an IV crystalloid bolus; oxygen to the prescribed target without letting SpO₂ rise above 96%. Do not hold the antibiotics to wait for sputum results. He already met the description of probable sepsis an hour after arrival, so the doses are late: report the missing doses in the same call.
 
 What happened next. Lactate 3.8 fell to 2.6 in three hours, 1.8 the next morning and 1.4 mmol/L at 48 hours. BP 122/70, urine 60 mL/h, and his daughter says he is "back to himself." Crackles and yellow sputum continue: they clear slowly. The lactate is the best single sign that perfusion has recovered (chapter question 9).` });
   S({ k: "13.4 Sepsis", t: "The clock starts when infection is suspected", max: 22, body: [
@@ -291,7 +291,7 @@ Molecular testing looks for changes such as EGFR and ALK that targeted drugs can
 
 Staging: T is the tumour, N is lymph nodes, M is distant spread. Stage 1 usually means surgery; stage 2, surgery often followed by systemic therapy; stage 3, chemotherapy and radiation, sometimes surgery; stage 4, systemic therapy and palliative care.
 
-Role play (chapter question 24): "They told me the gene results take two weeks. I can't stand waiting."` });
+Role play (chapter question 24). Ms. Mercier's final pathology report shows cancer in one hilar lymph node, so her cancer is now stage 2 and more treatment is planned. She says: "They told me the gene results take two weeks. I can't stand waiting."` });
   S({ k: "13.7 After lung surgery", t: "Pain control lets the lung re-expand", split: .58, max: 22, left: [
     { steps: ["**Breathing:** head up, cough with splinting, spirometer, walk", "**Pain:** assess, treat **before** breathing exercises", "**Chest tube** and bleeding", "**Heart rhythm,** fluid balance", "**Movement:** walk, shoulder exercises"] },
     { box: "safety", b: "A **sudden rise** in bright red drainage, falling BP **or** dropping hemoglobin: suspect **bleeding**." }], right: [{ fig: "f9" }], src: "From section 13.7 of the chapter.",
@@ -333,7 +333,7 @@ Practise the SBAR call in pairs.` });
     { box: "safety", h: "On pembrolizumab, notify oncology urgently for", b: "New cough or dyspnea, diarrhea, jaundice, profound fatigue" }], src: "From Table 13.14 of the chapter.",
     n: `Classes: cisplatin [platinum-based antineoplastic]; osimertinib [EGFR tyrosine kinase inhibitor]; pembrolizumab [PD-1 inhibitor].
 
-Cisplatin: hydration before and after; notify for rising creatinine, tinnitus or reduced urine output. Pembrolizumab: baseline and ongoing liver enzymes, thyroid function, glucose and creatinine. Ask about cough, diarrhea, rash and fatigue at every visit. Teach clients to carry an immunotherapy alert card.
+Cisplatin: hydration before and after; monitor the complete blood count; notify for rising creatinine, tinnitus or reduced urine output. Teach the client to report a fever at once (febrile neutropenia, Chapter 9). Pembrolizumab: baseline and ongoing liver enzymes, thyroid function, glucose and creatinine. Ask about cough, diarrhea, rash and fatigue at every visit. Teach clients to carry an immunotherapy alert card.
 
 Dexamethasone [corticosteroid]: check glucose, mood, sleep and signs of infection; notify for glucose above the prescribed range; give in the morning when possible. Morphine [opioid agonist]: high-alert; pain and dyspnea scores, sedation and respiratory rate; hold and notify for excessive sedation or respiratory depression; start a bowel regimen.
 
@@ -344,14 +344,14 @@ Case, eight months later (chapter question 26): Ms. Mercier has recurrent diseas
     { table: [["Emergency", "You see", "You do"], ["**Superior vena cava** syndrome", "Swollen face and arms, neck veins, worse lying flat", "**Head up.** Avoid IVs and cuffs on the arms if possible"], ["**Spinal cord** compression", "New **back pain,** weak legs, numbness, bladder or bowel changes", "Report **immediately;** neurological checks"], ["**Low sodium** (SIADH)", "Headache, nausea, **confusion,** seizures", "Fluid restriction as ordered; seizure precautions"], ["**High calcium**", "Thirst, constipation, **confusion**", "IV fluids as prescribed; ECG"], ["**Massive bleeding,** blocked airway", "Large amounts of blood, stridor", "**Emergency help;** bleeding side down if known"]], w: [3.3, 4.8, 4.1], less: 0 }], src: "From Table 13.15 of the chapter.",
     n: `Superior vena cava syndrome: give oxygen as prescribed and notify urgently. Stridor or confusion is an emergency.
 
-SIADH is most often seen with small cell cancer. Correct sodium only as slowly as prescribed. High calcium also causes fatigue, a large urine output and dysrhythmias; monitor calcium and kidney function and use safety precautions for confusion. Cord compression: dexamethasone as ordered and urgent imaging. Massive hemoptysis: suction and oxygen, and prepare for bronchoscopy.
+SIADH is most often seen with small cell cancer. For severe symptoms such as seizures, hypertonic saline (3% sodium chloride, a high-alert infusion) may be ordered. Correct sodium only as slowly as prescribed. High calcium also causes fatigue, a large urine output and dysrhythmias; monitor calcium and kidney function and use safety precautions for confusion. Cord compression: dexamethasone as ordered and urgent imaging. Massive hemoptysis: suction and oxygen, and prepare for bronchoscopy.
 
 Before this slide, ask chapter questions 32 and 35. Mr. Mehta has small cell cancer, new confusion and a sodium of 121 mmol/L. Another client has a full feeling in the head and swollen neck veins.
 
 Breathlessness in advanced disease: positioning, a fan to the face, energy conservation, oxygen when hypoxemic, and low-dose opioids.` });
   S({ k: "13.7 Client teaching", t: "Going home after lung surgery", max: 22, body: [
     { cards: [{ h: "Every day", c: "accent5", b: ["Spirometer. **Hug a pillow** to cough", "Walk farther. **Shoulder exercises**", "Take pain medicine, so you can breathe deeply", "No smoking or vaping"] }, { h: "Call your surgeon", c: "accent4", b: ["Fever **above 38 °C**", "Incision red, swollen, pus", "Racing or **irregular heartbeat**", "**Calf pain;** more cough, coloured sputum"] }, { h: "Call 911", c: "accent2", b: ["Sudden severe **shortness of breath**", "**Chest pain,** fainting", "**Coughing up** more than a small amount of blood"] }], dot: true }], src: "From the Patient Education box in section 13.7 of the chapter.",
-    n: `Calf swelling also means a call to the surgeon. Do not lift heavy objects or drive until your surgeon says it is safe. Use a stool softener if you are taking opioids.
+    n: `Calf swelling also means a call to the surgeon. Do not lift heavy objects or drive until your surgeon says it is safe. Take a laxative as ordered while you are taking opioids; a stool softener alone is not enough.
 
 Tell the client: "The rest of your lung will expand to fill more of the space, and your breathing usually improves over several weeks to months."
 

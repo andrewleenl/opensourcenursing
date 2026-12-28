@@ -51,7 +51,7 @@ Radon is a radioactive gas released from soil and rock that collects in basement
 
 HPV vaccination prevents the infection that causes almost all cervical cancer. Ask about it and encourage catch-up.
 
-Discuss chapter question 12: a 61-year-old man smokes, has three drinks most days and has never tested his home of 30 years for radon. His father had colon cancer at 58. What can he change?` });
+Discuss chapter question 12: a 61-year-old man smokes, was treated for Hodgkin lymphoma at 28 and has never tested his home of 30 years for radon. His father had colon cancer at 58. What can he change?` });
   S({ k: "9.2 Invasion", t: "Breaking through is what makes it malignant", split: .54, max: 22, left: [
     { cards: [{ h: "Benign", c: "accent5", b: ["Smooth, often in a capsule", "Does **not** spread", "Can still press or block"] }, { h: "Malignant", c: "accent2", b: ["Irregular; **invades** nearby tissue", "Spreads to distant sites", "Feels **hard and fixed**"] }], cols: 1, dot: true }], right: [{ fig: "f3" }], src: "From Table 9.2 and section 9.2 of the chapter.",
     n: `What makes a tumour malignant is its capacity to invade and spread, not its size. Benign tumours usually grow slowly. A benign growth inside the skull can still raise intracranial pressure.
@@ -155,14 +155,14 @@ Surgery is the treatment most likely to cure a solid tumour that has not spread.
 
 Tamoxifen [selective estrogen receptor modulator] also raises the risk of stroke and uterine cancer: report abnormal vaginal bleeding. Hormonal pills are taken for 5 to 10 years, so ask about side effects at every contact. Trastuzumab [HER2-targeted monoclonal antibody]: heart function is tested before and during treatment. Pembrolizumab [PD-1 inhibitor], ipilimumab [CTLA-4 inhibitor].
 
-Chemotherapy to know. Doxorubicin [anthracycline]: heart problems; report dyspnea or edema. Cyclophosphamide [alkylating agent]: bleeding from the bladder lining (hemorrhagic cystitis), so encourage plenty of fluids and frequent voiding. Paclitaxel [taxane]: nerve damage and infusion reactions. Vincristine [vinca alkaloid]: neuropathy, constipation and ileus; little myelosuppression. Fluorouracil and capecitabine [antimetabolites]: diarrhea, mouth sores, hand-foot syndrome. Check the CBC before each cycle; treatment is held when counts are below the protocol threshold.
+Chemotherapy to know. Doxorubicin [anthracycline]: heart problems; report dyspnea or edema. Cyclophosphamide [alkylating agent]: bleeding from the bladder lining (hemorrhagic cystitis), so encourage plenty of fluids and frequent voiding. Paclitaxel [taxane]: nerve damage and infusion reactions. For a reaction, stop the infusion, keep the vein open with 0.9% sodium chloride, stay and call for help. Vincristine [vinca alkaloid]: neuropathy, constipation and ileus; little myelosuppression. Fluorouracil and capecitabine [antimetabolites]: diarrhea, mouth sores, hand-foot syndrome. Check the CBC before each cycle; treatment is held when counts are below the protocol threshold.
 
 Going Deeper, RN required and PN optional: CAR T-cell therapy can cause cytokine release syndrome, which begins with fever and can progress to low blood pressure and hypoxia. Confusion, word-finding difficulty, tremor or seizures may follow (Santomasso et al., 2021). Fever after CAR T-cell therapy can be infection or cytokine release, so both are treated until infection is excluded. These clients may come to any emergency department in the weeks afterward.` });
   S({ k: "9.5 Radiation safety", t: "Time, distance, shielding", max: 22, body: [
     { cards: [{ h: "Time", c: "accent3", b: ["Only as long as each task needs"] }, { h: "Distance", c: "accent4", b: ["Stand back; talk from the **doorway**"] }, { h: "Shielding", c: "accent6", b: ["Keep the **lead shield** between you"] }] },
     { box: "safety", h: "A source falls out?", b: "**Never touch it.** Long-handled forceps, lead container, call radiation safety." },
     { box: "teach", h: "External beam clients are not radioactive", b: "Wash gently, use the **approved** moisturizer, and do not wash off skin markings." }], src: "Sources: Centers for Disease Control and Prevention (2026); Canadian Cancer Society (n.d.-d).",
-    n: `These rules apply when a client has a radioactive source in place. Wear your dosimeter, follow the posted time limits, and follow agency policy for staff who are pregnant.
+    n: `These rules apply when a client has a radioactive source in place. Wear your dosimeter, follow the posted time limits, and follow agency policy for staff who are pregnant. Children and people who are pregnant usually do not visit while the source is in place.
 
 Brachytherapy uses a sealed source: the client emits radiation while it is in place, but body fluids are not radioactive. Unsealed sources, such as radioactive iodine for thyroid cancer, make urine, saliva and sweat radioactive for a period. The radiation safety officer sets the precautions.
 
@@ -229,11 +229,11 @@ Chemotherapy stops new cells being made in the marrow. Neutrophils and platelets
 
 Nothing rectal means no rectal temperatures, suppositories or enemas.
 
-With low platelets, use an electric razor, and report a headache or a change in level of consciousness. Also watch for bleeding gums and blood in the urine.
+With low platelets, use an electric razor, and report a headache or a change in level of consciousness. No ASA or NSAIDs unless the prescriber orders them. Also watch for bleeding gums and blood in the urine.
 
 Teach the client to report fever at once.
 
-Try chapter question 28: platelets are 18. Which findings suggest bleeding? Pinpoint red spots, a black stool, pink urine, and a new headache with drowsiness.` });
+Try chapter question 28: platelets are 18. Which findings suggest bleeding? Pinpoint red spots, a black stool, bleeding gums, pink urine, and a new headache with drowsiness.` });
   S({ dark: true, k: "Mrs. Tremblay · Nine days after her second cycle", t: "She “feels off,” and she was shivering", max: 22, body: [
     { vit: [["Temperature", "38.6 °C", "", "bad"], ["Heart rate", "114", "", "bad"], ["Blood pressure", "104/62"], ["Neutrophils", "0.3", "3.0–5.8", "bad"], ["Lactate", "2.9", "0.5–2.5", "bad"]] },
     { p: "She is alert and tired, with **mouth ulcers**. Her chest is clear. Her port site is clean and not red." },
@@ -245,11 +245,11 @@ Answers (chapter questions 3 to 5). No, it does not reassure you. With so few ne
 What happened: antibiotics were started, her blood cultures grew a gram-negative bacillus sensitive to the antibiotic, and within 48 hours her heart rate fell from 114 to 84 and her lactate from 2.9 to 1.2. Those two trends are the best evidence that treatment is working (question 8).` });
   S({ k: "9.6 Febrile neutropenia", t: "First antibiotic within one hour of triage", max: 22, split: .5, left: [
     { cards: [{ h: "Febrile neutropenia: temperature", c: "accent2", b: ["Above **38.3 °C** once, by mouth", "Above **38.0 °C** for more than an hour"] }, { h: "And neutrophils are", c: "accent3", b: ["Below **0.5**, or below 1.0 and expected to fall below 0.5 within 48 hours"] }], cols: 1, dot: true }], right: [
-    { steps: ["**Call now.** Do not wait for the blood count", "**Cultures** first, if quick", "**Antibiotic.** No test delays it", "Fluids; frequent vital signs", "Watch for **shock**"] },
+    { steps: ["**Call at 38.0 °C,** before the blood count", "**Cultures** first, if quick", "**Antibiotic.** No test delays it", "Fluids; frequent vital signs", "Watch for **shock**"] },
     { box: "safety", b: "Do not give an antipyretic and recheck later." }], src: "Sources: Alberta Health Services (2014); Taplitz et al. (2018).",
     n: `The full definition: a single oral temperature above 38.3 °C, or above 38.0 °C sustained for more than one hour, with an absolute neutrophil count below 0.5, or below 1.0 and expected to fall below 0.5 within 48 hours. Units: × 10⁹/L.
 
-It is the most common oncologic emergency. Untreated, bacteremia progresses to septic shock within hours.
+It is the most common oncologic emergency. Notify at 38.0 °C or higher, or for chills or feeling unwell without fever, within about two weeks of chemotherapy; do not wait an hour to see whether the fever lasts. Older adults and clients taking corticosteroids may not mount a fever. Untreated, bacteremia progresses to septic shock within hours.
 
 Blood cultures come from a peripheral vein and from every lumen of any central line. Also expect a CBC with differential, electrolytes, creatinine, a urine culture and a chest radiograph. A rectal examination is avoided.
 
@@ -269,7 +269,7 @@ Activity: in threes, make the call. The listener says what was missing.` });
   S({ k: "9.6 Nausea, mouth and bowels", t: "Prevent vomiting; do not chase it", max: 22, body: [
     { cards: [{ h: "Nausea", c: "accent3", b: ["Give antiemetics **before** chemotherapy and **on schedule**", "Olanzapine: drowsy, **falls**"] }, { h: "Mouth", c: "accent5", b: ["Look **every day**", "Soft brush, bland rinses"] }, { h: "Bowels", c: "accent4", b: ["Diarrhea: watch fluid and **potassium**", "Vincristine: laxative **from the start**"] }], dot: true },
     { box: "meds", h: "High risk of vomiting? Four drugs", b: "Ondansetron, aprepitant, dexamethasone and olanzapine, together" }], src: "Source: Herrstedt et al. (2024).",
-    n: `Ondansetron [5-HT3 receptor antagonist antiemetic]: constipation and headache. Aprepitant [NK1 receptor antagonist] helps most with delayed vomiting. Dexamethasone [corticosteroid]: raised glucose, insomnia, mood change. Olanzapine [atypical antipsychotic]: drowsiness, which raises the risk of falls in older adults.
+    n: `Ondansetron [5-HT3 receptor antagonist antiemetic]: constipation, headache and a longer QT interval, so low potassium and magnesium are corrected first. Aprepitant [NK1 receptor antagonist] helps most with delayed vomiting. Dexamethasone [corticosteroid]: raised glucose, insomnia, mood change. Olanzapine [atypical antipsychotic]: drowsiness, which raises the risk of falls in older adults.
 
 Vomiting may be acute (within 24 hours), delayed (days 2 to 5) or anticipatory. If a client vomits despite prevention, report it before the next cycle so the regimen can be changed.
 
@@ -283,7 +283,7 @@ Peripheral neuropathy: numbness, tingling or burning in a stocking-and-glove pat
   S({ k: "9.6 Hand-foot syndrome", t: "Sore, red palms may mean a dose change", split: .5, max: 22, left: [
     { ul: ["Burning, redness, swelling, **peeling** of palms and soles", "Seen with **capecitabine** and fluorouracil", "The dose may be reduced or paused"] },
     { box: "teach", b: "Avoid hot water. Wear soft footwear. Moisturize generously. **Report it early.**" }], right: [{ fig: "f11" }], src: "Source: Canadian Cancer Society (n.d.-d).",
-    n: `The picture shows palms after about 10 days of capecitabine [antimetabolite]. It can progress to blistering and limit daily activities.
+    n: `The picture shows palms after about 10 days of capecitabine [antimetabolite]. On brown or black skin, the palms and soles may darken instead of looking red. It can progress to blistering and limit daily activities.
 
 Inspect palms and soles. Capecitabine is an oral hazardous drug: do not crush it, and handle it with gloves.
 
@@ -307,7 +307,7 @@ Discuss chapter question 31: a man on pembrolizumab has six watery stools a day,
     { box: "safety", b: "Any of these first cues in a client with cancer: **notify the provider immediately**." }], src: "From Table 9.11 of the chapter.",
     n: `Rapid response for sepsis also includes a respiratory rate above your agency's threshold and falling urine output. For tumour lysis it also includes any dysrhythmia.
 
-Notify the most responsible provider immediately when: potassium, phosphate, uric acid or creatinine is rising, or urine output is falling despite fluids; total calcium is above 2.50 mmol/L after correction for albumin, or ionized calcium is high, with symptoms, or there is any new confusion; there is any new back pain, leg weakness, numbness or change in bladder or bowel function; there is new facial swelling, or dyspnea when lying flat; or extravasation is suspected, once the infusion has been stopped.
+Notify the most responsible provider immediately when: temperature is 38.0 °C or higher, or there are chills or the client feels unwell without fever, within about two weeks of chemotherapy; potassium, phosphate, uric acid or creatinine is rising, or urine output is falling despite fluids; total calcium is above 2.50 mmol/L after correction for albumin, or ionized calcium is high, with symptoms, or there is any new confusion; there is any new back pain, leg weakness, numbness or change in bladder or bowel function; there is new facial swelling, or dyspnea when lying flat; or extravasation is suspected, once the infusion has been stopped.
 
 Who is most at risk. Tumour lysis: leukemia or high-grade lymphoma in the first week. Hypercalcemia: breast, lung, kidney cancer, myeloma, bone metastases. Cord compression: prostate, breast, lung cancer, myeloma. Superior vena cava: lung cancer, lymphoma, central venous catheter.
 
@@ -349,7 +349,7 @@ Practice story, told by Dayo, an RPN. Mr. Petrov, 71, had prostate cancer that h
 Ask: which two cues turned a routine request for pain medicine into an emergency? What did Dayo keep contributing?` });
   S({ k: "9.6 Two more emergencies", t: "High calcium, and a blocked great vein", max: 22, body: [
     { cards: [{ h: "Hypercalcemia", c: "accent4", b: ["Thirst, passing a lot of urine, constipation, **confusion**", "Easily blamed on opioids or decline: **measure the calcium**", "IV **isotonic saline**, then drugs that lower calcium"] }, { h: "Superior vena cava syndrome", c: "accent2", b: ["Swollen face and arms, **worse in the morning** or lying flat", "**Raise the head of the bed;** oxygen as prescribed", "Where possible, no BP, needles or IVs **in the arms**"] }], dot: true }], src: "Source: Baralo et al. (2023).",
-    n: `Hypercalcemia. Many tumours release a hormone-like protein (PTHrP) that pulls calcium from bone. The kidney cannot concentrate urine, so the client dries out and the calcium rises further. Also nausea, muscle weakness, dysrhythmias and coma. Calcitonin acts within 4 to 6 hours but lasts only two to three days. A bisphosphonate such as zoledronic acid takes 2 to 4 days and is avoided when kidney function is severely reduced. Furosemide is used only after volume has been restored.
+    n: `Hypercalcemia. Many tumours release a hormone-like protein (PTHrP) that pulls calcium from bone. The kidney cannot concentrate urine, so the client dries out and the calcium rises further. Total calcium reads falsely low when albumin is low, so ask for an ionized or corrected calcium. Also nausea, muscle weakness, dysrhythmias and coma. Calcitonin acts within 4 to 6 hours but lasts only two to three days. A bisphosphonate such as zoledronic acid takes 2 to 4 days and is avoided when kidney function is severely reduced. Furosemide is used only after volume has been restored.
 
 Discuss chapter question 13: lung cancer, two days of confusion, constipation and thirst, calcium 3.42.
 
@@ -359,10 +359,10 @@ Try chapter question 34: a puffy face each morning and a tight shirt collar.` })
 
   d.part("Living with cancer");
   S({ k: "9.7 Client teaching", t: "Going home after chemotherapy", max: 22, body: [
-    { cards: [{ h: "Fever is an emergency", c: "accent2", b: ["**Above 38.3 °C,** or above 38.0 °C for over an hour", "Call, or go to emergency. **Say you are on chemotherapy**", "**No acetaminophen or ibuprofen** before you are seen, unless your team says so"] }, { h: "Same day", c: "accent4", b: ["Back pain, weak legs, trouble passing urine", "Swollen face, sore line, **breathlessness**"] }, { h: "At home", c: "accent5", b: ["Soft toothbrush", "Flush **twice**, lid down, **at least 2 days**"] }], dot: true }], src: "From the Patient Education box in section 9.7 of the chapter.",
+    { cards: [{ h: "Fever is an emergency", c: "accent2", b: ["**Above 38.3 °C,** or above 38.0 °C for over an hour", "Call, or go to emergency. **Say you are on chemotherapy**", "**No acetaminophen or ibuprofen** before you are seen, unless your team says so"] }, { h: "Same day", c: "accent4", b: ["Back pain. **Weak legs, or cannot pass urine: emergency**", "Swollen face, sore line, **breathlessness**"] }, { h: "At home", c: "accent5", b: ["Soft toothbrush", "Flush **twice**, lid down, **at least 2 days**"] }], dot: true }], src: "From the Patient Education box in section 9.7 of the chapter.",
     n: `Call the number on the fever card or go to the emergency department. Do not take acetaminophen or ibuprofen for the fever before being seen, unless the cancer team has said to.
 
-Also the same day: numbness in the legs, a swollen arm, redness at the line or port, and diarrhea if receiving immunotherapy. If the legs become weak or numb, or the client cannot pass urine, they do not wait: they go to the emergency department.
+Also the same day: a swollen arm, redness at the line or port, and diarrhea if receiving immunotherapy. If the legs become weak or numb, or the client cannot pass urine, they do not wait: they go to the emergency department.
 
 Call for a nosebleed that will not stop, blood in urine or stool, black stools, or new bruises, or tiny red, purple or dark spots on the skin or inside the mouth. Call if mouth sores stop you eating or drinking, if you vomit more than once, or cannot keep fluids down for a day.
 

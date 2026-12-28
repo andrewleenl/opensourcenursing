@@ -101,9 +101,9 @@ Then try chapter question 16, RN: Mr. Dupuis.` });
     { vit: [["Heart rate", "104", "was 82", "bad"], ["Blood pressure", "92/58", "was 142/84", "bad"], ["Resp. rate", "26", "was 18", "bad"], ["SpO₂", "91%", "room air", "bad"]] },
     { p: "Her voice is **hoarse**. Raised red wheals cover her chest and arms. **Expiratory wheeze** in both lungs." },
     { box: "ask", b: "What is happening? What could kill her first? What are your first three actions?" }],
-    n: `Give pairs one minute, then take answers.
+    n: `Give pairs one minute, then take answers. Before the dose, the nurse recorded the amoxicillin reaction and reviewed it with the prescriber and pharmacist, who judged the risk of a cross-reaction to be low and continued the order.
 
-Answers (chapter questions 2 and 3): anaphylaxis to cefazolin: skin signs with breathing problems and a fall in systolic pressure of about 35% from admission. The most immediate threat is swelling of her larynx.
+Answers (chapter questions 2 and 3): anaphylaxis to cefazolin: skin signs with breathing problems and a fall in systolic pressure of about 35% from admission. The most immediate threat is swelling of her larynx. This may be a separate allergy to cefazolin, not a result of her penicillin history.
 
 First actions: stop the infusion, call for help, give IM epinephrine under the medical directive. The next slides show the criteria and the sequence.` });
   S({ k: "21.4 Recognize anaphylaxis", t: "Anaphylaxis can come without hives", split: .5, max: 20, left: [
@@ -260,7 +260,7 @@ Then try chapter questions 31 and 35. RN level: question 34.` });
     { table: [["Condition", "Cues", "What you do"], ["**Pneumocystis pneumonia**", "Slow dry cough, fever, **SpO₂ drops with exertion**", "**SpO₂ at rest and walking.** Standard precautions"], ["**Candidiasis**", "White plaques that scrape off; painful swallowing", "Mouth check **every assessment;** intake, weight"], ["**Tuberculosis**", "At **any** CD4 count, often atypical", "**Airborne** precautions if pulmonary TB suspected"], ["**Brain infection**", "Headache, fever, confusion, seizure", "Neurologic checks; **report** worsening"], ["**CMV retinitis**", "Floaters, blurred vision", "**Urgent eye** referral: can blind"], ["**Kaposi sarcoma**", "Purple lesions on skin or in the mouth", "Inspect skin and mouth"]], w: [3, 4.6, 4.6], less: 0 }], src: "From Table 21.14 of the chapter.",
     n: `Escalate: SpO₂ falling at rest or dropping markedly with minimal exertion, rising respiratory rate or new oxygen need: suspect Pneumocystis, notify the most responsible provider, and call a rapid response if work of breathing increases. Severe headache, fever, confusion, seizure, new weakness or falling consciousness. Sudden visual changes. Sepsis criteria.
 
-Brain infections include cryptococcal meningitis and cerebral toxoplasmosis; neck stiffness may be absent. Use seizure precautions.
+Brain infections include cryptococcal meningitis and cerebral toxoplasmosis; neck stiffness may be absent. Use seizure precautions. On darker skin, Kaposi sarcoma may look dark brown, purple or black.
 
 Prophylaxis against Pneumocystis starts when CD4 is below 200: sulfamethoxazole-trimethoprim, one double-strength tablet daily. Treatment of the pneumonia itself lasts 21 days, with a corticosteroid added when the PaO₂ on room air is below 70 mmHg. Check which strength is ordered and supplied. Chapter question 28.
 

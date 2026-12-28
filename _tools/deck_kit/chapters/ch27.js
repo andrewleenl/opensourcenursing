@@ -123,7 +123,7 @@ RN level, before this slide: chapter questions 8 and 19. Then try questions 9 an
     { box: "meds", h: "Question furosemide in a dry client", b: "It treats **fluid overload,** not the kidney injury itself." }], src: "From section 27.4 of the chapter: KDIGO Acute Kidney Injury Work Group (2012).",
     n: `Bleeding is treated with blood products. In heart failure the goal is better cardiac output, not more fluid.
 
-NSAIDs are stopped. ACE inhibitors, ARBs, diuretics and SGLT2 inhibitors are usually held; if one is due and has not been reviewed, hold it and question the order. Metformin [biguanide] is held because it can cause lactic acidosis. Enoxaparin, gabapentin, many antibiotics and morphine need a lower dose or a substitute. Suggest acetaminophen in place of an NSAID, with the prescriber's agreement.
+NSAIDs are stopped. ACE inhibitors, ARBs, diuretics and SGLT2 inhibitors are usually held; if one is due and has not been reviewed, hold it and question the order. Metformin [biguanide] is held because it can cause lactic acidosis. Enoxaparin, gabapentin and many antibiotics need a lower dose or a substitute. Morphine is best avoided. Suggest acetaminophen in place of an NSAID, with the prescriber's agreement.
 
 Large volumes of 0.9% sodium chloride can cause hyperchloremic acidosis. A rapid high-dose IV push of furosemide can damage hearing; follow rate limits.
 
@@ -135,7 +135,7 @@ Before this slide, ask chapter question 17.` });
     { box: "safety", b: "**ECG change or new muscle weakness:** cardiac monitor, 12-lead ECG, notify **immediately**." }], src: "From section 27.4 of the chapter.",
     n: `Creatinine: a rise of 26.5 µmol/L or more in 48 hours, or to 1.5 times baseline or more, or a sharp rise since the last result. Acidosis: a falling bicarbonate or pH, a critical value, or new Kussmaul breathing. A lower level of consciousness counts with new confusion.
 
-A systolic below 90 or a mean arterial pressure below 65 mmHg is possible shock.
+A systolic below 90 or a mean arterial pressure below 65 mmHg is possible shock. A pulse oximeter can read falsely high in people with darker skin, so a displayed SpO₂ can hide real hypoxemia.
 
 Before this slide, ask chapter question 15.` });
   S({ k: "27.4 Dialysis in AKI", t: "AEIOU: when dialysis cannot wait", split: .6, max: 21, left: [
@@ -215,7 +215,7 @@ Before this slide, ask chapter question 28.` });
 
 Darbepoetin: hemoglobin in g/L, checked weekly after starting or changing the dose until stable. Higher levels raise the risks of stroke, clots and hypertension.
 
-Finerenone: started only when potassium is 4.8 mmol/L or less; hold or question at a potassium above the prescriber's limit, commonly 5.5. Semaglutide: report vomiting or diarrhea with poor fluid intake, because dehydration can worsen kidney function. Atorvastatin: unexplained muscle pain or weakness; dark urine with it is possible rhabdomyolysis. Iron sucrose: suspended during active infection; watch for hypersensitivity. Sodium zirconium cyclosilicate adds sodium: watch for edema. Phosphate binders: separate from levothyroxine and quinolones. NSAIDs are generally avoided in CKD, and so are antacids and laxatives that contain magnesium or aluminum and enemas that contain phosphate, unless the kidney team prescribes them.
+Finerenone: started only when potassium is 4.8 mmol/L or less; hold or question at a potassium above the prescriber's limit, commonly 5.5. Semaglutide: report vomiting or diarrhea with poor fluid intake, because dehydration can worsen kidney function. Severe abdominal pain (possible pancreatitis): hold and report. Atorvastatin: unexplained muscle pain or weakness; dark urine with it is possible rhabdomyolysis. Iron sucrose: suspended during active infection; watch for hypersensitivity. Sodium zirconium cyclosilicate adds sodium: watch for edema. Phosphate binders: separate from levothyroxine and quinolones. NSAIDs are generally avoided in CKD, and so are antacids and laxatives that contain magnesium or aluminum and enemas that contain phosphate, unless the kidney team prescribes them.
 
 Before this slide, ask chapter question 22, and question 31 (RN).` });
   S({ k: "27.7 Sick-day plan", t: "Cannot keep fluids down? Pause the SADMANS", max: 21, body: [
@@ -282,7 +282,7 @@ Before this slide, ask chapter question 29.` });
     { box: "safety", h: "Report: possible rejection", b: "**Less urine. Rising weight or edema. Fever. Tenderness over the graft.** A **rising creatinine** may be the only sign." }], right: [{ fig: "f9" }], src: "From section 27.8 of the chapter. On tacrolimus: Astellas Pharma Canada (2025).",
     n: `Longest survival and best quality of life are for suitable candidates. In the picture, the new kidney sits low in the abdomen, joined to the iliac vessels and the bladder. The diseased kidneys usually stay in place.
 
-Tacrolimus [calcineurin inhibitor immunosuppressant]: trough blood levels just before the next dose, many interactions, and no grapefruit. Tremor, especially of the hands, is common: clients report it but never stop the drug on their own. These three are the common combination, not the only one. Mycophenolate mofetil [antimetabolite immunosuppressant]; prednisone [corticosteroid].
+Tacrolimus [calcineurin inhibitor immunosuppressant]: trough blood levels just before the next dose, many interactions, and no grapefruit. Tremor, especially of the hands, is common: clients report it but never stop the drug on their own. They also report fever, and ask the transplant team before any vaccine, because live vaccines are avoided. These three are the common combination, not the only one. Mycophenolate mofetil [antimetabolite immunosuppressant]; prednisone [corticosteroid].
 
 Before this slide, ask chapter question 32.` });
   S({ dark: true, k: "27.8 Conservative kidney management · practise in pairs", t: "Not “no treatment”", max: 22, body: [

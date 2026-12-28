@@ -241,7 +241,7 @@ R: "I recommend we keep the PCA off, review the dose and the gabapentin, and add
   S({ k: "5.4 Epidurals and nerve blocks", t: "Numb the region, then protect the client", split: .5, max: 22, left: [{ fig: "f6" }], right: [
     { ul: ["Check blood pressure, sedation and breathing", "Check **leg strength** and sensory level", "Check the bladder and the catheter site", "Falls risk **before** the first walk"] },
     { box: "safety", b: "New back pain or leg weakness with an epidural is an **emergency**." }],
-    n: `Local anesthetic blocks sympathetic as well as sensory fibres. Expect possible hypotension, leg weakness or numbness, and urinary retention. The opioid part can cause itching, nausea or respiratory depression.
+    n: `Local anesthetic blocks sympathetic as well as sensory fibres. Expect possible hypotension, leg weakness or numbness, and urinary retention. The opioid part can cause itching, nausea or respiratory depression. Epidural morphine can depress breathing for up to 24 hours after a dose, so keep checking sedation and breathing for at least 24 hours after the last dose.
 
 Hold and report: blood pressure below the ordered parameter, a rising block or leg weakness, new back pain, or signs of local anesthetic toxicity (next slide).
 
@@ -297,7 +297,7 @@ Tricyclics: also drowsiness and constipation; a baseline ECG may be ordered in p
 
 SNRIs: monitor mood and suicidal thinking when starting. Venlafaxine can raise blood pressure. Taper to avoid discontinuation symptoms.
 
-Tramadol [weak opioid agonist and SNRI] lowers the seizure threshold and can cause serotonin syndrome with SNRIs or tricyclics.
+Tramadol [weak opioid agonist and SNRI] lowers the seizure threshold and can cause serotonin syndrome with SNRIs or tricyclics. Look for agitation, sweating, tremor, fever, a fast heart rate, brisk reflexes and clonus. Hold the serotonergic drugs and notify the prescriber urgently.
 
 Lidocaine plasters go on for the ordered hours, then off.
 
@@ -348,7 +348,7 @@ Hold and report: POSS 3 or 4; respiratory rate below the ordered parameter, ofte
 
 Know the client's opioid status. A dose that is safe for an opioid-tolerant client can be fatal for an opioid-naive one.
 
-Fentanyl patch: remove the old patch before applying a new one, fold it sticky sides together, dispose of it per policy, and record the site, date and time. Heat from fever, heating pads or hot baths increases absorption. Drug keeps absorbing for many hours after removal.
+Fentanyl patch: remove the old patch before applying a new one, fold it sticky sides together, dispose of it per policy, and record the site, date and time. Never use a patch for acute or postoperative pain, and never cut one. Heat from fever, heating pads or hot baths increases absorption. Drug keeps absorbing for many hours after removal.
 
 Codeine's effect ranges from almost none to dangerous, depending on the liver enzyme CYP2D6. Methadone prolongs the QT interval. Oxycodone combined with acetaminophen counts toward the daily total.
 
@@ -360,7 +360,7 @@ Calculation (chapter question 31): hydromorphone 0.5 mg from 2 mg/mL is 0.25 mL.
   S({ k: "5.7 Monitoring opioids", t: "Oxygen saturation is a late sign", split: .48, max: 22, left: [{ fig: "f10" }], right: [
     { ul: ["Count breaths for a **full minute**", "Listen for **snoring and pauses**", "Check **before and after** every dose"] },
     { box: "safety", h: "Oxygen can hide the problem", b: "On oxygen, saturation can stay normal while **carbon dioxide climbs**." }], src: "Source: Jungquist et al. (2020).",
-    n: `Breathing becomes slower and shallower, the upper airway relaxes, carbon dioxide rises and, eventually, saturation falls.
+    n: `Breathing becomes slower and shallower, the upper airway relaxes, carbon dioxide rises and, eventually, saturation falls. Pulse oximeters can also read falsely high in people with darker skin, so read the number together with sedation and breathing.
 
 Continuous capnography detects hypoventilation earlier and is recommended for higher-risk clients where available.
 

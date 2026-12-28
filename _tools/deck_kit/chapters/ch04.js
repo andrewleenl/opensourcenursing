@@ -199,7 +199,7 @@ Position a hypotensive client supine.
 
 Trends matter more than single values. A heart rate that crept from 82 to 108 over 8 hours, a respiratory rate rising from 16 to 26, and a client who is now "a bit muddled" add up to a deteriorating client.
 
-Look, measure, listen, feel: mottling is often first seen over the knees; count the respiratory rate over a full minute; listen for new crackles during fluid resuscitation; feel skin temperature and capillary refill.
+Look, measure, listen, feel: mottling is often first seen over the knees; count the respiratory rate over a full minute; listen for new crackles during fluid resuscitation; feel skin temperature and capillary refill. On darker skin, mottling is harder to see: check the palms, soles, nail beds, conjunctivae and inside of the mouth, and rely more on skin temperature and capillary refill.
 
 In the history, ask about rigors, a possible source, when they last passed urine, recent surgery, devices, chemotherapy, corticosteroids, and drugs that mask signs, such as beta-blockers or regular acetaminophen.` });
   S({ k: "4.6 Scope in practice", t: "RPN and RN roles as risk rises", max: 22, body: [
@@ -263,7 +263,7 @@ What happened next: norepinephrine was started at 0615 through an 18-gauge IV in
   S({ k: "4.6 Clinical safety: vasopressors", t: "High-alert drugs: small volumes, big effects", split: .42, max: 22, left: [{ fig: "f14" }], right: [
     { steps: ["**Never** flush or give drugs through the vasopressor line", "**Tell the RN at once:** pale, swollen or cool IV site, or a change in BP or rhythm", "**Never stop it abruptly**"] },
     { box: "deeper", h: "Advanced · optional for PN students", b: "**Extravasation:** stop at that site and restart through another line, leave the cannula in, notify, prepare the antidote." }], src: "Sources: Institute for Safe Medication Practices (2024); Pfizer Canada ULC. (2018).",
-    n: `Vasopressors are high-alert medications. Report blanching, swelling or coolness at the IV site, or a change in blood pressure or heart rhythm, to the RN at once.
+    n: `Vasopressors are high-alert medications. Report blanching, swelling or coolness at the IV site, or a change in blood pressure or heart rhythm, to the RN at once. On darker skin, blanching may show only as a lighter or greyer patch, so also feel for coolness and firmness.
 
 Every nurse recognizes a MAP that stays below target after fluids, reports it at once, and keeps monitoring.
 

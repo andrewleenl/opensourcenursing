@@ -58,7 +58,7 @@ Before this slide, ask chapter question 10: an LVEF of 62% with a thick wall.` }
     { box: "teach", h: "Older adults", b: "Often **no classic breathlessness**. Look for new **confusion, falls** or a **poor appetite**." }], src: "From Table 18.5 of the chapter.",
     n: `The most common cause of right-sided failure is left-sided failure, so many clients have signs of both.
 
-What you do: count the respiratory rate for a full minute; ask how many pillows the client sleeps on and whether they wake breathless; note how high the crackles reach. Report a new S3 together with other signs of fluid overload. For low output check mental status, skin temperature, capillary refill and urine output. Ask about appetite and abdominal fullness.
+What you do: count the respiratory rate for a full minute; ask how many pillows the client sleeps on and whether they wake breathless; note how high the crackles reach. Report a new S3 together with other signs of fluid overload. For low output check mental status, skin temperature, capillary refill and urine output. On darker skin, pallor or a grey tone shows best in the conjunctivae, inside the lips and mouth, the nail beds and the palms. Ask about appetite and abdominal fullness.
 
 In older adults thirst is blunted, so dehydration from diuretics and fluid overload both happen easily. Check BP lying and standing. Talk about goals of care early, because heart failure shortens life.
 
@@ -81,7 +81,7 @@ Priorities: daily weight, intake and output and diuretics as prescribed; space a
 Report the same day: the weight gain, more pillows, increasing edema, dizziness on standing, or potassium or creatinine outside the expected range.` });
   S({ k: "18.2 The four pillars", t: "HFrEF: four classes that lower the risk of death", max: 19, big: true, body: [
     { table: [["Pillar", "Check first", "Hold and notify the prescriber if"], ["**1. Sacubitril-valsartan** (or ramipril, or candesartan)", "BP lying and standing, potassium, creatinine", "**Dizzy with low BP;** potassium above the set range; creatinine up **more than about 30%,** or up with **less urine**. **Lip, tongue or face swelling: stop, call for help**"], ["**2. Bisoprolol** or carvedilol", "**Apical rate,** BP", "**Slow rate or low BP with symptoms,** new heart block, shock or severe low output. **Never stop abruptly**"], ["**3. Spironolactone** or eplerenone", "**Potassium,** creatinine", "Potassium **5.6 or higher**"], ["**4. Dapagliflozin** or empagliflozin", "Fluid status, BP", "**Vomiting, diarrhea, not eating or drinking,** or fasting for surgery"]], w: [3.4, 2.9, 5.9], less: 0 }], src: "From Table 18.7 of the chapter.",
-    n: `These are for HFrEF. Each lowers the risk of death and hospital admission, and Canadian guidelines recommend starting all four as soon as possible after diagnosis (McDonald et al., 2021). They work slowly, over months.
+    n: `These are for HFrEF. An SGLT2 inhibitor is also recommended for clients with heart failure and an LVEF above 40%. Each lowers the risk of death and hospital admission, and Canadian guidelines recommend starting all four as soon as possible after diagnosis (McDonald et al., 2021). They work slowly, over months.
 
 Classes: sacubitril-valsartan [angiotensin receptor-neprilysin inhibitor], ramipril [ACE inhibitor], candesartan [angiotensin II receptor blocker]; bisoprolol [beta-1 selective blocker], carvedilol [non-selective beta-blocker with alpha-1 blocking activity]; spironolactone and eplerenone [mineralocorticoid receptor antagonists, potassium-sparing diuretics]; dapagliflozin and empagliflozin [SGLT2 inhibitors].
 
@@ -130,7 +130,7 @@ After this slide, try chapter question 8. Question 9 is about his wife's strain 
 
 Legs down pools blood in the legs and lowers the volume returning to the heart. CPAP and BiPAP are non-invasive ventilation: air under pressure pushes fluid back out of the alveoli.
 
-Check the respiratory rate, work of breathing, SpO₂, lungs, BP, heart rate and rhythm, mental status, skin and urine output. Expect a 12-lead ECG, chest radiograph and blood work. Weigh the client once they are stable enough to be weighed safely. Find out why the client decompensated.` });
+Check the respiratory rate, work of breathing, SpO₂, lungs, BP, heart rate and rhythm, mental status, skin and urine output. Expect a 12-lead ECG, chest radiograph and blood work. Weigh the client once they are stable enough to be weighed safely. A pulse oximeter can read falsely high in a client with darker skin, so judge the SpO₂ together with the respiratory rate and the work of breathing. Find out why the client decompensated.` });
   S({ dark: true, k: "Mr. Castonguay · his results", t: "Which problem comes first?", max: 21, body: [
     { table: [["Result", "Value", "Reference"], ["**PaCO₂ / pH**", "**48** mmHg / **7.33**", "35–45 / 7.35–7.45"], ["**PaO₂**", "**58** mmHg", "80–100"], ["**Potassium**", "**5.3** mmol/L", "3.5–5.1"], ["**Creatinine**", "**156** µmol/L (baseline 128)", "50–110"], ["**Troponin T**", "**22,** then 23 ng/L", "below 14"]], w: [3.4, 4.8, 3.6], less: 0 },
     { box: "ask", b: "He is breathing 30 times a minute. Which result worries you most, and why?" }],
@@ -144,7 +144,7 @@ Going Deeper, RN required and PN optional (question 3): a rising PaCO₂ in a cl
     { box: "key", h: "How often", b: "Vital signs, SpO₂ and lungs at least every **1 to 4 hours** in the acute phase. Electrolytes and creatinine at least **daily**." }], src: "Source: Canadian Cardiovascular Society (2021), for nitroglycerin.",
     n: `Furosemide [loop diuretic]: the usual first dose is 20 to 80 mg IV. Strict intake and output; an indwelling catheter only when output cannot be measured accurately another way. Daily weight before breakfast. Replace potassium and magnesium as ordered.
 
-Nitroglycerin [nitrate vasodilator] is added when the response to the diuretic is not enough.
+Nitroglycerin [nitrate vasodilator] is added when the response to the diuretic is not enough. Before the first dose, ask whether the client takes a phosphodiesterase-5 inhibitor such as sildenafil. If so, do not give nitroglycerin and tell the prescriber: the two together can cause a life-threatening fall in blood pressure.
 
 Beta-blockers are generally continued unless the client is in shock or has severe low output.
 
@@ -212,7 +212,7 @@ Before this slide, ask chapter question 17.` });
     { box: "teach", b: "Keep **green leafy vegetables** about the same each week. **Brush, floss,** see a dentist. Ask your pharmacist before any **new medicine or supplement**." }], src: "Source: Otto et al. (2021), for INR targets.",
     n: `Warfarin [vitamin K antagonist anticoagulant]. The INR target is usually 2.5 for a mechanical aortic valve, and 3.0 for a mechanical mitral valve or when the client has other risk factors for clots. A direct oral anticoagulant is, for example, apixaban [factor Xa inhibitor].
 
-Teach the client to call 911 for sudden weakness on one side, trouble speaking, severe chest pain or severe shortness of breath.
+Teach the client to call 911 for sudden weakness on one side, trouble speaking, severe chest pain or severe shortness of breath. Teach the client to tell the dentist about the artificial valve before every visit, because an antibiotic is needed before some dental procedures.
 
 Report an INR outside the target, and bleeding, black stools or blood in the urine. Many antibiotics, amiodarone and ASA interact with warfarin. Bridging uses heparin or enoxaparin.
 
