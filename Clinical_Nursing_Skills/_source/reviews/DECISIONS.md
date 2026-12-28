@@ -52,6 +52,14 @@ Andrew answered every open question in this file and in `QUESTIONS.md`, one at a
 - [x] **CNO *Medication* standard, March 1, 2027.** Done on December 23. You provided it and said that you have permission. It was read against the 51 places that cite it. Its only new content is on aesthetic services, so no sentence changed; the book now cites it as CNO (2026), in effect March 1, 2027.
 - [x] **Competency map, December 28, 2026.** Decided: correct it. Chapter 1 has nine outcomes: 7 (duties after a finding of incapacity) and 8 (therapeutic relationship and boundaries) are for RNs and RPNs, and 9 is the RN outcome. Chapter 18, outcome 9 also maps to suicide prevention and reporting (RN 1.20, 2.11; RPN 30, 32).
 - [x] **Hydromorphone in the Chapter 12 case, December 28, 2026.** Decided: a controlled-release capsule, as sold in Canada, not a tablet.
+- [x] **The 15 review questions, December 28, 2026.** Andrew: "You can decide." The changes are in the change log of that date.
+  - Done before this: hydromorphone (12-08), Appendix F (TC-02), and the neck stoma photo (16-05), which is out of the book.
+  - Decided and changed: bladder scan date (09-02), restraint orders (18-04), bed alarms (18-05), catheter irrigation (TL-08), reporting infections (TL-11), who destroys controlled drugs (12-02), checks after sedation (18-03), care of the body in long-term care (20-08).
+  - RNAO guidelines (18-08): the falls (2017) and restraint (2012) guidelines opened, but only the first third of each was read. Both are being revised. Cite the new editions when they are published.
+  - IDDSI 2.2 (08-01): no change. Its published list of changes is about breads, a sandwich picture and a training jelly. Table 8.5 is about drinks.
+  - V.A.C. (15-07): the maker's newer guidelines are cited beside the 2007 sheet. They do not replace it: they send the reader to the safety information for each device.
+- [ ] **Indigenous clients (TC-07).** Decided: yes, add everyday clients. Not written yet. An Indigenous nurse or Elder must agree to review the questions first, and Andrew has to ask one.
+- [ ] **Still to confirm with a person:** hospital pharmacist (12-02: part tablets and syringes), coroner's office or long-term care lead (20-08), mental health lead (18-03), hospital policy or legal lead (18-04: nurse practitioners).
 
 ## Evidence
 

@@ -198,6 +198,7 @@ REFS = [
  ref("hh"), ref("needle"),
  'BC Cancer. (2026). <em>Handling cancer drugs and body fluids in the home</em>. ' + link("https://www.bccancer.bc.ca/drug-database-site/Documents/Handling%20Cancer%20Drugs%20and%20Body%20Fluids.pdf"),
  'Health Products Stewardship Association. (n.d.). <em>Returning medical sharps</em>. Retrieved December 22, 2026, from ' + link("https://healthsteward.ca/consumers/returning-medical-sharps/"),
+ '<em>Health Protection and Promotion Act</em>, R.S.O. 1990, c. H.7. ' + link("https://www.ontario.ca/laws/statute/90h07"),
  'Kennedy, K., Vu, K., Coakley, N., Daley-Morris, J., Forbes, L., Hartzell, R., &amp; Lessels, D. (2023). Safe handling of hazardous drugs. <em>Journal of Oncology Pharmacy Practice, 29</em>(2), 401–412. ' + link("https://doi.org/10.1177/10781552221135121"),
  'Provincial Infectious Diseases Advisory Committee. (2013). <em>Annex C: Testing, surveillance and management of</em> Clostridium difficile <em>in all health care settings</em>. Public Health Ontario. ' + link("https://www.publichealthontario.ca/-/media/documents/C/2013/cdiff-testing-surveillance-management.pdf"),
  'Provincial Infectious Diseases Advisory Committee. (2025a). <em>Best practices for the prevention of acute respiratory infection transmission in all health care settings</em> (2nd rev.). Public Health Ontario. ' + link(PHO + "Documents/A/24/acute-respiratory-infection-transmission.pdf"),

@@ -48,5 +48,5 @@ INTRO = '''<p>Passing urine is private. Most people have done it alone, behind a
 ''' + box("scope", "The legal picture in three lines", '''<ol>
 <li><strong>Bedpans, toileting, catheter care and sheath catheters</strong> are not controlled acts. For an external device on a vulva, see Section 9.9.</li>
 <li><strong>Catheterization is a controlled act:</strong> putting an instrument beyond the opening of the urethra. In a hospital it always needs an order or directive. Elsewhere, a competent RN or RPN may initiate it, for a purpose that the regulation names (Section 9.4).</li>
-<li><strong>Bladder scanning uses ultrasound, which is also controlled.</strong> Since January 1, 2026, RNs and RPNs may use it without an order for routine nursing assessment (O. Reg. 107/96, s. 7.14). See Section 9.3.</li>
+<li><strong>Bladder scanning uses ultrasound, which is also controlled.</strong> RNs and RPNs may use it without an order for routine nursing assessment (O. Reg. 107/96, s. 7.14). See Section 9.3.</li>
 </ol>''')
