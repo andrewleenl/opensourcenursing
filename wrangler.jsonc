@@ -11,8 +11,8 @@
     "directory": ".",
     "binding": "ASSETS",
     "not_found_handling": "404-page",
-    // Every address under /faculty goes through the gate before any file is served
-    "run_worker_first": ["/faculty", "/faculty/*"]
+    // Every address under /faculty goes through the gate before any file is served. /api/review receives the reviewer form.
+    "run_worker_first": ["/faculty", "/faculty/*", "/api/review"]
   },
   // The instructor files (PDFs, Word files, .zip files): private storage that only the gate can read.
   // They are not in this folder on GitHub, which is public. "python _tools/faculty_upload.py" sends them there.
@@ -22,13 +22,32 @@
       "id": "27d4731bf1154e1599357d5602f96f2f"
     }
   ],
-  // At most 10 tries at the access code a minute from one address
+  // The reviewer form (/review) is emailed here (_faculty_gate/review.js). The address must be a verified
+  // destination address in Cloudflare's Email Routing. Change it in both places below.
+  "send_email": [
+    {
+      "name": "REVIEW_MAIL",
+      "destination_address": "andrewleenl@gmail.com"
+    }
+  ],
+  "vars": {
+    "REVIEW_TO": "andrewleenl@gmail.com"
+  },
+  // At most 10 tries at the access code a minute from one address, and 5 reviews
   "ratelimits": [
     {
       "name": "FACULTY_LIMITER",
       "namespace_id": "1001",
       "simple": {
         "limit": 10,
+        "period": 60
+      }
+    },
+    {
+      "name": "REVIEW_LIMITER",
+      "namespace_id": "1002",
+      "simple": {
+        "limit": 5,
         "period": 60
       }
     }
