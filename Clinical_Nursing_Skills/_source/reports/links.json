@@ -646,6 +646,13 @@
 {
 "ch": 2,
 "kind": "url",
+"link": "https://www.ontario.ca/laws/statute/90h07",
+"state": "ok",
+"note": ""
+},
+{
+"ch": 2,
+"kind": "url",
 "link": "https://www.ontario.ca/laws/statute/90o01",
 "state": "ok",
 "note": ""
@@ -1971,7 +1978,7 @@
 "kind": "doi",
 "link": "10.1001/jamainternmed.2017.2937",
 "state": "ok",
-"note": "registered outside Crossref"
+"note": ""
 },
 {
 "ch": 5,
@@ -2496,7 +2503,7 @@
 "kind": "doi",
 "link": "10.1038/s41598-020-64405-6",
 "state": "ok",
-"note": ""
+"note": "registered outside Crossref"
 },
 {
 "ch": 6,
@@ -3581,7 +3588,7 @@
 "kind": "doi",
 "link": "10.1016/j.iccn.2024.103783",
 "state": "ok",
-"note": ""
+"note": "registered outside Crossref"
 },
 {
 "ch": 8,
@@ -4027,6 +4034,13 @@
 {
 "ch": 8,
 "kind": "url",
+"link": "https://www2.gov.bc.ca/gov/content/health/practitioner-professional-resources/bc-guidelines/doac",
+"state": "ok",
+"note": ""
+},
+{
+"ch": 8,
+"kind": "url",
 "link": "https://www.muhclibraries.ca/Documents/RR_Final-Report_NG-Tube-Placement_AUG2016.pdf",
 "state": "refused",
 "note": "RemoteDisconnected: Remote end closed connection without response"
@@ -4092,7 +4106,7 @@
 "kind": "doi",
 "link": "10.1002/nau.22783",
 "state": "ok",
-"note": ""
+"note": "registered outside Crossref"
 },
 {
 "ch": 9,
@@ -4533,7 +4547,7 @@
 "kind": "doi",
 "link": "10.1136/flgastro-2018-101108",
 "state": "ok",
-"note": "registered outside Crossref"
+"note": ""
 },
 {
 "ch": 10,
@@ -5462,6 +5476,13 @@
 {
 "ch": 12,
 "kind": "url",
+"link": "https://gazette.gc.ca/rp-pr/p2/2025/2025-12-17/html/sor-dors242-eng.html",
+"state": "ok",
+"note": ""
+},
+{
+"ch": 12,
+"kind": "url",
 "link": "https://ginasthma.org/wp-content/uploads/2026/07/GINA-Summary-Guide-2026-WEB-WMS.pdf",
 "state": "ok",
 "note": ""
@@ -5631,6 +5652,13 @@
 "ch": 12,
 "kind": "url",
 "link": "https://pdf.hres.ca/dpd_pm/00066338.PDF",
+"state": "ok",
+"note": ""
+},
+{
+"ch": 12,
+"kind": "url",
+"link": "https://pdf.hres.ca/dpd_pm/00072279.PDF",
 "state": "ok",
 "note": ""
 },
@@ -6619,7 +6647,7 @@
 "kind": "doi",
 "link": "10.1002/14651858.CD007798.pub6",
 "state": "ok",
-"note": ""
+"note": "registered outside Crossref"
 },
 {
 "ch": 14,
@@ -6689,7 +6717,7 @@
 "kind": "doi",
 "link": "10.1159/000445753",
 "state": "ok",
-"note": ""
+"note": "registered outside Crossref"
 },
 {
 "ch": 14,
@@ -7660,6 +7688,13 @@
 {
 "ch": 15,
 "kind": "url",
+"link": "https://www.solventum.com/content/dam/public/language-masters/en/msb/document/2025/vac-therapy-clinical-guidelines-ms-npwt-en-us.pdf",
+"state": "ok",
+"note": ""
+},
+{
+"ch": 15,
+"kind": "url",
 "link": "https://www.wacountry.health.wa.gov.au/~/media/WACHS/Documents/About-us/Policies/Suture-and-Staple-Removal-Addendum.PDF",
 "state": "ok",
 "note": ""
@@ -7691,6 +7726,13 @@
 "link": "Sault College. (n.d.). Measurement. In Skin and wound care for health care professionals. eCampusOntario. Retrieved December 19, 2026, from ",
 "state": "undated",
 "note": "https://ecampusontario.pressbooks.pub/skinandwoundcare/chapter/measurement/"
+},
+{
+"ch": 15,
+"kind": "year",
+"link": "Solventum. (n.d.). V.A.C. therapy clinical guidelines: A reference source for clinicians. Retrieved December 28, 2026, from https://www.solv",
+"state": "undated",
+"note": "https://www.solventum.com/content/dam/public/language-masters/en/msb/document/2025/vac-therapy-clinical-guidelines-ms-npwt-en-us.pdf"
 },
 {
 "ch": 16,
@@ -8843,6 +8885,13 @@
 {
 "ch": 17,
 "kind": "url",
+"link": "https://www.nnuh.nhs.uk/publication/download/anti-embolism-stockings-6",
+"state": "ok",
+"note": ""
+},
+{
+"ch": 17,
+"kind": "url",
 "link": "https://www.nshealth.ca/sites/default/files/documents/2055-2025.07.22.pdf",
 "state": "ok",
 "note": ""
@@ -8912,13 +8961,6 @@
 },
 {
 "ch": 17,
-"kind": "url",
-"link": "https://www.nnuh.nhs.uk/publication/download/anti-embolism-stockings-6",
-"state": "refused",
-"note": "TimeoutError: _ssl.c:1015: The handshake operation timed out"
-},
-{
-"ch": 17,
 "kind": "year",
 "link": "Health Canada. (n.d.). Summary safety review: Glucagon-like peptide 1 receptor agonists: Pulmonary aspiration. Government of Canada. Retriev",
 "state": "undated",
@@ -8949,13 +8991,6 @@
 "ch": 18,
 "kind": "doi",
 "link": "10.1001/jamanetworkopen.2020.25889",
-"state": "ok",
-"note": ""
-},
-{
-"ch": 18,
-"kind": "doi",
-"link": "10.1001/jamanetworkopen.2021.38911",
 "state": "ok",
 "note": ""
 },
@@ -9090,7 +9125,7 @@
 "kind": "doi",
 "link": "10.1111/epi.18338",
 "state": "ok",
-"note": ""
+"note": "registered outside Crossref"
 },
 {
 "ch": 18,
@@ -9550,6 +9585,13 @@
 {
 "ch": 18,
 "kind": "url",
+"link": "https://www.ontario.ca/files/2024-05/moh-information-guide-application-for-psychiatric-assessment-form-1-en-2024-05-21.pdf",
+"state": "ok",
+"note": ""
+},
+{
+"ch": 18,
+"kind": "url",
 "link": "https://www.ontario.ca/laws/regulation/220246",
 "state": "ok",
 "note": ""
@@ -9620,6 +9662,13 @@
 {
 "ch": 18,
 "kind": "url",
+"link": "https://www.ontariopoisoncentre.ca/Newsandevents/news-archive/2026/medetomidine-in-the-unregulated-opioid-supply/",
+"state": "ok",
+"note": ""
+},
+{
+"ch": 18,
+"kind": "url",
 "link": "https://www.philippines.unfpa.org/sites/default/files/pub-pdf/WHO_RHR_14.26_eng_1.pdf",
 "state": "ok",
 "note": ""
@@ -9658,6 +9707,20 @@
 "link": "https://www.ontario.ca/page/get-help-if-you-are-experiencing-violence",
 "state": "redirect",
 "note": "https://www.ontario.ca/page/connect-supports-survivors-violence?redirect_id=page%2Fget-help-if-you-are-experiencing-violence&redirect_year=2025"
+},
+{
+"ch": 18,
+"kind": "url",
+"link": "https://rnao.ca/sites/rnao-ca/files/Promoting_Safety_-_Alternative_Approaches_to_the_Use_of_Restraints_0.pdf",
+"state": "refused",
+"note": "HTTP 403"
+},
+{
+"ch": 18,
+"kind": "url",
+"link": "https://rnao.ca/sites/rnao-ca/files/bpg/FALL_PREVENTION_WEB_1207-17.pdf",
+"state": "refused",
+"note": "HTTP 403"
 },
 {
 "ch": 18,
@@ -10495,7 +10558,7 @@
 {
 "ch": 20,
 "kind": "url",
-"link": "https://aci.health.nsw.gov.au/networks/urology/resources/bladder-irrigation/continuous",
+"link": "https://aci.health.nsw.gov.au/networks/urology/resources/bladder-irrigation/manual",
 "state": "ok",
 "note": ""
 },
@@ -11062,7 +11125,7 @@
 {
 "ch": 20,
 "kind": "url",
-"link": "https://aci.health.nsw.gov.au/networks/urology/resources/bladder-irrigation/manual",
+"link": "https://aci.health.nsw.gov.au/networks/urology/resources/bladder-irrigation/continuous",
 "state": "refused",
 "note": "HTTP 403"
 },

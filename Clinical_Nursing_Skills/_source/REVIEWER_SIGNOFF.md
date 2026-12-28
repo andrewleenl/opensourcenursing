@@ -1,6 +1,6 @@
 # Reviewer sign-off sheets: Clinical Nursing Skills, First Edition
 
-One sheet per chapter, for the clinician who reviews it. Built from the 1,352-page build of December 28, 2026; page numbers refer to that build.
+One sheet per chapter, for the clinician who reviews it. Built from the 1,354-page build of December 28, 2026; page numbers refer to that build.
 
 ## For the reviewer
 
@@ -25,15 +25,15 @@ Suggested order: highest clinical risk first.
 |---|---|---|---|---|---|---|---|---|
 | 1 | 14. Intravenous Therapy and Vascular Access | 800–878 | 12 | 86 | 20 | | | |
 | 2 | 12. Medication Administration: Principles and Non-Parenteral Routes | 664–740 | 15 | 56 | 20 | | | |
-| 3 | 19. Emergency Response | 1132–1194 | 7 | 37 | 20 | | | |
+| 3 | 19. Emergency Response | 1133–1196 | 7 | 37 | 20 | | | |
 | 4 | 13. Injections: Intradermal, Subcutaneous and Intramuscular | 741–799 | 9 | 44 | 20 | | | |
 | 5 | 8. Nutrition, Feeding and Enteral Tubes | 427–488 | 9 | 39 | 19 | | | |
 | 6 | 16. Respiratory Care and Oxygen Therapy | 947–1014 | 9 | 47 | 16 | | | |
 | 7 | 9. Urinary Elimination and Catheterization | 489–556 | 11 | 64 | 17 | | | |
-| 8 | 20. Lifespan and Specialty Skills | 1195–1266 | 8 | 39 | 20 | | | |
+| 8 | 20. Lifespan and Specialty Skills | 1197–1268 | 8 | 39 | 20 | | | |
 | 9 | 15. Surgical Asepsis, Wound Care and Drains | 880–946 | 9 | 41 | 18 | | | |
-| 10 | 7. Pain Assessment and Comfort Measures | 383–425 | 5 | 25 | 18 | | | |
-| 11 | 18. Client Safety: Falls, Restraints, Seizures and De-escalation | 1072–1131 | 6 | 33 | 25 | | | |
+| 10 | 7. Pain Assessment and Comfort Measures | 383–425 | 5 | 26 | 18 | | | |
+| 11 | 18. Client Safety: Falls, Restraints, Seizures and De-escalation | 1072–1132 | 6 | 33 | 25 | | | |
 | 12 | 5. Vital Signs and Body Measurements | 248–309 | 12 | 39 | 18 | | | |
 | 13 | 6. Physical Assessment Techniques | 310–382 | 10 | 45 | 19 | | | |
 | 14 | 17. Perioperative Care | 1015–1070 | 6 | 38 | 16 | | | |
@@ -44,7 +44,7 @@ Suggested order: highest clinical risk first.
 | 19 | 4. Hygiene, Skin Integrity and Bedmaking | 179–246 | 13 | 44 | 18 | | | |
 | 20 | 1. Foundations: Scope, Consent, Identification and Documentation | 8–53 | 7 | 26 | 25 | | | |
 
-Totals: 185 steps tables, 850 starred steps, 380 questions.
+Totals: 185 steps tables, 851 starred steps, 380 questions.
 
 ---
 
@@ -314,9 +314,9 @@ Totals: 185 steps tables, 850 starred steps, 380 questions.
 |---|---|---|---|---|---|---|
 | 7.1 Assessing Pain with Validated Scales | Table 7.4 Assessing pain | 388 | 13 | 3 | [ ] | |
 | 7.2 Applying Heat | Table 7.9 Applying heat | 393 | 14 | 4 | [ ] | |
-| 7.3 Applying Cold | Table 7.11 Applying cold | 399 | 12 | 4 | [ ] | |
+| 7.3 Applying Cold | Table 7.11 Applying cold | 398 | 12 | 4 | [ ] | |
 | 7.4 Non-Drug Comfort Measures | Table 7.14 Giving non-drug comfort | 402 | 13 | 2 | [ ] | |
-| 7.5 Monitoring Opioids and PCA | Table 7.16 Monitoring a client who is receiving an opioid | 408 | 21 | 12 | [ ] | |
+| 7.5 Monitoring Opioids and PCA | Table 7.16 Monitoring a client who is receiving an opioid | 408 | 21 | 13 | [ ] | |
 
 **Whole chapter**
 
@@ -394,7 +394,7 @@ Totals: 185 steps tables, 850 starred steps, 380 questions.
 | 9.3 Bladder Scanning | Table 9.8 Scanning the bladder | 504 | 12 | 3 | [ ] | |
 | 9.4 Intermittent (Straight) Catheterization | Table 9.12 Intermittent catheterization with aseptic technique | 510 | 17 | 7 | [ ] | |
 | 9.5 Indwelling Catheter Insertion: Female | Table 9.14 Inserting an indwelling catheter: female urethra | 518 | 25 | 10 | [ ] | |
-| 9.6 Indwelling Catheter Insertion: Male | Table 9.15 Inserting an indwelling catheter: male urethra | 523 | 25 | 12 | [ ] | |
+| 9.6 Indwelling Catheter Insertion: Male | Table 9.15 Inserting an indwelling catheter: male urethra | 524 | 25 | 12 | [ ] | |
 | 9.7 Catheter Care and Drainage Bag Management | Table 9.17 Daily catheter care, and emptying the bag | 528 | 13 | 5 | [ ] | |
 | 9.8 Removing an Indwelling Catheter and Monitoring Voiding | Table 9.20 Removing an indwelling catheter | 536 | 13 | 5 | [ ] | |
 | 9.9 External Catheters (Male and Female) | Table 9.23 Applying an external sheath catheter | 542 | 17 | 7 | [ ] | |
@@ -748,7 +748,7 @@ Totals: 185 steps tables, 850 starred steps, 380 questions.
 
 ## Chapter 18: Client Safety: Falls, Restraints, Seizures and De-escalation
 
-- **Pages:** 1072–1131
+- **Pages:** 1072–1132
 - **Suggested reviewer:** Mental health nurse, with a falls prevention lead
 - **Reviewer name and credentials:**
 - **Date reviewed:**
@@ -763,7 +763,7 @@ Totals: 185 steps tables, 850 starred steps, 380 questions.
 | 18.3 Least-Restraint Alternatives | Table 18.10 Finding an alternative to a restraint | 1090 | 12 | 2 | [ ] | |
 | 18.4 Applying and Monitoring a Physical Restraint | Table 18.12 Applying and monitoring a limb restraint | 1095 | 14 | 6 | [ ] | |
 | 18.5 Seizure Precautions and Care During a Seizure | Table 18.16 Care during and after a seizure | 1103 | 17 | 9 | [ ] | |
-| 18.6 De-escalation and Personal Safety | Table 18.20 De-escalating an agitated person | 1111 | 15 | 3 | [ ] | |
+| 18.6 De-escalation and Personal Safety | Table 18.20 De-escalating an agitated person | 1112 | 15 | 3 | [ ] | |
 
 **Whole chapter**
 
@@ -786,7 +786,7 @@ Totals: 185 steps tables, 850 starred steps, 380 questions.
 
 ## Chapter 19: Emergency Response
 
-- **Pages:** 1132–1194
+- **Pages:** 1133–1196
 - **Suggested reviewer:** Emergency or critical care nurse who teaches basic life support
 - **Reviewer name and credentials:**
 - **Date reviewed:**
@@ -796,13 +796,13 @@ Totals: 185 steps tables, 850 starred steps, 380 questions.
 
 | Section | Steps table | Page | Steps | Starred | Checked | Changes needed (page, what) |
 |---|---|---|---|---|---|---|
-| 19.1 Recognizing Deterioration and Calling the Rapid Response Team | Table 19.6 Recognizing decline and calling the rapid response team | 1138 | 13 | 3 | [ ] | |
-| 19.2 Adult CPR: Basic Life Support | Table 19.9 Basic life support for an adult | 1147 | 18 | 7 | [ ] | |
-| 19.3 Using an Automated External Defibrillator (AED) | Table 19.11 Using an AED on an adult | 1153 | 14 | 4 | [ ] | |
-| 19.4 Choking: The Conscious and the Unconscious Adult | Table 19.15 Choking in an adult, awake and then unresponsive | 1160 | 15 | 8 | [ ] | |
-| 19.5 Anaphylaxis and the Epinephrine Auto-Injector | Table 19.17 Treating anaphylaxis | 1167 | 16 | 6 | [ ] | |
-| 19.6 Opioid Toxicity and Naloxone | Table 19.22 Responding to suspected opioid toxicity | 1173 | 15 | 5 | [ ] | |
-| 19.7 Treating Hypoglycemia | Table 19.25 Treating hypoglycemia in an adult | 1180 | 15 | 4 | [ ] | |
+| 19.1 Recognizing Deterioration and Calling the Rapid Response Team | Table 19.6 Recognizing decline and calling the rapid response team | 1139 | 13 | 3 | [ ] | |
+| 19.2 Adult CPR: Basic Life Support | Table 19.9 Basic life support for an adult | 1148 | 18 | 7 | [ ] | |
+| 19.3 Using an Automated External Defibrillator (AED) | Table 19.11 Using an AED on an adult | 1154 | 14 | 4 | [ ] | |
+| 19.4 Choking: The Conscious and the Unconscious Adult | Table 19.15 Choking in an adult, awake and then unresponsive | 1161 | 15 | 8 | [ ] | |
+| 19.5 Anaphylaxis and the Epinephrine Auto-Injector | Table 19.17 Treating anaphylaxis | 1168 | 16 | 6 | [ ] | |
+| 19.6 Opioid Toxicity and Naloxone | Table 19.22 Responding to suspected opioid toxicity | 1174 | 15 | 5 | [ ] | |
+| 19.7 Treating Hypoglycemia | Table 19.25 Treating hypoglycemia in an adult | 1182 | 15 | 4 | [ ] | |
 
 **Whole chapter**
 
@@ -825,7 +825,7 @@ Totals: 185 steps tables, 850 starred steps, 380 questions.
 
 ## Chapter 20: Lifespan and Specialty Skills
 
-- **Pages:** 1195–1266
+- **Pages:** 1197–1268
 - **Suggested reviewer:** Perinatal nurse and pediatric nurse; palliative care nurse for care after death
 - **Reviewer name and credentials:**
 - **Date reviewed:**
@@ -835,14 +835,14 @@ Totals: 185 steps tables, 850 starred steps, 380 questions.
 
 | Section | Steps table | Page | Steps | Starred | Checked | Changes needed (page, what) |
 |---|---|---|---|---|---|---|
-| 20.1 Newborn Assessment and Vital Signs | Table 20.3 Steps for newborn assessment and vital signs | 1201 | 16 | 6 | [ ] | |
-| 20.2 Infant and Child Measurements: Weight, Length and Head Circumference | Table 20.7 Steps for measuring weight, length or height, and head circumference | 1208 | 15 | 3 | [ ] | |
-| 20.3 Postpartum Fundus and Lochia Assessment | Table 20.10 Steps for assessing the fundus and lochia | 1214 | 18 | 6 | [ ] | |
-| 20.4 Supporting Breastfeeding and Latch | Table 20.12 Steps for helping with a latch | 1222 | 14 | 2 | [ ] | |
-| 20.5 Pediatric Vital Signs | Table 20.18 Steps for taking a child's vital signs | 1228 | 14 | 5 | [ ] | |
-| 20.6 Pediatric Medication Administration | Table 20.23 Steps for giving an oral medicine to a child | 1235 | 16 | 8 | [ ] | |
-| 20.7 Continuous Bladder Irrigation | Table 20.25 Steps for continuous bladder irrigation | 1240 | 14 | 4 | [ ] | |
-| 20.8 Care in the Last Days of Life and After Death | Table 20.31 Steps for care of the body after an expected death | 1249 | 17 | 5 | [ ] | |
+| 20.1 Newborn Assessment and Vital Signs | Table 20.3 Steps for newborn assessment and vital signs | 1203 | 16 | 6 | [ ] | |
+| 20.2 Infant and Child Measurements: Weight, Length and Head Circumference | Table 20.7 Steps for measuring weight, length or height, and head circumference | 1210 | 15 | 3 | [ ] | |
+| 20.3 Postpartum Fundus and Lochia Assessment | Table 20.10 Steps for assessing the fundus and lochia | 1216 | 18 | 6 | [ ] | |
+| 20.4 Supporting Breastfeeding and Latch | Table 20.12 Steps for helping with a latch | 1224 | 14 | 2 | [ ] | |
+| 20.5 Pediatric Vital Signs | Table 20.18 Steps for taking a child's vital signs | 1230 | 14 | 5 | [ ] | |
+| 20.6 Pediatric Medication Administration | Table 20.23 Steps for giving an oral medicine to a child | 1237 | 16 | 8 | [ ] | |
+| 20.7 Continuous Bladder Irrigation | Table 20.25 Steps for continuous bladder irrigation | 1242 | 14 | 4 | [ ] | |
+| 20.8 Care in the Last Days of Life and After Death | Table 20.31 Steps for care of the body after an expected death | 1251 | 17 | 5 | [ ] | |
 
 **Whole chapter**
 

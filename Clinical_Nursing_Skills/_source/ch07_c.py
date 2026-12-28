@@ -73,6 +73,7 @@ COLD = skill_open('''<p>Cold narrows the blood vessels, slows the nerves and dul
   ("Poor blood flow at the site", "Do not use. Narrower vessels can starve the tissue of oxygen."),
   ("Over a blood clot, a chronic wound, a healing nerve, or the front of the neck", "Do not use."),
   ("Numb skin, for example with diabetes or after a stroke", "Use only with great care. Look at the skin often, and do not rely on what the client feels."),
+  ("Skin that is numb from an epidural or a nerve block", "After an epidural, do not use on the numb area (Section 7.5). After a nerve block, use cold only if the surgeon or the anesthesia team orders it for that area, and check the skin yourself. The client cannot feel an injury start."),
   ("Fragile or damaged skin, infected tissue, or near the eyes", "Use only with great care. Keep it short, and look at the skin more often."),
   ("High blood pressure or heart failure", "Avoid cooling large areas. Wide cooling raises blood pressure."),
   ("Confusion", "A nurse must stay in control of the timing. Do not teach home use."),
@@ -81,7 +82,7 @@ COLD = skill_open('''<p>Cold narrows the blood vessels, slows the nerves and dul
 ''' + steps("Table 7.11 Applying cold (★ critical step)", [
   (False, "Complete your before-care routine (Section 1.1).", "Sets up safe care.", "Section 1.1"),
  (False, "Check the order or policy, the site and the timing. Explain, and get consent.", "The client should expect the area to feel cold, and then numb.", "Agency policy"),
-  (True, "<strong>Screen the client with Table 7.10.</strong> Ask, \"Has cold ever given you hives, or turned your fingers white? Do you have sickle cell disease?\"", "A reaction to cold can be serious, and clients may not think to mention it.", EPA + "; Beck et al. (2022)"),
+  (True, "<strong>Screen the client with Table 7.10.</strong> Ask, \"Has cold ever given you hives, or turned your fingers white? Do you have sickle cell disease? Do you have an epidural or a nerve block?\"", "A reaction to cold can be serious, and clients may not think to mention it.", EPA + "; Beck et al. (2022)"),
   (False, "Before you start, check the colour, warmth, movement and feeling of the area and below it (Section 6.7).", "You need a starting point, so that you can see a change.", STD),
   (True, "<strong>Put a dry cloth between the pack and the skin, every time.</strong>", "A gel pack from the freezer is colder than 0 °C, and can freeze skin (<a href=\"#fig-ice_packs\">{{ref:ice_packs}}</a>). A layer is always needed over staples or a new incision.", EPA + "; " + WA),
   (False, "Lay the pack over the area. Do not bind it on with an elastic wrap. Give the client the call bell, and start the timer.", "A tight wrap presses the cold against the skin, and can also reduce blood flow.", EPA),

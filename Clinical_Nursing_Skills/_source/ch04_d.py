@@ -24,15 +24,15 @@ CASE = '''
 <p>Winston Clarke, 74, lives in the home. Two days ago he had a small stroke that left his right side weak. He was treated in hospital, and came back last night. He has type 2 diabetes, and takes apixaban for atrial fibrillation. He has dark brown skin, wears his hair in long locs, and has a lower denture. The night notes say "back from hospital, skin intact, no redness". As Jia Li, the RPN on his unit, turns him for his bath, he winces. The skin over his sacrum is not open. It looks slightly darker than the skin beside it, and it is warmer and firmer.</p>
 <div class="qslot" data-qids="q1"></div>
 <h3 class="stage">Stage 2 · 0900, mouth care</h3>
-<p>Mr. Clarke is very drowsy, and opens his eyes only briefly when he is called. The RN on duty has assessed him and called the physician. His vital signs, glucose and neurological checks have not changed. At 0800 he had the first dose of a new pain medication. The physician thinks that it is the cause, and has stopped it. He is being watched closely, and will go back to hospital if he gets worse or does not wake up soon. He is not to have anything by mouth. His mouth is dry, with sticky secretions and old food in the right cheek.</p>
+<p>Mr. Clarke was awake at 0745. Now he is very drowsy, and opens his eyes only briefly when he is called. The RN on duty has assessed him and called the physician. His pupils, limb strength, vital signs and glucose have not changed. At 0800 he had the first dose of a new pain medication. The physician thinks that it is the cause, and has stopped it. But he has just had a stroke and he takes apixaban, so he could be bleeding in the brain. He needs a brain scan, and an ambulance is on the way. The RN is watching him closely. He is not to have anything by mouth. His mouth is dry, with sticky secretions and old food in the right cheek.</p>
 <div class="qslot" data-qids="q2"></div>
-<h3 class="stage">Stage 3 · 1130, the family arrives</h3>
-<p>He is wide awake now, and his neurological checks are still unchanged. His daughter Simone says, "Dad is so proud of how he looks. Can he have a shave? And someone said that his hair might have to come off." His toenails are long and thick. The skin of his feet is dry but whole.</p>
+<h3 class="stage">Stage 3 · 1500, the family arrives</h3>
+<p>The scan showed no bleed. Mr. Clarke is back in the home, and he is wide awake. His daughter Simone says, "Dad is so proud of how he looks. Can he have a shave? And someone said that his hair might have to come off." His toenails are long and thick. The skin of his feet is dry but whole.</p>
 <div class="qslot" data-qids="q3"></div>
-<h3 class="stage">Stage 4 · 1300, the turning plan</h3>
-<p>His Braden score is 13. The low parts are mobility, moisture, and friction and shear. He cannot turn without help. He is on a pressure-redistribution mattress, and can lie flat without trouble. Jia Li is writing the plan for the afternoon.</p>
+<h3 class="stage">Stage 4 · 1600, the turning plan</h3>
+<p>His Braden score is 13. The low parts are mobility, moisture, and friction and shear. He cannot turn without help. He is on a pressure-redistribution mattress, and can lie flat without trouble. Jia Li is writing the plan for the evening.</p>
 <div class="qslot" data-qids="q4"></div>
-<h3 class="stage">Stage 5 · 1500, sharing the work</h3>
+<h3 class="stage">Stage 5 · 1700, sharing the work</h3>
 <p>A personal support worker, Emeka, will bathe Mr. Clarke and make his bed tomorrow morning. Jia Li is giving him the assignment.</p>
 <div class="qslot" data-qids="q5"></div>
 '''
@@ -65,7 +65,7 @@ Q = [
   ans=["b", "c", "e"],
   rat="<strong>B, C and E are correct.</strong> <strong>B:</strong> he takes apixaban, and an electric shaver is less likely to cut him (Hamilton Health Sciences, 2014). <strong>C:</strong> hair that the client lies on can cause a pressure injury (NPIAP et al., 2026). <strong>E:</strong> moisturizer prevents cracks, but between the toes it keeps the skin wet (Diabetes Canada, n.d.). <strong>A</strong> is incorrect: hair is never cut without consent, and the scalp can be checked by parting the locs. <strong>D</strong> is incorrect: people with diabetes should not soak their feet. <strong>F</strong> is incorrect: he has diabetes and takes an anticoagulant, and the nails are thick. Straight across is the right shape, but the cutting needs someone with foot care training, such as a foot care nurse or a chiropodist (Embil et al., 2018)."),
  dict(id="q4", tag="Core", level="Applying", skill=["4.10"], multi=False,
-  stem="Which turning plan is best for Mr. Clarke this afternoon?",
+  stem="Which turning plan is best for Mr. Clarke this evening?",
   opts=["Every 4 hours, from his back to his full side at 90 degrees",
         "Every 2 hours, from side to side at a 30-degree tilt, off the sacrum",
         "Every 2 hours, from his side to sitting up in bed on a ring cushion",

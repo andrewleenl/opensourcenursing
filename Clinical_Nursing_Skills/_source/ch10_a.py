@@ -26,6 +26,7 @@ INTRO = '''<p>Almost everyone finds it hard to talk about stool. A client who ha
 <p>Do this before anything goes into the rectum: a suppository, an enema or a finger. If any answer is yes, <strong>stop, and talk with the prescriber before you insert anything</strong>.</p>
 <ul>
 <li><strong>Low white cells (neutropenia) or low platelets?</strong> Cancer treatment is the usual cause. BC Cancer (2018) says to avoid suppositories, enemas, rectal exams and stool removal, because of the risk of infection and bleeding.</li>
+<li><strong>A blood thinner, or a bleeding disorder?</strong> A small tear can bleed for longer. Tell the prescriber before you insert anything, above all before you remove stool by hand.</li>
 <li><strong>Signs of a bowel obstruction,</strong> such as vomiting, a swollen abdomen, severe cramps, and no stool or gas?</li>
 <li><strong>Abdominal pain with no known cause? Before a laxative suppository or an enema, also nausea, vomiting or fever?</strong> These can be signs of appendicitis or an inflamed bowel. Health Canada's labelling standard says not to use a laxative when they are present, and this includes suppositories and enemas (Health Canada, 2009). A suppository that is ordered to treat a fever or vomiting is different (Section 12.10).</li>
 <li><strong>Rectal bleeding, or surgery or injury to the bowel, rectum, anus or prostate</strong> in recent weeks?</li>
@@ -35,7 +36,8 @@ INTRO = '''<p>Almost everyone finds it hard to talk about stool. A client who ha
 </ul>
 <p><strong>Also ask about a spinal cord injury at T6 or above.</strong> On its own, it does not stop the client's usual bowel care, which is often essential. But be ready for autonomic dysreflexia (Section 10.4).</p>
 <p><strong>After hip surgery,</strong> check which side the client may lie on, and how far the hip may bend, before you position them.</p>
-<p class="small">Sources: BC Cancer (2018); Ernstmeyer &amp; Christman (2023); Health Canada (2009); Niv et al. (2013); Royal College of Nursing (2026). Some of these are reasons for caution, and not a complete ban. The decision belongs to the prescriber and the team.</p>
+<p><strong>Is the spine unstable, or is the client on spinal precautions?</strong> Do not turn them alone, and do not bend the hips. Ask the prescriber first. Then use a team logroll that keeps the spine in line (Section 3.4; Royal College of Nursing, 2026).</p>
+<p class="small">Sources: BC Cancer (2018); Ernstmeyer &amp; Christman (2023); Health Canada (2009); Niv et al. (2013); Royal College of Nursing (2026). Some of these are reasons for caution, and not a complete ban. The question about blood thinners is based on clinical judgment: no adult guideline that names them for these procedures was found in December 2026. The decision belongs to the prescriber and the team.</p>
 ''' + box("teach", "Consent, control and intimate care", '''<p>You will not always know who has lived through sexual violence, or who has been treated badly because of their body or gender. So give every client the same choices.</p>
 <ul>
 <li>Explain in plain words what you will touch, what they will feel and why. Ask, "Is it okay if I start?" Ask again before you go further.</li>

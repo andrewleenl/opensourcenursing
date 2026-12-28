@@ -175,7 +175,12 @@ def straight_arrows(path):
         return path
     os.makedirs(ARROWS, exist_ok=True)
     out = os.path.join(ARROWS, os.path.basename(path))
-    open(out, 'w', encoding='utf-8').write(new)
+    # layouts that run side by side (tune_figures.py) share this copy: never leave it half written while another one reads it
+    if not (os.path.exists(out) and open(out, encoding='utf-8').read() == new):
+        part = '%s.%d' % (out, os.getpid())
+        with open(part, 'w', encoding='utf-8') as f:
+            f.write(new)
+        os.replace(part, out)
     return out
 
 

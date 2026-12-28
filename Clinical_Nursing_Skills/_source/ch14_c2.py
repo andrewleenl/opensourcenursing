@@ -18,6 +18,7 @@ REMOVE = skill_open('''<p>Looking at an IV site takes 20 seconds. It finds probl
  ("Critically ill, sedated, confused, numb arm, or IV over a joint", "Every 1 to 2 hours"),
  ("Newborn or child", "Every hour"),
  ("A drug that can destroy tissue (a vesicant)", "Every 30 minutes, or more often"),
+ ("A drug that narrows the vessels (such as norepinephrine), or vesicant chemotherapy that is given in short infusions", "Every 6 to 10 minutes (Fraser Health, 2023b), or as your policy says"),
  ("Locked IV, not in use", "Every shift, and at each flush"),
  ("Client at home", "Each visit. Teach the client to look every day."),
 ], "Sources: Fraser Health (2023b); Ernstmeyer &amp; Christman (2023). Other guidance asks for a check on every shift (Western Australia Department of Health, 2025) or twice a day (HSE, 2026). Follow agency policy.") + '''

@@ -94,11 +94,11 @@ FEMALE = skill_open(
 ''' + table("Table 9.13 Catheter and balloon sizes", ["Client", "Size", "Balloon"], [
  ["Adult, female urethra", "10, 12 or 14 Fr", "10 mL"],
  ["Adult, male urethra", "14 or 16 Fr", "10 mL"],
- ["Adult, blood clots or bladder irrigation", "18 Fr or larger, with 3 channels for irrigation (Chapter 20)", "Larger, only as ordered. A 30 mL balloon is for after urology surgery"],
+ ["Adult, blood clots or bladder irrigation", "Usually 22 or 24 Fr, with 3 channels for irrigation (Chapter 20). Use 18 or 20 Fr only if the prescriber asks for it, because it often fails to clear clots", "Larger, only as ordered. A 30 mL balloon is for after urology surgery"],
  ["Puberty and older", "12 to 14 Fr", "As on the package"],
  ["8 years to puberty", "8 to 12 Fr", "As on the package"],
  ["About 6 weeks to 8 years", "6 to 8 Fr", "As on the package: often 3 or 5 mL"],
-], "Sources: NSWOCC (2024a) for adults; Nurses Specialized in Wound, Ostomy and Continence Canada (2024c) for children's balloons; Saskatchewan Health Authority [SHA] (2025) for children; Geng et al. (2024) for the 30 mL balloon. The order and the package come first. SHA adult kits are commonly 14 to 18 Fr. Newborns need smaller catheters and special training.") + '''
+], "Sources: NSWOCC (2024a) for adults; Nurses Specialized in Wound, Ostomy and Continence Canada (2024c) for children's balloons; Saskatchewan Health Authority [SHA] (2025) for children and for irrigation; Geng et al. (2024) for the 30 mL balloon. For blood clots, NSWOCC (2024a) gives 18 Fr and larger, and SHA (2025) gives 22 or 24 Fr. The order and the package come first. SHA adult kits are commonly 14 to 18 Fr. Newborns need smaller catheters and special training.") + '''
 {{fig:foley_sizes}}
 <ul>
 <li><strong>Do not inflate the balloon to test it.</strong> Testing can damage the catheter (SHA, 2025). Check the expiry date and that the package is sealed.</li>

@@ -1,6 +1,6 @@
 # Reference and link report
 
-Tested 2026-12-28. 1466 ok, 81 undated, 25 redirect, 15 refused, 2 dead, 1 login.
+Tested 2026-12-28. 1473 ok, 82 undated, 25 redirect, 16 refused, 2 dead, 1 login.
 
 ## Dead (2)
 
@@ -11,7 +11,7 @@ Tested 2026-12-28. 1466 ok, 81 undated, 25 redirect, 15 refused, 2 dead, 1 login
 
 - Ch 15: https://staffnet.southernhealth.ca/wp-content/uploads/Negative-Pressure-Wound-Therapy-Policy.pdf (staff host, opens without a login today)
 
-## Site refuses automated visits: open by hand (15)
+## Site refuses automated visits: open by hand (16)
 
 - Ch 1: https://laws-lois.justice.gc.ca/eng/acts/A-0.6/ (HTTP 403)
 - Ch 4: https://ipac-canada.org/wp-content/uploads/2025/03/Clean-Intermittent-Urethral-Catheterization-Adults-for-Nurses-BPR-May2020.pdf (RemoteDisconnected: Remote end closed connection without response)
@@ -23,9 +23,10 @@ Tested 2026-12-28. 1466 ok, 81 undated, 25 redirect, 15 refused, 2 dead, 1 login
 - Ch 12: https://pubmed.ncbi.nlm.nih.gov/18712695/ (HTTP 203)
 - Ch 14: https://ambulance.qld.gov.au/__data/assets/pdf_file/0022/219235/cpp_priming-alaris-giving-set.pdf (HTTP 403)
 - Ch 14: https://pubmed.ncbi.nlm.nih.gov/10876452/ (HTTP 203)
-- Ch 17: https://www.nnuh.nhs.uk/publication/download/anti-embolism-stockings-6 (TimeoutError: _ssl.c:1015: The handshake operation timed out)
+- Ch 18: https://rnao.ca/sites/rnao-ca/files/Promoting_Safety_-_Alternative_Approaches_to_the_Use_of_Restraints_0.pdf (HTTP 403)
+- Ch 18: https://rnao.ca/sites/rnao-ca/files/bpg/FALL_PREVENTION_WEB_1207-17.pdf (HTTP 403)
 - Ch 19: https://kingstonhsc.ca/media/15060/download (HTTP 403)
-- Ch 20: https://aci.health.nsw.gov.au/networks/urology/resources/bladder-irrigation/manual (HTTP 403)
+- Ch 20: https://aci.health.nsw.gov.au/networks/urology/resources/bladder-irrigation/continuous (HTTP 403)
 - Ch 20: https://aci.health.nsw.gov.au/networks/urology/resources/bladder-irrigation/overview (HTTP 403)
 - Ch 20: https://www.inspq.qc.ca/en/tiny-tot/child/care-health/common-problems/fever (HTTP 403)
 
@@ -57,7 +58,7 @@ Tested 2026-12-28. 1466 ok, 81 undated, 25 redirect, 15 refused, 2 dead, 1 login
 - Ch 19: https://www.hollandbloorview.ca/node/17736 (https://hollandbloorview.ca/about-us/public-reporting/emergency-preparedness)
 - Ch 20: https://www.interiorhealth.ca/sites/default/files/policies/admin/AH%20-%20Patient_Client%20-%20%20Relations_Care/ah1600-identification-of-newborns.pdf (https://www.interiorhealth.ca/sites/default/files/PDFS/ah1600-identification-of-newborns.pdf)
 
-## No date (81)
+## No date (82)
 
 - Ch 1: CNIB. (n.d.-a). Step-by-step: A how-to manual for guiding someone who is blind or partially sighted. Retrieved December 22, 2026, from https (https://cnib.ca/sites/default/files/2022-01/Step-By-Step%20Guide_ENG_0.pdf)
 - Ch 1: CNIB. (n.d.-b). Vision loss etiquette 101. Retrieved December 22, 2026, from https://cdn.halifax.ca/media/75095 (https://cdn.halifax.ca/media/75095)
@@ -113,6 +114,7 @@ Tested 2026-12-28. 1466 ok, 81 undated, 25 redirect, 15 refused, 2 dead, 1 login
 - Ch 14: Toronto East Health Network. (n.d.). Caring for your PICC line [Patient handout]. Michael Garron Hospital. https://www.tehn.ca/documents/pat (https://www.tehn.ca/documents/patient-education/picc-line-care-one-pager)
 - Ch 15: Queen's University. (n.d.). Basic suturing and wound management: Step 11. Instructing the patient. Retrieved December 19, 2026, from https:/ (https://elentra.healthsci.queensu.ca/assets/modules/basic_suturing/step_11_instrucing_the_patient.html)
 - Ch 15: Sault College. (n.d.). Measurement. In Skin and wound care for health care professionals. eCampusOntario. Retrieved December 19, 2026, from  (https://ecampusontario.pressbooks.pub/skinandwoundcare/chapter/measurement/)
+- Ch 15: Solventum. (n.d.). V.A.C. therapy clinical guidelines: A reference source for clinicians. Retrieved December 28, 2026, from https://www.solv (https://www.solventum.com/content/dam/public/language-masters/en/msb/document/2025/vac-therapy-clinical-guidelines-ms-npwt-en-us.pdf)
 - Ch 16: Asthma Canada. (n.d.). Asthma action plan. Retrieved December 19, 2026, from https://asthma.ca/get-help/living-with-asthma/asthma-action-pla (https://asthma.ca/get-help/living-with-asthma/asthma-action-plan/)
 - Ch 16: Canadian Lung Association. (n.d.). My asthma action plan. Retrieved December 19, 2026, from https://www.lung.ca/wp-content/uploads/2026/09/A (https://www.lung.ca/wp-content/uploads/2026/09/Adult-Asthma-Action-Plan-0926-1.pdf)
 - Ch 16: Ottawa Hospital Research Institute. (n.d.). RESPONSE breathing program. Retrieved December 19, 2026, from https://ohri.ca/en/aging-innovatio (https://ohri.ca/en/aging-innovation-perioperative-medicine-and-surgery-aims/aging-innovation-perioperative-medicine)

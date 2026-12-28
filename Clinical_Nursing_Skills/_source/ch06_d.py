@@ -32,7 +32,7 @@ CASE = '''
 <p>She had an emergency fasciotomy on Monday night. The leg is warm, and she can move her toes. The morning report was "quiet, resting nicely". Her daughter Ewa says, "Mom has been asleep since I came in. When she wakes up she stops in the middle of a sentence. This is not my mother." The hearing aids are in the drawer.</p>
 <div class="qslot" data-qids="q3"></div>
 <h3 class="stage">Stage 4 · Tuesday 1430, looking for the cause</h3>
-<p>Her 4AT score is 8. Her respiratory rate is 24, and her oxygen saturation was 90% on room air. Tariq has started oxygen by the directive, and it is now 93%. The physician is on the way. Tariq wants to listen to her lungs. She can sit forward with help, but gets tired after three or four deep breaths.</p>
+<p>Her 4AT score is 8. Her respiratory rate is 24, and her oxygen saturation was 90% on room air. Tariq has started oxygen by the directive, and it is now 93%. Her NEWS2 is 9, so he has called the rapid response team. They are on the way, and so is the physician. While he waits at the bedside, Tariq wants to listen to her lungs. She can sit forward with help, but gets tired after three or four deep breaths.</p>
 <div class="qslot" data-qids="q4"></div>
 <h3 class="stage">Stage 5 · Thursday 0900, a new finding</h3>
 <p>After treatment for fluid in her lungs, Mrs. Kowalczyk is clear-headed again, and asks for her crossword. During the morning assessment, the calf of her <em>left</em> leg, the one that was not injured, is warm and sore. It measures 4 cm more than it did yesterday. She says, "Could you rub it for me, dear? It feels like a cramp."</p>
@@ -73,7 +73,7 @@ Q = [
         "Listen through the gown at the front, and let her lie still",
         "Leave the lungs for the physician to check, and let the oxygen work"],
   ans=["a"],
-  rat="<strong>A is correct.</strong> When a client is short of breath or tires easily, start at the bases, so that the most important area is heard before they are exhausted (Ernstmeyer &amp; Christman, 2023). Bare skin and side-to-side comparison always apply. <strong>B</strong> is incorrect: she tires after a few breaths, and the bases would be missed. <strong>C</strong> is incorrect: cloth makes false sounds, and most of the lower lobes can be heard only from the back. <strong>D</strong> is incorrect: oxygen and listening go together. What he hears helps the physician to find the cause."),
+  rat="<strong>A is correct.</strong> When a client is short of breath or tires easily, start at the bases, so that the most important area is heard before they are exhausted (Ernstmeyer &amp; Christman, 2023). Bare skin and side-to-side comparison always apply. <strong>B</strong> is incorrect: she tires after a few breaths, and the bases would be missed. <strong>C</strong> is incorrect: cloth makes false sounds, and most of the lower lobes can be heard only from the back. <strong>D</strong> is incorrect: oxygen and listening go together. What he hears helps the physician to find the cause. Listening must not delay the call for help, and here the call has been made."),
  dict(id="q5", skill=["6.8"], tag="Core", level="Applying", multi=False,
   stem="What should Tariq do about the left calf?",
   opts=["Rub the calf gently, and offer a warm pack to ease the cramp",

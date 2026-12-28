@@ -92,13 +92,14 @@ SEIZURE = skill_open(
 <p>A client who uses opioids every day, prescribed or not, may go into withdrawal when the supply stops in hospital. Poorly treated pain and withdrawal are linked with clients leaving before their care is finished (BCCSU et al., 2023).</p>
 <ul>
 <li><strong>Know the signs:</strong> yawning, sweating, a runny nose, wet eyes, goose bumps, large pupils, cramps, vomiting, diarrhea, aching bones and restlessness. The Clinical Opiate Withdrawal Scale (COWS) scores 11 signs. Use the scale that your agency has chosen.</li>
+<li><strong>Take the heart rate and blood pressure every time.</strong> Street fentanyl in Ontario often contains <strong>medetomidine</strong>, a sedative. Withdrawal from it can start 4 to 6 hours after the last use. It brings a very fast heart, very high blood pressure, shaking and vomiting, and it can lead to severe confusion. Opioid treatment alone may not be enough. If you see these signs, call the prescriber at once, or the rapid response team if a trigger is met (Section 19.6). The Ontario Poison Centre gives advice at 1-800-268-9017 (Ontario Poison Centre, 2026).</li>
 <li><strong>Ask without judgment:</strong> "What do you use, and how much? When was the last time?" Say that the answer helps you to treat them well.</li>
 <li><strong>Do not miss a methadone or buprenorphine dose.</strong> Ask the client's pharmacy for the amount and date of the last dose. Tell the prescriber about missed days, because the usual dose may now be too much.</li>
 <li><strong>Ask the prescriber for treatment today.</strong> Give the score and the time of last use. Buprenorphine that is given too soon can suddenly make withdrawal worse.</li>
 <li><strong>Watch for sedation when treatment starts.</strong> Check alertness and breathing before and after each dose (Section 7.5).</li>
 <li><strong>Plan for home.</strong> Tolerance falls quickly, so the amount that a client used before can now kill. Offer a naloxone kit (Section 19.6), a follow-up visit, and the address of a service with clean supplies. This is <strong>harm reduction</strong>: it makes a person safer, whether or not they stop using.</li>
 </ul>
-<p>Source: BCCSU et al. (2023).</p>
+<p>Source, unless another is given: BCCSU et al. (2023).</p>
 <h2 id="{ID}-report">What to report</h2>
 ''' + sbar("\"This is Adaeze Okoye, RPN on 6 North. I need the rapid response team to bed 18. Devon Abernathy, date of birth June 27, 1991, has been having a tonic-clonic seizure for 1 minute. It is his first one that we know of.\"",
  "\"He was admitted yesterday for alcohol withdrawal. There is no history of epilepsy. He has an intravenous line, and an order for intravenous lorazepam for a seizure that lasts 5 minutes or more.\"",
@@ -168,6 +169,7 @@ DEESC = skill_open(
 <li><strong>Do not promise to keep it a secret.</strong> Say who you have to tell, and why.</li>
 <li><strong>If the answer is yes, or you are not sure, do not leave the client alone.</strong> Use the call bell or ask a colleague to get the nurse in charge. A plan, and an intent to act on it, are warning signs of a high risk. One Ontario hospital keeps a client at high risk under constant observation until a further assessment is done and the risk has settled (Mackenzie Health, 2021).</li>
 <li><strong>Tell the prescriber right away,</strong> and ask for a mental health assessment. A screening tool helps. If you believe that the client is at risk, act on that, whatever the score says (Mackenzie Health, 2021).</li>
+<li><strong>If the client wants to leave,</strong> stay with them, ask them to wait, and get the nurse in charge and the physician now. A physician who has examined the client can sign a <strong>Form 1</strong>. It lets a psychiatric facility hold the client for up to 72 hours for an assessment (<em>Mental Health Act</em>, s. 15; Ontario Ministry of Health, 2024). It does not replace consent to treatment. A nurse cannot sign it. If the client leaves, call security and the police as your policy says, and tell the physician at once.</li>
 <li><strong>Make the space safer.</strong> Follow your agency's checklist for the room, the belongings and what visitors bring. Explain each step, and protect the client's dignity.</li>
 <li><strong>Watch as ordered.</strong> With <strong>constant care</strong>, one person stays with one client all the time, also in the bathroom. Do not leave until the next person has taken over, face to face. Pass on the risk and the plan at every handover, break and test.</li>
 </ol>

@@ -5,7 +5,7 @@ SUMMARY = '''<h2 id="takeaways">Key takeaways</h2>
 <li><strong>Timing and position come first:</strong> 15 to 30 minutes after a meal, feet on a low stool, knees above the hips. With hip precautions, use a raised seat and no stool.</li>
 <li><strong>Every client on a regular opioid needs a bowel plan from day 1.</strong> Docusate alone is not a plan.</li>
 <li><strong>Liquid stool after days of nothing may be overflow</strong> around an impaction. It may also be an infection. Assess before you treat.</li>
-<li><strong>Do the rectal safety screen every time:</strong> low platelets or white cells, obstruction, unexplained pain (before a laxative, also vomiting or fever), bleeding, recent surgery, heart problems, spinal cord injury, allergy.</li>
+<li><strong>Do the rectal safety screen every time:</strong> low platelets or white cells, blood thinners, obstruction, unexplained pain (before a laxative, also vomiting or fever), bleeding, recent surgery, heart problems, spinal cord injury or an unstable spine, allergy.</li>
 <li><strong>Suppository:</strong> left side, past the sphincter, against the wall, not in the stool. Which end goes first matters less.</li>
 <li><strong>Phosphate enema:</strong> at most one in 24 hours. Never in a child under 2 years. In kidney disease, heart problems or dehydration, do not give it, and call the prescriber. With no urge after 5 minutes, the client tries to empty the bowel. Call if nothing comes out in 30 minutes.</li>
 <li><strong>Enema:</strong> no more than 10 cm deep in an adult, low and slow, and never against resistance.</li>

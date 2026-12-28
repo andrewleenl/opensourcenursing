@@ -124,5 +124,5 @@ FIGS = {
    cap="Sitting up in bed makes the client slide. The bones move down while the skin stays where it is, and this shears the tissue in between. Keep the head of the bed at 30° or lower when the client's condition allows."),
  "shear_close": dict(photo="cns04_shear_close_photo.jpg", change="Cropped.", source=dict(kind="Illustration", title="Shear Force Closeup", author="Meredith Pomietlo at Chippewa Valley Technical College", place="Nursing Assistant (Open RN)", url="https://wtcs.pressbooks.pub/nurseassist/chapter/8-2-moving-and-positioning-clients/", licence="CC BY 4.0", licence_url="https://creativecommons.org/licenses/by/4.0/"),
    alt="Close-up drawing of a bone and the tissue under it, pressed against a mattress. Straight arrows point down, labelled pressure. A zigzag arrow inside the tissue is labelled shear. A zigzag arrow between the skin and the mattress is labelled friction.",
-   cap="Three forces. Pressure pushes the tissue against the bone, shear pulls its layers apart, and friction rubs the skin. Lift or use a slider sheet: do not drag."),
+   cap="Three forces. Pressure pushes the tissue against the bone, shear pulls its layers apart, and friction rubs the skin. Use a slider sheet or a mechanical lift: do not drag."),
 }

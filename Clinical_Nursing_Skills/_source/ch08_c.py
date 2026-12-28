@@ -20,10 +20,10 @@ NG = skill_open(
 <ul>
 <li>a <strong>basal skull fracture</strong>, or a head or face injury where this has not been ruled out: the tube can pass into the brain (AACN, 2020)</li>
 <li>a nasal or facial fracture, sinusitis or a nosebleed</li>
-<li>esophageal varices, a narrowing (stricture) of the esophagus, or recent bleeding from the stomach or esophagus</li>
+<li>esophageal varices, or liver cirrhosis even if no varices are known, a narrowing (stricture) of the esophagus, or recent bleeding from the stomach or esophagus</li>
 <li>recent surgery on the nose, throat, esophagus or stomach, or any past surgery there, such as weight-loss surgery</li>
 <li>a neck injury that is not stable</li>
-<li>a bleeding problem. An INR (a blood clotting test) above 2.0 is the point at which nurses in one Ontario intensive care unit ask the physician first (LHSC, 2025). Your agency may set a lower limit</li>
+<li>a bleeding problem, a blood thinner (such as warfarin, heparin, apixaban or rivaroxaban), or a clot-dissolving drug in the last 24 hours. An INR (a blood clotting test) above 2.0 is the point at which nurses in one Ontario intensive care unit ask the physician first (LHSC, 2025). Your agency may set a lower limit. A normal INR does not show that a client on apixaban or rivaroxaban is safe, because the test does not measure these drugs (BC Guidelines, 2024)</li>
 <li>less alertness, or a weak cough or gag. The tube can enter the airway with no warning, so ask first</li>
 </ul>
 <p>These clients may need a tube through the mouth, or one that is placed by a specialist who can see where it goes.</p>''') + '''

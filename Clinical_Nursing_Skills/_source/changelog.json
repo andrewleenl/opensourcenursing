@@ -873,6 +873,96 @@
      "Clinical Skills, Chapter 20",
      "Questions",
      "New question: 20-20."
+    ],
+    [
+     "Clinical Skills, Chapter 1",
+     "Section 1.1, Table 1.3, step 6",
+     "Step 6 now says to keep an N95 on until you are outside the room with the door closed. It said to take everything off at the exit."
+    ],
+    [
+     "Clinical Skills, Chapter 4",
+     "Case, Stages 2 to 5; question in Stage 4",
+     "Mr. Clarke now goes to hospital for a brain scan before the drowsiness is put down to the new pain medication, because he had a recent stroke and takes apixaban. He was only watched in the home. The times of Stages 3 to 5 moved later to fit."
+    ],
+    [
+     "Clinical Skills, Chapter 4",
+     "Table 4.22, step 12, and the figure on pressure, shear and friction",
+     "The step now says not to lift by hand, and to use a slider sheet or a mechanical lift. It said \"Lift, do not drag\"."
+    ],
+    [
+     "Clinical Skills, Chapter 6",
+     "Section 6.3, SBAR example; Case, Stage 4",
+     "Both now give the NEWS2 score (7 and 9) and say that the rapid response team has been called. They left this out."
+    ],
+    [
+     "Clinical Skills, Chapter 7",
+     "Section 7.3, Tables 7.10 and 7.11 (step 3)",
+     "Table 7.10 now says not to use cold on skin that is numb from an epidural, and when to use it after a nerve block. Step 3 now asks about both. Neither was mentioned."
+    ],
+    [
+     "Clinical Skills, Chapter 7",
+     "Section 7.5; Table 7.16, step 8",
+     "The section now says that hydromorphone is about 5 times as strong as morphine, and that the two are never swapped milligram for milligram. It said only that they are often confused."
+    ],
+    [
+     "Clinical Skills, Chapter 7",
+     "Section 7.5, Table 7.16, step 20",
+     "Watching the client after naloxone is now a critical step, with one Canadian order set's times. It had no star and no times."
+    ],
+    [
+     "Clinical Skills, Chapter 8",
+     "Section 8.4, safety box before a nasal tube; references",
+     "The list now names blood thinners, a clot-dissolving drug in the last 24 hours, and liver cirrhosis. It now says that a normal INR does not show that a client on apixaban or rivaroxaban is safe."
+    ],
+    [
+     "Clinical Skills, Chapter 9",
+     "Section 9.5, Table 9.13",
+     "The catheter for bladder irrigation is now usually 22 or 24 Fr. It said 18 Fr or larger."
+    ],
+    [
+     "Clinical Skills, Chapter 20",
+     "Section 20.7, continuous bladder irrigation",
+     "The three-way catheter for irrigation is now usually 22 or 24 Fr, and the text says what to do if a smaller one keeps blocking. It said 18 Fr or larger."
+    ],
+    [
+     "Clinical Skills, Chapter 10",
+     "Introduction, rectal safety screen; Tables 10.8, 10.12 and 10.13; Summary",
+     "The screen now asks about blood thinners, bleeding disorders and an unstable spine, and the position steps now say to use a team logroll if the spine is unstable. None of these were mentioned."
+    ],
+    [
+     "Clinical Skills, Chapter 12",
+     "Case, question on the hydromorphone capsule",
+     "The rationale now gives a second reason to call: the label says not to use this capsule in chronic obstructive airway disease, and the client has COPD. It left this out."
+    ],
+    [
+     "Clinical Skills, Chapter 13",
+     "Sections 13.7 and 13.8, equipment; Table 13.13, step 18; Introduction",
+     "The equipment lists now include epinephrine and the anaphylaxis kit. The wait after a vaccine is now at least 15 minutes, or 30 minutes if there is a specific concern. It said only 15 minutes."
+    ],
+    [
+     "Clinical Skills, Chapter 14",
+     "Table 14.21",
+     "A new row gives checks every 6 to 10 minutes for a drug that narrows the vessels, or for vesicant chemotherapy in short infusions. The table said every 30 minutes or more often for all vesicants."
+    ],
+    [
+     "Clinical Skills, Chapter 18",
+     "Section 18.5, opioid withdrawal; Q18-25; references",
+     "The section now teaches withdrawal from medetomidine, a sedative found in street fentanyl, and says to take the heart rate and blood pressure every time. It did not mention either. The question now gives both vital signs."
+    ],
+    [
+     "Clinical Skills, Chapter 18",
+     "Section 18.6, suicide; references",
+     "The section now says what to do if the client wants to leave, and what a Form 1 allows. It did not say."
+    ],
+    [
+     "Clinical Skills, Chapter 18",
+     "Section 18.4, Table 18.12, step 11",
+     "The step now says to check the maker's rule on side rails for a client in limb holders. It said nothing about rails."
+    ],
+    [
+     "Clinical Skills, Chapter 19",
+     "Section 19.5, Table 19.16 and lifespan box",
+     "Both now say that fainting is rare in young children, so a sudden loss of consciousness after an injection is treated as anaphylaxis. They did not say this."
     ]
    ],
    "questions": {
@@ -910,7 +1000,7 @@
     "Q19-19": "The stem is now a leg incision, not a fistula, and option D says leg. The key did not change. The rationale was read again.",
     "Q20-20": "New question on scoring an Apgar. The key is B: 2 + 1 + 1 + 1 + 1 = 6. The rationale explains all four options."
    },
-   "build": "80c12c304a6f2e04"
+   "build": "9d8f895504ceba18"
   },
   {
    "date": "2026-12-27",

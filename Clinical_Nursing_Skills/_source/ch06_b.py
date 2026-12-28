@@ -140,7 +140,7 @@ RESP = skill_open(
 ''' + sbar("\"This is Navid, RPN on 2 West. Beatriz Figueiredo, date of birth July 19, 1944, is more short of breath than she was an hour ago.\"",
  "\"She has heart failure. Her weight is up 2 kg since Thursday, and she missed this morning's furosemide because she was at a test.\"",
  "\"She is sitting up, breathing 28 times a minute, with SpO₂ 89% on room air. I hear new fine crackles in the lower half of both lungs at the back. Both ankles are swollen.\"",
- "\"I think that fluid is building up. I have started oxygen by the directive, and she is now at 93% on 2 L/min. Please come and see her now. Should I give the furosemide that she missed?\"") + '''
+ "\"I think that fluid is building up. Her NEWS2 is 7. I have started oxygen by the directive, and she is now at 93% on 2 L/min. I have called the rapid response team, and the RN is with me. Please come now. Should I give the furosemide that she missed?\"") + '''
 <h2 id="{ID}-doc">Documentation example</h2>
 ''' + doc("2026-07-21 1420. States \"a little short of breath\" walking to bathroom, none at rest. Speaking in full sentences. Respirations 20/min, regular, no use of accessory muscles. SpO₂ 94% on room air. Good air entry to left lung. Decreased air entry at right base at the back, with coarse crackles on breath in; unchanged after cough. Cough producing thick yellow sputum. Sitting at 60 degrees, deep breathing taught and shown back. Findings reported to Dr. Nakamura at 1430. ——— N. Rahimi, RPN")
 
