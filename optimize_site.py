@@ -617,7 +617,7 @@ def jsonld_for(page, text):
             {"@type": "Book", "name": SM_BOOK, "url": SITE + "/Survival_Math/", "bookEdition": "First Edition", **chapter_record.ids("sm"),
              "inLanguage": "en-CA", "isAccessibleForFree": True, "license": LICENCE_URL,
              "author": author_obj(None), "publisher": org,
-             "description": "Medication math for nursing students, one calculator formula at a time."},
+             "description": "Medication math for nursing students, one calculator formula at a time, with a PowerPoint lecture deck for every chapter."},
             {"@type": "Book", "name": CNS_BOOK, "url": SITE + "/Clinical_Nursing_Skills/", "bookEdition": "First Edition", **chapter_record.ids("cns"),
              "inLanguage": "en-CA", "isAccessibleForFree": True, "license": LICENCE_URL,
              "author": author_obj(None), "publisher": org,
@@ -1626,6 +1626,9 @@ CHAPTER_PDF = r'''<script id="osn-pdf">
     var box = document.createElement("details"), s = document.createElement("summary"), list = document.createElement("span");
     box.className = "osn-dl"; s.className = "osn-x-btn"; s.textContent = "Downloads"; list.className = "osn-dl-list";
     files.forEach(function(x){ list.append(x); }); box.append(s, list); row.append(box);
+    /* near the right edge of the screen, the list opens to the left */
+    var side = function(){ list.style.left = list.style.right = ""; if(box.getBoundingClientRect().left + list.offsetWidth > document.documentElement.clientWidth - 8){ list.style.left = "auto"; list.style.right = "0"; } };
+    side(); box.addEventListener("toggle", side); window.addEventListener("resize", side);
     box.addEventListener("keydown", function(e){ if(e.key === "Escape" && box.open){ box.open = false; s.focus(); } });
     document.addEventListener("click", function(e){ if(!box.contains(e.target)) box.open = false; });
   }

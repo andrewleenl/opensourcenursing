@@ -1,0 +1,3 @@
+// node math_build.js <folder made by math_prep.py> 1 [2 3 A ...] [--out folder]   Builds the presentations of Survival Math. See README.md.
+const fs = require("fs"), path = require("path"), { MathDeck } = require("./math.js"), a = process.argv.slice(2), i = a.indexOf("--out"), out = i < 0 ? a[0] : a[i + 1], list = (i < 0 ? a : a.slice(0, i)).slice(1);
+(async () => { for (const n of list) { const key = /^\d+$/.test(n) ? n.padStart(2, "0") : n, B = JSON.parse(fs.readFileSync(path.join(a[0], key + ".json"), "utf8")), d = new MathDeck(B); require(`./math_chapters/sm${key}.js`)(d); await d.save(path.join(out, B.file + "_Lecture_Presentation.pptx")); } })().catch(e => { console.error(e); process.exit(1); });

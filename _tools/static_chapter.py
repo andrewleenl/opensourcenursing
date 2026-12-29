@@ -222,8 +222,8 @@ def start_page(D, text):
     h += "".join("<p>%s</p>" % esc(t) for t in ([intro] if isinstance(intro, str) else intro))
     if M.get("review"):
         h += "<p><strong>Clinical review:</strong> %s</p>" % M["review"]["text"]
-    if cfg.get("deck"):
-        h += '<p><a href="%s" download>Lecture slides (PowerPoint)</a></p>' % htmlmod.escape(cfg["deck"])
+    if cfg.get("deck") or M.get("deck"):
+        h += '<p><a href="%s" download>Lecture slides (PowerPoint)</a></p>' % htmlmod.escape(cfg.get("deck") or M["deck"])
     if M.get("outcomes"):
         h += tidy(M["outcomes"])
     h += "<h2>In this chapter</h2><ul>%s</ul></section>" % "".join(

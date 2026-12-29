@@ -104,6 +104,14 @@ def page(shell):
 <p>About one hour of class each week. Change it to fit your course.</p>
 {table("One chapter or two each week", ["Week", "Chapter", "In class", "After class"], wk)}
 <p>For registered nursing students, add <a class="xref" href="{APPX_FILE}">Appendix A</a> after week 11.</p>
+<h3>Lecture slides</h3>
+<p>Every chapter and appendix has a PowerPoint presentation, {min(d["slides"] for d in DECKS.values())} to {max(d["slides"] for d in DECKS.values())} slides long. Get it on the <a class="xref" href="{TOC_FILE}">contents page</a>, beside the chapter.</p>
+<ul>
+<li>Every slide has speaker notes.</li>
+<li>Most examples come on two slides: first the order and the label, then the work. Give the class a minute with their own calculators in between.</li>
+<li>The questions are from the chapter, with the same question number. The questions that are not on the slides are left for homework.</li>
+<li>You can change the slides. Leave out what your class does not need.</li>
+</ul>
 <h3>Sections to choose from</h3>
 <p>You may not have time for every section. These are the ones that depend most on where your students are going next.</p>
 {table("Pick by placement", ["Students are going to", "Do not skip"], [
@@ -152,4 +160,4 @@ def page(shell):
 </body>
 </html>
 """
-    return shell.head(f"For Instructors · {BOOK}", "For instructors who use Survival Math: a 12-week plan, a three-hour refresher, what common wrong answers mean, a count of every practice question, and the open licence.", file=TEACH_FILE) + glue(body)
+    return shell.head(f"For Instructors · {BOOK}", "For instructors who use Survival Math: lecture slides, a 12-week plan, a three-hour refresher, what common wrong answers mean, a count of every practice question, and the open licence.", file=TEACH_FILE) + glue(body)

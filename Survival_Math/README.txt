@@ -15,6 +15,9 @@ THE BOOK (web)
   Survival_Math_Index.html                 topics and drugs, with links to the sections
   Survival_Math_For_Instructors.html       a 12-week plan, what wrong answers mean, and
                                            a count of every question (online only)
+  SM01 ... SMB _Lecture_Presentation.pptx  lecture slides with speaker notes, one file for
+                                           each chapter and appendix. They are built from
+                                           the finished chapters: _tools/deck_kit/README.md
 Keep all the .html files in one folder. They link to each other by file name.
 The folder sits inside the website folder: links to the site's home page,
 errata and accessibility pages go one level up (SITE in _source/lib.py).
@@ -49,6 +52,8 @@ PDF are built from the same chapter files, so they always match.
                     numbers of a worked example or of another question
   drill.py          Endless Practice (Chapter 15, online only): the drugs, labels
                     and numbers it picks from, and the answer to every one
+  decks.json        slides and size of each presentation, written by
+                    _tools/deck_kit/math_finish.py. The pages take their links from it.
   slips.py          reads each solution, makes the common mistakes on purpose, and
                     gives the page one sentence for each wrong number
   teach.py          the page for instructors. It counts the questions itself.

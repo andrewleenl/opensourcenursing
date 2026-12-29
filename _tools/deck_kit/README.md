@@ -29,3 +29,22 @@ Once: `npm install --prefix $env:TEMP\deck pptxgenjs@4.0.1` and `python -m pip i
 ## Length
 
 Andrew does not want the presentations crowded or long (December 22, 2026). Word limit: about 40 words on a slide, more with a table; about 40 slides in a deck. `build.js` warns when a slide or a deck goes over. Put the detail in the speaker notes. `big: true` is for a reference table (at most seven in a deck), `long: true` for a question.
+
+## Survival Math
+
+The 17 presentations of *Survival Math* (Chapters 1 to 15, Appendices A and B) use the same kit with `math.js`. `math_chapters/sm01.js` to `smB.js`
+say which examples, questions and figures go on slides, and hold the titles and the notes. The numbers, keys, answers, common mistakes, survival cards
+and figures are read from the finished chapter pages by `math_prep.py`, so a corrected chapter only needs a new build. About 20 to 35 slides each.
+
+    python _tools\deck_kit\math_prep.py $env:TEMP\deck\math 6
+    $env:NODE_PATH = "$env:TEMP\deck\node_modules"
+    node _tools\deck_kit\math_build.js $env:TEMP\deck\math 6 --out $env:TEMP\deck
+    powershell -ExecutionPolicy Bypass -File _tools\deck_kit\check_deck.ps1 -In <the .pptx> -Out <a folder for pictures>
+    python _tools\deck_kit\check_overlap.py <the .pptx>
+    python _tools\deck_kit\check_words.py <the .pptx> <the chapter .html>
+    python _tools\deck_kit\math_finish.py $env:TEMP\deck 6
+
+- `math_finish.py` puts the deck in `Survival_Math/` and its slide count and size in `Survival_Math/_source/decks.json`, which the book's build reads. Then rebuild the book's pages (`Survival_Math/README.txt`).
+- An example with `two: true` gets two slides: the order and the label, then the work.
+- `say: { Check: ["…"] }` gives a step shorter words. Take them from the book, and check the numbers in the example first.
+- `check_overlap.py` finds shapes that partly cover each other. PowerPoint's own check does not.

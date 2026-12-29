@@ -1,4 +1,4 @@
-// The shared look of the lecture presentations of Medical-Surgical Nursing: A Canadian Open Text.
+// The shared look of the lecture presentations of Medical-Surgical Nursing: A Canadian Open Text, and of Survival Math (math.js adds to it).
 // A chapter file (chapters/chNN.js) gives the words; this file sets them. Change the look here, never in a finished .pptx.
 // Text sizes itself: each slide uses the largest size at which everything fits, measured with Calibri's own letter widths.
 "use strict";
@@ -134,10 +134,10 @@ function words(B) { let text = 0, table = 0; const add = v => [].concat(v || [])
 /* ---------- the deck ---------- */
 class Deck {
   constructor(o) {
-    Object.assign(this, o); this.warnings = []; this.used = new Set(); this.n = 0;
+    Object.assign(this, { bookName: "Medical-Surgical Nursing: A Canadian Open Text", label: `Chapter ${o.ch}`, aim: 42 }, o); this.warnings = []; this.used = new Set(); this.n = 0;
     const p = this.p = new pptxgen(); p.layout = "LAYOUT_WIDE"; p.theme = { headFontFace: "Calibri", bodyFontFace: "Calibri" };
-    p.title = `Chapter ${o.ch}: ${o.title}`; p.subject = "Medical-Surgical Nursing: A Canadian Open Text"; p.author = "Andrew Lee, BEd, BN, MN, RN, CCN(C)"; p.company = "Open Source Nursing";
-    const foot = c => [{ text: { text: "Medical-Surgical Nursing: A Canadian Open Text", options: { x: MX, y: 7.03, w: 6, h: .28, fontSize: 11, color: c, valign: "middle", margin: 0, isTextBox: true } } }, { text: { text: `Chapter ${o.ch} · ${o.title}`.replace(/&/g, "&amp;"), options: { x: 6.4, y: 7.03, w: 5.75, h: .28, fontSize: 11, color: c, align: "right", valign: "middle", margin: 0, isTextBox: true } } }];
+    p.title = `${this.label}: ${o.title}`; p.subject = this.bookName; p.author = "Andrew Lee, BEd, BN, MN, RN, CCN(C)"; p.company = "Open Source Nursing";
+    const foot = c => [{ text: { text: this.bookName, options: { x: MX, y: 7.03, w: 6, h: .28, fontSize: 11, color: c, valign: "middle", margin: 0, isTextBox: true } } }, { text: { text: `${this.label} · ${o.title}`.replace(/&/g, "&amp;"), options: { x: 6.4, y: 7.03, w: 5.75, h: .28, fontSize: 11, color: c, align: "right", valign: "middle", margin: 0, isTextBox: true } } }];
     const T = (c, y, h, size) => ({ placeholder: { options: { name: "title", type: "title", x: MX, y, w: PW - 2 * MX, h, fontSize: size, bold: true, color: c, align: "left", valign: "middle", margin: 0 }, text: "" } });
     const K = c => ({ placeholder: { options: { name: "kicker", type: "body", x: MX, y: .36, w: PW - 2 * MX, h: .3, fontSize: 14, bold: true, color: c, align: "left", valign: "middle", margin: 0 }, text: "" } });
     p.defineSlideMaster({ title: "Content", background: { color: "FFFFFF" }, objects: [...foot("536070"), K("accent2"), T("tx2", .68, .72, 32)], slideNumber: { x: 12.23, y: 7.03, w: .5, h: .28, fontSize: 11, color: "536070", align: "right", valign: "middle", margin: 0 } });
@@ -149,13 +149,13 @@ class Deck {
   part(t) { this.section = t; this.p.addSection({ title: t }); }
   shape(k, o, name) { this.s.addShape(k, Object.assign({ objectName: name }, o)); }
   text(r, o, name) { this.s.addText(r, Object.assign({ isTextBox: !o.shape && !o.fill, objectName: name, fit: "none" }, o)); }
-  paras(L, S, after, color) { const out = []; L.forEach((l, i) => { const para = { paraSpaceAfter: i < L.length - 1 ? after : 0 }; textRuns(l.t, { size: S, color: color || (this.dark ? "FFFFFF" : undefined), brk: i < L.length - 1, para, first: l.d ? { bullet: { indent: 15 } } : {} }, this.dark).forEach(r => { if (!r.options.color) r.options.color = "tx1"; out.push(r); }); }); return out; }
+  paras(L, S, after, color) { const out = []; L.forEach((l, i) => { const para = { paraSpaceAfter: i < L.length - 1 ? after : 0 }; textRuns(l.t, { size: S, color: color || (this.dark ? "FFFFFF" : undefined), brk: i < L.length - 1, para, first: l.d ? { bullet: { indent: S > 24 ? Math.round(S * .7) : 15 } } : {} }, this.dark).forEach(r => { if (!r.options.color) r.options.color = "tx1"; out.push(r); }); }); return out; }
   column(B, x, y, w, room, S) {
     const need = B.map(b => blocks[kind(b)].h(b, S, w)), fig = B.some(b => b.fig), tot = need.reduce((a, h) => a + h, 0) + GAP * (B.length - 1), left = room - tot;
     if (left < -.02) this.warn(`text does not fit by ${(-left).toFixed(2)} in at ${S} pt`);
-    const grow = fig ? 0 : Math.max(0, left), share = B.filter(b => ["cards", "table", "steps", "opts", "box"].includes(kind(b))).length || 1; let yy = y;
+    const grow = fig ? 0 : Math.max(0, left), share = B.filter(b => ["cards", "table", "steps", "opts", "box"].includes(kind(b)) || blocks[kind(b)].used).length || 1; let yy = y;
     B.forEach((b, i) => { const k = kind(b), y0 = yy, before = this.grown || 0; const e = grow / share, took = blocks[k].draw(this, k === "fig" && i < B.length - 1 ? Object.assign({ mid: false }, b) : b, S, x, yy, w, e, k === "fig" ? left : 0);
-      const used = k === "fig" ? (i < B.length - 1 ? Math.min(left, took) : left) : k === "cards" ? Math.min(e, .5 * Math.ceil(b.cards.length / (b.cols || b.cards.length))) : k === "table" ? Math.min(e, .16 * b.table.length) : k === "steps" ? Math.min(e, .18 * Math.ceil(b.steps.length / (b.cols || 1))) : k === "opts" ? Math.min(e, .2 * b.opts.length) : k === "box" ? Math.min(e, .12) : 0;
+      const used = blocks[k].used ? blocks[k].used(b, e) : k === "fig" ? (i < B.length - 1 ? Math.min(left, took) : left) : k === "cards" ? Math.min(e, .5 * Math.ceil(b.cards.length / (b.cols || b.cards.length))) : k === "table" ? Math.min(e, .16 * b.table.length) : k === "steps" ? Math.min(e, .18 * Math.ceil(b.steps.length / (b.cols || 1))) : k === "opts" ? Math.min(e, .2 * b.opts.length) : k === "box" ? Math.min(e, .12) : 0;
       yy = y0 + need[i] + used + GAP; });
     const empty = y + room - (yy - GAP); if (empty > 1.5 && !fig) this.warn(`${empty.toFixed(1)} in empty at the foot (${S} pt)`);
   }
@@ -175,12 +175,12 @@ class Deck {
   }
   opening(o) {                                      // title slide: words on navy, the whole photo, and the topics of the session
     this.begin("Opening", this.title, o.n); const f = this.figs[o.fig], [pw, ph] = dims(f.file), x = 5.55, w = PW - x, h = w * ph / pw; if (h > 5.35) throw new Error(`Opening picture ${o.fig} is too tall for the title slide: choose a wide one`);
-    this.text([{ text: `Chapter ${this.ch}`, options: { fontSize: 20, bold: true, color: "F2B8B2" } }], { x: MX, y: .95, w: 4.5, h: .4, margin: 0, valign: "middle" }, "Chapter number");
+    this.text([{ text: this.label, options: { fontSize: 20, bold: true, color: "F2B8B2" } }], { x: MX, y: .95, w: 4.5, h: .4, margin: 0, valign: "middle" }, "Chapter number");
     this.s.addImage({ path: f.file, x, y: 0, w, h, altText: f.alt, objectName: "Picture" }); this.used.add(o.fig);
     this.shape("rect", { x, y: h, w, h: PH - h, fill: { color: "bg2" } }, "Panel");
     this.text([{ text: o.head || "In this session", options: { fontSize: 18, bold: true, color: "tx2", breakLine: true, paraSpaceAfter: 5 } }].concat(o.topics.map((t, i) => ({ text: t, options: { fontSize: lines(f.credit, 10, w - .7) > 1 ? 16 : 18, color: "tx1", bullet: { indent: 15 }, breakLine: i < o.topics.length - 1, paraSpaceAfter: 3 } }))), { x: x + .35, y: h + .2, w: w - .7, h: PH - h - .62, margin: 0, valign: "top" }, "Topics");
     this.text([{ text: f.credit, options: { fontSize: 10, color: "536070" } }], { x: x + .35, y: PH - .36 - .16 * (lines(f.credit, 10, w - .7) - 1), w: w - .7, h: .22 + .16 * (lines(f.credit, 10, w - .7) - 1), margin: 0, valign: "middle" }, "Photo credit");
-    this.text([{ text: "Andrew Lee, BEd, BN, MN, RN, CCN(C)", options: { fontSize: 16, bold: true, color: "FFFFFF", breakLine: true, paraSpaceAfter: 4 } }, { text: "Medical-Surgical Nursing: A Canadian Open Text", options: { fontSize: 14, color: "FFFFFF", breakLine: true, paraSpaceAfter: 4 } }, { text: "opensourcenursing.ca", options: { fontSize: 14, color: "FFFFFF", hyperlink: { url: "https://opensourcenursing.ca" }, breakLine: true, paraSpaceAfter: 10 } }, { text: "Licensed CC BY-NC-SA 4.0. Pictures carry their own open licences.", options: { fontSize: 12, color: "FFFFFF" } }], { x: MX, y: 5.05, w: 4.5, h: 1.95, margin: 0, valign: "bottom" }, "Author and licence");
+    this.text([{ text: "Andrew Lee, BEd, BN, MN, RN, CCN(C)", options: { fontSize: 16, bold: true, color: "FFFFFF", breakLine: true, paraSpaceAfter: 4 } }, { text: this.bookName, options: { fontSize: 14, color: "FFFFFF", breakLine: true, paraSpaceAfter: 4 } }, { text: "opensourcenursing.ca", options: { fontSize: 14, color: "FFFFFF", hyperlink: { url: "https://opensourcenursing.ca" }, breakLine: true, paraSpaceAfter: 10 } }, { text: "Licensed CC BY-NC-SA 4.0. Pictures carry their own open licences.", options: { fontSize: 12, color: "FFFFFF" } }], { x: MX, y: 5.05, w: 4.5, h: 1.95, margin: 0, valign: "bottom" }, "Author and licence");
   }
   // One exam-style question on two slides: q = {k, stem, opts, right:"B", why:["**B is right:** ...", ...], n, na}
   question(q) {
@@ -207,7 +207,7 @@ class Deck {
     else all(size > 4300 ? half(refs) : [refs]);
     const C = [...this.used].map(k => this.figs[k]).map(f => `**${f.n ? "Figure " + f.n : f.cap.split(/[.:]/)[0]}:** ${f.full}`), many = C.length > 14, last = many ? half(C)[1] : C, [c, d] = half(last);
     if (many) { const [x, y] = half(half(C)[0]); this.slide({ k: "Sources", t: "Picture credits", n: n2, left: [{ p: x }], right: [{ p: y }], max: 14, min: 10.5, long: true }); }
-    this.slide({ k: "Sources", t: many ? "Picture credits, continued, and licence" : "Picture credits and licence", n: n2, left: [{ p: c }], right: [{ p: d }, { box: "key", h: "Licence", b: "This presentation: Andrew Lee, Medical-Surgical Nursing: A Canadian Open Text, opensourcenursing.ca, CC BY-NC-SA 4.0. The pictures carry their own open licences and are not covered by it." }], max: 14, min: 10.5, long: true });
+    this.slide({ k: "Sources", t: many ? "Picture credits, continued, and licence" : "Picture credits and licence", n: n2, left: [{ p: c }], right: [{ p: d }, { box: "key", h: "Licence", b: `This presentation: Andrew Lee, ${this.bookName}, opensourcenursing.ca, CC BY-NC-SA 4.0. The pictures carry their own open licences and are not covered by it.` }], max: 14, min: 10.5, long: true });
   }
   async save(file) {
     // pptxgenjs cannot write its own theme colours, so they go into the finished file here
@@ -219,8 +219,8 @@ class Deck {
       zip.file(f, x.replace(/<a:tblPr\s*\/>/g, '<a:tblPr firstRow="1"/>').replace(/<a:tblPr>/g, '<a:tblPr firstRow="1">')); }
     for (const f of Object.keys(zip.files)) if (zip.files[f].dir) delete zip.files[f];
     fs.writeFileSync(file, await zip.generateAsync({ type: "nodebuffer", compression: "DEFLATE", compressionOptions: { level: 9 } }));
-    if (this.n > 42) this.warnings.push(`${this.n} slides: aim for about 40`);
+    if (this.n > this.aim) this.warnings.push(`${this.n} slides: aim for about ${this.aim - 2}`);
     this.warnings.forEach(w => console.log("  ! " + w)); console.log(`${path.basename(file)}: ${this.n} slides, text ${Math.min(...this.sizes)}-${Math.max(...this.sizes)} pt, ${this.used.size} pictures, middle slide ${[...this.counts].sort((a, b) => a - b)[this.counts.length >> 1]} words`);
   }
 }
-module.exports = { Deck, THEME, ROOT };
+module.exports = { Deck, THEME, ROOT, blocks, lines, high, wide, plain, dims, textRuns, LIMIT, MX, PW, PH, PAD };

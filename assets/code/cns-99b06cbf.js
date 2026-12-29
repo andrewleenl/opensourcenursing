@@ -1122,6 +1122,9 @@ if(OSN_PAGE.not.indexOf("osn-pdf") < 0) try{
     var box = document.createElement("details"), s = document.createElement("summary"), list = document.createElement("span");
     box.className = "osn-dl"; s.className = "osn-x-btn"; s.textContent = "Downloads"; list.className = "osn-dl-list";
     files.forEach(function(x){ list.append(x); }); box.append(s, list); row.append(box);
+    /* near the right edge of the screen, the list opens to the left */
+    var side = function(){ list.style.left = list.style.right = ""; if(box.getBoundingClientRect().left + list.offsetWidth > document.documentElement.clientWidth - 8){ list.style.left = "auto"; list.style.right = "0"; } };
+    side(); box.addEventListener("toggle", side); window.addEventListener("resize", side);
     box.addEventListener("keydown", function(e){ if(e.key === "Escape" && box.open){ box.open = false; s.focus(); } });
     document.addEventListener("click", function(e){ if(!box.contains(e.target)) box.open = false; });
   }

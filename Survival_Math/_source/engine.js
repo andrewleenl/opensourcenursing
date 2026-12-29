@@ -916,6 +916,7 @@ function renderHome(box){
     '<p class="osn-x-row"><a class="osn-x-btn primary" href="#'+esc(first)+'">Start reading ›</a>'+
     (M.tool&&byId[M.tool.id]?'<a class="osn-x-btn" href="#'+esc(M.tool.id)+'">'+esc(M.tool.label)+' tool</a>':'')+
     (byId.practice?'<a class="osn-x-btn" href="#practice">Practice questions</a>':'')+
+    (M.deck?'<a class="osn-x-btn" href="'+esc(M.deck)+'" download>Lecture slides (PowerPoint)</a>':'')+
     (M.sheet&&!byId.summary?'<a class="osn-x-btn" href="'+esc(M.sheet)+'">Formula sheet</a>':'')+
     (byId.summary?'<a class="osn-x-btn" href="#summary">Survival card</a>':'')+(M.gloss?'<a class="osn-x-btn" href="'+esc(M.gloss)+'">Glossary</a>':'')+'</p>';
   (M.intro||[]).forEach(function(t){h+='<p class="osn-lead">'+esc(t)+'</p>';});

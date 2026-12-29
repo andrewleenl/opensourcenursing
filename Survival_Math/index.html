@@ -458,6 +458,9 @@ ol.sm-checks>li p{margin:.3rem 0 0}
 .sm-lv .ti{font-size:1.08rem;font-weight:700;line-height:1.35;color:var(--accent)}
 .sm-lv .ti .badge{vertical-align:.1em}
 .sm-lv .fx{font-size:.95rem;line-height:1.5;color:var(--muted)}
+.sm-dk{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:0 1rem;align-items:center}.sm-lv.sm-dk>a.osn-x-btn{display:inline-flex;padding:.6rem 1rem}
+.sm-lv.sm-dk>a.osn-x-btn:hover{background:var(--accent-soft)}
+@media (max-width:43.75em){.sm-dk{grid-template-columns:minmax(0,1fr)}.sm-lv.sm-dk>a.osn-x-btn{justify-self:start;margin:0 0 .9rem 3.1rem}}
 @media (max-width:43.75em){.sm-lv a{grid-template-columns:2.2rem minmax(0,1fr)}.sm-lv .fx{grid-column:2}}
 /* teaching figures (figures.py): a white plate in both themes, so the drawing and its lettering keep their contrast */
 .sm-fig{margin:1.8rem 0;padding:0;max-width:26rem}
@@ -775,7 +778,7 @@ main>ul:has(>li:first-child>a[href^="#"]:only-child)>li>a{display:inline-flex;al
 <p class="osn-x-row"><a class="osn-x-btn primary" href="SM01_Start_Here_Find_Plug_Check">Start with Chapter 1 ›</a><a class="osn-x-btn" href="Survival_Math_Formula_Sheet">Formula sheet</a><a class="osn-x-btn" href="SM15_The_Survival_Test">The Survival Test</a><a class="osn-x-btn" href="SM15_The_Survival_Test#endless">Endless Practice</a><a class="osn-x-btn" href="Survival_Math.pdf" download>Download the book (PDF, 3 MB)</a></p>
 </div></div>
 <p class="osn-lead">You survive your training. Your patients survive because you check every calculation.</p>
-<p class="how-link"><a class="xref" href="#how-to-use">How to use this book</a> is below the chapter list.</p>
+<p class="how-link"><a class="xref" href="#how-to-use">How to use this book</a> is below the chapter list. Each chapter has lecture slides (PowerPoint) for instructors.</p>
 </div>
 <style>.sm-ff{margin:1.8rem 0 0}.sm-ff label{display:block;margin:0 0 .4rem;font-weight:700;color:var(--osn-hdr-title,#1E3A5F)}.sm-ff input{width:100%;max-width:33rem;min-height:44px;padding:.6rem .75rem;border:1.5px solid var(--line-strong,#66768A);border-radius:6px;background:var(--surface);color:var(--ink);font:inherit}.sm-ff p{margin:.5rem 0 0;font-size:.9375rem;color:var(--muted)}.sm-ff ul{list-style:none;margin:1rem 0 0;padding:0;border-top:2px solid var(--accent)}.sm-ff ul:empty{display:none}.sm-ff li{display:flex;flex-wrap:wrap;gap:0 1rem;justify-content:space-between;align-items:center;margin:0;padding:0;border-bottom:1px solid var(--line)}.sm-ff li>span{display:flex;flex-wrap:wrap;gap:0 .4rem;padding:.3rem 0}.sm-ff li b{font-weight:600}.sm-ff li a{display:inline-flex;align-items:center;justify-content:center;min-width:2.75rem;min-height:2.75rem}@media print{.sm-ff{display:none}}</style>
 <div class="sm-ff" hidden><label for="smQ">Find a topic or a drug</label><input id="smQ" type="search" autocomplete="off" autocapitalize="none" spellcheck="false" placeholder="e.g. heparin, rounding"><p id="smN" role="status"></p><ul id="smL"></ul></div>
@@ -818,42 +821,42 @@ addEventListener("DOMContentLoaded", function(){
 
 <h2 class="sm-part">Part 1: Before You Calculate<small>Start here. Three chapters with little or no formula. Come back to them any time.</small></h2>
 <ul class="sm-levels">
-<li class="sm-lv"><a class="sm-lva" href="SM01_Start_Here_Find_Plug_Check"><span class="no"><span class="sr-only">Chapter </span>1</span><span class="ti">Start Here: Find, Plug, Check</span><span class="fx plain">No formula. The three steps used in every chapter, calculator habits and rounding rules.</span></a></li>
-<li class="sm-lv"><a class="sm-lva" href="SM02_Units_and_Conversions"><span class="no"><span class="sr-only">Chapter </span>2</span><span class="ti">Units and Conversions</span><span class="fx">Big unit to small unit: × 1000<br>Small unit to big unit: ÷ 1000<br>lb ÷ 2.2 = kg</span></a></li>
-<li class="sm-lv"><a class="sm-lva" href="SM03_Reading_the_Order_and_the_Label"><span class="no"><span class="sr-only">Chapter </span>3</span><span class="ti">Reading the Order and the Label</span><span class="fx plain">No formula. Where to find D, H and Q.</span></a></li>
+<li class="sm-lv sm-dk"><a class="sm-lva" href="SM01_Start_Here_Find_Plug_Check"><span class="no"><span class="sr-only">Chapter </span>1</span><span class="ti">Start Here: Find, Plug, Check</span><span class="fx plain">No formula. The three steps used in every chapter, calculator habits and rounding rules.</span></a><a class="osn-x-btn" href="SM01_Start_Here_Find_Plug_Check_Lecture_Presentation.pptx" download aria-label="Slides for Chapter 1: Start Here: Find, Plug, Check (PowerPoint, 25 slides, 323 KB)">Slides</a></li>
+<li class="sm-lv sm-dk"><a class="sm-lva" href="SM02_Units_and_Conversions"><span class="no"><span class="sr-only">Chapter </span>2</span><span class="ti">Units and Conversions</span><span class="fx">Big unit to small unit: × 1000<br>Small unit to big unit: ÷ 1000<br>lb ÷ 2.2 = kg</span></a><a class="osn-x-btn" href="SM02_Units_and_Conversions_Lecture_Presentation.pptx" download aria-label="Slides for Chapter 2: Units and Conversions (PowerPoint, 22 slides, 306 KB)">Slides</a></li>
+<li class="sm-lv sm-dk"><a class="sm-lva" href="SM03_Reading_the_Order_and_the_Label"><span class="no"><span class="sr-only">Chapter </span>3</span><span class="ti">Reading the Order and the Label</span><span class="fx plain">No formula. Where to find D, H and Q.</span></a><a class="osn-x-btn" href="SM03_Reading_the_Order_and_the_Label_Lecture_Presentation.pptx" download aria-label="Slides for Chapter 3: Reading the Order and the Label (PowerPoint, 26 slides, 407 KB)">Slides</a></li>
 </ul>
 <h2 class="sm-part">Part 2: The One Formula<small>One formula, four chapters. Only Q changes.</small></h2>
 <ul class="sm-levels">
-<li class="sm-lv"><a class="sm-lva" href="SM04_The_One_Formula_Tablets_and_Capsules"><span class="no"><span class="sr-only">Chapter </span>4</span><span class="ti">The One Formula: Tablets and Capsules</span><span class="fx">D ÷ H × Q<br>Q = 1 tablet or capsule</span></a></li>
-<li class="sm-lv"><a class="sm-lva" href="SM05_Oral_Liquids"><span class="no"><span class="sr-only">Chapter </span>5</span><span class="ti">Oral Liquids</span><span class="fx">D ÷ H × Q<br>Q = mL</span></a></li>
-<li class="sm-lv"><a class="sm-lva" href="SM06_Injections"><span class="no"><span class="sr-only">Chapter </span>6</span><span class="ti">Injections</span><span class="fx">D ÷ H × Q<br>then round to the syringe</span></a></li>
-<li class="sm-lv"><a class="sm-lva" href="SM07_Reconstitution"><span class="no"><span class="sr-only">Chapter </span>7</span><span class="ti">Reconstitution</span><span class="fx plain">Mix as the label says, then D ÷ H × Q with the final strength</span></a></li>
+<li class="sm-lv sm-dk"><a class="sm-lva" href="SM04_The_One_Formula_Tablets_and_Capsules"><span class="no"><span class="sr-only">Chapter </span>4</span><span class="ti">The One Formula: Tablets and Capsules</span><span class="fx">D ÷ H × Q<br>Q = 1 tablet or capsule</span></a><a class="osn-x-btn" href="SM04_The_One_Formula_Tablets_and_Capsules_Lecture_Presentation.pptx" download aria-label="Slides for Chapter 4: The One Formula: Tablets and Capsules (PowerPoint, 31 slides, 461 KB)">Slides</a></li>
+<li class="sm-lv sm-dk"><a class="sm-lva" href="SM05_Oral_Liquids"><span class="no"><span class="sr-only">Chapter </span>5</span><span class="ti">Oral Liquids</span><span class="fx">D ÷ H × Q<br>Q = mL</span></a><a class="osn-x-btn" href="SM05_Oral_Liquids_Lecture_Presentation.pptx" download aria-label="Slides for Chapter 5: Oral Liquids (PowerPoint, 31 slides, 387 KB)">Slides</a></li>
+<li class="sm-lv sm-dk"><a class="sm-lva" href="SM06_Injections"><span class="no"><span class="sr-only">Chapter </span>6</span><span class="ti">Injections</span><span class="fx">D ÷ H × Q<br>then round to the syringe</span></a><a class="osn-x-btn" href="SM06_Injections_Lecture_Presentation.pptx" download aria-label="Slides for Chapter 6: Injections (PowerPoint, 32 slides, 402 KB)">Slides</a></li>
+<li class="sm-lv sm-dk"><a class="sm-lva" href="SM07_Reconstitution"><span class="no"><span class="sr-only">Chapter </span>7</span><span class="ti">Reconstitution</span><span class="fx plain">Mix as the label says, then D ÷ H × Q with the final strength</span></a><a class="osn-x-btn" href="SM07_Reconstitution_Lecture_Presentation.pptx" download aria-label="Slides for Chapter 7: Reconstitution (PowerPoint, 29 slides, 375 KB)">Slides</a></li>
 </ul>
 <h2 class="sm-part">Part 3: Doses by Weight</h2>
 <ul class="sm-levels">
-<li class="sm-lv"><a class="sm-lva" href="SM08_Weight_Based_Doses"><span class="no"><span class="sr-only">Chapter </span>8</span><span class="ti">Weight-Based Doses</span><span class="fx">kg × dose per kg = dose</span></a></li>
-<li class="sm-lv"><a class="sm-lva" href="SM09_Pediatric_Safe_Dose_Ranges"><span class="no"><span class="sr-only">Chapter </span>9</span><span class="ti">Pediatric Safe-Dose Ranges</span><span class="fx">kg × low dose per kg and kg × high dose per kg<br>Is the order in between?</span></a></li>
+<li class="sm-lv sm-dk"><a class="sm-lva" href="SM08_Weight_Based_Doses"><span class="no"><span class="sr-only">Chapter </span>8</span><span class="ti">Weight-Based Doses</span><span class="fx">kg × dose per kg = dose</span></a><a class="osn-x-btn" href="SM08_Weight_Based_Doses_Lecture_Presentation.pptx" download aria-label="Slides for Chapter 8: Weight-Based Doses (PowerPoint, 33 slides, 563 KB)">Slides</a></li>
+<li class="sm-lv sm-dk"><a class="sm-lva" href="SM09_Pediatric_Safe_Dose_Ranges"><span class="no"><span class="sr-only">Chapter </span>9</span><span class="ti">Pediatric Safe-Dose Ranges</span><span class="fx">kg × low dose per kg and kg × high dose per kg<br>Is the order in between?</span></a><a class="osn-x-btn" href="SM09_Pediatric_Safe_Dose_Ranges_Lecture_Presentation.pptx" download aria-label="Slides for Chapter 9: Pediatric Safe-Dose Ranges (PowerPoint, 31 slides, 363 KB)">Slides</a></li>
 </ul>
 <h2 class="sm-part">Part 4: IV Fluids</h2>
 <ul class="sm-levels">
-<li class="sm-lv"><a class="sm-lva" href="SM10_IV_Pump_Rates_and_Infusion_Time"><span class="no"><span class="sr-only">Chapter </span>10</span><span class="ti">IV Pump Rates and Infusion Time</span><span class="fx">mL ÷ hours = mL/h<br>mL ÷ mL/h = hours</span></a></li>
-<li class="sm-lv"><a class="sm-lva" href="SM11_Gravity_Drip_Rates"><span class="no"><span class="sr-only">Chapter </span>11</span><span class="ti">Gravity Drip Rates</span><span class="fx">mL × drop factor ÷ minutes = drops/min</span></a></li>
+<li class="sm-lv sm-dk"><a class="sm-lva" href="SM10_IV_Pump_Rates_and_Infusion_Time"><span class="no"><span class="sr-only">Chapter </span>10</span><span class="ti">IV Pump Rates and Infusion Time</span><span class="fx">mL ÷ hours = mL/h<br>mL ÷ mL/h = hours</span></a><a class="osn-x-btn" href="SM10_IV_Pump_Rates_and_Infusion_Time_Lecture_Presentation.pptx" download aria-label="Slides for Chapter 10: IV Pump Rates and Infusion Time (PowerPoint, 32 slides, 463 KB)">Slides</a></li>
+<li class="sm-lv sm-dk"><a class="sm-lva" href="SM11_Gravity_Drip_Rates"><span class="no"><span class="sr-only">Chapter </span>11</span><span class="ti">Gravity Drip Rates</span><span class="fx">mL × drop factor ÷ minutes = drops/min</span></a><a class="osn-x-btn" href="SM11_Gravity_Drip_Rates_Lecture_Presentation.pptx" download aria-label="Slides for Chapter 11: Gravity Drip Rates (PowerPoint, 30 slides, 424 KB)">Slides</a></li>
 </ul>
 <h2 class="sm-part">Part 5: High-Alert Medications<small>The one formula comes back for infusions.</small></h2>
 <ul class="sm-levels">
-<li class="sm-lv"><a class="sm-lva" href="SM12_Insulin"><span class="no"><span class="sr-only">Chapter </span>12</span><span class="ti">Insulin</span><span class="fx">Read a correction scale, then add.<br>Grams of carbohydrate ÷ ratio = units</span></a></li>
-<li class="sm-lv"><a class="sm-lva" href="SM13_Heparin_and_Other_Infusions"><span class="no"><span class="sr-only">Chapter </span>13</span><span class="ti">Heparin and Other Infusions</span><span class="fx">D ÷ H × Q<br>dose per hour ÷ drug in the bag × mL in the bag = mL/h<br>× 60 for a dose each minute</span></a></li>
+<li class="sm-lv sm-dk"><a class="sm-lva" href="SM12_Insulin"><span class="no"><span class="sr-only">Chapter </span>12</span><span class="ti">Insulin</span><span class="fx">Read a correction scale, then add.<br>Grams of carbohydrate ÷ ratio = units</span></a><a class="osn-x-btn" href="SM12_Insulin_Lecture_Presentation.pptx" download aria-label="Slides for Chapter 12: Insulin (PowerPoint, 27 slides, 278 KB)">Slides</a></li>
+<li class="sm-lv sm-dk"><a class="sm-lva" href="SM13_Heparin_and_Other_Infusions"><span class="no"><span class="sr-only">Chapter </span>13</span><span class="ti">Heparin and Other Infusions</span><span class="fx">D ÷ H × Q<br>dose per hour ÷ drug in the bag × mL in the bag = mL/h<br>× 60 for a dose each minute</span></a><a class="osn-x-btn" href="SM13_Heparin_and_Other_Infusions_Lecture_Presentation.pptx" download aria-label="Slides for Chapter 13: Heparin and Other Infusions (PowerPoint, 34 slides, 450 KB)">Slides</a></li>
 </ul>
 <h2 class="sm-part">Part 6: Everyday Numbers</h2>
 <ul class="sm-levels">
-<li class="sm-lv"><a class="sm-lva" href="SM14_Intake_and_Output"><span class="no"><span class="sr-only">Chapter </span>14</span><span class="ti">Intake and Output</span><span class="fx">Intake − output = balance</span></a></li>
-<li class="sm-lv"><a class="sm-lva" href="SM15_The_Survival_Test"><span class="no"><span class="sr-only">Chapter </span>15</span><span class="ti">The Survival Test</span><span class="fx plain">Mixed practice test covering every chapter.</span></a></li>
+<li class="sm-lv sm-dk"><a class="sm-lva" href="SM14_Intake_and_Output"><span class="no"><span class="sr-only">Chapter </span>14</span><span class="ti">Intake and Output</span><span class="fx">Intake − output = balance</span></a><a class="osn-x-btn" href="SM14_Intake_and_Output_Lecture_Presentation.pptx" download aria-label="Slides for Chapter 14: Intake and Output (PowerPoint, 26 slides, 315 KB)">Slides</a></li>
+<li class="sm-lv sm-dk"><a class="sm-lva" href="SM15_The_Survival_Test"><span class="no"><span class="sr-only">Chapter </span>15</span><span class="ti">The Survival Test</span><span class="fx plain">Mixed practice test covering every chapter.</span></a><a class="osn-x-btn" href="SM15_The_Survival_Test_Lecture_Presentation.pptx" download aria-label="Slides for Chapter 15: The Survival Test (PowerPoint, 21 slides, 325 KB)">Slides</a></li>
 </ul>
 
 <h2 class="sm-part">Appendices</h2>
 <ul class="sm-levels">
-<li class="sm-lv"><a class="sm-lva" href="SMA_Titrated_Infusions_by_Weight"><span class="no"><span class="sr-only">Appendix </span>A</span><span class="ti">Titrated Infusions, IV Insulin and Children’s Fluids <span class="badge rn">RN</span></span><span class="fx">mcg/mL first, then kg × dose × 60 ÷ mcg/mL = mL/h</span></a></li>
-<li class="sm-lv"><a class="sm-lva" href="SMB_Other_Ways_to_Do_the_Math"><span class="no"><span class="sr-only">Appendix </span>B</span><span class="ti">Other Ways to Do the Math</span><span class="fx">Dimensional analysis, and ratio and proportion<br>The same problems, three ways</span></a></li>
+<li class="sm-lv sm-dk"><a class="sm-lva" href="SMA_Titrated_Infusions_by_Weight"><span class="no"><span class="sr-only">Appendix </span>A</span><span class="ti">Titrated Infusions, IV Insulin and Children’s Fluids <span class="badge rn">RN</span></span><span class="fx">mcg/mL first, then kg × dose × 60 ÷ mcg/mL = mL/h</span></a><a class="osn-x-btn" href="SMA_Titrated_Infusions_by_Weight_Lecture_Presentation.pptx" download aria-label="Slides for Appendix A: Titrated Infusions, IV Insulin and Children’s Fluids (PowerPoint, 33 slides, 363 KB)">Slides</a></li>
+<li class="sm-lv sm-dk"><a class="sm-lva" href="SMB_Other_Ways_to_Do_the_Math"><span class="no"><span class="sr-only">Appendix </span>B</span><span class="ti">Other Ways to Do the Math</span><span class="fx">Dimensional analysis, and ratio and proportion<br>The same problems, three ways</span></a><a class="osn-x-btn" href="SMB_Other_Ways_to_Do_the_Math_Lecture_Presentation.pptx" download aria-label="Slides for Appendix B: Other Ways to Do the Math (PowerPoint, 21 slides, 89 KB)">Slides</a></li>
 </ul>
 <section id="how-to-use">
 <h2 class="sm-part">How to use this book</h2>
@@ -870,7 +873,7 @@ addEventListener("DOMContentLoaded", function(){
 <p>The formula sheet puts every formula in the book in one place you can print. It also has the conversion table, the rounding rules, safe ways to write a dose and the red flags. The glossary has every key term. The index finds a topic or a drug.</p>
 <p class="osn-x-row"><a class="osn-x-btn primary" href="Survival_Math_Formula_Sheet">Open the formula sheet ›</a><a class="osn-x-btn" href="Survival_Math_Glossary">Glossary</a><a class="osn-x-btn" href="Survival_Math_Index">Index</a></p>
 <h2 class="sm-part">For instructors</h2>
-<p>A plan for a 12-week term, a three-hour refresher, what common wrong answers mean, and where every question is.</p>
+<p>Lecture slides for every chapter, a plan for a 12-week term, a three-hour refresher, what common wrong answers mean, and where every question is.</p>
 <p class="osn-x-row"><a class="osn-x-btn" href="Survival_Math_For_Instructors">For instructors ›</a></p>
 </main>
 <footer class="osn-footer" role="contentinfo">

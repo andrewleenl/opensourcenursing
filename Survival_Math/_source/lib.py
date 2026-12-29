@@ -16,6 +16,8 @@ TOC_FILE = "index.html"   # the contents page: the folder's address opens it
 SITE = "../"              # where the rest of OpenSourceNursing.ca is, seen from the book's folder
 PDF_FILE = "Survival_Math.pdf"
 SITE_URL = "https://opensourcenursing.ca/Survival_Math/"
+# the lecture presentations: page name -> file, slides, size (written by _tools/deck_kit/math_finish.py)
+DECKS = json.loads((HERE / "decks.json").read_text(encoding="utf-8")) if (HERE / "decks.json").exists() else {}
 FILES = {
     1: "SM01_Start_Here_Find_Plug_Check.html",
     2: "SM02_Units_and_Conversions.html",
@@ -447,6 +449,7 @@ class Shell:
                 "store": {"A": "survival-math-appA-v3", "B": "survival-math-appB-v1"}[n] if appx else f"survival-math-ch{n:02d}-v{STORE_V.get(n, 2)}",
                 "label": f"Appendix {n}" if appx else f"Chapter {n}",
                 "intro": intro, "outcomes": (outcomes or "").replace("<h2>", '<h2 class="osn-h2">'), "tool": tool, "how": how, "sheet": SHEET_FILE, "gloss": GLOSS_FILE, "flat": flat,
+                "deck": DECKS.get((APPS[n][0] if appx else FILES[n])[:-5], {}).get("file"),
                 "notes": NOTES_HTML, "making": MAKING_HTML, "refs": REFS_HTML.replace('<div class="refs">', '<div class="refs">' + extra_refs, 1),
                 "next": (None if appx else ({"href": FILES[n + 1], "label": f"Next: Chapter {n + 1}: {TITLES[n + 1]}"} if n + 1 in FILES else None)),
                 "toc": TOC_FILE}

@@ -8,7 +8,7 @@ The reference chapter is one live chapter from opensourcenursing.ca. Only its
 import re, sys, html
 from pathlib import Path
 import figures
-from lib import PDF_FILE, Shell, BOOK, AUTHOR, FILES, TITLES, TOC_FILE, SHEET_FILE, GLOSS_FILE, APPX_FILE, APPX_TITLE, APPS, OTHER_FILE, OTHER_TITLE, FOOTER, fmt, glue, table
+from lib import DECKS, PDF_FILE, Shell, BOOK, AUTHOR, FILES, TITLES, TOC_FILE, SHEET_FILE, GLOSS_FILE, APPX_FILE, APPX_TITLE, APPS, OTHER_FILE, OTHER_TITLE, FOOTER, fmt, glue, table
 import ch01, ch02, ch03, ch04, ch05, ch06, ch07, ch08, ch09, ch10, ch11, ch12, ch13, ch14, ch15, appA, appB
 import bookindex
 import teach
@@ -61,8 +61,10 @@ def level(href, n, title, fx, extra=""):
     """One chapter as a row: its number, its title and its formula."""
     cls = "fx" if not fx.startswith(("No formula", "Mixed", "Mix as")) else "fx plain"
     label = "Appendix " if n in APPS else "Chapter "
-    return (f'<li class="sm-lv"><a class="sm-lva" href="{href}"><span class="no"><span class="sr-only">{label}</span>{n}</span>'
-            f'<span class="ti">{html.escape(title)}{extra}</span><span class="{cls}">{fx}</span></a></li>\n')
+    d = DECKS.get(href[:-5])
+    deck = (f'<a class="osn-x-btn" href="{d["file"]}" download aria-label="Slides for {label}{n}: {html.escape(title)} (PowerPoint, {d["slides"]} slides, {d["size"]})">Slides</a>') if d else ""
+    return (f'<li class="sm-lv{" sm-dk" if d else ""}"><a class="sm-lva" href="{href}"><span class="no"><span class="sr-only">{label}</span>{n}</span>'
+            f'<span class="ti">{html.escape(title)}{extra}</span><span class="{cls}">{fx}</span></a>{deck}</li>\n')
 
 
 rows = ""
@@ -89,7 +91,7 @@ contents = shell.head(f"{BOOK} · OpenSourceNursing.ca",
 <p class="osn-x-row"><a class="osn-x-btn primary" href="{FILES[1]}">Start with Chapter 1 ›</a><a class="osn-x-btn" href="{SHEET_FILE}">Formula sheet</a><a class="osn-x-btn" href="{FILES[15]}">The Survival Test</a><a class="osn-x-btn" href="{FILES[15]}#endless">Endless Practice</a><a class="osn-x-btn" href="{PDF_FILE}" download>Download the book (PDF, 3 MB)</a></p>
 </div></div>
 <p class="osn-lead">You survive your training. Your patients survive because you check every calculation.</p>
-<p class="how-link"><a class="xref" href="#how-to-use">How to use this book</a> is below the chapter list.</p>
+<p class="how-link"><a class="xref" href="#how-to-use">How to use this book</a> is below the chapter list. Each chapter has lecture slides (PowerPoint) for instructors.</p>
 </div>
 {FRONT_FIND}
 <h2 style="margin-top:2.2rem">The {NCH} chapters</h2>
@@ -113,7 +115,7 @@ contents = shell.head(f"{BOOK} · OpenSourceNursing.ca",
 <p>The formula sheet puts every formula in the book in one place you can print. It also has the conversion table, the rounding rules, safe ways to write a dose and the red flags. The glossary has every key term. The index finds a topic or a drug.</p>
 <p class="osn-x-row"><a class="osn-x-btn primary" href="{SHEET_FILE}">Open the formula sheet ›</a><a class="osn-x-btn" href="{GLOSS_FILE}">Glossary</a><a class="osn-x-btn" href="{bookindex.INDEX_FILE}">Index</a></p>
 <h2 class="sm-part">For instructors</h2>
-<p>A plan for a 12-week term, a three-hour refresher, what common wrong answers mean, and where every question is.</p>
+<p>Lecture slides for every chapter, a plan for a 12-week term, a three-hour refresher, what common wrong answers mean, and where every question is.</p>
 <p class="osn-x-row"><a class="osn-x-btn" href="{teach.TEACH_FILE}">For instructors ›</a></p>
 </main>
 {FOOTER}

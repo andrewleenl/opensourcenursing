@@ -458,6 +458,9 @@ ol.sm-checks>li p{margin:.3rem 0 0}
 .sm-lv .ti{font-size:1.08rem;font-weight:700;line-height:1.35;color:var(--accent)}
 .sm-lv .ti .badge{vertical-align:.1em}
 .sm-lv .fx{font-size:.95rem;line-height:1.5;color:var(--muted)}
+.sm-dk{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:0 1rem;align-items:center}.sm-lv.sm-dk>a.osn-x-btn{display:inline-flex;padding:.6rem 1rem}
+.sm-lv.sm-dk>a.osn-x-btn:hover{background:var(--accent-soft)}
+@media (max-width:43.75em){.sm-dk{grid-template-columns:minmax(0,1fr)}.sm-lv.sm-dk>a.osn-x-btn{justify-self:start;margin:0 0 .9rem 3.1rem}}
 @media (max-width:43.75em){.sm-lv a{grid-template-columns:2.2rem minmax(0,1fr)}.sm-lv .fx{grid-column:2}}
 /* teaching figures (figures.py): a white plate in both themes, so the drawing and its lettering keep their contrast */
 .sm-fig{margin:1.8rem 0;padding:0;max-width:26rem}
