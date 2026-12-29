@@ -184,7 +184,7 @@ MAKING = [
         "<strong>December 22, 2026.</strong> New sections on counting a supply, tapers, puffs and patches (Chapter 4), estimating a dose (Chapter 5), orders with a dose range, and the part of a vial you waste (Chapter 6), IV pushes, flushes and a unit of blood (Chapter 10), two insulins in one syringe, and insulin for a meal, with a practice tool (Chapter 12). Prefilled syringes (Chapter 6). Feeds by weight for babies (Chapter 8). A gravity drip that runs behind (Chapter 11). Percent and ratio strengths (Chapter 3). A heparin bolus with a maximum, reading a heparin protocol, and PCA pumps (Chapter 13). Teaching a family to measure a dose at home (Chapter 5). Wet diapers and bladder irrigation (Chapter 14). A page on how to choose a formula (Chapter 15). An index of topics and drugs. "
         "Appendix A now covers doses by body surface area. After the Survival Test, the website lists the chapters to review. The Second Check has twelve finished calculations, and the student finds the mistake (Chapter 15). New figures show why the diluent is not Q, why a dose for each minute needs × 60, a daily dose split into parts, a finish time past midnight, and the steps of a titrated infusion. Appendix B shows dimensional analysis, and ratio and proportion. The website has Endless Practice, which makes new questions, covers twenty kinds of math, asks for an estimate first, and prints worksheets with an answer key (Chapter 15). A one-week study plan, and what to do on test day (Chapter 15). When an answer is a common mistake, the website says what probably went wrong. A page for instructors has a 12-week plan. "
         "Several multiple-choice questions were rewritten so that the length of an answer does not give it away.",
-        "<strong>December 28, 2026.</strong> How to work out a dose that needs more than one powder vial, with a new figure (Chapter 7). The table of unsafe ways to write a dose now follows the 2025 update of the ISMP Canada list (Chapter 1 and the formula sheet). Endless Practice has powder vials, waste and IV pushes, so it covers twenty-three kinds of math (Chapter 15). The Round It tool also rounds a baby’s feed and minutes (Chapter 1), and the Plug It In tool for powders tells you how many vials to mix (Chapter 7). Q is now described as what H comes in, which fits tablets as well as liquids. New practice questions on choosing a tablet strength, when an as-needed dose is due, the volume to be infused, diluting an IV push, restarting heparin, insulin answers that are not a whole number, and PCA doses from the nurse (Chapters 4, 6, 8, 9, 10, 12 and 13). The drug labels and orders were checked against Canadian product information, and each correction is in the <a href=\"https://opensourcenursing.ca/errata\">errata log</a>."]),
+        "<strong>December 28, 2026.</strong> How to work out a dose that needs more than one powder vial, with a new figure (Chapter 7). The table of unsafe ways to write a dose now follows the 2025 update of the ISMP Canada list (Chapter 1 and the formula sheet). Endless Practice has powder vials, waste, IV pushes, how long a supply will last and fluid restriction, so it covers twenty-five kinds of math (Chapter 15). The Round It tool also rounds a baby’s feed and minutes (Chapter 1), and the Plug It In tool for powders tells you how many vials to mix (Chapter 7). Q is now described as what H comes in, which fits tablets as well as liquids. New practice questions on choosing a tablet strength, when an as-needed dose is due, the volume to be infused, diluting an IV push, restarting heparin, insulin answers that are not a whole number, and PCA doses from the nurse (Chapters 4, 6, 8, 9, 10, 12 and 13). The drug labels and orders were checked against Canadian product information, and each correction is in the <a href=\"https://opensourcenursing.ca/errata\">errata log</a>."]),
 ]
 MAKING_HTML = "".join(f"<h3>{h}</h3>" + "".join(f"<p>{p}</p>" for p in ps) for h, ps in MAKING)
 
@@ -324,8 +324,8 @@ def next_row(n):
     """Button row to the next chapter (or back to the contents page)."""
     if n + 1 in FILES:
         return (f'<p class="osn-x-row"><a class="osn-x-btn primary" href="{FILES[n + 1]}">Next: Chapter {n + 1}: '
-                f'{html.escape(TITLES[n + 1])} →</a><a class="osn-x-btn" href="{TOC_FILE}">All chapters</a></p>')
-    return (f'<p class="osn-x-row"><a class="osn-x-btn primary" href="{SHEET_FILE}">Formula sheet →</a>'
+                f'{html.escape(TITLES[n + 1])} ›</a><a class="osn-x-btn" href="{TOC_FILE}">All chapters</a></p>')
+    return (f'<p class="osn-x-row"><a class="osn-x-btn primary" href="{SHEET_FILE}">Formula sheet ›</a>'
             f'<a class="osn-x-btn" href="{GLOSS_FILE}">Glossary</a><a class="osn-x-btn" href="{TOC_FILE}">All chapters</a></p>')
 
 
@@ -482,7 +482,7 @@ class Shell:
 <div class="wrap">
   <nav class="side" id="side" aria-label="Chapter navigation">
     <div class="portal-nav-row">
-      <a href="{TOC_FILE}">← All Chapters</a>
+      <a href="{TOC_FILE}">‹ All Chapters</a>
       <a href="{SITE}index.html#home">Home</a>
     </div>
     <p class="bk" id="sideBook"></p>

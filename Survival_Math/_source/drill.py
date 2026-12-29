@@ -6,9 +6,9 @@ not a dose this book would let a student give. check_drill.py then compares each
 """
 from lib import *
 
-TOPICS = [("conv", "Conversions", 2), ("pct", "Percent and ratio strengths", 3), ("tab", "Tablets, capsules and puffs", 4), ("liq", "Oral liquids", 5), ("given", "What dose was given?", 5), ("inj", "Injections", 6), ("pre", "Prefilled syringes", 6), ("waste", "What is left to waste", 6), ("vial", "Powder vials", 7),
+TOPICS = [("conv", "Conversions", 2), ("pct", "Percent and ratio strengths", 3), ("tab", "Tablets, capsules and puffs", 4), ("days", "How long will it last?", 4), ("liq", "Oral liquids", 5), ("given", "What dose was given?", 5), ("inj", "Injections", 6), ("pre", "Prefilled syringes", 6), ("waste", "What is left to waste", 6), ("vial", "Powder vials", 7),
           ("wt", "Doses by weight", 8), ("feed", "Feeds by weight", 8), ("range", "Safe ranges for a child", 9), ("rate", "Pump rates", 10), ("time", "Infusion time", 10), ("push", "IV pushes", 10), ("step", "When the rate changes", 10), ("drip", "Drip rates", 11), ("late", "When a drip runs behind", 11),
-          ("meal", "Insulin for a meal", 12), ("inf", "Heparin and other infusions", 13), ("back", "What dose is running?", 13), ("pca", "PCA pumps", 13), ("bal", "Intake and output", 14)]
+          ("meal", "Insulin for a meal", 12), ("inf", "Heparin and other infusions", 13), ("back", "What dose is running?", 13), ("pca", "PCA pumps", 13), ("bal", "Intake and output", 14), ("limit", "Fluid restriction", 14)]
 
 # order (with {D}), label, the doses, D's unit, H, H's unit, Q, and what is given
 TAB = [
@@ -130,6 +130,17 @@ WASTE = [("hydromorphone", 2, "mg", 1, [0.5, 0.8, 1, 1.2, 1.5]), ("morphine", 10
 # an IV push: what is in the syringe, the mL in the syringe, the minutes in the drug guide
 PUSH = [("diluted morphine", 10, 5), ("diluted morphine", 4, 5), ("diluted hydromorphone", 6, 5), ("mixed pantoprazole", 10, 2), ("diluted famotidine", 8, 2),
         ("diluted dimenhydrinate", 10, 2), ("mixed cefazolin", 10, 5), ("furosemide", 4, 2), ("furosemide", 6, 3)]
+# how many full days: the drug, one dose, its unit, doses in a day, how much there is, what it comes in
+DAYS = [("metformin 500 mg", 2, "tablets", 2, 90, "bottle"), ("gabapentin 300 mg", 2, "capsules", 3, 100, "bottle"), ("prednisone 5 mg", 3, "tablets", 1, 50, "bottle"),
+        ("metoprolol 50 mg", 1.5, "tablets", 2, 50, "bottle"), ("furosemide 40 mg", 1.5, "tablets", 1, 40, "bottle"), ("cephalexin 250 mg", 2, "capsules", 4, 60, "bottle"),
+        ("salbutamol", 2, "puffs", 4, 100, "inhaler"), ("salbutamol", 2, "puffs", 3, 200, "inhaler"), ("lactulose syrup", 15, "mL", 2, 500, "bottle"),
+        ("lactulose syrup", 30, "mL", 3, 500, "bottle"), ("amoxicillin liquid", 7.5, "mL", 3, 150, "bottle"), ("levetiracetam liquid", 7.5, "mL", 2, 300, "bottle"),
+        ("valproic acid syrup", 10, "mL", 3, 450, "bottle")]
+# a fluid restriction: the limit for a day in L, what the patient has had so far in mL
+LIMIT = [(1.5, [("tea", 180), ("soup", 150), ("water", 120)]), (1.5, [("coffee", 200), ("juice", 125), ("milk", 250)]), (1.2, [("water", 90), ("tea", 180), ("IV fluid", 240)]),
+         (1.8, [("milk", 250), ("soup", 170), ("IV fluid", 420)]), (1, [("tea", 150), ("ice cream", 60), ("water", 75)]), (2, [("coffee", 240), ("water", 350), ("IV fluid", 600)]),
+         (1.5, [("juice", 110), ("tea", 230), ("IV fluid", 360)]), (1.2, [("milk", 125), ("gelatin", 100), ("water", 210)]), (1.8, [("tea", 360), ("soup", 180), ("water", 275)]),
+         (2, [("juice", 250), ("milk", 220), ("soup", 160)])]
 # a powder vial: order, label, doses from one vial, doses that need more than one, D's unit, final strength in 1 mL, its unit, the amount in one vial, the diluent in mL
 _SW = "sterile water · final strength"
 VIAL = [
@@ -160,7 +171,7 @@ CONV = [([0.05, 0.125, 0.25, 0.3, 0.75, 1.5, 2], "mg", "mcg"), ([50, 75, 125, 25
         ([125, 250, 600, 750, 1250, 3000], "mg", "g"), ([0.3, 0.75, 1.5, 2, 2.4], "L", "mL"), ([250, 450, 600, 1250, 1800], "mL", "L"),
         ([18, 26, 35, 44, 52, 66, 98, 110, 126, 143, 154, 165, 187, 198, 209, 231], "lb", "kg")]
 
-DATA = {"topics": [{"k": k, "t": t, "ch": FILES[c], "n": c} for k, t, c in TOPICS], "tab": TAB, "liq": LIQ, "inj": INJ, "kg": KG, "wt": WT, "rate": RATE, "time": TIME, "drip": DRIP, "inf": INF, "conv": CONV, "pct": PCT, "late": LATE, "range": RANGE, "meal": MEAL, "bal": BAL, "step": STEP, "back": BACK, "pca": PCA, "given": GIVEN, "pre": PRE, "vial": VIAL, "feed": FEED, "waste": WASTE, "push": PUSH}
+DATA = {"topics": [{"k": k, "t": t, "ch": FILES[c], "n": c} for k, t, c in TOPICS], "tab": TAB, "liq": LIQ, "inj": INJ, "kg": KG, "wt": WT, "rate": RATE, "time": TIME, "drip": DRIP, "inf": INF, "conv": CONV, "pct": PCT, "late": LATE, "range": RANGE, "meal": MEAL, "bal": BAL, "step": STEP, "back": BACK, "pca": PCA, "given": GIVEN, "pre": PRE, "vial": VIAL, "feed": FEED, "waste": WASTE, "push": PUSH, "days": DAYS, "limit": LIMIT}
 
 
 def problems():
@@ -238,6 +249,14 @@ def problems():
     for i, (d, ml, mins) in enumerate(PUSH):
         assert abs(ml / mins / 4 * 100 - round(ml / mins / 4 * 100)) < 1e-9 and mins >= 2, (d, ml, mins)
         out += [("push", i, 0, round(ml / mins, 9), "mL"), ("push", i, 1, round(ml / mins / 4, 9), "mL")]
+    for i, (d, one, u, n, has, _) in enumerate(DAYS):
+        full = int(has / (one * n) + 1e-9)
+        assert 5 <= full <= 45, (d, full)
+        out.append(("days", i, 0, full, "days"))
+    for i, (lim, had) in enumerate(LIMIT):
+        left = round(lim * 1000) - sum(v for _, v in had)
+        assert 300 <= left <= 1500 and left != sum(v for _, v in had), (i, left)
+        out.append(("limit", i, 0, left, "mL"))
     for i, (o, lab, one, big, du, h, hu, holds, dil) in enumerate(VIAL):
         amt = [d if du == hu else d * step[du, hu] for d in one + big]
         ml = [dhq(d, du, h, hu, 1)["ans"] for d in one + big]

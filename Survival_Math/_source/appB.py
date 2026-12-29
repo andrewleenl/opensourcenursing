@@ -144,7 +144,7 @@ def build(shell):
     ["D ÷ H × Q", "desired over have, times quantity or vehicle"],
     ["drop factor", "administration set factor, or gtt/mL"],
 ], row_head=True)}
-{next_row(N) if N in FILES else '<p class="osn-x-row"><a class="osn-x-btn primary" href="#practice">Practice questions →</a></p>'}"""
+{next_row(N) if N in FILES else '<p class="osn-x-row"><a class="osn-x-btn primary" href="#practice">Practice questions ›</a></p>'}"""
 
     practice = """<p>Use the method your school teaches. Type the number, then select <strong>Check answer</strong>. Every question shows the full solution.</p>"""
     terms = [

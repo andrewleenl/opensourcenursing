@@ -209,7 +209,7 @@ def build(shell):
 <input id="fH" type="text" inputmode="decimal" autocomplete="off"><span class="u" id="fHu"></span></div>
 <div class="row"><label for="fQ">Quantity (Q)<small>From the label</small></label>
 <input id="fQ" type="text" inputmode="decimal" autocomplete="off"><span class="u" id="fQu"></span></div>
-<div class="qactions"><button class="btn" type="submit">Check</button><button class="btn alt" type="button" id="fNext">Next set →</button></div>
+<div class="qactions"><button class="btn" type="submit">Check</button><button class="btn alt" type="button" id="fNext">Next set ›</button></div>
 <div class="out" aria-live="polite"></div>
 </form>"""
 

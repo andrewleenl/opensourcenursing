@@ -168,7 +168,7 @@ def build(shell):
 ], row_head=True)}
 {box("clinical-safety", "Why every question matters", "<p>A wrong answer here is useful. It shows you what to review before you meet a real patient. If you miss a question, study the chapter its solution names, then try again.</p>")}
 </div>
-<p class="osn-x-row"><a class="osn-x-btn primary" href="#practice-1">Start Form A →</a><a class="osn-x-btn" href="{SHEET_FILE}">Formula sheet</a></p>"""
+<p class="osn-x-row"><a class="osn-x-btn primary" href="#practice-1">Start Form A ›</a><a class="osn-x-btn" href="{SHEET_FILE}">Formula sheet</a></p>"""
 
     # the answers under Table 15.3, worked out here
     a = [dhq(0.25, "g", 250, "mg", 1)["ans"], 800 / 10, dhq(0.8, "mg", 2, "mg", 1)["ans"], rnd(500 * 20 / 300, 0), 950 / 25000 * 500, 300 / 75,
@@ -206,7 +206,7 @@ def build(shell):
     ["8", "A child weighs 26 kg. amoxicillin 45 mg/kg/day in 2 divided doses. How many mg in each dose?", "mg for each dose", "kg × dose for each kg ÷ doses in a day"],
 ])}
 <p><strong>Answers:</strong> (1) {fmt(a[0])} tablet; (2) {fmt(a[1])} mL/h; (3) {fmt(a[2])} mL; (4) {fmt(a[3])} drops/min; (5) {fmt(a[4])} mL/h; (6) {fmt(a[5])} hours; (7) {fmt(a[6])} mL; (8) {fmt(a[7])} mg.</p>
-<p class="osn-x-row"><a class="osn-x-btn primary" href="#practice-1">Start Form A →</a><a class="osn-x-btn" href="{SHEET_FILE}">Formula sheet</a></p>"""
+<p class="osn-x-row"><a class="osn-x-btn primary" href="#practice-1">Start Form A ›</a><a class="osn-x-btn" href="{SHEET_FILE}">Formula sheet</a></p>"""
 
     p1 = """<p>Chapters 1 to 7. Twelve questions.</p>"""
     p2 = """<p>Chapters 8 to 11. Ten questions.</p>"""

@@ -733,6 +733,23 @@ function drillItem(G,k,i,j){
     o.rat="<p><b>Plug:</b> mL in the syringe ÷ minutes</p>"+keysHtml([plain(L[1]),"÷",plain(L[2])],plain(pm)+" mL")+(j?"<p>A minute has four 15-second blocks:</p>"+keysHtml([plain(pm),"÷","4"],plain(pq)+" mL"):"")+"<p><b>Check:</b> "+(j?nu(L[2],"minutes")+" is "+4*L[2]+" blocks of 15 seconds. "+plain(pq)+" × "+4*L[2]:plain(pm)+" × "+plain(L[2]))+" = "+nu(L[1],"mL")+", the whole syringe.</p>";
     return o;
   }
+  if(k==="days"){
+    var dd=clean(L[1]*L[3]),tw=["","once","twice","three times","four times"][L[3]]+" a day",u9=L[2];raw=clean(L[4]/dd);o.ans=Math.floor(raw+1e-9);o.unit="days";var pt=raw-o.ans>1e-9;
+    o.slips=(pt?[[raw,"Count only full days. Drop the part day."],[o.ans+1,"You rounded up. The last day would run short, so drop the part day."]]:[]).concat(
+      L[3]>1?[[L[4]/L[1],"That is how many doses there are. The patient takes "+plain(L[3])+" doses a day."]]:[],
+      L[3]>1&&L[1]!==L[3]?[[L[4]/L[3],"You left out the size of one dose, "+nu(L[1],u9)+"."]]:[],[[dd/L[4],"You typed it the wrong way around. Start with how much there is."],[L[4]*dd,"You multiplied. Divide how much there is by what one day needs."]]);
+    o.stem="A patient takes <strong>"+nu(L[1],u9)+" of "+L[0].replace(/(\d) (?=mg)/,"$1\u00a0")+" "+tw+"</strong>. The "+L[5]+" holds <strong>"+nu(L[4],u9)+"</strong>. How many full days will it last?";
+    o.rat=(L[3]>1?"<p><b>One day first:</b> one dose × doses in a day</p>"+keysHtml([plain(L[1]),"×",plain(L[3])],plain(dd)+" "+u9):"<p><b>One day first:</b> one dose a day is "+nu(dd,u9)+".</p>")+"<p><b>Plug:</b> how much there is ÷ what one day needs</p>"+keysHtml([plain(L[4]),"÷",plain(dd)],screen(raw))+(pt?"<p><b>Round:</b> Count only full days. Drop the part day.</p>":"")+
+      "<p><b>Check:</b> "+o.ans+" × "+plain(dd)+" = "+nu(clean(o.ans*dd),u9)+". "+(pt?"What is left, "+(function(x){return nu(x,x===1?u9.replace(/s$/,""):u9);})(clean(L[4]-o.ans*dd))+", is not enough for one more day.":"That is all of it.")+"</p>";
+    return o;
+  }
+  if(k==="limit"){
+    var had=L[1],sum=had.reduce(function(a,x){return a+x[1];},0),lim=clean(L[0]*1000),ivf=had.some(function(x){return x[0]==="IV fluid";});o.ans=lim-sum;o.unit="mL";
+    o.slips=[[sum,"That is what the patient has had. The question asks for what is left."],[lim+sum,"You added. Take the intake away from the limit."],[lim-sum+had[2][1],"You left out the "+had[2][0]+"."],[lim-sum+had[0][1],"You left out the "+had[0][0]+"."]];
+    o.stem="A patient has a fluid restriction of <strong>"+nu(L[0],"L")+"</strong> a day"+(ivf?", by mouth and IV together":"")+". So far today: <strong>"+had.map(function(x){return x[0]+" "+nu(x[1],"mL");}).join(", ")+"</strong>. How many mL are left for the rest of the day?";
+    o.rat="<p><b>Fix:</b> "+plain(L[0])+" L × 1000 = "+nu(lim,"mL")+"</p><p><b>Plug:</b> add the intake</p>"+keysHtml([plain(had[0][1]),"+",plain(had[1][1]),"+",plain(had[2][1])],plain(sum)+" mL")+"<p>Then take it away from the limit:</p>"+keysHtml([plain(lim),"−",plain(sum)],plain(o.ans)+" mL")+"<p><b>Check:</b> "+plain(o.ans)+" + "+plain(sum)+" = "+plain(lim)+".</p>";
+    return o;
+  }
   if(k==="vial"){
     var n1=L[2].length,big=j>=n1,cnt=big&&(j-n1)%2===0,du7=L[4],hu7=L[6],H7=L[5],hold=L[7],full=clean(hold/H7),fl=half(full,1),ab=Math.abs(full-fl)<1e-9?"":"about ";
     d=big?L[3][(j-n1)>>1]:L[2][j];var d7=du7===hu7?d:change(d,du7,hu7),part=clean(d7/hold),nv=Math.ceil(part-1e-9),gv=hold===1000&&hu7==="mg"?"<p><b>One vial:</b> "+nu(1,"g")+" is "+nu(1000,"mg")+".</p>":"";
@@ -900,7 +917,7 @@ function renderHome(box){
   var h='<div class="osn-open">'+'<p class="osn-kicker">'+esc(M.book)+'</p><h1 class="osn-h1">'+esc(chLabel)+'</h1>'+
     '<p class="osn-by">'+[M.author,M.org,M.version,M.licence].filter(Boolean).map(esc).join(" · ")+'</p>'+
     (M.latest?'<p class="osn-date">Last updated: '+esc(M.latest)+'</p>':'')+
-    '<p class="osn-x-row"><a class="osn-x-btn primary" href="#'+esc(first)+'">Start reading →</a>'+
+    '<p class="osn-x-row"><a class="osn-x-btn primary" href="#'+esc(first)+'">Start reading ›</a>'+
     (M.tool&&byId[M.tool.id]?'<a class="osn-x-btn" href="#'+esc(M.tool.id)+'">'+esc(M.tool.label)+' tool</a>':'')+
     (byId.practice?'<a class="osn-x-btn" href="#practice">Practice questions</a>':'')+
     (M.sheet&&!byId.summary?'<a class="osn-x-btn" href="'+esc(M.sheet)+'">Formula sheet</a>':'')+
@@ -928,7 +945,7 @@ function renderTerms(box){
   filt.appendChild(bAll);filt.appendChild(bL);box.appendChild(filt);
   var card=el("button",{type:"button",class:"flash","aria-live":"polite"});box.appendChild(card);
   var count=el("p",{class:"fc-count"});box.appendChild(count);
-  var nav=el("div",{class:"fc-nav"});var prev=el("button",{type:"button",class:"btn alt"},"← Previous");var mark=el("button",{type:"button",class:"btn alt"},"");var got=el("button",{type:"button",class:"btn alt"},"Got it");var next=el("button",{type:"button",class:"btn"},"Next →");
+  var nav=el("div",{class:"fc-nav"});var prev=el("button",{type:"button",class:"btn alt"},"‹ Previous");var mark=el("button",{type:"button",class:"btn alt"},"");var got=el("button",{type:"button",class:"btn alt"},"Got it");var next=el("button",{type:"button",class:"btn"},"Next ›");
   [prev,mark,got,next].forEach(function(b){nav.appendChild(b);});box.appendChild(nav);
   var only=false,idx=0,flipped=false;
   function list(){return only?terms.filter(function(t){return S.learn[t.t];}):terms;}
@@ -958,7 +975,7 @@ function renderQuestions(box,p){
   p.qids.forEach(function(id){var q=QS[id];if(!q)return;if(q.lead)box.appendChild(el("div",{class:"sm-lead"},q.lead));box.appendChild(q.type==="num"?renderNum(q,upd):renderQ(q,upd));});
   upd();
   var after=P[p.i+1];if(after&&(after.kind==="questions"||after.id==="after"))return;   /* more practice in this chapter: the pager leads on */
-  var nx=el("p",{class:"osn-x-row"},(M.next?'<a class="osn-x-btn primary" href="'+esc(M.next.href)+'">'+esc(M.next.label)+' →</a>':'')+'<a class="osn-x-btn" href="'+esc(M.toc)+'">All chapters</a>');
+  var nx=el("p",{class:"osn-x-row"},(M.next?'<a class="osn-x-btn primary" href="'+esc(M.next.href)+'">'+esc(M.next.label)+' ›</a>':'')+'<a class="osn-x-btn" href="'+esc(M.toc)+'">All chapters</a>');
   box.appendChild(nx);
 }
 function renderAbout(box){

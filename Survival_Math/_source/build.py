@@ -86,7 +86,7 @@ contents = shell.head(f"{BOOK} · OpenSourceNursing.ca",
 <p class="osn-kicker">OpenSourceNursing.ca · First Edition, December 2026</p>
 <h1 class="osn-h1">Survival Math: A Canadian Open Text</h1>
 <p class="osn-by">{AUTHOR} · Open Source Nursing · CC BY-NC-SA 4.0</p>
-<p class="osn-x-row"><a class="osn-x-btn primary" href="{FILES[1]}">Start with Chapter 1 →</a><a class="osn-x-btn" href="{SHEET_FILE}">Formula sheet</a><a class="osn-x-btn" href="{FILES[15]}">The Survival Test</a><a class="osn-x-btn" href="{FILES[15]}#endless">Endless Practice</a><a class="osn-x-btn" href="{PDF_FILE}" download>Download the book (PDF, 3 MB)</a></p>
+<p class="osn-x-row"><a class="osn-x-btn primary" href="{FILES[1]}">Start with Chapter 1 ›</a><a class="osn-x-btn" href="{SHEET_FILE}">Formula sheet</a><a class="osn-x-btn" href="{FILES[15]}">The Survival Test</a><a class="osn-x-btn" href="{FILES[15]}#endless">Endless Practice</a><a class="osn-x-btn" href="{PDF_FILE}" download>Download the book (PDF, 3 MB)</a></p>
 </div></div>
 <p class="osn-lead">You survive your training. Your patients survive because you check every calculation.</p>
 <p class="how-link"><a class="xref" href="#how-to-use">How to use this book</a> is below the chapter list.</p>
@@ -111,10 +111,10 @@ contents = shell.head(f"{BOOK} · OpenSourceNursing.ca",
 </section>
 <h2 class="sm-part">Back of the book</h2>
 <p>The formula sheet puts every formula in the book in one place you can print. It also has the conversion table, the rounding rules, safe ways to write a dose and the red flags. The glossary has every key term. The index finds a topic or a drug.</p>
-<p class="osn-x-row"><a class="osn-x-btn primary" href="{SHEET_FILE}">Open the formula sheet →</a><a class="osn-x-btn" href="{GLOSS_FILE}">Glossary</a><a class="osn-x-btn" href="{bookindex.INDEX_FILE}">Index</a></p>
+<p class="osn-x-row"><a class="osn-x-btn primary" href="{SHEET_FILE}">Open the formula sheet ›</a><a class="osn-x-btn" href="{GLOSS_FILE}">Glossary</a><a class="osn-x-btn" href="{bookindex.INDEX_FILE}">Index</a></p>
 <h2 class="sm-part">For instructors</h2>
 <p>A plan for a 12-week term, a three-hour refresher, what common wrong answers mean, and where every question is.</p>
-<p class="osn-x-row"><a class="osn-x-btn" href="{teach.TEACH_FILE}">For instructors →</a></p>
+<p class="osn-x-row"><a class="osn-x-btn" href="{teach.TEACH_FILE}">For instructors ›</a></p>
 </main>
 {FOOTER}
 </body>
