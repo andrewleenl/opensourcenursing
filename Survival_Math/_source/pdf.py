@@ -150,7 +150,7 @@ def questions_page(c, pg):
         if QS[i].get("lead") or not groups:
             groups.append([QS[i].get("lead", ""), []])
         groups[-1][1].append(q_html(QS[i], n))
-    body = "".join((f'<div class="q-lead">{fix_links(clean(lead, n), n)}</div>' if lead else "") + f'<div class="qs qs2">{in_pairs(qq)}</div>' for lead, qq in groups)
+    body = "".join((f'<div class="q-lead{" q-long" if lead.count("<table") > 1 else ""}">{fix_links(clean(lead, n), n)}</div>' if lead else "") + f'<div class="qs qs2">{in_pairs(qq)}</div>' for lead, qq in groups)
     if pid in ("practice", "practice-1", "practice-b1"):
         head = head.replace("<h2>", '<h2 class="q-first">')
     if not groups[0][0]:
@@ -616,7 +616,8 @@ table.pair td .sm-card {{ border: 0; padding: 0; background: transparent }}
 .sm-step > div {{ display: table-cell }}
 .sm-step > div > p {{ margin: 0 0 3pt }}
 .sm-step.find > div > p {{ display: inline-block; margin: 0 16pt 2pt 0 }}
-.keys {{ margin: 2pt 0 5pt; line-height: 2 }}
+.keys {{ margin: 2pt 0 5pt; line-height: 2; break-before: avoid }}
+.sm-keep {{ break-inside: avoid }}  /* a heading that must stay with the figure and text under it */
 .keys kbd {{ display: inline-block; min-width: 16pt; padding: 0.5pt 5pt; margin: 0 2.5pt 2pt 0; font-family: "Atkinson Hyperlegible Mono"; font-weight: 600; font-size: 9.4pt; line-height: 1.55; text-align: center; color: {INK}; background: #EEF1F4; border: 0.8pt solid #AEB9C6; border-bottom-width: 1.8pt; border-radius: 3pt }}
 .keys kbd.op {{ background: {LAKE}; color: #fff; border-color: {LAKE} }}
 .keys .res {{ font-family: "Atkinson Hyperlegible Mono"; font-weight: 600; font-size: 10.5pt; padding-left: 3pt }}
@@ -661,6 +662,7 @@ dl.terms dd {{ margin: 1pt 0 5pt; break-before: avoid }}
 .chk .blank {{ width: .6in }} .chk-o {{ margin-bottom: 8pt }}
 .q-lead {{ break-inside: avoid; break-after: avoid; margin: 12pt 0 4pt; padding-top: 6pt; border-top: 2pt solid #6A4C93 }}
 .q-lead h3 {{ margin-top: 2pt }}
+.q-long {{ break-inside: auto }} .q-long > * {{ break-inside: avoid }} .q-long h3, .q-long h3 + * {{ break-after: avoid }}
 .q-lead tbody th {{ width: 36% }}
 .q-lead th, .q-lead td {{ padding: 3pt 7pt }}
 .ans-cols {{ columns: 2; column-gap: 20pt }}
@@ -687,8 +689,9 @@ ol.q-opts li::marker {{ font-weight: 700; color: {LAKE} }}
 dl.gloss {{ columns: 2; column-gap: 24pt; margin-top: 10pt; font-size: 9.4pt; line-height: 1.4 }}
 dl.gloss dt {{ font-weight: 700; color: {LAKE}; break-after: avoid; margin-top: 5pt }}
 dl.gloss dd {{ margin: 0 0 3pt; break-before: avoid }}
-.ix-cols {{ columns: 3; column-gap: 18pt; font-size: 9pt; line-height: 1.38; margin-top: 8pt }}
-.ix-l h2 {{ bookmark-level: none; font-size: 11pt; margin: 9pt 0 2pt; padding: 0; border: 0; break-after: avoid; break-before: auto; color: {MAPLE} }}
+.ix-cols {{ columns: 3; column-gap: 18pt; font-size: 9pt; line-height: 1.3; margin-top: 8pt }}
+#about-book p {{ font-size: 9.2pt; line-height: 1.38; margin-bottom: 4pt }}
+.ix-l h2 {{ bookmark-level: none; font-size: 11pt; margin: 6pt 0 1.5pt; padding: 0; border: 0; break-after: avoid; break-before: auto; color: {MAPLE} }}
 .ix-l:first-child h2 {{ margin-top: 0 }}
 ul.ix {{ list-style: none; margin: 0; padding: 0 }}
 ul.ix li {{ margin: 0 0 1.5pt; padding-left: 12pt; text-indent: -12pt; break-inside: avoid }}

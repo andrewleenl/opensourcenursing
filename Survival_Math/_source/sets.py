@@ -31,10 +31,11 @@ class More:
             q["rat"] += f'<p class="note">Review Chapter{"s" if " " in self.review else ""} {r}.</p>' if q.get("type") == "num" else f' Review Chapter{"s" if " " in self.review else ""} {r}.'
         return q
 
-    def num(self, stem, ans, unit, find, plug, check, value=None, rnd_note="", raw=None, fix="", verb=None, slips=None):
+    def num(self, stem, ans, unit, find, plug, check, value=None, rnd_note="", raw=None, fix="", verb=None, slips=None, fix_first=False):
         """value: the answer worked out by Python. It must equal ans. slips: wrong answers that slips.py cannot find by itself."""
         assert value is None or abs(value - ans) < 1e-9, (stem, ans, value)
-        rat = (f"<p><b>Find:</b> {find}</p>" if find else "") + (f"<p><b>Fix:</b> {fix}</p>" if fix else "") + (f"<p><b>Plug:</b> {plug}</p>" if plug else "") + \
+        two = [f"<p><b>Find:</b> {find}</p>" if find else "", f"<p><b>Fix:</b> {fix}</p>" if fix else ""]   # fix_first: Find lists the number that Fix makes
+        rat = "".join(two[::-1] if fix_first else two) + (f"<p><b>Plug:</b> {plug}</p>" if plug else "") + \
               (f"<p><b>Round:</b> {rnd_note}</p>" if rnd_note else "") + (f"<p><b>Check:</b> {check}</p>" if check else "")
         u = unit.replace("(s)", "" if ans <= 1 else "s")
         rat += f"<p><b>{verb or big(ans) + ' ' + u + '.'}</b></p>"
@@ -96,7 +97,7 @@ class More:
             fix = f"{fmt(lb)} lb ÷ 2.2 = {shown4(lb / 2.2)} kg" + ("." if abs(lb / 2.2 - kg) < 1e-9 else f", which rounds to {fmt(kg)} kg.")
         v = round(kg * per / n, 9)
         self.num(f"{stem} {ask} {unit}?", expect, unit, f"weight = {fmt(kg)} kg, dose per kg = {fmt(per)} {unit}" + (f" for the whole day, doses in a day = {n}." if n > 1 else "."),
-                 f"{fmt(kg)} × {fmt(per)}{f' ÷ {n}' if n > 1 else ''} = {fmt(v)}", check or ("the order says /day, so the daily amount was divided." if n > 1 else "the weight is in kg, and the order is for each dose."), v, fix=fix)
+                 f"{fmt(kg)} × {fmt(per)}{f' ÷ {n}' if n > 1 else ''} = {fmt(v)}", check or ("the order says /day, so the daily amount was divided." if n > 1 else "the weight is in kg, and the order is for each dose."), v, fix=fix, fix_first=True)
 
     def pump(self, what, ml, expect, h=None, minutes=None, fix="", stem=None):
         raw = ml / h if h else ml / minutes * 60
@@ -106,7 +107,7 @@ class More:
                  f"{fmt(ml)} ÷ {fmt(h)} = {shown4(raw)}" if h else f"the time is in minutes, so finish with × 60: {fmt(ml)} ÷ {fmt(minutes)} × 60 = {shown4(raw)}",
                  f"backwards: {fmt(ans)} mL/h × {fmt(h)} hours = {fmt(ans * h)} mL{'' if not rl else ', very close to the order because the rate was rounded'}." if h else
                  ("the time is less than 1 hour, so the rate is bigger than the volume." if minutes < 60 else "the time is more than 1 hour, so the rate is smaller than the volume."),
-                 ans, rl, raw, fix, f"Set the pump to {fmt(ans)} mL/h.")
+                 ans, rl, raw, fix, f"Set the pump to {fmt(ans)} mL/h.", fix_first=True)
 
     def drip(self, what, ml, df, expect, minutes=None, fix="", rate=False, who=""):
         raw = ml * df / (60 if rate else minutes)
@@ -115,7 +116,7 @@ class More:
         rl = "" if abs(raw - ans) < 1e-9 else f"a drip rate is a whole number. The next digit is {nd}, so {'round up' if nd >= 5 else 'do not change the last digit you keep'}."
         self.num(f"{who}Order: <strong>{what}</strong>. Tubing: <strong>{df} drops/mL</strong>. What is the drip rate in drops/min?", expect, "drops/min",
                  (f"rate = {fmt(ml)} mL/h" if rate else f"volume = {fmt(ml)} mL") + f", drop factor = {df}" + ("." if rate else f", time = {fmt(minutes)} minutes."),
-                 f"{fmt(ml)} × {df} ÷ {60 if rate else fmt(minutes)} = {shown4(raw)}", "the time is in minutes, and the drop factor came from the package.", ans, rl, raw, fix)
+                 f"{fmt(ml)} × {df} ÷ {60 if rate else fmt(minutes)} = {shown4(raw)}", "the order gave the rate, so the shorter formula fits: mL/h × drop factor ÷ 60." if rate else "the time is in minutes, and the drop factor came from the package.", ans, rl, raw, fix, fix_first=True)
 
     def inf(self, order, bag, d, du, per, b, bu, ml, expect, first="", wtxt="", stem=None):
         import ch13
@@ -124,7 +125,7 @@ class More:
         fix = f"the units do not match. {fmt(d)} {du} {r['conv'][0]} {r['conv'][1]} = {fmt(r['d2'])} {bu}." if r["conv"] else ""
         back = r["ans"] / ml * b / (60 if per == "min" else 1)
         self.num(stem or f"{wtxt}Order: <strong>{order}</strong>. Bag: <strong>{bag}</strong>. What rate will you set on the pump, in mL/h?", expect, "mL/h",
-                 f"{first}D = {big(d)} {du} each {pw}, H = {big(b)} {bu}, Q = {fmt(ml)} mL.",
+                 (first.rstrip(". ") + f" each {pw}, " if first.startswith("D = ") else f"{first}D = {big(d)} {du} each {pw}, ") + f"H = {big(b)} {bu}, Q = {fmt(ml)} mL.",
                  f"{fmt(r['d2'])} ÷ {fmt(b)} × {fmt(ml)}{' × 60' if per == 'min' else ''} = {shown4(r['raw'])}",
                  f"backwards: {fmt(r['ans'])} ÷ {fmt(ml)} × {fmt(b)}{' ÷ 60' if per == 'min' else ''} = {shown4(back)} {bu} each {pw}. " + ("That is close to the order, because the rate was rounded." if r["rl"] else "That matches the order."),
                  r["ans"], r["rl"], r["raw"], fix, f"Set the pump to {fmt(r['ans'])} mL/h.")
@@ -157,7 +158,7 @@ def set1(m):
     m.mc("Which order is written safely?", ["digoxin .25 mg PO daily", "morphine 2.0 mg subcut now", "levothyroxine 88 µg PO daily", "warfarin 4 mg PO daily"], "d",
          "<strong>D is correct.</strong> It has no zero at the end, a safe unit, and the word daily. <strong>A is incorrect:</strong> .25 needs a zero in front. <strong>B is incorrect:</strong> 2.0 can be read as 20. <strong>C is incorrect:</strong> write mcg, because µg can be read as mg.")
     m.mc("You type a calculation twice. The first answer is 4.2 and the second is 42. What do you do?", ["Use 4.2, because a smaller dose is safer.", "Clear the calculator and start again from the formula.", "Use the second answer, because you were more careful.", "Give a dose halfway between the two answers."], "b",
-         "<strong>B is correct.</strong> Two answers mean one typing mistake. Here a decimal point was missed. Start again from the formula. <strong>A, C and D are incorrect:</strong> each one is a guess.")
+         "<strong>B is correct.</strong> The two answers do not match, so at least one has a typing mistake. You cannot tell which one. Start again from the formula. <strong>A, C and D are incorrect:</strong> each one is a guess.")
     m.mc("A formula says <strong>90 ÷ 40 × 3</strong>. Which keys do you press?", ["90 ÷ 40 × 3 =", "40 ÷ 90 × 3 =", "90 ÷ 40 = then round, then × 3 =", "90 × 40 ÷ 3 ="], "a",
          "<strong>A is correct.</strong> Type left to right, and press = once at the end: 6.75. <strong>B is incorrect:</strong> the first two numbers are swapped. <strong>C is incorrect:</strong> it rounds in the middle. <strong>D is incorrect:</strong> the signs are swapped.")
 
@@ -173,16 +174,16 @@ def set2(m):
     m.lb(132, 60)
     m.lb(207, 94.1)
     m.num("An infusion runs for <strong>3.75 hours</strong>. How many minutes is that?", 225, "minutes", "3.75 hours.", "3.75 × 60 = 225", "minutes are smaller, so the number gets bigger.", 3.75 * 60)
-    m.mc("A classmate weighs <strong>75 kg</strong> and writes <strong>165 kg</strong> in the chart. What went wrong?", ["They changed kg to g.", "They wrote pounds and called them kg.", "They divided by 2.2 by mistake.", "They rounded too early."], "b",
+    m.mc("A patient weighs <strong>75 kg</strong>. A classmate writes <strong>165 kg</strong> in the chart. What went wrong?", ["They changed kg to g.", "They wrote pounds and called them kg.", "They divided by 2.2 by mistake.", "They rounded too early."], "b",
          "<strong>B is correct.</strong> 165 is 75 kg in pounds. A weight-based dose would be more than double. <strong>A is incorrect:</strong> 75 kg is 75\u00a0000 g. <strong>C is incorrect:</strong> 75 ÷ 2.2 is 34.1. <strong>D is incorrect:</strong> rounding makes a small change, not this one.")
 
 
 def set3(m):
-    o, l = "penicillin V 300 mg PO three times a day for 10 days", "penicillin V 300 mg/5 mL · 100 mL bottle"
+    o, l = "penicillin V 300 mg PO three times a day for 10 days", "cephalexin oral suspension 250 mg/5 mL · 150 mL bottle"
     m.num(f"Order: <strong>{o}</strong>. What is the dose ordered (D)?", 300, "mg", "D is the number and unit right after the drug name.", "", "three times a day is how often. 10 is how many days.", 300)
     m.num("Label: <strong>carvedilol 6.25 mg tablets · 60 tablets</strong>. What is the dose on hand (H)?", 6.25, "mg", "the strength is 6.25 mg in 1 tablet.", "", "60 is how many tablets are in the bottle.", 6.25)
-    m.num(f"Label: <strong>{l}</strong>. What is the quantity (Q)?", 5, "mL", "the strength is 300 mg in 5 mL. H is dissolved in 5 mL.", "", "100 mL is the size of the bottle. It is not part of the strength.", 5)
-    m.num("Bag label: <strong>heparin 25\u00a0000 units in 250 mL</strong>. What is the quantity (Q)?", 250, "mL", "the strength is 25\u00a0000 units in 250 mL.", "", "Q is the volume that H is dissolved in. It is the same rule as for a bottle.", 250)
+    m.num(f"Label: <strong>{l}</strong>. What is the quantity (Q)?", 5, "mL", "the strength is 250 mg in 5 mL. H comes in 5 mL.", "", "150 mL is the size of the bottle. It is not part of the strength.", 5)
+    m.num("Bag label: <strong>heparin 25\u00a0000 units in 250 mL</strong>. What is the quantity (Q)?", 250, "mL", "the strength is 25\u00a0000 units in 250 mL.", "", "Q is the volume that H comes in. It is the same rule as for a bottle.", 250)
     m.num("Label: <strong>labetalol 5 mg/mL · 20 mL vial</strong>. How many mg are in the whole vial?", 100, "mg", "5 mg in each mL, and 20 mL in the vial.", "5 × 20 = 100", "H is still 5 mg and Q is still 1 mL.", 5 * 20)
     m.num("A bag label reads <strong>D10W</strong>, which is 10% dextrose in water. How many grams of dextrose are in 100 mL?", 10, "g", "a percent means grams in 100 mL.", "", "D5W has 5 g in 100 mL, so D10W has twice as much.", 10)
     m.mc("It is <strong>March 12, 2027</strong>. The label says <strong>EXP 2027-03</strong>. What does that mean?", ["The medication expired on March 1, 2027.", "The medication expired at the end of February 2027.", "The medication is in date until the end of March 2027.", "The medication is in date until March 2028."], "c",
@@ -230,6 +231,9 @@ def set4(m):
           "puffs = 200, each day = 3 × 4 = 12 puffs.", f"200 ÷ 12 = {shown4(200 / 12)}", "count only full days, so drop the part day. 16 × 12 = 192 puffs. Eight are left, and the next day needs 12.", int(200 / 12))
     m.mc("Order: <strong>fentanyl patch 25 mcg/h, change every 72 hours</strong>. The unit has only <strong>50 mcg/h</strong> patches. Your answer is 0.5 patch. What do you do?", ["Cut a patch in half, and throw the other half away.", "Ask pharmacy for a 25 mcg/h patch. Do not cut this one.", "Put the whole patch on, and take it off after 36 hours.", "Put the whole patch on, but cover half of it with tape."], "b",
          "<strong>B is correct.</strong> 25 ÷ 50 × 1 = 0.5. The math is right, but you cannot give half a patch. A 25 mcg/h patch is made. <strong>A is incorrect:</strong> a cut patch can let the drug out too fast. <strong>C and D are incorrect:</strong> the whole patch still gives up to 50 mcg every hour, twice the order.")
+    assert 50 + 25 == 75
+    m.mc("Order: <strong>levothyroxine 75 mcg PO daily</strong>. The drawer has <strong>25 mcg, 50 mcg and 100 mcg tablets</strong>. Which choice gives the right dose with the <strong>fewest</strong> tablets, and splits nothing?", ["One 50 mcg tablet and one 25 mcg tablet", "Three 25 mcg tablets", "Half of a 100 mcg tablet and one 25 mcg tablet", "One 100 mcg tablet, the closest to the order"], "a",
+         "<strong>A is correct.</strong> 50 + 25 = 75 mcg, with 2 whole tablets. <strong>B is incorrect:</strong> 25 × 3 = 75 mcg is the right dose, but it takes 3 tablets. <strong>C is incorrect:</strong> the dose is right, but a tablet has to be split. <strong>D is incorrect:</strong> close is not the dose. 100 mcg is 25 mcg too much.")
 
 
 def set5(m):
@@ -240,7 +244,7 @@ def set5(m):
     q("carbamazepine 180 mg PO twice a day", "carbamazepine oral suspension 100 mg/5 mL · 450 mL bottle", 180, "mg", 100, "mg", 5, 9, "D is bigger than H, so the answer is more than 5 mL. The 450 mL is not used.")
     q("acetaminophen 180 mg PO every 6 hours as needed for fever", "acetaminophen oral suspension 160 mg/5 mL", 180, "mg", 160, "mg", 5, 5.6, "D is a little bigger than H, so the answer is a little more than 5 mL.")
     q("ferrous sulfate, dosed as iron 40 mg PO daily", "iron 15 mg/mL drops · 50 mL bottle", 40, "mg", 15, "mg", 1, 2.7, "D is bigger than H, so the answer is more than 1 mL. A 3 mL oral syringe is marked every 0.1 mL.")
-    q("digoxin 40 mcg PO daily", "digoxin oral solution 0.05 mg/mL", 40, "mcg", 0.05, "mg", 1, 0.8, "The units were changed first. D is smaller than H, so the answer is less than 1 mL.")
+    q("digoxin 40 mcg PO twice a day", "digoxin oral solution 0.05 mg/mL", 40, "mcg", 0.05, "mg", 1, 0.8, "The units were changed first. D is smaller than H, so the answer is less than 1 mL.")
     q("lactulose 25 g PO daily", "lactulose oral solution 10 g/15 mL", 25, "g", 10, "g", 15, 37.5, "D is bigger than H, so the answer is more than 15 mL. More than 30 mL is a red flag, so recheck the order and the label. The math is right. Ask before you give it.", give_text="37.5 mL. Recheck, then ask before you give it.")
     m.mc("Your answer is <strong>4.7 mL</strong>. The 5 mL oral syringe in your hand has a line every 0.2 mL. What do you do?", ["Round it to 4.6 mL, the nearest line below.", "Fill it halfway between the 4.6 and 4.8 lines.", "Round it to 5 mL, a full syringe.", "Use a kitchen spoon, which holds about 5 mL."], "b",
          "<strong>B is correct.</strong> 4.7 is halfway between 4.6 and 4.8. Or get a syringe marked every 0.1 mL. <strong>A and C are incorrect:</strong> never round the dose again to fit the syringe. <strong>D is incorrect:</strong> kitchen spoons are not accurate.")
@@ -267,12 +271,12 @@ def set5(m):
 def set6(m):
     q = m.liq
     q("dimenhydrinate 25 mg IV every 6 hours as needed for nausea", "dimenhydrinate 50 mg/mL · 1 mL vial", 25, "mg", 50, "mg", 1, 0.5, "D is half of H, so the answer is half of 1 mL. Use a 1 mL syringe.", ask="How many mL will you draw up?", give_text="Draw up 0.5 mL. Dilute it before you give it IV, as your agency’s IV drug guide says.")
-    q("ketorolac 20 mg IV every 6 hours", "ketorolac 30 mg/mL · 1 mL vial", 20, "mg", 30, "mg", 1, 0.67, "D is smaller than H, so the answer is less than 1 mL. Use a 1 mL syringe.")
+    q("ketorolac 20 mg IM every 6 hours", "ketorolac 30 mg/mL · 1 mL vial", 20, "mg", 30, "mg", 1, 0.67, "D is smaller than H, so the answer is less than 1 mL. Use a 1 mL syringe.")
     q("furosemide 60 mg IV now", "furosemide 10 mg/mL · 4 mL vial", 60, "mg", 10, "mg", 1, 6, "D is bigger than H, so the answer is more than 1 mL. Each vial holds 4 mL, so this needs two vials. That is a red flag.", give_text="Recheck the order first. If it is right, give 6 mL.")
     q("tobramycin 110 mg IV every 8 hours", "tobramycin 80 mg/2 mL vial", 110, "mg", 80, "mg", 2, 2.8, "D is bigger than H, so the answer is more than 2 mL. It needs a second vial, so recheck the order.", ask="How many mL will you draw up?", give_text="Draw up 2.8 mL. It is added to an IV bag and infused, as your agency’s IV drug guide says.")
-    q("digoxin 200 mcg IV now", "digoxin 0.25 mg/mL · 2 mL ampoule", 200, "mcg", 0.25, "mg", 1, 0.8, "The units were changed first. D is smaller than H, so the answer is less than 1 mL.")
+    q("digoxin 200 mcg IV now", "digoxin 0.25 mg/mL · 2 mL ampoule", 200, "mcg", 0.25, "mg", 1, 0.8, "The units were changed first. D is smaller than H, so the answer is less than 1 mL. Your IV drug guide says how to dilute digoxin, and to push it slowly.")
     q("hydromorphone 0.8 mg subcut every 3 hours as needed for pain", "hydromorphone 2 mg/mL · 1 mL ampoule", 0.8, "mg", 2, "mg", 1, 0.4, "D is smaller than H, so the answer is less than 1 mL. It is under the 1 mL subcut limit.")
-    q("vitamin K 10 mg subcut now", "vitamin K 10 mg/mL · 1 mL ampoule", 10, "mg", 10, "mg", 1, 1, "D and H are the same, so the answer is 1 mL.")
+    q("diphenhydramine 50 mg IM now", "diphenhydramine 50 mg/mL · 1 mL vial", 50, "mg", 50, "mg", 1, 1, "D and H are the same, so the answer is 1 mL.")
     q("heparin 3500 units IV now", "heparin 1000 units/mL · 10 mL vial", 3500, "units", 1000, "units", 1, 3.5, "D is three and a half times H. Read the strength on the vial: 1000 units/mL, not 10\u00a0000.")
     m.mc("Order: <strong>vitamin B12 1000 mcg IM monthly</strong>. Label: <strong>vitamin B12 1 mg/mL</strong>. A classmate says the units can never match. What do you tell them?", ["1000 mcg is 1 mg, so the answer is 1 mL.", "1000 mcg is 1000 mg, so the answer is 1000 mL.", "Vitamins are measured in units, so ask pharmacy.", "1000 mcg is 0.1 mg, so the answer is 0.1 mL."], "a",
          "<strong>A is correct.</strong> 1000 ÷ 1000 = 1 mg. Then 1 ÷ 1 × 1 = 1 mL. <strong>B is incorrect:</strong> mcg to mg is a division. <strong>C is incorrect:</strong> both amounts are weights, so they can be changed. <strong>D is incorrect:</strong> one step on the ladder is 1000, not 10\u00a0000.")
@@ -298,29 +302,39 @@ def set6(m):
           "D = 65 mg, H = 80 mg, Q = 0.8 mL.", "what to keep: 65 ÷ 80 × 0.8 = 0.65. What to push out: 0.8 − 0.65 = 0.15", "0.15 mL is 15 mg, and 80 − 15 = 65 mg.", 0.15, verb="Push out 0.15 mL. Give 0.65 mL.")
     m.mc("Order: <strong>enoxaparin 40 mg subcut daily</strong>. You have a <strong>40 mg/0.4 mL prefilled syringe</strong>. There is a small air bubble in it. The label says not to push the air out. What do you do?", ["Give the whole syringe, with the air bubble still in it.", "Push the bubble out first, until a drop shows at the needle.", "Move the drug to a 1 mL syringe, and leave the bubble behind.", "Send the syringe back to pharmacy, because it is not full."], "a",
          "<strong>A is correct.</strong> The dose is the whole syringe, so there is nothing to push out. The bubble is meant to be there. <strong>B is incorrect:</strong> some of the drug can go out with the air, and the dose is then too small. <strong>C is incorrect:</strong> some drug is lost each time you move it. <strong>D is incorrect:</strong> the bubble is normal in this syringe.")
+    assert 20 / 10 * 1 == 2 and 10 - 2 == 8
+    m.num("Order: <strong>famotidine 20 mg IV every 12 hours</strong>. Label: <strong>famotidine 10 mg/mL · 2 mL vial</strong>. The IV drug guide says: <strong>dilute to a total of 10 mL with normal saline</strong>. How many mL of <strong>normal saline</strong> do you add to the drug?", 8, "mL",
+          "D = 20 mg, H = 10 mg, Q = 1 mL. The total in the syringe = 10 mL.", "the drug: 20 ÷ 10 × 1 = 2. The saline: 10 − 2 = 8", "2 + 8 = 10 mL, the total in the guide. The syringe still holds 20 mg. Only the volume is bigger.", 8, verb="Add 8 mL of normal saline. Label the syringe.",
+          slips=[[10, "That makes 12 mL in all. The guide says a total of 10 mL, and the drug is 2 mL of it."], [2, "That is the volume of the drug. Now find how much saline brings it to 10 mL."]])
 
 
 def set7(m):
     q = m.liq
     sw = "sterile water for injection"
-    q("ceftriaxone 650 mg IV daily", f"ceftriaxone 1 g vial · add 9.6 mL {sw} · final strength 100 mg/mL", 650, "mg", 100, "mg", 1, 6.5, "The 1 g and the 9.6 mL are not used. D is bigger than H, so the answer is more than 1 mL.", ask="How many mL will you draw up?", give_text="Draw up 6.5 mL. It is added to an IV bag and infused, as your agency’s IV drug guide says.")
+    q("ceftriaxone 650 mg IV daily, for a child", f"ceftriaxone 1 g vial · add 9.6 mL {sw} · final strength 100 mg/mL", 650, "mg", 100, "mg", 1, 6.5, "The 1 g and the 9.6 mL are not used. D is bigger than H, so the answer is more than 1 mL.", ask="How many mL will you draw up?", give_text="Draw up 6.5 mL. It is added to an IV bag and infused, as your agency’s IV drug guide says.")
     q("ampicillin 400 mg IM every 6 hours", f"ampicillin 1 g vial · add 3.5 mL {sw} · final strength 250 mg/mL", 400, "mg", 250, "mg", 1, 1.6, "D is bigger than H, so the answer is more than 1 mL. It is under 3 mL for one IM site.")
     q("cefazolin 300 mg IM every 8 hours", f"cefazolin 1 g vial · add 2.5 mL {sw} · final strength 334 mg/mL", 300, "mg", 334, "mg", 1, 0.9, "D is smaller than H, so the answer is less than 1 mL. 0.898 rounds to 0.90. Write 0.9, with no zero at the end.")
     q("vancomycin 0.6 g IV every 12 hours", f"vancomycin 1 g vial · add 20 mL {sw} · final strength 50 mg/mL", 0.6, "g", 50, "mg", 1, 12, "D was changed to mg first. It is less than the 1 g in the vial, so one vial is enough.", "How many mL will you draw up to add to the IV bag?", give_text="Draw up 12 mL.")
     q("methylprednisolone 100 mg IV daily", "methylprednisolone 125 mg vial · mixes to 2 mL · final strength 62.5 mg/mL", 100, "mg", 62.5, "mg", 1, 1.6, "D is bigger than H, so the answer is more than 1 mL. It is less than the 2 mL in the vial.")
     q("clarithromycin 300 mg PO every 12 hours", "clarithromycin powder for oral suspension · when mixed: 125 mg/5 mL", 300, "mg", 125, "mg", 5, 12, "D is bigger than H, so the answer is more than 5 mL.")
     q("penicillin G 750\u00a0000 units IV every 6 hours", f"penicillin G 1\u00a0000\u00a0000 unit vial · add 1.6 mL {sw} · final strength 500\u00a0000 units/mL", 750000, "units", 500000, "units", 1, 1.5, "Units match units. Type the large numbers with no space.", ask="How many mL will you draw up?", give_text="Draw up 1.5 mL. It is added to an IV bag and infused, as your agency’s IV drug guide says.")
-    q("pantoprazole 20 mg IV daily", "pantoprazole 40 mg vial · add 10 mL normal saline · final strength 4 mg/mL", 20, "mg", 4, "mg", 1, 5, "D is bigger than H, so the answer is more than 1 mL. It is less than the 10 mL in the vial.")
+    q("pantoprazole 20 mg IV daily, for a patient with severe liver disease", "pantoprazole 40 mg vial · add 10 mL normal saline · final strength 4 mg/mL", 20, "mg", 4, "mg", 1, 5, "D is bigger than H, so the answer is more than 1 mL. It is less than the 10 mL in the vial.")
     m.mc("A vial says <strong>IM use: add 2.1 mL for 350 mg/mL. IV use: add 9.6 mL for 100 mg/mL.</strong> The order is IV. You mixed it with 2.1 mL. What do you do?", ["Give it IV, because the drug is the same either way.", "Discard it as policy says, and mix a new vial.", "Add more water, until it looks thin enough for IV.", "Give it IM, because that is how it is mixed."], "b",
          "<strong>B is correct.</strong> It is mixed for the wrong route and is much too strong for IV use. <strong>A is incorrect:</strong> 350 mg/mL is not the IV strength. <strong>C is incorrect:</strong> never guess the diluent. <strong>D is incorrect:</strong> the order is IV.")
     m.mc("A mixed vial in the fridge says <strong>final strength 100 mg/mL</strong> and has no date, time or initials. What do you do?", ["Use it. The strength is on the label.", "Use it if the liquid is clear.", "Discard it as policy says and mix a new one.", "Write today’s date on it and use it."], "c",
          "<strong>C is correct.</strong> Without a date and time, nobody can tell if it is still good. <strong>A and B are incorrect:</strong> a strength or a clear liquid does not tell you its age. <strong>D is incorrect:</strong> that record would be false.")
+    assert 2000 / 1000 == 2 and 2000 / 100 == 20
+    m.num(f"Order: <strong>ceftriaxone 2 g IV every 12 hours</strong>. Label: <strong>ceftriaxone 1 g vial · add 9.6 mL {sw} · final strength 100 mg/mL</strong>. How many mL will you draw up in all, for one dose?", 20, "mL",
+          "D = 2 g, H = 100 mg, Q = 1 mL. One vial holds 1 g, so mix 2 vials.", "2000 ÷ 100 × 1 = 20", "each mixed vial holds about 1000 ÷ 100 = 10 mL, and 2 vials hold 20 mL. More than one vial is a red flag, so recheck the order. Here it is right.", 2000 / 100, fix="2 g × 1000 = 2000 mg.", verb="Mix 2 vials. Draw up 20 mL in all. Give it as your agency’s IV drug guide says.")
+    assert 1500 / 50 == 30 and 1000 / 50 == 20
+    m.mc(f"Order: <strong>vancomycin 1.5 g IV every 12 hours</strong>. You have <strong>vancomycin 1 g vials · add 20 mL {sw} · final strength 50 mg/mL</strong>. A classmate plans to mix <strong>one vial with 30 mL</strong> and give all of it. What is wrong?", ["The dose of 1.5 g has to be changed to mg before the vial is mixed.", "The vial needs 40 mL of water, because the dose is so big.", "One vial still holds only 1 g, however much water goes in.", "Nothing. At 50 mg/mL, 30 mL of the mixed drug is 1.5 g."], "c",
+         "<strong>C is correct.</strong> Water does not add drug. The patient would get 1 g, not 1.5 g. Mix 2 vials with 20 mL each. Then draw up 1500 ÷ 50 × 1 = 30 mL from the two. It goes into an IV bag and runs slowly on a pump. Never push vancomycin. <strong>A is incorrect:</strong> the units do need to match, but that does not put more drug in the vial. <strong>B is incorrect:</strong> add exactly the 20 mL on the label. <strong>D is incorrect:</strong> with 30 mL in a 1 g vial, the strength is no longer 50 mg/mL.")
 
 
 def set8(m):
     w = m.wt
     w("A child weighs <strong>13.5 kg</strong>. Order: <strong>acetaminophen 12 mg/kg PO every 6 hours as needed for fever</strong>.", 13.5, 12, "mg", 162)
-    w("A newborn weighs <strong>2.85 kg</strong>. Order: <strong>ampicillin 100 mg/kg IV every 12 hours</strong>.", 2.85, 100, "mg", 285, check="the weight was used exactly as charted. With 2.9 kg the answer would be 290 mg, which is not what was ordered.")
+    w("A newborn weighs <strong>2.85 kg</strong>. Order: <strong>ampicillin 75 mg/kg IV every 8 hours</strong>.", 2.85, 75, "mg", 213.75, check="the weight was used exactly as charted. With 2.9 kg the answer would be 217.5 mg, which is not what was ordered.")
     w("An adult weighs <strong>209 lb</strong>. Order: <strong>enoxaparin 1 mg/kg subcut every 12 hours</strong>.", 95, 1, "mg", 95, lb=209, check="the weight was changed to kg first.")
     w("A child weighs <strong>16 kg</strong>. Order: <strong>amoxicillin 90 mg/kg/day PO in 2 divided doses</strong>.", 16, 90, "mg", 720, 2)
     w("A child weighs <strong>24 kg</strong>. Order: <strong>cefazolin 75 mg/kg/day IV divided every 8 hours</strong>.", 24, 75, "mg", 600, 3)
@@ -339,6 +353,9 @@ def set8(m):
           slips=[[55, "you forgot the IV. The total covers the IV and the milk."]])
     m.mc("A baby weighs <strong>3.2 kg</strong>. Order: <strong>formula 120 mL/kg/day, divided every 3 hours</strong>. A classmate plans <strong>128 mL</strong> for each feed. What went wrong?", ["They divided by 3, not by 8 feeds.", "They used grams in place of kilograms.", "They forgot to divide the day’s total.", "They rounded the weight up too early."], "a",
          "<strong>A is correct.</strong> 3.2 × 120 = 384 mL for the whole day. 384 ÷ 3 = 128. Every 3 hours is 24 ÷ 3 = 8 feeds, so each feed is 384 ÷ 8 = 48 mL. <strong>B is incorrect:</strong> 3.2 is kg. In grams it would be 3200. <strong>C is incorrect:</strong> with no dividing, the plan would be 384 mL. <strong>D is incorrect:</strong> the weight was used exactly as charted.")
+    assert 18 * 5 == 90 <= 100 and round(.09 / .2, 9) == .45   # the label's maximum for one dose is 0.1 mg
+    m.num("A 5-year-old weighs <strong>18 kg</strong>. Order: <strong>glycopyrrolate 5 mcg/kg IV now</strong>. Label: <strong>glycopyrrolate 0.2 mg/mL · 1 mL vial</strong>. How many mL will you give?", 0.45, "mL",
+          "weight = 18 kg, dose per kg = 5 mcg. D = 18 × 5 = 90 mcg. H = 0.2 mg, Q = 1 mL.", "0.09 ÷ 0.2 × 1 = 0.45", "the units did not match, and the question did not say so. Look every time. The answer is less than 1 mL, so one vial is enough.", 0.45, fix="mcg and mg do not match. 90 mcg ÷ 1000 = 0.09 mg.", verb="Give 0.45 mL.")
 
 
 def set9(m):
@@ -361,6 +378,10 @@ def set9(m):
          "<strong>D is correct.</strong> Every 4 hours is 6 times a day: 975 × 6 = 5850 mg. The order itself allows too much. Add up every dose, and ask the prescriber to add a daily maximum. <strong>A is incorrect:</strong> the limit is for the whole day. <strong>B is incorrect:</strong> 975 mg is a usual single adult dose. <strong>C is incorrect:</strong> that would double the total.")
     m.mc("A 15-year-old weighs <strong>95 kg</strong>. Reference: <strong>ibuprofen: 5 to 10 mg/kg for each dose, never more than 400 mg for each dose</strong>. Order: <strong>ibuprofen 600 mg PO every 8 hours</strong>. What do you do?", ["Give it, because the range by weight is 475 to 950 mg.", "Do not give it. Tell the prescriber it is over 400 mg.", "Give 400 mg instead, because the maximum always wins.", "Give 300 mg now and the other 300 mg in 4 hours."], "b",
          "<strong>B is correct.</strong> The maximum wins, even when the weight formula gives more. <strong>A is incorrect:</strong> it skips the maximum. <strong>C and D are incorrect:</strong> a nurse cannot change the order.")
+    m.mc("An adult has an order for <strong>acetaminophen 650 mg PO every 6 hours as needed for pain</strong>. The last dose was at <strong>0815</strong>. It is <strong>1250</strong>, and the pain is back. The total for the day is not a problem. When is the earliest time for the next dose?", ["1250, because the patient has pain now", "1415, because 6 hours will have passed", "1615, because 8 hours will have passed", "1850, because it is 6 hours from now"], "b",
+         "<strong>B is correct.</strong> 0815 + 6 hours = 1415. Until then, use comfort measures, and call the prescriber if the pain is bad. <strong>A is incorrect:</strong> it is too soon. As needed still means no sooner than every 6 hours. <strong>C is incorrect:</strong> the order says 6 hours, not 8. <strong>D is incorrect:</strong> count from the last dose, not from now.")
+    m.mc("A child has an order for <strong>ibuprofen 120 mg PO every 8 hours as needed for fever</strong>. The last dose was at <strong>0630</strong>. It is <strong>1345</strong>, and the fever is back. The dose is inside the safe range. What do you do?", ["Give it now. The dose is safe, so the time does not matter.", "Give 60 mg now, and the other 60 mg at 1430.", "Wait until 1430. Assess the child, and keep them comfortable.", "Give it now, and chart it at 1430 to match the order."], "c",
+         "<strong>C is correct.</strong> 0630 + 8 hours = 1430. A safe amount can still be given too soon. If the child looks sick, call the prescriber now. <strong>A is incorrect:</strong> check the total and the time, every time. <strong>B is incorrect:</strong> a nurse cannot change the dose. <strong>D is incorrect:</strong> never chart a false time.")
 
 
 def set10(m):
@@ -394,6 +415,9 @@ def set10(m):
     assert 140 / 120 * 60 == 70
     m.mc("A unit of blood left the blood fridge at <strong>1345</strong>. It is now <strong>1650</strong>. There are <strong>140 mL</strong> left, and the pump is at <strong>120 mL/h</strong>. Will it finish in time?", ["Yes. It started late, so the 4 hours are not over until about 1815.", "Yes. 140 mL at 120 mL/h is less than 4 hours, so there is time.", "No. It will finish at 1800, and the time limit is 1745. Call now.", "No. It must stop now, since blood can hang for only 3 hours."], "c",
          "<strong>C is correct.</strong> 140 ÷ 120 × 60 = 70 minutes. 1650 + 1 hour 10 minutes = 1800. The limit is 4 hours after it left the fridge: 1345 + 4 hours = 1745. Call the prescriber now, while there is time to choose a safe plan. Do not turn up the rate yourself. <strong>A is incorrect:</strong> the clock starts when the blood leaves the fridge. <strong>B is incorrect:</strong> it forgets the 3 hours that have passed. <strong>D is incorrect:</strong> the limit is 4 hours, and there are 55 minutes left.")
+    assert 300 / 2 == 150 and 1000 - 300 == 700
+    m.mc("Order: <strong>normal saline 300 mL IV over 2 hours, then stop</strong>. You hang a <strong>1000 mL</strong> bag. The rate is 150 mL/h. What do you set as the <strong>volume to be infused</strong>?", ["1000 mL, the size of the bag", "700 mL, what will be left in the bag", "150 mL, the same number as the rate", "300 mL, the volume on the order"], "d",
+         "<strong>D is correct.</strong> The pump stops when it has given the volume to be infused. The order says 300 mL. <strong>A is incorrect:</strong> the pump would not stop at 300 mL. It could give the whole bag. <strong>B is incorrect:</strong> 700 mL is what must stay in the bag. <strong>C is incorrect:</strong> 150 mL is only the first hour.")
 
 
 def set11(m):
@@ -439,6 +463,10 @@ def set12(m):
     assert 63 / 9 == 7 and (14.6 - 7) / 1.9 - 4 < 1e-9
     m.num("Order: <strong>insulin aspart, 1 unit for each 9 g of carbohydrate</strong>. The supper tray has <strong>63 g of carbohydrate</strong>. How many units are for the food?", 7, "units", "carbohydrate = 63 g, ratio = 9 g for each unit.", "63 ÷ 9 = 7", "backwards: 7 units × 9 g = 63 g.", 7)
     m.num("The target is <strong>7 mmol/L</strong> and the correction factor is <strong>1.9</strong>. The blood glucose before lunch is <strong>14.6 mmol/L</strong>. No rapid-acting insulin was given since breakfast, 5 hours ago. How many units of correction insulin?", 4, "units", "blood glucose = 14.6, target = 7, correction factor = 1.9.", "14.6 − 7 = 7.6. Then 7.6 ÷ 1.9 = 4", "backwards: 4 × 1.9 = 7.6, and 14.6 − 7.6 = 7, the target.", 4)
+    assert 45 / 10 == 4.5 and 56 / 8 == 7
+    m.mc("Order: <strong>insulin lispro, 1 unit for each 10 g of carbohydrate</strong>. The tray has <strong>45 g of carbohydrate</strong>. Your answer is <strong>4.5 units</strong>. The order does not say how to round. What do you do?", ["Give 5 units, because 5 or more rounds up.", "Give 4 units, because less insulin is safer.", "Draw up 4.5 units in a 1 mL syringe marked in mL.", "Read the policy. If it does not say, ask the prescriber."], "d",
+         "<strong>D is correct.</strong> 45 ÷ 10 = 4.5. The math is right, but the order or your agency’s policy says how to round. <strong>A and B are incorrect:</strong> each one chooses a dose that nobody ordered. <strong>C is incorrect:</strong> never use a syringe marked in mL for insulin.")
+    m.num("Order: <strong>insulin aspart subcut with meals: 1 unit for each 8 g of carbohydrate, plus correction if the blood glucose is above 6 mmol/L</strong>. The tray has <strong>56 g of carbohydrate</strong>. The blood glucose is <strong>5.1 mmol/L</strong>. How many units will you give in total?", 7, "units", "carbohydrate = 56 g, ratio = 8 g for each unit. The blood glucose is 5.1, and the target is 6.", "56 ÷ 8 = 7. No correction, because 5.1 is not above 6.", "5.1 is not below 4.0, so this is not hypoglycemia. Backwards: 7 × 8 = 56 g.", 7, verb="Give 7 units.")
 
 
 HEP5, HEP2 = "heparin 25\u00a0000 units in 500 mL", "heparin 25\u00a0000 units in 250 mL"
@@ -475,6 +503,9 @@ def set13(m):
           "weight = 115 kg, H = 25 000 units, Q = 250 mL. The maximum is 2150 units/h.", f"115 × 18 = 2070. That is under the maximum, so D = 2070 units each hour. Then 2070 ÷ 25000 × 250 = {shown4(2070 / 25000 * 250)}", "backwards: 21 ÷ 250 × 25000 = 2100 units each hour. That is close to 2070, and it is under the maximum.", 21, pump_round(2070 / 25000 * 250)[1], raw=2070 / 25000 * 250, verb="Set the pump to 21 mL/h.")
     m.mc("It is <strong>1400</strong>. Order: <strong>heparin bolus IV now, then a heparin infusion</strong>. The MAR shows a full treatment dose of enoxaparin at <strong>1000</strong> today. What do you do?", ["Give the bolus. Heparin and enoxaparin are two different drugs.", "Give half of the bolus, then start the infusion at the ordered rate.", "Skip the bolus and start the infusion. The infusion is much slower.", "Give neither one yet. Call the prescriber about the enoxaparin dose."], "d",
          "<strong>D is correct.</strong> The enoxaparin was given 4 hours ago and is still working. Two blood thinners together can cause serious bleeding. <strong>A is incorrect:</strong> they are different drugs, but both thin the blood. <strong>B is incorrect:</strong> you cannot change the dose on your own. <strong>C is incorrect:</strong> an infusion adds heparin too, and you cannot leave out part of an order without asking.")
+    assert round(17 * .2 + 2 * .4, 9) == 4.2
+    m.num("A patient has a <strong>hydromorphone PCA, 0.2 mg for each dose</strong>. In your shift the pump shows <strong>25 tries and 17 doses given</strong>. You also gave <strong>2 extra doses of 0.4 mg</strong>, as ordered. How much hydromorphone did the patient get in all, in mg?", 4.2, "mg", "from the button: 17 doses of 0.2 mg. From the nurse: 2 doses of 0.4 mg.", "17 × 0.2 = 3.4. 2 × 0.4 = 0.8. Add them: 3.4 + 0.8 = 4.2", "count doses given, not tries. Count every opioid the patient got, from the pump and from you.", 4.2,
+          slips=[[3.4, "That is only the doses from the button. Add the doses that the nurse gave."], [5.8, "You counted the tries. The patient gets nothing for a press during the lockout. Use the doses given."], [3.8, "You added one extra dose. The nurse gave two."]])
 
 
 def set14(m):
@@ -498,19 +529,19 @@ def set14(m):
 # =================================================================== cases
 def case5(m):
     m.lead("Case 1: An older adult who cannot swallow tablets", [("Patient", "81 years old, room 214, bed 2"), ("Weight", "58.4 kg"), ("Allergies", "sulfa"), ("Blood pressure", "128/74 mmHg"), ("Last dose of phenytoin", "0800, 125 mg")],
-           [(("The order says", "phenytoin 150 mg PO every 8 hours"), ("The label says", "phenytoin oral suspension 125 mg/5 mL<small>237 mL bottle · Shake well · EXP 2028-04</small>"))])
+           [(("The order says", "phenytoin 150 mg PO every 12 hours"), ("The label says", "phenytoin oral suspension 125 mg/5 mL<small>237 mL bottle · Shake well · EXP 2028-04</small>"))])
     m.liq_from("How many mL is one dose?", 150, "mg", 125, "mg", 5, 6, "D is a little bigger than H, so the answer is a little more than 5 mL. The weight, room and bottle size are not used. The last dose, 125 mg, is not D. Use the current order. If a dose has changed, check that the change was intended.")
-    m.num("How many mL will the patient need for the whole day?", 18, "mL", "one dose = 6 mL. Every 8 hours is 3 doses in a day.", "6 × 3 = 18", "the daily volume is bigger than one dose.", 18)
-    m.num("How many <strong>full days</strong> will one new bottle last?", 13, "days", "bottle = 237 mL, each day = 18 mL.", f"237 ÷ 18 = {shown4(237 / 18)}", "count only full days, so drop the part of a day. This is the one time you use the bottle size.", 237 // 18)
+    m.num("How many mL will the patient need for the whole day?", 12, "mL", "one dose = 6 mL. Every 12 hours is 2 doses in a day.", "6 × 2 = 12", "the daily volume is bigger than one dose.", 12)
+    m.num("How many <strong>full days</strong> will one new bottle last?", 19, "days", "bottle = 237 mL, each day = 12 mL.", f"237 ÷ 12 = {shown4(237 / 12)}", "count only full days, so drop the part of a day. This is the one time you use the bottle size.", 237 // 12)
     m.mc("Which tool do you use for one dose?", ["A 5 mL oral syringe, filled once", "A 3 mL injection syringe, filled twice", "A kitchen teaspoon and a little more", "A 10 mL oral syringe, filled to the 6 mL line"], "d", "<strong>D is correct.</strong> It is the smallest oral syringe that holds 6 mL. <strong>A is incorrect:</strong> it is too small. <strong>B is incorrect:</strong> never use an injection syringe for an oral liquid. <strong>C is incorrect:</strong> a kitchen spoon is not accurate.")
 
 
 def case6(m):
-    m.lead("Case 1: Pain after surgery", [("Patient", "67 years old, day 1 after hip surgery"), ("Weight", "71.5 kg"), ("Pain", "7 out of 10"), ("Respirations", "16 a minute"), ("Last hydromorphone", "0930, 1 mg"), ("Time now", "1310")],
-           [(("The order says", "hydromorphone 1 to 1.5 mg subcut every 3 hours as needed for pain"), ("The label says", "hydromorphone 2 mg/mL<small>1 mL ampoule · Lot 4471</small>"))])
+    m.lead("Case 1: Pain after surgery", [("Patient", "67 years old, day 1 after hip surgery"), ("Weight", "71.5 kg"), ("Pain", "7 out of 10"), ("Respirations", "16 a minute"), ("Last hydromorphone", "0930, 0.5 mg"), ("Time now", "1310")],
+           [(("The order says", "hydromorphone 0.5 to 1 mg subcut every 3 hours as needed for pain"), ("The label says", "hydromorphone 2 mg/mL<small>1 mL ampoule · Lot 4471</small>"))])
     m.num("How long is it since the last dose, in minutes?", 220, "minutes", "0930 to 1310 is 3 hours and 40 minutes.", "3 × 60 = 180. 180 + 40 = 220", "3 hours is 180 minutes, so enough time has passed.", 220)
-    m.liq_from("You decide on 1.5 mg. How many mL will you give?", 1.5, "mg", 2, "mg", 1, 0.75, "D is smaller than H, so the answer is less than 1 mL. It is under the subcut limit.")
-    m.num("The ampoule holds 1 mL. How many mg of hydromorphone are left over, to be discarded with a witness?", 0.5, "mg", "the ampoule holds 2 mg. The dose is 1.5 mg.", "2 − 1.5 = 0.5", "0.25 mL is left, and 0.25 × 2 = 0.5 mg. Follow your agency’s policy for wasting an opioid.", 0.5)
+    m.liq_from("You decide on 1 mg. How many mL will you give?", 1, "mg", 2, "mg", 1, 0.5, "D is half of H, so the answer is half of 1 mL. It is under the subcut limit.")
+    m.num("The ampoule holds 1 mL. How many mg of hydromorphone are left over, to be discarded with a witness?", 1, "mg", "the ampoule holds 2 mg. The dose is 1 mg.", "2 − 1 = 1", "0.5 mL is left, and 0.5 × 2 = 1 mg. Follow your agency’s policy for wasting an opioid.", 1)
 
 
 def case7(m):
@@ -519,7 +550,7 @@ def case7(m):
             (("The IV drug guide says", "Add the dose to a 50 mL bag. Give over 30 minutes."),)])
     m.liq_from("How many mL of the mixed drug will you draw up?", 1500, "mg", 100, "mg", 1, 15, "the vial holds 2000 mg, so one vial is enough. The 19.2 mL is the diluent, not Q.", say="Draw up 15 mL. Then dilute it further, as the label says.")
     m.num("You add it to the 50 mL bag. What is the total volume in the bag, in mL?", 65, "mL", "bag = 50 mL, drug = 15 mL.", "50 + 15 = 65", "the drug takes up space too.", 65)
-    m.pump("", 65, 130, minutes=30, stem="What rate will you set on the pump, in mL/h, for the total volume?")
+    m.pump("", 65, 130, minutes=30, stem="Look ahead to Chapter 10. For a time in minutes, the pump rate is <strong>mL ÷ minutes × 60</strong>. What rate will you set for the total volume, in mL/h?")
 
 
 def case8(m):
@@ -532,13 +563,13 @@ def case8(m):
 
 def case9(m):
     m.lead("Case 1: From weight to safe range to mL", [("Patient", "3 years old, ear infection"), ("Weight today", "14.5 kg"), ("Weight 6 months ago", "12.9 kg"), ("Temperature", "38.9 °C"), ("Allergies", "none known")],
-           [(("The order says", "amoxicillin 600 mg PO every 12 hours for 10 days"), ("The label says", "amoxicillin oral suspension 400 mg/5 mL<small>100 mL bottle, when mixed</small>")),
+           [(("The order says", "amoxicillin 600 mg PO every 12 hours for 5 days"), ("The label says", "amoxicillin oral suspension 250 mg/5 mL<small>100 mL bottle, when mixed</small>")),
             (("The reference says", "amoxicillin: 75 to 90 mg/kg/day, in 2 divided doses"),)])
     m.num("What is the <strong>lowest</strong> safe amount for the whole day, in mg?", 1087.5, "mg", "weight = 14.5 kg, low dose per kg = 75 mg.", "14.5 × 75 = 1087.5", "use the newest weight. A dose in mg is not rounded.", 14.5 * 75)
     m.num("What is the <strong>highest</strong> safe amount for the whole day, in mg?", 1305, "mg", "weight = 14.5 kg, high dose per kg = 90 mg.", "14.5 × 90 = 1305", "the safe range is 1087.5 to 1305 mg a day.", 14.5 * 90)
     m.mc("Is the order safe?", ["No. 600 mg is below the lowest safe amount.", "No. 1200 mg a day is above the highest safe amount.", "Yes. 600 mg is less than 1305 mg.", "Yes. 1200 mg a day is inside the range."], "d", "<strong>D is correct.</strong> 600 × 2 = 1200 mg a day, between 1087.5 and 1305 mg. <strong>A and C are incorrect:</strong> both compare one dose to a daily range. <strong>B is incorrect:</strong> 1200 is less than 1305.")
-    m.liq_from("The order is safe. How many mL is one dose?", 600, "mg", 400, "mg", 5, 7.5, "D is one and a half times H, so the answer is one and a half times 5 mL.")
-    m.num("How many bottles does the family need for all 10 days?", 2, "bottles", "one dose = 7.5 mL, 2 doses a day, 10 days, 100 mL in a bottle.", "7.5 × 2 × 10 = 150 mL. 150 ÷ 100 = 1.5", "one bottle is not enough, so 2 are needed.", 2)
+    m.liq_from("The order is safe. How many mL is one dose?", 600, "mg", 250, "mg", 5, 12, "D is a little more than twice H, so the answer is a little more than 10 mL.")
+    m.num("How many bottles does the family need for all 5 days?", 2, "bottles", "one dose = 12 mL, 2 doses a day, 5 days, 100 mL in a bottle.", "12 × 2 × 5 = 120 mL. 120 ÷ 100 = 1.2", "one bottle is not enough, so 2 are needed.", 2)
     m.lead("Case 2: A fever and an order that may be too high", [("Patient", "11 months old"), ("Weight today", "9.2 kg"), ("Temperature", "39.4 °C"), ("Heart rate", "148 a minute"), ("Last acetaminophen", "0740, 120 mg")],
            [(("The order says", "ibuprofen 100 mg PO every 8 hours as needed for fever"), ("The label says", "ibuprofen infant drops 40 mg/mL<small>30 mL bottle</small>")),
             (("The reference says", "ibuprofen: 5 to 10 mg/kg for each dose, for 6 months and older"),)])
@@ -593,10 +624,12 @@ def case13(m):
     P = {r[0]: r for r in ch13.PROTOCOL}
     low, high = P["Less than 60"], P["145 to 160"]
     assert low[1] == 5000 and low[3] == 150 and high[2] == 30 and high[3] == -100
-    m.num("What is the extra dose for the 1000 blood test, in mL from the vial?", 5, "mL", "52 is in the row “Less than 60”. D = 5000 units, H = 1000 units, Q = 1 mL.", "5000 ÷ 1000 × 1 = 5", "the vial holds 10 mL, so one vial is enough.", low[1] / 1000)
+    m.num("Look at the aPTT that was taken at 10 in the morning. What is the extra dose, in mL from the vial?", 5, "mL", "52 is in the row “Less than 60”. D = 5000 units, H = 1000 units, Q = 1 mL.", "5000 ÷ 1000 × 1 = 5", "the vial holds 10 mL, so one vial is enough.", low[1] / 1000)
     m.num("What is the new dose of the infusion, in units each hour?", 1500, "units", "the same row says to increase by 150 units/h.", "1350 + 150 = 1500", "the blood clots too fast, so the dose goes up.", 1350 + low[3])
     m.num("What rate will you set on the pump, in mL/h?", 15, "mL/h", "D = 1500 units, H = 25 000 units, Q = 250 mL.", "1500 ÷ 25000 × 250 = 15", "backwards: 15 ÷ 250 × 25000 = 1500 units each hour.", 1500 / 25000 * 250)
     m.num("At 1600 the aPTT is <strong>149 seconds</strong>. You stop the infusion for 30 minutes, as the protocol says. At what rate do you start it again, in mL/h?", 14, "mL/h", "149 is in the row 145 to 160: decrease by 100 units/h. The dose was 1500 units/h.", "1500 − 100 = 1400. 1400 ÷ 25000 × 250 = 14", "start from the dose that was running, 1500, not from 1350.", (1500 + high[3]) / 25000 * 250)
+    m.mc("For the aPTT of 149 seconds, you stop the infusion at <strong>1645</strong>. This protocol counts the 6 hours from the time you <strong>start it again</strong>. When do you start it again, and when is the next aPTT due?", ["Start at 1715. The next aPTT is due at 2315.", "Start at 1715. The next aPTT is due at 2245.", "Start at 1745. The next aPTT is due at 2345.", "Start at 1645. The next aPTT is due at 2245."], "a",
+         "<strong>A is correct.</strong> 1645 + 30 minutes = 1715. The next aPTT is 6 hours after you start it again: 1715 + 6 hours = 2315. Write both times down. <strong>B is incorrect:</strong> it counts the 6 hours from the time you stopped. <strong>C is incorrect:</strong> the row says 30 minutes, not 60. <strong>D is incorrect:</strong> it leaves out the 30 minutes.")
     assert 3 / 250 * 25000 == 300
     m.mc("A note on the unit says: <strong>“aPTT less than 60: go up by 3 mL/h.”</strong> It was written for bags of 25 000 units in 500 mL. What would 3 mL/h more of this patient’s bag give?", ["150 units more each hour, as the protocol says", "75 units more each hour, half of the change", "300 units more each hour, double the change", "3 units more each hour, almost no change"], "c",
          "<strong>C is correct.</strong> 3 ÷ 250 × 25000 = 300 units each hour. The protocol says 150. <strong>A is incorrect:</strong> that is true only for the 500 mL bag. <strong>B is incorrect:</strong> this bag is stronger, so each mL gives more, not less. <strong>D is incorrect:</strong> 3 is the number of mL, not units.")
@@ -621,7 +654,7 @@ def part1(m):
     m.lb(163, 74.1)
     m.review = "3"
     m.num("Label: <strong>diphenhydramine oral liquid 12.5 mg/5 mL · 50 mL bottle</strong>. What is the quantity (Q)?", 5, "mL", "the strength is 12.5 mg in 5 mL.", "", "the 50 mL bottle size is not part of the strength.", 5)
-    m.num("Label: <strong>bupivacaine 0.25%</strong>. How many mg are in each mL?", 2.5, "mg", "0.25% is 0.25 g in 100 mL.", "0.25 × 1000 = 250 mg in 100 mL. 250 ÷ 100 = 2.5", "write 2.5, not 2.50. Never put a zero at the end.", 0.25 * 1000 / 100)
+    m.num("Label: <strong>bupivacaine 0.25%</strong>. How many mg are in each mL?", 2.5, "mg", "0.25% is 0.25 g in 100 mL.", "0.25 × 10 = 2.5", "the long way: 0.25 g is 250 mg, and 250 ÷ 100 = 2.5. It is the same. Write 2.5, not 2.50.", 0.25 * 1000 / 100)
     m.review = "1 and 3"
     m.mc("An order reads <strong>MS 5.0 mg subcut q4h PRN pain</strong>. How many problems must be fixed before you give it?", ["None: every part is there", "One: the zero after the decimal point", "Two: the MS and the zero after the point", "Two: the MS and the missing route"], "c", "<strong>C is correct.</strong> MS can mean morphine sulfate or magnesium sulfate, and 5.0 can be read as 50. Ask the prescriber. <strong>A, B and D are incorrect:</strong> both problems need fixing, and the route (subcut) is there.")
     m.review = "2 and 3"
@@ -657,10 +690,10 @@ def part3(m):
     m.mc("A child weighs <strong>27 kg</strong>. Reference: <strong>ibuprofen: 5 to 10 mg/kg for each dose</strong>. Order: <strong>ibuprofen 300 mg PO every 8 hours</strong>. What do you do?", ["Give it. It is inside the range.", "Give it with food, since it is only a little high.", "Give 270 mg.", "Do not give it. Recheck, then contact the prescriber."], "d", "<strong>D is correct.</strong> 27 × 10 = 270 mg is the highest safe dose. 300 mg is above it. <strong>A and B are incorrect:</strong> above the range is not safe. <strong>C is incorrect:</strong> a nurse cannot change the dose.")
     m.review = "8 and 9"
     m.lead("Mixed case: A newborn", [("Patient", "2 days old, possible infection"), ("Weight at birth", "3.41 kg"), ("Weight today", "3.27 kg"), ("Length", "51 cm"), ("Agency policy", "use birth weight until the baby is back above it")],
-           [(("The order says", "ampicillin 340 mg IV every 12 hours"), ("The label says", "ampicillin 500 mg vial<small>add 1.8 mL sterile water · final strength 250 mg/mL</small>")), (("The reference says", "ampicillin, first week of life: 100 mg/kg for each dose, every 12 hours. An order within 10% is accepted by this agency."),)])
-    m.num("What dose does the reference give, in mg?", 341, "mg", "the policy says to use the birth weight: 3.41 kg. Dose per kg = 100 mg.", "3.41 × 100 = 341", "the weight is used exactly as charted, not rounded to 3.4.", 341)
-    m.mc("The order is 340 mg. Is it safe?", ["Yes. It is 1 mg less than 341 mg, well within 10%.", "No. It must be exactly 341 mg.", "No. The weight today gives 327 mg.", "Yes, but only if it is given once a day."], "a", "<strong>A is correct.</strong> 10% of 341 is about 34 mg. The gap is 1 mg. <strong>B is incorrect:</strong> the agency accepts a small gap. <strong>C is incorrect:</strong> the policy says to use the birth weight. <strong>D is incorrect:</strong> the reference says every 12 hours.")
-    m.liq_from("How many mL will you draw up?", 340, "mg", 250, "mg", 1, 1.4, "D is bigger than H, so the answer is more than 1 mL. The 500 mg and the 1.8 mL are not used.", say="Draw up 1.4 mL. " + "Dilute it and give it as your agency’s IV drug guide says.")
+           [(("The order says", "ampicillin 170 mg IV every 8 hours"), ("The label says", "ampicillin 500 mg vial<small>add 1.8 mL sterile water · final strength 250 mg/mL</small>")), (("The reference says", "ampicillin, first week of life: 50 mg/kg for each dose, every 8 hours. An order within 10% is accepted by this agency."),)])
+    m.num("What dose does the reference give, in mg?", 170.5, "mg", "the policy says to use the birth weight: 3.41 kg. Dose per kg = 50 mg.", "3.41 × 50 = 170.5", "the weight is used exactly as charted, not rounded to 3.4.", 170.5)
+    m.mc("The order is 170 mg. Is it safe?", ["Yes. The gap is 0.5 mg, well within 10%.", "No. It must be exactly 170.5 mg.", "No. The weight today gives 163.5 mg.", "Yes, but only if it is given once a day."], "a", "<strong>A is correct.</strong> 10% of 170.5 is about 17 mg. The gap is 0.5 mg. <strong>B is incorrect:</strong> the agency accepts a small gap. <strong>C is incorrect:</strong> the policy says to use the birth weight. <strong>D is incorrect:</strong> the reference says every 8 hours.")
+    m.liq_from("How many mL will you draw up?", 170, "mg", 250, "mg", 1, 0.68, "D is smaller than H, so the answer is less than 1 mL. The 500 mg and the 1.8 mL are not used.", say="Draw up 0.68 mL. " + "Dilute it and give it as your agency’s IV drug guide says.")
 
 
 def part4(m):
@@ -687,7 +720,7 @@ def part5(m):
     m.mc("Which insulin doses may be added into <strong>one</strong> injection?", ["Aspart with supper and glargine at bedtime", "Lispro at breakfast and lispro at lunch", "Aspart for the meal and aspart for the correction, now", "Any two insulins, if the total is under 100 units"], "c", "<strong>C is correct.</strong> Same insulin, same time. <strong>A is incorrect:</strong> they are different insulins. <strong>B is incorrect:</strong> they are given at different times. <strong>D is incorrect:</strong> long-acting insulin is never added to another insulin.")
     m.review = "13"
     m.inf("heparin 1450 units/h IV", HEP5, 1450, "units", "h", 25000, "units", 500, 29)
-    m.inf("magnesium sulfate 2 g/h IV", "magnesium sulfate 40 g in 1000 mL", 2, "g", "h", 40, "g", 1000, 50)
+    m.inf("magnesium sulfate 1 g/h IV", "magnesium sulfate 40 g in 1000 mL", 1, "g", "h", 40, "g", 1000, 25)
     m.inf("norepinephrine 6 mcg/min IV", "norepinephrine 4 mg in 250 mL", 6, "mcg", "min", 4, "mg", 250, 23)
     m.num("Bag: <strong>potassium chloride 20 mmol in 100 mL</strong>. Agency limit: <strong>10 mmol each hour</strong>. What is the fastest rate allowed, in mL/h?", 50, "mL/h", "D = 10 mmol each hour, H = 20 mmol, Q = 100 mL.", "10 ÷ 20 × 100 = 50", "backwards: 50 ÷ 100 × 20 = 10 mmol each hour. This strong bag usually needs a central line.", 50)
     m.lead("Mixed case: Two high-alert drugs", [("Patient", "63 years old, chest pain, diabetes"), ("Weight", "90 kg"), ("Blood glucose at 0800", "11.7 mmol/L"), ("Troponin", "raised"), ("Heparin running", "22 mL/h")],
@@ -707,7 +740,7 @@ def part6(m):
     m.review = "8 and 14"
     m.num("A child weighs <strong>18.5 kg</strong>. The order says to report urine output below <strong>1 mL/kg each hour</strong>. The child passed <strong>60 mL in 4 hours</strong>. What is the lowest acceptable output for this child, in mL/h?", 18.5, "mL/h", "weight = 18.5 kg, limit = 1 mL for each kg.", "18.5 × 1 = 18.5", "the child’s output is 60 ÷ 4 = 15 mL/h. That is below it, so report it.", 18.5)
     m.review = "14"
-    m.mc("Which one makes a fluid balance look <strong>better</strong> than it really is?", ["Rounding a pump rate to a whole number", "Weighing the patient every morning", "Counting IV antibiotics as intake", "Forgetting to record a large emesis"], "d", "<strong>D is correct.</strong> Missing output hides a loss from a patient who is losing fluid. <strong>A is incorrect:</strong> the change is tiny. <strong>B is incorrect:</strong> a daily weight helps you check the balance. <strong>C is incorrect:</strong> they are intake.")
+    m.mc("Which one can hide that a patient is <strong>losing fluid</strong>?", ["Rounding a pump rate to a whole number", "Weighing the patient every morning", "Counting IV antibiotics as intake", "Forgetting to record a large emesis"], "d", "<strong>D is correct.</strong> Missing output hides a loss from a patient who is losing fluid. <strong>A is incorrect:</strong> the change is tiny. <strong>B is incorrect:</strong> a daily weight helps you check the balance. <strong>C is incorrect:</strong> they are intake.")
     m.review = "4 and 14"
     m.lead("Mixed case: A water pill", [("Patient", "77 years old, swollen legs"), ("Weight Monday / Tuesday", "83.5 kg / 81.9 kg"), ("Potassium", "3.6 mmol/L"), ("Intake, 24 hours", "1350 mL"), ("Output, 24 hours", "2800 mL")],
            [(("The order says", "furosemide 80 mg PO daily"), ("The label says", "furosemide 40 mg tablets<small>30 tablets</small>"))])
@@ -764,9 +797,9 @@ def formb(m):
     # Part 3: Chapters 12 to 14
     m.review = "12"
     m.ins("insulin lispro", 13, "supper", 13.9, 19)
-    m.mc("Before breakfast the blood glucose is <strong>4.0 mmol/L</strong>, and the patient feels well. Order: <strong>insulin aspart 6 units with breakfast, plus correction insulin by the scale</strong> (Table 12.2). What does the scale say?", ["Follow the hypoglycemia protocol, because 4.0 is low.", "Give 2 units of correction insulin.", "Give 0 units of correction insulin.", "Give 12 units and call the prescriber."], "c", "<strong>C is correct.</strong> 4.0 is in the row “4.0 to 8.0”: 0 units. It is at the very edge, so make sure breakfast is there before you give the mealtime dose, and follow your agency’s policy. <strong>A is incorrect:</strong> low starts below 4.0 on this scale. <strong>B and D are incorrect:</strong> those rows are for higher readings.")
+    m.mc("Before breakfast the blood glucose is <strong>4.0 mmol/L</strong>, and the patient feels well. Order: <strong>insulin aspart 6 units subcut with breakfast, plus correction insulin by the scale</strong> (Table 12.2). What does the scale say?", ["Follow the hypoglycemia protocol, because 4.0 is low.", "Give 2 units of correction insulin.", "Give 0 units of correction insulin.", "Give 12 units and call the prescriber."], "c", "<strong>C is correct.</strong> 4.0 is in the row “4.0 to 8.0”: 0 units. It is at the very edge, so make sure breakfast is there before you give the mealtime dose, and follow your agency’s policy. <strong>A is incorrect:</strong> low starts below 4.0 on this scale. <strong>B and D are incorrect:</strong> those rows are for higher readings.")
     m.review = "8 and 13"
-    m.inf("heparin 12 units/kg/h IV", HEP2, 84 * 12, "units", "h", 25000, "units", 250, 10, "D = 84 × 12 = 1008 units. ", "A patient weighs <strong>84 kg</strong>. ")
+    m.inf("heparin 12 units/kg/h IV", HEP2, 80 * 12, "units", "h", 25000, "units", 250, 10, "D = 80 × 12 = 960 units. ", "A patient weighs <strong>80 kg</strong>. ")
     m.review = "13"
     m.inf("nitroglycerin 50 mcg/min IV", "nitroglycerin 100 mg in 250 mL", 50, "mcg", "min", 100, "mg", 250, 8)
     m.inf("amiodarone 0.5 mg/min IV", "amiodarone 900 mg in 500 mL", 0.5, "mg", "min", 900, "mg", 500, 17)
@@ -790,7 +823,7 @@ def setA(m):
         raw, ans, rl = appA.rate(kg, dose, c)
         m.num(f"A patient weighs <strong>{fmt(lb) + ' lb' if lb else fmt(kg) + ' kg'}</strong>. Order: <strong>{drug} {fmt(dose)} mcg/kg/min IV</strong>. Bag: <strong>{drug} {fmt(mg)} mg in {fmt(ml)} mL</strong>. What rate will you set on the pump, in mL/h?", expect, "mL/h",
               f"concentration = {fmt(mg)} × 1000 ÷ {fmt(ml)} = {big(c)} mcg/mL. Weight = {fmt(kg)} kg. Dose = {fmt(dose)} mcg/kg/min.", f"{fmt(kg)} × {fmt(dose)} × 60 ÷ {fmt(c)} = {shown4(raw)}",
-              f"backwards: {fmt(ans)} × {fmt(c)} ÷ 60 ÷ {fmt(kg)} = {shown4(ans * c / 60 / kg)} mcg/kg/min.", ans, rl, raw, f"{fmt(lb)} lb ÷ 2.2 = {fmt(kg)} kg." if lb else "", f"Set the pump to {fmt(ans)} mL/h.")
+              f"backwards: {fmt(ans)} × {fmt(c)} ÷ 60 ÷ {fmt(kg)} = {shown4(ans * c / 60 / kg)} mcg/kg/min.", ans, rl, raw, f"{fmt(lb)} lb ÷ 2.2 = {fmt(kg)} kg." if lb else "", f"Set the pump to {fmt(ans)} mL/h.", fix_first=True)
     rate("dopamine", 4, 800, 500, 68, 10)
     rate("dobutamine", 7.5, 250, 250, 60, 27)
     rate("norepinephrine", 0.05, 8, 250, 96, 9)
@@ -912,8 +945,8 @@ def second(m):
     m.review = "13"
     assert rnd(1350 / 25000 * 500, 6) == 27
     one("A heparin infusion", [(O, "heparin 1350 units/h IV"), (L, "heparin 25 000 units in 500 mL")],
-        [("Find", "D = 1350 units each hour, H = 25 000 units, Q = 500 mL"), ("Plug", "1350 ÷ 25 000 × 500 = 27"), ("Round", "Nothing to round"), ("Set", "27 mL/h")], "d", "27 mL/h",
-        "The dose is for each hour, so there is no × 60. Backwards: 27 ÷ 500 × 25 000 = 1350 units each hour. A correct answer still needs the full check, every time.")
+        [("Find", "D = 1350 units each hour, H = 25 000 units, Q = 500 mL"), ("Plug", "1350 ÷ 25000 × 500 = 27"), ("Round", "Nothing to round"), ("Set", "27 mL/h")], "d", "27 mL/h",
+        "The dose is for each hour, so there is no × 60. Backwards: 27 ÷ 500 × 25000 = 1350 units each hour. A correct answer still needs the full check, every time.")
     assert sorted(count) == list("aaabbbcccddd")
     m.review = ""
 

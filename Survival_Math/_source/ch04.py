@@ -155,14 +155,14 @@ def build(shell):
 <p>Your calculator does the math correctly. But it only knows what you typed. Ask these five questions every time, before you give anything.</p>
 {checks([
     ("Do the units match?", ["mg with mg. mcg with mcg. If they do not match, change D to the label’s unit first. Then plug in again."]),
-    ("Does the size make sense?", ["If D is bigger than H, the order is more than the dose in one tablet. So the answer must be more than 1. If D is smaller than H, the answer must be less than 1.", f"You can guess the answer before you calculate it. {ch_link(5)} shows how."]),
+    ("Does the size make sense?", ["If D is bigger than H, the order is more than the dose in one tablet. So the answer must be more than 1. If D is smaller than H, the answer must be less than 1. If they are the same, the answer is 1.", f"You can guess the answer before you calculate it. {ch_link(5)} shows how."]),
     ("Is it a normal amount?", ["Most doses are between half a tablet and 3 tablets. More than 3 is a red flag. A red flag means: Stop. Recheck. Ask.",
                                 "Sometimes more than 3 is right. Prednisone 20 mg from 5 mg tablets is 4 tablets. Recheck anyway, and ask pharmacy if they have another strength."]),
     ("Can you really give it?", ["You can give whole tablets. You can give half a tablet only if the tablet is scored. You cannot split a capsule. Do not split or crush an extended-release or enteric-coated tablet unless pharmacy says you can.",
                                  "If your answer is 1.5 capsules, or 0.75 of a tablet, do not round it. Do not give it yet. Recheck your math. If it is right, ask pharmacy or the prescriber for a strength or form you can give."]),
     ("Is it written safely?", [f"Write 0.5, never .5: always use a leading zero. Write 2, never 2.0: never use a trailing zero. A missed decimal point can make a dose ten times too big, or more ({ISMP_CITE})."])])}
 {box("clinical-safety", "When an answer fails a check", "<ol><li>Stop. Do not give the medication.</li><li>Start again from the order and the label.</li><li>Still fails? Ask pharmacy, the prescriber or your instructor.</li></ol><p>Asking is safe practice. Guessing is not.</p>")}
-{box("scope-in-practice", "Who checks your math?", "<p>Your school and your agency have rules. They say who must check a student’s calculation. They also say which medications need an independent double check. Follow them every time.</p><p>Your provincial or territorial regulator (the group that licenses nurses, often called a college) sets the limits of your practice. Your agency can narrow them, but cannot widen them.</p>")}"""
+{box("scope-in-practice", "Who checks your math?", "<p>Your school and your agency have rules. They say who must check a student’s calculation. They also say which medications need an independent double check: a second person works out the dose alone, and then you compare. Follow the rules every time.</p><p>Your provincial or territorial regulator (the group that licenses nurses, often called a college) sets the limits of your practice. Your agency can narrow them, but cannot widen them.</p>")}"""
 
     assert 600 / 300 == 2 and 2 * 2 * 10 == 40
     assert (6 / 2, 4 / 2, 2 / 2) == (3, 2, 1) and (3 * 4, 2 * 3, 1 * 2) == (12, 6, 2) and 12 + 6 + 2 == 20
@@ -256,7 +256,7 @@ def build(shell):
 <h3>The formula</h3>
 {FORMULA}
 <h3>The five survival checks</h3>
-<ol><li>Do the units match? If not, change D to the label’s unit.</li><li>Does the size make sense? D bigger than H, more than 1. D smaller than H, less than 1.</li><li>Is it a normal amount?</li><li>Can you really give it?</li><li>Is it written safely? 0.5, never .5. And 2, never 2.0.</li></ol>
+<ol><li>Do the units match? If not, change D to the label’s unit.</li><li>Does the size make sense? D bigger than H, more than 1. D smaller than H, less than 1. The same, 1.</li><li>Is it a normal amount?</li><li>Can you really give it?</li><li>Is it written safely? 0.5, never .5. And 2, never 2.0.</li></ol>
 <h3>For the whole order</h3>
 <p>Tablets in one dose × doses in a day × days. If the dose changes, do each step and add.</p>
 <h3>Red flags</h3>

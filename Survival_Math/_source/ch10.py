@@ -245,7 +245,7 @@ def build(shell):
 {fig("fig_ch10_tubing", "Figure 10.3", "The bag is empty, but the tubing is still full of the drug.",
      "Drawing of an empty 50 mL bag. The long tubing from the bag to the patient is still full. A tag says: still in the tubing, 15 mL. Below, a bar shows where the 50 mL is: 35 mL is in the patient and 15 mL is in the tubing. 15 divided by 50 times 100 equals 30. That is 30% of the dose.")}
 <p>One hospital worked this out for 39 IV antimicrobial drugs. Without a flush, the loss was from 2% to 33% of the dose ({TUBE_CITE}). The smaller the bag, the bigger the part left behind.</p>
-<p>So flush the line with a compatible fluid, as your agency’s policy says. The flush must be at least as much as the tubing holds. The tubing package gives that number, as the priming volume. If the bag runs as a secondary, the main IV clears only the part of the tubing that they share.</p>
+<p>So flush the line with a compatible fluid, as your agency’s policy says. Compatible means that it is safe to mix with the drug. The flush must be at least as much as the tubing holds. The tubing package gives that number, as the priming volume. A small bag often runs as a secondary: its tubing joins the tubing of a main IV. Then the main IV clears only the part of the tubing that they share.</p>
 <p>The flush pushes the last of the drug into the patient. So it runs at the same rate as the drug, unless your policy says something else. A 20 mL flush at 100 mL/h takes 20 ÷ 100 × 60 = 12 minutes. Count the flush as intake ({ch_link(14)}).</p>
 </div>"""
 
@@ -274,7 +274,7 @@ def build(shell):
     ("Is the time in the right unit?", ["Hours go straight into the pump formula. Minutes need the × 60 at the end."]),
     ("Does it check backwards?", ["Rate × hours should give you the volume.", "For a time, the part of an hour × 60 gives the minutes, and the minutes must be less than 60."]),
     ("Is it rounded for the pump?", ["A whole number in this book. Use your pump’s rule if it is different."]),
-    ("Does the pump screen match the order?", ["Before you press start, read the rate and the volume to be infused on the screen. Compare both to the order and to your answer. The pump may show tenths, such as 43.2 mL/h. Rounded to a whole number, it should match.", "Most pumps have a drug library. Choose the drug from the library. Do not bypass it.", f"<strong>High-alert drugs</strong>, such as heparin, insulin and opioids, need an independent double check of the pump before they start. Follow your agency’s policy every time. See {ch_link(13)}."]),
+    ("Does the pump screen match the order?", ["Before you press start, read the rate and the volume to be infused on the screen. Compare both to the order and to your answer. The volume to be infused is what the order says to give. It is not always the whole bag. The pump may show tenths, such as 43.2 mL/h. Rounded to a whole number, it should match.", "Most pumps have a drug library. Choose the drug from the library. Do not bypass it.", f"<strong>High-alert drugs</strong>, such as heparin, insulin and opioids, need an independent double check of the pump before they start. Follow your agency’s policy every time. See {ch_link(13)}."]),
 ])}"""
 
     tool1 = """<h2>10.9 Rate It</h2>

@@ -696,6 +696,29 @@ def ch07b():
     return f
 
 
+def ch07c():
+    """Three vials for one dose (Example 6): two are used up and the third is half used."""
+    assert 1250 / 500 == 2.5 and 1250 / 50 == 25 and 500 / 50 == 10
+    f = Fig(W, 348)
+    for i, (use, part) in enumerate(((10, 0), (10, 0), (5, 1))):
+        x = 22 + i * 134
+        f.num(x + 54, 20, i + 1)
+        f.o.append(f'<g transform="translate({x} 42) scale(.875)">')
+        vial(f, 0, 0, fluid=104)
+        if part:
+            f.o.append(f'<path d="M4 118 H120" fill="none" stroke="{INK}" stroke-width="2.6" stroke-dasharray="7 5"/>')
+            f.text(62, 149, "5 mL left", 18.5, INK, True, "middle")
+        f.rect(1, 74, 122, 34, WHITE, LINE, 1)
+        f.text(62, 98, "500 mg", 19, INK, True, "middle")
+        f.o.append("</g>")
+        f.arrow(x + 54, 196, x + 54, 222, RULE, 2.4, 12)
+        f.tag(x + 54, 242, f"{use} mL", GREEN, 18, "middle")
+    f.line(16, 270, 404, 270, LINE, 1.2)
+    f.text(16, 300, "From the vials: 10 + 10 + 5 = 25 mL", 18, INK)
+    f.text(16, 330, "The formula: 1250 ÷ 50 × 1 = 25 mL", 18, INK)
+    return f
+
+
 def ch08():
     assert 20 * 15 == 300 and round(154 / 2.2, 1) == 70
     f = Fig(W, 560)
@@ -1322,8 +1345,8 @@ def ch15b():
     y = 64
     for unit, form, note, c in rows:
         x = f.tag(16, y, unit, c, 16)
-        f.arrow(x + 6, y, 178, y, RULE, 2)
-        f.text(188, y + 6, form, 17, INK, True)
+        f.arrow(x + 6, y, 172, y, RULE, 2)
+        f.text(180, y + 6, form, 17, INK, True)
         if note:
             f.text(16, y + 34, note[0].upper() + note[1:], 15.5, MUTED)
             y += 22
@@ -1386,7 +1409,7 @@ def part_band():
 
 
 FIGS = {"fig_ch01_keys": ch01, "fig_ch01_round": ch01b, "fig_ch02_stairs": ch02, "fig_ch02_clock": ch02b, "fig_ch03_label": ch03, "fig_ch03_order": ch03b, "fig_ch03_ratio": ch03c, "fig_ch09_day": ch09b, "fig_ch11_count": ch11b, "fig_ch11_tape": ch11c, "fig_ch04_dhq": ch04, "fig_ch04_taper": ch04b, "fig_ch04_patch": ch04c, "fig_ch05_cup": ch05, "fig_ch05_estimate": ch05b, "fig_ch05_spoon": ch05c,
-        "fig_ch06_syringes": ch06, "fig_ch06_waste": ch06b, "fig_ch06_prefilled": ch06c, "fig_ch07_mix": ch07, "fig_ch07_space": ch07b, "fig_ch08_weight": ch08, "fig_ch08_day": ch08b, "fig_ch08_feeds": ch08c, "fig_ch09_range": ch09, "fig_ch10_pump": ch10, "fig_ch10_midnight": ch10c, "fig_ch10_tubing": ch10b, "fig_ch10_blood": ch10d,
+        "fig_ch06_syringes": ch06, "fig_ch06_waste": ch06b, "fig_ch06_prefilled": ch06c, "fig_ch07_mix": ch07, "fig_ch07_space": ch07b, "fig_ch07_vials": ch07c, "fig_ch08_weight": ch08, "fig_ch08_day": ch08b, "fig_ch08_feeds": ch08c, "fig_ch09_range": ch09, "fig_ch10_pump": ch10, "fig_ch10_midnight": ch10c, "fig_ch10_tubing": ch10b, "fig_ch10_blood": ch10d,
         "fig_ch11_drip": ch11, "fig_ch12_insulin": ch12, "fig_ch12_mixing": ch12b, "fig_ch13_heparin": ch13, "fig_ch13_minute": ch13b, "fig_ch13_pca": ch13c, "fig_ch14_balance": ch14, "fig_ch14_diaper": ch14b, "fig_ch15_map": ch15, "fig_ch15_which": ch15b, "fig_appa_steps": appa}
 
 

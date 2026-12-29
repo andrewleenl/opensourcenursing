@@ -183,6 +183,7 @@ tubing, drug left in | tubing | 10.6
 units: insulin and heparin | units | 2.1 12.1
 units: do they match? | do not match | 4.3 5.3
 urine output | urine | 14.4
+vial: more than one for a dose | more than one | 7.4
 vial: more than one strength | strength | 6.1
 vial: waste | waste | 6.6
 waste, controlled drugs | waste | 6.6

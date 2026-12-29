@@ -53,6 +53,7 @@ ol.sm-checks>li p{margin:.3rem 0 0}
 .plug label{display:block;grid-column:1/-1;font-weight:700;color:var(--accent)}
 .plug label small{display:block;font-weight:400;color:var(--muted)}
 .plug input,.plug select,.numrow input{width:100%;min-height:44px;padding:.5rem .65rem;border:1.5px solid var(--line-strong);border-radius:6px;background:var(--surface);color:var(--ink);font:inherit;font-family:var(--osn-mono);font-size:1.05rem}
+.plug select{font-family:inherit;font-size:1rem}
 .plug .out{margin-top:1rem}
 .plug .out p{margin:.5rem 0}
 .plug .flag{padding:.6rem .85rem;border-radius:8px;border:1.5px solid var(--bad);background:var(--bad-soft)}

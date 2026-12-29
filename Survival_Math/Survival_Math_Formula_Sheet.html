@@ -383,6 +383,7 @@ ol.sm-checks>li p{margin:.3rem 0 0}
 .plug label{display:block;grid-column:1/-1;font-weight:700;color:var(--accent)}
 .plug label small{display:block;font-weight:400;color:var(--muted)}
 .plug input,.plug select,.numrow input{width:100%;min-height:44px;padding:.5rem .65rem;border:1.5px solid var(--line-strong);border-radius:6px;background:var(--surface);color:var(--ink);font:inherit;font-family:var(--osn-mono);font-size:1.05rem}
+.plug select{font-family:inherit;font-size:1rem}
 .plug .out{margin-top:1rem}
 .plug .out p{margin:.5rem 0}
 .plug .flag{padding:.6rem .85rem;border-radius:8px;border:1.5px solid var(--bad);background:var(--bad-soft)}
@@ -777,7 +778,7 @@ main>ul:has(>li:first-child>a[href^="#"]:only-child)>li>a{display:inline-flex;al
 <thead><tr><th scope="col" style="width:7.5rem">Chapter</th><th scope="col" style="width:28%">Use it for</th><th scope="col">Formula</th></tr></thead>
 <tbody>
 <tr><td><a class="xref" href="SM02_Units_and_Conversions">2</a></td><td>Changing units</td><td class="fx"><div class="fxs"><span class="ln">Big unit to small unit: × 1000</span><span class="ln">Small unit to big unit: ÷ 1000</span><span class="ln">lb ÷ 2.2 = kg</span><span class="ln">hours × 60 = minutes</span><span class="ln">minutes ÷ 60 = hours</span><span class="ln">percent = g in 100 mL</span><span class="ln">1:1000 = 1 mg/mL; 1:10 000 = 0.1 mg/mL (Chapter 3)</span></div></td></tr>
-<tr><td><a class="xref" href="SM04_The_One_Formula_Tablets_and_Capsules">4</a> to <a class="xref" href="SM07_Reconstitution">7</a></td><td>Tablets, capsules, puffs, patches, oral liquids, injections and mixed powders</td><td class="fx"><div class="fxs"><span class="ln">D ÷ H × Q = amount to give</span><span class="ln say">D = dose ordered, H = dose on hand, Q = what H comes in. H and Q come from the same strength.</span><span class="ln">Backwards: mL ÷ Q × H = dose given</span><span class="ln">Supply: one dose × doses in a day × days</span><span class="ln">Waste: vial amount − amount you give</span><span class="ln say">Mixed powder: H and Q come from the final strength. The amount of diluent is not Q.</span></div></td></tr>
+<tr><td><a class="xref" href="SM04_The_One_Formula_Tablets_and_Capsules">4</a> to <a class="xref" href="SM07_Reconstitution">7</a></td><td>Tablets, capsules, puffs, patches, oral liquids, injections and mixed powders</td><td class="fx"><div class="fxs"><span class="ln">D ÷ H × Q = amount to give</span><span class="ln say">D = dose ordered, H = dose on hand, Q = what H comes in. H and Q come from the same strength.</span><span class="ln">Backwards: mL ÷ Q × H = dose given</span><span class="ln">Supply: one dose × doses in a day × days</span><span class="ln">Waste: vial amount − amount you give</span><span class="ln say">Mixed powder: H and Q come from the final strength. The amount of diluent is not Q.</span><span class="ln say">How many vials: dose ÷ amount in one vial. Round up to a whole vial.</span></div></td></tr>
 <tr><td><a class="xref" href="SM08_Weight_Based_Doses">8</a></td><td>A dose by weight</td><td class="fx"><div class="fxs"><span class="ln">kg × dose per kg = dose</span><span class="ln">For a daily dose: kg × dose per kg ÷ doses in a day = each dose</span><span class="ln">A baby’s feed: kg × mL per kg ÷ feeds in a day = each feed (total fluid: take away the IV first)</span><span class="ln say">Every 12 h: 2. Every 8 h: 3. Every 6 h: 4. Every 4 h: 6. Every 3 h: 8.</span><span class="ln say">Need mL? The answer is D. Then D ÷ H × Q.</span></div></td></tr>
 <tr><td><a class="xref" href="SM09_Pediatric_Safe_Dose_Ranges">9</a></td><td>A safe range for a child</td><td class="fx"><div class="fxs"><span class="ln">kg × low dose per kg = lowest safe dose</span><span class="ln">kg × high dose per kg = highest safe dose</span><span class="ln say">Is the order in between?</span><span class="ln say">Range per day? ordered dose × doses in a day = daily total. Compare that.</span><span class="ln say">The maximum always wins.</span></div></td></tr>
 <tr><td><a class="xref" href="SM10_IV_Pump_Rates_and_Infusion_Time">10</a></td><td>An IV pump, and how long a bag will last</td><td class="fx"><div class="fxs"><span class="ln">mL ÷ hours = mL/h</span><span class="ln">mL ÷ minutes × 60 = mL/h</span><span class="ln">mL ÷ mL/h = hours</span><span class="ln">part of an hour × 60 = minutes</span><span class="ln">The rate changes: mL left ÷ minutes left × 60 = new mL/h</span><span class="ln">IV push: mL in the syringe ÷ minutes = mL each minute</span><span class="ln">mL each minute ÷ 4 = mL every 15 seconds</span><span class="ln">mL in the tubing ÷ total mL in the bag × 100 = % of the dose left behind</span><span class="ln say">Finish time: add the hours, then the minutes. 60 minutes or more: subtract 60, add 1 hour. Past 2359: subtract 2400.</span></div></td></tr>
@@ -816,9 +817,14 @@ main>ul:has(>li:first-child>a[href^="#"]:only-child)>li>a{display:inline-flex;al
 <tr><td>0.5 mg</td><td>.5 mg</td><td>It is read as 5 mg.</td></tr>
 <tr><td>5 mg</td><td>5.0 mg</td><td>It is read as 50 mg.</td></tr>
 <tr><td>mcg</td><td>µg</td><td>It is read as mg.</td></tr>
-<tr><td>units</td><td>U or IU</td><td>U is read as a zero or a 4. IU is read as IV or as 10.</td></tr>
-<tr><td>mL</td><td>cc</td><td>It is read as U (units).</td></tr>
+<tr><td>units</td><td>U or IU</td><td>U is read as a zero. IU is read as IV or as 10.</td></tr>
+<tr><td>mL</td><td>cc</td><td>It is read as 00 or as U (units).</td></tr>
 <tr><td>daily</td><td>QD or OD</td><td>QD is read as QID. OD is read as “right eye”.</td></tr>
+<tr><td>every other day</td><td>QOD or EOD</td><td>It is read as daily, or as four times a day.</td></tr>
+<tr><td>for 7 days</td><td>x 7d or 7/7</td><td>The d is read as doses. 7/7 is read as weeks.</td></tr>
+<tr><td>2 tablets</td><td>ii tablets</td><td>It is read as 11.</td></tr>
+<tr><td>morphine</td><td>MS or MSO4</td><td>It is mistaken for a different drug.</td></tr>
+<tr><td>more than, less than</td><td>&gt; or &lt;</td><td>One is mistaken for the other, or for a number.</td></tr>
 </tbody></table></div>
 <p class="note">From the ISMP Canada Do Not Use list (Institute for Safe Medication Practices Canada, 2025). The full reference is under References on the <a class="xref" href="SM01_Start_Here_Find_Plug_Check#about">About This Book</a> page of every chapter.</p>
 </section><section>
@@ -831,6 +837,7 @@ main>ul:has(>li:first-child>a[href^="#"]:only-child)>li>a{display:inline-flex;al
 <tr><td>Tablets and capsules</td><td>Do not round</td><td>Whole tablets, or halves of scored tablets</td></tr>
 <tr><td>Liquid or injection, 1 mL or more</td><td>One decimal place</td><td>1.875 mL becomes 1.9 mL</td></tr>
 <tr><td>Liquid or injection, under 1 mL</td><td>Two decimal places</td><td>0.342 mL becomes 0.34 mL</td></tr>
+<tr><td>Powder vials to mix</td><td>Always round up</td><td>2.1 vials becomes 3 vials</td></tr>
 <tr><td>IV pump rate</td><td>Whole number</td><td>83.33 mL/h becomes 83 mL/h. Your agency may use tenths.</td></tr>
 <tr><td>Gravity drip rate</td><td>Whole number</td><td>31.25 becomes 31 drops/min</td></tr>
 <tr><td>Weight changed from pounds</td><td>One decimal place</td><td>84.09 kg becomes 84.1 kg</td></tr>

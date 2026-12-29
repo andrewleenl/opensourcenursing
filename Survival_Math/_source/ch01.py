@@ -84,7 +84,7 @@ def build(shell):
 </ol>
 <h3>What this book assumes</h3>
 <ul>
-<li>You always have a calculator. You will never be asked to do math without a calculator.</li>
+<li>You always have a calculator. You will never have to work out a dose without one. Sometimes you make a quick guess first, to check it.</li>
 <li>You can press keys in the order they are written.</li>
 <li>That is all.</li>
 </ul>
@@ -144,7 +144,7 @@ def build(shell):
     s14 = f"""<h2>1.4 Rounding</h2>
 <p>Calculators give long answers. You cannot draw up 1.875 mL. Rounding turns the answer into an amount you can measure.</p>
 <p>Some answers have more than four decimal places. This book shows the first four, exactly as the screen shows them. Then it adds three dots. For example, 2 ÷ 3 shows as 0.6666…</p>
-<h3>How to round</h3>
+<div class="sm-keep"><h3>How to round</h3>
 <div class="sm-wrap">
 {fig("fig_ch01_round", "Figure 1.2", "Rounding picks the closer mark. Halfway goes up.",
      "Two number lines. The first runs from 1.8 to 1.9. A dot at 1.875 is past the halfway mark, 1.85, so it goes to 1.9. The second runs from 0.34 to 0.35. A dot at 0.342 is before the halfway mark, 0.345, so it stays at 0.34. Below: 5 or more, go up. 4 or less, stay.")}
@@ -155,7 +155,7 @@ def build(shell):
 </ol>
 <p>To round to a whole number, keep no decimal places. For 62.47, cut at the decimal point: 62 | .47. The next digit is 4, so it becomes 62.</p>
 <p>Rounding finds the closest number that you can measure. Figure 1.2 shows Examples 2 and 3.</p>
-</div>
+</div></div>
 {ex("ex2", 2, "Round up", "A liquid dose of 1 mL or more keeps one decimal place.", [
     ("Find", "<p>Your calculator shows 1.875 mL.</p><p>Keep one decimal place. Cut after it: 1.8 | 75</p><p>The next digit is 7.</p>"),
     ("Round", "<p>7 is 5 or more, so round up.</p>"),
@@ -174,6 +174,7 @@ def build(shell):
     ["Liquid or injection, 1 mL or more", "One decimal place", "1.875 mL becomes 1.9 mL", "A 3 mL syringe is marked in tenths."],
     ["Liquid or injection, under 1 mL", "Two decimal places", "0.342 mL becomes 0.34 mL", "A 1 mL syringe is marked in hundredths."],
     ["A baby’s feed by tube", "Whole number", "42.5 mL becomes 43 mL", "Units differ. Follow your unit’s rule."],
+    ["Powder vials to mix", "Always round up", "2.1 vials becomes 3 vials", "Two would not hold the whole dose (" + ch_link(7) + ")."],
     ["IV pump rate", "Whole number", "83.33 mL/h becomes 83 mL/h", "Adult fluid rates are usually set in whole mL/h."],
     ["Gravity drip rate", "Whole number", "31.25 becomes 31 drops/min", "You cannot count part of a drop."],
     ["Weight changed from pounds", "One decimal place", "84.09 kg becomes 84.1 kg", "A tenth of a kilogram is close enough for an older child or an adult."],
@@ -195,9 +196,14 @@ def build(shell):
     ["0.5 mg", ".5 mg", "The decimal point is missed. It is read as 5 mg. That is ten times too much."],
     ["5 mg", "5.0 mg", "The decimal point is missed. It is read as 50 mg. That is ten times too much."],
     ["mcg", "µg", "It is read as mg. That is one thousand times too much."],
-    ["units", "U or IU", "U is read as a zero or a 4. IU is read as IV or as 10."],
-    ["mL", "cc", "It is read as U (units)."],
+    ["units", "U or IU", "U is read as a zero. IU is read as IV or as 10."],
+    ["mL", "cc", "It is read as 00 or as U (units)."],
     ["daily", "QD or OD", "QD is read as QID (four times a day). OD is read as “right eye”."],
+    ["every other day", "QOD or EOD", "It is read as daily, or as four times a day."],
+    ["for 7 days", "x 7d or 7/7", "The d is read as doses. 7/7 is read as weeks."],
+    ["2 tablets", "ii tablets", "It is read as 11."],
+    ["morphine", "MS or MSO4", "It is mistaken for a different drug. Write the full name of every drug."],
+    ["more than, less than", "&gt; or &lt;", "One is mistaken for the other, or for a number."],
 ], row_head=True)}
 <p class="sm-say">Always a zero in front. Never a zero at the end.</p>
 {box("clinical-safety", "If you cannot read it, do not guess", "<p>If an order uses one of these short forms, or you cannot read a number, stop. Ask the prescriber what was meant. Then follow your agency’s policy for unclear orders.</p>")}"""
@@ -209,7 +215,7 @@ def build(shell):
 <div class="row one"><label for="rN">Number on your calculator</label>
 <input id="rN" type="text" inputmode="decimal" autocomplete="off"></div>
 <div class="row one"><label for="rK">What are you measuring?</label>
-<select id="rK"><option value="liquid">Liquid or injection (mL)</option><option value="pump">IV pump rate (mL/h)</option><option value="drops">Gravity drip rate (drops/min)</option><option value="kg">Weight changed from pounds (kg)</option><option value="tabs">Tablets or capsules</option></select></div>
+<select id="rK"><option value="liquid">Liquid or injection (mL)</option><option value="pump">IV pump rate (mL/h)</option><option value="drops">Gravity drip rate (drops/min)</option><option value="kg">Weight changed from pounds (kg)</option><option value="milk">A baby’s feed by tube (mL)</option><option value="min">Minutes of infusion time</option><option value="tabs">Tablets or capsules</option></select></div>
 <div class="qactions"><button class="btn" type="submit">Round it</button><button class="btn alt" type="button" id="rClear">Clear</button></div>
 <div class="out" aria-live="polite"></div>
 </form>

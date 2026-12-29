@@ -183,7 +183,7 @@ function plain(x){var v=parseFloat(x.toPrecision(12));if(v!==0&&Math.abs(v)<1e-6
 function initRound(root){
   var f=root.querySelector("#roundit");if(!f)return;
   var out=f.querySelector(".out"),nIn=f.querySelector("#rN"),kIn=f.querySelector("#rK");
-  var RULE={liquid:{u:"mL"},pump:{u:"mL/h",dp:0,t:"An IV pump rate: keep a whole number. Adult fluid rates are usually set in whole mL/h."},drops:{u:"drops/min",dp:0,t:"A gravity drip rate: keep a whole number. You cannot count part of a drop."},kg:{u:"kg",dp:1,t:"A weight changed from pounds: keep one decimal place."}};
+  var RULE={liquid:{u:"mL"},pump:{u:"mL/h",dp:0,t:"An IV pump rate: keep a whole number. Adult fluid rates are usually set in whole mL/h."},drops:{u:"drops/min",dp:0,t:"A gravity drip rate: keep a whole number. You cannot count part of a drop."},kg:{u:"kg",dp:1,t:"A weight changed from pounds: keep one decimal place."},milk:{u:"mL",dp:0,t:"A baby’s feed by tube: keep a whole number. Units differ, so follow your unit’s rule."},min:{u:"minutes",dp:0,t:"Minutes of infusion time: keep a whole number. A clock does not show part of a minute."}};
   function run(){
     var s=nIn.value.trim().replace(/^\./,"0."),k=kIn.value;
     if(/^\d+(\.\d*)?$/.test(s)&&!(parseFloat(s)>0)){out.innerHTML='<p class="flag">The number must be more than zero.</p>';return;}if(!/^\d+(\.\d*)?$/.test(s)){out.innerHTML='<p class="flag">Type a number first, with no commas, spaces or units.</p>';return;}
@@ -287,6 +287,7 @@ function initPlugMl(root){
       }else out.innerHTML='<p class="flag"><strong>Stop. The units do not match.</strong> '+esc(du)+' cannot be changed into '+esc(hu)+'. Read the order and the label again. If they still do not match, ask pharmacy.</p>';
       return;
     }
+    var vt=g("mV")?g("mV").value.trim():"",vh=vt===""?null:parseNum(vt);if(vt!==""&&!(vh>0)){out.innerHTML='<p class="flag">Type the amount in one vial as a number, with no commas, spaces or units. Or leave it empty.</p>';return;}
     var raw=d/h*q,rs=plain(raw),dp=raw<1-1e-12?2:1,dec=(rs.split(".")[1]||"");
     var res=Number(Math.round(Number(rs+"e"+dp))+"e-"+dp),long=dec.length>4;
     var html=keysHtml([plain(d),"÷",plain(h),"×",plain(q)],screen(raw));
@@ -296,6 +297,9 @@ function initPlugMl(root){
     html+='<p><strong>Amount to give: '+plain(res)+' mL</strong></p>';
     html+='<p>'+(d>h?'D is bigger than H, so the answer must be more than '+plain(q)+' mL. It is.':(d<h?'D is smaller than H, so the answer must be less than '+plain(q)+' mL. It is.':'D is the same as H, so the answer is Q.'))+'</p>';
     var flags=[],notes=[];
+    if(vh!==null){var pv=clean(d/vh),nv2=Math.ceil(pv-1e-9);
+      html+="<p>How many vials? Dose ÷ amount in one vial:</p>"+keysHtml([plain(d),"÷",plain(vh)],screen(pv))+"<p><strong>"+(nv2>1?"Mix "+plain(nv2)+" vials.</strong>"+(pv<nv2-1e-9?" You cannot open part of a vial, so always round up.":"")+" Mix each one by itself.":"One vial is enough.</strong>")+"</p>";
+      if(nv2>1)flags.push("A dose that needs more than one vial is a red flag: Stop. Recheck. Ask. With powder vials it is often right.");}
     var rt=g("mR")?g("mR").value:"";
     if(kind==="oral"||rt==="po"){
       if(res>30)flags.push("More than 30 mL of an oral liquid for one dose is a red flag: Stop. Recheck. Ask.");
@@ -312,7 +316,7 @@ function initPlugMl(root){
     out.innerHTML=html;
   }
   f.addEventListener("submit",function(e){e.preventDefault();calc();});
-  g("mClear").addEventListener("click",function(){["mD","mH","mQ"].forEach(function(i){g(i).value="";});out.innerHTML="";g("mD").focus();});
+  g("mClear").addEventListener("click",function(){["mD","mH","mQ","mV"].forEach(function(i){if(g(i))g(i).value="";});out.innerHTML="";g("mD").focus();});
 }
 
 
@@ -457,7 +461,8 @@ function initScale(root){
     var row=null;D.scale.rows.forEach(function(r){if(row===null&&(r.max===null||bg<=r.max+1e-9))row=r;});
     var h='<p>Find the row: <strong>'+bg.toFixed(1)+' mmol/L</strong> is in the row “'+esc(row.label)+'”.</p><p class="fine"><strong>Correction insulin: '+row.units+' unit'+(row.units===1?'':'s')+'</strong></p>';
     if(row.call)h+='<p class="flag">This row also says to call the prescriber.</p>';
-    if(meal!==null){h+='<p>Add the mealtime dose. This is only done when both doses are the same insulin.</p>'+keysHtml([plain(meal),"+",String(row.units)],plain(meal+row.units)+" units")+'<p class="fine"><strong>Total to give: '+plain(meal+row.units)+' units</strong>, in an insulin syringe or pen.</p>';}
+    if(meal!==null){var tot=clean(meal+row.units);h+='<p>Add the mealtime dose. This is only done when both doses are the same insulin.</p>'+keysHtml([plain(meal),"+",String(row.units)],plain(tot)+" units")+(tot>25?'<p class="flag"><strong>'+plain(tot)+' units is a large mealtime dose. Stop. Recheck. Ask.</strong> Read the mealtime dose on the order again. A slipped decimal point can make a dose ten times too big.</p>':
+      tot%1?'<p class="flag"><strong>'+plain(tot)+' is not a whole number of units.</strong> Read the mealtime dose on the order again. If that is what it says, ask.</p>':'<p class="fine"><strong>Total to give: '+plain(tot)+' unit'+(tot===1?'':'s')+'</strong>, in an insulin syringe or pen.</p>');}
     h+='<p>This is the example scale from this chapter. A real scale comes from the order.</p>';
     out.innerHTML=h;
   });
@@ -709,6 +714,36 @@ function drillItem(G,k,i,j){
     o.rat="<p><b>Plug:</b> what to keep is D ÷ H × Q</p>"+keysHtml([plain(d),"÷",plain(L[0]),"×",plain(L[1])],plain(kp)+" mL")+(out?"<p><b>Push out:</b> the whole syringe − what you keep</p>"+keysHtml([plain(L[1]),"−",plain(kp)],plain(pu)+" mL"):"")+"<p><b>Check:</b> "+nu(kp,"mL")+" to keep and "+nu(pu,"mL")+" to push out add up to the whole syringe, "+nu(L[1],"mL")+".</p>";
     return o;
   }
+  if(k==="waste"){
+    d=L[4][j>>1];var gm=clean(d/L[1]),lm=clean(L[3]-gm),tot=clean(L[3]*L[1]),lw=clean(tot-d),byw=j%2;o.ans=byw?lw:lm;o.unit=byw?L[2]:"mL";
+    o.slips=(byw?[[d,"That is what you give. The waste is what is left."],[lm,"That is the waste in mL. The question asks for "+L[2]+"."]]:[[gm,"That is what you give. Now take it away from the whole ampoule."],[lw,"That is the waste in "+L[2]+". The question asks for mL."]]).filter(function(s){return Math.abs(s[0]-o.ans)>1e-9;});
+    o.stem="Order: <strong>"+L[0]+" "+nu(d,L[2])+" IV now</strong>. Label: <strong>"+L[0]+" "+glue(plain(L[1])+" "+L[2]+"/mL")+" · "+nu(L[3],"mL")+" ampoule</strong>. How much will you waste, in "+(byw?L[2]:"mL")+"?";
+    o.rat=byw?"<p><b>Plug:</b> the whole ampoule</p>"+keysHtml([plain(L[1]),"×",plain(L[3])],plain(tot)+" "+L[2])+"<p>The waste is the whole ampoule − the dose:</p>"+keysHtml([plain(tot),"−",plain(d)],plain(lw)+" "+L[2])+"<p><b>Check:</b> "+nu(d,L[2])+" to give and "+nu(lw,L[2])+" to waste add up to "+nu(tot,L[2])+". Waste it with a witness.</p>"
+      :"<p><b>Plug:</b> what to give is D ÷ H × Q</p>"+keysHtml([plain(d),"÷",plain(L[1]),"×","1"],plain(gm)+" mL")+"<p>The waste is the whole ampoule − what you give:</p>"+keysHtml([plain(L[3]),"−",plain(gm)],plain(lm)+" mL")+"<p><b>Check:</b> "+nu(gm,"mL")+" to give and "+nu(lm,"mL")+" to waste add up to "+nu(L[3],"mL")+". Waste it with a witness.</p>";
+    return o;
+  }
+  if(k==="push"){
+    var pm=clean(L[1]/L[2]),pq=clean(pm/4);o.ans=j?pq:pm;o.unit="mL";
+    o.slips=(j?[[pm,"That is for a whole minute. A minute has four 15-second blocks, so divide by 4."],[pm/15,"You divided by 15. A minute has four 15-second blocks, so divide by 4."],[L[1]/4,"You left out the minutes. First find the mL for each minute."]]:[[pq,"That is for 15 seconds. The question asks for each minute."]].concat(Math.abs(L[2]/L[1]-pq)<1e-9?[]:[[L[2]/L[1],"You typed it the wrong way around. Start with the mL in the syringe."]])).filter(function(s){return Math.abs(s[0]-o.ans)>1e-9;});
+    o.stem="The syringe holds <strong>"+nu(L[1],"mL")+" of "+L[0]+"</strong>. Your IV drug guide says to push all of it over <strong>"+nu(L[2],"minutes")+"</strong>. How many mL do you push "+(j?"every 15 seconds":"each minute")+"?";
+    o.rat="<p><b>Plug:</b> mL in the syringe ÷ minutes</p>"+keysHtml([plain(L[1]),"÷",plain(L[2])],plain(pm)+" mL")+(j?"<p>A minute has four 15-second blocks:</p>"+keysHtml([plain(pm),"÷","4"],plain(pq)+" mL"):"")+"<p><b>Check:</b> "+(j?nu(L[2],"minutes")+" is "+4*L[2]+" blocks of 15 seconds. "+plain(pq)+" × "+4*L[2]:plain(pm)+" × "+plain(L[2]))+" = "+nu(L[1],"mL")+", the whole syringe.</p>";
+    return o;
+  }
+  if(k==="vial"){
+    var n1=L[2].length,big=j>=n1,cnt=big&&(j-n1)%2===0,du7=L[4],hu7=L[6],H7=L[5],hold=L[7],full=clean(hold/H7),fl=half(full,1),ab=Math.abs(full-fl)<1e-9?"":"about ";
+    d=big?L[3][(j-n1)>>1]:L[2][j];var d7=du7===hu7?d:change(d,du7,hu7),part=clean(d7/hold),nv=Math.ceil(part-1e-9),gv=hold===1000&&hu7==="mg"?"<p><b>One vial:</b> "+nu(1,"g")+" is "+nu(1000,"mg")+".</p>":"";
+    o.stem=oh(L[0].replace("{D}",nu(d,du7)),L[1],big?"Label on each vial":"")+(cnt?"How many vials do you need to mix for one dose?":"How many mL will you draw up"+(big?" in all, for one dose?":"?"));
+    if(cnt){
+      o.ans=nv;o.unit="vial(s)";o.slips=(part<nv-1e-9?[[part,"The math is right, but you cannot open part of a vial. Round up to a whole vial."],[nv-1,"You rounded down. "+nu(nv-1,nv===2?"vial":"vials")+" would not hold the whole dose. Always round up."]]:[]).concat([[d7/H7,"That is the mL to draw up. The question asks how many vials: dose ÷ the amount in one vial."],[hold/d7,"You typed it the wrong way around. Start with the dose."]],du7===hu7?[]:[[d/hold,"You did not match the units. The order is in "+du7+". Change it to "+hu7+" first."]]);
+      o.rat=matchUnits(d,du7,hu7)+gv+"<p><b>Plug:</b> dose ÷ amount in one vial</p>"+keysHtml([plain(d7),"÷",plain(hold)],plain(part))+(part<nv-1e-9?"<p><b>Round:</b> You cannot open part of a vial. Always round up.</p>":"")+"<p><b>Check:</b> "+nu(nv-1,nv===2?"vial":"vials")+" would hold "+nu((nv-1)*hold,hu7)+", which is too little. "+nu(nv,"vials")+" hold "+nu(nv*hold,hu7)+". More than one vial is a red flag, so recheck the order too.</p>";
+    }else{
+      raw=clean(d7/H7);r=roundMl(raw);o.ans=r.ans;o.raw=raw;o.unit="mL";
+      o.slips=[[d7/hold*L[8],"You used the diluent as Q. H and Q both come from the final strength, and Q is 1 mL."],[d7/hold,big?"That is how many vials. The question asks for mL. Use the final strength.":"You used the whole vial as H. Use the final strength: H is "+nu(H7,hu7)+" and Q is 1 mL."]].concat(big&&Math.abs(full-part)>1e-9?[[full,"That is only one vial. The dose needs "+nu(nv,"vials")+"."]]:[],slipsDHQ(d,d7,H7,1,du7,hu7));
+      o.rat=matchUnits(d,du7,hu7)+(big?"<p><b>Vials:</b> "+plain(d7)+" ÷ "+plain(hold)+" = "+plain(part)+". Mix "+nv+", each with its own "+nu(L[8],"mL")+".</p>":"")+"<p><b>Plug:</b> D ÷ H × Q. H and Q come from the final strength.</p>"+keysHtml([plain(d7),"÷",plain(H7),"×","1"],screen(raw))+r.txt+
+        "<p><b>Check:</b> "+(big?nu(nv,"mixed vials")+" hold "+ab+nu(clean(nv*fl),"mL")+". That is "+(half(raw,1)<nv*fl-1e-9?"more than you need.":"all of them."):"the whole mixed vial is "+ab+nu(fl,"mL")+". You need "+(d7<hold?"part":"all")+" of it.")+"</p>";
+    }
+    return o;
+  }
   if(k==="pct"){
     var pc=L[1]===":",one=clean(pc?1000/L[2]:L[2]*10),vol=j?L[4][j-1]:1,gm=j&&L[3]==="g",why=pc?"1 g in "+nu(L[2],"mL"):nu(L[2],"g")+" in 100 mL",each=pc?["1000","÷",plain(L[2])]:[plain(L[2]),"×","10"];
     o.unit=gm?"g":"mg";o.ans=clean(gm?L[2]/100*vol:one*vol);
@@ -766,7 +801,7 @@ function drillItem(G,k,i,j){
     "<p><b>Check:</b> one hour of the drug is "+nu(clean(D2*(pm?60:1)),L[6])+". The whole bag holds "+nu(L[5],L[6])+", so one hour is a small part of the bag.</p>";
   return o;
 }
-function drillCount(G,k,i){return k==="wt"||k==="range"?G.kg.length:k==="conv"?G[k][i][0].length:k==="back"?G[k][i][1].length:k==="pca"||k==="late"?2:k==="pct"?1+G[k][i][4].length:k==="given"?G[k][i][4].length:k==="pre"?2*G[k][i][2].length:/^(tab|liq|inj|inf)$/.test(k)?G[k][i][2].length:1;}
+function drillCount(G,k,i){return k==="wt"||k==="range"?G.kg.length:k==="conv"?G[k][i][0].length:k==="back"?G[k][i][1].length:k==="pca"||k==="late"||k==="push"?2:k==="waste"?2*G[k][i][4].length:k==="pct"?1+G[k][i][4].length:k==="given"?G[k][i][4].length:k==="pre"?2*G[k][i][2].length:k==="vial"?G[k][i][2].length+2*G[k][i][3].length:/^(tab|liq|inj|inf)$/.test(k)?G[k][i][2].length:1;}
 function initDrill(root){
   var f=root.querySelector("#drill"),G=D.drill;if(!f||!G)return;
   var hold=root.querySelector("#drillQ"),stats=root.querySelector("#drillStats"),sel=f.querySelector("#dkT"),est=f.querySelector("#dkE"),n=0,last="";

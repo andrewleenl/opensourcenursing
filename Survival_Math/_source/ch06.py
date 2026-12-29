@@ -10,7 +10,7 @@ def build(shell):
     UP = "D is bigger than H, so the answer must be more than Q. It is."
     HA = "Opioids are high-alert."
     liquid_q(bank, "morphine 7 mg IV every 4 hours as needed for pain", "morphine 10 mg/mL · 1 mL ampoule", 7, "mg", 10, "mg", 1, 0.7,
-             f"The units match. {DN} Under 1 mL, so use a 1 mL syringe. {HA}")
+             f"The units match. {DN} Under 1 mL, so use a 1 mL syringe. {HA} Your IV drug guide says how to dilute it, and how fast to push it.")
     liquid_q(bank, "hydromorphone 0.5 mg subcut every 3 hours as needed for pain", "hydromorphone 2 mg/mL · 1 mL ampoule", 0.5, "mg", 2, "mg", 1, 0.25,
              f"The units match. {DN} Under 1 mL, so use a 1 mL syringe. {HA}")
     liquid_q(bank, "furosemide 20 mg IV now", "furosemide 10 mg/mL · 2 mL vial", 20, "mg", 10, "mg", 1, 2,
@@ -24,7 +24,7 @@ def build(shell):
     liquid_q(bank, "gentamicin 70 mg IV every 8 hours", "gentamicin 80 mg/2 mL vial", 70, "mg", 80, "mg", 2, 1.8,
              f"The units match. Q is 2 mL this time. {DN} Use a 3 mL syringe.", give_text="Draw up 1.8 mL. Gentamicin is added to an IV bag and infused, as your agency’s IV drug guide says.")
     liquid_q(bank, "morphine 2 mg IV every 2 hours as needed for pain", "morphine 15 mg/mL · 1 mL ampoule", 2, "mg", 15, "mg", 1, 0.13,
-             f"The units match. {DN} Under 1 mL, so use a 1 mL syringe. A strong opioid in a volume this small is easy to measure wrong. Ask pharmacy if a weaker strength is stocked. {HA}")
+             f"The units match. {DN} Under 1 mL, so use a 1 mL syringe. A strong opioid in a volume this small is easy to measure wrong. Ask pharmacy if a weaker strength is stocked. {HA} Your IV drug guide says how to dilute it, and how fast to push it.")
     liquid_q(bank, "heparin 7500 units subcut every 12 hours", "heparin 10\u00a0000 units/mL · 1 mL vial", 7500, "units", 10000, "units", 1, 0.75,
              f"Units with units. {DN} Under 1 mL, so use a 1 mL syringe. Heparin is a high-alert medication. Read the strength on the vial twice.")
     liquid_q(bank, "tranexamic acid 0.6 g IV now", "tranexamic acid 100 mg/mL · 10 mL vial", 0.6, "g", 100, "mg", 1, 6,
@@ -95,7 +95,7 @@ def build(shell):
 <div class="sm-wrap">
 {fig("fig_ch06_syringes", "Figure 6.1", "Examples 1 and 3: the syringe decides how you round. Read the dose at the front edge of the stopper.",
      "Drawing of two upright syringes, side by side, each drawn to scale with the needle at the top. The first is a 1 mL syringe with a line every 0.01 mL and a number every 0.1 mL. It is filled to 0.4 mL: 4 mg from 10 mg/mL, 4 divided by 10 times 1 equals 0.4. The second is a 3 mL syringe with a line every 0.1 mL and a number every 0.5 mL. It is filled to 1.9 mL: 75 mg from 80 mg/2 mL, 75 divided by 80 times 2 equals 1.875, which rounds to 1.9. On each syringe a red line marks the dose at the front edge of the stopper.")}
-<p>Choose the smallest syringe that holds the dose. A small dose in a big syringe is hard to measure.</p>
+<p>Choose the smallest syringe that holds the dose. Exactly 1 mL fits a 1 mL syringe. A small dose in a big syringe is hard to measure.</p>
 <p>A 5 mL or 10 mL syringe is often marked every 0.2 mL. An answer such as 7.5 mL falls between two lines. Stop the plunger (the part you push) halfway between the 7.4 and 7.6 lines. Or use a syringe marked every 0.1 mL. For more than 10 mL, use a syringe big enough to hold the whole dose.</p>
 <p>Figure 6.1 shows two doses you will work out soon. Example 1 is 0.4 mL in a 1 mL syringe. Example 3 is 1.9 mL in a 3 mL syringe.</p>
 {box("scope-in-practice", "Follow your school’s rules", "<p>Syringes are not all marked the same way. If your instructor or your agency rounds differently, use their rule.</p>")}
@@ -104,7 +104,7 @@ def build(shell):
     ex1 = liquid_example(1, "A dose under 1 mL", "D is smaller than H.",
                          "morphine 4 mg IV every 4 hours as needed for pain", "morphine 10 mg/mL · 1 mL ampoule",
                          4, "mg", 10, "mg", 1, 0.4,
-                         "<p>The units match: mg and mg.</p><p>D is smaller than H, so the answer must be less than 1 mL. It is.</p><p>Under 1 mL, so use a 1 mL syringe. Write 0.4, never .4.</p><p>Morphine is a high-alert medication. Follow your agency’s double-check policy.</p>",
+                         "<p>The units match: mg and mg.</p><p>D is smaller than H, so the answer must be less than 1 mL. It is.</p><p>Under 1 mL, so use a 1 mL syringe. Write 0.4, never .4.</p><p>Morphine is a high-alert medication. Follow your agency’s double-check policy. Your IV drug guide says how to dilute it, and how fast to push it.</p>",
                          "Give 0.4 mL. The ampoule still holds 0.6 mL. Discard it with a witness, as your agency’s policy on opioids says.")
     s63 = f"""<h2>6.3 Find, Plug, Check</h2>
 <p>The three steps are the same as always.</p>
@@ -214,7 +214,7 @@ def build(shell):
 {checks([
     ("Do the units match?", [f"mg with mg. Units with units. If they do not match, change D to the label’s unit first. See {ch_link(2)}."]),
     ("Is this the strength in your hand?", ["Read the strength on the vial or ampoule, not the one you remember. Take H and Q from the same strength."]),
-    ("Does the size make sense?", ["If D is bigger than H, the answer must be more than Q. If D is smaller than H, the answer must be less than Q."]),
+    ("Does the size make sense?", ["If D is bigger than H, the answer must be more than Q. If D is smaller than H, the answer must be less than Q. If they are the same, the answer is Q."]),
     ("Is it rounded for the syringe?", ["Under 1 mL: two decimal places, in a 1 mL syringe. 1 mL or more: one decimal place."]),
     ("Is the volume right for the route?", ["In this book, each of these is a red flag. More than 1 mL for one subcut injection. More than 3 mL in one IM site. A dose that needs more than one vial or ampoule.",
                                             f"These are common teaching limits for adults ({IM_CITE}). Limits are lower for children and for small muscles, such as the deltoid. Follow your agency’s policy. A red flag does not always mean the answer is wrong."]),
@@ -252,7 +252,7 @@ def build(shell):
 {next_row(N)}"""
 
     practice = """<p>Use your calculator. Round once, at the end: two decimal places for under 1 mL, one decimal place for 1 mL or more. Every question shows the full solution.</p>
-<p>Questions 11 and 12 are about catching a wrong answer. Question 14 asks how fast to push an IV dose.</p>"""
+<p>Questions 11 and 12 are about catching a wrong answer. Question 13 asks which syringe to use. Question 14 asks how fast to push an IV dose.</p>"""
 
 
     terms = [

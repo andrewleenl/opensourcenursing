@@ -254,7 +254,7 @@ def build(shell):
 <p>You will see mg/m² for many chemotherapy drugs, and for some children’s doses.</p>
 {F_BSA}
 {F_M2}
-<p>This is the Mosteller formula. BC Cancer uses it as its standard, with the actual body weight, and rounds the BSA to two decimal places ({BSA_CITE}). In that guide, an average adult is about 1.6 to 1.9 m².</p>
+<p>This is the Mosteller formula. BC Cancer uses it as its standard, with the actual body weight, and rounds the BSA to two decimal places ({BSA_CITE}). Do the same here, before you work out the dose. It is one more exception to “round once, at the end”. In that guide, an average adult is about 1.6 to 1.9 m².</p>
 <p>The square root key looks like a check mark with a long roof: <span class="keys one"><kbd class="op">√</kbd></span> On a phone, turn the phone sideways to find it. Some calculators want this key first, and then Ans. Try yours with 9. The answer must be 3.</p>
 {ex8}
 {box("clinical-safety", "Did you forget the square root?", "<p>Few adults are above 2.5 m². If your BSA is 3.2, press the square root key. A small adult can come out near 2 without it, and that looks normal. So look at your keys every time. If a child’s BSA is close to an adult’s, check that the weight is in kg, not in pounds.</p>")}
@@ -317,7 +317,7 @@ def build(shell):
         {"t": "independent double check", "d": "A second qualified person works out or checks the dose on their own, without seeing your answer. The two are compared before the medication is given."},
         {"t": "kilogram (kg)", "d": "The unit used for body weight. 1 kg is 1000 g, or about 2.2 lb."},
         {"t": "drug in the bag", "d": "The amount of drug in the strength on an infusion bag, such as 25 000 units in 500 mL. It is H in the one formula."},
-        {"t": "mL in the bag", "d": "The volume that the drug in the bag is dissolved in, such as 25 000 units in 500 mL. It is Q in the one formula."},
+        {"t": "mL in the bag", "d": "The volume that the drug in the bag comes in, such as the 500 mL in 25 000 units in 500 mL. It is Q in the one formula."},
     ]
     pages = [
         ("sA-1", "A.1 What a Titrated Infusion Is", "text", s1),

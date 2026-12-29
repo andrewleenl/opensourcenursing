@@ -182,8 +182,8 @@ def build(shell):
     assert 60 / 12 == 5 and (13.5 - 6) / 2.5 == 3
     scarb = f"""<h2>12.5 Insulin for the Meal on the Tray</h2>
 <p>Some patients do not have a set mealtime dose or a scale. Their order gives a carbohydrate ratio and a correction factor. Many people with type 1 diabetes work this way at home.</p>
-<div class="sm-formula"><span class="lbl">For the food</span><span class="f">Grams of carbohydrate ÷ Carbohydrate ratio = Units</span></div>
-<div class="sm-formula"><span class="lbl">For a high blood glucose</span><span class="f">(Blood glucose − Target) ÷ Correction factor = Units</span></div>
+<div class="sm-formula" role="group" aria-label="For the food"><span class="lbl">For the food</span><span class="f">Grams of carbohydrate ÷ Carbohydrate ratio = Units</span></div>
+<div class="sm-formula" role="group" aria-label="For a high blood glucose"><span class="lbl">For a high blood glucose</span><span class="f">(Blood glucose − Target) ÷ Correction factor = Units</span></div>
 <p>The <strong>carbohydrate ratio</strong> is how many grams of carbohydrate 1 unit of rapid-acting insulin covers ({ICR_CITE}). A ratio of 1 unit for 12 g is often written 1:12. The <strong>correction factor</strong> is how far 1 unit brings the blood glucose down, in mmol/L. It is also called the insulin sensitivity factor.</p>
 <p>Both numbers belong to one patient. They come from the order. Never use another patient’s numbers.</p>
 {ex("ex5", 5, "Carbohydrate ratio and correction factor", "The lunch tray has 60 g of carbohydrate. The blood glucose is 13.5 mmol/L.", [
@@ -270,7 +270,7 @@ def build(shell):
 
     practice = f"""<p>Questions 1 to 8 and 13 use this example scale (Table 12.2). Read the row twice. Every question shows the answer and the reason.</p>
 {scale_table("Table 12.2 (repeated) An example correction scale")}
-<p>Questions 11 and 12 are about safety.</p>"""
+<p>Questions 11 to 13 are about safety.</p>"""
 
 
     terms = [

@@ -124,8 +124,8 @@ def build(shell):
 <li><strong>Plug.</strong> Type kg × dose per kg = on your calculator.</li>
 <li><strong>Check.</strong> Ask the five survival questions in <a href="#s8-6">8.6</a>.</li>
 </ol>
-<p class="sm-next">Figure 8.1 shows Example 1: one lot of 15 mg for each kilogram.</p>
-{beside(ex1, fig("fig_ch08_weight", "Figure 8.1", "Example 1: the dose is 15 mg for each kilogram. Twenty kilograms, twenty lots of 15 mg.",
+<p class="sm-next">Figure 8.1 shows Example 1: one block of 15 mg for each kilogram.</p>
+{beside(ex1, fig("fig_ch08_weight", "Figure 8.1", "Example 1: the dose is 15 mg for each kilogram. Twenty kilograms, twenty blocks of 15 mg.",
      "A child stands on a scale that reads 20.0 kg. The order is 15 mg/kg. Twenty blocks, one for each kilogram, each hold 15 mg. kg × dose per kg: 20 × 15 = 300 mg. A note says: Weight in pounds? Fix it first: 154 lb ÷ 2.2 = 70 kg. Kilograms only."))}"""
 
     assert lb_to_kg(154) == 70 and fmt(70 * 1) == "70" and fmt(75 * 80) == "6000"
@@ -230,8 +230,8 @@ def build(shell):
     ("Is the weight in kg?", ["If it is in pounds, divide by 2.2 first. The kg number is always a little less than half the lb number.", "If it is charted in kg, use it exactly as charted. Do not round a baby’s weight."]),
     ("Is the weight real and recent?", ["Use a measured weight from the chart. Never guess a weight. For children, weights change quickly, so use the newest one."]),
     ("Is it per dose or per day?", ["If the order says /kg/day, divide by the number of doses in a day."]),
-    ("Does the size make sense?", ["A heavier patient gets a bigger dose. A child’s dose should not be bigger than the usual adult dose. If you do not know the usual adult dose, look it up in your agency’s drug guide. If the child’s dose is bigger, that is a red flag: Stop. Recheck. Ask."]),
-    ("Did you round once, at the end?", ["A dose in mg or units is not rounded in this book. Write it in full: 84.1 × 15 = 1261.5 mg. If it goes into D ÷ H × Q, use the full number. Round only the final mL. One exception: a weight changed from pounds is rounded to one decimal place first."]),
+    ("Does the size make sense?", ["A heavier patient gets a bigger dose. A child’s dose should not be bigger than the usual adult dose. If you do not know the usual adult dose, look it up in your agency’s drug guide. If the child’s dose is bigger, that is a red flag: Stop. Recheck. Ask.", f"Some drugs have a maximum dose, for an adult too. The maximum wins over the weight. {ch_link(9)} shows how."]),
+    ("Did you round once, at the end?", ["A dose in mg or units is not rounded in this book. Write it in full. For vancomycin 15 mg/kg and an adult of 84.1 kg: 84.1 × 15 = 1261.5 mg. If it goes into D ÷ H × Q, use the full number. Round only the final mL. One exception: a weight changed from pounds is rounded to one decimal place first."]),
 ])}
 {box("clinical-safety", "When an answer fails a check", "<ol><li>Stop. Do not give the medication.</li><li>Check the weight, then start again from the order.</li><li>Still fails? Ask pharmacy, the prescriber or your instructor.</li></ol>")}"""
 
@@ -256,7 +256,7 @@ def build(shell):
 <li>20 kg. 15 mg per kg. Each dose.</li>
 <li>154 lb. 1 mg per kg. Each dose. Watch the weight change.</li>
 <li>20 kg. 45 mg per kg. The whole day, in 2 doses.</li>
-<li>185 lb. 15 mg per kg. Each dose. What weight does the tool use?</li>
+<li>Vancomycin for an adult. 185 lb. 15 mg per kg. Each dose. What weight does the tool use?</li>
 </ul>"""
 
     summary = f"""<h2>Survival Card</h2>

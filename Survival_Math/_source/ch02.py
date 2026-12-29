@@ -112,7 +112,7 @@ def build(shell):
     ["microgram", "mcg", "Weight", "Very small drug doses"],
     ["litre", "L", "Volume", "IV fluids, intake and output"],
     ["millilitre", "mL", "Volume", "Liquid medications, syringes, IV rates"],
-    ["unit", "units", "How strongly a drug acts", "Insulin and heparin"],
+    ["unit", "units", "How strongly a drug acts", "Insulin, heparin and a few other drugs, such as penicillin G"],
     ["millimole", "mmol", "Amount of a substance", "Electrolytes such as potassium"],
 ], row_head=True)}
 {box("clinical-safety", "Units and mmol stand alone", "<p>Insulin and heparin are measured in units. These units cannot be changed into mg. Do not change mmol into mg either. That needs a chemistry formula. Use units and mmol exactly as they are written on the order and the label. If the order and the label use different ones, ask pharmacy.</p>")}

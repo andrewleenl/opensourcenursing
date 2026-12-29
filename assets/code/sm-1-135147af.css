@@ -357,6 +357,7 @@ ol.sm-checks>li p{margin:.3rem 0 0}
 .plug label{display:block;grid-column:1/-1;font-weight:700;color:var(--accent)}
 .plug label small{display:block;font-weight:400;color:var(--muted)}
 .plug input,.plug select,.numrow input{width:100%;min-height:44px;padding:.5rem .65rem;border:1.5px solid var(--line-strong);border-radius:6px;background:var(--surface);color:var(--ink);font:inherit;font-family:var(--osn-mono);font-size:1.05rem}
+.plug select{font-family:inherit;font-size:1rem}
 .plug .out{margin-top:1rem}
 .plug .out p{margin:.5rem 0}
 .plug .flag{padding:.6rem .85rem;border-radius:8px;border:1.5px solid var(--bad);background:var(--bad-soft)}
@@ -715,22 +716,6 @@ footer.osn-footer.osn-footer .osn-foot-links a{display:inline-flex;align-items:c
 footer.osn-footer.osn-footer .osn-foot-mail{display:inline-flex;flex-wrap:wrap;align-items:center;gap:0 .35em}
 @media (max-width:40em){footer.osn-footer.osn-footer{padding-left:var(--osn-edge,1rem)!important;padding-right:var(--osn-edge,1rem)!important}}
 
-/*#osn-touch*/
-
-/* Links are at least 44px tall on touch screens, as the accessibility statement says (optimize_site.py).
-   Padding on a link inside a line makes it easier to press and moves nothing. */
-@media screen and (max-width:48em),screen and (pointer:coarse){
-header :is(a.brand-block,.in>a,a.logo,a.brand,a.osn-brand,a.crest,a.osn-crest,a.osn-home){min-height:44px;padding-block:2px;margin-block:-2px}
-header :is(.brand>a.site,.brand>a.brand-title,.osn-brand>a.t,.osn-brand>a.osn-title,p.osn-title>a){display:inline-block;padding-block:13px;margin-block:-13px}
-main :is(h2,h3)>a:only-child{padding-block:11px}
-footer.site-footer a:not([class]){padding-block:14px}
-html body #side.side.side :is(li>a,.portal-nav-row a),html body #side.osn-side.osn-side.osn-side.osn-side :is(li>a,.portal-nav-row a){min-height:44px!important;box-sizing:border-box}
-main .find>label,main :is(.ms-find,.cs-find,.sm-ff,.ch-filter,.ac-find,.ac-quiz,.pt-tools,.mx-tools)>label{display:flex;align-items:center;min-height:44px;margin-block:0}
-main .ac-top a{padding-block:12px}
-html body #labTable .lab-ch{display:inline-flex;align-items:center;justify-content:center;min-width:44px;min-height:44px}
-main>ul:has(>li:first-child>a[href^="#"]:only-child)>li>a{display:inline-flex;align-items:center;min-height:44px}
-}
-
 /*#osn-nav-style*/
 
 /* The site menu, inside the header (optimize_site.py). A chapter shows it on a wide screen only: its side menu has the same links. */
@@ -787,6 +772,22 @@ main .osn-dl-list{position:absolute;z-index:6;top:calc(100% + 6px);left:0;displa
 main .osn-dl-list>a.osn-x-btn{margin:0;justify-content:flex-start}
 @media (max-width:48em){main .osn-dl[open]{display:block;margin-top:8px}main .osn-dl-list{position:static;width:fit-content;max-width:100%;margin-top:8px;white-space:normal;box-shadow:none}}
 html p.back:has(>.foot-link){margin-bottom:16px}
+
+/*#osn-touch*/
+
+/* Links are at least 44px tall on touch screens, as the accessibility statement says (optimize_site.py).
+   Padding on a link inside a line makes it easier to press and moves nothing. */
+@media screen and (max-width:48em),screen and (pointer:coarse){
+header :is(a.brand-block,.in>a,a.logo,a.brand,a.osn-brand,a.crest,a.osn-crest,a.osn-home){min-height:44px;padding-block:2px;margin-block:-2px}
+header :is(.brand>a.site,.brand>a.brand-title,.osn-brand>a.t,.osn-brand>a.osn-title,p.osn-title>a){display:inline-block;padding-block:13px;margin-block:-13px}
+main :is(h2,h3)>a:only-child{padding-block:11px}
+footer.site-footer a:not([class]){padding-block:14px}
+html body #side.side.side :is(li>a,.portal-nav-row a),html body #side.osn-side.osn-side.osn-side.osn-side :is(li>a,.portal-nav-row a){min-height:44px!important;box-sizing:border-box}
+main .find>label,main :is(.ms-find,.cs-find,.sm-ff,.ch-filter,.ac-find,.ac-quiz,.pt-tools,.mx-tools)>label{display:flex;align-items:center;min-height:44px;margin-block:0}
+main .ac-top a{padding-block:12px}
+html body #labTable .lab-ch{display:inline-flex;align-items:center;justify-content:center;min-width:44px;min-height:44px}
+main>ul:has(>li:first-child>a[href^="#"]:only-child)>li>a{display:inline-flex;align-items:center;min-height:44px}
+}
 
 /*#osn-book-style*/
 

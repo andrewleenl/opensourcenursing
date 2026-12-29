@@ -127,7 +127,7 @@ def build(shell):
     ["morphine 10 mg/mL", "10 mg", "1 mL"],
     ["heparin 1000 units/mL", "1000 units", "1 mL"],
 ], row_head=True)}
-<p class="sm-say">One rule: Q is the volume that H is dissolved in. H and Q always come from the same strength.</p>
+<p class="sm-say">One rule: Q is what H comes in. H and Q always come from the same strength.</p>
 <p>Read the slash as “in”. 250 mg/5 mL is 250 mg in 5 mL. Some labels print the word “in” for you. An infusion bag may say heparin 25 000 units in 500 mL. That is its strength, so H = 25 000 units and Q = 500 mL.</p>
 <p>When there is no number after the slash, it means 1. So 10 mg/mL is 10 mg in 1 mL. For tablets and capsules, Q is always 1: 1 tablet or 1 capsule.</p>
 <p>Figure 3.2 points to each part of the amoxicillin label.</p>

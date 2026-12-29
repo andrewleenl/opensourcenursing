@@ -6,8 +6,8 @@ not a dose this book would let a student give. check_drill.py then compares each
 """
 from lib import *
 
-TOPICS = [("conv", "Conversions", 2), ("pct", "Percent and ratio strengths", 3), ("tab", "Tablets, capsules and puffs", 4), ("liq", "Oral liquids", 5), ("given", "What dose was given?", 5), ("inj", "Injections", 6), ("pre", "Prefilled syringes", 6),
-          ("wt", "Doses by weight", 8), ("feed", "Feeds by weight", 8), ("range", "Safe ranges for a child", 9), ("rate", "Pump rates", 10), ("time", "Infusion time", 10), ("step", "When the rate changes", 10), ("drip", "Drip rates", 11), ("late", "When a drip runs behind", 11),
+TOPICS = [("conv", "Conversions", 2), ("pct", "Percent and ratio strengths", 3), ("tab", "Tablets, capsules and puffs", 4), ("liq", "Oral liquids", 5), ("given", "What dose was given?", 5), ("inj", "Injections", 6), ("pre", "Prefilled syringes", 6), ("waste", "What is left to waste", 6), ("vial", "Powder vials", 7),
+          ("wt", "Doses by weight", 8), ("feed", "Feeds by weight", 8), ("range", "Safe ranges for a child", 9), ("rate", "Pump rates", 10), ("time", "Infusion time", 10), ("push", "IV pushes", 10), ("step", "When the rate changes", 10), ("drip", "Drip rates", 11), ("late", "When a drip runs behind", 11),
           ("meal", "Insulin for a meal", 12), ("inf", "Heparin and other infusions", 13), ("back", "What dose is running?", 13), ("pca", "PCA pumps", 13), ("bal", "Intake and output", 14)]
 
 # order (with {D}), label, the doses, D's unit, H, H's unit, Q, and what is given
@@ -25,8 +25,8 @@ TAB = [
     ("amoxicillin {D} PO three times a day", "amoxicillin 250 mg capsules", [250, 500, 750], "mg", 250, "mg", 1, "capsule"),
     ("amoxicillin {D} PO twice a day", "amoxicillin 500 mg capsules", [0.5, 1], "g", 500, "mg", 1, "capsule"),
     ("gabapentin {D} PO three times a day", "gabapentin 100 mg capsules", [100, 200, 300], "mg", 100, "mg", 1, "capsule"),
-    ("gabapentin {D} PO three times a day", "gabapentin 300 mg capsules", [300, 600, 900], "mg", 300, "mg", 1, "capsule"),
-    ("salbutamol {D} inhaled every 4 hours as needed", "salbutamol 100 mcg in each puff", [100, 200], "mcg", 100, "mcg", 1, "puff"),
+    ("gabapentin {D} PO three times a day", "gabapentin 300 mg capsules", [300, 600], "mg", 300, "mg", 1, "capsule"),
+    ("salbutamol {D} inhaled every 6 hours as needed", "salbutamol 100 mcg in each puff", [100, 200], "mcg", 100, "mcg", 1, "puff"),
     ("ipratropium {D} inhaled every 6 hours", "ipratropium 20 mcg in each puff", [40, 60], "mcg", 20, "mcg", 1, "puff"),
     ("ciclesonide {D} inhaled twice a day", "ciclesonide 100 mcg in each puff", [0.1, 0.2], "mg", 100, "mcg", 1, "puff"),
 ]
@@ -124,6 +124,26 @@ GIVEN = [("acetaminophen liquid 160 mg/5 mL", 160, "mg", 5, [4, 7.5, 8, 10, 12.5
          ("dimenhydrinate liquid 15 mg/5 mL", 15, "mg", 5, [2.5, 4, 7.5, 10])]
 # enoxaparin: mg in the whole syringe, its mL, the doses that are less than the syringe
 PRE = [(60, 0.6, [40, 50, 55]), (80, 0.8, [50, 65, 70, 75]), (100, 1, [70, 75, 85, 90, 95]), (120, 0.8, [90, 105]), (150, 1, [120, 135])]
+# an ampoule: drug, strength in 1 mL, its unit, the mL in the ampoule, the doses that are less than the ampoule
+WASTE = [("hydromorphone", 2, "mg", 1, [0.5, 0.8, 1, 1.2, 1.5]), ("morphine", 10, "mg", 1, [2, 2.5, 3, 4, 6, 7.5]), ("morphine", 15, "mg", 1, [3, 6, 9, 12]),
+         ("fentanyl", 50, "mcg", 2, [25, 50, 75]), ("midazolam", 5, "mg", 1, [1, 2, 2.5, 4])]
+# an IV push: what is in the syringe, the mL in the syringe, the minutes in the drug guide
+PUSH = [("diluted morphine", 10, 5), ("diluted morphine", 4, 5), ("diluted hydromorphone", 6, 5), ("mixed pantoprazole", 10, 2), ("diluted famotidine", 8, 2),
+        ("diluted dimenhydrinate", 10, 2), ("mixed cefazolin", 10, 5), ("furosemide", 4, 2), ("furosemide", 6, 3)]
+# a powder vial: order, label, doses from one vial, doses that need more than one, D's unit, final strength in 1 mL, its unit, the amount in one vial, the diluent in mL
+_SW = "sterile water · final strength"
+VIAL = [
+    ("ceftriaxone {D} IV every 24 hours, for a child", f"ceftriaxone 1 g vial · add 9.6 mL {_SW} 100 mg/mL", [0.5, 0.65, 0.75], [], "g", 100, "mg", 1000, 9.6),
+    ("ceftriaxone {D} IV every 24 hours", f"ceftriaxone 1 g vial · add 9.6 mL {_SW} 100 mg/mL", [1], [1.5, 2], "g", 100, "mg", 1000, 9.6),
+    ("ampicillin {D} IV every 6 hours", f"ampicillin 1 g vial · add 3.5 mL {_SW} 250 mg/mL", [400, 600, 750, 800], [1500, 2000], "mg", 250, "mg", 1000, 3.5),
+    ("ampicillin {D} IV every 6 hours", f"ampicillin 500 mg vial · add 1.8 mL {_SW} 250 mg/mL", [300, 350, 400, 450], [750, 1000], "mg", 250, "mg", 500, 1.8),
+    ("cefazolin {D} IV every 8 hours", f"cefazolin 1 g vial · add 2.5 mL {_SW} 334 mg/mL", [500, 750, 900], [1500, 2000], "mg", 334, "mg", 1000, 2.5),
+    ("vancomycin {D} IV every 6 hours, for a child", f"vancomycin 500 mg vial · add 10 mL {_SW} 50 mg/mL", [350, 400, 450], [], "mg", 50, "mg", 500, 10),
+    ("vancomycin {D} IV every 12 hours", f"vancomycin 500 mg vial · add 10 mL {_SW} 50 mg/mL", [500], [600, 750, 900, 1000], "mg", 50, "mg", 500, 10),
+    ("vancomycin {D} IV every 12 hours", f"vancomycin 1 g vial · add 20 mL {_SW} 50 mg/mL", [0.5, 0.75, 0.9], [1.25, 1.5, 1.75, 2], "g", 50, "mg", 1000, 20),
+    ("penicillin G {D} IV every 6 hours", f"penicillin G 1\u00a0000\u00a0000 unit vial · add 1.6 mL {_SW} 500\u00a0000 units/mL", [600000, 750000, 900000], [1500000, 2000000], "units", 500000, "units", 1000000, 1.6),
+    ("pantoprazole {D} IV now", "pantoprazole 40 mg vial · add 10 mL normal saline · final strength 4 mg/mL", [40], [80], "mg", 4, "mg", 40, 10),
+]
 # weight in kg, mL for each kg in a day, hours between feeds (24: a pump that runs all day)
 FEED = [(kg, per, h) for kg in (1.6, 1.8, 2.1, 2.3, 2.5, 2.7, 2.9, 3.1, 3.4) for per in (120, 135, 140, 150, 160) for h in (2, 3, 4)
         if abs(kg * per * h / 24 % 1 - .5) > .02 and (kg * 10 + per / 5 + h) % 3 < 1]
@@ -140,7 +160,7 @@ CONV = [([0.05, 0.125, 0.25, 0.3, 0.75, 1.5, 2], "mg", "mcg"), ([50, 75, 125, 25
         ([125, 250, 600, 750, 1250, 3000], "mg", "g"), ([0.3, 0.75, 1.5, 2, 2.4], "L", "mL"), ([250, 450, 600, 1250, 1800], "mL", "L"),
         ([18, 26, 35, 44, 52, 66, 98, 110, 126, 143, 154, 165, 187, 198, 209, 231], "lb", "kg")]
 
-DATA = {"topics": [{"k": k, "t": t, "ch": FILES[c], "n": c} for k, t, c in TOPICS], "tab": TAB, "liq": LIQ, "inj": INJ, "kg": KG, "wt": WT, "rate": RATE, "time": TIME, "drip": DRIP, "inf": INF, "conv": CONV, "pct": PCT, "late": LATE, "range": RANGE, "meal": MEAL, "bal": BAL, "step": STEP, "back": BACK, "pca": PCA, "given": GIVEN, "pre": PRE, "feed": FEED}
+DATA = {"topics": [{"k": k, "t": t, "ch": FILES[c], "n": c} for k, t, c in TOPICS], "tab": TAB, "liq": LIQ, "inj": INJ, "kg": KG, "wt": WT, "rate": RATE, "time": TIME, "drip": DRIP, "inf": INF, "conv": CONV, "pct": PCT, "late": LATE, "range": RANGE, "meal": MEAL, "bal": BAL, "step": STEP, "back": BACK, "pca": PCA, "given": GIVEN, "pre": PRE, "vial": VIAL, "feed": FEED, "waste": WASTE, "push": PUSH}
 
 
 def problems():
@@ -210,6 +230,23 @@ def problems():
             keep = round(d / h * q, 9)
             assert d < h and abs(keep * 100 - round(keep * 100)) < 1e-9, (h, d)
             out += [("pre", i, 2 * j, keep, "mL"), ("pre", i, 2 * j + 1, round(q - keep, 9), "mL")]
+    for i, (d, h, u, v, ds) in enumerate(WASTE):
+        for j, x in enumerate(ds):
+            left = round(v - x / h, 9)
+            assert 0 < left < v and abs(left * 100 - round(left * 100)) < 1e-9, (d, h, x)
+            out += [("waste", i, 2 * j, left, "mL"), ("waste", i, 2 * j + 1, round(v * h - x, 9), u)]
+    for i, (d, ml, mins) in enumerate(PUSH):
+        assert abs(ml / mins / 4 * 100 - round(ml / mins / 4 * 100)) < 1e-9 and mins >= 2, (d, ml, mins)
+        out += [("push", i, 0, round(ml / mins, 9), "mL"), ("push", i, 1, round(ml / mins / 4, 9), "mL")]
+    for i, (o, lab, one, big, du, h, hu, holds, dil) in enumerate(VIAL):
+        amt = [d if du == hu else d * step[du, hu] for d in one + big]
+        ml = [dhq(d, du, h, hu, 1)["ans"] for d in one + big]
+        assert all(a <= holds for a in amt[:len(one)]) and all(a > holds for a in amt[len(one):]) and max(ml) <= 40 and dil < holds / h * 1.01, (o, lab)
+        out += [("vial", i, j, a, "mL") for j, a in enumerate(ml[:len(one)])]
+        for j in range(len(big)):
+            n = -(-round(amt[len(one) + j]) // holds)          # rounded up
+            assert 2 <= n <= 3
+            out += [("vial", i, len(one) + 2 * j, n, "vial"), ("vial", i, len(one) + 2 * j + 1, ml[len(one) + j], "mL")]
     for i, (kg, per, h) in enumerate(FEED):
         a = rnd(kg * per / 24 * (1 if h == 24 else h), 0)
         assert 8 <= a <= 90

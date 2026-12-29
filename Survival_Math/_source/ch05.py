@@ -65,7 +65,7 @@ def build(shell):
     ["furosemide 10 mg/mL", "10 mg", "1 mL"],
 ], row_head=True)}
 <p class="sm-say">Read the slash as “in”. 250 mg/5 mL is 250 mg in 5 mL.</p>
-{box("clinical-safety", "The bottle size is not Q", "<p>Q is the volume that H is dissolved in. 250 mg is dissolved in 5 mL, not in the whole 150 mL bottle. The bottle size is not part of the strength, so it is not used in the formula.</p>")}
+{box("clinical-safety", "The bottle size is not Q", "<p>Q is the volume that H comes in. There are 250 mg in every 5 mL, not in the whole 150 mL bottle. The bottle size is not part of the strength, so it is not used in the formula.</p>")}
 <p>The answer is now in mL. Round it once, at the end, as in {ch_link(1)}. 1 mL or more: keep one decimal place. Under 1 mL: keep two decimal places.</p>"""
 
     ex1 = liquid_example(1, "A simple order", "The order and the label are both in mg.",
@@ -171,13 +171,13 @@ def build(shell):
 {checks([
     ("Do the units match?", [f"mg with mg. g with g. If they do not match, change D to the label’s unit first. See {ch_link(2)}."]),
     ("Did H and Q come from the strength?", ["250 mg/5 mL means H is 250 mg and Q is 5 mL. The size of the bottle is not Q."]),
-    ("Does the size make sense?", ["If D is bigger than H, the answer must be more than Q. If D is smaller than H, the answer must be less than Q.",
+    ("Does the size make sense?", ["If D is bigger than H, the answer must be more than Q. If D is smaller than H, the answer must be less than Q. If they are the same, the answer is Q.",
                                    "Most oral liquid doses are 30 mL or less. More than 30 mL is a red flag."]),
     ("Did you round once, at the end?", ["1 mL or more: one decimal place. Under 1 mL: two decimal places."]),
     ("Can you measure it?", ["Use an oral syringe or a medicine cup marked in mL. Use an oral syringe for any dose that is not on a line of the cup. Table 5.4 shows which size.", "Never use an injection syringe for an oral liquid."]),
 ])}
 <h3>Which oral syringe?</h3>
-<p>Your answer has to be measured. This book’s rounding rules fit the syringes in Table 5.4. Choose the smallest one that holds the whole dose.</p>
+<p>Your answer has to be measured. This book’s rounding rules fit the syringes in Table 5.4. Choose the smallest one that holds the whole dose. Exactly 1 mL fits a 1 mL syringe.</p>
 {table("Table 5.4 Common oral syringes and what they can measure", ["Your answer is", "Use", "Often marked every", "Example"], [
     ["Under 1 mL", "1 mL oral syringe", "0.01 mL", "0.75 mL is on a line."],
     ["1 mL to 3 mL", "3 mL oral syringe", "0.1 mL", "2.5 mL is on a line."],

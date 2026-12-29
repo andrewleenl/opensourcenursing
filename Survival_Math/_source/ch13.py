@@ -92,7 +92,7 @@ def build(shell):
     assert fmt(1100 + 150) == "1250" and fmt(1250 / 25000 * 500) == "25" and fmt(1100 / 25000 * 500) == "22"
     bank.num(f"A heparin infusion is running at <strong>1100 units/h</strong>. After a blood test, the protocol says to <strong>increase it by 150 units/h</strong>. Bag: <strong>{HEP}</strong>. What is the new pump rate in mL/h?", 25, "mL/h",
              "<p><b>Work out D:</b> 1100 + 150 = 1250 units each hour. This is D.</p><p><b>Find:</b> D = 1250 units each hour, H = 25 000 units, Q = 500 mL.</p><p><b>Plug:</b> 1250 ÷ 25000 × 500 = 25</p><p><b>Check:</b> The dose went up, so the rate must go up. At 1100 units each hour it was 22 mL/h (1100 ÷ 25000 × 500). It is now 25 mL/h. Backwards: 25 ÷ 500 × 25000 = 1250 units each hour. That matches.</p><p><b>Set the pump to 25 mL/h.</b></p>")
-    iq("magnesium sulfate 1.5 g/h IV", "magnesium sulfate 20 g in 500 mL", 1.5, "g", "h", 20, "g", 500, 38, "The units match: g and g. Check it backwards: 38 ÷ 500 × 20 = 1.52 g each hour. That is very close to the 1.5 g ordered, because the rate was rounded.")
+    iq("magnesium sulfate 1.25 g/h IV", "magnesium sulfate 20 g in 500 mL", 1.25, "g", "h", 20, "g", 500, 31, "The units match: g and g. Check it backwards: 31 ÷ 500 × 20 = 1.24 g each hour. That is very close to the 1.25 g ordered, because the rate was rounded.")
     iq("octreotide 50 mcg/h IV", "octreotide 500 mcg in 250 mL", 50, "mcg", "h", 500, "mcg", 250, 25, "The units match: mcg and mcg. Check it backwards: 25 ÷ 250 × 500 = 50 mcg each hour. That matches the order.")
     iq("amiodarone 0.5 mg/min IV", "amiodarone 450 mg in 250 mL", 0.5, "mg", "min", 450, "mg", 250, 17, "The dose is for each minute, so the formula ends with × 60. Check it backwards: 17 ÷ 250 × 450 ÷ 60 = 0.51 mg each minute. That is very close to the 0.5 mg ordered.")
     iq("nitroglycerin 20 mcg/min IV", "nitroglycerin 50 mg in 250 mL", 20, "mcg", "min", 50, "mg", 250, 6,
@@ -118,12 +118,12 @@ def build(shell):
 
     s1 = f"""<h2>13.1 Infusions Ordered by Dose</h2>
 <p>Some IV medications are ordered as an amount of drug for each hour, not as a volume. This is an infusion ordered by dose. Heparin is the one you will see most: for example, heparin 1200 units/h. The pump still wants mL/h.</p>
-<p>There is no new formula. The one formula from {ch_link(4)} turns the dose into mL/h. The rule for H and Q does not change either. <strong>Q is the volume that H is dissolved in, and both come from the same strength.</strong> On a bottle, the strength may be 250 mg/5 mL: H is 250 mg and Q is 5 mL. On a bag, the strength may be 25 000 units in 500 mL: H is 25 000 units and Q is 500 mL (Table 13.1).</p>
+<p>There is no new formula. The one formula from {ch_link(4)} turns the dose into mL/h. The rule for H and Q does not change either. <strong>Q is the volume that H comes in, and both come from the same strength.</strong> On a bottle, the strength may be 250 mg/5 mL: H is 250 mg and Q is 5 mL. On a bag, the strength may be 25 000 units in 500 mL: H is 25 000 units and Q is 500 mL (Table 13.1).</p>
 {F_H}
 {table("Table 13.1 D, H and Q for an infusion", ["Letter", "For an infusion", "Where you find it"], [
     ["D", "The dose per hour.", "The order. It ends in /h."],
     ["H", "The amount of drug in the strength, such as 25 000 units.", "The strength on the bag label."],
-    ["Q", "The mL that H is dissolved in, such as 500 mL.", "The same strength."],
+    ["Q", "The mL that H comes in, such as 500 mL.", "The same strength."],
 ], row_head=True)}
 <p>Some bags also print the strength for each mL, such as 50 units/mL. It is the same strength said another way: 25000 ÷ 500 = 50. You can use H = 50 units and Q = 1 mL. Take H and Q from the same pair.</p>
 <p>D and H must be in the same unit. Units with units. mg with mg. If they are not, change D to the bag’s unit. The order itself does not change.</p>
@@ -159,7 +159,7 @@ def build(shell):
 {ex2}{ex3}
 {box("canadian-context", "Potassium in mmol", "<p>Canadian labels and lab reports give potassium in mmol. American references often use mEq. For potassium, 1 mmol is 1 mEq, so the number is the same. That is not true for every electrolyte. For calcium and magnesium, 1 mmol is 2 mEq. If the order and the label use different units, ask pharmacy.</p>")}
 {box("clinical-safety", "IV potassium chloride", f"<p>IV potassium chloride is a high-alert medication. Use only premixed bags. Concentrated potassium chloride vials are kept out of patient care areas ({KCL_CITE}). Never give it by IV push or IM. It always runs on a pump.</p>"
-     "<p>Stronger bags, such as 20 mmol in 100 mL, are usually for a central line only. Check the strength of the bag as well as the rate.</p>"
+     "<p>Stronger bags, such as 20 mmol in 100 mL, are usually for a central line only. That is an IV line that ends in a large vein near the heart. Check the strength of the bag as well as the rate.</p>"
      f"<p>Check it backwards to find the mmol each hour, and compare that with your agency’s limit. On a general unit (not critical care), the limit is often 10 mmol each hour. A Canadian product label says the same: in general, no more than 10 mmol each hour or 120 mmol a day, and no more than 20 mmol each hour without heart monitoring ({BAX_CITE}).</p>"
      "<p>Order: potassium chloride 10 mmol IV over 1 hour. Bag: potassium chloride 10 mmol in 100 mL. Rate: 100 ÷ 1 = 100 mL/h. Backwards: 100 ÷ 100 × 10 = 10 mmol each hour. That is within the limit.</p>"
      "<p>A pump set to 200 mL/h would give 20 mmol each hour (200 ÷ 100 × 10 = 20). That is a red flag: Stop. Recheck. Ask.</p>")}"""
@@ -273,7 +273,7 @@ def build(shell):
 {checks([
     ("Is the dose for each hour or each minute?", ["Each hour: D ÷ H × Q. Each minute: D ÷ H × Q × 60. If the order is by weight, use the weight formula first."]),
     ("Do D and H match?", [f"Units with units. mg with mg. If not, change D to the bag’s unit. See {ch_link(2)}."]),
-    ("Did H and Q come from the bag in your hand?", ["Both come from the strength on the label. Q is the mL that H is dissolved in. The same drug can be mixed in more than one strength."]),
+    ("Did H and Q come from the bag in your hand?", ["Both come from the strength on the label. Q is the mL that H comes in. The same drug can be mixed in more than one strength."]),
     ("Does it check backwards?", ["mL/h ÷ mL in the bag × drug in the bag must give you the ordered dose per hour. If the dose is for each minute, ÷ 60 at the end. If you rounded the rate, it will be very close, not exact."]),
     ("Has it been double checked?", ["For heparin and other high-alert medications, a second person checks the order, the bag, the calculation and the pump."]),
 ])}
@@ -327,7 +327,7 @@ def build(shell):
         {"t": "dose per hour", "d": "The amount of drug to be given in one hour, such as 1200 units/h. It is D in the one formula."},
         {"t": "dose per minute", "d": "The amount of drug to be given in one minute, such as 1 mg/min. Multiply by 60 at the end of the formula."},
         {"t": "drug in the bag", "d": "The amount of drug in the strength on an infusion bag, such as 25 000 units in 500 mL. It is H in the one formula."},
-        {"t": "mL in the bag", "d": "The volume that the drug in the bag is dissolved in, such as 25 000 units in 500 mL. It is Q in the one formula."},
+        {"t": "mL in the bag", "d": "The volume that the drug in the bag comes in, such as the 500 mL in 25 000 units in 500 mL. It is Q in the one formula."},
         {"t": "units/kg/h", "d": "Units for each kilogram of body weight, each hour. Used for a heparin infusion ordered by weight."},
         {"t": "independent double check", "d": "A second qualified person works out or checks the dose on their own, without seeing your answer. The two are compared before the medication is given."},
         {"t": "check it backwards", "d": "Working back from your answer to the numbers you started with, such as from a pump rate to the volume or the dose. It shows whether your answer matches the order."},

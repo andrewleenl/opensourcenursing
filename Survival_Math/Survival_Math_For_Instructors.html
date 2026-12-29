@@ -383,6 +383,7 @@ ol.sm-checks>li p{margin:.3rem 0 0}
 .plug label{display:block;grid-column:1/-1;font-weight:700;color:var(--accent)}
 .plug label small{display:block;font-weight:400;color:var(--muted)}
 .plug input,.plug select,.numrow input{width:100%;min-height:44px;padding:.5rem .65rem;border:1.5px solid var(--line-strong);border-radius:6px;background:var(--surface);color:var(--ink);font:inherit;font-family:var(--osn-mono);font-size:1.05rem}
+.plug select{font-family:inherit;font-size:1rem}
 .plug .out{margin-top:1rem}
 .plug .out p{margin:.5rem 0}
 .plug .flag{padding:.6rem .85rem;border-radius:8px;border:1.5px solid var(--bad);background:var(--bad-soft)}
@@ -803,6 +804,7 @@ main>ul:has(>li:first-child>a[href^="#"]:only-child)>li>a{display:inline-flex;al
 <tr><td>200 mg from 125 mg/5 mL</td><td data-l="Right">8&nbsp;mL</td><td data-l="The student has">3.1&nbsp;mL</td><td data-l="What happened">Typed H ÷ D. An estimate catches this.</td><td data-l="Send them to"><a class="xref" href="SM05_Oral_Liquids#s5-4">5.4</a></td></tr>
 <tr><td>125 mcg from 0.05 mg/mL</td><td data-l="Right">2.5&nbsp;mL</td><td data-l="The student has">2500&nbsp;mL</td><td data-l="What happened">Did not match the units.</td><td data-l="Send them to"><a class="xref" href="SM02_Units_and_Conversions#s2-2">2.2</a></td></tr>
 <tr><td>500 mg from a 1 g vial: add 2.5 mL for 334 mg/mL</td><td data-l="Right">1.5&nbsp;mL</td><td data-l="The student has">1.25&nbsp;mL</td><td data-l="What happened">Used the diluent as Q.</td><td data-l="Send them to"><a class="xref" href="SM07_Reconstitution#s7-4">7.4</a></td></tr>
+<tr><td>1250 mg from 500 mg vials: how many vials</td><td data-l="Right">3&nbsp;vials</td><td data-l="The student has">2&nbsp;vials</td><td data-l="What happened">Rounded down. A part vial always means one more.</td><td data-l="Send them to"><a class="xref" href="SM07_Reconstitution#s7-4">7.4</a></td></tr>
 <tr><td>1 mg/kg for 154 lb</td><td data-l="Right">70&nbsp;mg</td><td data-l="The student has">154&nbsp;mg</td><td data-l="What happened">Used pounds as kilograms.</td><td data-l="Send them to"><a class="xref" href="SM08_Weight_Based_Doses#s8-1">8.1</a></td></tr>
 <tr><td>45 mg/kg/day in 2 doses, 20 kg</td><td data-l="Right">450&nbsp;mg</td><td data-l="The student has">900&nbsp;mg</td><td data-l="What happened">Gave the whole day in one dose.</td><td data-l="Send them to"><a class="xref" href="SM08_Weight_Based_Doses#s8-4">8.4</a></td></tr>
 <tr><td>150 mL/kg/day every 3 hours, 2.4 kg</td><td data-l="Right">45&nbsp;mL</td><td data-l="The student has">120&nbsp;mL</td><td data-l="What happened">Divided by 3, not by 8 feeds.</td><td data-l="Send them to"><a class="xref" href="SM08_Weight_Based_Doses#s8-5">8.5</a></td></tr>
@@ -823,19 +825,19 @@ main>ul:has(>li:first-child>a[href^="#"]:only-child)>li>a{display:inline-flex;al
 <tr><th scope="row"><a href="SM01_Start_Here_Find_Plug_Check">Chapter 1</a>: Start Here: Find, Plug, Check</th><td>12</td><td>10</td><td>–</td><td>–</td><td>22</td></tr>
 <tr><th scope="row"><a href="SM02_Units_and_Conversions">Chapter 2</a>: Units and Conversions</th><td>15</td><td>11</td><td>–</td><td>–</td><td>26</td></tr>
 <tr><th scope="row"><a href="SM03_Reading_the_Order_and_the_Label">Chapter 3</a>: Reading the Order and the Label</th><td>13</td><td>13</td><td>–</td><td>8</td><td>34</td></tr>
-<tr><th scope="row"><a href="SM04_The_One_Formula_Tablets_and_Capsules">Chapter 4</a>: The One Formula: Tablets and Capsules</th><td>12</td><td>17</td><td>–</td><td>–</td><td>29</td></tr>
+<tr><th scope="row"><a href="SM04_The_One_Formula_Tablets_and_Capsules">Chapter 4</a>: The One Formula: Tablets and Capsules</th><td>12</td><td>18</td><td>–</td><td>–</td><td>30</td></tr>
 <tr><th scope="row"><a href="SM05_Oral_Liquids">Chapter 5</a>: Oral Liquids</th><td>12</td><td>16</td><td>4</td><td>–</td><td>32</td></tr>
-<tr><th scope="row"><a href="SM06_Injections">Chapter 6</a>: Injections</th><td>14</td><td>19</td><td>3</td><td>–</td><td>36</td></tr>
-<tr><th scope="row"><a href="SM07_Reconstitution">Chapter 7</a>: Reconstitution</th><td>12</td><td>10</td><td>3</td><td>9</td><td>34</td></tr>
-<tr><th scope="row"><a href="SM08_Weight_Based_Doses">Chapter 8</a>: Weight-Based Doses</th><td>13</td><td>14</td><td>3</td><td>–</td><td>30</td></tr>
-<tr><th scope="row"><a href="SM09_Pediatric_Safe_Dose_Ranges">Chapter 9</a>: Pediatric Safe-Dose Ranges</th><td>13</td><td>10</td><td>8</td><td>7</td><td>38</td></tr>
-<tr><th scope="row"><a href="SM10_IV_Pump_Rates_and_Infusion_Time">Chapter 10</a>: IV Pump Rates and Infusion Time</th><td>13</td><td>18</td><td>4</td><td>–</td><td>35</td></tr>
+<tr><th scope="row"><a href="SM06_Injections">Chapter 6</a>: Injections</th><td>14</td><td>20</td><td>3</td><td>–</td><td>37</td></tr>
+<tr><th scope="row"><a href="SM07_Reconstitution">Chapter 7</a>: Reconstitution</th><td>14</td><td>12</td><td>3</td><td>9</td><td>38</td></tr>
+<tr><th scope="row"><a href="SM08_Weight_Based_Doses">Chapter 8</a>: Weight-Based Doses</th><td>13</td><td>15</td><td>3</td><td>–</td><td>31</td></tr>
+<tr><th scope="row"><a href="SM09_Pediatric_Safe_Dose_Ranges">Chapter 9</a>: Pediatric Safe-Dose Ranges</th><td>13</td><td>12</td><td>8</td><td>7</td><td>40</td></tr>
+<tr><th scope="row"><a href="SM10_IV_Pump_Rates_and_Infusion_Time">Chapter 10</a>: IV Pump Rates and Infusion Time</th><td>13</td><td>19</td><td>4</td><td>–</td><td>36</td></tr>
 <tr><th scope="row"><a href="SM11_Gravity_Drip_Rates">Chapter 11</a>: Gravity Drip Rates</th><td>12</td><td>14</td><td>3</td><td>8</td><td>37</td></tr>
-<tr><th scope="row"><a href="SM12_Insulin">Chapter 12</a>: Insulin</th><td>13</td><td>15</td><td>4</td><td>–</td><td>32</td></tr>
-<tr><th scope="row"><a href="SM13_Heparin_and_Other_Infusions">Chapter 13</a>: Heparin and Other Infusions</th><td>13</td><td>17</td><td>10</td><td>8</td><td>48</td></tr>
+<tr><th scope="row"><a href="SM12_Insulin">Chapter 12</a>: Insulin</th><td>13</td><td>17</td><td>4</td><td>–</td><td>34</td></tr>
+<tr><th scope="row"><a href="SM13_Heparin_and_Other_Infusions">Chapter 13</a>: Heparin and Other Infusions</th><td>13</td><td>18</td><td>11</td><td>8</td><td>50</td></tr>
 <tr><th scope="row"><a href="SM14_Intake_and_Output">Chapter 14</a>: Intake and Output</th><td>13</td><td>14</td><td>5</td><td>6</td><td>38</td></tr>
 <tr><th scope="row"><a class="xref" href="SMA_Titrated_Infusions_by_Weight">Appendix A</a>: Titrated Infusions, IV Insulin and Children’s Fluids</th><td>12</td><td>18</td><td>–</td><td>–</td><td>30</td></tr>
-<tr><th scope="row">All</th><td>192</td><td>216</td><td>47</td><td>46</td><td>501</td></tr>
+<tr><th scope="row">All</th><td>194</td><td>227</td><td>48</td><td>46</td><td>515</td></tr>
 </tbody></table></div>
 <p><a href="SM15_The_Survival_Test">Chapter 15</a> has 72 more: Form A and Form B, 30 each, and The Second Check, 12. Appendix B has 9. <a class="xref" href="SM15_The_Survival_Test#endless">Endless Practice</a> makes new questions, and <a class="xref" href="SM15_The_Survival_Test#endless">prints worksheets with an answer key</a>, for as long as a student wants them.</p>
 <p>Some students know the math and still freeze in a test. Send them to <a class="xref" href="SM15_The_Survival_Test#test-day">Your Next Math Test</a>. It has a one-week plan, and what to do when the mind goes blank.</p>

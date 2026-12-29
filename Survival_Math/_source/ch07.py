@@ -20,7 +20,7 @@ def build(shell):
     DN = "D is smaller than H, so the answer must be less than Q. It is."
     UP = "D is bigger than H, so the answer must be more than Q. It is."
     FS = "H and Q come from the final strength."
-    liquid_q(bank, "ceftriaxone 500 mg IV daily", L_CEFTRI_IV, 500, "mg", 100, "mg", 1, 5,
+    liquid_q(bank, "ceftriaxone 500 mg IV daily, for a child", L_CEFTRI_IV, 500, "mg", 100, "mg", 1, 5,
              f"{FS} The 9.6 mL is how much you add. It is not Q. {UP} The dose is half the vial. 1 g is 1000 mg, so the mixed vial holds about 1000 ÷ 100 = 10 mL, and 5 mL is half of that.", give_text="Draw up 5 mL. It is then added to an IV bag or given as your agency’s IV drug guide says.")
     liquid_q(bank, "ceftriaxone 0.9 g IM now", L_CEFTRI_IM, 0.9, "g", 250, "mg", 1, 3.6,
              f"After the fix, the units match. {UP} But 3.6 mL is more than 3 mL in one IM site. That is a red flag: Stop. Recheck. Ask. Here the math is right, so the dose may need two sites. Follow your agency’s policy.", give_text="The answer is 3.6 mL. Before you give it, ask pharmacy or check your agency’s policy about splitting it between two IM sites.", ask="How many mL is the dose?")
@@ -32,7 +32,7 @@ def build(shell):
              f"{FS} The 2.5 mL is how much you add. It is not Q. {UP}")
     liquid_q(bank, "cefazolin 250 mg IM every 8 hours", L_CEFAZ, 250, "mg", 334, "mg", 1, 0.75,
              f"{FS} {DN} Under 1 mL, so use a 1 mL syringe.")
-    liquid_q(bank, "vancomycin 400 mg IV every 12 hours", L_VANCO, 400, "mg", 50, "mg", 1, 8,
+    liquid_q(bank, "vancomycin 400 mg IV every 6 hours, for a child", L_VANCO, 400, "mg", 50, "mg", 1, 8,
              f"{FS} {UP} The dose is less than the whole vial. The mixed vial holds 500 ÷ 50 = 10 mL, and 8 mL is less than that. This is the amount you draw up to add to the IV bag.", give_text="Draw up 8 mL.", ask="How many mL will you draw up to add to the IV bag?")
     liquid_q(bank, "methylprednisolone 80 mg IV daily", L_MP, 80, "mg", 62.5, "mg", 1, 1.3,
              f"{FS} {UP} The dose is less than the whole vial, and 1.3 mL is less than 2 mL.")
@@ -54,6 +54,12 @@ def build(shell):
              "The amount of sterile water that is left in the vial.",
              "The date and time mixed, final strength, discard time and initials."], "d",
             "<strong>D is correct.</strong> The printed label describes the powder, not the mixed drug. The next nurse needs to know when it was mixed, how strong it is, when to throw it away and who mixed it. Then check the label for how long a mixed vial lasts and how to store it. <strong>A is incorrect:</strong> the printed label gives the strength of the powder, not of the mixed drug. It also does not say who mixed it. <strong>B and C are incorrect:</strong> neither tells the next nurse the strength or the age of what is in the vial.")
+    assert 1500 / 1000 == 1.5
+    bank.num("Order: <strong>ampicillin 1.5 g IV every 6 hours</strong>. You have <strong>ampicillin 1 g vials</strong>. How many vials do you need to mix for one dose?", 2, "vial(s)",
+             "<p><b>Find:</b> dose = 1.5 g, amount in one vial = 1 g.</p><p><b>Plug:</b> 1.5 ÷ 1 = 1.5</p><p><b>Round:</b> you cannot open half a vial. Round up to 2.</p><p><b>Check:</b> 1 vial holds 1 g, which is too little. 2 vials hold 2 g, which is enough. You will not use all of the second one. More than one vial is a red flag, so recheck the order. Here it is right.</p><p><b>Mix 2 vials.</b></p>")
+    bank.q[-1]["slips"] = [[1.5, "The math is right, but you cannot open half a vial. Round up to a whole vial."], [1, "One vial holds only 1 g. The dose is 1.5 g, so round up, not down."]]
+    liquid_q(bank, "cefazolin 2 g IV before surgery", L_CEFAZ, 2, "g", 334, "mg", 1, 6,
+             "One vial holds 1 g, so mix 2 vials, each with its own 2.5 mL. Each mixed vial holds about 3 mL, so 6 mL is all of both. 5.988 rounds to 6.0. Write 6, with no zero at the end. More than one vial is a red flag, so recheck the order. Here it is right.", ask="How many mL will you draw up in all?", give_text="Mix 2 vials. Draw up 6 mL in all. It is then diluted, as your agency’s IV drug guide says.")
 
     outcomes = f"""<h2>What You Will Be Able To Do</h2>
 <p>When you finish this chapter and its practice questions, you will be able to:</p>
@@ -61,6 +67,7 @@ def build(shell):
 <li>Read the mixing instructions on a label.</li>
 <li><strong>Find</strong> H and Q in the final strength.</li>
 <li><strong>Plug</strong> them into the one formula, and round at the end.</li>
+<li>Work out how many vials a big dose needs.</li>
 <li><strong>Check</strong> the answer and label what you mixed.</li>
 </ol>
 <p>The math is the same as {ch_link(5)} and {ch_link(6)}.</p>"""
@@ -98,7 +105,7 @@ def build(shell):
 </div>"""
 
     ex1 = liquid_example(1, "An IV antibiotic", "The dose is part of a vial.",
-                         "ceftriaxone 750 mg IV daily", "ceftriaxone 1 g vial<br>Add 9.6 mL sterile water for injection<br>Final strength: 100 mg/mL",
+                         "ceftriaxone 750 mg IV daily, for a child", "ceftriaxone 1 g vial<br>Add 9.6 mL sterile water for injection<br>Final strength: 100 mg/mL",
                          750, "mg", 100, "mg", 1, 7.5,
                          "<p>H and Q came from the final strength, not from the 9.6 mL.</p><p>The units match: mg and mg.</p><p>750 mg is three quarters of a 1 g vial. 1 g is 1000 mg, so the mixed vial holds about 1000 ÷ 100 = 10 mL. 7.5 mL is three quarters of that. That makes sense.</p>",
                          "Draw up 7.5 mL. It is then added to an IV bag or given as your agency’s IV drug guide says.", find_extra="<p>The 1 g and the 9.6 mL are not used in the formula.</p>")
@@ -134,10 +141,27 @@ def build(shell):
                          400, "mg", 250, "mg", 5, 8,
                          "<p>The strength after mixing is 250 mg in 5 mL, so Q is 5 mL.</p><p>D is bigger than H, so the answer must be more than 5 mL. It is.</p><p>Shake the bottle before you measure. Use an oral syringe.</p>",
                          "Give 8 mL.")
+    assert 1250 / 500 == 2.5 and 1250 / 50 == 25 and 500 / 50 == 10 and 25 - 2 * 10 == 5
+    F_VIALS = sform("How many vials?", ["Dose ÷ Amount in one vial = Vials"], "Round up to a whole vial.")
+    ex6 = ex("ex6", 6, "More than one vial", "The dose is bigger than the amount in one vial.", [
+        ("Fix", "<p>The order is in g. The label is in mg.</p>" + keys(["1.25", "×", "1000"], "1250") + "<p>Now D = 1250 mg.</p>"),
+        ("Vials", keys(["1250", "÷", "500"], "2.5") + "<p>Round up. You need 3 vials.</p><p>Add 10 mL of sterile water to each one.</p>"),
+        ("Find", "<p>D = 1250 mg</p><p>H = 50 mg</p><p>Q = 1 mL</p>"),
+        ("Plug", keys(["1250", "÷", "50", "×", "1"], "25")),
+        ("Check", "<p>Each mixed vial holds 500 ÷ 50 = 10 mL. Two vials hold only 20 mL, so two are not enough. Three hold 30 mL.</p><p>25 mL is two full vials and half of the third.</p><p>More than one vial is a red flag. Recheck the order. Here it is right.</p>"),
+        ("Answer", give("Mix 3 vials. Draw up 25 mL in all.") + "<p>It is then added to an IV bag as ordered.</p>"),
+    ], cards=pair("vancomycin 1.25 g IV every 12 hours", "vancomycin 500 mg vial<br>Add 10 mL sterile water for injection<br>Final strength: 50 mg/mL"))
     s74 = f"""<h2>7.4 Worked Examples</h2>
 <p>Mix first. Then the same formula and the same three steps.</p>
 {ex2}{beside(ex3, fig("fig_ch07_space", "Figure 7.2", "Example 3: the powder takes up space, so the vial holds more than you added. The drug is mixed all through it.",
-     "Two containers with the same mL scale. You add 2.5 mL: the first is filled to 2.5. You get about 3 mL: the second is filled to 3, and the top 0.5 mL is marked as more than you added. The drug is mixed all through the liquid. Below, with the diluent as Q: 500 ÷ 1000 × 2.5 = 1.25 mL, which is too little drug. With the final strength, 334 mg/mL: 500 ÷ 334 × 1 = 1.4970…, which rounds to 1.5 mL. Half the drug is half of the 3 mL."))}{ex4}{ex5}"""
+     "Two containers with the same mL scale. You add 2.5 mL: the first is filled to 2.5. You get about 3 mL: the second is filled to 3, and the top 0.5 mL is marked as more than you added. The drug is mixed all through the liquid. Below, with the diluent as Q: 500 ÷ 1000 × 2.5 = 1.25 mL, which is too little drug. With the final strength, 334 mg/mL: 500 ÷ 334 × 1 = 1.4970…, which rounds to 1.5 mL. Half the drug is half of the 3 mL."))}{ex4}{ex5}
+<h3>When one vial is not enough</h3>
+<p>Powder vials come in only a few sizes. A big dose can need more than one. Before you mix, find out how many.</p>
+{F_VIALS}
+<p>Both amounts must be in the same unit. If the answer is not a whole number, <strong>always round up</strong>. This is not the usual rounding rule: 2.1 vials means 3 vials.</p>
+{box("clinical-safety", "Mix each vial by itself", "<p>Every vial gets the full amount of diluent on its label. Do not mix one vial with extra water to make up the volume. Water does not add drug.</p><p>In this book, a dose that needs more than one vial is a red flag. With powders it is often right, but recheck the order first. Then ask pharmacy if there is a bigger vial.</p>")}
+{beside(ex6, fig("fig_ch07_vials", "Figure 7.3", "Example 6: 2.5 vials means you mix 3. Each vial gets its own 10 mL of diluent.",
+     "Three vials side by side. Each one is labelled 500 mg and was mixed with 10 mL. The first and second are used up: draw up 10 mL from each. The third is half used: draw up 5 mL, and 5 mL is left over. Below: 10 + 10 + 5 = 25 mL. The formula gives the same answer: 1250 ÷ 50 × 1 = 25 mL."))}"""
 
     s75 = f"""<h2>7.5 Survival Checks</h2>
 <p>Ask these five questions every time.</p>
@@ -145,7 +169,7 @@ def build(shell):
     ("Right diluent, right amount?", ["Use the liquid the label names, in the amount the label gives. A different amount makes a different strength."]),
     ("Did you use the final strength?", ["H and Q come from the final strength. The amount in the vial is not H. The amount of diluent is not Q."]),
     ("Do the units match?", [f"mg with mg. If the order is in g and the final strength is in mg, change D to mg first. See {ch_link(2)}."]),
-    ("Does the size make sense?", ["Compare the dose to the whole vial. Half the vial should be about half of the mixed volume. To find the mixed volume, change the amount in the vial to the unit of H first (1 g = 1000 mg). Then divide by H, the amount in 1 mL: 1000 ÷ 100 = 10 mL.",
+    ("Does the size make sense?", ["Compare the dose to the whole vial. Half the vial should be about half of the mixed volume. To find the mixed volume, change the amount in the vial to the unit of H first (1 g = 1000 mg). Then divide by H, the amount in 1 mL: 1000 ÷ 100 = 10 mL.", "Is the dose bigger than the whole vial? Then one vial is not enough. Go back to <a href=\"#s7-4\">7.4</a>.",
                                    f"Check the route too, as in {ch_link(6)}: more than 3 mL in one IM site is a red flag."]),
     ("Is the vial labelled and in date?", ["Most powder vials, like the ones in this chapter, are single-dose. Use a single-dose vial once. Throw the rest away. Keep what is left only if the label says multiple-dose and your agency allows it.", "Will you keep what is left in a multiple-dose vial? Write the date and time you mixed it, the final strength, the date and time to throw it away, and your initials.",
                                            "Check the label for how long the mixed drug lasts and how to store it. If it is past that time, do not use it."]),
@@ -162,6 +186,7 @@ def build(shell):
 <li>Order 500 mg. Final strength 334 mg in 1 mL. Route IM. Watch the rounding.</li>
 <li>Order 1 g. Final strength 250 mg in 1 mL. Route IM. What two things does the tool tell you?</li>
 <li>Order 400 mg. Final strength 250 mg in 5 mL. Route by mouth.</li>
+<li>Order 1250 mg. Final strength 50 mg in 1 mL. One vial holds 500 mg. Route IV. How many vials?</li>
 </ul>"""
 
     summary = f"""<h2>Survival Card</h2>
@@ -171,17 +196,17 @@ def build(shell):
 <ul><li>Use the diluent the label names.</li><li>Add the amount the label gives.</li><li>Mix until the powder is fully dissolved.</li></ul>
 <h3>Then the formula</h3>
 {FORMULA}
-<ul><li>H and Q come from the <strong>final strength</strong>.</li><li>The amount in the vial is not H.</li><li>The amount of diluent is not Q.</li></ul>
+<ul><li>H and Q come from the <strong>final strength</strong>.</li><li>The amount in the vial is not H.</li><li>The amount of diluent is not Q.</li><li>How many vials? Dose ÷ amount in one vial. Round <strong>up</strong>. Mix each vial by itself.</li></ul>
 <h3>The five survival checks</h3>
 <ol><li>Right diluent, right amount?</li><li>Did you use the final strength?</li><li>Do the units match?</li><li>Does the size make sense? Compare the dose to the whole vial.</li><li>Is the vial labelled and in date? Single-dose: use it once and throw the rest away. Keeping a multiple-dose vial: date and time mixed, final strength, discard time, your initials.</li></ol>
 <h3>Red flags</h3>
-<ul><li>More than 3 mL in one IM site.</li></ul>
+<ul><li>More than 3 mL in one IM site.</li><li>A dose that needs more than one vial. It may be right. Recheck first.</li></ul>
 <p class="sm-say">A red flag means: Stop. Recheck. Ask.</p>
 </div>
 {next_row(N)}"""
 
     practice = """<p>Each label gives the mixing instructions and the final strength. Use the final strength. Round once, at the end: two decimal places for under 1 mL, one decimal place for 1 mL or more. Every question shows the full solution.</p>
-<p>Questions 11 and 12 are about the diluent and about labelling.</p>"""
+<p>Questions 11 and 12 are about the diluent and about labelling. Questions 13 and 14 need more than one vial.</p>"""
 
 
     terms = [

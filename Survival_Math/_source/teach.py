@@ -40,7 +40,7 @@ def weeks():
 # the problem, the right answer, a wrong answer, what the student did, where to send them
 def slips():
     w = lambda v, u: f"{v}&nbsp;{u}"
-    ok = [(rnd(200 / 125 * 5, 1), 8), (rnd(200 / 125, 1), 1.6), (rnd(125 / 200 * 5, 1), 3.1), (rnd(.125 / .05, 1), 2.5), (rnd(125 / .05, 1), 2500), (rnd(500 / 334, 1), 1.5), (rnd(500 / 1000 * 2.5, 2), 1.25),
+    ok = [(rnd(200 / 125 * 5, 1), 8), (rnd(200 / 125, 1), 1.6), (rnd(125 / 200 * 5, 1), 3.1), (rnd(.125 / .05, 1), 2.5), (rnd(125 / .05, 1), 2500), (rnd(500 / 334, 1), 1.5), (rnd(500 / 1000 * 2.5, 2), 1.25), (-(-1250 // 500), 3),
           (70 * 1, 70), (154 * 1, 154), (20 * 45 / 2, 450), (20 * 45, 900), (rnd(100 / 30 * 60, 0), 200), (rnd(100 / 30, 0), 3), (rnd(1000 * 15 / 480, 0), 31), (1000 * 15 / 8, 1875),
           (rnd((1000 / 150 - 6) * 60, 0), 40), (rnd(1300 / 25000 * 250, 0), 13), (rnd(1300 / 25000 * 500, 0), 26), (rnd(1 / 450 * 250 * 60, 0), 33), (rnd(1 / 450 * 250, 0), 1),
           (rnd(277.5 / 165 * 60, 0), 101), (rnd(290 / 3, 0), 97), (rnd(2.4 * 150 / 8, 9), 45), (rnd(2.4 * 150 / 3, 9), 120), (rnd(19 * .2, 1), 3.8), (rnd(31 * .2, 1), 6.2)]
@@ -51,6 +51,7 @@ def slips():
         ["200 mg from 125 mg/5 mL", w(8, "mL"), w(3.1, "mL"), "Typed H ÷ D. An estimate catches this.", sec(5, 4)],
         ["125 mcg from 0.05 mg/mL", w(2.5, "mL"), w(2500, "mL"), "Did not match the units.", sec(2, 2)],
         ["500 mg from a 1 g vial: add 2.5 mL for 334 mg/mL", w(1.5, "mL"), w(1.25, "mL"), "Used the diluent as Q.", sec(7, 4)],
+        ["1250 mg from 500 mg vials: how many vials", w(3, "vials"), w(2, "vials"), "Rounded down. A part vial always means one more.", sec(7, 4)],
         ["1 mg/kg for 154 lb", w(70, "mg"), w(154, "mg"), "Used pounds as kilograms.", sec(8, 1)],
         ["45 mg/kg/day in 2 doses, 20 kg", w(450, "mg"), w(900, "mg"), "Gave the whole day in one dose.", sec(8, 4)],
         ["150 mL/kg/day every 3 hours, 2.4 kg", w(45, "mL"), w(120, "mL"), "Divided by 3, not by 8 feeds.", sec(8, 5)],

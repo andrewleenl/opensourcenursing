@@ -130,7 +130,7 @@ def L(n, text=None):
 
 FORMULAS = [
     [L(2), "Changing units", "Big unit to small unit: × 1000<br>Small unit to big unit: ÷ 1000<br>lb ÷ 2.2 = kg<br>hours × 60 = minutes<br>minutes ÷ 60 = hours<br>percent = g in 100 mL<br>1:1000 = 1 mg/mL; 1:10 000 = 0.1 mg/mL (Chapter 3)"],
-    [f"{L(4)} to {L(7)}", "Tablets, capsules, puffs, patches, oral liquids, injections and mixed powders", "D ÷ H × Q = amount to give<br>D = dose ordered, H = dose on hand, Q = what H comes in. H and Q come from the same strength.<br>Backwards: mL ÷ Q × H = dose given<br>Supply: one dose × doses in a day × days<br>Waste: vial amount − amount you give<br>Mixed powder: H and Q come from the final strength. The amount of diluent is not Q."],
+    [f"{L(4)} to {L(7)}", "Tablets, capsules, puffs, patches, oral liquids, injections and mixed powders", "D ÷ H × Q = amount to give<br>D = dose ordered, H = dose on hand, Q = what H comes in. H and Q come from the same strength.<br>Backwards: mL ÷ Q × H = dose given<br>Supply: one dose × doses in a day × days<br>Waste: vial amount − amount you give<br>Mixed powder: H and Q come from the final strength. The amount of diluent is not Q.<br>How many vials: dose ÷ amount in one vial. Round up to a whole vial."],
     [L(8), "A dose by weight", "kg × dose per kg = dose<br>For a daily dose: kg × dose per kg ÷ doses in a day = each dose<br>A baby’s feed: kg × mL per kg ÷ feeds in a day = each feed (total fluid: take away the IV first)<br>Every 12 h: 2. Every 8 h: 3. Every 6 h: 4. Every 4 h: 6. Every 3 h: 8.<br>Need mL? The answer is D. Then D ÷ H × Q."],
     [L(9), "A safe range for a child", "kg × low dose per kg = lowest safe dose<br>kg × high dose per kg = highest safe dose<br>Is the order in between?<br>Range per day? ordered dose × doses in a day = daily total. Compare that.<br>The maximum always wins."],
     [L(10), "An IV pump, and how long a bag will last", "mL ÷ hours = mL/h<br>mL ÷ minutes × 60 = mL/h<br>mL ÷ mL/h = hours<br>part of an hour × 60 = minutes<br>The rate changes: mL left ÷ minutes left × 60 = new mL/h<br>IV push: mL in the syringe ÷ minutes = mL each minute<br>mL each minute ÷ 4 = mL every 15 seconds<br>mL in the tubing ÷ total mL in the bag × 100 = % of the dose left behind<br>Finish time: add the hours, then the minutes. 60 minutes or more: subtract 60, add 1 hour. Past 2359: subtract 2400."],
@@ -199,7 +199,9 @@ sheet = shell.head(f"Formula Sheet · {BOOK}",
 <h2>Writing a dose safely</h2>
 {table("Safe and unsafe ways to write a dose", ["Write this", "Never this", "What can go wrong"], [
     ["0.5 mg", ".5 mg", "It is read as 5 mg."], ["5 mg", "5.0 mg", "It is read as 50 mg."], ["mcg", "µg", "It is read as mg."],
-    ["units", "U or IU", "U is read as a zero or a 4. IU is read as IV or as 10."], ["mL", "cc", "It is read as U (units)."], ["daily", "QD or OD", "QD is read as QID. OD is read as “right eye”."],
+    ["units", "U or IU", "U is read as a zero. IU is read as IV or as 10."], ["mL", "cc", "It is read as 00 or as U (units)."], ["daily", "QD or OD", "QD is read as QID. OD is read as “right eye”."],
+    ["every other day", "QOD or EOD", "It is read as daily, or as four times a day."], ["for 7 days", "x 7d or 7/7", "The d is read as doses. 7/7 is read as weeks."],
+    ["2 tablets", "ii tablets", "It is read as 11."], ["morphine", "MS or MSO4", "It is mistaken for a different drug."], ["more than, less than", "&gt; or &lt;", "One is mistaken for the other, or for a number."],
 ])}
 <p class="note">From the ISMP Canada Do Not Use list (Institute for Safe Medication Practices Canada, 2025). The full reference is under References on the <a class="xref" href="{FILES[1]}#about">About This Book</a> page of every chapter.</p>
 </section><section>
@@ -209,6 +211,7 @@ sheet = shell.head(f"Formula Sheet · {BOOK}",
     ["Tablets and capsules", "Do not round", "Whole tablets, or halves of scored tablets"],
     ["Liquid or injection, 1 mL or more", "One decimal place", "1.875 mL becomes 1.9 mL"],
     ["Liquid or injection, under 1 mL", "Two decimal places", "0.342 mL becomes 0.34 mL"],
+    ["Powder vials to mix", "Always round up", "2.1 vials becomes 3 vials"],
     ["IV pump rate", "Whole number", "83.33 mL/h becomes 83 mL/h. Your agency may use tenths."],
     ["Gravity drip rate", "Whole number", "31.25 becomes 31 drops/min"],
     ["Weight changed from pounds", "One decimal place", "84.09 kg becomes 84.1 kg"],
