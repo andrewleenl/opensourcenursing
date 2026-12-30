@@ -56,11 +56,13 @@ Enhanced Recovery After Surgery (ERAS) bundles care that limits the response: te
 
   d.part("Before surgery");
   S({ k: "7.2 Preoperative assessment", t: "Six questions that prevent disasters", max: 22, body: [
-    { steps: ["**Past anesthetics:** any problem, for them or blood relatives?", "**Heart and lungs:** chest pain, stents, snoring, smoking?", "**Allergies:** latex, chlorhexidine, tape, antibiotics?", "**Everything they take,** including cannabis and alcohol", "**Last solid food, last clear fluid:** what time?", "**Thinking, walking,** and who helps at home?"], cols: 2 },
+    { steps: ["**Past anesthetics:** any problem, for them or blood relatives?", "**Heart and lungs:** chest pain, stents, pacemaker, snoring, smoking?", "**Allergies:** latex, chlorhexidine, tape, antibiotics?", "**Everything they take,** including cannabis and alcohol", "**Last solid food, last clear fluid:** what time?", "**Thinking, walking,** and who helps at home?"], cols: 2 },
     { box: "safety", b: "A relative with an **unexplained high fever or death** under anesthesia? Tell the anesthesia provider." }], src: "From Table 7.6 of the chapter.",
     n: `A family history like that may mean malignant hyperthermia susceptibility.
 
-Also ask about stroke, heart failure, the ability to climb two flights of stairs, COPD, asthma, daytime sleepiness and witnessed pauses in breathing. Sleep apnea raises opioid risk. For diabetes, ask the type, usual glucose, A1C and awareness of low glucose. Ask about the type of allergic reaction. Record vital signs, weight, SpO₂ on room air, skin, and loose teeth or dentures. Ask about goals of care, substitute decision-maker, interpreter needs, and cultural or spiritual practices.
+Also ask about stroke, heart failure, the ability to climb two flights of stairs, COPD, asthma, daytime sleepiness and witnessed pauses in breathing. Sleep apnea raises opioid risk. For diabetes, ask the type, usual glucose, A1C and awareness of low glucose. Ask about the type of allergic reaction. Ask about metal or devices in the body: a pacemaker, an implantable cardioverter-defibrillator (ICD), joint or other implants, and piercings. Electrosurgery can disturb a cardiac device, and metal jewellery can burn the skin. Tell the operating room team early. Record vital signs, weight, SpO₂ on room air, and loose teeth or dentures. Check the skin for rashes, infection, cuts, bruises and skin tears, and report broken or infected skin near the incision site. Ask about goals of care, substitute decision-maker, interpreter needs, and cultural or spiritual practices.
+
+Before the client leaves for the operating room, jewellery, piercings, contact lenses, dentures, glasses and hearing aids are removed or kept as policy directs.
 
 ASA Physical Status runs from I (healthy) to VI (brain-dead organ donor); E marks an emergency. ASA III is severe systemic disease with substantive functional limitation.
 
@@ -177,7 +179,7 @@ Advanced, optional for PN students: dantrolene [skeletal muscle relaxant; ryanod
 
 If a blocked airway is not immediately relieved, call for help. Laryngospasm causes high-pitched stridor or silent obstruction and needs the anesthesia provider at once.
 
-For low blood pressure with bleeding: check the dressing and drains, lower the head of the bed, give a fluid bolus per order. For a high block: fluids and a vasopressor per order.
+A drain that suddenly fills with blood is an early sign of bleeding. For low blood pressure with bleeding: check the dressing and drains, lower the head of the bed, give a fluid bolus per order. For a high block: fluids and a vasopressor per order.
 
 After naloxone [opioid antagonist], monitor for renarcotization: it can wear off before the opioid.
 
