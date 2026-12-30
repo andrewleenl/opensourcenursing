@@ -1,8 +1,8 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
   <url><loc>https://opensourcenursing.ca/</loc><lastmod>2026-12-29</lastmod></url>
-  <url><loc>https://opensourcenursing.ca/ehrsim</loc><lastmod>2026-12-24</lastmod></url>
-  <url><loc>https://opensourcenursing.ca/ehrsim-fr</loc><lastmod>2026-12-24</lastmod></url>
+  <url><loc>https://opensourcenursing.ca/ehrsim</loc><lastmod>2026-12-26</lastmod></url>
+  <url><loc>https://opensourcenursing.ca/ehrsim-fr</loc><lastmod>2026-12-26</lastmod></url>
   <url><loc>https://opensourcenursing.ca/Medical-Surgical_Nursing/Ch01_MedSurg_Nursing_in_Canada</loc><lastmod>2026-12-28</lastmod></url>
   <url><loc>https://opensourcenursing.ca/Medical-Surgical_Nursing/Ch02_Equity_Cultural_Safety_Indigenous_Health</loc><lastmod>2026-12-28</lastmod></url>
   <url><loc>https://opensourcenursing.ca/Medical-Surgical_Nursing/Ch03_Fluids_Electrolytes_Acid_Base</loc><lastmod>2026-12-28</lastmod></url>
@@ -30,8 +30,8 @@
   <url><loc>https://opensourcenursing.ca/Medical-Surgical_Nursing/Ch25_Lower_Gastrointestinal_Disorders</loc><lastmod>2026-12-28</lastmod></url>
   <url><loc>https://opensourcenursing.ca/Medical-Surgical_Nursing/Ch26_Liver_Biliary_and_Pancreatic_Disorders</loc><lastmod>2026-12-28</lastmod></url>
   <url><loc>https://opensourcenursing.ca/Medical-Surgical_Nursing/Ch27_Acute_Kidney_Injury_and_Chronic_Kidney_Disease</loc><lastmod>2026-12-28</lastmod></url>
-  <url><loc>https://opensourcenursing.ca/Medical-Surgical_Nursing/Ch28_Urinary_Tract_and_Prostate_Disorders</loc><lastmod>2026-12-28</lastmod></url>
-  <url><loc>https://opensourcenursing.ca/Medical-Surgical_Nursing/Ch29_Reproductive_and_Breast_Health_in_Adult_Care</loc><lastmod>2026-12-28</lastmod></url>
+  <url><loc>https://opensourcenursing.ca/Medical-Surgical_Nursing/Ch28_Urinary_Tract_and_Prostate_Disorders</loc><lastmod>2026-12-30</lastmod></url>
+  <url><loc>https://opensourcenursing.ca/Medical-Surgical_Nursing/Ch29_Reproductive_and_Breast_Health_in_Adult_Care</loc><lastmod>2026-12-30</lastmod></url>
   <url><loc>https://opensourcenursing.ca/Medical-Surgical_Nursing/Ch30_Neurologic_Assessment_and_Increased_Intracranial_Pressure</loc><lastmod>2026-12-28</lastmod></url>
   <url><loc>https://opensourcenursing.ca/Medical-Surgical_Nursing/Ch31_Stroke</loc><lastmod>2026-12-28</lastmod></url>
   <url><loc>https://opensourcenursing.ca/Medical-Surgical_Nursing/Ch32_Traumatic_Brain_and_Spinal_Cord_Injury_and_Chronic_Neurologic_Disorders</loc><lastmod>2026-12-28</lastmod></url>
@@ -43,23 +43,23 @@
   <url><loc>https://opensourcenursing.ca/Survival_Math/</loc><lastmod>2026-12-28</lastmod></url>
   <url><loc>https://opensourcenursing.ca/Survival_Math/SM01_Start_Here_Find_Plug_Check</loc><lastmod>2026-12-29</lastmod></url>
   <url><loc>https://opensourcenursing.ca/Survival_Math/SM02_Units_and_Conversions</loc><lastmod>2026-12-29</lastmod></url>
-  <url><loc>https://opensourcenursing.ca/Survival_Math/SM03_Reading_the_Order_and_the_Label</loc><lastmod>2026-12-29</lastmod></url>
-  <url><loc>https://opensourcenursing.ca/Survival_Math/SM04_The_One_Formula_Tablets_and_Capsules</loc><lastmod>2026-12-29</lastmod></url>
-  <url><loc>https://opensourcenursing.ca/Survival_Math/SM05_Oral_Liquids</loc><lastmod>2026-12-29</lastmod></url>
-  <url><loc>https://opensourcenursing.ca/Survival_Math/SM06_Injections</loc><lastmod>2026-12-29</lastmod></url>
-  <url><loc>https://opensourcenursing.ca/Survival_Math/SM07_Reconstitution</loc><lastmod>2026-12-29</lastmod></url>
-  <url><loc>https://opensourcenursing.ca/Survival_Math/SM08_Weight_Based_Doses</loc><lastmod>2026-12-29</lastmod></url>
-  <url><loc>https://opensourcenursing.ca/Survival_Math/SM09_Pediatric_Safe_Dose_Ranges</loc><lastmod>2026-12-29</lastmod></url>
-  <url><loc>https://opensourcenursing.ca/Survival_Math/SM10_IV_Pump_Rates_and_Infusion_Time</loc><lastmod>2026-12-29</lastmod></url>
-  <url><loc>https://opensourcenursing.ca/Survival_Math/SM11_Gravity_Drip_Rates</loc><lastmod>2026-12-29</lastmod></url>
-  <url><loc>https://opensourcenursing.ca/Survival_Math/SM12_Insulin</loc><lastmod>2026-12-29</lastmod></url>
-  <url><loc>https://opensourcenursing.ca/Survival_Math/SM13_Heparin_and_Other_Infusions</loc><lastmod>2026-12-29</lastmod></url>
-  <url><loc>https://opensourcenursing.ca/Survival_Math/SM14_Intake_and_Output</loc><lastmod>2026-12-29</lastmod></url>
-  <url><loc>https://opensourcenursing.ca/Survival_Math/SM15_The_Survival_Test</loc><lastmod>2026-12-29</lastmod></url>
-  <url><loc>https://opensourcenursing.ca/Survival_Math/SMA_Titrated_Infusions_by_Weight</loc><lastmod>2026-12-29</lastmod></url>
+  <url><loc>https://opensourcenursing.ca/Survival_Math/SM03_Reading_the_Order_and_the_Label</loc><lastmod>2026-12-30</lastmod></url>
+  <url><loc>https://opensourcenursing.ca/Survival_Math/SM04_The_One_Formula_Tablets_and_Capsules</loc><lastmod>2026-12-30</lastmod></url>
+  <url><loc>https://opensourcenursing.ca/Survival_Math/SM05_Oral_Liquids</loc><lastmod>2026-12-30</lastmod></url>
+  <url><loc>https://opensourcenursing.ca/Survival_Math/SM06_Injections</loc><lastmod>2026-12-30</lastmod></url>
+  <url><loc>https://opensourcenursing.ca/Survival_Math/SM07_Reconstitution</loc><lastmod>2026-12-30</lastmod></url>
+  <url><loc>https://opensourcenursing.ca/Survival_Math/SM08_Weight_Based_Doses</loc><lastmod>2026-12-30</lastmod></url>
+  <url><loc>https://opensourcenursing.ca/Survival_Math/SM09_Pediatric_Safe_Dose_Ranges</loc><lastmod>2026-12-30</lastmod></url>
+  <url><loc>https://opensourcenursing.ca/Survival_Math/SM10_IV_Pump_Rates_and_Infusion_Time</loc><lastmod>2026-12-30</lastmod></url>
+  <url><loc>https://opensourcenursing.ca/Survival_Math/SM11_Gravity_Drip_Rates</loc><lastmod>2026-12-30</lastmod></url>
+  <url><loc>https://opensourcenursing.ca/Survival_Math/SM12_Insulin</loc><lastmod>2026-12-30</lastmod></url>
+  <url><loc>https://opensourcenursing.ca/Survival_Math/SM13_Heparin_and_Other_Infusions</loc><lastmod>2026-12-30</lastmod></url>
+  <url><loc>https://opensourcenursing.ca/Survival_Math/SM14_Intake_and_Output</loc><lastmod>2026-12-30</lastmod></url>
+  <url><loc>https://opensourcenursing.ca/Survival_Math/SM15_The_Survival_Test</loc><lastmod>2026-12-30</lastmod></url>
+  <url><loc>https://opensourcenursing.ca/Survival_Math/SMA_Titrated_Infusions_by_Weight</loc><lastmod>2026-12-30</lastmod></url>
   <url><loc>https://opensourcenursing.ca/Survival_Math/Survival_Math_Formula_Sheet</loc><lastmod>2026-12-29</lastmod></url>
   <url><loc>https://opensourcenursing.ca/Survival_Math/Survival_Math_Glossary</loc><lastmod>2026-12-28</lastmod></url>
-  <url><loc>https://opensourcenursing.ca/Survival_Math/SMB_Other_Ways_to_Do_the_Math</loc><lastmod>2026-12-29</lastmod></url>
+  <url><loc>https://opensourcenursing.ca/Survival_Math/SMB_Other_Ways_to_Do_the_Math</loc><lastmod>2026-12-30</lastmod></url>
   <url><loc>https://opensourcenursing.ca/Survival_Math/Survival_Math_For_Instructors</loc><lastmod>2026-12-28</lastmod></url>
   <url><loc>https://opensourcenursing.ca/Survival_Math/Survival_Math_Index</loc><lastmod>2026-12-28</lastmod></url>
   <url><loc>https://opensourcenursing.ca/Clinical_Nursing_Skills/</loc><lastmod>2026-12-28</lastmod></url>
@@ -84,21 +84,21 @@
   <url><loc>https://opensourcenursing.ca/Clinical_Nursing_Skills/CNS18_Client_Safety</loc><lastmod>2026-12-28</lastmod></url>
   <url><loc>https://opensourcenursing.ca/Clinical_Nursing_Skills/CNS19_Emergency_Response</loc><lastmod>2026-12-28</lastmod></url>
   <url><loc>https://opensourcenursing.ca/Clinical_Nursing_Skills/CNS20_Lifespan</loc><lastmod>2026-12-29</lastmod></url>
-  <url><loc>https://opensourcenursing.ca/games/</loc><lastmod>2026-12-25</lastmod></url>
-  <url><loc>https://opensourcenursing.ca/games/critical-cues/</loc><lastmod>2026-12-25</lastmod></url>
-  <url><loc>https://opensourcenursing.ca/games/rosies-rounds/</loc><lastmod>2026-12-25</lastmod></url>
-  <url><loc>https://opensourcenursing.ca/games/anatomy-cards</loc><lastmod>2026-12-25</lastmod></url>
+  <url><loc>https://opensourcenursing.ca/games/</loc><lastmod>2026-12-26</lastmod></url>
+  <url><loc>https://opensourcenursing.ca/games/critical-cues/</loc><lastmod>2026-12-26</lastmod></url>
+  <url><loc>https://opensourcenursing.ca/games/rosies-rounds/</loc><lastmod>2026-12-26</lastmod></url>
+  <url><loc>https://opensourcenursing.ca/games/anatomy-cards</loc><lastmod>2026-12-26</lastmod></url>
   <url><loc>https://opensourcenursing.ca/errata</loc><lastmod>2026-12-29</lastmod></url>
   <url><loc>https://opensourcenursing.ca/mixed-practice</loc><lastmod>2026-12-28</lastmod></url>
   <url><loc>https://opensourcenursing.ca/medsurg-glossary</loc><lastmod>2026-12-27</lastmod></url>
   <url><loc>https://opensourcenursing.ca/medsurg-competency-map</loc><lastmod>2026-12-29</lastmod></url>
-  <url><loc>https://opensourcenursing.ca/accessibility</loc><lastmod>2026-12-25</lastmod></url>
+  <url><loc>https://opensourcenursing.ca/accessibility</loc><lastmod>2026-12-26</lastmod></url>
   <url><loc>https://opensourcenursing.ca/abbreviations</loc><lastmod>2026-12-27</lastmod></url>
   <url><loc>https://opensourcenursing.ca/practice-test</loc><lastmod>2026-12-28</lastmod></url>
   <url><loc>https://opensourcenursing.ca/medications</loc><lastmod>2026-12-27</lastmod></url>
-  <url><loc>https://opensourcenursing.ca/lab-drill</loc><lastmod>2026-12-25</lastmod></url>
+  <url><loc>https://opensourcenursing.ca/lab-drill</loc><lastmod>2026-12-26</lastmod></url>
   <url><loc>https://opensourcenursing.ca/privacy</loc><lastmod>2026-12-30</lastmod></url>
-  <url><loc>https://opensourcenursing.ca/about</loc><lastmod>2026-12-25</lastmod></url>
+  <url><loc>https://opensourcenursing.ca/about</loc><lastmod>2026-12-26</lastmod></url>
   <url><loc>https://opensourcenursing.ca/instructor-files</loc><lastmod>2026-12-29</lastmod></url>
   <url><loc>https://opensourcenursing.ca/reviewers</loc><lastmod>2026-12-29</lastmod></url>
 </urlset>

@@ -1,6 +1,6 @@
 {
  "Medical-Surgical_Nursing/units/Unit_1_Foundations_of_Canadian_Medical_Surgical_Practice.pdf": {
-  "size": 4069738,
+  "size": 4076870,
   "starts": {
    "Ch01": 10,
    "Ch02": 53,
@@ -11,7 +11,7 @@
   }
  },
  "Medical-Surgical_Nursing/units/Unit_2_Cross_Cutting_Clinical_Priorities_in_Adult_Care.pdf": {
-  "size": 3115400,
+  "size": 3183705,
   "starts": {
    "Ch07": 10,
    "Ch08": 65,
@@ -21,7 +21,7 @@
   }
  },
  "Medical-Surgical_Nursing/units/Unit_3_Respiratory_Nursing_Care.pdf": {
-  "size": 2447521,
+  "size": 2477960,
   "starts": {
    "Ch12": 10,
    "Ch13": 61,
@@ -30,7 +30,7 @@
   }
  },
  "Medical-Surgical_Nursing/units/Unit_4_Cardiovascular_and_Vascular_Nursing_Care.pdf": {
-  "size": 4127866,
+  "size": 4136007,
   "starts": {
    "Ch16": 10,
    "Ch17": 70,
@@ -39,7 +39,7 @@
   }
  },
  "Medical-Surgical_Nursing/units/Unit_5_Hematologic_Immunologic_and_Endocrine_Care.pdf": {
-  "size": 2866724,
+  "size": 2867616,
   "starts": {
    "Ch20": 10,
    "Ch21": 68,
@@ -48,7 +48,7 @@
   }
  },
  "Medical-Surgical_Nursing/units/Unit_6_Gastrointestinal_Hepatic_Biliary_and_Pancreatic_Care.pdf": {
-  "size": 1726581,
+  "size": 1729995,
   "starts": {
    "Ch24": 10,
    "Ch25": 68,
@@ -56,15 +56,15 @@
   }
  },
  "Medical-Surgical_Nursing/units/Unit_7_Renal_Urologic_and_Reproductive_Health_Care.pdf": {
-  "size": 2248261,
+  "size": 2251422,
   "starts": {
    "Ch27": 10,
-   "Ch28": 58,
-   "Ch29": 110
+   "Ch28": 57,
+   "Ch29": 109
   }
  },
  "Medical-Surgical_Nursing/units/Unit_8_Neurologic_and_Cerebrovascular_Nursing_Care.pdf": {
-  "size": 2135090,
+  "size": 2138091,
   "starts": {
    "Ch30": 10,
    "Ch31": 63,
@@ -72,7 +72,7 @@
   }
  },
  "Medical-Surgical_Nursing/units/Unit_9_Musculoskeletal_Integumentary_and_Sensory_Care.pdf": {
-  "size": 2816899,
+  "size": 2827206,
   "starts": {
    "Ch33": 10,
    "Ch34": 61,
@@ -81,25 +81,25 @@
   }
  },
  "Survival_Math/Survival_Math.pdf": {
-  "size": 2947689,
+  "size": 2994835,
   "starts": {
    "SM01": 6,
    "SM02": 19,
-   "SM03": 28,
-   "SM04": 42,
-   "SM05": 58,
-   "SM06": 73,
-   "SM07": 92,
-   "SM08": 110,
-   "SM09": 125,
-   "SM10": 143,
-   "SM11": 162,
-   "SM12": 177,
-   "SM13": 193,
-   "SM14": 218,
-   "SM15": 231,
-   "SMA": 247,
-   "SMB": 264
+   "SM03": 29,
+   "SM04": 43,
+   "SM05": 59,
+   "SM06": 74,
+   "SM07": 93,
+   "SM08": 111,
+   "SM09": 126,
+   "SM10": 144,
+   "SM11": 163,
+   "SM12": 178,
+   "SM13": 194,
+   "SM14": 219,
+   "SM15": 232,
+   "SMA": 248,
+   "SMB": 265
   }
  }
 }
