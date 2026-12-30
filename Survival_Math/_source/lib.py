@@ -178,7 +178,7 @@ MAKING = [
     ("Acknowledgements", [
         "This book relies on work that others share openly: the safety work of the Institute for Safe Medication Practices Canada, Health Canada’s drug information, and Canadian clinical guidelines. "
         "Its typeface, Atkinson Hyperlegible, was made by the Braille Institute for readers with low vision.",
-        "Thank you to Gabrielle Roland, HBSc, MBS | BScN Student, for comments on Chapters 1 and 2."]),
+        "Thank you to Gabrielle Roland, HBSc, MBS (BScN Student), for comments on Chapters 1 and 2. <a href=\"https://opensourcenursing.ca/reviewers#gabrielle-roland\">See how these chapters were reviewed</a>"]),
     ("Version history", [
         "<strong>December 2026.</strong> First edition.",
         "<strong>December 21, 2026.</strong> First edition, revised. A second practice set in every chapter, chart-based cases, a mixed review after each part and a second form of the Survival Test. "

@@ -1,6 +1,8 @@
 """Parts that every chapter shares: the outcomes table, the before-and-after routine and the About page."""
 
-import html as _h, json, os, re
+import html as _h, json, os, re, sys
+sys.path.append(os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", "..", "_tools"))
+import outside_reviews
 
 # The College of Nurses of Ontario documents that the book cites: the year each was published, and its title.
 # In the chapters, write CNO, {y:scope} or CNO ({y:scope}): build.py puts in the year, with a letter when a chapter cites
@@ -133,15 +135,15 @@ def count_originals(ch):
     import figures
     return sum(v[3] == "OWN" for v in figures.FIGS.values())
 
-# People who commented on a chapter and agreed to be named. This is thanks, not a sign-off: a sign-off comes only from REVIEWER_SIGNOFF.md.
-THANKS = {17: "Christine Jung, RN"}
+# People who commented on a chapter and agreed to be named are in _tools/chapter_reviews.json. This is thanks, not a sign-off: a sign-off comes only from REVIEWER_SIGNOFF.md.
 
 def about(ch, title, originals=0):
+    code = f"CNS{ch:02d}"
     originals = count_originals(ch)                          # counted, so that the sentence stays true when figures change
     num = {1: "one original diagram is", 2: "two original diagrams are", 3: "three original diagrams are", 4: "four original diagrams are",
            5: "five original diagrams are", 6: "six original diagrams are"}.get(originals, f"{originals} original diagrams are")
     own = f" The {num} part of the chapter and share{'s' if originals == 1 else ''} its licence." if originals else ""
-    thanks = f"<h3>Acknowledgement</h3>\n<p>Thank you to {THANKS[ch]}, for comments on this chapter.</p>\n" if ch in THANKS else ""
+    thanks = f"<h3>Acknowledgement</h3>\n<p>Thank you to {outside_reviews.names(code)}, for comments on this chapter. {outside_reviews.link(code, 'https://opensourcenursing.ca/')}</p>\n" if outside_reviews.of(code) else ""
     return f'''<h2 id="about-book">About this book</h2>
 <p><em>Clinical Nursing Skills: A Canadian Open Text</em> is an open textbook of the psychomotor skills that practical nursing and registered nursing students need to meet the College of Nurses of Ontario entry-to-practice competencies. Each skill has numbered steps, with a reason and the evidence for each one, and is illustrated with openly licensed figures.</p>
 <h3>Author</h3>
