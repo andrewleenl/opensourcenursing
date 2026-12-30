@@ -383,6 +383,7 @@ ol.sm-checks>li p{margin:.3rem 0 0}
 .plug label{display:block;grid-column:1/-1;font-weight:700;color:var(--accent)}
 .plug label small{display:block;font-weight:400;color:var(--muted)}
 .plug input,.plug select,.numrow input{width:100%;min-height:44px;padding:.5rem .65rem;border:1.5px solid var(--line-strong);border-radius:6px;background:var(--surface);color:var(--ink);font:inherit;font-family:var(--osn-mono);font-size:1.05rem}
+.plug select{font-family:inherit;font-size:1rem}
 .plug .out{margin-top:1rem}
 .plug .out p{margin:.5rem 0}
 .plug .flag{padding:.6rem .85rem;border-radius:8px;border:1.5px solid var(--bad);background:var(--bad-soft)}
@@ -457,6 +458,9 @@ ol.sm-checks>li p{margin:.3rem 0 0}
 .sm-lv .ti{font-size:1.08rem;font-weight:700;line-height:1.35;color:var(--accent)}
 .sm-lv .ti .badge{vertical-align:.1em}
 .sm-lv .fx{font-size:.95rem;line-height:1.5;color:var(--muted)}
+.sm-dk{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:0 1rem;align-items:center}.sm-lv.sm-dk>a.osn-x-btn{display:inline-flex;padding:.6rem 1rem}
+.sm-lv.sm-dk>a.osn-x-btn:hover{background:var(--accent-soft)}
+@media (max-width:43.75em){.sm-dk{grid-template-columns:minmax(0,1fr)}.sm-lv.sm-dk>a.osn-x-btn{justify-self:start;margin:0 0 .9rem 3.1rem}}
 @media (max-width:43.75em){.sm-lv a{grid-template-columns:2.2rem minmax(0,1fr)}.sm-lv .fx{grid-column:2}}
 /* teaching figures (figures.py): a white plate in both themes, so the drawing and its lettering keep their contrast */
 .sm-fig{margin:1.8rem 0;padding:0;max-width:26rem}
@@ -768,12 +772,13 @@ main>ul:has(>li:first-child>a[href^="#"]:only-child)>li>a{display:inline-flex;al
 <div class="sm-title">
 <div class="sm-cover" aria-hidden="true"><img src="../assets/img/home/clinical-skills-cover-985f72ed.svg" width="612" height="792" alt="" class="sm-svg"></div>
 <div>
-<p class="osn-kicker">OpenSourceNursing.ca · First Edition, January 2027</p>
+<p class="osn-kicker">OpenSourceNursing.ca · Draft for review · First Edition, January 2027</p>
 <h1 class="osn-h1">Clinical Nursing Skills: <span style="white-space:nowrap">A Canadian Open Text</span></h1>
 <p class="osn-by">Andrew Lee, BEd, BN, MN, RN, CCN(C) · Open Source Nursing · CC BY-NC-SA 4.0</p>
 <p class="osn-x-row"><a class="osn-x-btn primary" href="CNS01_Foundations">Start with Chapter 1 ›</a><a class="osn-x-btn" href="Clinical_Nursing_Skills.pdf" download>Download the book (PDF, 18 MB)</a><a class="osn-x-btn" href="reference">Skills A to Z and glossary</a><a class="osn-x-btn" href="Clinical_Nursing_Skills_Checklists.pdf" download>Skill checklists (PDF)</a></p>
 </div></div>
 <p class="osn-lead">167 clinical skills for Canadian practical nursing and registered nursing students, with the reason and the evidence for every step.</p>
+<p><strong>Draft for review.</strong> The author has reviewed all of the clinical content. Outside clinicians have not signed off on the high-risk chapters yet: medications, injections, IV therapy, respiratory care and emergency response. Check each skill against current guidelines and your agency’s policy before you teach or use it. <a class="xref" href="../reviewers">See who has reviewed the chapters</a></p>
 <p class="how-link"><a class="xref" href="#how-to-use">How to use this book</a> is below the chapter list.</p>
 </div>
 <style>.cs-find{margin:1.8rem 0 0}.cs-find label{display:block;margin:0 0 .4rem;font-weight:700;color:var(--osn-hdr-title,#1E3A5F)}.cs-find input{width:100%;max-width:33rem;min-height:44px;padding:.6rem .75rem;border:1.5px solid var(--line-strong,#66768A);border-radius:6px;background:var(--surface);color:var(--ink);font:inherit}.cs-find p{margin:.5rem 0 0;font-size:.9375rem;color:var(--muted)}.cs-find ul{list-style:none;margin:1rem 0 0;padding:0;border-top:2px solid var(--accent)}.cs-find ul:empty{display:none}.cs-find li{margin:0;border-bottom:1px solid var(--line)}.cs-find li a{display:grid;grid-template-columns:3.2rem minmax(0,1fr);align-items:baseline;min-height:44px;padding:.6rem 0;color:var(--accent);font-weight:600;text-decoration:none}.cs-find li a:hover span{text-decoration:underline}.cs-find li b{color:var(--link)}@media print{.cs-find{display:none}}</style>

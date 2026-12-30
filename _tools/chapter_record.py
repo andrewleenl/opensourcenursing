@@ -104,7 +104,8 @@ def _review(page):
             by.append({"name": r["name"], "part": r["scope"], "date": r["date"]})
         if q:
             by.append({"name": q["name"], "part": "Questions and rationales", "date": q["date"]})
-        return {"text": common.reviewed(n), "by": by}
+        label = "Draft for review. No outside clinician has signed off on this chapter yet. " if common.draft(n) else ""
+        return {"text": label + common.reviewed(n), "by": by}
     with open(REVIEWERS, encoding="utf-8") as fh:
         by = json.load(fh)["chapters"].get(os.path.basename(page).split("_")[0], [])
     said = {"Whole chapter": "Signed off", "Critical steps only": "Critical steps signed off", "Questions and rationales": "Questions and rationales signed off"}

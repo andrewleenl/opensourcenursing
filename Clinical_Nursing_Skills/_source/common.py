@@ -107,6 +107,14 @@ def reviewed(ch):
     if q: out += f" Questions and rationales signed off by {_h.escape(q['name'])} on {long_date(q['date'])}."
     return out
 
+HIGH_RISK = (12, 13, 14, 16, 19)   # medications, injections, IV therapy, respiratory care, emergency response
+
+def draft(ch=None):
+    """True while the book is a draft for review: until an outside reviewer has signed off on every HIGH_RISK chapter. With a number: that chapter, unless it is signed off itself.
+    chapter_record.py puts the label on the chapters' first pages, make_contents.py on the contents page. When the book is no longer a draft, take it off index.html (EDITION) and instructor-files.html by hand."""
+    done = {int(n) for n, r in REVIEWERS["chapters"].items() if r["scope"] == "Whole chapter"}
+    return not set(HIGH_RISK) <= done and (ch is None or int(ch) not in done)
+
 def long_date(d):
     y, m, day = d.split("-")
     return f"{'January February March April May June July August September October November December'.split()[int(m) - 1]} {int(day)}, {y}"

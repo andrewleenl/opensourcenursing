@@ -3,7 +3,7 @@ exports.file = require("fs").readdirSync(require("path").join(__dirname, "../../
 exports.caps = {
   f1: "The cardiac conduction system.",
   f3: "Markedly elevated jugular venous pressure in a person with heart failure.",
-  f6: "Landmarks for auscultation. The tricuspid point is drawn on the right here; in practice, listen at the left lower sternal border.",
+  f6: "Landmarks for auscultation, seen from the front: the client’s left is on your right. Erb’s point (3rd space, left sternal border) is not marked.",
   f7: "Placement of the six precordial (chest) leads, V1 to V6.",
   f8: "Components of a normal ECG complex.",
   f9: "Normal sinus rhythm, lead II, 6-second strip.",
@@ -85,9 +85,9 @@ Also check: pitting edema over the shin, and over the sacrum for a client on bed
 Older adults may show a rhythm problem as confusion, falls or fatigue. The Canadian Cardiovascular Society recommends opportunistic screening for AF at age 65 and older (Andrade et al., 2020).` });
   S({ k: "16.1 Auscultation", t: "Lub, dub, and what the extra sounds mean", split: .6, max: 22, left: [
     { table: [["Sound", "What it is"], ["**S1** “lub”", "Mitral and tricuspid valves close. Loudest at the **apex**"], ["**S2** “dub”", "Aortic and pulmonic valves close. Loudest at the **base**"], ["**S3**", "Early diastole, bell at the apex. In older adults, usually a **failing ventricle**"], ["**S4**", "Just before S1: a **stiff ventricle**. Gone in AF"], ["**Murmur**", "Turbulent flow. Report any **new** murmur"]], w: [1.7, 5.4], less: 0 }], right: [{ fig: "f6" }], src: "From section 16.1 of the chapter.",
-    n: `The picture places the tricuspid point to the right of the lower sternum. In practice, listen for the tricuspid valve at the fourth to fifth intercostal space at the left lower sternal border.
+    n: `The picture shows the four valve areas. Erb’s point is not marked: it is in the third intercostal space at the left sternal border, between the pulmonic and tricuspid dots.
 
-Landmarks: aortic, second intercostal space, right sternal border. Pulmonic, second space, left border. Erb's point, third space, left border. Mitral or apex, fifth space, left midclavicular line. They show where each valve is heard best, not where it sits.
+Landmarks: aortic, second intercostal space, right sternal border. Pulmonic, second space, left border. Erb's point, third space, left border. Tricuspid, fourth to fifth space, left border. Mitral or apex, fifth space, left midclavicular line. They show where each valve is heard best, not where it sits.
 
 Listen with the diaphragm, then the bell, in a quiet room. S1 varies in loudness from beat to beat in AF and complete heart block. A soft S3 can be normal in children and young adults.
 
