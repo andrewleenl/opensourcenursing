@@ -4,6 +4,7 @@
     python book_log.py stamp    after writing the entry: tie it to the chapters as built, and copy the log to ..\\..\\errata.html
 
 Write the entry first (newest on top) in changelog.json: {"date": "2026-12-20", "rows": [["Clinical Skills, Ch. 5", "Section 5.6, step 4", "What changed"]]}.
+Add "clinical" as a fourth value when the correction changes what a nurse does, gives, measures or reports.
 If a question is new, or its options or key changed, the newest entry must also say why, one line for each question:
 "questions": {"Q5-02": "why, and that the rationale was read again"}. "stamp" refuses to run without it. question_options.json holds the
 options as they were at the last stamp.
@@ -38,7 +39,9 @@ def problems(chs):
     return [] if START in page and rows(log) in page else ["errata.html does not show the newest change log: run python book_log.py stamp"]
 
 def rows(log):
-    return "\n".join(f'    <tr><td>{e["date"]}</td>' + "".join(f"<td>{c}</td>" for c in r) + "</tr>" for e in log for r in e["rows"])
+    """A fourth value, "clinical", puts the label "Clinical change" beside the chapter (errata.html can show only those rows)."""
+    tag = lambda r: ' <span class="log-tag">Clinical change</span>' if r[3:] == ["clinical"] else ""
+    return "\n".join(f'    <tr><td>{e["date"]}</td><td>{r[0]}{tag(r)}</td>' + "".join(f"<td>{c}</td>" for c in r[1:3]) + "</tr>" for e in log for r in e["rows"])
 
 def stamp():
     d = json.load(open(LOG, encoding="utf-8")); chs = backmatter.chapters(); left = unexplained(chs, d["entries"][0])

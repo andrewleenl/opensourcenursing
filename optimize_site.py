@@ -633,6 +633,29 @@ def jsonld_for(page, text):
     return None
 
 
+# ---------------------------------------------------------------- the description in search results
+def search_words(page, text):
+    """The short description in _tools/search_descriptions.json, in place of the one the page was made with. Search engines cut
+    off a longer one. The same words go to the shared-link previews that repeated the old one, and to the structured data."""
+    global SEARCH_WORDS
+    if SEARCH_WORDS is None:
+        with open("_tools/search_descriptions.json", encoding="utf-8") as fh:
+            SEARCH_WORDS = {f + k: v for f, group in json.load(fh).items() if f != "about" for k, v in group.items()}
+        long = [k for k, v in SEARCH_WORDS.items() if len(v) > 160]
+        assert not long, "search_descriptions.json: over 160 characters: " + ", ".join(long)
+    folder, name = os.path.split(page.replace("\\", "/"))
+    stem = name[:-5]
+    new = next((SEARCH_WORDS[k] for k in ((folder + "/" if folder else "") + n for n in (stem, stem.split("_")[0])) if k in SEARCH_WORDS), None)
+    old = re.search(r'<meta name="description" content="([^"]*)"', text)
+    if not new or not old:
+        return text
+    return re.sub(r'(<meta (?:name="description"|property="og:description"|name="twitter:description") content=")%s(")' % re.escape(old[1]),
+                  lambda m: m[1] + htmlmod.escape(new, quote=True) + m[2], text)
+
+
+SEARCH_WORDS = None
+
+
 # ---------------------------------------------------------------- share images for each chapter
 def og_fonts():
     b = os.path.join(TOOLS_FONTS, "AtkinsonHyperlegibleNext-Bold-latin.ttf")
@@ -2953,6 +2976,7 @@ def site_extras(all_pages, dry):
         if new != text:
             text = new
             done.append("site footer")
+        text = search_words(page, text)
         text, note = share_image(page, text, dry, state)
         if note:
             done.append(note)

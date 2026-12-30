@@ -31,6 +31,10 @@ CSS = """<style id="reviewers-style">
 @media (max-width:36em){.rv dl{grid-template-columns:minmax(0,1fr);gap:0}.rv dd{margin-bottom:8px}}
 </style>
 """
+INVITE = """<h2 id="review">Review a Chapter</h2>
+<p>Nurses, educators and nursing students are welcome to review a chapter. Email Andrew with the chapter you would like to read, and he will send you the review form.</p>
+<div class="btn-row"><a class="btn go" href="mailto:andrew@opensourcenursing.ca?subject=Reviewing%20a%20chapter&amp;body=Name%20and%20credentials%3A%0D%0AWhere%20I%20work%20or%20study%3A%0D%0AChapter%20I%20would%20like%20to%20review%3A%0D%0A">Offer to review a chapter</a></div>
+"""
 day = chapter_record.long_date
 esc = lambda s: html.escape(s, quote=False)
 
@@ -86,6 +90,7 @@ def main():
         mine = [c for c in codes if c[:2] == k]
         if mine:
             body += "<h2>%s</h2>\n%s\n" % (FOLDERS[k][1], "\n".join(chapter(c) for c in mine))
+    body += INVITE
     rest = re.sub(r"(<main\b[^>]*>).*?(</main>)", lambda m: m[1] + "\n" + body + m[2], rest, flags=re.S)
     with open(os.path.join(ROOT, NAME), "w", encoding="utf-8", newline="") as fh:
         fh.write(head + CSS + "</head>" + rest)
