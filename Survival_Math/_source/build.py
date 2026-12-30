@@ -201,7 +201,7 @@ sheet = shell.head(f"Formula Sheet · {BOOK}",
 <h2>Writing a dose safely</h2>
 {table("Safe and unsafe ways to write a dose", ["Write this", "Never this", "What can go wrong"], [
     ["0.5 mg", ".5 mg", "It is read as 5 mg."], ["5 mg", "5.0 mg", "It is read as 50 mg."], ["mcg", "µg", "It is read as mg."],
-    ["units", "U or IU", "U is read as a zero. IU is read as IV or as 10."], ["mL", "cc", "It is read as 00 or as U (units)."], ["daily", "QD or OD", "QD is read as QID. OD is read as “right eye”."],
+    ["units", "U", "It is read as a zero."], ["international units", "IU", "It is read as IV or as 10."], ["mL", "cc", "It is read as 00 or as U (units)."], ["daily", "QD or OD", "QD is read as QID. OD is read as “right eye”."],
     ["every other day", "QOD or EOD", "It is read as daily, or as four times a day."], ["for 7 days", "x 7d or 7/7", "The d is read as doses. 7/7 is read as weeks."],
     ["2 tablets", "ii tablets", "It is read as 11."], ["morphine", "MS or MSO4", "It is mistaken for a different drug."], ["more than, less than", "&gt; or &lt;", "One is mistaken for the other, or for a number."],
 ])}

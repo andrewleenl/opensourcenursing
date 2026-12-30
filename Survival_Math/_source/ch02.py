@@ -162,8 +162,7 @@ def build(shell):
 <p>IV calculations use hours and minutes. One hour is 60 minutes (Table 2.2).</p>
 {table("Table 2.2 Changing hours and minutes", ["To change", "Do this", "Example"], [
     ["hours to minutes", "× 60", "1.5 h = 90 min"],
-    ["minutes to hours", "÷ 60", "30 min = 0.5 h"],
-    ["minutes to hours", "÷ 60", "45 min = 0.75 h"],
+    ["minutes to hours", "÷ 60", "30 min = 0.5 h<br>45 min = 0.75 h"],
 ], row_head=True)}
 <div class="sm-wrap">
 {fig("fig_ch02_clock", "Figure 2.2", "1.5 hours is not 1.3 hours.",
@@ -182,7 +181,7 @@ def build(shell):
     ("Did you go one step at a time?", ["Each step on the ladder is 1000. g to mcg is two steps. Do them one after the other."]),
     ("Is it mg or mcg?", ["Read the unit twice. Mixing up mg and mcg is a one-thousand-times error."]),
     ("Can these units be changed at all?", ["Do not change insulin or heparin units, or mmol, into mg.", f"mg cannot be changed into mL without a label. That is the job of the formula in {ch_link(4)}."]),
-    ("Is it written safely?", [f"Write 0.25, never .25. Write mcg, never µg ({ISMP_CITE})."]),
+    ("Is it written safely?", [f"Write 0.25, never .25. Write 5, never 5.0. Write mcg, never µg ({ISMP_CITE})."]),
 ])}
 {box("clinical-safety", "When a conversion looks wrong", "<ol><li>Stop.</li><li>Say the check out loud: “Smaller unit, bigger number.”</li><li>Clear the calculator and do it again.</li><li>Still unsure? Ask before you use the number.</li></ol>")}"""
 
@@ -219,7 +218,7 @@ def build(shell):
 <h3>Other conversions</h3>
 <ul><li>lb ÷ 2.2 = kg. Round to one decimal place.</li><li>Hours × 60 = minutes. Minutes ÷ 60 = hours.</li></ul>
 <h3>The five survival checks</h3>
-<ol><li>Which way are you going? Smaller unit, bigger number.</li><li>Did you go one step at a time?</li><li>Is it mg or mcg?</li><li>Can these units be changed at all? No for insulin or heparin units. No for mmol.</li><li>Is it written safely? 0.25, never .25.</li></ol>
+<ol><li>Which way are you going? Smaller unit, bigger number.</li><li>Did you go one step at a time?</li><li>Is it mg or mcg?</li><li>Can these units be changed at all? No for insulin or heparin units. No for mmol.</li><li>Is it written safely? Write 0.25, never .25. Write 5, never 5.0.</li></ol>
 <h3>Red flags</h3>
 <ul><li>An answer that looks 1000 times too big or too small.</li></ul>
 <p class="sm-say">A red flag means: Stop. Recheck. Ask.</p>

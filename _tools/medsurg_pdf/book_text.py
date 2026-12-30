@@ -54,6 +54,10 @@ def kind(q):
 ABOUT_MORE = {2: ('A note on this chapter', "Indigenous knowledges belong to the Nations that hold them, and teachings differ from Nation to Nation. Where this chapter describes practices such as smudging or the medicine wheel, it does so only to help nurses support clients who ask for them. Learn from the Indigenous communities, Elders and Indigenous health staff where you practise.")}
 
 
+# People who commented on a chapter and agreed to be named. This is thanks, not a sign-off: a sign-off goes in _tools/reviewers.json.
+THANKS = {7: 'Christine Jung, RN', 16: 'Christine Jung, RN'}
+
+
 def about(meta, h=2):
     """One text for all 36 chapters; h is the level of its headings. The citation is meta.cite."""
     n = int(meta['chapter'])
@@ -63,6 +67,7 @@ def about(meta, h=2):
         ('This chapter', 'Chapter %d: %s. %s.' % (n, esc(meta['title']), esc(meta['version']))),
         ABOUT_MORE.get(n),
         ('Clinical review', (meta.get('review') or {}).get('text', 'The author, Andrew Lee, RN, CCN(C), has reviewed all of the clinical content in this chapter.') + ' <a href="../medsurg-competency-map#made">How this book was made and reviewed</a>'),
+        ('Acknowledgement', 'Thank you to %s, for comments on this chapter.' % THANKS[n]) if n in THANKS else None,
         ('Original authorship', "The text, tables, cases and questions were written for this book. Facts, statistics and guideline recommendations are cited to their sources in the reference list. AI tools were used in the drafting."),
         ('Licence', 'The text of this chapter is licensed under a <a href="https://creativecommons.org/licenses/by-nc-sa/4.0/">Creative Commons Attribution-NonCommercial-ShareAlike 4.0 International (CC BY-NC-SA 4.0)</a> licence. You may share and adapt it for non-commercial purposes if you give appropriate credit, indicate any changes and distribute your adaptations under the same licence.'),
         ('Figures', "The figures are other people's work and are not covered by the chapter licence. Each one carries its own open licence (public domain, CC0, CC BY or CC BY-SA), stated in its caption and in the Figure Credits on the References page. Reuse each figure under its own licence."),

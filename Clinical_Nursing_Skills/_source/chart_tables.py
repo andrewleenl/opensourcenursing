@@ -668,10 +668,10 @@ Tell the operating room about | Loose teeth, caps, bridges. Pacemaker or defibri
 ## 17 checklist Table 17.7
 = The surgical safety checklist: three stops in the operating room
 ^ Stop | When | What the team checks
-1. Briefing | Before anesthesia starts | Two identifiers. Which operation, which side? Consent signed and correct? Allergies? Latex? Last food and drink? Test results and images here? Hard airway, blood loss risk?
+1. Briefing | Before anesthesia starts | Two identifiers. Which operation, which side? Consent signed and correct? Allergies? Latex? Last food and drink? Test results and images here? Hard airway, blood loss risk? Blood typed, crossmatched and ready, if it may be needed?
 2. Time out | Before the incision | Everyone stops. Names and roles. Client, operation and side agreed. Antibiotic given in time? Clot prevention in place? Expected problems?
 3. Debriefing | Before the client leaves | What was done. Sponges, needles and instruments counted. Specimens labelled. Equipment problems. Plan for recovery: pain, bleeding, drains, orders
-* Source: Alberta Health Services (2009). Your preoperative checklist gives the team the facts for the first stop. If one item is missing or does not match, the client waits until it is settled.
+* Sources: Alberta Health Services (2009); Canadian Patient Safety Institute (2009). Your preoperative checklist gives the team the facts for the first stop. If one item is missing or does not match, the client waits until it is settled.
 ## 17 schedule Table 17.9
 = One example of a monitoring schedule after surgery
 ^ When | How often

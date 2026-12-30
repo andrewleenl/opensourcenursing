@@ -196,7 +196,8 @@ def build(shell):
     ["0.5 mg", ".5 mg", "The decimal point is missed. It is read as 5 mg. That is ten times too much."],
     ["5 mg", "5.0 mg", "The decimal point is missed. It is read as 50 mg. That is ten times too much."],
     ["mcg", "µg", "It is read as mg. That is one thousand times too much."],
-    ["units", "U or IU", "U is read as a zero. IU is read as IV or as 10."],
+    ["units", "U", "It is read as a zero."],
+    ["international units", "IU", "It is read as IV or as 10."],
     ["mL", "cc", "It is read as 00 or as U (units)."],
     ["daily", "QD or OD", "QD is read as QID (four times a day). OD is read as “right eye”."],
     ["every other day", "QOD or EOD", "It is read as daily, or as four times a day."],
@@ -205,6 +206,7 @@ def build(shell):
     ["morphine", "MS or MSO4", "It is mistaken for a different drug. Write the full name of every drug."],
     ["more than, less than", "&gt; or &lt;", "One is mistaken for the other, or for a number."],
 ], row_head=True)}
+<p class="note">This is not the whole list. See the full <a href="https://ismpcanada.ca/do-not-use-list/">ISMP Canada Do Not Use list</a>.</p>
 <p class="sm-say">Always a zero in front. Never a zero at the end.</p>
 {box("clinical-safety", "If you cannot read it, do not guess", "<p>If an order uses one of these short forms, or you cannot read a number, stop. Ask the prescriber what was meant. Then follow your agency’s policy for unclear orders.</p>")}"""
 

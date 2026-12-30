@@ -7,7 +7,7 @@ exports.build = d => {
   d.opening({ fig: "walk", topics: ["What surgery does to the body", "Getting the client ready, and keeping them safe", "The first hours: airway, sedation, pain", "Spotting complications on the unit and at home"],
     n: `Welcome to Chapter 7. Every operation is a controlled injury. The surgeon cuts tissue, and the anesthesia provider switches off consciousness, protective reflexes and often breathing.
 
-Most clients recover well. When they do not, the first signs often appear in your observations: a respiratory rate creeping upward, a falling urine output, new confusion at night, or one calf warmer than the other.
+Most clients recover well. When they do not, the first signs often appear in your observations: a respiratory rate creeping upward, a falling urine output, a drain that suddenly fills with blood, new confusion at night, or one calf warmer than the other.
 
 We follow Evelyn Martin from the morning of her bowel surgery to day 3.
 

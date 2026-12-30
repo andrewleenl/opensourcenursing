@@ -133,11 +133,15 @@ def count_originals(ch):
     import figures
     return sum(v[3] == "OWN" for v in figures.FIGS.values())
 
+# People who commented on a chapter and agreed to be named. This is thanks, not a sign-off: a sign-off comes only from REVIEWER_SIGNOFF.md.
+THANKS = {17: "Christine Jung, RN"}
+
 def about(ch, title, originals=0):
     originals = count_originals(ch)                          # counted, so that the sentence stays true when figures change
     num = {1: "one original diagram is", 2: "two original diagrams are", 3: "three original diagrams are", 4: "four original diagrams are",
            5: "five original diagrams are", 6: "six original diagrams are"}.get(originals, f"{originals} original diagrams are")
     own = f" The {num} part of the chapter and share{'s' if originals == 1 else ''} its licence." if originals else ""
+    thanks = f"<h3>Acknowledgement</h3>\n<p>Thank you to {THANKS[ch]}, for comments on this chapter.</p>\n" if ch in THANKS else ""
     return f'''<h2 id="about-book">About this book</h2>
 <p><em>Clinical Nursing Skills: A Canadian Open Text</em> is an open textbook of the psychomotor skills that practical nursing and registered nursing students need to meet the College of Nurses of Ontario entry-to-practice competencies. Each skill has numbered steps, with a reason and the evidence for each one, and is illustrated with openly licensed figures.</p>
 <h3>Author</h3>
@@ -150,7 +154,7 @@ def about(ch, title, originals=0):
 <h3>How this book was made and reviewed</h3>
 <p><strong>This chapter:</strong> {reviewed(ch)}</p>
 <p>{made()}</p>
-<h3>Accessibility</h3>
+{thanks}<h3>Accessibility</h3>
 <p>This chapter is designed to meet the Accessibility for Ontarians with Disabilities Act (AODA) and WCAG 2.1 Level AA. It uses semantic headings, landmarks, descriptive alternative text for every figure, keyboard-operable controls, visible focus indicators, and colour contrast that meets AA requirements in both light and dark themes. If you find an accessibility barrier, please report it.</p>
 <h3>How to cite this chapter</h3>
 <p class="cite">Filled in by optimize_site.py (_tools/chapter_record.py).</p>

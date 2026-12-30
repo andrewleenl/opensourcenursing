@@ -2,6 +2,22 @@
  "about": "Change log of the book, newest first. Add an entry for every build that changes a chapter, then run python book_log.py stamp. See book_log.py.",
  "entries": [
   {
+   "date": "2026-12-29",
+   "rows": [
+    [
+     "Clinical Skills, Chapter 17",
+     "Table 17.7, the briefing",
+     "The briefing now also asks whether blood is typed, crossmatched and ready, if it may be needed. It asked only about the risk of blood loss. The Canadian checklist is added as a source."
+    ],
+    [
+     "Clinical Skills, Chapter 20",
+     "Section 20.4, vitamin D drops",
+     "The dose is now written as 400 international units. It said 400 IU, a short form on the ISMP Canada Do Not Use list."
+    ]
+   ],
+   "build": "8de59425d06a9a9b"
+  },
+  {
    "date": "2026-12-28",
    "rows": [
     [
