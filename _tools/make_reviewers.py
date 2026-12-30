@@ -50,7 +50,7 @@ def person(who):
             books.setdefault(FOLDERS[r["chapter"][:2]][1], []).append(r["chapter"])
     items = "".join('<li><em>%s</em>: %s</li>' % (b, "; ".join('<a href="#%s">%s</a>' % (spot(c), esc(page_of(c)[1])) for c in dict.fromkeys(cs))) for b, cs in books.items())
     more = '<div class="btn-row"><a class="btn outline sm" href="%s" rel="noopener">More about %s</a></div>' % (html.escape(p["link"]), esc(p["name"].split(",")[0])) if p["link"] else ""
-    return '<section class="rv" id="%s"><h3>%s</h3><p>Read and commented on:</p><ul>%s</ul>%s</section>' % (who, esc(p["name"]), items, more)
+    return '<section class="rv" id="%s"><h3>%s</h3>%s<p>Read and commented on:</p><ul>%s</ul>%s</section>' % (who, esc(p["name"]), "<p>%s</p>" % esc(p["bio"]) if p.get("bio") else "", items, more)
 
 
 def chapter(code):
@@ -77,7 +77,7 @@ def main():
     body = """<p class="back"><a class="foot-link" href="./">&lsaquo; Home</a></p>
 <p class="kicker">OpenSourceNursing.ca</p>
 <h1>%s</h1>
-<p class="lead">Andrew Lee, RN, CCN(C), wrote the three textbooks and has reviewed all of their clinical content. The people below read a chapter, sent comments and agreed to be named. Thank you to each of them.</p>
+<p class="lead">Andrew Lee, RN, CCN(C), wrote the three textbooks and has reviewed all of their clinical content. The people below read a chapter, sent comments and agreed to be named. Thank you to each of them. Their comments are their own and do not speak for their employers.</p>
 <p>Each comment is checked against current sources, and Andrew decides what to change. Every change is dated in the <a href="errata">corrections log</a>. A comment is not a sign-off: when an outside reviewer signs off on a chapter, it is listed here with the date.</p>
 <h2 id="people">The People</h2>
 %s
