@@ -125,7 +125,7 @@ def made():
     return (f"Andrew Lee, RN, CCN(C), is the author and is responsible for the content. The author has reviewed all of the clinical content in this book, including the steps, tables, cases, questions and answers. "
             f"Facts, statistics and guideline recommendations are cited to their sources in each chapter's reference list. "
             f"Scripts check the links, the calculations and the answer keys. The clinical review is the author's own. {state} "
-            f"The page “About This Book” in each online chapter names its reviewers. Every change is dated in the change log at opensourcenursing.ca/errata. "
+            f"The page “About This Book” in each online chapter names its reviewers. Corrections are dated in the change log at opensourcenursing.ca/errata. "
             f"The text was written for this book. <a href=\"https://opensourcenursing.ca/#ai\">Artificial intelligence (AI) tools</a> were used in the drafting and to compare the steps with their sources.")
 
 def count_originals(ch):
