@@ -89,6 +89,12 @@
     return true;
   }
 
+  /* ---- the sign-off: the values are the parts that REVIEWER_SIGNOFF.md and _tools/reviewers.json use ---- */
+  var SIGNED = { 'Whole chapter': 'the whole chapter', 'Critical steps only': 'the starred steps only', 'Questions and rationales': 'the practice questions and their answers only' };
+  var FIXES = 'Ready once the fixes I listed are made', MAJOR = 'In need of major changes, then another review';
+  var oneChapter = function (v) { return /^(Chapter|Appendix) /.test(v.chapter || ''); };
+  var signs = function (v) { return oneChapter(v) && SIGNED[v.signoff] || ''; };
+
   /* ---- what must be filled in ---- */
   function problems(v) {
     var out = [];
@@ -100,6 +106,17 @@
     need(v.harm, 'harm-1', 'Say whether you found a patient safety concern.');
     need(!(v.harm === 'Yes' || v.harm === 'Not sure') || v.harm_detail, 'harm_detail', 'Describe the patient safety concern.');
     need(v.outcome, 'outcome-1', 'Choose your overall recommendation.');
+    need(!oneChapter(v) || v.signoff, 'signoff-1', 'Say whether you sign off on this chapter.');
+    if (signs(v)) {      /* a sign-off is published, so it must agree with the rest of the form */
+      var no = ' If not, choose “No, comments only” for the sign-off.';
+      need(v.credentials, 'credentials', 'Enter your credentials. They are published with your sign-off.');
+      need((v.iam || []).join() !== 'Nursing student', 'signoff-4', 'A sign-off has to come from a qualified professional. As a student, choose “No, comments only”. Your comments still count.');
+      need(v.signoff !== 'Whole chapter' || v.amount === 'All of it', 'amount-1', 'To sign off on the whole chapter, confirm that you read all of it.' + no);
+      need(v.outcome !== MAJOR, 'signoff-4', 'You asked for major changes and another review, so choose “No, comments only” for the sign-off this time.');
+      need(!(v.harm === 'Yes' || v.harm === 'Not sure') || v.outcome !== 'Ready to use as it is', 'outcome-2', 'You reported a safety concern. To sign off, choose “' + FIXES + '”.' + no);
+      need(v.outcome !== FIXES || v.harm_detail || v.fixes.some(filled), 'addFix', 'Your sign-off depends on fixes. List at least one in section 5.');
+      need(v.credit !== 'No', 'credit-1', 'A sign-off is published with your name. Choose Yes to be named.' + no);
+    }
     need(v.credit, 'credit-1', 'Say whether you may be named as a reviewer.');
     need(!(v.credit === 'Yes' && v.bio) || v.bio_ok, 'bio_ok-1', 'Say whether your bio may be posted on the website.');
     need(v.agree, 'agree', 'Tick the box to agree that your suggestions may be used in the book.');
@@ -139,7 +156,10 @@
     head('What was reviewed');
     fact('Book', v.book); fact('Chapter', v.chapter); fact('Amount read', v.amount); fact('Version read', v.version); fact('Date of review', today());
     head('Recommendation');
-    fact('Overall', v.outcome); fact('Will check the revision', v.again);
+    fact('Overall', v.outcome);
+    var part = signs(v), whole = !problems(v).length, later = v.outcome === FIXES;
+    if (oneChapter(v)) fact('Sign-off', part ? 'Yes, ' + part + (later ? ', once the listed fixes are made' : '') + (whole ? '' : ' (not valid: this form is not finished)') : v.signoff === 'No' ? 'No, comments only' : '');
+    fact('Will check the revision', v.again);
     head('Patient safety');
     fact('Risk of patient harm', v.harm);
     if (v.harm_detail) note('Details', v.harm_detail);
@@ -158,6 +178,8 @@
     fact('May be named', v.credit); if (v.credit === 'Yes') fact('Show name as', v.credit_as || v.name + (v.credentials ? ', ' + v.credentials : ''));
     if (v.credit === 'Yes') { note('Bio for the website', v.bio); if (v.bio) fact('Bio may be posted', v.bio_ok); }
     fact('May be quoted', v.quote); fact('Conflict of interest', (v.conflict || no) + (v.conflict_detail ? ': ' + v.conflict_detail : ''));
+    if (part && whole) p.push({ kind: 'text', t: (v.credit_as || v.name + ', ' + v.credentials) + ' signed off on ' + part + ' (' + v.book + ', ' + v.chapter + ') on ' + today() + (later ? ', on condition that the fixes listed in this review are made' : '') +
+      '. The reviewer confirmed having checked it against current practice, within their expertise, and being comfortable having students learn from it. The sign-off may be published with their name, credentials and the date.' });
     p.push({ kind: 'text', t: v.agree
       ? v.name + ' agreed on ' + today() + ' that these suggestions may be used in the book, which is shared under a CC BY-NC-SA 4.0 licence, and confirmed that this review is their own professional opinion and does not speak for their employer.'
       : 'The reviewer has not agreed to the use of these suggestions.' });
@@ -239,6 +261,7 @@
     write('Textbook Review', { size: 20, bold: true, color: navy });
     y -= 2;
     write(v.book ? v.book + (v.chapter ? ', ' + v.chapter : '') : 'opensourcenursing.ca', { size: 11, color: grey });
+    if (signs(v) && !problems(v).length) { y -= 4; write('Signed off: ' + signs(v) + (v.outcome === FIXES ? ', once the listed fixes are made' : ''), { size: 11, bold: true, color: navy }); }
     if (v.harm === 'Yes' || v.harm === 'Not sure') { y -= 4; write('Patient safety concern reported: see Patient safety below.', { size: 11, bold: true, color: red }); }
     list.forEach(function (p) {
       if (p.kind === 'head') {
@@ -312,6 +335,7 @@
     body.append('pdf', blob, name);
     body.append('text', plain(parts(v)));
     ['name', 'email', 'book', 'chapter', 'outcome', 'harm'].forEach(function (k) { body.append(k, v[k] || ''); });
+    body.append('signoff', signs(v) ? signs(v) + (v.outcome === FIXES ? ', once the listed fixes are made' : '') : '');
     body.append('website', form.elements.website.value);
     var ok = false, why = '';
     try {
@@ -350,7 +374,7 @@
   $('addFix').addEventListener('click', function () { addFix(true); });
   $('another').addEventListener('click', function () {      /* the same reviewer, the next chapter */
     ['chapter', 'harm_detail', 'works_well', 'top_change', 'missing'].forEach(function (k) { form.elements[k].value = ''; });
-    form.querySelectorAll('.rate input, input[name=harm], input[name=outcome], input[name=again], input[name=amount]').forEach(function (el) { el.checked = false; });
+    form.querySelectorAll('.rate input, input[name=harm], input[name=outcome], input[name=signoff], input[name=again], input[name=amount]').forEach(function (el) { el.checked = false; });
     form.elements.agree.checked = false;
     fixes.textContent = ''; addFix(false); reveal(); busy(false);
     $('done').hidden = true; form.hidden = false; $('intro').hidden = false;
@@ -361,6 +385,9 @@
   function reveal() {
     var harm = form.elements.harm.value;
     $('harmBox').hidden = !(harm === 'Yes' || harm === 'Not sure');
+    var v = { chapter: $('chapter').value }, skills = form.elements.book.value === 'Clinical Nursing Skills';
+    $('signBox').hidden = !oneChapter(v); $('signNote').hidden = !v.chapter || oneChapter(v);
+    $('signSteps').hidden = !skills; if (!skills) $('signoff-2').checked = false;      /* only the skills book has starred steps */
     $('creditBox').hidden = form.elements.credit.value !== 'Yes';
     $('bioBox').hidden = !form.elements.bio.value.trim();
     $('conflictBox').hidden = form.elements.conflict.value !== 'Yes';

@@ -738,6 +738,7 @@ main>ul:has(>li:first-child>a[href^="#"]:only-child)>li>a{display:inline-flex;al
 .rf fieldset{border:0;margin:0 0 16px;padding:0;min-width:0}
 .rf .picks{display:flex;flex-wrap:wrap;gap:2px 24px}
 .rf .picks.down{flex-direction:column}
+.rf .pick[hidden]{display:none!important}
 .rf .pick{display:inline-flex;align-items:flex-start;gap:10px;min-height:44px;padding:9px 0;line-height:1.55;cursor:pointer}
 .rf .pick input,.rf .rate input{flex:none;width:20px;height:20px;margin:2px 0 0;accent-color:var(--primary);cursor:pointer}
 .rate{display:grid;grid-template-columns:minmax(0,1fr) repeat(4,88px);align-items:center;border-bottom:1px solid var(--line);padding:8px 0}
@@ -871,8 +872,10 @@ main>ul:has(>li:first-child>a[href^="#"]:only-child)>li>a{display:inline-flex;al
 </section>
 
 <section>
-<h2>7. Your recommendation</h2>
+<h2>7. Your recommendation and sign-off</h2>
 <fieldset><legend>Overall, this chapter is</legend><div class="picks down"><label class="pick"><input type="radio" id="outcome-1" name="outcome" value="Ready to use as it is"> <span>Ready to use as it is</span></label><label class="pick"><input type="radio" id="outcome-2" name="outcome" value="Ready once the fixes I listed are made"> <span>Ready once the fixes I listed are made</span></label><label class="pick"><input type="radio" id="outcome-3" name="outcome" value="In need of major changes, then another review"> <span>In need of major changes, then another review</span></label></div></fieldset>
+<div id="signBox" hidden><fieldset aria-describedby="signHelp"><legend>Do you sign off on this chapter?</legend><p class="meta" id="signHelp" style="margin:0 0 6px">Signing off means that you have checked the part you choose against current practice, within your expertise, and would be comfortable having students learn from it. Your name, credentials and the date are published with the chapter. Comments on their own are welcome too.</p><div class="picks down"><label class="pick"><input type="radio" id="signoff-1" name="signoff" value="Whole chapter"> <span>Yes, the whole chapter: clinical content, numbers, scope of practice, questions and figures</span></label><label class="pick" id="signSteps" hidden><input type="radio" id="signoff-2" name="signoff" value="Critical steps only"> <span>Yes, the starred steps only</span></label><label class="pick"><input type="radio" id="signoff-3" name="signoff" value="Questions and rationales"> <span>Yes, the practice questions and their answers only</span></label><label class="pick"><input type="radio" id="signoff-4" name="signoff" value="No"> <span>No, comments only</span></label></div></fieldset></div>
+<p class="meta" id="signNote" hidden>To sign off, please send one form for each chapter.</p>
 <fieldset><legend>Would you check the revised version? <span class="opt-note">(optional)</span></legend><div class="picks"><label class="pick"><input type="radio" id="again-1" name="again" value="Yes"> <span>Yes</span></label><label class="pick"><input type="radio" id="again-2" name="again" value="No"> <span>No</span></label></div></fieldset>
 </section>
 

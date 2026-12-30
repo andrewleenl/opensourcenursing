@@ -27,7 +27,7 @@ export async function review(request, env, url) {
   if (line(form.get('website'))) return answer(200, '');   // a hidden box that only robots fill in
 
   const name = line(form.get('name')), email = line(form.get('email')), book = line(form.get('book')), chapter = line(form.get('chapter'));
-  const harm = line(form.get('harm')), outcome = line(form.get('outcome'));
+  const harm = line(form.get('harm')), outcome = line(form.get('outcome')), signoff = line(form.get('signoff'));
   const text = String(form.get('text') || '').slice(0, 400000);
   const pdf = form.get('pdf');
   if (!name || !book || !chapter || !/^[^\s@<>",;]+@[^\s@<>",;]+\.[^\s@<>",;]+$/.test(email) || !pdf || typeof pdf === 'string') {
@@ -42,9 +42,10 @@ export async function review(request, env, url) {
       from: FROM,
       to: env.REVIEW_TO,
       replyTo: { email, name },
-      subject: (concern ? 'SAFETY CONCERN: ' : '') + 'Textbook review, ' + book + ', ' + chapter.split(':')[0] + ' (' + name + ')',
+      subject: (concern ? 'SAFETY CONCERN: ' : '') + (signoff ? 'Textbook review with sign-off, ' : 'Textbook review, ') + book + ', ' + chapter.split(':')[0] + ' (' + name + ')',
       text: name + ' (' + email + ') has reviewed ' + book + ', ' + chapter + '.\n' +
         'Recommendation: ' + (outcome || 'Not answered') + '\n' +
+        'Sign-off: ' + (signoff ? 'Yes, ' + signoff : 'No') + '\n' +
         'Risk of patient harm: ' + (harm || 'Not answered') + '\n\n' +
         'The review is attached as a PDF, and its text is below. Reply to this email to write to the reviewer.\n\n' +
         '----------------------------------------\n\n' + text,
