@@ -235,8 +235,8 @@ THEORY = {
         # Canvas leaves out Chapter 29 here, but the schedule and Module 14 both cover it that week
         fixes=[("Read Chapters 34 and 28 in", "Read Chapters 34, 28 and 29 in")],
         also='<li>Taking PNUR 2024 as well? <a href="../pnur2024/index.html">Open the PNUR 2024 backup</a></li>'),
-    "2027": dict(title="Pathophysiology &amp; Advanced Nursing", exam="Exam April 23", first_day=None, modules=15, lectures="the recorded Week 10 lecture",
-        recorded='<strong>Recorded lecture:</strong> There is no class on Friday, March 26 (Good Friday). The lecture for that session (Week 10, Session 2: Module 9, Ch 25) is recorded and posted on Canvas in Module 9. Watch it before the next class. If Canvas is down, use the Chapter 25 reading and slides in <a href="#module-9">Module 9</a>.',
+    "2027": dict(title="Pathophysiology &amp; Advanced Nursing", exam="Exam April 21", first_day=date(2027, 1, 11), modules=15, lectures="the recorded lectures for Weeks 1 and 6",
+        recorded='<strong>Recorded lectures:</strong> There is no class on Monday, January 11 (Orientation Day) or Monday, February 15 (Family Day). The lectures for those sessions (Week 1, Session 1: course orientation and Module 1, Ch 4; Week 6, Session 1: Module 6, Ch 9) are recorded and posted on Canvas in Module 1 and Module 6. Watch each one before the next class. If Canvas is down, use the reading and slides for Chapter 4 in <a href="#module-1">Module 1</a> and Chapter 9 in <a href="#module-6">Module 6</a>.',
         cover={"Test 1": "Modules 1 to 3 and the kidney bridging module", "Test 2": "Modules 4 to 6", "Test 3": "Modules 7 and 8", "Test 4": "Modules 9 to 11",
                "Final Exam": "Everything, with a larger focus on Modules 12 and 13 and the Chapter 29 bridging module"}, fixes=[], also=""),
 }
