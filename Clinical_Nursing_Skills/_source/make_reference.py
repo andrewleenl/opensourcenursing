@@ -125,7 +125,7 @@ def page():
     s = s.replace("</head>", CSS + "\n" + style + "\n</head>", 1).replace("</main>", "</main>\n<script" + script + "\n" + FIND_JS, 1)
     open(os.path.join(BOOK_DIR, "reference.html"), "w", encoding="utf-8", newline="\n").write(s); print("wrote reference.html", len(s) // 1024, "KB")
 
-PRINT = """@page{size:Letter;margin:15mm 16mm 16mm;@bottom-left{content:"Clinical Nursing Skills: A Canadian Open Text · First Edition, January 2027 · CC BY-NC-SA 4.0";font:7.5pt "Atkinson Hyperlegible Next"}@bottom-right{content:counter(page);font:8pt "Atkinson Hyperlegible Next"}}
+PRINT = """@page{size:Letter;margin:15mm 16mm 16mm;@bottom-left{content:"Clinical Nursing Skills: A Canadian Open Text · EDITION · CC BY-NC-SA 4.0";font:7.5pt "Atkinson Hyperlegible Next"}@bottom-right{content:counter(page);font:8pt "Atkinson Hyperlegible Next"}}
 body{font:9.4pt/1.36 "Atkinson Hyperlegible Next","Atkinson Hyperlegible Next Ext";color:#16202c}h1{font-size:22pt;color:#1e3a5f;margin:0 0 8pt}h2{font-size:14pt;color:#1e3a5f;margin:0 0 5pt;bookmark-level:2}.ch{font-size:15pt;color:#b3261e;bookmark-level:1;break-before:page;margin:0 0 10pt}.sk{break-before:page}.ch+.sk{break-before:auto}
 .who{display:flex;gap:14pt;margin:0 0 7pt}.who span{flex:1;border-bottom:.8pt solid #55616f;padding-bottom:11pt;font-size:8.2pt}table{width:100%;border-collapse:collapse}th,td{border:.6pt solid #b9c3cf;padding:3.4pt 5pt;text-align:left;vertical-align:top}thead th{background:#e6ebf2;font-size:8.2pt}
 tr{break-inside:avoid}.n{width:24pt}.c{width:42pt;text-align:center}.star{color:#b3261e}.crit td:nth-child(2){font-weight:700}.eq,.note{font-size:8.4pt;margin:0 0 6pt}.note{margin-top:6pt}caption{text-align:left;font-weight:700;padding:5pt 0 3pt}ol{columns:2;font-size:9pt}li{break-inside:avoid}a{color:inherit;text-decoration:none}.pg::after{content:target-counter(attr(data-t),page)}"""
@@ -151,8 +151,8 @@ def checklists():
             out.append(f'<section class="sk" id="{i}"><h2>{p["title"]}</h2><div class="who"><span>Name</span><span>Date</span><span>Observed by</span></div><p class="eq"><strong>Equipment:</strong> {items}</p>{t2}'
                        '<p class="note">★ Critical step: skip it or do it wrongly, and it could injure the client or you. Comments:</p></section>')
     front = ('<h1>Clinical Nursing Skills: Checklists</h1><p>Steps only, taken from <em>Clinical Nursing Skills: A Canadian Open Text</em> by Andrew Lee. The reasons, the evidence, your scope of practice and what to report are in the book, at opensourcenursing.ca. '
-             'Follow your agency’s policy when it differs.</p><div style="columns:2;font-size:8.4pt;line-height:1.25">' + "".join(toc) + "</div>")
-    doc = (f'<!DOCTYPE html><html lang="en-CA"><head><meta charset="utf-8"><title>Clinical Nursing Skills: Checklists</title><meta name="author" content="Andrew Lee"><style>{b.book.font_css()}{PRINT}</style></head><body>{front}{"".join(out)}</body></html>')
+             'Follow your agency’s policy when it differs.' + (' <strong>This is a draft for review:</strong> check each skill against current guidelines before you teach or use it.' if bm.common.draft() else '') + '</p><div style="columns:2;font-size:8.4pt;line-height:1.25">' + "".join(toc) + "</div>")
+    doc = (f'<!DOCTYPE html><html lang="en-CA"><head><meta charset="utf-8"><title>Clinical Nursing Skills: Checklists</title><meta name="author" content="Andrew Lee"><style>{b.book.font_css()}{PRINT.replace("EDITION", bm.common.edition())}</style></head><body>{front}{"".join(out)}</body></html>')
     from weasyprint import HTML
     f = os.path.join(BOOK_DIR, "Clinical_Nursing_Skills_Checklists.pdf")
     HTML(string=doc, base_url=HERE).write_pdf(f, pdf_tags=True); print("wrote", os.path.basename(f), os.path.getsize(f) // 1024, "KB")

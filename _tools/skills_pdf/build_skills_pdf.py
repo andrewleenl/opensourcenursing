@@ -62,7 +62,7 @@ import qtypes  # noqa: E402
 book.CACHE = os.path.join(ROOT, '_tools', 'medsurg_pdf', 'cache')          # git already ignores this folder
 BOOK, SUB = 'Clinical Nursing Skills', 'A Canadian Open Text'
 TITLE = BOOK + ': ' + SUB
-AUTHOR, CREDS, EDITION = book.AUTHOR, book.CREDS, 'First Edition, January 2027'
+AUTHOR, CREDS, EDITION = book.AUTHOR, book.CREDS, backmatter.common.edition()
 BLURB = 'Twenty chapters and 167 skills for Canadian RPN and RN students, with step-by-step tables, the reason and evidence for each step, cases and practice questions.'
 PARTS = [
     ('I', 'Foundations for Safe Care', range(1, 5)),
@@ -314,7 +314,7 @@ class Chapter(book.Chapter):
 
     def build(self):
         """The review status, from REVIEWER_SIGNOFF.md, stands under the lead of the opening page."""
-        note = '<p class="revstat"><strong>Clinical review:</strong> %s</p><nav class="inthis"' % backmatter.common.reviewed(self.n)
+        note = '<p class="revstat"><strong>Clinical review:</strong> %s</p><nav class="inthis"' % backmatter.common.note(self.n)
         return super().build().replace('<nav class="inthis"', note, 1)
 
     def text_page(self, pg, html):
@@ -663,6 +663,7 @@ def front(chs):
  <p>The figures are third-party works that carry their own open licences (public domain, CC0, CC BY, CC BY-SA, CC BY-NC or CC BY-NC-SA). Each licence and its source are given in the figure caption. The figures are not covered by the book's licence; reuse each one under the terms of its own licence.</p>
  <p>{art.CREDIT}</p>
  <h2>How this book was made and reviewed</h2>
+ {'<p><strong>This is a draft for review.</strong> Check each skill against current guidelines and your agency’s policy before you teach or use it.</p>' if backmatter.common.draft() else ''}
  <p>{backmatter.common.made()}</p>
  <h2>Accessibility</h2>
  <p>The online edition is designed to meet the Accessibility for Ontarians with Disabilities Act (AODA) and the Web Content Accessibility Guidelines (WCAG) 2.1 Level AA, with descriptive alternative text for every figure. This print edition is generated from the same source. It is a tagged PDF: headings, lists, tables, links and figure descriptions can be read by screen readers, and the bookmarks follow the chapters and sections.</p>
