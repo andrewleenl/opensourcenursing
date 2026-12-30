@@ -4,7 +4,7 @@ from simlib import serve, files_and_ids
 from playwright.sync_api import sync_playwright
 FILES,ONLY=files_and_ids(); B=serve(); bad=0
 with sync_playwright() as p:
-    b=p.chromium.launch(channel='msedge',headless=True)   # service workers need the real browser, not WebKit's test build
+    b=p.chromium.launch(headless=True)   # service workers need the real browser, not WebKit's test build
     for F in FILES:
         c=b.new_context(viewport={'width':1180,'height':820}); pg=c.new_page(); er=[]; pg.on('pageerror',lambda e:er.append(str(e)))
         pg.goto(B+F); pg.wait_for_selector('#app *')

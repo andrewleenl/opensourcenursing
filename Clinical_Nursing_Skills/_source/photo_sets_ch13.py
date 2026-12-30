@@ -4,7 +4,7 @@
     python Clinical_Nursing_Skills\\_source\\photo_sets_ch13.py angles     (one figure)
 
 The credits are in figures.py (PHOTO). Chapter 13 has no resolve step: figures.py reads the size of each file.
-Needs pillow, and playwright with Edge for the translated angles drawing.
+Needs pillow, and playwright with its own Chrome for the translated angles drawing.
 """
 import os, re, sys, io
 from PIL import Image
@@ -95,7 +95,7 @@ def angles():
     assert "Veia" not in s and "ã" not in s, "translation incomplete"
     from playwright.sync_api import sync_playwright
     with sync_playwright() as p:
-        b = p.chromium.launch(channel="msedge"); g = b.new_page(viewport={"width": 1060, "height": 700}, device_scale_factor=1.6)
+        b = p.chromium.launch(); g = b.new_page(viewport={"width": 1060, "height": 700}, device_scale_factor=1.6)
         g.set_content(f"<body style='margin:0'>{s}</body>"); d = g.locator("svg").screenshot(); b.close()
     save("cns13/cns13_angles_clear_photo.jpg", Image.open(io.BytesIO(d)).convert("RGB"))
 

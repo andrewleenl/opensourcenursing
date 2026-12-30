@@ -1,7 +1,7 @@
 r"""Reads the finished chapters of Survival Math for their presentations: worked examples, questions, survival cards and
-figures, so that every number on a slide is the book's own. The figures are drawings in the page; Edge turns them into PNG.
+figures, so that every number on a slide is the book's own. The figures are drawings in the page; Playwright's Chrome turns them into PNG.
 From the site folder (PowerShell):   python _tools\deck_kit\math_prep.py $env:TEMP\deck\math 1 2 3 A B      (no numbers = all)
-Needs: pip install beautifulsoup4 playwright pillow   (it uses the Edge already on the PC)"""
+Needs: pip install beautifulsoup4 playwright pillow   (then python -m playwright install chromium)"""
 import glob, json, os, re, sys
 from bs4 import BeautifulSoup
 from playwright.sync_api import sync_playwright
@@ -47,7 +47,7 @@ def lead(h):
     s = soup(h); return {'t': text(s.h3, False), 'chart': [[text(r.th, False), text(r.td, False)] for r in s.select('.tbl table')[0].select('tr') if r.th and r.td] if s.select('.tbl') else [], 'cards': cards(s)}
 os.makedirs(out, exist_ok=True)
 with sync_playwright() as p:
-    b = p.chromium.launch(channel='msedge'); g = b.new_page(viewport={'width': 1300, 'height': 1000}, device_scale_factor=2.6, color_scheme='light')
+    b = p.chromium.launch(); g = b.new_page(viewport={'width': 1300, 'height': 1000}, device_scale_factor=2.6, color_scheme='light')
     for a in want:
         f = glob.glob(os.path.join(book, f'SM{a}*.html')); assert len(f) == 1, f
         d = json.loads(re.search(r'<script id="data" type="application/json">(.*?)</script>', open(f[0], encoding='utf-8').read(), re.S)[1]); m = d['meta']

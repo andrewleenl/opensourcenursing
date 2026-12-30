@@ -13,7 +13,7 @@ The Canvas file is QTI 1.2 in the form that Canvas itself exports. The formats t
     put in order -> matching            choose one for each row, drop-down -> drop-downs
     bow-tie      -> three questions, one for each part
 The text of a case is a "text only" item before its questions.
-Needs: python-docx, beautifulsoup4, lxml, pillow, and Edge through playwright for the drawings in Survival Math.
+Needs: python-docx, beautifulsoup4, lxml, pillow, and playwright with its own Chrome for the drawings in Survival Math.
 """
 import collections
 import concurrent.futures
@@ -807,7 +807,7 @@ class Quiz:
 
 # ================================================================ all of it
 def drawings(todo):
-    """PNG pictures of the SVG drawings, taken in Edge: the ones inside a Survival Math page, and SVG files."""
+    """PNG pictures of the SVG drawings, taken in Playwright's Chrome: the ones inside a Survival Math page, and SVG files."""
     out = collections.defaultdict(dict)
     need = []
     for book, name in todo:
@@ -820,7 +820,7 @@ def drawings(todo):
     from playwright.sync_api import sync_playwright
     from pathlib import Path
     with sync_playwright() as pw:
-        b = pw.chromium.launch(channel="msedge", headless=True)
+        b = pw.chromium.launch(headless=True)
         c = b.new_context(java_script_enabled=False, device_scale_factor=2, viewport={"width": 1100, "height": 900}, color_scheme="light")
         p = c.new_page()
         for book, name, files in need:

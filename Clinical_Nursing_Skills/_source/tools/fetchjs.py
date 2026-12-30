@@ -1,9 +1,9 @@
-"""fetchjs.py FOLDER name=url ... : read pages that need a browser (Edge), save visible text to FOLDER/name.txt"""
+"""fetchjs.py FOLDER name=url ... : read pages that need a browser (Playwright's Chrome), save visible text to FOLDER/name.txt"""
 import pathlib, sys
 from playwright.sync_api import sync_playwright
 OUT=pathlib.Path(sys.argv.pop(1)); OUT.mkdir(parents=True,exist_ok=True)   # first argument: the folder to save in
 with sync_playwright() as p:
-    b=p.chromium.launch(channel="msedge"); ps=[]
+    b=p.chromium.launch(); ps=[]
     for a in sys.argv[1:]:
         n,u=a.split("=",1); pg=b.new_page()
         try: pg.goto(u,wait_until="commit",timeout=20000); ps.append((n,pg))

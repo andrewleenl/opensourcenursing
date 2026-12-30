@@ -1,10 +1,10 @@
-"""Open a built chapter in Edge (Playwright) and go through every page.
+"""Open a built chapter in Playwright's Chrome and go through every page.
 
     python browser_check.py ..\\CNS13_Injections.html [SCREENSHOT_FOLDER]
 
 Checks, at desktop width in light theme and phone width in dark theme: console errors, figures that fail to load,
 sideways scrolling, and (once) that a right answer is marked correct in every question. With a folder, saves one
-screenshot per page. Needs: pip install playwright (uses the installed Microsoft Edge).
+screenshot per page. Needs: pip install playwright, then python -m playwright install chromium.
 """
 import concurrent.futures as cf, json, os, pathlib, re, sys
 from playwright.sync_api import sync_playwright
@@ -15,7 +15,7 @@ def run(path, mode, shots):
     D = json.loads(re.search(r'<script id="data" type="application/json">(.*?)</script>', open(path, encoding="utf-8").read(), re.S).group(1).replace("<\\/", "</"))
     url = pathlib.Path(path).resolve().as_uri()
     with sync_playwright() as p:
-        b = p.chromium.launch(channel="msedge")
+        b = p.chromium.launch()
         pg = b.new_page(viewport={"width": 390 if phone else 1200, "height": 844 if phone else 900}, color_scheme="dark" if phone else "light")
         pg.on("console", lambda m: probs.append(f"{mode}: console {m.type}: {m.text[:200]}") if m.type == "error" and "ERR_" not in m.text else None)
         pg.on("pageerror", lambda e: probs.append(f"{mode}: page error: {str(e)[:200]}"))

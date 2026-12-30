@@ -2,8 +2,8 @@
 
     python check_drill.py ../SM15_The_Survival_Test.html
 
-It opens the page in Edge, asks it for every question it can make, and stops with an error if an answer
-is not the one worked out in drill.py. Needs: pip install playwright (it uses the Edge already on the PC).
+It opens the page in Playwright's Chrome, asks it for every question it can make, and stops with an error if an answer
+is not the one worked out in drill.py. Needs: pip install playwright, then python -m playwright install chromium.
 """
 import re, sys
 from pathlib import Path
@@ -12,7 +12,7 @@ import drill
 
 P = drill.problems()
 with sync_playwright() as p:
-    b = p.chromium.launch(channel="msedge")
+    b = p.chromium.launch()
     pg = b.new_page()
     pg.goto(Path(sys.argv[1]).resolve().as_uri())
     got = pg.evaluate("a => a.map(x => SurvivalDrill.item(x[0], x[1], x[2]))", [list(x[:3]) for x in P])

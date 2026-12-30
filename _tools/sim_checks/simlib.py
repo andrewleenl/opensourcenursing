@@ -18,11 +18,11 @@ def serve():
     return 'http://127.0.0.1:%d/'%srv.server_port
 
 def launch(p):
-    """Edge by default. BROWSER=webkit uses Playwright's Safari-like engine (set WEBKIT_EXE if the installed build is not the one Playwright expects)."""
+    """Playwright's own Chrome by default. BROWSER=webkit uses Playwright's Safari-like engine (set WEBKIT_EXE if the installed build is not the one Playwright expects)."""
     if os.environ.get('BROWSER')=='webkit':
         exe=os.environ.get('WEBKIT_EXE')
         return p.webkit.launch(executable_path=exe) if exe else p.webkit.launch()
-    return p.chromium.launch(channel='msedge',headless=True)
+    return p.chromium.launch(headless=True)
 
 def files_and_ids():
     """Arguments: simulator names (ehrsim, loyalist, ehrsim-fr; all three if none) and, optionally, simulation ids as one comma list (m1,c3)."""
