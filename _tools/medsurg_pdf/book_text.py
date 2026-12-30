@@ -2,8 +2,10 @@
 
 Change a sentence here, then run make_medsurg_about.py (the web page) and build_medsurg_pdf.py (the PDF).
 """
-import json, os, re
+import json, os, re, sys
 HERE = os.path.dirname(os.path.abspath(__file__))
+sys.path.append(os.path.join(HERE, '..'))
+import outside_reviews
 MAP = json.load(open(os.path.join(HERE, 'competency_map.json'), encoding='utf-8'))
 NEEDS = json.load(open(os.path.join(HERE, 'client_needs.json'), encoding='utf-8'))
 A = lambda url, t: '<a href="%s">%s</a>' % (url, t)
@@ -54,8 +56,7 @@ def kind(q):
 ABOUT_MORE = {2: ('A note on this chapter', "Indigenous knowledges belong to the Nations that hold them, and teachings differ from Nation to Nation. Where this chapter describes practices such as smudging or the medicine wheel, it does so only to help nurses support clients who ask for them. Learn from the Indigenous communities, Elders and Indigenous health staff where you practise.")}
 
 
-# People who commented on a chapter and agreed to be named. This is thanks, not a sign-off: a sign-off goes in _tools/reviewers.json.
-THANKS = {7: 'Christine Jung, RN', 16: 'Christine Jung, RN'}
+# People who commented on a chapter and agreed to be named are in _tools/chapter_reviews.json. This is thanks, not a sign-off: a sign-off goes in _tools/reviewers.json.
 
 
 def about(meta, h=2):
@@ -66,8 +67,8 @@ def about(meta, h=2):
         ('Author', 'Andrew Lee, BEd, BN, MN, RN, CCN(C), is a Professor of Nursing at Loyalist College in Belleville, Ontario, and a Registered Nurse with a cardiovascular nursing specialty certification and a background in cardiac and critical care.'),
         ('This chapter', 'Chapter %d: %s. %s.' % (n, esc(meta['title']), esc(meta['version']))),
         ABOUT_MORE.get(n),
-        ('Clinical review', (meta.get('review') or {}).get('text', 'The author, Andrew Lee, RN, CCN(C), has reviewed all of the clinical content in this chapter.') + ' <a href="../medsurg-competency-map#made">How this book was made and reviewed</a>'),
-        ('Acknowledgement', 'Thank you to %s, for comments on this chapter.' % THANKS[n]) if n in THANKS else None,
+        ('Clinical review', (meta.get('review') or {}).get('text', 'The author, Andrew Lee, RN, CCN(C), has reviewed all of the clinical content in this chapter.').split(' <a ')[0] + ' <a href="../medsurg-competency-map#made">How this book was made and reviewed</a>'),
+        ('Acknowledgement', 'Thank you to %s, for comments on this chapter. %s' % (outside_reviews.names('Ch%02d' % n), outside_reviews.link('Ch%02d' % n))) if outside_reviews.of('Ch%02d' % n) else None,
         ('Original authorship', "The text, tables, cases and questions were written for this book. Facts, statistics and guideline recommendations are cited to their sources in the reference list. AI tools were used in the drafting."),
         ('Licence', 'The text of this chapter is licensed under a <a href="https://creativecommons.org/licenses/by-nc-sa/4.0/">Creative Commons Attribution-NonCommercial-ShareAlike 4.0 International (CC BY-NC-SA 4.0)</a> licence. You may share and adapt it for non-commercial purposes if you give appropriate credit, indicate any changes and distribute your adaptations under the same licence.'),
         ('Figures', "The figures are other people's work and are not covered by the chapter licence. Each one carries its own open licence (public domain, CC0, CC BY or CC BY-SA), stated in its caption and in the Figure Credits on the References page. Reuse each figure under its own licence."),

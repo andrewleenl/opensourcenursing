@@ -10,6 +10,7 @@ not a change of words. When the words are not the ones on record, optimize_site.
 
 The reviewers of Medical-Surgical Nursing and Survival Math come from reviewers.json; those of Clinical Nursing Skills from
 Clinical_Nursing_Skills/_source/REVIEWER_SIGNOFF.md. Add a name only when that person has signed off.
+People who sent comments without signing off are in chapter_reviews.json: their chapters get the link "See how this was reviewed".
 """
 import datetime
 import hashlib
@@ -20,6 +21,10 @@ import re
 import sys
 
 HERE = os.path.dirname(os.path.abspath(__file__))
+if HERE not in sys.path:
+    sys.path.append(HERE)
+import outside_reviews
+
 DATES = os.path.join(HERE, "chapter_dates.json")
 REVIEWERS = os.path.join(HERE, "reviewers.json")
 AUTHOR = "The author, Andrew Lee, RN, CCN(C), has reviewed all of the clinical content in this chapter."
@@ -79,6 +84,15 @@ def long_date(d):
 
 
 def review(page):
+    """The review note, with the link to reviewers.html when somebody outside has read the chapter (chapter_reviews.json)."""
+    note = _review(page)
+    link = outside_reviews.link(os.path.basename(page).split("_")[0])
+    if link:
+        note["text"] += " " + link
+    return note
+
+
+def _review(page):
     if page.startswith("Clinical_Nursing_Skills/"):
         source = os.path.join(HERE, "..", "Clinical_Nursing_Skills", "_source")
         if source not in sys.path:
