@@ -101,6 +101,7 @@
     need(!(v.harm === 'Yes' || v.harm === 'Not sure') || v.harm_detail, 'harm_detail', 'Describe the patient safety concern.');
     need(v.outcome, 'outcome-1', 'Choose your overall recommendation.');
     need(v.credit, 'credit-1', 'Say whether you may be named as a reviewer.');
+    need(!(v.credit === 'Yes' && v.bio) || v.bio_ok, 'bio_ok-1', 'Say whether your bio may be posted on the website.');
     need(v.agree, 'agree', 'Tick the box to agree that your suggestions may be used in the book.');
     return out;
   }
@@ -155,6 +156,7 @@
     note('What works well', v.works_well); note('One change that would help the most', v.top_change); note('Missing, or longer than it needs to be', v.missing);
     head('Credit and permission');
     fact('May be named', v.credit); if (v.credit === 'Yes') fact('Show name as', v.credit_as || v.name + (v.credentials ? ', ' + v.credentials : ''));
+    if (v.credit === 'Yes') { note('Bio for the website', v.bio); if (v.bio) fact('Bio may be posted', v.bio_ok); }
     fact('May be quoted', v.quote); fact('Conflict of interest', (v.conflict || no) + (v.conflict_detail ? ': ' + v.conflict_detail : ''));
     p.push({ kind: 'text', t: v.agree
       ? v.name + ' agreed on ' + today() + ' that these suggestions may be used in the book, which is shared under a CC BY-NC-SA 4.0 licence, and confirmed that this review is their own professional opinion and does not speak for their employer.'
@@ -360,9 +362,10 @@
     var harm = form.elements.harm.value;
     $('harmBox').hidden = !(harm === 'Yes' || harm === 'Not sure');
     $('creditBox').hidden = form.elements.credit.value !== 'Yes';
+    $('bioBox').hidden = !form.elements.bio.value.trim();
     $('conflictBox').hidden = form.elements.conflict.value !== 'Yes';
   }
-  form.addEventListener('input', save);
+  form.addEventListener('input', function (e) { if (e.target.name === 'bio') reveal(); save(); });
   form.addEventListener('change', function (e) { if (e.target.name === 'book') listChapters(); reveal(); save(); });
 
   if (load()) $('draftNote').hidden = false;
