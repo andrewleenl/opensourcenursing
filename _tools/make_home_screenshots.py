@@ -4,8 +4,9 @@ Run from the site folder:   python _tools/make_home_screenshots.py              
                             python _tools/make_home_screenshots.py sim          (one: sim, critical-cues or rosies-rounds)
 
 - The simulator is opened from this folder in Microsoft Edge through Playwright, as the simulator checks do.
-- Each game is run from its project folder with Godot, in a window placed off the screen. A game whose project or
-  Godot is not on this computer is skipped.
+- Critical Cues is opened the same way, from the web build in games/critical-cues/play, and shows its title screen.
+- Rosie's Rounds is run from its project folder with Godot, in a window placed off the screen. It is skipped if the
+  project or Godot is not on this computer.
 
 It prints the new file names. Put them in SHOTS in index.html and in the two <img> tags of games/index.html.
 The name changes when the picture changes, and a game's picture changes a little on every run, because the game is
@@ -66,9 +67,20 @@ def game(folder, args):
 
 
 def critical_cues():
-    """Walking the unit in shift c1, as the urgent call asks where to go first. No answer has been chosen."""
-    return game("Critical-Cues", ["mute", "notips", "fake_best=m1:3:test,m2:2:learn,c1:3:learn", "shot={png}",
-                                  "screen=shift", "auto=right", "id=c1", "stop_beat=2", "stop_phase=walk", "shot_after=7"])
+    """The title screen of the web build in this folder, as a new player sees it, with the ambulance at the emergency entrance."""
+    sys.path.insert(0, os.path.join(os.path.dirname(os.path.abspath(__file__)), "sim_checks"))
+    from simlib import serve, launch
+    from playwright.sync_api import sync_playwright
+    base = serve()
+    with sync_playwright() as p:
+        b = launch(p)
+        pg = b.new_page(viewport={"width": SIZE[0], "height": SIZE[1]})
+        pg.goto(base + "games/critical-cues/play/index.html")
+        pg.wait_for_selector("#status", state="detached", timeout=120000)      # the loading picture is gone
+        pg.wait_for_timeout(24000)      # the ambulance drives by about now; look at the picture and change this if it is missed
+        png = pg.screenshot(timeout=60000)
+        b.close()
+    return Image.open(io.BytesIO(png))
 
 
 def rosies_rounds():
