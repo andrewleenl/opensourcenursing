@@ -2658,9 +2658,9 @@ def side_menu(text):
 
 # ---------------------------------------------------------------- the site menu
 SITE_MENU = [      # name, address from the site folder, and the pages where it is marked as the current part of the site
+    ("Simulator &amp; games", "./#tools", r"games/"),
     ("Textbooks", "./#textbooks", r"(Medical-Surgical_Nursing|Clinical_Nursing_Skills|Survival_Math)/|medsurg-competency-map"),
     ("Practice", "./#study", r"lab-drill|mixed-practice|practice-test|medsurg-glossary|abbreviations|medications|my-progress"),
-    ("Simulator &amp; games", "./#tools", r"games/"),
     ("Instructors", "instructor-files", r"instructor-files"),
     ("About", "about", r"about"),
     ("Search", "search", r"search"),
@@ -2745,7 +2745,7 @@ def book_files(page, text):
     return re.sub(r'(<p class="osn-x-row">.*?)</p>', lambda m: m[1] + '<a class="osn-x-btn" href="../instructor-files#%s">Word and Canvas files</a></p>' % BOOK_FILES[page], text, count=1, flags=re.S)
 
 
-SIDE_LINKS = [("Practice", "../#study"), ("Simulator &amp; games", "../#tools"), ("Instructors", "../instructor-files"), ("About", "../about"), ("Search all books", "../search")]
+SIDE_LINKS = [("Simulator &amp; games", "../#tools"), ("Practice", "../#study"), ("Instructors", "../instructor-files"), ("About", "../about"), ("Search all books", "../search")]
 
 
 def menu_items(page):
