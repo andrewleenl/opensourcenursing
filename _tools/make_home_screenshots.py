@@ -20,7 +20,8 @@ import glob, hashlib, io, os, subprocess, sys, tempfile
 from PIL import Image
 
 OUT = "assets/img/home"
-SIZE = (1280, 720)            # shown at 640 x 360, so it stays sharp on a high-density screen
+SIZE = (1280, 720)            # the games: shown at up to 640 x 360, so it stays sharp on a high-density screen
+SIM_SIZE = (1440, 900)        # the simulator: shown at 720 x 450 in the navy card, where its right side runs off the edge
 HOME = os.path.expanduser("~")                      # the game projects are kept outside this repository
 GODOT = os.path.join(HOME, "GameDev", "Godot", "Godot_v4.7.2-stable_win64_console.exe")
 GAMES = os.path.join(HOME, "GameDev", "Projects")
@@ -28,14 +29,14 @@ AWAY = ["--resolution", "%dx%d" % SIZE, "--position", "-6000,-6000"]
 
 
 def simulator():
-    """The Vitals & I&O page of the first patient in simulation c1 (4 North), as a student sees it at 07:30."""
+    """The MAR of the first patient in simulation c1 (4 North), as a student sees it at 07:30."""
     sys.path.insert(0, os.path.join(os.path.dirname(os.path.abspath(__file__)), "sim_checks"))
     from simlib import serve, launch
     from playwright.sync_api import sync_playwright
     base = serve()
     with sync_playwright() as p:
         b = launch(p)
-        pg = b.new_page(viewport={"width": 1024, "height": 576}, device_scale_factor=2)
+        pg = b.new_page(viewport={"width": 1024, "height": 640}, device_scale_factor=2)
         pg.goto(base + "ehrsim"); pg.wait_for_selector("#app *")
         unit = pg.evaluate("id=>(SCN[id].units||[]).find(k=>UNITS[k])", "c1")
         pg.evaluate("([u,id])=>{ACT.openUnit({dataset:{u}});ui.name='Student Nurse';ACT.startScenario({dataset:{id}})}", [unit, "c1"])
@@ -44,7 +45,7 @@ def simulator():
             box.check()
         if pg.locator('#modalRoot [data-act="ppeGo"]').count():
             pg.click('#modalRoot [data-act="ppeGo"]')
-        pg.click('[data-act="tab"][data-tab="flow"]'); pg.wait_for_timeout(400)
+        pg.click('[data-act="tab"][data-tab="mar"]'); pg.wait_for_timeout(400)
         png = pg.screenshot()
         b.close()
     return Image.open(io.BytesIO(png))
@@ -88,10 +89,10 @@ def rosies_rounds():
     return game("Rosies-Rounds", ["--screen=title", "--wait=3.5", "--demo", "--shot={png}"])
 
 
-def save(name, im):
+def save(name, im, size=SIZE):
     im = im.convert("RGB")
-    if im.size != SIZE:
-        im = im.resize(SIZE, Image.LANCZOS)
+    if im.size != size:
+        im = im.resize(size, Image.LANCZOS)
     kinds = []
     for kw in (dict(lossless=True, quality=100, method=6), dict(quality=90, method=6)):      # keep the smaller file
         b = io.BytesIO(); im.save(b, "WEBP", **kw); kinds.append(b.getvalue())
@@ -117,4 +118,4 @@ if __name__ == "__main__":
         name, take = SHOTS[key]
         im = take()
         if im is not None:
-            save(name, im)
+            save(name, im, SIM_SIZE if key == "sim" else SIZE)
