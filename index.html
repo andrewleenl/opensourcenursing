@@ -546,6 +546,7 @@ main:focus{outline:none}
 .ch-secs a{display:inline-block;padding:4px 0;font-weight:600;color:var(--primary);text-decoration:underline;text-underline-offset:3px}
 .find-row{display:flex;gap:8px}
 .find-row input{flex:1 1 auto;min-width:0;min-height:44px;padding:10px 12px;font-size:1rem;border:1.5px solid var(--line-strong);border-radius:6px;background:var(--surface);color:var(--ink)}
+.btn-row.hl-more{margin-top:24px}
 /* Study tools: each one is a button */
 .study{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px 20px;list-style:none;margin:0;padding:0}
 .study li{margin:0}
@@ -763,7 +764,7 @@ main>ul:has(>li:first-child>a[href^="#"]:only-child)>li>a{display:inline-flex;al
         <img class="brand-title on-dark" src="assets/img/logo/osn-title-dark-8bb4c8c0.svg" width="1056" height="102" alt="OpenSourceNursing.ca">
         <span class="sub">Open educational resources for Canadian nursing</span>
       </div>
-    </a><nav class="osn-nav" aria-label="Site"><div><button type="button" aria-expanded="false" aria-controls="siteMenu">Menu</button><ul id="siteMenu"><li><a href="#tools">Simulator &amp; games</a></li><li><a href="#textbooks">Textbooks</a></li><li><a href="#study">Practice</a></li><li><a href="instructor-files">Instructors</a></li><li><a href="about">About</a></li><li><a class="osn-nav-find" href="search"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6.5"/><path d="M15.5 15.5 21 21"/></svg><span>Search</span></a></li></ul></div><script>
+    </a><nav class="osn-nav" aria-label="Site"><div><button type="button" aria-expanded="false" aria-controls="siteMenu">Menu</button><ul id="siteMenu"><li><a href="#tools">Simulator &amp; games</a></li><li><a href="#textbooks">Textbooks</a></li><li><a href="#study">Study tools</a></li><li><a href="instructor-files">Instructors</a></li><li><a href="about">About</a></li><li><a class="osn-nav-find" href="search"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6.5"/><path d="M15.5 15.5 21 21"/></svg><span>Search</span></a></li></ul></div><script>
 /* On a small screen the menu opens and closes. Without JavaScript the links are simply listed. */
 (function(n){
   var b = n.querySelector("button"); n.classList.add("js");
@@ -793,6 +794,7 @@ main>ul:has(>li:first-child>a[href^="#"]:only-child)>li>a{display:inline-flex;al
   <h2>Rosie's Rounds: Flash-Card Adventures for Nursing Students</h2>
   <ul>
     <li><a href="games/rosies-rounds/">Play Rosie's Rounds, flash cards for anatomy and physiology and med-surg key terms</a></li>
+    <li><a href="games/">All games, and the key terms of every med-surg chapter</a></li>
   </ul>
   <h2>Clinical Nursing Skills: A Canadian Open Text</h2>
   <ul>
@@ -1002,8 +1004,11 @@ main>ul:has(>li:first-child>a[href^="#"]:only-child)>li>a{display:inline-flex;al
     ['mixed-practice', 'Mixed Practice', 'Random sets of exam-style questions'],
     ['practice-test', 'Practice Test', 'Timed, and scored by client need'],
     ['#labs', 'Canadian lab values', 'Normal and critical ranges in SI units'],
+    ['lab-drill', 'Lab Values Drill', 'Is this result normal, high, low or critical?'],
+    ['medications', 'Medications A to Z', 'Each drug, its class and where to read about it'],
     ['Clinical_Nursing_Skills/reference', 'Skills A to Z', 'Every clinical skill, step by step'],
     ['Survival_Math/Survival_Math_Formula_Sheet', 'Formula sheet', 'Every dosage formula in one place'],
+    ['medsurg-glossary', 'Med-Surg Glossary', 'Key terms from all 36 chapters'],
     ['abbreviations', 'Abbreviations', 'What the short forms mean']
   ];
   function studyToolsHtml() {
@@ -1058,13 +1063,14 @@ main>ul:has(>li:first-child>a[href^="#"]:only-child)>li>a{display:inline-flex;al
         '<div class="btn-row"><a class="btn go card-open" href="ehrsim">Open the simulator</a><a class="btn outline go hl-over" href="ehrsim-fr" hreflang="fr-CA" lang="fr-CA">Version française</a></div></div></article>' +
       '<article class="hl">' + shot('game') + '<div class="hl-text"><span class="hl-kicker">Browser game</span>' +
         '<h3>Critical Cues</h3>' +
-        '<p>A clinical judgment game. Work 31 shifts across 7 hospital units as an RN or an RPN.</p>' +
+        '<p>A clinical judgment game. Work 31 shifts across 7 hospital units as an RN or an RPN. Best on a computer or a tablet held sideways.</p>' +
         '<div class="btn-row"><a class="btn go card-open" href="games/critical-cues/">Play Critical Cues</a></div></div></article>' +
       '<article class="hl">' + shot('rosie') + '<div class="hl-text"><span class="hl-kicker">Flash-card game</span>' +
         '<h3>Rosie&#39;s Rounds</h3>' +
         '<p>Flash-card games with 840 anatomy and physiology cards and 1,555 med-surg key terms.</p>' +
         '<div class="btn-row"><a class="btn go card-open" href="games/rosies-rounds/">Play Rosie&#39;s Rounds</a></div></div></article>' +
-    '</div>';
+    '</div>' +
+    '<div class="btn-row hl-more"><a class="btn outline go" href="games/">All games and key terms</a></div>';
   }
   /* Shown under each book's description. Update when a book is revised (see the errata page). */
   var EDITION = {
