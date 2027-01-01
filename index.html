@@ -383,7 +383,7 @@ a,button,summary,[role=button]{font-family:"OSN Chevron",var(--osn-font,"Atkinso
 .pager a b,.pager a strong{font-family:inherit!important}
 </style>
 <style id="osn-home-version">
-/* ==== Homepage: set like the front matter of a textbook. Three books with their covers, then the tools, in ruled sections ==== */
+/* ==== Homepage: set like the front matter of a textbook. The simulator and the games, then three books with their covers, in ruled sections ==== */
 .hero{grid-template-columns:1fr;gap:0;padding:44px 0 40px;margin-bottom:0}
 .hero h1{max-width:none;font-size:clamp(29px,3.2vw,42px);text-wrap:balance}
 .hero h1::after{margin-top:16px}
@@ -430,7 +430,16 @@ body:has(#labTable) main{padding-top:6pt}
 .hl-row{display:grid;gap:32px 40px}
 main a:not([class]){color:var(--accent-ink)}   /* links in running text: never the browser's own blue */
 .hl-books{grid-template-columns:repeat(3,minmax(0,1fr))}
-.hl-tools{grid-template-columns:repeat(3,minmax(0,1fr))}
+/* The simulator takes the full width; the two games share the row under it */
+.hl-tools{grid-template-columns:repeat(2,minmax(0,1fr));gap:40px}
+.hl.hl-sim{grid-column:1/-1;display:grid;grid-template-columns:minmax(0,1.4fr) minmax(0,1fr);gap:0 40px;align-items:center}
+.hl-tools .hl-shot{margin:0 0 8px}.hl-tools .hl-sim .hl-shot{margin:0}
+.hl-tools h3{font-size:1.5rem}.hl-tools .hl-sim h3{font-size:clamp(1.5rem,2.4vw,2rem);text-wrap:balance}
+.hl-tools .btn-row{margin-top:8px}
+.hl .btn.card-open{color:var(--btn-ink)}
+.hl .btn.card-open:is(:hover,:active){filter:none;transform:none}   /* either one would shrink the clickable area from the card to the button */
+.hl .btn.card-open::after{margin:0;vertical-align:0}
+.hl .hl-over{position:relative;z-index:2}
 .hl{display:flex;flex-direction:column;gap:6px;color:var(--ink)}
 .hl h3{margin:0;font-size:1.3125rem;line-height:1.25;color:var(--primary)}
 .hl p{margin:0;font-size:1rem;line-height:1.55}
@@ -451,8 +460,8 @@ main a:not([class]){color:var(--accent-ink)}   /* links in running text: never t
 @media (max-width:60em){.hl-books{grid-template-columns:1fr}}
 /* three books side by side: each cover goes above its title */
 @media (min-width:60.0625em){.hl-book{grid-template-columns:1fr;gap:20px 0;align-content:start}.hl-book .hl-cover{width:210px}.hl-book h3{font-size:1.375rem}}
-@media (max-width:47.5em){.hl-tools{grid-template-columns:1fr}}
-@media (min-width:32.5625em) and (max-width:47.5em){.hl-tools .hl{display:grid;grid-template-columns:232px minmax(0,1fr);grid-template-rows:auto auto 1fr;gap:4px 24px}.hl-tools .hl-shot{grid-row:1/-1;margin:0}}
+@media (max-width:47.5em){.hl.hl-sim{grid-template-columns:1fr;gap:14px}.hl-tools{gap:36px 24px}}
+@media (max-width:32.5em){.hl-tools{grid-template-columns:minmax(0,1fr)}}
 @media (max-width:30em){.hl-book{grid-template-columns:116px minmax(0,1fr);gap:0 18px;align-items:start}.hl-book h3{font-size:1.1875rem}.hl-book p{font-size:.9375rem}}
 
 #instructors,#ai,#about,#textbooks,#tools,#study{scroll-margin-top:84px}
@@ -504,7 +513,6 @@ main:focus{outline:none}
 .hl .card-open{color:inherit;text-decoration:none}
 .hl .card-open::before{content:"";position:absolute;inset:0;z-index:1}
 .hl .card-open::after{content:"";display:inline-block;width:8px;height:8px;margin-left:9px;vertical-align:.12em;border-right:2.5px solid currentColor;border-top:2.5px solid currentColor;transform:rotate(45deg)}
-.hl .hl-link{position:relative;z-index:2;color:var(--primary);font-weight:700;text-decoration:underline;text-underline-offset:3px}
 .hl:has(.card-open:hover) h3{text-decoration:underline;text-decoration-thickness:2px;text-underline-offset:3px}
 .find{max-width:640px}
 .find label{display:flex;align-items:center;min-height:44px;font-size:1rem;font-weight:700;color:#FFFFFF}
@@ -527,19 +535,6 @@ main:focus{outline:none}
 .ch-secs a{display:inline-block;padding:4px 0;font-weight:600;color:var(--primary);text-decoration:underline;text-underline-offset:3px}
 .find-row{display:flex;gap:8px}
 .find-row input{flex:1 1 auto;min-width:0;min-height:44px;padding:10px 12px;font-size:1rem;border:1.5px solid var(--line-strong);border-radius:6px;background:var(--surface);color:var(--ink)}
-/* Beside the search box: the three highlights of the site */
-.feat h2{margin:0 0 12px;color:#FFFFFF;font-size:1rem;font-weight:700;line-height:1.3}
-.feat ul{list-style:none;margin:0;padding:0;display:grid;gap:12px}
-.feat li{margin:0}
-.feat a{display:grid;grid-template-columns:112px minmax(0,1fr) auto;gap:0 16px;align-items:center;padding:10px 16px 10px 10px;border:1.5px solid rgba(255,255,255,.38);border-radius:8px;background:rgba(255,255,255,.07);color:#FFFFFF;text-decoration:none}
-.feat a:hover{border-color:#FFFFFF;background:rgba(255,255,255,.14)}
-.feat a::after{content:"";width:8px;height:8px;border-right:2.5px solid currentColor;border-top:2.5px solid currentColor;transform:rotate(45deg)}
-.feat img{display:block;width:112px;height:70px;object-fit:cover;object-position:50% 0;border-radius:4px}
-.feat strong{display:block;font-size:1.0625rem;line-height:1.3}
-.feat small{display:block;margin-top:3px;color:var(--hero-sub);font-size:.875rem;line-height:1.4}
-@media (min-width:60.0625em){.hero:has(.feat){grid-template-columns:minmax(0,1fr) minmax(0,29rem);gap:clamp(36px,5vw,72px);align-items:center}}
-@media (max-width:60em){.feat{margin-top:28px}}
-@media (max-width:30em){.feat a{grid-template-columns:84px minmax(0,1fr) auto;gap:0 12px}.feat img{width:84px;height:60px}}
 /* Study tools: each one is a button */
 .study{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px 20px;list-style:none;margin:0;padding:0}
 .study li{margin:0}
@@ -1005,23 +1000,13 @@ main>ul:has(>li:first-child>a[href^="#"]:only-child)>li>a{display:inline-flex;al
       return '<li><a class="study-link" href="' + s[0] + '"' + (s[0] === '#labs' ? ' data-action="go-view" data-target="labs"' : '') + '><span><strong>' + s[1] + '</strong> <small>' + s[2] + '</small></span></a></li>';
     }).join('') + '</ul>';
   }
-  /* The three highlights beside the search box: the textbook, the simulator and the clinical judgment game */
-  function highlightsHtml() {
-    return '<nav class="feat" aria-labelledby="featH"><h2 id="featH">Start here</h2><ul>' + [
-      ['medsurg', 'Medical-Surgical_Nursing/', 'Medical-Surgical Nursing', CH_DATA.length + ' chapters with slides and practice questions'],
-      ['sim', 'ehrsim', 'EHR Simulator', '31 scenarios in a simulated hospital chart'],
-      ['game', 'games/critical-cues/', 'Critical Cues', 'A clinical judgment game']
-    ].map(function (f) {
-      return '<li><a class="feat-link" href="' + f[1] + '"><img src="' + SHOTS[f[0]][0] + '" width="112" height="70" alt="" decoding="async"><span><strong>' + f[2] + '</strong> <small>' + f[3] + '</small></span></a></li>';
-    }).join('') + '</ul></nav>';
-  }
   function topicLinksHtml() {
     return '<div class="topics"><span class="topics-h" id="topicsH">Popular topics</span><ul aria-labelledby="topicsH">' + TOPICS.map(function (t) {
       return '<li><a class="topic-link" href="search?q=' + encodeURIComponent(t.toLowerCase()) + '">' + esc(t) + '</a></li>';
     }).join('') + '</ul></div>';
   }
 
-  /* The three textbooks with their covers, then the simulator and the games. The covers are drawn by _tools/make_home_pictures.py;
+  /* The simulator and the games, then the three textbooks with their covers. The covers are drawn by _tools/make_home_pictures.py;
      the simulator and the games show screenshots, taken by _tools/make_home_screenshots.py (games/index.html uses the two game ones). */
   var SHOTS = {
     medsurg: ['assets/img/home/medsurg-cover-95df7c1e.svg', 'Cover of Medical-Surgical Nursing: A Canadian Open Text'],
@@ -1053,17 +1038,21 @@ main>ul:has(>li:first-child>a[href^="#"]:only-child)>li>a{display:inline-flex;al
         '<p class="hl-meta">' + EDITION.math + '</p></div></article>' +
     '</div>';
   }
+  /* The simulator across the page, then the two games side by side. The button opens what the card shows (card-open covers the whole card). */
   function toolsHtml() {
     return '<div class="hl-row hl-tools">' +
-      '<article class="hl">' + shot('sim') + '<span class="hl-kicker">Clinical simulation</span>' +
-        '<h3><a class="card-open" href="ehrsim">Open Clinical EHR Simulator</a></h3>' +
-        '<p>A simulated Canadian hospital chart and eMAR with 31 scenarios across 7 units. In English and <a class="hl-link" href="ehrsim-fr" hreflang="fr-CA">French</a>.</p></article>' +
-      '<article class="hl">' + shot('game') + '<span class="hl-kicker">Browser game</span>' +
-        '<h3><a class="card-open" href="games/critical-cues/">Critical Cues</a></h3>' +
-        '<p>A clinical judgment game. Work 31 shifts across 7 hospital units as an RN or an RPN.</p></article>' +
-      '<article class="hl">' + shot('rosie') + '<span class="hl-kicker">Flash-card game</span>' +
-        '<h3><a class="card-open" href="games/rosies-rounds/">Rosie&#39;s Rounds</a></h3>' +
-        '<p>Flash-card games with 840 anatomy and physiology cards and 1,555 med-surg key terms.</p></article>' +
+      '<article class="hl hl-sim">' + shot('sim') + '<div class="hl-text"><span class="hl-kicker">Clinical simulation</span>' +
+        '<h3>Open Clinical EHR Simulator</h3>' +
+        '<p>A simulated Canadian hospital chart and eMAR with 31 scenarios across 7 units.</p>' +
+        '<div class="btn-row"><a class="btn go card-open" href="ehrsim">Open the simulator</a><a class="btn outline go hl-over" href="ehrsim-fr" hreflang="fr-CA" lang="fr-CA">Version française</a></div></div></article>' +
+      '<article class="hl">' + shot('game') + '<div class="hl-text"><span class="hl-kicker">Browser game</span>' +
+        '<h3>Critical Cues</h3>' +
+        '<p>A clinical judgment game. Work 31 shifts across 7 hospital units as an RN or an RPN.</p>' +
+        '<div class="btn-row"><a class="btn go card-open" href="games/critical-cues/">Play Critical Cues</a></div></div></article>' +
+      '<article class="hl">' + shot('rosie') + '<div class="hl-text"><span class="hl-kicker">Flash-card game</span>' +
+        '<h3>Rosie&#39;s Rounds</h3>' +
+        '<p>Flash-card games with 840 anatomy and physiology cards and 1,555 med-surg key terms.</p>' +
+        '<div class="btn-row"><a class="btn go card-open" href="games/rosies-rounds/">Play Rosie&#39;s Rounds</a></div></div></article>' +
     '</div>';
   }
   /* Shown under each book's description. Update when a book is revised (see the errata page). */
@@ -1097,10 +1086,10 @@ main>ul:has(>li:first-child>a[href^="#"]:only-child)>li>a{display:inline-flex;al
     return '<section class="hero" aria-labelledby="heroTitle"><div>' +
         '<h1 id="heroTitle" tabindex="-1">Free Canadian nursing textbooks, lecture slides and clinical tools</h1>' +
         findFormHtml() + topicLinksHtml() +
-      '</div>' + highlightsHtml() + '</section>' +
+      '</div></section>' +
       continueHtml() +
-      '<section class="home-sec" id="textbooks" tabindex="-1" aria-labelledby="booksTitle"><h2 class="home-h" id="booksTitle">Textbooks</h2>' + booksHtml() + '</section>' +
       '<section class="home-sec" id="tools" tabindex="-1" aria-labelledby="toolsTitle"><h2 class="home-h" id="toolsTitle">Simulator and games</h2>' + toolsHtml() + '</section>' +
+      '<section class="home-sec" id="textbooks" tabindex="-1" aria-labelledby="booksTitle"><h2 class="home-h" id="booksTitle">Textbooks</h2>' + booksHtml() + '</section>' +
       '<section class="home-sec" id="study" tabindex="-1" aria-labelledby="studyTitle"><h2 class="home-h" id="studyTitle">Study tools</h2>' + studyToolsHtml() + '</section>' +
       renderWhyHtml() +
       renderOpenNoteHtml() +
