@@ -481,9 +481,8 @@ main:focus{outline:none}
 .hl .card-open::before{content:"";position:absolute;inset:0;z-index:1}
 .hl .card-open::after{content:"";display:inline-block;width:8px;height:8px;margin-left:9px;vertical-align:.12em;border-right:2.5px solid currentColor;border-top:2.5px solid currentColor;transform:rotate(45deg)}
 .hl:has(.card-open:hover) h3{text-decoration:underline;text-decoration-thickness:2px;text-underline-offset:3px}
-.find{max-width:640px}
-/* The search of the three textbooks, above their covers */
-.book-find{margin:0 0 32px}
+/* The search of the three textbooks, under their covers and as wide as the page */
+.book-find{margin:44px 0 0}
 .find label{display:flex;align-items:center;min-height:44px;font-size:1rem;font-weight:700;color:var(--primary)}
 /* The title page of Medical-Surgical Nursing, laid out like those of the other two books */
 .bk-title{display:grid;grid-template-columns:13.5rem minmax(0,1fr);gap:2.4rem;align-items:center;margin:.75rem 0 1.8rem}
@@ -1056,7 +1055,7 @@ main>ul:has(>li:first-child>a[href^="#"]:only-child)>li>a{display:inline-flex;al
     return '<h1 class="visually-hidden" id="heroTitle" tabindex="-1">Free Canadian nursing textbooks, simulator and games</h1>' +
       continueHtml() +
       '<section class="home-sec" id="tools" tabindex="-1" aria-labelledby="toolsTitle"><h2 class="visually-hidden" id="toolsTitle">Simulator and games</h2>' + toolsHtml() + '</section>' +
-      '<section class="home-sec" id="textbooks" tabindex="-1" aria-labelledby="booksTitle"><h2 class="visually-hidden" id="booksTitle">Textbooks</h2><div class="book-find">' + findFormHtml() + topicLinksHtml() + '</div>' + booksHtml() + '</section>' +
+      '<section class="home-sec" id="textbooks" tabindex="-1" aria-labelledby="booksTitle"><h2 class="visually-hidden" id="booksTitle">Textbooks</h2>' + booksHtml() + '<div class="book-find">' + findFormHtml() + topicLinksHtml() + '</div></section>' +
       '<section class="home-sec" id="study" tabindex="-1" aria-labelledby="studyTitle"><h2 class="visually-hidden" id="studyTitle">Study tools</h2>' + studyToolsHtml() + '</section>' +
       renderWhyHtml() +
       renderOpenNoteHtml() +
