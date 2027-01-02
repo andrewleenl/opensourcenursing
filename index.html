@@ -145,49 +145,6 @@ body {
 .btn.outline { background: transparent; color: var(--primary); }
 .btn.sm { padding: 7px 12px; font-size: .875rem; }
 
-/* ---------- Hero: full-width charcoal band ---------- */
-.hero {
-  position: relative;
-  isolation: isolate;
-  color: var(--hero-ink);
-  margin: -28px 0 48px;
-  padding: 56px 0 60px;
-  display: grid;
-  grid-template-columns: minmax(0, 1.15fr) minmax(0, 0.85fr);
-  gap: 56px;
-  align-items: start;
-}
-.hero::before {
-  content: "";
-  position: absolute;
-  z-index: -1;
-  top: 0;
-  bottom: 0;
-  left: calc(50% - 50vw);
-  right: calc(50% - 50vw);
-  background: var(--hero-bg);
-}
-.hero h1 {
-  font-size: clamp(34px, 4.4vw, 54px);
-  line-height: 1.08;
-  letter-spacing: -0.02em;
-  font-weight: 700;
-  margin: 0 0 20px;
-  max-width: 17ch;
-  color: #FFFFFF;
-}
-.hero h1:focus { outline: none; }
-.hero h1::after {
-  content: "";
-  display: block;
-  width: 72px;
-  height: 5px;
-  margin-top: 22px;
-  border-radius: 3px;
-  background: var(--accent-on-dark);
-}
-
-
 /* ---------- Home sections ---------- */
 .home-section { margin: 0 0 60px; }
 /* ---------- Chapter directory & lab tables ---------- */
@@ -316,7 +273,6 @@ table.labs tbody td:nth-child(3) { color: var(--ink); font-weight: 700; }
 
 /* ---------- Smaller screens ---------- */
 @media (max-width: 60em) {
-  .hero { grid-template-columns: 1fr; gap: 36px; padding: 40px 0 44px; }
 }
 @media (max-width: 40em) {
   .brand-titles .sub { display: none; }
@@ -384,13 +340,10 @@ a,button,summary,[role=button]{font-family:"OSN Chevron",var(--osn-font,"Atkinso
 </style>
 <style id="osn-home-version">
 /* ==== Homepage: set like the front matter of a textbook. The simulator and the games, then three books with their covers, in ruled sections ==== */
-/* A slim band: the headline only, a step above the section headings */
-.hero{grid-template-columns:1fr;gap:0;padding:18px 0 20px;margin-bottom:0}
-.hero h1{max-width:none;margin:0;font-size:clamp(22px,2.5vw,32px);line-height:1.2;letter-spacing:-.01em;text-wrap:balance}
-.hero h1::after{content:none}
-
 /* Every section heading sits on a rule, like a unit heading in the chapter list */
-.home-sec{margin:44px 0 0}
+.home-sec{margin:56px 0 0}
+h1+.home-sec{margin-top:0}
+.keep+.home-sec{margin-top:28px}
 .keep{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:8px 24px;margin:20px 0 0;padding:10px 0;border-bottom:1px solid var(--line)}
 .keep-at{font-size:.9375rem;line-height:1.45}
 .keep h2{display:inline;margin:0;font-size:inherit;color:var(--primary)}
@@ -398,7 +351,7 @@ a,button,summary,[role=button]{font-family:"OSN Chevron",var(--osn-font,"Atkinso
 .view-back{margin:0 0 4px}
 @media print{.view-back{display:none}}
 /* the dark bands do not print, so their white words turn blue on paper; the search box is left off */
-@media print{.hero,.why{padding:0!important;margin-top:1.2rem}.hero :is(h1,h2,p,span,a),.why :is(h2,p,a),.why .why-lead{color:#1E3A5F!important}.book-find,#themeBtn{display:none!important}}
+@media print{.why{padding:0!important;margin-top:1.2rem}.why :is(h2,p,a),.why .why-lead{color:#1E3A5F!important}.book-find,#themeBtn{display:none!important}}
 .ch-read{display:block;margin-bottom:2px;font-weight:600;color:#2A6B45}
 :root[data-theme="dark"] .ch-read{color:#8FD3A8}
 @media (prefers-color-scheme:dark){:root:not([data-theme="light"]) .ch-read{color:#8FD3A8}}
@@ -568,7 +521,6 @@ main:focus{outline:none}
 .topic-link{display:inline-flex;align-items:center;min-height:36px;padding:4px 12px;border:1.5px solid var(--line-strong);border-radius:6px;color:var(--primary);font-size:.9375rem;font-weight:600;text-decoration:none}
 .topic-link:hover{border-color:var(--primary);background:var(--primary-soft)}
 @media (max-width:48em),(pointer:coarse){.topic-link{min-height:44px}}
-.hero :focus-visible{outline-color:#FFFFFF}
 :where(main.page a:not([class])){color:var(--primary)}      /* no link in the browser's own blue */
 @media screen{body:has(>.site-footer){display:flex;flex-direction:column;min-height:100vh;min-height:100dvh}body:has(>.site-footer)>*{flex:0 0 auto}body:has(>.site-footer)>main{flex:1 0 auto;width:100%}}      /* on a short page the footer stays at the foot of the screen */
 </style>
@@ -1102,13 +1054,12 @@ main>ul:has(>li:first-child>a[href^="#"]:only-child)>li>a{display:inline-flex;al
   }
 
   function renderHomeView() {
-    return '<section class="hero" aria-labelledby="heroTitle"><div>' +
-        '<h1 id="heroTitle" tabindex="-1">Free Canadian nursing textbooks, simulator and games</h1>' +
-      '</div></section>' +
+    /* The page opens on the simulator: its title and the headings of the first three sections are there for screen readers and search engines only */
+    return '<h1 class="visually-hidden" id="heroTitle" tabindex="-1">Free Canadian nursing textbooks, simulator and games</h1>' +
       continueHtml() +
-      '<section class="home-sec" id="tools" tabindex="-1" aria-labelledby="toolsTitle"><h2 class="home-h" id="toolsTitle">Simulator and games</h2>' + toolsHtml() + '</section>' +
-      '<section class="home-sec" id="textbooks" tabindex="-1" aria-labelledby="booksTitle"><h2 class="home-h" id="booksTitle">Textbooks</h2><div class="book-find">' + findFormHtml() + topicLinksHtml() + '</div>' + booksHtml() + '</section>' +
-      '<section class="home-sec" id="study" tabindex="-1" aria-labelledby="studyTitle"><h2 class="home-h" id="studyTitle">Study tools</h2>' + studyToolsHtml() + '</section>' +
+      '<section class="home-sec" id="tools" tabindex="-1" aria-labelledby="toolsTitle"><h2 class="visually-hidden" id="toolsTitle">Simulator and games</h2>' + toolsHtml() + '</section>' +
+      '<section class="home-sec" id="textbooks" tabindex="-1" aria-labelledby="booksTitle"><h2 class="visually-hidden" id="booksTitle">Textbooks</h2><div class="book-find">' + findFormHtml() + topicLinksHtml() + '</div>' + booksHtml() + '</section>' +
+      '<section class="home-sec" id="study" tabindex="-1" aria-labelledby="studyTitle"><h2 class="visually-hidden" id="studyTitle">Study tools</h2>' + studyToolsHtml() + '</section>' +
       renderWhyHtml() +
       renderOpenNoteHtml() +
       '<div class="home-sec about-duo">' + renderAiHtml() + renderAboutHtml() + '</div>';
