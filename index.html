@@ -345,7 +345,8 @@ a,button,summary,[role=button]{font-family:"OSN Chevron",var(--osn-font,"Atkinso
 h1+.home-sec{margin-top:0}
 .keep+.home-sec{margin-top:28px}
 /* A line between the simulator and games and the textbooks */
-#textbooks{margin-top:48px;padding-top:36px;border-top:1px solid var(--line-strong)}
+#textbooks{margin-top:48px;padding-top:32px;border-top:1px solid var(--line-strong)}
+#textbooks .home-h{padding:0;border:0}   /* the line is above this title, not under it */
 .keep{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:8px 24px;margin:20px 0 0;padding:10px 0;border-bottom:1px solid var(--line)}
 .keep-at{font-size:.9375rem;line-height:1.45}
 .keep h2{display:inline;margin:0;font-size:inherit;color:var(--primary)}
@@ -1051,11 +1052,11 @@ main>ul:has(>li:first-child>a[href^="#"]:only-child)>li>a{display:inline-flex;al
   }
 
   function renderHomeView() {
-    /* The page opens on the simulator: its title and the headings of the first three sections are there for screen readers and search engines only */
+    /* The page opens on the simulator: its title and the headings of the simulator and games and of the study tools are there for screen readers and search engines only */
     return '<h1 class="visually-hidden" id="heroTitle" tabindex="-1">Free Canadian nursing textbooks, simulator and games</h1>' +
       continueHtml() +
       '<section class="home-sec" id="tools" tabindex="-1" aria-labelledby="toolsTitle"><h2 class="visually-hidden" id="toolsTitle">Simulator and games</h2>' + toolsHtml() + '</section>' +
-      '<section class="home-sec" id="textbooks" tabindex="-1" aria-labelledby="booksTitle"><h2 class="visually-hidden" id="booksTitle">Textbooks</h2>' + booksHtml() + '<div class="book-find">' + findFormHtml() + topicLinksHtml() + '</div></section>' +
+      '<section class="home-sec" id="textbooks" tabindex="-1" aria-labelledby="booksTitle"><h2 class="home-h" id="booksTitle">Open Source Texts</h2>' + booksHtml() + '<div class="book-find">' + findFormHtml() + topicLinksHtml() + '</div></section>' +
       '<section class="home-sec" id="study" tabindex="-1" aria-labelledby="studyTitle"><h2 class="visually-hidden" id="studyTitle">Study tools</h2>' + studyToolsHtml() + '</section>' +
       renderWhyHtml() +
       renderOpenNoteHtml() +
