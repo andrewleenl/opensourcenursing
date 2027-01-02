@@ -356,9 +356,8 @@ main a:not([class]){color:var(--accent-ink)}   /* links in running text: never t
 /* The simulator */
 .sim{padding-top:72px;text-align:center}
 .keep+#tools .sim{padding-top:52px}
-.hl-kicker{margin:0 0 12px;font-size:1.125rem;font-weight:700;line-height:1.4;color:var(--accent-ink)}
 .sim h3{margin:0 auto 20px;max-width:900px;font-size:clamp(2.6rem,1.5rem + 4.6vw,4.75rem);line-height:1.02;letter-spacing:-.03em;color:var(--primary);text-wrap:balance}
-.sim p:not(.hl-kicker){margin:0 auto 32px;max-width:680px;font-size:clamp(1.125rem,1rem + .5vw,1.3125rem);line-height:1.5;color:var(--soft);text-wrap:pretty}
+.sim p{margin:0 auto 32px;max-width:680px;font-size:clamp(1.125rem,1rem + .5vw,1.3125rem);line-height:1.5;color:var(--soft);text-wrap:pretty}
 .sim .btn-row{justify-content:center;gap:14px;margin:0 0 56px}
 .sim .btn{min-height:54px;padding:10px 30px;font-size:1.125rem}
 .sim-shot{display:block;max-width:1020px;margin:0 auto}
@@ -1195,8 +1194,7 @@ html body #side.osn-side.osn-side #toc :is(h2,h3,.toc-h){padding-left:12px!impor
   var SCENARIOS = 31, SKILLS = 167, AP_CARDS = 840, TERM_CARDS = 1555;
   function thousands(n) { return String(n).replace(/(\d)(?=(\d{3})+$)/g, '$1,'); }
   function toolsHtml() {
-    return '<div class="sim hw"><p class="hl-kicker">Clinical simulation</p>' +
-        '<h3>Open Clinical EHR&nbsp;Simulator</h3>' +
+    return '<div class="sim hw"><h3>Open Clinical EHR&nbsp;Simulator</h3>' +
         '<p>Practise charting, medication scanning and SBAR calls in a simulated Canadian hospital. ' + SCENARIOS + ' scenarios across 7 units, for RN and RPN students.</p>' +
         '<div class="btn-row"><a class="btn go" href="ehrsim">Open the simulator</a><a class="btn outline go" href="ehrsim-fr" hreflang="fr-CA" lang="fr-CA">Version française</a></div>' +
         '<a class="sim-shot" href="ehrsim" tabindex="-1" aria-hidden="true">' + shot('sim').replace(/ alt="[^"]*"/, ' alt=""') + '</a></div>' +
