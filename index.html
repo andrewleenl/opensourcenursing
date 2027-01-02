@@ -502,7 +502,6 @@ main:focus{outline:none}
 .ch-secs a{display:inline-block;padding:4px 0;font-weight:600;color:var(--primary);text-decoration:underline;text-underline-offset:3px}
 .find-row{display:flex;gap:8px}
 .find-row input{flex:1 1 auto;min-width:0;min-height:44px;padding:10px 12px;font-size:1rem;border:1.5px solid var(--line-strong);border-radius:6px;background:var(--surface);color:var(--ink)}
-.btn-row.hl-more{margin-top:24px}
 /* Study tools: each one is a button */
 .study{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px 20px;list-style:none;margin:0;padding:0}
 .study li{margin:0}
@@ -1008,7 +1007,7 @@ main>ul:has(>li:first-child>a[href^="#"]:only-child)>li>a{display:inline-flex;al
         '<p class="hl-meta">' + EDITION.math + '</p></div></article>' +
     '</div>';
   }
-  /* The simulator across the page, then the two games side by side. The button opens what the card shows (card-open covers the whole card). */
+  /* The simulator across the page, then the two games side by side. The whole card opens what it shows (card-open covers it): the simulator's button, and the title of each game. */
   function toolsHtml() {
     return '<div class="hl-row hl-tools">' +
       '<article class="hl hl-sim">' + shot('sim') + '<div class="hl-text"><span class="hl-kicker">Clinical simulation</span>' +
@@ -1016,15 +1015,12 @@ main>ul:has(>li:first-child>a[href^="#"]:only-child)>li>a{display:inline-flex;al
         '<p>Practise charting, medication scanning and SBAR calls in a simulated Canadian hospital. 31 scenarios across 7 units, for RN and RPN students.</p>' +
         '<div class="btn-row"><a class="btn go card-open" href="ehrsim">Open the simulator</a><a class="btn outline go hl-over" href="ehrsim-fr" hreflang="fr-CA" lang="fr-CA">Version française</a></div></div></article>' +
       '<article class="hl">' + shot('game') + '<div class="hl-text"><span class="hl-kicker">Browser game</span>' +
-        '<h3>Critical Cues</h3>' +
-        '<p>A clinical judgment game. Work 31 shifts across 7 hospital units as an RN or an RPN. Best on a computer or a tablet held sideways.</p>' +
-        '<div class="btn-row"><a class="btn go card-open" href="games/critical-cues/">Play Critical Cues</a></div></div></article>' +
+        '<h3><a class="card-open" href="games/critical-cues/">Critical Cues</a></h3>' +
+        '<p>A clinical judgment game. Work 31 shifts across 7 hospital units as an RN or an RPN. Best on a computer or a tablet held sideways.</p></div></article>' +
       '<article class="hl">' + shot('rosie') + '<div class="hl-text"><span class="hl-kicker">Flash-card game</span>' +
-        '<h3>Rosie&#39;s Rounds</h3>' +
-        '<p>Flash-card games with 840 anatomy and physiology cards and 1,555 med-surg key terms.</p>' +
-        '<div class="btn-row"><a class="btn go card-open" href="games/rosies-rounds/">Play Rosie&#39;s Rounds</a></div></div></article>' +
-    '</div>' +
-    '<div class="btn-row hl-more"><a class="btn outline go" href="games/">All games and key terms</a></div>';
+        '<h3><a class="card-open" href="games/rosies-rounds/">Rosie&#39;s Rounds</a></h3>' +
+        '<p>Flash-card games with 840 anatomy and physiology cards and 1,555 med-surg key terms.</p></div></article>' +
+    '</div>';
   }
   /* Shown under each book's description. Update when a book is revised (see the errata page). */
   var EDITION = {
