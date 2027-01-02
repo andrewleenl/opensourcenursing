@@ -62,7 +62,7 @@ def main():
 <h2 id="exams">The Entry-to-Practice Exams</h2>%s
 <h2 id="map">Competency Map</h2>%s
 <p class="meta">Corrections to this book are listed on the <a href="errata">errata page</a>.</p>
-''' % (TITLE, t.PREFACE, t.TAGS_NOTE, t.UNITS_NOTE, t.MADE, t.LENS, t.exams(chs), t.competencies(chs, link, jump=True))
+''' % (TITLE.replace("Medical-Surgical", '<span class="nb">Medical-Surgical</span>'), t.PREFACE, t.TAGS_NOTE, t.UNITS_NOTE, t.MADE, t.LENS, t.exams(chs), t.competencies(chs, link, jump=True))
     rest = re.sub(r'(<main\b[^>]*>).*?(</main>)', lambda m: m[1] + '\n' + body + m[2], rest, flags=re.S)
     head = re.sub(r'<style id="map-style">.*?</style>\n', '', head, flags=re.S) + CSS
     head = head.replace('html { scroll-behavior: smooth; }', 'html { scroll-behavior: auto; }')      # a link to a chapter's table opens there at once

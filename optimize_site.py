@@ -1086,7 +1086,7 @@ def link_pages(dry):
     for page in sorted(glob.glob("pnur*/*.html")):
         with open(page, encoding="utf-8", newline="") as fh:
             text = fh.read()
-        new = clean_links(site_footer(text), page.replace("\\", "/"))
+        new = clean_links(site_look(page, site_footer(page.replace("\\", "/"), text)), page.replace("\\", "/"))
         new = new.replace('<div class="table-wrap">', '<div class="table-wrap" tabindex="0">')      # a wide table that scrolls on a phone, for the keyboard
         if new != text:
             n += 1
@@ -1354,20 +1354,81 @@ main.page li>a:not([class]){color:var(--primary);font-weight:600;text-decoration
 """
 
 
-def site_footer(text):
-    """The site's own pages (search, errata, games...) get the homepage's footer words and underlined links."""
+FOOT_COLUMNS = [      # the four lists of links in the footer: name, and the address from the site folder
+    ("Simulator and games", [("EHR Simulator", "ehrsim"), ("Critical Cues", "games/critical-cues/"), ("Rosie&#39;s Rounds", "games/rosies-rounds/")]),
+    ("Textbooks", [("Medical-Surgical Nursing", "Medical-Surgical_Nursing/"), ("Clinical Nursing Skills", "Clinical_Nursing_Skills/"), ("Survival Math", "Survival_Math/"), ("Search", "search")]),
+    ("About", [("Author and CV", "about#author"), ("On the use of AI", "about#ai"), ("Reviewers", "reviewers"), ("Instructors", "instructor-files")]),
+    ("This site", [("Errata and corrections", "errata"), ("Accessibility", "accessibility"), ("Privacy", "privacy")]),
+]
+
+
+def footer_html(page, tag, pre=None, theme=True):
+    """The footer of every page: the licence, the four lists of links, and the Theme button on pages that are not chapters."""
+    pre = rel_prefix(page) if pre is None else pre
+    logo = os.path.basename(sorted(glob.glob(LOGO_DIR + "/osn-title-dark-*.svg"))[-1])
+    out = [tag, '  <div class="ft">', '    <div class="ft-brand"><img class="ft-logo" src="%sassets/img/logo/%s" width="1056" height="102" alt="">' % (pre, logo),
+           '      <p><span class="ft-name"><strong>OpenSourceNursing.ca</strong>: </span>Written and maintained by <strong>Andrew Lee, BEd, BN, MN, RN, CCN(C)</strong>.</p>',
+           '      <p>All textbooks, lecture presentations, and clinical tools are licensed under <a class="ft-a" href="https://creativecommons.org/licenses/by-nc-sa/4.0/" target="_blank" rel="noopener">Creative Commons CC BY-NC-SA 4.0</a>.</p>',
+           '      <p class="ft-mail">Contact: <a class="ft-a" href="mailto:andrew@opensourcenursing.ca">andrew@opensourcenursing.ca</a></p>']
+    if theme:
+        out.append('      <button type="button" class="ft-theme" id="themeBtn" data-osn-theme>Theme: Auto</button>')
+    out[-1] += "</div>"
+    for name, links in FOOT_COLUMNS:
+        if name == "About" and page.startswith(MED_DIR):
+            links = [("About this textbook", "medsurg-competency-map")] + links
+        out.append('    <div class="ft-col"><p class="ft-h">%s</p><ul>%s</ul></div>' % (name, "".join('<li><a class="ft-a" href="%s%s">%s</a></li>' % (pre, to, label) for label, to in links)))
+    return "\n".join(out + ["  </div>", "</footer>"])
+
+
+def site_footer(page, text):
+    """The footer of the site's own pages (search, errata, games...), and the Home button at the top of them."""
     foot = re.search(r'<footer class="site-footer">.*?</footer>', text, re.S)
     if not foot:
         return text
-    new = foot.group(0).replace("</strong> &mdash; Authored &amp; Maintained by <strong>", "</strong>, written and maintained by <strong>")
-    new = new.replace("</strong> &bull; Open Source Nursing.<br>", "</strong>.<br>")
-    new = new.replace('<a class="btn outline sm"', '<a class="foot-link"')
-    if 'privacy">' not in new:
-        new = re.sub(r'(<a class="foot-link" href=")((?:\.\./)*)(accessibility">Accessibility Statement</a>)', r'\1\2\3\1\2privacy">Privacy</a>', new)
-    text = text.replace(foot.group(0), new)
+    text = text.replace(foot.group(0), footer_html(page, '<footer class="site-footer">'))
     text = text.replace('<p class="back"><a class="btn outline sm"', '<p class="back"><a class="foot-link"')
     return text if ".foot-link{" in text and 'id="osn-footer"' not in text else set_block(
         text, "osn-footer", '<style id="osn-footer">\n%s</style>\n' % FOOTER_CSS, "head-end")
+
+
+PAGE_HEAD = re.compile(r'(<main class="page[^>]*>\s*)(?!<div class="osn-head">)((?:<p class="back">.*?</p>\s*)?(?:<p class="kicker">.*?</p>\s*)?<h1\b.*?</h1>(?:\s*<p class="lead"[^>]*>.*?</p>)?)', re.S)
+
+
+BARE_HEAD = re.compile(r'<main id="main" tabindex="-1">(\s*)(<h1\b.*?</h1>(?:\s*<p>.*?</p>)?)', re.S)
+
+
+def bare_page(page, text):
+    """The pages that are not built like the others (page not found, no internet, the faculty section): the same title band and footer."""
+    text = BARE_HEAD.sub(lambda m: '<main class="page bare" id="main" tabindex="-1">' + m[1] + '<div class="osn-head">' + m[1] + m[2].replace("<p>", '<p class="lead">') + m[1] + "</div>", text, count=1)
+    if page != "offline.html":      # the links of the footer would not open there
+        text = re.sub(r'\s*<footer class="site-footer">.*?</footer>', "", text, flags=re.S)
+        at = text.index("</main>") + len("</main>")
+        text = text[:at] + "\n" + footer_html(page, '<footer class="site-footer">', pre="/", theme=False) + text[at:]
+    return text
+
+
+def faculty_look(dry):
+    """faculty/ is not one of pages(): it only takes the look of the site from here. Its words, files and sign-in form are left alone."""
+    n = 0
+    for page in ("faculty/index.html", "faculty/sign-in.html"):
+        with open(page, encoding="utf-8", newline="") as fh:
+            old = fh.read()
+        new = site_look(page, bare_page(page, old))
+        if new != old:
+            n += 1
+            if not dry:
+                with open(page, "w", encoding="utf-8", newline="") as fh:
+                    fh.write(new)
+    return "faculty section: %d pages" % n if n else None
+
+
+def site_look(page, text):
+    """The look of the whole site (_tools/site_look.css), last in the head of the page, and the title of a page in a band of its own."""
+    text = PAGE_HEAD.sub(lambda m: m[1] + '<div class="osn-head">\n' + m[2] + "\n</div>", text, count=1)
+    with open("_tools/site_look.css", encoding="utf-8") as fh:
+        css = fh.read()
+    text = re.sub(r'<style id="osn-look">.*?</style>\r?\n?', "", text, flags=re.S)
+    return set_block(text, "osn-look", '<style id="osn-look">\n%s</style>\n' % css, "head-end")
 
 
 # ---------------------------------------------------------------- the example inside "Search this chapter"
@@ -1395,34 +1456,15 @@ def search_hint(page, text):
     return text.replace(m.group(0), box.replace('placeholder="e.g., ', 'placeholder="e.g. '))
 
 
-BOOK_FOOTER_CSS = """/* One footer for every book page: under the logo, with the links in a row, as on the site's own pages (optimize_site.py) */
-footer.osn-footer.osn-footer{text-align:left!important;margin:0!important;width:auto!important;max-width:none!important;padding:1.4rem var(--osn-edge,1.1rem) 1.1rem!important;font-size:.875rem!important;line-height:1.6!important}
-footer.osn-footer.osn-footer p{max-width:none!important;margin:0!important;padding:0!important;text-align:left!important;font-size:inherit!important}
-footer.osn-footer.osn-footer .osn-foot-links{display:flex;flex-wrap:wrap;align-items:center;gap:0 1.5rem;margin-top:.3rem!important}
-footer.osn-footer.osn-footer .osn-foot-links a{display:inline-flex;align-items:center;min-height:44px;font-weight:600}
-footer.osn-footer.osn-footer .osn-foot-mail{display:inline-flex;flex-wrap:wrap;align-items:center;gap:0 .35em}
-@media (max-width:40em){footer.osn-footer.osn-footer{padding-left:var(--osn-edge,1rem)!important;padding-right:var(--osn-edge,1rem)!important}}
-"""
-
-
-def book_footer(text):
-    """The footer of a chapter, contents or reference page: the homepage's words, and the links in a row of their own."""
+def book_footer(page, text):
+    """The footer of a chapter, contents or reference page: the same as on the site's own pages."""
     foot = re.search(r'<footer class="osn-footer"[^>]*>.*?</footer>', text, re.S)
     if not foot:
         return text
-    old, new = foot.group(0), foot.group(0)
-    if "osn-foot-links" not in old:
-        links = re.findall(r'<a href="(\.\./[^"]+)"[^>]*>(.*?)</a>', old)
-        new = ('<footer class="osn-footer" role="contentinfo">\n  <p><strong>OpenSourceNursing.ca</strong>, written and maintained by <strong>Andrew Lee, BEd, BN, MN, RN, CCN(C)</strong>.<br>\n'
-               '  All textbooks, lecture presentations, and clinical tools are licensed under <a href="https://creativecommons.org/licenses/by-nc-sa/4.0/" target="_blank" rel="noopener">Creative Commons CC BY-NC-SA 4.0</a>.</p>\n'
-               '  <p class="osn-foot-links">' + "".join('<a href="%s">%s</a> ' % x for x in links) +
-               '<span class="osn-foot-mail">Contact: <a href="mailto:andrew@opensourcenursing.ca">andrew@opensourcenursing.ca</a></span></p>\n</footer>')
-        assert len(links) in (2, 3) and "mailto:" in old, "a footer this step does not know"
-    if 'privacy">' not in new:
-        new = new.replace('<a href="../accessibility">Accessibility Statement</a> ', '<a href="../accessibility">Accessibility Statement</a> <a href="../privacy">Privacy</a> ')
-    text = text.replace(old, new)
+    assert "mailto:" in foot.group(0), "a footer this step does not know"
+    text = text.replace(foot.group(0), footer_html(page, '<footer class="osn-footer" role="contentinfo">', theme='id="side"' not in text))
     text = re.sub(r'(<footer class="osn-footer".*?</footer>)\s*</main>(\s*</div>)?', r"</main>\2\n\1", text, flags=re.S)      # Chapter 36 had it inside the text
-    return set_block(text, "osn-foot", '<style id="osn-foot">\n%s</style>\n' % BOOK_FOOTER_CSS, "head-end")
+    return re.sub(r'<style id="osn-foot">.*?</style>\r?\n?', "", text, flags=re.S)
 
 
 # ---------------------------------------------------------------- "Continue reading" on the homepage
@@ -2972,7 +3014,7 @@ def site_extras(all_pages, dry):
         if new != text:
             text = new
             done.append("underlined links, Home label")
-        new = site_footer(text)
+        new = site_footer(page, text)
         if new != text:
             text = new
             done.append("site footer")
@@ -2984,7 +3026,7 @@ def site_extras(all_pages, dry):
         if ld:
             block = '<script id="osn-jsonld" type="application/ld+json">\n%s\n</script>\n' % json.dumps(ld, ensure_ascii=False, indent=1).replace("</", "<\\/")
             text = set_block(text, "osn-jsonld", block, "head-end")
-        text = book_footer(text)
+        text = book_footer(page, text)
         text = search_hint(page, text)
         text = text_size(page, text)
         text = site_menu(page, text)
@@ -2992,6 +3034,9 @@ def site_extras(all_pages, dry):
         if not whole:
             text = chevrons(text)
         text = set_block(text, "osn-touch", '<style id="osn-touch">\n%s\n</style>\n' % TOUCH_CSS, "head-end")
+        if page in ("404.html", "offline.html"):
+            text = bare_page(page, text)
+        text = site_look(page, text)
         text = clean_links(text, page)
         if whole:                                          # last, so the copy has the finished text
             text = static_chapter.put_in(text, chapter_data(text))
@@ -3021,7 +3066,7 @@ def site_extras(all_pages, dry):
             notes.append("the Word and Canvas files of %d chapters are out of date (%s): run python _tools\\make_editable.py" % (len(old), ", ".join(n.split("_")[0] for n in old[:8]) + (", ..." if len(old) > 8 else "")))
     except ImportError:
         pass
-    for step in (build_search, build_practice, build_progress, build_labs, link_pages, update_sitemap):
+    for step in (build_search, build_practice, build_progress, build_labs, link_pages, faculty_look, update_sitemap):
         n = step(dry)
         if n:
             notes.append(n)

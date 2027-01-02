@@ -743,6 +743,189 @@ html{scroll-behavior:auto!important}
 @media (max-width:40em){.gl-az,.gl-tools label{display:none}.gl-tools{padding:8px 0}}
 @media print{.gl-tools{display:none}.gl{columns:2;font-size:9pt}.gl dl>div{break-inside:avoid;padding:3pt 0}}
 </style>
+<style id="osn-look">
+/* ==== The look of the whole site since January 2027 (_tools/site_look.css, put last in every page by optimize_site.py).
+   White pages, large tight headings in the middle, pill buttons, rounded cards, a pale band behind each page title and one navy footer.
+   Everything here is for the screen: on paper every page keeps its own plain style. ==== */
+:where(:root){--accent:#B3261E;--accent-ink:#A1221B;--btn-bg:#1E3A5F;--btn-ink:#FFFFFF;--surface:#FFFFFF;--line-strong:#66768A}
+:where(:root[data-theme="dark"]){--accent:#F07B72;--accent-ink:#F28B82;--btn-bg:#C9D8EA;--btn-ink:#0F1722;--surface:#16202C;--line-strong:#8A9BB0}
+@media (prefers-color-scheme:dark){:where(:root:not([data-theme="light"])){--accent:#F07B72;--accent-ink:#F28B82;--btn-bg:#C9D8EA;--btn-ink:#0F1722;--surface:#16202C;--line-strong:#8A9BB0}}
+html:root{--bg:#FFFFFF;--band:#F3F5F8;--tint:#E3EAF3;--soft:#46525F;--foot:#14263E}
+html:root[data-theme="dark"]{--bg:#0F1722;--band:#141E2B;--tint:#1F2B3A;--soft:#C3CDD9;--foot:#0A111B}
+@media (prefers-color-scheme:dark){html:root:not([data-theme="light"]){--bg:#0F1722;--band:#141E2B;--tint:#1F2B3A;--soft:#C3CDD9;--foot:#0A111B}}
+@media screen{
+/* ---- Header: white, with a hair line, and Search as a pill ---- */
+html .site-header.site-header,html .osn-header.osn-header.osn-header,html body>header:has(>.in){border-bottom:1px solid var(--line)!important}
+html .site-header .site-header-inner{padding-top:12px;padding-bottom:12px}
+html .osn-header.osn-header:has(>.osn-nav:not(.osn-nav-ch)){padding-top:12px;padding-bottom:12px}
+html :is(.site-header .brand-titles .sub,.osn-header .osn-tagline.osn-tagline,body>header>.in .sub){display:none}
+html .site-header .brand-title,html .osn-header:has(>.osn-nav:not(.osn-nav-ch)) .osn-logo-title{width:236px;max-width:50vw}
+@media (min-width:60.0625em){
+html .osn-nav ul{align-items:center}
+html .osn-nav.osn-nav .osn-nav-find{width:46px;min-height:46px;padding:0;border:1px solid var(--line-strong,#66768A);border-radius:999px;justify-content:center}
+html .osn-nav.osn-nav .osn-nav-find:hover{background:var(--tint)}
+html .osn-nav.osn-nav .osn-nav-find[aria-current]{border:2px solid var(--nav-ink)}
+}
+@media (min-width:73em){
+html .osn-nav.osn-nav a{font-size:1rem}
+html .osn-nav ul{gap:0 1.7rem}
+html .osn-nav.osn-nav .osn-nav-find{width:auto;padding:0 20px}
+html .osn-nav .osn-nav-find span{position:static;width:auto;height:auto;clip-path:none;overflow:visible}
+}
+html .osn-nav.js button,html .osn-header.osn-header :is(.menu-btn,#menuBtn,#menu-btn,#menubtn,#menu,.menu){border-radius:999px!important;padding-left:1.1rem!important;padding-right:1.1rem!important}
+@media (max-width:60em){html .osn-nav.js button[aria-expanded=true]+ul{border-bottom:0;border-radius:0 0 18px 18px}}
+html .site-header .brand-mark{height:44px}
+@media (max-width:40em){html .site-header .brand-mark{height:40px}}
+html body:has(main.sm-wide){--osn-edge:max(20px,calc(50% - 566px))}      /* the contents pages of the books: the header as wide as on every other page */
+html body>header:has(>.in) .in{max-width:1172px;padding:12px 20px}
+html body>header:has(>.in) .mark{height:44px}
+html body>header:has(>.in) .title{width:236px;max-width:54vw}
+.nb{white-space:nowrap}
+/* ---- Buttons are pills ---- */
+html :is(.btn,.ch-btn,.osn-x-btn,.foot-link,.topic-link,.topic-chip){border-radius:999px}
+html .btn{min-height:48px;padding:10px 24px;border-width:1px;font-size:1rem;font-weight:600;gap:11px}
+html .btn.sm{min-height:44px;padding:8px 20px;font-size:.9375rem}
+html :is(.btn.outline,.osn-x-btn:not(.primary),.ch-btn:not(.go),.topic-link){border:1px solid var(--line-strong,#66768A)}
+html .osn-x-btn{padding:.6rem 1.35rem;border-width:1px;font-weight:600;font-size:1rem}
+html .sm-lv.sm-lv>a.osn-x-btn{padding:.5rem 1.15rem;font-size:.9375rem}
+html .osn-x-btn:not(.primary):hover{background:var(--tint)}
+html main .foot-link{min-height:40px;padding:4px 18px;border:1px solid var(--line-strong)}
+html .topic-link{padding:4px 16px}
+html main :is(.fs-open,.game-play){border-width:1px;border-radius:999px;padding-left:26px;padding-right:26px}
+html main :is(.rf-nav a,.rf-print,.rf-tools button,.sm-wide button:not(.osn-x-btn)),html main.sm-wide button:not(.osn-x-btn,.bk-opt){border-width:1px!important;border-radius:999px!important;padding-left:1.15rem!important;padding-right:1.15rem!important}
+html details:not(.osn-dl)>summary:not(.osn-x-btn){border-width:1px;border-radius:999px;padding:.55rem 1.25rem;font-weight:600}
+html main .osn-dl-list{border-radius:20px;padding:12px}
+/* ---- The title of each page, in the middle of a pale band that runs across the window ---- */
+html main.page.page{max-width:none;margin:0;padding:0 max(20px,calc((100% - 52rem)/2)) 88px}
+html main.page.page.wide{padding-left:max(20px,calc((100% - 1132px)/2));padding-right:max(20px,calc((100% - 1132px)/2))}
+html main.page.page.game-page{padding-left:max(20px,calc((100% - 960px)/2));padding-right:max(20px,calc((100% - 960px)/2))}
+html main .osn-head.osn-head{margin:0 0 44px;padding:26px 0 52px;background:var(--band);box-shadow:0 0 0 100vmax var(--band);clip-path:inset(0 -100vmax);text-align:center}
+html main .osn-head :is(.back,.view-back){margin:0 0 30px}
+html main .osn-head :is(.kicker,.bk-kicker){margin:0 0 10px;font-size:1rem;font-weight:700;line-height:1.4;letter-spacing:0;text-transform:none;color:var(--accent-ink)}
+html main .osn-head h1{max-width:none;margin:0 auto;font-size:clamp(2.1rem,1.4rem + 3vw,3.5rem);font-weight:700;line-height:1.06;letter-spacing:-.025em;color:var(--primary);text-wrap:balance}
+html main .osn-head h1::after{content:none}
+html main .osn-head :is(.lead,.bk-lead){max-width:42rem!important;margin:18px auto 0;font-size:1.1875rem;line-height:1.55;color:var(--soft);text-wrap:pretty}
+/* ---- Text pages ---- */
+html main.page :is(p,li){font-size:1.0625rem}
+html main.page h2{margin:56px 0 14px;padding:0;border:0;font-size:clamp(1.55rem,1.2rem + 1.1vw,1.95rem);font-weight:700;line-height:1.18;letter-spacing:-.018em;text-wrap:balance}
+html main.page h3{margin:28px 0 6px;font-size:1.25rem;line-height:1.3}
+html main.page .osn-head+:is(h2,section:first-of-type>h2){margin-top:0}
+html main.page .osn-head+section>h2:first-child{margin-top:0}
+html main.page h2+h3{margin-top:12px}
+html main.page .game h2{margin:0;font-size:1.75rem}
+html main.page .kt-sec h2{border:0;padding:0}
+html main.page :is(.card,.rv){margin:18px 0;padding:24px 28px;border:0;border-radius:18px;background:var(--band);box-shadow:none}
+html main.page .rv>h3:first-child{margin-top:0}
+/* Practice questions, the timed test, the lab drill */
+html main.page :is(.mx-card,.ld-card,.pt-card){padding:1.6rem 1.7rem 1.7rem;border:1px solid var(--line-strong);border-radius:18px}
+html main.page :is(.mx-card,.pt-card,.pt-top,.ld-card) h2{margin:0 0 .7rem;font-size:1.25rem;letter-spacing:0}
+html main.page :is(.mx-opt,.pt-opt){padding:.7rem 1rem;border-radius:12px}
+html main.page .ld-opt{border-width:1px;border-radius:14px;font-weight:600}
+html main.page :is(.mx-fb,.ld-fb,.pt-ask,.mp-ask){padding:1.1rem 1.3rem;border-radius:14px}
+html main.page .pt-in ol li{border-radius:10px}
+@media (max-width:30em){html main.page :is(.mx-card,.ld-card,.pt-card){padding:1.1rem}}
+/* Page not found, no internet, and the faculty section */
+html main.bare h2{border:0;padding:0}
+html main.bare .osn-head{padding-top:52px}
+html main.bare :is(.files,ul) :is(.btn,a.btn){min-height:44px;padding:8px 20px;font-size:.9375rem}
+html main.bare button.btn{width:auto}
+html main.bare form .row{max-width:36rem}
+/* ---- Boxes to type in ---- */
+html main :is(input:not([type]),input[type=text],input[type=email],input[type=password],input[type=number]:not(.num),select,textarea){border-width:1px;border-radius:12px}
+html main :is(input[type=search],.row>input),html #side.osn-side.osn-side.osn-side #q{border-width:1px!important;border-radius:999px!important;padding-left:22px!important}
+html main :is(.find-row,form .row:has(>button)){gap:8px;padding:6px;border:1px solid var(--line-strong);border-radius:999px;background:var(--surface)}
+html main :is(.find-row,form .row:has(>button)):focus-within{outline:3px solid var(--accent,#B3261E);outline-offset:2px}
+html main :is(.find-row,form .row:has(>button)) input{min-height:46px;border:0!important;background:transparent;outline:0}
+html main :is(.find-row,form .row:has(>button)) button{flex:none;min-height:46px;padding:8px 26px;border-radius:999px}
+@media (max-width:25em){html main :is(.find-row,form .row:has(>button)) button{padding:8px 18px}html main :is(.find-row,form .row:has(>button)) input{padding-left:14px!important}}
+/* ---- Pictures and tables ---- */
+html main :is(.hl-shot,.game-embed){border-radius:16px}
+html main .game-embed{overflow:hidden}
+html main .table-wrap{border-radius:18px}
+html main table.booktabs{border-top:0;border-bottom:0}
+html main table.booktabs thead th{border-bottom:0;background:var(--tint)}
+/* ---- One navy footer on every page ---- */
+html body footer:has(>.ft){display:block!important;width:auto!important;max-width:none!important;margin:0!important;padding:0!important;border:0!important;background:var(--foot)!important;color:#D3DCE8!important;font-size:1rem!important;line-height:1.5!important;text-align:left!important}
+.ft{box-sizing:border-box;max-width:1172px;margin:0 auto;padding:60px 20px 52px;display:grid;grid-template-columns:minmax(230px,1.5fr) repeat(4,minmax(0,1fr));gap:36px 32px}
+html footer .ft .ft-logo{display:block!important;width:214px;max-width:100%;height:auto;margin:0 0 16px}
+html footer .ft p{max-width:34ch!important;margin:0 0 10px!important;padding:0!important;font-size:.9375rem!important;line-height:1.55!important;color:#D3DCE8!important;text-align:left!important}
+html footer .ft p strong{color:#FFFFFF!important;font-weight:600}
+html footer .ft .ft-name{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
+html footer .ft .ft-h{margin:0 0 6px!important;font-size:1rem!important;font-weight:700;color:#FFFFFF!important}
+html footer .ft ul{display:block;margin:0;padding:0;list-style:none}
+html footer .ft li{margin:0;padding:0;border:0;font-size:1rem}
+html footer .ft .ft-a{display:flex;align-items:center;min-height:36px;padding:3px 0;border:0;background:none;color:#D3DCE8!important;font-size:1rem;font-weight:400;line-height:1.35;text-decoration:none}
+html footer .ft p .ft-a{display:inline;padding:0;color:#FFFFFF!important;text-decoration:underline;text-underline-offset:3px}
+html footer .ft .ft-a:hover{color:#FFFFFF!important;text-decoration:underline;text-underline-offset:4px}
+html footer .ft :focus-visible{outline:3px solid #FFFFFF;outline-offset:3px;border-radius:4px}
+html footer .ft .ft-theme{display:inline-flex;align-items:center;min-height:44px;margin:12px 0 0;padding:6px 20px;border:1px solid #8A9BB0;border-radius:999px;background:transparent;color:#FFFFFF;font-size:.9375rem;font-weight:600;cursor:pointer}
+html footer .ft .ft-theme:hover{background:rgba(255,255,255,.12)}
+@media (max-width:60em){.ft{grid-template-columns:repeat(2,minmax(0,1fr));padding-top:48px}.ft>.ft-brand{grid-column:1/-1}html footer .ft p{max-width:60ch!important}}
+@media (max-width:48em),(pointer:coarse){html footer .ft .ft-a{min-height:44px}html footer .ft p .ft-a{padding-block:14px}}
+@media (max-width:22em){.ft{grid-template-columns:1fr}}
+/* ---- Contents pages and reference pages of the three books ---- */
+html main.sm-wide.sm-wide{max-width:none;margin:0;padding:0 max(20px,calc((100% - 62rem)/2)) 88px}
+html main.sm-wide>.osn-open.osn-open{max-width:none;margin:0 0 44px;padding:52px 0;background:var(--band);box-shadow:0 0 0 100vmax var(--band);clip-path:inset(0 -100vmax)}
+html main .osn-open.osn-open p.osn-kicker{margin:0 0 .6rem!important;font-size:1rem!important;line-height:1.4!important;letter-spacing:0!important;text-transform:none!important}
+html:root[data-theme="dark"] main .osn-open.osn-open p.osn-kicker{color:#F28B82!important}
+html main.sm-wide>.osn-open h1.osn-h1.osn-h1{font-size:clamp(2.1rem,1.4rem + 2.6vw,3.2rem)!important;line-height:1.07!important;letter-spacing:-.025em!important;text-wrap:balance}
+html main .osn-open.osn-open h1.osn-h1.osn-h1::after{content:none}
+html main.sm-wide>.osn-open:not(:has(.sm-title)){text-align:center}
+html main.sm-wide>.osn-open:not(:has(.sm-title)) :is(.osn-x-row,.osn-lead){justify-content:center;margin-left:auto!important;margin-right:auto!important}
+@media (max-width:25em){html main.sm-wide>.osn-open h1.osn-h1.osn-h1{font-size:clamp(1.45rem,7.6vw,2rem)!important}html main .osn-head h1{font-size:clamp(1.7rem,9vw,2.2rem)}}
+html main .osn-open.osn-open p.osn-lead{font-size:1.1875rem!important;line-height:1.55!important}
+html main.sm-wide .sm-title{grid-template-columns:15.5rem minmax(0,1fr);gap:3.5rem;margin:0}
+html main.sm-wide .sm-title+*{margin-top:2.2rem!important}
+html main .sm-cover .sm-svg{border-radius:6px;box-shadow:0 14px 30px rgba(20,38,62,.22)}
+@media (max-width:47.5em){html main.sm-wide .sm-title{grid-template-columns:1fr;gap:1.8rem}html main.sm-wide>.osn-open.osn-open{padding:32px 0 36px}}
+html main.sm-wide h2{font-size:clamp(1.6rem,1.2rem + 1.2vw,2rem);letter-spacing:-.018em}
+html main.sm-wide :is(.sm-part,.ms-unit){border-bottom-width:1px;border-bottom-color:var(--line-strong)}
+html main.sm-wide .sm-part{font-size:1.4rem;letter-spacing:-.01em}
+html main.sm-wide .tbl table{border-top:0;border-bottom:1px solid var(--line-strong)}
+html main.sm-wide .tbl thead th{border-bottom:0;background:var(--tint)}
+/* ---- Chapters: the textbook look with the same round corners and headings ---- */
+html.bk :is(main,#_) .bk-kicker{font-size:.95rem;letter-spacing:0;text-transform:none}
+html.bk :is(main,#_) .bk-title{padding:0;border:0;margin-bottom:1.4rem;font-size:clamp(1.8rem,1.3rem + 1.9vw,2.6rem);line-height:1.12;letter-spacing:-.022em}
+html.bk :is(main,#_) .bk-h2{font-size:1.6rem;line-height:1.22;letter-spacing:-.015em}
+html.bk :is(main,#_) .bk-h3{font-size:1.24rem;letter-spacing:-.005em}
+html.bk main .osn-open.osn-open h1.osn-h1.bk-chap.bk-chap{padding:0!important;border:0!important;font-size:clamp(2rem,1.4rem + 2.6vw,3.2rem)!important;line-height:1.08!important;letter-spacing:-.025em!important}
+html.bk main .osn-open .bk-chno{letter-spacing:0;font-weight:700}
+html.bk main .osn-open .osn-lead.osn-lead{color:var(--soft)!important}
+html main .osn-open.osn-open p.osn-note.osn-note{padding:1rem 1.35rem!important;border:0!important;border-radius:16px!important;background:var(--band)!important;max-width:none}
+html.bk :is(main,#_) .bk-box{padding:1.3rem 1.6rem 1.35rem;border:0;border-radius:18px;background:color-mix(in srgb,var(--c) 8%,var(--surface))}
+html.bk :is(main,#_) .docnote{border-left:0;border-radius:16px;padding:1rem 1.35rem}
+html.bk :is(main,#_) .bk-lab,html.bk :is(main,#_) .bk-only{font-size:.9rem;letter-spacing:0;text-transform:none}
+html.bk :is(main,#_) .bk-boxh,html.bk :is(main,#_) .bk-box>.bk-boxt{font-size:1.2rem}
+html.bk :is(main,#_) figure.fig img{border-radius:12px}
+html.bk :is(main,#_) .tbl table{border-top:0;border-bottom:1px solid var(--line-strong)}
+html.bk :is(main,#_) .tbl thead th{padding:.7rem .8rem;border-bottom:0}
+html.bk :is(main,#_) .tbl :is(tbody th,td){padding-left:.8rem;padding-right:.8rem}
+html.bk :is(main,#_) .bk-q{padding:1.4rem 1.6rem 1.5rem;border:1px solid var(--line-strong);border-radius:18px}
+html.bk :is(main,#_) .bk-opt{padding:.7rem 1rem;border-radius:12px}
+html.bk :is(main,#_) .bk-score{padding:.8rem 1.2rem;border-radius:14px}
+html.bk :is(main,#_) .bk-flash{border:1px solid var(--line-strong);border-radius:18px}
+html.bk :is(main,#_) .pager{align-items:stretch;border:0;padding:0}
+html.bk :is(main,#_) .pager a{padding:.9rem 1.5rem;border:1px solid var(--line-strong);border-radius:18px}
+html.bk :is(main,#_) .pager a:hover{background:var(--tint);text-decoration:none}
+html.bk :is(main,#_) .pager a:is(.next,[rel="next"],:last-child:not(:first-child)){border-color:transparent;background:var(--tint)}
+html.bk :is(main,#_) .pager a:is(.next,[rel="next"],:last-child:not(:first-child)):hover{border-color:var(--accent)}
+html.bk :is(main,#_) :is(button,a,summary):is(.btn,.btn-primary,.primary,.secondary,.chk,.check,.btn2,.qbtn,.chipbtn,.pptx-btn){border-radius:999px;padding-left:1.35rem;padding-right:1.35rem}
+html.bk :is(main,#_) button:is(.bk-zoom,.sm-figzoom,.reset,.small,.prevc,.nextc,.flag),html.bk :is(main,#_) :is(.termbar,.fc-controls,.row,.btn-row,.cite,.osn-cite,.pager-row,p,div)>button:not([class],[role],[aria-pressed]){border-radius:999px;padding-left:1.1rem;padding-right:1.1rem}
+html.bk :is(main,#_) :is(.feedback,.fb,.rat,.verdict):not(.bk-opt *){border-radius:14px;padding:1rem 1.2rem}
+html.bk :is(main,#_) :is(.sm-ex,.sm-card2,.plug){border:1px solid var(--line-strong);border-radius:18px}
+html.bk :is(main,#_) :is(.sm-card,.citebox,.cite-box,.cite,.osn-cite-box){border-radius:14px}
+html.bk :is(main,#_) .sm-formula{border:0;border-radius:18px}
+html.bk :is(main,#_) .seg{border-radius:999px;overflow:hidden}
+html body #side.osn-side.osn-side .portal-nav-row a,html body #side.osn-side.osn-side :is([data-osn-theme],.theme-row button,.theme button,.side-foot button),html body #side.osn-side.osn-side>button{border-width:1px!important;border-radius:999px!important;font-weight:600!important}
+html body #side.osn-side.osn-side #toc a{padding:7px 12px!important;border-left:0!important;border-radius:10px!important}
+html body #side.osn-side.osn-side #toc :is(h2,h3,.toc-h){padding-left:12px!important;font-size:14px!important;color:var(--sm-title)!important}
+@media (pointer:coarse){html body #side.osn-side.osn-side #toc a{padding-top:10px!important;padding-bottom:10px!important}}
+@media (max-width:30em){html.bk :is(main,#_) .bk-box,html.bk :is(main,#_) .bk-q{padding:1.1rem 1.1rem 1.2rem}html main.page :is(.card,.rv){padding:20px}}
+}
+/* On paper the footer is one line of small type, as before */
+@media print{footer .ft{display:block}footer .ft :is(.ft-logo,.ft-col,.ft-mail){display:none!important}footer .ft p{margin:0}}
+@media (forced-colors:active){html :is(.bk-box,.bk-q,.card,.rv,.osn-note,.docnote){border:1px solid CanvasText!important}}
+</style>
 </head>
 <body>
 <a class="skip-link" href="#main">Skip to content</a>
@@ -768,9 +951,11 @@ html{scroll-behavior:auto!important}
   </div>
 </header>
 <main class="page" id="main" tabindex="-1">
+<div class="osn-head">
 <p class="back"><a class="foot-link" href="./">&lsaquo; Home</a></p>
 <h1>Abbreviations</h1>
 <p class="lead">What the abbreviations in the three textbooks mean, and where to read about them. In your own charting, use only those your agency allows: some are <a href="Clinical_Nursing_Skills/CNS01_Foundations#s01-5">never safe for medications</a>.</p>
+</div>
 <div class="gl-tools" role="search"><label for="glFind">Find an abbreviation</label>
 <input type="search" id="glFind" aria-label="Find an abbreviation" placeholder="e.g. SBAR, INR, heart" autocomplete="off">
 <p id="glCount" role="status">295 abbreviations</p>
@@ -1116,13 +1301,16 @@ html{scroll-behavior:auto!important}
 </div>
 </main>
 <footer class="site-footer">
-  <div class="site-footer-inner">
-    <div>
-      <strong style="color:var(--primary)">OpenSourceNursing.ca</strong>, written and maintained by <strong>Andrew Lee, BEd, BN, MN, RN, CCN(C)</strong>.<br>
-      All textbooks, lecture presentations, and clinical tools are licensed under <a href="https://creativecommons.org/licenses/by-nc-sa/4.0/" target="_blank" rel="noopener" style="color:var(--accent-ink)">Creative Commons CC BY-NC-SA 4.0</a>.
-      <div class="footer-links"><a class="foot-link" href="errata">Errata &amp; Corrections</a><a class="foot-link" href="accessibility">Accessibility Statement</a><a class="foot-link" href="privacy">Privacy</a><button type="button" class="btn outline sm" id="themeBtn" data-osn-theme>Theme: Auto</button></div>
-    </div>
-    <div>Contact: <a href="mailto:andrew@opensourcenursing.ca" style="color:var(--primary);font-weight:700">andrew@opensourcenursing.ca</a></div>
+  <div class="ft">
+    <div class="ft-brand"><img class="ft-logo" src="assets/img/logo/osn-title-dark-8bb4c8c0.svg" width="1056" height="102" alt="">
+      <p><span class="ft-name"><strong>OpenSourceNursing.ca</strong>: </span>Written and maintained by <strong>Andrew Lee, BEd, BN, MN, RN, CCN(C)</strong>.</p>
+      <p>All textbooks, lecture presentations, and clinical tools are licensed under <a class="ft-a" href="https://creativecommons.org/licenses/by-nc-sa/4.0/" target="_blank" rel="noopener">Creative Commons CC BY-NC-SA 4.0</a>.</p>
+      <p class="ft-mail">Contact: <a class="ft-a" href="mailto:andrew@opensourcenursing.ca">andrew@opensourcenursing.ca</a></p>
+      <button type="button" class="ft-theme" id="themeBtn" data-osn-theme>Theme: Auto</button></div>
+    <div class="ft-col"><p class="ft-h">Simulator and games</p><ul><li><a class="ft-a" href="ehrsim">EHR Simulator</a></li><li><a class="ft-a" href="games/critical-cues/">Critical Cues</a></li><li><a class="ft-a" href="games/rosies-rounds/">Rosie&#39;s Rounds</a></li></ul></div>
+    <div class="ft-col"><p class="ft-h">Textbooks</p><ul><li><a class="ft-a" href="Medical-Surgical_Nursing/">Medical-Surgical Nursing</a></li><li><a class="ft-a" href="Clinical_Nursing_Skills/">Clinical Nursing Skills</a></li><li><a class="ft-a" href="Survival_Math/">Survival Math</a></li><li><a class="ft-a" href="search">Search</a></li></ul></div>
+    <div class="ft-col"><p class="ft-h">About</p><ul><li><a class="ft-a" href="about#author">Author and CV</a></li><li><a class="ft-a" href="about#ai">On the use of AI</a></li><li><a class="ft-a" href="reviewers">Reviewers</a></li><li><a class="ft-a" href="instructor-files">Instructors</a></li></ul></div>
+    <div class="ft-col"><p class="ft-h">This site</p><ul><li><a class="ft-a" href="errata">Errata and corrections</a></li><li><a class="ft-a" href="accessibility">Accessibility</a></li><li><a class="ft-a" href="privacy">Privacy</a></li></ul></div>
   </div>
 </footer>
 <script>

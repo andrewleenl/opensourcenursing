@@ -339,37 +339,104 @@ a,button,summary,[role=button]{font-family:"OSN Chevron",var(--osn-font,"Atkinso
 .pager a b,.pager a strong{font-family:inherit!important}
 </style>
 <style id="osn-home-version">
-/* ==== Homepage: set like the front matter of a textbook. The simulator and the games, then three books with their covers, in ruled sections ==== */
-/* Every section heading sits on a rule, like a unit heading in the chapter list */
-.home-sec{margin:56px 0 0}
-h1+.home-sec{margin-top:0}
-.keep+.home-sec{margin-top:28px}
-/* A line between the simulator and games and the textbooks */
-#textbooks{margin-top:48px;padding-top:32px;border-top:1px solid var(--line-strong)}
-#textbooks .home-h{padding:0;border:0}   /* the line is above this title, not under it */
-.keep{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:8px 24px;margin:20px 0 0;padding:10px 0;border-bottom:1px solid var(--line)}
-.keep-at{font-size:.9375rem;line-height:1.45}
+/* ==== Homepage (January 2027): the simulator in the middle of the first screen, four numbers, the two games, the three books, the study tools ==== */
+.container.container{max-width:none;margin:0;padding:0}
+.hw{box-sizing:border-box;width:100%;max-width:1172px;margin:0 auto;padding-left:20px;padding-right:20px}
+#instructors,#ai,#about,#textbooks,#tools,#study{scroll-margin-top:72px}
+#instructors:focus,#ai:focus,#about:focus,#textbooks:focus,#tools:focus,#study:focus{outline:none}
+main a:not([class]){color:var(--accent-ink)}   /* links in running text: never the browser's own blue */
+.home-h{margin:0;font-size:clamp(2rem,1.5rem + 2.2vw,3rem);line-height:1.1;letter-spacing:-.022em;color:var(--primary);text-align:center;text-wrap:balance}
+.nb{white-space:nowrap}
+/* Continue reading */
+.keep{padding-top:20px}
+.keep-in{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:12px 24px;padding:14px 14px 14px 24px;border-radius:20px;background:var(--band)}
+.keep-at{flex:1 1 20rem;font-size:1rem;line-height:1.45}
 .keep h2{display:inline;margin:0;font-size:inherit;color:var(--primary)}
 .keep .hl-meta{color:var(--muted)}
-.view-back{margin:0 0 4px}
-@media print{.view-back{display:none}}
-/* the dark bands do not print, so their white words turn blue on paper; the search box is left off */
-@media print{.why{padding:0!important;margin-top:1.2rem}.why :is(h2,p,a),.why .why-lead{color:#1E3A5F!important}.book-find,#themeBtn{display:none!important}}
-.ch-read{display:block;margin-bottom:2px;font-weight:600;color:#2A6B45}
-:root[data-theme="dark"] .ch-read{color:#8FD3A8}
-@media (prefers-color-scheme:dark){:root:not([data-theme="light"]) .ch-read{color:#8FD3A8}}
+/* The simulator */
+.sim{padding-top:72px;text-align:center}
+.keep+#tools .sim{padding-top:52px}
+.hl-kicker{margin:0 0 12px;font-size:1.125rem;font-weight:700;line-height:1.4;color:var(--accent-ink)}
+.sim h3{margin:0 auto 20px;max-width:900px;font-size:clamp(2.6rem,1.5rem + 4.6vw,4.75rem);line-height:1.02;letter-spacing:-.03em;color:var(--primary);text-wrap:balance}
+.sim p:not(.hl-kicker){margin:0 auto 32px;max-width:680px;font-size:clamp(1.125rem,1rem + .5vw,1.3125rem);line-height:1.5;color:var(--soft);text-wrap:pretty}
+.sim .btn-row{justify-content:center;gap:14px;margin:0 0 56px}
+.sim .btn{min-height:54px;padding:10px 30px;font-size:1.125rem}
+.sim-shot{display:block;max-width:1020px;margin:0 auto}
+.sim-shot .hl-shot{display:block;width:100%;height:auto;aspect-ratio:16/9;object-fit:cover;object-position:left top;margin:0;border:1px solid var(--line);border-bottom:0;border-radius:14px 14px 0 0}
+@media (max-width:40em){.sim{padding-top:48px}.sim .btn-row{margin-bottom:40px}.sim-shot{overflow:hidden;border:1px solid var(--line);border-bottom:0;border-radius:14px 14px 0 0}.sim-shot .hl-shot{width:190%;max-width:none;border:0;border-radius:0;aspect-ratio:16/10}}   /* on a phone: the left half, large enough to read */
+/* Four numbers */
+.nums{background:var(--hero-bg);color:#FFFFFF}
+.nums dl{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:28px 16px;margin:0 auto;padding-top:40px;padding-bottom:40px;text-align:center}
+.nums dl>div{display:flex;flex-direction:column-reverse}
+.nums dd{margin:0;font-size:clamp(2.1rem,1.5rem + 2vw,2.875rem);line-height:1.1;font-weight:700}
+.nums dt{font-size:1.0625rem;line-height:1.4;color:var(--hero-sub)}
+@media (max-width:40em){.nums dl{grid-template-columns:repeat(2,minmax(0,1fr))}}
+/* The two games: the picture beside the words, on the other side for the second one */
+.games{display:flex;flex-direction:column;gap:80px;padding-top:96px;padding-bottom:96px}
+.hl{position:relative;color:var(--ink)}
+.game-row{display:grid;grid-template-columns:minmax(0,1.5fr) minmax(0,1fr);gap:32px 64px;align-items:center}
+.game-row.flip{grid-template-columns:minmax(0,1fr) minmax(0,1.5fr)}
+.game-row.flip .hl-shot{order:2}
+.game-row .hl-shot{display:block;width:100%;height:auto;margin:0;border:0;border-radius:16px}
+.game-row h3{margin:0 0 12px;font-size:clamp(1.9rem,1.4rem + 1.8vw,2.5rem);line-height:1.1;letter-spacing:-.022em;color:var(--primary)}
+.game-row p{margin:0;font-size:1.1875rem;line-height:1.55}
+.game-row .card-open::after,.book .card-open::after{width:.36em;height:.36em;margin-left:.36em;border-color:var(--accent);border-width:.1em .1em 0 0}
+@media (max-width:50em){.games{gap:56px;padding-top:60px;padding-bottom:64px}.game-row,.game-row.flip{grid-template-columns:minmax(0,1fr);gap:20px}.game-row.flip .hl-shot{order:0}.game-row p{font-size:1.0625rem}}
+/* The three books, on a pale band */
+.band{background:var(--band);border-top:1px solid var(--line);border-bottom:1px solid var(--line)}
+.band>.hw{padding-top:88px;padding-bottom:92px}
+.band .book-find{max-width:720px;margin:28px auto 56px}
+.book-find .find label{position:absolute;width:1px;height:1px;min-height:0;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
+.book-find .topics{justify-content:center;gap:8px;margin:16px 0 0}
+.books{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:48px 40px}
+.book .hl-cover{display:block;width:100%;height:auto;border-radius:6px;box-shadow:0 14px 30px rgba(20,38,62,.22)}
+.book h3{margin:26px 0 8px;font-size:1.5rem;line-height:1.2;letter-spacing:-.012em;color:var(--primary)}
+.book p{margin:0 0 8px;font-size:1.0625rem;line-height:1.55}
+.book .hl-meta{margin:0;font-size:1rem;color:var(--muted)}
+@media (max-width:50em){.band>.hw{padding-top:60px;padding-bottom:64px}.books{grid-template-columns:minmax(0,1fr);gap:36px}.book{display:grid;grid-template-columns:132px minmax(0,1fr);gap:0 22px;align-items:start}.book h3{margin-top:0;font-size:1.3125rem}.band .book-find{margin-bottom:44px}}
+@media (max-width:25em){.book{grid-template-columns:104px minmax(0,1fr);gap:0 16px}.book h3{font-size:1.125rem}.book p{font-size:1rem}}
+/* The study tools */
+.tools{padding-top:88px;padding-bottom:88px}
+.study.study{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:28px 24px;margin:44px 0 0;padding:0;list-style:none}
+.study-link.study-link{display:flex;align-items:flex-start;justify-content:flex-start;gap:16px;height:100%;padding:8px;border:0;border-radius:18px;background:none;color:var(--ink);text-decoration:none}
+.study-link.study-link:hover{background:var(--band)}
+.study-link.study-link::after{content:none}
+.study-i{flex:none;display:flex;align-items:center;justify-content:center;width:50px;height:50px;border-radius:50%;background:var(--btn-bg);color:var(--btn-ink)}
+.study-link.study-link strong{font-size:1.25rem;line-height:1.3;color:var(--primary)}
+.study-link.study-link small{font-size:1.0625rem;line-height:1.45;color:var(--ink)}
+@media (max-width:60em){.study.study{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media (max-width:38em){.tools{padding-top:60px;padding-bottom:60px}.study.study{grid-template-columns:minmax(0,1fr);gap:12px;margin-top:28px}}
+/* For instructors, and three short texts */
+.teach{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:28px 56px;padding:clamp(28px,5vw,60px);border-radius:22px;background:var(--tint)}
+.teach>div:first-child{flex:1 1 420px}
+@media (max-width:30em){.teach>div:first-child{flex-basis:100%}}
+.teach h2{margin:0 0 12px;font-size:clamp(1.8rem,1.4rem + 1.6vw,2.375rem);line-height:1.12;letter-spacing:-.02em;color:var(--primary)}
+.teach p{margin:0;max-width:62ch;font-size:1.1875rem;line-height:1.5}
+.teach .btn,.teach .btn:hover{min-height:54px;padding:10px 30px;font-size:1.125rem;border-color:#B3261E;background:#B3261E;color:#FFFFFF}
+.trio{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:44px 48px;padding-top:72px;padding-bottom:96px}
+.trio h2{margin:0 0 12px;font-size:1.625rem;line-height:1.2;letter-spacing:-.015em;color:var(--primary)}
+.trio p{margin:0 0 12px;font-size:1.0625rem;line-height:1.6}
+.trio .btn-row{margin-top:20px}
+@media (max-width:60em){.trio{grid-template-columns:minmax(0,1fr);padding-top:56px;padding-bottom:64px}.trio p{max-width:68ch}}
+/* The lab values table */
+.labs-page{padding-bottom:88px}
 .lab-ch{display:inline-block;min-width:26px;padding:3px 0;color:var(--primary);font-weight:600;text-decoration:underline;text-decoration-thickness:1px;text-underline-offset:3px}
 .lab-ch:hover{text-decoration-thickness:2px}
-.lab-print{float:right;display:flex;gap:10px;margin:-52px 0 0}@media (max-width:48em){.lab-print{float:none;margin:10px 0 14px}.lab-print button{display:none}}   /* a phone keeps the drill link, not the print button */
+.lab-print{float:right;display:flex;gap:10px;margin:-54px 0 0}@media (max-width:48em){.lab-print{float:none;margin:10px 0 14px}.lab-print button{display:none}}   /* a phone keeps the drill link, not the print button */
 .labs :is(tr,tbody)[hidden]{display:none!important}
-table.labs .lab-group th{padding:16px 12px 6px;color:var(--accent-ink);font-size:.8rem;font-weight:700;letter-spacing:.06em;text-transform:uppercase;border-bottom:1px solid var(--line-strong)}
+table.labs .lab-group th{padding:22px 12px 6px;color:var(--accent-ink);font-size:1rem;font-weight:700;border-bottom:1px solid var(--line-strong)}
 @media (min-width:48.0625em){table.labs td:nth-child(2){white-space:nowrap}}
-@media (max-width:48em){table.labs .lab-group th{padding:18px 0 0;font-size:.875rem;border:0}}
+@media (max-width:48em){table.labs .lab-group th{padding:18px 0 0;border:0}}
 @media screen and (max-width:48em){#labTable{padding:0;border:0;border-radius:0;background:none;box-shadow:none}}   /* a ruled list on a phone, like the other lists */
 table.labs td:last-child{white-space:nowrap}
+/* On paper: the navy bands do not print, so their white words turn blue, and the search boxes are left off */
+@media print{
+.nums,.nums dt{color:#1E3A5F!important}.nums dl{padding:8pt 0}.sim{padding-top:0}.sim-shot{max-width:60%}.games,.trio,.tools,.band>.hw{padding-top:14pt;padding-bottom:0}.games{gap:14pt}.teach .btn{color:#1E3A5F!important}
+.view-back,.book-find,#themeBtn{display:none!important}
+}
 /* The lab table on paper: two pages with the title, the table and nothing else */
 @media print{
-body:has(#labTable) :is(.lab-print,.site-footer,.sec-head .btn,.ch-filter,.ch-count,.toast){display:none!important}
+body:has(#labTable) :is(.lab-print,.site-footer,.ch-filter,.ch-count,.toast){display:none!important}
 #labTable{border:0;padding:0;box-shadow:none;overflow:visible}
 #labTable table{font-size:7.4pt;line-height:1.18}
 #labTable :is(th,td){padding:1.05pt 4px}
@@ -382,75 +449,6 @@ body:has(#labTable) main{padding-top:6pt}
 #labTable tr{break-inside:avoid}
 .lab-ch{min-width:0;padding:0;color:inherit;font-weight:400;text-decoration:none}
 }
-.home-h{margin:0 0 24px;padding-bottom:10px;font-size:clamp(22px,2.2vw,27px);line-height:1.25;color:var(--primary);border-bottom:2px solid var(--primary)}
-
-.hl-row{display:grid;gap:32px 40px}
-main a:not([class]){color:var(--accent-ink)}   /* links in running text: never the browser's own blue */
-.hl-books{grid-template-columns:repeat(3,minmax(0,1fr))}
-/* The simulator is a navy card across the page, its picture running off the right edge; the two games share the row under it */
-.hl-tools{grid-template-columns:repeat(2,minmax(0,1fr));gap:40px}
-.hl.hl-sim{grid-column:1/-1;display:flex;flex-direction:row;align-items:center;min-height:480px;border-radius:10px;overflow:hidden;background:var(--hero-bg);color:#FFFFFF}
-.hl-sim .hl-text{width:min(45%,464px);box-sizing:border-box;padding:40px 0 40px 44px;gap:12px}
-.hl-sim .hl-kicker{color:var(--hero-sub)}
-.hl-sim h3::after{content:"";display:block;width:72px;height:5px;margin-top:16px;border-radius:3px;background:var(--accent-on-dark)}
-.hl.hl-sim p{font-size:1.125rem;line-height:1.5}
-.hl-sim .btn.btn{min-height:48px;border-color:#FFFFFF;color:#FFFFFF}
-.hl-sim .btn.card-open.card-open{background:#FFFFFF;color:#1E3A5F}
-.hl-sim .btn.outline:hover{background:rgba(255,255,255,.14)}
-.hl-sim :focus-visible{outline-color:#FFFFFF}
-@media print{.hl.hl-sim,.hl-sim :is(h3,.hl-kicker,.btn.btn){color:#1E3A5F!important}}
-.hl-tools .hl-shot{margin:0 0 8px}
-.hl-tools .hl-sim .hl-shot{position:absolute;left:max(48%,min(45%,464px) + 52px);top:44px;width:720px;max-width:none;height:calc(100% - 44px);margin:0;border:0;border-radius:8px 0 0 0;object-fit:cover;object-position:0 0;box-shadow:0 12px 36px rgba(6,16,30,.45)}
-.hl-tools h3{font-size:1.5rem}.hl-tools .hl-sim h3{color:#FFFFFF;font-size:clamp(1.75rem,3.2vw,2.5rem);line-height:1.12;letter-spacing:-.01em;text-wrap:balance}
-.hl-tools .btn-row{margin-top:8px}
-.hl .btn.card-open{color:var(--btn-ink)}
-.hl .btn.card-open:is(:hover,:active){filter:none;transform:none}   /* either one would shrink the clickable area from the card to the button */
-.hl .btn.card-open::after{margin:0;vertical-align:0}
-.hl .hl-over{position:relative;z-index:2}
-.hl{display:flex;flex-direction:column;gap:6px;color:var(--ink)}
-.hl h3{margin:0;font-size:1.3125rem;line-height:1.25;color:var(--primary)}
-.hl p{margin:0;font-size:1rem;line-height:1.55}
-.hl-kicker{font-size:.84375rem;font-weight:700;color:var(--accent-ink)}
-.hl .hl-meta{margin-top:4px;font-size:.875rem;color:var(--muted)}
-/* A book: the cover beside its title (above it on wide screens) */
-.hl-book{display:grid;grid-template-columns:184px minmax(0,1fr);gap:0 26px;align-items:center}
-.hl-book h3{font-size:1.5rem;text-wrap:balance}
-.hl-sub{display:inline-block}
-.nb{white-space:nowrap}
-@media (max-width:25.6875em){.hl h3:has(.hl-sub){font-size:1.125rem}}   /* "Medical-Surgical Nursing:" on one line at 390px */
-/* The arrow stays with the last word of the title */
-.hl .card-open:has(.hl-sub)::after{content:none}
-.hl-sub::after{content:"";display:inline-block;width:8px;height:8px;margin-left:9px;vertical-align:.12em;border-right:2.5px solid currentColor;border-top:2.5px solid currentColor;transform:rotate(45deg)}
-.hl-text{display:flex;flex-direction:column;gap:8px}
-.hl-cover{display:block;width:100%;height:auto;border-radius:3px;box-shadow:0 0 0 1px rgba(30,58,95,.18),0 8px 22px rgba(15,23,34,.2)}
-.hl-shot{display:block;width:100%;height:auto;border:1px solid var(--line);border-radius:6px;margin:0 0 8px}
-@media (max-width:60em){.hl-books{grid-template-columns:1fr}}
-/* three books side by side: each cover goes above its title */
-@media (min-width:60.0625em){.hl-book{grid-template-columns:1fr;gap:20px 0;align-content:start}.hl-book .hl-cover{width:210px}.hl-book h3{font-size:1.375rem}}
-/* on a phone the picture is above the words, and still runs off the right edge */
-@media (max-width:47.5em){.hl-tools{gap:36px 24px}.hl.hl-sim{display:block;min-height:0}.hl-tools .hl-sim .hl-shot{position:static;width:150%;height:auto;aspect-ratio:2/1;margin:20px 0 0 20px}.hl-sim .hl-text{width:auto;padding:24px 20px 28px}.hl.hl-sim p{font-size:1rem}}
-@media (max-width:32.5em){.hl-tools{grid-template-columns:minmax(0,1fr)}}
-@media (max-width:30em){.hl-book{grid-template-columns:116px minmax(0,1fr);gap:0 18px;align-items:start}.hl-book h3{font-size:1.1875rem}.hl-book p{font-size:.9375rem}}
-
-#instructors,#ai,#about,#textbooks,#tools,#study{scroll-margin-top:84px}
-#instructors:focus,#ai:focus,#about:focus,#textbooks:focus,#tools:focus,#study:focus{outline:none}
-.use-note>p{margin:0 0 18px;max-width:75ch}
-.use-note>p:last-child{margin-bottom:0}
-/* Why everything here is free: a full-width band under the tools */
-.why{position:relative;isolation:isolate;margin:56px 0 0;padding:44px 0 48px;color:#FFFFFF}
-.why::before{content:"";position:absolute;z-index:-1;top:0;bottom:0;left:calc(50% - 50vw);right:calc(50% - 50vw);background:var(--hero-bg)}
-/* The heading is the biggest text, with the same red rule as the headline at the top of the page */
-.why h2{margin:0 0 22px;font-size:clamp(29px,3.2vw,42px);line-height:1.1;font-weight:700;letter-spacing:-.02em;color:#FFFFFF;text-wrap:balance}
-.why h2::after{content:"";display:block;width:72px;height:5px;margin-top:16px;border-radius:3px;background:var(--accent-on-dark)}
-.why p{margin:0}
-.why .why-lead{font-size:1.25rem;line-height:1.45;font-weight:600;text-wrap:pretty}
-.why .why-lead+.why-lead{margin-top:10px}
-.why .why-licence{margin-top:14px;max-width:80ch;font-size:1rem;line-height:1.6;color:var(--hero-sub);text-wrap:pretty}
-.why .why-licence a{color:#FFFFFF}
-@media (max-width:51.25em){.why{padding:36px 0 40px}}
-.cite-box{margin-top:20px;max-width:75ch}
-/* Flat buttons, as on the chapter pages */
-.btn,.ch-btn.go{box-shadow:none}
 </style>
 <style id="osn-auto-dark">
 /* ==== Light and dark. The page follows the reader's device setting unless they pick a theme with the Theme button
@@ -705,6 +703,189 @@ html body #labTable .lab-ch{display:inline-flex;align-items:center;justify-conte
 main>ul:has(>li:first-child>a[href^="#"]:only-child)>li>a{display:inline-flex;align-items:center;min-height:44px}
 }
 </style>
+<style id="osn-look">
+/* ==== The look of the whole site since January 2027 (_tools/site_look.css, put last in every page by optimize_site.py).
+   White pages, large tight headings in the middle, pill buttons, rounded cards, a pale band behind each page title and one navy footer.
+   Everything here is for the screen: on paper every page keeps its own plain style. ==== */
+:where(:root){--accent:#B3261E;--accent-ink:#A1221B;--btn-bg:#1E3A5F;--btn-ink:#FFFFFF;--surface:#FFFFFF;--line-strong:#66768A}
+:where(:root[data-theme="dark"]){--accent:#F07B72;--accent-ink:#F28B82;--btn-bg:#C9D8EA;--btn-ink:#0F1722;--surface:#16202C;--line-strong:#8A9BB0}
+@media (prefers-color-scheme:dark){:where(:root:not([data-theme="light"])){--accent:#F07B72;--accent-ink:#F28B82;--btn-bg:#C9D8EA;--btn-ink:#0F1722;--surface:#16202C;--line-strong:#8A9BB0}}
+html:root{--bg:#FFFFFF;--band:#F3F5F8;--tint:#E3EAF3;--soft:#46525F;--foot:#14263E}
+html:root[data-theme="dark"]{--bg:#0F1722;--band:#141E2B;--tint:#1F2B3A;--soft:#C3CDD9;--foot:#0A111B}
+@media (prefers-color-scheme:dark){html:root:not([data-theme="light"]){--bg:#0F1722;--band:#141E2B;--tint:#1F2B3A;--soft:#C3CDD9;--foot:#0A111B}}
+@media screen{
+/* ---- Header: white, with a hair line, and Search as a pill ---- */
+html .site-header.site-header,html .osn-header.osn-header.osn-header,html body>header:has(>.in){border-bottom:1px solid var(--line)!important}
+html .site-header .site-header-inner{padding-top:12px;padding-bottom:12px}
+html .osn-header.osn-header:has(>.osn-nav:not(.osn-nav-ch)){padding-top:12px;padding-bottom:12px}
+html :is(.site-header .brand-titles .sub,.osn-header .osn-tagline.osn-tagline,body>header>.in .sub){display:none}
+html .site-header .brand-title,html .osn-header:has(>.osn-nav:not(.osn-nav-ch)) .osn-logo-title{width:236px;max-width:50vw}
+@media (min-width:60.0625em){
+html .osn-nav ul{align-items:center}
+html .osn-nav.osn-nav .osn-nav-find{width:46px;min-height:46px;padding:0;border:1px solid var(--line-strong,#66768A);border-radius:999px;justify-content:center}
+html .osn-nav.osn-nav .osn-nav-find:hover{background:var(--tint)}
+html .osn-nav.osn-nav .osn-nav-find[aria-current]{border:2px solid var(--nav-ink)}
+}
+@media (min-width:73em){
+html .osn-nav.osn-nav a{font-size:1rem}
+html .osn-nav ul{gap:0 1.7rem}
+html .osn-nav.osn-nav .osn-nav-find{width:auto;padding:0 20px}
+html .osn-nav .osn-nav-find span{position:static;width:auto;height:auto;clip-path:none;overflow:visible}
+}
+html .osn-nav.js button,html .osn-header.osn-header :is(.menu-btn,#menuBtn,#menu-btn,#menubtn,#menu,.menu){border-radius:999px!important;padding-left:1.1rem!important;padding-right:1.1rem!important}
+@media (max-width:60em){html .osn-nav.js button[aria-expanded=true]+ul{border-bottom:0;border-radius:0 0 18px 18px}}
+html .site-header .brand-mark{height:44px}
+@media (max-width:40em){html .site-header .brand-mark{height:40px}}
+html body:has(main.sm-wide){--osn-edge:max(20px,calc(50% - 566px))}      /* the contents pages of the books: the header as wide as on every other page */
+html body>header:has(>.in) .in{max-width:1172px;padding:12px 20px}
+html body>header:has(>.in) .mark{height:44px}
+html body>header:has(>.in) .title{width:236px;max-width:54vw}
+.nb{white-space:nowrap}
+/* ---- Buttons are pills ---- */
+html :is(.btn,.ch-btn,.osn-x-btn,.foot-link,.topic-link,.topic-chip){border-radius:999px}
+html .btn{min-height:48px;padding:10px 24px;border-width:1px;font-size:1rem;font-weight:600;gap:11px}
+html .btn.sm{min-height:44px;padding:8px 20px;font-size:.9375rem}
+html :is(.btn.outline,.osn-x-btn:not(.primary),.ch-btn:not(.go),.topic-link){border:1px solid var(--line-strong,#66768A)}
+html .osn-x-btn{padding:.6rem 1.35rem;border-width:1px;font-weight:600;font-size:1rem}
+html .sm-lv.sm-lv>a.osn-x-btn{padding:.5rem 1.15rem;font-size:.9375rem}
+html .osn-x-btn:not(.primary):hover{background:var(--tint)}
+html main .foot-link{min-height:40px;padding:4px 18px;border:1px solid var(--line-strong)}
+html .topic-link{padding:4px 16px}
+html main :is(.fs-open,.game-play){border-width:1px;border-radius:999px;padding-left:26px;padding-right:26px}
+html main :is(.rf-nav a,.rf-print,.rf-tools button,.sm-wide button:not(.osn-x-btn)),html main.sm-wide button:not(.osn-x-btn,.bk-opt){border-width:1px!important;border-radius:999px!important;padding-left:1.15rem!important;padding-right:1.15rem!important}
+html details:not(.osn-dl)>summary:not(.osn-x-btn){border-width:1px;border-radius:999px;padding:.55rem 1.25rem;font-weight:600}
+html main .osn-dl-list{border-radius:20px;padding:12px}
+/* ---- The title of each page, in the middle of a pale band that runs across the window ---- */
+html main.page.page{max-width:none;margin:0;padding:0 max(20px,calc((100% - 52rem)/2)) 88px}
+html main.page.page.wide{padding-left:max(20px,calc((100% - 1132px)/2));padding-right:max(20px,calc((100% - 1132px)/2))}
+html main.page.page.game-page{padding-left:max(20px,calc((100% - 960px)/2));padding-right:max(20px,calc((100% - 960px)/2))}
+html main .osn-head.osn-head{margin:0 0 44px;padding:26px 0 52px;background:var(--band);box-shadow:0 0 0 100vmax var(--band);clip-path:inset(0 -100vmax);text-align:center}
+html main .osn-head :is(.back,.view-back){margin:0 0 30px}
+html main .osn-head :is(.kicker,.bk-kicker){margin:0 0 10px;font-size:1rem;font-weight:700;line-height:1.4;letter-spacing:0;text-transform:none;color:var(--accent-ink)}
+html main .osn-head h1{max-width:none;margin:0 auto;font-size:clamp(2.1rem,1.4rem + 3vw,3.5rem);font-weight:700;line-height:1.06;letter-spacing:-.025em;color:var(--primary);text-wrap:balance}
+html main .osn-head h1::after{content:none}
+html main .osn-head :is(.lead,.bk-lead){max-width:42rem!important;margin:18px auto 0;font-size:1.1875rem;line-height:1.55;color:var(--soft);text-wrap:pretty}
+/* ---- Text pages ---- */
+html main.page :is(p,li){font-size:1.0625rem}
+html main.page h2{margin:56px 0 14px;padding:0;border:0;font-size:clamp(1.55rem,1.2rem + 1.1vw,1.95rem);font-weight:700;line-height:1.18;letter-spacing:-.018em;text-wrap:balance}
+html main.page h3{margin:28px 0 6px;font-size:1.25rem;line-height:1.3}
+html main.page .osn-head+:is(h2,section:first-of-type>h2){margin-top:0}
+html main.page .osn-head+section>h2:first-child{margin-top:0}
+html main.page h2+h3{margin-top:12px}
+html main.page .game h2{margin:0;font-size:1.75rem}
+html main.page .kt-sec h2{border:0;padding:0}
+html main.page :is(.card,.rv){margin:18px 0;padding:24px 28px;border:0;border-radius:18px;background:var(--band);box-shadow:none}
+html main.page .rv>h3:first-child{margin-top:0}
+/* Practice questions, the timed test, the lab drill */
+html main.page :is(.mx-card,.ld-card,.pt-card){padding:1.6rem 1.7rem 1.7rem;border:1px solid var(--line-strong);border-radius:18px}
+html main.page :is(.mx-card,.pt-card,.pt-top,.ld-card) h2{margin:0 0 .7rem;font-size:1.25rem;letter-spacing:0}
+html main.page :is(.mx-opt,.pt-opt){padding:.7rem 1rem;border-radius:12px}
+html main.page .ld-opt{border-width:1px;border-radius:14px;font-weight:600}
+html main.page :is(.mx-fb,.ld-fb,.pt-ask,.mp-ask){padding:1.1rem 1.3rem;border-radius:14px}
+html main.page .pt-in ol li{border-radius:10px}
+@media (max-width:30em){html main.page :is(.mx-card,.ld-card,.pt-card){padding:1.1rem}}
+/* Page not found, no internet, and the faculty section */
+html main.bare h2{border:0;padding:0}
+html main.bare .osn-head{padding-top:52px}
+html main.bare :is(.files,ul) :is(.btn,a.btn){min-height:44px;padding:8px 20px;font-size:.9375rem}
+html main.bare button.btn{width:auto}
+html main.bare form .row{max-width:36rem}
+/* ---- Boxes to type in ---- */
+html main :is(input:not([type]),input[type=text],input[type=email],input[type=password],input[type=number]:not(.num),select,textarea){border-width:1px;border-radius:12px}
+html main :is(input[type=search],.row>input),html #side.osn-side.osn-side.osn-side #q{border-width:1px!important;border-radius:999px!important;padding-left:22px!important}
+html main :is(.find-row,form .row:has(>button)){gap:8px;padding:6px;border:1px solid var(--line-strong);border-radius:999px;background:var(--surface)}
+html main :is(.find-row,form .row:has(>button)):focus-within{outline:3px solid var(--accent,#B3261E);outline-offset:2px}
+html main :is(.find-row,form .row:has(>button)) input{min-height:46px;border:0!important;background:transparent;outline:0}
+html main :is(.find-row,form .row:has(>button)) button{flex:none;min-height:46px;padding:8px 26px;border-radius:999px}
+@media (max-width:25em){html main :is(.find-row,form .row:has(>button)) button{padding:8px 18px}html main :is(.find-row,form .row:has(>button)) input{padding-left:14px!important}}
+/* ---- Pictures and tables ---- */
+html main :is(.hl-shot,.game-embed){border-radius:16px}
+html main .game-embed{overflow:hidden}
+html main .table-wrap{border-radius:18px}
+html main table.booktabs{border-top:0;border-bottom:0}
+html main table.booktabs thead th{border-bottom:0;background:var(--tint)}
+/* ---- One navy footer on every page ---- */
+html body footer:has(>.ft){display:block!important;width:auto!important;max-width:none!important;margin:0!important;padding:0!important;border:0!important;background:var(--foot)!important;color:#D3DCE8!important;font-size:1rem!important;line-height:1.5!important;text-align:left!important}
+.ft{box-sizing:border-box;max-width:1172px;margin:0 auto;padding:60px 20px 52px;display:grid;grid-template-columns:minmax(230px,1.5fr) repeat(4,minmax(0,1fr));gap:36px 32px}
+html footer .ft .ft-logo{display:block!important;width:214px;max-width:100%;height:auto;margin:0 0 16px}
+html footer .ft p{max-width:34ch!important;margin:0 0 10px!important;padding:0!important;font-size:.9375rem!important;line-height:1.55!important;color:#D3DCE8!important;text-align:left!important}
+html footer .ft p strong{color:#FFFFFF!important;font-weight:600}
+html footer .ft .ft-name{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
+html footer .ft .ft-h{margin:0 0 6px!important;font-size:1rem!important;font-weight:700;color:#FFFFFF!important}
+html footer .ft ul{display:block;margin:0;padding:0;list-style:none}
+html footer .ft li{margin:0;padding:0;border:0;font-size:1rem}
+html footer .ft .ft-a{display:flex;align-items:center;min-height:36px;padding:3px 0;border:0;background:none;color:#D3DCE8!important;font-size:1rem;font-weight:400;line-height:1.35;text-decoration:none}
+html footer .ft p .ft-a{display:inline;padding:0;color:#FFFFFF!important;text-decoration:underline;text-underline-offset:3px}
+html footer .ft .ft-a:hover{color:#FFFFFF!important;text-decoration:underline;text-underline-offset:4px}
+html footer .ft :focus-visible{outline:3px solid #FFFFFF;outline-offset:3px;border-radius:4px}
+html footer .ft .ft-theme{display:inline-flex;align-items:center;min-height:44px;margin:12px 0 0;padding:6px 20px;border:1px solid #8A9BB0;border-radius:999px;background:transparent;color:#FFFFFF;font-size:.9375rem;font-weight:600;cursor:pointer}
+html footer .ft .ft-theme:hover{background:rgba(255,255,255,.12)}
+@media (max-width:60em){.ft{grid-template-columns:repeat(2,minmax(0,1fr));padding-top:48px}.ft>.ft-brand{grid-column:1/-1}html footer .ft p{max-width:60ch!important}}
+@media (max-width:48em),(pointer:coarse){html footer .ft .ft-a{min-height:44px}html footer .ft p .ft-a{padding-block:14px}}
+@media (max-width:22em){.ft{grid-template-columns:1fr}}
+/* ---- Contents pages and reference pages of the three books ---- */
+html main.sm-wide.sm-wide{max-width:none;margin:0;padding:0 max(20px,calc((100% - 62rem)/2)) 88px}
+html main.sm-wide>.osn-open.osn-open{max-width:none;margin:0 0 44px;padding:52px 0;background:var(--band);box-shadow:0 0 0 100vmax var(--band);clip-path:inset(0 -100vmax)}
+html main .osn-open.osn-open p.osn-kicker{margin:0 0 .6rem!important;font-size:1rem!important;line-height:1.4!important;letter-spacing:0!important;text-transform:none!important}
+html:root[data-theme="dark"] main .osn-open.osn-open p.osn-kicker{color:#F28B82!important}
+html main.sm-wide>.osn-open h1.osn-h1.osn-h1{font-size:clamp(2.1rem,1.4rem + 2.6vw,3.2rem)!important;line-height:1.07!important;letter-spacing:-.025em!important;text-wrap:balance}
+html main .osn-open.osn-open h1.osn-h1.osn-h1::after{content:none}
+html main.sm-wide>.osn-open:not(:has(.sm-title)){text-align:center}
+html main.sm-wide>.osn-open:not(:has(.sm-title)) :is(.osn-x-row,.osn-lead){justify-content:center;margin-left:auto!important;margin-right:auto!important}
+@media (max-width:25em){html main.sm-wide>.osn-open h1.osn-h1.osn-h1{font-size:clamp(1.45rem,7.6vw,2rem)!important}html main .osn-head h1{font-size:clamp(1.7rem,9vw,2.2rem)}}
+html main .osn-open.osn-open p.osn-lead{font-size:1.1875rem!important;line-height:1.55!important}
+html main.sm-wide .sm-title{grid-template-columns:15.5rem minmax(0,1fr);gap:3.5rem;margin:0}
+html main.sm-wide .sm-title+*{margin-top:2.2rem!important}
+html main .sm-cover .sm-svg{border-radius:6px;box-shadow:0 14px 30px rgba(20,38,62,.22)}
+@media (max-width:47.5em){html main.sm-wide .sm-title{grid-template-columns:1fr;gap:1.8rem}html main.sm-wide>.osn-open.osn-open{padding:32px 0 36px}}
+html main.sm-wide h2{font-size:clamp(1.6rem,1.2rem + 1.2vw,2rem);letter-spacing:-.018em}
+html main.sm-wide :is(.sm-part,.ms-unit){border-bottom-width:1px;border-bottom-color:var(--line-strong)}
+html main.sm-wide .sm-part{font-size:1.4rem;letter-spacing:-.01em}
+html main.sm-wide .tbl table{border-top:0;border-bottom:1px solid var(--line-strong)}
+html main.sm-wide .tbl thead th{border-bottom:0;background:var(--tint)}
+/* ---- Chapters: the textbook look with the same round corners and headings ---- */
+html.bk :is(main,#_) .bk-kicker{font-size:.95rem;letter-spacing:0;text-transform:none}
+html.bk :is(main,#_) .bk-title{padding:0;border:0;margin-bottom:1.4rem;font-size:clamp(1.8rem,1.3rem + 1.9vw,2.6rem);line-height:1.12;letter-spacing:-.022em}
+html.bk :is(main,#_) .bk-h2{font-size:1.6rem;line-height:1.22;letter-spacing:-.015em}
+html.bk :is(main,#_) .bk-h3{font-size:1.24rem;letter-spacing:-.005em}
+html.bk main .osn-open.osn-open h1.osn-h1.bk-chap.bk-chap{padding:0!important;border:0!important;font-size:clamp(2rem,1.4rem + 2.6vw,3.2rem)!important;line-height:1.08!important;letter-spacing:-.025em!important}
+html.bk main .osn-open .bk-chno{letter-spacing:0;font-weight:700}
+html.bk main .osn-open .osn-lead.osn-lead{color:var(--soft)!important}
+html main .osn-open.osn-open p.osn-note.osn-note{padding:1rem 1.35rem!important;border:0!important;border-radius:16px!important;background:var(--band)!important;max-width:none}
+html.bk :is(main,#_) .bk-box{padding:1.3rem 1.6rem 1.35rem;border:0;border-radius:18px;background:color-mix(in srgb,var(--c) 8%,var(--surface))}
+html.bk :is(main,#_) .docnote{border-left:0;border-radius:16px;padding:1rem 1.35rem}
+html.bk :is(main,#_) .bk-lab,html.bk :is(main,#_) .bk-only{font-size:.9rem;letter-spacing:0;text-transform:none}
+html.bk :is(main,#_) .bk-boxh,html.bk :is(main,#_) .bk-box>.bk-boxt{font-size:1.2rem}
+html.bk :is(main,#_) figure.fig img{border-radius:12px}
+html.bk :is(main,#_) .tbl table{border-top:0;border-bottom:1px solid var(--line-strong)}
+html.bk :is(main,#_) .tbl thead th{padding:.7rem .8rem;border-bottom:0}
+html.bk :is(main,#_) .tbl :is(tbody th,td){padding-left:.8rem;padding-right:.8rem}
+html.bk :is(main,#_) .bk-q{padding:1.4rem 1.6rem 1.5rem;border:1px solid var(--line-strong);border-radius:18px}
+html.bk :is(main,#_) .bk-opt{padding:.7rem 1rem;border-radius:12px}
+html.bk :is(main,#_) .bk-score{padding:.8rem 1.2rem;border-radius:14px}
+html.bk :is(main,#_) .bk-flash{border:1px solid var(--line-strong);border-radius:18px}
+html.bk :is(main,#_) .pager{align-items:stretch;border:0;padding:0}
+html.bk :is(main,#_) .pager a{padding:.9rem 1.5rem;border:1px solid var(--line-strong);border-radius:18px}
+html.bk :is(main,#_) .pager a:hover{background:var(--tint);text-decoration:none}
+html.bk :is(main,#_) .pager a:is(.next,[rel="next"],:last-child:not(:first-child)){border-color:transparent;background:var(--tint)}
+html.bk :is(main,#_) .pager a:is(.next,[rel="next"],:last-child:not(:first-child)):hover{border-color:var(--accent)}
+html.bk :is(main,#_) :is(button,a,summary):is(.btn,.btn-primary,.primary,.secondary,.chk,.check,.btn2,.qbtn,.chipbtn,.pptx-btn){border-radius:999px;padding-left:1.35rem;padding-right:1.35rem}
+html.bk :is(main,#_) button:is(.bk-zoom,.sm-figzoom,.reset,.small,.prevc,.nextc,.flag),html.bk :is(main,#_) :is(.termbar,.fc-controls,.row,.btn-row,.cite,.osn-cite,.pager-row,p,div)>button:not([class],[role],[aria-pressed]){border-radius:999px;padding-left:1.1rem;padding-right:1.1rem}
+html.bk :is(main,#_) :is(.feedback,.fb,.rat,.verdict):not(.bk-opt *){border-radius:14px;padding:1rem 1.2rem}
+html.bk :is(main,#_) :is(.sm-ex,.sm-card2,.plug){border:1px solid var(--line-strong);border-radius:18px}
+html.bk :is(main,#_) :is(.sm-card,.citebox,.cite-box,.cite,.osn-cite-box){border-radius:14px}
+html.bk :is(main,#_) .sm-formula{border:0;border-radius:18px}
+html.bk :is(main,#_) .seg{border-radius:999px;overflow:hidden}
+html body #side.osn-side.osn-side .portal-nav-row a,html body #side.osn-side.osn-side :is([data-osn-theme],.theme-row button,.theme button,.side-foot button),html body #side.osn-side.osn-side>button{border-width:1px!important;border-radius:999px!important;font-weight:600!important}
+html body #side.osn-side.osn-side #toc a{padding:7px 12px!important;border-left:0!important;border-radius:10px!important}
+html body #side.osn-side.osn-side #toc :is(h2,h3,.toc-h){padding-left:12px!important;font-size:14px!important;color:var(--sm-title)!important}
+@media (pointer:coarse){html body #side.osn-side.osn-side #toc a{padding-top:10px!important;padding-bottom:10px!important}}
+@media (max-width:30em){html.bk :is(main,#_) .bk-box,html.bk :is(main,#_) .bk-q{padding:1.1rem 1.1rem 1.2rem}html main.page :is(.card,.rv){padding:20px}}
+}
+/* On paper the footer is one line of small type, as before */
+@media print{footer .ft{display:block}footer .ft :is(.ft-logo,.ft-col,.ft-mail){display:none!important}footer .ft p{margin:0}}
+@media (forced-colors:active){html :is(.bk-box,.bk-q,.card,.rv,.osn-note,.docnote){border:1px solid CanvasText!important}}
+</style>
 </head>
 <body>
 <a class="skip-link" href="#mainContainer">Skip to content</a>
@@ -857,13 +1038,16 @@ main>ul:has(>li:first-child>a[href^="#"]:only-child)>li>a{display:inline-flex;al
 
 <!-- SITE FOOTER -->
 <footer class="site-footer">
-  <div class="site-footer-inner">
-    <div>
-      <strong style="color:var(--primary)">OpenSourceNursing.ca</strong>, written and maintained by <strong>Andrew Lee, BEd, BN, MN, RN, CCN(C)</strong>.<br>
-      All textbooks, lecture presentations, and clinical tools are licensed under <a href="https://creativecommons.org/licenses/by-nc-sa/4.0/" target="_blank" rel="noopener" style="color:var(--accent-ink)">Creative Commons CC BY-NC-SA 4.0</a>.
-      <div class="footer-links"><a class="foot-link" href="errata">Errata &amp; Corrections</a><a class="foot-link" href="accessibility">Accessibility Statement</a><a class="foot-link" href="privacy">Privacy</a><a class="foot-link" href="about">About</a><button type="button" class="btn outline sm" id="themeBtn" data-osn-theme>Theme: Auto</button></div>
-    </div>
-    <div>Contact: <a href="mailto:andrew@opensourcenursing.ca" style="color:var(--primary);font-weight:700">andrew@opensourcenursing.ca</a></div>
+  <div class="ft">
+    <div class="ft-brand"><img class="ft-logo" src="assets/img/logo/osn-title-dark-8bb4c8c0.svg" width="1056" height="102" alt="">
+      <p><span class="ft-name"><strong>OpenSourceNursing.ca</strong>: </span>Written and maintained by <strong>Andrew Lee, BEd, BN, MN, RN, CCN(C)</strong>.</p>
+      <p>All textbooks, lecture presentations, and clinical tools are licensed under <a class="ft-a" href="https://creativecommons.org/licenses/by-nc-sa/4.0/" target="_blank" rel="noopener">Creative Commons CC BY-NC-SA 4.0</a>.</p>
+      <p class="ft-mail">Contact: <a class="ft-a" href="mailto:andrew@opensourcenursing.ca">andrew@opensourcenursing.ca</a></p>
+      <button type="button" class="ft-theme" id="themeBtn" data-osn-theme>Theme: Auto</button></div>
+    <div class="ft-col"><p class="ft-h">Simulator and games</p><ul><li><a class="ft-a" href="ehrsim">EHR Simulator</a></li><li><a class="ft-a" href="games/critical-cues/">Critical Cues</a></li><li><a class="ft-a" href="games/rosies-rounds/">Rosie&#39;s Rounds</a></li></ul></div>
+    <div class="ft-col"><p class="ft-h">Textbooks</p><ul><li><a class="ft-a" href="Medical-Surgical_Nursing/">Medical-Surgical Nursing</a></li><li><a class="ft-a" href="Clinical_Nursing_Skills/">Clinical Nursing Skills</a></li><li><a class="ft-a" href="Survival_Math/">Survival Math</a></li><li><a class="ft-a" href="search">Search</a></li></ul></div>
+    <div class="ft-col"><p class="ft-h">About</p><ul><li><a class="ft-a" href="about#author">Author and CV</a></li><li><a class="ft-a" href="about#ai">On the use of AI</a></li><li><a class="ft-a" href="reviewers">Reviewers</a></li><li><a class="ft-a" href="instructor-files">Instructors</a></li></ul></div>
+    <div class="ft-col"><p class="ft-h">This site</p><ul><li><a class="ft-a" href="errata">Errata and corrections</a></li><li><a class="ft-a" href="accessibility">Accessibility</a></li><li><a class="ft-a" href="privacy">Privacy</a></li></ul></div>
   </div>
 </footer>
 
@@ -895,39 +1079,33 @@ main>ul:has(>li:first-child>a[href^="#"]:only-child)>li>a{display:inline-flex;al
     toastTimer = setTimeout(function () { box.hidden = true; }, 4500);
   }
 
-  /* The mission statement: a full-width band right under the cards */
+  /* The last section: for instructors, then three short texts side by side */
   function renderWhyHtml() {
-    return '<section class="why" aria-labelledby="openTitle">' +
+    return '<section aria-labelledby="openTitle">' +
       '<h2 id="openTitle">Why everything here is free</h2>' +
-      '<p class="why-lead">' + PULL[0] + '</p>' +
-      '<p class="why-lead">' + PULL[1] + '</p>' +
-      '<p class="why-licence">' + LICENCE + '</p>' +
+      '<p>' + PULL.join(' ') + '</p>' +
+      '<p>' + LICENCE + '</p>' +
     '</section>';
   }
-
-  /* On the use of AI: between For instructors and About the author */
   function renderAiHtml() {      /* the whole statement is on about.html */
-    return '<section class="use-note" id="ai" tabindex="-1" aria-labelledby="aiTitle">' +
-      '<h2 class="home-h" id="aiTitle">On the use of AI</h2>' +
+    return '<section id="ai" tabindex="-1" aria-labelledby="aiTitle">' +
+      '<h2 id="aiTitle">On the use of AI</h2>' +
       '<p>This site was built with the help of artificial intelligence. Every chapter, question and simulation here has passed through my judgment as a nurse and a teacher, and its errors are mine alone.</p>' +
       '<div class="btn-row"><a class="btn outline sm go" href="about#ai">Read the full statement</a><a class="btn outline sm go" href="reviewers">See who has reviewed the chapters</a></div>' +
     '</section>';
   }
-
-  /* About the author, with the CV, at the bottom of the home page */
   function renderAboutHtml() {      /* the full version, with the CV, is on about.html */
-    return '<section class="use-note" id="about" tabindex="-1" aria-labelledby="aboutTitle">' +
-      '<h2 class="home-h" id="aboutTitle">About the author</h2>' +
+    return '<section id="about" tabindex="-1" aria-labelledby="aboutTitle">' +
+      '<h2 id="aboutTitle">About the author</h2>' +
       '<p>Andrew Lee, BEd, BN, MN, RN, CCN(C), is a Registered Nurse and a Professor of Nursing at Loyalist College in Belleville, Ontario.</p>' +
       '<div class="btn-row"><a class="btn outline sm go" href="about#author">About the author and CV</a></div>' +
     '</section>';
   }
-
   function renderOpenNoteHtml() {
-    return '<section class="home-sec use-note" id="instructors" tabindex="-1" aria-labelledby="useTitle">' +
-      '<h2 class="home-h" id="useTitle">For instructors</h2>' +
-      '<p>Use any chapter, slide deck or simulator scenario in your own course. Every chapter comes as a Word file and a Canvas quiz, and there are test banks and simulator guides for faculty.</p>' +
-      '<div class="btn-row"><a class="btn outline sm go" href="instructor-files">Instructor resources</a></div>' +
+    return '<section class="teach" id="instructors" tabindex="-1" aria-labelledby="useTitle">' +
+      '<div><h2 id="useTitle">For instructors</h2>' +
+      '<p>Use any chapter, slide deck or simulator scenario in your own course. Every chapter comes as a Word file and a Canvas quiz, and there are test banks and simulator guides for faculty.</p></div>' +
+      '<div><a class="btn go" href="instructor-files">Instructor resources</a></div>' +
     '</section>';
   }
 
@@ -948,7 +1126,7 @@ main>ul:has(>li:first-child>a[href^="#"]:only-child)>li>a{display:inline-flex;al
   function findFormHtml() {
     return '<form class="find" action="search" method="get" role="search">' +
       '<label for="homeFind">Search all three textbooks</label>' +
-      '<div class="find-row"><input type="search" id="homeFind" name="q" placeholder="e.g. sepsis, potassium, drip rate" autocomplete="off">' +
+      '<div class="find-row"><input type="search" id="homeFind" name="q" placeholder="Search all three textbooks" autocomplete="off">' +
       '<button type="submit" class="btn">Search</button></div>' +
     '</form>';
   }
@@ -956,19 +1134,28 @@ main>ul:has(>li:first-child>a[href^="#"]:only-child)>li>a{display:inline-flex;al
   var TOPICS = ['Sepsis', 'Stroke', 'ECG', 'Diabetes', 'Heart failure', 'Insulin'];
   /* The Study tools section, under the books and the games */
   var STUDY = [
-    ['mixed-practice', 'Mixed Practice', 'Random sets of exam-style questions'],
-    ['practice-test', 'Practice Test', 'Timed, and scored by client need'],
-    ['#labs', 'Canadian lab values', 'Normal and critical ranges in SI units'],
-    ['lab-drill', 'Lab Values Drill', 'Is this result normal, high, low or critical?'],
-    ['medications', 'Medications A to Z', 'Each drug, its class and where to read about it'],
-    ['Clinical_Nursing_Skills/reference', 'Skills A to Z', 'Every clinical skill, step by step'],
-    ['Survival_Math/Survival_Math_Formula_Sheet', 'Formula sheet', 'Every dosage formula in one place'],
-    ['medsurg-glossary', 'Med-Surg Glossary', 'Key terms from all 36 chapters'],
-    ['abbreviations', 'Abbreviations', 'What the short forms mean']
+    ['mixed-practice', 'Mixed Practice', 'Random sets of exam-style questions',
+      '<path d="M3 7h4l10 10h4M3 17h4l3-3M14 10l3-3h4M18 4l3 3-3 3M18 14l3 3-3 3"/>'],
+    ['practice-test', 'Practice Test', 'Timed, and scored by client need',
+      '<circle cx="12" cy="13" r="8"/><path d="M12 9v4l3 2M9 2h6"/>'],
+    ['#labs', 'Canadian lab values', 'Normal and critical ranges in SI units',
+      '<path d="M8 3h8M9 3v14a3 3 0 0 0 6 0V3M9 11h6"/>'],
+    ['lab-drill', 'Lab Values Drill', 'Is this result normal, high, low or critical?',
+      '<path d="M3 12h4l3-8 4 16 3-8h4"/>'],
+    ['medications', 'Medications A to Z', 'Each drug, its class and where to read about it',
+      '<rect x="2" y="8" width="20" height="8" rx="4" transform="rotate(-45 12 12)"/><path d="M9.2 9.2l5.6 5.6"/>'],
+    ['Clinical_Nursing_Skills/reference', 'Skills A to Z', 'Every clinical skill, step by step',
+      '<rect x="5" y="4" width="14" height="17" rx="2"/><path d="M9 4V2h6v2M9 13l2 2 4-5"/>'],
+    ['Survival_Math/Survival_Math_Formula_Sheet', 'Formula sheet', 'Every dosage formula in one place',
+      '<rect x="5" y="2" width="14" height="20" rx="2"/><path d="M9 7h6M9 12h.01M12 12h.01M15 12h.01M9 16h.01M12 16h.01M15 16h.01"/>'],
+    ['medsurg-glossary', 'Med-Surg Glossary', 'Key terms from all 36 chapters',
+      '<path d="M12 6c-2-1.5-5-2-9-2v14c4 0 7 .5 9 2 2-1.5 5-2 9-2V4c-4 0-7 .5-9 2zM12 6v14"/>'],
+    ['abbreviations', 'Abbreviations', 'What the short forms mean',
+      '<path d="M3 18l5-12 5 12M5 14h6M16 18v-7M16 14a3 3 0 0 1 5-1"/>']
   ];
   function studyToolsHtml() {
     return '<ul class="study">' + STUDY.map(function (s) {
-      return '<li><a class="study-link" href="' + s[0] + '"' + (s[0] === '#labs' ? ' data-action="go-view" data-target="labs"' : '') + '><span><strong>' + s[1] + '</strong> <small>' + s[2] + '</small></span></a></li>';
+      return '<li><a class="study-link" href="' + s[0] + '"' + (s[0] === '#labs' ? ' data-action="go-view" data-target="labs"' : '') + '><span class="study-i"><svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">' + s[3] + '</svg></span><span><strong>' + s[1] + '</strong> <small>' + s[2] + '</small></span></a></li>';
     }).join('') + '</ul>';
   }
   function topicLinksHtml() {
@@ -993,35 +1180,36 @@ main>ul:has(>li:first-child>a[href^="#"]:only-child)>li>a{display:inline-flex;al
   function cover(k) {
     return '<img class="hl-cover" src="' + SHOTS[k][0] + '" width="612" height="792" alt="' + esc(SHOTS[k][1]) + '" decoding="async">';
   }
+  function bookHtml(k, href, title, words) {
+    return '<article class="hl book">' + cover(k) + '<div>' +
+      '<h3><a class="card-open" href="' + href + '">' + title + '</a></h3><p>' + words + '</p><p class="hl-meta">' + EDITION[k] + '</p></div></article>';
+  }
   function booksHtml() {
-    return '<div class="hl-row hl-books">' +
-      '<article class="hl hl-book">' + cover('medsurg') + '<div class="hl-text">' +
-        '<h3><a class="card-open" href="Medical-Surgical_Nursing/"><span class="nb">Medical-Surgical</span> Nursing: <span class="hl-sub">A Canadian Open Text</span></a></h3>' +
-        '<p>' + CH_DATA.length + ' chapters for Canadian practice, each with lecture slides and REx-PN and NCLEX-RN style questions.</p>' +
-        '<p class="hl-meta">' + EDITION.medsurg + '</p></div></article>' +
-      '<article class="hl hl-book">' + cover('skills') + '<div class="hl-text">' +
-        '<h3><a class="card-open" href="Clinical_Nursing_Skills/">Clinical Nursing Skills: <span class="hl-sub">A Canadian Open Text</span></a></h3>' +
-        '<p>20 chapters and 167 skills for RPN and RN students, with the reason and the evidence for every step.</p>' +
-        '<p class="hl-meta">' + EDITION.skills + '</p></div></article>' +
-      '<article class="hl hl-book">' + cover('math') + '<div class="hl-text">' +
-        '<h3><a class="card-open" href="Survival_Math/">Survival Math: <span class="hl-sub">A Canadian Open Text</span></a></h3>' +
-        '<p>Medication math with a calculator, one formula at a time, from units and labels to IV rates. Every chapter has lecture slides.</p>' +
-        '<p class="hl-meta">' + EDITION.math + '</p></div></article>' +
+    return '<div class="books">' +
+      bookHtml('medsurg', 'Medical-Surgical_Nursing/', '<span class="nb">Medical-Surgical</span> Nursing', CH_DATA.length + ' chapters for Canadian practice, each with lecture slides and <span class="nb">REx-PN</span> and <span class="nb">NCLEX-RN</span> style questions.') +
+      bookHtml('skills', 'Clinical_Nursing_Skills/', 'Clinical Nursing Skills', '20 chapters and ' + SKILLS + ' skills for RPN and RN students, with the reason and the evidence for every step.') +
+      bookHtml('math', 'Survival_Math/', 'Survival Math', 'Medication math with a calculator, one formula at a time, from units and labels to IV rates. Every chapter has lecture slides.') +
     '</div>';
   }
-  /* The simulator across the page, then the two games side by side. The whole card opens what it shows (card-open covers it): the simulator's button, and the title of each game. */
+  /* The simulator in the middle of the first screen, four numbers, then the two games. The whole card of a game opens it (card-open covers it). */
+  var SCENARIOS = 31, SKILLS = 167, AP_CARDS = 840, TERM_CARDS = 1555;
+  function thousands(n) { return String(n).replace(/(\d)(?=(\d{3})+$)/g, '$1,'); }
   function toolsHtml() {
-    return '<div class="hl-row hl-tools">' +
-      '<article class="hl hl-sim">' + shot('sim') + '<div class="hl-text"><span class="hl-kicker">Clinical simulation</span>' +
+    return '<div class="sim hw"><p class="hl-kicker">Clinical simulation</p>' +
         '<h3>Open Clinical EHR&nbsp;Simulator</h3>' +
-        '<p>Practise charting, medication scanning and SBAR calls in a simulated Canadian hospital. 31 scenarios across 7 units, for RN and RPN students.</p>' +
-        '<div class="btn-row"><a class="btn go card-open" href="ehrsim">Open the simulator</a><a class="btn outline go hl-over" href="ehrsim-fr" hreflang="fr-CA" lang="fr-CA">Version française</a></div></div></article>' +
-      '<article class="hl">' + shot('game') + '<div class="hl-text"><span class="hl-kicker">Browser game</span>' +
+        '<p>Practise charting, medication scanning and SBAR calls in a simulated Canadian hospital. ' + SCENARIOS + ' scenarios across 7 units, for RN and RPN students.</p>' +
+        '<div class="btn-row"><a class="btn go" href="ehrsim">Open the simulator</a><a class="btn outline go" href="ehrsim-fr" hreflang="fr-CA" lang="fr-CA">Version française</a></div>' +
+        '<a class="sim-shot" href="ehrsim" tabindex="-1" aria-hidden="true">' + shot('sim').replace(/ alt="[^"]*"/, ' alt=""') + '</a></div>' +
+      '<div class="nums"><dl class="hw">' + [[SCENARIOS, 'simulator scenarios'], [CH_DATA.length, 'med-surg chapters'], [SKILLS, 'clinical skills'], [thousands(AP_CARDS + TERM_CARDS), 'flash cards']].map(function (x) {
+        return '<div><dt>' + x[1] + '</dt><dd>' + x[0] + '</dd></div>';
+      }).join('') + '</dl></div>' +
+      '<div class="games hw">' +
+      '<article class="hl game-row">' + shot('game') + '<div>' +
         '<h3><a class="card-open" href="games/critical-cues/">Critical Cues</a></h3>' +
         '<p>A clinical judgment game. Work 31 shifts across 7 hospital units as an RN or an RPN. Best on a computer or a tablet held sideways.</p></div></article>' +
-      '<article class="hl">' + shot('rosie') + '<div class="hl-text"><span class="hl-kicker">Flash-card game</span>' +
+      '<article class="hl game-row flip">' + shot('rosie') + '<div>' +
         '<h3><a class="card-open" href="games/rosies-rounds/">Rosie&#39;s Rounds</a></h3>' +
-        '<p>Flash-card games with 840 anatomy and physiology cards and 1,555 med-surg key terms.</p></div></article>' +
+        '<p>Flash-card games with ' + AP_CARDS + ' anatomy and physiology cards and ' + thousands(TERM_CARDS) + ' med-surg key terms.</p></div></article>' +
     '</div>';
   }
   /* Shown under each book's description. Update when a book is revised (see the errata page). */
@@ -1044,23 +1232,22 @@ main>ul:has(>li:first-child>a[href^="#"]:only-child)>li>a{display:inline-flex;al
     });
     if (!items.length) return '';
     var x = items[0];
-    return '<section class="keep" id="keep" aria-labelledby="keepTitle"><div class="keep-at"><h2 id="keepTitle">Continue reading:</h2> ' + esc(x.c + ': ' + x.t) + ' <span class="hl-meta">' + esc(x.h) +
+    return '<section class="keep hw" id="keep" aria-labelledby="keepTitle"><div class="keep-in"><div class="keep-at"><h2 id="keepTitle">Continue reading:</h2> ' + esc(x.c + ': ' + x.t) + ' <span class="hl-meta">' + esc(x.h) +
       (x.of ? ' &middot; ' + (+x.n) + ' of ' + (+x.of) + ' pages read' : '') + '</span></div>' +
       '<div class="btn-row"><a class="btn sm go" href="' + esc(x.u + '#' + encodeURIComponent(x.p)) + '">Continue</a>' +
       '<a class="btn outline sm go" href="my-progress">My progress</a>' +
-      '<button type="button" class="btn outline sm" data-action="clear-places">Clear</button></div></section>';
+      '<button type="button" class="btn outline sm" data-action="clear-places">Clear</button></div></div></section>';
   }
 
   function renderHomeView() {
-    /* The page opens on the simulator: its title and the headings of the simulator and games and of the study tools are there for screen readers and search engines only */
+    /* The page opens on the simulator: the title of the page and the heading of the simulator and games are there for screen readers and search engines only */
     return '<h1 class="visually-hidden" id="heroTitle" tabindex="-1">Free Canadian nursing textbooks, simulator and games</h1>' +
       continueHtml() +
-      '<section class="home-sec" id="tools" tabindex="-1" aria-labelledby="toolsTitle"><h2 class="visually-hidden" id="toolsTitle">Simulator and games</h2>' + toolsHtml() + '</section>' +
-      '<section class="home-sec" id="textbooks" tabindex="-1" aria-labelledby="booksTitle"><h2 class="home-h" id="booksTitle">Open Source Texts</h2>' + booksHtml() + '<div class="book-find">' + findFormHtml() + topicLinksHtml() + '</div></section>' +
-      '<section class="home-sec" id="study" tabindex="-1" aria-labelledby="studyTitle"><h2 class="visually-hidden" id="studyTitle">Study tools</h2>' + studyToolsHtml() + '</section>' +
-      renderWhyHtml() +
-      renderOpenNoteHtml() +
-      '<div class="home-sec about-duo">' + renderAiHtml() + renderAboutHtml() + '</div>';
+      '<section id="tools" tabindex="-1" aria-labelledby="toolsTitle"><h2 class="visually-hidden" id="toolsTitle">Simulator and games</h2>' + toolsHtml() + '</section>' +
+      '<section class="band" id="textbooks" tabindex="-1" aria-labelledby="booksTitle"><div class="hw"><h2 class="home-h" id="booksTitle">Open Source Texts</h2><div class="book-find">' + findFormHtml() + topicLinksHtml() + '</div>' + booksHtml() + '</div></section>' +
+      '<section class="tools hw" id="study" tabindex="-1" aria-labelledby="studyTitle"><h2 class="home-h" id="studyTitle">Study tools</h2>' + studyToolsHtml() + '</section>' +
+      '<div class="hw">' + renderOpenNoteHtml() + '</div>' +
+      '<div class="trio hw">' + renderWhyHtml() + renderAiHtml() + renderAboutHtml() + '</div>';
   }
 
   /* "Ch. 3, 27, 30" with each number a link to its chapter */
@@ -1129,12 +1316,12 @@ main>ul:has(>li:first-child>a[href^="#"]:only-child)>li>a{display:inline-flex;al
       if (!mine.length) g[1].forEach(function (k) { left = left.filter(function (r) { var ok = r[0].indexOf(k) === 0; if (ok) mine.push(r); return !ok; }); });
       return '<tbody role="rowgroup"><tr role="row" class="lab-group"><th role="columnheader" scope="rowgroup" colspan="5">' + g[0] + '</th></tr>' + mine.map(row).join('') + '</tbody>';
     }).join('');
-    return '<p class="view-back"><a class="foot-link" href="Medical-Surgical_Nursing/">‹ All Chapters</a></p>' +
+    return '<div class="labs-page hw"><div class="osn-head"><p class="view-back"><a class="foot-link" href="Medical-Surgical_Nursing/">‹ All Chapters</a></p>' +
       '<div class="bk-page">' +
           '<p class="bk-kicker">Medical-Surgical Nursing</p>' +
           '<h1 id="labsHeading" tabindex="-1">Appendix A: Canadian Lab Values</h1>' +
           '<p class="bk-lead">Adult reference intervals in SI units for ' + SI_LABS.length + ' lab tests. Harmonized with the Canadian Society of Clinical Chemists (CSCC), Alberta Precision Laboratories and the Medical Council of Canada.</p>' +
-      '</div>' +
+      '</div></div>' +
       '<div class="ch-filter"><label for="labFind">Find a lab test</label>' +
         '<input type="search" id="labFind" placeholder="e.g. potassium, INR, creatinine" autocomplete="off"></div>' +
       '<p class="lab-print"><a class="btn outline sm" href="lab-drill">Practise these values</a> <button type="button" class="btn outline sm" data-action="print">Print the table</button></p>' +
@@ -1144,7 +1331,7 @@ main>ul:has(>li:first-child>a[href^="#"]:only-child)>li>a{display:inline-flex;al
           '<thead role="rowgroup"><tr role="row">' + heads.map(function (h) { return '<th role="columnheader" scope="col">' + h + '</th>'; }).join('') + '</tr></thead>' +
           rows +
         '</table>' +
-      '</div>';
+      '</div></div>';
   }
 
   /* Each view has its own tab title, so bookmarks, history and shared links say what they are */
