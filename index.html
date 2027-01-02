@@ -397,7 +397,7 @@ a,button,summary,[role=button]{font-family:"OSN Chevron",var(--osn-font,"Atkinso
 .view-back{margin:0 0 4px}
 @media print{.view-back{display:none}}
 /* the dark bands do not print, so their white words turn blue on paper; the search box is left off */
-@media print{.hero,.why{padding:0!important;margin-top:1.2rem}.hero :is(h1,h2,p,span,a),.why :is(h2,p,a),.why .why-lead{color:#1E3A5F!important}.hero .find,#themeBtn{display:none!important}}
+@media print{.hero,.why{padding:0!important;margin-top:1.2rem}.hero :is(h1,h2,p,span,a),.why :is(h2,p,a),.why .why-lead{color:#1E3A5F!important}.book-find,#themeBtn{display:none!important}}
 .ch-read{display:block;margin-bottom:2px;font-weight:600;color:#2A6B45}
 :root[data-theme="dark"] .ch-read{color:#8FD3A8}
 @media (prefers-color-scheme:dark){:root:not([data-theme="light"]) .ch-read{color:#8FD3A8}}
@@ -526,7 +526,9 @@ main:focus{outline:none}
 .hl .card-open::after{content:"";display:inline-block;width:8px;height:8px;margin-left:9px;vertical-align:.12em;border-right:2.5px solid currentColor;border-top:2.5px solid currentColor;transform:rotate(45deg)}
 .hl:has(.card-open:hover) h3{text-decoration:underline;text-decoration-thickness:2px;text-underline-offset:3px}
 .find{max-width:640px}
-.find label{display:flex;align-items:center;min-height:44px;font-size:1rem;font-weight:700;color:#FFFFFF}
+/* The search of the three textbooks, above their covers */
+.book-find{margin:0 0 32px}
+.find label{display:flex;align-items:center;min-height:44px;font-size:1rem;font-weight:700;color:var(--primary)}
 /* The title page of Medical-Surgical Nursing, laid out like those of the other two books */
 .bk-title{display:grid;grid-template-columns:13.5rem minmax(0,1fr);gap:2.4rem;align-items:center;margin:.75rem 0 1.8rem}
 :is(.bk-title,.bk-page) h1{margin:0 0 .6rem;font-size:clamp(1.6rem,1.15rem + 1.5vw,2.2rem);line-height:1.2;letter-spacing:-.01em;color:var(--primary)}
@@ -558,14 +560,13 @@ main:focus{outline:none}
 @media (max-width:60em){.study{grid-template-columns:repeat(2,minmax(0,1fr))}}
 @media (max-width:36em){.study{grid-template-columns:1fr;gap:10px}}
 .about-duo{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,22rem),1fr));gap:36px clamp(32px,5vw,64px);align-items:start}
-.topics{display:flex;flex-wrap:wrap;align-items:center;gap:8px;margin:16px 0 0;color:#FFFFFF}
+.topics{display:flex;flex-wrap:wrap;align-items:center;gap:8px;margin:16px 0 0}
 .topics ul{display:contents;list-style:none}
 .topics li{margin:0}
-.topics-h{margin-right:6px;font-size:.9375rem;color:var(--hero-sub)}
-.topic-link{display:inline-flex;align-items:center;min-height:36px;padding:4px 12px;border:1.5px solid rgba(255,255,255,.5);border-radius:6px;color:#FFFFFF;font-size:.9375rem;font-weight:600;text-decoration:none}
-.topic-link:hover{border-color:#FFFFFF;background:rgba(255,255,255,.14)}
+.topics-h{margin-right:6px;font-size:.9375rem;color:var(--muted)}
+.topic-link{display:inline-flex;align-items:center;min-height:36px;padding:4px 12px;border:1.5px solid var(--line-strong);border-radius:6px;color:var(--primary);font-size:.9375rem;font-weight:600;text-decoration:none}
+.topic-link:hover{border-color:var(--primary);background:var(--primary-soft)}
 @media (max-width:48em),(pointer:coarse){.topic-link{min-height:44px}}
-.hero .find .btn{background:#FFFFFF;border-color:#FFFFFF;color:#1E3A5F}
 .hero :focus-visible{outline-color:#FFFFFF}
 :where(main.page a:not([class])){color:var(--primary)}      /* no link in the browser's own blue */
 @media screen{body:has(>.site-footer){display:flex;flex-direction:column;min-height:100vh;min-height:100dvh}body:has(>.site-footer)>*{flex:0 0 auto}body:has(>.site-footer)>main{flex:1 0 auto;width:100%}}      /* on a short page the footer stays at the foot of the screen */
@@ -1102,11 +1103,10 @@ main>ul:has(>li:first-child>a[href^="#"]:only-child)>li>a{display:inline-flex;al
   function renderHomeView() {
     return '<section class="hero" aria-labelledby="heroTitle"><div>' +
         '<h1 id="heroTitle" tabindex="-1">Free Canadian nursing textbooks, simulator and games</h1>' +
-        findFormHtml() + topicLinksHtml() +
       '</div></section>' +
       continueHtml() +
       '<section class="home-sec" id="tools" tabindex="-1" aria-labelledby="toolsTitle"><h2 class="home-h" id="toolsTitle">Simulator and games</h2>' + toolsHtml() + '</section>' +
-      '<section class="home-sec" id="textbooks" tabindex="-1" aria-labelledby="booksTitle"><h2 class="home-h" id="booksTitle">Textbooks</h2>' + booksHtml() + '</section>' +
+      '<section class="home-sec" id="textbooks" tabindex="-1" aria-labelledby="booksTitle"><h2 class="home-h" id="booksTitle">Textbooks</h2><div class="book-find">' + findFormHtml() + topicLinksHtml() + '</div>' + booksHtml() + '</section>' +
       '<section class="home-sec" id="study" tabindex="-1" aria-labelledby="studyTitle"><h2 class="home-h" id="studyTitle">Study tools</h2>' + studyToolsHtml() + '</section>' +
       renderWhyHtml() +
       renderOpenNoteHtml() +
