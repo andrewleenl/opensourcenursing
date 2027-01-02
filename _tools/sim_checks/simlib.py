@@ -2,8 +2,9 @@
 import os,sys,threading,http.server
 HERE=os.path.dirname(os.path.abspath(__file__)); ROOT=os.path.abspath(os.path.join(HERE,'..','..'))
 SIMS=['ehrsim','loyalist','ehrsim-fr']
-# axe-core is not kept in the repository (about 500 KB). Put axe.min.js in this folder to add its accessibility checks; without it they are skipped.
-AXE=open(os.path.join(HERE,'axe.min.js'),encoding='utf-8').read() if os.path.exists(os.path.join(HERE,'axe.min.js')) else None
+# axe-core is not kept in the repository (about 500 KB). Set SIM_AXE to the path of an axe.min.js (or put one in this folder) to add its accessibility checks; without it they are skipped, and run_all.py says so.
+_axe=os.environ.get('SIM_AXE') or os.path.join(HERE,'axe.min.js')
+AXE=open(_axe,encoding='utf-8').read() if os.path.exists(_axe) else None
 
 class _H(http.server.SimpleHTTPRequestHandler):
     def log_message(self,*a): pass

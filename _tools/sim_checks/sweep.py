@@ -20,6 +20,8 @@ CHECK=r"""(touch)=>{
   document.querySelectorAll('input,select,textarea').forEach(e=>{ if(!vis(e)||e.type==='hidden') return; const named=e.getAttribute('aria-label')||e.getAttribute('aria-labelledby')||e.closest('label')||(e.id&&document.querySelector('label[for="'+e.id+'"]'))||e.title; if(!named) out.push('field with no name: '+e.tagName+'#'+e.id.replace(/\d+$/,'N')+'.'+e.className) });
   document.querySelectorAll('button,[role=button]').forEach(e=>{ if(vis(e)&&!(e.innerText||'').trim()&&!e.getAttribute('aria-label')&&!e.getAttribute('aria-labelledby')&&!e.title) out.push('button with no name: '+e.outerHTML.slice(0,80)) });
   document.querySelectorAll('img').forEach(e=>{ if(vis(e)&&!e.hasAttribute('alt')) out.push('picture with no alt: '+e.outerHTML.slice(0,60)) });
+  // a table that is filled in or read across never hides a column
+  document.querySelectorAll('.scroll > table.simple').forEach(e=>{ const w=e.parentElement; if(vis(e) && e.querySelector('input,select') && w.scrollWidth>w.clientWidth+1) out.push('fields off the edge of a table: '+(e.innerText||'').replace(/\s+/g,' ').slice(0,40)) });
   // text cut off inside its box
   document.querySelectorAll('#app button, #app .pill, #app th').forEach(e=>{ if(vis(e) && e.scrollWidth>e.clientWidth+2 && getComputedStyle(e).overflow!=='visible') out.push('cut off: '+e.tagName+'.'+e.className+' "'+(e.innerText||'').slice(0,30)+'"') });
   return out;
